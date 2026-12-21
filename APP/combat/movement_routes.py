@@ -379,8 +379,6 @@ def step(engine, actor, path, source):
                 payload={"destination": dragged_path[-1].model_dump(mode="json"), "cost_ft": 0, "forced": True,
                          "dragged_by": actor.entity_id, "path": [square.model_dump(mode="json") for square in dragged_path]})
         engine._resolve_qi_hazard(actor)
-        engine._resolve_zone_entry_triggers(actor)
-        engine._remove_zone_leave_conditions(actor)
         if actor.active:
             if not victory.decided(engine):
                 typed_reactions.on_creature_event(engine, actor, "moved", moved_ft=int(engine.grid.distance_ft(previous, cell)))

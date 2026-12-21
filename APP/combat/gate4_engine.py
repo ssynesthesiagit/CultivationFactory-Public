@@ -6,7 +6,6 @@ from . import resource_costs, typed_reactions
 from .fight_setup import SOURCE as SETUP
 from .gate2_engine import Gate2Engine
 from .history_feed import note
-from .gate2_runtime_content import ACTIONS, AN, BAI, LING
 from .gate2_runtime_models import ActionIntent, CandidateKind, Position, ReactionDecision
 from .read_queries import candidate_pass
 
@@ -647,19 +646,6 @@ class Gate4ControllerEngine(Gate2Engine):
             target_id = intent.actor_id
         if checkpoint == "ATTACK_HIT_BEFORE_DAMAGE":
             provisional_hit = True
-        spend_options: list[int] = []
-        if reaction_id == "reaction:core.stamina_guard":
-            reactor = self.state.actors[reactor_id]
-            maximum = min(
-                reactor.proficiency_bonus,
-                reactor.resources.get("resource:an_eui.stamina", 0),
-            )
-            spend_options = list(range(1, maximum + 1))
-        legal_option_ids: list[str] = []
-        if reaction_id == "reaction:bai_meizhen.sea_moon_interposition":
-            legal_option_ids = ["DIRECT_CONTEST"]
-        elif reaction_id == "reaction:bai_meizhen.spirit_intercession":
-            legal_option_ids = ["SPEND_QI"]
         request = {
             "checkpoint": checkpoint,
             "reactor_id": reactor_id,
@@ -670,8 +656,8 @@ class Gate4ControllerEngine(Gate2Engine):
             "provisional_hit": provisional_hit,
             "pending_damage": self._gate4_pending_damage,
             "legal_reaction_ids": [reaction_id],
-            "spend_options": spend_options,
-            "legal_option_ids": legal_option_ids,
+            "spend_options": [],
+            "legal_option_ids": [],
         }
         from .reaction_trigger import contextual_request
         decision, record = self._gate4_reaction_provider(contextual_request(self, request))
@@ -689,33 +675,6 @@ class Gate4ControllerEngine(Gate2Engine):
         if record is not None:
             self.gate4_reaction_decision_records.append(record)
         return decision
-
-
-    def _resolve_optional_rider(self, actor, candidate, intent: ActionIntent) -> None:
-        # Gate 4 exposes Spark Step to autonomous control. The accepted Gate 2
-        # implementation dereferenced a target before entering its targetless
-        # Spark Step branch; handle that exact typed rider before delegating.
-        if candidate.source_definition_id == "talent:lee_jia.spark_step":
-            pending = self.state.pending_resolution
-            if pending is None or candidate.source_definition_id not in pending.follow_up_candidates:
-                raise self._intent_error(
-                    "GATE2_OPTIONAL_RIDER_WINDOW_CLOSED",
-                    "The optional rider trigger window is closed.", intent,
-                )
-            if candidate.destination is None:
-                raise self._intent_error(
-                    "GATE2_SPARK_STEP_DESTINATION_REQUIRED",
-                    "Spark Step requires an offered destination.", intent,
-                )
-            ignored = intent.option_ids[0] if intent.option_ids else None
-            if ignored:
-                actor.turn_flags["spark_step_ignore_oa_from"] = ignored
-            actor.movement_remaining_ft += candidate.movement_cost_ft
-            self._resolve_movement(actor, candidate, intent)
-            actor.turn_flags.pop("spark_step_ignore_oa_from", None)
-            self._complete_follow_up(candidate.source_definition_id)
-            return
-        super()._resolve_optional_rider(actor, candidate, intent)
 
     def _resolve_damage_reaction(
         self,

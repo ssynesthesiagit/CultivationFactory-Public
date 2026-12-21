@@ -162,7 +162,6 @@ def finish(engine, mover, traversed, intent, *, mode='walk'):
         if placement_legal(engine, mover, cell, mode):
             traversed.extend(reversed(traversed[i:-1]))
             mover.position = cell
-            engine._remove_zone_leave_conditions(mover)
             engine._append_event('PASSIVE_TRIGGERED', 'system:combat.move', actor_id=mover.entity_id,
                 payload={'log': f'{mover.display_name} cannot stop in the occupied or blocked space and returns to the last free space.'})
             return

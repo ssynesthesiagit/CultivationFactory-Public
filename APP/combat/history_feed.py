@@ -110,9 +110,6 @@ _MARK_CONDITION_PREFIX = "condition:typed.mark."
 _COMPANION_DEFAULTS = {
     "DODGE": "{actor} was not commanded this round, so it takes the Dodge action.",
     "DODGE_AND_HOLD": "{actor} received no command, so it holds its ground and takes the Dodge action.",
-    # The engine applies this one by itself at the start of the companion's turn when the fighter it
-    # guards is out of the fight (gate2_engine._cui_guard_and_rescue_default), so the line names that
-    # and not a choice the player never made.
     "GUARD_AND_RESCUE": "The fighter {actor} guards is out of the fight, so it has no orders this round: "
                         "it moves toward its most wounded ally and takes the Dodge action.",
 }

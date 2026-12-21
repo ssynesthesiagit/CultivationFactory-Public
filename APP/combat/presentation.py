@@ -9,7 +9,7 @@ from pydantic import Field, model_validator
 
 from .canonical import sha256_file
 from . import condition_tone
-from .gate2_runtime_content import ACTIONS, REACTION_PARAMETERS
+from .gate2_runtime_content import ACTIONS
 from .footprint_registry import resolve_actor_footprint
 from .footprints import ActorFootprintProjection, project_actor_footprint
 from .gate2_runtime_models import ActionDefinition, LegalCandidate, Position
@@ -383,7 +383,7 @@ class CombatPresentationProjector:
                 ),
             ))
         system_presentation = SYSTEM_ACTION_PRESENTATIONS.get(action_key)
-        if runtime is None and action_key not in REACTION_PARAMETERS and system_presentation is None:
+        if runtime is None and system_presentation is None:
             findings.append(PresentationFinding(
                 code="missing_action_definition",
                 severity="ERROR",
@@ -425,7 +425,6 @@ class CombatPresentationProjector:
                 source_reference="Authoritative Gate 2 system candidate",
                 descriptive_summary="Availability and legal choices are supplied only by the current engine candidate set.",
             )
-        parameters = REACTION_PARAMETERS.get(action_key)
         return ActionDefinitionProjection(
             action_definition_id=action_key,
             runtime_source_definition_id=action_key,
@@ -433,9 +432,8 @@ class CombatPresentationProjector:
             source_category="REACTION",
             economy="REACTION",
             resolution_kind="REACTION_CHECKPOINT",
-            target_kind=str((parameters or {}).get("target") or "CONTEXTUAL"),
+            target_kind="CONTEXTUAL",
             costs=(),
-            reaction_parameters=dict(parameters) if parameters else None,
         )
 
     @staticmethod

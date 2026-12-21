@@ -66,7 +66,7 @@ def _checkpoint(function: Any, *args: Any) -> Any:
 
 def remove_instance(engine: Any, holder: Any, kind: str, key: str, source: str, *,
                     actor_id: Any = _ORIGINAL_ACTOR, payload: dict[str, Any] | None = None,
-                    expected: Any = None, expiring: bool = False, before_event: Any = None) -> bool:
+                    expected: Any = None, expiring: bool = False) -> bool:
     """Remove one live instance once, then synchronously finish its subscribers.
 
     ``expected`` prevents a snapshot sweep from removing a replacement. Only
@@ -121,8 +121,6 @@ def remove_instance(engine: Any, holder: Any, kind: str, key: str, source: str, 
     del rows[key]
 
     holder.turn_flags.pop(expiry_key(row), None)
-    if before_event is not None:
-        _checkpoint(before_event)
     identity_key = "instance_id" if kind == "condition" else "modifier_id"
     if payload is None or identity_key not in payload:
         identity = {"instance_id": key, "condition_id": row.condition_id} if kind == "condition" else {"modifier_id": key}

@@ -46,7 +46,6 @@ export function playerError({code = "", status = 0, validationErrors = null, req
   if (code === "COMBAT_MATCH_NOT_FOUND") return "This saved fight is no longer available. Open Fights and choose an available fight.";
   // An unsupported save cannot be repaired by refreshing the current turn.
   if (code === "COMBAT_SAVED_FIGHT_UNSUPPORTED") return SAVED_FIGHT_UNSUPPORTED_MESSAGE;
-  if (/FIGHTER_RETIRED/.test(code)) return "That character has been retired, so it cannot be chosen for a new fight. Pick a different character. Fights already saved with it can still be opened.";
   if (/SESSION|TOKEN/.test(code) || status === 403) return "The table could not authorize this request. Reload the page to reconnect, then check the current fight before acting again.";
   if (code === "TABLETOP_BUSY") return "Another action on this table is still finishing. Wait a moment, then try again. Nothing you chose was lost.";
   if (/STATE_VERSION|DECISION|STALE|CONFLICT/.test(code) || status === 409) return "The fight or its choices have changed. Wait for the table to refresh, then choose from the current turn's buttons.";

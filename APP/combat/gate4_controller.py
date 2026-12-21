@@ -8,7 +8,6 @@ from typing import Iterable
 from .canonical import canonical_sha256
 from .choice_authority import expand_option_selections
 from .diagnostics import RecoveryDisposition, error
-from .gate2_runtime_content import ACTIONS, AN, LEE, LING, BAI, CUI
 from .gate2_runtime_models import (
     ActionIntent, CandidateKind, LegalCandidate, Position, ReactionDecision,
 )
@@ -22,7 +21,6 @@ CONTROLLER_ID = "controller:local_deterministic.gate4"
 CONTROLLER_VERSION = "1.1.0"
 MOVEMENT_LIMIT = 16
 OPTION_EXPANSION_LIMIT = 32
-COMMAND_CUI_ID = "action:bai_meizhen.command_cui"
 
 
 def _actor(context: DecisionContext, actor_id: str) -> VisibleActor:
@@ -134,15 +132,6 @@ def _flight_move_value(candidate: LegalCandidate, *, approach_melee: bool = Fals
     return value - cost
 
 
-def _average_damage(source_id: str) -> int:
-    action = ACTIONS.get(source_id)
-    if action is None or action.damage is None:
-        return 0
-    # Integer half-point approximation, deliberately not a probability simulator.
-    numerator = action.damage.count * (action.damage.sides + 1) + 2 * action.damage.modifier
-    return numerator // 2
-
-
 _GUARD_ACTIONS = frozenset({"system:combat.dodge", "system:combat.disengage"})
 
 
@@ -151,7 +140,7 @@ def _deals_damage(candidate: LegalCandidate) -> bool:
         return False
     if candidate.kind not in {CandidateKind.ACTION, CandidateKind.BONUS_ACTION}:
         return False
-    return bool(_average_damage(candidate.source_definition_id) or int(candidate.metadata.get("expected_damage", 0) or 0))
+    return bool(int(candidate.metadata.get("expected_damage", 0) or 0))
 
 
 def _outmatched(context: DecisionContext, actor: VisibleActor) -> bool:
@@ -209,54 +198,12 @@ def _option_sets(candidate: LegalCandidate) -> tuple[tuple[str, ...], ...]:
         )
 
 
-def _command_mode(candidate: LegalCandidate, option_ids: tuple[str, ...]) -> str | None:
-    if candidate.source_definition_id != COMMAND_CUI_ID or len(option_ids) != 1:
-        return None
-    return option_ids[0]
-
-
-def _invalid_cui_strike(
-    context: DecisionContext,
-    candidate: LegalCandidate,
-    option_ids: tuple[str, ...],
-) -> bool:
-    if _command_mode(candidate, option_ids) != "STRIKE":
-        return False
-    cui = next((row for row in context.actors if row.entity_id == CUI), None)
-    target = next((row for row in context.actors if candidate.target_ids and row.entity_id == candidate.target_ids[0]), None)
-    return bool(
-        cui is None
-        or target is None
-        or not target.active
-        or relation(context, target, cui) != ENEMY
-        or target.entity_id == cui.entity_id
-    )
-
-
 def _hold_committed_this_turn(context: DecisionContext) -> bool:
     """Return whether the active actor already committed system Hold this turn."""
     for event in reversed(context.recent_events):
         if event.get("event_type") == "TURN_STARTED" and event.get("actor_id") == context.active_actor_id:
             return False
         if event.get("event_type") == "HOLD_POSITION_COMMITTED" and event.get("actor_id") == context.active_actor_id:
-            return True
-    return False
-
-
-def _useful_cui_command_exists(context: DecisionContext, mode: str) -> bool:
-    cui = next((row for row in context.actors if row.entity_id == CUI and row.active), None)
-    if cui is None:
-        return False
-    for candidate in context.legal_candidates:
-        if candidate.source_definition_id != COMMAND_CUI_ID or candidate.option_ids != (mode,):
-            continue
-        target = next((row for row in context.actors if candidate.target_ids and row.entity_id == candidate.target_ids[0]), None)
-        if target is None or not target.active or target.entity_id == CUI:
-            continue
-        distance = _distance(cui.position, target.position, context)
-        if mode == "STRIKE" and relation(context, target, cui) == ENEMY and distance <= cui.speed_ft + 5:
-            return True
-        if mode == "DASH" and distance > 5:
             return True
     return False
 
@@ -407,36 +354,16 @@ class LocalDeterministicController:
                 components=(ComponentScore(component='no_pacing_in_contact', value=-20000,
                     explanation='Already in reach with no actions left; do not shuffle.'),))
         target = next((a for a in context.actors if candidate.target_ids and a.entity_id == candidate.target_ids[0]), None)
-        command_mode = _command_mode(candidate, option_ids)
         components: list[ComponentScore] = []
         weights = posture_weights(context, stressed)
 
-        immediate = _average_damage(candidate.source_definition_id) or int(candidate.metadata.get("expected_damage", 0) or 0)
+        immediate = int(candidate.metadata.get("expected_damage", 0) or 0)
         support = candidate.metadata.get('useful_recovery')
         if support is not None:
             immediate += sum(int(row['healing_hp']) + int(row['temporary_hp']) for row in support)
         if candidate.metadata.get('target_knowledge') == 'LAST_OBSERVED':
             immediate = 0
             target = None  # no predicted damage or defeat pressure against an unobserved creature
-        if candidate.source_definition_id in {"action:ling_qi.forgotten_vale_nocturne", "action:bai_meizhen.blackwater_serpent_court"} and candidate.destination:
-            action = ACTIONS[candidate.source_definition_id]
-            count = sum(1 for a in context.actors if a.active and relation(context, a, actor) == ENEMY and _distance(candidate.destination, a.position, context) <= int(action.radius_ft or 0))
-            immediate += count * 7
-        if candidate.source_definition_id == "action:ling_qi.keep_the_measure": immediate += 8
-        if candidate.source_definition_id == COMMAND_CUI_ID:
-            cui = next((a for a in context.actors if a.entity_id == CUI), None)
-            if command_mode == "STRIKE" and cui and target and relation(context, target, cui) == ENEMY:
-                if _distance(cui.position, target.position, context) <= cui.speed_ft + 5:
-                    immediate += _average_damage("action:bai_cui.companion_strike")
-                else:
-                    immediate += 2  # bounded approach value; no assumed attack damage
-            elif command_mode == "DODGE":
-                immediate += 5
-            elif command_mode == "DASH" and cui and target and _distance(cui.position, target.position, context) > 5:
-                immediate += 4
-            elif command_mode == "HOLD":
-                immediate -= 4
-        if candidate.kind == CandidateKind.OPTIONAL_RIDER: immediate += 8
         components.append(ComponentScore(component="immediate_effect", value=immediate * weights.get("immediate_effect", 1), explanation=f"Visible average or typed effect estimate {immediate}."))
         allied_damage = int(candidate.metadata.get('ally_expected_damage') or 0)
         allied_count = int(candidate.metadata.get('unavoidable_allies_in_area') or 0)
@@ -464,36 +391,27 @@ class LocalDeterministicController:
             # A Dao fighter that can strike guards or slips away only when the I Ching
             # change has it wounded AND losing the exchange; otherwise it presses.
             policy_value = 0
-        for option in option_ids:
-            policy_value += {
-                "DEEPEN": 7,
-                "PAIRED_WEAPONS": 8, "PRIMARY_WEAPON": 2, "DASH": 4, "DISENGAGE": 6,
-                "STRIKE": 12, "DODGE": 8, "HOLD": -12,
-                "CHARGE": 7, "JOLT": 10, "FLASH": 6, "ARC": 8,
-                "AC_MINUS_1": 8, "NEXT_ATTACK_ADVANTAGE": 10, "NO_HALF_COVER": 5,
-            }.get(option, 0)
-        components.append(ComponentScore(component="character_policy", value=policy_value * weights.get("character_policy", 1), explanation="Typed policy action and option priority."))
+        components.append(ComponentScore(component="character_policy", value=policy_value * weights.get("character_policy", 1), explanation="Typed policy action priority."))
 
         target_value = 0
         finish = 0
-        if target and command_mode != "DODGE" and not (support is not None and target.team_id == actor.team_id):
+        if target and not (support is not None and target.team_id == actor.team_id):
             if target.primary_combatant: target_value += 4
             if target.entity_id == context.team_behavior.focus_target_id: target_value += context.policy.target_priorities.get("FOCUS_TARGET", 0)
             if target.current_hp * 4 <= target.maximum_hp: target_value += context.policy.target_priorities.get("LOW_HP_PRIMARY", 0)
-            if command_mode != "DASH" and immediate >= target.current_hp + target.temporary_hp: finish += 20
+            if immediate >= target.current_hp + target.temporary_hp: finish += 20
         components.append(ComponentScore(component="target", value=target_value, explanation="Visible focus and low-HP target priority."))
         components.append(ComponentScore(component="defeat_prevention_or_finish", value=finish * weights.get("finish", 1), explanation="Visible defeat pressure without future-roll inspection."))
 
         resource = 0
-        action = ACTIONS.get(candidate.source_definition_id)
-        costs = action.costs if action is not None else candidate.metadata.get('compiled_costs', ())
+        costs = candidate.metadata.get('compiled_costs', ())
         for rid, cost in costs:
             after = actor.resources.get(rid, 0) - cost
             reserve = context.policy.resource_reserves.get(rid, 0)
             resource -= cost * 4
             if after < reserve: resource -= 18
         explanation = ("Resource spending and the amounts this fighter tries to keep in reserve."
-                       if action is None and costs else "Cost and typed reserve policy.")
+                       if costs else "Cost and typed reserve policy.")
         components.append(ComponentScore(component="resource_use", value=resource * weights.get("resource_use", 1), explanation=explanation))
 
         position = 0
@@ -577,17 +495,7 @@ class LocalDeterministicController:
         components.append(ComponentScore(component="survival", value=survival * weights.get("survival", 1), explanation=f"Visible HP band {hp_pct}%."))
 
         ally = 0
-        if candidate.source_definition_id == "action:ling_qi.keep_the_measure":
-            ally += 16
-        elif candidate.source_definition_id == COMMAND_CUI_ID:
-            ally += 16
-            if command_mode == "DODGE":
-                ally += 8
-            elif command_mode == "HOLD":
-                ally += 2
-            elif command_mode == "DASH" and target and relation(context, target, actor) == ALLY:
-                ally += min(8, context.policy.ally_companion_priorities.get(target.entity_id, 0))
-        elif target and relation(context, target, actor) == ALLY:
+        if target and relation(context, target, actor) == ALLY:
             ally += context.policy.ally_companion_priorities.get(target.entity_id, 0)
         recovery_help = 0
         if context.policy.support_wounded_allies:
@@ -602,36 +510,7 @@ class LocalDeterministicController:
                        if recovery_help else "Typed ally and companion priority.")
         components.append(ComponentScore(component="ally_support", value=ally * weights.get("ally_support", 1), explanation=explanation))
 
-        # Bespoke bounded guards and sequencing.
-        condition_ids = set(actor.conditions)
         special = 0
-        if actor.entity_id == AN:
-            has_ruin = "condition:an_eui.ruin_tempered" in condition_ids
-            if candidate.source_definition_id == "action:an_eui.ruin_tempered_armament_quick": special += 26 if not has_ruin else -35
-            if candidate.source_definition_id == "action:an_eui.first_arm": special += 32 if has_ruin else -10000
-        elif actor.entity_id == LEE:
-            charge = actor.resources.get("resource:lee_jia.lightning_charge", 0)
-            if candidate.source_definition_id == "action:lee_jia.gather_charge": special += 20 if charge < 2 else -12
-            if candidate.source_definition_id == "action:lee_jia.lightning_lash": special += charge * 14
-        elif actor.entity_id == LING:
-            if candidate.source_definition_id == "action:ling_qi.forgotten_vale_nocturne":
-                special += 22 if actor.concentration_source_id is None else -12
-            if candidate.source_definition_id == "action:ling_qi.keep_the_measure":
-                allies = [a for a in context.actors if a.active and relation(context, a, actor) == ALLY and a.current_hp * 2 < a.maximum_hp]
-                special += 8 * len(allies)
-        elif actor.entity_id == BAI:
-            cui = next((a for a in context.actors if a.entity_id == CUI), None)
-            if candidate.source_definition_id == "action:bai_meizhen.blackwater_serpent_court": special += 20 if actor.concentration_source_id is None else -10
-            if candidate.source_definition_id == COMMAND_CUI_ID and cui and cui.active:
-                if command_mode == "STRIKE":
-                    special += 18 if target and relation(context, target, cui) == ENEMY and _distance(cui.position, target.position, context) <= cui.speed_ft + 5 else -12
-                elif command_mode == "DASH":
-                    special += 8 if target and _distance(cui.position, target.position, context) > 5 else -10
-                elif command_mode == "DODGE":
-                    no_better_command = not _useful_cui_command_exists(context, "STRIKE") and not _useful_cui_command_exists(context, "DASH")
-                    special += 18 if no_better_command else 2
-                elif command_mode == "HOLD":
-                    special -= 18
         if candidate.kind in {CandidateKind.END_TURN, CandidateKind.HOLD_POSITION}:
             useful = any(c.kind in {CandidateKind.ACTION,CandidateKind.BONUS_ACTION,CandidateKind.OPTIONAL_RIDER} for c in context.legal_candidates)
             special += -1000 if useful else 0
@@ -731,10 +610,6 @@ class LocalDeterministicController:
         candidate_map = {c.candidate_id: c for c in candidates}
         for candidate in candidates:
             for options in _option_sets(candidate):
-                if candidate.source_definition_id == COMMAND_CUI_ID and candidate.option_ids != options:
-                    continue
-                if _invalid_cui_strike(decision_context, candidate, options):
-                    continue
                 scored.append(plan.score(candidate, self._score_candidate(decision_context, candidate, options,
                                                     strike_available=strike_available)))
         if not scored:
@@ -791,14 +666,8 @@ class LocalDeterministicController:
         # character policy may reserve a reaction; otherwise score every legal
         # trigger, including non-damage reactions such as opportunity attacks.
         minimum = int(rule.get("minimum_packet", 0))
-        use = False
+        use = pending >= minimum
         spend = 0
-        if rid == "reaction:ling_qi.qi_armor":
-            use = bool(reaction_context.provisional_hit and reaction_context.resources.get("resource:ling_qi.qi",0) >= 2)
-        elif rid == "reaction:bai_meizhen.spirit_intercession":
-            use = True
-        elif pending >= minimum:
-            use = True
         if reaction_context.spend_options and use:
             spend = min(max(1, ceil(pending / 6)), max(reaction_context.spend_options))
             spend = min(reaction_context.spend_options, key=lambda x: (abs(x-spend), x))

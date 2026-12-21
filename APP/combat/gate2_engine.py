@@ -18,7 +18,7 @@ from .footprint_registry import ACTOR_FOOTPRINTS, resolve_actor_footprint
 from .footprints import ActorFootprintDefinition
 from .gate2_grid import SquareGrid
 from .gate2_rolls import DeterministicRollAuthority
-from .gate2_runtime_content import ACTIONS, ACTORS, BASIC_MELEE, REACTION_PARAMETERS, AN, BAI, CUI, LEE, LING
+from .gate2_runtime_content import ACTIONS
 from .gate2_runtime_models import (
     ActionDefinition,
     ActionIntent,
@@ -33,7 +33,6 @@ from .gate2_runtime_models import (
     LegalCandidate,
     MatchState,
     ModifierInstance,
-    PendingResolution,
     Position,
     ReactionDecision,
     RollRecord,
@@ -54,7 +53,6 @@ SYSTEM_DEFEAT = "system:combat.nonlethal_defeat"
 SYSTEM_VICTORY = "system:combat.victory"
 SYSTEM_ACTIONS = ("system:combat.dodge", "system:combat.dash", "system:combat.disengage")
 SYSTEM_EXPIRATION = "system:combat.expiration"
-SYSTEM_COMPANION_DEFAULT = "system:combat.companion_default"
 
 GATE1_REGISTRY_SHA256 = "c3ed7fa15650d105fe375a2b6f3a1caf00a5ebc01ea8ffc1c23608dea6d403b1"
 
@@ -594,8 +592,8 @@ class Gate2Engine:
         self.battlefield_document = copy.deepcopy(battlefield) if battlefield else None
         self.grid = SquareGrid(battlefield) if battlefield else SquareGrid.load(self.source_root / "combat_gate1/generated/Battlefield.json")
         self.action_catalog = dict(ACTIONS)
-        self.actor_templates = dict(ACTORS)
-        self.reaction_parameters = copy.deepcopy(REACTION_PARAMETERS)
+        self.actor_templates = {}
+        self.reaction_parameters = {}
         self.runtime_authority = None
         self.runtime_actor_ids: set[str] = set()
         self._ignore_resistance_sources: set[str] = set()
@@ -959,7 +957,6 @@ class Gate2Engine:
         return self.grid.line_of_sight_between_cell_sets(
             self._effect_volume(actor) if elevated else self._effect_cells(actor),
             cells(target),
-            obscured_cells=self._obscured_cells(),
         )
 
     def _line_of_sight_actor_to_cell(
@@ -972,7 +969,6 @@ class Gate2Engine:
         return self.grid.line_of_sight_between_cell_sets(
             self._effect_volume(actor) if elevated else self._effect_cells(actor),
             (cell,),
-            obscured_cells=self._obscured_cells(),
         )
 
     def _cover_bonus_actor_to_actor(self, actor: ActorState, target: ActorState) -> int:
@@ -1409,8 +1405,6 @@ class Gate2Engine:
         if getattr(self, "typed_actor_ids", None) and self.state.terminal_result is None:
             from . import typed_reactions  # a turn begins: marked foes, allies in an aura, "initiative is rolled" (R5)
             typed_reactions.on_turn_start(self, actor)
-        if actor.active:
-            self._resolve_zone_triggers(actor, checkpoint="AT_TURN_START")
         if self.summon_records and self.state.terminal_result is None:
             from . import summons  # an uncommanded or absent creature's turn passes by itself
             self._summon_skip = summons.on_turn_start(self, actor)
@@ -1548,8 +1542,6 @@ class Gate2Engine:
         if self.state.setup_tasks:
             from .fight_setup import SOURCE
             return (self._candidate(CandidateKind.ACTION, actor, SOURCE, 'Finish fight setup'),)
-        if self.state.pending_resolution is not None:
-            return self._pending_candidates(actor)
         if not actor.active or actor.life_state in ("DYING", "STABLE"):
             return (self._candidate(CandidateKind.END_TURN, actor, SYSTEM_TURN, "End inactive turn"),)
         candidates: list[LegalCandidate] = []
@@ -1621,60 +1613,6 @@ class Gate2Engine:
             candidates = kept
         from .movement_routes import ordered_candidates
         return ordered_candidates(candidates)
-
-    def _pending_candidates(self, actor: ActorState) -> tuple[LegalCandidate, ...]:
-        pending = self.state.pending_resolution
-        assert pending is not None
-        out = []
-        for source_id in pending.follow_up_candidates:
-            if source_id == "talent:lee_jia.spark_step":
-                occupied_cells = self._occupied_cells_except(actor.entity_id)
-                reachable = self.grid.reachable(
-                    actor.position,
-                    movement_ft=10,
-                    occupied_cells=occupied_cells,
-                    difficult_cells=self._hostile_difficult_cells(actor),
-                    footprint=self._footprint(actor),
-                )
-                visible_hostiles = tuple(sorted(
-                    a.entity_id
-                    for a in self.state.actors.values()
-                    if a.active
-                    and relation(self, a, actor) == ENEMY
-                    and self._line_of_sight_actor_to_actor(actor, a)
-                ))
-                for destination, (path, cost) in reachable.items():
-                    out.append(self._candidate(
-                        CandidateKind.OPTIONAL_RIDER, actor, source_id,
-                        f"Spark Step to {destination.x},{destination.y}",
-                        destination=destination, path=path, movement_cost_ft=cost,
-                        option_ids=visible_hostiles,
-                        metadata={"pending_transaction_id":pending.transaction_id,"nonprovoking_from_one_visible_creature":True},
-                    ))
-                continue
-            option_ids: tuple[str, ...] = ()
-            if source_id == "action:bai_meizhen.moon_disc_descent":
-                option_ids = ("RADIANT", "FORCE", "BLUDGEONING")
-            targets_by_follow_up = pending.context.get("targets_by_follow_up", {})
-            offered_targets = tuple(targets_by_follow_up.get(source_id, pending.target_ids))
-            for target_id in offered_targets:
-                out.append(self._candidate(
-                    CandidateKind.OPTIONAL_RIDER,
-                    actor,
-                    source_id,
-                    f"Use optional rider {source_id} on {target_id}",
-                    target_ids=(target_id,),
-                    option_ids=option_ids,
-                    metadata={"pending_transaction_id": pending.transaction_id},
-                ))
-        out.append(self._candidate(
-            CandidateKind.TAKE_NO_OPTIONAL_ACTION,
-            actor,
-            "system:combat.take_no_optional_action",
-            "Take no optional action",
-            metadata={"pending_transaction_id": pending.transaction_id},
-        ))
-        return tuple(sorted(out, key=lambda c: c.candidate_id))
 
     def _dropped_weapons_near(self, actor: ActorState) -> list[tuple[ActorState, str]]:
         """Other creatures' dropped weapons within 5 ft of this actor: (owner, condition instance id), nearest first."""
@@ -2045,23 +1983,14 @@ class Gate2Engine:
         band = action.parameters.get("hp_band")  # e.g. a Painted Formation's weaker assault below half its Hit Points
         if band and (actor.current_hp * 2 > actor.maximum_hp) != (band == "above_half"):
             return deny(source, 'HP_BAND', 'This action requires you to be ' + ('above half your maximum HP.' if band == 'above_half' else 'at half your maximum HP or less.'))
-        if action.source_definition_id in {"action:an_eui.paired_bi_shou_assault", "action:an_eui.first_arm"} and self._has_condition(actor, "condition:an_eui.bi_shou_primary_unusable"):
-            return deny(source, 'PRIMARY_WEAPON', 'Your primary weapon is unavailable.')
         kind = CandidateKind.ACTION if action.economy == EconomyKind.ACTION else CandidateKind.BONUS_ACTION
         if intent is None and lazy_menu.active(self) and lazy_menu.defer(action):
             return [lazy_menu.header(self, actor, action, kind)]
-        if action.source_definition_id == "action:lee_jia.gather_charge":
-            return self._gather_charge_candidates(actor, action, kind)
-        if action.source_definition_id == "action:bai_meizhen.command_cui":
-            return self._command_cui_candidates(actor, action, kind)
         from .recipients import allowed
         if action.target_kind in {"SELF", "SELF_OR_CELL"} and not allowed(self, actor, actor, action):
             return []
         if action.target_kind == "SELF":
             options = tuple(action.parameters.get("options", ()))
-            if action.source_definition_id == "action:an_eui.ruin_tempered_armament_quick":
-                options = ("PRIMARY_WEAPON", "PAIRED_WEAPONS")
-            options = tuple(option for option in options if self._option_payable(actor, action.source_definition_id, option))
             return [self._candidate(kind, actor, action.source_definition_id, action.display_name, target_ids=(actor.entity_id,), option_ids=options)]
         if action.target_kind == "SELF_OR_CELL":
             options = ("SELF", "CELL")
@@ -2180,11 +2109,6 @@ class Gate2Engine:
             # recipient contract; it may identify an otherwise unknown creature.
             known = knowledge(self, actor, target, action) or Knowledge('DIRECT', target.position)
             options = tuple(action.parameters.get("modes", action.parameters.get("options", ())))
-            if action.source_definition_id == "action:an_eui.scouring_destruction_blast":
-                options = ("DEEPEN",) + tuple(action.parameters.get("break_guard_options", ()))
-            if action.source_definition_id == "action:an_eui.first_arm":
-                options = tuple(action.parameters.get("break_guard_options", ()))
-            options = tuple(option for option in options if self._option_payable(actor, action.source_definition_id, option))
             from .shot_geometry import receipt as shot_receipt
             remembered = known.mode == 'LAST_OBSERVED'
             from .targeting import remembered_square_label
@@ -2219,118 +2143,16 @@ class Gate2Engine:
                        and self._line_of_sight_actor_to_cell(actor, cell)
                        for cell in target_cells(self, obj)):
                 continue
-            options = tuple(option for option in action.parameters.get("modes", action.parameters.get("options", ()))
-                            if self._option_payable(actor, action.source_definition_id, option))
+            options = tuple(action.parameters.get("modes", action.parameters.get("options", ())))
             out.append(self._candidate(kind, actor, action.source_definition_id, action.display_name,
                                        target_ids=(object_id,), option_ids=options, metadata={"object_target": True}))
         return out
-
-    # Options whose resolution spends a resource: offered only while payable, so
-    # a fighter who runs dry mid-fight is never handed an option it cannot pay.
-    OPTION_COSTS: dict[tuple[str, str], dict[str, int]] = {
-        ("action:an_eui.scouring_destruction_blast", "DEEPEN"): {"resource:an_eui.stamina": 1},
-        ("action:an_eui.ruin_tempered_armament_quick", "PAIRED_WEAPONS"): {"resource:an_eui.stamina": 1},
-    }
 
     def _typed_hostiles_within(self, actor: ActorState, center: Position, radius_ft: int) -> int:
         from .target_knowledge import actors_for
         return sum(1 for other in actors_for(self, actor)
                    if other.active and relation(self, other, actor) == ENEMY
                    and self.grid.distance_ft(center, other.position) <= radius_ft)
-
-    def _option_payable(self, actor: ActorState, source_id: str, option: str) -> bool:
-        costs = self.OPTION_COSTS.get((source_id, option), {})
-        return all(actor.resources.get(resource_id, 0) >= amount for resource_id, amount in costs.items())
-
-    def _command_cui_candidates(
-        self,
-        actor: ActorState,
-        action: ActionDefinition,
-        kind: CandidateKind,
-    ) -> list[LegalCandidate]:
-        """Generate one exact legal candidate family per Cui command mode.
-
-        The Gate 5 parent exposed STRIKE, DODGE, DASH, and HOLD over one shared
-        HOSTILE_ENTITY_OR_SELF target domain.  That allowed a STRIKE option to
-        inherit Bai Meizhen as its target.  Gate 5.1 binds each mode to its own
-        legal target shape while preserving the accepted nested Cui activation.
-        """
-        cui = self.state.actors[CUI]
-        if not cui.active:
-            from .action_legality import deny
-            return deny(action.source_definition_id, 'COMPANION_INACTIVE', 'Your companion is inactive and cannot receive a command.')
-
-        def command_visible(target: ActorState) -> bool:
-            from .target_knowledge import knowledge
-            known = knowledge(self, actor, target)
-            if known is None or known.mode != 'DIRECT':
-                return False  # an order to chase a creature cannot disclose its hidden destination
-            if not self._target_in_range(actor, target, action):
-                return False
-            return self._line_of_sight_actor_to_actor(actor, target)
-
-        out: list[LegalCandidate] = []
-        actors = sorted(self.state.actors.values(), key=lambda row: row.entity_id)
-
-        # STRIKE is hostile-only.  The exact hostile target is bound into the
-        # candidate and the single option remains visible in every interface.
-        for target in actors:
-            if not target.active or relation(self, target, cui) != ENEMY or target.entity_id == CUI:
-                continue
-            if not command_visible(target):
-                continue
-            out.append(self._candidate(
-                kind,
-                actor,
-                action.source_definition_id,
-                "Command Cui — Strike",
-                target_ids=(target.entity_id,),
-                option_ids=("STRIKE",),
-                metadata={"command_mode":"STRIKE", "target_domain":"ACTIVE_HOSTILE"},
-            ))
-
-        # DODGE and HOLD are self-contained companion commands.  DODGE names
-        # Cui explicitly; HOLD has no external target because the resolver
-        # operates directly on Cui in both cases.
-        out.append(self._candidate(
-            kind,
-            actor,
-            action.source_definition_id,
-            "Command Cui — Dodge",
-            target_ids=(CUI,),
-            option_ids=("DODGE",),
-            metadata={"command_mode":"DODGE", "target_domain":"CUI_ONLY"},
-        ))
-        out.append(self._candidate(
-            kind,
-            actor,
-            action.source_definition_id,
-            "Command Cui — Hold",
-            option_ids=("HOLD",),
-            metadata={"command_mode":"HOLD", "target_domain":"CUI_ONLY"},
-        ))
-
-        # DASH preserves the accepted target-directed movement implementation.
-        # Any active non-Cui actor may be the objective; no attack is resolved.
-        # Binding the objective position also keeps hostile DASH candidates
-        # identity-distinct from hostile STRIKE candidates without changing the
-        # global candidate identity contract.
-        for target in actors:
-            if not target.active or target.entity_id == CUI:
-                continue
-            if not command_visible(target):
-                continue
-            out.append(self._candidate(
-                kind,
-                actor,
-                action.source_definition_id,
-                "Command Cui — Dash",
-                target_ids=(target.entity_id,),
-                destination=target.position,
-                option_ids=("DASH",),
-                metadata={"command_mode":"DASH", "target_domain":"ACTIVE_NON_CUI_OBJECTIVE"},
-            ))
-        return out
 
     def _candidate(
         self,
@@ -2583,15 +2405,6 @@ class Gate2Engine:
                 f"The intent option composition is not legal for the selected candidate: {', '.join(option_findings)}.",
                 intent,
             )
-        if (
-            candidate.source_definition_id == "action:bai_meizhen.command_cui"
-            and tuple(intent.option_ids) != candidate.option_ids
-        ):
-            raise self._intent_error(
-                "GATE5_CUI_COMMAND_MODE_MISMATCH",
-                "The Cui command intent must select the one exact mode bound to its legal candidate.",
-                intent,
-            )
         actor = self.state.actors[intent.actor_id]
         self._active_intent = intent
         self._active_candidate = candidate
@@ -2665,11 +2478,6 @@ class Gate2Engine:
                             typed_reactions  # "a marked creature completes an Action ..." (R3, owner 2026-09-26),
                         )
                         typed_reactions.on_action_completed(self, actor, candidate.kind.value, candidate.source_definition_id)
-                elif candidate.kind == CandidateKind.OPTIONAL_RIDER:
-                    self._resolve_optional_rider(actor, candidate, intent)
-                elif candidate.kind == CandidateKind.TAKE_NO_OPTIONAL_ACTION:
-                    self._append_event("OPTIONAL_ACTION_DECLINED", candidate.source_definition_id, actor_id=actor.entity_id)
-                    self.state.pending_resolution = None
                 elif candidate.kind == CandidateKind.HOLD_POSITION:
                     from .hold_position import claim
                     claim(self, actor)
@@ -2964,8 +2772,6 @@ class Gate2Engine:
                 for other_id, steps in dragged_steps.items():  # the grappled creature comes along
                     dragged.setdefault(other_id, [steps[0]]).extend(steps[1:])
                 self._resolve_qi_hazard(actor)
-                self._resolve_zone_entry_triggers(actor)
-                self._remove_zone_leave_conditions(actor)
                 if (int(actor.turn_flags.get("movement_interrupted_sequence", 0)) > stop_sequence
                         or interruption or drag_stopped or not actor.active or actor.position != nxt or (self.state.terminal_result is not None and not getattr(self, "_final_rider_active", False))
                         or not can_move(self, actor)
@@ -3059,7 +2865,6 @@ class Gate2Engine:
     def _resolve_leave_reach(self, mover: ActorState, previous: Position, nxt: Position, intent: ActionIntent, *,
                              ignore_oa_from: tuple[str, ...] = ()) -> None:
         from . import typed_reactions
-        from .paid_relocation import activation as relocation_activation
         if mover.turn_flags.get("disengaged"):
             return
         # A separately exempt step cannot consume protection saved for a later
@@ -3095,7 +2900,7 @@ class Gate2Engine:
                 if reach is None:
                     continue
             else:
-                params = self.reaction_parameters.get("reaction:core.opportunity_attack", {}) if hostile.entity_id in self.runtime_actor_ids else BASIC_MELEE.get(hostile.entity_id, {})
+                params = self.reaction_parameters.get("reaction:core.opportunity_attack", {})
                 reach = params.get("reach_ft", 5)
             if (
                 self._distance_actor_to_actor(
@@ -3246,9 +3051,6 @@ class Gate2Engine:
             runtime._dispatch_action(action, actor, target, request, intent)
             self.__dict__.update(runtime.__dict__)
             return
-        if action.source_definition_id == "action:an_eui.scouring_destruction_blast" and "DEEPEN" in intent.option_ids:
-            self._spend_resource(actor, "resource:an_eui.stamina", 1, action.source_definition_id)
-            action = action.model_copy(update={"damage": action.damage.model_copy(update={"count": 3})})
         target = target or actor
         kind = action.resolution_kind
         if kind == "ATTACK":
@@ -3260,48 +3062,6 @@ class Gate2Engine:
                 if not can_strike(actor) or not can_continue(self, actor) or not target.active or self.state.terminal_result is not None:
                     break
                 self._resolve_attack_action(actor, target, action, intent, attack_index=index + 1)
-            if action.parameters.get("qualifies_paired_strike"):
-                actor.turn_flags["paired_strike_enabled"] = True
-        elif kind == "ATTACK_THEN_SAVE":
-            self._resolve_attack_then_save(actor, target, action, intent)
-        elif kind == "SAVE_DAMAGE":
-            self._resolve_save_damage(actor, target, action, intent)
-        elif kind == "STATE":
-            self._resolve_state_action(actor, action, intent)
-        elif kind == "FIRST_ARM":
-            self._resolve_first_arm(actor, target, action, intent)
-        elif kind == "STOMPING_STEP":
-            self._resolve_stomping_step(actor, action, intent)
-        elif kind == "GATHER_CHARGE":
-            self._resolve_gather_charge(actor, action, intent)
-        elif kind == "LIGHTNING_LASH":
-            self._resolve_lightning_lash(actor, target, action, intent)
-        elif kind == "COUNTERCURRENT":
-            self._resolve_countercurrent(actor, action, intent)
-        elif kind == "NOCTURNE_ZONE":
-            self._resolve_zone_action(actor, action, candidate.destination, intent, zone_kind="NOCTURNE")
-        elif kind == "BLACKWATER_ZONE":
-            self._resolve_zone_action(actor, action, candidate.destination, intent, zone_kind="BLACKWATER")
-        elif kind == "KEEP_MEASURE":
-            self._resolve_keep_measure(actor, target, action)
-        elif kind == "COMMAND_CUI":
-            self._resolve_command_cui(actor, target, action, intent)
-        elif kind == "SEA_RISEN_BEARING":
-            self._resolve_sea_risen_bearing(actor, action)
-        elif kind == "WATER_LASH":
-            moon_sea_available_before = actor.resources.get("resource:bai_meizhen.moon_sea_radiance", 0) >= 1
-            hit, target, allowed = self._resolve_attack_action(actor, target, action, intent, with_target=True)
-            if not allowed or self.state.terminal_result is not None:
-                return
-            if hit and target.active:
-                self._apply_condition(target, "condition:bai_meizhen.soaked", action.source_definition_id, actor.entity_id, expires_on="END_OF_BAI_NEXT_TURN")
-                follow_ups = ["action:bai_meizhen.water_whip"]
-                if moon_sea_available_before:
-                    follow_ups.append("action:bai_meizhen.moon_disc_descent")
-                self._open_follow_up_window(actor, target, action.source_definition_id, intent, follow_ups)
-                self._maybe_gain_moon_sea(actor, "VISIBLE_MANIFESTATION_HIT", action.source_definition_id)
-        elif kind == "CUI_STRIKE":
-            self._resolve_cui_strike(actor, target, action, intent)
         elif kind == "DODGE":
             self._apply_condition(actor, "condition:core.dodge", action.source_definition_id, actor.entity_id, expires_on="START_OF_SELF_NEXT_TURN")
         elif kind == "DASH":
@@ -3633,370 +3393,6 @@ class Gate2Engine:
                 return True, target
             return True, target
 
-    def _resolve_attack_then_save(self, actor: ActorState, target: ActorState, action: ActionDefinition, intent: ActionIntent) -> None:
-        from .attack_completion import deferred
-        with deferred(self):
-            self._resolve_attack_then_save_effect(actor, target, action, intent)
-
-    def _resolve_attack_then_save_effect(self, actor: ActorState, target: ActorState, action: ActionDefinition, intent: ActionIntent) -> None:
-        hit, target, allowed = self._resolve_attack_action(actor, target, action, intent, with_target=True)
-        if not allowed or self.state.terminal_result is not None or not hit or not target.active or action.save is None:
-            return
-        save = self._roll_save(target, action.save.ability, action.save.dc, action.source_definition_id,
-                               checkpoint_context={"actor_id": actor.entity_id},
-)
-        if save is None:
-            return
-        failed = save.total < action.save.dc
-        if action.source_definition_id == "action:an_eui.scouring_destruction_blast" and failed:
-            self._apply_condition(target, "condition:core.reaction_denied", action.source_definition_id, actor.entity_id, expires_on="START_OF_TARGET_NEXT_TURN")
-            option = intent.option_ids[0] if intent.option_ids else "AC_MINUS_1"
-            if option == "AC_MINUS_1":
-                self._add_modifier(target, action.source_definition_id, "armor_class", "ADD", -1, "ALL_ATTACKS", expires_on="START_OF_TARGET_NEXT_TURN")
-            elif option == "NEXT_ATTACK_ADVANTAGE":
-                self._add_modifier(target, action.source_definition_id, "incoming_attack_mode", "ADVANTAGE", 1, "NEXT_ATTACK", expires_on="CONSUMED")
-            elif option == "NO_HALF_COVER":
-                self._apply_condition(target, NO_HALF_COVER, action.source_definition_id, actor.entity_id, expires_on="START_OF_TARGET_NEXT_TURN")
-        elif action.source_definition_id == "action:bai_meizhen.numbing_venom_palm":
-            if failed:
-                self._apply_dose(target, action.source_definition_id, actor.entity_id)
-                self._apply_condition(target, "condition:core.reaction_denied", action.source_definition_id, actor.entity_id, expires_on="START_OF_BAI_NEXT_TURN")
-                self._add_modifier(target, action.source_definition_id, "speed_ft", "ADD", -10, "ALL_MOVEMENT", expires_on="START_OF_BAI_NEXT_TURN")
-            else:
-                self._add_modifier(target, action.source_definition_id, "speed_ft", "ADD", -5, "ALL_MOVEMENT", expires_on="START_OF_BAI_NEXT_TURN")
-
-    def _resolve_save_damage(self, actor: ActorState, target: ActorState, action: ActionDefinition, intent: ActionIntent) -> None:
-        assert action.save and action.damage
-        save = self._roll_save(target, action.save.ability, action.save.dc, action.source_definition_id,
-                               checkpoint_context={"actor_id": actor.entity_id},
-)
-        if save is None:
-            return
-        damage_roll = self.roller.roll(action.damage, actor_id=actor.entity_id, reason=f"DAMAGE:{action.source_definition_id}")
-        self._record_roll(damage_roll)
-        self._append_event("DAMAGE_ROLLED", action.source_definition_id, actor_id=actor.entity_id, target_ids=(target.entity_id,), payload=damage_roll.model_dump(mode="json"))
-        failed = save.total < action.save.dc
-        from .technique_interception import damage_amount
-        total = damage_amount(self, actor.entity_id, action.source_definition_id, damage_roll.roll_id, damage_roll.total)
-        amount = total if failed else total // 2
-        self._commit_damage(target, amount, action.damage_type or "UNTYPED", action.source_definition_id, actor.entity_id, intent, reaction_depth=0)
-        if self.state.terminal_result is not None:
-            return
-        if failed and action.parameters.get("fail_modifier") == "NEXT_ATTACK_DISADVANTAGE":
-            self._add_modifier(target, action.source_definition_id, "attack_mode", "DISADVANTAGE", 1, "NEXT_ATTACK", expires_on="END_OF_TARGET_NEXT_TURN_OR_CONSUMED")
-        if failed and action.parameters.get("fail_modifier") == "NEXT_ATTACK_SUBTRACT_1D4":
-            self._add_modifier(target, action.source_definition_id, "attack_roll", "SUBTRACT_DIE", "1d4", "NEXT_ATTACK", expires_on="START_OF_LING_NEXT_TURN_OR_CONSUMED")
-
-    def _resolve_state_action(self, actor: ActorState, action: ActionDefinition, intent: ActionIntent) -> None:
-        if action.concentration:
-            self._start_concentration(actor, action.source_definition_id)
-        if action.source_definition_id == "action:an_eui.ruin_tempered_armament_quick":
-            if "PAIRED_WEAPONS" in intent.option_ids:
-                self._spend_resource(actor, "resource:an_eui.stamina", 1, action.source_definition_id)
-            self._apply_condition(actor, "condition:an_eui.ruin_tempered", action.source_definition_id, actor.entity_id, expires_on="CONCENTRATION_END")
-
-    def _resolve_first_arm(self, actor: ActorState, target: ActorState, action: ActionDefinition, intent: ActionIntent) -> None:
-        hit, target, allowed = self._resolve_attack_action(actor, target, action, intent, with_target=True)
-        if not allowed:
-            return
-        if not hit:
-            miss_damage = self.roller.roll(action.damage.model_copy(update={"count":1,"sides":6,"modifier":0}), actor_id=actor.entity_id, reason="FIRST_ARM_MISS_SELF_DAMAGE")
-            self._record_roll(miss_damage)
-            self._append_event("DAMAGE_ROLLED", action.source_definition_id, actor_id=actor.entity_id, target_ids=(actor.entity_id,), payload={**miss_damage.model_dump(mode="json"),"unavoidable":True,"reason":"ON_MISS"})
-            self._commit_damage(actor, miss_damage.total, "UNAVOIDABLE", action.source_definition_id, actor.entity_id, None, reaction_depth=0)
-        else:
-            extra = self.roller.roll(action.damage.model_copy(update={"count":3,"sides":6,"modifier":0}), actor_id=actor.entity_id, reason="FIRST_ARM_EXTRA_DAMAGE")
-            self._record_roll(extra)
-            self._append_event("DAMAGE_ROLLED", action.source_definition_id, actor_id=actor.entity_id, target_ids=(target.entity_id,), payload=extra.model_dump(mode="json"))
-            self._commit_damage(target, extra.total, "SLASHING_DESTRUCTION", action.source_definition_id, actor.entity_id, intent, reaction_depth=0)
-            if target.active:
-                save = self._roll_save(target, "DEX", 14, action.source_definition_id)
-                if save is not None and save.total < 14:
-                    self._apply_condition(target, "condition:core.reaction_denied", action.source_definition_id, actor.entity_id, expires_on="START_OF_TARGET_NEXT_TURN")
-                    option = intent.option_ids[0] if intent.option_ids else "AC_MINUS_1"
-                    if option == "AC_MINUS_1":
-                        self._add_modifier(target, action.source_definition_id, "armor_class", "ADD", -1, "ALL_ATTACKS", expires_on="START_OF_TARGET_NEXT_TURN")
-                    elif option == "NEXT_ATTACK_ADVANTAGE":
-                        self._add_modifier(target, action.source_definition_id, "incoming_attack_mode", "ADVANTAGE", 1, "NEXT_ATTACK", expires_on="CONSUMED")
-                    elif option == "NO_HALF_COVER":
-                        self._apply_condition(target, NO_HALF_COVER, action.source_definition_id, actor.entity_id, expires_on="START_OF_TARGET_NEXT_TURN")
-        self_save = self._roll_save(actor, "CON", 14, action.source_definition_id)
-        if self_save.total < 14 and actor.active:
-            backlash = self.roller.roll(action.damage.model_copy(update={"count":1,"sides":6,"modifier":0}), actor_id=actor.entity_id, reason="FIRST_ARM_SELF_CON_FAILURE")
-            self._record_roll(backlash)
-            self._append_event("DAMAGE_ROLLED", action.source_definition_id, actor_id=actor.entity_id, target_ids=(actor.entity_id,), payload={**backlash.model_dump(mode="json"),"unavoidable":True,"reason":"SELF_CON_FAILURE"})
-            self._commit_damage(actor, backlash.total, "UNAVOIDABLE", action.source_definition_id, actor.entity_id, None, reaction_depth=0)
-        integrity = self.roller.d20(modifier=actor.saving_throws.get("CON",0), actor_id=actor.entity_id, reason="FIRST_ARM_WEAPON_INTEGRITY_CON")
-        self._record_roll(integrity)
-        self._append_event("SAVE_ROLLED", action.source_definition_id, actor_id=actor.entity_id, target_ids=("weapon:an_eui.bi_shou_primary",), payload={**integrity.model_dump(mode="json"),"dc":14,"success":integrity.total>=14,"integrity_check":True})
-        if integrity.total < 14:
-            self._apply_condition(actor, "condition:an_eui.bi_shou_primary_unusable", action.source_definition_id, actor.entity_id, expires_on="UNTIL_REPAIRED")
-        self._remove_condition(actor, "condition:an_eui.ruin_tempered", action.source_definition_id)
-        self._end_concentration(actor, "FIRST_ARM_CONSUMED")
-
-    def _resolve_stomping_step(self, actor: ActorState, action: ActionDefinition, intent: ActionIntent) -> None:
-        option = intent.option_ids[0] if intent.option_ids else "DASH"
-        if option == "DASH":
-            actor.movement_remaining_ft += self._effective_speed(actor)
-            from .flight import dash
-            dash(self, actor)
-            actor.turn_flags["stomping_step_dash"] = True
-        elif option == "DISENGAGE":
-            actor.turn_flags["disengaged"] = True
-        else:
-            raise self._intent_error("GATE2_INVALID_STOMPING_OPTION", "Stomping Step requires DASH or DISENGAGE.", intent)
-
-    def _resolve_gather_charge(self, actor: ActorState, action: ActionDefinition, intent: ActionIntent) -> None:
-        if actor.resources["resource:lee_jia.lightning_charge"] >= 3:
-            self._end_oldest_lightning_charge(actor)
-        if intent.destination is not None:
-            self._create_space_lightning_charge(actor, intent.destination, action.source_definition_id)
-        elif intent.target_ids:
-            target = self.state.actors[intent.target_ids[0]]
-            kind = "SELF" if target.entity_id == actor.entity_id else "WILLING_CREATURE"
-            self._create_actor_lightning_charge(actor, target, kind, action.source_definition_id)
-        elif "HELD_WEAPON" in intent.option_ids:
-            self._create_actor_lightning_charge(actor, actor, "HELD_WEAPON", action.source_definition_id)
-        else:
-            self._create_actor_lightning_charge(actor, actor, "SELF", action.source_definition_id)
-        if actor.entity_id in intent.target_ids or "SELF" in intent.option_ids:
-            self.state.pending_resolution = PendingResolution(
-                transaction_id=self._transaction_id or "",
-                source_definition_id=action.source_definition_id,
-                intent_id=intent.intent_id,
-                actor_id=actor.entity_id,
-                target_ids=(actor.entity_id,),
-                stage="SPARK_STEP_OPTION",
-                follow_up_candidates=["talent:lee_jia.spark_step"],
-                context={"maximum_movement_ft":10},
-            )
-
-    def _resolve_lightning_lash(self, actor: ActorState, target: ActorState, action: ActionDefinition, intent: ActionIntent) -> None:
-        mode = intent.option_ids[0] if intent.option_ids else "CHARGE"
-        hit, target, allowed = self._resolve_attack_action(actor, target, action, intent, with_target=True)
-        if not allowed or not hit:
-            return
-        if mode == "CHARGE":
-            self._gain_resource(actor, "resource:lee_jia.lightning_charge", 1, action.source_definition_id)
-        elif mode == "JOLT":
-            self._apply_condition(target, "condition:lee_jia.jolted", action.source_definition_id, actor.entity_id, expires_on="START_OF_LEE_NEXT_TURN")
-        elif mode == "FLASH":
-            self._apply_condition(target, "condition:lee_jia.flash_exposed", action.source_definition_id, actor.entity_id, expires_on="START_OF_LEE_NEXT_TURN")
-        elif mode == "ARC":
-            adjacent = [
-                a
-                for a in self.state.actors.values()
-                if a.active
-                and relation(self, a, target) == ALLY
-                and a.entity_id != target.entity_id
-                and self._distance_actor_to_actor(a, target) <= 5
-            ]
-            if adjacent:
-                secondary = sorted(adjacent, key=lambda a: a.entity_id)[0]
-                self._commit_damage(secondary, int(action.parameters["arc_damage"]), "LIGHTNING", action.source_definition_id, actor.entity_id, intent, reaction_depth=0)
-        else:
-            raise self._intent_error("GATE2_INVALID_LIGHTNING_LASH_MODE", "Lightning Lash mode is invalid.", intent)
-        actor.movement_remaining_ft += int(action.parameters.get("spark_step_ft", 0))
-
-    def _resolve_countercurrent(self, actor: ActorState, action: ActionDefinition, intent: ActionIntent) -> None:
-        pattern = intent.option_ids[0] if intent.option_ids else None
-        if not pattern:
-            raise self._intent_error("GATE2_PATTERN_REQUIRED", "Countercurrent requires one visible active pattern.", intent)
-        self._apply_condition(actor, "condition:lee_jia.countercurrent_read", action.source_definition_id, actor.entity_id, expires_on="END_OF_LEE_NEXT_TURN", data={"pattern":pattern})
-
-    def _resolve_zone_action(self, actor: ActorState, action: ActionDefinition, center: Position | None, intent: ActionIntent, *, zone_kind: str) -> None:
-        if center is None:
-            raise self._intent_error("GATE2_ZONE_CENTER_REQUIRED", "A zone action requires a legal center cell.", intent)
-        self._start_concentration(actor, action.source_definition_id)
-        zone_id = f"zone:{action.source_definition_id}:{self.state.event_sequence + 1}"
-        cells = self.grid.cells_in_radius(center, (action.radius_ft or 0) // self.grid.square_size_ft)
-        zone = ZoneState(
-            zone_id=zone_id,
-            source_definition_id=action.source_definition_id,
-            owner_id=actor.entity_id,
-            center=center,
-            radius_cells=(action.radius_ft or 0)//self.grid.square_size_ft,
-            affected_cells=cells,
-            concentration_link=True,
-            duration_rounds=10,
-            created_round=self.state.round_number,
-            trigger_profile={"kind":zone_kind},
-        )
-        self.state.zones[zone_id] = zone
-        actor.concentration = ConcentrationState(source_definition_id=action.source_definition_id, zone_id=zone_id, started_sequence=self.state.event_sequence + 1)
-        self._append_event("ZONE_CREATED", action.source_definition_id, actor_id=actor.entity_id, payload={"zone":zone.model_dump(mode="json")})
-        with self.victory_deferred():
-            for target in sorted(self.state.actors.values(), key=lambda a:a.entity_id):
-                if target.active and relation(self, target, actor) == ENEMY and self._in_zone(target, zone):
-                    self._resolve_zone_effect(zone, target, checkpoint="ON_APPEAR")
-
-    def _resolve_keep_measure(self, actor: ActorState, target: ActorState, action: ActionDefinition) -> None:
-        self._apply_condition(target, "condition:ling_qi.keep_the_measure", action.source_definition_id, actor.entity_id, expires_on="START_OF_LING_AFTER_10_TURNS")
-        if not self._has_condition(target, "condition:ling_qi.keep_measure_temp_hp_consumed"):
-            self._grant_temp_hp(target, 7, action.source_definition_id, actor.entity_id)
-            self._apply_condition(target, "condition:ling_qi.keep_measure_temp_hp_consumed", action.source_definition_id, actor.entity_id, expires_on="UNTIL_SHORT_REST")
-
-    def _resolve_sea_risen_bearing(self, actor: ActorState, action: ActionDefinition) -> None:
-        self._grant_temp_hp(actor, int(action.parameters["temp_hp"]), action.source_definition_id, actor.entity_id)
-        zone_id = f"zone:{action.source_definition_id}:{self.state.event_sequence + 1}"
-        cells = self.grid.cells_in_radius_of_cells(
-            self._actor_cells(actor),
-            int(action.parameters["radius_ft"]) // self.grid.square_size_ft,
-        )
-        zone = ZoneState(
-            zone_id=zone_id, source_definition_id=action.source_definition_id, owner_id=actor.entity_id,
-            center=actor.position, radius_cells=int(action.parameters["radius_ft"]) // self.grid.square_size_ft,
-            affected_cells=cells, concentration_link=False, duration_rounds=1, created_round=self.state.round_number,
-            trigger_profile={"kind":"SEA_RISEN", "speed_delta":int(action.parameters["speed_delta"]), "expires":"START_OF_BAI_NEXT_TURN"},
-        )
-        self.state.zones[zone_id] = zone
-        self._append_event("ZONE_CREATED", action.source_definition_id, actor_id=actor.entity_id, payload={"zone":zone.model_dump(mode="json")})
-
-    def _resolve_command_cui(self, actor: ActorState, target: ActorState, action: ActionDefinition, intent: ActionIntent) -> None:
-        cui = self.state.actors[CUI]
-        if not cui.active:
-            raise self._intent_error("GATE2_CUI_INACTIVE", "Cui cannot be commanded while inactive.", intent)
-        option = intent.option_ids[0] if intent.option_ids else ""
-        if option == "STRIKE" and (
-            not target.active
-            or relation(self, target, cui) != ENEMY
-            or target.entity_id == cui.entity_id
-        ):
-            raise self._intent_error(
-                "GATE5_CUI_STRIKE_TARGET_NOT_HOSTILE",
-                "Cui Strike requires one active hostile target and cannot target Cui or an ally.",
-                intent,
-            )
-        self._remove_condition(cui, "condition:core.dodge", action.source_definition_id)
-        self._commanded_cui_this_turn = True
-        if option == "STRIKE":
-            self._move_cui_toward(target, max_distance_ft=cui.speed_ft)
-            if self._distance_actor_to_actor(cui, target) <= 5 and target.active:
-                self._resolve_cui_strike(cui, target, ACTIONS["action:bai_cui.companion_strike"], intent)
-        elif option == "DODGE":
-            self._apply_condition(cui, "condition:core.dodge", action.source_definition_id, actor.entity_id, expires_on="START_OF_CUI_NEXT_ACTIVATION")
-        elif option == "DASH":
-            self._move_cui_toward(target, max_distance_ft=cui.speed_ft * 2)
-        elif option == "HOLD":
-            self._append_event("HOLD_POSITION_COMMITTED", action.source_definition_id, actor_id=CUI)
-        else:
-            raise self._intent_error("GATE2_INVALID_CUI_COMMAND", "Cui command option is invalid.", intent)
-
-    def _resolve_cui_strike(self, actor: ActorState, target: ActorState, action: ActionDefinition, intent: ActionIntent) -> None:
-        hit, target, allowed = self._resolve_attack_action(actor, target, action, intent, with_target=True)
-        if allowed and hit and target.active:
-            save = self._roll_save(target, "CON", 15, action.source_definition_id)
-            if save.total < 15 and not actor.turn_flags.get("dose_applied_this_activation"):
-                self._apply_dose(target, action.source_definition_id, actor.entity_id)
-                actor.turn_flags["dose_applied_this_activation"] = True
-
-    def _resolve_optional_rider(self, actor: ActorState, candidate: LegalCandidate, intent: ActionIntent) -> None:
-        pending = self.state.pending_resolution
-        if pending is None or candidate.source_definition_id not in pending.follow_up_candidates:
-            raise self._intent_error("GATE2_OPTIONAL_RIDER_WINDOW_CLOSED", "The optional rider trigger window is closed.", intent)
-        target = self.state.actors[candidate.target_ids[0]]
-        source_id = candidate.source_definition_id
-        if source_id == "talent:lee_jia.spark_step":
-            if candidate.destination is None:
-                raise self._intent_error("GATE2_SPARK_STEP_DESTINATION_REQUIRED", "Spark Step requires an offered destination.", intent)
-            ignored = intent.option_ids[0] if intent.option_ids else None
-            if ignored:
-                actor.turn_flags["spark_step_ignore_oa_from"] = ignored
-            actor.movement_remaining_ft += candidate.movement_cost_ft
-            self._resolve_movement(actor, candidate, intent)
-            actor.turn_flags.pop("spark_step_ignore_oa_from", None)
-        elif source_id == "action:bai_meizhen.water_whip":
-            self._spend_resource(actor, "resource:bai_meizhen.qi", 1, source_id)
-            save = self._roll_save(target, "STR", 15, source_id)
-            if save.total < 15:
-                self._apply_condition(target, "condition:core.grappled", source_id, actor.entity_id, expires_on="END_OF_BAI_NEXT_TURN", data={"escape_dc":15})
-                self._maybe_gain_ancestral_resonance(actor, "GRAPPLE", source_id)
-        elif source_id == "action:ling_qi.reflection_cut":
-            self._spend_resource(actor, "resource:ling_qi.mirror_trace", 1, source_id)
-            self._remove_condition(actor, "condition:ling_qi.mirror_trace_window", source_id)
-            self._commit_damage(target, 3, "PSYCHIC", source_id, actor.entity_id, intent, reaction_depth=0)
-        elif source_id == "action:bai_meizhen.moon_disc_descent":
-            self._spend_resource(actor, "resource:bai_meizhen.moon_sea_radiance", 1, source_id)
-            self._remove_condition(actor, "condition:bai_meizhen.moon_sea_radiance_window", source_id)
-            damage_type = intent.option_ids[0] if intent.option_ids else "RADIANT"
-            self._commit_damage(target, 7, damage_type, source_id, actor.entity_id, intent, reaction_depth=0)
-            if target.active:
-                self._add_modifier(target, source_id, "speed_ft", "ADD", -10, "ALL_MOVEMENT", expires_on="START_OF_BAI_NEXT_TURN")
-        elif source_id == "action:bai_meizhen.bloodline_strike":
-            self._spend_resource(actor, "resource:bai_meizhen.ancestral_resonance", 1, source_id)
-            roll = self.roller.roll(ACTIONS["action:ling_qi.sound_resonant_note"].damage.model_copy(update={"count":1,"sides":8,"modifier":0}), actor_id=actor.entity_id, reason="BLOODLINE_STRIKE_DAMAGE")
-            self._record_roll(roll)
-            self._append_event("DAMAGE_ROLLED", source_id, actor_id=actor.entity_id, target_ids=(target.entity_id,), payload=roll.model_dump(mode="json"))
-            self._commit_damage(target, roll.total, "POISON", source_id, actor.entity_id, intent, reaction_depth=0)
-            actor.turn_flags["bloodline_strike_used_this_turn"] = True
-        else:
-            raise self._intent_error("GATE2_UNKNOWN_OPTIONAL_RIDER", "Unknown optional rider.", intent)
-        self._complete_follow_up(source_id)
-
-    def _open_follow_up_window(
-        self, actor: ActorState, target: ActorState, source_id: str, intent: ActionIntent | None, follow_ups: Iterable[str]
-    ) -> None:
-        offered = [item for item in follow_ups if item]
-        if not offered or not target.active or self.state.terminal_result is not None:
-            return
-        pending = self.state.pending_resolution
-        if pending is None:
-            pending = PendingResolution(
-                transaction_id=self._transaction_id or "", source_definition_id=source_id,
-                intent_id=intent.intent_id if intent else self._active_intent_id, actor_id=actor.entity_id,
-                target_ids=(target.entity_id,), stage="OPTIONAL_RIDER", follow_up_candidates=[],
-                context={"targets_by_follow_up":{}},
-            )
-            self.state.pending_resolution = pending
-        if pending.actor_id != actor.entity_id:
-            return
-        target_map = pending.context.setdefault("targets_by_follow_up", {})
-        for follow_up in offered:
-            if follow_up not in pending.follow_up_candidates:
-                pending.follow_up_candidates.append(follow_up)
-            targets = target_map.setdefault(follow_up, [])
-            if target.entity_id not in targets:
-                targets.append(target.entity_id)
-        pending.target_ids = tuple(sorted(set(pending.target_ids + (target.entity_id,))))
-
-    def _complete_follow_up(self, source_id: str) -> None:
-        pending = self.state.pending_resolution
-        if pending is None:
-            return
-        pending.follow_up_candidates = [item for item in pending.follow_up_candidates if item != source_id]
-        pending.context.get("targets_by_follow_up", {}).pop(source_id, None)
-        if not pending.follow_up_candidates:
-            self.state.pending_resolution = None
-
-    def _maybe_gain_mirror_trace(self, trigger: str, source_id: str) -> bool:
-        ling = self.state.actors[LING]
-        key = f"once_per_round:mirror_trace:{self.state.round_number}"
-        if not ling.active or ling.resources.get("resource:ling_qi.mirror_trace", 0) >= 1 or ling.turn_flags.get(key):
-            return False
-        ling.turn_flags[key] = True
-        self._gain_resource(ling, "resource:ling_qi.mirror_trace", 1, "passive:ling_qi.mirror_trace")
-        self._apply_condition(ling, "condition:ling_qi.mirror_trace_window", "passive:ling_qi.mirror_trace", LING, expires_on="END_OF_LING_NEXT_TURN", data={"trigger":trigger,"source":source_id,"generated_transaction":self._transaction_id})
-        return True
-
-    def _maybe_gain_moon_sea(self, actor: ActorState, trigger: str, source_id: str) -> bool:
-        if actor.entity_id != BAI or source_id in {"action:bai_meizhen.sea_risen_bearing", "action:bai_meizhen.moon_disc_descent", "reaction:bai_meizhen.sea_moon_interposition"}:
-            return False
-        key = f"once_per_round:moon_sea:{self.state.round_number}"
-        if not actor.active or actor.resources.get("resource:bai_meizhen.moon_sea_radiance", 0) >= 1 or actor.turn_flags.get(key):
-            return False
-        actor.turn_flags[key] = True
-        self._gain_resource(actor, "resource:bai_meizhen.moon_sea_radiance", 1, "resource:bai_meizhen.moon_sea_radiance")
-        self._apply_condition(actor, "condition:bai_meizhen.moon_sea_radiance_window", "resource:bai_meizhen.moon_sea_radiance", BAI, expires_on="END_OF_BAI_NEXT_TURN", data={"trigger":trigger,"source":source_id,"generated_transaction":self._transaction_id})
-        return True
-
-    def _maybe_gain_ancestral_resonance(self, actor: ActorState, trigger: str, source_id: str) -> bool:
-        if actor.entity_id != BAI or not actor.active or actor.turn_flags.get("ancestral_resonance_gain_this_turn"):
-            return False
-        actor.turn_flags["ancestral_resonance_gain_this_turn"] = True
-        self._gain_resource(actor, "resource:bai_meizhen.ancestral_resonance", 1, "resource:bai_meizhen.ancestral_resonance")
-        self._append_event("RESOURCE_TRIGGERED", "resource:bai_meizhen.ancestral_resonance", actor_id=BAI, payload={"trigger":trigger,"source":source_id})
-        return True
-
     # ------------------------------------------------------------------
     # Reactions and damage
     # ------------------------------------------------------------------
@@ -4183,71 +3579,6 @@ class Gate2Engine:
             self.__dict__.update(runtime.__dict__)
             if result != pending:
                 return result
-        candidates: list[tuple[str, str]] = []
-        if target.entity_id == AN:
-            candidates += [(AN,"reaction:an_eui.sheath_bone_guard"),(AN,"reaction:core.stamina_guard")]
-        if target.entity_id == LING:
-            candidates += [(LING,"reaction:ling_qi.false_image_guard")]
-        ling = self.state.actors.get(LING)
-        if ling is not None and relation(self, target, ling) == ALLY and self._distance_actor_to_actor(ling, target) <= 30:
-            candidates += [(LING,"reaction:ling_qi.rhythmic_guard")]
-        bai = self.state.actors.get(BAI)
-        if bai is not None and relation(self, target, bai) == ALLY and self._distance_actor_to_actor(bai, target) <= 30:
-            candidates += [(BAI,"reaction:bai_meizhen.water_shield"),(BAI,"reaction:bai_meizhen.sea_moon_interposition")]
-        candidates.sort(key=lambda row:(0 if row[0]==target.entity_id else 1,self._initiative_rank(self.state.actors[row[0]]),row[1]))
-        for reactor_id, reaction_id in candidates:
-            if not self._reaction_usable(reactor_id,reaction_id):
-                continue
-            decision = self._reaction_decision(intent,"DAMAGE_APPLICATION",reactor_id,reaction_id)
-            if decision is None or decision.selection == "DECLINE":
-                continue
-            reactor = self.state.actors[reactor_id]
-            from .paid_relocation import activation as relocation_activation
-
-            from .typed_reactions import reaction_dispatch, reaction_resolution, _notify_reaction_committed
-            with reaction_dispatch(), reaction_resolution(self, reactor, reaction_id, independent=True):
-                reduction = 0
-                if reaction_id == "reaction:core.stamina_guard":
-                    maximum = min(reactor.proficiency_bonus, reactor.resources.get("resource:an_eui.stamina",0))
-                    if not 1 <= decision.spend <= maximum:
-                        raise self._intent_error("GATE2_INVALID_STAMINA_GUARD_SPEND", "Stamina Guard spend is outside the legal range.", intent)
-                    reactor.reaction_available = False
-                    self._spend_resource(reactor,"resource:an_eui.stamina",decision.spend,reaction_id)
-                    _notify_reaction_committed(self, reactor, {"feature_id": reaction_id})
-                    for index in range(decision.spend):
-                        roll = self.roller.roll(ACTIONS["action:ling_qi.sound_resonant_note"].damage.model_copy(update={"count":1,"sides":10,"modifier":0}), actor_id=reactor_id, reason=f"STAMINA_GUARD_REDUCTION:{index+1}")
-                        self._record_roll(roll)
-                        reduction += roll.total
-                elif reaction_id == "reaction:an_eui.sheath_bone_guard":
-                    reactor.reaction_available = False
-                    self._spend_resource(reactor,"resource:an_eui.severance_edge",1,reaction_id)
-                    _notify_reaction_committed(self, reactor, {"feature_id": reaction_id})
-                    reduction=6
-                elif reaction_id == "reaction:ling_qi.false_image_guard":
-                    reactor.reaction_available = False
-                    self._spend_resource(reactor,"resource:ling_qi.mirror_trace",1,reaction_id)
-                    _notify_reaction_committed(self, reactor, {"feature_id": reaction_id})
-                    reduction=7
-                elif reaction_id == "reaction:ling_qi.rhythmic_guard":
-                    reactor.reaction_available = False
-                    self._spend_resource(reactor,"resource:ling_qi.qi",1,reaction_id)
-                    _notify_reaction_committed(self, reactor, {"feature_id": reaction_id})
-                    roll=self.roller.roll(ACTIONS["action:ling_qi.sound_resonant_note"].damage.model_copy(update={"count":1,"sides":8,"modifier":4}),actor_id=reactor_id,reason="RHYTHMIC_GUARD_REDUCTION");self._record_roll(roll);reduction=roll.total
-                elif reaction_id == "reaction:bai_meizhen.water_shield":
-                    reactor.reaction_available = False
-                    self._spend_resource(reactor,"resource:bai_meizhen.qi",1,reaction_id)
-                    _notify_reaction_committed(self, reactor, {"feature_id": reaction_id})
-                    roll=self.roller.roll(ACTIONS["action:ling_qi.sound_resonant_note"].damage.model_copy(update={"count":1,"sides":10,"modifier":4}),actor_id=reactor_id,reason="WATER_SHIELD_REDUCTION");self._record_roll(roll);reduction=roll.total
-                    self._maybe_gain_moon_sea(reactor, "PROTECTION_EVENT", reaction_id)
-                elif reaction_id == "reaction:bai_meizhen.sea_moon_interposition":
-                    reactor.reaction_available = False
-                    self._spend_resource(reactor,"resource:bai_meizhen.moon_sea_radiance",1,reaction_id)
-                    _notify_reaction_committed(self, reactor, {"feature_id": reaction_id})
-                    reduction=10 if "DIRECT_CONTEST" in decision.option_ids else 7
-                reactor.reaction_available=False
-                reduced=max(0,pending-reduction)
-                self._append_event("REACTION_RESOLVED",reaction_id,actor_id=reactor_id,target_ids=(target.entity_id,),payload={"checkpoint":"DAMAGE_APPLICATION","spend":decision.spend,"reduction":reduction,"pending_before":pending,"pending_after":reduced,"reaction_depth":reaction_depth})
-                return reduced
         self._append_event("REACTION_DECLINED",source_definition_id="system:combat.damage_reaction_window",actor_id=target.entity_id,payload={"pending_damage":pending})
         return pending
 
@@ -4464,123 +3795,6 @@ class Gate2Engine:
         if failed:
             self._end_concentration(actor,"FAILED_DAMAGE_CHECK")
 
-    def _resolve_zone_triggers(self,actor:ActorState,*,checkpoint:str) -> None:
-        with self.victory_deferred():
-            for zone in sorted(self.state.zones.values(),key=lambda z:z.zone_id):
-                owner = self.state.actors.get(zone.owner_id)
-                if zone.trigger_profile.get("kind") not in {"BLACKWATER", "SEA_RISEN"} or owner is None:
-                    continue
-                if zone.active and self._in_zone(actor,zone) and relation(self, owner, actor) == ENEMY:
-                    if checkpoint=="AT_TURN_START" and zone.trigger_profile.get("kind")=="BLACKWATER":self._resolve_zone_effect(zone,actor,checkpoint=checkpoint)
-                    elif checkpoint=="AT_TURN_START" and zone.trigger_profile.get("kind")=="SEA_RISEN":self._resolve_zone_effect(zone,actor,checkpoint=checkpoint)
-
-    def _resolve_zone_entry_triggers(self,actor:ActorState) -> None:
-        from .damage_context import AREA, delivering
-
-        with self.victory_deferred():
-            for zone in sorted(self.state.zones.values(),key=lambda z:z.zone_id):
-                if not zone.active or not self._in_zone(actor, zone):
-                    continue
-                if zone.trigger_profile.get("kind") == "CHARGE_SPACE" and actor.entity_id != zone.owner_id:
-                    source = "resource:lee_jia.lightning_charge"
-                    with delivering(self, source, hazard=AREA, area=zone.zone_id):
-                        self._commit_damage(actor, 3, "LIGHTNING", source, zone.owner_id, None, reaction_depth=0)
-                    self._remove_lightning_charge_zone(zone, "FIRST_ENTRY_DISCHARGE")
-                elif zone.trigger_profile.get("kind") in {"BLACKWATER", "SEA_RISEN"} and \
-                        (owner := self.state.actors.get(zone.owner_id)) is not None and relation(self, owner, actor) == ENEMY:
-                    self._resolve_zone_effect(zone,actor,checkpoint="ON_ENTER_ZONE")
-
-    def _resolve_zone_triggers_for_owner_end(self,owner_id:str) -> None:
-        with self.victory_deferred():
-            for zone in sorted(self.state.zones.values(),key=lambda z:z.zone_id):
-                if zone.active and zone.owner_id==owner_id and zone.trigger_profile.get("kind")=="NOCTURNE":
-                    for target in sorted(self.state.actors.values(),key=lambda a:a.entity_id):
-                        if target.active and relation(self, target, self.state.actors[owner_id]) == ENEMY and self._in_zone(target,zone):self._resolve_zone_effect(zone,target,checkpoint="AT_TURN_END")
-
-    def _resolve_zone_effect(self,zone:ZoneState,target:ActorState,*,checkpoint:str) -> None:
-        owner = self.state.actors[zone.owner_id]
-        trace_available_before = owner.entity_id == LING and owner.resources.get("resource:ling_qi.mirror_trace", 0) >= 1
-        moon_available_before = owner.entity_id == BAI and owner.resources.get("resource:bai_meizhen.moon_sea_radiance", 0) >= 1
-        ancestral_available_before = owner.entity_id == BAI and owner.resources.get("resource:bai_meizhen.ancestral_resonance", 0) >= 1 and not owner.turn_flags.get("bloodline_strike_used_this_turn")
-        key=f"{self.state.round_number}:{self.state.current_actor_id}"
-        stable_key = int(canonical_sha256({"key": key})[:12], 16)
-        if zone.per_turn_triggered.get(target.entity_id)==stable_key:return
-        zone.per_turn_triggered[target.entity_id]=stable_key
-        if zone.trigger_profile.get("kind")=="BLACKWATER":
-            save=self._roll_save(target,"CON",15,zone.source_definition_id)
-            dmg=self.roller.roll(ACTIONS[zone.source_definition_id].damage,actor_id=owner.entity_id,reason=f"ZONE_DAMAGE:{zone.zone_id}");self._record_roll(dmg)
-            amount=dmg.total if save.total<15 else dmg.total//2
-            from .damage_context import AREA, delivering
-
-            # Appearing under a creature is the placing cast's own damage.
-            delivery = (nullcontext() if checkpoint == "ON_APPEAR" else
-                        delivering(self, zone.source_definition_id, hazard=AREA, area=zone.zone_id))
-            with delivery:
-                self._commit_damage(target, amount, "POISON", zone.source_definition_id, owner.entity_id,
-                                    self._active_intent, reaction_depth=0)
-            if save.total<15 and target.active:
-                if moon_available_before:
-                    self._open_follow_up_window(owner, target, zone.source_definition_id, self._active_intent, ["action:bai_meizhen.moon_disc_descent"])
-                if ancestral_available_before:
-                    self._open_follow_up_window(owner, target, zone.source_definition_id, self._active_intent, ["action:bai_meizhen.bloodline_strike"])
-                self._apply_dose(target,zone.source_definition_id,owner.entity_id)
-                self._apply_condition(target,"condition:core.reaction_denied",zone.source_definition_id,owner.entity_id,expires_on="LEAVE_ZONE_OR_START_OF_NEXT_TURN")
-                self._maybe_gain_moon_sea(owner, "FAILED_HOSTILE_CONTEST", zone.source_definition_id)
-        elif zone.trigger_profile.get("kind")=="NOCTURNE":
-            save=self._roll_save(target,"WIS",15,zone.source_definition_id)
-            if save.total<15:
-                if trace_available_before:
-                    self._open_follow_up_window(owner, target, zone.source_definition_id, self._active_intent, ["action:ling_qi.reflection_cut"])
-                self._maybe_gain_mirror_trace("HOSTILE_FAILED_SAVE", zone.source_definition_id)
-                self._apply_condition(target,"condition:ling_qi.nocturne_hindered",zone.source_definition_id,owner.entity_id,expires_on="LEAVE_ZONE_OR_CONCENTRATION_END",data={"speed_delta":-10,"reaction_denied":True})
-        elif zone.trigger_profile.get("kind")=="SEA_RISEN":
-            self._add_modifier(target, zone.source_definition_id, "speed_ft", "ADD", int(zone.trigger_profile.get("speed_delta", -5)), "ALL_MOVEMENT", expires_on="END_OF_CURRENT_TURN")
-
-    def _remove_zone_leave_conditions(self, actor: ActorState) -> None:
-        active_zone_sources = {zone.source_definition_id for zone in self.state.zones.values() if zone.active and self._in_zone(actor, zone)}
-        for iid, condition in self._event_items(actor.conditions):
-            if condition.expires_on in {"LEAVE_ZONE_OR_START_OF_NEXT_TURN", "LEAVE_ZONE_OR_CONCENTRATION_END"} and condition.source_definition_id not in active_zone_sources:
-                del actor.conditions[iid]
-                self._append_event("CONDITION_REMOVED", SYSTEM_EXPIRATION, actor_id=actor.entity_id, target_ids=(actor.entity_id,), payload={"instance_id":iid,"condition_id":condition.condition_id,"reason":"LEFT_ZONE"})
-
-    def _cui_default_dodge(self) -> None:
-        cui=self.state.actors[CUI]
-        self._remove_condition(cui,"condition:core.dodge",SYSTEM_COMPANION_DEFAULT)
-        self._apply_condition(cui,"condition:core.dodge",SYSTEM_COMPANION_DEFAULT,BAI,expires_on="START_OF_CUI_NEXT_ACTIVATION")
-        self._append_event("COMPANION_DEFAULT_APPLIED",SYSTEM_COMPANION_DEFAULT,actor_id=CUI,payload={"behavior":"DODGE_AND_HOLD"})
-
-    def _cui_guard_and_rescue_default(self) -> None:
-        cui=self.state.actors[CUI]
-        self._remove_condition(cui,"condition:core.dodge",SYSTEM_COMPANION_DEFAULT)
-        active_allies=[a for a in self.state.actors.values() if a.active and relation(self, a, cui) == ALLY and a.primary_combatant]
-        if active_allies:
-            target=min(active_allies,key=lambda a:(a.current_hp/a.maximum_hp,a.entity_id))
-            self._move_cui_toward(target,max_distance_ft=cui.speed_ft)
-        self._apply_condition(cui,"condition:core.dodge",SYSTEM_COMPANION_DEFAULT,CUI,expires_on="START_OF_CUI_NEXT_ACTIVATION")
-        self._append_event("COMPANION_DEFAULT_APPLIED",SYSTEM_COMPANION_DEFAULT,actor_id=CUI,payload={"behavior":"GUARD_AND_RESCUE"})
-
-    def _move_cui_toward(self,target:ActorState,*,max_distance_ft:int) -> None:
-        cui=self.state.actors[CUI]
-        reachable=self.grid.reachable(
-            cui.position,
-            movement_ft=max_distance_ft,
-            occupied_cells=self._occupied_cells_except(CUI),
-            difficult_cells=self._hostile_difficult_cells(cui),
-            footprint=self._footprint(cui),
-        )
-        if not reachable:return
-        ranked=sorted(
-            reachable.items(),
-            key=lambda row:(
-                self._distance_actor_to_actor(cui, target, actor_position=row[0]),
-                row[1][1],
-                row[0].y,
-                row[0].x,
-            ),
-        )
-        dest,(path,cost)=ranked[0];cui.position=dest
-        self._append_event("MOVEMENT_COMMITTED","action:bai_meizhen.command_cui",actor_id=CUI,payload={"destination":dest.model_dump(mode="json"),"path":[p.model_dump(mode="json") for p in path],"cost_ft":cost})
-
     # ------------------------------------------------------------------
     # Atomic mutation helpers and invariants
     # ------------------------------------------------------------------
@@ -4606,10 +3820,6 @@ class Gate2Engine:
         from .paid_relocation import payment
         payment(self, actor, resource_id, amount, source_id)
         self._append_event("RESOURCE_SPENT",source_id,actor_id=actor.entity_id,payload={"resource_id":resource_id,"amount":amount,"remaining":actor.resources[resource_id]})
-        if actor.resources[resource_id] == 0 and resource_id == "resource:ling_qi.mirror_trace":
-            self._remove_condition(actor, "condition:ling_qi.mirror_trace_window", source_id)
-        if actor.resources[resource_id] == 0 and resource_id == "resource:bai_meizhen.moon_sea_radiance":
-            self._remove_condition(actor, "condition:bai_meizhen.moon_sea_radiance_window", source_id)
 
     def _set_resource_maximum(self, actor: ActorState, resource_id: str, maximum: int, source_id: str,
                               *, retain_excess: bool = False) -> None:
@@ -5109,9 +4319,6 @@ class Gate2Engine:
             contributed_modes = set((roll_context or {}).get('save_modes') or [])
             if extra_mode in {"ADVANTAGE","DISADVANTAGE"}:
                 contributed_modes.add(extra_mode)
-            charge = next((c for _, c in self._event_items(target.conditions) if c.condition_id in {"condition:lee_jia.lightning_charge.self","condition:lee_jia.lightning_charge.willing_creature"}), None)
-            if ability == "DEX" and charge is not None:
-                contributed_modes.add('ADVANTAGE')
             from .typed_executor import condition_rules
             auto_fail=False
             from .condition_requirements import roll_rules
@@ -5165,17 +4372,6 @@ class Gate2Engine:
                 roll=roll.model_copy(update={"total":-1})
                 self._append_event("SAVE_AUTO_FAILED",source_id,actor_id=target.entity_id,payload={"ability":ability})
             self._record_roll(roll)
-            true_name_used = False
-            if target.entity_id == LING and target.resources.get("resource:ling_qi.mirror_trace", 0) >= 1 and self._active_intent is not None:
-                decision = self._reaction_decision(self._active_intent, "SAVE_RESULT_BEFORE_DECLARED", LING, "action:ling_qi.true_name_witness")
-                if decision is not None and decision.selection == "USE":
-                    from .paid_relocation import activation as relocation_activation
-
-                    with relocation_activation(self, target, "action:ling_qi.true_name_witness", independent=True):
-                        self._spend_resource(target, "resource:ling_qi.mirror_trace", 1, "action:ling_qi.true_name_witness")
-                        roll = roll.model_copy(update={"modifier":roll.modifier + 3, "total":roll.total + 3})
-                        true_name_used = True
-                        self._append_event("REACTION_RESOLVED", "action:ling_qi.true_name_witness", actor_id=LING, target_ids=(LING,), payload={"checkpoint":"SAVE_RESULT_BEFORE_DECLARED","bonus":3,"source_save":source_id})
             if target.entity_id in getattr(self, "typed_actor_ids", set()):
                 from .typed_reactions import on_save
                 roll = on_save(self, target, ability, dc, roll, source_id)
@@ -5199,11 +4395,9 @@ class Gate2Engine:
             if outcome_receipt is not None:
                 outcome_receipt.update({"total_before_outcome": roll.total, **outcome_details})
             self._append_event("SAVE_ROLLED",receipt_source_id or source_id,actor_id=target.entity_id,payload={**roll.model_dump(mode="json"),"dc":dc,"success":(self._typed_roll_outcome.get(target.entity_id) == "success"
-                if self._typed_roll_outcome.get(target.entity_id) in ("success", "failure") else roll.total>=dc),"true_name_witness":true_name_used,
+                if self._typed_roll_outcome.get(target.entity_id) in ("success", "failure") else roll.total>=dc),
                 **({'save_bonus_contributions': contributions} if contributions else {}), **outcome_details,
                 **({'original_save_source_id': source_id} if receipt_source_id else {})})
-            if ability == "DEX" and charge is not None:
-                self._remove_lightning_charge_condition(target, charge.instance_id, "DEX_SAVE_DISCHARGE")
             return roll
 
     def _attack_mode(self,actor:ActorState,target:ActorState, *, removed=None, provenance=None, contributions=None, masked=None, chosen_modes=(), ranged=None, reasons=None) -> str:
@@ -5382,14 +4576,8 @@ class Gate2Engine:
         if routed:
             return valid(self, actor, target, routed) and (max_ft is None or length(self, routed) <= max_ft)
         return max_ft is None or self._effect_distance(actor, target) <= max_ft
-    def _obscured_cells(self) -> set[tuple[int,int]]:
-        zones = [zone for zone in self.state.zones.values() if zone.active and zone.trigger_profile.get("kind")=="NOCTURNE"]
-        if not self.grid.finite_heights and not any(a.position.z for a in self.state.actors.values()) and not any(z.center.z for z in zones):
-            return {(p.x,p.y) for zone in zones for p in zone.affected_cells}
-        return {(p.x,p.y,height) for zone in zones for p in zone.affected_cells
-                for height in range(max(0, zone.center.z-zone.radius_cells), zone.center.z+zone.radius_cells+1)}
     def _hostile_difficult_cells(self,actor:ActorState) -> set[tuple[int,int]]:
-        cells={(p.x,p.y) for z in self.state.zones.values() if z.active and z.trigger_profile.get("kind")=="BLACKWATER" and (owner := self.state.actors.get(z.owner_id)) is not None and relation(self, owner, actor) == ENEMY for p in z.affected_cells}
+        cells=set()
         from . import zones  # a typed ability's difficult terrain, for all or for its creator's foes (owner 2026-09-27)
         # Painted map terrain is derived, not stored in state.zones; it costs extra on its own too.
         if any(z.active and z.trigger_profile.get("kind")=="TYPED" for z in self.state.zones.values()) or zones.map_zones(self):
@@ -5450,7 +4638,7 @@ class Gate2Engine:
                     if hostile.entity_id in getattr(self, 'typed_actor_ids', set()):
                         reach = self._typed_opportunity_reach(hostile)
                     else:
-                        params = self.reaction_parameters.get('reaction:core.opportunity_attack', {}) if hostile.entity_id in self.runtime_actor_ids else BASIC_MELEE.get(hostile.entity_id, {})
+                        params = self.reaction_parameters.get('reaction:core.opportunity_attack', {})
                         reach = params.get('reach_ft', 5)
                 cache[hostile.entity_id] = reach
             reach = cache[hostile.entity_id]
@@ -5508,7 +4696,7 @@ class Gate2Engine:
                         reach=self._typed_opportunity_reach(hostile)
                         if reach is None:continue
                     else:
-                        reach=BASIC_MELEE.get(hostile.entity_id,{}).get("reach_ft",5)
+                        reach=self.reaction_parameters.get("reaction:core.opportunity_attack",{}).get("reach_ft",5)
                     reactors.append((hostile, reach))
             cache['reactors'] = reactors
         for hostile, reach in cache['reactors']:
@@ -5538,132 +4726,18 @@ class Gate2Engine:
         params=self.reaction_parameters.get(reaction_id,{})
         resource=params.get("resource");cost=params.get("cost",1)
         if resource and reactor.resources.get(resource,0)<cost:return False
-        if reaction_id=="reaction:ling_qi.rhythmic_guard" and not any(self._has_condition(a,"condition:ling_qi.keep_the_measure") for a in self.state.actors.values()):return False
         return True
-    def _eligible_spirit_intercession(self,target:ActorState) -> bool:
-        bai=self.state.actors[BAI]
-        return (
-            target.entity_id==CUI
-            and bai.active
-            and bai.reaction_available
-            and not self._has_condition(bai,"condition:core.reaction_denied")
-            and self._distance_actor_to_actor(bai, target) <= 30
-        )
-    def _maybe_gain_severance(self,actor:ActorState) -> None:
-        if actor.resources.get("resource:an_eui.severance_edge",0)>=1:return
-        key=f"severance_generated_round_{self.state.round_number}"
-        if actor.turn_flags.get(key):return
-        actor.turn_flags[key]=True;self._gain_resource(actor,"resource:an_eui.severance_edge",1,"passive:an_eui.severance_edge")
-    def _apply_dose(self,target:ActorState,source_id:str,source_actor_id:str) -> None:
-        existing=[c for _, c in self._event_items(target.conditions) if c.condition_id=="condition:bai_meizhen.dose_mark"]
-        if existing:
-            existing[0].stacks+=1
-            self._append_event("CONDITION_APPLIED",source_id,actor_id=source_actor_id,target_ids=(target.entity_id,),payload={"condition_id":"condition:bai_meizhen.dose_mark","stacks":existing[0].stacks})
-        else:self._apply_condition(target,"condition:bai_meizhen.dose_mark",source_id,source_actor_id,expires_on="UNTIL_REMOVED")
-        bai=self.state.actors[BAI]
-        self._maybe_gain_ancestral_resonance(bai, "POISON_OR_MARK", source_id)
-
-    def _gather_charge_candidates(self, actor: ActorState, action: ActionDefinition, kind: CandidateKind) -> list[LegalCandidate]:
-        out = [self._candidate(kind, actor, action.source_definition_id, "Gather Charge — Self", target_ids=(actor.entity_id,), option_ids=("SELF",))]
-        out.append(self._candidate(kind, actor, action.source_definition_id, "Gather Charge — Held Weapon", option_ids=("HELD_WEAPON",)))
-        for ally in sorted(self.state.actors.values(), key=lambda a:a.entity_id):
-            if (
-                ally.active
-                and relation(self, ally, actor) == ALLY
-                and ally.entity_id != actor.entity_id
-                and self._distance_actor_to_actor(actor, ally) <= 60
-                and self._line_of_sight_actor_to_actor(actor, ally)
-            ):
-                out.append(self._candidate(kind, actor, action.source_definition_id, f"Gather Charge — {ally.display_name}", target_ids=(ally.entity_id,), option_ids=("WILLING_CREATURE",)))
-        occupied = {
-            cell
-            for a in self.state.actors.values()
-            if a.active
-            for cell in self._actor_cells(a)
-        }
-        for y in range(self.grid.height):
-            for x in range(self.grid.width):
-                pos=Position(x=x,y=y)
-                if (
-                    (x,y) not in occupied
-                    and (x,y) not in self.grid.blocked
-                    and self._distance_actor_to_cell(actor, pos) <= 60
-                    and self._line_of_sight_actor_to_cell(actor, pos)
-                ):
-                    out.append(self._candidate(kind,actor,action.source_definition_id,f"Gather Charge — Space {x},{y}",destination=pos,option_ids=("SPACE",)))
-        return out
-
-    def _lightning_charge_count(self) -> int:
-        conditions=sum(1 for a in self.state.actors.values() for c in a.conditions.values() if c.condition_id.startswith("condition:lee_jia.lightning_charge."))
-        zones=sum(1 for z in self.state.zones.values() if z.active and z.trigger_profile.get("kind")=="CHARGE_SPACE")
-        return conditions+zones
-
-    def _synchronize_lightning_charge_resource(self, lee: ActorState) -> None:
-        lee.resources["resource:lee_jia.lightning_charge"] = min(3, self._lightning_charge_count())
-
-    def _create_actor_lightning_charge(self, lee: ActorState, target: ActorState, kind: str, source_id: str) -> None:
-        condition_id=f"condition:lee_jia.lightning_charge.{kind.lower()}"
-        self._apply_condition(target,condition_id,source_id,lee.entity_id,expires_on="START_OF_LEE_NEXT_TURN",data={"charge_kind":kind,"created_sequence":self.state.event_sequence+1})
-        self._synchronize_lightning_charge_resource(lee)
-
-    def _create_space_lightning_charge(self, lee: ActorState, destination: Position, source_id: str) -> None:
-        zone_id=f"zone:lee_jia.lightning_charge:{self.state.event_sequence+1}"
-        zone=ZoneState(zone_id=zone_id,source_definition_id=source_id,owner_id=lee.entity_id,center=destination,radius_cells=0,affected_cells=(destination,),concentration_link=False,duration_rounds=1,created_round=self.state.round_number,trigger_profile={"kind":"CHARGE_SPACE","created_sequence":self.state.event_sequence+1})
-        self.state.zones[zone_id]=zone
-        self._append_event("ZONE_CREATED",source_id,actor_id=lee.entity_id,payload={"zone":zone.model_dump(mode="json")})
-        self._synchronize_lightning_charge_resource(lee)
-
-    def _end_oldest_lightning_charge(self, lee: ActorState) -> None:
-        condition_rows=[]
-        for actor in self.state.actors.values():
-            for iid,c in actor.conditions.items():
-                if c.condition_id.startswith("condition:lee_jia.lightning_charge."):
-                    condition_rows.append((c.applied_sequence,"condition",actor,iid))
-        zone_rows=[(int(z.trigger_profile.get("created_sequence",0)),"zone",z,None) for z in self.state.zones.values() if z.active and z.trigger_profile.get("kind")=="CHARGE_SPACE"]
-        rows=sorted(condition_rows+zone_rows,key=lambda row:(row[0],row[1]))
-        if not rows:return
-        _,kind,obj,iid=rows[0]
-        if kind=="condition":self._remove_lightning_charge_condition(obj,iid,"CAP_REPLACEMENT")
-        else:self._remove_lightning_charge_zone(obj,"CAP_REPLACEMENT")
-        self._synchronize_lightning_charge_resource(lee)
-
-    def _remove_lightning_charge_condition(self,target:ActorState,instance_id:str,reason:str) -> None:
-        if self._remove_condition_instance(target, instance_id, "resource:lee_jia.lightning_charge", actor_id=LEE,
-                                           payload={"instance_id":instance_id,"reason":reason}):
-            self._synchronize_lightning_charge_resource(self.state.actors[LEE])
-
-    def _remove_lightning_charge_zone(self,zone:ZoneState,reason:str) -> None:
-        if zone.active:
-            zone.active=False
-            self._append_event("ZONE_REMOVED","resource:lee_jia.lightning_charge",actor_id=LEE,payload={"zone_id":zone.zone_id,"reason":reason})
-            self._synchronize_lightning_charge_resource(self.state.actors[LEE])
-
-    def _expire_all_lightning_charges(self,lee:ActorState) -> None:
-        for _, target in self._actor_event_items():
-            for iid,c in self._event_items(target.conditions):
-                if c.condition_id.startswith("condition:lee_jia.lightning_charge."):
-                    self._remove_lightning_charge_condition(target,iid,"START_OF_LEE_NEXT_TURN")
-        for _, zone in self._event_items(self.state.zones):
-            if zone.active and zone.trigger_profile.get("kind")=="CHARGE_SPACE":self._remove_lightning_charge_zone(zone,"START_OF_LEE_NEXT_TURN")
-        self._synchronize_lightning_charge_resource(lee)
 
     def _expire_for_checkpoint(self,checkpoint:str,actor_id:str, *, nominal: bool = False) -> None:
         actor=self.state.actors[actor_id]
-        if checkpoint=="START_OF_TURN" and actor_id==LEE:
-            self._expire_all_lightning_charges(actor)
-        if checkpoint=="START_OF_TURN" and actor_id==BAI:
-            for _, zone in self._event_items(self.state.zones):
-                if zone.active and zone.owner_id==BAI and zone.trigger_profile.get("kind")=="SEA_RISEN":
-                    from .zones import remove
-                    remove(self, zone, "START_OF_BAI_NEXT_TURN")
         # Which creature's turn start a "next turn" name waits for: SELF and TARGET wait for the
         # creature carrying the row (the holder), never the applier. SOURCE names are not here:
-        # _expire_typed_for_checkpoint below already waits for the applier alone. The named-
-        # character and end-of-turn names keep their legacy source-or-holder sweep.
+        # _expire_typed_for_checkpoint below already waits for the applier alone. The end-of-turn
+        # names keep their source-or-holder sweep.
         holder_start={"START_OF_SELF_NEXT_TURN","START_OF_TARGET_NEXT_TURN"}
         tokens={
-            "START_OF_TURN":{f"START_OF_{'BAI' if actor_id==BAI else 'LEE' if actor_id==LEE else 'LING' if actor_id==LING else 'AN'}_NEXT_TURN"},
-            "END_OF_TURN":{"END_OF_CURRENT_TURN","END_OF_TARGET_NEXT_TURN_OR_CONSUMED",f"END_OF_{'BAI' if actor_id==BAI else 'LEE' if actor_id==LEE else 'LING' if actor_id==LING else 'AN'}_NEXT_TURN"},
+            "START_OF_TURN":set(),
+            "END_OF_TURN":{"END_OF_CURRENT_TURN","END_OF_TARGET_NEXT_TURN_OR_CONSUMED"},
         }[checkpoint]
         def due(expires_on, source_actor_id, target_id):
             if checkpoint=="START_OF_TURN" and expires_on in holder_start:
@@ -5672,16 +4746,9 @@ class Gate2Engine:
         for _, target in self._actor_event_items():
             for iid,c in self._event_items(target.conditions):
                 if due(c.expires_on, c.source_actor_id, target.entity_id):
-                    def expire_resource():
-                        if c.condition_id=="condition:ling_qi.mirror_trace_window":
-                            before=target.resources.get("resource:ling_qi.mirror_trace",0);target.resources["resource:ling_qi.mirror_trace"]=0
-                            self._append_event("RESOURCE_EXPIRED","resource:ling_qi.mirror_trace",actor_id=target.entity_id,payload={"before":before,"after":0})
-                        if c.condition_id=="condition:bai_meizhen.moon_sea_radiance_window":
-                            before=target.resources.get("resource:bai_meizhen.moon_sea_radiance",0);target.resources["resource:bai_meizhen.moon_sea_radiance"]=0
-                            self._append_event("RESOURCE_EXPIRED","resource:bai_meizhen.moon_sea_radiance",actor_id=target.entity_id,payload={"before":before,"after":0})
                     self._remove_condition_instance(target, iid, SYSTEM_EXPIRATION, actor_id=actor_id,
                         payload={"instance_id":iid,"condition_id":c.condition_id,"checkpoint":checkpoint},
-                        expected=c, expiring=True, before_event=expire_resource)
+                        expected=c, expiring=True)
             for mid,m in self._event_items(target.modifiers):
                 if due(m.expires_on, m.source_actor_id, target.entity_id):
                     self._remove_modifier_instance(target, mid, SYSTEM_EXPIRATION, actor_id=actor_id,

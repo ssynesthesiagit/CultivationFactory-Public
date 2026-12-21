@@ -20,7 +20,7 @@ APP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP))
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate2_grid import SquareGrid
-from combat.gate2_runtime_content import AN, LEE
+from combat.gate2_runtime_models import ActorTemplate
 from combat.scenery_sight import bamboo_culms, bamboo_groups, plant_blocks_sight, terrain_occluder, tree_trunks, trunk_cross, terrain_blocks_sight
 from combat.tabletop import BAMBOO, normalize_map, to_battlefield, wall_cells
 from combat.map_openings import placed_wall_cells
@@ -28,6 +28,15 @@ from combat.terrain_occlusion import sight_geometry
 from combat.sight_lines import cross_segments, source
 from combat.object_geometry import target_cells
 from combat import object_rules
+
+
+# The engine needs two fighters on the map; what they can do does not matter here.
+FIGHTERS = tuple(
+    {'actor_id': aid, 'action_catalog': [], 'actor_template': ActorTemplate(
+        entity_id=aid, display_name=aid, team_id=team, primary_combatant=True, armor_class=10, maximum_hp=10,
+        speed_ft=30, initiative_bonus=0, dexterity_score=10, proficiency_bonus=2, saving_throws={},
+        resources=(), action_ids=(), reaction_ids=()).model_dump(mode='json')}
+    for aid, team in (('sight-check-a', 'team:a'), ('sight-check-b', 'team:b')))
 
 
 def segment_key(segment, scale=100):
@@ -84,8 +93,9 @@ def audit_maps(root=APP/'combat/maps', *, compiler=to_battlefield):
                   for dy in range(max(r.get('width_cells',1),r.get('length_cells',1)))}
         free=[{'x':x,'y':y} for y in range(initial_grid.height) for x in range(initial_grid.width)
               if (x,y) not in initial_grid.blocked|initial_grid.opaque|occupied]
-        engine = Gate4ControllerEngine(APP,match_seed='BUILTIN-SIGHT-CHECK',battlefield=arena,
-            roster_setup={'primary_actor_ids':[AN,LEE],'starting_positions':dict(zip((AN,LEE),free[:2]))})
+        engine = Gate4ControllerEngine(APP,match_seed='BUILTIN-SIGHT-CHECK',battlefield=arena,typed_bundles=FIGHTERS,
+            roster_setup={'primary_actor_ids':[f['actor_id'] for f in FIGHTERS],
+                          'starting_positions':{f['actor_id']:p for f,p in zip(FIGHTERS,free)}})
         geometry = sight_geometry(engine.grid)
         expected = art_sources(doc)
         for wall in doc['walls']:

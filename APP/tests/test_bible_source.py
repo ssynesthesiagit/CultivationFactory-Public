@@ -117,9 +117,9 @@ def bible(root, alpha_text=ALPHA_TEXT):
         "03_paths_and_subpaths/03_spirit_awakening_traditions.md": "# Empty\n",
         "04_methods_and_foundations/02_foundations_rules_and_catalog.md": "# Empty\n",
         INSIGHT_PATH: "# Insights\n" + "\n" * 16 + alpha_text + "\n---\n",
-        "02_aspects_of_the_dao/01_air.md": "# Air\n" + "\n" * 16 +
-            "#### Beta\nBible beta.\n---\n"
-            "#### Gamma\nBible gamma.\n---\n" + DELTA_TEXT + "\n---\n",
+        # Beta and Gamma have no printed passage here: a record with a Bible passage takes that
+        # passage (OLDTEXT1), so only a record with none keeps its catalog wording.
+        "02_aspects_of_the_dao/01_air.md": "# Air\n" + "\n" * 16 + DELTA_TEXT + "\n---\n",
     }
     for name, content in files.items():
         path = root / name

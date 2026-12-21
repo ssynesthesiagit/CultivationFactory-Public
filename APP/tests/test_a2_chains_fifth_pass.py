@@ -30,13 +30,20 @@ from tests.cw2_service_support import seal
 from tests.h1_support import ROOT
 from tests.r1i_service_support import force_ai_candidate
 from tests.test_a2_magma import MAGMA, FLOW, RIVER, SLAG, GROUND, clear_arena
-from tests.test_a2_void import SOVEREIGN, attack, landing
+from tests.test_a2_void import SOVEREIGN, attack
 from tests.worker2_support import OWNER, FOE, fixture, candidate, reload, settle
 
 
 CLONE = 'tianxia.talent.chains.chain_clone'
 LASH = 'TAL_CHAINS_CHAIN_LASH_BASE'
 WEIGHT = 'tianxia.talent.chains.chain_utility_mastery#weighted_links'
+
+
+def landing(p, x, y):
+    options = (p.get('choice') or {}).get('options') or []
+    ids = [o['id'] for o in options]
+    wanted = f'{x},{y}'
+    return [next(i for i in ids if i.endswith(wanted))] if any(i.endswith(wanted) for i in ids) else ids[:max(1, (p.get('choice') or {}).get('minimum', 1))]
 
 
 def cold(tmp_path, mid):
