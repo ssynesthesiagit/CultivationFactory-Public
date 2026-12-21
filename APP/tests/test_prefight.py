@@ -124,7 +124,7 @@ def test_unavailable_selection_error_does_not_echo_an_action_id():
 def test_the_ai_picks_a_persistent_meld_and_a_buff_without_concentration():
     bundle = _bundle()
     assert [next(o["name"] for o in bundle["prefight"]["options"] if o["action_id"] == pick) for pick in bundle["prefight"]["picks"]] == \
-        ["Meld: Darkvision (Persistent)", "Night-Sight Meridian"]
+        ["Meld: Clearsight (Persistent)", "Night-Sight Meridian"]
     assert bundle["senses"]["meld_start"] is None  # the chosen Meld, not a free one besides
 
 
@@ -149,10 +149,10 @@ def test_the_picks_are_paid_and_take_effect_as_the_fight_is_made():
     assert [bundle["prefight"]["chosen"], bundle["senses"]["meld_start"]] == [True, None]
     assert me.resources[QI] == start - 3  # Persistent Meld 2 + Night-Sight Meridian 1
     granted = {condition.data["source"]: condition.data for condition in _senses(me)}
-    assert granted[DARKVISION_PERSISTENT]["range_ft"] == 120 and granted[DARKVISION_PERSISTENT]["concentration"] is False
+    assert granted[CLEARSIGHT_PERSISTENT]["range_ft"] == 120 and granted[CLEARSIGHT_PERSISTENT]["concentration"] is False
     assert me.concentration is None  # both picks are Persistent, or hold no Concentration
     receipt = [e for e in engine.events if e.source_definition_id == prefight.SOURCE and e.event_type == "PASSIVE_TRIGGERED"]
-    assert [e.payload["trigger"] for e in receipt] == ["Cast before the fight: Meld: Darkvision (Persistent), Night-Sight Meridian"]
+    assert [e.payload["trigger"] for e in receipt] == ["Cast before the fight: Meld: Clearsight (Persistent), Night-Sight Meridian"]
     before = len(engine.events)
     engine.state.current_actor_id = FOE
     engine._system_start_turn()  # a later turn casts nothing again

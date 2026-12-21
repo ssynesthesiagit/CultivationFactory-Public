@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.docket"
 QI = "resource:core.qi"
-DARK = ["DARK_BASE_DARKNESS", "TAL_DARK_MELD", "tianxia.talent.dark.rapid_meld_cl_5", "TAL_DARK_PERSISTENT_MELD"]
+DARK = ["DARK_BASE_DARKNESS", "TAL_DARK_MELD", "TAL_DARK_RAPID_MELD", "TAL_DARK_PERSISTENT_MELD"]
 
 SHEET = {
     "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation", "key_ability": "CON"},

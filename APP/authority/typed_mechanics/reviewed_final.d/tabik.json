@@ -357,64 +357,6 @@
     "Merged from sub-bullet rows (one key per pin card)."
    ]
   },
-  "TAL_DARK_NUMBING_DARKNESS": {
-   "text_sha256": "03a9b128d976b8b945139c36bf5c24c3cfc424cf61579e5bc16c246dc9c9b020",
-   "effects": [
-    {
-     "type": "disadvantage",
-     "applies_to": "creatures_in_area",
-     "ability": "none",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:60",
-     "flat": 0,
-     "formula": "none",
-     "on": "Strength, Dexterity, and Constitution checks and saves",
-     "origin": "reviewed",
-     "roll_target": {
-      "abilities": [
-       "STR",
-       "DEX",
-       "CON"
-      ],
-      "against": [],
-      "inside": {
-       "checks": [
-        "STR",
-        "DEX",
-        "CON"
-       ],
-       "saves": [
-        "STR",
-        "DEX",
-        "CON"
-       ]
-      },
-      "kind": "save",
-      "preview": {
-       "group": "strength, dexterity, and constitution checks and saves",
-       "kind": "save"
-      }
-     }
-    }
-   ],
-   "activation": {
-    "economy": "passive",
-    "modifies": null,
-    "requirement": null,
-    "source": "reviewed",
-    "trigger": null
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "FULL"
-  },
   "TAL_DARK_FEARFUL_DARKNESS": {
    "text_sha256": "cf473b43389e7e61bae1ab710d0b32e350bce78b92e9c6a31361f2791b53072e",
    "effects": [

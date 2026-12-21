@@ -614,7 +614,7 @@
    "range": {
     "kind": "feet",
     "feet": 30,
-    "note": "Grows with CL: 60 feet at CL 5 (carried on the grave_sense grant in combat/rules/senses.json)."
+    "note": "Grows with CL: 60 feet at CL 10, 120 feet at CL 15 (carried on the grave_sense grant in combat/rules/senses.json)."
    },
    "duration": {
     "kind": "instant",
