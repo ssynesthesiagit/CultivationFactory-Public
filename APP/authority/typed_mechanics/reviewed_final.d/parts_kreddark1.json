@@ -1,0 +1,36 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "tianxia.talent.dark.pure_darkness_pitch_black#pitch_black": {
+      "text_sha256": "3fc21861ff4a0fc8b014550f16d7b0148bf048c6baefadbbc3b4068cb274778e",
+      "modifier": null,
+      "effects": [],
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 1,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "zone_pair": {
+        "zone": "DARK_BASE_DARKNESS",
+        "with": "tianxia.talent.dark.pure_darkness_pitch_black#pure_darkness"
+      },
+      "activation": {
+        "economy": "passive",
+        "modifies": null,
+        "requirement": "Foundation Realm, CL 5+",
+        "source": "reviewed",
+        "trigger": null
+      },
+      "duration": {
+        "amount": null,
+        "concentration": false,
+        "kind": "instant"
+      },
+      "automation_coverage": "FULL"
+    }
+  }
+}

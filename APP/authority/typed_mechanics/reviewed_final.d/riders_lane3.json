@@ -1389,6 +1389,29 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "psychic"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:111",
+       "origin": "model_v2"
+      },
+      {
        "type": "condition",
        "condition": "charmed",
        "applies_to": "target",
@@ -1435,7 +1458,8 @@
     "concentration": true
    },
    "target": {
-    "text": "One creature bearing your Beauty Mark"
+    "text": "One creature bearing your Beauty Mark",
+    "requires_mark": "Beauty Mark"
    },
    "text_sha256": "75fd4f4e3b6d06817560e251bb3a326d6f67c582be91ae2b6119c69a48e2acb0",
    "min_cl": 5,

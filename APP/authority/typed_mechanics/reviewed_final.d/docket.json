@@ -84,12 +84,6 @@
     "kind": "until_start_of_next_turn"
    }
   },
-  "TAL_DARK_RAPID_MELD": {
-   "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "modifier": null,
-   "effects": [],
-   "automation_coverage": "FULL"
-  },
   "TAL_DARK_PERSISTENT_MELD": {
    "text_sha256": "fb74ead8c6e8888c54001332343d7415b3fa96b91e14acab4081664285e3fa0b",
    "modifier": null,
@@ -197,8 +191,9 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "+1 CP"
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
      }
     ]
    ],

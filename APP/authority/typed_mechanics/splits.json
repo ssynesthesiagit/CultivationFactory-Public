@@ -1,6 +1,6 @@
 {
-  "TAL_YIN_MARKING_A_CREATURE": {
-    "text_sha256": "a016b4753cd22a50afeeacd43fbdf13f15999c00a33f95460cd919ec659e9635",
+  "YIN_BASE_MARK_THE_WANING": {
+    "text_sha256": "401a1a8f908fa69224c689f1edb38af5038fbe1abff8a57a7d20d807c96a9800",
     "reviewer": "claude",
     "reviewed_on": "2026-09-26",
     "abilities": [
@@ -8,91 +8,52 @@
         "key": "mark_the_waning",
         "name": "Mark the Waning",
         "economy": "bonus_action",
+        "text_sha256": "401a1a8f908fa69224c689f1edb38af5038fbe1abff8a57a7d20d807c96a9800",
+        "text_lines": [
+          0,
+          1
+        ],
         "range_ft": 60,
         "effects": [
           {
             "type": "mark",
             "mark": "Waning Mark",
             "applies_to": "target",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:35"
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:33",
+            "duration": {
+              "kind": "until_end_of_your_next_turn"
+            }
           }
         ]
-      },
+      }
+    ]
+  },
+  "YIN_BASE_RECEIVE_OVEREXTENSION": {
+    "text_sha256": "0a118bff3e8636bc67a462071bc737b5343b5eff660f6e0f677398f4fe9a0c23",
+    "reviewer": "claude",
+    "reviewed_on": "2026-09-26",
+    "abilities": [
       {
         "key": "receive_overextension",
         "name": "Receive Overextension",
         "economy": "reaction",
+        "text_sha256": "0a118bff3e8636bc67a462071bc737b5343b5eff660f6e0f677398f4fe9a0c23",
+        "text_lines": [
+          0,
+          1
+        ],
         "effects": [
           {
             "type": "mark",
             "mark": "Waning Mark",
             "applies_to": "attacker",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:35"
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:34",
+            "duration": {
+              "kind": "until_end_of_your_next_turn"
+            }
           }
         ],
         "riders": []
-      },
-      {
-        "key": "withdrawing_thread",
-        "name": "Withdrawing Thread",
-        "economy": "action",
-        "range_ft": 60,
-        "effects": [
-          {
-            "type": "attack",
-            "attack_kind": "cultivation_ranged",
-            "count": 1,
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:35",
-            "on_hit": [
-              {
-                "type": "damage",
-                "applies_to": "target",
-                "dice": {
-                  "count": 1,
-                  "sides": 6
-                },
-                "dice_by_cl": [
-                  [
-                    1,
-                    4,
-                    1,
-                    6
-                  ],
-                  [
-                    5,
-                    10,
-                    2,
-                    6
-                  ],
-                  [
-                    11,
-                    16,
-                    3,
-                    6
-                  ],
-                  [
-                    17,
-                    20,
-                    4,
-                    6
-                  ]
-                ],
-                "damage_types": [
-                  "cold",
-                  "necrotic"
-                ],
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:35"
-              },
-              {
-                "type": "mark",
-                "mark": "Waning Mark",
-                "applies_to": "target",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:35"
-              }
-            ],
-            "on_miss": []
-          }
-        ]
       }
     ]
   },
@@ -8596,7 +8557,7 @@
       },
       {
         "key": "force_the_rising",
-        "name": "Force The Rising",
+        "name": "Force the Rising",
         "economy": "reaction",
         "text_sha256": "c6d7ce471de71d3c7bd5708d0b9cfab12d32586c92639667a5d759a7095588a7",
         "text_lines": [
@@ -8611,7 +8572,7 @@
       },
       {
         "key": "kindle_the_rising",
-        "name": "Kindle The Rising",
+        "name": "Kindle the Rising",
         "economy": "bonus_action",
         "text_sha256": "c6d7ce471de71d3c7bd5708d0b9cfab12d32586c92639667a5d759a7095588a7",
         "text_lines": [
