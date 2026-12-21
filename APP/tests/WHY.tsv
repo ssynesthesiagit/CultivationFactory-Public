@@ -89,7 +89,6 @@ APP/tests/test_check_modes.py	ability check advantage and disadvantage reach the
 APP/tests/test_choice_eligibility_rows.py	both menus serve every printed option, saber gate enforced	APP/combat/gate2_engine.py:legal_candidates
 APP/tests/test_choice_without_buttons.py	choice-less prompts never advertise unanswerable selections	APP/combat/decision_text.py:_build_time_selection
 APP/tests/test_ci_artifact_packaging.py	CI run evidence is packed and oversized evidence fails	ci/finalize_artifacts.py:main
-APP/tests/test_ci_catalog_verification.py	CI refuses a stale or mismatched generated catalog	ci/run_tier.py:verify_catalog
 APP/tests/test_ci_contract.py	CI sorts product, harness and machine failures correctly	ci/run_tier.py
 APP/tests/test_ci_public_shard_pack.py	every requested test file runs in exactly one public shard	ci/public_test_shard.py:pack
 APP/tests/test_ci_source_verification.py	CI source check catches missing, extra or changed source files	ci/verify_source.py:verify
@@ -291,7 +290,7 @@ APP/tests/test_project_permanent_deletion.py	Permanent deletion removes exactly 
 APP/tests/test_prompt_moment_wording.py	Ask-me prompts read as plain English sentences	APP/combat/decision_text.py:_moment_sentence
 APP/tests/test_provider_idempotency_race.py	Concurrent winner rechecked against exact request bytes	APP/ai_provider/service.py:complete_json
 APP/tests/test_provider_transport.py	AI seat replies bounded, errors propagate without retry	APP/agent_seats/providers.py:complete
-APP/tests/test_public_ci_shard_guard.py	Hung public test fails alone, shard still reports	owner order 2026-10-17
+APP/tests/test_public_ci_shard_guard.py	Hung public test fails alone, shard still reports; every test file has a reason row	owner order 2026-10-17
 APP/tests/test_public_scratch_fixtures.py	Public GM sheet fixtures hold no real owner data	owner order 2026-10-17
 APP/tests/test_pulls_and_ranges.py	Pulls push nowhere, ranges match printed feet	APP/factory_authoring/typed_structure.py:derive_forced_movement_directions
 APP/tests/test_qb_generated_gear_preferences.py	Seeded concept gear stays hint, never owner-required	APP/character_creation/service.py:_complete_request
@@ -302,7 +301,6 @@ APP/tests/test_r1i_service_arc.py	Gather Charge offered only to willing recipien
 APP/tests/test_r1i_service_body_charge.py	Black-Claw rider and Storm-Heart paralysis rules at table	APP/combat/tabletop_service.py:act
 APP/tests/test_r4m_check_seam.py	Creature and hazard check modes combine before cancelling	APP/combat/typed_executor.py:check_mode
 APP/tests/test_r4_nail_choices.py	Nail save choices asked, commit only selected effect	APP/combat/tabletop_service.py:act
-APP/tests/test_r6_6_5_aspect_talent_authority.py	character creation offers only real Bible talents, each once	APP/character_builder/service.py:_canonicalize_aspect_talent_options
 APP/tests/test_r6_6_7_1_character_builder_owner_feedback.py	Stage1 prompt bytes preserved, blueprint commit survives restart	APP/stage1/service.py:generate_prompt
 APP/tests/test_r6_6_7_character_builder_intake_catalog.py	Unsaved temporary characters cleaned safely; unfinished builds and drafts survive	APP/app/api.py:cleanup_abandoned_temporary_characters
 APP/tests/test_r6_6_7_combat_presentation_architecture.py	Live fight projection exact; visuals never change mechanics	APP/combat/gate5_service.py:presentation

@@ -109,3 +109,11 @@ def test_node_shards_partition_and_default_to_one_shard():
     files = [f'APP/tests/x{i}.test.mjs' for i in range(30)]
     assert shard.select(files, 0, 1) == sorted(files)
     assert sorted(p for i in range(4) for p in shard.select(files, i, 4)) == sorted(files)
+
+
+def test_every_test_file_has_a_reason_row():
+    app = ROOT / 'APP'
+    files = [*app.glob('tests/**/test_*.py'), *app.glob('tests/**/*.test.mjs'), *app.glob('static/**/*.test.mjs')]
+    rows = {line.split('\t')[0] for line in (app / 'tests/WHY.tsv').read_text().splitlines()}
+    missing = sorted(set(f.relative_to(ROOT).as_posix() for f in files) - rows)
+    assert not missing, f'add a row (file, what it guards, source) to APP/tests/WHY.tsv for: {missing}'
