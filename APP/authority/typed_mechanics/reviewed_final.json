@@ -1,6 +1,6 @@
 {
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
- "note": "Whole typed records checked by hand against their printed text (owner 2026-09-28: 'we need to automate every aspect before another playtest'; tools/build_typed_mechanics_authority.py applies them last, only while text_sha256 matches). Ruin damage is Force (the Unmaking default).",
+ "note": "Whole typed records checked by hand against their printed text (tools/build_typed_mechanics_authority.py applies them last, only while text_sha256 matches). Ruin damage is Force (the Unmaking default).",
  "mechanics": {
   "TAL_UNMAKING_RUIN_CHANNEL": {
    "text_sha256": "112ac5d966cbe728cd476e3d236c757d4209929f90b8437aeb1cd637e1851490",
@@ -74,7 +74,7 @@
   },
   "TAL_VOID_VOID_NEEDLE": {
    "text_sha256": "3b956bdfb25857e31ed7e96f88751927dc42c69ccfbd042029b1ad317b731138",
-   "reviewed_by": "claude 2026-09-28; Codex owner edit 2026-09-30",
+   "reviewed_by": "claude",
    "effects": [],
    "options": [
     {

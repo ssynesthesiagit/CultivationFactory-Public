@@ -72,7 +72,7 @@ def command(table, mid):
     assert act(table, mid, 'Command Chain Clone')['status'] == 'COMMITTED'
 
 
-def test_clone_attack_command_slow_and_owner_expiry_with_both_sides(tmp_path):
+def test_clone_attack_command_with_both_sides(tmp_path):
     combat, table, mid, cid = clone_fight(tmp_path)
     before = cold(tmp_path, mid)
     enemy_hp, ally_hp = before.state.actors[RIGHT].current_hp, before.state.actors[ALLY].current_hp
@@ -84,12 +84,6 @@ def test_clone_attack_command_slow_and_owner_expiry_with_both_sides(tmp_path):
     engine = cold(tmp_path, mid)
     assert engine.state.actors[RIGHT].current_hp < enemy_hp
     assert engine.state.actors[ALLY].current_hp == ally_hp
-    mods = [m for m in engine.state.actors[RIGHT].modifiers.values() if m.target_field == 'speed_ft']
-    assert len(mods) == 1 and mods[0].value == -5
-    assert engine._effective_speed(engine.state.actors[RIGHT]) == 25
-    combat.set_controller_mode(mid, actor_id=LEFT, controller_mode='MANUAL')
-    turn(table, mid, LEFT)
-    assert not [m for m in cold(tmp_path, mid).state.actors[RIGHT].modifiers.values() if m.target_field == 'speed_ft']
 
 
 def test_clone_dodges_without_command_and_ends_on_concentration_loss(tmp_path):

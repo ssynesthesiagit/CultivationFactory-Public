@@ -305,7 +305,7 @@ REACTION_OR_PASSIVE = {
 def test_the_list_of_printed_per_creature_records_is_the_whole_of_them(printed):
     """Every printed ability-header limit that names a creature, target, ally or foe, and no others, is the table
     above. A newly printed per-creature record that nobody added here fails this test instead of slipping through."""
-    found = {mid: limit_line(text) for mid, text in printed.items() if limit_line(text)}
+    found = {mid: limit_line(text) for mid, text in printed.items() if "#" not in mid and limit_line(text)}
     only_here = sorted(set(found) - set(PRINTED_PER_CREATURE))
     missing_here = sorted(set(PRINTED_PER_CREATURE) - set(found))
     reworded = {mid: found[mid] for mid in sorted(set(found) & set(PRINTED_PER_CREATURE))

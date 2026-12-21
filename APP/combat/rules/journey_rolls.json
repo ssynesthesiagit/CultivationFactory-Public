@@ -1,10 +1,10 @@
 {
- "note": "Features that let their owner add a die after the d20 of a journey check (combat/ext/journey_rolls.py). Rows are read from the printed text: sides or a pool die, the cost, the checks it names, and the one-per-roll group.",
+ "note": "Features that let their owner add a die after the d20 of a journey check. Rows are read from the printed text: sides or a pool die, the cost, the checks it names, and the one-per-roll group.",
  "cp_resources": {"qi": "resource:core.qi", "stamina": "resource:core.stamina", "resonance": "resource:core.resonance"},
  "adders": [
-  {"feature": "tianxia.talent.beauty.social_perception_craft#softened_heart", "id": "softened_heart", "sides": 4, "cost": {"cp": 1},
+  {"feature": "tianxia.talent.beauty.social_perception_craft#softened_heart", "id": "softened_heart", "sides": 6, "cost": {"cp": 1},
    "abilities": ["CHA"], "tags_any": ["de_escalate", "mercy", "pause_violence", "surrender", "prevent_cruelty"], "group": "softened_heart",
-   "label": "Softened Heart: spend 1 Cultivation Point to add 1d4"},
+   "label": "Softened Heart: spend 1 Cultivation Point to add 1d6"},
   {"feature": "SECT_STEWARDSHIP_BASE_SECT_CHECK", "id": "merit_die", "sides_from": "resource:sect_stewardship.merit_die_size",
    "cost": {"resource": "resource:sect_stewardship.merit_dice", "amount": 1}, "tags_any": ["sect_check"], "group": "merit",
    "label": "Sect Check: spend 1 Merit Die and add the result"}

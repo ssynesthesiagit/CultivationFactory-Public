@@ -1,13 +1,7 @@
 {
  "access": {
   "minimum_cl": 5,
-  "note": "Technique Forging normally becomes available at Foundation, CL 5. Mortal-Realm forging needs GM permission and is not a normal character option; the Factory never constructs it.",
   "rule_id": "tianxia.forging.access.r1"
- },
- "augment_rules": {
-  "action_economy": "Action-economy upgrades are expensive, usually require Core Formation or higher, and require GM approval.",
-  "hostile_conditions_require_saves": "Hostile conditions require saving throws against the Cultivation Save DC.",
-  "repeat_saves": "Conditions lasting longer than one round normally allow repeat saves at the end of the affected creature's turns."
  },
  "augments": [
   {
@@ -142,15 +136,14 @@
  "authority_classification": "AUTHENTICATED_CANONICAL_SOURCE",
  "backlash": {
   "default_effects": [
-   "lose 1 CP after the technique resolves",
-   "take damage equal to Complexity + PB",
-   "lose the technique for 1 round"
+   "losing 1 CP",
+   "taking Complexity + PB damage",
+   "losing the technique for 1 round"
   ],
   "default_triggers": [
-   "user fails the technique's attack roll or check by 5 or more",
-   "technique is countered, interrupted, or disrupted"
-  ],
-  "not_exhaustion_by_default": true
+   "miss by 5+",
+   "countered"
+  ]
  },
  "base_forms": [
   {
@@ -200,7 +193,7 @@
    "display_name": "Ward",
    "form_id": "ward",
    "starting_cp": 2,
-   "use": "Self or ally within 30 ft; PB Temp HP + Resistance to the technique's damage types for 1 round"
+   "use": "Self or ally within 30 ft; PB Temp HP + Resistance to technique's damage types for 1 round"
   },
   {
    "complexity": 3,
@@ -234,75 +227,68 @@
  "drawback_rules": {
   "maximum_reduction": "pb",
   "minimum_final_cp": 1,
-  "reduce_cp_not_complexity": true,
-  "reject_meaningless": "Reject Drawbacks that do not meaningfully restrict the technique."
+  "reduce_cp_not_complexity": true
  },
  "drawbacks": [
   {
    "cp_reduction": 1,
    "display_name": "Concentration",
    "drawback_id": "concentration",
-   "restriction": "requires Concentration"
+   "restriction": "Concentration"
   },
   {
    "cp_reduction": 1,
    "display_name": "Preparation",
    "drawback_id": "preparation",
-   "restriction": "requires preparation before use"
+   "restriction": "requires prior setup"
   },
   {
    "cp_reduction": 1,
    "display_name": "Long Invocation",
    "drawback_id": "long_invocation",
-   "restriction": "requires a long invocation"
+   "restriction": "Long Invocation"
   },
   {
    "cp_reduction": 1,
    "display_name": "Self-Damage",
    "drawback_id": "self_damage",
-   "restriction": "damages the user"
+   "restriction": "Self-Damage"
   },
   {
    "cp_reduction": 1,
    "display_name": "Restricted Environment",
    "drawback_id": "restricted_environment",
-   "restriction": "usable only in a named environment"
+   "restriction": "Restricted Environment"
   },
   {
    "cp_reduction": 1,
    "display_name": "Material Focus",
    "drawback_id": "material_focus",
-   "restriction": "requires a carried material focus"
+   "restriction": "Material Focus"
   },
   {
    "cp_reduction": 1,
    "display_name": "Once per Short Rest",
    "drawback_id": "once_per_short_rest",
-   "restriction": "usable once per Short Rest"
+   "restriction": "Once per Short Rest"
   },
   {
    "cp_reduction": 1,
    "display_name": "Backlash",
    "drawback_id": "backlash",
-   "restriction": "a concrete failure trigger (miss by 5+ or countered) causes a defined consequence"
+   "restriction": "concrete failure trigger—e.g. miss by 5+ or countered—causes losing 1 CP, taking Complexity + PB damage, or losing the technique for 1 round"
   },
   {
    "cp_reduction": 2,
    "display_name": "Once per Long Rest",
    "drawback_id": "once_per_long_rest",
-   "restriction": "usable once per Long Rest"
+   "restriction": "Once per Long Rest"
   },
   {
    "cp_reduction": 2,
    "display_name": "Exhausting",
    "drawback_id": "exhausting",
-   "restriction": "gives 1 level of Exhaustion after the technique resolves"
-  },
-  {
-   "cp_reduction": 1,
-   "display_name": "Backlash",
-   "drawback_id": "backlash",
-   "restriction": "a defined trigger causes a defined consequence"
+   "restriction": "inflicts 1 level of Exhaustion after resolving"
   }
  ],
  "evolution_states": [
@@ -314,7 +300,6 @@
   "transformed"
  ],
  "forging_check": {
-  "check": "Cultivation Check: d20 + Proficiency Bonus + the key ability modifier of the Path powering the feature",
   "dc": {
    "base": 10,
    "per_aspect": 1,
@@ -335,7 +320,7 @@
   "grant extra full turns",
   "impose hostile conditions without a save",
   "bypass prerequisites",
-  "replace talents the character does not know"
+  "replace talents you do not know"
  ],
  "known_limit": {
   "maximum_known": "pb",
@@ -427,10 +412,9 @@
   "source_notes"
  ],
  "schema_version": "TianxiaFoundry.ForgedTechniqueAuthority.v1",
- "seal_sha256": "fe67bc7a0ee9985309fb547988587261acdfa3e5ca488b02a245036a3006a43a",
+ "seal_sha256": "535b460400dd1dba87af0059b58b8ff64f567044e1b43d68cc31831ba9f8c079",
  "secondary_aspect_effect": {
-  "complexity_per_additional_aspect": 1,
-  "note": "may increase CP cost; the Factory adds no CP for a secondary effect"
+  "complexity_per_additional_aspect": 1
  },
  "sources": {
   "core_rules": {

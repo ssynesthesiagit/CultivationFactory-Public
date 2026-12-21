@@ -317,7 +317,7 @@
      "requires_command": "bonus_action"
     }
    ],
-   "evidence": "Animated Shadow (61_shadow.md:72): the lurk's HP becomes 2 x CL, and it can make 1 weapon or unarmed attack when you use your Bonus Action to command it, using your attack modifier and dealing 1d8 + your key ability modifier Necrotic or Slashing damage"
+   "evidence": "Your Shadow Lurk upgrades to `2 × CL` HP and can make 1 weapon/unarmed attack on your Bonus Action (using your attack mod, dealing `1d8 + key mod` Necrotic/Slashing)."
   },
   "tianxia.talent.death.bone_general": {
    "creature": "corpse_servant",
@@ -326,30 +326,29 @@
     "dice": "1d8",
     "damage_type": "NECROTIC"
    },
-   "evidence": "Bone General: choose two improvements -- +2 AC and Grave Strike deals +1d8 Necrotic damage (default picks)"
+   "evidence": "Grant each *Corpse Servant* two upgrades (`+2 AC`, `+3 × CL` HP, Climb/Swim Speed, `+5 ft` reach, Large size, or `+1d8` Necrotic damage)."
   },
   "tianxia.talent.death.deathless_guard_corpse_command": {
    "creature": "corpse_servant",
    "guard": {
     "dice_by_cl": {
-     "1": "1d8",
-     "11": "2d8",
-     "17": "3d8"
+     "1": "3d8",
+     "11": "2d10"
     },
     "bonus": "pb",
     "range_ft": 5
    },
-   "evidence": "A commanded Corpse Servant may take the Guard action: until your next turn, when a creature within 5 feet of it is hit, its Reaction reduces the damage by 1d8 + PB (2d8 at CL 11, 3d8 at CL 17)"
+   "evidence": "Your *Corpse Servant* can take the Guard action to use its Reaction reducing damage to an adjacent ally by `3d8 + PB` (`2d10` CL 11)."
   },
   "tianxia.talent.spirit_companions.spirit_body": {
    "creature": "bonded_spirit",
    "hp": "2*cl",
-   "evidence": "Spirit Body: additional Hit Points equal to twice your Cultivation Level"
+   "evidence": "Upgrade a Major Spirit's manifestation with **`+2 × CL` HP**"
   },
   "tianxia.talent.talismans.talisman_god_body_heavenly_seals#living_scripture_servitor": {
    "creature": "talisman_spirit",
    "hp": "5*pb",
-   "evidence": "Living Scripture Servitor: the Talisman Spirit's hit points become 10 x your Proficiency Bonus (its own 5 x PB plus these)"
+   "evidence": "Upgrades Talisman Spirit to `10 × PB` HP"
   }
  },
  "creatures": {
@@ -370,16 +369,7 @@
       "BLUDGEONING",
       "SLASHING"
      ],
-     "reach_ft": 5,
-     "on_hit_effects": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -5,
-       "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
-       "evidence": "Hooking Links: When Chain Strike hits, the target's Speed is reduced by 5 feet until the start of your next turn"
-      }
-     ]
+     "reach_ft": 5
     }
    ],
    "specials": [
@@ -1146,7 +1136,7 @@
     "name": "Shell Ward",
     "kind": "ally_damaged",
     "range_ft": 5,
-    "evidence": "Reaction by the Tortoise, trigger: an ally within 5 feet is hit by an attack -- reduce the triggering damage by your Proficiency Bonus (once per round: it is a Reaction)",
+    "evidence": "Reduce the triggering damage by your Proficiency Bonus and grant the ally Half Cover until the start of its next turn.",
     "effects": [
      {
       "type": "damage_modifier",
@@ -1222,7 +1212,7 @@
        "ability": "STR",
        "applies_to": "target",
        "max_size_larger": 1,
-       "evidence": "Coiling Stroke: after hitting a Large or smaller creature, it makes a Strength saving throw; on a failure it is Grappled by the Serpent until the start of your next turn, and it may use its Action to repeat the saving throw to escape",
+       "evidence": "After hitting a Large or smaller creature, it makes a Strength saving throw.",
        "on_fail": [
         {
          "type": "condition",
@@ -1231,7 +1221,7 @@
          "escape_save": "STR",
          "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
          "condition_label": "Grappled by the Serpent",
-         "evidence": "Grappled by the Serpent until the start of your next turn"
+         "evidence": "Grappled by the Serpent until the start of your next turn."
         }
        ],
        "on_success": []

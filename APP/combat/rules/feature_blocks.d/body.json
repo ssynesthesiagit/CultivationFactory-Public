@@ -22,11 +22,9 @@
     "tianxia.talent.berserker.cultivation_sunder_exertion_ruin": {
       "block": "gu_berserker_exertion",
       "covers": [
-        "Cultivation Sunder does not automatically dispel: Domains;",
         "Secret Inheritances;",
         "artifacts;",
-        "Formation cores;",
-        "Realm-defining transformations."
+        "Formation cores;"
       ]
     },
     "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#two_currents_meet": {
@@ -57,7 +55,6 @@
         }
       ],
       "covers": [
-        "Apply this reduction before Resistance.",
         "While active"
       ]
     }

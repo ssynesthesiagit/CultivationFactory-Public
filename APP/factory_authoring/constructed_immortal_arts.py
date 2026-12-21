@@ -313,7 +313,7 @@ def compiler_immortal_art_row(art: Mapping[str, Any], action: Mapping[str, Any])
     attempts = art["refinement"]["attempts"]
     acquisition_record = (
         f"Constructed at CL {art['cl_created']} ({art['realm']}) from {art.get('source_record_id')} "
-        f"with the {aspect_name} Dao Aspect; Refinement DC {art['refinement_dc']} met after "
+        f"with the {aspect_name} Dao Divinity; Refinement DC {art['refinement_dc']} met after "
         f"{len(attempts)} attempt(s); {art['research_days']} research days and {art['material_cost_gp']} gp materials."
     )
     allocation_id = "allocation.immortal_art." + sha256_json({"immortal_art_id": art_id, "event_id": art.get("acquisition_event_id")})[:32]

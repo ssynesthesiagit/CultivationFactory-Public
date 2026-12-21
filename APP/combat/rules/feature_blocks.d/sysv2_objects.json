@@ -42,10 +42,7 @@
    "weapon": "melee",
    "needs_focus": true,
    "multiplier": 2,
-   "label": "Great Destroyer",
-   "covers": [
-    "Great Destroyer: While holding Martial Focus"
-   ]
+   "label": "Great Destroyer"
   },
   "tianxia.talent.berserker.the_blow_heaven_refused_to_receive": {
    "block": "object_damage",
@@ -54,9 +51,6 @@
    "ignore_threshold": true,
    "label": "The Blow Heaven Refused to Receive",
    "covers": [
-    "ignore ordinary object Damage Thresholds",
-    "If the attack strikes an object, structure, or temporary Barrier, deal double total damage.",
-    "The Blow Heaven Refused to Receive does not automatically destroy: artifacts;",
     "Formation cores;",
     "Domains;",
     "Secret Inheritances;",
@@ -91,10 +85,6 @@
    "forbids": [
     "artifact"
    ],
-   "covers": [
-    "This damage ignores ordinary object Damage Thresholds and deals double damage to temporary supernatural Barriers.",
-    "Unmake Barrier does not ignore AC, HP, Immunity, artifact protections, Formation-core protections, Domains, Secret Inheritances, or Realm-defining protections."
-   ],
    "label": "Unmake Barrier"
   },
   "tianxia.talent.void.sovereign_erasure_arts#heaven_emptying_lance": {
@@ -114,9 +104,6 @@
     "structure",
     "unattended"
    ],
-   "covers": [
-    "Structures and unattended objects take double damage."
-   ],
    "label": "Heaven-Opening Judgment"
   },
   "tianxia.talent.stars.core_stellar_arts#falling_star": {
@@ -127,9 +114,6 @@
     "structure",
     "unattended"
    ],
-   "covers": [
-    "Structures and unattended objects take double damage."
-   ],
    "label": "Falling Star"
   },
   "tianxia.talent.stars.sovereign_celestial_arts#heaven_falling_star": {
@@ -139,9 +123,6 @@
    "double_for": [
     "structure",
     "unattended"
-   ],
-   "covers": [
-    "Structures and unattended objects take double damage."
    ],
    "label": "Heaven-Falling Star"
   },
@@ -201,7 +182,6 @@
    ],
    "label": "World-Breaking Rampage",
    "covers": [
-    "World-Breaking Rampage does not automatically destroy: artifacts;",
     "Formation cores;",
     "Domains;",
     "Realm-defining structures."
@@ -244,9 +224,6 @@
    "forbids": [
     "artifact"
    ],
-   "covers": [
-    "Objects, fragile cover, unattended shields, loose barricades, and nonmagical wooden or bone structures in the area may be damaged at the GM's discretion."
-   ],
    "label": "Falling Mountain Judgment"
   },
   "tianxia.talent.barrage.heaven_splitting_line_volley": {
@@ -256,10 +233,6 @@
    "forbids": [
     "artifact"
    ],
-   "covers": [
-    "Objects and temporary Barriers inside take double damage.",
-    "Heaven-Splitting Line does not automatically destroy: artifacts; Formation cores; Realm-defining barriers; Domains; Secret Inheritances."
-   ],
    "label": "Heaven-Splitting Line"
   },
   "tianxia.talent.fire.heaven_piercing_flame_lance": {
@@ -268,10 +241,6 @@
    "double": true,
    "forbids": [
     "artifact"
-   ],
-   "covers": [
-    "Objects and Barriers inside take double damage.",
-    "Heaven-Piercing Flame Lance does not automatically destroy artifacts, Formation cores, Domains, or Secret Inheritances."
    ],
    "label": "Heaven-Piercing Flame Lance"
   },
@@ -292,19 +261,13 @@
    "add_pb_for": [
     "temporary_barrier"
    ],
-   "label": "Void Needle",
-   "covers": [
-    "If the target is a temporary Barrier, reduce its HP by your Proficiency Bonus in addition to the damage dealt."
-   ]
+   "label": "Void Needle"
   },
   "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#heaven_breaks_the_banner": {
    "block": "object_damage",
    "on": "technique",
    "double": true,
-   "label": "Heaven Breaks the Banner",
-   "covers": [
-    "Objects, siege engines, ordinary buildings, and unattended metal structures take double damage."
-   ]
+   "label": "Heaven Breaks the Banner"
   },
   "tianxia.talent.air.heaven_splitting_gale_cutting_storm": {
    "block": "object_damage",

@@ -1,6 +1,6 @@
 {
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
- "note": "Rider lane C9 (2026-09-30, owner: 'i want everything we can automated'): FULL entries for Spirit Companions, Air and Weather abilities whose GM lines now run. Each entry starts from the built typing and changes only the automated lines.",
+ "note": "FULL entries for Spirit Companions, Air and Weather abilities whose GM lines now run. Each entry starts from the built typing and changes only the automated lines.",
  "mechanics": {
   "tianxia.talent.air.flowing_airless_step_sky_step": {
    "effects": [],

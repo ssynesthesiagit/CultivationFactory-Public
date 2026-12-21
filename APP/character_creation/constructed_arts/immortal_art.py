@@ -302,9 +302,6 @@ def load_immortal_art_authority(root_dir: Path) -> dict[str, Any]:
     opening["source"] = bible_provenance(
         opening_section, opening_source_id if isinstance(opening_source_id, str) else None
     )
-    # The sealed file still carries the pre-Bible text; never propagate it.
-    opening.pop("source_text", None)
-    opening.pop("source_text_sha256", None)
     aspects = value.get("aspects")
     if not isinstance(aspects, list) or len(aspects) != 17:
         raise _authority_error("The authority must contain all seventeen active Aspects.")
@@ -321,8 +318,6 @@ def load_immortal_art_authority(root_dir: Path) -> dict[str, Any]:
             raise _authority_error("An Aspect chassis has no pinned Bible section.", aspect=row.get("display_name")) from exc
         source_id = row["source"].get("source_id")
         row["source"] = bible_provenance(section, source_id if isinstance(source_id, str) else None)
-        row.pop("source_text", None)
-        row.pop("source_text_sha256", None)
     shared = value.get("shared_rules")
     if not isinstance(shared, Mapping) or not isinstance(shared.get("realm_thresholds"), list) or not isinstance(shared.get("activation_cp"), Mapping):
         raise _authority_error("The authority lacks required numeric construction tables.")
@@ -844,10 +839,10 @@ def _select_source(authority: Mapping[str, Any], normalized: Mapping[str, Any]) 
     if selected_id is not None:
         selected = by_id[selected_id]
         if not any(row["record_id"] == selected_id for row, _score in eligible):
-            raise _error("IMMORTAL_ART_SOURCE_UNSUPPORTED", "The selected source has no source-backed compatible Dao Aspect.", source_record_id=selected_id)
+            raise _error("IMMORTAL_ART_SOURCE_UNSUPPORTED", "The selected source has no source-backed compatible Dao Divinity.", source_record_id=selected_id)
         return selected, next(score for row, score in eligible if row["record_id"] == selected_id)
     if not eligible:
-        raise _error("IMMORTAL_ART_SOURCE_UNSUPPORTED", "No known source has a source-backed compatible Dao Aspect and complete action surface.")
+        raise _error("IMMORTAL_ART_SOURCE_UNSUPPORTED", "No known source has a source-backed compatible Dao Divinity and complete action surface.")
     eligible.sort(key=lambda item: (item[1], item[0].get("owning_path_id") or "", item[0]["source_package_id"], item[0]["record_id"], hashlib.sha256(f"{normalized['seed']}:{item[0]['record_id']}".encode()).hexdigest()))
     ordinal = int(normalized["art_ordinal"])
     if ordinal >= len(eligible):
@@ -861,10 +856,10 @@ def _select_aspect(authority: Mapping[str, Any], normalized: Mapping[str, Any], 
     if requested is not None:
         aspect = rows.get(requested)
         if aspect is None:
-            raise _error("IMMORTAL_ART_ASPECT_UNSUPPORTED", "The requested Dao Aspect is not active in the sealed authority.", aspect_id=requested)
+            raise _error("IMMORTAL_ART_ASPECT_UNSUPPORTED", "The requested Dao Divinity is not active in the sealed authority.", aspect_id=requested)
         score = _source_score(source["source_tags"], aspect)
         if score is None:
-            raise _error("IMMORTAL_ART_ASPECT_SOURCE_MISMATCH", "The requested Dao Aspect has no source-backed correspondence to the action.", aspect_id=requested)
+            raise _error("IMMORTAL_ART_ASPECT_SOURCE_MISMATCH", "The requested Dao Divinity has no source-backed correspondence to the action.", aspect_id=requested)
         return dict(aspect), score
     # Automatic Aspect selection is constrained by the authenticated source
     # adapter's complete Factor IDs.  Broad tags can correspond to several
@@ -890,7 +885,7 @@ def _select_aspect(authority: Mapping[str, Any], normalized: Mapping[str, Any], 
     if not choices:
         raise _error(
             "IMMORTAL_ART_ASPECT_UNSUPPORTED",
-            "No active Dao Aspect has a sealed Factor authenticated by the source adapter.",
+            "No active Dao Divinity has a sealed Factor authenticated by the source adapter.",
             supported_factor_ids=sorted(supported_factor_ids),
         )
     choices.sort(key=lambda item: (item[1], item[0].get("display_name", ""), hashlib.sha256(f"{normalized['seed']}:{item[0].get('aspect_id')}".encode()).hexdigest()))

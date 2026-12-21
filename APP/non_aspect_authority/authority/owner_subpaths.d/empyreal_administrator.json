@@ -2,7 +2,7 @@
   "schema": "Tianxia.OwnerSubpaths.v1",
   "pack_id": "tianxia.owner.subpaths.empyreal_administrator",
   "pack_version": "1.1.0",
-  "authority_note": "Original Tianxia rules authored for the owner's SOL118 request, 2026-10-04. Forge of Destiny inspires themes only. Open-school adaptation; no claim to an in-setting clan inheritance.",
+  "authority_note": "Original Tianxia rules. Forge of Destiny inspires themes only. Open-school adaptation; no claim to an in-setting clan inheritance.",
   "entries": [
     {
       "canonical_id": "tianxia.subpath.qi.empyreal_administrator",

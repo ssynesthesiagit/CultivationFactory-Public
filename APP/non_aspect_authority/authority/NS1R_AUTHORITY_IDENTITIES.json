@@ -11,16 +11,16 @@
   },
   "files": {
     "Background_Core_Authority_v1.json": {
-      "sha256": "d7e3fa67133ea7e8df1ca53a2b4bc0c801dde5383a4367c321ea10075dc342aa",
-      "size": 35275
+      "sha256": "2c6a835e3f48711350f5ebc4c4d13875c633d870a9acbabc9d2d0e75ae188962",
+      "size": 34687
     },
     "Exact_Named_Method_Foundation_Overrides_v0_6.json": {
       "sha256": "e58850961eacd6393de92703e301eecdf3a0d61bba5432537dc57179f0258d3a",
       "size": 37349
     },
     "Foundation_Runtime_Authority_v0_4C.json": {
-      "sha256": "4e04b8e4e151cb830fe1c85b14fcf83b63aa697d6f5ecfc1f5f1f850089a15d5",
-      "size": 512857
+      "sha256": "7b8280b5bb42c66387293d24f970c910f376265dee23ab5d6b748f02e76c6407",
+      "size": 510457
     },
     "Foundation_Trait_Reference_v0_6.json": {
       "sha256": "9251b4e609f6da69d842f2448f63b1c24a8d597d0e5b0129906d2c0b41afb581",
@@ -59,8 +59,8 @@
       "size": 65413
     },
     "Tianxia_Subpath_Tradition_Index_Master_P2B.json": {
-      "sha256": "aee9a5b3fbbada831c1a80f0e099f8c9608a4fb7a25b961e0af1468ab3b62c78",
-      "size": 1562474
+      "sha256": "093f60f8d5bcd85304c7aeb57418288c0f167e7b58b88b80b3884187a9d0cf0d",
+      "size": 1561254
     },
     "Tianxia_Trait_Provenance_v0_6.schema.json": {
       "sha256": "f7aaa96f4438cef62c9c9fd8951597a431e22dc73d1e67d086569292c9d50f62",

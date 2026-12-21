@@ -3,7 +3,6 @@
   "pack_id": "tianxia.core.character_baseline.owner_r1",
   "rules": [
     {
-      "applicability": "starting Tianxia player character",
       "authority_classification": "AUTHENTICATED_CANONICAL_SOURCE",
       "output_fields": [
         "/character/species"
@@ -17,7 +16,6 @@
       "typed_value": "Human"
     },
     {
-      "applicability": "Human",
       "authority_classification": "AUTHENTICATED_CANONICAL_SOURCE",
       "output_fields": [
         "/character/creature_type"
@@ -31,7 +29,6 @@
       "typed_value": "Humanoid"
     },
     {
-      "applicability": "Human",
       "authority_classification": "AUTHENTICATED_CANONICAL_SOURCE",
       "output_fields": [
         "/character/size"
@@ -45,7 +42,6 @@
       "typed_value": "Medium"
     },
     {
-      "applicability": "Human",
       "authority_classification": "AUTHENTICATED_CANONICAL_SOURCE",
       "output_fields": [
         "/core_stats/speed_ft",
@@ -61,7 +57,6 @@
       "unit": "feet"
     },
     {
-      "applicability": "Creature not wearing armor and with no other applicable AC calculation",
       "authority_classification": "OWNER_RATIFIED_RULE_AMENDMENT",
       "formula": {
         "formula_id": "tianxia.core.baseline.unarmored_ac.owner_r1",
@@ -88,12 +83,11 @@
       "rule_id": "tianxia.core.unarmored_ac.owner_r1",
       "source": {
         "amendment_id": "Tianxia_Core_Character_Baseline_Owner_Amendment_R1",
-        "amendment_sha256": "2dec95e9b8087adf5fe9de4fa13a15c7c8e83ea12130549589ea1519db5290e0",
+        "amendment_sha256": "9d8fa7432bc2f5139381f8aea3bf8e14c690620b1497393ae0b98fb9c38ceaf7",
         "anchor": "/rules/0"
       }
     },
     {
-      "applicability": "All creatures using the ordinary initiative check",
       "authority_classification": "OWNER_RATIFIED_RULE_AMENDMENT",
       "check": {
         "ability": "DEX",
@@ -115,12 +109,12 @@
       "rule_id": "tianxia.core.initiative.owner_r1",
       "source": {
         "amendment_id": "Tianxia_Core_Character_Baseline_Owner_Amendment_R1",
-        "amendment_sha256": "2dec95e9b8087adf5fe9de4fa13a15c7c8e83ea12130549589ea1519db5290e0",
+        "amendment_sha256": "9d8fa7432bc2f5139381f8aea3bf8e14c690620b1497393ae0b98fb9c38ceaf7",
         "anchor": "/rules/1"
       }
     }
   ],
   "schema_version": "TianxiaFoundry.CoreCharacterBaselineAuthorityPack.v1",
-  "seal_sha256": "4b2e81e4f2b6138abd38db88298aa49cab031e06684362ce988f1943bf54df5d",
+  "seal_sha256": "edff607c516a66e78f520f8b1b3b6a7a7803514cb4f070fb7560990916b31da0",
   "version": "1.0.0"
 }

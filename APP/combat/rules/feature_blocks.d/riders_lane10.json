@@ -117,9 +117,6 @@
         "structure",
         "unattended"
       ],
-      "covers": [
-        "Structures and unattended objects take double damage."
-      ],
       "label": "Heaven-Uprooting Staff"
     },
     "tianxia.talent.disease.infection_of_the_cultivation_breath_quarantine_citadel#infection_of_the_cultivation_breath": {
@@ -144,9 +141,6 @@
       "needs": [
         "unattended",
         "fragile"
-      ],
-      "covers": [
-        "Unattended fragile objects may also crack or shatter."
       ],
       "label": "Shattering Chorus"
     },

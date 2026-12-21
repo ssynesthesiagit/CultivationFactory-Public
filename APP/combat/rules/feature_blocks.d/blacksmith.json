@@ -8,13 +8,6 @@
       "block": "blacksmith_forge",
       "kind": "two_beat_temper"
     },
-    "BLACKSMITH_BASE_HAMMER_THE_MARK": {
-      "covers": [
-        "A workpiece cannot exceed your normal Forge Mark limit."
-      ]
-    },
-    "BLACKSMITH_BASE_SET_THE_WORKPIECE": {
-    },
     "tianxia.talent.blacksmith.tempering_sequence": {
       "block": "blacksmith_forge",
       "kind": "tempering_sequence"
@@ -30,12 +23,6 @@
     "tianxia.talent.blacksmith.seven_hammer_revision_quench": {
       "block": "blacksmith_forge",
       "kind": "seven_hammer_revision"
-    },
-    "tianxia.talent.blacksmith.forge_fitted_weapon": {
-    },
-    "tianxia.talent.blacksmith.forge_fitted_armor": {
-    },
-    "tianxia.talent.blacksmith.edge_before_blood_armor_knows_its_owner_temper#armor_knows_its_owner": {
     }
   }
 }

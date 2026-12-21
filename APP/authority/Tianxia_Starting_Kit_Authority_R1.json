@@ -11,8 +11,7 @@
     "catalog": {
       "path": "authority/Tianxia_Mundane_Equipment_Catalog_R1.json",
       "sha256": "a670beb0a823d0c777284b1dd3189918dc60c853004286940e14b03ae3972f96"
-    },
-    "path_kit_design": "docs/plans/EQUIPMENT_AND_TREASURE_DRAFT_2026-09-22.md §3"
+    }
   },
   "wealth": {
     "rule": "Treasure budget = CL budget x Background wealth tier x seeded 1d20 fortune multiplier; the Realm grade cap still applies.",
@@ -634,7 +633,7 @@
             "sides": 20
           },
           "unit": "GT",
-          "note": "The printed kit names coin without an amount; owner ruling 2026-09-22 sets 1d20 Gold Taels."
+          "note": "The printed kit names coin without an amount; the Factory gives 1d20 Gold Taels."
         }
       ],
       "wealth_tier": "wealthy"
@@ -907,7 +906,7 @@
             "sides": 20
           },
           "unit": "GT",
-          "note": "The printed kit names coin without an amount; owner ruling 2026-09-22 sets 1d20 Gold Taels."
+          "note": "The printed kit names coin without an amount; the Factory gives 1d20 Gold Taels."
         },
         {
           "printed": "trade sample",

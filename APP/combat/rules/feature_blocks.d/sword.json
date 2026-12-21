@@ -3,18 +3,14 @@
   "features": {
     "SWORD_BASE_SWORD_BEYOND_HAND": {
       "covers": [
-        "Make a ranged Cultivation Attack.",
-        "Cultivation Level 1-4: 1d10, 5-10: 2d10, 11-16: 3d10, and 17-20: 4d10 damage.",
-        "Choose the damage type when making the attack."
+        "Make a ranged Cultivation Attack."
       ]
     },
     "SWORD_BASE_SWORD_IN_HAND": {
       "covers": [
-        "Replace one attack with one Sword weapon attack.",
         "Deal normal weapon damage plus:",
         "1d8 Slashing or Force damage",
-        "Apply Sword Intent until the start of your next turn.",
-        "Choose the damage type when making the attack."
+        "Apply Sword Intent until the start of your next turn."
       ]
     },
     "SWORD_BASE_SWORD_TRAINING": {
@@ -30,10 +26,7 @@
     "tianxia.talent.sword.severing_flying_formations_sword_step#life_severing_sword": {
       "block": "sword",
       "kind": "life_severing",
-      "keeps_compiling": true,
-      "covers": [
-        "If the target bears your Sword Intent, choose one additional effect: healing it receives is halved instead, it has Disadvantage on its next Concentration saving throw, or it cannot benefit from ordinary regeneration, until the start of your next turn."
-      ]
+      "keeps_compiling": true
     }
   }
 }

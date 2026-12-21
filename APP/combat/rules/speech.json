@@ -1,5 +1,5 @@
 {
- "note": "Abilities that need their user's own voice (a roar, kiai, shout, chant, song, spoken command or Verbal component): a Silenced creature cannot use them (owner 2026-09-29, combat/speech.py). record id -> {name, why (the printed words), options (only these options need it)}. Owner-editable. First list 2026-09-29 from a read of every ability whose text mentions speech (Sound and Music abilities can be performed without a voice, so they are not listed).",
+ "note": "Abilities that need their user's own voice (a roar, kiai, shout, chant, song, spoken command or Verbal component): a Silenced creature cannot use them (combat/speech.py). record id -> {name, why (the printed words), options (only these options need it)}. Owner-editable. (Sound and Music abilities can be performed without a voice, so they are not listed).",
  "needs_voice": {
   "tianxia.talent.air.breath_of_no_distance_world_wind_road_utility": {
    "name": "Breath of No Distance",

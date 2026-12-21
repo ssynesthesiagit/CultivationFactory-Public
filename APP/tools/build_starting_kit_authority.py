@@ -14,11 +14,10 @@ Entry specifications (``BACKGROUND_KITS``):
   "A | B"           closed choice (local model picks; first option is the fallback)
   "@category"       closed choice over a catalog category (see ``CATEGORY_MENUS``)
   "~"               kept verbatim as a trinket (no catalog item, value 0)
-  "coin:1d20:GT"    printed coin with no printed amount: a seeded roll (owner ruling 2026-09-22)
+  "coin:1d20:GT"    printed coin with no printed amount: a seeded roll
 Choice options may themselves be "~text" trinkets.
 
-Path kits follow the 5.5e "choose A or B" pattern (owner-approved draft
-EQUIPMENT_AND_TREASURE_DRAFT_2026-09-22 §3).  Coin is in Copper Cash.
+Path kits follow the 5.5e "choose A or B" pattern.  Coin is in Copper Cash.
 
 Usage:
   python build_starting_kit_authority.py --output authority/Tianxia_Starting_Kit_Authority_R1.json
@@ -199,7 +198,7 @@ BACKGROUND_KITS: dict[str, list[tuple[str, str]]] = {
     ],
 }
 
-# Background wealth (owner direction 2026-09-22): the CL treasure budget is only the
+# Background wealth: the CL treasure budget is only the
 # Factory's centre line; real fortunes vary widely with birth and luck.  The budget is
 # multiplied by the Background's tier and by a seeded 1d20 fortune roll.
 WEALTH_TIERS = {"destitute": 0.25, "poor": 0.5, "modest": 1.0, "comfortable": 2.0, "wealthy": 3.0, "rich": 4.0}
@@ -314,7 +313,7 @@ def resolve_entry(spec: str, printed: str | None, by_name: dict[str, dict], menu
         _, dice, unit = spec.split(":")
         count, sides = (int(part) for part in dice.split("d"))
         entry = {"kind": "coin", "roll": {"count": count, "sides": sides}, "unit": unit,
-                 "note": "The printed kit names coin without an amount; owner ruling 2026-09-22 sets 1d20 Gold Taels."}
+                 "note": "The printed kit names coin without an amount; the Factory gives 1d20 Gold Taels."}
     elif spec == "~":
         entry = {"kind": "trinket"}
     elif "|" in spec:
@@ -375,7 +374,6 @@ def main() -> None:
         },
         "sources": {
             "catalog": {"path": CATALOG_PATH, "sha256": sha256_file(catalog_file)},
-            "path_kit_design": "docs/plans/EQUIPMENT_AND_TREASURE_DRAFT_2026-09-22.md §3",
         },
         "wealth": {
             "rule": "Treasure budget = CL budget x Background wealth tier x seeded 1d20 fortune multiplier; the Realm grade cap still applies.",

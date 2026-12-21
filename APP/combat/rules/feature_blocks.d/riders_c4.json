@@ -17,9 +17,6 @@
     },
     "tianxia.talent.void.core_void_nullification#no_purchase_body": {
       "block": "void_no_purchase",
-      "covers": [
-        "While Void Shell is active the game applies Opportunity Attack Disadvantage and reduces forced movement against you by 10 feet automatically."
-      ],
       "hit_policy": 1
     },
     "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#void_walking_guard": {

@@ -85,7 +85,7 @@
   "foundation.dream_mirror_soul_anchor_v0_2B.false_image_guard": {
     "text_sha256": "c70dfc7ac281d12916239ad9d1ca1735492faab23e8b68726b27ca4a6d07435d",
     "decision": "corrected",
-    "note": "Owner 2026-09-26 review: the reduction is PB plus the cultivation ability modifier (two terms).",
+    "note": "The reduction is PB plus the cultivation ability modifier (two terms).",
     "effects": [
       {
         "type": "damage_modifier",
@@ -116,7 +116,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -136,7 +136,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -154,7 +154,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -174,7 +174,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -192,7 +192,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -218,7 +218,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -230,7 +230,7 @@
     "effects": [],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -248,7 +248,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -268,7 +268,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -286,7 +286,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -306,7 +306,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -326,7 +326,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -346,7 +346,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -369,7 +369,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -389,7 +389,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -401,7 +401,7 @@
     "effects": [],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -422,7 +422,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -434,7 +434,7 @@
     "effects": [],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -455,7 +455,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -467,7 +467,7 @@
     "effects": [],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -487,7 +487,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -515,7 +515,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -527,7 +527,7 @@
     "effects": [],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -548,7 +548,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -571,7 +571,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -590,7 +590,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -602,7 +602,7 @@
     "effects": [],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -622,7 +622,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -642,7 +642,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -659,7 +659,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -679,7 +679,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -699,7 +699,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -721,7 +721,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -743,7 +743,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -762,7 +762,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -781,7 +781,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -799,7 +799,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -812,7 +812,7 @@
     "effects": [],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -831,7 +831,7 @@
     ],
     "riders": [],
     "replaces_parser": true,
-    "note": "R6 (owner 2026-09-26: \"i want all the reactions usable\"): typed from the printed rules text; its trigger now runs.",
+    "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
@@ -854,7 +854,7 @@
       "economy": "reaction",
       "source": "reviewed"
     },
-    "note": "R6 (owner 2026-09-26): was typed as an attack on the attacker; the printed effect negates the incoming attack.",
+    "note": "The printed effect negates the incoming attack.",
     "no_menu_split": true
   },
   "tianxia.talent.retribution.intercepting_strike_guard": {
@@ -873,7 +873,7 @@
       "economy": "reaction",
       "source": "reviewed"
     },
-    "note": "R6 (owner 2026-09-26): was typed as an attack on the attacker; the printed effect negates the incoming attack.",
+    "note": "The printed effect negates the incoming attack.",
     "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sniper.intercepting_shot_reaction_via_ready": {
@@ -892,7 +892,7 @@
       "economy": "reaction",
       "source": "reviewed"
     },
-    "note": "R6 (owner 2026-09-26): was typed as an attack on the attacker; the printed effect negates the incoming attack.",
+    "note": "The printed effect negates the incoming attack.",
     "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.ash.soot_in_the_lungs_ashfall_talent": {

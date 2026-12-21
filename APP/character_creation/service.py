@@ -426,7 +426,7 @@ def _immortal_feature_action(feature_id: str, published_text: str) -> dict[str, 
                 "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:870-885",
                 "Marrow Regeneration",
                 "Normalized Procedure — Marrow Regeneration",
-                "Dao Aspect: Restoration — HP Restoration",
+                "Dao Divinity: Restoration — HP Restoration",
             ],
             "source_mechanics": {"published_section": published_text, "feature_id": feature_id},
         }
