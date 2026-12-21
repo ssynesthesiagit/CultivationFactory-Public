@@ -1043,7 +1043,6 @@ class CoreCatalogImporter:
                 **deepcopy(finding),
                 "compiler_version": authority["compiler_version"],
                 "r6_6_5_source_role": role,
-                "r6_6_5_source_role_reason": finding["source_role_reason"],
                 "r6_6_5_source_citation": deepcopy(finding.get("source_citation") or []),
                 "r6_6_5_selectable_talent": False,
             }
@@ -1057,10 +1056,8 @@ class CoreCatalogImporter:
                 raw=raw,
                 authority="unresolved" if role.startswith("unresolved") else "reference-only",
                 publication_state="reference-only",
-                summary=finding["source_role_reason"],
                 dependencies=[],
                 acquisition_channels=["reference-only"],
-                unresolved_notes=[finding["source_role_reason"]] if role.startswith("unresolved") else [],
                 selected_authority=False,
             )
 

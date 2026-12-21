@@ -355,7 +355,6 @@ def _base_ability_row(row: dict[str, Any]) -> dict[str, Any]:
     # fields while excluding only those QA prose fields from runtime
     # projections and grant locks; the generated registry itself remains
     # untouched and its record commitment is still carried below.
-    result.pop("reason", None)
     result.pop("source_matrix_implementation_path", None)
     source_matrix = result.get("source_matrix")
     if isinstance(source_matrix, dict):

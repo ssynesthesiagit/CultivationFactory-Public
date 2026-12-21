@@ -1307,7 +1307,6 @@ def _compile_insights(
                 "source_text": prerequisite_text,
                 "resolved_relations": prerequisites,
                 "source_terms_preserved": source_prerequisites,
-                "normalization_boundary": "Exact path and Aspect IDs are typed; remaining printed prerequisite text remains source/manual authority.",
             },
             "repeatable_maximum": _repeatable_maximum({"repeatable": repeatable}),
             "ability_option_requirements": deepcopy(ability_options),
@@ -1574,9 +1573,7 @@ def _compile_aspect_base_ability_authority(
                 "packet_type": packet_payload.get("packet_type") or "source_verified_base_ability_packet",
                 "confirmed_selectable_talent": False,
                 "owner_selectable_output": False,
-                "reason": f"Pinned Bible base ability component in {rel_path}.",
                 "source_refs": source_refs,
-                "source_context": {"declared_source_refs": list(source_refs)},
                 "source_component_name": component["component_name"],
                 "source_component_structured_fields": deepcopy(source_fields["source_component_structured_fields"]),
                 "legacy_source_rows": legacy_source_rows,
@@ -1585,6 +1582,7 @@ def _compile_aspect_base_ability_authority(
             })
             packet_payload.pop("owner_ruling", None)
             packet_payload.pop("owner_ruling_id", None)
+            packet_payload.pop("source_context", None)
             packet = committed(packet_payload)
 
             if runtime_component_id in resolved_by_runtime_id:
@@ -1610,12 +1608,11 @@ def _compile_aspect_base_ability_authority(
                         enriched[field] = deepcopy(packet_payload[field])
                 enriched["source_provenance"] = deepcopy(source_fields["source_provenance"])
                 enriched["source_refs"] = source_refs
-                enriched["source_context"] = deepcopy(packet_payload["source_context"])
-                enriched["reason"] = packet_payload["reason"]
                 for field, value in _aspect_base_contract().items():
                     enriched[field] = value
                 enriched.pop("owner_ruling", None)
                 enriched.pop("owner_ruling_id", None)
+                enriched.pop("source_context", None)
                 enriched_rows[str(legacy_row.get("candidate_record_id"))] = committed(enriched)
 
         for row in base_abilities:
@@ -2499,13 +2496,12 @@ def _compile_prerequisites(
             "predicate_id": f"implicit:{talent_id}:minimum_cl",
             "clause_id": None, "alternative_id": None, "scope": "acquisition",
             "kind": "minimum_cl", "value": minimum_cl, "resolution_status": "resolved",
-            "source_basis": "strictest explicit numeric/realm constraint or exact authored realm-section entry CL",
         },
         {
             "predicate_id": f"implicit:{talent_id}:owning_aspect",
             "clause_id": None, "alternative_id": None, "scope": "acquisition",
             "kind": "owning_aspect", "target_id": aspect_id, "display_name": aspect_name,
-            "resolution_status": "resolved", "source_basis": "exact Aspect section containment",
+            "resolution_status": "resolved",
         },
     ]
     compiled_clauses: list[dict[str, Any]] = []
@@ -3090,7 +3086,6 @@ def build(source_root: Path, output_root: Path) -> dict[str, Any]:
                 "kind": "acquisition_provenance", "value": draft["access_category"],
                 "resolution_status": "resolved",
                 "owner_reason": f"{draft['access_category']} content requires exact acquisition provenance.",
-                "source_basis": "authenticated access classification on the canonical Talent record",
             })
         aliases: list[str] = []
         talent_citation = draft["bible_citation"]
@@ -3246,7 +3241,7 @@ def build(source_root: Path, output_root: Path) -> dict[str, Any]:
             quarantine.append(committed({
                 "candidate_record_id": row["candidate_record_id"], "display_name": row["display_name"],
                 "source_label": row.get("source_label"), "status": "QUARANTINED_EXACT_DECISION_REQUIRED",
-                "reason": row.get("reason"), "source_context": row.get("source_context"),
+                "source_context": row.get("source_context"),
                 "resolution_attempt": "Exact source identity was not uniquely established; normalized display-name equality is insufficient.",
             }))
 
@@ -3346,7 +3341,6 @@ def build(source_root: Path, output_root: Path) -> dict[str, Any]:
         payload.update({
             "cat1_classification": "BASE_ASPECT_ABILITY",
             "qa2_prior_classification": "aspect_base_ability",
-            "reason": f"Exact source path places this heading under Base Abilities at authenticated compendium line {heading.line}.",
             "full_description": exact_text,
             "action_type": labels.get(normalize("Action Type")),
             "factory_combat_bucket": labels.get(normalize("Factory Combat Bucket")),
@@ -3364,7 +3358,7 @@ def build(source_root: Path, output_root: Path) -> dict[str, Any]:
     base_alias_target = "DARK_BASE_DARKNESS"
     base_abilities: list[dict[str, Any]] = []
     for raw in raw_base_abilities:
-        payload = {key: value for key, value in raw.items() if key != "record_commitment_sha256"}
+        payload = {key: value for key, value in raw.items() if key not in ("record_commitment_sha256", "source_context")}
         payload["source_row_id"] = raw["candidate_record_id"]
         payload["runtime_component_id"] = base_alias_target if raw["candidate_record_id"] == base_alias_source else raw["candidate_record_id"]
         payload["runtime_alias_of"] = base_alias_target if raw["candidate_record_id"] == base_alias_source else None
@@ -3372,7 +3366,6 @@ def build(source_root: Path, output_root: Path) -> dict[str, Any]:
     base_aliases = [committed({
         "legacy_id": base_alias_source, "canonical_component_id": base_alias_target,
         "migration_kind": "AUTOMATIC_BASE_COMPONENT_ALIAS",
-        "reason": "Both exact source rows identify the same Dark — Darkness automatic base component; source provenance is preserved while runtime/UI grant once.",
         "source_row_count_preserved": 2,
     })]
     migrations.append({
@@ -3436,7 +3429,7 @@ def build(source_root: Path, output_root: Path) -> dict[str, Any]:
     legacy_non_talent_findings = [committed({
         "record_id": row["record_id"], "display_name": row["display_name"],
         "legacy_source_aspect_name": row["aspect_name"], "source_role": row["classification"],
-        "source_role_reason": row["reason"], "source_citation": list(row.get("declared_source_refs") or []),
+        "source_citation": list(row.get("declared_source_refs") or []),
         "source_path": row["source_citation"]["path"], "source_hash": row["source_citation"]["file_sha256"],
         "source_anchor": f"record:{row['record_id']}",
     }) for row in sorted(legacy_manifest["records"].values(), key=lambda item: item["record_id"]) if not row.get("selectable_talent")]

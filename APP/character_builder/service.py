@@ -643,8 +643,7 @@ class CharacterBuilderService:
             current_core = current_core_pack(conn) or {}
             rows = conn.execute(
                 """SELECT record_id,display_name,content_type,
-                          json_extract(data_json, '$.compatibility.factory.raw_projection.raw_record.r6_6_5_source_role') AS source_role,
-                          json_extract(data_json, '$.compatibility.factory.raw_projection.raw_record.r6_6_5_source_role_reason') AS source_role_reason
+                          json_extract(data_json, '$.compatibility.factory.raw_projection.raw_record.r6_6_5_source_role') AS source_role
                    FROM catalog_records
                    WHERE pack_id=? AND pack_version=? AND selected_authority=0
                      AND json_extract(data_json, '$.compatibility.factory.raw_projection.raw_record.r6_6_5_source_role') IS NOT NULL
@@ -657,7 +656,7 @@ class CharacterBuilderService:
                 "name": row["display_name"],
                 "content_type": row["content_type"],
                 "source_role": row["source_role"],
-                "finding": row["source_role_reason"] or "This prior flat selection is not a source-authorized generic Talent.",
+                "finding": "This prior flat selection is not a source-authorized generic Talent.",
                 "resolution": "Remove or replace manually; no automatic substitution was performed.",
             }
             for row in rows

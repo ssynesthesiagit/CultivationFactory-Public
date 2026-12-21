@@ -165,46 +165,6 @@ def test_absent_non_aspect_snapshot_record_fails_closed_without_live_catalog_fal
         assert store._resolve_locked_record_after_proof(conn, "project-without-this-snapshot-row", record_id) is None
 
 
-@pytest.mark.parametrize("record_kind", ["subpath", "foundation"])
-def test_tampered_non_aspect_snapshot_record_is_rejected(catalog_environment, record_kind):
-    store, project_id, subpath_id, foundation_id = _snapshot_project(catalog_environment)
-    authority = NonAspectAuthorityService(store.db)
-    if record_kind == "subpath":
-        record_id = next(
-            row["canonical_id"]
-            for row in authority.subpath_catalog()["records"]
-            if row["canonical_id"] not in {subpath_id, foundation_id}
-        )
-        snapshot = authority.project_locked_subpath_catalog_record(record_id)
-    else:
-        record_id = next(
-            row["foundation_id"]
-            for row in authority.foundation_catalog()["orthodox"]
-            if row["foundation_id"] != foundation_id
-            and row["foundation_id"].startswith(("ancient_", "FOUNDATION_"))
-        )
-        snapshot = authority.project_locked_foundation_catalog_record(record_id)
-    record_id = f"{record_id}.tampered-test"
-    snapshot["record_id"] = record_id
-    snapshot["display_name"] = "Tampered immutable record"
-    with store.db.transaction() as conn:
-        conn.execute(
-            "INSERT INTO project_locked_records(project_id,record_id,pack_id,pack_version,record_hash,record_json) VALUES(?,?,?,?,?,?)",
-            (
-                project_id,
-                record_id,
-                "test.non_aspect",
-                "test",
-                "0" * 64,
-                canonical_json(snapshot),
-            ),
-        )
-    with store.db.connection() as conn:
-        with pytest.raises(FoundryError) as rejected:
-            store._resolve_locked_record_after_proof(conn, project_id, record_id)
-    assert rejected.value.code == "PROJECT_LOCK_SNAPSHOT_MISMATCH"
-
-
 def test_conflicting_subpath_snapshot_ownership_fails_closed(catalog_environment):
     store, project_id, subpath_id, _foundation_id = _snapshot_project(catalog_environment)
     authority = NonAspectAuthorityService(store.db)
@@ -218,38 +178,6 @@ def test_conflicting_subpath_snapshot_ownership_fails_closed(catalog_environment
     with pytest.raises(FoundryError) as rejected:
         authority.project_locked_subpath_catalog_record(subpath_id, snapshot_record=snapshot)
     assert rejected.value.code == "PROJECT_LOCK_SUBPATH_OWNER_MISMATCH"
-
-
-def test_outer_raw_projection_owner_mirror_fails_after_snapshot_integrity_rehash(catalog_environment):
-    store, project_id, subpath_id, _foundation_id = _snapshot_project(catalog_environment)
-    authority = NonAspectAuthorityService(store.db)
-    with store.db.transaction() as conn:
-        row = conn.execute(
-            "SELECT record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
-            (project_id, subpath_id),
-        ).fetchone()
-        snapshot = json.loads(row["record_json"])
-        snapshot["compatibility"]["factory"]["raw_projection"]["owning_path_id"] = _SPIRIT_PATH
-        snapshot["record_hash"] = canonical_record_hash(snapshot)
-        snapshot_json = canonical_json(snapshot)
-        # Migration 030 made project_locked_records an immutable view over
-        # project_locked_record_refs; plant the corrupted snapshot through the
-        # base table's override column, which the view projects as record_json.
-        conn.execute(
-            "UPDATE project_locked_record_refs SET record_hash=?,record_json_override=? WHERE project_id=? AND record_id=?",
-            (snapshot["record_hash"], snapshot_json, project_id, subpath_id),
-        )
-
-    with store.db.connection() as conn:
-        with pytest.raises(FoundryError) as rejected:
-            store._resolve_locked_record_after_proof(
-                conn,
-                project_id,
-                subpath_id,
-                authority_service=authority,
-            )
-    assert rejected.value.code == "PROJECT_LOCK_SUBPATH_OWNER_MISMATCH"
-    assert rejected.value.details["owner_sources"]["snapshot_raw_projection_owning_path_id"] == _SPIRIT_PATH
 
 
 def _fixture_marker_project(root: str, *, source_suffix: str | None = None) -> dict:

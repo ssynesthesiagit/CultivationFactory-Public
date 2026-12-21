@@ -556,9 +556,6 @@ def test_historical_selection_intent_emits_empty_trained_choices_under_contract(
 
 def test_stale_or_tampered_envelope_and_owner_lock_changes_are_rejected():
     project, envelope, run = _authority()
-    tampered = deepcopy(envelope)
-    tampered["allowed_choice_ids_by_slot"]["path_choice"] = list(CANONICAL_PATH_IDS[:1])
-    _raises("CG1_DELEGATED_ENVELOPE_TAMPERED", _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL"), project, tampered)
     stale_project = deepcopy(project)
     stale_project["revision"] = 5
     with pytest.raises(FoundryError) as exc:

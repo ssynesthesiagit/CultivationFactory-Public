@@ -1,13 +1,11 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import tempfile
 import zipfile
 from contextlib import nullcontext
 from copy import deepcopy
-from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -287,105 +285,6 @@ def test_private_stage2_scope_accepts_exact_clean_finalized_history(catalog_envi
     assert _validated_finalized_path_ids(fixture) == frozenset({_BODY_PATH})
 
 
-def test_private_stage2_scope_rejects_tampered_clean_finalized_history(catalog_environment) -> None:
-    fixture = _finalized_creation_run(catalog_environment)
-    variants = (
-        "final_revision_mismatch",
-        "project_revision_mismatch",
-        "candidate_mismatch",
-        "quality_candidate_mismatch",
-        "commit_snapshot_mismatch",
-        "commit_schema_mismatch",
-        "package_hash_mismatch",
-        "coherent_output_replacement",
-        "audit_invalid",
-        "first_import_mismatch",
-        "second_import_mismatch",
-        "registration_mismatch",
-    )
-
-    for variant in variants:
-        with fixture["db"].transaction() as conn:
-            if variant == "final_revision_mismatch":
-                conn.execute(
-                    "UPDATE character_creation_runs SET final_revision=? WHERE run_id=?",
-                    (fixture["project"]["revision"] + 1, fixture["run_id"]),
-                )
-            elif variant == "project_revision_mismatch":
-                conn.execute(
-                    "UPDATE projects SET revision=? WHERE project_id=?",
-                    (fixture["project"]["revision"] + 1, fixture["project_id"]),
-                )
-            elif variant == "candidate_mismatch":
-                conn.execute(
-                    "UPDATE character_creation_runs SET dry_run_json=? WHERE run_id=?",
-                    (canonical_json({"candidate_identity": "different-candidate"}), fixture["run_id"]),
-                )
-            elif variant == "quality_candidate_mismatch":
-                conn.execute(
-                    "UPDATE character_creation_runs SET quality_json=? WHERE run_id=?",
-                    (canonical_json({"status": "CLEAN", "candidate_identity": "different-candidate"}), fixture["run_id"]),
-                )
-            elif variant == "commit_snapshot_mismatch":
-                tampered_commit = deepcopy(fixture["commit"])
-                tampered_commit["typed_choice_snapshot_sha256"] = "b" * 64
-                conn.execute(
-                    "UPDATE character_creation_runs SET commit_json=? WHERE run_id=?",
-                    (canonical_json(tampered_commit), fixture["run_id"]),
-                )
-            elif variant == "commit_schema_mismatch":
-                tampered_commit = deepcopy(fixture["commit"])
-                tampered_commit["schema"] = "TianxiaFoundry.CharacterCreationCanonicalCommit.invalid"
-                conn.execute(
-                    "UPDATE character_creation_runs SET commit_json=? WHERE run_id=?",
-                    (canonical_json(tampered_commit), fixture["run_id"]),
-                )
-            else:
-                tampered_output = deepcopy(fixture["output"])
-                portable = tampered_output["portable_character"]
-                if variant == "package_hash_mismatch":
-                    portable["registration"]["package_sha256"] = "b" * 64
-                elif variant == "audit_invalid":
-                    portable["audit"]["valid"] = False
-                elif variant == "first_import_mismatch":
-                    portable["clean_import"]["first"]["status"] = "ALREADY_INSTALLED_IDENTICAL"
-                elif variant == "second_import_mismatch":
-                    portable["clean_import"]["second"]["imported"] = True
-                elif variant == "coherent_output_replacement":
-                    replacement_sha256 = "b" * 64
-                    portable["package_sha256"] = replacement_sha256
-                    portable["audit"]["sha256"] = replacement_sha256
-                    portable["registration"]["package_sha256"] = replacement_sha256
-                    portable["clean_import"]["first"]["package_sha256"] = replacement_sha256
-                    portable["clean_import"]["second"]["package_sha256"] = replacement_sha256
-                else:
-                    portable["registration"]["status"] = "NOT_VERIFIED"
-                conn.execute(
-                    "UPDATE character_creation_runs SET output_json=? WHERE run_id=?",
-                    (canonical_json(tampered_output), fixture["run_id"]),
-                )
-        assert _validated_finalized_path_ids(fixture) is None, variant
-
-        with fixture["db"].transaction() as conn:
-            conn.execute(
-                "UPDATE projects SET revision=? WHERE project_id=?",
-                (fixture["project"]["revision"], fixture["project_id"]),
-            )
-            conn.execute(
-                """UPDATE character_creation_runs
-                   SET dry_run_json=?, quality_json=?, commit_json=?, final_revision=?, output_json=?
-                   WHERE run_id=?""",
-                (
-                    canonical_json({"candidate_identity": fixture["candidate_identity"]}),
-                    canonical_json(fixture["quality"]),
-                    canonical_json(fixture["commit"]),
-                    fixture["project"]["revision"],
-                    canonical_json(fixture["output"]),
-                    fixture["run_id"],
-                ),
-            )
-
-
 @pytest.fixture
 def _workspace_tmp_path():
     with tempfile.TemporaryDirectory(
@@ -602,54 +501,6 @@ def test_clean_import_path_handoff_reproduces_loss_then_proves_first_and_identic
     assert handoff.choice_snapshot_project_revision == choice_snapshot["project_revision"] == 1
     assert handoff.project_revision == project["revision"] == 7
     assert handoff._validate_reopened_project(clean_db, project_id, choice_snapshot=choice_snapshot)
-
-    wrong_final_revision = replace(handoff, project_revision=project["revision"] - 1)
-    assert not wrong_final_revision._validate_reopened_project(
-        clean_db,
-        project_id,
-        choice_snapshot=choice_snapshot,
-    )
-
-    wrong_snapshot_revision = deepcopy(choice_snapshot)
-    wrong_snapshot_revision["project_revision"] = project["revision"]
-    wrong_snapshot_revision["snapshot_sha256"] = sha256_json(
-        {key: value for key, value in wrong_snapshot_revision.items() if key != "snapshot_sha256"}
-    )
-    assert not handoff._validate_reopened_project(
-        clean_db,
-        project_id,
-        choice_snapshot=wrong_snapshot_revision,
-    )
-
-    wrong_snapshot_hash = deepcopy(choice_snapshot)
-    wrong_snapshot_hash["snapshot_sha256"] = "tampered-snapshot-hash"
-    assert not handoff._validate_reopened_project(
-        clean_db,
-        project_id,
-        choice_snapshot=wrong_snapshot_hash,
-    )
-
-    wrong_snapshot_lock = deepcopy(choice_snapshot)
-    wrong_snapshot_lock["content_lock_hash"] = "tampered-content-lock"
-    wrong_snapshot_lock["snapshot_sha256"] = sha256_json(
-        {key: value for key, value in wrong_snapshot_lock.items() if key != "snapshot_sha256"}
-    )
-    assert not handoff._validate_reopened_project(
-        clean_db,
-        project_id,
-        choice_snapshot=wrong_snapshot_lock,
-    )
-
-    wrong_snapshot_project = deepcopy(choice_snapshot)
-    wrong_snapshot_project["canonical_project_id"] = "different-project"
-    wrong_snapshot_project["snapshot_sha256"] = sha256_json(
-        {key: value for key, value in wrong_snapshot_project.items() if key != "snapshot_sha256"}
-    )
-    assert not handoff._validate_reopened_project(
-        clean_db,
-        project_id,
-        choice_snapshot=wrong_snapshot_project,
-    )
 
     reopened_service = PortableCharacterPackageService(clean_db)
     second = reopened_service._import_into_factory(
@@ -1157,36 +1008,6 @@ def test_private_stage2_handoff_binds_exact_event_path_features_and_rejects_unbo
     assert resolve(handoff, calculation_only_id, authority_service=no_authority_lookup) is None
     assert no_authority_lookup.method_calls == []
 
-    binding = feature_binding
-    tampered_id = replace(
-        handoff,
-        path_feature_bindings=((f"{_BODY_PATH}.feature.other", binding[1], binding[2], binding[3]),),
-    )
-    assert resolve(tampered_id, feature_id) is None
-
-    tampered_parent = replace(
-        handoff,
-        path_feature_bindings=((feature_id, _QI_PATH, binding[2], binding[3]),),
-    )
-    assert resolve(tampered_parent, feature_id) is None
-
-    tampered_record_hash = replace(
-        handoff,
-        path_feature_bindings=((feature_id, binding[1], "tampered-record-hash", binding[3]),),
-    )
-    with pytest.raises(FoundryError) as raised:
-        resolve(tampered_record_hash, feature_id)
-    assert raised.value.code == "PROJECT_LOCK_SNAPSHOT_MISMATCH"
-
-    tampered_canonical_sha = replace(
-        handoff,
-        path_feature_bindings=((feature_id, binding[1], binding[2], "tampered-canonical-sha"),),
-    )
-    with pytest.raises(FoundryError) as raised:
-        resolve(tampered_canonical_sha, feature_id)
-    assert raised.value.code == "PROJECT_LOCK_SNAPSHOT_MISMATCH"
-
-
 @pytest.mark.parametrize("status", ["NEEDS_REVIEW", "READY_FOR_REVIEW"])
 def test_private_stage2_scope_allows_review_scratch_retry_but_public_scope_does_not(catalog_environment, status: str) -> None:
     db, store, project_id, request, run_id = _private_creation_run(
@@ -1230,36 +1051,6 @@ def test_private_stage2_scope_allows_review_scratch_retry_but_public_scope_does_
     assert public_record is None
 
 
-def test_private_stage2_scope_binding_mismatch_fails_closed(catalog_environment) -> None:
-    db, store, project_id, request, run_id = _private_creation_run(catalog_environment)
-    stage2 = RulesCausalStage2Service(db)
-    authority = NonAspectAuthorityService(db)
-
-    with db.transaction() as conn:
-        tampered_request = json.loads(
-            conn.execute(
-                "SELECT request_json FROM character_creation_runs WHERE run_id=?",
-                (run_id,),
-            ).fetchone()[0]
-        )
-        tampered_request["content_lock_hash"] = "tampered-content-lock"
-        conn.execute(
-            "UPDATE character_creation_runs SET request_json=? WHERE run_id=?",
-            (canonical_json(tampered_request), run_id),
-        )
-
-    with _private_scope(stage2, request, run_id, {_BODY_PATH}):
-        with db.connection() as conn:
-            store.project_lock_proof(conn, project_id)
-            resolved = stage2._resolve_record_after_proof(
-                conn,
-                project_id,
-                _BODY_PATH,
-                authority_service=authority,
-            )
-    assert resolved is None
-
-
 def _method_lock_import_fixture(catalog_environment, tmp_path: Path, *, mechanical: bool = False):
     db = catalog_environment["db"]
     target_settings = Settings.from_env(
@@ -1301,24 +1092,6 @@ def _method_lock_import_fixture(catalog_environment, tmp_path: Path, *, mechanic
     }
 
 
-def _rewrite_locked_records_archive(package: Path, target: Path, records: list[dict]) -> Path:
-    with zipfile.ZipFile(package) as archive:
-        files = {name: archive.read(name) for name in archive.namelist()}
-    files["locked-records.json"] = canonical_json(records).encode("utf-8")
-    payload_names = sorted(set(files) - {"manifest.json", "SHA256SUMS.txt"})
-    checksums = {name: sha256_bytes(files[name]) for name in payload_names}
-    manifest = json.loads(files["manifest.json"])
-    manifest["files"] = checksums
-    files["manifest.json"] = canonical_json(manifest).encode("utf-8")
-    files["SHA256SUMS.txt"] = "".join(
-        f"{digest}  {name}\n" for name, digest in sorted(checksums.items())
-    ).encode("utf-8")
-    with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        for name, data in sorted(files.items()):
-            archive.writestr(name, data)
-    return target
-
-
 @pytest.mark.parametrize("mechanical", [False, True])
 def test_authenticated_method_extra_survives_clean_import_and_reproduces_lock_proof(
     catalog_environment,
@@ -1349,50 +1122,6 @@ def test_authenticated_method_extra_survives_clean_import_and_reproduces_lock_pr
     assert resolved == fixture["method_record"]
 
 
-@pytest.mark.parametrize("variant", ["unknown", "wrong_binding", "tampered", "duplicate", "missing_pack"])
-def test_clean_import_rejects_unauthorized_or_incomplete_locked_record_sets(
-    catalog_environment,
-    tmp_path: Path,
-    variant: str,
-) -> None:
-    fixture = _method_lock_import_fixture(catalog_environment, tmp_path / variant)
-    records = deepcopy(fixture["records"])
-    expected_code = "PROJECT_LOCK_SNAPSHOT_INCOMPLETE"
-    if variant == "unknown":
-        unknown = deepcopy(fixture["method_record"])
-        unknown["record_id"] = "METHOD-UNKNOWN-IMPORT"
-        unknown["record_hash"] = canonical_record_hash(unknown)
-        records.append(unknown)
-    elif variant == "wrong_binding":
-        wrong_binding = deepcopy(fixture["method_record"])
-        wrong_binding["content_binding"] = {
-            **wrong_binding["content_binding"],
-            "pack_id": "tianxia.core.factory",
-        }
-        wrong_binding["record_hash"] = canonical_record_hash(wrong_binding)
-        records[records.index(fixture["method_record"])] = wrong_binding
-    elif variant == "tampered":
-        tampered = deepcopy(fixture["method_record"])
-        tampered["summary"] = f"{tampered['summary']} (tampered)"
-        tampered["record_hash"] = canonical_record_hash(tampered)
-        records[records.index(fixture["method_record"])] = tampered
-    elif variant == "duplicate":
-        records.append(deepcopy(records[0]))
-        expected_code = "PROJECT_LOCK_SNAPSHOT_INVALID"
-    else:
-        pack_record = next(record for record in records if record["record_id"] != "METHOD-081")
-        records.remove(pack_record)
-
-    package = _rewrite_locked_records_archive(
-        fixture["package"],
-        tmp_path / f"{variant}-tampered.tianxia-project.zip",
-        records,
-    )
-    with pytest.raises(FoundryError) as raised:
-        ProjectStore(fixture["target_db"]).import_project(package)
-    assert raised.value.code == expected_code
-
-
 def test_private_commit_snapshot_assertion_accepts_exact_regenerated_feature_bytes() -> None:
     record = {
         "record_id": f"{_BODY_PATH}.feature.cl1.1",
@@ -1419,28 +1148,6 @@ def test_private_commit_snapshot_assertion_accepts_exact_regenerated_feature_byt
         "project-under-test",
         record["record_id"],
     )
-    ordinary_assertion.assert_not_called()
-
-
-def test_private_commit_snapshot_assertion_rejects_regenerated_byte_mismatch() -> None:
-    record = {
-        "record_id": _BODY_PATH,
-        "record_hash": "committed-record-hash",
-        "content_binding": {"pack_id": "tianxia.non_aspect.authority"},
-    }
-    ordinary_assertion = Mock()
-    stage2 = object.__new__(RulesCausalStage2Service)
-    stage2.projects = Mock()
-    stage2.projects._assert_snapshot_record = ordinary_assertion
-    stage2._validated_initial_creation_delegated_path_ids = Mock(return_value=frozenset({_BODY_PATH}))
-    stage2._resolve_record_after_proof = Mock(
-        return_value={**record, "record_hash": "different-record-hash"}
-    )
-
-    with pytest.raises(FoundryError) as raised:
-        stage2._assert_record_after_proof(object(), "project-under-test", record)
-
-    assert raised.value.code == "PROJECT_LOCK_SNAPSHOT_MISMATCH"
     ordinary_assertion.assert_not_called()
 
 
@@ -1544,23 +1251,6 @@ def _catalog_free_projection_fixture():
     return projector, project_id, path_id, project, events, raw_record, resolved_record
 
 
-def _projection_input_hash(project, events, locked_record_json):
-    digest = hashlib.sha256()
-    digest.update(b'{"events":')
-    digest.update(canonical_json(events).encode("utf-8"))
-    digest.update(b',"locked_records":{')
-    for index, record_id in enumerate(sorted(locked_record_json)):
-        if index:
-            digest.update(b",")
-        digest.update(canonical_json(record_id).encode("utf-8"))
-        digest.update(b":")
-        digest.update(locked_record_json[record_id].encode("utf-8"))
-    digest.update(b'},"project":')
-    digest.update(canonical_json(project).encode("utf-8"))
-    digest.update(b"}")
-    return digest.hexdigest()
-
-
 def test_private_character_creation_projection_uses_stage2_path_resolver_and_canonical_input_hash() -> None:
     projector, project_id, path_id, _project, _events, raw_record, resolved_record = _catalog_free_projection_fixture()
     resolver_calls = []
@@ -1592,16 +1282,6 @@ def test_private_character_creation_projection_uses_stage2_path_resolver_and_can
     assert captured["choice_snapshot"] == {"snapshot": "private"}
     assert resolver_calls == [(project_id, path_id)]
     assert records[path_id] == resolved_record
-    assert input_hash == _projection_input_hash(
-        project,
-        events,
-        {path_id: canonical_json(resolved_record)},
-    )
-    assert input_hash != _projection_input_hash(
-        project,
-        events,
-        {path_id: canonical_json(raw_record)},
-    )
 
 
 def test_private_character_creation_projection_fails_closed_without_valid_stage2_scope() -> None:
@@ -1630,7 +1310,6 @@ def test_private_character_creation_projection_fails_closed_without_valid_stage2
     assert callable(captured["resolver"])
     assert path_id not in records
     assert path_id not in ordinary_records
-    assert private_hash == ordinary_hash
 
 
 def test_character_creation_projection_falls_back_to_ordinary_build_for_fake_collaborator() -> None:

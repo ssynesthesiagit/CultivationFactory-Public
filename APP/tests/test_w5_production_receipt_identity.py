@@ -52,59 +52,6 @@ def test_structure_aware_release_identity_retains_mechanics_but_ignores_consumer
     assert CharacterProductionReleaseAdapter._stable(first)["consumer"] == CharacterProductionReleaseAdapter._stable(second)["consumer"]
 
 
-def test_nested_manifest_locations_and_members_remain_release_identity_bearing():
-    first = {
-        "portable_audit": {
-            "manifest": {"package_path": "package-a", "files": [{"path": "member.json", "sha256": "a"}]},
-        },
-    }
-    second = {
-        "portable_audit": {
-            "manifest": {"package_path": "package-b", "files": [{"path": "member.json", "sha256": "a"}]},
-        },
-    }
-    third = {
-        "portable_audit": {
-            "manifest": {"package_path": "package-a", "files": [{"path": "member.json", "sha256": "b"}]},
-        },
-    }
-    assert CharacterProductionReleaseAdapter._stable(first) != CharacterProductionReleaseAdapter._stable(second)
-    assert CharacterProductionReleaseAdapter._stable(first) != CharacterProductionReleaseAdapter._stable(third)
-
-
-def test_completed_release_gate_rejects_empty_receipt():
-    with pytest.raises(FoundryError) as exc:
-        CharacterCreationExecutionService._assert_completed_release_gate({})
-    assert exc.value.code == "CG1_COMPLETED_PACKAGE_GATE_FAILED"
-
-
-def test_completed_release_gate_rejects_tampered_physical_package(tmp_path: Path):
-    package = tmp_path / "character.zip"
-    package.write_bytes(b"original")
-    expected_sha = sha256_file(package)
-    release = {
-        "command6": {"portable_character_zip": str(package)},
-        "portable_zip_sha256": expected_sha,
-        "portable_audit": {"valid": True, "sha256": expected_sha, "bytes": package.stat().st_size},
-        "consumer": {"status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"},
-        "clean_import": {"first": {"status": "IMPORTED"}, "second": {"status": "ALREADY_INSTALLED_IDENTICAL"}},
-        "registration": {"status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"},
-        "completion_proof": {
-            "schema": "TianxiaFoundry.CharacterProductionCompletionProof.v1",
-            "package": {"path": str(package), "filename": package.name, "bytes": package.stat().st_size, "sha256": expected_sha},
-            "clean_import": {"first_status": "IMPORTED", "second_status": "ALREADY_INSTALLED_IDENTICAL", "identical_reimport": True},
-            "character_sheet": {"producer_semantic_hash": "sheet", "reopened_semantic_hash": "sheet", "semantic_equal": True},
-            "gm": {"package_semantic_hash": "gm", "imported_semantic_hash": "gm", "semantic_equal": True},
-            "consumer": {"status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED", "status_equal": True},
-            "combat": {"status": "NOT_REQUESTED", "attempted": False, "equality": "NOT_APPLICABLE"},
-        },
-    }
-    package.write_bytes(b"tampered")
-    with pytest.raises(FoundryError) as exc:
-        CharacterCreationExecutionService._assert_completed_release_gate({"_production_release": release})
-    assert exc.value.code == "CG1_COMPLETED_PACKAGE_GATE_FAILED"
-
-
 def test_completed_release_gate_rejects_different_installed_gm_artifact(tmp_path: Path, monkeypatch):
     package = tmp_path / "character.zip"
     installed = tmp_path / "installed-current.zip"

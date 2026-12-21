@@ -394,7 +394,7 @@ def build() -> None:
         candidates.append({
             "record_id": rid, "display_name": rec["display_name"], "aspect_name": rec["aspect_name"],
             "classification": rec["classification"], "selectable": bool(rec["selectable_talent"]),
-            "reason": rec.get("reason") or "", "packet_type": rec.get("packet_type"),
+            "packet_type": rec.get("packet_type"),
             "catalog_role": rec.get("catalog_role"), "source_refs": rec.get("declared_source_refs") or [],
             "path": citation["path"], "line": citation["line"], "heading": citation["heading"],
             "file_sha256": citation["file_sha256"],
@@ -404,7 +404,7 @@ def build() -> None:
         candidates.append({
             "record_id": rec["record_id"], "display_name": rec["display_name"], "aspect_name": rec["aspect_name"],
             "classification": rec["classification"], "selectable": bool(rec["selectable_talent"]),
-            "reason": rec.get("reason") or "", "packet_type": None, "catalog_role": None,
+            "packet_type": None, "catalog_role": None,
             "source_refs": [f"{citation['path']}:{citation['line']}"],
             "path": citation["path"], "line": citation["line"], "heading": citation["heading"],
             "file_sha256": citation["file_sha256"],
@@ -426,7 +426,6 @@ def build() -> None:
             "qa2_prior_classification": cand["classification"],
             "confirmed_selectable_talent": cand["selectable"],
             "owner_selectable_output": cand["selectable"],
-            "reason": cand["reason"],
             "packet_type": cand["packet_type"],
             "catalog_role": cand["catalog_role"],
             "source_refs": cand["source_refs"],
@@ -517,7 +516,7 @@ def build() -> None:
             "urn:tianxia:cat1:mixed-candidate-classification:v1",
             ["candidate_record_id", "display_name", "source_label", "mapped_canonical_aspect_id",
              "cat1_classification", "qa2_prior_classification", "confirmed_selectable_talent",
-             "owner_selectable_output", "reason", "packet_type", "catalog_role", "source_refs",
+             "owner_selectable_output", "packet_type", "catalog_role", "source_refs",
              "source_context", "source_provenance"]),
         "overlay_manifest.schema.json": {
             "$schema": SCHEMA_URI,

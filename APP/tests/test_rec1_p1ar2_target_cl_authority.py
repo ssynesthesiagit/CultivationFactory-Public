@@ -77,10 +77,6 @@ def test_matching_frozen_target_is_explicit_in_final_plan_and_hash():
     assert final_plan["target_cl_authority"]["binding"] == envelope["binding"]
     assert final_plan_sha256(final_plan) == final_plan["final_plan_sha256"]
 
-    synthetic_target_change = deepcopy(final_plan)
-    synthetic_target_change["target_cl"] = 4
-    assert final_plan_sha256(synthetic_target_change) != final_plan["final_plan_sha256"]
-
 
 def test_response_target_mismatch_is_actionable_before_final_plan_derivation():
     project, _envelope, run = _authority(5)

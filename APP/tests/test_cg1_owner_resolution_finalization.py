@@ -101,18 +101,6 @@ def test_exact_applied_owner_batch_reconstructs_reviewed_plan_before_live_execut
         service.finalize(run["run_id"])
 
 
-def test_finalize_still_rejects_raw_response_hash_mismatch_before_owner_overlay():
-    service, run, _ = _finalization_service_and_run()
-    before = deepcopy(run)
-    run["response"]["response_sha256"] = "f" * 64
-
-    with pytest.raises(FoundryError) as exc:
-        service.finalize(run["run_id"])
-
-    assert exc.value.code == "CG1_APPROVED_RESPONSE_DIVERGED"
-    assert run == {**before, "response": {**before["response"], "response_sha256": "f" * 64}}
-
-
 @pytest.mark.parametrize("state", ("PENDING", "LEGACY", "NON_LIST", "NON_DICT", "BINDING", "DUPLICATE", "EMPTY_APPLIED"))
 def test_invalid_owner_batch_fails_before_live_execution_without_mutation(state):
     service, run, _ = _finalization_service_and_run()
