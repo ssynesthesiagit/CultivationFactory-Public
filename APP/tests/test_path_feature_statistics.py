@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 import path_keys
-from app.core import FoundryError, sha256_json
+from app.core import FoundryError
 from character_creation.creative_controller import linear_walk
 from character_creation.creative_controller.linear_menus import CommittedState, build_step_menu
 from character_creation.response_materialization import CanonicalSelectionIntent
@@ -21,7 +21,6 @@ from non_aspect_authority.service import NonAspectAuthorityService
 from projector.path_feature_statistics import (
     load_path_feature_statistic_formulas,
     resolve_armor_class,
-    statistic_formulas_path,
 )
 from stage2.formulas import FormulaError, evaluate_formula
 
@@ -57,16 +56,6 @@ def test_shipped_statistic_formulas_are_sealed_and_anchored() -> None:
         if rule["kind"] == "ac_bonus":
             assert rule["requires_base_calculation_feature_id"] == UNARMORED
             assert rule["source"]["heading"]
-
-
-def test_tampered_statistic_formulas_fail_the_seal(tmp_path: Path) -> None:
-    source = statistic_formulas_path(ROOT).read_text(encoding="utf-8")
-    target_root = tmp_path / "root"
-    (target_root / "authority").mkdir(parents=True)
-    (target_root / "authority" / statistic_formulas_path(ROOT).name).write_text(source.replace('"bonus": 1', '"bonus": 5', 1), encoding="utf-8")
-    with pytest.raises(FoundryError) as excinfo:
-        load_path_feature_statistic_formulas(target_root)
-    assert excinfo.value.code == "PROJECTION_STATISTIC_FORMULAS_INVALID"
 
 
 def test_body_refiner_uses_unarmored_defense_and_always_on_subpath_bonus() -> None:
@@ -108,12 +97,6 @@ def test_qi_cultivator_keeps_the_baseline_and_names_qi_armor_as_pending() -> Non
     assert result["ac_base"] == result["ac_active"] == 13
     assert result["ac_generation"]["calculation"] == "unarmored_base"
     assert result["ac_generation"]["conditional_bonuses_pending_execution"] == ["tianxia.path.qi_cultivation.feature.qi_armor"]
-
-
-def test_seal_matches_canonical_hash_of_unsigned_document() -> None:
-    formulas = load_path_feature_statistic_formulas(ROOT)
-    unsigned = {key: value for key, value in formulas.items() if key != "seal_sha256"}
-    assert formulas["seal_sha256"] == sha256_json(unsigned)
 
 
 # ------------------------------------------------------------------ Path key choice

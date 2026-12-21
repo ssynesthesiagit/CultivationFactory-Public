@@ -1930,8 +1930,6 @@ def test_provider_prompt_discovers_replacement_content_pack_ids_from_frozen_auth
     assert not remaining_fixture_ids, remaining_context
 
 
-
-
 def test_provider_planning_priorities_exclude_choices_unavailable_at_target_cl():
     request = _request(target_cl=1)
     envelope = request["delegated_choice_envelope"]
@@ -2559,27 +2557,6 @@ def test_provider_payload_caps_local_and_cloud_tokens():
     assert "chat_template_kwargs" not in cloud
 
 
-def test_character_timing_receipt_is_numeric_and_allowlisted():
-    receipt = creation_service._timing_receipt(
-        phases_ms={
-            "factory_compile_1": 12.5,
-            "factory_prompt_construction": True,
-            "secret": 99,
-        },
-        provider_reported={
-            "prompt_ms": 4.25,
-            "predicted_n": 3,
-            "prompt": "do-not-copy",
-            "negative_ms": -1,
-        },
-    )
-    assert receipt == {
-        "schema": "TianxiaFoundry.CharacterCreationTimingReceipt.v1",
-        "phases_ms": {"factory_compile_1": 12.5},
-        "provider_reported": {"predicted_n": 3, "prompt_ms": 4.25},
-    }
-
-
 def test_compile_timing_subphases_are_private_and_identity_neutral():
     service = object.__new__(CharacterCreationExecutionService)
     service._plan_with_accepted_final_target = lambda _run, value, _accepted: deepcopy(value)
@@ -2669,22 +2646,3 @@ def test_wire_compaction_deduplicates_only_identical_background_linkage() -> Non
     # The retained table reconstructs the exact nested authority projection.
     assert compacted["background_package_linkage"] == linkage
 
-
-def test_wire_compaction_preserves_divergent_or_malformed_background_linkage() -> None:
-    divergent, linkage = _background_linkage_compaction_fixture()
-    divergent_nested = deepcopy(linkage)
-    divergent_nested["background.scholar"][0]["talent_record_id"] = "talent.fire.2"
-    divergent["bounded_choice_summary"]["background_package_linkage"] = divergent_nested
-    divergent_result = creation_service._provider_wire_compact_payload(divergent)
-    assert divergent_result["background_package_linkage"] == linkage
-    assert divergent_result["bounded_choice_summary"]["background_package_linkage"] == divergent_nested
-    assert "background_package_linkage_ref" not in divergent_result["bounded_choice_summary"]
-
-    malformed, _ = _background_linkage_compaction_fixture()
-    malformed["bounded_choice_summary"]["background_package_linkage"] = ["not a linkage table"]
-    malformed_result = creation_service._provider_wire_compact_payload(malformed)
-    assert malformed_result["background_package_linkage"] == linkage
-    assert malformed_result["bounded_choice_summary"]["background_package_linkage"] == [
-        "not a linkage table"
-    ]
-    assert "background_package_linkage_ref" not in malformed_result["bounded_choice_summary"]

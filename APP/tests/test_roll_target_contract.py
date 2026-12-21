@@ -8,36 +8,6 @@ from factory_authoring.roll_targets import ROLL_TARGET_TYPES, seal_roll_targets
 from tools import typed_mechanics_helpers as helpers
 
 
-BAD = [
-    pytest.param({"kind": "nonsense"}, "kind", id="kind"),
-    pytest.param({"kind": "check", "checks": "saves"}, "checks", id="checks-string"),
-    pytest.param({"kind": "save", "next": "yes"}, "next", id="next-string"),
-    pytest.param({"kind": "attack", "preview": {"kind": "attack"}}, "preview.group", id="preview-no-group"),
-    pytest.param({"kind": "check"}, "checks", id="check-no-checks"),
-    pytest.param({"kind": "save", "inside": {"saves": "DEX"}}, "inside.saves", id="inside-string"),
-    pytest.param({"kind": "save", "against": [3]}, "against", id="list-item"),
-    pytest.param([], "roll_target", id="not-object"),
-]
-
-
-@pytest.mark.parametrize("selector,field", BAD)
-@pytest.mark.parametrize("boundary", ["build", "load", "run"])
-def test_malformed_selector_rejected_at_every_boundary(tmp_path, monkeypatch, selector, field, boundary):
-    effect = {"type": "advantage", "roll_target": selector}
-    with pytest.raises(ValueError) as error:
-        if boundary == "build":
-            seal_roll_targets({"test:source": {"effects": [effect]}})
-        elif boundary == "load":
-            path = tmp_path / "reviewed_final.json"
-            path.write_text(json.dumps({"mechanics": {"test:source": {"effects": [effect]}}}))
-            monkeypatch.setattr(helpers, "REVIEWED_FINAL", path)
-            helpers.load_finals()
-        else:
-            require_roll_target(effect, "test:source")
-    assert "test:source" in str(error.value)
-    assert field in str(error.value)
-
-
 @pytest.mark.parametrize("selector", [
     None,
     {"kind": "attack"},

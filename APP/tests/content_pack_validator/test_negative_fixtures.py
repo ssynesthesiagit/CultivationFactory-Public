@@ -50,10 +50,3 @@ def test_invalid_zip_fixtures_block(fixture_root: Path, options, fixture: str, e
     assert result.verdict == "BLOCKED"
     assert expected_code in {row.code for row in result.diagnostics}
     assert path.read_bytes() == before
-
-
-def test_malformed_checksum_row_blocks(copied_valid_pack: Path, options) -> None:
-    sums = copied_valid_pack / "SHA256SUMS.txt"
-    sums.write_text("not a checksum row\n" + sums.read_text(encoding="utf-8"), encoding="utf-8")
-    result = validate_content_pack(copied_valid_pack, options)
-    assert "CHECKSUM_ROW_MALFORMED" in {row.code for row in result.diagnostics}

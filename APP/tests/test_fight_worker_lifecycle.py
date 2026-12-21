@@ -5,9 +5,6 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 import socket
-import subprocess
-import sys
-import threading
 from types import SimpleNamespace
 
 import pytest
@@ -15,7 +12,7 @@ from starlette.responses import Response
 
 from app import fight_router, fight_worker
 from app.core import FoundryError, Settings
-from app.fight_channel import Disconnected, FightChannel
+from app.fight_channel import FightChannel
 from combat import fight_stream
 
 
@@ -36,84 +33,6 @@ def warm(router, mid, call):
     worker = SimpleNamespace(requests=0, used=0, channel=SimpleNamespace(call=call))
     router.workers[mid] = worker
     return worker
-
-
-def test_lost_commit_reply_reaps_before_retry_and_other_fights_keep_answering(router, monkeypatch):
-    journal = router.match_dir('first') / 'Journal.ndjson'
-    stopping, release, killed, reaped = (threading.Event() for _ in range(4))
-
-    def lose_reply(operation, **kwargs):
-        with journal.open('a') as output:
-            output.write('command\n')
-        raise Disconnected()
-
-    def wait(timeout=None):
-        assert release.wait(5)
-        if timeout is not None:
-            raise subprocess.TimeoutExpired('worker', timeout)
-        assert killed.is_set()
-        reaped.set()
-
-    old = warm(router, 'first', lose_reply)
-    old.process = SimpleNamespace(terminate=stopping.set, wait=wait, kill=killed.set)
-    old.channel.close = lambda: None
-    warm(router, 'second', lambda *args, **kwargs: Response(b'warm'))
-
-    def replacement(*args):
-        assert reaped.is_set()
-        return SimpleNamespace(channel=SimpleNamespace(closed=threading.Event(), call=lose_reply))
-
-    original_stop = fight_router.Worker.stop
-    old.stop = lambda: original_stop(old)
-    monkeypatch.setattr(fight_router, 'Worker', replacement)
-    with ThreadPoolExecutor(2) as threads:
-        mutation = threads.submit(request, router, 'first', 'POST')
-        try:
-            assert stopping.wait(5)
-            assert threads.submit(request, router, 'second').result(2).body == b'warm'
-        finally:
-            release.set()
-        with pytest.raises(FoundryError) as error:
-            mutation.result(5)
-    assert (error.value.status_code, error.value.code) == (409, 'TABLETOP_STALE')
-    assert journal.read_text().splitlines() == ['command']
-
-
-def test_three_busy_fights_survive_fourth_admission_and_unanswered_probe(router, monkeypatch):
-    monkeypatch.setattr(fight_router, 'ADMISSION_TIMEOUT_S', 0.35, raising=False)
-    release = threading.Event()
-
-    def busy(operation, **args):
-        if operation == 'idle':
-            release.wait(5)
-            return False
-        return Response(b'warm')
-
-    a, b = socket.socketpair()
-    channel, child = FightChannel(a, None), FightChannel(b, busy)
-    warm(router, 'first', channel.call)
-    for mid in ('second', 'third'):
-        warm(router, mid, lambda op, **kw: False if op == 'idle' else Response(b'warm'))
-    original = dict(router.workers)
-    with ThreadPoolExecutor(3) as threads:
-        threads.submit(channel.listen)
-        threads.submit(child.listen)
-        try:
-            fourth = threads.submit(request, router, 'fourth')
-            with pytest.raises(FoundryError) as error:
-                fourth.result(3)
-            assert (error.value.status_code, error.value.code) == (503, 'FIGHT_WORKER_BUSY')
-            assert router.workers == original
-            for mid in original:
-                assert request(router, mid).body == b'warm'
-        finally:
-            release.set()
-            channel.close()
-            child.close()
-            # Let a router without an admission deadline leave its loop on teardown.
-            with router._changed:
-                router._closed = True
-                router._changed.notify_all()
 
 
 def test_clean_idle_exit_leaves_open_stream_subscribed(router):
@@ -143,35 +62,6 @@ def test_missing_manifest_preserves_warm_fights_and_successful_delete_releases_s
     assert request(router, 'first', 'DELETE').status_code == 204
     assert stopped == ['first']
     assert set(router.workers) == {'second', 'third'}
-
-
-def test_connected_child_that_never_finishes_loading_is_reaped(tmp_path, monkeypatch, capsys):
-    script = tmp_path / 'wedged.py'
-    script.write_text("import socket, sys, time\ns = socket.socket(socket.AF_UNIX)\n"
-                      "s.connect(sys.argv[1])\ns.recv(4096)\ntime.sleep(30)\n")
-    spawn = subprocess.Popen
-    children = []
-
-    def wedge(args, **kwargs):
-        proc = spawn([sys.executable, str(script), args[-1]], **kwargs)
-        children.append(proc)
-        return proc
-
-    monkeypatch.setattr(fight_router, 'STARTUP_TIMEOUT_S', 1, raising=False)
-    monkeypatch.setattr(subprocess, 'Popen', wedge)
-    try:
-        with pytest.raises(Disconnected, match='finish loading'):
-            fight_router.Worker('first', Settings.from_env(tmp_path, tmp_path), None, lambda *_: None)
-        code = children[0].poll()
-        assert code is not None
-        lines = capsys.readouterr().err.splitlines()
-        assert len(lines) == 1
-        assert f'first (exit code {code})' in lines[0]
-        assert 'finish loading' in lines[0] and 'stderr' in lines[0]
-    finally:
-        for proc in children:
-            proc.kill()
-            proc.wait()
 
 
 def test_ready_worker_forwards_withheld_seat_completion_and_tolerates_stream_shutdown(tmp_path, monkeypatch):

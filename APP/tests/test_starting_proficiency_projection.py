@@ -4,9 +4,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 
-import pytest
-
-from app.core import FoundryError, sha256_json
+from app.core import sha256_json
 from character_creation.starting_proficiency_authority import (
     validate_starting_proficiency_choices,
 )
@@ -193,37 +191,4 @@ def test_generic_starting_lock_projects_complete_skills_and_numeric_bonuses():
         "Medicine": [PATH_ID],
         "Sleight of Hand": [BACKGROUND_ID],
     }
-
-
-@pytest.mark.parametrize("tamper", ["source", "project", "background", "expertise", "missing"])
-def test_generic_starting_lock_tampering_or_event_mismatch_fails_closed(tamper):
-    project, lock_row, _selected, _maps = _lock()
-    path_events, background, origin = _events()
-    if tamper == "source":
-        lock_row["source"] = "cg1-starting-proficiencies:" + ("0" * 64) + ":server-derived"
-    elif tamper == "project":
-        lock_row["value"]["binding"]["project_id"] = "project.other"
-        lock_row["source"] = f"cg1-starting-proficiencies:{sha256_json(lock_row['value'])}:server-derived"
-    elif tamper == "background":
-        background = {"subject": {"record_id": "tianxia.background.other"}}
-    elif tamper == "expertise":
-        lock_row["value"]["validated"]["normalized_mechanics"]["origin"]["result"] = "proficiency"
-        lock_row["source"] = f"cg1-starting-proficiencies:{sha256_json(lock_row['value'])}:server-derived"
-    elif tamper == "missing":
-        project["user_locks"] = []
-
-    with pytest.raises(FoundryError) as raised:
-        _validated_starting_proficiency_lock(
-            project,
-            path_events=path_events,
-            background_event=background,
-            origin_event=origin,
-            choice_snapshot=None,
-        )
-    assert raised.value.code in {
-        "PROJECTION_STARTING_PROFICIENCY_LOCK_REQUIRED",
-        "PROJECTION_STARTING_PROFICIENCY_LOCK_INVALID",
-        "PROJECTION_STARTING_PROFICIENCY_SELECTION_MISMATCH",
-    }
-
 

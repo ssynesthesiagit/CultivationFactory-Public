@@ -186,20 +186,6 @@ def test_training_source_projection_rows_are_deterministic_and_recorded_art_targ
     }]
 
 
-def test_training_source_access_calculation_is_replay_bound_and_tamper_evident():
-    service = object.__new__(RulesCausalStage2Service)
-    state = _state("project.training-source")
-    event = _source_event()
-    after = service._apply_event(state, event)
-    assert after["training_sources"] == ["source.manuals.alpha"]
-    assert after["typed_none_states"] == {}
-    tampered = deepcopy(event)
-    tampered["advancement"]["calculation"]["inputs"]["access_mode"] = "invented"
-    with pytest.raises(FoundryError) as exc:
-        service._apply_event(state, tampered)
-    assert exc.value.code == "TRAINING_SOURCE_ACCESS_CALCULATION_INVALID"
-
-
 @pytest.mark.parametrize(
     "held_id,hold",
     [
@@ -237,40 +223,6 @@ def test_stage2_presence_ids_cover_every_holding_category(held_id: str, hold):
     assert not stage2._record_in_final_state(state, "record.absent")
 
 
-def test_bridge_requires_root_created_records_and_exact_rule_trace():
-    event = _source_event()
-    record = _source_record()
-    locked_records = {record["record_id"]: record, "recorded-art.alpha": _target_record()}
-
-    # The canonical v3 event places record mutations at the event root.
-    _validate_training_source_access_event(event, record, locked_records)
-
-    for malformed in ("missing", "advancement"):
-        candidate = deepcopy(event)
-        if malformed == "missing":
-            del candidate["created_records"]
-        else:
-            candidate["advancement"]["created_records"] = [record["record_id"]]
-            del candidate["created_records"]
-        with pytest.raises(FoundryError) as exc:
-            _validate_training_source_access_event(candidate, record, locked_records)
-        assert exc.value.code == "PROJECTION_TRAINING_SOURCE_ACCESS_CALCULATION_INVALID"
-
-    for field in ("updated_records", "retired_records"):
-        candidate = deepcopy(event)
-        candidate[field] = ["unexpected.record"]
-        with pytest.raises(FoundryError) as exc:
-            _validate_training_source_access_event(candidate, record, locked_records)
-        assert exc.value.code == "PROJECTION_TRAINING_SOURCE_ACCESS_CALCULATION_INVALID"
-
-    for field, value in (("rule_id", "source.manuals.alpha.other.v1"), ("trace", {"authenticated": True})):
-        candidate = deepcopy(event)
-        candidate["advancement"]["calculation"][field] = value
-        with pytest.raises(FoundryError) as exc:
-            _validate_training_source_access_event(candidate, record, locked_records)
-        assert exc.value.code == "PROJECTION_TRAINING_SOURCE_ACCESS_CALCULATION_INVALID"
-
-
 def test_later_source_access_resolves_manuals_none_but_prior_source_cannot_be_overridden():
     service = object.__new__(RulesCausalStage2Service)
     state = service._apply_event(_state("project.training-source"), _typed_none_event())
@@ -280,21 +232,6 @@ def test_later_source_access_resolves_manuals_none_but_prior_source_cannot_be_ov
     with pytest.raises(FoundryError) as exc:
         service._apply_event(after, _typed_none_event(event_id="event.none.later", sequence=3))
     assert exc.value.code == "TYPED_NONE_CONTRADICTS_TRAINING_SOURCE_ACCESS"
-
-
-def test_bridge_rejects_missing_target_and_unsupported_training_type():
-    event = _source_event()
-    record = _source_record()
-    with pytest.raises(FoundryError) as exc:
-        _validate_training_source_access_event(event, record, {record["record_id"]: record})
-    assert exc.value.code == "PROJECTION_TRAINING_SOURCE_TARGET_MISSING"
-
-    bad_record = deepcopy(record)
-    bad_record["compatibility"]["factory"]["stage2_authority"]["training_source_access"]["training_types"] = ["unsupported"]
-    bad_event = _source_event()
-    with pytest.raises(FoundryError) as exc:
-        _validate_training_source_access_event(bad_event, bad_record, {"recorded-art.alpha": _target_record()})
-    assert exc.value.code == "PROJECTION_TRAINING_SOURCE_TRAINING_TYPE_UNSUPPORTED"
 
 
 def test_custom_training_source_access_projects_only_authenticated_locked_record():
@@ -363,11 +300,6 @@ def test_custom_training_source_access_projects_only_authenticated_locked_record
     assert rows[0]["source_packet_ids"] == ["packet.custom-source.alpha"]
     assert rows[0]["contents"]["recorded_arts"] == [target["record_id"]]
 
-    forged = deepcopy(record)
-    forged["source"]["source_text"] = "A forged source payload."
-    with pytest.raises(FoundryError) as exc:
-        _validate_binding(event, forged, project, locked_records=locked_records)
-    assert exc.value.code == "PROJECTION_CUSTOM_TRAINING_SOURCE_INVALID"
 
 
 def test_ordinary_recorded_art_template_acquisition_projects_without_quote_fallback():

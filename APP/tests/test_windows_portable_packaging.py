@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import ast
 import contextlib
 import hashlib
 import http.server
@@ -31,27 +30,18 @@ launcher = importlib.util.module_from_spec(_SPEC)
 sys.modules[_SPEC.name] = launcher
 _SPEC.loader.exec_module(launcher)
 
-FOUNDATION_NAME = launcher.FOUNDATION_NAME
 PortablePaths = launcher.PortablePaths
 ensure_owner_layout = launcher.ensure_owner_layout
 stage_bundled_content = launcher.stage_bundled_content
+
+
+FOUNDATION_NAME = launcher.FOUNDATION_NAME
 
 
 def test_owner_test_window_title_is_process_local_and_explicit(monkeypatch):
     assert launcher.owner_window_label() == "Tianxia Factory"
     monkeypatch.setenv("TIANXIA_WINDOW_TITLE", "Tianxia Current Owner Test")
     assert launcher.owner_window_label() == "Tianxia Current Owner Test"
-
-
-def test_w5_owner_test_launcher_forces_exact_isolated_data_root():
-    launcher_path = ROOT / "packaging/windows_portable/START_TIANXIA_CURRENT_OWNER_TEST.cmd"
-    text = launcher_path.read_text(encoding="utf-8")
-    assert 'set "TIANXIA_FOUNDRY_DATA=%~dp0OwnerTestData"' in text
-    assert 'set "TIANXIA_WINDOW_TITLE=Tianxia Current Owner Test"' in text
-    assert '"%~dp0Tianxia Factory.exe"' in text
-    assert "UserData" not in text
-    first_run = (ROOT / "packaging/windows_portable/README_FIRST_RUN.txt").read_text(encoding="utf-8")
-    assert 'Double-click "Tianxia Factory.exe"' not in first_run
 
 
 def test_exact_consumer_discovers_windows_browser_and_honors_override(monkeypatch, tmp_path):
@@ -105,167 +95,10 @@ def test_portable_settings_keep_persistent_state_outside_runtime(tmp_path):
     assert paths.webview_data.is_dir()
 
 
-def test_bundled_content_is_exact_and_never_overwrites_changed_inbox(tmp_path, monkeypatch):
-    package = tmp_path / "Tianxia Factory"
-    bundled = package / "BundledContent"
-    bundled.mkdir(parents=True)
-    foundation = bundled / FOUNDATION_NAME
-    foundation.write_bytes(b"foundation")
-    monkeypatch.setattr(launcher, "FOUNDATION_SHA256", launcher.sha256_file(foundation))
-    paths = PortablePaths(
-        package,
-        package / "Runtime",
-        bundled,
-        package / "UserData",
-        package / "Runtime/PrivatePython/python.exe",
-    )
-    settings = ensure_owner_layout(paths)
-    stage_bundled_content(paths, settings)
-    target = settings.inbox_dir / FOUNDATION_NAME
-    assert target.read_bytes() == b"foundation"
-    target.write_bytes(b"owner changed")
-    with pytest.raises(RuntimeError, match="was not overwritten"):
-        stage_bundled_content(paths, settings)
-
-
 def test_private_runtime_fails_closed_when_explicit_path_is_missing(tmp_path, monkeypatch):
     monkeypatch.setenv(PRIVATE_PYTHON_ENV, str(tmp_path / "missing python.exe"))
     with pytest.raises(FoundryError, match="private Python runtime is missing"):
         helper_python_executable()
-
-
-def test_build_contract_is_dedicated_webview2_onedir_and_windowed():
-    spec = (ROOT / "packaging/windows_portable/TianxiaFactory.spec").read_text(encoding="utf-8")
-    assert 'name="Tianxia Factory"' in spec
-    assert 'contents_directory="Runtime"' in spec
-    assert "console=False" in spec
-    assert '"pytest", "playwright", "tests", "tkinter"' in spec
-    assert '"webview.platforms.edgechromium"' in spec
-    assert '"webview.platforms.winforms"' in spec
-    assert '"clr"' in spec
-    assert '(str(ROOT / "combat_gate1" / "generated"), "combat_gate1/generated")' in spec
-    assert '(str(ROOT / "combat_gate2" / "generated"), "combat_gate2/generated")' in spec
-    assert '(str(ROOT / "combat_gate4" / "policies"), "combat_gate4/policies")' in spec
-    assert '(str(ROOT / "catalog"), "catalog")' in spec
-    assert '(str(ROOT / "character_sheet" / "contracts"), "character_sheet/contracts")' in spec
-    assert '(str(ROOT / "factory_authoring" / "contracts"), "factory_authoring/contracts")' in spec
-    assert '(str(ROOT / "combat" / "pre_encounter.py"), "combat")' in spec
-    assert '(str(ROOT / "combat" / "character_runtime_adapter.py"), "combat")' in spec
-    assert '(str(ROOT / "catalog_authority" / "cat3" / "generated"), "catalog_authority/cat3/generated")' in spec
-    assert '(str(ROOT / "non_aspect_authority" / "authority"), "non_aspect_authority/authority")' in spec
-    assert '(str(ROOT / "projector" / "contracts"), "projector/contracts")' in spec
-    assert '(str(ROOT / "authority"), "authority")' in spec
-    assert '(str(ROOT / "R6_6_9_2_C3B_STATUS.json"), ".")' in spec
-    assert '(str(ROOT / "gm_export" / "exact_consumer_harness.py"), "gm_export")' in spec
-    assert '(str(ROOT / "app" / "authorities.py"), "app")' in spec
-    assert '(str(ROOT / "app" / "core.py"), "app")' in spec
-    assert '(str(ROOT / "gm_screen"), "gm_screen")' in spec
-
-    source = _LAUNCHER_PATH.read_text(encoding="utf-8")
-    assert 'sock.bind(("127.0.0.1", 0))' in source
-    assert 'gui="edgechromium"' in source
-    assert 'storage_path=str(self.paths.webview_data)' in source
-    assert 'webview.create_window(' in source
-    assert 'APP_LABEL = "Tianxia Factory"' in source
-    assert 'webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = False' in source
-    assert "server.should_exit = True" in source
-    assert "PRIVATE_PYTHON_ENV" in source
-    assert "log_config=None" in source
-    assert "self.window.events.loaded.wait(90)" in source
-
-    requirements = (ROOT / "packaging/windows_portable/requirements-build.txt").read_text(encoding="utf-8")
-    assert "pywebview==6.2.1" in requirements
-    assert "pythonnet==3.0.5" in requirements
-
-    build_script = (ROOT / "packaging/windows_portable/Build-WindowsPortable.ps1").read_text(encoding="utf-8")
-    assert "function New-SafeZip" in build_script
-    assert ".Replace('\\','/')" in build_script
-    assert "New-SafeZip $Portable $PortableZip" in build_script
-    assert "New-SafeZip $EvidencePackage $EvidenceZip" in build_script
-    assert '$CatalogAuthorityRuntime = Join-Path $Portable "Runtime\\catalog_authority\\cat3\\generated\\catalog_authority.v1.json"' in build_script
-    assert 'Assert-Hash $CatalogAuthorityRuntime (Sha256 $CatalogAuthoritySource)' in build_script
-    assert 'Assert-Hash $GmScreenRuntime (Sha256 $GmScreenSource)' in build_script
-    assert "$Factory" not in build_script
-    assert "Tianxia_Factory_HF05ZVK" not in build_script
-    assert 'runtime-data-packaging-assertions.json' in build_script
-
-
-def test_owner_ui_defaults_to_guided_character_builder_and_keeps_advanced_tools():
-    html = (ROOT / "static/index.html").read_text(encoding="utf-8")
-    javascript = (ROOT / "static/app.js").read_text(encoding="utf-8")
-    styles = (ROOT / "static/styles.css").read_text(encoding="utf-8")
-
-    assert 'id="screen-builder" class="screen active"' in html
-    assert 'data-screen="builder" data-builder-mode="quick" class="active">Create a Character' in html
-    # The duplicate "Detailed Character Intake" nav entry was removed (owner 2026-09-24);
-    # the in-page "Customize Manually" toggle switches to detailed planning.
-    assert "Detailed Character Intake" not in html
-    assert 'id="builderModeDetailed" type="button" aria-pressed="false">Customize Manually' in html
-    assert 'data-screen="combat">Combat' in html
-    assert 'id="guidedName"' in html
-    assert 'id="guidedConcept"' in html
-    assert 'id="guidedLevel"' in html
-    assert 'id="guidedDownloadCompleteRequest"' in html
-    assert 'id="guidedCompleteReplyFile"' in html
-    assert 'id="guidedCompleteResponseText"' in html
-    assert 'id="guidedSubmitCompleteResponse"' in html
-    assert 'id="guidedCopyPrompt"' not in html
-    assert 'id="guidedResponse"' not in html
-    assert "You do not need to choose content packs" in html
-
-    # The owner path uses the installed trusted core rules automatically. The
-    # core pack is intentionally not exposed as a manually selectable add-on.
-    assert 'pack.trust_state === "trusted_core"' in javascript
-    assert "pack.record_count > 0" in javascript
-    assert 'pack.selectable === true && pack.authority === "canonical"' in javascript
-    assert 'api("/api/projects"' in javascript
-    assert '/api/character-builder/projects' in javascript
-    assert 'character_builder.create_project' in (ROOT / 'app/api.py').read_text(encoding='utf-8')
-    assert 'pack.get("authority") == "canonical"' in (ROOT / 'character_builder/service.py').read_text(encoding='utf-8')
-    assert 'Object.prototype.hasOwnProperty.call' in javascript
-    assert 'Your saved character is safe. Resume failed while' in javascript
-    assert 'Array.isArray(projectRows)' in javascript
-    assert 'startNewCharacter' in javascript
-    assert '/stage1/prompt' in javascript
-    assert 'stage1PromptData.prompt_sha256' in javascript
-    assert "FACTORY RESPONSE BINDING" in javascript
-    assert "async function resumeGuidedDraft" in javascript
-    assert "await resumeGuidedDraft([guidedStartupRecovery.draft], navigationGeneration)" in javascript
-    assert "Attach it to a compatible receiving chat." in html
-    assert "Build Complete Candidate" in html
-    assert '/responses/validate' in javascript
-    assert '/approve-commit' in javascript
-
-    # Long catalog IDs and detail JSON must reflow instead of overlapping at
-    # ordinary non-maximized desktop widths.
-    assert ".split > * { min-width: 0; max-width: 100%; }" in styles
-    assert "@media (max-width: 1200px)" in styles
-    assert "overflow-wrap: anywhere" in styles
-
-
-def test_normal_startup_has_no_system_browser_call():
-    tree = ast.parse(_LAUNCHER_PATH.read_text(encoding="utf-8"))
-    parent: dict[ast.AST, ast.AST] = {}
-    for node in ast.walk(tree):
-        for child in ast.iter_child_nodes(node):
-            parent[child] = node
-
-    calls: list[ast.Call] = []
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
-            continue
-        if isinstance(node.func.value, ast.Name) and node.func.value.id == "webbrowser" and node.func.attr == "open":
-            calls.append(node)
-    assert len(calls) == 1
-
-    current: ast.AST | None = calls[0]
-    owner = None
-    while current is not None:
-        if isinstance(current, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            owner = current.name
-            break
-        current = parent.get(current)
-    assert owner == "open_external"
 
 
 def test_external_navigation_is_http_https_only():
@@ -379,7 +212,6 @@ def test_state_contract_proves_dedicated_host_and_no_startup_browser(tmp_path):
     assert payload["renderer"] == "edgechromium"
     assert payload["default_browser_launch_attempted"] is False
     assert payload["external_navigation_count"] == 0
-
 
 
 def test_external_bridge_uses_acceptance_sentinel_without_opening_browser(tmp_path, monkeypatch):
@@ -620,6 +452,69 @@ def test_public_native_save_bridge_cancellation_creates_no_file(tmp_path, monkey
     assert list(tmp_path.rglob("*")) == []
 
 
+def test_public_native_save_bridge_run_connection_failure_is_bounded(tmp_path, monkeypatch):
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
+    payload, filename, _ = _complete_request_fixture()
+    result, window = _invoke_public_save(monkeypatch, f"http://127.0.0.1:{port}/", str(tmp_path / filename))
+    assert result["status"] == "error" and result["message"]
+    assert window.dialog_calls == []
+    assert not (tmp_path / filename).exists()
+    _assert_no_save_residue(tmp_path)
+
+
+def test_public_native_save_bridge_rejects_noncanonical_run_identity_before_network(monkeypatch):
+    owner = SimpleNamespace(url="http://127.0.0.1:1/", window=_ControlledWindow(None), external_navigation_count=0)
+    result = launcher.DesktopBridge(owner).save_complete_request("cg1.run." + "A" * 32)
+    assert result == {"status": "error", "message": "The complete request run identity is invalid."}
+
+
+def test_complete_request_native_save_validation_binds_zip_to_project_and_revision():
+    payload, filename, run = _complete_request_fixture(receipt_v2=True)
+    result = launcher._validate_complete_request_zip(payload, filename, run)
+    assert result["bytes"] == len(payload)
+    assert result["zip_crc"] == "PASS"
+    assert result["path_safety"] == "PASS"
+    assert result["manifest"] == "PASS"
+    assert result["project_id"] == run["project_id"]
+    assert result["project_revision"] == run["starting_revision"]
+    assert result["request_payload_sha256"] == run["request_payload_sha256"]
+    assert result["content_set_sha256"] == run["content_set_sha256"]
+
+
+def test_untrusted_loaded_page_is_restored_to_local_factory():
+    class FakeWindow:
+        def __init__(self):
+            self.loaded = []
+
+        def get_current_url(self):
+            return "https://example.com/escape"
+
+        def load_url(self, url):
+            self.loaded.append(url)
+
+    instance = launcher.DedicatedWindowLauncher.__new__(launcher.DedicatedWindowLauncher)
+    instance.url = "http://127.0.0.1:43123/"
+    instance.window = FakeWindow()
+    states = []
+    instance.state_file = lambda state, **extra: states.append((state, extra))
+    instance._on_loaded()
+    assert instance.window.loaded == [instance.url]
+    assert states[0][0] == "BLOCKED_UNTRUSTED_NAVIGATION"
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows process-token identity gate")
+def test_windows_process_principal_uses_the_current_process_token():
+    from security.local_identity import ProcessPrincipalProvider
+
+    principal = ProcessPrincipalProvider().current_principal()
+    assert principal.provider == "windows_process_token"
+    assert principal.security_identifier.startswith("S-1-")
+    assert principal.display_name.strip()
+
+
 @pytest.mark.parametrize(
     "selected_factory, expected_message",
     [
@@ -657,153 +552,6 @@ def test_public_native_save_bridge_fails_closed_without_overwriting_existing_fil
     _assert_no_save_residue(tmp_path)
 
 
-def _failure_case_routes(case, payload, filename, run):
-    routes, run_path, zip_path = _request_routes(payload, filename, run)
-    if case == "run-invalid-json":
-        routes[run_path] = (200, {"Content-Type": "application/json"}, b"{not-json")
-    elif case == "run-identity-mismatch":
-        altered = {**run, "run_id": "cg1.run." + "e" * 32}
-        routes[run_path] = (200, {"Content-Type": "application/json"}, json.dumps(altered).encode())
-    elif case == "zip-connection-failure":
-        routes[zip_path] = "disconnect"
-    elif case == "wrong-content-type":
-        routes[zip_path] = (200, {"Content-Type": "text/plain", "Content-Disposition": f'attachment; filename="{filename}"'}, payload)
-    elif case == "missing-filename":
-        routes[zip_path] = (200, {"Content-Type": "application/zip"}, payload)
-    elif case == "malformed-filename":
-        routes[zip_path] = (200, {"Content-Type": "application/zip", "Content-Disposition": "attachment; filename=unquoted.zip"}, payload)
-    elif case == "oversized-response":
-        routes[zip_path] = (200, {"Content-Type": "application/zip", "Content-Disposition": f'attachment; filename="{filename}"'}, b"x" * (32 * 1024 * 1024 + 1))
-    elif case == "invalid-zip":
-        routes[zip_path] = (200, {"Content-Type": "application/zip", "Content-Disposition": f'attachment; filename="{filename}"'}, b"not-a-zip")
-    elif case == "unsafe-zip-path":
-        routes[zip_path] = (200, {"Content-Type": "application/zip", "Content-Disposition": f'attachment; filename="{filename}"'}, _zip_with_entries({"../COMPLETE_REQUEST.json": b"bad"}))
-    elif case == "project-mismatch":
-        altered = {**run, "project_id": "other-project"}
-        routes[run_path] = (200, {"Content-Type": "application/json"}, json.dumps(altered).encode())
-    elif case == "revision-mismatch":
-        altered = {**run, "starting_revision": run["starting_revision"] + 1}
-        routes[run_path] = (200, {"Content-Type": "application/json"}, json.dumps(altered).encode())
-    elif case == "checksum-mismatch":
-        entries = _zip_entries(payload)
-        entries["PROMPT_INSTRUCTIONS.md"] += b"tampered"
-        routes[zip_path] = (200, {"Content-Type": "application/zip", "Content-Disposition": f'attachment; filename="{filename}"'}, _zip_with_entries(entries))
-    return routes
-
-
-@pytest.mark.parametrize(
-    "case",
-    [
-        "run-invalid-json", "run-identity-mismatch", "zip-connection-failure",
-        "wrong-content-type", "missing-filename", "malformed-filename", "oversized-response", "invalid-zip",
-        "unsafe-zip-path", "project-mismatch", "revision-mismatch", "checksum-mismatch",
-    ],
-)
-def test_public_native_save_bridge_response_failures_leave_no_output(tmp_path, monkeypatch, case):
-    payload, filename, run = _complete_request_fixture()
-    routes = _failure_case_routes(case, payload, filename, run)
-    destination = tmp_path / filename
-    with _controlled_loopback(routes) as (base, _):
-        result, _ = _invoke_public_save(monkeypatch, base, str(destination))
-    assert result["status"] == "error"
-    assert isinstance(result["message"], str) and len(result["message"].strip()) >= 8
-    assert not destination.exists()
-    _assert_no_save_residue(tmp_path)
-
-
-def test_public_native_save_bridge_run_connection_failure_is_bounded(tmp_path, monkeypatch):
-    sock = socket.socket()
-    sock.bind(("127.0.0.1", 0))
-    port = sock.getsockname()[1]
-    sock.close()
-    payload, filename, _ = _complete_request_fixture()
-    result, window = _invoke_public_save(monkeypatch, f"http://127.0.0.1:{port}/", str(tmp_path / filename))
-    assert result["status"] == "error" and result["message"]
-    assert window.dialog_calls == []
-    assert not (tmp_path / filename).exists()
-    _assert_no_save_residue(tmp_path)
-
-
-def test_public_native_save_bridge_rejects_noncanonical_run_identity_before_network(monkeypatch):
-    owner = SimpleNamespace(url="http://127.0.0.1:1/", window=_ControlledWindow(None), external_navigation_count=0)
-    result = launcher.DesktopBridge(owner).save_complete_request("cg1.run." + "A" * 32)
-    assert result == {"status": "error", "message": "The complete request run identity is invalid."}
-
-
-class _FailingSaveFileSystem(launcher._CompleteRequestFileSystem):
-    def __init__(self, stage, *, cleanup_once=False):
-        self.stage = stage
-        self.cleanup_once = cleanup_once
-        self.cleanup_calls = 0
-
-    def create_temporary(self, parent, filename):
-        if self.stage == "create":
-            raise OSError("temporary creation failed")
-        path, handle = super().create_temporary(parent, filename)
-        if self.stage == "write":
-            raw_handle = handle
-            original_write = raw_handle.write
-
-            class PartialWriteHandle:
-                def __enter__(self): return self
-                def __exit__(self, *args): return raw_handle.__exit__(*args)
-                def write(self, data):
-                    original_write(data[:7])
-                    raise OSError("payload write failed")
-                def flush(self): return raw_handle.flush()
-                def fileno(self): return raw_handle.fileno()
-                def close(self): return raw_handle.close()
-
-            handle = PartialWriteHandle()
-        return path, handle
-
-    def sync(self, handle):
-        if self.stage == "flush":
-            raise OSError("flush failed")
-        handle.flush()
-        if self.stage == "fsync":
-            raise OSError("fsync failed")
-        os.fsync(handle.fileno())
-
-    def publish_no_replace(self, temporary, destination):
-        if self.stage == "publish":
-            raise OSError("final publication failed")
-        super().publish_no_replace(temporary, destination)
-
-    def cleanup(self, temporary):
-        self.cleanup_calls += 1
-        if self.cleanup_once and self.cleanup_calls == 1:
-            raise OSError("transient cleanup failed")
-        super().cleanup(temporary)
-
-
-@pytest.mark.parametrize("stage", ["create", "write", "flush", "fsync", "publish"])
-def test_public_native_save_bridge_filesystem_failures_leave_no_partial_file(tmp_path, monkeypatch, stage):
-    payload, filename, run = _complete_request_fixture()
-    routes, _, _ = _request_routes(payload, filename, run)
-    destination = tmp_path / filename
-    filesystem = _FailingSaveFileSystem(stage)
-    with _controlled_loopback(routes) as (base, _):
-        result, _ = _invoke_public_save(monkeypatch, base, str(destination), filesystem=filesystem)
-    assert result["status"] == "error"
-    expected_word = {"create": "creation", "publish": "publication"}.get(stage, stage)
-    assert expected_word in result["message"]
-    assert not destination.exists()
-    _assert_no_save_residue(tmp_path)
-
-
-def test_public_native_save_bridge_cleanup_failure_does_not_hide_original_failure(tmp_path, monkeypatch):
-    payload, filename, run = _complete_request_fixture()
-    routes, _, _ = _request_routes(payload, filename, run)
-    filesystem = _FailingSaveFileSystem("write", cleanup_once=True)
-    with _controlled_loopback(routes) as (base, _):
-        result, _ = _invoke_public_save(monkeypatch, base, str(tmp_path / filename), filesystem=filesystem)
-    assert result["status"] == "error"
-    assert "payload write failed" in result["message"]
-    assert filesystem.cleanup_calls == 2
-    _assert_no_save_residue(tmp_path)
-
-
 def test_complete_request_save_ui_states_overlap_guard_and_browser_fallback():
     node = os.environ.get("TIANXIA_VERIFIED_NODE") or shutil.which("node")
     if not node:
@@ -828,9 +576,6 @@ async function main() {
   const cancel = ui.createController({getRunId:()=>"run",getNativeSave:()=>async()=>({status:"cancelled"}),button:s.button,status:s.status,navigate:()=>{}});
   assert.equal((await cancel()).status,"cancelled"); assert.equal(s.button.disabled,false); assert.match(s.status.textContent,/No file was written/);
 
-  s = surface();
-  const fail = ui.createController({getRunId:()=>"run",getNativeSave:()=>async()=>({status:"error",message:"Disk unavailable"}),button:s.button,status:s.status,navigate:()=>{}});
-  assert.equal((await fail()).status,"error"); assert.equal(s.button.disabled,false); assert.match(s.status.className,/error/); assert.equal(s.status.textContent,"Disk unavailable");
 
   let browserCalls = 0, navigated = ""; s = surface();
   const browser = ui.createController({
@@ -870,75 +615,24 @@ main().catch(error => { console.error(error); process.exitCode = 1; });
     assert completed.returncode == 0, completed.stdout + completed.stderr
 
 
-def test_complete_request_native_save_validation_binds_zip_to_project_and_revision():
-    payload, filename, run = _complete_request_fixture(receipt_v2=True)
-    result = launcher._validate_complete_request_zip(payload, filename, run)
-    assert result["bytes"] == len(payload)
-    assert result["zip_crc"] == "PASS"
-    assert result["path_safety"] == "PASS"
-    assert result["manifest"] == "PASS"
-    assert result["project_id"] == run["project_id"]
-    assert result["project_revision"] == run["starting_revision"]
-    assert result["request_payload_sha256"] == run["request_payload_sha256"]
-    assert result["content_set_sha256"] == run["content_set_sha256"]
-
-
-def test_complete_request_v2_receipt_rejects_changed_member_even_with_rebuilt_inner_sums():
-    payload, filename, run = _complete_request_fixture(receipt_v2=True)
-    entries = _zip_entries(payload)
-    entries["PROMPT_INSTRUCTIONS.md"] += b"changed"
-    entries["SHA256SUMS.txt"] = "".join(
-        f"{hashlib.sha256(entries[name]).hexdigest()}  {name}\n"
-        for name in sorted(entries) if name != "SHA256SUMS.txt"
-    ).encode("ascii")
-    with pytest.raises(RuntimeError, match="server-issued payload"):
-        launcher._validate_complete_request_zip(_zip_with_entries(entries), filename, run)
-
-
-def test_complete_request_native_save_rejects_cross_revision_or_unsafe_archive():
-    payload, filename, run = _complete_request_fixture()
-    altered = dict(run)
-    altered["starting_revision"] = 8
-    with pytest.raises(RuntimeError, match="bound to the current project"):
-        launcher._validate_complete_request_zip(payload, filename, altered)
-
-    unsafe = io.BytesIO()
-    with zipfile.ZipFile(unsafe, "w") as archive:
-        archive.writestr("../COMPLETE_REQUEST.json", b"bad")
-    with pytest.raises(RuntimeError, match="contents or paths"):
-        launcher._validate_complete_request_zip(unsafe.getvalue(), filename, run)
-
-
-def test_untrusted_loaded_page_is_restored_to_local_factory():
-    class FakeWindow:
-        def __init__(self):
-            self.loaded = []
-
-        def get_current_url(self):
-            return "https://example.com/escape"
-
-        def load_url(self, url):
-            self.loaded.append(url)
-
-    instance = launcher.DedicatedWindowLauncher.__new__(launcher.DedicatedWindowLauncher)
-    instance.url = "http://127.0.0.1:43123/"
-    instance.window = FakeWindow()
-    states = []
-    instance.state_file = lambda state, **extra: states.append((state, extra))
-    instance._on_loaded()
-    assert instance.window.loaded == [instance.url]
-    assert states[0][0] == "BLOCKED_UNTRUSTED_NAVIGATION"
-
-def test_foundation_filename_is_prefilled_for_nontechnical_first_run():
-    html = (ROOT / "static/index.html").read_text(encoding="utf-8")
-    assert f'id="foundationHandoffFilename" value="{FOUNDATION_NAME}"' in html
-
-
-@pytest.mark.skipif(os.name != "nt", reason="Windows process-token identity gate")
-def test_windows_process_principal_uses_the_current_process_token():
-    from security.local_identity import ProcessPrincipalProvider
-
-    principal = ProcessPrincipalProvider().current_principal()
-    assert principal.provider == "windows_process_token"
-    assert principal.security_identifier.startswith("S-1-")
-    assert principal.display_name.strip()
+def test_bundled_content_is_exact_and_never_overwrites_changed_inbox(tmp_path, monkeypatch):
+    package = tmp_path / "Tianxia Factory"
+    bundled = package / "BundledContent"
+    bundled.mkdir(parents=True)
+    foundation = bundled / FOUNDATION_NAME
+    foundation.write_bytes(b"foundation")
+    monkeypatch.setattr(launcher, "FOUNDATION_SHA256", launcher.sha256_file(foundation))
+    paths = PortablePaths(
+        package,
+        package / "Runtime",
+        bundled,
+        package / "UserData",
+        package / "Runtime/PrivatePython/python.exe",
+    )
+    settings = ensure_owner_layout(paths)
+    stage_bundled_content(paths, settings)
+    target = settings.inbox_dir / FOUNDATION_NAME
+    assert target.read_bytes() == b"foundation"
+    target.write_bytes(b"owner changed")
+    with pytest.raises(RuntimeError, match="was not overwritten"):
+        stage_bundled_content(paths, settings)

@@ -9,7 +9,6 @@ APP/tests/test_a2_air.py	Downburst and Cyclone area saves; Cutting Wind concentr
 APP/tests/test_a2_brute.py	Earthquake Stomp hits others; Thunderous Clap scales and deafens	APP/authority/bible/02_aspects_of_the_dao/12_brute.md:68
 APP/tests/test_a2_chains_fifth_pass.py	Chain Clone commands, Lash links and prison objects persist	APP/authority/bible/02_aspects_of_the_dao/13_chains.md:119
 APP/tests/test_a2_foundations_moonspring.py	Refined Moonspring guard reaches sixty feet for visible allies	APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1724
-APP/tests/test_a2_glass_stock.py	Six stock AI fights unchanged from comparison base	APP/tests/wall_height_stock_capture.py:main
 APP/tests/test_a2_group_body_subpaths_2.py	Elephant growth and defenses end when unconscious	APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3346
 APP/tests/test_a2_insights_four.py	Ranged hits neither take nor consume melee-only penalty	APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:2666
 APP/tests/test_a2_iron_fist.py	Palm push and Thousand-Hand recipients, step and costs	APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105

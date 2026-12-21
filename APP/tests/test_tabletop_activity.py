@@ -1,4 +1,5 @@
 """Viewer presence over HTTP, using a synthetic match and no model or browser."""
+from tests.factory_character_support import factory_match
 import time
 from pathlib import Path
 
@@ -18,7 +19,7 @@ def test_activity_tracks_browser_polls_and_finished_matches_without_side_effects
     app.state.agent_seats.background = False
     combat = app.state.combat
     table = app.state.agent_seats.table
-    session = combat.persistence.create_match(match_seed="TABLETOP-ACTIVITY", maximum_rounds=1)
+    session = factory_match(combat.persistence, "TABLETOP-ACTIVITY", maximum_rounds=1)
     mid = session.match_id
     match_dir = combat._match_dir(mid)
 

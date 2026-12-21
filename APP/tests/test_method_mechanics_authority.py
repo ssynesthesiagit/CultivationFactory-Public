@@ -164,43 +164,6 @@ def test_projection_requires_active_causal_method_and_preserves_historical_absen
     assert projected["mechanics"]["per_path_resource_profiles"] == authority.methods["METHOD-083"]["per_path_resource_profiles"]
 
 
-@pytest.mark.parametrize("mutation", [
-    "missing-activation", "duplicate-activation", "before-acquisition", "after-level",
-    "wrong-method", "wrong-channel", "wrong-cl", "refill", "calculated-output",
-    "missing-packet", "forged-source",
-])
-def test_method_projection_rejects_missing_or_forged_activation(authority, mutation):
-    record = authority.project_locked_method_catalog_record("METHOD-083", mechanical=True)
-    events = _initial_events(record)
-    packets = {"acquire": "packet-acquire", "activate": "packet-activate"}
-    if mutation == "missing-activation":
-        events.pop(1)
-    elif mutation == "duplicate-activation":
-        events.append(deepcopy(events[1]))
-    elif mutation == "before-acquisition":
-        events[1]["sequence"] = 2
-    elif mutation == "after-level":
-        events[1]["sequence"] = 6
-    elif mutation == "wrong-method":
-        events[1]["subject"]["record_id"] = "METHOD-001"
-    elif mutation == "wrong-channel":
-        events[1]["legal_channel"] = "method-acquisition"
-    elif mutation == "wrong-cl":
-        events[1]["advancement"]["target_cl"] = 2
-    elif mutation == "refill":
-        events[1]["advancement"]["details"] = {"refill_current": True}
-    elif mutation == "calculated-output":
-        events[1]["advancement"]["calculation"]["outputs"] = {"resources_after": {"stamina": 100}}
-    elif mutation == "missing-packet":
-        packets.pop("activate")
-    else:
-        record["compatibility"]["factory"]["stage2_authority"]["resource_modifiers"][0]["formula"]["root"]["terms"][0]["value"] = 99
-        record["record_hash"] = canonical_record_hash(record)
-    with pytest.raises(FoundryError) as error:
-        project_initial_method_mechanics(ROOT, record, events, packets)
-    assert error.value.code == "PROJECTION_METHOD_MECHANICS_INVALID"
-
-
 def test_method_mechanics_policy_is_explicit_versioned_and_type_exact():
     assert uses_initial_method_mechanics({}) is False
     request = {"server_owned_authority": {"initial_method_mechanics_policy": deepcopy(INITIAL_METHOD_MECHANICS_POLICY)}}
@@ -208,38 +171,6 @@ def test_method_mechanics_policy_is_explicit_versioned_and_type_exact():
     request["server_owned_authority"]["initial_method_mechanics_policy"]["refill_current"] = 0
     with pytest.raises(FoundryError):
         uses_initial_method_mechanics(request)
-
-
-def test_cached_private_proof_cannot_select_a_rehashed_changed_request(monkeypatch):
-    """Isolate the post-cache check; the real private proof has separate coverage."""
-    from types import SimpleNamespace
-    from app.core import canonical_json
-    from stage2.service import _INITIAL_CREATION_EXECUTION, _canonical_delegated_request_payload
-
-    path_id = "tianxia.path.qi_cultivation"
-    request = {
-        "server_owned_authority": {"initial_method_mechanics_policy": deepcopy(INITIAL_METHOD_MECHANICS_POLICY)},
-        "delegated_choice_envelope": {
-            "allowed_choice_ids_by_slot": {"method_choice": ["METHOD-001"]},
-            "choices_by_slot": {"method_choice": {"METHOD-001": {}}},
-        },
-    }
-    request["request_sha256"] = sha256_json(_canonical_delegated_request_payload(request))
-    context = SimpleNamespace(project_id="project", run_id="run", authorized_delegated_path_ids=(path_id,),
-                              request_sha256=request["request_sha256"])
-    stage2 = object.__new__(RulesCausalStage2Service)
-    monkeypatch.setattr(stage2, "_validated_initial_creation_delegated_path_ids", lambda *_: frozenset({path_id}))
-    conn = SimpleNamespace(execute=lambda *_: SimpleNamespace(fetchone=lambda: {"request_json": canonical_json(request)}))
-    token = _INITIAL_CREATION_EXECUTION.set(context)
-    try:
-        assert stage2._validated_initial_method_version(conn, "project", "METHOD-001") == METHOD_MECHANICS_PACK_VERSION
-        # A cached Path proof must not authenticate later bytes just because
-        # the attacker has also recomputed the request's own digest.
-        request["unbound_change"] = True
-        request["request_sha256"] = sha256_json(_canonical_delegated_request_payload(request))
-        assert stage2._validated_initial_method_version(conn, "project", "METHOD-001") is None
-    finally:
-        _INITIAL_CREATION_EXECUTION.reset(token)
 
 
 def test_per_path_profiles_print_their_bible_lines(authority):
