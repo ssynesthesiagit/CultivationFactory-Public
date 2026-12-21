@@ -106,6 +106,20 @@
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:205",
        "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "silenced",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "one_round",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:205",
+       "origin": "reviewed"
       }
      ],
      "origin": "model_v2"
