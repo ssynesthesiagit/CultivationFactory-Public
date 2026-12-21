@@ -25,14 +25,12 @@ def test_w5_p1r_owner_aspect_surface_is_complete_and_truthful(catalog_environmen
 
     assert options["schema_version"] == "TianxiaFoundry.CharacterSheetOptions.v3"
     canonical_status = builder.canonical_catalog.status()
-    diagnostics = builder.canonical_catalog.diagnostics()
     expected_counts = {
         "canonical_aspects": canonical_status["canonical_aspect_count"],
         "canonical_talents": canonical_status["canonical_talent_count"],
         "automatic_base_components": canonical_status["automatic_base_ability_unique_count"],
         "resolved_automatic_base_components": canonical_status["resolved_aspect_base_ability_unique_count"],
         "zero_talent_aspects": 0,
-        "quarantined_records": diagnostics["quarantined"]["count"],
     }
     assert options["owner_surface_counts"] == expected_counts
     assert len(aspects) == len({row["choice_id"] for row in aspects}) == expected_counts["canonical_aspects"]

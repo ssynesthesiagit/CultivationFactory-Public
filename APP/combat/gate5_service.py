@@ -25,7 +25,6 @@ from .canonical import canonical_bytes, canonical_sha256, sha256_file
 from .choice_authority import canonicalize_option_selection, validate_option_selection
 from .diagnostics import ActionRefused, CombatGate1Error
 from .control_flow import ControllerPause
-from .gate2_runtime_content import ACTORS, AN, BAI, CUI
 from .footprint_registry import resolve_actor_footprint
 from .gate2_grid import SquareGrid
 from .gate2_runtime_models import ActionIntent, CombatEvent, Position, ReactionDecision, RollRecord
@@ -1241,18 +1240,6 @@ class CombatService:
                     "team_index": team["team_index"],
                     "character_sheet_identity": registry_id,
                 })
-            projections.append({
-                "registry_id": "creature:bai_cui",
-                "runtime_entity_id": "bai_cui",
-                "display_name": "Cui",
-                "readiness_status": "COMBAT_READY",
-                "readiness_reason": "First-class accepted companion controlled through Bai Meizhen's encounter projection.",
-                "primary_combatant": False,
-                "owner_registry_id": "character_mapping:bai_meizhen_early_outer_sect_cl5",
-                "team_id": team_by_registry_id.get("character_mapping:bai_meizhen_early_outer_sect_cl5", {}).get("team_id", "team:unassigned"),
-                "team_display_name": team_by_registry_id.get("character_mapping:bai_meizhen_early_outer_sect_cl5", {}).get("display_name", "Unassigned"),
-                "team_index": team_by_registry_id.get("character_mapping:bai_meizhen_early_outer_sect_cl5", {}).get("team_index", 99),
-            })
             return {
                 "schema": "TianxiaFactoryCombatCatalog.v1",
                 "readiness_statuses": list(READINESS_STATUSES),
@@ -2489,7 +2476,6 @@ class CombatService:
             actor_id = str(row.get("actor_id") or "")
             expected = ready_rows.get(actor_id)
             installed = bool(expected and expected.get("installed_character"))
-            template = ACTORS.get(actor_id)
             mode = str(row.get("controller_mode") or "MANUAL")
             if mode not in CONTROL_MODES:
                 blockers.append({"code": "C3C_CONTROLLER_MODE_UNSUPPORTED", "actor_id": actor_id, "actual": mode})
@@ -2569,7 +2555,7 @@ class CombatService:
                             "actor_template_commitment_sha256": entry.actor_template_commitment_sha256,
                         }
             else:
-                template_resources = {r.resource_id: r for r in template.resources} if template else {}
+                template_resources = {}
                 for owner_name, suffix in suffixes.items():
                     resource_id = next((rid for rid in template_resources if rid.endswith(suffix)), None)
                     requested = int(row.get(f"{owner_name}_current") or 0)
@@ -2596,14 +2582,6 @@ class CombatService:
             })
         if len(portable_authorities) > 1:
             blockers.append({"code": "C3D_P1_SINGLE_PORTABLE_RUNTIME_CANDIDATE_ONLY"})
-        if BAI in supplied_ids:
-            owner = next(r for r in normalized if r["actor_id"] == BAI)
-            actor_id = CUI; definition, _ = resolve_actor_footprint(actor_id)
-            placement = battlefield["starting_positions"][actor_id]; pos = Position.model_validate(placement)
-            if not grid.placement_legal(pos, footprint=definition, occupied_cells=occupied): blockers.append({"code": "C3C_COMPANION_PLACEMENT_ILLEGAL", "actor_id": actor_id})
-            else: occupied.update(grid.footprint_cells(pos, definition))
-            template = ACTORS[actor_id]
-            normalized.append({"actor_id": actor_id, "participant_kind": "INCLUDED_COMPANION", "owner_actor_id": BAI, "display_name": "Cui", "character_sheet_identity": "creature:bai_cui", "projection_sha256": template.projection_sha256, "team_id": owner["team_id"], "team_display_name": owner["team_display_name"], "starting_resources": {}, "actual_resources": {r.resource_id:r.initial for r in template.resources}, "controller_mode": owner["controller_mode"], "token_asset_id": "creature:bai_cui", "footprint": {"footprint_id": definition.footprint_id, "width": definition.width_cells, "height": definition.height_cells}, "placement": placement, "installed_character": False, "source_authority": None})
         calibration = payload.get("grid_calibration") or {}
         expected_calibration = {"mode":"AUTHORITATIVE_GATE2_GRID","width":battlefield["width_squares"],"height":battlefield["height_squares"],"square_size_ft":battlefield["square_size_ft"],"centered_tokens":True}
         if calibration != expected_calibration: blockers.append({"code":"C3C_GRID_CALIBRATION_MISMATCH","expected":expected_calibration,"actual":calibration})
@@ -3160,7 +3138,7 @@ class CombatService:
         if not project_ids:
             raise self._error("COMBAT_UI_DATA_INVALID", "Choose at least one finished character.", subsystem="combat.factory",
                               retry_safe=True, recommended_action="Pick a character from the list.")
-        if len(project_ids) > MAX_FIGHTERS_PER_SIDE or len(opponent_actor_ids or [AN]) > MAX_FIGHTERS_PER_SIDE:
+        if len(project_ids) > MAX_FIGHTERS_PER_SIDE or len(opponent_actor_ids or ()) > MAX_FIGHTERS_PER_SIDE:
             raise self._error("COMBAT_UI_DATA_INVALID", f"Each team can have at most {MAX_FIGHTERS_PER_SIDE} fighters.",
                               subsystem="combat.factory", retry_safe=True,
                               recommended_action=f"Choose no more than {MAX_FIGHTERS_PER_SIDE} fighters for each team.")
@@ -3169,7 +3147,7 @@ class CombatService:
         given = OwnerItemStore(self.userdata_root / "owner_items")  # items the owner gave (Items tab)
         buttons = ButtonStore(self.userdata_root / "tabletop_buttons")
         factory_ids = [FACTORY_ACTOR_PREFIX + pid for pid in project_ids]
-        opponents = list(opponent_actor_ids or [AN])
+        opponents = list(opponent_actor_ids or ())
         neutrals = list(neutral_actor_ids or [])
         primary = factory_ids + opponents + neutrals
         if len(set(primary)) != len(primary):
@@ -3182,7 +3160,7 @@ class CombatService:
         # Opponents may be fixture fighters or other finished Factory characters.
         factory_foes = [aid for aid in opponents if aid.startswith(FACTORY_ACTOR_PREFIX) and aid not in factory_ids]
         factory_neutrals = [aid for aid in neutrals if aid.startswith(FACTORY_ACTOR_PREFIX)]
-        unknown = [aid for aid in opponents + neutrals if aid not in ACTORS and aid not in factory_foes + factory_neutrals]
+        unknown = [aid for aid in opponents + neutrals if aid not in factory_foes + factory_neutrals]
         if unknown:
             raise self._error("COMBAT_UI_DATA_INVALID", "An opponent is not a known fighter.", subsystem="combat.factory",
                               retry_safe=True, recommended_action="Choose opponents from the combat catalog or your finished characters.",

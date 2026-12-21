@@ -1084,7 +1084,6 @@ class CharacterBuilderService:
             "canonical_catalog_authority": self.canonical_catalog.status(),
             "non_aspect_authority": non_aspect_authority_status,
             "background_only_routes": self.canonical_catalog.diagnostics()["background_only_routes"],
-            "quarantined_authority_records": self.canonical_catalog.diagnostics()["quarantined"],
             "coverage_report_hash": coverage["report_hash"],
             "owner_surface_counts": {
                 "canonical_aspects": len(next(row for row in categories if row["slot_id"] == "aspect_priorities")["choices"]),
@@ -1092,7 +1091,6 @@ class CharacterBuilderService:
                 "automatic_base_components": sum(len(row.get("automatic_base_abilities") or []) for row in next(row for row in categories if row["slot_id"] == "aspect_priorities")["choices"]),
                 "resolved_automatic_base_components": sum(len(row.get("resolved_automatic_base_abilities") or []) for row in next(row for row in categories if row["slot_id"] == "aspect_priorities")["choices"]),
                 "zero_talent_aspects": sum(1 for row in next(row for row in categories if row["slot_id"] == "aspect_priorities")["choices"] if not row.get("creator_ready")),
-                "quarantined_records": int(self.canonical_catalog.diagnostics()["quarantined"]["count"]),
             },
             "honest_limit": "Manual selections are hard locks. Aspect and talent priorities are non-authoritative planning preferences; canonical acquisitions are created only by validated Stage 2 authority.",
         }

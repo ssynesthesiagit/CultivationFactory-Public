@@ -31,6 +31,7 @@ from tests import hunt36_support as H
 from tests import r1i_service_support as R
 from tests.auto_worker1_support import LEFT, act, fight, reload
 from tests.generic_reactions_support import FOE, foe_bundle
+from tests.factory_character_support import factory_engine
 from tests.h1_support import ALLY, ME, duel, script, sheet
 from tests.hunt12_support import FOE as _FIX12_FOE, ME as _FIX12_ME, candidate as _hunt12_candidate, hit_dice, send
 from tests.hunt15_support import LEFT as _sd44_LEFT, RIGHT as _sd44_RIGHT
@@ -106,7 +107,7 @@ def _intent(candidate):
 
 
 def _engine_with(typed: dict, seed: str) -> tuple[Gate2Engine, str]:
-    engine = Gate2Engine(ROOT, match_seed=seed)
+    engine = factory_engine(seed)
     actor = engine.state.actors[engine.state.current_actor_id]
     action = ActionDefinition(source_definition_id="action:typed.test", display_name="Typed test", owner_id=actor.entity_id,
                               economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY",
@@ -386,7 +387,7 @@ def test_the_parser_reads_both_printed_cl_scaling_forms():
 
 
 def _reactor(seed: str, rows: list[dict], resource: str = "resource:core.stamina", amount: int = 5):
-    engine = Gate2Engine(ROOT, match_seed=seed)
+    engine = factory_engine(seed)
     target = next(a for a in engine.state.actors.values() if a.entity_id != engine.state.current_actor_id)
     attacker = engine.state.actors[engine.state.current_actor_id]
     engine.typed_actor_ids.add(target.entity_id)
@@ -3180,13 +3181,13 @@ def test_on_event_rows_fire_from_real_typed_blocks_and_stay_inert_without_a_row(
         ("technique_used", "test.on_event.technique", _probe_technique),
     ]
     for kind, feature_id, probe in rows:
-        engine = Gate2Engine(ROOT, match_seed=f"ON-EVENT-{kind}")
+        engine = factory_engine(f"ON-EVENT-{kind}")
         actor = engine.state.actors[engine.state.current_actor_id]
         assert _on_event_install(engine, actor, feature_id), kind
         others = [row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id]
         probe(engine, actor, others[0], others[1])
     # Default-inert: a character with no on_event row sees the event and nothing changes.
-    engine = Gate2Engine(ROOT, match_seed="ON-EVENT-INERT")
+    engine = factory_engine("ON-EVENT-INERT")
     actor = engine.state.actors[engine.state.current_actor_id]
     other = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     before = len(engine.events)
@@ -3215,7 +3216,7 @@ def _bell_probe_engine(source_id: str, *, opened: bool, pick: str | None = None)
     marked = next(row for row in record["modifier"]["effects"] if row.get("type") == "if_marked")
     passives = typed_reactions.compile_blocks([_BELL_RINGING], pb=6, key_mod=0, saves={}, resource_ids={},
                                               mechanics=mechanics)["passives"]
-    engine = Gate2Engine(ROOT, match_seed="ON-EVENT-BELL")
+    engine = factory_engine("ON-EVENT-BELL")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     # Teams first, as in _probe_condition: the stock match's actors sit on two PC teams, so the
@@ -3330,7 +3331,7 @@ def test_piledriver_rows_deal_scaled_damage_prone_and_con_save_stun():
                 if row.get("ability") == "con" and row.get("dc") == "technique_save_dc")
     assert any(row.get("condition") == "stunned" for row in _named_c_walk(save.get("on_fail") or []))
     for cl, want in ((10, "1d8"), (11, "2d8")):
-        engine = Gate2Engine(ROOT, match_seed=f"PILEDRIVER-{cl}")
+        engine = factory_engine(f"PILEDRIVER-{cl}")
         actor = engine.state.actors[engine.state.current_actor_id]
         foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
         ctx = _on_event_context(engine, actor, "action:typed.hero.piledriver", [foe])
@@ -3344,7 +3345,7 @@ def test_piledriver_rows_deal_scaled_damage_prone_and_con_save_stun():
         typed_executor.block_save(ctx, copy.deepcopy(save))
         assert any(c.condition_id == "condition:typed.stunned" for c in foe.conditions.values())
     # A successful Constitution save: Prone still lands, Stunned does not.
-    engine = Gate2Engine(ROOT, match_seed="PILEDRIVER-SAVE")
+    engine = factory_engine("PILEDRIVER-SAVE")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     ctx = _on_event_context(engine, actor, "action:typed.hero.piledriver", [foe])
@@ -3367,7 +3368,7 @@ def test_raging_bull_movement_grants_half_speed():
     row = next(row for row in _named_c_rows(mechanics, _RAGING_BULL, "movement")
                if row.get("applies_to") == "self")
     assert row["distance_ft"] == "half_speed"
-    engine = Gate2Engine(ROOT, match_seed="RAGING-BULL")
+    engine = factory_engine("RAGING-BULL")
     actor = engine.state.actors[engine.state.current_actor_id]
     ctx = _on_event_context(engine, actor, "action:typed.hero.raging_bull", [actor])
     half = engine._effective_speed(actor) // 2
@@ -3416,7 +3417,7 @@ def _duetrt_install(engine, actor, mechanic_id, mechanic):
 
 
 def _duetrt_arena(seed):
-    engine = Gate2Engine(ROOT, match_seed=seed)
+    engine = factory_engine(seed)
     actor = engine.state.actors[engine.state.current_actor_id]
     others = [row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id]
     actor.team_id = "heroes"
@@ -3436,7 +3437,7 @@ def test_duetrt_sweeping_kick_damage_minimum_and_opened_standing_burden():
     assert burden_row["extra_ft"] == 10 and burden_row["duration"] == "until_end_of_next_turn"
     # The formula itself: the key modifier, floored at the printed minimum 1.
     for key_mod, want in ((3, 3), (0, 1), (-2, 1)):
-        engine = Gate2Engine(ROOT, match_seed=f"DUETRT-SWEEP-{key_mod}")
+        engine = factory_engine(f"DUETRT-SWEEP-{key_mod}")
         actor = engine.state.actors[engine.state.current_actor_id]
         foe = next(row for row in engine.state.actors.values()
                    if row.active and row.entity_id != actor.entity_id)
@@ -3816,7 +3817,7 @@ def test_powerful_counter_advantage_row_spends_focus_for_next_attack():
     row = next(row for row in _named_c_rows(mechanics, _POWERFUL_COUNTER, "advantage")
                if row.get("applies_to") == "self")
     assert row["roll_target"]["kind"] == "attack"
-    engine = Gate2Engine(ROOT, match_seed="POWERFUL-COUNTER")
+    engine = factory_engine("POWERFUL-COUNTER")
     actor = engine.state.actors[engine.state.current_actor_id]
     ctx = _on_event_context(engine, actor, "action:typed.hero.powerful_counter", [actor])
     typed_executor.block_advantage(ctx, copy.deepcopy(row))
@@ -3846,7 +3847,7 @@ def test_dizzying_combination_failed_save_halves_each_speed_until_repeat_success
     anchor = next(row for row in group["effects"] if row.get("type") == "condition")
     assert anchor["condition"] == "dizzying_combination"
     assert anchor["repeat_save"] == {"ability": "DEX", "when": "end"}
-    engine = Gate2Engine(ROOT, match_seed="RETYPE6-DIZZYING")
+    engine = factory_engine("RETYPE6-DIZZYING")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     ctx = _on_event_context(engine, actor, "action:typed.hero.dizzying", [foe])
@@ -3915,7 +3916,7 @@ def test_engpush255_sky_nailing_arrow_failed_and_successful_saves():
 
     # Failed save in play: both speed modifiers and the willing-teleport
     # condition land, and the group ledger records them for the repeat.
-    engine = Gate2Engine(ROOT, match_seed="ENGPUSH255-NAIL-FAIL")
+    engine = factory_engine("ENGPUSH255-NAIL-FAIL")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     ctx = _on_event_context(engine, actor, "action:typed.hero.sky_nailing", [foe])
@@ -3945,7 +3946,7 @@ def test_engpush255_sky_nailing_arrow_failed_and_successful_saves():
 
     # Successful save in play: only the fly-keyed -20 and the teleport bar
     # until your next turn; no fly-to-zero and no walk penalty.
-    engine = Gate2Engine(ROOT, match_seed="ENGPUSH255-NAIL-SAVE")
+    engine = factory_engine("ENGPUSH255-NAIL-SAVE")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     ctx = _on_event_context(engine, actor, "action:typed.hero.sky_nailing", [foe])
@@ -3974,7 +3975,7 @@ def test_short_saber_infighting_shove_only_lands_within_five_feet():
     mark = save["on_fail"][0]
     assert mark["type"] == "mark" and mark["mark"] == "Guard Pressured"
     # Adjacent and the shove save fails: Guard Pressured lands.
-    engine = Gate2Engine(ROOT, match_seed="RETYPE6-SABER-NEAR")
+    engine = factory_engine("RETYPE6-SABER-NEAR")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     ctx = _on_event_context(engine, actor, "action:typed.hero.short_saber", [foe])
@@ -3984,7 +3985,7 @@ def test_short_saber_infighting_shove_only_lands_within_five_feet():
     typed_executor.if_adjacent(ctx, copy.deepcopy(wrapper))
     assert any("guard_pressured" in c.condition_id for c in foe.conditions.values())
     # Beyond 5 feet the same failed save never happens: no mark.
-    engine = Gate2Engine(ROOT, match_seed="RETYPE6-SABER-FAR")
+    engine = factory_engine("RETYPE6-SABER-FAR")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     ctx = _on_event_context(engine, actor, "action:typed.hero.short_saber", [foe])
@@ -4086,7 +4087,7 @@ def test_retype155_stolen_rhythm_save_spends_string_and_applies_chosen_effects()
     assert any(m.target_field == "speed_ft" and m.value == -10 for m in foe.modifiers.values())
     assert not _held(foe, "condition:typed.reaction_denied")
     # The two typed choices the default menu does not reach run from their own rows.
-    engine = Gate2Engine(ROOT, match_seed="RETYPE155-OPTS")
+    engine = factory_engine("RETYPE155-OPTS")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
     ctx = _on_event_context(engine, actor, "action:typed.hero.stolen_rhythm", [foe])
@@ -4137,7 +4138,7 @@ def test_spirit_weighted_projectile_snipe_options_are_typed_and_land():
     # The counts-as-magical clause has no dispatched form and stays a GM rider.
     line = roll_clause("02_aspects_of_the_dao/64_sniper.md", "Spirit-Weighted Projectile")
     assert "Counts as magical" in line
-    engine = Gate2Engine(ROOT, match_seed="RETYPE139-SPIRIT-WEIGHTED")
+    engine = factory_engine("RETYPE139-SPIRIT-WEIGHTED")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     ctx = _on_event_context(engine, actor, "action:typed.hero.spirit_weighted", [foe])
@@ -4171,7 +4172,7 @@ def test_haymaker_failed_save_applies_speech_damaged():
                 if row.get("type") == "save" and row.get("ability") == "dex")
     damaged = next(row for row in save["on_fail"] if row.get("type") == "condition")
     assert damaged["condition"] == "speech_damaged" and damaged["duration"] == "until_removed"
-    engine = Gate2Engine(ROOT, match_seed="HAYMAKER-FAIL")
+    engine = factory_engine("HAYMAKER-FAIL")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     ctx = _on_event_context(engine, actor, "action:typed.hero.haymaker", [foe])
@@ -4179,7 +4180,7 @@ def test_haymaker_failed_save_applies_speech_damaged():
     typed_executor.block_save(ctx, copy.deepcopy(save))
     assert any(c.condition_id == "condition:typed.speech_damaged" for c in foe.conditions.values())
     # A successful Dexterity save: no damage to the speech and breath channel.
-    engine = Gate2Engine(ROOT, match_seed="HAYMAKER-SAVE")
+    engine = factory_engine("HAYMAKER-SAVE")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     ctx = _on_event_context(engine, actor, "action:typed.hero.haymaker", [foe])
@@ -4202,7 +4203,7 @@ def test_conditioning_failed_save_applies_conditioned_one_minute():
     assert save["ability"] == "cha"
     conditioned = next(row for row in save["on_fail"] if row.get("type") == "condition")
     assert conditioned["condition"] == "conditioned" and conditioned["duration"] == "one_minute"
-    engine = Gate2Engine(ROOT, match_seed="CONDITIONING-FAIL")
+    engine = factory_engine("CONDITIONING-FAIL")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     ctx = _on_event_context(engine, actor, "action:typed.hero.conditioning", [foe])
@@ -4210,7 +4211,7 @@ def test_conditioning_failed_save_applies_conditioned_one_minute():
     typed_executor.block_save(ctx, copy.deepcopy(save))
     assert any(c.condition_id == "condition:typed.conditioned" for c in foe.conditions.values())
     # A successful Charisma save: no conditioning.
-    engine = Gate2Engine(ROOT, match_seed="CONDITIONING-SAVE")
+    engine = factory_engine("CONDITIONING-SAVE")
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
     ctx = _on_event_context(engine, actor, "action:typed.hero.conditioning", [foe])
@@ -5815,7 +5816,7 @@ def test_target_reaction_prone_ally_stands_spending_reaction():
     # Reaction left a second identical row does nothing, even once it is prone again.
     import copy
 
-    engine = Gate2Engine(ROOT, match_seed="ACTAS1-TARGET-REACTION")
+    engine = factory_engine("ACTAS1-TARGET-REACTION")
     actor = engine.state.actors[engine.state.current_actor_id]
     ally = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
     actor.team_id = ally.team_id = "heroes"
@@ -5842,7 +5843,7 @@ def test_target_reaction_prone_ally_stands_spending_reaction():
 def test_target_reaction_misspelt_when_crashes_instead_of_hiding_the_option():
     # ACTAS2F6 (Wang refusal on 788e7baf99): a misspelt when word in our own authority data
     # must crash loudly, never silently hide the option from the player.
-    engine = Gate2Engine(ROOT, match_seed="ACTAS2F6-WHEN")
+    engine = factory_engine("ACTAS2F6-WHEN")
     actor = engine.state.actors[engine.state.current_actor_id]
     ally = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
     actor.team_id = ally.team_id = "heroes"
@@ -5859,7 +5860,7 @@ def test_target_reaction_misspelt_when_crashes_instead_of_hiding_the_option():
 def test_target_reaction_row_without_options_or_effects_crashes():
     # ACTAS2F6 (Wang refusal on 788e7baf99): every target_reaction row has options and every
     # option has effects; a row missing either is our own broken data and must crash.
-    engine = Gate2Engine(ROOT, match_seed="ACTAS2F6-OPTIONS")
+    engine = factory_engine("ACTAS2F6-OPTIONS")
     actor = engine.state.actors[engine.state.current_actor_id]
     ally = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
     actor.team_id = ally.team_id = "heroes"
@@ -5881,7 +5882,7 @@ def _actas2_probe_engine(seed):
     asserts every footprint is in bounds, so an off-court square would roll
     the whole probe back). Returns (engine, user, ally, enemy).
     """
-    engine = Gate2Engine(ROOT, match_seed=seed)
+    engine = factory_engine(seed)
     user = engine.state.actors[engine.state.current_actor_id]
     others = [r for r in engine.state.actors.values() if r.active and r.entity_id != user.entity_id]
     ally, enemy = others[0], others[1]
@@ -5986,7 +5987,7 @@ def test_target_reaction_granted_plain_move():
 def test_escape_option_attempt_advantage_rolls_with_advantage_and_spends_record():
     # ACTAS1 Edit B: a row carrying advantage leaves the assistance record first, so the try
     # rolls with Advantage, the log says so, and attempt spends the record after the roll.
-    engine = Gate2Engine(ROOT, match_seed="ACTAS1-ADVANTAGE-ESCAPE")
+    engine = factory_engine("ACTAS1-ADVANTAGE-ESCAPE")
     held = engine.state.actors[engine.state.current_actor_id]
     _plant_condition(engine, held, "condition:typed.test_hold", held.entity_id)
     grip_id = "test-plant:condition:typed.test_hold"
@@ -6129,7 +6130,7 @@ def test_riderret_floor_betrays_save_outcomes():
     }
 
     def run(seed, dc, dex):
-        engine = Gate2Engine(ROOT, match_seed=seed)
+        engine = factory_engine(seed)
         actor = engine.state.actors[engine.state.current_actor_id]
         foe = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
         foe.saving_throws["DEX"] = dex
@@ -6180,7 +6181,7 @@ def test_riderret_clinch_on_event_grapple():
     }
 
     def run(seed, source_id):
-        engine = Gate2Engine(ROOT, match_seed=seed)
+        engine = factory_engine(seed)
         actor = engine.state.actors[engine.state.current_actor_id]
         foe = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
         rows = typed_reactions.compile_blocks(
@@ -6208,7 +6209,7 @@ def test_riderret_borrowed_momentum_on_event_off_rhythm_step():
     }
 
     def run(seed, marked):
-        engine = Gate2Engine(ROOT, match_seed=seed)
+        engine = factory_engine(seed)
         actor = engine.state.actors[engine.state.current_actor_id]
         foe = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
         rows = typed_reactions.compile_blocks(
@@ -6233,7 +6234,7 @@ def test_riderret_borrowed_momentum_on_event_off_rhythm_step():
 
 
 def _riderret_placed(seed):
-    engine = Gate2Engine(ROOT, match_seed=seed)
+    engine = factory_engine(seed)
     actor = engine.state.actors[engine.state.current_actor_id]
     foe = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
     actor.position, foe.position = Position(x=0, y=0, z=0), Position(x=1, y=0, z=0)
@@ -8184,7 +8185,7 @@ def test_retyped_ac_penalty_and_resistance_next_run_from_data():
     typed = {"source": "test:retyped", "effects": [{"type": "resistance_next", "applies_to": "self",
              "damage_types": ["bludgeoning", "piercing", "slashing"], "duration": "until_start_of_next_turn"}],
              "numbers": {"pb": 2}, "duration": {"kind": "instant"}}
-    engine = Gate2Engine(ROOT, match_seed="RETYPE-RES-NEXT")
+    engine = factory_engine("RETYPE-RES-NEXT")
     actor = engine.state.actors[engine.state.current_actor_id]
     action = ActionDefinition(source_definition_id="action:typed.test", display_name="Typed test",
                               owner_id=actor.entity_id, economy=EconomyKind.ACTION, resolution_kind="TYPED",
@@ -8402,7 +8403,7 @@ def test_a_centred_push_runs_away_from_the_active_origin_not_the_caster():
     placed = []
     for seed, record in (("ENGPUSH57-PUSH-SELF", None),
                          ("ENGPUSH57-PUSH-ORIGIN", {"id": "anchor", "position": {"x": 5, "y": 0, "z": 0}})):
-        engine = Gate2Engine(ROOT, match_seed=seed)
+        engine = factory_engine(seed)
         actor = engine.state.actors[engine.state.current_actor_id]
         foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
         for other in engine.state.actors.values():
@@ -9351,7 +9352,7 @@ def _probe_deep_root_stance(mechanic_id, monkeypatch):
 def _probe_bundle_forced_movement(mechanic_id, monkeypatch):
     from combat import source_compilation
 
-    engine = Gate2Engine(ROOT, match_seed="MOVEPERM-BUNDLE")
+    engine = factory_engine("MOVEPERM-BUNDLE")
     actor = engine.state.actors[engine.state.current_actor_id]
     engine.typed_passive_rows[actor.entity_id] = [
         {"feature_id": mechanic_id, "block": "passive_trait", "kind": "forced_movement_reduction", "distance_ft": 10}]
@@ -9361,7 +9362,7 @@ def _probe_bundle_forced_movement(mechanic_id, monkeypatch):
 def _probe_plain_creature_moves_as_today(mechanic_id, monkeypatch):
     from combat import flight, motion, source_compilation
 
-    engine = Gate2Engine(ROOT, match_seed="MOVEPERM-PLAIN")
+    engine = factory_engine("MOVEPERM-PLAIN")
     actor = engine.state.actors[engine.state.current_actor_id]
     assert source_compilation.forced_distance(engine, actor, None, 15) is None
     assert motion.ignores_difficult(engine, actor) is False
@@ -9438,7 +9439,7 @@ def _probe_mountain_felling_axe_body(mechanic_id, monkeypatch):
 def _probe_thread_net_flight(mechanic_id, monkeypatch):
     from combat import flight
 
-    engine = Gate2Engine(ROOT, match_seed="MOVEPERM-FLY")
+    engine = factory_engine("MOVEPERM-FLY")
     actor = engine.state.actors[engine.state.current_actor_id]
     actor.fly_speed_ft = 30
     assert flight.profile(engine, actor).speed_ft == 30
@@ -9760,7 +9761,7 @@ def test_crushing_collision_daze_save_and_move_or_action_restriction():
     assert save_row["type"] == "save" and save_row["ability"] == "con"
 
     def run(con):
-        engine = Gate2Engine(ROOT, match_seed="CRUSHING-DAZE")
+        engine = factory_engine("CRUSHING-DAZE")
         actor = engine.state.actors[engine.state.current_actor_id]
         foe = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
         foe.saving_throws["CON"] = con

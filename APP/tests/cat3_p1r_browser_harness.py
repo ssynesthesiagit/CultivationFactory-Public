@@ -403,7 +403,6 @@ def run(*, root: Path, data: Path, output: Path, browser: str, screenshot_dir: P
                 "2985 canonical Talents",
                 "291 automatic Aspect components loaded",
                 "0 zero-talent Aspects",
-                "7 quarantined records",
             )
             if not all(token in option_status for token in required_option_tokens):
                 debug_capture = screenshot_dir / "00_options_not_ready.png"

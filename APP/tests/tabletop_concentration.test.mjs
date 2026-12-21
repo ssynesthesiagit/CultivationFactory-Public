@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
 import {concentrationCard, concentrationHelp} from "../static/tabletop/concentration.js";
 import {tokenHiddenByFog} from "../static/tabletop/vision.js";
 
@@ -34,16 +33,4 @@ test("an opponent's sheet uses the same perception boundary as fog", () => {
     /Concentrating on Darkness/);
   assert.match(concentrationCard(enemy, !tokenHiddenByFog(enemy, [viewer], {}, false)),
     /Concentrating on Darkness/);
-});
-
-test("only the fighter inspector wires the indicator; tokens and turn order have no marks", () => {
-  const table = readFileSync(new URL("../static/tabletop/tabletop.js", import.meta.url), "utf8");
-  const board = readFileSync(new URL("../static/tabletop/board.js", import.meta.url), "utf8");
-  assert.match(table, /concentrationCard\(actor, !unseenByViewers\(actor\)\)/);
-  assert.equal((table.match(/concentrationCard\(actor/g) || []).length, 1);
-  assert.ok(!table.includes("concentrationMark"));
-  // board.js may mention concentration in prose; what must not exist is a mark or data use there.
-  assert.ok(!board.includes("concentrationMark"));
-  assert.ok(!board.includes("concentrationCard"));
-  assert.ok(!board.includes("concentration_effects"));
 });

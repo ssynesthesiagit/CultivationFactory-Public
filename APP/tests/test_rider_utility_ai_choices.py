@@ -35,9 +35,10 @@ from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate4_policy import PolicyLibrary
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT, sheet, script
+from tests.generic_reactions_support import foe_bundle
 
 ME = "actor:factory.pro16f2"
-FOE = "an_eui_early_book1_cl5"
+FOE = "actor:factory.foe"
 
 #: A printed "Deliver the Dose" whose poison also leaves a Dose Mark (Bitter Trace).
 #: The two candidates are the same attack with the same average damage, so only the
@@ -80,8 +81,9 @@ def _duel(bundle, *, seed: str = "PRO16F2-DUEL"):
     """The compiled character beside the stock sparring foe, on its own turn.
 
     Its movement is spent, so the decision is between abilities rather than a step
-    toward the enemy, and the foe's armour is low enough that any attack roll lands."""
-    engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(bundle,),
+    toward the enemy, the foe's armour is low enough that any attack roll lands, and
+    the foe has enough hit points to stay standing."""
+    engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle()),
                                    roster_setup={"primary_actor_ids": [ME, FOE],
                                                  "team_by_actor": {ME: "team:a", FOE: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6},
@@ -93,6 +95,7 @@ def _duel(bundle, *, seed: str = "PRO16F2-DUEL"):
     mine.action_available = mine.bonus_action_available = mine.reaction_available = True
     mine.movement_remaining_ft = 0
     engine.state.actors[FOE].armor_class = 2
+    engine.state.actors[FOE].maximum_hp = engine.state.actors[FOE].current_hp = 200
     return engine
 
 

@@ -783,12 +783,12 @@ def test_base_ability_printed_as_bold_bullet_in_base_section_is_kept():
     assert cushion["display_name"] == "Cushion the Blow"
     assert cushion["source_provenance"]["source_path"] == \
         "authority/bible/02_aspects_of_the_dao/28_force.md"
-    assert "Reduce triggering damage" in cushion["full_exact_source_text"]
+    assert "Reduce triggering damage" in cushion["full_description"]
     persistent = by_id["TAL_DARK_PERSISTENT_DARKNESS"]
     assert persistent["display_name"] == "Persistent Darkness"
     assert persistent["source_provenance"]["source_path"] == \
         "authority/bible/02_aspects_of_the_dao/15_dark.md"
-    assert "Remove Concentration" in persistent["full_exact_source_text"]
+    assert "Remove Concentration" in persistent["full_description"]
 
 
 # Typed-vs-Bible economy rows (COVMAP2A): moved here from the deleted

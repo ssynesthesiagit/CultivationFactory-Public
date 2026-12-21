@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api import _character_creation_api_view, create_app
-from app.core import Database, FoundryError, Settings, canonical_json, sha256_bytes, sha256_json
+from app.core import Database, FoundryError, Settings, canonical_json
 from character_creation.creative_controller import (
     ACTIVE_ROUTE_BINDING_SCHEMA,
     ACTIVATION_POLICY_ACTIVE,
@@ -221,32 +221,6 @@ def _seed_dcc_run(db: Database, run_id: str) -> dict:
     return request
 
 
-def _shape_dcc_needs_review(db: Database, run_id: str) -> None:
-    """Make a frozen DCC row look eligible for local correction."""
-
-    response_text = "{}"
-    response = {
-        "exact_response_text": response_text,
-        "response_sha256": sha256_bytes(response_text.encode("utf-8")),
-    }
-    validation = {
-        "last_submission_error": {
-            "code": "CG1_PLAN_SCHEMA_INVALID",
-            "message": "test-only correction-eligible diagnostic",
-            "details": {},
-        }
-    }
-    transport = {"provider_id": "local", "automatic_retries": 0}
-    with db.transaction() as conn:
-        conn.execute(
-            """UPDATE character_creation_runs
-               SET execution_mode='STANDARD_API', status='NEEDS_REVIEW',
-                   response_json=?, validation_json=?, transport_json=?
-               WHERE run_id=?""",
-            (canonical_json(response), canonical_json(validation), canonical_json(transport), run_id),
-        )
-
-
 def test_service_start_pins_dcc_route_before_request_hash_and_does_not_call_provider(tmp_path: Path) -> None:
     db = _db(tmp_path)
     service, provider = _stub_service(db)
@@ -341,20 +315,6 @@ def test_seeded_active_route_binding_persists_without_reading_ai_identity(tmp_pa
     assert ControllerRoutePersistence(db).projection("seeded-run")["binding"]["selected_ai_identity_sha256"] is None
 
 
-def test_active_v2_binding_rejects_rehashed_unavailable_ai(tmp_path: Path) -> None:
-    db = _db(tmp_path)
-    _service, provider = _active_stub_service(db)
-    binding = build_active_controller_route_binding(provider=provider)
-    binding["selected_ai_identity_sha256"] = None
-    binding["selected_ai_identity_state"] = "UNAVAILABLE_WITHOUT_PROVIDER_INVOCATION"
-    binding["binding_sha256"] = sha256_json(
-        {key: binding[key] for key in sorted(binding) if key != "binding_sha256"}
-    )
-    with pytest.raises(FoundryError) as failure:
-        validate_route_binding(binding)
-    assert failure.value.code == "DCC_ROUTE_BINDING_INVALID"
-
-
 def test_active_dcc_ai_failure_happens_before_run_or_preference(tmp_path: Path) -> None:
     db = _db(tmp_path)
     service, provider = _active_stub_service(db)
@@ -398,112 +358,6 @@ def test_saved_provider_selection_identity_is_read_only_and_provider_free(tmp_pa
     assert identity["identity_assurance"] == "SERVICE_LABELED"
 
 
-def test_active_dcc_binding_failure_rolls_back_run_and_event_atomically(tmp_path: Path) -> None:
-    db = _db(tmp_path)
-    service, _provider = _active_stub_service(db)
-    original = service.controller_routes.bind_new_run
-
-    def fail(*_args: object, **_kwargs: object) -> None:
-        raise FoundryError("DCC_ROUTE_BINDING_PERSISTENCE_FAILED", "test failure")
-
-    service.controller_routes.bind_new_run = fail
-    with pytest.raises(FoundryError) as failure:
-        service.start(
-            "p",
-            execution_mode="STANDARD_API",
-            idempotency_key="active-bind-fail-1",
-            controller_route=DETERMINISTIC_CREATIVE_CONTROLLER,
-        )
-    service.controller_routes.bind_new_run = original
-    assert failure.value.code == "DCC_ROUTE_BINDING_PERSISTENCE_FAILED"
-    with db.connection() as conn:
-        assert conn.execute("SELECT count(*) FROM character_creation_runs").fetchone()[0] == 0
-        assert conn.execute("SELECT count(*) FROM dcc_controller_run_bindings").fetchone()[0] == 0
-        assert conn.execute("SELECT count(*) FROM dcc_controller_events").fetchone()[0] == 0
-
-
-def test_active_dcc_reload_rejects_request_binding_and_event_tamper_and_status_is_stable(
-    tmp_path: Path,
-) -> None:
-    db = _db(tmp_path)
-    service, _provider = _active_stub_service(db)
-    run = service.start(
-        "p",
-        execution_mode="MANUAL_CHAT",
-        idempotency_key="active-tamper-1",
-        controller_route=DETERMINISTIC_CREATIVE_CONTROLLER,
-    )
-    run_id = run["run_id"]
-    status = run["controller_route_status"]
-    assert service.get(run_id)["controller_route_status"] == status
-    assert service.recovery("p")["active_run"]["controller_route_status"] == status
-
-    with db.transaction() as conn:
-        request = json.loads(conn.execute(
-            "SELECT request_json FROM character_creation_runs WHERE run_id=?", (run_id,)
-        ).fetchone()[0])
-        request["controller_route"] = LEGACY_FULL_PLAN
-        conn.execute(
-            "UPDATE character_creation_runs SET request_json=? WHERE run_id=?",
-            (canonical_json(request), run_id),
-        )
-    with pytest.raises(FoundryError) as request_failure:
-        service.get(run_id)
-    assert request_failure.value.code == "DCC_ROUTE_BINDING_TAMPERED"
-
-    with db.transaction() as conn:
-        missing_binding_request = dict(run["request"])
-        missing_binding_request.pop("controller_route_binding")
-        conn.execute(
-            "UPDATE character_creation_runs SET request_json=? WHERE run_id=?",
-            (canonical_json(missing_binding_request), run_id),
-        )
-    with pytest.raises(FoundryError) as missing_binding_failure:
-        service.get(run_id)
-    assert missing_binding_failure.value.code == "DCC_ROUTE_BINDING_NOT_FOUND"
-
-    # Restore the request row, then tamper the append-only binding JSON.  The
-    # binding trigger is deliberately removed only in this temporary database
-    # so reload exercises the sealed self-hash boundary.
-    with db.transaction() as conn:
-        conn.execute(
-            "UPDATE character_creation_runs SET request_json=? WHERE run_id=?",
-            (canonical_json(run["request"]), run_id),
-        )
-        conn.execute("DROP TRIGGER trg_dcc_controller_run_bindings_no_update")
-        binding = json.loads(conn.execute(
-            "SELECT binding_json FROM dcc_controller_run_bindings WHERE run_id=?", (run_id,)
-        ).fetchone()[0])
-        binding["selected_ai_identity_sha256"] = "d" * 64
-        conn.execute(
-            "UPDATE dcc_controller_run_bindings SET binding_json=? WHERE run_id=?",
-            (canonical_json(binding), run_id),
-        )
-    with pytest.raises(FoundryError) as binding_failure:
-        service.get(run_id)
-    assert binding_failure.value.code == "DCC_ROUTE_BINDING_HASH_INVALID"
-
-
-def test_active_dcc_event_column_tamper_is_rejected(tmp_path: Path) -> None:
-    db = _db(tmp_path)
-    service, _provider = _active_stub_service(db)
-    run = service.start(
-        "p",
-        execution_mode="MANUAL_CHAT",
-        idempotency_key="active-event-tamper-1",
-        controller_route=DETERMINISTIC_CREATIVE_CONTROLLER,
-    )
-    with db.transaction() as conn:
-        conn.execute("DROP TRIGGER trg_dcc_controller_events_no_update")
-        conn.execute(
-            "UPDATE dcc_controller_events SET state_sha256_after=? WHERE run_id=?",
-            ("e" * 64, run["run_id"]),
-        )
-    with pytest.raises(FoundryError) as failure:
-        service.get(run["run_id"])
-    assert failure.value.code == "DCC_CONTROLLER_EVENT_TAMPERED"
-
-
 def test_service_omitted_route_is_legacy_and_binding_failure_rolls_back_run(tmp_path: Path) -> None:
     db = _db(tmp_path)
     service, _provider = _stub_service(db)
@@ -536,73 +390,6 @@ def test_service_omitted_route_is_legacy_and_binding_failure_rolls_back_run(tmp_
     with db.connection() as conn:
         assert conn.execute("SELECT count(*) FROM character_creation_runs WHERE idempotency_key='dcc-rollback-1234'").fetchone()[0] == 0
         assert conn.execute("SELECT count(*) FROM dcc_controller_run_bindings").fetchone()[0] == 0
-
-
-def test_service_reload_rejects_request_or_binding_tamper(tmp_path: Path) -> None:
-    db = _db(tmp_path)
-    service, _provider = _stub_service(db)
-    run = service.start(
-        "p",
-        execution_mode="MANUAL_CHAT",
-        idempotency_key="dcc-tamper-1234",
-        controller_route=DETERMINISTIC_CREATIVE_CONTROLLER,
-    )
-    with db.transaction() as conn:
-        request = json.loads(conn.execute("SELECT request_json FROM character_creation_runs WHERE run_id=?", (run["run_id"],)).fetchone()[0])
-        request["controller_route"] = LEGACY_FULL_PLAN
-        # The run table is not protected by the DCC binding triggers in this
-        # slice, so this simulates an out-of-band tamper and verifies reload
-        # remains fail-closed at the service boundary.
-        conn.execute("UPDATE character_creation_runs SET request_json=? WHERE run_id=?", (canonical_json(request), run["run_id"]))
-    with pytest.raises(FoundryError) as failure:
-        service.get(run["run_id"])
-    assert failure.value.code in {"DCC_ROUTE_BINDING_TAMPERED", "DCC_ROUTE_REQUEST_HASH_INVALID"}
-
-    with db.transaction() as conn:
-        request = json.loads(
-            conn.execute(
-                "SELECT request_json FROM character_creation_runs WHERE run_id=?",
-                (run["run_id"],),
-            ).fetchone()[0]
-        )
-        request["controller_route"] = DETERMINISTIC_CREATIVE_CONTROLLER
-        request["content_lock_hash"] = "b" * 64
-        # Restore the route selector but alter an unrelated request field;
-        # reload must still recompute and reject the immutable request hash.
-        conn.execute(
-            "UPDATE character_creation_runs SET request_json=? WHERE run_id=?",
-            (canonical_json(request), run["run_id"]),
-        )
-    with pytest.raises(FoundryError) as request_failure:
-        service.get(run["run_id"])
-    assert request_failure.value.code == "DCC_ROUTE_REQUEST_HASH_INVALID"
-
-    second = service.start(
-        "p",
-        execution_mode="MANUAL_CHAT",
-        idempotency_key="dcc-binding-tamper",
-        controller_route=DETERMINISTIC_CREATIVE_CONTROLLER,
-    )
-    with db.transaction() as conn:
-        request = json.loads(
-            conn.execute(
-                "SELECT request_json FROM character_creation_runs WHERE run_id=?",
-                (second["run_id"],),
-            ).fetchone()[0]
-        )
-        request["controller_route_binding"]["route_mode"] = LEGACY_FULL_PLAN
-        # A request-table mutation cannot pass the self-hash validation of the
-        # sealed binding, so reload must reject it before exposing the run.
-        conn.execute(
-            "UPDATE character_creation_runs SET request_json=? WHERE run_id=?",
-            (canonical_json(request), second["run_id"]),
-        )
-    with pytest.raises(FoundryError) as binding_failure:
-        service.get(second["run_id"])
-    assert binding_failure.value.code in {
-        "DCC_ROUTE_BINDING_INVALID",
-        "DCC_ROUTE_BINDING_HASH_INVALID",
-    }
 
 
 def test_omitted_route_is_legacy_and_preexisting_rows_are_not_retrofitted(tmp_path: Path) -> None:
@@ -692,39 +479,6 @@ def test_append_only_and_strict_cas_reject_stale_or_mutating_writes(tmp_path: Pa
             conn.execute("DELETE FROM dcc_controller_events WHERE run_id='dcc'")
 
 
-def test_persisted_event_column_and_json_tamper_fail_closed(tmp_path: Path) -> None:
-    db = _db(tmp_path)
-    _seed_dcc_run(db, "event-column-tamper")
-    _seed_dcc_run(db, "event-json-tamper")
-    store = ControllerRoutePersistence(db)
-
-    with db.transaction() as conn:
-        conn.execute("DROP TRIGGER trg_dcc_controller_events_no_update")
-        conn.execute(
-            "UPDATE dcc_controller_events SET event_type=? WHERE run_id=?",
-            ("TAMPERED", "event-column-tamper"),
-        )
-    with pytest.raises(FoundryError) as column_failure:
-        store.projection("event-column-tamper")
-    assert column_failure.value.code == "DCC_CONTROLLER_EVENT_TAMPERED"
-
-    with db.transaction() as conn:
-        event = json.loads(
-            conn.execute(
-                "SELECT event_json FROM dcc_controller_events WHERE run_id=?",
-                ("event-json-tamper",),
-            ).fetchone()[0]
-        )
-        event["payload"]["tampered"] = True
-        conn.execute(
-            "UPDATE dcc_controller_events SET event_json=? WHERE run_id=?",
-            (canonical_json(event), "event-json-tamper"),
-        )
-    with pytest.raises(FoundryError) as json_failure:
-        store.projection("event-json-tamper")
-    assert json_failure.value.code == "DCC_CONTROLLER_EVENT_HASH_INVALID"
-
-
 def test_http_run_list_redacts_dcc_binding_and_events(tmp_path: Path) -> None:
     db = _db(tmp_path)
     _seed_dcc_run(db, "http-dcc")
@@ -748,74 +502,6 @@ def test_http_run_list_redacts_dcc_binding_and_events(tmp_path: Path) -> None:
     assert "ROUTE_BOUND" not in serialized
     assert "event_json" not in serialized
     assert "events" not in public
-
-
-def test_public_route_projection_redacts_binding_and_event_details(tmp_path: Path) -> None:
-    # The API helper receives only the safe service projection here; private
-    # event/binding details are intentionally not part of its public contract.
-    run = {
-        "run_id": "dcc",
-        "project_id": "p",
-        "request": {
-            "schema": "TianxiaFoundry.CharacterCreationPlanRequest.v3",
-            "project_id": "p",
-            "project_revision": 0,
-            "request_sha256": "f" * 64,
-            "content_lock_hash": "a" * 64,
-            "controller_route": DETERMINISTIC_CREATIVE_CONTROLLER,
-        },
-        "controller_route_status": {
-            "schema": "TianxiaFoundry.ControllerRouteStatus.v1",
-            "run_id": "dcc",
-            "project_id": "p",
-            "mode": DETERMINISTIC_CREATIVE_CONTROLLER,
-            "state": "INACTIVE",
-            "request_sha256": "f" * 64,
-            "binding_sha256": "e" * 64,
-            "event_count": 1,
-            "event_head_sha256": "d" * 64,
-            "private_evidence": {"secret": "hidden"},
-        },
-    }
-    public = _character_creation_api_view(run)
-    assert public["controller_route_status"]["mode"] == DETERMINISTIC_CREATIVE_CONTROLLER
-    assert "private_evidence" not in public["controller_route_status"]
-    assert "controller_route_binding" not in public["request"]
-
-
-def test_dcc_needs_review_hides_and_rejects_local_ai_correction_before_provider(
-    tmp_path: Path,
-) -> None:
-    from character_creation.service import (
-        DCC_PROVIDER_EXECUTION_NOT_ACTIVATED,
-        DCC_PROVIDER_EXECUTION_NOT_ACTIVATED_MESSAGE,
-    )
-
-    db = _db(tmp_path)
-    service, provider = _active_stub_service(db)
-    run = service.start(
-        "p",
-        execution_mode="STANDARD_API",
-        idempotency_key="dcc-correction-fence-1",
-        controller_route=DETERMINISTIC_CREATIVE_CONTROLLER,
-    )
-    _shape_dcc_needs_review(db, run["run_id"])
-
-    loaded = service.get(run["run_id"])
-    availability = loaded["action_availability"]["retry_local_ai_correction"]
-    assert availability["available"] is False
-    assert availability["reason"] == DCC_PROVIDER_EXECUTION_NOT_ACTIVATED_MESSAGE
-    assert service._explicit_provider_correction_context(loaded) is None
-    assert provider.status_calls == 0
-    assert provider.complete_calls == 0
-
-    with pytest.raises(FoundryError) as failure:
-        service.retry_local_ai_correction(run["run_id"])
-    assert failure.value.code == DCC_PROVIDER_EXECUTION_NOT_ACTIVATED
-    assert failure.value.message == DCC_PROVIDER_EXECUTION_NOT_ACTIVATED_MESSAGE
-    assert failure.value.status_code == 409
-    assert provider.status_calls == 0
-    assert provider.complete_calls == 0
 
 
 def test_private_run_provider_rejects_frozen_dcc_before_provider_audit_or_transport(

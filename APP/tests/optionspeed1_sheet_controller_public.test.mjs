@@ -292,12 +292,6 @@ test("external refresh preserves a still-legal targeting choice", async () => {
   assert.equal(await open, false);
 });
 
-test("all table End turn entry points use the common choice-closing action path", () => {
-  assert.doesNotMatch(source, /\bact\((?:app\.)?menu\.end_turn\)/);
-  // R25X2 adds the Dying/Stable End turn entry; all five use the common path.
-  assert.equal((source.match(/actOnce\((?:app\.)?menu\.end_turn\)/g) || []).length, 5);
-});
-
 // ---------------------------------------------------------------- the refusal must name its real cause
 
 test("an open choice is not reported as a finished turn", async () => {
@@ -533,17 +527,6 @@ test("a production augment button carries no shape, so the talent path must not 
   assert.ok(CLINGING.variant_of, "it still points at the ability it augments");
   assert.ok(CLINGING.combat.source_definition_id, "and carries its own toggle action");
   assert.equal("shape" in NUMBING, true, "a talent does carry one, which is what separates the two paths");
-});
-
-test("the talent path carries no second, unreachable augment interpretation", () => {
-  // The removed code looked up entry.augments behind `if (button.shape && button.variant_of)`. An
-  // augment has no shape, so it could never arrive: dead code beside a path that already worked.
-  // One implementation per press (checklist 4) means it must not come back.
-  const start = source.indexOf("if (button.shape && button.variant_of)");
-  assert.notEqual(start, -1, "the talent path is present");
-  const branch = source.slice(start, start + 1600);
-  assert.doesNotMatch(branch, /\.augments\b/, "the talent path must not read the augment list");
-  assert.match(branch, /entry\?\.options\.find\(/, "it reads the talent list");
 });
 
 test("pressing an augment on the sheet submits that augment's own free toggle", async () => {

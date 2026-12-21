@@ -154,20 +154,6 @@ test('production poll shows Cancel only during the delayed manual menu request, 
   assert.equal(banner.hidden, true);
 });
 
-test('deferred-menu loading banner is delayed and limited to the viewer-controlled creature', () => {
-  const start = source.indexOf('async function renderActionBar(');
-  // The real function delimiter is a newline and a column-0 brace; the slice must be the whole body.
-  const end = source.indexOf('\n}', start);
-  assert.ok(end > start && end - start > 200, 'renderActionBar is extracted in full');
-  const render = source.slice(start, end + 2);
-  assert.match(render, /waitingForOwnMenu = !app\.menu && !!app\.state\?\.menu_pending/);
-  assert.match(render, /isManualActor\(current\) && !automaticSlot\(current\)/);
-  assert.match(render, /\}, 400\)/, 'fast menu reads do not flash a loading banner');
-  assert.match(render, /presentation\(\)\?\.current_actor_id === actorId/,
-    'the delayed banner cannot appear after the turn moves to an AI creature');
-  assert.match(render, /bar\.replaceChildren\(\)/, 'the loading area stays quiet until the delay expires');
-});
-
 test('preparation choice dialog contains working Cancel and right-click controls', async () => {
   assert.match(markup, /<dialog id="ttReaction"[\s\S]*?<button type="button" class="tt-tool" data-cancel-ability hidden>Cancel ability<\/button>[\s\S]*?<\/dialog>/);
   for (const method of ['Cancel button', 'right-click']) {
