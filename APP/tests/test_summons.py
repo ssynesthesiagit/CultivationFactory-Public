@@ -9,7 +9,6 @@ from combat import summons, typed_executor, typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.gate4_engine import Gate4ControllerEngine
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, CandidateKind, Position
 from tests.generic_reactions_support import FOE, foe_bundle
 
@@ -31,9 +30,9 @@ def _sheet(talents: list[str], pb: int = 4, cl: int = 10) -> dict:
 
 def _engine(talents: list[str], **plan) -> Gate2Engine:
     bundle = compile_character(_sheet(talents), actor_id=OWNER, summon_plan=plan or None)
-    engine = Gate2Engine(ROOT, match_seed="SUMMONS", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
-                                       "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 12, "y": 6}}})
+    engine = Gate2Engine(ROOT, match_seed="SUMMONS", typed_bundles=(bundle, foe_bundle()),
+                         roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                                       "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 12, "y": 6}}})
     return engine
 
 
@@ -112,13 +111,13 @@ def test_the_lava_beast_is_called_with_its_printed_statistics():
     slam = next(row for row in engine.action_catalog.values()
                if row.owner_id == beast.entity_id and row.display_name == "Molten Slam")
     assert slam.range_ft == 10
-    assert typed_reactions.defend(engine, beast, 20, "FIRE", "test:fire", AN) == 0  # Immunity: Fire, Poison, Psychic
-    assert typed_reactions.defend(engine, beast, 20, "PSYCHIC", "test:psychic", AN) == 0
+    assert typed_reactions.defend(engine, beast, 20, "FIRE", "test:fire", FOE) == 0  # Immunity: Fire, Poison, Psychic
+    assert typed_reactions.defend(engine, beast, 20, "PSYCHIC", "test:psychic", FOE) == 0
     from types import SimpleNamespace
     engine.action_catalog["test:mundane_club"] = SimpleNamespace(parameters={"typed": {"effects": [{"type": "attack", "attack_kind": "weapon"}], "mundane": True}})
     engine.action_catalog["test:flaming_club"] = SimpleNamespace(parameters={"typed": {"effects": [{"type": "attack", "attack_kind": "weapon"}], "mundane": False}})
-    assert typed_reactions.defend(engine, beast, 20, "BLUDGEONING", "test:mundane_club", AN) == 10  # Resistance to nonmagical Bludgeoning, Piercing, Slashing
-    assert typed_reactions.defend(engine, beast, 20, "BLUDGEONING", "test:flaming_club", AN) == 20  # a magical source is not held back
+    assert typed_reactions.defend(engine, beast, 20, "BLUDGEONING", "test:mundane_club", FOE) == 10  # Resistance to nonmagical Bludgeoning, Piercing, Slashing
+    assert typed_reactions.defend(engine, beast, 20, "BLUDGEONING", "test:flaming_club", FOE) == 20  # a magical source is not held back
 def test_the_shadow_doppelganger_twin_is_summoned_with_its_printed_stats():
     # OLDDATAODRC13F1 (review finding 3): the printed twin (61_shadow.md:91 -- AC 15,
     # HP 5 x CL, Speed 35, Bonus Action command) is a real summons.json source and
@@ -153,7 +152,7 @@ def test_animated_shadow_gives_the_lurk_its_commanded_strike():
     _turn_of(engine, OWNER)
     _use(engine, OWNER, "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_lurk")
     assert lurk.active and lurk.summon["status"] == "present"
-    engine.state.actors[AN].position = Position(x=lurk.position.x + 1, y=lurk.position.y, z=lurk.position.z)
+    engine.state.actors[FOE].position = Position(x=lurk.position.x + 1, y=lurk.position.y, z=lurk.position.z)
     _turn_of(engine, lurk.entity_id)  # uncommanded: the free scout acts, but cannot strike
     assert engine.legal_candidates()
     assert not any(c.source_definition_id == strike_id for c in engine.legal_candidates())
@@ -190,7 +189,7 @@ def test_servants_are_immune_to_fear_and_the_lantern_is_not_armour():
 def test_a_formation_below_half_uses_its_weaker_assault():
     engine = _engine(["tianxia.talent.ink.ten_thousand_illustrated_soldiers"], painted_formation=1)
     formation = summons.owned_by(engine, OWNER)[0]
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     foe.position = Position(x=formation.position.x + 1, y=formation.position.y)
     engine.state.current_actor_id = formation.entity_id
     formation.action_available = True
@@ -322,12 +321,12 @@ def test_a_guarding_servant_takes_the_edge_off_a_blow_beside_it():
     engine = _engine(["tianxia.talent.death.corpse_servant_corpse_command", "tianxia.talent.death.deathless_guard_corpse_command"], corpse_servant=1)
     servant, owner = summons.owned_by(engine, OWNER)[0], engine.state.actors[OWNER]
     servant.position = Position(x=owner.position.x, y=owner.position.y + 1)
-    foe = engine.state.actors[AN]
-    assert typed_reactions._offer_ally_damaged(engine, owner, foe, 20, 0, AN) == 20  # not Guarding: no reaction
+    foe = engine.state.actors[FOE]
+    assert typed_reactions._offer_ally_damaged(engine, owner, foe, 20, 0, FOE) == 20  # not Guarding: no reaction
     engine.state.current_actor_id = servant.entity_id
     servant.action_available = True
     _use(engine, servant.entity_id, ".guard")
-    reduced = typed_reactions._offer_ally_damaged(engine, owner, foe, 20, 0, AN)
+    reduced = typed_reactions._offer_ally_damaged(engine, owner, foe, 20, 0, FOE)
     assert 20 - 12 <= reduced <= 20 - 5 and not servant.reaction_available  # 1d8 + PB at CL 10
 
 
@@ -490,22 +489,23 @@ def test_shell_ward_reaction_reduces_the_damage_of_a_real_attack_on_an_adjacent_
     from tests.h1_support import script
 
     engine = _engine([LIVING_PAINTING])
-    owner, foe = engine.state.actors[OWNER], engine.state.actors[AN]
+    owner, foe = engine.state.actors[OWNER], engine.state.actors[FOE]
     tortoise = summons.owned_by(engine, OWNER, "living_painting_tortoise")[0]
     summons.summon(engine, owner, "living_painting_tortoise", "test:tortoise")
     tortoise.position = Position(x=owner.position.x, y=owner.position.y + 1)
     foe.position = Position(x=owner.position.x + 1, y=owner.position.y)
-    engine.state.current_actor_id = AN
+    engine.state.current_actor_id = FOE
     foe.action_available = True
     candidate = next(c for c in engine.legal_candidates()
-                     if c.source_definition_id.endswith(".paired_bi_shou_assault") and list(c.target_ids) == [OWNER])
-    script(engine, [20] + [4] * 20)  # a hit, then damage dice generous enough for any crit count
+                     if c.source_definition_id.endswith(".natural.unarmed_strike") and list(c.target_ids) == [OWNER])
+    script(engine, [20] + [4] * 20)  # a hit; the shared foe's unarmed strike is a flat 1 (1+0), so no dice matter
     before = owner.current_hp
     engine.execute_intent(ActionIntent(intent_id="use-shell-ward-target", decision_id=candidate.decision_id,
                                        candidate_id=candidate.candidate_id, state_version=candidate.state_version,
-                                       actor_id=AN, target_ids=candidate.target_ids, destination=candidate.destination))
+                                       actor_id=FOE, target_ids=candidate.target_ids, destination=candidate.destination))
     wards = [e for e in engine.events if e.event_type == "REACTION_RESOLVED" and e.actor_id == tortoise.entity_id
              and e.payload.get("checkpoint") == "DAMAGE_APPLICATION"]
-    assert wards and wards[-1].payload.get("reduction") == 4  # the owner's Proficiency Bonus (PB 4 sheet)
+    # Reduction is min(the owner's Proficiency Bonus 4, the blow's damage 1) = 1 (A2: the shared foe's unarmed strike is 1 damage).
+    assert wards and wards[-1].payload.get("reduction") == 1
     assert not tortoise.reaction_available  # once per round: the Reaction is spent
-    assert owner.current_hp < before  # the blow landed, reduced rather than negated or ignored
+    assert owner.current_hp == before  # the single point of damage is absorbed by the ward

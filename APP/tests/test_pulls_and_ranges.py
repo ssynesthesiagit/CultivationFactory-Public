@@ -28,7 +28,6 @@ import combat.factory_compiler as factory_compiler
 from combat import typed_executor, typed_reactions, zones
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN, LEE
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
 from factory_authoring import typed_structure
@@ -144,7 +143,7 @@ def test_a_zone_trigger_pulls_toward_the_centre_of_its_zone():
     engine = test_zones._engine()
     test_zones._cast(engine, "Ashfall", Position(x=13, y=6))
     [zone] = zones.typed_zones(engine)
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     foe.position = Position(x=16, y=6)
     pull = {"id": "test:pull", "name": "Pull", "effects": [{"type": "forced_movement", "applies_to": "target", "distance_ft": 10,
                                                             "direction": "toward_center", "evidence": "pulled 10 feet toward the center"}]}
@@ -153,9 +152,9 @@ def test_a_zone_trigger_pulls_toward_the_centre_of_its_zone():
 
 
 def _pusher(engine: Gate2Engine, *, caster: tuple[int, int], centre: tuple[int, int] | None) -> typed_executor.Context:
-    engine.state.actors[LEE].position = Position(x=0, y=0)  # out of the way
-    engine.state.actors[AN].position = Position(x=caster[0], y=caster[1])
-    actor = engine.state.actors[AN]
+    engine.state.actors[pushes.ALLY].position = Position(x=0, y=0)  # out of the way
+    engine.state.actors[FOE].position = Position(x=caster[0], y=caster[1])
+    actor = engine.state.actors[FOE]
     action = next(engine.action_catalog[a] for a in actor.action_ids)
     typed = {"numbers": {}, "effects": []}
     if centre:

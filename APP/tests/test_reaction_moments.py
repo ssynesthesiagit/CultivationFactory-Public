@@ -5,7 +5,7 @@ about to drop to 0; one effect damaging several creatures; your own Dodge and na
 
 from pathlib import Path
 
-from combat import typed_executor, typed_reactions
+from combat import typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_runtime_models import Position

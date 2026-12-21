@@ -1,6 +1,6 @@
 """Flight uses ordinary move intents, reach, shared payment and persistence."""
 from combat import flight
-from combat.gate2_runtime_models import ActionIntent, Position, ReactionDecision
+from combat.gate2_runtime_models import ActionIntent
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT, ME, FOE, duel
 from tests.tabletop_support import table_fight, on_hold, HOLD, LEFT
@@ -22,18 +22,16 @@ def test_fly_up_spends_movement_and_leaving_reach_upward_opens_opportunity():
     actor = e.state.actors[ME]
     grant(e, actor)
     before = actor.movement_remaining_ft
-    seen = []
-    def provider(row):
-        seen.append(row)
-        return ReactionDecision(checkpoint=row["checkpoint"], reactor_id=row["reactor_id"],
-            reaction_source_id=row["reaction_source_id"], selection="DECLINE"), None
-    e.set_reaction_provider(provider)
     destination = actor.position.model_copy(update={"z": 2})
     candidate = next(c for c in e.legal_candidates() if c.kind == "MOVE" and c.destination == destination)
     e.execute_intent(request(candidate))
     actor = e.state.actors[ME]
     assert actor.position == destination and actor.movement_remaining_ft == before - 10
-    assert any(row["reactor_id"] == FOE for row in seen)
+    # The shared foe is an Auto reactor: its Opportunity Attack resolves from the engine's own
+    # reaction plan, so the proof is the LEAVE_REACH window it opens and the attack it rolls.
+    assert any(ev.event_type == "REACTION_WINDOW_OPENED" and ev.payload.get("checkpoint") == "LEAVE_REACH"
+               and FOE in ev.target_ids for ev in e.events)
+    assert any(ev.event_type == "ATTACK_ROLLED" and ev.actor_id == FOE for ev in e.events)
     assert e._distance_actor_to_actor(actor, e.state.actors[FOE]) == 10
 
 

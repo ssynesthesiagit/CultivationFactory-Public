@@ -8,11 +8,13 @@ from pathlib import Path
 from combat import typed_executor
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN, LEE
 from combat.gate2_runtime_models import Position
+
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 REACTOR = "actor:factory.pushed"
+ALLY = "actor:factory.pushed_ally"
 SHEET = {
     "identity": {"key_ability": "INT", "proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
     "ability_scores_and_statistics": {
@@ -26,12 +28,12 @@ SHEET = {
 
 def _engine(rows: list[dict]) -> Gate2Engine:
     bundle = compile_character(SHEET, actor_id=REACTOR, typed_authority={"mechanics": {}})
-    engine = Gate2Engine(ROOT, match_seed="PUSHED", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [REACTOR, LEE, AN], "team_by_actor": {REACTOR: "team:a", LEE: "team:a", AN: "team:b"}})
+    engine = Gate2Engine(ROOT, match_seed="PUSHED", typed_bundles=(bundle, foe_bundle(ALLY), foe_bundle()),
+                         roster_setup={"primary_actor_ids": [REACTOR, ALLY, FOE], "team_by_actor": {REACTOR: "team:a", ALLY: "team:a", FOE: "team:b"}})
     engine.typed_reaction_rows[REACTOR] = rows
-    engine.typed_actor_ids = {*engine.typed_actor_ids, LEE}
-    for actor_id, x in ((AN, 4), (REACTOR, 5), (LEE, 5)):
-        engine.state.actors[actor_id].position = Position(x=x, y=6 if actor_id != LEE else 7)
+    engine.typed_actor_ids = {*engine.typed_actor_ids, ALLY}
+    for actor_id, x, y in ((FOE, 4, 6), (REACTOR, 5, 6), (ALLY, 5, 7)):
+        engine.state.actors[actor_id].position = Position(x=x, y=y)
     return engine
 
 
@@ -42,7 +44,7 @@ def _row(kind: str, **extra) -> dict:
 
 
 def _push(engine: Gate2Engine, target_id: str, feet: int) -> None:
-    pusher = engine.state.actors[AN]
+    pusher = engine.state.actors[FOE]
     action = next(engine.action_catalog[a] for a in pusher.action_ids)
     ctx = typed_executor.Context(engine, pusher, action, None, {"numbers": {}, "effects": []}, [], None, {})
     typed_executor._push(ctx, engine.state.actors[target_id], feet, pull=False)
@@ -60,13 +62,13 @@ def test_your_own_reaction_shortens_a_push_to_nothing():
 
 def test_an_ally_in_range_shortens_the_push_on_its_ally():
     engine = _engine([_row("ally_forced_moved", range_ft=10)])
-    ally = engine.state.actors[LEE]
+    ally = engine.state.actors[ALLY]
     start = ally.position.x
-    _push(engine, LEE, 15)
+    _push(engine, ALLY, 15)
     assert ally.position.x == start + 1 and not engine.state.actors[REACTOR].reaction_available  # 15 ft - 10 ft = 5 ft
     far = _engine([_row("ally_forced_moved", range_ft=5)])
     far.state.actors[REACTOR].position = Position(x=12, y=6)
-    _push(far, LEE, 15)
+    _push(far, ALLY, 15)
     assert far.state.actors[REACTOR].reaction_available  # out of its range: no answer
 
 
@@ -74,10 +76,10 @@ def test_an_ally_about_to_be_knocked_prone_can_be_answered():
     row = {**_row("ally_condition_gained", conditions=["prone"]),
            "effects": [{"type": "temp_hp", "flat": 4, "applies_to": "target", "evidence": "the ally gains 4 temporary HP"}]}
     engine = _engine([row])
-    ally = engine.state.actors[LEE]
+    ally = engine.state.actors[ALLY]
     from combat import typed_reactions
 
-    typed_reactions.offer_condition_gained(engine, ally, engine.state.actors[AN], "frightened")
+    typed_reactions.offer_condition_gained(engine, ally, engine.state.actors[FOE], "frightened")
     assert engine.state.actors[REACTOR].reaction_available  # not the named condition
-    typed_reactions.offer_condition_gained(engine, ally, engine.state.actors[AN], "prone")
+    typed_reactions.offer_condition_gained(engine, ally, engine.state.actors[FOE], "prone")
     assert not engine.state.actors[REACTOR].reaction_available and ally.temporary_hp == 4
