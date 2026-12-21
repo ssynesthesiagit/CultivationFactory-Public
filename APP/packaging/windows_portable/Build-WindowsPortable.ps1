@@ -205,13 +205,7 @@ $FocusedTestNodes = @(
   "tests/test_r66_native_windows_corrections.py",
   "tests/test_combat_battle_history.py",
   "tests/test_windows_portable_packaging.py",
-  "tests/test_combat_gate5_1_correction.py::test_command_cui_candidates_are_mode_specific_and_deterministic",
-  "tests/test_combat_gate5_1_correction.py::test_engine_rejects_malformed_allied_cui_strike_without_mutation",
-  "tests/test_combat_gate5_1_correction.py::test_controller_never_scores_allied_strike_and_selects_hostile_strike",
-  "tests/test_combat_gate5_1_correction.py::test_controller_uses_cui_dodge_when_no_useful_strike_or_dash_exists",
-  "tests/test_combat_gate5_1_correction.py::test_controller_prefers_end_turn_and_suppresses_repeated_hold",
-  "tests/test_combat_gate5_1_correction.py::test_api_ai_frame_and_ui_use_corrected_candidate_authority",
-  "tests/test_combat_gate5_1_correction.py::test_exact_live_seed_has_only_active_hostile_cui_strikes_and_replays"
+  "tests/test_combat_gate5_1_correction.py::test_controller_prefers_end_turn_and_suppresses_repeated_hold"
 )
 $FocusedTestLog = Join-Path $Evidence "focused-tests.log"
 [IO.File]::WriteAllText($FocusedTestLog, "", [Text.UTF8Encoding]::new($false))

@@ -3,144 +3,26 @@ from __future__ import annotations
 from itertools import product
 from typing import Iterable
 
-from .gate2_runtime_models import CandidateChoiceDomain, CandidateKind, LegalCandidate
+from .gate2_runtime_models import CandidateChoiceDomain, LegalCandidate
 
 
-# Explicit executable option-domain authority for the current R6.6.9 catalog.
-# No domain is inferred from prose or display labels.
-_SINGLE_WITH_DEFAULT: dict[str, tuple[str, str, tuple[str, ...], str]] = {
-    "action:an_eui.ruin_tempered_armament_quick": (
-        "weapon_mode", "Weapon mode", ("PRIMARY_WEAPON", "PAIRED_WEAPONS"), "PRIMARY_WEAPON"
-    ),
-    "action:an_eui.first_arm": (
-        "break_guard", "Break the Guard result", ("AC_MINUS_1", "NEXT_ATTACK_ADVANTAGE", "NO_HALF_COVER"), "AC_MINUS_1"
-    ),
-    "talent:an_eui.stomping_step": (
-        "movement_mode", "Movement mode", ("DASH", "DISENGAGE"), "DASH"
-    ),
-    "action:lee_jia.lightning_lash": (
-        "lightning_mode", "Lightning Lash mode", ("CHARGE", "JOLT", "FLASH", "ARC"), "CHARGE"
-    ),
-    "action:bai_meizhen.moon_disc_descent": (
-        "damage_type", "Damage type", ("RADIANT", "FORCE", "BLUDGEONING"), "RADIANT"
-    ),
-}
-
-_EXACT_ONE_NO_DEFAULT: dict[str, tuple[str, str]] = {
-    "talent:lee_jia.aura_reading_countercurrent": ("visible_pattern", "Visible active pattern"),
-}
-
-_ZERO_OR_ONE: dict[str, tuple[str, str]] = {
-    "talent:lee_jia.spark_step": ("ignored_reactor", "Ignore one visible creature's opportunity reaction"),
-}
-
-_BOUND_EXACT_SOURCES = {
-    "action:bai_meizhen.command_cui",
-    "action:lee_jia.gather_charge",
-}
-
-
-def choice_domains_for(
-    source_definition_id: str,
-    option_ids: Iterable[str],
-    *,
-    kind: CandidateKind,
-) -> tuple[CandidateChoiceDomain, ...]:
+def choice_domains_for(option_ids: Iterable[str]) -> tuple[CandidateChoiceDomain, ...]:
     options = tuple(option_ids)
-    if not options:
+    if len(options) != 1:
+        # Several untyped options are a rules gap: the candidate stays visible,
+        # and choice_authority_status reports it as GAP.
         return ()
-
-    if source_definition_id == "action:an_eui.scouring_destruction_blast":
-        # Break Guard precedes DEEPEN in canonical controller order. This
-        # preserves the accepted Gate 2 order-sensitive resolver for retained
-        # scripted fights while allowing Gate 4/Gate 5 controllers to execute
-        # both independent selections without a second resolution path.
-        domains = (
-            CandidateChoiceDomain(
-                domain_id="break_guard",
-                display_name="Break the Guard result",
-                selection_rule="ZERO_OR_ONE",
-                option_ids=("AC_MINUS_1", "NEXT_ATTACK_ADVANTAGE", "NO_HALF_COVER"),
-                minimum_selections=0,
-                maximum_selections=1,
-                default_option_ids=("AC_MINUS_1",),
-            ),
-            CandidateChoiceDomain(
-                domain_id="modifier:deepen",
-                display_name="Deepen the blast",
-                selection_rule="ZERO_OR_ONE",
-                option_ids=("DEEPEN",),
-                minimum_selections=0,
-                maximum_selections=1,
-                default_option_ids=(),
-                option_costs={"DEEPEN": {"resource:an_eui.stamina": 1}},
-            ),
-        )
-        # Deepen is offered only while it can be paid (gate2_engine candidate generation).
-        return tuple(domain for domain in domains if set(domain.option_ids) & set(options))
-
-    if source_definition_id in _SINGLE_WITH_DEFAULT:
-        domain_id, label, expected, default = _SINGLE_WITH_DEFAULT[source_definition_id]
-        offered = tuple(option for option in expected if option in options)
-        if not offered:
-            return ()
-        return (
-            CandidateChoiceDomain(
-                domain_id=domain_id,
-                display_name=label,
-                selection_rule="ZERO_OR_ONE",
-                option_ids=offered,
-                minimum_selections=0,
-                maximum_selections=1,
-                default_option_ids=((default,) if default in offered else ()),
-            ),
-        )
-
-    if source_definition_id in _EXACT_ONE_NO_DEFAULT:
-        domain_id, label = _EXACT_ONE_NO_DEFAULT[source_definition_id]
-        return (
-            CandidateChoiceDomain(
-                domain_id=domain_id,
-                display_name=label,
-                selection_rule="EXACTLY_ONE",
-                option_ids=options,
-                minimum_selections=1,
-                maximum_selections=1,
-                default_option_ids=(),
-            ),
-        )
-
-    if source_definition_id in _ZERO_OR_ONE:
-        domain_id, label = _ZERO_OR_ONE[source_definition_id]
-        return (
-            CandidateChoiceDomain(
-                domain_id=domain_id,
-                display_name=label,
-                selection_rule="ZERO_OR_ONE",
-                option_ids=options,
-                minimum_selections=0,
-                maximum_selections=1,
-                default_option_ids=(),
-            ),
-        )
-
-    if source_definition_id in _BOUND_EXACT_SOURCES or len(options) == 1:
-        return (
-            CandidateChoiceDomain(
-                domain_id="candidate_bound_options",
-                display_name="Candidate-bound option",
-                selection_rule="EXACT_SET",
-                option_ids=options,
-                minimum_selections=len(options),
-                maximum_selections=len(options),
-                default_option_ids=options,
-            ),
-        )
-
-    # Unknown multi-option semantics are a material authority gap. The candidate
-    # remains visible for existing automatic behavior, but owner composition is
-    # blocked by choice_authority_status=GAP.
-    return ()
+    return (
+        CandidateChoiceDomain(
+            domain_id="candidate_bound_options",
+            display_name="Candidate-bound option",
+            selection_rule="EXACT_SET",
+            option_ids=options,
+            minimum_selections=1,
+            maximum_selections=1,
+            default_option_ids=options,
+        ),
+    )
 
 
 def choice_authority_status(option_ids: Iterable[str], domains: Iterable[CandidateChoiceDomain]) -> str:

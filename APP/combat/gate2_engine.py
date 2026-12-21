@@ -2217,7 +2217,7 @@ class Gate2Engine:
             display_name += f" from {origin['label']} ({origin['position']['x']},{origin['position']['y']})"
         candidate_id = f"candidate:{canonical_sha256(identity)[:24]}"
         typed_options = tuple(option_ids)
-        domains = choice_domains_for(source_definition_id, typed_options, kind=kind)
+        domains = choice_domains_for(typed_options)
         status = choice_authority_status(typed_options, domains)
         return LegalCandidate(
             candidate_id=candidate_id,
