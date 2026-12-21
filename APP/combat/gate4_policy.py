@@ -8,7 +8,6 @@ from .diagnostics import RecoveryDisposition, error
 from .gate4_models import LocalControllerPolicy
 
 
-POLICY_FILENAMES: dict[str, str] = {}
 FALLBACK_FILENAME = "generic_fallback_policy.json"
 
 
@@ -17,8 +16,8 @@ class PolicyLibrary:
         self.source_root = Path(source_root)
         self.policy_root = self.source_root / "combat_gate4/policies"
         self._cache: dict[str, LocalControllerPolicy] = {}
-        # Factory characters have no bespoke file; their policy is derived
-        # from their Dao (factory_authoring.aspect_dao.controller_policy).
+        # A character's policy is derived from their Dao
+        # (factory_authoring.aspect_dao.controller_policy).
         self._actor_policy = actor_policy
 
     def _load(self, filename: str) -> LocalControllerPolicy:
@@ -32,7 +31,7 @@ class PolicyLibrary:
                 "CONTROLLER_POLICY_MISSING_USING_FALLBACK",
                 f"Controller policy file is missing: {filename}",
                 phase="CONTROLLER_POLICY_LOAD", subsystem="GATE4_CONTROLLER",
-                recommended_action="Install the bespoke policy or use the generic fallback.",
+                recommended_action="Restore the generic fallback policy file.",
                 recovery=RecoveryDisposition.CONTINUE,
             )
         except Exception as exc:
@@ -48,17 +47,11 @@ class PolicyLibrary:
         return self._load(FALLBACK_FILENAME)
 
     def for_actor(self, actor_id: str) -> tuple[LocalControllerPolicy, bool]:
-        filename = POLICY_FILENAMES.get(actor_id)
-        if filename is None:
-            derived = None
-            if self._actor_policy is not None:
-                try:
-                    document = self._actor_policy(actor_id)
-                    derived = LocalControllerPolicy.model_validate(document) if document else None
-                except Exception:
-                    derived = None
-            return (derived, False) if derived is not None else (self.fallback(), True)
-        try:
-            return self._load(filename), False
-        except Exception:
-            return self.fallback(), True
+        derived = None
+        if self._actor_policy is not None:
+            try:
+                document = self._actor_policy(actor_id)
+                derived = LocalControllerPolicy.model_validate(document) if document else None
+            except Exception:
+                derived = None
+        return (derived, False) if derived is not None else (self.fallback(), True)
