@@ -851,21 +851,21 @@ class CanonicalCatalogAuthorityService:
                     context["equipment_evidence"], predicate, raw_talent,
                     project_id=context["project_id"], character_id=context["character_id"],
                 )
-                reason = predicate.get("owner_reason") or "Requires exact equipment evidence."
+                reason = "Requires exact equipment evidence."
         elif kind == "acquisition_provenance":
             initial = context["initial_creation_authority"] is _INITIAL_CREATION_AUTHORITY
             passed = self._evidence_matches(
                 context["acquisition_evidence"], predicate, raw_talent,
                 project_id=context["project_id"], character_id=context["character_id"],
             ) or initial
-            reason = "Exact acquisition provenance will be issued by the trusted initial-creation workflow." if passed and initial else (predicate.get("owner_reason") or "Requires exact acquisition provenance.")
+            reason = "Exact acquisition provenance will be issued by the trusted initial-creation workflow." if passed and initial else "Requires exact acquisition provenance."
         elif kind == "unresolved":
             if scope == "use_condition":
                 passed = True
                 reason = "Unresolved use/execution wording is preserved but does not gate acquisition."
             else:
                 passed = False
-                reason = predicate.get("owner_reason") or f"Unresolved exact authority phrase: {predicate.get('value')}"
+                reason = f"Unresolved exact authority phrase: {predicate.get('value')}"
         return {
             "predicate_id": predicate.get("predicate_id"), "kind": kind, "scope": scope,
             "passed": passed, "owner_reason": reason, "target_id": predicate.get("target_id"),
