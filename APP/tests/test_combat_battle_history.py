@@ -6,34 +6,34 @@ import re
 from pathlib import Path
 
 from combat.gate2_runtime_models import ActionIntent
-from combat.gate2_scripted import _matches, load_script
-from combat.gate3_scripted import execute_persistent_script
 from combat.gate3_storage import Gate3Persistence
 from combat.gate5_service import CombatService
 from combat.history_feed import format_history_feed
+from tests.factory_character_support import ACTOR, factory_match
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT_PATH = ROOT / "combat_gate2/scripted/Gate2_Scripted_Fight_Input.json"
 
 
 from tests.tree_hash_support import _tree_hashes  # noqa: E402  (shared helper, public)
 
 
-def _exact_intent(session, step_index: int) -> ActionIntent:
-    step = load_script(SCRIPT_PATH).steps[step_index - 1]
-    matches = [candidate for candidate in session.engine.legal_candidates() if _matches(candidate, step)]
-    assert len(matches) == 1
-    candidate = matches[0]
+def _first_intent(session, step_index: int, kind: str = "ACTION") -> ActionIntent:
+    """ACTOR's first legal candidate of ``kind`` (an ACTION must name a target, so it is an attack), else END_TURN.
+    The practice-fighter script is retired: the fight is the factory_match pair."""
+    candidates = session.engine.legal_candidates()
+    pick = next((c for c in candidates if c.actor_id == ACTOR and c.kind == kind and (kind != "ACTION" or c.target_ids)), None)
+    if pick is None:
+        pick = next(c for c in candidates if c.kind == "END_TURN")
     return ActionIntent(
         intent_id=f"intent:history-test:{step_index:04d}",
-        decision_id=candidate.decision_id,
-        candidate_id=candidate.candidate_id,
-        state_version=candidate.state_version,
-        actor_id=candidate.actor_id,
-        target_ids=candidate.target_ids,
-        destination=candidate.destination,
-        option_ids=step.option_ids,
-        reaction_decisions=step.reaction_decisions,
+        decision_id=pick.decision_id,
+        candidate_id=pick.candidate_id,
+        state_version=pick.state_version,
+        actor_id=pick.actor_id,
+        target_ids=pick.target_ids,
+        destination=pick.destination,
+        option_ids=[],
+        reaction_decisions=[],
     )
 
 
@@ -59,9 +59,9 @@ def test_visual_manifest_declares_public_safe_fallback_without_uncertain_artwork
 
 def test_read_only_history_uses_ordered_commit_reducer_boundaries(tmp_path: Path) -> None:
     persistence = Gate3Persistence(ROOT, tmp_path / "UserData")
-    session = persistence.create_match(match_seed="TIANXIA-GATE2-MANUAL-0001", maximum_rounds=20)
-    session.execute_intent(_exact_intent(session, 1))
-    session.execute_intent(_exact_intent(session, 2))
+    session = factory_match(persistence, "TIANXIA-GATE2-MANUAL-0001", maximum_rounds=20)
+    session.execute_intent(_first_intent(session, 1))
+    session.execute_intent(_first_intent(session, 2, "END_TURN"))
     before = _tree_hashes(session.store.match_dir)
     history = persistence.history_boundaries(session.match_id)
     after = _tree_hashes(session.store.match_dir)
@@ -80,8 +80,10 @@ def test_read_only_history_uses_ordered_commit_reducer_boundaries(tmp_path: Path
 
 
 def test_movement_history_reports_reducer_before_and_after_coordinates(tmp_path: Path) -> None:
-    session, _ = execute_persistent_script(ROOT, tmp_path / "UserData", SCRIPT_PATH)
-    history = session.persistence.history_boundaries(session.match_id)
+    persistence = Gate3Persistence(ROOT, tmp_path / "UserData")
+    session = factory_match(persistence, "TIANXIA-GATE2-MANUAL-0001", maximum_rounds=20)
+    session.execute_intent(_first_intent(session, 1, "MOVE"))
+    history = persistence.history_boundaries(session.match_id)
     movement_index = next(
         index for index, boundary in enumerate(history["boundaries"])
         if any(event["event_type"] == "MOVEMENT_COMMITTED" for event in boundary["events"])
@@ -98,9 +100,14 @@ def test_movement_history_reports_reducer_before_and_after_coordinates(tmp_path:
 def test_history_service_formats_recorded_rolls_and_preserves_legacy_metadata_absence(tmp_path: Path) -> None:
     userdata = tmp_path / "UserData"
     persistence = Gate3Persistence(ROOT, userdata)
-    session = persistence.create_match(match_seed="TIANXIA-GATE2-MANUAL-0001", maximum_rounds=20)
-    for step_index in range(1, 8):
-        session.execute_intent(_exact_intent(session, step_index))
+    session = factory_match(persistence, "TIANXIA-GATE2-MANUAL-0001", maximum_rounds=20)
+    # Play until the fight has recorded an attack, a damage roll and a damage commit for the feed to show.
+    needed = {"ATTACK_ROLLED", "DAMAGE_ROLLED", "DAMAGE_COMMITTED"}
+    for step_index in range(1, 121):
+        if session.engine.state.terminal_result is not None or needed <= {e.event_type for e in session.engine.events}:
+            break
+        session.execute_intent(_first_intent(session, step_index, "END_TURN" if step_index % 2 == 0 else "ACTION"))
+    assert needed <= {e.event_type for e in session.engine.events}
     service = CombatService(ROOT, userdata)
     metadata_path = session.store.match_dir / "FactoryIntegration.json"
     assert not metadata_path.exists()
@@ -115,14 +122,32 @@ def test_history_service_formats_recorded_rolls_and_preserves_legacy_metadata_ab
     assert view["boundaries"][-1]["state"]["actors"]
     feed = [item for boundary in view["boundaries"] for item in boundary["feed"]]
     attack = next(item for item in feed if item["event_type"] == "ATTACK_ROLLED")
-    save = next(item for item in feed if item["event_type"] == "SAVE_ROLLED")
     damage_roll = next(item for item in feed if item["event_type"] == "DAMAGE_ROLLED")
     damage = next(item for item in feed if item["event_type"] == "DAMAGE_COMMITTED")
     assert "AC " in attack["summary"] and "total " in attack["summary"]
     assert attack["summary"].endswith(("— Hit.", "— Miss."))
-    assert "DC " in save["summary"] and "total " in save["summary"]
     assert "damage against" in damage_roll["summary"] and "total " in damage_roll["summary"]
     assert "HP remained" in damage["summary"]
+    # One hand-built save record: the feed reads its recorded roll, dc and success directly.
+    save = format_history_feed(
+        [{
+            "sequence": 1001,
+            "event_type": "SAVE_ROLLED",
+            "source_definition_id": "test:hand_built_save",
+            "trigger_or_intent_id": "test:hand_built_save",
+            "transaction_id": "test:hand_built_save",
+            "actor_id": ACTOR,
+            "target_ids": [ACTOR],
+            "payload": {"expression": "1d20+3", "dice": [12], "modifier": 3, "total": 15, "dc": 14, "success": True},
+        }],
+        [],
+        pre_state=None,
+        post_state={"actors": {}},
+        actor_names={},
+        definition_names={},
+    )[0]
+    assert save["summary"].endswith("— Success.")
+    assert "(DC 14)" in save["summary"] and "total 15" in save["summary"]
 
     fallback = format_history_feed(
         [{

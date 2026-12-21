@@ -4,20 +4,17 @@ import copy
 import gc
 import json
 import os
-import shutil
 from pathlib import Path
 
 import pytest
 
 from combat.canonical import canonical_bytes, canonical_sha256
-from combat.gate2_runtime_models import ActionIntent, Position
-from combat.gate2_scripted import _matches, load_script
+from combat.gate2_runtime_models import ActionIntent
 from combat.gate3_reducer import (
     GATE2_EVENT_TYPES,
     Gate3EventReducer,
     reducer_coverage_document,
 )
-from combat.gate3_scripted import execute_persistent_script
 from combat.gate3_storage import (
     Gate3InjectedCrash,
     Gate3MatchStore,
@@ -26,9 +23,9 @@ from combat.gate3_storage import (
     _match_lock_deterministic_hash,
 )
 from combat.saved_fight_format import UnsupportedSavedFight
+from tests.factory_character_support import ACTOR, factory_match
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT_PATH = ROOT / "combat_gate2/scripted/Gate2_Scripted_Fight_Input.json"
 SEED = "TIANXIA-GATE2-MANUAL-0001"
 
 
@@ -52,11 +49,14 @@ class CrashAt:
 
 
 def exact_intent(session, step_index: int) -> ActionIntent:
-    script = load_script(SCRIPT_PATH)
-    step = script.steps[step_index - 1]
-    matches = [candidate for candidate in session.engine.legal_candidates() if _matches(candidate, step)]
-    assert len(matches) == 1
-    candidate = matches[0]
+    """The next deterministic intent for the factory_match fight: ACTOR's first legal attack
+    (a candidate that names a target) on odd steps and END_TURN on even steps, falling back to
+    the first legal END_TURN when ACTOR has no attack. The practice-fighter script is retired."""
+    candidates = session.engine.legal_candidates()
+    attacks = [c for c in candidates if c.actor_id == ACTOR and c.kind == "ACTION" and c.target_ids]
+    ends = [c for c in candidates if c.kind == "END_TURN"]
+    pool = attacks if step_index % 2 else ends
+    candidate = (pool or ends or list(candidates))[0]
     return ActionIntent(
         intent_id=f"intent:script:{step_index:04d}",
         decision_id=candidate.decision_id,
@@ -65,16 +65,27 @@ def exact_intent(session, step_index: int) -> ActionIntent:
         actor_id=candidate.actor_id,
         target_ids=candidate.target_ids,
         destination=candidate.destination,
-        option_ids=step.option_ids,
-        reaction_decisions=step.reaction_decisions,
+        option_ids=[],
+        reaction_decisions=[],
     )
 
 
-def run_prefix(persistence: Gate3Persistence, count: int):
-    session = persistence.create_match(match_seed=SEED, maximum_rounds=20)
+def run_prefix(persistence: Gate3Persistence, count: int, maximum_rounds: int = 20):
+    session = factory_match(persistence, SEED, maximum_rounds=maximum_rounds)
     for index in range(1, count + 1):
         session.execute_intent(exact_intent(session, index))
     return session
+
+
+def play_to_terminal(persistence: Gate3Persistence):
+    """Play a one-round fight with exact_intent until it holds a terminal result.
+    Returns the session and the number of steps played, the last one being the terminal step."""
+    session = factory_match(persistence, SEED, maximum_rounds=1)
+    for steps in range(1, 201):
+        session.execute_intent(exact_intent(session, steps))
+        if session.engine.state.terminal_result is not None:
+            return session, steps
+    raise AssertionError("the one-round fight did not end within 200 steps")
 
 
 def state_identity(session) -> tuple[str, str, str, object]:
@@ -121,7 +132,7 @@ def test_replay_completeness_declares_every_gate2_event_type() -> None:
     [
         # The terminal fixture is the largest; run it first to avoid allocator
         # fragmentation from the six smaller crash copies in constrained runners.
-        ("after_terminal_commit", 30, 31),
+        ("after_terminal_commit", None, None),
         ("before_prepare", 4, 5),
         ("after_prepare_flush", 4, 5),
         ("during_resolution", 4, 5),
@@ -133,15 +144,21 @@ def test_replay_completeness_declares_every_gate2_event_type() -> None:
 def test_declared_crash_points_converge(
     tmp_path: Path, stage: str, prefix_count: int, target_step: int
 ) -> None:
+    maximum_rounds = 20
+    if stage == "after_terminal_commit":
+        # A one-round fight: its last step is the terminal commit, so that is the step to crash.
+        maximum_rounds = 1
+        _, target_step = play_to_terminal(Gate3Persistence(ROOT, tmp_path / "count"))
+        prefix_count = target_step - 1
     baseline_persistence = Gate3Persistence(ROOT, tmp_path / "baseline")
-    baseline = run_prefix(baseline_persistence, target_step)
+    baseline = run_prefix(baseline_persistence, target_step, maximum_rounds)
     baseline_identity = state_identity(baseline)
     # Release the deliberately large live engine before constructing the crash copy.
     del baseline
     gc.collect()
 
     crash_persistence = Gate3Persistence(ROOT, tmp_path / "crash")
-    crashed = run_prefix(crash_persistence, prefix_count)
+    crashed = run_prefix(crash_persistence, prefix_count, maximum_rounds)
     injector = CrashAt(stage)
     with pytest.raises(Gate3InjectedCrash):
         crashed.execute_intent(exact_intent(crashed, target_step), failure_injector=injector)
@@ -277,8 +294,8 @@ def test_missing_and_mismatched_content_block(tmp_path: Path) -> None:
     from combat.tabletop import normalize_map, to_battlefield
 
     persistence = Gate3Persistence(ROOT, tmp_path / "UserData")
-    session = persistence.create_match(
-        match_seed=SEED,
+    session = factory_match(
+        persistence, SEED,
         battlefield=to_battlefield(normalize_map({"display_name": "Saved input integrity"})),
     )
     target = session.store.match_dir / "Arena_Battlefield.json"
@@ -434,7 +451,7 @@ def test_path_confinement_and_match_id_validation(tmp_path: Path) -> None:
 
 
 def test_completed_match_rejects_new_intent(tmp_path: Path) -> None:
-    session = run_prefix(Gate3Persistence(ROOT, tmp_path / "UserData"), 31)
+    session, _ = play_to_terminal(Gate3Persistence(ROOT, tmp_path / "UserData"))
     with pytest.raises(Exception) as exc:
         session.execute_intent(
             ActionIntent(
@@ -466,7 +483,7 @@ def test_explicit_snapshot_and_export_use_same_layer(tmp_path: Path) -> None:
 
 def test_fsync_is_exercised_for_commit_and_manifest(tmp_path: Path, monkeypatch) -> None:
     persistence = Gate3Persistence(ROOT, tmp_path / "UserData")
-    session = persistence.create_match(match_seed=SEED)
+    session = factory_match(persistence, SEED)
     calls = []
     real = os.fsync
 
@@ -554,7 +571,7 @@ def test_malformed_last_complete_record_blocks(tmp_path: Path) -> None:
 
 def test_rolled_back_attempt_leaves_no_journal_trace(tmp_path: Path, monkeypatch) -> None:
     persistence = Gate3Persistence(ROOT, tmp_path / "UserData")
-    session = persistence.create_match(match_seed=SEED)
+    session = factory_match(persistence, SEED)
     before = state_identity(session)
     journal_before = session.store.journal_path.read_bytes()
     original = session.engine.execute_intent
@@ -583,7 +600,7 @@ def test_rolled_back_attempt_leaves_no_journal_trace(tmp_path: Path, monkeypatch
 
 def test_commit_append_failure_does_not_advance_live_state(tmp_path: Path, monkeypatch) -> None:
     persistence = Gate3Persistence(ROOT, tmp_path / "UserData")
-    session = persistence.create_match(match_seed=SEED)
+    session = factory_match(persistence, SEED)
     expected = run_prefix(Gate3Persistence(ROOT, tmp_path / "baseline"), 1)
     before = state_identity(session)
     real_append = session.store.append_record

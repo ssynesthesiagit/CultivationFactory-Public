@@ -85,7 +85,7 @@ def insight_status(record: dict[str, Any], sheet: dict[str, Any], *, choice: str
     picked = insight_choice(record["canonical_insight_id"], sheet, choice)
     reasons, manual = list(picked["reasons"]), []
     if not record.get("selectable"):
-        reasons.append(record.get("nonselectable_reason") or "This Insight is reference-only, not a selectable Insight.")
+        reasons.append("This Insight is reference-only, not a selectable Insight.")
     if have["cl"] < rule["minimum_cl"]:
         reasons.append(f"Needs cultivation level {rule['minimum_cl']}.")
     present = set(insight_ids(sheet)) | have["aspects"] | have["talents"] | set(have["paths"])

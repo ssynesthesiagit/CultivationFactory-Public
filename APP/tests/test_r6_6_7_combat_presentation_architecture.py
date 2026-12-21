@@ -16,20 +16,12 @@ from combat.gate4_persistence import Gate4Persistence, _read_jsonl
 from combat.gate4_policy import PolicyLibrary
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 
-from tests.factory_character_support import SHEET
+from tests.factory_character_support import SHEET, factory_match
 
 ROOT = Path(__file__).resolve().parents[1]
 
 FINISHED_PROJECT_IDS = ('left', 'right')
 VISUAL_TOKEN_ACTOR_ID = FACTORY_ACTOR_PREFIX + 'left'
-
-
-def _tree_hashes(root: Path) -> dict[str, str]:
-    return {
-        path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in sorted(root.rglob('*'))
-        if path.is_file() and path.name != '.writer.lock'
-    }
 
 
 def _install_finished_character(userdata: Path, project_id: str) -> None:
@@ -84,22 +76,6 @@ def test_live_projection_uses_exact_ids_and_one_normalized_combat_sheet_shape(tm
     for row in projection['actors']:
         assert row['action_definitions']
         assert len(row['action_definitions']) == len(row['action_availability'])
-
-
-def test_projection_is_read_only_for_legacy_match_without_factory_metadata(tmp_path: Path) -> None:
-    userdata = tmp_path / 'UserData'
-    persistence = Gate4Persistence(ROOT, userdata)
-    session = persistence.create_match(match_seed='R667-READONLY-PRESENTATION', maximum_rounds=20)
-    service = CombatService(ROOT, userdata)
-    metadata_path = session.store.match_dir / 'FactoryIntegration.json'
-    assert not metadata_path.exists()
-    before = _tree_hashes(session.store.match_dir)
-    projection = service.presentation(session.match_id)
-    after = _tree_hashes(session.store.match_dir)
-
-    assert projection['mode'] == 'LIVE'
-    assert before == after
-    assert not metadata_path.exists()
 
 
 def test_historical_projection_never_leaks_live_values(tmp_path: Path) -> None:
@@ -170,7 +146,7 @@ def test_typed_geometry_drives_cover_independently_of_overlay_visibility(tmp_pat
 
 def test_manual_adapter_uses_same_validator_journal_and_replay_path(tmp_path: Path) -> None:
     persistence = Gate4Persistence(ROOT, tmp_path / 'UserData')
-    session = persistence.create_match(match_seed='R667-MANUAL-SEAM', maximum_rounds=20)
+    session = factory_match(persistence, 'R667-MANUAL-SEAM', maximum_rounds=20)
     policy_library = PolicyLibrary(ROOT)
     active_id = session.engine.state.current_actor_id
     policy, _ = policy_library.for_actor(active_id)

@@ -13,6 +13,7 @@ from project_store.deletion_queue import ProjectDeletionQueue, hidden_project_id
 from project_store.permanent_deletion import PermanentProjectDeletion
 from project_store.service import ProjectStore
 from character_library_archive import CharacterLibraryArchiveService
+from tests.factory_character_support import factory_match
 from tests.test_project_permanent_deletion import seed, project_state, insert
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,22 +26,24 @@ THIRD = "00000000-0000-4000-8000-000000000003"
 def persisted_bindings(tmp_path_factory):
     """Real saved MatchLock/Genesis documents, without loading or replaying."""
     from combat.gate3_storage import Gate3Persistence
-    session = Gate3Persistence(ROOT, tmp_path_factory.mktemp("delete2-bindings")).create_match(
-        match_seed="DELETE2-BINDINGS", maximum_rounds=2)
+    session = factory_match(Gate3Persistence(ROOT, tmp_path_factory.mktemp("delete2-bindings")),
+                            "DELETE2-BINDINGS", maximum_rounds=2)
     return {name: json.loads((session.store.match_dir / name).read_text())
             for name in ("MatchLock.json", "GenesisState.json")}
 
 
-def write_bindings(match, persisted_bindings, actor_id="actor:factory." + PID):
+def write_bindings(match, persisted_bindings, actor_id="actor:factory." + PID, opponent_id=None):
     docs = copy.deepcopy(persisted_bindings)
     docs["MatchLock.json"]["match_id"] = "scratch-fight"
-    old = docs["MatchLock.json"]["actor_ids"][0]
-    docs["MatchLock.json"]["actor_ids"][0] = actor_id
     genesis = docs["GenesisState.json"]
     genesis["match_id"] = genesis["state"]["match_id"] = "scratch-fight"
-    actor = genesis["state"]["actors"].pop(old)
-    actor["entity_id"] = actor_id
-    genesis["state"]["actors"][actor_id] = actor
+    slots = [(0, actor_id)] + ([(1, opponent_id)] if opponent_id is not None else [])
+    for slot, new_id in slots:
+        old = docs["MatchLock.json"]["actor_ids"][slot]
+        docs["MatchLock.json"]["actor_ids"][slot] = new_id
+        actor = genesis["state"]["actors"].pop(old)
+        actor["entity_id"] = new_id
+        genesis["state"]["actors"][new_id] = actor
     for name, doc in docs.items():
         (match / name).write_text(json.dumps(doc))
     return docs
@@ -212,17 +215,12 @@ def test_fight_bindings_block_unfinished_and_preserve_finished(fresh_db, binding
     seed(fresh_db, state="saved_draft")
     match = fresh_db.settings.data_dir / "Combat/Matches/scratch-fight"
     match.mkdir(parents=True)
-    docs = write_bindings(match, persisted_bindings)
     if binding == "factory_opponent":
-        name, data = "FactoryIntegration.json", {"factory_match": {"project_ids": [OTHER], "opponent_actor_ids": ["actor:factory." + PID]}}
         # Real factory opponents are also recorded in MatchLock/Genesis.
-        actor = docs["GenesisState.json"]["state"]["actors"].pop(docs["MatchLock.json"]["actor_ids"][1])
-        docs["MatchLock.json"]["actor_ids"][1] = "actor:factory." + OTHER
-        actor["entity_id"] = "actor:factory." + OTHER
-        docs["GenesisState.json"]["state"]["actors"][actor["entity_id"]] = actor
-        for filename, doc in docs.items():
-            (match / filename).write_text(json.dumps(doc))
+        docs = write_bindings(match, persisted_bindings, opponent_id="actor:factory." + OTHER)
+        name, data = "FactoryIntegration.json", {"factory_match": {"project_ids": [OTHER], "opponent_actor_ids": ["actor:factory." + PID]}}
     else:
+        docs = write_bindings(match, persisted_bindings)
         name, data = "FactoryIntegration.json", {"factory_match": {"project_ids": [PID]}}
     if name == "FactoryIntegration.json":
         data.update(schema="TianxiaFactoryCombatIntegration.v1", match_id="scratch-fight",

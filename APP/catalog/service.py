@@ -1020,7 +1020,7 @@ class CoreCatalogImporter:
                     if isinstance(relation, dict) and isinstance(relation.get("target_id"), str)
                 ],
                 acquisition_channels=["cultivation-insight-selection"] if selectable else ["reference-only"],
-                unresolved_notes=[] if selectable else [str(insight.get("nonselectable_reason") or "This retained source concept is not selectable.")],
+                unresolved_notes=[] if selectable else ["This retained source concept is not selectable."],
                 authority="canonical" if selectable else "reference-only",
                 publication_state="published" if selectable else "validated",
                 selected_authority=selectable,

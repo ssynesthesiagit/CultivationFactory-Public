@@ -15,6 +15,7 @@ from combat.fight_setup import SOURCE
 from combat.gate2_runtime_models import ActionIntent, FightSetupTask
 from combat.gate3_reducer import canonical_state_sha256
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
+from tests.factory_character_support import factory_match
 from tests.generic_reactions_support import FOE, foe_bundle
 from tests.h1_support import ME, sheet
 
@@ -122,10 +123,9 @@ def test_opening_actor_receives_turn_start_once(tmp_path, monkeypatch, pending_s
         monkeypatch.setattr("combat.fight_setup.resolve_ask_initiative", lambda *args: True)
 
     service = CombatService(ROOT, tmp_path)
-    view = service.create_match(encounter_id=service.catalog()["encounters"][0]["stable_id"],
-                                display_name="Opening turn", match_seed="OPENING-TURN", control_modes={})
-    match_id = view["match_id"]
-    opener = view["state"]["current_actor_id"]
+    session = factory_match(service.persistence, "OPENING-TURN")
+    match_id = session.match_id
+    opener = session.engine.state.current_actor_id
     if pending_setup:
         session = service.persistence.load_match(match_id)
         assert calls == []

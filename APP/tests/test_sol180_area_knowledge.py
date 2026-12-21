@@ -124,8 +124,9 @@ def test_stamp_validation():
 
 def test_area_policy_survives_commit_and_cold_reload(tmp_path, monkeypatch):
     from combat.gate4_persistence import Gate4Persistence
+    from tests.factory_character_support import factory_match
     from tests.persistence_support import end_turn
-    old = Gate4Persistence(ROOT, tmp_path).create_match(match_seed='area-policy-persistence')
+    old = factory_match(Gate4Persistence(ROOT, tmp_path), 'area-policy-persistence')
     end_turn(old)
     assert area_knowledge.enabled(old.engine)
     permissions = area_knowledge.saved_origin_permissions(old.engine.events)

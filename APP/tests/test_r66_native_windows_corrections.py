@@ -17,6 +17,7 @@ from combat.gate3_storage import (
     encode_match_directory_name,
 )
 from combat.gate5_service import CombatService
+from tests.factory_character_support import factory_match
 
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN_WINDOWS = re.compile(r'[<>:"/\\|?*]|[\x00-\x1f]')
@@ -38,7 +39,7 @@ def test_match_directory_codec_is_reversible_and_windows_safe() -> None:
 
 def test_new_match_uses_encoded_directory_but_preserves_logical_identity(tmp_path: Path) -> None:
     persistence = Gate3Persistence(ROOT, tmp_path / "UserData")
-    session = persistence.create_match(match_seed="R66-WINDOWS-PATH-NEW")
+    session = factory_match(persistence, "R66-WINDOWS-PATH-NEW")
     assert session.match_id.startswith("match:")
     assert session.store.match_dir.name == encode_match_directory_name(session.match_id)
     assert ":" not in session.store.match_dir.name
@@ -58,7 +59,7 @@ def test_new_match_uses_encoded_directory_but_preserves_logical_identity(tmp_pat
 def test_exact_posix_legacy_directory_is_dual_read_without_migration(tmp_path: Path) -> None:
     userdata = tmp_path / "UserData"
     persistence = Gate3Persistence(ROOT, userdata)
-    created = persistence.create_match(match_seed="R66-LEGACY-DUAL-READ")
+    created = factory_match(persistence, "R66-LEGACY-DUAL-READ")
     logical = created.match_id
     encoded = created.store.match_dir
     legacy = encoded.parent / logical
@@ -79,7 +80,7 @@ def test_exact_posix_legacy_directory_is_dual_read_without_migration(tmp_path: P
 def test_encoded_and_legacy_copies_fail_closed_without_overwrite(tmp_path: Path) -> None:
     userdata = tmp_path / "UserData"
     persistence = Gate3Persistence(ROOT, userdata)
-    created = persistence.create_match(match_seed="R66-STORAGE-COLLISION")
+    created = factory_match(persistence, "R66-STORAGE-COLLISION")
     legacy = created.store.match_dir.parent / created.match_id
     legacy.mkdir()
     with pytest.raises(Exception) as caught:
