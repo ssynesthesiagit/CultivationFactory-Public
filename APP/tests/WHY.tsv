@@ -276,7 +276,6 @@ APP/tests/test_placement_support.py	Table click places zone on engine-chosen squ
 APP/tests/test_playstall3_ai_turn_end.py	Mastermind AI turn ends past unseen ally, no stall	APP/agent_seats/runner.py:drive
 APP/tests/test_playtest1014.py	Attack paths and cone sources correct after reload	APP/combat/typed_executor.py:in_area
 APP/tests/test_pln1_p1_path_method_authority.py	Builder and Stage1 share Path-Method compatibility envelope	APP/path_method_authority.py:compatibility_envelope
-APP/tests/test_portable_audit_inventory.py	Portable character package members hashed before acceptance	APP/portable_character/service.py:_audit_uncached
 APP/tests/test_powering_path.py	Generic CP paid from chosen or own Path pool	owner order 2026-09-25
 APP/tests/test_pr66run1_reaction_dice.py	Accepted reaction rolls full dice terms, reloads smaller	APP/combat/typed_reactions.py:_generic_amount
 APP/tests/test_prefight.py	Pre-fight buffs paid and cast at match creation	APP/combat/gate5_service.py:_with_prefight
@@ -406,7 +405,6 @@ APP/tests/test_statespeed_f1.py	fog perception cached per viewer, refreshed on v
 APP/tests/test_static_asset_revalidation.py	browser gets current stamped assets, never stale cache	APP/app/static_build.py:response_for
 APP/tests/test_subpath_bible_excerpts.py	subpath display text matches pinned Bible sections	APP/non_aspect_authority/subpath_excerpts.py:subpath_excerpt
 APP/tests/test_subpath_levelup_excerpts.py	subpath feature text survives level-up and sheet reopen	APP/combat/tabletop_service.py:level_up
-APP/tests/test_subpath_materializer_identity.py	final character uses current subpath index identity	APP/factory_authoring/final_character_materializer.py:_ns1r_authority_digest
 APP/tests/test_summon_lifetime_saves_and_geometry.py	summon lifetime, saves and size survive table reload	APP/combat/tabletop_service.py:act
 APP/tests/test_summons.py	summoned creatures fight beside and obey summoner	APP/combat/summons.py:summon
 APP/tests/test_summon_token_images.py	every summon kind has its own token picture	APP/combat/tabletop_service.py:summon_token_path

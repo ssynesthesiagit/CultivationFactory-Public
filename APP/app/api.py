@@ -3607,10 +3607,6 @@ def create_app(
     def combat_catalog() -> dict[str, Any]:
         return combat.catalog()
 
-    @app.get("/api/combat/characters/{character_sheet_identity:path}")
-    def combat_character_authority(character_sheet_identity: str) -> dict[str, Any]:
-        return combat.character_authority(character_sheet_identity)
-
     @app.get("/api/combat/visual-assets")
     def combat_visual_assets() -> dict[str, Any]:
         return combat.visual_assets()
