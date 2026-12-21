@@ -104,25 +104,6 @@
     ],
     "riders": []
   },
-  "TAL_FLOWING_RIVER_FLOWING_RESPONSE": {
-    "text_sha256": "46e3f2e92fc97662e1ac33c3b0ad693abcc6fe0f2a0855e44d5b173dd9111bf7",
-    "decision": "corrected",
-    "replaces_parser": true,
-    "effects": [
-      {
-        "type": "ac_bonus",
-        "applies_to": "self",
-        "formula": "pb",
-        "flat": 0,
-        "evidence": "Increase your AC against the triggering melee attack by your Proficiency Bonus."
-      }
-    ],
-    "riders": [],
-    "note": "Owner 2026-09-26 manual-control check: the typing knocked the attacker Prone (read from the trigger's own wording) and missed the +PB AC. Combat automates Yield Against an Attack; the control branch stays a rider.",
-    "reviewer": "claude",
-    "reviewed_on": "2026-09-26",
-    "automation_coverage": "CORE_WITH_RIDERS"
-  },
   "tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal": {
     "text_sha256": "a1b1b5e9557513faa008734b210643edd9bb8dacc0c38196ddcbdc04dcbfc1cd",
     "decision": "corrected",

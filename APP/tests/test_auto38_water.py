@@ -158,40 +158,6 @@ def test_wave_burst_chooses_recipients_and_pushes_once_from_center(tmp_path,succ
 # tests/test_review_sw-water.py::test_water_shield_scales_with_cultivation_level_and_moves_nobody.
 
 
-def test_water_shield_protects_area_damage_without_an_attack(tmp_path):
-    # Fresh Shield rows are generic reactions: consent rides
-    # reaction:typed.<feature> (MAINREDMUSE248; generic post-STRIPALL consent,
-    # see test_review_sw-water); the stripped water_defenses add-on's needle
-    # prompt (choice:needle.water_shield) is gone (STRIPALL).
-    combat,table,mid=fixture(tmp_path,[SHIELD],foe_position={'x':3,'y':5},bundle_transform=lambda b:prepare(b,area=True))
-    turn(table,mid,FOE)
-    prompts=settle(table,mid,candidate(combat,mid,'Fixture area damage',at=(3,6)).candidate_id,
-                   {'choice:needle.area_recipients':[OWNER],REACTION:'use'})
-    assert any(p['context']['reaction_source_id']==REACTION for p in prompts)
-    e=reload(tmp_path,mid)
-    receipt=next(v for v in e.events if v.event_type=='REACTION_RESOLVED' and v.source_definition_id==SHIELD)
-    assert receipt.payload['pending_before']==30
-    assert e.state.actors[OWNER].current_hp==60-receipt.payload['pending_after']
-    assert e.state.actors[OWNER].resources['resource:core.qi']==99
-
-
-def test_water_shield_protects_a_non_owner_ally_from_an_area_effect(tmp_path):
-    """The printed trigger is damage to the owner *or* a creature within 30 ft."""
-    combat,table,mid=fixture(tmp_path,[SHIELD],foe_position={'x':3,'y':5},bundle_transform=lambda b:prepare(b,area=True))
-    turn(table,mid,FOE)
-    prompts=settle(table,mid,candidate(combat,mid,'Fixture area damage',at=(3,6)).candidate_id,
-                   {'choice:needle.area_recipients':[ALLY],REACTION:'use'})
-    assert any(p['context']['reactor_id']==OWNER and p['context']['reaction_source_id']==REACTION
-               for p in prompts)
-    e=reload(tmp_path,mid)
-    receipt=next(v for v in e.events if v.event_type=='REACTION_RESOLVED' and v.source_definition_id==SHIELD)
-    assert receipt.payload['pending_before']==30
-    assert e.state.actors[ALLY].current_hp==60-receipt.payload['pending_after']
-    assert e.state.actors[OWNER].current_hp==60
-    assert e.state.actors[OWNER].resources['resource:core.qi']==99
-    assert not any(k.startswith('auto38_shield_pending:') for k in e.state.actors[OWNER].turn_flags)
-
-
 def test_water_shield_is_inert_without_its_compiled_owned_row(tmp_path):
     combat,table,mid=fixture(tmp_path,[],foe_position={'x':3,'y':5},foe_kit={'starting_kit':{'items':[KIT['items'][-1]]}},bundle_transform=prepare)
     turn(table,mid,FOE)

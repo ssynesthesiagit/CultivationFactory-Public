@@ -1036,21 +1036,12 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature you can see is hit by a melee attack, ranged attack, or Chain Lash-like attack",
-    "trigger_events": [
-     {
-      "includes_self": true,
-      "kind": "ally_hit"
-     }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
+    "trigger": "A visible creature is hit by an attack.",
+    "classification": {
+     "kinds": ["ally_hit"],
+     "includes_self": true,
+     "requires_sight": true,
+     "range_ft": 30
     }
    },
    "range": {
