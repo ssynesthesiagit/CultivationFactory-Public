@@ -1,9 +1,9 @@
 """Synthetic equipment and table helpers shared by sheet and armour tests."""
 from pathlib import Path
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.mmx34"
@@ -54,9 +54,9 @@ def _bundle(sheet=None, actor_id=ME):
 
 def _fight(sheet=None, seed="MMX34"):
     bundle = _bundle(sheet)
-    engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 4, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
@@ -85,10 +85,10 @@ def _table_match(tmp_path, bundle):
     from combat.tabletop_service import TabletopService
     combat = CombatService(ROOT, tmp_path)
     mid = combat._finish_factory_match(
-        [bundle], [ME, AN], {ME: "team:a", AN: "team:b"},
-        {ME: {"x": 3, "y": 6}, AN: {"x": 4, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ME], [AN],
-        control_modes={ME: "MANUAL", AN: "MANUAL"}, match_seed="EQUIPMENT-PERSISTENCE",
+        [bundle, foe_bundle()], [ME, FOE], {ME: "team:a", FOE: "team:b"},
+        {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}},
+        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ME], [FOE],
+        control_modes={ME: "MANUAL", FOE: "MANUAL"}, match_seed="EQUIPMENT-PERSISTENCE",
         display_name="Equipment regression", maximum_rounds=20)["match_id"]
     table = TabletopService(combat, tmp_path)
     state = table.state(mid)

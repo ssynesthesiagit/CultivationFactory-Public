@@ -14,9 +14,9 @@ import pytest
 from combat import summons
 from combat import mounts
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
+from tests.generic_reactions_support import FOE as SHARED_FOE, foe_bundle
 from tests.h1_support import ROOT, sheet
 
 OWNER, ALLY, FOE, SECOND = [FACTORY_ACTOR_PREFIX + "mmx89-" + name
@@ -227,7 +227,6 @@ def test_table_the_companion_default_line_is_readable_and_survives_reload(tmp_pa
 def _servant_engine(tmp_path=None, rider=False):
     """One summoner, its creatures and a foe, on the real compiled engine."""
     from combat.gate2_engine import Gate2Engine
-    from combat.gate2_runtime_content import AN
     from tests.h1_support import sheet as _sheet
 
     if rider:
@@ -238,13 +237,13 @@ def _servant_engine(tmp_path=None, rider=False):
                                                            "automatic_aspect_component_record_ids":
                                                                ["BEASTMASTERY_BASE_RIDER_PACKAGE"]}},
                                   actor_id=bm.ME)
-        return bm.engine(bundle), bm.ME, AN
+        return bm.engine(bundle), bm.ME, SHARED_FOE
     bundle = compile_character(_sheet([SERVANT], cl=10), actor_id=OWNER)
     engine = Gate2Engine(ROOT, match_seed="MMX89-SEAM",
-                         typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
-                                       "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 12, "y": 6}}})
-    return engine, OWNER, AN
+                         typed_bundles=(bundle, foe_bundle()),
+                         roster_setup={"primary_actor_ids": [OWNER, SHARED_FOE], "team_by_actor": {OWNER: "team:a", SHARED_FOE: "team:b"},
+                                       "starting_positions": {OWNER: {"x": 3, "y": 6}, SHARED_FOE: {"x": 12, "y": 6}}})
+    return engine, OWNER, SHARED_FOE
 
 
 def _turn_of(engine, actor_id):
@@ -278,7 +277,7 @@ def test_an_unconscious_summoner_at_zero_hit_points_keeps_its_creatures(syntheti
     fighter.current_hp = 0
     fighter.life_state = "DYING"
     fighter.active = True
-    _turn_of(engine, AN)
+    _turn_of(engine, SHARED_FOE)
     assert all(c.active and c.summon["status"] == "present" for c in creatures)
     assert not [e for e in engine.events if e.event_type == "SUMMON_DISMISSED"]
 
@@ -333,7 +332,7 @@ def test_a_summon_saved_before_the_lifetime_policy_keeps_behaving_as_it_did(tmp_
         creature.summon.pop("lifetime", None)
     assert all("owner" in c.summon and "lifetime" not in c.summon for c in creatures)
     engine._defeat(engine.state.actors[owner], "test:summoner-falls", final=True)
-    _turn_of(engine, AN)
+    _turn_of(engine, SHARED_FOE)
     assert all(c.active and c.summon["status"] == "present" for c in creatures)
     assert not [e for e in engine.events if e.event_type == "SUMMON_DISMISSED"]
 

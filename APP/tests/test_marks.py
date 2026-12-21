@@ -13,13 +13,15 @@ from pathlib import Path
 from combat import typed_executor, typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat.history_feed import format_history_feed
 from combat.reaction_triggers import classify_trigger
 from factory_authoring.typed_structure import add_marks_from_text, add_spend_mark_from_text
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
+FOE2 = "actor:factory.foe2"
+FOE3 = "actor:factory.foe3"
 
 
 # ------------------------------------------------------------------ placement parsed from text
@@ -217,17 +219,17 @@ def test_compiler_records_requires_mark_on_the_generic_row():
 
 def _reaction_engine() -> Gate2Engine:
     bundle = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY)
-    return Gate2Engine(ROOT, match_seed="MARKS-REACTION-ENGINE", typed_bundles=(bundle,),
-                       roster_setup={"primary_actor_ids": [REACTOR, AN], "team_by_actor": {REACTOR: "team:a", AN: "team:b"}})
+    return Gate2Engine(ROOT, match_seed="MARKS-REACTION-ENGINE", typed_bundles=(bundle, foe_bundle()),
+                       roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
 
 
 def test_mark_gated_reaction_fires_only_against_a_creature_bearing_the_reactors_mark():
     engine = _reaction_engine()
-    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     reactor.reaction_available = True
     spec = {"attack_bonus": 5, "range_ft": None, "parameters": {}}
     typed_reactions.on_attacked(engine, attacker, reactor, spec, None)
-    assert reactor.reaction_available  # AN does not bear the reactor's Beauty Mark: never offered
+    assert reactor.reaction_available  # the attacker does not bear the reactor's Beauty Mark: never offered
     assert engine._ac_modifier(reactor) == 0
 
     condition_id = typed_executor.mark_condition_id("Beauty Mark", REACTOR)
@@ -261,25 +263,24 @@ def test_mark_duration_expires_at_the_owners_turn_end_checkpoint_but_until_remov
 
 def test_a_marker_keeps_at_most_its_cap_and_the_oldest_mark_ends():
     """Step 8: you can maintain a number of Rising Marks equal to your Proficiency Bonus."""
-    from combat.gate2_runtime_content import LEE
     from tests.factory_character_support import ACTOR, ROOT, SHEET
     from combat.factory_compiler import compile_character
     from combat.gate2_engine import Gate2Engine
-    from combat.gate2_runtime_content import AN
 
     bundle = compile_character(SHEET, actor_id=ACTOR)
     caps = next(row["caps"] for row in bundle["typed_passives"] if row["block"] == "mark_caps")
     assert caps["rising mark"] == 6 and caps["rivalry mark"] == 1  # PB 6 at CL17; "only one Rivalry Mark at a time"
-    engine = Gate2Engine(ROOT, match_seed="MARK-CAP", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [ACTOR, AN, LEE], "team_by_actor": {ACTOR: "team:a", AN: "team:b", LEE: "team:b"}})
+    engine = Gate2Engine(ROOT, match_seed="MARK-CAP",
+                         typed_bundles=(bundle, foe_bundle(), foe_bundle(FOE2)),
+                         roster_setup={"primary_actor_ids": [ACTOR, FOE, FOE2], "team_by_actor": {ACTOR: "team:a", FOE: "team:b", FOE2: "team:b"}})
     me = engine.state.actors[ACTOR]
     action = next(engine.action_catalog[a] for a in me.action_ids if ".weapon." in a)
-    for target_id in (AN, LEE):
+    for target_id in (FOE, FOE2):
         target = engine.state.actors[target_id]
         ctx = typed_executor.Context(engine, me, action, None, action.parameters["typed"], [target], target, {})
         typed_executor.block_mark(ctx, {"type": "mark", "mark": "Rivalry Mark", "applies_to": "target"})
     bearers = [a.entity_id for a in engine.state.actors.values() if typed_executor.bears_mark(a, ACTOR, "Rivalry Mark")]
-    assert bearers == [LEE]  # the first one ended when the second was placed
+    assert bearers == [FOE2]  # the first one ended when the second was placed
 
 
 def test_yin_character_keeps_at_most_proficiency_bonus_waning_marks():
@@ -294,8 +295,7 @@ def test_yin_character_keeps_at_most_proficiency_bonus_waning_marks():
     the only source). What must hold for the player is the compiled cap value and
     its enforcement through block_mark, neither of which the Rivalry/Rising checks
     above cover for the Waning Mark name. A Proficiency Bonus of 2 keeps the
-    over-cap placement inside the stock cast."""
-    from combat.gate2_runtime_content import LEE, LING
+    over-cap placement inside the three-foe roster."""
     from tests.factory_character_support import ACTOR, ROOT, SHEET
 
     sheet = {**SHEET, "identity": {**SHEET["identity"], "proficiency_bonus": 2},
@@ -307,17 +307,18 @@ def test_yin_character_keeps_at_most_proficiency_bonus_waning_marks():
         if row["block"] == "mark_caps":
             caps.update(row["caps"])
     assert caps["waning mark"] == 2  # the compiled cap follows this character's Proficiency Bonus
-    engine = Gate2Engine(ROOT, match_seed="YIN-MARK-LIMIT", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [ACTOR, AN, LEE, LING],
-                                       "team_by_actor": {ACTOR: "team:a", AN: "team:b", LEE: "team:b", LING: "team:b"}})
+    engine = Gate2Engine(ROOT, match_seed="YIN-MARK-LIMIT",
+                         typed_bundles=(bundle, foe_bundle(), foe_bundle(FOE2), foe_bundle(FOE3)),
+                         roster_setup={"primary_actor_ids": [ACTOR, FOE, FOE2, FOE3],
+                                       "team_by_actor": {ACTOR: "team:a", FOE: "team:b", FOE2: "team:b", FOE3: "team:b"}})
     me = engine.state.actors[ACTOR]
     action = next(engine.action_catalog[a] for a in me.action_ids if ".weapon." in a)
-    for target_id in (AN, LEE, LING):
+    for target_id in (FOE, FOE2, FOE3):
         target = engine.state.actors[target_id]
         ctx = typed_executor.Context(engine, me, action, None, action.parameters["typed"], [target], target, {})
         typed_executor.block_mark(ctx, {"type": "mark", "mark": "Waning Mark", "applies_to": "target"})
     bearers = [a.entity_id for a in engine.state.actors.values() if typed_executor.bears_mark(a, ACTOR, "Waning Mark")]
-    assert bearers == [LEE, LING]  # the third placement ended the oldest mark (AN's) past the cap of 2
+    assert bearers == [FOE2, FOE3]  # the third placement ended the oldest mark (FOE's) past the cap of 2
 
 
 # ------------------------------------------------------------------ step 15: the Reaction is kept for the marked creature
@@ -330,11 +331,10 @@ HOLD_SHEET = {**REACTOR_SHEET, "aspects_and_talents": {"learned_talent_record_id
 
 
 def _hold_engine(plan=None) -> Gate2Engine:
-    from combat.gate2_runtime_content import LEE
-
     bundle = compile_character(HOLD_SHEET, actor_id=REACTOR, typed_authority=HOLD_AUTHORITY, reaction_plan=plan)
-    return Gate2Engine(ROOT, match_seed="MARKS-HOLD", typed_bundles=(bundle,),
-                       roster_setup={"primary_actor_ids": [REACTOR, AN, LEE], "team_by_actor": {REACTOR: "team:a", AN: "team:b", LEE: "team:b"}})
+    return Gate2Engine(ROOT, match_seed="MARKS-HOLD",
+                       typed_bundles=(bundle, foe_bundle(), foe_bundle(FOE2)),
+                       roster_setup={"primary_actor_ids": [REACTOR, FOE, FOE2], "team_by_actor": {REACTOR: "team:a", FOE: "team:b", FOE2: "team:b"}})
 
 
 def _attacked_by(engine: Gate2Engine, attacker_id: str) -> None:
@@ -349,30 +349,26 @@ def _mark(engine: Gate2Engine, actor_id: str) -> None:
 
 def test_a_reaction_is_kept_for_the_creature_bearing_the_mark_its_reaction_answers():
     """Reactions that come from a specific person or creature ignore attacks from others, so the reaction is spent on that creature."""
-    from combat.gate2_runtime_content import LEE
-
     engine = _hold_engine()
-    _attacked_by(engine, LEE)  # nobody bears the mark: the plain guard answers anyone
+    _attacked_by(engine, FOE2)  # nobody bears the mark: the plain guard answers anyone
     assert not engine.state.actors[REACTOR].reaction_available and engine._ac_modifier(engine.state.actors[REACTOR]) == 2
 
     engine = _hold_engine()
     reactor = engine.state.actors[REACTOR]
-    _mark(engine, AN)
-    _attacked_by(engine, LEE)  # AN bears the mark: LEE's attack is let through
+    _mark(engine, FOE)
+    _attacked_by(engine, FOE2)  # FOE bears the mark: FOE2's attack is let through
     assert reactor.reaction_available and engine._ac_modifier(reactor) == 0
-    assert not typed_reactions.wants_opportunity_attack(engine, reactor, engine.state.actors[LEE])
-    assert typed_reactions.wants_opportunity_attack(engine, reactor, engine.state.actors[AN])
-    _attacked_by(engine, AN)  # the marked creature gets the Reaction
+    assert not typed_reactions.wants_opportunity_attack(engine, reactor, engine.state.actors[FOE2])
+    assert typed_reactions.wants_opportunity_attack(engine, reactor, engine.state.actors[FOE])
+    _attacked_by(engine, FOE)  # the marked creature gets the Reaction
     assert not reactor.reaction_available and engine._ac_modifier(reactor) == 4
 
 
 def test_in_my_order_a_reaction_ranked_above_the_marked_one_is_not_held():
-    from combat.gate2_runtime_content import LEE
-
     engine = _hold_engine({"order": ["PLAIN_GUARD", "MARK_GUARD"], "off": []})
     reactor = engine.state.actors[REACTOR]
-    _mark(engine, AN)
-    _attacked_by(engine, LEE)
+    _mark(engine, FOE)
+    _attacked_by(engine, FOE2)
     assert not reactor.reaction_available and engine._ac_modifier(reactor) == 2
 
 

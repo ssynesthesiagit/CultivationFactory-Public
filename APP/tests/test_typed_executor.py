@@ -18,7 +18,6 @@ from combat.typed_executor import slug
 from combat.factory_compiler import compile_character
 from combat import save_adjustments as repeat_saves  # folded from combat/ext/repeat_saves.py on main (ENGINLIVE15)
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN, LEE
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, ActorState, ConditionInstance, EconomyKind, Position, ReactionDecision
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate5_service import CombatService, CombatServiceError
@@ -31,7 +30,8 @@ from tests import athletics_sweep_support as sweep
 from tests import hunt36_support as H
 from tests import r1i_service_support as R
 from tests.auto_worker1_support import LEFT, act, fight, reload
-from tests.h1_support import ALLY, FOE, ME, duel, script, sheet
+from tests.generic_reactions_support import FOE, foe_bundle
+from tests.h1_support import ALLY, ME, duel, script, sheet
 from tests.hunt12_support import FOE as _FIX12_FOE, ME as _FIX12_ME, candidate as _hunt12_candidate, hit_dice, send
 from tests.hunt15_support import LEFT as _sd44_LEFT, RIGHT as _sd44_RIGHT
 from tests.rw172_foundation_fixture import synthetic_foundations  # noqa: F401
@@ -41,6 +41,7 @@ from tests.test_unarmed_strike_options import fight as _unarmed_fight
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
+FOE2 = "actor:factory.foe2"
 PALM = {
     "effects": [{
         "type": "save", "ability": "str",
@@ -697,11 +698,12 @@ def _move_engine() -> Gate2Engine:
     }
     bundle = compile_character(sheet, actor_id=MOVE_MOVER, typed_authority={"mechanics": {}})
     engine = Gate2Engine(
-        ROOT, match_seed="MOVETYPE1AF2", typed_bundles=(bundle,),
-        roster_setup={"primary_actor_ids": [MOVE_MOVER, LEE, AN],
-                      "team_by_actor": {MOVE_MOVER: "team:a", LEE: "team:b", AN: "team:a"}},
+        ROOT, match_seed="MOVETYPE1AF2",
+        typed_bundles=(bundle, foe_bundle(), foe_bundle(FOE2)),
+        roster_setup={"primary_actor_ids": [MOVE_MOVER, FOE2, FOE],
+                      "team_by_actor": {MOVE_MOVER: "team:a", FOE2: "team:b", FOE: "team:a"}},
     )
-    engine.typed_actor_ids = {*engine.typed_actor_ids, MOVE_MOVER, LEE, AN}
+    engine.typed_actor_ids = {*engine.typed_actor_ids, MOVE_MOVER, FOE2, FOE}
     return engine
 
 
@@ -771,13 +773,13 @@ def test_each_retyped_move_does_what_the_bible_prints_in_play():
                 assert f"`{scaled_ft} ft` at CL {threshold}+" in section, mechanic_id
                 assert row.get("distance_by_cl") == [[1, threshold - 1, printed], [threshold, 20, scaled_ft]], mechanic_id
         else:
-            pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+            pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
             pusher.position = Position(x=5, y=5)
             squares = printed // engine.grid.square_size_ft
             # A pull stops at its caster and never passes through them, so start a pulled target
             # far enough east that the full printed pull lands beside the caster (79_water.md:51).
             target.position = Position(x=6 if direction == "away" else 6 + squares, y=5)
-            engine.state.actors[AN].position = Position(x=15, y=15)
+            engine.state.actors[FOE].position = Position(x=15, y=15)
             typed_executor.run_effects(_move_context(engine, pusher, target), [row])
             if direction == "away":
                 assert (target.position.x, target.position.y) == (6 + squares, 5), mechanic_id
@@ -795,13 +797,13 @@ def test_starpath_step_ignores_ability_ground_only_for_the_glide_feet():
     from combat.movement_routes import explicit_candidate
 
     engine = _move_engine()
-    mover, other = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+    mover, other = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
     mover.position = Position(x=3, y=8)
     other.position = Position(x=15, y=12)
-    engine.state.actors[AN].position = Position(x=15, y=13)
+    engine.state.actors[FOE].position = Position(x=15, y=13)
     engine.state.zones["zone:test:starpath-difficult"] = ZoneState(
         zone_id="zone:test:starpath-difficult", source_definition_id="fixture:difficult-zone",
-        owner_id=AN, center=Position(x=8, y=8), radius_cells=0,
+        owner_id=FOE, center=Position(x=8, y=8), radius_cells=0,
         affected_cells=tuple(Position(x=x, y=8) for x in range(4, 13)),
         concentration_link=False, created_round=engine.state.round_number,
         trigger_profile={"kind": "TYPED", "name": "Fixture difficult ground", "difficult": "all"})
@@ -865,7 +867,8 @@ def test_taste_the_radiance_rows_use_general_effects_and_apply_them():
     assert "meaningful hostile" in printed and "Temporary Hit Points" in printed
     typed = {"numbers": {"pb": 3}, "effects": record["effects"]}
     engine, actor_id = _engine_with(typed, "RETYPE112-TASTE")
-    actor, target = engine.state.actors[actor_id], engine.state.actors[LEE]
+    actor = engine.state.actors[actor_id]
+    target = next(a for a in engine.state.actors.values() if a.entity_id != actor_id)
     action = engine.action_catalog["action:typed.test"]
     before = actor.temporary_hp
     typed_executor.run_effects(typed_executor.Context(engine, actor, action, None, typed, [], target), record["effects"])
@@ -1061,8 +1064,8 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
                 r"opportunity attacks?", f"{row.get('on') or ''} {row.get('evidence') or ''}", re.I):
             continue
         engine = _move_engine()
-        mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
-        engine.state.actors[AN].position = Position(x=15, y=15)
+        mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
+        engine.state.actors[FOE].position = Position(x=15, y=15)
         typed_executor.run_effects(_move_context(engine, mover, target), [row])
         assert observe(engine, mover, target), label
     staff_rows = _move_rows("tianxia.subpath.body.bojutsu.feature.staff_form")
@@ -1103,8 +1106,8 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
         for pick_option, expect in ((option, True), ("Speak commands", False)):
             engine = _move_engine()
             engine.__dict__["_menu_catalog"] = {"ink_edict": menu_row}
-            mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
-            engine.state.actors[AN].position = Position(x=15, y=15)
+            mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
+            engine.state.actors[FOE].position = Position(x=15, y=15)
             menus.pick(engine, mover, "ink_edict", pick_option, "test:edict_pick")
             typed_executor.run_effects(_move_context(engine, mover, target), [deny_row])
             stops = [c for c in target.conditions.values() if c.condition_id == condition_id]
@@ -1123,8 +1126,8 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
         deny_rows = [r for r in edict_rows if r.get("type") == row_type]
         engine = _move_engine()
         engine.__dict__["_menu_catalog"] = {"ink_edict": menu_row}
-        mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
-        engine.state.actors[AN].position = Position(x=15, y=15)
+        mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
+        engine.state.actors[FOE].position = Position(x=15, y=15)
         menus.pick(engine, mover, "ink_edict", option, "test:edict_pick")
         parent_row = next(r for r in edict_rows if r.get("type") == "condition"
                           and r.get("condition") == "ink_edict" and r.get("repeat_save"))
@@ -1140,8 +1143,8 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
             f"{row_type} still stops after the edict ends"
         engine = _move_engine()
         engine.__dict__["_menu_catalog"] = {"ink_edict": menu_row}
-        mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
-        engine.state.actors[AN].position = Position(x=15, y=15)
+        mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
+        engine.state.actors[FOE].position = Position(x=15, y=15)
         menus.pick(engine, mover, "ink_edict", option, "test:edict_pick")
         typed_executor.run_effects(_move_context(engine, mover, target), [deny_rows[1]])
         stop = next(c for c in target.conditions.values() if c.condition_id == condition_id)
@@ -1174,8 +1177,8 @@ def test_retype_conditions_heaven_sealing_writ_suppresses_only_the_chosen_functi
         for pick_option, expect in ((option, True), ("Possession", False)):
             engine = _move_engine()
             engine.__dict__["_menu_catalog"] = {"ink_edict_function": menu_row}
-            mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
-            engine.state.actors[AN].position = Position(x=15, y=15)
+            mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
+            engine.state.actors[FOE].position = Position(x=15, y=15)
             menus.pick(engine, mover, "ink_edict_function", pick_option, "test:writ_pick")
             typed_executor.run_effects(_move_context(engine, mover, target), [parent_row, deny_row])
             stops = [c for c in target.conditions.values() if c.condition_id == condition_id]
@@ -1187,8 +1190,8 @@ def test_retype_conditions_heaven_sealing_writ_suppresses_only_the_chosen_functi
     deny_row = next(r for r in save_row["on_fail"] if r.get("type") == "deny_teleport")
     engine = _move_engine()
     engine.__dict__["_menu_catalog"] = {"ink_edict_function": menu_row}
-    mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
-    engine.state.actors[AN].position = Position(x=15, y=15)
+    mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
+    engine.state.actors[FOE].position = Position(x=15, y=15)
     menus.pick(engine, mover, "ink_edict_function", "Teleportation", "test:writ_pick")
     typed_executor.run_effects(_move_context(engine, mover, target), [parent_row, deny_row])
     parent_iid = next(iid for iid, c in target.conditions.items()
@@ -1204,8 +1207,8 @@ def test_retype_conditions_heaven_sealing_writ_suppresses_only_the_chosen_functi
     disrupted = next(r for r in save_row["on_success"] if r.get("type") == "condition")
     assert (disrupted.get("duration") or {}).get("kind") == "until_start_of_your_next_turn"
     engine = _move_engine()
-    mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
-    engine.state.actors[AN].position = Position(x=15, y=15)
+    mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
+    engine.state.actors[FOE].position = Position(x=15, y=15)
     typed_executor.run_effects(_move_context(engine, mover, target), save_row["on_success"])
     assert any(c.condition_id == "condition:typed.heaven_sealing_writ" for c in target.conditions.values())
 
@@ -1231,8 +1234,8 @@ def test_each_retyped_roll_row8_does_what_the_bible_prints():
     for label, mechanic_id, find_row, observe in RETYPED_ROLL_ROWS8:
         row = find_row(_move_rows(mechanic_id))
         engine = _move_engine()
-        mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
-        engine.state.actors[AN].position = Position(x=15, y=15)
+        mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
+        engine.state.actors[FOE].position = Position(x=15, y=15)
         typed_executor.run_effects(_move_context(engine, mover, target), [row])
         assert observe(engine, mover, target), label
     bonus = next(r for r in _move_rows("TAL_DAEMONIC_CULTIVATION_DAEMONIC_AUGMENT")
@@ -1261,7 +1264,7 @@ def test_qi_needle_tap_suppresses_chosen_bodily_effect_on_failed_save():
     save = next(r for r in _move_rows(mechanic_id) if r.get("type") == "save" and r.get("ability") == "con")
     assert row in save["on_fail"]
     engine = _move_engine()
-    mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+    mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
     # Primordial Dust's flight is a printed movement enhancement the authority filter accepts: its reviewed
     # row carries bodily_martial_effect and its printed record names no protected category.
     engine.action_catalog["test:qi_needle_dust"] = SimpleNamespace(parameters={"typed": {
@@ -1318,7 +1321,7 @@ def test_retyped_rider_rows_do_what_the_bible_prints_in_play():
     night_passage = _rider_rows("TAL_DARK_ONE_WITH_THE_NIGHT", "creature_passage", applies_to="self")
     assert len(night_passage) == 1 and night_passage[0].get("duration") == "concentration"
     engine = _move_engine()
-    mover, foe = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+    mover, foe = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
     assert creature_passage.permission(engine, mover, foe) is None
     typed_executor.run_effects(_move_context(engine, mover), night_passage)
     assert "condition:typed.creature_passage" in {c.condition_id for c in mover.conditions.values()}
@@ -1328,10 +1331,10 @@ def test_retyped_rider_rows_do_what_the_bible_prints_in_play():
     gate = _rider_rows(SUMO_STRIKE, "if_size_at_most", larger=1)
     assert len(gate) == 1
     engine = _move_engine()
-    pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+    pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
     pusher.position = Position(x=5, y=5)
     target.position = Position(x=6, y=5)
-    engine.state.actors[AN].position = Position(x=15, y=15)
+    engine.state.actors[FOE].position = Position(x=15, y=15)
     typed_executor.run_effects(_move_context(engine, pusher, target), gate)
     assert (target.position.x, target.position.y) == (6 + 10 // engine.grid.square_size_ft, 5)
 
@@ -1339,7 +1342,7 @@ def test_retyped_rider_rows_do_what_the_bible_prints_in_play():
     speed_rows = _rider_rows(STAGGERING_BLOW, "speed", applies_to="target", flat=-10)
     assert len(speed_rows) == 1
     engine = _move_engine()
-    pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+    pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
     typed_executor.run_effects(_move_context(engine, pusher, target), speed_rows)
     assert any(m.target_field == "speed_ft" and m.value == -10 for m in target.modifiers.values())
 
@@ -1347,7 +1350,7 @@ def test_retyped_rider_rows_do_what_the_bible_prints_in_play():
     deny = _rider_rows(RADIANT_FIST, "deny_invisible", applies_to="target")
     assert len(deny) == 1
     engine = _move_engine()
-    pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+    pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
     typed_executor.run_effects(_move_context(engine, pusher, target), deny)
     assert any(c.condition_id == "condition:typed.no_invisible" for c in target.conditions.values())
 
@@ -1455,16 +1458,17 @@ def test_engpush338_hall_of_mirrors_grants_the_casters_ac_in_play():
     }
     bundle = compile_character(sheet, actor_id=caster_id)
     engine = Gate2Engine(
-        ROOT, match_seed="ENGPUSH338F1", typed_bundles=(bundle,),
-        roster_setup={"primary_actor_ids": [caster_id, AN, LEE],
-                      "team_by_actor": {caster_id: "team:a", AN: "team:a", LEE: "team:b"},
-                      "starting_positions": {caster_id: {"x": 5, "y": 5}, AN: {"x": 6, "y": 5},
-                                             LEE: {"x": 7, "y": 5}}})
+        ROOT, match_seed="ENGPUSH338F1",
+        typed_bundles=(bundle, foe_bundle(), foe_bundle(FOE2)),
+        roster_setup={"primary_actor_ids": [caster_id, FOE, FOE2],
+                      "team_by_actor": {caster_id: "team:a", FOE: "team:a", FOE2: "team:b"},
+                      "starting_positions": {caster_id: {"x": 5, "y": 5}, FOE: {"x": 6, "y": 5},
+                                             FOE2: {"x": 7, "y": 5}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(caster_id)
     engine.state.current_actor_id = caster_id
     engine._system_start_turn()
     caster = engine.state.actors[caster_id]
-    ally = engine.state.actors[AN]
+    ally = engine.state.actors[FOE]
     movement_before = caster.movement_remaining_ft
 
     candidate = next(c for c in engine.legal_candidates() if c.display_name == "Hall of Mirrors")
@@ -1594,9 +1598,9 @@ def test_olddata_odrc13_shadow_monkey_rows_carry_the_bible_amounts():
 
 def _odrc13f1_engine(talents, cl, seed):
     bundle = compile_character(sheet(talents, cl=cl), actor_id=ME)
-    return Gate2Engine(ROOT, match_seed=seed, typed_bundles=(bundle,),
-                       roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                     "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 4, "y": 6}}})
+    return Gate2Engine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle()),
+                       roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                     "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
 
 
 def test_odrc13f1_shadowless_zone_only_when_the_step_leaves_reach():
@@ -1608,7 +1612,7 @@ def test_odrc13f1_shadowless_zone_only_when_the_step_leaves_reach():
 
     def run(destination):
         engine = _odrc13f1_engine(["tianxia.talent.shadow.core_shadow_arts#shadowless_reversal"], 12, "ODRC13F1-SHADOWLESS")
-        me, foe = engine.state.actors[ME], engine.state.actors[AN]
+        me, foe = engine.state.actors[ME], engine.state.actors[FOE]
         source_id = "tianxia.talent.shadow.core_shadow_arts#shadowless_reversal"
         row = next(r for r in engine.typed_reaction_rows[ME] if r.get("feature_id") == source_id)
         mechanic = json.loads(MOVE_AUTHORITY.read_text())["mechanics"][source_id]
@@ -1627,7 +1631,7 @@ def test_odrc13f1_shadowless_zone_only_when_the_step_leaves_reach():
         assert typed["zone_spec"] is not None
         ctx = typed_executor.Context(engine, me, action, None, typed, [foe], foe)
         ctx.destination = destination
-        engine._typed_pending_attack = {"attacker": AN, "target": ME, "reach": 5, "bonus": 0,
+        engine._typed_pending_attack = {"attacker": FOE, "target": ME, "reach": 5, "bonus": 0,
                                         "action_name": "Strike"}
         typed_executor.run_effects(ctx, typed["effects"])
         return engine, me, foe
@@ -1659,8 +1663,8 @@ def test_odrc13f1_court_suppression_only_against_the_caster():
 
     engine = _move_engine()
     caster = engine.state.actors[MOVE_MOVER]
-    ally = engine.state.actors[AN]
-    foe = engine.state.actors[LEE]
+    ally = engine.state.actors[FOE]
+    foe = engine.state.actors[FOE2]
     caster.position, ally.position, foe.position = Position(x=5, y=5, z=0), Position(x=5, y=6, z=0), Position(x=6, y=5, z=0)
     engine._apply_condition(foe, "condition:typed.invisible", "test:court", MOVE_MOVER,
                             expires_on="UNTIL_REMOVED", data={})
@@ -1694,8 +1698,8 @@ def test_odrc13f1_ash_court_suppresses_hide_for_every_viewer_but_not_invisibilit
 
     engine = _move_engine()
     caster = engine.state.actors[MOVE_MOVER]
-    ally = engine.state.actors[AN]
-    foe = engine.state.actors[LEE]
+    ally = engine.state.actors[FOE]
+    foe = engine.state.actors[FOE2]
     caster.position, ally.position, foe.position = Position(x=5, y=5, z=0), Position(x=5, y=6, z=0), Position(x=6, y=5, z=0)
     engine._apply_condition(foe, "condition:typed.hidden", "test:ash-court", MOVE_MOVER,
                             expires_on="UNTIL_REMOVED", data={})
@@ -1715,7 +1719,7 @@ def test_odrc13f1_mantle_opportunity_disadvantage():
     # OLDDATAODRC13F1 (review finding 3): Shadow Mantle's rider-parked opportunity clause runs through
     # the target-side opportunity mode reader.
     engine = _move_engine()
-    mover, lee = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+    mover, lee = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
     rows = _move_rows("tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_mantle")
     typed_executor.run_effects(_move_context(engine, mover, lee),
                                [r for r in rows if r.get("type") == "disadvantage"])
@@ -1723,7 +1727,7 @@ def test_odrc13f1_mantle_opportunity_disadvantage():
 
     probe = SimpleNamespace(engine=engine, actor=lee)
     assert opportunity_attack_mode_against_target(probe, mover) is None  # inert outside an OA window
-    engine._typed_oa_attacker = LEE
+    engine._typed_oa_attacker = FOE2
     assert opportunity_attack_mode_against_target(probe, mover) == "DISADVANTAGE"
     engine._typed_oa_attacker = None
 
@@ -1734,9 +1738,9 @@ def test_odrc13f1_staff_stance_hit_rider_damages_and_knocks_once_per_turn():
     from combat import stances
 
     engine = _move_engine()
-    mover, lee = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+    mover, lee = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
     mover.position, lee.position = Position(x=5, y=5, z=0), Position(x=6, y=5, z=0)
-    engine.state.actors[AN].position = Position(x=15, y=15, z=0)
+    engine.state.actors[FOE].position = Position(x=15, y=15, z=0)
     stance_row = next(r for r in _move_rows("tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage")
                       if r.get("type") == "stance")
     ctx = _move_context(engine, mover, lee)
@@ -1762,7 +1766,7 @@ def test_odrc13f1_step_behind_grants_the_next_attack_advantage():
     # OLDDATAODRC13F1 (review finding 3): Step Behind's paid modifier grants Advantage on
     # the next attack roll through the general attack-mode modifier.
     engine = _move_engine()
-    mover, lee = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+    mover, lee = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
     row = next(r for r in _move_rows("tianxia.talent.shadow.shadow_ambush_binding_lurks#step_behind_the_body") if r.get("type") == "advantage")
     typed_executor.run_effects(_move_context(engine, mover, lee), [row])
     assert any(m.target_field == "attack_mode" and m.value == "ADVANTAGE" for m in mover.modifiers.values())
@@ -1776,10 +1780,10 @@ def test_odrc13f1_staff_reach_scales_at_cl_11():
     for cl, feet, total in ((5, 5, 15), (11, 10, 20)):
         bundle = compile_character(sheet(["tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage"], cl=cl, kit=kit),
                                    actor_id=ME)
-        engine = Gate2Engine(ROOT, match_seed=f"ODRC13F1-STAFF{cl}", typed_bundles=(bundle,),
-                             roster_setup={"primary_actor_ids": [ME, AN],
-                                           "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                           "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 12, "y": 6}}})
+        engine = Gate2Engine(ROOT, match_seed=f"ODRC13F1-STAFF{cl}", typed_bundles=(bundle, foe_bundle()),
+                             roster_setup={"primary_actor_ids": [ME, FOE],
+                                           "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                           "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 12, "y": 6}}})
         variants = [a for a in engine.action_catalog.values()
                     if a.owner_id == ME and f".reach_{feet}." in a.source_definition_id]
         assert variants and all(a.range_ft == total for a in variants), (
@@ -1862,7 +1866,7 @@ def test_olddataodrc15_rows_carry_the_bible_forms():
 
     # In play the aegis general rows land on the protected ally.
     engine = _move_engine()
-    mover, ally = engine.state.actors[MOVE_MOVER], engine.state.actors[AN]
+    mover, ally = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE]
     typed_executor.run_effects(_move_context(engine, mover, ally), [*aegis_res, *aegis_imm])
     assert {"NECROTIC", "PSYCHIC"} <= {str(m.value).upper() for m in ally.modifiers.values()
                                        if m.target_field == "damage_resistance"}
@@ -1976,7 +1980,7 @@ def test_engpush337_ten_thousand_lantern_road_allies_ignore_difficult_terrain():
     assert "Flame Refuses Extinction" in printed
 
     engine = _move_engine()
-    mover, ally, foe = (engine.state.actors[key] for key in (MOVE_MOVER, AN, LEE))
+    mover, ally, foe = (engine.state.actors[key] for key in (MOVE_MOVER, FOE, FOE2))
     assert motion.ignores_difficult(engine, ally) is False
     typed_executor.run_effects(_move_context(engine, mover, ally), rows)
     assert motion.ignores_difficult(engine, ally) is True
@@ -3532,8 +3536,8 @@ def test_retype16_dancing_display_stops_opportunity_attacks_from_hit_creature_un
         assert "against you" not in row["evidence"]
     row = {**row, "evidence": "cannot make Opportunity Attacks"}
     engine = _move_engine()
-    mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
-    engine.state.actors[AN].position = Position(x=15, y=15)
+    mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
+    engine.state.actors[FOE].position = Position(x=15, y=15)
     typed_executor.run_effects(_move_context(engine, mover, target), [row])
     stops = [c for c in target.conditions.values() if c.condition_id == typed_executor.NO_OPPORTUNITY]
     assert len(stops) == 1
@@ -3787,8 +3791,8 @@ def test_retype222_pursuit_without_distance_stays_parked_for_karpal():
     # In play the preserved row moves and damages nobody: the unknown kind
     # falls back to a GM rider (typed_executor.block_rider), exactly as main.
     engine = _move_engine()
-    mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
-    engine.state.actors[AN].position = Position(x=15, y=15)
+    mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
+    engine.state.actors[FOE].position = Position(x=15, y=15)
     before_position = (mover.position.x, mover.position.y, mover.position.z)
     before_hp = target.current_hp
     events_before = len(engine.events)
@@ -5666,11 +5670,11 @@ def _retype12_engine(talent_id, aspect_id):
     sheet = {**SHEET, "aspects_and_talents": {"aspect_record_ids": [aspect_id],
                                               "learned_talent_record_ids": [talent_id]}}
     bundle = compile_character(sheet, actor_id="actor:factory.guard")
-    engine = Gate4ControllerEngine(ROOT, match_seed="RETYPE12", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": ["actor:factory.guard", AN],
-                                                 "team_by_actor": {"actor:factory.guard": "team:a", AN: "team:b"},
+    engine = Gate4ControllerEngine(ROOT, match_seed="RETYPE12", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": ["actor:factory.guard", FOE],
+                                                 "team_by_actor": {"actor:factory.guard": "team:a", FOE: "team:b"},
                                                  "starting_positions": {"actor:factory.guard": {"x": 3, "y": 6},
-                                                                        AN: {"x": 14, "y": 6}}})
+                                                                        FOE: {"x": 14, "y": 6}}})
     return engine, bundle, engine.state.actors["actor:factory.guard"]
 
 
@@ -6749,9 +6753,9 @@ def test_beast_scripture_overlapping_acquisitions_register_once():
     assert len(fist) == 1 and fist[0]["range_ft"] == 5
     assert len(reach) == 1 and reach[0]["range_ft"] == 10
     Gate4ControllerEngine(
-        ROOT, match_seed="typedcoll1", typed_bundles=(bundle,),
-        roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                      "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 4, "y": 6}}},
+        ROOT, match_seed="typedcoll1", typed_bundles=(bundle, foe_bundle()),
+        roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                      "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}},
     )
 
 
@@ -7887,17 +7891,17 @@ def test_heaven_rebuking_bash_push_and_damage_scale_at_cl17_in_play():
     damage_row = mechanic["modifier"]["options"][1]["effects"][0]
     for cl, feet in ((16, 15), (17, 30)):
         engine = _move_engine()
-        pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+        pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
         pusher.position = Position(x=5, y=5)
         target.position = Position(x=6, y=5)
-        engine.state.actors[AN].position = Position(x=15, y=15)
+        engine.state.actors[FOE].position = Position(x=15, y=15)
         ctx = _move_context(engine, pusher, target)
         ctx.typed["numbers"] = {"cl": cl, "pb": 4, "key_mod": 4}
         typed_executor.run_effects(ctx, [push_row])
         assert (target.position.x, target.position.y) == (6 + feet // 5, 5), cl
     for cl, dice in ((16, "2d8"), (17, "4d8")):
         engine = _move_engine()
-        pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+        pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
         ctx = _on_event_context(engine, pusher, "test.bash.damage", [target])
         ctx.typed["numbers"] = {"cl": cl, "pb": 4, "key_mod": 4}
         typed_executor.block_damage(ctx, damage_row)
@@ -7916,7 +7920,7 @@ def test_cover_ally_ac_bonus_scales_at_cl11_in_play():
         assert amount == want, cl
     for cl, want in ((10, 2), (11, 3)):
         engine = _move_engine()
-        giver, ally = engine.state.actors[MOVE_MOVER], engine.state.actors[AN]
+        giver, ally = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE]
         ctx = _move_context(engine, giver, ally)
         ctx.typed["numbers"] = {"cl": cl}
         before = engine._ac_modifier(ally)
@@ -9322,9 +9326,9 @@ def _mp_bundle(pair, *, cl=10):
 def _mp_engine(bundle):
     from combat.gate4_engine import Gate4ControllerEngine
 
-    engine = Gate4ControllerEngine(ROOT, match_seed="MOVEPERM", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [_MP_ME, AN], "team_by_actor": {_MP_ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {_MP_ME: {"x": 3, "y": 6}, AN: {"x": 9, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="MOVEPERM", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [_MP_ME, FOE], "team_by_actor": {_MP_ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {_MP_ME: {"x": 3, "y": 6}, FOE: {"x": 9, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(_MP_ME)
     engine.state.current_actor_id = _MP_ME
     engine._system_start_turn()
@@ -9375,18 +9379,18 @@ def _probe_mobile_barrage(mechanic_id, monkeypatch):
     assert granted_movement.has_step(SimpleNamespace(typed={"effects": [row]})) is True
 
     engine = _mp_engine(_mp_bundle(("tianxia.talent.earth.deep_root_stance_body_bonus_action", "tianxia.aspect.earth")))
-    me, foe = engine.state.actors[_MP_ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[_MP_ME], engine.state.actors[FOE]
     foe.position = Position(x=4, y=6)
     foe.reaction_available = True
     intent = ActionIntent(intent_id="i", decision_id="d", candidate_id="c", state_version=engine.state.state_version,
-                          actor_id=_MP_ME, target_ids=(AN,))
+                          actor_id=_MP_ME, target_ids=(FOE,))
     moves = granted_movement.candidates(engine, me, row["distance_ft"], intent, "test:mobile_barrage")
     short = granted_movement.candidates(engine, me, row["distance_ft"] - 5, intent, "test:mobile_barrage")
     assert any(m.movement_cost_ft == row["distance_ft"] for m in moves.values())
     assert not any(m.movement_cost_ft == row["distance_ft"] for m in short.values())
     leaving = (me.position, Position(x=2, y=6))
-    assert AN in engine.opportunity_eligible(me, *leaving)
-    assert AN not in engine.opportunity_eligible(me, *leaving, ignore_oa_from=(AN,))
+    assert FOE in engine.opportunity_eligible(me, *leaving)
+    assert FOE not in engine.opportunity_eligible(me, *leaving, ignore_oa_from=(FOE,))
 
     from combat import needle
 
@@ -9400,10 +9404,10 @@ def _probe_mobile_barrage(mechanic_id, monkeypatch):
     step_ctx = SimpleNamespace(
         engine=engine, actor=me, intent=intent, source="test:mobile_barrage",
         action=SimpleNamespace(display_name="Mobile Barrage"),
-        target=foe, targets=[foe], damage_cache={granted_movement.HIT_KEY: [AN]},
+        target=foe, targets=[foe], damage_cache={granted_movement.HIT_KEY: [FOE]},
         rider=lambda _text: None)
     granted_movement.move_without_provoking(step_ctx, row)
-    assert asked["target_id"] == AN
+    assert asked["target_id"] == FOE
     assert foe.display_name in asked["prompt"]
 
 
