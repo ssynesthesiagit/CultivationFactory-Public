@@ -23,6 +23,7 @@ from pathlib import Path
 from combat import typed_reactions
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate2_engine import Gate2Engine
+from tests.factory_character_support import factory_engine
 from combat.history_feed import format_history_feed
 from combat.factory_compiler import compile_character
 from tests.generic_reactions_support import FOE, foe_bundle
@@ -101,9 +102,7 @@ def test_a_pool_no_trigger_generates_is_never_held():
 
 # ------------------------------------------------------------------------------- #2 a gain that gained nothing
 def _lines(raw_events):
-    from combat.gate2_engine import Gate2Engine
-
-    engine = Gate2Engine(ROOT, match_seed="MMX116-LOG")
+    engine = factory_engine("MMX116-LOG")
     rows = format_history_feed(raw_events, [], pre_state=None, post_state={},
                                actor_names={ME: "Tester"}, definition_names={})
     return [row.get("summary", "") for row in rows or []]

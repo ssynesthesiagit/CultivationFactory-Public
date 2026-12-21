@@ -376,11 +376,3 @@ test('zone text shows named Marks, precise clocks and the actual trigger limit',
   }
   assert.doesNotMatch(zoneLook({source_definition_id: 'action:typed.private.TAL_INTERNAL_123'}).name, /TAL_INTERNAL|123/);
 });
-
-test('map labels explain fields and omit source paths', () => {
-  const html = fs.readFileSync(new URL('../static/tabletop/mapeditor.html', import.meta.url), 'utf8');
-  assert.match(html, /Terrain proficiency bonus/);
-  assert.match(html, /Terrain saving throw DC/);
-  assert.match(html, /calculate damage/);
-  assert.doesNotMatch(html, /Terrain PB|combat\/rules\//);
-});

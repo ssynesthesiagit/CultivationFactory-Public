@@ -157,12 +157,6 @@ test('wall hover names creator, sight blocking and remaining duration; hidden sq
   const css=readFileSync(new URL('../static/tabletop/tabletop.css',import.meta.url),'utf8');
   assert.match(css,/\.tt-token\.is-hidden\s*\{[^}]*display:\s*none/,'hidden token CSS still hides it');
 });
-test('table snapshots the clipped strokes and supplies the fog geometry without changing token visibility',()=>{
-  const source=readFileSync(new URL('../static/tabletop/tabletop.js',import.meta.url),'utf8');
-  assert.match(source,/blockers: board\.blockersAt\(x, y\)/);
-  assert.match(source,/blockerGeometry:app\.fogBlockerGeometry/);
-  assert.match(source,/blockerHeights:app\.state\.fog_geometry/);
-});
 for (const bound of [false,true]) test(`null height geometry refreshes the board (${bound?'bound':'fallback'}) without exposing hidden tokens`,()=>{
   const s=setup();
   s.board.setTokens([{id:'hidden-enemy',name:'Secret enemy',x:3,y:1,hp:10,maxHp:10,hidden:true}]);

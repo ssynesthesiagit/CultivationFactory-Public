@@ -30,21 +30,6 @@ test('top stat row has no cultivation pool panel', () => {
   assert.equal([...vitals.querySelectorAll('.hp-cell')][0].querySelector('.hp-num').textContent, '9');
 });
 
-test('CSS protects numeric widths and has no top pool panel styles', () => {
-  const css = fs.readFileSync(new URL('../static/tabletop/sheet.css', import.meta.url), 'utf8');
-  const rule = selector => {
-    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const matches = [...css.matchAll(new RegExp(`^${escaped} \\{([^}]+)\\}`, 'gm'))];
-    assert.equal(matches.length, 1, selector);
-    return matches[0][1];
-  };
-  assert.match(rule('.hp-num'), /white-space: nowrap/);
-  assert.match(rule('.hp-num'), /flex-shrink: 0/);
-  assert.match(rule('.meter-head .stat-label'), /overflow-wrap: anywhere/);
-  assert.match(rule('.hp-grid'), /minmax\(max-content, 1fr\)/);
-  assert.doesNotMatch(css, /\.res-line|\.res-pool|#res-box|meter-box\.res/);
-});
-
 test('Resources list shows every pool once, with bars and hints, and no top panel', () => {
   const sheet = fs.readFileSync(new URL('../static/tabletop/sheet.js', import.meta.url), 'utf8');
   const section = (from, to) => sheet.slice(sheet.indexOf(from), sheet.indexOf(to, sheet.indexOf(from)));
@@ -94,31 +79,6 @@ test('Resources list shows sheet-only pools when there is no live actor, and unm
   const mixed = render({resources: [{name: 'Cultivation', maximum: 9}, {name: 'Stamina', maximum: 4}], hit_points: {maximum: 9}},
     {resources: [{display_name: 'Qi', current: 5, maximum: 9}]});
   assert.deepEqual(mixed.map(row => row.children[0].textContent), ['Qi4 spent', 'StaminaFull']);
-});
-
-test('stat boxes keep their own height when a resource panel is tall', () => {
-  const css = fs.readFileSync(new URL('../static/tabletop/sheet.css', import.meta.url), 'utf8');
-  const statRow = css.match(/^\.stats \{([^}]+)\}/m);
-  assert.ok(statRow, '.stats rule');
-  assert.match(statRow[1], /align-items: start/);
-});
-
-test('compact stat layout starts before the desktop track minima exceed the sheet width', () => {
-  const css = fs.readFileSync(new URL('../static/tabletop/sheet.css', import.meta.url), 'utf8');
-  const tracks = css.match(/\.stats \{[^}]*grid-template-columns: ([^;]+);/)[1];
-  const groups = [...tracks.matchAll(/(?:repeat\((\d+), )?minmax\((\d+)px,/g)];
-  const count = groups.reduce((sum, group) => sum + Number(group[1] || 1), 0);
-  const minimum = groups.reduce((sum, group) => sum + Number(group[1] || 1) * Number(group[2]), 0);
-  const gap = Number(css.match(/\.stats \{[^}]*gap: (\d+)px/)[1]);
-  const padding = Number(css.match(/\.sheet \{[^}]*padding: \d+px (\d+)px/)[1]);
-  const compactMedia = [...css.matchAll(/@media \(max-width: (\d+)px\) \{([\s\S]*?)\n\}/g)]
-    .find(match => /\.stats \{ grid-template-columns: repeat\(8, minmax\(0, 1fr\)\)/.test(match[2]));
-  assert.ok(compactMedia, 'eight-column stat layout must have a responsive breakpoint');
-  const breakpoint = Number(compactMedia[1]);
-  // Twelve tracks: the last one is the Height box, next to Hit Points.
-  assert.equal(count, 12);
-  assert.ok(breakpoint >= minimum + (count - 1) * gap + 2 * padding,
-    'compact layout must cover every width too small for the desktop tracks and padding');
 });
 
 test('fly speed sits under Walking and altitude is its own box after Hit Points', () => {

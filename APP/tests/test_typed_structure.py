@@ -9,6 +9,7 @@ from pathlib import Path
 
 from combat.factory_compiler import apply_modifiers, compile_character
 from combat.gate2_engine import Gate2Engine
+from tests.factory_character_support import factory_engine
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat.on_hit_data import seal_on_hit
 from factory_authoring.typed_mechanics import cl_dice_table
@@ -180,7 +181,7 @@ def test_variants_are_capped_per_ability():
 
 def _engine_with(typed: dict, seed: str) -> tuple[Gate2Engine, str]:
     seal_on_hit({"typed": typed})
-    engine = Gate2Engine(ROOT, match_seed=seed)
+    engine = factory_engine(seed)
     actor = engine.state.actors[engine.state.current_actor_id]
     action = ActionDefinition(source_definition_id="action:typed.test", display_name="Typed test", owner_id=actor.entity_id,
                               economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY",

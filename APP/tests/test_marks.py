@@ -13,6 +13,7 @@ from pathlib import Path
 from combat import typed_executor, typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
+from tests.factory_character_support import factory_engine
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat.history_feed import format_history_feed
 from combat.reaction_triggers import classify_trigger
@@ -93,7 +94,7 @@ def _intent(candidate):
 
 
 def _engine_with(typed: dict, seed: str) -> tuple[Gate2Engine, str]:
-    engine = Gate2Engine(ROOT, match_seed=seed)
+    engine = factory_engine(seed)
     actor = engine.state.actors[engine.state.current_actor_id]
     action = ActionDefinition(source_definition_id="action:typed.test", display_name="Typed test", owner_id=actor.entity_id,
                               economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY",

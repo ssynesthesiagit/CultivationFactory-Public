@@ -15,6 +15,7 @@ from pathlib import Path
 
 from combat.factory_compiler import TYPED_AUTHORITY, _aimed_area, _target_kind
 from combat.gate2_engine import Gate2Engine
+from tests.factory_character_support import factory_engine
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind, Position
 from combat.typed_executor import _area_targets
 from factory_authoring.typed_structure import infer_area_from_text
@@ -234,7 +235,7 @@ def _intent(candidate):
 
 
 def test_full_engine_run_a_line_hits_two_and_misses_one_to_the_north():
-    engine = Gate2Engine(ROOT, match_seed="AREA-LINE")
+    engine = factory_engine("AREA-LINE")
     actor = engine.state.actors[engine.state.current_actor_id]
     typed = {"effects": [{"type": "damage", "dice": {"count": 1, "sides": 6}, "damage_types": ["fire"]}],
              "riders": [], "numbers": {"pb": 6, "save_dc": 10, "attack_bonus": 5, "key_mod": 3},
@@ -263,7 +264,7 @@ def test_full_engine_run_a_line_hits_two_and_misses_one_to_the_north():
 def test_the_ai_counts_the_enemies_a_line_would_actually_catch_from_each_aim_square():
     """Step 13 (owner 2026-09-26): the aim squares offered for a line or cone, and the damage the AI expects,
     counted the enemies within a circle of the line's length around the square."""
-    engine = Gate2Engine(ROOT, match_seed="AREA-LINE-AIM")
+    engine = factory_engine("AREA-LINE-AIM")
     actor = engine.state.actors[engine.state.current_actor_id]
     typed = {"effects": [{"type": "damage", "dice": {"count": 1, "sides": 6}, "damage_types": ["fire"]}],
              "riders": [], "numbers": {"pb": 6, "save_dc": 10, "attack_bonus": 5, "key_mod": 3},

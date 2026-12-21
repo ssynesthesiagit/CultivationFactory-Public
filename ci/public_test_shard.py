@@ -90,7 +90,9 @@ def requested(root):
     """(files, ids) for this snapshot: every qualified file when there is no request."""
     qualified = json.loads((root / 'PUBLIC_TEST_FILES.json').read_text())
     if len(qualified) != len(set(qualified)) or any(
-        not p.startswith('APP/tests/') or '..' in Path(p).parts or not (root / p).is_file()
+        (not (p.startswith('APP/tests/')
+              or (p.startswith('APP/static/') and p.endswith('.test.mjs'))))
+        or '..' in Path(p).parts or not (root / p).is_file()
         for p in qualified
     ):
         raise ValueError('invalid or missing qualified test path')
@@ -253,10 +255,18 @@ def main():
                 result['error'] = 'Test process produced no JUnit report'
         collected = {} if a.node else collection_results(progress, selected)
         result['files'] = file_results(selected, result['tests'], result['exit_code'], seconds, set(ids), collected)
-        # The pipe names a red run's files from the job log; node --test writes only JUnit, so name them here.
+        # A NOT_RUN row prints NOT_RUN (rerun, not red); FAIL/ERROR prints FAILED only when the runner did not
+        # already name the red ids/errors: node writes JUnit only, and a crashed/stopped pytest writes no JUnit.
+        not_run = False
         for row in result['files']:
-            if row['status'] in ('FAIL', 'ERROR', 'NOT_RUN'):
+            if row['status'] == 'NOT_RUN':
+                not_run = True
+                print('NOT_RUN', row['file'].removeprefix('APP/'), flush=True)
+            elif row['status'] in ('FAIL', 'ERROR') and (a.node or not xml.exists()):
                 print('FAILED', row['file'].removeprefix('APP/'), flush=True)
+        # The pipe reads only a failed job's log: a shard with a NOT_RUN file must not exit 0, or it is never rerun.
+        if not_run and result['exit_code'] == 0:
+            result['exit_code'] = 1
         # pytest 5 ("no tests collected") is clean only when every selected file was collected and empty.
         if not a.node and result['exit_code'] == 5 and result['files'] and all(
                 row['status'] == 'EMPTY' for row in result['files']):
