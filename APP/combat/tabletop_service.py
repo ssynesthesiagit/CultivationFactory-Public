@@ -238,9 +238,6 @@ def _notify_driver(method):
     """
     @functools.wraps(method)
     def wrapper(self, match_id, *args, **kwargs):
-        if kwargs.get("prepare_only"):
-            # Preparation commits nothing, so no driver turn may start from it.
-            return method(self, match_id, *args, **kwargs)
         depth = getattr(self._driver_depth, "value", 0)
         driver = self.decision_driver
         if driver is not None and depth == 0 and method.__name__ in {"act", "auto_step"}:
@@ -2005,16 +2002,16 @@ class TabletopService:
     def act(self, match_id: str, candidate_id: str, decision_id: str, state_version: int, after: int,
             reactions: list[dict[str, Any]] | None = None, *, movement_path=None, movement_mode='walk', actor_id=None,
             option_ids=None, defer_menu: bool = False, menu_read: dict[str, Any] | None = None,
-            prepare_only: bool = False, _receipt=False) -> dict[str, Any]:
+            gather: bool = False, _receipt=False) -> dict[str, Any]:
         with self.combat._timed("table_action", threshold_ms=3000):
             return self._act_locked(match_id, candidate_id, decision_id, state_version, after, reactions,
                 movement_path=movement_path, movement_mode=movement_mode, actor_id=actor_id,
-                option_ids=option_ids, defer_menu=defer_menu, menu_read=menu_read, prepare_only=prepare_only,
+                option_ids=option_ids, defer_menu=defer_menu, menu_read=menu_read, gather=gather,
                 _receipt=_receipt)
 
     def _act_locked(self, match_id, candidate_id, decision_id, state_version, after, reactions=None, *,
                     movement_path=None, movement_mode='walk', actor_id=None, option_ids=None, defer_menu=False,
-                    menu_read=None, prepare_only=False, _receipt=False):
+                    menu_read=None, gather=False, _receipt=False):
         """Commit a current candidate, optionally selecting its typed choice options.
 
         Caller holds both table locks. Composition uses this after its validated
@@ -2024,6 +2021,8 @@ class TabletopService:
         movement modes, etc.). Omission retains existing candidate defaults;
         explicit selections are validated by CombatService under the writer lock.
         A pending explicit selection must be repeated unchanged on continuation.
+        ``gather``: a question comes back without reserving the action; the caller
+        sends it again with the answers, or drops it.
         HTTP clients use ``defer_menu=True``: acknowledge the committed snapshot
         and feed before building another decision. Legacy in-process callers may
         still request their complete menu in this response.
@@ -2103,8 +2102,6 @@ class TabletopService:
             intent["option_ids"] = list(option_ids)
         if movement_path is not None:
             intent.update(movement_path=movement_path, movement_mode=movement_mode)
-        if prepare_only:
-            return self._prepare_action(match_id, intent, after, reactions, session=session)
         try:
             self.combat.submit_intent(match_id, intent, list(reactions or []), None, session=session)
         except Exception as exc:  # noqa: BLE001 -- only the Ask me pause is handled here
@@ -2114,6 +2111,9 @@ class TabletopService:
             # Step 16: a reaction of a character you play, set to Ask me, came up; nothing was committed.
             context = (getattr(diagnostic, "details", None) or {}).get("reaction_context") or {}
             reaction = self._reaction_prompt(match_id, context, engine=session.engine)
+            if gather:
+                return {"status": "REACTION_REQUIRED", "reaction": reaction,
+                        "events": self.events(match_id, after, engine=session.engine)}
             from .placement_menu import CHOICE
             if (not reactions and context.get('reaction_source_id') == CHOICE
                     and context.get('reactor_id') == intent['actor_id']):

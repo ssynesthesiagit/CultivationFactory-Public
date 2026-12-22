@@ -76,8 +76,6 @@ async function manualTurn({manual = true, sheet = false} = {}) {
   globalThis.fetch = async (path, options = {}) => {
     calls.push({path, body: options.body ? JSON.parse(options.body) : null});
     if (path.endsWith('/act') || path.endsWith('/auto-step')) return response({status: 'COMMITTED', state, events});
-    // act() previews an ordinary action without reserving it (b59df5b2) before the commit.
-    if (path.endsWith('/prepare')) return response({status: 'PREPARED'});
     // S (Run turn) starts the server-owned automatic run since Slice A (f6c9aa84b); it finishes at once here.
     if (path.endsWith('/automatic-run')) return response({running: false, seats: {}});
     if (path.endsWith('/seat-status')) {
@@ -98,8 +96,7 @@ async function manualTurn({manual = true, sheet = false} = {}) {
   if (manual) await until(() => app.menu?.end_turn, 'the manual turn is on screen');
   else await until(() => app.state && !app.menu, 'the table is on screen without the fighter action bar');
   const button = label => dom.querySelectorAll('#ttActionBar button').find(node => node.querySelector('b')?.textContent === label);
-  // A prepared action is not spent: /prepare only gathers choices (act() reserves nothing there),
-  // so a "write" is the submitted act or automatic-run start, the thing the covered guards must stop.
+  // A "write" is the submitted act or automatic-run start, the thing the covered guards must stop.
   const writes = () => calls.filter(call => call.body && /\/act$|\/automatic-run$/.test(call.path));
   const toasts = () => dom.querySelector('#ttToasts').children.map(node => node.textContent);
   // The DOM stub awaits whatever a listener returns, and useGroup's promise only

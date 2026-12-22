@@ -2509,7 +2509,7 @@ def match_routes(seats, *, route_class=APIRoute):
         read = body.menu_read.model_dump() if body.menu_read is not None else None
         def run():
             result = tabletop.act(match_id, body.candidate_id, body.decision_id, body.state_version, body.after, body.reactions,
-                                  option_ids=body.option_ids, defer_menu=True, menu_read=read)
+                                  option_ids=body.option_ids, defer_menu=True, menu_read=read, gather=body.gather)
             state = result.get("state") if isinstance(result, dict) else None
             if read and read["compact"] and isinstance(state, dict) and state.get("menu"):
                 # Encoded like the compact state read; the browser expands the response's table_texts.
@@ -2528,11 +2528,8 @@ def match_routes(seats, *, route_class=APIRoute):
 
     @app.post("/api/tabletop/matches/{match_id}/prepare")
     def tabletop_prepare(match_id: str, body: TabletopActRequest) -> dict[str, Any]:
-        if body.composition is not None:
-            return _tabletop(lambda: tabletop.prepare_composition(match_id, body.composition.model_dump(),
-                body.candidate_id, body.option_ids, after=body.after, reactions=body.reactions))
-        return _tabletop(lambda: tabletop.act(match_id, body.candidate_id, body.decision_id,
-            body.state_version, body.after, body.reactions, option_ids=body.option_ids, prepare_only=True))
+        return _tabletop(lambda: tabletop.prepare_composition(match_id, body.composition.model_dump(),
+            body.candidate_id, body.option_ids, after=body.after, reactions=body.reactions))
 
     @app.post('/api/tabletop/matches/{match_id}/movement-destination/preview')
     def tabletop_destination_preview(match_id: str, body: TabletopDestinationRequest) -> dict[str, Any]:

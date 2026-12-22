@@ -57,9 +57,9 @@ def test_the_fight_asks_before_an_ask_me_opportunity_attack_and_uses_the_answer(
         where = {actor_id: (actor.position.x, actor.position.y) for actor_id, actor in engine.state.actors.items()}
         return context, where
 
-    def send(candidate, reactions=()):
+    def send(candidate, reactions=(), **how):
         context = service.decision(match_id)["context"]
-        return table.act(match_id, candidate["candidate_id"], context["decision_id"], context["state_version"], 0, list(reactions))
+        return table.act(match_id, candidate["candidate_id"], context["decision_id"], context["state_version"], 0, list(reactions), **how)
 
     prompt = None
     for _ in range(40):
@@ -82,6 +82,8 @@ def test_the_fight_asks_before_an_ask_me_opportunity_attack_and_uses_the_answer(
             send(end)
             continue
         leave = max(away, key=lambda c: (_gap(_cells(c["destination"]), where[guard_id]), c["candidate_id"]))
+        assert send(leave, gather=True)["status"] == "REACTION_REQUIRED"
+        assert not table.state(match_id).get("pending_action")  # asking first reserves nothing
         result = send(leave)
         assert result["status"] == "REACTION_REQUIRED"  # the guard's Ask me opportunity attack stops the move
         prompt = result["reaction"]

@@ -3724,22 +3724,24 @@ async function act(candidateId, route = null, {instant = false, queued = false} 
     if (!instant) hint("Loading ability choices…", () => cancelAbilityChoice());
     const result = await withReactions(async reactions => {
       if (choice.cancelled) return {status: "CANCELLED"};
-      // Gather area/augment/variant choices without reserving an action. A
-      // reload has nothing to resume until the player actually submits it. Once submitted, answers go straight to the commit.
-      if (endpoint === 'act' && !choice.submitted) {
+      // Drafted settings are saved with their action, so its choices are gathered before it is sent.
+      if (composition && !choice.submitted) {
         const prepared = await api(`${base}/prepare`, {body: {
           ...actionRequest, after: app.lastSequence, reactions,
         }});
         if (choice.cancelled) return {status: "CANCELLED"};
         if (prepared.status !== "PREPARED") return prepared;
       }
-      // Submitting is the point of no return: the table reserves the action from here. Cancel is no longer
-      // offered, and whatever the server answers (commit, or a further choice) is always applied below.
+      // The action is on its way: Cancel is no longer offered, and whatever the server answers is applied below.
+      // A choice it asks for reserves nothing (gather), so the player can cancel there.
+      const gather = endpoint === 'act' && !composition;
       choice.submitted = true;
       if (!instant) hint("Applying your ability…", null);
-      return api(`${base}/${endpoint}`, {body: {
-        ...actionRequest, after: app.lastSequence, reactions,
+      const answer = await api(`${base}/${endpoint}`, {body: {
+        ...actionRequest, after: app.lastSequence, reactions, ...(gather ? {gather} : {}),
       }});
+      if (gather && answer.status === "REACTION_REQUIRED") choice.submitted = false;
+      return answer;
     }, choice);
     if (result.status === "CANCELLED") {
       // The final submission may have saved its standing choices before a reaction was declined. Retire that draft
