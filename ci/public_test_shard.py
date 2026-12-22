@@ -1,11 +1,11 @@
 """Run one planned public Python shard or the requested Node tests."""
 import argparse
 import json
-import math
 import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -19,35 +19,19 @@ SECONDS_FILE = Path(__file__).resolve().parent / 'file_seconds.json'   # {"APP/t
 UNRECORDED_S = 70.0
 
 
-def load_seconds(path=SECONDS_FILE):
-    """Recorded cost per file from the newest full run ({} when absent). Malformed data is an error."""
-    try:
-        data = json.loads(Path(path).read_text())
-    except FileNotFoundError:
-        return {}
-    if not isinstance(data, dict) or any(
-        not isinstance(k, str) or type(v) not in (int, float) or not math.isfinite(v) or v < 0
-        for k, v in data.items()
-    ):
-        raise ValueError('file_seconds.json must map file paths to finite non-negative seconds')
-    return {k: float(v) for k, v in data.items()}
+def load_seconds():
+    """Recorded cost per file: {"APP/tests/x.py": seconds}."""
+    return json.loads(SECONDS_FILE.read_text())
 
 
-def costs(files, seconds=None):
-    """{file: planned seconds}: its recorded cost, else UNRECORDED_S. The planner sizes the shard count from these."""
-    seconds = seconds or {}
+def costs(files, seconds):
+    """{file: planned seconds}: its recorded cost, else UNRECORDED_S."""
     return {p: seconds.get(p, UNRECORDED_S) for p in files}
 
 
-def pack(files, count, seconds=None):
-    """Longest-Processing-Time packing: list of `count` sorted file lists (one per shard).
-
-    Files go in descending cost (ties by path) to the least-loaded shard (ties by fewer files, then index). A file with no
-    recorded cost is UNRECORDED_S (costs). Same inputs always give the same shards, and every file lands on exactly
-    one shard.
-    """
-    if count < 1:
-        raise ValueError('invalid shard count')
+def pack(files, count, seconds):
+    """`count` sorted file lists, one per shard: each file, dearest first, goes to the least-loaded shard (ties: fewer
+    files). Every shard job computes the same lists, and every file lands on exactly one shard."""
     cost = costs(files, seconds)
     loads = [0.0] * count
     shards = [[] for _ in range(count)]
@@ -58,53 +42,9 @@ def pack(files, count, seconds=None):
     return [sorted(s) for s in shards]
 
 
-def select(files, index, count, seconds=None):
-    if not 0 <= index < count:
-        raise ValueError('invalid shard')
-    return pack(files, count, seconds)[index]
-
-
-def parse_request(lines, qualified):
-    """(files, ids) of a request: its files, sorted, and {file: ["tests/x.py::test", ...]} for the Python files asked by
-    test id. A line is a qualified file, or a qualified .py file + "::" + a pytest node id (SHARDIDS1, Ino 2026-10-28:
-    int/20261028b's representative runs ran 18 whole files, 55 min, for 25 ids). A file is asked whole or by id, never
-    both."""
-    qualified = set(qualified)
-    if not lines or len(lines) != len(set(lines)):
-        raise ValueError('test request must be a nonempty unique subset of qualified files')
-    whole, ids = set(), {}
-    for line in lines:
-        path, sep, test = line.partition('::')
-        if path not in qualified or (sep and (not test.strip() or not path.endswith('.py'))):
-            raise ValueError('test request must be a nonempty unique subset of qualified files')
-        if sep:
-            ids.setdefault(path, []).append(line.removeprefix('APP/'))
-        else:
-            whole.add(path)
-    if whole & set(ids):
-        raise ValueError('test request asks a file both whole and by test id')
-    return sorted(whole | set(ids)), ids
-
-
-def requested(root):
-    """(files, ids) for this snapshot: every qualified file when there is no request."""
-    qualified = json.loads((root / 'PUBLIC_TEST_FILES.json').read_text())
-    if len(qualified) != len(set(qualified)) or any(
-        (not (p.startswith('APP/tests/')
-              or (p.startswith('APP/static/') and p.endswith('.test.mjs'))))
-        or '..' in Path(p).parts or not (root / p).is_file()
-        for p in qualified
-    ):
-        raise ValueError('invalid or missing qualified test path')
-    request = root / 'PUBLIC_TEST_REQUEST.txt'
-    if not request.exists():
-        return qualified, {}
-    return parse_request([line.strip() for line in request.read_text().splitlines()
-                          if line.strip() and not line.lstrip().startswith('#')], qualified)
-
-
 def requested_files(root):
-    return requested(root)[0]
+    """The test files this snapshot runs: the list the pipe ships with every test push."""
+    return json.loads((root / 'PUBLIC_TEST_FILES.json').read_text())
 
 
 # 2026-10-20 (sweep-20261020-full: 6 of 12 first-wave shards and the node job hit their job timeouts and uploaded
@@ -191,21 +131,18 @@ def collection_results(log, selected):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--index', type=int, default=0)
-    parser.add_argument('--count', type=int, default=None)
+    parser.add_argument('--index', type=int, required=True)
+    parser.add_argument('--count', type=int, required=True)
     parser.add_argument('--node', action='store_true')
     a = parser.parse_args()
-    if a.count is None:
-        a.count = 1 if a.node else 19
     root = Path(__file__).resolve().parents[1]
     result = {'kind': 'node' if a.node else 'pytest', 'shard': a.index,
               'selected': [], 'tests': [], 'files': [], 'exit_code': 1, 'error': ''}
-    scratch = Path('/var/tmp/public-test-pytest')
+    scratch = tempfile.mkdtemp(prefix='public-test-', dir='/var/tmp')
     xml = root / 'result.xml'
     try:
-        files, ids = requested(root)
-        files = [p for p in files if p.endswith(('.mjs', '.js') if a.node else '.py')]
-        selected = select(files, a.index, a.count, load_seconds())
+        files = [p for p in requested_files(root) if p.endswith(('.mjs', '.js') if a.node else '.py')]
+        selected = pack(files, a.count, load_seconds())[a.index]
         result['selected'] = selected
         progress = root / 'progress.jsonl'
         progress.unlink(missing_ok=True)
@@ -215,7 +152,7 @@ def main():
         command = (['node', '--test', '--test-reporter=junit', '--test-reporter-destination=' + str(xml)]
                    if a.node else [sys.executable, '-m', 'pytest', '-q', '-p', 'public_test_guard', '--durations=25',
                                   '--continue-on-collection-errors',   # one file failing at import never erases a shard
-                                  '--basetemp=' + str(scratch), '--junitxml=' + str(xml)])
+                                  '--basetemp=' + scratch, '--junitxml=' + str(xml)])
         result['exit_code'] = 0
         # Node JUnit does not consistently provide source filenames. One
         # process per file preserves attribution for every nested testcase.
@@ -224,7 +161,7 @@ def main():
         for group in groups:
             xml.unlink(missing_ok=True)
             try:
-                code = subprocess.call([*command, *(a for p in group for a in ids.get(p, [p.removeprefix('APP/')]))],
+                code = subprocess.call([*command, *(p.removeprefix('APP/') for p in group)],
                                        cwd=root / 'APP', env=env,
                                        timeout=NODE_FILE_LIMIT_S if a.node else SHARD_DEADLINE_S)
             except subprocess.TimeoutExpired:
@@ -254,10 +191,11 @@ def main():
             else:
                 result['error'] = 'Test process produced no JUnit report'
         collected = {} if a.node else collection_results(progress, selected)
-        result['files'] = file_results(selected, result['tests'], result['exit_code'], seconds, set(ids), collected)
+        result['files'] = file_results(selected, result['tests'], result['exit_code'], seconds, collected)
         # A NOT_RUN row prints NOT_RUN (rerun, not red); FAIL/ERROR prints FAILED only when the runner did not
         # already name the red ids/errors: node writes JUnit only, and a crashed/stopped pytest writes no JUnit.
         not_run = False
+        print()     # a killed pytest leaves its dots without a line break; the pipe reads names at the start of a line
         for row in result['files']:
             if row['status'] == 'NOT_RUN':
                 not_run = True
@@ -278,8 +216,7 @@ def main():
         result['exit_code'] = 1
     finally:
         (root / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
-        if not a.node:
-            shutil.rmtree(scratch, ignore_errors=True)
+        shutil.rmtree(scratch, ignore_errors=True)
     return result['exit_code']
 
 

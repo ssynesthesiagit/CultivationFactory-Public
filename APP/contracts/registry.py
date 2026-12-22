@@ -11,8 +11,7 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 
 
-# The schema files are static installation data (ci/validate_json_schemas.py
-# checks them against the metaschema), and the app builds a registry for each
+# The schema files are static installation data, and the app builds a registry for each
 # service it constructs, so every registry over one directory shares one loaded
 # set, keyed by the identity of the files themselves.
 # Successful validations: (id(compiled validator), version, sha256(canonical JSON)).
