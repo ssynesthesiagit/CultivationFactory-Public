@@ -35,7 +35,6 @@ from factory_authoring.command4_actions import (
 )
 from factory_authoring.service import FactoryAuthoringWorkspaceService
 from factory_authoring.native_path_mechanics import validate_native_path_candidate
-from factory_authoring.native_path_operations import validate_native_operation_candidate, validate_operation_acquisition
 from factory_authoring.immortal_art_mechanics import validate_immortal_action_candidate
 from factory_authoring.forged_action_mechanics import validate_forged_action_candidate
 from jsonschema import Draft202012Validator
@@ -872,7 +871,6 @@ def _domain_with_selection_tokens(
 
 
 _ACTION_BINDING_KEYS = (
-    "native_operation_source_binding",
     "native_source_binding",
     "constructed_forged_source_binding",
     "constructed_immortal_source_binding",
@@ -1158,14 +1156,6 @@ def _strict_resource_projection(candidate: Mapping[str, Any]) -> tuple[dict[str,
         field: projection[field]
         for field in ("resource_costs", "resource_gains", "resource_requirements", "resource_cost_options")
     }, None
-
-
-def _command4_unauthorable_record_ids(candidates: list[Mapping[str, Any]]) -> frozenset[str]:
-    """A non-R1 display-only operation without a complete source cannot be promoted."""
-    return frozenset(
-        candidate["record_id"] for candidate in candidates
-        if candidate.get("native_operation_source_binding") and _provider_authorable_fields(candidate)
-    )
 
 
 def _prompt_candidate(
@@ -1642,7 +1632,6 @@ class Command4ProviderAuthoring:
         root: Path,
         candidate: Mapping[str, Any],
         packets: Mapping[str, Mapping[str, Any]],
-        native_operation_context: Mapping[str, Any] | None = None,
     ) -> dict[str, Any] | None:
         """Verify acquisition and resolve the server-owned mechanics identity."""
 
@@ -1662,25 +1651,6 @@ class Command4ProviderAuthoring:
                 "A locked source candidate must bind one or more source packets.",
                 details={"record_id": record_id},
             )
-        if candidate.get("native_operation_source_binding") is not None:
-            operation = validate_native_operation_candidate(Path(__file__).resolve().parents[1], candidate)
-            if native_operation_context is None:
-                raise FoundryError("COMMAND4_NATIVE_OPERATION_CONTEXT_MISSING", "An operation requires independently verified project acquisition history.")
-            parent = native_operation_context["parent_records"].get(operation["parent_record_id"])
-            for packet_id in packet_ids:
-                packet = packets.get(packet_id)
-                event = native_operation_context["events"].get((packet or {}).get("event_id"))
-                if not isinstance(packet, Mapping) or not isinstance(event, Mapping) or not isinstance(parent, Mapping):
-                    raise FoundryError("COMMAND4_NATIVE_OPERATION_ACQUISITION_MISSING", "An operation must retain its actual parent acquisition event and locked record.")
-                validate_operation_acquisition(candidate, packet, event, parent)
-            return {
-                **operation["parent_binding"]["source"],
-                "source_packet_ids": list(packet_ids),
-                "native_operation_source_binding": operation,
-                "parent_record_id": operation["parent_record_id"],
-                "verified_project_event_head": native_operation_context["event_head"],
-                "acquisition_packet_sha256": {pid: sha256_json(packets[pid]) for pid in packet_ids},
-            }
         if candidate.get("constructed_forged_source_binding") is not None:
             db = self._project_store_db()
             if db is None:
@@ -1767,31 +1737,11 @@ class Command4ProviderAuthoring:
         if not locked:
             return proofs
         packets = self._load_rules_packets(root)
-        operation_context = None
-        operation_candidates = [row for row in candidates if row.get("native_operation_source_binding") is not None]
-        if operation_candidates:
-            from project_store.service import ProjectStore
-            db = getattr(self.workspace_service, "db", None)
-            if db is None:
-                raise FoundryError("COMMAND4_NATIVE_OPERATION_CONTEXT_MISSING", "Native operations require the authoritative project store.")
-            request = json.loads((root / "Command_1" / "Build_Request.json").read_text(encoding="utf-8"))
-            projects = ProjectStore(db)
-            project_id = request.get("project_id")
-            project = projects.get_project(project_id)
-            if project.get("revision") != request.get("project_revision"):
-                raise FoundryError("COMMAND4_NATIVE_OPERATION_PROJECT_CHANGED", "The operation workspace must match the current project revision.")
-            chain = projects.verify_chain(project_id)
-            if chain.get("valid") is not True:
-                raise FoundryError("COMMAND4_NATIVE_OPERATION_CHAIN_INVALID", "Native operation acquisition requires a valid project event chain.")
-            parents = {validate_native_operation_candidate(Path(__file__).resolve().parents[1], row)["parent_record_id"] for row in operation_candidates}
-            with db.connection() as conn:
-                parent_records = {parent: projects._resolve_locked_record(conn, project_id, parent) for parent in parents}
-            operation_context = {"events": {event["event_id"]: event for event in projects.timeline(project_id)}, "parent_records": parent_records, "event_head": chain["latest_event_hash"]}
         for candidate in locked:
             record_id = candidate.get("record_id")
             if not isinstance(record_id, str):
                 raise FoundryError("COMMAND4_LOCKED_SOURCE_INVALID", "A locked source candidate must have a record ID.")
-            proof = self._resolve_locked_source_proof(root, candidate, packets, native_operation_context=operation_context)
+            proof = self._resolve_locked_source_proof(root, candidate, packets)
             if proof is not None:
                 proofs[record_id] = proof
         return proofs
@@ -1874,12 +1824,11 @@ class Command4ProviderAuthoring:
                     details={"record_id": candidate.get("record_id")},
                 )
 
-        excluded_ids = _command4_unauthorable_record_ids(materialized)
         unresolved_id_set = set(expected_unresolved_ids)
         ready_ids = [
             record_id
             for record_id in ids
-            if record_id not in unresolved_id_set and record_id not in excluded_ids
+            if record_id not in unresolved_id_set
         ]
         surface_rows: list[tuple[str, Mapping[str, Any]]] = []
         for key in ("actions", "procedures"):
@@ -1968,20 +1917,17 @@ class Command4ProviderAuthoring:
         # Authenticate the typed row before comparing ready fields to its live projection.
         locked_source_proofs = self._locked_source_proofs(
             root,
-            [row for row in materialized if row["record_id"] not in excluded_ids],
+            materialized,
         )
         for record_id in ready_ids:
             _, surface_row, runtime_kind = surface_rows_by_id[record_id]
             _validate_sealed_ready_candidate(candidate_by_id[record_id], surface_row, runtime_kind=runtime_kind)
 
-        # Keep the full candidate order; display-only native operations do not enter the authoring domain.
         for row in materialized:
             proof = locked_source_proofs.get(str(row["record_id"]))
-            if row["record_id"] in excluded_ids:
-                continue
             _safe_prompt_candidate(row, locked_source=proof)
             _validate_candidate_server_prerequisites(row, locked_source=proof)
-        return [row for row in materialized if row["record_id"] not in excluded_ids]
+        return materialized
 
     def prepare(self, project_id: str) -> dict[str, Any]:
         """Build a deterministic provider prompt without making a provider call."""

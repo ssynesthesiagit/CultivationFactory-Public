@@ -413,7 +413,6 @@ def compile_catalog_sections(sections: dict) -> None:
         },
         "59_scoundrel.md": {
             "tianxia.aspect.scoundrel": "Way of the Scoundrel",
-            "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE": ("Escape, Focus & Empty-Sleeve Talents", "Hidden Tool Cache"),
         },
         "71_sword.md": {
             "tianxia.aspect.sword": "Way of the Sword",

@@ -25,7 +25,6 @@ NS1R_INPUTS = (
     "non_aspect_authority/authority/Tianxia_Compatibility_Result_v0_6.schema.json",
     "non_aspect_authority/authority/Tianxia_Exact_Named_Overrides_v0_6.schema.json",
     "non_aspect_authority/authority/Tianxia_Foundation_Traits_v0_6.schema.json",
-    "non_aspect_authority/authority/Tianxia_Foundations_Unified_Transparent_GM_Screen_Catalog_v0_4C.md",
     "non_aspect_authority/authority/Tianxia_Method_Compatibility_Traits_v0_6.schema.json",
     "non_aspect_authority/authority/Tianxia_Method_Registry_v0_6.schema.json",
     "non_aspect_authority/authority/Tianxia_Methods_Typed_Registry_v0_6.json",

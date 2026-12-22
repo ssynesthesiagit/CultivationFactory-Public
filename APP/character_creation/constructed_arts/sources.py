@@ -18,7 +18,6 @@ import re
 from pathlib import Path
 from typing import Any, Mapping
 
-from app.core import resolve_stored_data_path
 from bible_sections import STORE_PATH, section_store
 from non_aspect_authority.subpath_excerpts import BibleSection, bible_line_span, bible_section
 
@@ -26,21 +25,6 @@ _ANCHOR_RE = re.compile(r"^line:(\d+)(?::column:(\d+))?$")
 _HEADING_RE = re.compile(r"^(#{1,6})\s")
 _MAX_BLOCK_LINES = 80
 _MAX_BLOCK_CHARS = 4000
-
-
-def installed_factory_root(vendor_dir: Path) -> Path | None:
-    """Return the extracted pack root the adapter configured, if any."""
-    config = Path(vendor_dir) / "factory_adapter.json"
-    if not config.is_file():
-        return None
-    try:
-        root = json.loads(config.read_text(encoding="utf-8")).get("factory_root")
-    except (OSError, ValueError):
-        return None
-    if not isinstance(root, str) or not root:
-        return None
-    # ``vendor_dir`` is the settings vendor dir, i.e. ``<data_dir>/vendor``.
-    return resolve_stored_data_path(root, Path(vendor_dir).parent)
 
 
 @functools.lru_cache(maxsize=32)
@@ -250,7 +234,6 @@ __all__ = [
     "bible_provenance",
     "dao_aspect_section",
     "immortal_construction_section",
-    "installed_factory_root",
     "published_block",
     "published_section",
 ]

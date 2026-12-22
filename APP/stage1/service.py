@@ -114,16 +114,6 @@ FIRST_PATH_SUBPATH_SELECTION_CL = 3
 
 AUTHORITY_METHOD_SOURCE_PATH = "non_aspect_authority/authority/Tianxia_Methods_Typed_Registry_v0_6.json"
 
-# C1A's published Background package uses the canonical Aspect ID and the
-# legacy typed Talent ID, while the bounded Background choice slots use the
-# source-derived ``background_*`` IDs.  These are explicit representation
-# aliases, never name matching or a legality fallback.
-_BACKGROUND_PACKAGE_CHOICE_ALIASES = {
-    ("background_aspect_choice", "tianxia.aspect.scoundrel"): "tianxia.background_aspect.scoundrel",
-    ("background_talent_choice", "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE"): "tianxia.background_talent.scoundrel.hidden_tool_cache",
-}
-
-
 def _relation_targets(relation: Any) -> list[str]:
     """Extract typed relationship targets without interpreting display text."""
     if isinstance(relation, str):
@@ -295,10 +285,8 @@ class Stage1ClipboardService:
     ) -> list[dict[str, Any]] | None:
         """Resolve one published Background package to bounded choice IDs.
 
-        The package is authoritative; this helper only translates the two
-        explicit legacy representations used by the current C1A record and
-        verifies that the translated choices are present in the same frozen
-        catalog.  An unresolved package is not offered as a selectable
+        The package is authoritative; its choices must be present in the same
+        frozen catalog.  An unresolved package is not offered as a selectable
         Background.
         """
 
@@ -315,25 +303,19 @@ class Stage1ClipboardService:
             talent_record_id = package.get("talent_record_id")
             if not isinstance(aspect_record_id, str) or not isinstance(talent_record_id, str):
                 return None
-            aspect_choice_id = _BACKGROUND_PACKAGE_CHOICE_ALIASES.get(
-                ("background_aspect_choice", aspect_record_id), aspect_record_id,
-            )
-            talent_choice_id = _BACKGROUND_PACKAGE_CHOICE_ALIASES.get(
-                ("background_talent_choice", talent_record_id), talent_record_id,
-            )
             if (
-                aspect_choice_id not in background_aspect_ids
-                or talent_choice_id not in background_talent_ids
-                or aspect_choice_id not in dependencies
-                or talent_choice_id not in dependencies
+                aspect_record_id not in background_aspect_ids
+                or talent_record_id not in background_talent_ids
+                or aspect_record_id not in dependencies
+                or talent_record_id not in dependencies
             ):
                 return None
             linkage.append({
                 "package_index": package_index,
                 "aspect_record_id": aspect_record_id,
                 "talent_record_id": talent_record_id,
-                "background_aspect_choice_id": aspect_choice_id,
-                "background_talent_choice_id": talent_choice_id,
+                "background_aspect_choice_id": aspect_record_id,
+                "background_talent_choice_id": talent_record_id,
             })
         return linkage
 

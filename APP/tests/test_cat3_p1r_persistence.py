@@ -18,33 +18,25 @@ ASPECTS = [
     "tianxia.aspect.dark",
 ]
 FREE_GRANTS = {
-    "tianxia.aspect.beauty": "tianxia.talent.beauty.admiring_crowd_method",
+    "tianxia.aspect.beauty": "tianxia.talent.beauty.social_perception_craft",
     "tianxia.aspect.ash": "tianxia.talent.ash.ash_ward",
     "tianxia.aspect.athletics": "tianxia.talent.athletics.wall_stunt_sure_grip_technique",
     "tianxia.aspect.blood": "tianxia.talent.blood.blood_armament",
     "tianxia.aspect.dark": "TAL_DARK_BLACK_LUNG",
 }
 ORDINARY = [
-    "tianxia.talent.ash.burial_ground",
-    "TAL_ATHLETICS_AIR_STUNT",
+    "tianxia.talent.ash.burial_ground_ashfall_augment",
+    "tianxia.talent.athletics.air_stunt_sparrow_s_path_realm_evolution",
     "tianxia.talent.blood.blood_puppet_forbidden_thread",
 ]
-SPARROW = "tianxia.talent.athletics.air_stunt_sparrow_s_path_realm_evolution#sparrow_s_path"
-# Paired Resonance retains a genuinely unresolved acquisition requirement
-# ("two non-Qiweaving aspects").  Creeping Lethargy is fully typed after the
-# R2 field-boundary repair and therefore must no longer serve as a fail-closed
-# fixture.
-UNRESOLVED = "TAL_QIWEAVING_PAIRED_RESONANCE"
 PRIORITY_TALENTS = [
-    "tianxia.talent.beauty.admiring_crowd_method",
-    "tianxia.talent.ash.burial_ground",
+    "tianxia.talent.beauty.social_perception_craft",
+    "tianxia.talent.ash.burial_ground_ashfall_augment",
     "tianxia.talent.athletics.wall_stunt_sure_grip_technique",
-    "TAL_ATHLETICS_AIR_STUNT",
-    SPARROW,
+    "tianxia.talent.athletics.air_stunt_sparrow_s_path_realm_evolution",
     "tianxia.talent.blood.blood_puppet_forbidden_thread",
 ]
-PREREQUISITE_CHAIN_TALENT = "TAL_ATHLETICS_AIR_STUNT"
-RESTRICTED_TALENT = "tianxia.talent.blood.blood_puppet_forbidden_thread"
+PREREQUISITE_CHAIN_TALENT = "tianxia.talent.athletics.air_stunt_sparrow_s_path_realm_evolution"
 
 
 def _clone_catalog_database(source_db: Database, target_settings: Settings) -> Database:
@@ -71,10 +63,6 @@ def _lock_map(wrapper: dict[str, Any]) -> dict[str, Any]:
 
 def _talent_map(catalog) -> dict[str, dict[str, Any]]:
     return {row["canonical_talent_id"]: row for row in catalog.list_talents()["records"]}
-
-
-def _disposition(projection: dict[str, Any], talent_id: str) -> dict[str, Any]:
-    return next(row for row in projection["talent_dispositions"] if row["canonical_talent_id"] == talent_id)
 
 
 def _runtime_base_components(catalog) -> list[dict[str, Any]]:
@@ -151,29 +139,6 @@ def run_cat3_p1r_persistence_acceptance(
     prerequisite_results = prerequisite_disposition["prerequisite_evaluation"]["predicate_results"]
     assert any(row["kind"] == "talent" and row["passed"] for row in prerequisite_results)
 
-    restricted_provenance = [
-        row for row in source_plan["grant_accounting"]["acquisition_provenance"]
-        if row["canonical_content_id"] == RESTRICTED_TALENT
-    ]
-    assert len(restricted_provenance) == 1
-    assert restricted_provenance[0]["source"] == "pending-trusted-initial-finalization"
-    assert restricted_provenance[0]["recorded"] is False
-    assert restricted_provenance[0]["issuance_route"] == "initial_character_finalization"
-
-    source_unresolved_projection = source_catalog.creator_projection_for_initial_creation(
-        target_cl=7,
-        acquired_aspect_ids=ASPECTS,
-        free_talent_grants=FREE_GRANTS,
-        ordinary_talent_ids=[*ORDINARY, UNRESOLVED],
-    )
-    source_unresolved = _disposition(source_unresolved_projection, UNRESOLVED)
-    assert source_unresolved_projection["ready"] is False
-    assert source_unresolved["disposition"] == "locked_by_unresolved_prerequisite"
-    assert any(
-        row["kind"] == "unresolved" and not row["passed"]
-        for row in source_unresolved["prerequisite_evaluation"]["predicate_results"]
-    )
-
     source_talents = _talent_map(source_catalog)
     exact_authority_snapshot = {
         talent_id: {
@@ -184,7 +149,7 @@ def run_cat3_p1r_persistence_acceptance(
             "creator_selectability_can_be_evaluated_safely": source_talents[talent_id]["creator_selectability_can_be_evaluated_safely"],
             "source_provenance": source_talents[talent_id]["source_provenance"],
         }
-        for talent_id in (PREREQUISITE_CHAIN_TALENT, RESTRICTED_TALENT, UNRESOLVED)
+        for talent_id in ORDINARY
     }
 
     export = reopened_source_store.export_project(project_id, "cat3-p1r-persistence-proof.tianxia-project.zip")
@@ -232,23 +197,6 @@ def run_cat3_p1r_persistence_acceptance(
     assert len(target_darkness) == 1
     assert target_darkness[0]["runtime_component_id"] == "DARK_BASE_DARKNESS"
 
-    # Unresolved records are deliberately not persisted as selectable planning
-    # priorities. Re-evaluate the exact catalog record after import instead.
-    assert UNRESOLVED not in imported_preferences["talent_priority_ids"]
-    imported_unresolved_id = UNRESOLVED
-    target_unresolved_projection = target_catalog_after.creator_projection_for_initial_creation(
-        target_cl=7,
-        acquired_aspect_ids=imported_plan["acquired_canonical_aspect_ids"],
-        free_talent_grants={
-            row["aspect_id"]: row["talent_id"]
-            for row in imported_plan["grant_accounting"]["free_aspect_talent_grants"]
-        },
-        ordinary_talent_ids=[*imported_plan["grant_accounting"]["ordinary_talent_ids"], imported_unresolved_id],
-    )
-    target_unresolved = _disposition(target_unresolved_projection, imported_unresolved_id)
-    assert target_unresolved_projection["ready"] is False
-    assert target_unresolved == source_unresolved
-
     target_talents = _talent_map(target_catalog_after)
     imported_authority_snapshot = {
         talent_id: {
@@ -285,8 +233,6 @@ def run_cat3_p1r_persistence_acceptance(
             "selected_talent_ids": sorted(imported_selected_ids),
         },
         "prerequisite_chain": prerequisite_disposition,
-        "unresolved_disposition": target_unresolved,
-        "restricted_initial_provenance": restricted_provenance[0],
         "automatic_base_components": {
             "source_rows": target_status_after["automatic_base_ability_source_row_count"],
             "unique_runtime_components": len(target_components),

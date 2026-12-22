@@ -223,10 +223,11 @@ async def verify(package: Path, consumer_root: Path, *, browser_executable: str 
     # writable temp area unless an explicit runtime root is supplied.
     runtime_parent = Path(
         os.environ.get("TIANXIA_BROWSER_RUNTIME_ROOT")
-        or (Path(tempfile.gettempdir()) / "rec1-p1cr3-browser-runtime")
+        or tempfile.gettempdir()
     ).expanduser().resolve()
     runtime_parent.mkdir(parents=True, exist_ok=True)
-    runtime_dir = Path(tempfile.mkdtemp(prefix="run-", dir=runtime_parent))
+    # Kept short: Chromium's socket path below this folder is limited to 107 characters.
+    runtime_dir = Path(tempfile.mkdtemp(prefix="cf-", dir=runtime_parent))
     for child in ("home", "xdg-config", "xdg-cache", "tmp", "user-data"):
         (runtime_dir / child).mkdir(parents=True, exist_ok=True)
     previous_environment = {
@@ -285,7 +286,8 @@ async def verify(package: Path, consumer_root: Path, *, browser_executable: str 
                 await page.add_script_tag(content=(consumer_root / script).read_text(encoding="utf-8"))
             await page.wait_for_timeout(500)
             await page.set_input_files("#packageFileInput", str(package))
-            await page.wait_for_timeout(3500)
+            # A CL 20 character keeps the page busy for longer than any fixed wait.
+            await page.evaluate("() => hf05zuiR2ImportQueue")
             status_text = await page.locator("#packageFileStatus").inner_text()
             option_count = await page.locator("#activeCharacterSelect option").count()
             selected_id = await page.locator("#activeCharacterSelect").input_value()

@@ -6541,7 +6541,7 @@ def _foundation_mirror_authority_fields(mirror: Mapping[str, Any], raw: Mapping[
     The detail mirror is a display projection: it may add the explicit
     display-only fields above (only when it declares itself display-only) and
     it spells the source as ``{anchor, path, sha256}``.  That source form is
-    accepted only when it names exactly the ledger's artifact and hash.
+    accepted only when it names exactly the ledger's authority and hash.
     """
 
     value = dict(mirror)
@@ -6556,8 +6556,8 @@ def _foundation_mirror_authority_fields(mirror: Mapping[str, Any], raw: Mapping[
         isinstance(raw_source, Mapping)
         and isinstance(mirror_source, Mapping)
         and set(mirror_source) == {"anchor", "path", "sha256"}
-        and mirror_source.get("path") == raw_source.get("artifact")
-        and mirror_source.get("sha256") == raw_source.get("artifact_sha256")
+        and mirror_source.get("path") == raw_source.get("authority")
+        and mirror_source.get("sha256") == raw_source.get("authority_sha256")
         and isinstance(mirror_source.get("anchor"), str)
         and mirror_source["anchor"].strip()
     ):
@@ -6710,15 +6710,15 @@ def _project_foundation_for_compiler(workspace: Path) -> dict[str, Any]:
             not isinstance(modern_source_record, Mapping)
             or modern_source_record.get("display_name") != foundation_name
             or not isinstance(modern_source, Mapping)
-            or not isinstance(modern_source.get("artifact"), str)
-            or not modern_source.get("artifact").strip()
-            or not isinstance(modern_source.get("artifact_sha256"), str)
-            or not re.fullmatch(r"[0-9a-f]{64}", modern_source.get("artifact_sha256"))
+            or not isinstance(modern_source.get("authority"), str)
+            or not modern_source.get("authority").strip()
+            or not isinstance(modern_source.get("authority_sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", modern_source.get("authority_sha256"))
             or not foundation_summary(modern_source_record)
         ):
             raise invalid("The installed Foundation source release has incomplete packet bindings.", details={"foundation_id": foundation_id})
-        modern_source_path = modern_source["artifact"]
-        modern_source_hash = modern_source["artifact_sha256"]
+        modern_source_path = modern_source["authority"]
+        modern_source_hash = modern_source["authority_sha256"]
         modern_source_summary = foundation_summary(modern_source_record)
     expected_packet_source_path = modern_source_path if mechanical_foundation else _PACKET_FOUNDATION_SOURCE_PATH
     expected_packet_source_hash = modern_source_hash if mechanical_foundation else _PACKET_FOUNDATION_SOURCE_SHA256

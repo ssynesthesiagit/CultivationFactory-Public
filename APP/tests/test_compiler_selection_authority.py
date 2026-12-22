@@ -315,7 +315,6 @@ def test_production_service_freezes_compiler_gate_and_never_calls_provider(facto
         before = {
             path: sha256(path.read_bytes()).hexdigest()
             for path in (
-                factory_environment["settings"].vendor_dir / "factory_adapter.json",
                 factory_environment["root"] / "factory_authoring" / "final_compiler" / "compile_character_v2.py",
                 factory_environment["root"] / "authority" / "bible" / "04_methods_and_foundations" / "01_cultivation_methods_catalog.md",
             )

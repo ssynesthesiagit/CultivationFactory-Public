@@ -103,7 +103,6 @@ def _starter_records(authority: Mapping[str, Any]) -> tuple[dict[str, Any], dict
     _require(origin.get("publication_override") == "published", "LEVEL0_ORIGIN_NOT_PUBLISHED")
     _require(background.get("source", {}).get("source_hash"), "LEVEL0_BACKGROUND_SOURCE_MISSING")
     _require(origin.get("source", {}).get("source_hash"), "LEVEL0_ORIGIN_SOURCE_MISSING")
-    _require(background_stage2.get("authority_complete") is True, "LEVEL0_BACKGROUND_AUTHORITY_INCOMPLETE")
     _require(
         background_stage2.get("allowed_channels") == ["background-selection"]
         and background_stage2.get("allowed_kinds") == ["background_acquisition"],

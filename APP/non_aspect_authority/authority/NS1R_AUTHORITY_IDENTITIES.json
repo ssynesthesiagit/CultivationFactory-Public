@@ -19,8 +19,8 @@
       "size": 37349
     },
     "Foundation_Runtime_Authority_v0_4C.json": {
-      "sha256": "7b8280b5bb42c66387293d24f970c910f376265dee23ab5d6b748f02e76c6407",
-      "size": 510457
+      "sha256": "3feefae830d2b2bc601e3ffa8c31998ff0cacc715fe10e735c58925f624ad3c4",
+      "size": 507907
     },
     "Foundation_Trait_Reference_v0_6.json": {
       "sha256": "9251b4e609f6da69d842f2448f63b1c24a8d597d0e5b0129906d2c0b41afb581",
@@ -37,10 +37,6 @@
     "Tianxia_Foundation_Traits_v0_6.schema.json": {
       "sha256": "d00d2ef365ad1e3795899c5e782adb669083fc937a649356424725521ba26239",
       "size": 1529
-    },
-    "Tianxia_Foundations_Unified_Transparent_GM_Screen_Catalog_v0_4C.md": {
-      "sha256": "3a8e8528474807782ab42f6a848e80c5e7cecfec2b8fc61123b94b8abacccc3a",
-      "size": 266197
     },
     "Tianxia_Method_Compatibility_Traits_v0_6.schema.json": {
       "sha256": "47c347356a10b9767a83689c95b50750980ecba34f91c06ec7fffa0fd912a272",

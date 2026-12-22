@@ -24,6 +24,7 @@ from typing import Mapping
 import zipfile
 
 from app.core import FoundryError, sha256_json
+from non_aspect_authority.subpath_excerpts import bible_sections
 from . import release_projection as projection
 
 APP_ROOT = Path(__file__).resolve().parents[1]
@@ -193,13 +194,18 @@ def select_release(*, key=None, schema=None, corpus_sha256=None, corpus_path=Non
     return matches[0]
 
 
+def foundation_sections():
+    """(number, name, section bytes) of every printed Foundation, cut the way every Bible reader cuts it."""
+    book = bible_sections("04_methods_and_foundations/02_foundations_rules_and_catalog.md", 2)
+    return [(*heading.groups(), section.text.encode()) for raw, section in book.items()
+            if (heading := re.match(r"(?:## )?(\d+)\. (.+)$", raw))]
+
+
 def verified_sources(release, *, source_path=None, registry_path=None):
     """Authenticate source and registry, then prove their exact record/section binding.
 
-    The Method source is the pinned Bible Book 4 methods catalog; the
-    Foundation source is the GM screen catalog regenerated from Bible Book 4
-    (the same sections foundation_section_texts slices). Records come from
-    the typed registries. The deleted MET1R4 readable copy is not read.
+    Both sources are pinned Bible Book 4 files. Records come from the typed
+    registries.
     """
     row = release.data
     if not row.get("source_sha256") or not row.get("registry_sha256"):
@@ -226,23 +232,21 @@ def _parse_sources(key, source_member, member_prefix, source_sha256, raw, regist
                 or sorted(headings) != sorted((r.get("method_id"), r.get("name")) for r in expected)):
             raise invalid("The Bible Method catalog headings do not match the exact accepted IDs and names.")
         return freeze({"members": {row["source_member"]: raw}, "records": {r["method_id"]: r for r in expected}})
-    headings = list(re.finditer(r"^## (\d+)\. (.+)$", text, re.M))
+    headings = foundation_sections()
     rows = registry.get("orthodox")
     if (registry.get("schema") != "Tianxia.FoundationCatalogRuntime.v0.4C"
             or not isinstance(rows, list) or len(rows) != 30 or len(headings) != 30):
         raise invalid("The complete playable Foundation source inventory changed.", kind="foundations")
     sections = {}
     for number, record in enumerate(rows, 1):
-        heading = headings[number - 1]
-        following = headings[number] if number < len(headings) else None
-        section = text[heading.start():following.start() if following else len(text)].rstrip().encode()
+        printed_number, printed_name, section = headings[number - 1]
         source = record.get("source") or {}
         if (record.get("catalog_number") != number or record.get("authority_class") != "ORTHODOX"
                 or record.get("selectable") is not True or record.get("tournament_legal") is not True
                 or not isinstance(record.get("stage"), str) or not record["stage"]
-                or heading.group(1) != str(number) or heading.group(2) != record.get("display_name")
+                or printed_number != str(number) or printed_name != record.get("display_name")
                 or source.get("section_number") != number
-                or source.get("artifact_sha256") != row["source_sha256"]
+                or source.get("authority_sha256") != row["source_sha256"]
                 or source.get("section_sha256") != sha256(section).hexdigest()):
             raise invalid("A playable Foundation does not match its complete published section.", kind="foundations")
         identity = record.get("foundation_id")

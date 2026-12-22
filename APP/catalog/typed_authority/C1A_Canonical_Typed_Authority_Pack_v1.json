@@ -151,27 +151,6 @@
         "minimum_cl": 4
       }
     },
-    "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE": {
-      "canonical_record_id": "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE",
-      "publication_override": "published",
-      "source": {
-        "anchor": "line:56",
-        "path": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md",
-        "source_hash": "8d8bee7d58ae561d6b0656105a133e1b0bd00e263f8f9c685843e77d0099c69b"
-      },
-      "stage2_authority": {
-        "allowed_channels": [
-          "background-grant"
-        ],
-        "allowed_kinds": [
-          "background_talent_acquisition"
-        ],
-        "authority_complete": true,
-        "minimum_cl": 1,
-        "rule_id": "c1a.TAL_SCOUNDREL_HIDDEN_TOOL_CACHE.v1",
-        "aspect_id": "tianxia.aspect.scoundrel"
-      }
-    },
     "TAL_SWORD_SWORD_QI_STEP": {
       "canonical_record_id": "TAL_SWORD_SWORD_QI_STEP",
       "publication_override": "published",
@@ -216,13 +195,6 @@
         ],
         "allowed_kinds": [
           "background_acquisition"
-        ],
-        "authority_complete": true,
-        "background_packages": [
-          {
-            "aspect_record_id": "tianxia.aspect.scoundrel",
-            "talent_record_id": "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE"
-          }
         ],
         "rule_id": "c1a.tianxia.background.abandoned_orphan.v1"
       }
@@ -764,7 +736,7 @@
   },
   "schema_version": "TianxiaFactory.TypedAuthorityPack.v1",
   "scope": "Exact C1A proof vertical slice only",
-  "seal_sha256": "cd84015f0c31705d00590a9122672f5c7ceee91fc7509a33c2336f9780d0754e",
+  "seal_sha256": "7a347af85eb2845039b6ffe7f7d0201aaf1c4782242950bbfed37bbceecdc474",
   "source_factory_sha256": "799d1f781067bed5b2743cc12fb7cfa81fac592e8af3d098e9572ca130766b8f",
   "version": "1.0.0"
 }

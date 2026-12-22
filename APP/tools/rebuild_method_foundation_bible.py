@@ -28,7 +28,6 @@ METHODS_FILE = "Tianxia_Methods_Typed_Registry_v0_6.json"
 TRAIT_FILE = "Foundation_Trait_Reference_v0_6.json"
 RUNTIME_FILE = "Foundation_Runtime_Authority_v0_4C.json"
 OVERRIDES_FILE = "Exact_Named_Method_Foundation_Overrides_v0_6.json"
-GM_FILE = "Tianxia_Foundations_Unified_Transparent_GM_Screen_Catalog_v0_4C.md"
 
 
 def _dump(path: Path, doc) -> None:
@@ -264,30 +263,12 @@ def rebuild(app: Path) -> list[str]:
     overrides["status"] = "BIBLE_OVERRIDE_AUTHORITY_READY"
     _dump(authority / OVERRIDES_FILE, overrides)
 
-    # --- GM screen catalog: the 30 Bible foundation sections, verbatim ---
-    parts = [
-        "# Tianxia Foundations — Unified Transparent GM Screen Catalog v0.4C",
-        "",
-        f"Bible source: `authority/bible/{FOUNDATIONS_BOOK}` (pinned). "
-        "The sections below are the Bible foundation entries verbatim; "
-        "entries with no Bible heading are omitted (NO-BIBLE, Bible thread).",
-        "",
-    ]
-    for record in kept_r:
-        parts.append(foundation_sections[record["foundation_id"]].text.rstrip())
-        parts.append("")
-    path = authority / GM_FILE
-    payload = ("\n".join(parts)).encode("utf-8")
-    if not path.exists() or path.read_bytes() != payload:
-        path.write_bytes(payload)
-        print(path.relative_to(APP))
-
     # --- Authority identity hashes/counts ---
     identity_path = authority / "NS1R_AUTHORITY_IDENTITIES.json"
     identity = json.loads(identity_path.read_bytes())
     from hashlib import sha256
 
-    for name in (METHODS_FILE, TRAIT_FILE, RUNTIME_FILE, OVERRIDES_FILE, GM_FILE):
+    for name in (METHODS_FILE, TRAIT_FILE, RUNTIME_FILE, OVERRIDES_FILE):
         raw = (authority / name).read_bytes()
         identity["files"][name] = {"sha256": sha256(raw).hexdigest(), "size": len(raw)}
     identity["counts"]["theoretical_chakra_foundations"] = len(theoretical)

@@ -9,7 +9,6 @@ from app.core import sha256_json
 from combat.typed_numbers import authority_mechanics
 from factory_authoring.final_compiler.compile_character_v2 import BUCKETS
 from factory_authoring.native_path_mechanics import native_path_binding
-from factory_authoring.native_path_operations import expand_native_operation_cards
 
 
 ACTION_CANDIDATES_SCHEMA = "TianxiaFoundry.Command4ActionAuthoringCandidates.v1"
@@ -292,17 +291,14 @@ def _effect_outcome_text(outcome: Any) -> str:
 def _structured_fields_from_typed(record_id: str, card: Mapping[str, Any]) -> dict[str, Any]:
     """Project R1 (or a separately authenticated non-R1 binding), never display prose."""
     mechanic = authority_mechanics().get(record_id)
-    for key in ("native_operation_source_binding", "constructed_forged_source_binding", "constructed_immortal_source_binding") if mechanic is None else ():
+    for key in ("constructed_forged_source_binding", "constructed_immortal_source_binding") if mechanic is None else ():
         binding = card.get(key)
         if isinstance(binding, Mapping):
             kind = _canonical_action_type(binding.get("action_type"))
             if kind:
                 fields = binding.get("action_fields") or {}
-                payment = _payment_projection(binding.get("action_cost"))
-                if key == "native_operation_source_binding":
-                    payment["cost"] = binding.get("printed_cost")
                 return {
-                    **fields, **payment,
+                    **fields, **_payment_projection(binding.get("action_cost")),
                     "action_type": kind, "timing": fields.get("timing") or binding.get("printed_timing") or _words(kind),
                 }
     activation = mechanic.get("activation") if mechanic else None
@@ -418,8 +414,6 @@ def _candidate(
         semantic_sources.update({
             field: "structured:mechanics" for field in _REQUIRED_FIELDS if field in classification
         })
-    if "native_operation_source_binding" in card:
-        missing.extend(field for field in ("range", "target", "effect", "duration") if not values[field])
     if not values["source_packet_ids"]:
         missing.append("source_packet_ids")
     missing = list(dict.fromkeys(missing))
@@ -444,7 +438,6 @@ def _candidate(
         "diagnostics": diagnostics,
         "mechanics_source": deepcopy(card.get("mechanics_source")),
         **({"native_source_binding": deepcopy(card["native_source_binding"])} if "native_source_binding" in card else {}),
-        **({key: deepcopy(card.get(key)) for key in ("native_operation_source_binding", "acquisition_parent_record_id", "acquisition_parent_record_hash")} if "native_operation_source_binding" in card else {}),
         **({"constructed_immortal_source_binding": authenticated_binding} if authenticated_binding is not None else {}),
         **({"constructed_forged_source_binding": deepcopy(card["constructed_forged_source_binding"])} if "constructed_forged_source_binding" in card else {}),
     })
@@ -604,11 +597,6 @@ def produce_action_documents(
                 if mechanic is not None:
                     card["mechanics_source"] = _typed_source_identity(record_id, mechanic)
                 card["_source_authority_error"] = {"code": "NATIVE_SOURCE_REQUIRES_ACQUISITION_PROOF"}
-        materialized = [
-            operation
-            for card in materialized
-            for operation in expand_native_operation_cards(native_authority_root, card)
-        ]
     candidates: list[dict[str, Any]] = []
     unresolved: list[dict[str, Any]] = []
     seen_ids: set[str] = set()

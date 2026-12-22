@@ -20,7 +20,6 @@ from character_creation.constructed_arts.records import (
     IMMORTAL_ART_RECORD_CHANNEL,
     validate_constructed_art_record,
 )
-from character_creation.constructed_arts.sources import installed_factory_root
 from character_creation.service import CharacterCreationExecutionService
 from contracts.canonical import ZERO_HASH
 from project_store.service import ProjectStore
@@ -308,7 +307,7 @@ def _project_immortal_art(env, *, record, outputs, bindings):
     }
     locked_records = env["creator"]._locked_records_for_project(env["run"]["project_id"])
     locked_records[record["record_id"]] = deepcopy(record)
-    factory_root = installed_factory_root(env["creator"].db.settings.vendor_dir)
+    factory_root = env["creator"].db.settings.root_dir
     return _immortal_art_projection_rows(
         [event],
         event_records={event_id: deepcopy(record)},
@@ -336,7 +335,7 @@ def test_dreamweaver_stage2_rederives_complete_action_and_dependencies(dreamweav
 
 def test_immortal_record_and_projection_accept_exact_terminal_source_newline(immortal_environment):
     env = immortal_environment
-    factory_root = installed_factory_root(env["creator"].db.settings.vendor_dir)
+    factory_root = env["creator"].db.settings.root_dir
     source_text = env["art"]["source"]["published_text"]
     assert source_text and source_text == source_text.strip()
     validated = validate_constructed_art_record(
@@ -378,7 +377,7 @@ def test_persisted_immortal_art_snapshot_rederives_after_json_round_trip(immorta
     stored = json.loads(row["record_json"])
     assert canonical_json(stored) == row["record_json"]
     assert row["record_hash"] == stored["record_hash"]
-    factory_root = installed_factory_root(env["creator"].db.settings.vendor_dir)
+    factory_root = env["creator"].db.settings.root_dir
     validated = validate_constructed_art_record(stored, root_dir=ROOT, factory_root=factory_root)
     assert validated["art_id"] == env["art"]["art_id"]
     locked = env["creator"]._locked_records_for_project(env["run"]["project_id"])
