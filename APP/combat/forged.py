@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 from typing import Any, Iterator
 
+from rule_files import rule_json
 from .effect_harm import classify_effect
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "forged_techniques.json"
@@ -32,7 +33,7 @@ _PORTABLE_TRIGGER_KEYS = {"on", "event", "who", "id", "name", "effects"}
 
 
 def rules() -> dict[str, Any]:
-    return json.loads(RULES_PATH.read_text(encoding="utf-8"))
+    return rule_json(RULES_PATH)
 
 
 def _walk(effects: Any) -> Iterator[dict[str, Any]]:

@@ -59,7 +59,7 @@ class FightHost:
         # must not force a reload.
         return (combat._fingerprint(match_id),
                 inputs.folder_files(combat._match_dir(match_id), skip=_SKIP),
-                inputs.shared_inputs(), inputs.switches())
+                inputs.switches())
 
     def _warm(self, match_id) -> _Warm:
         now = time.monotonic()

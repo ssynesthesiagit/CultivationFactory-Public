@@ -16,26 +16,16 @@ unless one instance of it is at least the threshold).
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any
 
-from .read_queries import file_snapshot
+from rule_files import rule_json
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "objects.json"
-_CACHE: dict[str, Any] = {}
 
 
 def rules() -> dict[str, Any]:
-    """combat/rules/objects.json: checked once per read_queries.file_snapshot_scope, else on every call."""
-    return file_snapshot(("object_rules", RULES_PATH), _current_rules)
-
-
-def _current_rules() -> dict[str, Any]:
-    stamp = RULES_PATH.stat().st_mtime_ns
-    if _CACHE.get("stamp") != stamp:
-        _CACHE.update(stamp=stamp, data=json.loads(RULES_PATH.read_text(encoding="utf-8")))
-    return _CACHE["data"]
+    return rule_json(RULES_PATH)
 
 
 def presets() -> dict[str, dict[str, Any]]:

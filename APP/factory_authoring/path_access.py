@@ -11,10 +11,11 @@ beyond reach, not a weapon attack) from an Aspect Body Refining is not primary i
 
 from __future__ import annotations
 
-import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
+
+from rule_files import rule_json
 
 APP = Path(__file__).resolve().parents[1]
 ACCESS = APP / "authority" / "Tianxia_Aspect_Path_Access_R1.json"
@@ -22,25 +23,20 @@ TYPED = APP / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
 BODY = "tianxia.path.body_refining"
 
 
-@lru_cache(maxsize=2)
-def _access(mtime: float) -> dict[str, Any]:
-    return json.loads(ACCESS.read_text(encoding="utf-8"))["aspects"]
-
-
-@lru_cache(maxsize=2)
-def _mechanics(mtime: float) -> dict[str, dict[str, Any]]:
-    rows = json.loads(TYPED.read_text(encoding="utf-8"))["mechanics"]
+@lru_cache(maxsize=1)
+def _mechanics() -> dict[str, dict[str, Any]]:
+    rows = rule_json(TYPED)["mechanics"]
     return {key: {"aspect_id": row.get("aspect_id"), "economy": (row.get("activation") or {}).get("economy"),
                   "range": row.get("range"), "area": row.get("area"), "weapon": bool(row.get("weapon_delivery")),
                   "name": row.get("name")} for key, row in rows.items()}
 
 
 def access() -> dict[str, Any]:
-    return _access(ACCESS.stat().st_mtime)
+    return rule_json(ACCESS)["aspects"]
 
 
 def mechanic(talent_id: str) -> dict[str, Any] | None:
-    return _mechanics(TYPED.stat().st_mtime).get(talent_id)
+    return _mechanics().get(talent_id)
 
 
 def can_learn(aspect_id: str, paths: Iterable[str], owned_ids: Iterable[str] = ()) -> bool:

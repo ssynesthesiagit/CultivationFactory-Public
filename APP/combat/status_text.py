@@ -6,8 +6,6 @@ module never writes engine state, modifies a compiled bundle or resolves effects
 """
 from __future__ import annotations
 
-import functools
-import json
 import re
 from pathlib import Path
 from typing import Any
@@ -16,7 +14,7 @@ from .condition_text import condition_table, mechanics
 from .display_text import printed_headers
 from .display_text import one_paragraph, plain as _plain, source_plain as _source_plain
 from . import hover_text
-from .read_queries import file_snapshot
+from rule_files import rule_json
 
 # What a mark does by itself, in plain words. Named so the layout can recognise
 # that the mark's summary line already says this and must not repeat it.
@@ -83,32 +81,9 @@ def _sentences(parts: list[str]) -> str:
 RULES_TEXT_PATH = Path(__file__).resolve().parents[1] / "authority/typed_mechanics/rules_text.json"
 
 
-@functools.lru_cache(maxsize=2)
-def _printed_rules_at(path: str, mtime_ns: int, size: int) -> dict[str, str]:
-    return json.loads(Path(path).read_text(encoding="utf-8"))
-
-
 def printed_rules() -> dict[str, str]:
-    """The owner's printed rules text, re-read whenever the file changes (owner edits while playtesting).
-
-    Keyed by the file's identity (path, mtime, size), so every reader of the printed text always sees one version.
-    Saved fights are not affected: their stored button descriptions keep the wording they were compiled with; only
-    live hover text resolved from this file follows the edit. Checked once per read_queries.file_snapshot_scope (fight setup, table
-    request); outside one, on every call.
-    """
-    return file_snapshot(("printed_rules", RULES_TEXT_PATH), _current_printed_rules)
-
-
-def _current_printed_rules() -> dict[str, str]:
-    path = RULES_TEXT_PATH
-    try:
-        stat = path.stat()
-    except OSError:
-        return {}
-    return _printed_rules_at(str(path), stat.st_mtime_ns, stat.st_size)
-
-
-printed_rules.cache_clear = _printed_rules_at.cache_clear  # existing callers/tests may clear it
+    """The printed rules text. A saved fight's buttons keep the wording they were compiled with."""
+    return rule_json(RULES_TEXT_PATH)
 
 
 def plain(text: Any) -> str:

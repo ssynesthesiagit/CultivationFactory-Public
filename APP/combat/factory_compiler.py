@@ -33,7 +33,7 @@ from typing import Any
 from . import armour
 from . import light_sources
 from . import senses as _senses
-from .read_queries import file_snapshot_scope
+from rule_files import rule_json
 from .ability_scores import ABILITIES, ability_modifiers, base_scores
 from .sheet_fields import (
     armor_class_basis, decode as _json, initiative_ability, maximum_hp, overall_cl, published_total,
@@ -42,7 +42,6 @@ from .sheet_fields import (
 from .treasure_equipment import given_item_key, project_ability_equipment, wondrous_equipment
 import path_keys
 from .authority_cache import read_authority as _read_compilation_authority
-from authority_records import Authority, RecordMap, boundary_read
 from .canonical import canonical_sha256
 from .creature_types import from_record as printed_creature_types
 from .display_text import augment_toggle_label
@@ -544,16 +543,10 @@ def _worn_armor(kit: dict[str, Any], base_ac: int | None = None, mods: dict[str,
 
 
 WEAPON_SPECIALS_PATH = Path(__file__).resolve().parent / "rules" / "weapon_specials.json"
-_WEAPON_SPECIALS: dict[str, Any] = {}
 
 
 def _weapon_rules() -> dict[str, Any]:
-    """The owner-editable weapon file (combat/rules/weapon_specials.json), re-read when it changes."""
-    mtime = WEAPON_SPECIALS_PATH.stat().st_mtime_ns if WEAPON_SPECIALS_PATH.exists() else None
-    if _WEAPON_SPECIALS.get("mtime") != mtime:
-        data = json.loads(WEAPON_SPECIALS_PATH.read_text(encoding="utf-8")) if mtime is not None else {}
-        _WEAPON_SPECIALS.update(mtime=mtime, data=data)
-    return _WEAPON_SPECIALS["data"]
+    return rule_json(WEAPON_SPECIALS_PATH)
 
 
 def weapon_specials() -> dict[str, Any]:
@@ -2267,7 +2260,6 @@ def prepare_fight_equipment(owner_sheet: dict[str, Any], *, actor_id: str,
     return FightEquipment(actor_key, kit, owner_items, attuning, weapons)
 
 
-@file_snapshot_scope()  # one compile reads each rules file once
 def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_authority: dict[str, Any] | None = None,
                       owner_items: list[dict[str, Any]] | None = None, powering: dict[str, str] | None = None,
                       reaction_plan: dict[str, Any] | None = None, reaction_hold: str | None = None,
@@ -2282,15 +2274,11 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
     if typed_authority:
         # Explicit authority injection keeps its existing mutable input and
         # file-provenance contract; only the default file parse is cached.
-        with boundary_read():
-            digest = hashlib.sha256(TYPED_AUTHORITY.read_bytes()).hexdigest()
-        authority = Authority(typed_authority, digest)
+        authority, authority_sha256 = typed_authority, hashlib.sha256(TYPED_AUTHORITY.read_bytes()).hexdigest()
     else:
-        with boundary_read():
-            data, digest = _read_compilation_authority(TYPED_AUTHORITY)
-        authority = Authority(data, digest)
-    authority_sha256 = authority.digest
-    mechanics = authority.records()
+        authority, authority_sha256 = _read_compilation_authority(TYPED_AUTHORITY)
+    mechanics = authority["mechanics"]
+    typed_resources = authority.get("resources") or {}
     identity = owner_sheet.get("identity") or {}
     pb = published_total(identity.get("proficiency_bonus"), default=2)
     if equipment is None:
@@ -2392,7 +2380,7 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
     stats = owner_sheet["ability_scores_and_statistics"]
     # Every other named pool the character's abilities use (owner 2026-09-26); from here on the Foundation's pool
     # and these are matched alike (``_named_list``).
-    named_pools = _named_pools(ids, mechanics, authority.resources(), numbers, foundation_resource, authority.aggregate("aspect_names"))
+    named_pools = _named_pools(ids, mechanics, typed_resources, numbers, foundation_resource, authority.get("aspect_names"))
     resources += [row["definition"] for row in named_pools]
     foundation_resource = [*([foundation_resource] if foundation_resource else []), *named_pools] or None
     skipped: dict[str, list[str]] = {"reaction": [], "passive": [], "not_typed": [], "not_in_authority": []}
@@ -3225,7 +3213,7 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
     actions = _weapon_dice(actions, weapon_kinds, mechanics)
     # Areas an ability leaves on the map, and the talents that change them (owner 2026-09-27: Ashfall "had nothing
     # under it"; "we need a visual layer to show terrain effects").
-    actions = _zone_abilities(actions, mechanics, owned_ids, authority.aggregate("aspect_names") or {},
+    actions = _zone_abilities(actions, mechanics, owned_ids, authority.get("aspect_names") or {},
                               lambda mechanic_id, action_id: _costs(mechanics[mechanic_id], primary, pb, action_id, diagnostics, pools, powering,
                                                                     foundation_resource=foundation_resource)[0],
                               RESOURCE_IDS.get(primary, "resource:core.qi"))
@@ -3587,7 +3575,7 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
         "typed_passives": [*blocks["passives"], *([{"feature_id": "shield_ac", "block": "shield_ac", "amount": shield_ac}] if _carries_shield(kit, owner_items) else []),
                            {"feature_id": "mark_caps", "block": "mark_caps", "caps": {
             str(row["name"]).lower(): (pb if str(row.get("max")).lower() == "pb" else int(row["max"]))
-            for row in authority.resources().values()
+            for row in typed_resources.values()
             if row.get("kind") == "mark" and str(row.get("max") or "none").lower() not in ("none", "") and (str(row.get("max")).lower() == "pb" or str(row.get("max")).isdigit())}}],
         # Its own weapons, for the other fighters in a fight to compile as weapons they might take (held_weapons).
         "weapons": own_weapon_actions,
@@ -4611,61 +4599,34 @@ def zone_shape_costs(spec: dict[str, Any], talents: list[str]) -> dict[str, int]
 
 
 
-_TYPED_LIMITS_CACHE: dict[str, Any] = {}
-
-
-def _typed_coverage_limits() -> dict[str, tuple[Any, Any]]:
-    """(coverage, use_limit) by mechanic id from the typed authority, cached by its digest.
+@lru_cache(maxsize=None)
+def _typed_coverage_limits(authority: Path) -> dict[str, tuple[Any, Any]]:
+    """(coverage, use_limit) by mechanic id from the typed authority.
 
     FULL records read their use limit and augment duration from typed fields
     instead of the rules_text prose; every other record keeps the printed read.
     """
-    try:
-        with boundary_read():
-            data, digest = _read_compilation_authority(TYPED_AUTHORITY)
-            records = Authority(data, digest).records()
-    except (OSError, ValueError, KeyError):
-        return {}
-    if _TYPED_LIMITS_CACHE.get("digest") != digest:
-        rows = {mid: (row.get("coverage"), row.get("use_limit"))
-                for mid, row in records.items() if isinstance(row, dict)}
-        _TYPED_LIMITS_CACHE.update(digest=digest, rows=rows)
-    return _TYPED_LIMITS_CACHE.get("rows") or {}
+    return {mid: (row.get("coverage"), row.get("use_limit")) for mid, row in rule_json(authority)["mechanics"].items()}
 
 
-_TYPED_TAGS_CACHE: dict[str, Any] = {}
-
-
-def _typed_tags() -> dict[str, list[str]]:
-    """Typed category tags by mechanic id from the typed authority, cached by its digest.
+@lru_cache(maxsize=None)
+def _typed_tags(authority: Path) -> dict[str, list[str]]:
+    """Typed category tags by mechanic id from the typed authority.
 
     The printed heading tags they were read from are gone in the Bible text (a group heading
     stands where the record's own heading stood), so the augment gate reads the tags the
     record was typed with; records typed before tags were carried keep the heading fallback
     in ``_talent_tags``.
     """
-    try:
-        with boundary_read():
-            data, digest = _read_compilation_authority(TYPED_AUTHORITY)
-            records = Authority(data, digest).records()
-    except (OSError, ValueError, KeyError):
-        return {}
-    if _TYPED_TAGS_CACHE.get("digest") != digest:
-        rows = {mid: [str(tag).strip() for tag in row.get("tags") or [] if str(tag).strip()]
-                for mid, row in records.items() if isinstance(row, dict) and row.get("tags")}
-        _TYPED_TAGS_CACHE.update(digest=digest, rows=rows)
-    return _TYPED_TAGS_CACHE.get("rows") or {}
+    return {mid: [str(tag).strip() for tag in row["tags"] if str(tag).strip()]
+            for mid, row in rule_json(authority)["mechanics"].items() if row.get("tags")}
 
 
 def _rules_text() -> dict[str, str]:
     """The owner's printed rules text, through the same seam as the option and tooltip text (combat/status_text.printed_rules).
     A reviewed test copy of the printed text therefore reaches the compiler's heading tags as well (RW172 F1R Darkness)."""
     from . import status_text
-    try:
-        with boundary_read():
-            return RecordMap(status_text.printed_rules(), "rules")
-    except (OSError, ValueError):
-        return RecordMap({}, "rules")
+    return status_text.printed_rules()
 
 
 _BUILD_CHOICE = re.compile(r"^(When you learn |When you (?:first )?gain the \w[\w -]* aspect, (?:choose|gain proficiency)|At (?:each listed CL|CL\d+), choose one|Choose one |When you enter [^.]{0,60}Realm[^.]*\.[^.]*\bChoose one)")
@@ -4676,19 +4637,14 @@ HANDLED_IN_CODE = frozenset({"TAL_DUAL_WIELDING_GREATER_BLADES", "TAL_DUAL_WIELD
 FEATURE_STATUS = Path(__file__).resolve().parent / "rules" / "feature_status.json"
 
 
+@lru_cache(maxsize=None)
 def feature_status() -> dict[str, dict[str, str]]:
-    """combat/rules/feature_status.json (owner-editable): features that are not fight mechanics, and why; every
+    """combat/rules/feature_status.json: features that are not fight mechanics, and why; every
     combat/rules/feature_status.d/*.json merged in."""
-    extra = sorted((FEATURE_STATUS.parent / "feature_status.d").glob("*.json"))
-    stamp = (FEATURE_STATUS.stat().st_mtime_ns if FEATURE_STATUS.is_file() else 0, tuple((path.name, path.stat().st_mtime_ns) for path in extra))
-    cached = globals().get("_FEATURE_STATUS_CACHE")
-    if not cached or cached[0] != stamp:
-        data = dict(json.loads(FEATURE_STATUS.read_text(encoding="utf-8")).get("features") or {}) if stamp[0] else {}
-        for path in extra:
-            data.update(json.loads(path.read_text(encoding="utf-8")).get("features") or {})
-        cached = (stamp, data or {})
-        globals()["_FEATURE_STATUS_CACHE"] = cached
-    return cached[1]
+    data = dict(json.loads(FEATURE_STATUS.read_text(encoding="utf-8"))["features"])
+    for path in sorted((FEATURE_STATUS.parent / "feature_status.d").glob("*.json")):
+        data.update(json.loads(path.read_text(encoding="utf-8")).get("features") or {})
+    return data
 
 
 def _sorted_skipped(skipped: dict[str, list[str]], actions: list[ActionDefinition], owned: list[str], mechanics: dict[str, Any]) -> dict[str, list[str]]:
@@ -6649,12 +6605,12 @@ def _augment_traits(key: str, modifier: dict[str, Any]) -> dict[str, bool]:
     Concentration"; "becomes permanent")."""
     rules = _rules_text()
     text = rules.get(key) or rules.get(str(key).split("#")[0]) or ""
-    tags = _typed_tags().get(key) or _talent_tags(key)
+    tags = _typed_tags(TYPED_AUTHORITY).get(key) or _talent_tags(key)
     if not (any(tag.lower().endswith("augment") for tag in tags)
             or re.search(r"\([^()]*?\+\d+\s*CP\b|\+\d+\s*CP\*\*", text)
             or str(modifier.get("group") or "").lower() == "augment"):
         return {}
-    coverage = _typed_coverage_limits().get(key, (None, None))[0]
+    coverage = _typed_coverage_limits(TYPED_AUTHORITY).get(key, (None, None))[0]
     duration = modifier.get("duration") if str(coverage or "") == "FULL" else None
     if isinstance(duration, dict):
         # A FULL augment with a typed duration states its traits there (Eternal
@@ -7327,7 +7283,7 @@ def printed_limit(mechanic_id: str) -> str:
     carries on its actions); every other record keeps the printed "Use Limit:"
     line from authority/typed_mechanics/rules_text.json.
     """
-    coverage, limit = _typed_coverage_limits().get(mechanic_id, (None, None))
+    coverage, limit = _typed_coverage_limits(TYPED_AUTHORITY).get(mechanic_id, (None, None))
     if str(coverage or "") == "FULL" and limit:
         text = str(limit).removeprefix("text:").replace("_", " ").strip().rstrip(".")
         return text[:1].upper() + text[1:] if text else text

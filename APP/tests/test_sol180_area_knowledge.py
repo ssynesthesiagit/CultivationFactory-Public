@@ -1,7 +1,7 @@
 """SOL180 separates knowledge previews from actual legal area resolution."""
 
 
-from combat import area_knowledge, area_safety, candidate_knowledge, placement_menu, senses, target_knowledge
+from combat import area_knowledge, area_safety, candidate_knowledge, placement_menu, senses, status_text, target_knowledge
 from combat.gate2_runtime_models import Position
 from combat.gate4_context import build_decision_context
 from combat.gate4_policy import PolicyLibrary
@@ -120,9 +120,10 @@ def test_area_policy_survives_commit_and_cold_reload(tmp_path, monkeypatch):
     end_turn(old)
     assert area_knowledge.enabled(old.engine)
     permissions = area_knowledge.saved_origin_permissions(old.engine.events)
-    # The fresh binding must really read the patched source, not a cached file version.
-    monkeypatch.setattr(area_knowledge, '_BINDINGS', {})
-    monkeypatch.setattr(area_knowledge, 'printed_rules', lambda root: {})
+    # A binding made now would grant nothing: the saved fight's own permissions must be the ones used.
+    empty = tmp_path / 'no-printed-text.json'
+    empty.write_text('{}')
+    monkeypatch.setattr(status_text, 'RULES_TEXT_PATH', empty)
     fresh = Gate4Persistence(ROOT, tmp_path).load_match(old.match_id)
     assert area_knowledge.enabled(fresh.engine)
     assert area_knowledge.saved_origin_permissions(fresh.engine.events) == permissions

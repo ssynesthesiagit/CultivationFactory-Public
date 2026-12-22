@@ -8,21 +8,18 @@ voiced ability a saving throw (combat/ext/speech.py).
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any
+
+from rule_files import rule_json
 
 SILENCED = "condition:typed.silenced"
 SPEECH_KNOT = "condition:typed.speech_knot"
 _RULES = Path(__file__).resolve().parent / "rules" / "speech.json"
-_cache: dict[str, Any] = {}
 
 
 def rules() -> dict[str, Any]:
-    stamp = _RULES.stat().st_mtime if _RULES.is_file() else 0
-    if _cache.get("stamp") != stamp:
-        _cache.update(stamp=stamp, rules=json.loads(_RULES.read_text(encoding="utf-8")) if _RULES.is_file() else {})
-    return _cache["rules"]
+    return rule_json(_RULES)
 
 
 def silenced(actor: Any) -> bool:

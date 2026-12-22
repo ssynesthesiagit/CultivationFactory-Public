@@ -5,9 +5,10 @@ engine/state projection built from target_knowledge's public actor view, so
 remembered footprints never follow live hidden movement. No methods are patched.
 """
 from copy import copy
-import json
+from functools import lru_cache
 from pathlib import Path
 import re
+from rule_files import rule_json
 from .read_queries import invariant_memo
 
 STAMP = 'area_knowledge_policy'
@@ -45,22 +46,6 @@ def _binding(engine, name, reader):
                           lambda: (events, reader(events)))[1]
 
 
-# (resolved path, st_mtime_ns, st_size) -> binding for that file version. One
-# entry: a changed file replaces it. Callers always receive a fresh copy.
-_BINDINGS = {}
-
-
-def printed_rules(source_root=None):
-    """The printed rules through the one loader (combat/status_text.printed_rules).
-
-    ``source_root`` is kept for callers that bind from a fight's source root;
-    the loader reads the checkout's generated rules text, change-aware.
-    """
-    from . import status_text
-
-    return status_text.printed_rules()
-
-
 def origin_permissions_from_prose(prose):
     """Uncached scan of printed prose: sparse map of unseen-origin exceptions."""
     permissions = {}
@@ -74,50 +59,25 @@ def origin_permissions_from_prose(prose):
     return permissions
 
 
-def _nonfull_ids(source_root):
-    """Mechanic ids whose typed coverage is not FULL, from the authority beside the rules text.
-
-    FULL records never enter the prose scan: their typed actions carry any
-    origin permission, and no FULL printed text grants an unseen origin.
-    Returns None when the authority cannot be read (the scan then keeps today).
-    """
-    path = Path(source_root) / 'authority/Tianxia_Typed_Mechanics_Authority_R1.json'
-    try:
-        mechanics = json.loads(path.read_text()).get('mechanics') or {}
-    except (OSError, ValueError):
-        return None
-    return {mid for mid, row in mechanics.items()
-            if isinstance(row, dict) and row.get('coverage') != 'FULL'}
-
-
 def bind_origin_permissions(source_root):
     """Sparse source permission map: absent sources require sight by default.
 
     Values are saved integers; typed action overrides remain in saved bundles.
     Store only printed exceptions so new actions still use the owner's default.
-    Computed once per rules_text.json version (path, mtime, size): every engine
-    construction asks, and the prose is large. The stat runs before the read, so
-    a file rewritten during the read is picked up by the next call.
+    FULL records never enter the prose scan: their typed actions carry any
+    origin permission, and no FULL printed text grants an unseen origin.
     """
     from . import status_text
 
-    path = status_text.RULES_TEXT_PATH.resolve()
-    stat = path.stat()
-    authority_path = Path(source_root) / 'authority/Tianxia_Typed_Mechanics_Authority_R1.json'
-    try:
-        astat = authority_path.stat()
-        authority_key = (str(authority_path), astat.st_mtime_ns, astat.st_size)
-    except OSError:
-        authority_key = None
-    key = (str(path), stat.st_mtime_ns, stat.st_size, authority_key)
-    if key not in _BINDINGS:
-        _BINDINGS.clear()
-        prose = printed_rules(source_root)
-        allowed = _nonfull_ids(source_root)
-        if allowed is not None:
-            prose = {mid: text for mid, text in prose.items() if mid in allowed}
-        _BINDINGS[key] = origin_permissions_from_prose(prose)
-    return dict(_BINDINGS[key])
+    return dict(_bound_permissions(status_text.RULES_TEXT_PATH,
+                                   Path(source_root) / 'authority/Tianxia_Typed_Mechanics_Authority_R1.json'))
+
+
+@lru_cache(maxsize=None)
+def _bound_permissions(rules_text, authority):
+    mechanics = rule_json(authority)['mechanics']
+    return origin_permissions_from_prose({mid: text for mid, text in rule_json(rules_text).items()
+                                          if mid in mechanics and mechanics[mid].get('coverage') != 'FULL'})
 
 
 def saved_origin_permissions(events):

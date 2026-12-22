@@ -42,7 +42,6 @@ from .history_feed import format_history_feed, concealed_condition_instances
 from .history_text import history_name
 from .presentation import CombatPresentationProjector
 from .pre_encounter import CombatantLibraryService
-from .read_queries import file_snapshot_scope
 from .portable_runtime_authority import (
     PortableRuntimeAuthority, build_runtime_authority, runtime_actor_id,
     RUNTIME_AUTHORITY_FILE, SOURCE_PACKAGE_FILE,
@@ -3072,7 +3071,6 @@ class CombatService:
 
         return TabletopMapStore(self.userdata_root / "combat_maps", self.source_root / "combat" / "maps")
 
-    @file_snapshot_scope()  # one fight setup reads each rules file once (combat/read_queries.py)
     def create_factory_match(
         self, *, project_ids: list[str], opponent_actor_ids: list[str] | None = None,
         neutral_actor_ids: list[str] | None = None,

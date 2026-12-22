@@ -10,16 +10,8 @@ from functools import lru_cache
 from pathlib import Path
 
 
+@lru_cache(maxsize=None)
 def progression_index(app):
-    app = Path(app)
-    files = [app / 'non_aspect_authority/authority/subpath_tradition_index_bible.json',
-             *sorted((app / 'non_aspect_authority/authority/owner_subpaths.d').glob('*.json'))]
-    stamps = tuple((str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in files)
-    return _progression_index(str(app), stamps)
-
-
-@lru_cache(maxsize=4)
-def _progression_index(app, stamps):
     from non_aspect_authority.owner_subpaths import load_owner_subpaths
     app = Path(app)
     rows = json.loads((app / 'non_aspect_authority/authority/subpath_tradition_index_bible.json').read_text())['entries']

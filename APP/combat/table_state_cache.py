@@ -4,7 +4,7 @@ Used by ``TabletopService.state`` only (SPEEDREUSE2, owner 2026-10-18 after a 10
 are still not there with speed"). A big fight takes seconds to build and an idle browser re-reads it every few seconds,
 so the last answer to each exact request is kept and handed out again, but only while every input it was built from is
 provably unchanged. A stale table is worse than a slow one: an input this module cannot identify exactly is identified
-conservatively (a whole folder of owner-editable rules, every file of the fight), so an unrelated change costs one
+conservatively (every file of the fight), so an unrelated change costs one
 rebuild, never an out-of-date answer.
 
 What identifies a kept answer (:meth:`TabletopService._state_inputs` builds it from the helpers below). It is worked out
@@ -15,8 +15,6 @@ kept:
   modification time), every other file in the fight's folder by size, modification time and inode, small files
   also by their bytes (seat and pause choices, the saved Ask-me prompt, the controller journal), and
   its saved snapshots; resolving the fight's folder (which refuses colliding folders) runs again for every read;
-* the owner-editable rules and printed text (``combat/rules``, ``authority``), the summon pictures that ship with the
-  program and the engine's generated locks and battlefield (``combat_gate*/generated``; :data:`SHARED_TREES`);
 * what the table reads from user data besides the fight: round tokens and summon pictures, each character's saved
   buttons, table name and advancement (``tabletop_buttons``) and the installed character packages;
 * ``CF_*`` switches in the environment;
@@ -45,18 +43,6 @@ from contextvars import ContextVar
 from pathlib import Path
 from typing import Any, Callable
 
-APP_ROOT = Path(__file__).resolve().parents[1]
-#: Owner-editable rules and text, the summon pictures shipped with the program and the generated engine files. Whole
-#: trees, so a new reader of any file inside them is covered without keeping a list of file names.
-SHARED_TREES: tuple[Path, ...] = (
-    APP_ROOT / "combat" / "rules",
-    APP_ROOT / "authority",
-    # Talent prerequisites are read while projecting character actions.
-    APP_ROOT / "catalog_authority" / "cat3" / "generated",
-    APP_ROOT / "static" / "tabletop" / "summon_tokens",
-    # The engine's generated locks and battlefield, read again by every fight load.
-    *(APP_ROOT / f"combat_gate{gate}" / "generated" for gate in range(1, 6)),
-)
 #: Files at most this size are identified by their bytes too: an atomic same-size rewrite inside the clock's
 #: granularity can reuse an inode, and seat, pause and prompt files are small.
 SMALL_FILE_BYTES = 64 * 1024
@@ -143,10 +129,6 @@ def project_files(install_root: Path | None) -> tuple | None:
     except OSError:
         return None
     return tuple((path, folder_files(Path(path), content=False)) for path in projects)
-
-
-def shared_inputs() -> tuple:
-    return tuple(tree_files(root) for root in SHARED_TREES)
 
 
 def switches() -> tuple:

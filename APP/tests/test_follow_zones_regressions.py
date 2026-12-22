@@ -20,6 +20,7 @@ The two authority/compiler checks separately pin the data that enables following
 
 from __future__ import annotations
 
+import copy
 import json
 
 import pytest
@@ -75,7 +76,7 @@ def mounted(tmp_path, owner_talents, *, positions, foe_talents=(), seed, wide=Fa
 
 def ten_foot_ground(tmp_path, monkeypatch):
     """Ashfall's ground with the rule THROUGH, in a rules file of the test's own."""
-    rules = zones.terrain_rules()
+    rules = copy.deepcopy(zones.terrain_rules())
     rules["terrains"]["ash terrain"]["move_through"] = THROUGH
     path = tmp_path / "terrain_rules.json"
     path.write_text(json.dumps(rules), encoding="utf-8")

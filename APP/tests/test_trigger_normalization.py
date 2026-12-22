@@ -46,7 +46,6 @@ def test_classify_mechanic_uses_an_approved_overlay_row_over_the_old_classifier(
     trigger = "You would suffer harm from a hostile source"
     path = _write_overlay(tmp_path, [_row("ODD_WORDING_TEST", "hash-odd", "damaged")])
     monkeypatch.setattr(trigger_overlay, "OVERLAY_PATH", path)
-    trigger_overlay._CACHE.clear()
     mechanic = {"mechanic_id": "ODD_WORDING_TEST", "source": {"text_sha256": "hash-odd"},
                 "activation": {"economy": "reaction", "trigger": trigger}}
     match = classify_mechanic(mechanic)
@@ -57,7 +56,6 @@ def test_classify_mechanic_uses_an_approved_overlay_row_over_the_old_classifier(
 def test_classify_mechanic_falls_back_when_no_overlay_row_exists(tmp_path, monkeypatch):
     path = _write_overlay(tmp_path, [])
     monkeypatch.setattr(trigger_overlay, "OVERLAY_PATH", path)
-    trigger_overlay._CACHE.clear()
     mechanic = {"mechanic_id": "NEVER_NORMALIZED", "activation": {"economy": "reaction", "trigger": "You fail a saving throw."}}
     match = classify_mechanic(mechanic)
     assert match.kind == "save"
@@ -69,7 +67,6 @@ def test_classify_mechanic_still_reports_filters_from_the_original_text(tmp_path
     trigger = "A creature within 30 feet hits you with a ranged attack"
     path = _write_overlay(tmp_path, [_row("FILTERS_TEST", "hash-filters", "hit")])
     monkeypatch.setattr(trigger_overlay, "OVERLAY_PATH", path)
-    trigger_overlay._CACHE.clear()
     mechanic = {"mechanic_id": "FILTERS_TEST", "source": {"text_sha256": "hash-filters"},
                 "activation": {"economy": "reaction", "trigger": trigger}}
     match = classify_mechanic(mechanic)

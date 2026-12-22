@@ -15,7 +15,6 @@ _FRAME = ContextVar('combat_read_queries', default=None)
 _PASS = ContextVar('combat_enumeration_queries', default=None)
 _PRESENTATION = ContextVar('combat_presentation_queries', default=None)
 _SHARING_OFF = ContextVar('combat_sharing_off', default=False)
-_FILES = ContextVar('combat_file_snapshot_scope', default=None)
 _OBSERVATION = ContextVar('combat_observation_view', default=None)
 
 
@@ -53,12 +52,10 @@ def sharing_off():
     Clears any frame already open for the duration and stops new frames opening.
     Because the switch is read where a frame opens, a consumer that bound a
     primitive at import time (``from .read_queries import memo``) obeys it too:
-    ``memo`` finds no frame, ``enumeration_cache`` returns None and
-    ``file_snapshot`` reads afresh. Used to compare one decision with and
+    ``memo`` finds no frame and ``enumeration_cache`` returns None. Used to compare one decision with and
     without sharing; never wraps execution or a recorded choice.
     """
     off = _SHARING_OFF.set(True)
-    files = _FILES.set(None)
     frame = _FRAME.set(None)
     pass_token = _PASS.set(None)
     presentation = _PRESENTATION.set(None)
@@ -68,7 +65,6 @@ def sharing_off():
         _PRESENTATION.reset(presentation)
         _PASS.reset(pass_token)
         _FRAME.reset(frame)
-        _FILES.reset(files)
         _SHARING_OFF.reset(off)
 
 
@@ -177,9 +173,9 @@ def _anchor(engine):
 
 def _joinable(frame, engine):
     """Whether an open pass belongs to this engine on the very state it was opened on."""
-    if frame is None or frame[0] is not engine or frame[3] is None:
+    if frame is None or frame[0] is not engine or frame[2] is None:
         return False
-    state, catalog, version, sequence = frame[3]
+    state, catalog, version, sequence = frame[2]
     current = getattr(engine, 'state', None)
     return (current is state and getattr(engine, 'action_catalog', None) is catalog
             and getattr(current, 'state_version', None) == version
@@ -201,7 +197,7 @@ def candidate_pass(engine):
     reaches execution or saved state.
     Only queries inside a shot_geometry action/origin frame share memo answers;
     setup/loadout/terrain phases outside those frames remain independent.
-    Explicit invariant_memo/file_snapshot consumers have separate pass-wide
+    Explicit invariant_memo consumers have separate pass-wide
     caches and must obey their narrower invariant-input contracts.
     Never wrap execution or keep this scope across a recorded choice.
     """
@@ -210,12 +206,12 @@ def candidate_pass(engine):
         return
     outer = _PASS.get()
     if _joinable(outer, engine):
-        if _FRAME.get() is outer[4]:
+        if _FRAME.get() is outer[3]:
             yield
             return
         # Joined from inside another frame (a pure call or read_frame): use the
         # pass' own shot-scoped frame, as a fresh nested pass would.
-        token = _FRAME.set(outer[4])
+        token = _FRAME.set(outer[3])
         try:
             yield
         finally:
@@ -223,7 +219,7 @@ def candidate_pass(engine):
         return
     frame = (engine, {}, True)
     token = _FRAME.set(frame)
-    pass_token = _PASS.set((engine, {}, {}, _anchor(engine), frame))
+    pass_token = _PASS.set((engine, {}, _anchor(engine), frame))
     try:
         yield
     finally:
@@ -249,7 +245,7 @@ def projected_pass(engine, projection):
         return
     key = ('projected_pass', id(projection))
     # No anchor: a candidate_pass on the projection itself never joins this child.
-    child = cache.setdefault(key, (projection, {}, frame[2], None, None))
+    child = cache.setdefault(key, (projection, {}, None, None))
     token = _PASS.set(child)
     try:
         yield
@@ -288,8 +284,8 @@ def invariant_memo(engine, key, compute, *, observation=True):
 
     The answer is scoped to the observation view it was asked in (see
     observation_view), unless the caller proves it cannot depend on that view
-    (``observation=False``: the catalog index, typed rules and file snapshots
-    read unchanged saved state or editable files, never a projected roster).
+    (``observation=False``: the catalog index and typed rules
+    read unchanged saved state, never a projected roster).
     Never caches errors. Mutable results are private to the pure pass; consumers
     must copy containers before exposing them or use immutable query results.
     """
@@ -337,52 +333,6 @@ def invariant_query(engine, key, compute, *, refs=()):
     for obj in refs:
         cache.setdefault(('invariant_ref', id(obj)), obj)
     key = (_OBSERVATION.get(), key)
-    if key not in cache:
-        cache[key] = compute()
-    return cache[key]
-
-
-@contextmanager
-def file_snapshot_scope():
-    """Let ``file_snapshot`` read each editable source once for a whole request.
-
-    Entered around one fight setup (gate5_service.create_factory_match) and one
-    table request (tabletop_service); neither is a candidate pass, yet both ask
-    the same rules files thousands of times. Inside, each key is computed once
-    and shared, also across the passes the request opens; a nested scope reuses
-    the outer one. Nothing outlives the scope or an exception, so an edit made
-    afterwards is seen by the next read. Inert under ``sharing_off``, which also
-    hides an open scope. Only source files belong here, never fight state.
-    """
-    if _SHARING_OFF.get() or _FILES.get() is not None:
-        yield
-        return
-    token = _FILES.set({})
-    try:
-        yield
-    finally:
-        _FILES.reset(token)
-
-
-def file_snapshot(key, compute):
-    """Read editable source once per file_snapshot_scope, enumeration or presentation.
-
-    Outside every explicit scope the reader retains its file-change checks.
-    Files cannot change the rules halfway through a single menu. Path identity
-    belongs in the key so isolated fixtures and changed reader paths stay apart.
-    """
-    files = _FILES.get()
-    if files is not None:
-        if key not in files:
-            files[key] = compute()
-        return files[key]
-    frame = _PASS.get()
-    if frame is None:
-        engine = _PRESENTATION.get()
-        if engine is not None:
-            return presentation_memo(engine, ('file_snapshot', key), compute)
-        return compute()
-    cache = frame[2]
     if key not in cache:
         cache[key] = compute()
     return cache[key]

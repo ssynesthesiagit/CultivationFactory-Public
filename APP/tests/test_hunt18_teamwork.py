@@ -23,11 +23,12 @@ def tamer_fight(tmp_path, talents, **options):
 
 @pytest.mark.parametrize("owner_distance", [10])
 def test_extended_beast_reach_after_spending_reaction_at_table(tmp_path, monkeypatch, owner_distance):
+    import copy
     import json
     from combat import summons
 
     # Supported summon data extension, confined to this scratch fight.
-    rules = summons.rules()
+    rules = copy.deepcopy(summons.rules())
     rules["beasts"]["wolf"]["attacks"][0]["reach_ft"] = 10
     rules_path = tmp_path / "summons.json"
     rules_path.write_text(json.dumps(rules))

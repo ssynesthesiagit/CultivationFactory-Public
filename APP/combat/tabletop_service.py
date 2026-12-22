@@ -21,6 +21,7 @@ from typing import Any
 
 from app.core import FoundryError
 import path_keys
+from rule_files import rule_json
 
 from . import ground_text
 from . import fight_stream, journal_feed
@@ -44,12 +45,6 @@ FACTORY_PREFIX = "actor:factory."
 #: What a prompt says about a creature whose id no longer resolves to anyone in the fight. A player
 #: reads a name or this, never an entity id like "actor:factory.summon:3" (change standard item 13).
 _UNKNOWN_CREATURE = "a creature"
-
-
-@functools.lru_cache(maxsize=1)
-def _typed_mechanics_catalog(path: str, mtime_ns: int) -> dict[str, Any]:
-    """Reuse the immutable typed catalog across Grow requests; invalidate on authority replacement."""
-    return json.loads(Path(path).read_bytes())["mechanics"]
 
 
 # One request at a time per fight in this server (the "Another local process currently owns this match directory" error when the table's poll, a state read and an AI step landed together): the fight's writer lock is taken
@@ -138,11 +133,7 @@ def _one_at_a_time(method):
     """
     @functools.wraps(method)
     def wrapper(self, match_id, *args, **kwargs):
-        from .typed_executor import rules_snapshot
-        from .tabletop import text_snapshot
-        from .read_queries import file_snapshot_scope
-
-        with fight_stream.defer_notifications(), _match_lock(match_id), rules_snapshot(), text_snapshot(), file_snapshot_scope():
+        with fight_stream.defer_notifications(), _match_lock(match_id):
             try:
                 return method(self, match_id, *args, **kwargs)
             except Exception as exc:  # noqa: BLE001 - only the busy table is translated; everything else is raised
@@ -394,9 +385,6 @@ class TabletopService:
         import logging
         from .movement_menu import capture
         from .lazy_menu import query
-        from .typed_executor import rules_snapshot
-        from .tabletop import text_snapshot
-        from .read_queries import file_snapshot_scope
         while True:
             with self._warm_guard:
                 if not self._warm_requests:
@@ -419,7 +407,7 @@ class TabletopService:
                     with _menu_build_lock(match_id):
                         # Full saved-state/input identity, including control modes.
                         # A later commit cannot consume these derived entries.
-                        with rules_snapshot(), text_snapshot(), file_snapshot_scope(), capture(), query():
+                        with capture(), query():
                             self.combat.decision(match_id, session=session, table_header=True)
             except Exception:
                 logging.getLogger(__name__).exception('Background menu preparation failed for %s', match_id)
@@ -819,7 +807,6 @@ class TabletopService:
         return (self.combat._fingerprint(match_id),
                 inputs.folder_files(match_dir, skip=("Journal.ndjson",)),
                 inputs.folder_files(match_dir / "Snapshots", content=False),
-                inputs.shared_inputs(),
                 inputs.tree_files(data_root / "tabletop_tokens"),
                 inputs.folder_files(self.buttons.root),
                 inputs.project_files(getattr(library, "install_root", None)),
@@ -2586,8 +2573,8 @@ class TabletopService:
         sheet = overlay_owner_current_rules(sheet)
         given = OwnerItemStore(self.combat.userdata_root / "owner_items")
         saved = self.buttons.get(project_id)
-        # General sheet compilation cache: every authored input and rules-file
-        # stamp participates. Return copies because view enrichers add metadata.
+        # General sheet compilation cache: every authored input participates.
+        # Return copies because view enrichers add metadata.
         # Preset values are intentionally separate from the compiled rules.
         import copy
         # Authored sheet metadata may contain decimal purchase budgets. This
@@ -2595,10 +2582,7 @@ class TabletopService:
         from app.core import sha256_json
         items = given.items(project_id)
         compile_inputs = {key: saved.get(key) for key in ("powering", "reactions", "granted_aspects", "summons", "left_behind", "attuned")}
-        rule_stamps = [(str(path.relative_to(self.combat.source_root)), path.stat().st_mtime_ns, path.stat().st_size)
-                       for folder in ("authority/typed_mechanics", "combat/rules")
-                       for path in sorted((self.combat.source_root / folder).glob("*.json"))]
-        cache_key = sha256_json([sheet, items, compile_inputs, rule_stamps])
+        cache_key = sha256_json([sheet, items, compile_inputs])
         cache = getattr(self, "_sheet_compile_cache", OrderedDict())
         cached = cache.get(project_id)
         if cached and cached[0] == cache_key:
@@ -2845,9 +2829,8 @@ class TabletopService:
         manuals = table_advance.normalized(self.buttons.get(project_id).get("advancement"))["manuals"]
         if not manuals:
             return []
-        mechanics = json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"]
-        texts_path = TYPED_AUTHORITY.parent / "typed_mechanics" / "rules_text.json"
-        texts = json.loads(texts_path.read_text(encoding="utf-8")) if texts_path.is_file() else {}
+        mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
+        texts = _rules_texts()
         rows = []
         for manual in manuals:
             manual_id = str(manual.get("id") or manual.get("name") or "table.manual")
@@ -2925,7 +2908,7 @@ class TabletopService:
             if reason:
                 row.update(legal=False, gm=False, reasons=[*row["reasons"], reason])
         learnable.sort(key=lambda row: (not row["legal"], row["aspect"], int(row.get("minimum_cl") or 0), row["name"] or ""))
-        mechanics = _typed_mechanics_catalog(str(TYPED_AUTHORITY), TYPED_AUTHORITY.stat().st_mtime_ns)
+        mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
         authority = load_forging_authority(Path(__file__).resolve().parents[1])
         realm = realm_for_cl(have["cl"])
         forge_rules = __import__("combat.forged", fromlist=["rules"]).rules()
@@ -3413,7 +3396,7 @@ class TabletopService:
         if not isinstance(design, dict) or not design.get("primary_talent_id") or not design.get("base_form"):
             raise TabletopError("TABLETOP_FORGE_INCOMPLETE", "Choose a Base Form and a Primary Aspect Effect.", 400)
         sheet = self.combat._factory_owner_sheet(project_id)
-        mechanics = _typed_mechanics_catalog(str(TYPED_AUTHORITY), TYPED_AUTHORITY.stat().st_mtime_ns)
+        mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
         request = table_advance.forge_request(sheet, design, self._catalog_talents(), project_id=project_id, gm=gm, mechanics=mechanics)
         try:
             technique = construct_forged_technique(load_forging_authority(Path(__file__).resolve().parents[1]), request, generator_version=3)
@@ -3626,11 +3609,9 @@ class TabletopService:
 
     def save_granted_aspects(self, project_id: str, aspects: list[str]) -> dict[str, Any]:
         """Aspects granted for combat (owner 2026-09-26); applies to fights started after this is saved."""
-        import json as _json
-
         from .factory_compiler import TYPED_AUTHORITY
 
-        known = set((_json.loads(TYPED_AUTHORITY.read_bytes()).get("aspect_names") or {}))
+        known = set(rule_json(TYPED_AUTHORITY)["aspect_names"])
         self._bundle_and_summary(project_id)  # the character must exist
         return self.buttons.save_granted_aspects(project_id, list(aspects), known)
 

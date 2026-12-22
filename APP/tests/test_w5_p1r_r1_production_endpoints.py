@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import uuid
+import zipfile
 from pathlib import Path
 
 import httpx
@@ -32,6 +33,7 @@ from character_creation.current_fixture import create_fresh_project
 from character_creation.delegated_choice_authority import build_delegated_choice_envelope
 from character_creation.service import _provider_payload
 from non_aspect_authority.service import NonAspectAuthorityService
+from portable_character import PortableCharacterPackageService
 from tests.cat3_p1r_browser_harness import (
     PRIORITY_FIXTURES,
     ASPECTS,
@@ -153,7 +155,7 @@ def _start(client: TestClient, headers: dict[str, str], project_id: str, mode: s
     return response.json()
 
 
-def test_w5_p1r_r1_real_application_endpoints_and_provider(tmp_path: Path, monkeypatch) -> None:
+def test_w5_p1r_r1_real_application_endpoints_and_provider(tmp_path: Path, monkeypatch, stage1_db) -> None:
     monkeypatch.setenv("TIANXIA_CONCEPT_EMBEDDINGS", "0")  # Concept advice is outside this transport proof.
     data = tmp_path / "OwnerData"
     provision_external_test_key(data)
@@ -223,7 +225,7 @@ def test_w5_p1r_r1_real_application_endpoints_and_provider(tmp_path: Path, monke
         normal = app.state.character_builder.create_project(
             working_name="",
             concept="",
-            target_cl=7,
+            target_cl=8,
             power_band="standard",
             source_reference=None,
             creation_mode="detailed",
@@ -331,14 +333,20 @@ def test_w5_p1r_r1_real_application_endpoints_and_provider(tmp_path: Path, monke
         assert sheet.status_code == 200, sheet.text
         with app.state.db.connection() as conn:
             row = conn.execute(
-                "SELECT dry_run_json, quality_json, commit_json FROM character_creation_runs WHERE run_id=?",
+                "SELECT dry_run_json, quality_json, commit_json, output_json FROM character_creation_runs WHERE run_id=?",
                 (standard["run_id"],),
             ).fetchone()
-        candidate, quality, commit = (json.loads(column) for column in row)
+        candidate, quality, commit, outputs = (json.loads(column) for column in row)
         assert candidate["candidate_identity"] != reviewed_identity
         assert candidate["candidate_identity"] == quality["candidate_identity"] == commit["approved_candidate_identity"]
-
-
+        # The finished package opens in another Factory, with its Insights.
+        package = Path(outputs["portable_character"]["audit"]["path"])
+        imported = PortableCharacterPackageService(stage1_db).import_into_factory(package)
+        assert imported["status"] == "IMPORTED"
+        assert imported["character_sheet"]["status"] == "CHARACTER_SHEET_READY"
+        with zipfile.ZipFile(package) as archive:
+            learned = json.loads(archive.read("Tianxia_Owner_Character_Sheet_v1.json"))["aspects_and_talents"]
+        assert learned["cultivation_insight_record_ids"]
 
 def presented_route(projection, aspect_priorities):
     """Use a whole advertised route, not example IDs from the shape template."""
@@ -378,7 +386,7 @@ def _training_pages(request, envelope, state, menu):
 
 
 def response_for_route(
-    request, projection, state: CommittedState, route, *, aspect_grant_count, take_insights=False,
+    request, projection, state: CommittedState, route, *, aspect_grant_count,
 ):
     """Keep the first-cycle pair, ordinary sequence, and constructed training distinct."""
     envelope, state = _route_context(request, projection, state, route)
@@ -436,7 +444,7 @@ def response_for_route(
                 or state.bounded.get("ability_score_changes_by_milestone_id")
             )
             branch = (
-                MILESTONE_BRANCH_INSIGHT if take_insights and has_asi
+                MILESTONE_BRANCH_INSIGHT if has_asi
                 else MILESTONE_BRANCH_ABILITY_INCREASE
             )
             option = next(row for row in options if row.choice_ids == (branch,))

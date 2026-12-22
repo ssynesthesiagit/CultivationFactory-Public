@@ -27,35 +27,28 @@ Nothing here is saved, and nothing here changes a fight by itself: it is data th
 from __future__ import annotations
 
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 #: The curated table (spec §8.2). Not generated: it is reviewed data, like combat/rules/senses.json.
 PATH = Path(__file__).with_name("rules") / "light_sources.json"
-_CACHE: dict[str, tuple[int, dict[str, dict[str, Any]]]] = {}
 
 
-def _table() -> dict[str, dict[str, Any]]:
-    """mechanic id -> its row, reloaded when the file changes on disk (an editor session may rewrite it)."""
-    key = str(PATH)
-    stamp = PATH.stat().st_mtime_ns
-    cached = _CACHE.get(key)
-    if cached is not None and cached[0] == stamp:
-        return cached[1]
-    rows = json.loads(PATH.read_text(encoding="utf-8"))["sources"]
-    table = {str(row["mechanic"]): row for row in rows}
-    _CACHE[key] = (stamp, table)
-    return table
+@lru_cache(maxsize=None)
+def _table(path: Path) -> dict[str, dict[str, Any]]:
+    """mechanic id -> its row."""
+    return {str(row["mechanic"]): row for row in json.loads(path.read_text(encoding="utf-8"))["sources"]}
 
 
 def rows() -> tuple[dict[str, Any], ...]:
     """Every printed light row, in the file's order."""
-    return tuple(_table().values())
+    return tuple(_table(PATH).values())
 
 
 def row(mechanic: str) -> dict[str, Any] | None:
     """One mechanic's printed light, or None when this table does not name it."""
-    return _table().get(str(mechanic or ""))
+    return _table(PATH).get(str(mechanic or ""))
 
 
 def light(mechanic: str) -> dict[str, Any] | None:
@@ -69,7 +62,7 @@ def light(mechanic: str) -> dict[str, Any] | None:
 
 def state_rows() -> tuple[dict[str, Any], ...]:
     """The rows whose light rides a lasting condition or modifier on a creature (the ones no zone or summon carries)."""
-    return tuple(found for found in _table().values() if found.get("state"))
+    return tuple(found for found in _table(PATH).values() if found.get("state"))
 
 # --- Folded from combat.ext.printed_light (ENGINEIN2D).
 # Printed ability lights that ride a lasting state on a creature. A row with a
