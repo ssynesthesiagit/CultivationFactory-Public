@@ -21,7 +21,7 @@ from typing import Callable
 ASPECTS = frozenset({"mechanics", "presentation", "provenance", "membership", "rules", "*"})
 PRESENTATION = frozenset({"name", "description", "notes"})
 PROVENANCE = frozenset({"source", "provenance", "coverage", "typing_status", "structure_source",
-                        "insight_reviewed_text_sha256", "owner_edit"})
+                        "owner_edit"})
 _observer: Callable[[str, str], None] | None = None
 _inside_read: ContextVar[bool] = ContextVar("authority_boundary_read", default=False)
 

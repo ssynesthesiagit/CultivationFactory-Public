@@ -740,7 +740,6 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
                     or not _typed_for_text(key, _typing_sha, finals):
                 print(f"reviewed_final: {key} remains manual (nonselectable or incomplete review)", file=sys.stderr)
                 continue
-            mechanics[key]["insight_reviewed_text_sha256"] = final["text_sha256"]
         # Optional metadata is carried without making it mandatory for existing
         # complete reviews: ``reaction_target`` (which
         # reaction the record answers) and ``notes`` (a reviewer's annotation that

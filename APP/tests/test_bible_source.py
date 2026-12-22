@@ -202,7 +202,6 @@ def test_reviewed_bible_switch_and_gap(tmp_path, monkeypatch):
     assert rules[ALPHA] == ALPHA_TEXT
     assert mechanics[ALPHA]["source"] == alpha[1] and mechanics[ALPHA]["bible"] is True
     assert mechanics[ALPHA]["typing_status"] == "reviewed_final"
-    assert mechanics[ALPHA]["insight_reviewed_text_sha256"] == digest(ALPHA_TEXT)
     assert mechanics[ALPHA]["effects"] == [alpha_effect]
 
     # Unswitched Beta keeps the catalog wording and its reviewed typing as-is.

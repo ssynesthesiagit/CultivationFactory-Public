@@ -1168,11 +1168,7 @@ def _selected_insight_ids(block: dict[str, Any]) -> list[str]:
 
 def _admit_insight_ids(ids: list[str], mechanics: dict[str, Any], diagnostics: list[str],
                        boundaries: dict[str, dict[str, Any]]) -> list[str]:
-    """Apply one exact-source gate before any Insight reaches grants or hooks.
-
-    Feature blocks are loaded through their ordinary merged reader. A stale
-    block rejects the entire Insight, including a separate active component,
-    so a reviewed effect cannot accidentally accompany an obsolete passive.
+    """Let the owned Insights with a reviewed typing reach grants and hooks; the rest stay with the Game Master.
 
     ``boundaries`` collects, per owned Insight id, exactly how far the table got:
     what the fight applies by itself, what the Game Master still rules, what the
@@ -1187,22 +1183,17 @@ def _admit_insight_ids(ids: list[str], mechanics: dict[str, Any], diagnostics: l
     if not insight_ids:
         return ids
     from factory_authoring.insight_sources import INSIGHT_KIND, current_insight_sources
-    from .typed_reactions import rules as feature_block_rules
 
     failure = None
     try:
         current = current_insight_sources(APP)
-        features = feature_block_rules().get("features") or {}
     except (OSError, ValueError, TypeError):
-        current, features = {}, {}
+        current = {}
         failure = "the fight cannot read this Insight's printed rules right now"
     allowed: set[str] = set()
     for key in sorted(insight_ids):
         mechanic = mechanics.get(key) or {}
         selected = current.get(key) or {}
-        source = mechanic.get("source") or {}
-        actual = selected.get("source") or {}
-        text_sha = actual.get("text_sha256")
         reason = failure
         if reason is None and not selected:
             reason = "this Insight is not in the current rules text"
@@ -1210,14 +1201,6 @@ def _admit_insight_ids(ids: list[str], mechanics: dict[str, Any], diagnostics: l
             reason = "a character cannot choose this Insight"
         elif reason is None and (mechanic.get("kind") != INSIGHT_KIND or mechanic.get("typing_status") != "reviewed_final"):
             reason = "nobody has checked its rules against the fight yet"
-        elif reason is None and (not text_sha or source.get("text_sha256") != text_sha
-                                 or mechanic.get("insight_reviewed_text_sha256") != text_sha
-                                 or source.get("record_id") != actual.get("record_id")
-                                 or source.get("record_sha256") != actual.get("record_sha256")):
-            reason = "its rules have changed since they were last checked"
-        elif reason is None and key in features and (not isinstance(features[key], dict)
-                                                    or features[key].get("text_sha256") != text_sha):
-            reason = "its checked rules no longer match the printed text"
         name = str(selected.get("name") or mechanic.get("name") or "")
         label = name or "This Insight"  # an unknown id has no printed name; the sheet supplies its own
         # ``notes`` is what the reviewer recorded about the record, not a rule for the

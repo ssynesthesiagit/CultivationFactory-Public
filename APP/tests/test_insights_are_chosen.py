@@ -1071,17 +1071,12 @@ def _insight_typed_authority() -> dict:
     types one.
     """
     from tests.generic_reactions_support import _mechanic
-    from factory_authoring.insight_sources import current_insight_sources, INSIGHT_KIND
-    from tests.h1_support import ROOT
+    from factory_authoring.insight_sources import INSIGHT_KIND
 
-    selected = current_insight_sources(ROOT)[INSIGHT_ID]
     row = _mechanic(INSIGHT_ID, INSIGHT_NAME, "action", [
             {"type": "damage", "dice": {"count": 1, "sides": 8}, "damage_types": ["force"]},
         ])
-    # The compiler now requires exact reviewed provenance before admitting an Insight.
-    row.update(kind=INSIGHT_KIND, typing_status="reviewed_final", insight_selectable=True,
-               source=deepcopy(selected["source"]),
-               insight_reviewed_text_sha256=selected["source"]["text_sha256"])
+    row.update(kind=INSIGHT_KIND, typing_status="reviewed_final", insight_selectable=True)
     return {"mechanics": {INSIGHT_ID: row}}
 
 
