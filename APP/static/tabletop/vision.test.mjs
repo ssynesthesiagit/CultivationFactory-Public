@@ -6,6 +6,7 @@ import {perceivedCells, perceivedObjects, perceivedCreatures, tokenHiddenByFog, 
 import {tableObjectTokens} from './object-presentation.js?v=rel6-2';
 import {createViewerStore, resolveViewerIdentity} from './viewer-identity.js';
 import {heightFeet, flightText} from './flight-ui.js';
+import {combineLightPayloads} from './light_layer.js';
 
 test('fog combines only the selected viewers server perception', () => {
   const owner = {entity_id: 'owner'}, foe = {entity_id: 'foe'};
@@ -66,12 +67,12 @@ test('actual renderTokens sends visible fallen tokens and fogged items to the bo
   viewerStore.bindPlayer(app.matchId, ['viewer']);
   const currentViewer = () => resolveViewerIdentity(viewerStore.read(app.matchId), rows, {seats: {}});
   let tokens, fogArgs;
-  const board = {map: {width: 3}, setTokens: rows => {tokens = rows;}, setFog: (...args) => {fogArgs = args;}, setRoofView() {}, setRemembered() {}};
+  const board = {map: {width: 3}, setTokens: rows => {tokens = rows;}, setFog: (...args) => {fogArgs = args;}, setRoofView() {}, setRemembered() {}, setLight() {}};
   const bindings = {app, board, presentation: () => ({}), tokenLabels: () => new Map(),
     visibility: () => seen, fogGeometry: () => ({polygons: [{points: [[0, 0], [1, 0], [0, 1]]}], blockers: []}),
     actors: () => rows, tokenGeometry: () => ({width: 1, height: 1}),
     unseenByViewers: actor => tokenHiddenByFog(actor, viewers, perception),
-    tokenSensePresentation, fogAudience: () => viewers,
+    tokenSensePresentation, combineLightPayloads, fogAudience: () => viewers,
     heightFeet, flightText, TEAM_HEX: ['white'], teamIndex: () => 0, isManualActor: () => true,
     currentViewer, isOwnedActor: actor => currentViewer().isOwned(actor), isGMView: () => false,
     roofAudience: () => viewers, reconcileViewerIdentity: () => false, resumeViewerDialogs() {},
