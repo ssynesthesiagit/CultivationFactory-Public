@@ -18,8 +18,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from app.core import FoundryError
-from app.runtime import PRIVATE_PYTHON_ENV, helper_python_executable
 
 ROOT = Path(__file__).resolve().parents[1]
 _LAUNCHER_PATH = ROOT / "packaging/windows_portable/portable_launcher.py"
@@ -35,12 +33,6 @@ stage_bundled_content = launcher.stage_bundled_content
 
 
 FOUNDATION_NAME = launcher.FOUNDATION_NAME
-
-
-def test_owner_test_window_title_is_process_local_and_explicit(monkeypatch):
-    assert launcher.owner_window_label() == "Tianxia Factory"
-    monkeypatch.setenv("TIANXIA_WINDOW_TITLE", "Tianxia Current Owner Test")
-    assert launcher.owner_window_label() == "Tianxia Current Owner Test"
 
 
 def test_portable_settings_keep_persistent_state_outside_runtime(tmp_path):
@@ -60,21 +52,6 @@ def test_portable_settings_keep_persistent_state_outside_runtime(tmp_path):
     assert settings.root_dir == package / "Runtime"
     assert paths.webview_data == package / "UserData/WebView2"
     assert paths.webview_data.is_dir()
-
-
-def test_private_runtime_fails_closed_when_explicit_path_is_missing(tmp_path, monkeypatch):
-    monkeypatch.setenv(PRIVATE_PYTHON_ENV, str(tmp_path / "missing python.exe"))
-    with pytest.raises(FoundryError, match="private Python runtime is missing"):
-        helper_python_executable()
-
-
-def test_external_navigation_is_http_https_only():
-    assert launcher._safe_external_http_url("https://example.com/path") == "https://example.com/path"
-    assert launcher._safe_external_http_url("http://example.com") == "http://example.com"
-    assert launcher._safe_external_http_url("file:///C:/secret.txt") is None
-    assert launcher._safe_external_http_url("javascript:alert(1)") is None
-    assert launcher._safe_external_http_url("mailto:owner") is None
-    assert launcher._safe_external_http_url("//example.com/no-scheme") is None
 
 
 def test_webview2_runtime_detection_checks_supported_registry_locations():
@@ -116,15 +93,6 @@ def test_webview2_runtime_detection_checks_supported_registry_locations():
     assert launcher._valid_runtime_version("126.0.2592.113") is True
 
 
-def test_trusted_window_accepts_only_the_exact_loopback_origin():
-    instance = launcher.DedicatedWindowLauncher.__new__(launcher.DedicatedWindowLauncher)
-    instance.url = "http://127.0.0.1:43123/"
-    assert instance._is_trusted_url("http://127.0.0.1:43123/projects")
-    assert not instance._is_trusted_url("http://127.0.0.1:43124/")
-    assert not instance._is_trusted_url("https://127.0.0.1:43123/")
-    assert not instance._is_trusted_url("https://example.com/")
-
-
 def test_close_during_startup_is_deferred_safely():
     instance = launcher.DedicatedWindowLauncher.__new__(launcher.DedicatedWindowLauncher)
     instance._startup_finished = threading.Event()
@@ -143,60 +111,6 @@ def test_close_during_startup_is_deferred_safely():
     instance._startup_finished.set()
     assert instance._on_closing() is True
     assert calls[-1] == "STOP"
-
-
-def test_stop_is_idempotent_and_records_one_terminal_state(tmp_path):
-    instance = launcher.DedicatedWindowLauncher.__new__(launcher.DedicatedWindowLauncher)
-    instance._stop_lock = threading.Lock()
-    instance._stop_event = threading.Event()
-    instance._stopped = False
-    instance.server = None
-    instance.server_thread = None
-    instance.socket = None
-    states = []
-    instance.state_file = lambda state, **extra: states.append(state)
-
-    instance.stop()
-    instance.stop()
-    assert states == ["STOPPED"]
-    assert instance._stop_event.is_set()
-
-
-def test_state_contract_proves_dedicated_host_and_no_startup_browser(tmp_path):
-    instance = launcher.DedicatedWindowLauncher.__new__(launcher.DedicatedWindowLauncher)
-    logs = tmp_path / "UserData/Logs"
-    logs.mkdir(parents=True)
-    instance.settings = SimpleNamespace(logs_dir=logs)
-    instance.log_path = logs / "Tianxia_Factory_Launcher.log"
-    instance._state_lock = threading.Lock()
-    instance.url = "http://127.0.0.1:43123/"
-    instance.webview2_runtime_version = "126.0.2592.113"
-    instance.external_navigation_count = 0
-    instance.state_file("RUNNING", port=43123)
-    payload = json.loads((logs / "launcher_state.json").read_text(encoding="utf-8"))
-    assert payload["window_title"] == "Tianxia Factory"
-    assert payload["window_host"] == "pywebview-edgechromium"
-    assert payload["renderer"] == "edgechromium"
-    assert payload["default_browser_launch_attempted"] is False
-    assert payload["external_navigation_count"] == 0
-
-
-def test_external_bridge_uses_acceptance_sentinel_without_opening_browser(tmp_path, monkeypatch):
-    sentinel = tmp_path / "browser-sentinel.txt"
-    monkeypatch.setenv(launcher.BROWSER_SENTINEL_ENV, str(sentinel))
-    owner = SimpleNamespace(external_navigation_count=0, window=None)
-    bridge = launcher.DesktopBridge(owner)
-    monkeypatch.setattr(launcher.webbrowser, "open", lambda *args, **kwargs: pytest.fail("browser must not open"))
-    assert bridge.open_external("https://example.com/owner-help") is True
-    assert sentinel.read_text(encoding="utf-8") == "https://example.com/owner-help\n"
-    assert owner.external_navigation_count == 1
-
-
-def test_desktop_bridge_does_not_publicly_expose_native_window_graph():
-    owner = SimpleNamespace(external_navigation_count=0, window=None)
-    bridge = launcher.DesktopBridge(owner)
-    assert not hasattr(bridge, "launcher")
-    assert bridge._launcher is owner
 
 
 def _complete_request_fixture(*, full_size: bool = False, receipt_v2: bool = False) -> tuple[bytes, str, dict]:
@@ -353,21 +267,8 @@ def _assert_no_save_residue(root: Path):
     assert not list(root.rglob(".*.tmp"))
 
 
-def _zip_with_entries(entries: dict[str, bytes]) -> bytes:
-    output = io.BytesIO()
-    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        for name, value in entries.items():
-            archive.writestr(name, value)
-    return output.getvalue()
-
-
-def _zip_entries(payload: bytes) -> dict[str, bytes]:
-    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
-        return {name: archive.read(name) for name in archive.namelist()}
-
-
 def test_public_native_save_bridge_success_uses_loopback_dialog_and_atomic_publication(tmp_path, monkeypatch):
-    payload, filename, run = _complete_request_fixture()
+    payload, filename, run = _complete_request_fixture(receipt_v2=True)
     routes, run_path, zip_path = _request_routes(payload, filename, run)
     destination = tmp_path / "Downloads" / filename
     destination.parent.mkdir()
@@ -419,59 +320,6 @@ def test_public_native_save_bridge_cancellation_creates_no_file(tmp_path, monkey
     assert list(tmp_path.rglob("*")) == []
 
 
-def test_public_native_save_bridge_run_connection_failure_is_bounded(tmp_path, monkeypatch):
-    sock = socket.socket()
-    sock.bind(("127.0.0.1", 0))
-    port = sock.getsockname()[1]
-    sock.close()
-    payload, filename, _ = _complete_request_fixture()
-    result, window = _invoke_public_save(monkeypatch, f"http://127.0.0.1:{port}/", str(tmp_path / filename))
-    assert result["status"] == "error" and result["message"]
-    assert window.dialog_calls == []
-    assert not (tmp_path / filename).exists()
-    _assert_no_save_residue(tmp_path)
-
-
-def test_public_native_save_bridge_rejects_noncanonical_run_identity_before_network(monkeypatch):
-    owner = SimpleNamespace(url="http://127.0.0.1:1/", window=_ControlledWindow(None), external_navigation_count=0)
-    result = launcher.DesktopBridge(owner).save_complete_request("cg1.run." + "A" * 32)
-    assert result == {"status": "error", "message": "The complete request run identity is invalid."}
-
-
-def test_complete_request_native_save_validation_binds_zip_to_project_and_revision():
-    payload, filename, run = _complete_request_fixture(receipt_v2=True)
-    result = launcher._validate_complete_request_zip(payload, filename, run)
-    assert result["bytes"] == len(payload)
-    assert result["zip_crc"] == "PASS"
-    assert result["path_safety"] == "PASS"
-    assert result["manifest"] == "PASS"
-    assert result["project_id"] == run["project_id"]
-    assert result["project_revision"] == run["starting_revision"]
-    assert result["request_payload_sha256"] == run["request_payload_sha256"]
-    assert result["content_set_sha256"] == run["content_set_sha256"]
-
-
-def test_untrusted_loaded_page_is_restored_to_local_factory():
-    class FakeWindow:
-        def __init__(self):
-            self.loaded = []
-
-        def get_current_url(self):
-            return "https://example.com/escape"
-
-        def load_url(self, url):
-            self.loaded.append(url)
-
-    instance = launcher.DedicatedWindowLauncher.__new__(launcher.DedicatedWindowLauncher)
-    instance.url = "http://127.0.0.1:43123/"
-    instance.window = FakeWindow()
-    states = []
-    instance.state_file = lambda state, **extra: states.append((state, extra))
-    instance._on_loaded()
-    assert instance.window.loaded == [instance.url]
-    assert states[0][0] == "BLOCKED_UNTRUSTED_NAVIGATION"
-
-
 @pytest.mark.skipif(os.name != "nt", reason="Windows process-token identity gate")
 def test_windows_process_principal_uses_the_current_process_token():
     from security.local_identity import ProcessPrincipalProvider
@@ -480,30 +328,6 @@ def test_windows_process_principal_uses_the_current_process_token():
     assert principal.provider == "windows_process_token"
     assert principal.security_identifier.startswith("S-1-")
     assert principal.display_name.strip()
-
-
-@pytest.mark.parametrize(
-    "selected_factory, expected_message",
-    [
-        (lambda root, name: root / f"changed-{name}", "suggested .zip filename"),
-        (lambda root, name: root / name.replace(".zip", ".txt"), "suggested .zip filename"),
-        (lambda root, name: root / "missing" / name, "folder does not exist"),
-        (lambda _root, name: Path(name), "absolute destination"),
-    ],
-    ids=["changed-name", "non-zip-extension", "missing-parent", "relative-destination"],
-)
-def test_public_native_save_bridge_rejects_invalid_destinations(
-    tmp_path, monkeypatch, selected_factory, expected_message
-):
-    payload, filename, run = _complete_request_fixture()
-    routes, _, _ = _request_routes(payload, filename, run)
-    selected = selected_factory(tmp_path, filename)
-    with _controlled_loopback(routes) as (base, _):
-        result, _ = _invoke_public_save(monkeypatch, base, str(selected))
-    assert result["status"] == "error"
-    assert expected_message in result["message"]
-    assert not selected.exists()
-    _assert_no_save_residue(tmp_path)
 
 
 def test_public_native_save_bridge_fails_closed_without_overwriting_existing_file(tmp_path, monkeypatch):

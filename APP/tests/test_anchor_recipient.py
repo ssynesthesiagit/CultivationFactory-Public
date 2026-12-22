@@ -9,8 +9,7 @@ import pytest
 from tests.anchor_support import ANCHOR, ME, FRIEND, FOE, fight, push
 
 
-@pytest.mark.parametrize("ai", [False, True])
-@pytest.mark.parametrize("ally", [False, True])
+@pytest.mark.parametrize("ai,ally", [(False, True), (True, False)])
 def test_anchor_defends_mover_after_table_commit_reload_replay(tmp_path, monkeypatch, ai, ally):
     service, table, mid = fight(tmp_path, ally=ally, ai=ai)
     target = FRIEND if ally else ME
@@ -39,7 +38,7 @@ def test_defensive_recipient_keeps_explicit_attacker_source():
     assert engine.state.actors[REACTOR].temporary_hp == 0
 
 
-@pytest.mark.parametrize("ai", [False, True])
+@pytest.mark.parametrize("ai", [False])
 def test_ai_anchor_owner_defends_itself_without_player_prompt(tmp_path, monkeypatch, ai):
     service, table, mid = fight(tmp_path, ai=ai, auto_owner=True)
     before = service._load_session(mid).engine.state

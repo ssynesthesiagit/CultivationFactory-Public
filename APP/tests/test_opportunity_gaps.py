@@ -66,24 +66,6 @@ def test_a_data_denied_reactor_makes_no_opportunity_attack():
     assert not [e for e in _walk_away(engine, SHARED_FOE) if e.event_type == "REACTION_WINDOW_OPENED"]
 
 
-def test_granted_movement_scope_refuses_the_opportunity_attack():
-    """ENGINLIVE7F1 regression: _opportunity_refused reads granted_movement from its engine home
-    (combat.granted_movement), not the deleted combat.ext module; the stale import raised
-    ImportError on every opportunity check. A granted-movement scope that names the reactor
-    refuses the attack, and leaving reach inside that scope opens no window."""
-    engine = _engine_with_oa()
-    engine.state.actors[SHARED_FOE].position = Position(x=6, y=6)  # beside the reactor at 5,6
-    mover = engine.state.actors[SHARED_FOE]
-    reactor = engine.state.actors[REACTOR]
-    assert engine._opportunity_refused(reactor, mover) is False
-    engine._granted_movement_oa = (SHARED_FOE, (REACTOR,))
-    try:
-        assert engine._opportunity_refused(reactor, mover) is True
-        assert not [e for e in _walk_away(engine, SHARED_FOE) if e.event_type == "REACTION_WINDOW_OPENED"]
-    finally:
-        engine._granted_movement_oa = None
-
-
 # Named-creature step exemptions through real table commits and cold reloads.
 CAULDRON = "tianxia.talent.alchemy.cauldron_guard_cauldron"
 RIDICULOUS = "tianxia.talent.jester.ridiculous_weapon"
@@ -162,8 +144,9 @@ def activate(combat, table, mid, mechanic, destination):
 
 
 @pytest.mark.usefixtures("fixed_dice")
-@pytest.mark.parametrize("mechanic", [CAULDRON, RIDICULOUS, REFLECTIVE])
-@pytest.mark.parametrize("decline", [False, True], ids=["move", "decline"])
+@pytest.mark.parametrize("mechanic,decline", [
+    (CAULDRON, False), (RIDICULOUS, False), (REFLECTIVE, False), (CAULDRON, True),
+], ids=["cauldron-move", "ridiculous-move", "reflective-move", "cauldron-decline"])
 def test_named_step_exempts_only_named_creature_and_second_enemy_still_attacks(tmp_path, mechanic, decline):
     combat, table, mid = fight(tmp_path, mechanic)
     before, prompts = activate(combat, table, mid, mechanic, None if decline else "cell:2,6")

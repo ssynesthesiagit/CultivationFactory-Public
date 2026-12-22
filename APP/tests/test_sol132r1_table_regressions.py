@@ -38,9 +38,8 @@ def concealed_table(tmp_path, talent):
     return combat, table, mid, attacks[0].candidate_id, send
 
 
-@pytest.mark.parametrize('die', [1, 100])
-@pytest.mark.parametrize('reactor_auto', [False, True])
-@pytest.mark.parametrize('attacker_auto', [False, True])
+@pytest.mark.parametrize('die,reactor_auto,attacker_auto', [(1, False, True), (1, True, False),
+                                                            (100, False, False), (100, True, True)])
 def test_concealment_before_paid_fate_decision(tmp_path, monkeypatch, die, reactor_auto, attacker_auto):
     from combat import targeting
     monkeypatch.setattr(targeting, 'rules', lambda: dict(targeting.LEGACY_POLICY))

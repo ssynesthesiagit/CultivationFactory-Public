@@ -34,12 +34,6 @@ def events(engine, kind, source=None):
             and (source is None or e.source_definition_id == source)]
 
 
-def test_first_named_hit_wording_is_deferred_for_any_method():
-    from factory_authoring.typed_structure import mark_deferred
-    effect = {"type": "extra_damage", "evidence": "Your first Example Method hit each turn deals additional fire damage equal to 1d8."}
-    assert mark_deferred([effect])[0]["deferred"] is True
-
-
 # Downburst's failed-save descent and knockdown ("is pushed to the ground, and
 # falls Prone if it is on a surface") came from the retired Air add-on's
 # air_downburst_descent (reference/addons/combat/ext/air_currents.py), so the

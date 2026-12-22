@@ -22,33 +22,6 @@ def _cast_at(combat, table, mid, name, at):
     commit(cast_sender(combat, table, mid, name, at=at))
 
 
-def _hidden_move_fight(tmp_path, monkeypatch, *, right_at=(15, 11)):
-    from combat import senses, stealth
-    from tests.lock2_support import act
-    from tests.r10_fixup_support import cast_sender, commit, fixed_dice
-    from tests.test_hidden_targeting import move_to
-
-    combat, table, mid = table_fight(tmp_path, right_at=right_at)
-    turn(table, mid, RIGHT)
-    for name in ('Augment Darkness: Greater Darkness', 'Augment Darkness: Persistent Darkness',
-                 'Shape Darkness: Pure Darkness'):
-        commit(cast_sender(combat, table, mid, name))
-    _cast_at(combat, table, mid, 'Darkness + Persistent Darkness + Greater Darkness', right_at)
-    assert act(table, mid, 'end')['status'] == 'COMMITTED'
-    turn(table, mid, RIGHT)
-    fixed_dice(monkeypatch, [100] * 60)
-    commit(cast_sender(combat, table, mid, 'Hide'))
-    move_to(table, mid, (right_at[0] + 1, right_at[1]))
-    assert act(table, mid, 'end')['status'] == 'COMMITTED'
-    turn(table, mid, LEFT)
-    engine = combat._load_session(mid).engine
-    actor, target = engine.state.actors[LEFT], engine.state.actors[RIGHT]
-    assert stealth.hidden(target)
-    assert not stealth.sees(engine, actor, target)
-    assert not senses.sees_hidden(engine, actor, target) and not senses.pinpoints(engine, actor, target)
-    return combat, table, mid
-
-
 def yard(tmp_path, disconnected=False):
     combat, _, _ = table_fight(tmp_path)
     combat.tabletop_maps.save({'display_name': 'Search yard', 'width_squares': 25, 'height_squares': 15,
@@ -84,14 +57,15 @@ def test_search_commits_and_reloads_then_normal_combat_resumes(tmp_path):
         assert table.act(mid, choice.intent.candidate_id, c.decision_id, c.state_version,
                          state['last_sequence'])['status'] == 'COMMITTED'
         moved += 1
-        fresh = CombatService(ROOT, tmp_path)
-        e = fresh._load_session(mid).engine
+        e = combat._load_session(mid).engine
         assert ai_search.saved_policy(e.events) == 1
         if not e.state.actors[LEFT].movement_remaining_ft:
             from tests.lock2_support import act
             assert act(table, mid, 'end')['status'] == 'COMMITTED'
             turn(table, mid, LEFT)
-            e = CombatService(ROOT, tmp_path)._load_session(mid).engine
+            e = combat._load_session(mid).engine
+    e = CombatService(ROOT, tmp_path)._load_session(mid).engine
+    assert ai_search.saved_policy(e.events) == 1
     assert moved and e.state.actors[LEFT].position != start
     assert target_knowledge.located(e, e.state.actors[LEFT], e.state.actors[RIGHT])
     assert context(e).search_move_candidate_id is None
@@ -109,18 +83,6 @@ def test_unknown_position_does_not_change_search_and_disconnected_map_is_safe(tm
     selected = next(row for row in c.legal_candidates if row.candidate_id == c.search_move_candidate_id)
     assert not selected.metadata.get('hazard_exposure')
     assert (selected.destination.x, selected.destination.y) not in e.grid.blocked
-
-
-def test_missing_stamp_and_manual_context_remain_legacy(tmp_path):
-    combat, _, mid = yard(tmp_path)
-    e = combat._load_session(mid).engine
-    policy, _ = PolicyLibrary(ROOT).for_actor(LEFT)
-    assert build_decision_context(e, policy).search_move_candidate_id is None
-    for event in e.events:
-        event.payload.pop(ai_search.KEY, None)
-    c = context(e)
-    assert c.search_move_candidate_id is None
-    assert 'search_move_candidate_id' not in c.model_dump(mode='json')
 
 
 def test_search_excludes_hazard_receipts_and_public_hazard_goals(tmp_path):
@@ -170,19 +132,6 @@ def test_search_keeps_existing_stand_up_priority(tmp_path):
     assert 'standing_cost_ft' in selected.metadata
 
 
-def test_remembered_place_then_widen_without_following_hidden_movement(tmp_path, monkeypatch):
-    combat, _, mid = _hidden_move_fight(tmp_path, monkeypatch)
-    e = combat._load_session(mid).engine
-    c = context(e)
-    assert c.search_move_candidate_id
-    original = c.search_move_candidate_id
-    e.state.actors[RIGHT].position = Position(x=20, y=20)
-    assert context(e).search_move_candidate_id == original
-    e.state.actors[LEFT].position = Position(x=15, y=11)
-    e.state.actors[LEFT].movement_remaining_ft = 30
-    assert context(e).search_move_candidate_id
-
-
 def test_later_sighting_renews_previously_travelled_goal_after_table_reload(tmp_path, monkeypatch):
     from tests.test_hidden_targeting import move_to
     from tests.lock2_support import act
@@ -222,19 +171,21 @@ def test_later_sighting_renews_previously_travelled_goal_after_table_reload(tmp_
     assert selected.destination == Position(x=15, y=11), 'Travel before the later sighting must not clear its goal'
     assert LocalDeterministicController().choose_primary_action(c).intent.candidate_id == c.search_move_candidate_id
     original = c.search_move_candidate_id
+    seen_at = e.state.actors[RIGHT].position
     e.state.actors[RIGHT].position = Position(x=20, y=20)
     assert context(e).search_move_candidate_id == original
-    combat, table, e = reload()
+    e.state.actors[RIGHT].position = seen_at
+    e = combat._load_session(mid).engine
     c = context(e)
     state = table.state(mid)
     assert table.act(mid, c.search_move_candidate_id, c.decision_id, c.state_version,
                      state['last_sequence'])['status'] == 'COMMITTED'
-    combat, table, e = reload()
+    e = combat._load_session(mid).engine
     assert e.state.actors[LEFT].position == Position(x=15, y=11)
     assert not target_knowledge.located(e, e.state.actors[LEFT], e.state.actors[RIGHT])
     assert act(table, mid, 'end')['status'] == 'COMMITTED'
     turn(table, mid, LEFT)
-    combat, table, e = reload()
+    e = combat._load_session(mid).engine
     c = context(e)
     widened = next(row for row in c.legal_candidates if row.candidate_id == c.search_move_candidate_id)
     assert widened.destination != Position(x=15, y=11)

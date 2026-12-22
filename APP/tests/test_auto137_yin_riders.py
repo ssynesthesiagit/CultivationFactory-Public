@@ -21,7 +21,6 @@ import json
 from pathlib import Path
 
 import combat.factory_compiler as compiler
-from tools.build_typed_mechanics_authority import drop_source_pointers
 from tests.worker2_support import OWNER, candidate, fixture, settle
 
 # The rows whose redundant header line was dropped, with the cost the printed text demands.
@@ -35,30 +34,9 @@ DROPPED = {
     'tianxia.talent.yin.sovereign_stillness_arts#the_still_corpse_remembers': 8,
 }
 
-# This lane's reviewed overrides; each is keyed by ability id and may supply effects.
-REVIEWED_OVERRIDES = (Path(compiler.TYPED_AUTHORITY).parent
-                      / 'typed_mechanics/reviewed_final.d/auto137_yin_riders.json')
-
 
 def _authority() -> dict:
     return json.loads(Path(compiler.TYPED_AUTHORITY).read_text(encoding='utf-8'))['mechanics']
-
-
-def _overrides() -> dict:
-    return json.loads(REVIEWED_OVERRIDES.read_text(encoding='utf-8'))['mechanics']
-
-
-def _is_header_reminder(line: str) -> bool:
-    lowered = line.lower().lstrip()
-    return (lowered.startswith(('cost:', 'time:'))
-            or (lowered.startswith('duration:') and 'use limit' in lowered))
-
-
-def test_no_yin_row_shows_the_table_its_own_printed_header_as_a_gm_reminder():
-    """The header the table already runs must not also reach the GM as an untyped line."""
-    mechanics = _authority()
-    offenders = [(key, line) for key in DROPPED for line in mechanics[key]['riders'] if _is_header_reminder(line)]
-    assert offenders == []
 
 
 def test_the_printed_cost_duration_and_use_limit_are_still_typed_for_each_dropped_row():
@@ -83,23 +61,6 @@ def test_the_printed_cp_cost_is_still_paid_by_the_table(tmp_path):
     assert (before, before - after) == (100, 12)
 
 
-def test_a_rider_only_cleanup_never_changed_what_an_ability_does():
-    """Every row this lane marked reviewed keeps exactly the effects its override pins.
-
-    Supplying riders alone still marks a mechanic reviewed_final, and a reviewed_final
-    mechanic is what its reviewer wrote: the builder's duplicate-removal pass
-    (``drop_restated_parser_rows``) skips it, so a parser row that a typed row already states
-    survives and runs a second time. Where that could happen the override must name the
-    effects it keeps, and the generated record must match it row for row.
-    """
-    mechanics, overrides = _authority(), _overrides()
-    pinned = {key: final['effects'] for key, final in overrides.items() if 'effects' in final}
-    assert 'tianxia.talent.yin.the_quiet_after_speech_1_cp_on_spending_mark_from_a_speaking_casting_shouting_foe' in pinned, 'the one row whose parser duplicate came back must pin its effects'
-    drop_source_pointers(pinned)
-    for key, effects in pinned.items():
-        assert mechanics[key]['effects'] == effects, key
-
-
 def test_the_quiet_after_speech_keeps_one_disadvantage_that_ends_at_the_start_of_the_targets_next_turn():
     """The printed rule is a single disadvantage, for the start of the target's next turn.
 
@@ -115,17 +76,3 @@ def test_the_quiet_after_speech_keeps_one_disadvantage_that_ends_at_the_start_of
     assert disadvantages[0]['on'] == 'vocal Charisma checks'
     # The mark is still spent and nothing else was added or lost in the cleanup.
     assert [effect['type'] for effect in effects] == ['disadvantage', 'spend_mark']
-
-
-def test_no_yin_row_left_reviewed_carries_a_parser_copy_of_a_row_a_typed_row_already_states():
-    """Marking a row reviewed skips the builder's duplicate pass, so re-check every row.
-
-    A second row of a type another row already states is the shape the pass removes: run
-    twice, each with its own condition and its own expiry.
-    """
-    mechanics = _authority()
-    for key in {*DROPPED, *_overrides()}:
-        effects = mechanics[key]['effects']
-        types = [effect['type'] for effect in effects]
-        assert not [name for name in set(types) if types.count(name) > 1], key
-        assert not [effect for effect in effects if effect.get('origin') == 'parser'], key

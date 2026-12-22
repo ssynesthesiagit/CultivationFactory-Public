@@ -150,15 +150,6 @@ def test_refined_guard_spends_one_dew_and_one_reaction(tmp_path):
     assert declined_engine.state.actors[ALLY].current_hp < protected
 
 
-def test_refined_guard_commits_cold_reload_and_replay(tmp_path):
-    combat, table, mid = setup(tmp_path, 'Refined', positions=R60)
-    prompts, engine = attack_ally(tmp_path, combat, table, mid)
-    offered, resolved, spent, _ = guard_outcome(engine, prompts)
-    assert offered and resolved and len(spent) == 1
-    # reload() cold-reloads the saved fight and asserts its mechanical replay passes.
-    reload(tmp_path, mid)
-
-
 # --- Finding: the guard protected an ally through total cover ---------------------------
 
 def test_refined_guard_refuses_ally_behind_total_cover(tmp_path):

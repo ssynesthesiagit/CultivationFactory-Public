@@ -45,38 +45,3 @@ def test_hover_card_scrolls_stays_put_and_owns_its_own_id():
 
 def test_map_card_dismissal_and_two_cards_in_one_document():
     _node_test("tests/hovercard_board_dom.test.mjs", assets=BOARD_RUNTIME_ASSETS)
-
-
-def test_board_snapshot_reports_missing_runtime_asset_before_starting_node(monkeypatch, tmp_path):
-    monkeypatch.setitem(_node_test.__globals__, "APP", tmp_path)
-
-    def unexpected_node(*args, **kwargs):
-        pytest.fail("Node must not start with an incomplete board snapshot")
-
-    monkeypatch.setattr(subprocess, "run", unexpected_node)
-    with pytest.raises(AssertionError, match=r"Missing board runtime asset: static/tabletop/art-kit\.js"):
-        test_map_card_dismissal_and_two_cards_in_one_document()
-
-
-def test_compact_node_failure_keeps_the_module_load_cause(monkeypatch):
-    output = ("TAP version 13\nnot ok 1 - /snapshot/hovercard_board_dom.test.mjs\n"
-              "  error: \"Cannot find module '/snapshot/art-kit.js' imported from /snapshot/wall-art.js\"\n")
-    monkeypatch.setattr(subprocess, "run", lambda *a, **kw:
-                        subprocess.CompletedProcess(a[0], 1, stdout=output, stderr=""))
-    with pytest.raises(AssertionError) as failure:
-        _node_test("tests/hovercard_board_dom.test.mjs")
-    first_line = str(failure.value).splitlines()[0]
-    assert "Cannot find module '/snapshot/art-kit.js'" in first_line
-
-
-def test_node_wrapper_supports_runners_without_the_isolation_flag(monkeypatch):
-    # The private CI runner's Node rejects --test-isolation=none before loading
-    # any test. These invocations already select one file; default isolation is
-    # sufficient. Model the observed rejection without requiring a second Node.
-    def legacy_node(command, **kwargs):
-        rejected = "--test-isolation=none" in command
-        return subprocess.CompletedProcess(command, 9 if rejected else 0, stdout="",
-                                           stderr="node: bad option: --test-isolation=none" if rejected else "")
-
-    monkeypatch.setattr(subprocess, "run", legacy_node)
-    _node_test("tests/hovercard_board_dom.test.mjs")

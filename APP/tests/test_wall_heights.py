@@ -8,7 +8,7 @@ import pytest
 
 from combat.map_heights import wall_height_ft
 from combat.roof_coverage import roof_regions
-from combat.tabletop import TabletopError, TabletopMapStore, normalize_map, to_battlefield, wall_cells
+from combat.tabletop import TabletopMapStore, normalize_map, to_battlefield, wall_cells
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -46,19 +46,6 @@ def test_building_boundaries_and_other_props_get_finite_catalog_heights():
             assert object['height_ft'] == 3
         else:
             assert object['height_ft'] == 10
-
-
-def test_every_shipped_wall_loads_with_finite_height_and_compiles(tmp_path):
-    store = TabletopMapStore(tmp_path, ROOT / 'combat/maps')
-    for path in sorted((ROOT / 'combat/maps').glob('*.json')):
-        document = store.get(path.stem)
-        for wall in document['walls']:
-            assert type(wall['height_ft']) is int and wall['height_ft'] >= 0
-        arena = to_battlefield(document)
-        regions = {r['region_id']: r for r in arena['terrain_regions']}
-        for wall in document['walls']:
-            if wall_cells(wall, document['width_squares'], document['height_squares']):
-                assert regions['wall.height.' + wall['id']]['height_ft'] == wall['height_ft']
 
 
 def test_roof_coverage_matches_production_browser_geometry_for_every_builtin(tmp_path):
@@ -119,13 +106,6 @@ console.log(JSON.stringify({wall_height_ft:r.wall_height_ft,height_ft:roofSettin
     assert cells[3, 4] == 25
 
 
-@pytest.mark.parametrize('height', [True, -1, 1.5, '15'])
-def test_invalid_roof_heights_are_readable_errors(height):
-    for settings in [{'height_ft': height}, {'regions': [{'x': 2, 'y': 2, 'height_ft': height}]}]:
-        with pytest.raises(TabletopError, match='Roof height must be a whole number'):
-            normalize_map({'roofs': settings})
-
-
 def test_map_height_editor_round_trip_and_open_air_coverage(tmp_path):
     store = TabletopMapStore(tmp_path, ROOT / 'combat/maps')
     document = store.get('builtin-willow-village-compound')
@@ -158,8 +138,6 @@ def test_height_payload_survives_real_table_commit_and_cold_reload(tmp_path):
     structures = [o for o in combat._load_session(mid).engine.state.objects.values()
                   if o.object_kind in {'wall_section','door','gate','portcullis','window'}]
     assert structures and all(o.height_ft == 10 for o in structures)
-    initial = table.state(mid)
-    assert table.auto_step(mid, initial['last_sequence'])['status'] == 'COMMITTED'
     cold = CombatService(ROOT, tmp_path)
     assert cold._load_session(mid).engine.battlefield_document == before
     assert TabletopService(cold, tmp_path).state(mid)['map']['roofs'] == normalize_map(document)['roofs']

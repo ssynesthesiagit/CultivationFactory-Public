@@ -176,43 +176,33 @@ test('SOL187 fix: keyboard focus alone opens a fresh, closed card', () => {
 
 // SOL211: production creates a page card and a board card in the same document.
 // Re-run the real row renderer and delegated setup, including glossary/native help.
-for (const renders of [1, 3]) {
-  test(`SOL211: one popup after ${renders} sheet render(s), even with glossary and a map card`, () => {
-    const {doc, row, card, fire} = setup();
-    const parent = new Element(); parent.setAttribute('title', 'Resonance');
-    doc.body.replaceChildren(parent, card.node); parent.append(row);
-    const mapCard = createHoverCard({doc, win: {innerWidth: 1100, innerHeight: 900}});
-    const token = new Element('button'); parent.append(token);
-    mapCard.open({trigger: token, build: node => { node.textContent = 'Map creature'; }});
-    let current = row;
-    for (let i = 1; i < renders; i++) {
-      const ctx = vm.createContext({document: doc, Node: Element, actionHoverText, actionTipCard, cleanRules, stripMarks, uniqueRuleBlocks, layoutText});
-      vm.runInContext(fixture.source, ctx);
-      current = vm.runInContext('actionRow(row)', ctx);
-      parent.replaceChildren(current);
-      installGlossary(doc);
-      bindTipTargets(card, doc, {setTimer: fn => { fn(); return 1; }, clearTimer() {}, glossary: text => glossaryDefinitions(text, false)});
-    }
-    fire('pointerover', current.children[0]);
-    const visible = doc.body.querySelectorAll('.tt-hovercard').filter(node => !node.hidden);
-    assert.equal(visible.length, 1, 'exactly one custom popup, including the previous map card');
-    assert.equal(visible[0], card.node);
-    // A blank title blocks inheritance; removing it exposes the container's native popup.
-    let native = current.children[0];
-    while (native && !native.hasAttribute('title')) native = native.parentElement;
-    assert.equal(native?.getAttribute('title') || '', '', 'no inherited native/glossary popup');
-    assert.equal((doc.listeners.pointerover || []).length, 2, 'one glossary and one custom-card listener after renders');
-    assert.equal(current.getAttribute('aria-describedby'), card.node.id);
-    assert.match(card.node.textContent, /A test lantern glows around the bearer/);
-  });
-}
-
-test('SOL211: glossary and delegated tooltip setup are idempotent', () => {
-  const {doc, card} = setup();
-  installGlossary(doc); installGlossary(doc);
-  bindTipTargets(card, doc); bindTipTargets(card, doc);
-  assert.equal(doc.listeners.pointerover.length, 2);
-  assert.equal(doc.listeners.focusin.length, 2);
+test('SOL211: one popup after 3 sheet render(s), even with glossary and a map card', () => {
+  const {doc, row, card, fire} = setup();
+  const parent = new Element(); parent.setAttribute('title', 'Resonance');
+  doc.body.replaceChildren(parent, card.node); parent.append(row);
+  const mapCard = createHoverCard({doc, win: {innerWidth: 1100, innerHeight: 900}});
+  const token = new Element('button'); parent.append(token);
+  mapCard.open({trigger: token, build: node => { node.textContent = 'Map creature'; }});
+  let current = row;
+  for (let i = 1; i < 3; i++) {
+    const ctx = vm.createContext({document: doc, Node: Element, actionHoverText, actionTipCard, cleanRules, stripMarks, uniqueRuleBlocks, layoutText});
+    vm.runInContext(fixture.source, ctx);
+    current = vm.runInContext('actionRow(row)', ctx);
+    parent.replaceChildren(current);
+    installGlossary(doc);
+    bindTipTargets(card, doc, {setTimer: fn => { fn(); return 1; }, clearTimer() {}, glossary: text => glossaryDefinitions(text, false)});
+  }
+  fire('pointerover', current.children[0]);
+  const visible = doc.body.querySelectorAll('.tt-hovercard').filter(node => !node.hidden);
+  assert.equal(visible.length, 1, 'exactly one custom popup, including the previous map card');
+  assert.equal(visible[0], card.node);
+  // A blank title blocks inheritance; removing it exposes the container's native popup.
+  let native = current.children[0];
+  while (native && !native.hasAttribute('title')) native = native.parentElement;
+  assert.equal(native?.getAttribute('title') || '', '', 'no inherited native/glossary popup');
+  assert.equal((doc.listeners.pointerover || []).length, 2, 'one glossary and one custom-card listener after renders');
+  assert.equal(current.getAttribute('aria-describedby'), card.node.id);
+  assert.match(card.node.textContent, /A test lantern glows around the bearer/);
 });
 
 test('SOL211: custom sheet help blocks inherited native titles without removing unrelated help', () => {

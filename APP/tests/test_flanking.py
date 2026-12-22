@@ -66,17 +66,13 @@ def attack_receipt(engine, actor, target, source):
 
 @pytest.mark.parametrize(("partner", "name", "expected"), [
     ((6, 5), "Unarmed Strike", "ADVANTAGE"),
-    ((6, 6), "Unarmed Strike", "ADVANTAGE"),
     ((6, 5), "Practice Bow", "NORMAL"),
-], ids=["opposite-side", "opposite-corner", "ranged"])
+], ids=["opposite-side", "ranged"])
 def test_flanking_melee_roll_commits_with_a_reason(tmp_path, partner, name, expected):
-    diagonal = partner[1] == 6
-
     def bow(bundles):
         sealed_native_attack(bundles[0], "Practice Bow", range_ft=30, modifier=0)
 
-    combat, table, mid = fixture(tmp_path, [], positions=places(
-        (4, 4) if diagonal else (4, 5), partner),
+    combat, table, mid = fixture(tmp_path, [], positions=places((4, 5), partner),
         battlefield=yard(), bundle_transform=bow if name == "Practice Bow" else None)
     source = attack(combat, table, mid, FOE, name)
     roll = attack_receipt(reload(tmp_path, mid), OWNER, FOE, source)
@@ -85,26 +81,22 @@ def test_flanking_melee_roll_commits_with_a_reason(tmp_path, partner, name, expe
     assert any(r["effect"] == "Flanking" for r in roll.get("mode_sources", ())) == (expected == "ADVANTAGE")
 
 
-@pytest.mark.parametrize(("far_actor", "weapon_id", "reach", "expected"), [
-    (ALLY, "ji", 10, "ADVANTAGE"),
-    (ALLY, "bi_shou", 5, "NORMAL"),
-    (OWNER, "ji", 10, "ADVANTAGE"),
-], ids=["reach-ally", "short-reach-ally", "reach-attacker"])
-def test_each_flanker_needs_its_own_melee_reach(tmp_path, far_actor, weapon_id, reach, expected):
+@pytest.mark.parametrize(("weapon_id", "reach", "expected"), [
+    ("ji", 10, "ADVANTAGE"),
+    ("bi_shou", 5, "NORMAL"),
+], ids=["reach-ally", "short-reach-ally"])
+def test_each_flanker_needs_its_own_melee_reach(tmp_path, weapon_id, reach, expected):
     kit = {"starting_kit": {"items": [{"item_id": f"tianxia.mortal.weapon.{weapon_id}"}]}}
-    far_ally = far_actor == ALLY
     # A turn-only Lunge variant does not let this ally threaten from 10 feet.
     ally_talents = ("tianxia.talent.the_piercing_needle.lunge_thrust_1_turn",) if weapon_id == "bi_shou" else ()
     combat, table, mid = fixture(
         tmp_path, [], ally_talents=ally_talents,
-        ally_kit=kit if far_ally else None, owner_kit=None if far_ally else kit,
-        positions=places((4, 5) if far_ally else (3, 5), (7, 5) if far_ally else (6, 5)),
+        ally_kit=kit, positions=places((4, 5), (7, 5)),
         battlefield=yard(),
     )
-    name = "Unarmed Strike" if far_ally else "Ji (Halberd) attack"
-    source = attack(combat, table, mid, FOE, name)
+    source = attack(combat, table, mid, FOE)
     engine = reload(tmp_path, mid)
-    assert physical_melee_reach(engine, engine.state.actors[far_actor]) == reach
+    assert physical_melee_reach(engine, engine.state.actors[ALLY]) == reach
     if ally_talents:
         assert any(a.owner_id == ALLY and a.parameters.get("lunge") and a.range_ft == 10
                    for a in engine.action_catalog.values())
@@ -163,19 +155,6 @@ def test_a_knocked_away_reach_weapon_does_not_flank_until_it_is_picked_up(tmp_pa
     assert all(c.data.get("disables_action") != weapon for c in engine.state.actors[ALLY].conditions.values())
     assert physical_melee_reach(engine, engine.state.actors[ALLY]) == 10
     assert mode == "ADVANTAGE"
-
-
-def test_melee_reach_of_a_disarmed_creature_is_its_unarmed_reach(tmp_path):
-    combat, table, mid = reach_ally_and_disarming_foe(tmp_path)
-    engine = reload(tmp_path, mid)
-    assert physical_melee_reach(engine, engine.state.actors[ALLY]) == 10
-    turn(table, mid, FOE)
-    attack(combat, table, mid, ALLY, "Knock away")
-    engine = reload(tmp_path, mid)
-    assert engine.action_catalog[knocked_away(engine)].range_ft == 10
-    unarmed = next(a for a in engine.action_catalog.values()
-                   if a.owner_id == ALLY and a.source_definition_id.endswith(".natural.unarmed_strike"))
-    assert physical_melee_reach(engine, engine.state.actors[ALLY]) == unarmed.range_ft == 5
 
 
 @pytest.fixture

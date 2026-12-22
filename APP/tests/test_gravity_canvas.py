@@ -7,14 +7,12 @@ combat/zones.py -- and "becomes N" is a set, which ``speed`` now has (typed_exec
 
 import copy
 import json
-import re
 from functools import lru_cache
 
 from combat import typed_executor, zones
 from combat.factory_compiler import TYPED_AUTHORITY, compile_character
 from tests.generic_reactions_support import FOE
 from combat.gate2_runtime_models import ActionIntent, Position
-from combat.typed_executor import CONDITION_PREFIX
 from tests.auto_support import ME, _engine
 from tests.test_zones import SHEET
 
@@ -66,13 +64,6 @@ def _events(engine, *kinds):
 
 def _speed_modifiers(foe):
     return [(m.value, m.expires_on) for m in foe.modifiers.values() if m.target_field == "speed_ft"]
-
-
-def _its_next_turn(foe) -> str:
-    """The expiry name of "until the start of its next turn" on a foe the caster's area slowed during the foe's own turn. A
-    Speed reduction is filed under the creature that applied it (typed_executor._modifier), here the area's caster, so the
-    foe's next turn has to be named exactly: the native START_OF_SOURCE_NEXT_TURN would wait for the caster's turn."""
-    return f"START_OF_TURN_AT:{foe.entity_id}:{foe.turns_started + 1}"
 
 
 # ---- the set form ---------------------------------------------------------------------------------------------------------
@@ -218,16 +209,6 @@ def _speed_effects(node):
     elif isinstance(node, list):
         for value in node:
             yield from _speed_effects(value)
-
-
-def test_no_typed_speed_effect_reads_speed_becomes_as_an_add():
-    """The audit's defect class: "Its Speed becomes 10 feet" typed as ``flat: 10``.  A ``speed`` effect quoting that wording
-    has to use the set form (``becomes``), and the abilities the audit named are reviewed overrides."""
-    mechanics = _authority()
-    wrong = [key for key, record in mechanics.items() for effect in _speed_effects(record.get("effects"))
-             if re.search(r"\bspeed\s+becomes\b", str(effect.get("evidence") or ""), re.I) and effect.get("becomes") is None]
-    assert not wrong, wrong
-    assert {mechanics[key]["typing_status"] for key in (GRAVITY, CANVAS, PROCESSION)} == {"reviewed_final"}
 
 
 def test_procession_of_ten_thousand_demons_does_not_speed_its_user_up():

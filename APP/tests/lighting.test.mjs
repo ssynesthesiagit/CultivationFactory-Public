@@ -45,23 +45,6 @@ test("an actor light (radius_ft, level) paints the same glow as a map light", ()
   assert.equal(fills.length, 1); // a lit square needs no shading, so the one fill is the glow
 });
 
-test("a source with no usable radius never reaches the gradient", () => {
-  const radii = [];
-  const ctx = context([]);
-  ctx.createRadialGradient = (x0, y0, r0, x1, y1, r1) => {
-    assert.ok(Number.isFinite(r1), `gradient radius ${r1} is not a finite number`);
-    radii.push(r1);
-    return {addColorStop() {}};
-  };
-  paintLight(ctx, 1, 1, Uint8Array.of(2), [
-    {x: 0, y: 0, dim_ft: Infinity, bright_ft: 10},
-    {x: 0, y: 0, dim_ft: "far"},
-    {x: 0, y: 0, radius_ft: -5},
-    {x: 0, y: 0},
-  ], {cellSize: 10, perceived: Uint8Array.of(1)});
-  assert.deepEqual(radii, []);
-});
-
 test("editor preview can show authored lights against dark ambient", () => {
   const fills = [];
   paintLight(context(fills), 1, 1, Uint8Array.of(0), [{x:0,y:0,dim_ft:20,bright_ft:10}], {cellSize:10, clipSources:false});

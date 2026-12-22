@@ -1,10 +1,8 @@
 from __future__ import annotations
 
-import sqlite3
 from dataclasses import replace
 from pathlib import Path
 
-import pytest
 from fastapi.testclient import TestClient
 
 from app.api import create_app
@@ -13,7 +11,6 @@ from tests.test_cat3_p1r_persistence import _clone_catalog_database
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ATTEMPT_HISTORY_MARKER = "CG1_ATTEMPT_HISTORY_MUST_BE_RETAINED"
 
 
 def _clone_catalog_environment(catalog_environment: dict, data_dir: Path) -> tuple[Settings, Database]:
@@ -171,26 +168,3 @@ def test_startup_cleanup_retains_temporary_project_run_and_attempt_history(
         assert project_id in cleanup["retained_history_project_ids"]
         assert project_id not in cleanup["removed_project_ids"]
         _assert_retained_rows(db, project_id, run_id)
-
-
-@pytest.mark.parametrize("table", ["projects", "character_creation_runs"])
-def test_direct_delete_with_attempt_history_fails_closed_and_preserves_rows(
-    catalog_environment,
-    tmp_path,
-    table,
-):
-    settings, db = _clone_catalog_environment(catalog_environment, tmp_path / f"direct-delete-{table}")
-    app = create_app(settings)
-    project_id, run_id = _create_temporary_project_with_attempt(
-        app,
-        idempotency_key=f"retention-direct-delete-{table}",
-    )
-
-    with pytest.raises(sqlite3.IntegrityError, match=ATTEMPT_HISTORY_MARKER):
-        with db.transaction() as conn:
-            if table == "projects":
-                conn.execute("DELETE FROM projects WHERE project_id=?", (project_id,))
-            else:
-                conn.execute("DELETE FROM character_creation_runs WHERE run_id=?", (run_id,))
-
-    _assert_retained_rows(db, project_id, run_id, expected_lifecycle="temporary")

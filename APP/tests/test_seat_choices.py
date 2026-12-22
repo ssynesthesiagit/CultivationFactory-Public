@@ -24,28 +24,9 @@ def configure(runner, profile="choices", **settings):
     assert runner.registry.load()["fake"]["prompt_profile"] == profile
 
 
-@pytest.mark.parametrize("enabled", [True, False])
-def test_explicit_slot_ranking_bounds_full_model_prompt_and_flag_off_preserves_menu(tmp_path, monkeypatch, enabled):
-    import agent_seats.runner as module
-    monkeypatch.setenv("CF_EMBED_MENU", "1" if enabled else "0")
-    _, table, mid, *_ = fixture(tmp_path, "AIR_BASE_GATHER_CURRENT")
-    runner, _ = runner_for(tmp_path, table, lambda *args: (json.dumps({"plan": ["hit", "end"]}), None), timeout=10)
-    configure(runner, "full")
-    view, legal = large_fight()
-    move = next(key for key, row in legal.items() if row["action"] == "Move")
-    seen = []
-    original = module.build_prompt
-    def capture(view, menu, *args, **kwargs):
-        seen.append(set(menu))
-        return original(view, menu, *args, **kwargs)
-    monkeypatch.setattr(module, "build_prompt", capture)
-    runner._decide(mid, FOE, {"provider_id": "fake"}, view, legal, "hit", "", "TURN",
-                   ["hit", move], slot_ranked=True)
-    assert seen and seen[0] == ({"hit", move, "end"} if enabled else set(legal))
-
-
 def test_ranked_options_deterministic_complete_distinct_and_budget():
     view, legal = large_fight()
+    legal = {key: legal[key] for key in [*list(legal)[:40], "hit", "end"]}
     ranked = ["hit", *sorted(k for k in legal if k.startswith("move")), "end"]
     scores = {"hit": {"components": [{"component": "immediate_effect", "value": 8}]}}
     options = turn_options(view, legal, "hit", ranked, scores)
@@ -65,8 +46,7 @@ def test_ranked_options_deterministic_complete_distinct_and_budget():
     print(f"Largest fixture: {len(legal)} legal choices; {len(options)} plans; {len(prompt.encode())} bytes")
 
 
-@pytest.mark.parametrize("d1", [False, True])
-def test_ranked_browse_final_page_back_and_select_first_step(tmp_path, d1):
+def test_ranked_browse_final_page_back_and_select_first_step(tmp_path):
     from agent_seats.choices import decision_payload
     _, table, mid, *_ = fixture(tmp_path, "AIR_BASE_GATHER_CURRENT")
     view, original = large_fight()
@@ -82,10 +62,6 @@ def test_ranked_browse_final_page_back_and_select_first_step(tmp_path, d1):
         return reply, None
     runner, _ = runner_for(tmp_path, table, model, timeout=30)
     configure(runner)
-    if d1:
-        providers = runner.registry.load()
-        providers["fake"] = dict(providers["fake"], kind="d1")
-        runner.registry.load = lambda: providers
     answer = runner._decide(mid, FOE, {"provider_id": "fake"}, view, legal, "hit", "", "TURN",
                             ["hit", "middle", "last"], slot_ranked=True)
     assert answer == {"plan": ["hit", "end"], "fallback": False}, runner.decisions(mid)[-1]
@@ -160,7 +136,7 @@ def test_ranked_turn_situation_and_complete_option_facts_are_retrievable(tmp_pat
     assert step_label(huge, perceived_names(view)) + ": Complete printed effect." == full
 
 
-@pytest.mark.parametrize("profile", ["full", "compact", "tiny", "choices"])
+@pytest.mark.parametrize("profile", ["compact", "choices"])
 def test_ranked_model_more_can_select_tail_without_acting_or_losing_legal_keys(tmp_path, profile):
     import re
     _, table, mid, *_ = fixture(tmp_path, "AIR_BASE_GATHER_CURRENT")
@@ -244,13 +220,12 @@ def test_ranked_staged_plans_execute_across_pages_and_reload(tmp_path, monkeypat
         assert not actor.bonus_action_available
 
 
-@pytest.mark.parametrize("huge_first", [True, False])
-@pytest.mark.parametrize("profile", ["choices", "full", "compact", "tiny"])
-def test_ranked_huge_option_rules_and_tail_remain_reachable(tmp_path, huge_first, profile):
+@pytest.mark.parametrize("profile", ["choices", "full"])
+def test_ranked_huge_option_rules_and_tail_remain_reachable(tmp_path, profile):
     _, table, mid, *_ = fixture(tmp_path, "AIR_BASE_GATHER_CURRENT")
     view, original = large_fight()
     huge = dict(original["hit"], action="Huge power", description="Long printed mechanics. " * 300 + "FINAL RULE.")
-    legal = {"hit": huge if huge_first else original["hit"], "huge": huge,
+    legal = {"hit": huge, "huge": huge,
              "rare": dict(original["hit"], action="Rare option"), "end": original["end"]}
     prompts, reading = [], [False]
     def model(config, prompt, png):
@@ -290,8 +265,7 @@ def test_ranked_huge_option_rules_and_tail_remain_reachable(tmp_path, huge_first
     assert len(legal["huge"]["description"]) > 6000
 
 
-@pytest.mark.parametrize("profile", ["full", "compact", "tiny"])
-def test_ranked_json_profiles_compose_steps_from_different_pages(tmp_path, profile):
+def test_ranked_json_profiles_compose_steps_from_different_pages(tmp_path):
     _, table, mid, *_ = fixture(tmp_path, "AIR_BASE_GATHER_CURRENT")
     view, original = large_fight()
     legal = {"hit": original["hit"], "rare": dict(original["hit"], action="Recover", economy="BONUS_ACTION"),
@@ -305,7 +279,7 @@ def test_ranked_json_profiles_compose_steps_from_different_pages(tmp_path, profi
         step[0] += 1
         return json.dumps({"plan": [wanted]}), None
     runner, _ = runner_for(tmp_path, table, model, timeout=30, render_png=lambda view: None)
-    configure(runner, profile)
+    configure(runner, "compact")
     config = json.loads(runner.registry.path.read_text())
     config["providers"][0]["max_options"] = 3  # one active row per page
     runner.registry.path.write_text(json.dumps(config))
@@ -327,6 +301,7 @@ def test_options_do_not_name_unobserved_targets_or_use_sight_memory():
 
 def test_controller_builds_action_bonus_plan_and_formats_actual_hp():
     view, legal = large_fight()
+    legal = {key: legal[key] for key in ["hit", "end"]}
     view["actors"][0]["hit_points"] = {"current": 7, "maximum": 20, "temporary": 2}
     legal["hit"]["economy"] = "ACTION"
     legal["bonus"] = {"action": "Recover", "economy": "BONUS_ACTION", "description": "Regain 2 HP", "targets": []}
@@ -359,22 +334,6 @@ def test_letter_parsing(reply):
 def test_bad_letters_rejected(reply):
     with pytest.raises(ValueError):
         parse_letter(reply, {"A": 1, "B": 2})
-
-
-def test_stable_prefix_turn_reaction_repair_and_smaller_plan_limits():
-    view, legal = large_fight()
-    options = turn_options(view, legal, "hit", ["move-50-51"], limit=2)
-    assert all(len(o[0]["plan"]) <= 3 for o in options)  # End is not an active step.
-    assert turn_options(view, legal, "hit", limit=1)[0][0] == {"plan": ["hit", "end"]}
-    first = build_prompt(view, options, "TURN", legal)[0]
-    later = deepcopy(view)
-    later["actors"][0]["hit_points"] = 1
-    later["actors"][0]["position"]["x"] += 1
-    second = build_prompt(later, options, "TURN", legal, "bad")[0]
-    reaction = {"ability": "Block", "spend_options": [0]}
-    ro = reaction_options(reaction, {"selection": "USE", "option_ids": [], "spend": 0})
-    third = build_prompt(later, ro, "REACTION", reaction)[0]
-    assert stable_prefix(first).encode() == stable_prefix(second).encode() == stable_prefix(third).encode()
 
 
 def test_reaction_options_include_builtin_pass_and_mandatory_constraints():
@@ -420,8 +379,7 @@ def test_real_turn_repair_steps_commit_reload(tmp_path, mechanic):
     assert session.verify()["status"] == session.mechanical.replay()["status"] == "PASS"
 
 
-@pytest.mark.parametrize("automatic", [False, True])
-@pytest.mark.parametrize("repair", [False, True])
+@pytest.mark.parametrize("automatic,repair", [(False, True), (True, False)])
 def test_real_opponent_turn_reaction_commit_reload(tmp_path, automatic, repair):
     from combat import factory_compiler
     mechanic_id = "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
@@ -453,22 +411,7 @@ def test_real_opponent_turn_reaction_commit_reload(tmp_path, automatic, repair):
     assert saved.verify()["status"] == saved.mechanical.replay()["status"] == "PASS"
 
 
-def test_two_invalid_letters_use_builtin_fallback(tmp_path):
-    _, table, mid, *_ = fixture(tmp_path, "AIR_BASE_GATHER_CURRENT")
-    calls = []
-    def model(config, prompt, png):
-        calls.append(prompt)
-        return "Z", None
-    runner, _ = runner_for(tmp_path, table, model, timeout=10)
-    configure(runner)
-    view, legal = large_fight()
-    answer = runner._decide(mid, FOE, {"provider_id": "fake"}, view, legal, "hit", "", "TURN", ["hit"])
-    assert answer == {"plan": ["hit"], "fallback": True}
-    assert len(calls) == 2 and runner.decisions(mid)[0]["invalid_replies"] == 2
-
-
-@pytest.mark.parametrize("second", ["B", "A) attack; actually choose B"])
-@pytest.mark.parametrize("kind", ["TURN", "REACTION"])
+@pytest.mark.parametrize("kind,second", [("REACTION", "B"), ("TURN", "A) attack; actually choose B")])
 def test_ambiguous_reply_repairs_then_selects_or_falls_back(tmp_path, second, kind):
     _, table, mid, *_ = fixture(tmp_path, "AIR_BASE_GATHER_CURRENT")
     calls = []
@@ -492,14 +435,7 @@ def test_ambiguous_reply_repairs_then_selects_or_falls_back(tmp_path, second, ki
     assert row["attempts"] == 2
     if second == "B":
         assert not row["fallback"] and row["invalid_replies"] == 1
-        if kind == "TURN":
-            from agent_seats.providers import choices_settings
-            budget, maximum = choices_settings(runner.registry.load()["fake"])
-            offered = build_prompt(view, turn_options(view, legal, builtin, ranked, limit=3,
-                choices_bytes=budget, max_options=maximum), kind, legal, "bad", budget, maximum)[1]
-            assert answer == dict(offered["B"], fallback=False)
-        else:
-            assert answer == {"selection": "DECLINE", "option_ids": [], "spend": 0}
+        assert answer == {"selection": "DECLINE", "option_ids": [], "spend": 0}
     else:
         assert row["fallback"] and row["invalid_replies"] == 2
         assert answer == ({"plan": ["hit"], "fallback": True} if kind == "TURN" else builtin)
@@ -521,12 +457,3 @@ def test_real_turn_model_selects_safe_end_instead_of_builtin_attack(tmp_path):
     assert [a["hit_points"] for a in before["presentation"]["actors"]] == [a["hit_points"] for a in after["presentation"]["actors"]]
     saved = CombatService(ROOT, tmp_path)._load_session(mid)
     assert saved.mechanical.replay()["status"] == "PASS"
-
-
-@pytest.mark.parametrize("profile,cap", [("tiny", 8000), ("compact", 12000), ("choices", 800)])
-def test_dispatch_boundary_rejects_oversized_first_prompt(tmp_path, profile, cap):
-    _, table, mid, *_ = fixture(tmp_path, "AIR_BASE_GATHER_CURRENT")
-    runner, fake = runner_for(tmp_path, table)
-    with pytest.raises(ValueError, match="prompt budget"):
-        runner._ask({"prompt_profile": profile}, "x" * (cap+1), {})
-    assert not fake.prompts

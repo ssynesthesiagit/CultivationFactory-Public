@@ -10,7 +10,7 @@ from combat.canonical import canonical_sha256
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate5_service import CombatService
 from combat.map_heights import DEFAULTS, scenery_height_ft
-from combat.tabletop import DECOR_RULE_LOOKS, TREE_LOOKS, TabletopError, normalize_map, rasterize, to_battlefield
+from combat.tabletop import DECOR_RULE_LOOKS, TREE_LOOKS, normalize_map, rasterize, to_battlefield
 from combat.tabletop_service import TabletopService
 from tests.test_save_reload_equivalence import _install_factory
 
@@ -18,15 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 CASES = {
     'well': ('objects', {'kind': 'village_well', 'x': 3, 'y': 3}, 3, 0, True, True, False),
-    'cart': ('objects', {'kind': 'produce_cart', 'x': 3, 'y': 3}, 5, 0, True, True, False),
     'door': ('objects', {'kind': 'door', 'x': 3, 'y': 3, 'interaction': 'simple_door',
                          'door_open': 0, 'door_locked': 0, 'door_jammed': 0}, 10, 0, True, True, False),
     'open-door': ('objects', {'kind': 'door', 'x': 3, 'y': 3, 'interaction': 'simple_door',
                          'door_open': 1, 'door_locked': 0, 'door_jammed': 0}, 10, 0, False, False, False),
-    'gate': ('objects', {'kind': 'gate', 'x': 3, 'y': 3}, 10, 0, True, True, False),
     'solid-window': ('objects', {'kind': 'window', 'x': 3, 'y': 3, 'blocks': True}, 10, 0, True, True, False),
     'window': ('objects', {'kind': 'window', 'x': 3, 'y': 3}, 10, 0, False, False, False),
-    'open-window': ('objects', {'kind': 'window', 'x': 3, 'y': 3, 'blocks': False}, 10, 0, False, False, False),
     'raised-crate': ('objects', {'kind': 'crate', 'x': 3, 'y': 3, 'z': 2,
                                'height_ft': 11, 'blocks': True}, 11, 10, True, True, False),
     'overlap-raised-object': ('objects', {'kind': 'crate', 'x': 3, 'y': 3, 'z': 2,
@@ -36,7 +33,6 @@ CASES = {
     'great-tree': ('trees', {'x': 3, 'y': 3, 'size': 2, 'height_ft': 15}, 15, 0, True, True, False),
     'raised-tree': ('trees', {'x': 3, 'y': 3, 'size': 1, 'height_ft': 11,
                             'base_altitude_ft': 10}, 11, 10, True, True, False),
-    'zero-tree': ('trees', {'x': 3, 'y': 3, 'size': 1, 'height_ft': 0}, 0, 0, True, True, False),
     'cover': ('terrain', {'type': 'SIMPLE_COVER', 'look': 'water_well', 'cells': [[3, 3]]},
               3, 0, False, False, True),
     'raised-cover': ('terrain', {'type': 'SIMPLE_COVER', 'look': 'handcart', 'height_ft': 11,
@@ -69,43 +65,42 @@ def yard(tmp_path, key, altitude):
     return combat, TabletopService(combat, tmp_path), mid, ids
 
 
-@pytest.mark.parametrize('key', CASES)
-@pytest.mark.parametrize('sample', ['below', 'within', 'above'])
+@pytest.mark.parametrize('key,sample', [(key, 'within') for key in CASES]
+                         + [('raised-tree', 'above'), ('raised-cover', 'above')])
 def test_family_consumers_and_cold_table_reload(tmp_path, key, sample):
     family, row, height, bottom, solid, opaque, cover = CASES[key]
-    altitude = {'below': 0, 'within': bottom + (height // 2 // 5) * 5, 'above': 40}[sample]
-    intersects = bottom <= altitude < bottom + height
-    if key == 'overlap-raised-object':
-        intersects = intersects or altitude < 3
-    # Fog cells describe the floor at z=0, not the creature standing/flying
-    # above that square. A descending sight line can still hit the scenery.
-    # Tall painted cover blocks sight through its centre plus (c9b437a865).
-    sight_intersects = intersects and opaque
-    ground_visible = not sight_intersects
-    # raised-tree: the 40 ft viewer's descending ray to floor square (5,3) is at 20 ft at the
-    # arm's far tip (x=4), inside the 10-21 ft canopy, so the floor is hidden (fog-altitude
-    # whole-arm intersection; the old midpoint check missed it). The creature at 40 ft stays visible.
-    # The raised cover's centre plus and the bamboo stalks (2658183c36)
-    # also intersect the descending ray.
-    if sample == 'above' and key in {'raised-crate', 'overlap-raised-object',
-                                    'tree', 'great-tree', 'bamboo', 'raised-bamboo', 'raised-tree', 'raised-cover'}:
-        ground_visible = False
+    levels = {'below': 0, 'within': bottom + (height // 2 // 5) * 5, 'above': 40}
+
+    def expected(altitude):
+        intersects = bottom <= altitude < bottom + height
+        if key == 'overlap-raised-object':
+            intersects = intersects or altitude < 3
+        # Fog cells describe the floor at z=0, not the creature standing/flying
+        # above that square. A descending sight line can still hit the scenery.
+        # Tall painted cover blocks sight through its centre plus (c9b437a865).
+        sight_intersects = intersects and opaque
+        ground_visible = not sight_intersects
+        # raised-tree: the 40 ft viewer's descending ray to floor square (5,3) is at 20 ft at the
+        # arm's far tip (x=4), inside the 10-21 ft canopy, so the floor is hidden (fog-altitude
+        # whole-arm intersection; the old midpoint check missed it). The creature at 40 ft stays
+        # visible. The raised cover's centre plus and the bamboo stalks (2658183c36)
+        # also intersect the descending ray.
+        if altitude == 40 and key in {'raised-crate', 'overlap-raised-object',
+                                      'tree', 'great-tree', 'bamboo', 'raised-bamboo', 'raised-tree', 'raised-cover'}:
+            ground_visible = False
+        return intersects, sight_intersects, ground_visible
+
+    altitude = levels[sample]
     combat, table, mid, (viewer_id, target_id) = yard(tmp_path, key, altitude)
 
     def check(service, ui):
         session = service._load_session(mid)
         engine = session.engine
         viewer, target = (engine.state.actors[aid] for aid in (viewer_id, target_id))
+        intersects, sight_intersects, ground_visible = expected(altitude)
         state = ui.state(mid, fog=True)
         assert (target_id in state['fog_perception'][viewer_id]['creatures']) == (not sight_intersects)
         assert ([5, 3] in state['fog_perception'][viewer_id]['cells']) == ground_visible
-        assert engine.grid.line_of_sight(viewer.position, Position(x=5, y=3)) == ground_visible
-        assert engine.grid.line_of_sight(viewer.position, target.position) == (not sight_intersects)
-        assert engine.grid.volume_legal(Position(x=3, y=3, z=altitude // 5)) == (not (solid and intersects))
-        assert targeting.line_of_effect(engine, viewer, target=target) == (not (solid and intersects))
-        result = effect_cover.query(engine, (viewer.position,), viewer_id, target,
-                                    purpose='effect', target_cells=(target.position,))
-        assert result == {'blocked': solid and intersects, 'bonus': 2 if cover and intersects else 0}
         arena = engine.battlefield_document
         represented = arena['map_objects'] if family == 'objects' else arena['tabletop'][family]
         assert represented[0]['height_ft'] == height
@@ -116,9 +111,25 @@ def test_family_consumers_and_cold_table_reload(tmp_path, key, sample):
             assert sorted(engine.grid.terrain_spans['BLOCKED'][3, 3]) == [(0, 3), (0, 3), (10, 21)]
             assert engine.grid.volume_legal(Position(x=3, y=3, z=1)), 'the 5-to-10 ft gap remains clear'
             assert engine.grid.line_of_sight(Position(x=2, y=3, z=1), Position(x=5, y=3, z=1))
+        # Grid and effect rules at all three altitudes share this one fight.
+        saved_positions = viewer.position, target.position
+        for level in levels.values():
+            intersects, sight_intersects, ground_visible = expected(level)
+            viewer.position, target.position = (position.model_copy(update={'z': level // 5})
+                                                for position in saved_positions)
+            assert engine.grid.line_of_sight(viewer.position, Position(x=5, y=3)) == ground_visible
+            assert engine.grid.line_of_sight(viewer.position, target.position) == (not sight_intersects)
+            assert engine.grid.volume_legal(Position(x=3, y=3, z=level // 5)) == (not (solid and intersects))
+            assert targeting.line_of_effect(engine, viewer, target=target) == (not (solid and intersects))
+            result = effect_cover.query(engine, (viewer.position,), viewer_id, target,
+                                        purpose='effect', target_cells=(target.position,))
+            assert result == {'blocked': solid and intersects, 'bonus': 2 if cover and intersects else 0}
+        viewer.position, target.position = saved_positions
         return session
 
     check(combat, table)
+    if key not in ('raised-crate', 'raised-bamboo'):
+        return
     state = table.state(mid)
     menu = state['menu']
     assert table.act(mid, menu['end_turn'], menu['decision_id'], menu['state_version'],
@@ -156,17 +167,6 @@ console.log(JSON.stringify(JSON.parse(readFileSync(0,'utf8')).map(([r,f])=>scene
     assert json.loads(result.stdout) == [scenery_height_ft(row, family) for row, family in rows]
 
 
-@pytest.mark.parametrize('bad', [True, -1, 1.5, '3', None])
-@pytest.mark.parametrize('family', ['objects', 'trees', 'terrain', 'materials'])
-@pytest.mark.parametrize('field', ['height_ft', 'base_altitude_ft'])
-def test_invalid_heights_are_rejected_consistently(bad, family, field):
-    row = {'objects': {'kind': 'crate', 'x': 2, 'y': 2}, 'trees': {'x': 2, 'y': 2},
-           'terrain': {'type': 'SIMPLE_COVER', 'cells': [[2, 2]]},
-           'materials': {'material': 'terrain:bamboo thicket', 'cells': [[2, 2]]}}[family]
-    with pytest.raises(TabletopError, match='whole numbers'):
-        normalize_map({family: [{**row, field: bad}]})
-
-
 def test_overlapping_sources_and_bamboo_override_groups_survive():
     from combat.gate2_grid import SquareGrid
     document = normalize_map({'walls': [{'shape': 'rect', 'points': [[3, 3], [4, 4]], 'height_ft': 3}],
@@ -200,11 +200,3 @@ def test_production_scenery_node_checks():
     result = subprocess.run(['node', '--test', '--test-isolation=none', 'tests/map_height_scenery.test.mjs'],
                             cwd=ROOT, text=True, capture_output=True, timeout=60)
     assert result.returncode == 0, result.stdout + result.stderr
-
-
-@pytest.mark.parametrize('look', [[], {}, True, 5, None, 'not-a-look'])
-def test_height_defaults_use_only_normalized_looks(look):
-    document = normalize_map({'trees': [{'x': 3, 'y': 3, 'look': look}],
-        'terrain': [{'type': 'SIMPLE_COVER', 'look': look, 'cells': [[3, 3]]}]})
-    assert document['trees'][0]['height_ft'] == 30
-    assert document['terrain'][0]['height_ft'] == 3

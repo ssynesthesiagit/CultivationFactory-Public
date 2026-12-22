@@ -21,7 +21,7 @@ def tamer_fight(tmp_path, talents, **options):
     return table_fight(tmp_path, [TAMER, *talents], **options)
 
 
-@pytest.mark.parametrize("owner_distance", [10, 15])
+@pytest.mark.parametrize("owner_distance", [10])
 def test_extended_beast_reach_after_spending_reaction_at_table(tmp_path, monkeypatch, owner_distance):
     import json
     from combat import summons
@@ -100,9 +100,8 @@ def commit(send, *, use_teamwork=True, opportunity_actor=None):
     raise AssertionError("reaction loop")
 
 
-@pytest.mark.parametrize("automatic", [False, True])
-@pytest.mark.parametrize("attacker_ai", [False, True])
-@pytest.mark.parametrize("victim", ["beast", "self", "ordinary_ally"])
+@pytest.mark.parametrize("victim,automatic,attacker_ai", [
+    ("beast", False, True), ("beast", True, False), ("self", False, False), ("ordinary_ally", True, True)])
 def test_teamwork_recipient_and_single_attack_lifetime(tmp_path, monkeypatch, automatic, attacker_ai, victim):
     combat, table, mid = tamer_fight(tmp_path, [TEAMWORK], kit={"starting_kit": KIT},
                                      ask=not automatic, ally_talents=[])

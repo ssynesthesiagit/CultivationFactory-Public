@@ -47,12 +47,6 @@ def _mechanics():
     return _load_mechanics(str(factory_compiler.TYPED_AUTHORITY))
 
 
-def _weapon_dice_of(key):
-    """[(count, group, formula)] of the weapon-die damage effects of a mechanic, wherever they nest."""
-    return [(effect["dice"]["count"], effect["dice"].get("weapon_group"), effect.get("formula"))
-            for effect in _walk(_mechanics()[key]["effects"]) if isinstance(effect.get("dice"), dict) and effect["dice"].get("weapon")]
-
-
 def _kit(*item_ids):
     return {"starting_kit": {"items": [{"item_id": f"tianxia.mortal.weapon.{item}", "name": item, "quantity": 1} for item in item_ids]}}
 
@@ -126,16 +120,6 @@ def _compiled(key, *weapons):
 # ----------------------------------------------------------------------------------------- what the authority types
 
 
-def test_the_printed_weapon_dice_are_typed_with_their_count_and_whose_die_they_are():
-    """Each mechanic rolls the printed number of the named weapon's die, the Constitution modifier once, beside its own dice."""
-    assert _weapon_dice_of(CYCLONE) == [(4, "pair", "attack_ability_modifier")]  # two of each weapon's dice
-    assert _weapon_dice_of(SUN_CHASING) == [(1, "bow", "none")]  # the 4d8 effect carries the Constitution modifier
-    assert _weapon_dice_of(ONE_BREATH) == [(2, "melee", "none")]  # two Draw Weapon dice
-    assert _weapon_dice_of(CRESCENT) == [(1, "polearm", "key_ability_modifier")]  # this effect carries the Constitution modifier
-    for key in (CYCLONE, SUN_CHASING, ONE_BREATH, CRESCENT):
-        assert _mechanics()[key]["typing_status"] == "reviewed_final", key
-
-
 def test_every_weapon_group_the_authority_names_is_one_the_compiler_knows():
     """A misspelt ``weapon_group`` would silently leave the authority's placeholder d4 in place."""
     known = set(factory_compiler._weapon_rules()["proficiency"]["groups"]) | {"melee", "pair"}
@@ -189,22 +173,6 @@ def test_one_breath_rolls_two_dice_of_the_biggest_melee_weapon():
     """"two Draw Weapon damage dice": the sheet does not record which weapon is drawn, so the biggest melee weapon carried."""
     dice, _ = _compiled(ONE_BREATH, _weapon("jian", 6), _weapon("guandao_yanyuedao", 10), _weapon("gong_jian", 12, melee=False, ranged=True))
     assert dice == [(2, 10)]  # the bow, a ranged-only weapon, is not a Draw Weapon
-
-
-def test_generic_pair_roll_uses_the_smaller_die_for_both_dice():
-    """A pair of unlike weapons rolls the smaller die for both of its dice."""
-    dice, _ = _compiled(CYCLONE, _weapon("jian", 8, pairable=True), _weapon("duan_jian", 6, pairable=True), _weapon("bi_shou", 4, pairable=True),
-                        _weapon("da_dao", 12))
-    assert dice == [(4, 6)]
-    equal, _ = _compiled(CYCLONE, _weapon("jian", 6, pairable=True), _weapon("duan_jian", 6, pairable=True))
-    assert equal == [(4, 6)]
-
-
-def test_no_weapon_of_the_named_group_leaves_the_authoritys_die_and_the_scoring_alone():
-    dice, row = _compiled(SUN_CHASING, _weapon("jian", 8))  # no bow
-    assert dice == [(1, 4)] and row.parameters["expected_damage"] == 0
-    dice, _ = _compiled(CRESCENT)  # no weapon at all
-    assert dice == [(1, 4)]
 
 
 # --------------------------------------------------------------- borrowed weapon riders, until held

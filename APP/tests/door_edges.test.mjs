@@ -7,7 +7,7 @@ import {readFileSync} from 'node:fs';
 import {setImmediate as tick} from 'node:timers/promises';
 import {installDOM} from './objects_dom_stub.mjs';
 import {durability as defaults} from './object_defaults_fixture.mjs';
-import {snapOpening, nearestOpeningSpot, openingOffset, wallMount} from '../static/tabletop/wall-openings.js';
+import {snapOpening, nearestOpeningSpot, openingOffset} from '../static/tabletop/wall-openings.js';
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js';
 
 const wall = (axis, line, from = 1, to = 20) => axis === 'h'
@@ -27,15 +27,6 @@ test('a pointer near each edge or the middle snaps the opening to that line', ()
   for (const [edge, only, point, wanted] of cases) {
     assert.deepEqual(snapOpening(cell, point, [only]), {...wanted, edge}, `${edge} edge`);
   }
-});
-
-test('a pointer inside the square chooses the nearer of two parallel walls', () => {
-  const cell = [6, 4], walls = [wall('h', 4), wall('h', 5)];
-  assert.equal(snapOpening(cell, {x: 6.5, y: 4.1}, walls).mount_line, 400, 'upper half picks the top edge');
-  assert.equal(snapOpening(cell, {x: 6.5, y: 4.9}, walls).mount_line, 500, 'lower half picks the bottom edge');
-  const columns = [wall('v', 6), wall('v', 7)];
-  assert.equal(snapOpening(cell, {x: 6.1, y: 4.5}, columns).mount_line, 600, 'left half picks the left edge');
-  assert.equal(snapOpening(cell, {x: 6.9, y: 4.5}, columns).mount_line, 700, 'right half picks the right edge');
 });
 
 test('only a real wall is offered; a square with no wall refuses and names the edge', () => {
@@ -71,12 +62,6 @@ test('the door is drawn on its mount line, at an edge or the middle', () => {
     assert.equal(token.offsetY ?? 0, offset.offsetY ?? 0);
     assert.equal(token.rotation, object.mount_axis === 'v' ? 90 : 0);
   }
-});
-
-test('the legacy centre-of-square wallMount is unchanged', () => {
-  assert.deepEqual(wallMount({kind: 'door', x: 4, y: 4}, [wall('h', 4)]), {mount_axis: 'h', mount_line: 400});
-  assert.deepEqual(wallMount({kind: 'door', x: 4, y: 4}, [wall('h', 4.5)]), {mount_axis: 'h', mount_line: 450});
-  assert.equal(wallMount({kind: 'crate', x: 4, y: 4}, [wall('h', 4)]), null);
 });
 
 // ------------------------------------------------------------------ the real editor

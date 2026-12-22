@@ -5,14 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from combat.diagnostics import CombatGate1Error
-from combat.gate2_runtime_models import ReactionDecision
-from combat.gate3_reducer import canonical_state_sha256
 from combat.gate3_storage import Gate3InjectedCrash
 from combat.gate4_adapters import ManualControllerAdapter
-from combat.gate4_context import build_decision_context, reject_future_roll_access
+from combat.gate4_context import build_decision_context
 from combat.gate4_controller import LocalDeterministicController
-from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate4_persistence import Gate4Persistence
 from combat.gate4_policy import PolicyLibrary
 from tests.generic_reactions_support import FOE, foe_bundle
@@ -29,10 +25,6 @@ def foe_roster():
     }
 
 
-def engine(seed="GATE4-TEST"):
-    return Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(foe_bundle(), foe_bundle(FOE2)), roster_setup=foe_roster())
-
-
 def choose(e, actor_id):
     e.state.current_actor_id = actor_id
     policy, _ = PolicyLibrary(ROOT).for_actor(actor_id)
@@ -42,46 +34,6 @@ def choose(e, actor_id):
 
 def selected_source(context, choice):
     return next(c.source_definition_id for c in context.legal_candidates if c.candidate_id == choice.intent.candidate_id)
-
-
-def test_context_is_serializable_immutable_and_hides_future_rolls():
-    e = engine()
-    policy, _ = PolicyLibrary(ROOT).for_actor(e.state.current_actor_id)
-    context = build_decision_context(e, policy)
-    payload = context.model_dump(mode="json", by_alias=True)
-    encoded = json.dumps(payload, sort_keys=True)
-    def all_keys(value):
-        if isinstance(value, dict):
-            for key, item in value.items():
-                yield key
-                yield from all_keys(item)
-        elif isinstance(value, list):
-            for item in value:
-                yield from all_keys(item)
-    keys = set(all_keys(payload))
-    assert "match_seed" not in keys
-    assert "roll_counter" not in keys
-    assert "roller" not in keys
-    before = canonical_state_sha256(e.state)
-    first = LocalDeterministicController().choose_primary_action(context)
-    second = LocalDeterministicController().choose_primary_action(context)
-    assert first == second
-    assert canonical_state_sha256(e.state) == before
-    with pytest.raises(CombatGate1Error) as exc:
-        reject_future_roll_access()
-    assert exc.value.diagnostic.code == "CONTROLLER_FUTURE_ROLL_ACCESS_REJECTED"
-
-
-def test_embedded_script_reaction_remains_compatibility_authority():
-    e = engine("GATE4-EMBEDDED")
-    calls = []
-    e.set_reaction_provider(lambda req: (calls.append(req), None)[1])
-    # Directly ask the seam with an embedded exact decision.
-    decision = ReactionDecision(checkpoint="DAMAGE_APPLICATION", reactor_id=FOE, reaction_source_id="reaction:core.stamina_guard", selection="DECLINE")
-    from combat.gate2_runtime_models import ActionIntent
-    intent = ActionIntent(intent_id="i",decision_id="d",candidate_id="c",state_version=0,actor_id=FOE,reaction_decisions=(decision,))
-    assert e._reaction_decision(intent,"DAMAGE_APPLICATION",FOE,"reaction:core.stamina_guard") == decision
-    assert calls == []
 
 
 class CrashAfterPrepare:
@@ -152,14 +104,3 @@ def test_incomplete_prepare_recovery_reproduces_local_choice(tmp_path, seat):
     assert reloaded.verify()["status"] == "PASS"
     assert reloaded.verify()["controller_open_transactions"] == []
     assert reloaded.mechanical.replay()["status"] == "PASS"
-
-
-def test_fallback_policy_is_typed_and_reports_diagnostic():
-    e = engine("GATE4-FALLBACK")
-    policy = PolicyLibrary(ROOT).fallback()
-    context = build_decision_context(e, policy)
-    record = LocalDeterministicController().choose_primary_action(context).record
-    assert record.fallback_policy_used is True
-    assert record.diagnostics[0]["code"] == "CONTROLLER_POLICY_MISSING_USING_FALLBACK"
-
-

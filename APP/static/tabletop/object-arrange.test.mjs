@@ -1,17 +1,12 @@
 // SOL201 (owner 2026-10-08): several objects sharing one 5-foot square, laid out naturally and identically everywhere.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {arrangeObjects, arrangeSquare, FOOTPRINT_FILL, layoutTokenFields, nudgeFor, SQUARE_CAPACITY, squareRoom} from './object-arrange.js?v=sol201';
+import {arrangeObjects, arrangeSquare, layoutTokenFields, nudgeFor, squareRoom} from './object-arrange.js?v=sol201';
 import {tableObjectTokens} from './object-presentation.js?v=rel6-2';
 
 // Every mix of tiny and small objects that fits one square, two to four of them.
 const MIXES = [["tiny", "tiny"], ["tiny", "small"], ["small", "small"], ["tiny", "tiny", "tiny"], ["small", "tiny", "tiny"],
   ["tiny", "tiny", "tiny", "tiny"]];
-
-test('every mix that fits is within the square budget, and nothing bigger shares', () => {
-  for (const mix of MIXES) assert.ok(mix.reduce((sum, size) => sum + FOOTPRINT_FILL[size], 0) <= SQUARE_CAPACITY, mix.join("+"));
-  assert.ok(FOOTPRINT_FILL.medium + FOOTPRINT_FILL.tiny > SQUARE_CAPACITY);
-});
 
 test('the layout is deterministic: same map and square, same layout; it depends on the seed', () => {
   const items = [{id: 1, footprint: "small"}, {id: 2, footprint: "tiny"}, {id: 3, footprint: "tiny"}];

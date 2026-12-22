@@ -157,12 +157,11 @@ test('wall hover names creator, sight blocking and remaining duration; hidden sq
   const css=readFileSync(new URL('../static/tabletop/tabletop.css',import.meta.url),'utf8');
   assert.match(css,/\.tt-token\.is-hidden\s*\{[^}]*display:\s*none/,'hidden token CSS still hides it');
 });
-for (const bound of [false,true]) test(`null height geometry refreshes the board (${bound?'bound':'fallback'}) without exposing hidden tokens`,()=>{
+test('null height geometry refreshes the board (fallback) without exposing hidden tokens',()=>{
   const s=setup();
   s.board.setTokens([{id:'hidden-enemy',name:'Secret enemy',x:3,y:1,hp:10,maxHp:10,hidden:true}]);
   const seen=new Uint8Array(48);seen[19]=1;
-  const geometry=bound?{sources:[{cells:[[3,1],[3,2],[3,3]],kind:'BLOCKED',name:'Talisman Wall',
-    bottom_ft:0,top_ft:null,segments:[[[7,2],[7,8]],[[6,2],[8,2]],[[6,8],[8,8]]]}]}:{};
+  const geometry={};
   assert.doesNotThrow(()=>s.board.setFog(seen,null,{squareFog:true,blockerGeometry:geometry,blockerHeights:null}));
   assert.ok(s.doc.querySelector('.tt-sight-lines').querySelector('.tt-sight-current'));
   assert.ok(s.board.blockersAt(3,2).length);

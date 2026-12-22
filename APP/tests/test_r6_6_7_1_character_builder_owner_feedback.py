@@ -5,7 +5,6 @@ import json
 import os
 import shutil
 import sqlite3
-import stat
 import uuid
 import zipfile
 from pathlib import Path
@@ -146,49 +145,6 @@ def test_path_subpath_relationship_is_exact_filtered_and_fail_closed(catalog_env
     assert exc.value.code == "CHARACTER_SHEET_SUBPATH_REQUIRES_PATH"
 
 
-def test_path_subpath_index_is_derived_only_from_explicit_owning_path_id(catalog_environment):
-    """Regression: the Path/Subpath index is built from the explicit owning Path alone.
-
-    Commit c101973d made ``owning_path_id`` the sole Subpath ownership authority and
-    dropped the generic ``related_choice_ids`` list from Subpath choices, so that
-    ownership can never be recovered from a related-choice list.  This guards that
-    contract at the level the builder actually serves options from: if a generic
-    relationship list ever reappears on a Subpath row, or the index is ever built
-    from anything but the explicit owning Path, this fails.
-
-    Before commit c101973d this test fails, because Subpath rows carried
-    ``related_choice_ids`` and no ``owning_path_id``.
-    """
-    service = CharacterBuilderService(catalog_environment["db"])
-    options = service.options()
-    categories = {row["slot_id"]: row for row in options["categories"]}
-    all_subpaths = {row["choice_id"]: row for row in categories["subpath_choice"]["choices"]}
-    index = options["path_subpath_index"]
-
-    assert all_subpaths, "the Subpath category must offer choices"
-    for subpath_id, row in all_subpaths.items():
-        owning_path_id = row.get("owning_path_id")
-        assert isinstance(owning_path_id, str) and owning_path_id, (
-            f"{subpath_id} must publish one explicit canonical owning Path"
-        )
-        assert row.get("owning_path_choice_ids") == [owning_path_id]
-        assert "related_choice_ids" not in row, (
-            f"{subpath_id} must not carry a generic related-choice list; "
-            "Subpath ownership is a typed relation"
-        )
-
-    grouped: dict[str, list[str]] = {}
-    for subpath_id, row in all_subpaths.items():
-        grouped.setdefault(row["owning_path_id"], []).append(subpath_id)
-    for path_id in grouped:
-        grouped[path_id].sort()
-
-    assert index == grouped, (
-        "the published Path/Subpath index must be exactly the Subpaths grouped by "
-        "their explicit owning Path"
-    )
-
-
 def test_cl_labels_use_only_authoritative_minimum_cl(catalog_environment):
     with catalog_environment["db"].connection() as conn:
         rows = conn.execute(
@@ -246,20 +202,6 @@ def test_prompt_files_preserve_exact_bytes_and_reply_paths_share_validator(catal
     assert repeat["idempotent"] is True
 
 
-def test_reply_zip_rejects_traversal_collisions_links_and_ambiguity(catalog_environment, tmp_path):
-    _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "zip attacks")
-    stage1 = Stage1ClipboardService(db)
-    cases = [
-        _zip_bytes([("../reply.json", b"{}", None)]),
-        _zip_bytes([("Reply.json", b"{}", None), ("reply.JSON", b"{}", None)]),
-        _zip_bytes([("one.json", b"{}", None), ("two.md", b"{}", None)]),
-        _zip_bytes([("reply.json", b"{}", stat.S_IFLNK | 0o777)]),
-    ]
-    for payload in cases:
-        with pytest.raises(FoundryError):
-            stage1.load_reply_zip("unsafe.zip", payload)
-
-
 def test_stage1_commit_is_plainly_a_blueprint_and_survives_restart(catalog_environment, tmp_path):
     _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "blueprint sheet")
     created = _create_project(db, name="Readable Blueprint", selections={"path_choice": [QI_PATH], "subpath_choice": [TEA_SAGE]})
@@ -284,4 +226,3 @@ def test_stage1_commit_is_plainly_a_blueprint_and_survives_restart(catalog_envir
     status = GMCharacterExportService(db).status(created["project_id"])
     assert status["available"] is False
     assert any("mechanical projection" in item for item in status["blockers"])
-

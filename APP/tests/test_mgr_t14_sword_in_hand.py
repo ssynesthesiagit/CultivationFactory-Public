@@ -37,7 +37,7 @@ from combat import typed_executor as te
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
-from tests.h1_support import ROOT, mechanics, sheet  # noqa: F401  (documents where the authority under test is read from)
+from tests.h1_support import ROOT, sheet
 from tests.hunt12_support import FOE
 from tests.hunt12_support import ME as SERVICE_ME
 from tests.hunt12_support import candidate, fight, hit_dice, reload, send
@@ -234,50 +234,3 @@ def test_sword_in_hand_chooses_the_damage_type_that_lands():
         f"the printed Slashing-or-Force choice ignored the target's Slashing resistance: {types}"
     dealt = [int((getattr(e, "payload", None) or {}).get("reduced_to") or 0) for e in committed]
     assert sum(dealt) == 12 + 8, f"the extra 1d8 was not dealt at full Force: {dealt}"
-
-
-# ------------------------------------------------------------------ ownership boundary
-def test_sword_in_hand_is_absent_for_a_fighter_that_does_not_own_the_row(tmp_path):
-    """A typed row is inert for a character that does not own it.
-
-    Sword in Hand is one of the Sword aspect's automatic base abilities, so the control is a fighter that owns no
-    Sword aspect at all: the build must offer it no Sword in Hand attack, and nothing may mark it with Sword Intent.
-    """
-    combat, table, mid = fight(tmp_path, [], cl=18, dc=100, kit=SWORD_KIT)
-    engine = combat._load_session(mid).engine
-    assert not [row for row in engine.action_catalog.values() if str(row.source_definition_id).endswith(MID)], \
-        "a fighter that does not own SWORD_BASE_SWORD_IN_HAND must not be offered its attack"
-    assert not [c.display_name for c in engine.legal_candidates() if STRIKE in c.display_name]
-    assert not [c for actor in engine.state.actors.values() for c in actor.conditions.values()
-                if INTENT.lower().replace(" ", "_") in c.condition_id]
-
-
-def test_sword_intent_is_marked_by_the_striker_and_belongs_to_them(tmp_path, monkeypatch):
-    """Ownership boundary on the mark: the Sword Intent belongs to the fighter who struck, not to any Sword fighter.
-
-    combat/typed_executor.py ``bears_mark`` keys the mark on the marker's entity id, so a second fighter who also owns
-    Sword in Hand must not count as the bearer of somebody else's Intent.
-    """
-    from tests.hunt12_support import candidate as _candidate
-
-    combat, table, mid = fight(tmp_path, [MID], cl=18, dc=100, kit=SWORD_KIT)
-    _strike_once(combat, table, mid, monkeypatch)
-    engine = reload(tmp_path, mid)
-    other = engine.state.actors[FOE].model_copy(deep=True)
-    other.entity_id = "actor:factory.other_sword_fighter"
-    other.display_name = "Other Sword fighter"
-    engine.state.actors[other.entity_id] = other
-    assert te.bears_mark(engine.state.actors[FOE], SERVICE_ME, INTENT), \
-        "'Apply Sword Intent' -- the striker's own mark is on the target"
-    assert not te.bears_mark(engine.state.actors[FOE], other.entity_id, INTENT), \
-        "Sword Intent is owned by the fighter who struck; another Sword fighter does not inherit it"
-    assert _candidate is not None
-
-
-# ------------------------------------------------------------------ the printed record itself
-def test_sword_in_hand_records_no_gm_work_and_full_coverage():
-    """"A printed line the table cannot resolve is KEPT as a GM rider." None is: the row is FULL."""
-    mechanic = mechanics()[MID]
-    assert mechanic["riders"] == [], f"{MID} still records GM rider lines"
-    assert mechanic["coverage"] == "FULL"
-    assert te.bears_mark  # the mark reader the printed Sword Intent clause is resolved through

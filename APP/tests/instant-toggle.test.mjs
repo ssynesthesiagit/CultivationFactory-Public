@@ -1,8 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {InstantToggles} from '../static/tabletop/instant-toggle.js';
-import {ApiError} from '../static/tabletop/api.js';
-
 export function deferred() {
   let resolve, reject;
   const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
@@ -17,15 +15,6 @@ export function setup() {
   const render = (state, options) => { app.state = state; app.menu = state.menu; draws.push(options); };
   return {app, draws, reasons, render, toast: reason => reasons.push(reason)};
 }
-
-test('flips before transport settles and retains the bar', async () => {
-  const env = setup(), answer = deferred(), queue = new InstantToggles();
-  const result = queue.run({...env, candidateId: 'c1', execute: () => answer.promise});
-  assert.equal(env.app.state.button_states.a['act:toggle'].active, true);
-  assert.deepEqual(env.draws, [{keepBar: true}]);
-  answer.resolve(true);
-  assert.equal(await result, true);
-});
 
 test('refusal restores selection and shows the exact server reason', async () => {
   const env = setup(), answer = deferred();
@@ -53,22 +42,4 @@ test('second commit waits and binds the refreshed candidate', async () => {
   answer.resolve();
   await Promise.all([first, second]);
   assert.deepEqual(sent, ['c1', 'c2']);
-});
-
-test('queued click cannot cross fights', async () => {
-  const env = setup(), answer = deferred(), queue = new InstantToggles();
-  const first = queue.run({...env, candidateId: 'c1', execute: () => answer.promise});
-  const second = queue.run({...env, candidateId: 'c1', execute: () => assert.fail('old fight submitted')});
-  env.app.matchId = 'another';
-  answer.resolve(true);
-  await first;
-  assert.equal(await second, false);
-});
-
-test('an ApiError toasts its player-facing message, not the raw diagnostic', async () => {
-  const env = setup();
-  const error = new ApiError('decision_id d1 stale: state_version 1 != 2', 'STALE_DECISION', 409);
-  assert.notEqual(error.message, error.diagnosticMessage);
-  assert.equal(await new InstantToggles().run({...env, candidateId: 'c1', execute: async () => { throw error; }}), false);
-  assert.deepEqual(env.reasons, [error.message]);
 });

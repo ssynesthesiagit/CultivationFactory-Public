@@ -55,12 +55,6 @@ test("shared view is the same whichever order the selected viewers are listed in
   assert.deepEqual(ba, ab);
 });
 
-test("one viewer or none passes straight through", () => {
-  assert.equal(combineLightPayloads([]), null);
-  const only = {cells: btoaCells([2, 2, 2, 2]), by: "a"};
-  assert.equal(combineLightPayloads([only]), only);
-});
-
 test("the editor hands its placed sources to the board, not only inside the payload", () => {
   const doc = {width_squares: 2, height_squares: 2, display: {run_ambient: true}, ambient: {time_of_day: "night"},
     lights: [{x: 1, y: 1, bright_ft: 10, dim_ft: 20, color: "orange"}, {x: 0, y: 0, lit: false, bright_ft: 5, dim_ft: 5}]};

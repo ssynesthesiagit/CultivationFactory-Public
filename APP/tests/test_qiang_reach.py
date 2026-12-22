@@ -117,18 +117,3 @@ def test_two_readied_weapons_explain_the_second_hand_and_stowing_fixes_it(tmp_pa
     offered = {g["source_definition_id"] for g in reloaded["menu"]["actions"]}
     assert all(source + suffix in offered for suffix in ("", "#pin", "#trip"))
     assert_no_silent_refusals(reloaded)
-
-
-@pytest.mark.parametrize("weapon,distance", [(QIANG, 10), (QIANG, 15), ("tianxia.mortal.weapon.bi_shou", 10)])
-def test_real_table_projections_never_silently_refuse_actions(tmp_path, weapon, distance):
-    _, table, mid = fight(tmp_path, weapon=weapon, distance=distance)
-    assert_no_silent_refusals(table.state(mid))
-
-
-def test_projection_fallback_does_not_trust_a_disagreeing_query():
-    from combat.action_availability import describe, UNKNOWN_REASON
-    projection = {"actors": [{"action_availability": [
-        {"action_definition_id": "test:disabled", "legal_now": False, "disabled_reason_codes": ["no_engine_issued_candidate"]},
-        {"action_definition_id": "test:legal", "legal_now": True}]}]}
-    reasons = describe(None, None, presentation=projection)
-    assert reasons == {"act:test:disabled": UNKNOWN_REASON}

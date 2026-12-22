@@ -31,9 +31,6 @@ SABERS_TALENTS = ["tianxia.talent.sabers.forward_cut_entry_action_0_cp", "tianxi
                   "tianxia.talent.sabers.hard_draw_cut_entry_bonus_action_when_drawing_a_sheathed_saber", "tianxia.talent.sabers.saber_scare_execution",
                   "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#banner_cleaving_advance",  # mentions "Edge Momentum" so the pool is created
                   "SABERS_BASE_SABER_LINE_METHOD", "SABERS_BASE_SABER_LINE_PRESSURE"]
-FOUNDATION = {"foundation_id": "FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR", "stage": "Awakened",
-              "resource": {"name": "Empty Bowl Mark", "resource_id": "foundation.resource.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR", "maximum": 1}}
-EMPTY_BOWL_MARK = "resource:foundation.empty_bowl_mark"
 EDGE_MOMENTUM = "resource:named.edge_momentum"
 
 
@@ -71,19 +68,12 @@ def _ready(engine):
     me.action_available, me.bonus_action_available = True, True
 
 
-def test_forward_cut_deals_the_dao_s_own_damage_not_a_bare_1d4():
+def test_forward_cut_hits_with_the_dao_s_slashing_dice():
     bundle = _bundle()
     forward_cut = next(row for row in bundle["action_catalog"] if row["display_name"] == "Forward Cut")
-    effects = forward_cut["parameters"]["typed"]["effects"]
-    assert forward_cut["parameters"]["typed"].get("weapon")  # _deliver_with_weapons bound the carried dao at compile time
-    assert "delivered_by" in forward_cut["parameters"]["typed"]
-    attack = next(e for e in effects if e["type"] == "attack")
-    damage = next(e for e in attack["on_hit"] if e["type"] == "damage")
-    assert damage["weapon_damage"] is True  # not the flat-PB-only, no-dice effect the authority originally typed
-
-
-def test_forward_cut_hits_with_the_dao_s_slashing_dice():
-    engine = _engine(_bundle())
+    attack = next(e for e in forward_cut["parameters"]["typed"]["effects"] if e["type"] == "attack")
+    assert next(e for e in attack["on_hit"] if e["type"] == "damage")["weapon_damage"] is True  # the dao's dice
+    engine = _engine(bundle)
     foe = engine.state.actors[FOE]
     hp_before = foe.current_hp
     hit_event = None
@@ -272,15 +262,3 @@ def test_horse_cutting_arc_choice_label_matches_its_push_distance():
                     if sub.get("type") == "forced_movement":
                         seen.append((option["label"], sub["distance_ft"]))
     assert seen and all(label == f"Pushed {distance} feet" for label, distance in seen)
-
-
-
-
-
-
-
-
-
-
-
-

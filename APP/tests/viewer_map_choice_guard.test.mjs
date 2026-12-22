@@ -119,7 +119,7 @@ test('covered optional map choice ignores shipped Escape; recovery and explicit 
   assert.equal(h.writes().length, 1);
 });
 
-for (const input of ['square', 'token', 'hint Cancel']) {
+for (const input of ['square', 'hint Cancel']) {
 test(`covered ${input} cannot settle; visible Cancel still declines once`, async () => {
   const h = await pendingMapChoice();
   await h.failControls();

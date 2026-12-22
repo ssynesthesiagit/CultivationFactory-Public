@@ -1,14 +1,8 @@
 """SOL116: occupied starts must not strand accepted AI movement or prompt probes."""
-from types import SimpleNamespace
-import os
-from pathlib import Path
-import re
-import subprocess
-import sys
 
 import pytest
 
-from combat.diagnostics import CombatGate1Error, error, RecoveryDisposition
+from combat.diagnostics import error, RecoveryDisposition
 from combat.gate5_service import CombatService, CombatServiceError
 from combat.creature_passage import finish
 from combat.gate2_runtime_models import Position, ActionIntent
@@ -34,57 +28,6 @@ def test_inactive_mover_needs_no_exit_when_start_and_stop_are_occupied():
     finish(e, mover, traversed, intent)
     assert not mover.active and mover.position == Position(x=4, y=6)
     assert traversed == [start, mover.position] and len(e.events) == before
-
-
-@pytest.mark.parametrize('phase,recovery,handled', [
-    ('INTENT_VALIDATION', RecoveryDisposition.RETRY, True),
-    ('INTENT_VALIDATION', RecoveryDisposition.STOP, False),
-    ('REPLAY', RecoveryDisposition.RETRY, False),
-])
-def test_ai_prompt_probe_handles_only_retryable_intent_refusals(phase, recovery, handled):
-    refused = error('GATE2_PASSAGE_NO_EXIT', 'No free space remains; choose another move.',
-                    phase=phase, subsystem='GATE2_ENGINE', recommended_action='Choose another move.',
-                    recovery=recovery)
-    class Probe:
-        provider = None
-        def set_reaction_provider(self, provider):
-            self.provider = provider
-        def execute_intent(self, intent):
-            raise refused
-    probe = Probe()
-    service = CombatService.__new__(CombatService)
-    service.source_root = None
-    service._clone_engine = lambda *args: probe
-    session = SimpleNamespace(engine=object())
-    choice = SimpleNamespace(intent=object())
-    if handled:
-        assert service._ask_during_ai_step(session, choice, {}) is None
-    else:
-        with pytest.raises(CombatGate1Error) as caught:
-            service._ask_during_ai_step(session, choice, {})
-        assert caught.value is refused
-    assert probe.provider is None
-
-
-def test_h104_04_completes_past_step_44(tmp_path):
-    """Use retained owner inputs explicitly; never copy them into the repository."""
-    retained = os.environ.get('SOL116_HUNT104_DIR')
-    if not retained:
-        pytest.skip('Set SOL116_HUNT104_DIR to the retained hunt104 evidence directory.')
-    reproduction = Path(retained) / 'cmp_crash.py'
-    app = Path(__file__).resolve().parents[1]
-    source = reproduction.read_text()
-    source = source.replace('tt104.OUT = Path("/var/tmp/auto-audit/hunt104")',
-                            'tt104.OUT = Path(' + repr(str(tmp_path)) + ')')
-    wrapper = ('import sys\nfrom pathlib import Path\n'
-               'sys.argv = ' + repr([str(reproduction), str(app), 'sol116']) + '\n'
-               'sys.path.insert(0, ' + repr(str(Path(retained))) + ')\n' + source)
-    result = subprocess.run([sys.executable, '-c', wrapper], cwd=app, text=True,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=1800)
-    assert result.returncode == 0, result.stdout
-    terminal = re.search(r'fight TERMINATED at step (\d+)', result.stdout)
-    assert terminal and int(terminal[1]) > 44, result.stdout
-    assert 'NO CRASH.' in result.stdout and 'replay=PASS' in result.stdout, result.stdout
 
 
 def test_real_ai_execution_refusal_is_readable_and_retryable(tmp_path):

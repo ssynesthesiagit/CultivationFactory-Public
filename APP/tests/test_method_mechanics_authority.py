@@ -1,21 +1,15 @@
 """All published Method profiles use the same causal resource calculation."""
 
-from copy import deepcopy
 import json
 from pathlib import Path
 import re
 
 import pytest
 
-from app.core import FoundryError, sha256_file, sha256_json
+from app.core import sha256_file, sha256_json
 from contracts.canonical import canonical_record_hash
 from contracts.registry import SchemaRegistry
-from non_aspect_authority.method_mechanics import (
-    INITIAL_METHOD_MECHANICS_POLICY,
-    METHOD_MECHANICS_PACK_VERSION,
-    compile_method_mechanics,
-    uses_initial_method_mechanics,
-)
+from non_aspect_authority.method_mechanics import METHOD_MECHANICS_PACK_VERSION
 from non_aspect_authority.service import NonAspectAuthorityService
 from stage2.service import RulesCausalStage2Service, _state
 from projector.method_mechanics import project_initial_method_mechanics
@@ -105,21 +99,6 @@ def test_historical_acquisition_only_versions_remain_distinct(authority):
         assert old["record_hash"] != new["record_hash"]
 
 
-@pytest.mark.parametrize("field,value", [
-    ("path_id", "OTHER_PATH"), ("resource_id", "tianxia.resource.other"),
-    ("resource_name", "Other"), ("delta_proficiency_bonus_units", True),
-    ("delta_proficiency_bonus_units", 50), ("applies_independently", False),
-    ("conversion_permitted", True), ("conversion_rule", "convert freely"),
-    ("source_text", ""),
-])
-def test_inconsistent_profiles_fail_before_formula_issuance(authority, field, value):
-    method = deepcopy(authority.methods["METHOD-083"])
-    method["per_path_resource_profiles"][0][field] = value
-    with pytest.raises(FoundryError) as error:
-        compile_method_mechanics(method, authority.method_registry_commitment_sha256)
-    assert error.value.code == "NS1R_METHOD_MECHANICS_AUTHORITY_INVALID"
-
-
 def _initial_events(record):
     rule = record["compatibility"]["factory"]["stage2_authority"]["rule_id"]
     return [
@@ -138,15 +117,6 @@ def test_projection_requires_active_causal_method_and_preserves_historical_absen
     assert projected["mechanical_projection"] is True
     assert projected["source_packet_ids"] == ["packet-acquire", "packet-activate"]
     assert projected["mechanics"]["per_path_resource_profiles"] == authority.methods["METHOD-083"]["per_path_resource_profiles"]
-
-
-def test_method_mechanics_policy_is_explicit_versioned_and_type_exact():
-    assert uses_initial_method_mechanics({}) is False
-    request = {"server_owned_authority": {"initial_method_mechanics_policy": deepcopy(INITIAL_METHOD_MECHANICS_POLICY)}}
-    assert uses_initial_method_mechanics(request) is True
-    request["server_owned_authority"]["initial_method_mechanics_policy"]["refill_current"] = 0
-    with pytest.raises(FoundryError):
-        uses_initial_method_mechanics(request)
 
 
 def test_per_path_profiles_print_their_bible_lines(authority):

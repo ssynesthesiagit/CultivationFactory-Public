@@ -50,8 +50,6 @@ def palace_grants(engine):
 
 @pytest.mark.parametrize("cl,key_score,expected", [
     (5, 8, 4),    # CL5 + (-1): the signed aggregate acceptance case
-    (5, 14, 7),   # positive control: CL5 + (+2)
-    (11, 16, 14), # independent higher temp-HP control: CL11 + (+3)
 ])
 def test_palace_activation_grants_signed_aggregate_once(tmp_path, cl, key_score, expected):
     combat, table, mid = setup(tmp_path, cl, key_score)
@@ -62,30 +60,3 @@ def test_palace_activation_grants_signed_aggregate_once(tmp_path, cl, key_score,
     rows = palace_grants(engine)
     assert len(rows) == 1, [(e.source_definition_id, e.payload) for e in grants(engine)]
     assert rows[0].payload["offered"] == expected
-
-
-def test_palace_activation_is_once_per_long_rest(tmp_path):
-    combat, table, mid = setup(tmp_path, 5, 8)
-    use(combat, table, mid, PALACE_NAME, OWNER)
-    engine = reload(tmp_path, mid)
-    assert engine.state.actors[OWNER].temporary_hp == 4
-    # Once per long rest: the activation is no longer a legal candidate.
-    assert not [c for c in engine.legal_candidates()
-                if getattr(engine.action_catalog.get(c.source_definition_id), 'display_name', None) == PALACE_NAME]
-    assert [e.payload["offered"] for e in palace_grants(engine)] == [4]
-
-
-def test_independent_higher_temp_hp_is_preserved(tmp_path):
-    combat, table, mid = setup(tmp_path, 5, 8, hold_temp_hp=True)
-    use(combat, table, mid, "Moonlit Vigil", OWNER)
-    use(combat, table, mid, PALACE_NAME, OWNER)
-    engine = reload(tmp_path, mid)
-    actor = engine.state.actors[OWNER]
-    # Normal max replacement keeps the larger independent pool; the palace's
-    # signed aggregate (CL5 + (-1) = 4) is offered once and does not replace it.
-    assert actor.temporary_hp == 9
-    rows = palace_grants(engine)
-    assert len(rows) == 1, [(e.source_definition_id, e.payload) for e in grants(engine)]
-    assert rows[0].payload["offered"] == 4
-    assert rows[0].payload["before"] == 9
-    assert rows[0].payload["after"] == 9

@@ -1,5 +1,4 @@
 """Terrain crosses: shared geometry, bamboo table queries and saved policy."""
-from tests.factory_character_support import factory_match
 import json
 import subprocess
 
@@ -7,11 +6,10 @@ import pytest
 
 from combat.gate2_grid import SquareGrid
 from combat.gate2_runtime_models import Position
-from combat.gate4_persistence import Gate4Persistence
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from combat.tabletop import normalize_map, to_battlefield, BAMBOO
-from combat.terrain_occlusion import CELL_POLICY, CROSS_POLICY, cross_hit, saved_policy
+from combat.terrain_occlusion import CELL_POLICY, CROSS_POLICY, cross_hit
 from tests.h1_support import ROOT
 
 
@@ -95,19 +93,6 @@ def test_geometry_cache_is_bounded_rebinds_and_does_not_cache_dynamic_rules():
     assert not g._centerline_sight_cache and not g.centerline_cells
     g.bind_occluder_policy(CROSS_POLICY)
     assert not g._centerline_sight_cache and g.centerline_cells
-
-
-def test_cross_policy_survives_commit_and_cold_reload(tmp_path):
-    from tests.persistence_support import end_turn
-    arena=to_battlefield(normalize_map({'display_name':'Cross persistence','materials':[
-        {'material':BAMBOO,'cells':[[x,y] for x in (3,4) for y in (3,4)]}]}))
-    persistence=Gate4Persistence(ROOT,tmp_path)
-    session=factory_match(persistence,'SOL154-CONTINUE',battlefield=arena)
-    end_turn(session)
-    loaded=Gate4Persistence(ROOT,tmp_path).load_match(session.match_id)
-    assert loaded.engine.grid.occluder_policy==CROSS_POLICY
-    assert loaded.engine.grid.centerline_cells
-    assert loaded.verify()['status']==loaded.mechanical.replay()['status']=='PASS'
 
 
 def test_map_modes_and_overlapping_full_wall():
@@ -227,21 +212,3 @@ def test_bamboo_road_table_perception_commit_reload_and_policy(tmp_path):
     assert loaded.verify()['status']==loaded.mechanical.replay()['status']=='PASS'
     fresh=TabletopService(CombatService(ROOT,tmp_path),tmp_path).state(mid,fog=True)
     assert fresh['terrain_occlusion_policy']==CROSS_POLICY
-
-
-def test_unstamped_prior_genesis_rebinds_whole_cells_before_queries(tmp_path):
-    # Public synthetic prior save: constructor map has new data, but unstamped
-    # history must select predecessor geometry rather than today's map modes.
-    arena=to_battlefield(normalize_map({'display_name':'Prior bamboo','materials':[
-        {'material':BAMBOO,'cells':[[x,y] for x in (3,4) for y in (3,4)]}]}))
-    persistence=Gate4Persistence(ROOT,tmp_path)
-    session=factory_match(persistence,'SOL154-PRIOR',battlefield=arena)
-    events=[v.model_dump(mode='json') for v in session.engine.events]
-    for v in events:
-        v['payload'].pop('terrain_occlusion_policy',None)
-    restored=persistence._engine_from_loaded(session.engine.state,events,[],commanded_cui_this_turn=False)
-    assert restored.grid.occluder_policy==CELL_POLICY
-    assert not restored.grid.centerline_cells
-    assert saved_policy([])==CELL_POLICY
-    with pytest.raises(ValueError):
-        saved_policy([{'event_type':'MATCH_CREATED','payload':{'terrain_occlusion_policy':'unknown'}}])

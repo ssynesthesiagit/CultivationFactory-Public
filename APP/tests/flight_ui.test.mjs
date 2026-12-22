@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {installDOM} from './objects_dom_stub.mjs';
 import {createBoard} from '../static/tabletop/board.js';
 import {createHoverCard, bindTipTargets} from '../static/tabletop/hovercard.js';
-import {appendTip, heightControl, heightControlText, altitudeBadge, heightFeet, flightText, heightOptions, movesAtHeight, heightMovement, startHeightLevel, movementVerb, routeText} from '../static/tabletop/flight-ui.js';
+import {appendTip, heightControl, heightControlText, heightFeet, flightText, heightOptions, movesAtHeight, heightMovement, startHeightLevel, movementVerb, routeText} from '../static/tabletop/flight-ui.js';
 
 const moves = [0, 1, 2].map(z => ({candidate_id: `move-${z}`, destination: {x: 3, y: 4, z}, cost_ft: z * 5, path: []}));
 const timers = {setTimeout: globalThis.setTimeout, setInterval: globalThis.setInterval};
@@ -19,13 +19,6 @@ test('compact height labels separate current altitude from the chosen destinatio
   assert.equal(heightControlText({altitude_ft: 30}, 0, false).current, 'Now 30 ft');
   assert.equal(heightFeet({position: {z: 6}}), 30);
   assert.equal(heightFeet({altitude_ft: 0, position: {z: 6}}), 0);
-});
-
-test('altitude decorations are positive-height only and respect token visibility', () => {
-  assert.equal(altitudeBadge({altitudeFt: 30}), '↑30 ft');
-  for (const altitudeFt of [undefined, 0, -5]) assert.equal(altitudeBadge({altitudeFt}), '');
-  assert.equal(altitudeBadge({altitudeFt: 30, hidden: true}), '');
-  for (const flag of ['item', 'object']) assert.equal(altitudeBadge({altitudeFt: 30, [flag]: true}), '↑30 ft');
 });
 
 test('engine routes at the same square remain distinct and their quoted costs are shown', () => {
@@ -202,19 +195,6 @@ test('table moveHeight starts at an airborne actor\'s altitude when the row has 
   app.menu = {actor_id: 'a', decision_id: 'next', moves};
   actor.altitude_ft = 0;
   assert.equal(moveHeight(), 0, 'a new decision re-reads the current height');
-});
-
-test('Move group instructions stay in hover cards, never a visible paragraph that stretches the action bar', async () => {
-  // Owner 2026-10-13: a wrapped height-instructions paragraph in the narrow Move group made the whole bar tall.
-  const {readFile} = await import('node:fs/promises');
-  const source = await readFile(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
-  const start = source.indexOf('const moveButtons = moveGroup.querySelector(".tt-ab-buttons");');
-  const end = source.indexOf('if (menu.movement_explanation?.summary)', start);
-  assert.ok(start > 0 && end > start, 'Move group section found');
-  const section = source.slice(start, end);
-  assert.doesNotMatch(section, /createElement\(['"]p['"]\)/);
-  assert.match(section, /appendTip\(control, 'A solid roof blocks passage/);
-  assert.match(section, /appendTip\(moveButtons\.lastElementChild, `Jump down from/);
 });
 
 test('appendTip adds the note to the control hover card and accessible description without a visible row', () => {

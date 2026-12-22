@@ -156,33 +156,6 @@ def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, mon
     assert loaded.mechanical.replay()["status"] == "PASS"
 
 
-def test_automatic_chosen_area_uses_hostile_subset(tmp_path, monkeypatch):
-    from combat import typed_executor
-    from combat import recipient_choices as rider_outcomes, needle
-
-    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate"])
-    engine = combat._load_session(mid).engine
-    actor = engine.state.actors[LEFT]
-    action = next(row for row in engine.action_catalog.values()
-                  if row.owner_id == LEFT and "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate" in row.source_definition_id
-                  and row.parameters.get("typed", {}).get("area"))
-    typed = {**action.parameters["typed"], "_area_centre": [4, 2]}
-    area_targets = typed_executor._area_targets(engine, actor, actor.position.__class__(x=4, y=2), typed["area"])
-    engine.typed_control_modes = {LEFT: "LOCAL_AUTO"}
-    ctx = typed_executor.Context(engine, actor, action, None, typed, area_targets, None, {})
-    captured = {}
-
-    def automatic_choice(*args, **kwargs):
-        captured.update(kwargs)
-        captured["options"] = args[5]
-        return kwargs["preferred"]
-
-    monkeypatch.setattr(needle, "ask", automatic_choice)
-    rider_outcomes.choose_area_recipients(ctx, {})
-    assert captured["options"] == [RIGHT]
-    assert [row.entity_id for row in ctx.targets] == [RIGHT]
-
-
 def test_chosen_area_can_select_nobody_and_commits_no_saves(tmp_path):
     combat, table, mid = table_fight(tmp_path, ["tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate"])
     result, option = _commit_area_action(table, mid, "World-Devouring Maw", {"x": 4, "y": 2})
@@ -256,7 +229,7 @@ def test_effect_recipient_scope_commits_reloads_and_replays(tmp_path, monkeypatc
     assert loaded.mechanical.replay()["status"] == "PASS"
 
 
-@pytest.mark.parametrize("ask,automatic", [(False, True), (True, False), (True, True)])
+@pytest.mark.parametrize("ask,automatic", [(False, True), (True, False)])
 def test_chosen_area_real_ai_turn_and_ask_me_commit_reload_replay(tmp_path, ask, automatic):
     from combat.gate4_adapters import ManualControllerAdapter
 

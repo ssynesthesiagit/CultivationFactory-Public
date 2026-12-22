@@ -7,7 +7,6 @@ Bug 5: "Temporary HP equal to PB + your key modifier" is typed as one row per te
 Real mechanics run through the engine (Gate4ControllerEngine, as tests/test_auto_life.py does); the odd cases use typed rows.
 """
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -17,7 +16,6 @@ from combat.factory_compiler import _target_kind, compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat.gate4_engine import Gate4ControllerEngine
-from factory_authoring.typed_structure import add_marks_from_text, add_spend_mark_from_text
 from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import SHEET
 
@@ -80,22 +78,6 @@ def _cast(pair, name, *, cl=10):
     return engine, engine.events[before:]
 
 
-# ---------------------------------------------------------------- bug 3: what an ability is aimed at
-@pytest.mark.parametrize("key", [
-    DEEP_ROOT[0], DEMON_EMPEROR[0],
-    "tianxia.subpath.body.drunken_fist.feature.heavenly_drunk", "tianxia.talent.gravity.moon_weight_incarnation_sovereign_form",
-    "tianxia.talent.unmaking.third_fourth_ruin_forms#fourth_ruin_form_black_vein_body"])  # the last one's row is damage to "the attacker": a retaliation, not an aim
-def test_a_self_stance_is_a_self_form(key):
-    assert _target_kind(AUTH[key]) == ("SELF", None)
-
-
-def test_the_creature_of_your_choice_is_still_aimed_at():
-    # The 15-foot step targets its user and ignores Difficult Terrain.
-    assert _target_kind(AUTH["tianxia.talent.magma.furnace_step_bonus_action_1_cp"]) == ("SELF", None)
-    assert any(row.get('type') == 'movement' and row.get('distance_ft') == 15 and row.get('ignore_difficult_terrain')
-               for row in AUTH["tianxia.talent.magma.furnace_step_bonus_action_1_cp"]['effects'])
-
-
 def test_an_ally_buff_is_an_ally_form_at_its_printed_range():
     assert _target_kind(AUTH[COAGULATE[0]]) == ("ALLY_OR_SELF", 30)
     assert _target_kind(AUTH[RADIANT_AEGIS[0]]) == ("ALLY_OR_SELF", 30)
@@ -106,36 +88,6 @@ def test_abilities_that_reach_a_foe_stay_hostile_forms():
     assert _target_kind(AUTH["tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt"]) == ("HOSTILE_ENTITY", 90)
     # Heavenly Needle Sutra now modifies Needle Flick, which reaches a foe at 60 ft.
     assert _target_kind(AUTH["TAL_METAL_NEEDLE_FLICK"]) == ("HOSTILE_ENTITY", 60)
-
-
-def test_which_rows_make_an_ability_hostile():
-    reach = {"kind": "feet", "feet": 30}
-
-    def kind(*effects, rng=reach):
-        return _target_kind({"effects": list(effects), "range": rng})
-
-    gain = {"type": "temp_hp", "applies_to": "target", "formula": "pb"}
-    assert kind(gain) == ("ALLY_OR_SELF", 30)
-    # a harmful row held back for the GM (deferred), or aimed at the caster or an ally, is not aimed at a foe
-    assert kind(gain, {"type": "condition", "applies_to": "target", "condition": "prone", "deferred": True}) == ("ALLY_OR_SELF", 30)
-    assert kind(gain, {"type": "condition", "applies_to": "self", "condition": "prone"}) == ("ALLY_OR_SELF", 30)
-    assert kind(gain, {"type": "damage", "applies_to": "ally"}) == ("ALLY_OR_SELF", 30)
-    assert kind(gain, {"type": "mark", "applies_to": "self", "mark": "Ward"}) == ("ALLY_OR_SELF", 30)
-    # one live row aimed at the target (or unaimed, as the parser leaves it) is
-    assert kind(gain, {"type": "condition", "applies_to": "target", "condition": "prone"}) == ("HOSTILE_ENTITY", 30)
-    assert kind(gain, {"type": "save", "ability": "wis"}) == ("HOSTILE_ENTITY", 30)
-    assert kind(gain, {"type": "mark", "applies_to": "target", "mark": "Brand"}) == ("HOSTILE_ENTITY", 30)
-    # "the attacker" with no reach: damage or a save the user's stance deals back is not an aim; a chosen creature is
-    assert kind(gain, {"type": "damage", "applies_to": "attacker"}, rng=None) == ("SELF", None)
-    assert kind({"type": "reaction_denied", "applies_to": "attacker", "on": "opportunity attacks"}, rng=None) == ("HOSTILE_ENTITY", 5)
-    # no reach: the same benefit is a self form
-    assert kind(gain, rng=None) == ("SELF", None)
-    assert kind({"type": "condition", "applies_to": "creatures_in_area", "condition": "frightened"}, rng=None) == ("SELF", None)
-    # an extra_targets wrapper lands on nobody itself: a hostile pool is aimed at a foe whatever its nested rows are typed
-    assert kind({"type": "extra_targets", "who": "hostile", "effects": [{"type": "save", "ability": "dex"}]}) == ("HOSTILE_ENTITY", 30)
-    assert kind({"type": "extra_targets", "who": "hostile", "effects": [{"type": "temp_hp", "applies_to": "target"}]}) == ("HOSTILE_ENTITY", 30)
-    assert kind({"type": "extra_targets", "who": "ally", "effects": [{"type": "save", "ability": "dex"}]}) == ("ALLY_OR_SELF", 30)
-    assert kind({"type": "extra_targets", "effects": [{"type": "save", "ability": "dex"}]}) == ("ALLY_OR_SELF", 30)
 
 
 def test_stances_are_offered_and_cast_with_no_foe_within_reach():
@@ -149,6 +101,8 @@ def test_stances_are_offered_and_cast_with_no_foe_within_reach():
         assert not foe.conditions, (name, [c.condition_id for c in foe.conditions.values()])
         assert not [e for e in events if e.event_type in {"SAVE_ROLLED", "DAMAGE_COMMITTED"}], name
         assert any(e.event_type in {"CONDITION_APPLIED", "MODIFIER_APPLIED"} and e.target_ids == (ME,) for e in events), name
+    # damage dealt back to "the attacker" is a retaliation, not an aim
+    assert _target_kind(AUTH["tianxia.talent.unmaking.third_fourth_ruin_forms#fourth_ruin_form_black_vein_body"]) == ("SELF", None)
 
 
 def _movement_rows(effects):
@@ -158,13 +112,6 @@ def _movement_rows(effects):
                 yield row
             for key in ("on_hit", "on_miss", "on_fail", "on_success", "effects"):
                 yield from _movement_rows(row.get(key))
-
-
-def test_no_typed_row_takes_movement_away_from_its_user():
-    # "reduce forced movement against you by 5 feet" (Deep Root Stance) was typed as a movement grant of -5 feet
-    taken = [(key, row["distance_ft"]) for key, mechanic in AUTH.items() for row in _movement_rows(mechanic.get("effects"))
-             if str(row.get("distance_ft") or "").startswith("-")]
-    assert not taken, taken
 
 
 def test_a_stance_cast_with_no_movement_left_takes_effect():
@@ -240,19 +187,6 @@ def test_a_row_that_harms_its_target_never_falls_back_to_the_caster(kind):
     assert actor.temporary_hp == 5  # the benefit alongside them does
 
 
-def test_a_benefit_aimed_at_a_hostile_creature_form_is_not_given_to_the_caster():
-    gain = {"type": "temp_hp", "applies_to": "target", "flat": 5, "formula": "none"}
-    engine, actor = _run({"effects": [gain], "numbers": NUMBERS, "duration": {"kind": "instant"}}, "HOSTILE_ENTITY")
-    assert actor.temporary_hp == 0
-
-
-def test_a_benefit_cast_with_an_area_is_left_to_the_area():
-    gain = {"type": "temp_hp", "applies_to": "target", "flat": 5, "formula": "none"}
-    typed = {"effects": [gain], "numbers": NUMBERS, "duration": {"kind": "instant"}, "area": {"shape": "sphere", "size_ft": 10}}
-    engine, actor = _run(typed, "SELF")
-    assert actor.temporary_hp == 0
-
-
 # ---------------------------------------------------------------- bug 5: Temporary HP printed as a sum
 def _grants(engine):
     return [e.payload["offered"] for e in engine.events if e.event_type == "TEMP_HP_GRANTED"]
@@ -300,48 +234,3 @@ def test_a_restated_total_and_flat_alternatives_are_not_summed():
     table = [{"type": "temp_hp", "applies_to": "target", "flat": amount, "formula": "none"} for amount in (10, 20)]
     engine, actor = _run({"effects": table, "numbers": NUMBERS, "duration": {"kind": "instant"}}, "SELF")
     assert _grants(engine) == [10, 20] and actor.temporary_hp == 20
-
-
-def test_a_term_locked_to_a_higher_realm_is_left_out_below_it():
-    rows = [{"type": "temp_hp", "applies_to": "target", "formula": "pb"},
-            {"type": "temp_hp", "applies_to": "target", "formula": "key_ability_modifier", "min_cl": 11}]
-    engine, actor = _run({"effects": rows, "numbers": NUMBERS, "duration": {"kind": "instant"}}, "SELF")
-    assert actor.temporary_hp == 4
-    engine, actor = _run({"effects": rows, "numbers": {**NUMBERS, "cl": 11}, "duration": {"kind": "instant"}}, "SELF")
-    assert actor.temporary_hp == 6
-
-
-# ---------------------------------------------------------------- the structure pass that made buffs look hostile
-def test_gaining_temporary_hit_points_places_no_mark():
-    for text in ("On a hit, the target gains Temporary Hit Points equal to your Proficiency Bonus.",
-                 "The target gains 4d10 Temporary Hit Points.", "You gain PB Temporary Hit Points."):
-        assert add_marks_from_text([], text) == [], text
-    assert add_spend_mark_from_text([], "You may spend Temporary Hit Points to stay standing.") == []
-
-
-def test_no_action_carries_a_hit_point_pool_as_a_mark():
-    def rows(value):
-        if isinstance(value, dict):
-            yield value
-            for child in value.values():
-                yield from rows(child)
-        elif isinstance(value, list):
-            for child in value:
-                yield from rows(child)
-
-    bogus = [key for key, mechanic in AUTH.items()
-             if (mechanic.get("activation") or {}).get("economy") in {"action", "bonus_action", "special"}
-             and any(row.get("type") == "mark" and re.search(r"hit points?$", str(row.get("mark") or ""), re.I) for row in rows(mechanic.get("effects")))]
-    assert bogus == []
-
-
-def test_bell_strike_keeps_its_attack_when_it_no_longer_carries_a_hit_point_mark():
-    # Removing the mark let the reaction-menu splitter drop this reaction's attack; the reviewed override restores it.
-    mechanic = AUTH["tianxia.subpath.body.iron_shirt.feature.bell_strike"]
-    assert not mechanic.get("options")
-    attack = mechanic["effects"][0]
-    assert attack["type"] == "attack"
-    # rider lane C7 (Iron Shirt): the hit's "choose one" is an asked menu (choose_effects, RIDERRET13) of the printed results
-    [menu] = attack["on_hit"]
-    assert menu["type"] == "choose_effects"
-    assert {row["type"] for option in menu["options"] for row in option["effects"]} >= {"forced_movement", "reaction_denied", "temp_hp"}

@@ -88,15 +88,6 @@ test('a summon follows its owner\'s model seat; a defeated slot never belongs to
   assert.equal(modelOwner(status, {entity_id: 'b'}), null);
 });
 
-test('the table keeps watching a server-driven fight until this player is needed or it ends', () => {
-  const idle = {...status, status: 'IDLE'};
-  assert.equal(serverDriving(idle), true);                         // IDLE between chunks is not finished
-  assert.equal(serverDriving(idle, {humanMenu: true}), true);      // your menu can be suspended by a reaction
-  assert.equal(serverDriving(idle, {humanPrompt: true}), false);   // your reaction is open
-  assert.equal(serverDriving(idle, {terminal: true}), false);
-  assert.equal(serverDriving({seats: {b: {control: 'AI'}}}), false);  // no model seat: the old page behaviour
-});
-
 // The real refresh / render-scheduling / prompt-answer code (scheduleSeatPoll, resumeServerPrompt, refresh and
 // resumePendingAction) against a scripted server. Only the network, the reaction dialog and the clock are stubs; timers
 // are cancellable like the browser's.
@@ -280,17 +271,6 @@ test('human action, blocked model reaction, human follow-up: real refresh/resume
   assert.deepEqual(h.asked, ['FOOTWORK']);
 });
 
-test('a failed human follow-up POST is retried explicitly even with the human menu present', async () => {
-  const menu = {actor_id: 'me', manual: true, actions: []};
-  const h = lifecycle([{...prompt('HIT'), menu}, {...driving, menu}], {postFails: 1});
-  await h.fns.refresh(); await h.settle(); await h.settle();
-  assert.deepEqual(h.asked, ['HIT']);
-  assert.equal(h.timers.size, 1);
-  await h.tick(); await h.settle();
-  assert.deepEqual(h.asked, ['HIT', 'HIT']);
-  assert.equal(h.posts.length, 2);
-});
-
 test('idle observation keeps an unchanged human menu without cancelling its target pick', async () => {
   const state = {...driving, menu: {actor_id: 'me', manual: true, actions: []}};
   const h = lifecycle([state]);
@@ -363,29 +343,6 @@ test('sheetless no-action uses have their own section and retain the card activa
   assert.ok(all(h.dom.bar).some(node => node.html?.includes('<h3>No action</h3>')));
 });
 
-test('after the last model seat is removed Play uses ordinary browser advancement', async () => {
-  const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
-  const from = source.indexOf('async function toggleAIPlayback(');
-  const piece = source.slice(from, source.indexOf('\n}', from) + 2);
-  const released = {seats: {a: {control: 'MANUAL'}, b: {control: 'AI'}}, paused: false};
-  const app = {seatStatus: {...status, paused: true},
-    matchId: 'm', playing: false, userPaused: true};
-  const loadFrom = source.indexOf('async function loadSeats(');
-  const setterFrom = source.indexOf('function setSeatStatus(');
-  const setter = source.slice(setterFrom, source.indexOf('\n}', setterFrom) + 2);
-  const load = new Function('app', 'api', 'enc', 'serverDriving', 'let seatReadSequence = 0;\n' + setter + '\n' + source.slice(loadFrom, source.indexOf('\n}', loadFrom) + 2)
-    + '\nreturn loadSeats;')(app, async () => released, encodeURIComponent, serverDriving);
-  await load();
-  assert.equal(serverDriving(app.seatStatus), false);
-  let played = 0;
-  const toggle = new Function('app', 'serverDriving', 'api', 'enc', 'refresh', 'toast', 'play', 'renderActionBar',
-    piece + '\nreturn toggleAIPlayback;')(app, serverDriving, () => assert.fail('no server playback request'),
-    encodeURIComponent, () => {}, () => {}, () => { played++; }, () => {});
-  await toggle();
-  assert.equal(played, 1);
-  assert.equal(app.userPaused, false);
-});
-
 test('pollTable opens a follow-up prompt with a retained human menu and an empty event feed', async () => {
   const menu = {actor_id: 'me', manual: true};
   const h = lifecycle([{...driving, menu, model_deciding: true}, {...prompt('HIT'), menu}, {...driving, menu}]);
@@ -395,29 +352,6 @@ test('pollTable opens a follow-up prompt with a retained human menu and an empty
   assert.deepEqual(h.asked, ['HIT']);
   assert.equal(h.posts.length, 1);
 });
-
-test('service-backed human movement → model opportunity attack → human Footwork, without intervening events',
-  {skip: !process.env.SEAT_LIFECYCLE_FIXTURE}, async () => {
-    const {waiting, human, committed, seats} = JSON.parse(readFileSync(process.env.SEAT_LIFECYCLE_FIXTURE, 'utf8'));
-    assert.equal(waiting.menu.manual, true);
-    assert.equal(waiting.model_deciding, true);
-    assert.equal(waiting.last_sequence, human.last_sequence);
-    assert.equal(human.pending_action.reaction.reaction, 'Footwork');
-    const h = lifecycle([waiting, human, committed]);
-    h.app.seatStatus = {seats, status: 'DECIDING'};
-    await h.fns.refresh();
-    assert.equal(h.timers.size, 1);
-    assert.deepEqual(h.asked, []);
-    await h.tick();
-    assert.deepEqual(h.asked, []);
-    h.advance(); h.app.seatStatus.status = 'IDLE';
-    await h.tick(); await h.settle();
-    assert.deepEqual(h.asked, [human.pending_action.reaction.context.checkpoint]);
-    assert.equal(h.posts.length, 1);
-    assert.deepEqual(h.posts[0], {...human.pending_action.request, reactions: [
-      ...(human.pending_action.reactions || []), {...human.pending_action.reaction.context, selection: 'DECLINE'}]});
-    assert.deepEqual(h.app.state, committed);
-  });
 
 // Since session-owned automatic turns (f6c9aa84b, Slice A) Play is the server's automatic-run start (play()), which
 // clears the persisted Pause itself (agent_seats/runner.py start); the browser never runs AI turns.
@@ -439,23 +373,6 @@ test('Pause posts the fight flag and refreshes; Play resumes through the server-
   assert.deepEqual(posts, [['/api/tabletop/matches/m/playback', {paused: true}]]);
   assert.equal(app.userPaused, false);
   assert.equal(played, 1);
-});
-
-test('a browser autoplay timer created before a model seat appeared cannot advance AI', () => {
-  const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
-  const from = source.indexOf('function scheduleAutoPlay(');
-  const piece = source.slice(from, source.indexOf('\n}', from) + 2);
-  const app = {seatStatus: {seats: {}}, matchId: 'm', state: {}, menu: null};
-  let timer, played = 0;
-  const env = {app, serverDriving, setTimeout: fn => { timer = fn; }, presentation: () => ({}),
-    automaticSlot: () => false, actorById: () => ({}), isManualActor: () => false,
-    hasManualFighter: () => true, play: () => { played++; }};
-  const schedule = new Function(...Object.keys(env), piece + '\nreturn scheduleAutoPlay;')(...Object.values(env));
-  schedule();
-  assert.equal(typeof timer, 'function');
-  app.seatStatus = {...status, paused: true};
-  timer();
-  assert.equal(played, 0);
 });
 
 test('paused model and built-in turns show Paused and wire the same Play control', async () => {

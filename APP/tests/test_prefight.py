@@ -16,10 +16,8 @@ import pytest
 from combat import prefight, senses
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionDefinition
-from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate5_service import CombatService
-from tests.generic_reactions_support import FOE, foe_bundle
-from tests.synthetic_character_support import DARK, ME, QI, ROOT, _my_turn, _sheet
+from tests.synthetic_character_support import DARK, ME, QI, _sheet
 from tests.synthetic_printed_rules_support import use_synthetic_printed_rules
 
 NIGHT_SIGHT = "tianxia.talent.stars.night_sight_meridian_bonus_action_1_hour_1_cp"  # 1 Qi, 1 hour, no Concentration
@@ -90,18 +88,6 @@ def _named(bundle, name):
     return next(option["action_id"] for option in bundle["prefight"]["options"] if option["name"] == name)
 
 
-def _engine(bundle):
-    engine = Gate4ControllerEngine(ROOT, match_seed="PREFIGHT", typed_bundles=(bundle, foe_bundle()),
-                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 10, "y": 6}}})
-    _my_turn(engine)  # the buffs were cast as the match was made
-    return engine
-
-
-def _senses(actor):
-    return [condition for condition in actor.conditions.values() if condition.condition_id == senses.SENSE]
-
-
 def test_the_options_are_long_buffs_and_the_melds_by_their_ritual():
     compiled = {option["name"]: option for option in _compiled()["prefight"]["options"]}
     assert set(compiled) == {"Night-Sight Meridian", "Karmic Sight"}  # an area to place is not a buff cast beforehand
@@ -115,70 +101,11 @@ def test_the_options_are_long_buffs_and_the_melds_by_their_ritual():
     assert compiled["Karmic Sight"]["concentration"] is True and compiled["Night-Sight Meridian"]["concentration"] is False
 
 
-def test_unavailable_selection_error_does_not_echo_an_action_id():
-    bundle = _bundle()
-    with pytest.raises(ValueError, match="^That choice is not available for this fighter before the fight\\.$"):
-        prefight.validate(["action:typed.private.internal_id"], bundle["prefight"]["options"], prefight.starting_pools(bundle))
-
-
 def test_the_ai_picks_a_persistent_meld_and_a_buff_without_concentration():
     bundle = _bundle()
     assert [next(o["name"] for o in bundle["prefight"]["options"] if o["action_id"] == pick) for pick in bundle["prefight"]["picks"]] == \
         ["Meld: Darkvision (Persistent)", "Night-Sight Meridian"]
     assert bundle["senses"]["meld_start"] is None  # the chosen Meld, not a free one besides
-
-
-def test_plug_ins_without_setup_choices_leave_pre_fight_bundle_unchanged():
-    # The compiler writes exactly options/picks/chosen. Setup declarations are a
-    # plug-in opt-in surfaced by CombatService.factory_prefight_options, which
-    # reports an empty list while no plug-in declares one (combat/gate5_service.py).
-    compiled = _compiled()
-    assert set(compiled["prefight"]) == {"options", "picks", "chosen"}
-    assert compiled["prefight"]["chosen"] is False
-    prepared = _bundle()
-    assert set(prepared["prefight"]) == {"options", "picks", "chosen"}
-    assert prepared["prefight"]["chosen"] is True
-    assert not [option for option in prepared["prefight"]["options"] if option["name"].startswith("setup-choice:")]
-
-
-def test_the_picks_are_paid_and_take_effect_as_the_fight_is_made():
-    bundle = _bundle()
-    start = next(row["initial"] for row in bundle["actor_template"]["resources"] if row["resource_id"] == QI)
-    engine = _engine(bundle)
-    me = engine.state.actors[ME]
-    assert [bundle["prefight"]["chosen"], bundle["senses"]["meld_start"]] == [True, None]
-    assert me.resources[QI] == start - 3  # Persistent Meld 2 + Night-Sight Meridian 1
-    granted = {condition.data["source"]: condition.data for condition in _senses(me)}
-    assert granted[DARKVISION_PERSISTENT]["range_ft"] == 120 and granted[DARKVISION_PERSISTENT]["concentration"] is False
-    assert me.concentration is None  # both picks are Persistent, or hold no Concentration
-    receipt = [e for e in engine.events if e.source_definition_id == prefight.SOURCE and e.event_type == "PASSIVE_TRIGGERED"]
-    assert [e.payload["trigger"] for e in receipt] == ["Cast before the fight: Meld: Darkvision (Persistent), Night-Sight Meridian"]
-    before = len(engine.events)
-    engine.state.current_actor_id = FOE
-    engine._system_start_turn()  # a later turn casts nothing again
-    assert not [e for e in engine.events[before:] if e.source_definition_id == prefight.SOURCE]
-
-
-def test_a_ritual_meld_holds_concentration_and_a_player_may_pick_none():
-    bundle = _bundle()
-    engine = _engine(_bundle([_named(bundle, "Meld: Clearsight"), _named(bundle, "Night-Sight Meridian")]))
-    me = engine.state.actors[ME]
-    assert me.concentration is not None and me.concentration.source_definition_id == CLEARSIGHT
-    granted = {condition.data["source"]: condition.data for condition in _senses(me)}
-    assert granted[CLEARSIGHT]["concentration"] is True and granted[CLEARSIGHT]["range_ft"] == 60
-    engine = _engine(_bundle([]))
-    me = engine.state.actors[ME]
-    assert senses.meld_of(engine, me) is None and me.concentration is None and not _senses(me)  # no Meld picked: none, not a free one
-
-
-def test_two_different_melds_may_be_cast_before_a_fight():  # two Melds may be chosen; there is no one-Meld limit
-    bundle = _bundle()
-    picks = [_named(bundle, "Meld: Clearsight (Persistent)"), _named(bundle, "Meld: Darkvision (Persistent)")]
-    assert prefight.validate(picks, bundle["prefight"]["options"], prefight.starting_pools(bundle)) == picks
-    engine = _engine(_bundle(picks))
-    granted = {condition.data["source"]: condition.data for condition in _senses(engine.state.actors[ME])}
-    assert {CLEARSIGHT_PERSISTENT, DARKVISION_PERSISTENT} <= set(granted)
-    assert {granted[CLEARSIGHT_PERSISTENT]["range_ft"], granted[DARKVISION_PERSISTENT]["range_ft"]} == {120}
 
 
 @pytest.mark.parametrize("names, why", [

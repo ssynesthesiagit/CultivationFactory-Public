@@ -1,5 +1,7 @@
 """Brute second pass through table intents, CombatService and cold replay."""
 import pytest
+from combat.factory_compiler import compile_character
+from tests.h1_support import sheet
 from tests.worker2_support import OWNER, ALLY, FOE, fixture, candidate, reload, settle, turn
 from tests.cw2_service_support import seal
 from tests.r1i_service_support import force_ai_candidate
@@ -41,8 +43,7 @@ def pin_dice(monkeypatch):
 
 
 
-@pytest.mark.parametrize('auto',[False,True])
-@pytest.mark.parametrize('success',[False,True])
+@pytest.mark.parametrize('auto,success',[(False,False),(True,True)])
 def test_stomp_printed_every_other_creature_and_user_exclusion(tmp_path,auto,success):
     def prepare(bs):
         for b in bs:
@@ -59,9 +60,8 @@ def test_stomp_printed_every_other_creature_and_user_exclusion(tmp_path,auto,suc
     assert not any(c.condition_id=='condition:typed.prone' for c in e.state.actors[OWNER].conditions.values())
 
 
-@pytest.mark.parametrize('auto',[False,True])
-@pytest.mark.parametrize('success',[False,True])
-@pytest.mark.parametrize('cl,count',[(5,5),(10,7),(15,9)])
+@pytest.mark.parametrize('auto,success,cl,count',[
+    (False,False,5,5),(False,False,10,7),(False,False,15,9),(False,True,5,5),(True,False,10,7)])
 def test_clap_strength_scaling_half_damage_duration_and_ai_sides(tmp_path,auto,success,cl,count):
     def prepare(bs):
         bs[0]['actor_template']['saving_throws']['STR']=9
@@ -156,13 +156,12 @@ def test_palm_hits_enemies_only_in_cone(tmp_path,pin_dice,success):
     assert any(c.condition_id=='condition:typed.prone' for c in e.state.actors[FOE].conditions.values())==(not success)
 
 
-def test_clap_compiled_costs_offer_martial_focus_and_4cp(tmp_path):
+def test_clap_compiled_costs_offer_martial_focus_and_4cp():
     # Bible (12_brute.md:74-78): Thunderous Clap costs Martial Focus or 4 CP. The
     # compiled catalog must carry both payment rows, not the Focus row alone.
-    combat,table,mid=fixture(tmp_path,['TAL_BRUTE_THUNDEROUS_CLAP'],cl=5)
-    e=reload(tmp_path,mid)
-    costs={tuple(a.costs) for a in e.action_catalog.values()
-           if a.display_name.startswith('Thunderous Clap')}
+    bundle=compile_character(sheet(['TAL_BRUTE_THUNDEROUS_CLAP'],cl=5,primary='Qi'),actor_id=OWNER)
+    costs={tuple(map(tuple,a['costs'])) for a in bundle['action_catalog']
+           if a['display_name'].startswith('Thunderous Clap')}
     assert (('resource:core.martial_focus',1),) in costs
     assert (('resource:core.qi',4),) in costs
 

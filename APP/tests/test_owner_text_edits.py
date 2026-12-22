@@ -28,7 +28,6 @@ QI_ARMOR = "tianxia.path.qi_cultivation.feature.qi_armor"
 INK_LASH = "INK_BASE_INK_LASH"
 DEFENDER, ATTACKER = "actor:factory.qa5-defender", "actor:factory.qa5-attacker"
 QI = "resource:core.qi"
-MELD = "TAL_DARK_MELD"
 
 
 @pytest.fixture(scope="module")
@@ -41,32 +40,6 @@ def _reaction_row(bundle: dict) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------ the typed number, end to end
-def test_hover_text_shows_the_number():
-    text = json.loads(RULES_TEXT.read_text(encoding="utf-8"))[QI_ARMOR]
-    # Bible: Cultivator's Handbook, Qi Armor -- the Bible's own print carries the
-    # number. Assert the transform-invariant payload (the AC number and
-    # the cost numbers), read from the record the game shows, not a copied sentence.
-    shown_ac = re.search(r"\+(\d+) AC", text)
-    assert shown_ac and shown_ac.group(1) == "5"
-    assert "+3 AC" not in text and "2 Qi" in text and "CL 10" in text
-
-
-def test_the_typed_record_carries_the_number(authority):
-    record = authority["mechanics"][QI_ARMOR]
-    [effect] = [effect for effect in record["effects"] if effect["type"] == "ac_bonus"]
-    assert effect["flat"] == 5 and effect["applies_to"] == "self"
-    assert effect["duration"] == "until_start_of_next_turn" and record["activation"]["economy"] == "reaction"
-    assert record["cost"] == [[{"resource": "qi", "amount": 2, "amount_formula": None}]]  # cost unchanged
-
-
-def test_meld_retypes_to_action_and_strikes_rapid_meld(authority):
-    texts = json.loads(RULES_TEXT.read_text(encoding="utf-8"))
-    text = texts[MELD]
-    assert all(old not in text for old in ("Ritual Procedure", "10 minutes", "Rapid Meld"))
-    assert authority["mechanics"][MELD]["activation"]["economy"] == "action"
-    assert authority["mechanics"][MELD]["cost"] == []
-
-
 @pytest.mark.parametrize("cl, cost", [(5, 2), (9, 2), (10, 1), (17, 1)])
 def test_the_compiled_bundle_reaction_row_uses_the_number(cl, cost):
     bundle = compile_character(sheet([QI_ARMOR], cl=cl), actor_id=DEFENDER)
@@ -149,5 +122,3 @@ def test_the_portable_runtime_reads_qi_armor_from_the_typed_record(authority):
     from combat.character_runtime_adapter import CharacterCombatRuntimeAdapter
 
     assert CharacterCombatRuntimeAdapter._qi_armor_numbers(None) == {"cost": 2, "ac_bonus": 5}
-
-

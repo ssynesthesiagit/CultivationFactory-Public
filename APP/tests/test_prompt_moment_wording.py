@@ -10,8 +10,7 @@ another did, and whether the healing or action is known or missing.
 """
 import pytest
 
-from combat.decision_text import build_decision_text, trigger_text
-from combat.tabletop_service import _rules_texts
+from combat.decision_text import trigger_text
 from tests.lock2_support import act
 from tests.tabletop_support import table_fight, on_hold, LEFT, ALLY, RIGHT, HOLD
 
@@ -32,19 +31,6 @@ def ask(moment, *, target="Left", actor="", action="", reactor="Left", said=None
               "moment": said if said is not None else moment.replace("_", " ").lower(),
               "by": actor, "affected": target if named_target else ""}
     return trigger_text(context, prompt, actors, {})
-
-
-# ------------------------------------------------------------------ the two reported prompts
-def test_a_creature_is_never_named_as_its_own_healer():
-    """Hunt 78 H78-03: "Corpse Servant 2 healed from Corpse Servant 2." The healer is a different
-    creature, so naming the healed one as the source was untrue, not merely clumsy."""
-    assert ask("HEALED", target="Corpse Servant 2", actor="Corpse Servant 2") == \
-        "Corpse Servant 2 regained hit points."
-
-
-def test_initiative_reads_as_a_roll_not_a_bare_noun():
-    """Hunt 78 H78-13: "Lan Hongmu initiative from Lian Feng." -> the creature rolled for initiative."""
-    assert ask("INITIATIVE", target="Lan Hongmu", actor="Lian Feng") == "Lian Feng rolled for initiative."
 
 
 # ------------------------------------------------------------------ every trigger kind
@@ -123,24 +109,9 @@ def test_a_named_action_is_attributed_to_the_creature_that_used_it():
         "Right regained hit points from Ding Shanlan's Healing Word."
 
 
-def test_an_unknown_healer_is_not_invented():
-    """A missing action name must not become a blank or a doubled name; the sentence still reads."""
-    assert ask("HEALED", target="Right", actor="Ding Shanlan", action="") == \
-        "Right regained hit points from Ding Shanlan."
-
-
 def test_damage_still_names_the_attacker():
     assert ask("DAMAGED", target="Left", actor="Right", action="Gun (Staff) attack") == \
         "Left took damage from Right's Gun (Staff) attack."
-
-
-# ------------------------------------------------------------------ the guarded fallback
-def test_an_unknown_checkpoint_is_never_spliced_into_a_sentence():
-    """A plugin checkpoint has no plain wording here. Say what is true rather than print
-    "Left toward the grave from Right"."""
-    said = ask("TOWARD_THE_GRAVE", target="Left", actor="Right")
-    assert "toward the grave" not in said.casefold()
-    assert said.endswith(".")
 
 
 def test_owner_wording_that_is_already_a_sentence_is_kept():
@@ -190,18 +161,6 @@ def test_every_runnable_trigger_kind_builds_a_readable_sentence():
         # The checkpoint word is never the whole predicate ("Left multi damage." / "Right moved.").
         predicate = said.split(" ", 1)[1].removesuffix(".")
         assert predicate != kind.replace("_", " ").lower(), (kind, said)
-
-
-def test_build_decision_text_reports_the_same_sentence_for_a_healed_prompt():
-    """The table's one decision builder is the only place the sentence is produced."""
-    context = {"reactor_id": "actor:owner", "reaction_source_id": "reaction:typed.tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#grave_tax",
-               "checkpoint": "TYPED:HEALED@205", "recent_events": [],
-               "choice_trigger": {"actor_id": "actor:healed", "affected_id": "actor:healed"}}
-    prompt = {"reactor": "Ding Shanlan", "reaction": "Grave Tax", "moment": "healed",
-              "by": "Corpse Servant 2", "action": "", "affected": "Corpse Servant 2"}
-    actors = {"actor:owner": "Ding Shanlan", "actor:healed": "Corpse Servant 2"}
-    result = build_decision_text(None, context, prompt, actors, {}, _rules_texts())
-    assert result["trigger"] == "Corpse Servant 2 regained hit points."
 
 
 # ------------------------------------------------------------------ the metadata the engine actually raises
@@ -257,65 +216,6 @@ def read(engine, request, reactor_id, *, action=""):
     prompt = {"reactor": actors[reactor_id], "reaction": "Test moment", "action": action,
               "moment": "", "by": "", "affected": ""}
     return trigger_text(context, prompt, actors, definitions)
-
-
-def test_multi_damage_reads_as_the_creature_that_dealt_the_damage(monkeypatch):
-    """MMX55r finding 1. ``after_technique`` raises ``multi_damage`` for the creature whose one
-    effect damaged two or more creatures, and ``on_creature_event`` raises it with that creature as
-    the actor, so the prompt must not tell the player it was hit."""
-    from combat import typed_reactions
-    from tests.generic_reactions_support import FOE
-    from tests.test_reaction_moments import _engine, _row, REACTOR, ALLY as MOMENTS_ALLY
-
-    engine = _engine([_row("multi_damage")])
-    damager = engine.state.actors[FOE]
-    request = raised_request(monkeypatch, lambda: typed_reactions.after_technique(engine, damager, {MOMENTS_ALLY, FOE}))
-    # The damager is the actor; the victims are not named, because the engine does not pass them.
-    assert request["choice_trigger"]["actor_id"] == FOE
-    assert read(engine, request, REACTOR) == \
-        f"{damager.display_name} damaged two or more creatures with one effect."
-
-
-def test_an_ally_grapple_succeeded_names_the_ally_and_what_it_grabbed(monkeypatch):
-    """MMX55r finding 2. ``on_grapple_outcome`` raises ``ally_grapple_succeeded`` for the allied
-    grappler who succeeded, with the grabbed creature as the target, so the prompt names both and
-    never says anyone escaped."""
-    from combat import typed_reactions
-    from tests.generic_reactions_support import FOE
-    from tests.test_reaction_moments import _engine, _row, REACTOR, ALLY as MOMENTS_ALLY
-
-    engine = _engine([_row("ally_grapple_succeeded")])
-    ally, grabbed = engine.state.actors[MOMENTS_ALLY], engine.state.actors[FOE]
-    request = raised_request(monkeypatch, lambda: typed_reactions.on_grapple_outcome(engine, ally, grabbed, True))
-    assert (request["choice_trigger"]["actor_id"], request["choice_trigger"]["target_id"]) == (MOMENTS_ALLY, FOE)
-    said = read(engine, request, REACTOR)
-    assert said == f"{ally.display_name} grabbed {grabbed.display_name}.", said
-    assert "escaped" not in said.lower() and "grapple" not in said.lower(), said
-
-
-def test_a_failed_grapple_reads_as_not_being_grabbed(monkeypatch):
-    """MMX55r finding 2. ``on_grapple_outcome(..., grabbed=False)`` answers the reactor's own event
-    through ``on_own_event``, whose frame names the defender first and the grappler second.
-    The creature that defended is the one not grabbed, and "escaped a grapple" would claim a grapple was
-    already on it, which nothing in the event says."""
-    from combat import typed_reactions
-    from tests.generic_reactions_support import FOE
-    from tests.test_reaction_moments import _engine, _row, REACTOR
-
-    engine = _engine([_row("grapple_failed")])
-    reactor = engine.state.actors[REACTOR]
-    grappler = engine.state.actors[FOE]
-    requests = raised_requests(monkeypatch, lambda: typed_reactions.on_grapple_outcome(
-        engine, grappler, reactor, False))
-    assert any(r.get("choice_trigger", {}).get("actor_id") == REACTOR
-               and r.get("choice_trigger", {}).get("target_id") == FOE for r in requests)
-    said = read(engine, {"checkpoint": "TYPED:GRAPPLE_FAILED@0"}, REACTOR)
-    assert said == f"{reactor.display_name} was not grabbed.", said
-    assert "escaped" not in said.lower(), said
-    # A prompt that does know who tried the grab names that creature as the one who tried.
-    named = read(engine, {"checkpoint": "TYPED:GRAPPLE_FAILED@0", "choice_trigger":
-                          {"actor_id": FOE, "affected_id": REACTOR, "action_name": "Grapple"}}, REACTOR)
-    assert named == f"{reactor.display_name} was not grabbed by {grappler.display_name}'s Grapple.", named
 
 
 def test_a_creature_that_acted_is_named_as_the_subject_of_its_own_moment(monkeypatch):

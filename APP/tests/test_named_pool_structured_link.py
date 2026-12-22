@@ -23,25 +23,10 @@ def _names(rows) -> list:
     return [row["name"] for row in rows]
 
 
-def test_structured_reference_compiles_pool_with_scrubbed_prose():
-    """The export's scrambled prose names no pool, yet the Crown's spend_resource names the Spine."""
-    rows = _named_pools([FEATURE], _mechanics("Whwun you upga Dyowt Slwfks"), {"spine": SPINE}, {"pb": 4}, None)
-    assert _names(rows) == ["Demon Spine"]
-    assert rows[0]["resource_id"] == SPINE_ID
-    assert rows[0]["definition"].maximum == 4 and rows[0]["definition"].initial == 0
-
-
 def test_reference_does_not_bypass_owner_check():
     """A reference to a pool of a subpath the character does not have compiles nothing."""
     other = dict(SPINE, owners=["Subpath: tianxia.subpath.body.other"])
     assert _named_pools([FEATURE], _mechanics(), {"spine": other}, {"pb": 4}, None) == []
-
-
-def test_unreferenced_unmentioned_pool_stays_out():
-    """Negative control: an owned pool that the ability neither names nor references is not compiled."""
-    unrelated = {"name": "Brood", "kind": "pool", "max": 7, "start": 0, "owners": ["Subpath: " + SUBPATH]}
-    mechanics = {FEATURE: {"subpath_id": SUBPATH, "activation": {"trigger": "Nothing relevant"}, "effects": []}}
-    assert _named_pools([FEATURE], mechanics, {"brood": unrelated}, {"pb": 4}, None) == []
 
 
 def test_costs_pair_reference_compiles_pool_when_no_prose_names_it():

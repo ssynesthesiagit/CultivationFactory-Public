@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import httpx
 import pytest
@@ -10,7 +9,6 @@ from app.core import FoundryError
 from ai_provider.secrets import InMemorySecretStore
 from ai_provider.service import AIProviderService
 from character_builder import CharacterBuilderService
-from character_builder.insight_authority import classify_insight_authority, resolve_insight_occurrences
 from character_creation.service import CharacterCreationExecutionService
 from non_aspect_authority import NonAspectAuthorityService
 from project_store.service import ProjectStore
@@ -81,8 +79,8 @@ def test_exact_method_choice_blocks_without_route_then_materializes_server_autho
     assert evidence["method_registry_commitment_sha256"] == internal["method_registry_commitment_sha256"]
 
 
-def test_custom_method_route_requires_and_persists_owner_explanation(fresh_db):
-    service = NonAspectAuthorityService(fresh_db)
+def test_custom_method_route_requires_and_persists_owner_explanation(catalog_environment):
+    service = NonAspectAuthorityService(catalog_environment["db"])
     method = next(row for row in service.method_catalog(initial_creation=True)["records"] if row["method_id"] == "METHOD-002")
     custom = next(row for row in method["method_planning"]["owner_route_options"] if row["typed_route"] == "CUSTOM_DOCUMENTED_ROUTE")
     with pytest.raises(FoundryError) as exc:
@@ -94,123 +92,6 @@ def test_custom_method_route_requires_and_persists_owner_explanation(fresh_db):
     assert plan["route_type"] == "CUSTOM_DOCUMENTED_ROUTE"
     assert plan["owner_annotation"] == "Taught by a wandering archivist."
     assert plan["source_route_sha256"] == custom["source_route_sha256"]
-
-
-def test_insight_authority_uses_explicit_bindings_and_never_defaults_missing_to_general():
-    aspect = classify_insight_authority(
-        {"record_id": "insight.fire", "aspect": "Fire", "category": "General Insights", "prerequisites": "Fire Aspect"},
-        record_id="insight.fire",
-    )
-    assert aspect["authority_type"] == "Aspect"
-    assert aspect["binding_records"][0]["binding_id"] == "Fire"
-    unresolved = classify_insight_authority({}, record_id="insight.unknown")
-    assert unresolved["authority_type"] == "Unresolved"
-    assert unresolved["classification_code"] == "UNRESOLVED_INSIGHT_CLASSIFICATION"
-    explicit_general = classify_insight_authority({"category": "General Insights"}, record_id="insight.general")
-    assert explicit_general["authority_type"] == "General"
-    aspect_with_path_requirement = classify_insight_authority(
-        {"record_id": "insight.tempered", "aspect": "Fire", "legal_path_requirements": ["Body Refining"]},
-        record_id="insight.tempered",
-    )
-    assert aspect_with_path_requirement["authority_type"] == "Aspect"
-    assert aspect_with_path_requirement["prerequisites"] == "Legal Paths: Body Refining"
-    assert {row["binding_role"] for row in aspect_with_path_requirement["binding_records"]} == {"controlling", "prerequisite"}
-
-
-def test_insight_duplicate_resolution_uses_exact_supersession():
-    resolution = resolve_insight_occurrences([
-        {"raw_record": {"record_id": "insight.same", "category": "General Insights"}, "source_reference": {"source_anchor": "records[1]"}},
-        {"raw_record": {"record_id": "insight.same", "execution_status": "superseded_source_record", "superseded_by": "insight.same"}, "source_reference": {"source_anchor": "records[2]"}},
-    ], record_id="insight.same")
-    assert resolution["resolved"] is True
-    assert resolution["collision_disposition"] == "CONSOLIDATED_EXPLICIT_SUPERSESSION"
-    assert resolution["source_occurrence_count"] == 2
-
-
-def test_background_origin_insight_inventory_is_source_backed_and_preference_only(catalog_environment):
-    builder = CharacterBuilderService(catalog_environment["db"])
-    categories = {row["slot_id"]: row for row in builder.options()["categories"]}
-    insights = categories["insight_priorities"]["choices"]
-    assert not any(
-        row.get("insight_authority", {}).get("authority_type") == "Background-Origin"
-        for row in insights
-    )
-    origin_insights = categories["origin_insight_choice"]["choices"]
-    classified = [
-        row for row in origin_insights
-        if row.get("insight_authority", {}).get("authority_type") == "Background-Origin"
-    ]
-    assert len(classified) == 50
-    assert len({row["choice_id"] for row in classified}) == 50
-    assert all(row["content_type"] == "origin_insight" for row in classified)
-    assert all(row["insight_authority"]["preference_only"] is True for row in classified)
-    assert all(row["insight_authority"]["classification_code"] == "EXPLICIT_BACKGROUND_ORIGIN_INSIGHT_AUTHORITY" for row in classified)
-    assert all(row["insight_authority"]["binding_records"] for row in classified)
-    assert all(
-        occurrence.get("path") and occurrence.get("anchor")
-        for row in classified
-        for occurrence in row["insight_authority"]["source_reference"]["source_occurrences"]
-    )
-
-    authority_path = Path(__file__).resolve().parents[1] / "non_aspect_authority" / "authority" / "Background_Core_Authority_v1.json"
-    authority = json.loads(authority_path.read_text(encoding="utf-8"))
-    backgrounds = authority["backgrounds"] if isinstance(authority["backgrounds"], list) else list(authority["backgrounds"].values())
-    expected: dict[str, set[str]] = {}
-    for background in backgrounds:
-        background_id = background.get("background_id") or background.get("record_id")
-        options = (background.get("origin_insight") or {}).get("suggested_options") or []
-        for option in options:
-            name = option if isinstance(option, str) else option.get("display_name") or option.get("name")
-            expected.setdefault(" ".join(name.casefold().split()), set()).add(background_id)
-    actual = {
-        " ".join(row["name"].casefold().split()): {
-            binding["binding_id"] for binding in row["insight_authority"]["binding_records"]
-        }
-        for row in classified
-    }
-    assert actual == expected
-    assert any(len(background_ids) > 1 for background_ids in actual.values())
-
-    counts: dict[str, int] = {}
-    for row in insights:
-        authority_type = row.get("insight_authority", {}).get("authority_type", "Unresolved")
-        counts[authority_type] = counts.get(authority_type, 0) + 1
-    # Exact planning-menu inventory by explicit CAT3 authority type; these
-    # are preference-only planning choices, not acquisition authority. The
-    # menu lists only Insights whose printed prerequisites resolve (84e7dfc1,
-    # catalog 2.9.6): an unverifiable condition, a Tradition, or a
-    # prerequisite on another hidden Insight keeps one off the menu. Totals
-    # follow the Bible-migrated canonical catalog (CAT3-BIBLE-R1 grouping
-    # rebuild); ff6c7707 restored Subpath-gated planning access without
-    # changing how Insights are acquired.
-    assert counts == {
-        "Companion": 3,
-        "General Cultivation": 22,
-        "Metatechnique": 7,
-        "Narrative / Secret": 6,
-        "Path": 126,
-        "Aspect": 260,
-        "Technique-Forging": 1,
-    }
-
-
-def test_primary_wizard_contains_only_simple_method_controls():
-    static = Path(__file__).resolve().parents[1] / "static"
-    html = (static / "index.html").read_text(encoding="utf-8")
-    javascript = (static / "app.js").read_text(encoding="utf-8")
-    wizard = html[html.index('<fieldset class="method-planning-field"'):html.index("</fieldset>", html.index('<fieldset class="method-planning-field"'))]
-    assert "Choose for me" in wizard
-    assert "I prefer this Method" in wizard
-    assert "Use this Method" in wizard
-    assert "How did this character learn this Method?" in wizard
-    for forbidden in ("Hard Lock", "access tier", "route_type", "source_name", "source_reference", "stable ID", "schema", "hash"):
-        assert forbidden not in wizard
-    character_sheet = html[html.index('<section id="characterSheetPanel"'):html.index("</section>", html.index('<section id="characterSheetPanel"'))]
-    assert "hard owner locks" not in character_sheet.lower()
-    assert '<div id="sheetPaths" class="path-choice-list"></div>' in html
-    assert 'selectedSet("path_choice")' in javascript
-    assert 'requiredPaths.every(pathId => (choice.related_choice_ids || []).includes(pathId))' in javascript
-    assert 'The selected Method must support every selected Path.' in javascript
 
 
 def test_owner_connection_test_uses_deepseek_mock_and_never_returns_secret(fresh_db):

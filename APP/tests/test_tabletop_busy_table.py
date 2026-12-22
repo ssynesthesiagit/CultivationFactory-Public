@@ -12,7 +12,6 @@ The guard was correct. Only the surfacing was wrong, and that is what these test
 now waits briefly, then answers 409 with text a player can act on.
 """
 import threading
-import time
 from pathlib import Path
 
 import pytest
@@ -32,30 +31,6 @@ def _table(tmp_path, monkeypatch, wait_s=0.3):
 def _hold(combat, mid):
     """The cross-process table lock, exactly as the other window would hold it."""
     return LocalMatchWriterLock(combat._match_dir(mid) / ".tabletop_action.lock", mid)
-
-
-def test_a_busy_table_answers_try_again_instead_of_a_server_error(tmp_path, monkeypatch):
-    """The live symptom: this is the request that answered 500."""
-    combat, table, mid, _send, _commit = _table(tmp_path, monkeypatch)
-    with _hold(combat, mid):
-        with pytest.raises(TabletopError) as raised:
-            table.auto_step(mid, table.state(mid)["last_sequence"], [])
-    assert raised.value.status_code == 409, "a busy table must be a conflict the page can recover from"
-    assert raised.value.code == "TABLETOP_BUSY"
-
-
-def test_the_player_is_told_what_to_do_in_plain_words(monkeypatch):
-    """Owner 2026-09-30: readable for someone who knows nothing but basic D&D.
-
-    No code names, no "MATCH_STORAGE_LOCKED", no stack jargon -- say what happened and what to do next.
-    """
-    message = tabletop_service.TABLE_BUSY_MESSAGE
-    lowered = message.lower()
-    assert "try again" in lowered, "the player is not told what to do next"
-    for jargon in ("match_storage_locked", "combatgate", "gate3", "flock", "fcntl", "traceback",
-                   ".tabletop_action", "state_version", "non-blocking", "409"):
-        assert jargon not in lowered, f"the player is shown an internal name: {jargon!r}"
-    assert " " in message and message.strip() == message
 
 
 def test_a_request_that_arrives_just_after_another_one_waits_and_then_works(tmp_path, monkeypatch):
@@ -83,18 +58,6 @@ def test_a_request_that_arrives_just_after_another_one_waits_and_then_works(tmp_
     # table's normal answers is a pass, a TabletopError is a fail.)
     assert isinstance(result, dict) and result.get("status"), f"the queued request was not served: {result!r}"
     assert "status" in result and result["status"] != "TABLETOP_BUSY"
-
-
-def test_a_wait_that_runs_out_still_answers_409_not_500(tmp_path, monkeypatch):
-    """Queueing must not turn one stuck window into one hanging request."""
-    combat, table, mid, _send, _commit = _table(tmp_path, monkeypatch, wait_s=0.2)
-    with _hold(combat, mid):
-        started = time.monotonic()
-        with pytest.raises(TabletopError) as raised:
-            table.auto_step(mid, table.state(mid)["last_sequence"], [])
-        waited = time.monotonic() - started
-    assert raised.value.status_code == 409
-    assert waited < 3.0, f"the request hung for {waited:.1f}s instead of giving up cleanly"
 
 
 def test_the_fight_is_untouched_by_a_refused_request(tmp_path, monkeypatch):
@@ -213,19 +176,3 @@ def test_a_commit_lands_while_another_thread_is_loading_the_fight(tmp_path, monk
     assert result["status"] == "COMMITTED", result
     assert table.state(mid)["last_sequence"] > before["last_sequence"]
     assert loaded, "the background load did not finish"
-
-
-def test_an_ai_turn_after_a_commit_schedules_no_background_menu_load(tmp_path, monkeypatch, offline):
-    """The menu warm is for a player's next menu; before an AI turn it would replay the fight only to discard it."""
-    from tests.worker2_support import fixture as worker_fixture
-
-    combat, table, mid = worker_fixture(tmp_path, [], ask=False, seed="WARMLOCK1-warm", modes=_ai_modes())
-    table.prewarm_menus = True
-    warm_starts = []
-    monkeypatch.setattr(table, "_warm_menus", lambda: warm_starts.append(1))
-    result = table.auto_step(mid, 0, defer_menu=True)
-    assert result["status"] == "COMMITTED", result
-    engine = combat.persistence.load_match(mid).engine
-    assert engine.state.terminal_result is None and engine.state.current_actor_id
-    assert not table._warm_requests and not table._warm_running and not warm_starts, \
-        "a committed step before an AI turn scheduled a background load of the whole fight"

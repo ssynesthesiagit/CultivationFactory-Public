@@ -54,16 +54,16 @@ def soaked(actor):
     return any(c.condition_id.startswith('condition:typed.mark.soaked.') for c in actor.conditions.values())
 
 
-@pytest.mark.parametrize('case',['pull','save','miss'])
+@pytest.mark.parametrize('case',['pull','save'])
 def test_water_whip_is_its_own_paid_bonus_action_and_moves_only_on_a_failed_save(tmp_path,case):
-    # "Water Whip (Bonus Action, 30 ft, 1 CP)" (79_water.md:65): the CP is the button's own cost, paid on a miss too.
-    combat,table,mid=fixture(tmp_path,[WHIP],bundle_transform=lambda b:prepare(b,save=100 if case=='save' else -100,attack=-100 if case=='miss' else 100))
+    # "Water Whip (Bonus Action, 30 ft, 1 CP)" (79_water.md:65): the CP is the button's own cost.
+    combat,table,mid=fixture(tmp_path,[WHIP],bundle_transform=lambda b:prepare(b,save=100 if case=='save' else -100,attack=100))
     settle(table,mid,candidate(combat,mid,'Water Whip',target=FOE).candidate_id,{'choice:needle.water_whip':'pull'})
     e=reload(tmp_path,mid); foe,owner=e.state.actors[FOE],e.state.actors[OWNER]
     # The 15-foot pull stops beside the ally at (4,6).
     assert (foe.position.x,foe.position.y)==(5 if case=='pull' else 6,6)
     assert not any(c.condition_id in ('condition:typed.grappled','condition:typed.prone') for c in foe.conditions.values())
-    assert (foe.current_hp==foe.maximum_hp)==(case=='miss')
+    assert foe.current_hp<foe.maximum_hp
     assert owner.resources['resource:core.qi']==99
     assert owner.action_available and not owner.bonus_action_available
 

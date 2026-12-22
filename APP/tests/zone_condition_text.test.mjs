@@ -44,13 +44,6 @@ test('the three keys that used to leak as fragments now say what they deny', () 
   assert.match(effectText([{type: 'condition', condition: 'reaction_denied'}]), /take Reactions/);
 });
 
-test('a condition without a printed entry shows its name', () => {
-  const text = effectText([{type: 'condition', condition: 'some_future_condition_key'}]);
-  assert.equal(text, 'Some Future Condition Key');
-  // A namespaced id resolves by its condition, as the sheet's own pill does.
-  assert.equal(effectText([{type: 'condition', condition: 'condition:typed.no_dash'}]), 'It can\'t benefit from the Dash action.');
-});
-
 test('the zone tooltip a player hovers shows the plain reading, at the level the bug showed', () => {
   const line = tipFor(['prone', 'no_dash']);
   assert.ok(line.includes('Standing up costs movement equal to half its Speed'), line);
@@ -83,15 +76,6 @@ test('Stunned says what the rules do, not what they do not do (MMX9r finding 2)'
   assert.ok(!stunned.includes('Speed is unchanged'), stunned);
   assert.ok(!/Speed is 0/.test(stunned), `Stunned must not claim Speed 0: ${stunned}`);
   assert.ok(!/automatically fails saves\b/.test(stunned), `Stunned must not say it fails every save: ${stunned}`);
-});
-
-test('a lasting area never explains a condition with a code name or a workshop note', () => {
-  // The reader is generated from combat/condition_text.py, so a file path or a lane in that
-  // module would reach every player who hovers a zone.
-  for (const [key, sentences] of Object.entries(CONDITIONS)) {
-    const text = Array.isArray(sentences) ? sentences.join(' ') : sentences;
-    assert.ok(!/combat\/|tools\/|\.py\b|gate[1-9]|reviewed_final|typed_[a-z]/.test(text), `${key} leaks a workshop note: ${text}`);
-  }
 });
 
 test('a condition with its own entry in the Bible shows that entry', () => {

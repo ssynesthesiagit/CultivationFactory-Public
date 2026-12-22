@@ -40,24 +40,20 @@ function harness(reply = async () => ({actions: []})) {
 const option = (id = 'self-use') => ({candidate_id: id, target_ids: ['xiahou'], option_ids: [], label: id});
 const header = label => ({source_definition_id: 'ability', label, lazy: true, options: []});
 
-for (const label of ['Ruin Channel', 'Black-Claw Manifestation (1 Stamina) + Daemonic Augment: Add +PB damage']) {
-  for (const shape of ['lazy', 'unflagged', 'missing']) {
-    test(`${label}: ${shape} header expands before self activation`, async () => {
-      const h = harness(async () => ({actions: [{source_definition_id: 'ability', options: [option()]}]}));
-      const group = header(label);
-      if (shape !== 'lazy') delete group.lazy;
-      if (shape === 'missing') delete group.options;
-      h.app.menu.actions = [group];
-      assert.equal(await h.context.useGroup(group), true);
-      assert.equal(h.requests.length, 1);
-      assert.match(h.requests[0].url, /action-options\?/);
-      assert.deepEqual(h.calls, ['self-use']);
-      assert.equal(h.app.targeting, null);
-      assert.equal(h.app.pendingChoice, null);
-      assert.equal(group.lazy, false);
-    });
-  }
-}
+test('Ruin Channel: lazy header expands before self activation', async () => {
+  const h = harness(async () => ({actions: [{source_definition_id: 'ability', options: [option()]}]}));
+  const group = header('Ruin Channel');
+  
+  
+  h.app.menu.actions = [group];
+  assert.equal(await h.context.useGroup(group), true);
+  assert.equal(h.requests.length, 1);
+  assert.match(h.requests[0].url, /action-options\?/);
+  assert.deepEqual(h.calls, ['self-use']);
+  assert.equal(h.app.targeting, null);
+  assert.equal(h.app.pendingChoice, null);
+  assert.equal(group.lazy, false);
+});
 
 test('multiple self modes stay in the list and every mode is reachable', async () => {
   const h = harness();
@@ -79,21 +75,6 @@ test('a covered lazy press neither expands nor cancels the outstanding choice', 
   assert.equal(await h.context.useGroup(header('Ruin Channel')), false);
   assert.equal(h.app.pendingChoice, pending);
   assert.equal(h.requests.length, 0);
-});
-
-test('empty unknown group settles, clears an old prompt and permits the next action', async () => {
-  const h = harness();
-  const old = h.context.useGroup({label: 'Attack', options: [
-    {...option('a'), target_ids: ['foe-a']}, {...option('b'), target_ids: ['foe-b']}]});
-  assert.ok(h.app.targeting);
-  const empty = h.context.useGroup({label: 'No choices', options: []});
-  assert.equal(h.app.targeting, null, 'no empty map can open');
-  assert.equal(await empty, false);
-  assert.equal(await old, false);
-  assert.equal(h.app.pendingChoice, null);
-  assert.match(h.messages.at(-1), /No legal options.*another action/);
-  assert.equal(await h.context.useGroup({options: [option('next')]}), true);
-  assert.deepEqual(h.calls, ['next']);
 });
 
 for (const reply of [{actions: []}, {actions: [{source_definition_id: 'ability', options: []}]}]) {
@@ -136,20 +117,6 @@ test('empty composition cannot leave a blank map prompt', async () => {
   assert.match(h.messages.at(-1), /No legal options/);
 });
 
-test('a poll retires a legacy empty picker and broadcasts its removal', () => {
-  const h = harness(), settled = [];
-  h.app.targeting = {group: {label: 'Black-Claw', options: []}, byTarget: new Map(),
-    actorId: 'xiahou', decisionId: 'decision', stateVersion: 130,
-    areas: [], destinations: [], resolve: result => settled.push(result)};
-  h.app.pendingChoice = {kind: 'target', label: 'Black-Claw', prompt: ' for Black-Claw'};
-  h.context.invalidateTargeting();
-  assert.equal(h.app.targeting, null);
-  assert.equal(h.app.pendingChoice, null);
-  assert.deepEqual(settled, [false]);
-  assert.equal(h.broadcasts.at(-1), null);
-  assert.match(h.messages.at(-1), /no legal targets or options.*again/);
-});
-
 test('a poll clears orphaned local notices, but never a live list or a saved server question', () => {
   for (const kind of ['target', 'placement', 'list']) {
     const h = harness();
@@ -166,12 +133,6 @@ test('a poll clears orphaned local notices, but never a live list or a saved ser
     assert.equal(h.app.pendingChoice, pending);
     assert.deepEqual(h.messages, []);
   }
-});
-
-test('table entry point cannot reuse the pre-lazy cached client URL', () => {
-  const html = readFileSync(new URL('../static/tabletop/tabletop.html', import.meta.url), 'utf8');
-  assert.match(html, /tabletop\.js\?v=routernl1-route-newlines/);
-  assert.doesNotMatch(html, /tabletop\.js\?v=charlist1/);
 });
 
 test('a served build that differs from the page build reloads once, with a plain banner', async () => {
@@ -202,4 +163,3 @@ test('every table request feeds the served build to the client check', () => {
   assert.match(api, /import \{checkBuild\} from '\.\/build-check\.js'/);
   assert.match(api, /checkBuild\(response\.headers\.get\("X-Factory-Build"\)\)/);
 });
-

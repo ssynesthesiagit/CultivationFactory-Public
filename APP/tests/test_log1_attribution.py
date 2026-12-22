@@ -45,15 +45,6 @@ def test_legacy_complete_prose_marks_and_zone_names():
     assert "Elbow in the Door: difficult terrain for Spirit" in feed[2]["summary"]
 
 
-def test_open_the_gate_suffix_does_not_misname_movement_as_centerline_damage():
-    event = {"sequence": 1, "event_type": "MOVEMENT_GRANTED", "actor_id": "tabik",
-             "source_definition_id": "attack.open_the_gate", "payload": {"distance_ft": 5}}
-    feed = format_history_feed([event], [], pre_state=None, post_state={"actors": {}},
-                               actor_names={}, definition_names={})
-    assert "Centerline" not in feed[0]["summary"]
-    assert event["payload"] == {"distance_ft": 5}  # legacy adaptation is read-only
-
-
 def test_unautomated_rider_is_preserved_without_a_matching_recorded_outcome():
     """fix/ds-text b37727f9 (QUEUE: DSFIX1r + marker fix approval) names GM reminders."""
     events = [{"sequence": 2, "event_type": "GM_RIDER", "actor_id": "tabik", "target_ids": ["spirit"],

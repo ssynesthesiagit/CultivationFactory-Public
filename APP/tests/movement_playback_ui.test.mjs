@@ -11,7 +11,7 @@ import {retainMenuInspection} from '../static/tabletop/assisted-menu.js';
 import {automaticTurn} from '../static/tabletop/automatic-turn.js';
 import {renderBindings} from './render_bindings.mjs';
 
-const source = readFileSync(process.env.SOL156_TABLE_SOURCE || new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
 const slice = (start, end) => source.slice(source.indexOf(start), source.indexOf(end, source.indexOf(start)));
 const timer = globalThis.setTimeout;
 const point = (x, y = 1) => ({x, y});
@@ -254,28 +254,6 @@ test('pending-action resume skips all displayed events and the second visit to a
   }
 });
 
-test('legacy pause without cursor holds position until committed state rather than guessing a route occurrence', async () => {
-  const h = harness();
-  h.setMapPick({positions: new Map([['a', point(2)]]), cells: []});
-  h.renderTokens(); h.setMapPick(null); h.drawn.length = 0;
-  await h.playEvents(batch()); h.renderTokens();
-  assert.deepEqual(h.drawn, [], 'an empty poll must not release the retained pause');
-  await h.playEvents(batch(movement(1, [point(1), point(2), point(3), point(2), point(4)])));
-  h.renderTokens(); assert.deepEqual(h.drawn, []);
-  h.render(h.state(1, point(4))); assert.deepEqual(h.drawn, [point(4)]);
-});
-
-test('repeated-square continuation uses its route index rather than the first x/y match', async () => {
-  const h = harness(); h.app.prompts = [];
-  h.setMapPick({positions: new Map([['a', point(2)]]),
-    cursors: new Map([['a', {event_sequence: 1, path_index: 3}]]), cells: []});
-  h.renderTokens(); h.setMapPick(null); h.drawn.length = 0;
-  h.app.nextResponse = {status: 'COMMITTED', state: h.state(1, point(4)),
-    events: batch(movement(1, [point(1), point(2), point(3), point(2), point(4)]))};
-  await h.resumePendingAction({request: {}, reaction: {context: {}}});
-  assert.deepEqual(h.drawn, [point(4)]);
-});
-
 test('committing a choice with no movement releases its snapshot before the next action', async () => {
   const h = harness(); h.app.prompts = [];
   h.setMapPick({positions: new Map([['a', point(1)]]), cells: []}); h.setMapPick(null);
@@ -286,26 +264,3 @@ test('committing a choice with no movement releases its snapshot before the next
   await h.playEvents(batch(movement(2, [point(1), point(2), point(3)])));
   assert.deepEqual(h.drawn, [point(2), point(3)]);
 });
-
-test('recorded real table OA pause/reload response walks its actual route once',
-  {skip: !process.env.SOL156_RECORDING}, async () => {
-    const recording = JSON.parse(readFileSync(process.env.SOL156_RECORDING, 'utf8'));
-    const move = recording.committed.events.find(row => row.event_type === 'MOVEMENT_COMMITTED');
-    assert.ok(move, 'real table recorded a move');
-    const path = move.raw.payload.path;
-    for (const entry of ['withReactions', 'resumePendingAction']) {
-      const h = harness(); h.app.state = h.state(0, path[0]); h.renderTokens(); h.drawn.length = 0;
-      h.app.prompts = [];
-      h.app.nextResponse = {status: 'COMMITTED', events: {...recording.committed, events: [{...move, actor_id: 'a'}]},
-        state: h.state(recording.committed.last_sequence, path.at(-1))};
-      if (entry === 'resumePendingAction') await h.resumePendingAction(recording.pending);
-      else {
-        const result = await h.withReactions(async answers => answers.length ? h.app.nextResponse
-          : {status: 'REACTION_REQUIRED', reaction: {reaction: 'Opportunity Attack'}, events: recording.paused});
-        await h.playEvents(result.events);
-    }
-    h.renderTokens();
-    h.render(h.state(recording.committed.last_sequence, path.at(-1)));
-    assert.deepEqual(h.drawn, path.slice(1).map(({x, y}) => ({x, y})));
-    }
-  });

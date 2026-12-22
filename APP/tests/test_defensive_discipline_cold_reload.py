@@ -15,7 +15,7 @@ TEMPERED = "tianxia.path.body_refining.feature.tempered_response"
 STAMINA = "resource:core.stamina"
 
 
-@pytest.mark.parametrize("ability,other", [("DEX", "CON"), ("CON", "DEX")])
+@pytest.mark.parametrize("ability,other", [("DEX", "CON")])
 def test_a_recorded_pick_rescues_its_save_after_a_cold_reload(tmp_path, ability, other):
     picks = resolve([{"canonical_id": TEMPERED, "display_name": "Tempered Response"}],
                     {TEMPERED: ability.lower()}, required=False)

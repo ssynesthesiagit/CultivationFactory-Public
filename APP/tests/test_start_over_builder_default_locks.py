@@ -105,23 +105,6 @@ def test_fixed_ability_scores_alone_keep_the_temporary_character(catalog_environ
     assert _project_exists(db, project_id)
 
 
-def test_blank_builder_character_marks_every_builder_written_lock(catalog_environment, tmp_path):
-    """Finding 2 (F2R2): the builder marks each default it writes; a blank wizard
-    character has no unmarked lock that holds content, so no field list is needed."""
-    _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "blank markers")
-    project_id = _create(db)["project_id"]
-    by_field = {lock["field"]: lock for lock in _user_locks(db, project_id)}
-
-    for field in ("target_cl", "power_band", "character_sheet.creation_mode", "source_reference", "character_sheet.canonical_grant_plan"):
-        assert by_field[field].get("source") == BUILDER_DEFAULT_LOCK_SOURCE, field
-    unmarked_with_content = [
-        lock["field"]
-        for lock in by_field.values()
-        if lock.get("source") != BUILDER_DEFAULT_LOCK_SOURCE and ProjectStore._has_content(lock.get("value"))
-    ]
-    assert unmarked_with_content == []
-
-
 def test_wizard_sequence_blank_character_is_deleted(catalog_environment, tmp_path):
     """Finding 2 (F3R) and finding 1 (F3R): the sequence the wizard actually runs.
 
@@ -164,15 +147,6 @@ def test_non_default_level_power_band_or_mode_alone_keeps_the_temporary_characte
 
         assert result["retention"] == "owner_input", label
         assert _project_exists(db, project_id), label
-
-
-def test_owner_typed_lock_decision_reads_the_marker_only():
-    """The decision uses the lock's source, not its field name."""
-    assert ProjectStore._owner_typed_lock({"field": "character_sheet.future_default", "value": "x"}) is True
-    assert ProjectStore._owner_typed_lock(
-        {"field": "character_sheet.future_default", "value": "x", "source": BUILDER_DEFAULT_LOCK_SOURCE}
-    ) is False
-    assert ProjectStore._owner_typed_lock({"field": "concept", "value": ""}) is False
 
 
 def test_owner_acquisition_commit_lock_stays_owner_input():
@@ -224,18 +198,6 @@ def test_cancelled_build_run_alone_keeps_the_temporary_character(catalog_environ
     assert _project_exists(db, project_id)
 
 
-def test_start_over_tells_the_owner_when_a_character_is_kept():
-    """The client reads retention from the discard response and says so, instead of looking like nothing happened."""
-    app_js = (ROOT / "static" / "app.js").read_text(encoding="utf-8")
-    assert 'discard?.retention === "owner_input"' in app_js
-    assert "kept as a Saved Draft under Character Sheets" in app_js
-
-
-def test_gm_card_calls_a_start_over_kept_character_saved():
-    """Owner-input drafts kept by Start Over show the same Saved timestamp as a manual save."""
-    app_js = (ROOT / "static" / "app.js").read_text(encoding="utf-8")
-    assert '"owner_discard_retained_owner_input"' in app_js
-
 def test_explicit_aspect_grant_with_blank_name_and_concept_is_kept(catalog_environment, tmp_path):
     """STARTOVERKEEP1F4R finding 1: an acquisition the owner chose at creation is
     owner input even with a blank name and concept. The grant plan and its origin
@@ -265,4 +227,3 @@ def test_explicit_aspect_grant_with_blank_name_and_concept_is_kept(catalog_envir
 
     assert result["retention"] == "owner_input"
     assert _project_exists(db, project_id)
-

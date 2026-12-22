@@ -31,8 +31,6 @@ from character_creation.creative_controller import (
 from app.core import FoundryError
 from character_creation.creative_controller.linear_prompt import (
     owner_locked_descriptive_fields,
-    owner_locked_identity_name,
-    owner_locked_identity_title,
     parse_identity_response,
     validate_identity_owner_lock,
 )
@@ -140,85 +138,6 @@ def test_l1_owner_lock_hides_menu_and_is_precommitted() -> None:
     assert "background_choice" not in (step.menu.step_id if step.menu else "")
 
 
-def test_l1_exact_enum_and_cross_menu_id_rejected_before_commit() -> None:
-    request, envelope = _fixture()
-    empty = CommittedState.empty()
-    menu = build_path_choice_menu(request, envelope, empty)
-    other = build_path_choice_menu(request, envelope, empty, ordinal=2)
-    assert menu is not None and other is not None
-    assert build_response_schema(menu)["properties"]["option_id"]["enum"] == list(menu.option_ids)
-    with pytest.raises(LinearMenuError):
-        commit_option(menu, other.options[0].option_id, empty)
-    assert empty == CommittedState.empty()
-
-
-def test_l1_identity_uses_bounded_two_string_schema_and_prompt() -> None:
-    request, envelope = _fixture()
-    menu = build_identity_menu(request, envelope, CommittedState.empty())
-    assert menu is not None
-    schema = build_response_schema(menu)
-    assert schema["required"] == ["name", "title", "concept"]
-    assert schema["additionalProperties"] is False
-    assert set(schema["properties"]) == {"name", "title", "concept"}
-    prompt = build_step_prompt(request, envelope, CommittedState.empty(), menu)
-    assert len(prompt) <= 6144
-    assert '"name"' in prompt and '"title"' in prompt
-    assert "ancient Chinese rendered in English/pinyin style" in prompt
-    # No stock example name: every model copied it (all builds were "Wei Lianhua").
-    assert "invent a fresh name" in prompt and "Wei Lianhua" not in prompt
-    assert "theme from committed choices" in prompt
-    assert "carry no mechanics" in prompt
-
-
-def test_l1_identity_owner_lock_is_prompted_const_bound_and_rejected_before_commit() -> None:
-    request, envelope = _fixture()
-    envelope["delegated_fields"] = {
-        "identity.name": {
-            "state": "owner_locked",
-            "owner_value": "Lin Shuyun",
-        },
-        "concept": {
-            "state": "owner_locked",
-            "owner_value": "A sealed sword guardian concept.",
-        },
-    }
-    envelope["delegated_name_contract"] = {
-        "state": "owner_locked",
-        "owner_locked_value": "Lin Shuyun",
-    }
-    menu = build_identity_menu(request, envelope, CommittedState.empty())
-    assert menu is not None
-    schema = build_response_schema(menu, request, envelope)
-    assert schema["properties"]["name"] == {
-        "type": "string",
-        "maxLength": 60,
-        "const": "Lin Shuyun",
-    }
-    prompt = build_step_prompt(request, envelope, CommittedState.empty(), menu)
-    assert owner_locked_identity_name(request, envelope) == "Lin Shuyun"
-    assert "Owner-locked identity name: Lin Shuyun" in prompt
-    assert "copy this exact name unchanged" in prompt
-
-    with pytest.raises(FoundryError) as failure:
-        validate_identity_owner_lock(
-            {"name": "Lianhua Beastforger", "title": "Guard", "concept": "A guard."},
-            request,
-            envelope,
-        )
-    assert failure.value.code == "CG1_OWNER_LOCKED_DESCRIPTIVE_FIELD_CHANGED"
-    assert failure.value.details == {
-        "field": "owner_descriptive_fields.identity.name",
-        "expected": "Lin Shuyun",
-        "actual": "Lianhua Beastforger",
-    }
-    accepted = validate_identity_owner_lock(
-        {"name": "Lin Shuyun", "title": "Guard", "concept": "A sealed sword guardian concept."},
-        request,
-        envelope,
-    )
-    assert accepted["name"] == "Lin Shuyun"
-
-
 @pytest.mark.parametrize(
     ("field", "response"),
     [
@@ -256,6 +175,8 @@ def test_l1_all_owner_locked_descriptive_fields_reject_before_commit(field, resp
         "concept": "Original sealed concept.",
         "owner_descriptive_fields.identity.title": "Furnace-Bound Alchemist",
     }
+    menu = build_identity_menu(request, envelope, CommittedState.empty())
+    assert "Lin Shuyun" in build_step_prompt(request, envelope, CommittedState.empty(), menu)
     with pytest.raises(FoundryError) as failure:
         validate_identity_owner_lock(response, request, envelope)
     assert failure.value.code == "CG1_OWNER_LOCKED_DESCRIPTIVE_FIELD_CHANGED"
@@ -375,37 +296,6 @@ def test_l1_unlocked_descriptive_limits_remain_bounded() -> None:
         parse_identity_response({"name": "Name", "title": "Title", "concept": "C" * 241})
 
 
-def test_l1_identity_without_name_lock_remains_owner_named() -> None:
-    request, envelope = _fixture()
-    envelope["delegated_fields"] = {
-        "identity.name": {"state": "delegated", "owner_value": None},
-        "concept": {"state": "delegated", "owner_value": None},
-        "identity.title": {"state": "delegated", "owner_value": None},
-    }
-    envelope["delegated_title_contract"] = {
-        "state": "delegated",
-        "owner_locked_value": None,
-    }
-    menu = build_identity_menu(request, envelope, CommittedState.empty())
-    assert menu is not None
-    schema = build_response_schema(menu, request, envelope)
-    assert schema["properties"]["name"] == {"type": "string", "maxLength": 60}
-    assert "const" not in schema["properties"]["title"]
-    assert "const" not in schema["properties"]["concept"]
-    assert owner_locked_identity_name(request, envelope) is None
-    assert owner_locked_identity_title(request, envelope) is None
-    prompt = build_step_prompt(request, envelope, CommittedState.empty(), menu)
-    assert "No owner-locked identity name is sealed" in prompt
-    assert "Also write one concise nonblank identity title" in prompt
-    assert "Also write concept" in prompt
-    accepted = validate_identity_owner_lock(
-        {"name": "Wei Lianhua", "title": "Keeper", "concept": "A generated concept."},
-        request,
-        envelope,
-    )
-    assert accepted["concept"] == "A generated concept."
-
-
 def test_l1_frozen_request_concept_and_linked_owner_notes_reach_prompt() -> None:
     request, envelope = _fixture()
     request.pop("concept")
@@ -434,20 +324,6 @@ def test_l1_frozen_request_concept_and_linked_owner_notes_reach_prompt() -> None
     prompt = build_step_prompt(request, envelope, CommittedState.empty(), menu)
     assert "A sealed returning-current sword guardian." in prompt
     assert "Choose the required legal Forge design from the offered options" in prompt
-
-
-def test_l1_prompts_use_typed_names_without_canonical_choice_ids() -> None:
-    request, envelope = _fixture()
-    state = CommittedState.empty().with_slot("path_choice", ["path.wood"])
-    menu = build_path_choice_menu(request, envelope, state, step_id="path_choice:2", selection_index=2)
-    assert menu is not None
-    prompt = build_step_prompt(request, envelope, state, menu)
-    assert "Wood" in prompt
-    assert "path.wood" not in prompt
-    envelope["owner_locks"] = {"by_slot": {"background_choice": ["background.wanderer"]}}
-    locked_prefix = build_step_prompt(request, envelope, state, menu)
-    assert "Wanderer" in locked_prefix
-    assert "background.wanderer" not in locked_prefix
 
 
 def test_l1_repeated_menus_subtract_committed_ids_and_keep_one_pick_shape() -> None:

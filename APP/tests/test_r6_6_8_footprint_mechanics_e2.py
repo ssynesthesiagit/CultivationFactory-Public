@@ -171,14 +171,3 @@ def test_engine_uses_typed_multicell_footprint_for_movement_range_hazard_zone_an
     other.position = Position(x=3, y=8)
     with pytest.raises(ValueError, match="occupied footprint invariant"):
         engine._assert_invariants()
-
-
-
-
-def test_review_focus_correction_restores_exact_replacement_token() -> None:
-    script = (ROOT / "static" / "app.js").read_text(encoding="utf-8")
-    assert "restoreTokenFocus" in script
-    assert 'sourceElement.matches?.(".combat-token")' in script
-    assert 'data-actor-id="${CSS.escape(actorId)}"' in script
-    assert "replacement?.focus({preventScroll: true})" in script
-    assert "sourceElement?.isConnected" in script

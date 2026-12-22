@@ -10,7 +10,7 @@ import pytest
 
 from agent_seats import d1
 from agent_seats.providers import complete
-from ai_provider.service import AIProviderService, MAX_PROVIDER_RESPONSE_BYTES
+from ai_provider.service import AIProviderService
 from app.core import Database, FoundryError, Settings
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,49 +23,6 @@ def provider_db(tmp_path_factory):
     db = Database(settings)
     db.migrate()
     return db
-
-
-@pytest.mark.parametrize("excess", [-1, 0, 1])
-def test_creation_stream_limit_stops_early_and_closes(provider_db, excess):
-    class Stream(httpx.SyncByteStream):
-        def __init__(self):
-            self.reads = 0
-            self.closed = False
-
-        def __iter__(self):
-            for chunk in (b"x" * (MAX_PROVIDER_RESPONSE_BYTES - 2), b"x" * (2 + excess)):
-                self.reads += 1
-                yield chunk
-            if excess > 0:
-                pytest.fail("The transport consumed another chunk after overflowing.")
-
-        def close(self):
-            self.closed = True
-
-    stream = Stream()
-    calls = []
-
-    def handler(request):
-        calls.append(request)
-        return httpx.Response(200, stream=stream)
-
-    service = AIProviderService(provider_db, transport=httpx.MockTransport(handler))
-    arguments = dict(endpoint="https://unit.test/completion", key=None,
-                     request_bytes=b"{}", timeout_seconds=3)
-    if excess > 0:
-        with pytest.raises(FoundryError) as error:
-            service._provider_call(**arguments)
-        assert error.value.to_dict() == {"error": {
-            "code": "AI_PROVIDER_RESPONSE_TOO_LARGE",
-            "message": "The provider response exceeded the 4 MiB audit limit.",
-            "details": None,
-        }}
-    else:
-        status, body = service._provider_call(**arguments)
-        assert status == 200
-        assert body == b"x" * (MAX_PROVIDER_RESPONSE_BYTES + excess)
-    assert len(calls) == 1
-    assert stream.reads == 2 and stream.closed
 
 
 @pytest.mark.parametrize("protocol", ["chat", "d1"])

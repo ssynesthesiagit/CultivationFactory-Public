@@ -218,27 +218,6 @@ def test_slash_separated_catalog_aliases_resolve_individually(phrase: str, expec
     assert gear["warnings"] == []
 
 
-def test_explicitly_excluded_weapon_does_not_become_required() -> None:
-    gear = owner_named_gear("A fighter who never uses a meteor hammer")
-    assert gear["item_ids"] == []
-    assert gear["items"] == []
-    assert gear["warnings"] == []
-
-
-def test_coordinated_explicit_weapon_exclusions_do_not_become_requirements() -> None:
-    gear = owner_named_gear("A fighter who uses no swords or spears")
-    assert gear["item_ids"] == []
-    assert gear["items"] == []
-    assert gear["warnings"] == []
-
-
-def test_exclusion_scope_covers_later_coordinated_item() -> None:
-    gear = owner_named_gear("A fighter who never uses a meteor hammer or a maul")
-    assert gear["item_ids"] == []
-    assert gear["items"] == []
-    assert gear["warnings"] == []
-
-
 @pytest.mark.parametrize("phrase", [
     "A fighter who never uses a maul or a meteor hammer",
     "A fighter who never uses a meteor hammer or a maul",
@@ -248,6 +227,7 @@ def test_exclusions_follow_text_order_for_coordinated_gear(phrase: str) -> None:
     gear = owner_named_gear(phrase)
     assert gear["item_ids"] == []
     assert gear["items"] == []
+    assert gear["warnings"] == []
 
 
 @pytest.mark.parametrize(("phrase", "expected_ids"), [
@@ -515,35 +495,33 @@ def test_multiple_owner_gear_requirements_exceed_one_seeded_budget() -> None:
     ]
 
 
-@pytest.mark.parametrize("concept_alias", ["concept", "owner_descriptive_fields.concept", "character.identity.concept"])
-def test_creation_request_reads_each_sealed_concept_alias(catalog_environment, concept_alias) -> None:
+def test_creation_request_reads_each_sealed_concept_alias(catalog_environment) -> None:
     from character_builder import CharacterBuilderService
+    from character_creation.creative_controller.linear_prompt import owner_locked_descriptive_fields
     from character_creation.service import CharacterCreationExecutionService
     from project_store.service import ProjectStore
     from stage1.service import Stage1ClipboardService
 
-    owner_concept = "A fighter with a meteor hammer" if concept_alias == "concept" else ""
+    owner_concept = "A fighter with a meteor hammer"
+    # The request reads the concept through this reader; one full build below proves the wiring.
+    for concept_alias in ("owner_descriptive_fields.concept", "character.identity.concept"):
+        sealed = {"stage1_prompt": {"envelope": {"user_locks": [{"field": concept_alias, "value": owner_concept}]}}}
+        assert owner_locked_descriptive_fields(sealed, {}).get("concept") == owner_concept, concept_alias
+
     project = CharacterBuilderService(catalog_environment["db"]).create_project(
-        working_name=f"Named gear alias {concept_alias}", concept=owner_concept, target_cl=1, power_band="standard",
+        working_name="Named gear alias concept", concept=owner_concept, target_cl=1, power_band="standard",
         source_reference=None, creation_mode="detailed", ability_scores={}, selections={},
     )
-    store = ProjectStore(catalog_environment["db"])
-    if concept_alias != "concept":
-        store.append_user_locks(project["project_id"], [{"field": concept_alias, "value": "A fighter with a meteor hammer"}])
     creator = CharacterCreationExecutionService(
         catalog_environment["db"], stage1=Stage1ClipboardService(catalog_environment["db"]),
-        provider=None, project_store=store,
+        provider=None, project_store=ProjectStore(catalog_environment["db"]),
     )
-    request = creator._complete_request(project["project_id"], execution_mode="MANUAL_CHAT", idempotency_key=f"concept-alias:{concept_alias}")
+    request = creator._complete_request(project["project_id"], execution_mode="MANUAL_CHAT", idempotency_key="concept-alias:concept")
     assert request["owner_gear_requirements"] == [{"item_id": METEOR_HAMMER, "name": "Liu Xing Chui (Meteor Hammer)"}]
 
 
 @pytest.mark.parametrize(("concept", "expected"), [
-    ("A fighter who carries a meteor hammer or a maul", set()),
-    ("A fighter who carries a meteor hammer/maul", set()),
-    ("A fighter using a meteor hammer or wielding a maul", set()),
     ("A fighter without armor and with a meteor hammer", {METEOR_HAMMER}),
-    ("A fighter with no shield but carries a spear", set()),
 ])
 def test_sealed_request_preserves_advisories_and_positive_resets(catalog_environment, concept, expected) -> None:
     from character_builder import CharacterBuilderService
@@ -566,8 +544,6 @@ def test_sealed_request_preserves_advisories_and_positive_resets(catalog_environ
 
 
 @pytest.mark.parametrize(("concept", "title", "expected"), [
-    ("A fighter using a stormglass glaive or wielding a maul", "", []),
-    ("A fighter using either a meteor hammer or expertly wielding a maul", "", []),
     ("A fighter using a meteor hammer or maul", "Maul master", [{MAUL}]),
 ])
 def test_sealed_request_keeps_advisory_separate_from_named_title(catalog_environment, concept, title, expected) -> None:

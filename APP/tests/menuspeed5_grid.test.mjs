@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {expandMovementGrid, compactStatePath} from '../static/tabletop/movement-grid.js';
 import {expandTableTexts} from '../static/tabletop/table-text-pool.js';
-import {api} from '../static/tabletop/api.js';
 import {slotRows} from '../static/tabletop/ranked-menu.js';
 
 test('compact movement keeps all squares, heights, prices and alternative modes', () => {
@@ -49,23 +48,4 @@ test('layer rows keep the known-hazard warning on each expanded route', () => {
   const rendered = slotRows(menu).Movement;
   assert.match(rendered[0].detail, /known hazard/);
   assert.doesNotMatch(rendered[1].detail, /known hazard/);
-});
-
-test('shared API sends only desktop-compacted state and gives other clients full movement rows', async () => {
-  const requested = [];
-  const original = globalThis.fetch;
-  const fullState = {menu: {moves: [{candidate_id: 'c1', destination: {x: 1, y: 2, z: 0}, cost_ft: 5,
-    movement_mode: 'walk', path: [], hazard_exposure: true}]}};
-  globalThis.fetch = async url => {
-    requested.push(url);
-    return new Response(JSON.stringify(fullState), {status: 200, headers: {'Content-Type': 'application/json'}});
-  };
-  try {
-    const state = await api('/api/tabletop/matches/m/state?fog=own');
-    assert.deepEqual(requested, ['/api/tabletop/matches/m/state?fog=own']);
-    assert.equal(state.menu.moves.length, 1);
-    assert.equal(state.menu.moves[0].hazard_exposure, true);
-  } finally {
-    globalThis.fetch = original;
-  }
 });

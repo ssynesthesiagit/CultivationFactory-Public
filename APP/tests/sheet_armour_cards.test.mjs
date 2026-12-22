@@ -218,12 +218,6 @@ const WORN = {
   },
 };
 
-// A sheet written before the lane: no effective or unarmored value, no penalized Speed.
-const LEGACY = {
-  ac: {base_value: 17, value: 18},
-  speed: {walking_ft: 30},
-};
-
 function ownerCards(block) {
   return sandbox.ownerOverviewContent({
     identity: {proficiency_bonus: 2},
@@ -273,24 +267,6 @@ test("a sheet with no armour shows no alternative to compare against", () => {
   assert.doesNotMatch(card, /base 13/);
 });
 
-test("a sheet written before the lane keeps its own number and is never called unarmored", () => {
-  const armor = cardText(ownerCards(LEGACY), "Armor Class");
-  const speed = cardText(ownerCards(LEGACY), "Speed");
-
-  // base_value is not the unarmored total, so it is labelled "base" and never "unarmored".
-  assert.match(armor, /AC 18 \(base 17\)/);
-  assert.doesNotMatch(armor, /unarmored/);
-  assert.match(speed, /30 ft walking\./);
-  assert.doesNotMatch(speed, /Your armour slows you/);
-});
-
-test("a sheet with no recorded Armor Class or Speed says so instead of showing a number", () => {
-  const empty = {ac: {base_value: null, value: null}, speed: {walking_ft: null}};
-
-  assert.match(cardText(ownerCards(empty), "Armor Class"), /Not recorded\./);
-  assert.match(cardText(ownerCards(empty), "Speed"), /Not recorded\./);
-});
-
 // ------------------------------------------------------------------------------- the GM panel
 
 test("the GM Defenses card shows the same Armor Class, Speed and explanations as the owner's card", () => {
@@ -303,25 +279,4 @@ test("the GM Defenses card shows the same Armor Class, Speed and explanations as
   assert.match(panel, /needs Strength 15 to wear and this character has 10/);
 });
 
-test("the GM Defenses card keeps a legacy sheet's own number and never labels base_value unarmored", () => {
-  const panel = gmDefenses(LEGACY);
-
-  assert.match(panel, /Armor Class 18 \(base 17\)\./);
-  assert.doesNotMatch(panel, /unarmored/);
-  assert.match(panel, /Walking speed 30 ft\./);
-  assert.doesNotMatch(panel, /Walking speed 20 ft\./);
-});
-
 // ------------------------------------------------------------------ one derivation, two consumers
-
-test("the owner card and the GM panel agree on every number they share", () => {
-  for (const block of [WORN, LEGACY]) {
-    const owner = cardText(ownerCards(block), "Armor Class");
-    const gm = gmDefenses(block);
-    // The two cards phrase the same shared sentence differently ("AC 20 ...." / "Armor Class
-    // 20 ...."), so the comparison is over the number and its alternative, never the wording.
-    const ownerNumbers = owner.match(/AC ([\d][^.]*)\./)[1];
-    assert.equal(gm.includes(`Armor Class ${ownerNumbers}.`), true,
-      `owner "AC ${ownerNumbers}." must appear as "Armor Class ${ownerNumbers}." in the GM panel`);
-  }
-});

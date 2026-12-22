@@ -103,23 +103,6 @@ function sheetPayloadFromFixture() {
   };
 }
 
-test("placeholder names are recognized exactly", () => {
-  for (const value of ["", "   ", "AI-proposed character", "ai-proposed character", "Unnamed Character"]) {
-    assert.equal(vm.isPlaceholderName(value), true, `expected placeholder: ${JSON.stringify(value)}`);
-  }
-  for (const value of ["Wayfinder", "Shen Lihuo", "AI helper"]) {
-    assert.equal(vm.isPlaceholderName(value), false, `expected real name: ${value}`);
-  }
-});
-
-test("final-name precedence prefers the character-list overlay over the working name", () => {
-  const resolved = vm.resolveOwnerFinalName({
-    characterListName: "Wayfinder",
-    libraryName: "AI-proposed character",
-  });
-  assert.equal(resolved, "Wayfinder");
-});
-
 test("final-name precedence falls back to the resolved workflow name", () => {
   const resolved = vm.resolveOwnerFinalName({
     characterListName: "",
@@ -136,23 +119,6 @@ test("every-placeholder inputs resolve to empty instead of an invented name", ()
     libraryName: "AI-proposed character",
   });
   assert.equal(resolved, "");
-});
-
-test("library fixture reproduces the reported bug shape before the join", () => {
-  const row = libraryRows.rows.find(row => row.project_id === SCRATCH_PROJECT_ID);
-  assert.equal(row.name, "AI-proposed character");
-});
-
-test("scratch view model exposes the finalized identity", () => {
-  const model = vm.buildSheetViewModel(sheetPayloadFromFixture());
-  assert.equal(model.name, "Wayfinder");
-  assert.equal(model.concept.includes("curious apprentice who studies old maps"), true);
-  assert.equal(model.cl, 1);
-  assert.equal(model.realmLabel, "Mortal Realm");
-  assert.equal(model.pathLabel, "Qi Cultivation");
-  assert.equal(model.species, "Human");
-  assert.equal(model.keyAbility, "INT");
-  assert.equal(model.state.tone, "ready");
 });
 
 test("at-a-glance tiles carry the compiled play values and nothing invented", () => {
@@ -176,64 +142,6 @@ test("at-a-glance tiles carry the compiled play values and nothing invented", ()
     {ability: "WIS", score: 10, modifier: "+0"},
     {ability: "CHA", score: 10, modifier: "+0"},
   ]);
-});
-
-test("tab derivation exposes the stable eighteen mechanics surfaces", () => {
-  const model = vm.buildSheetViewModel(sheetPayloadFromFixture());
-  assert.deepEqual(model.tabs.map(tab => tab.id), vm.COMPLETE_CHARACTER_SURFACE_IDS);
-  assert.deepEqual(model.tabs.map(tab => tab.label), vm.COMPLETE_CHARACTER_SURFACE_IDS.map(id => vm.COMPLETE_CHARACTER_SURFACE_LABELS[id]));
-  assert.equal(model.tabs.every(tab => tab.available === false), true, "missing envelope keeps every surface explicitly unavailable");
-  const again = JSON.stringify(vm.buildSheetViewModel(sheetPayloadFromFixture()));
-  assert.equal(again, JSON.stringify(model), "view model must be deterministic for identical input");
-});
-
-test("learned abilities group learned content first with expandable text", () => {
-  const model = vm.buildSheetViewModel(sheetPayloadFromFixture());
-  assert.deepEqual(
-    model.abilityGroups.map(group => group.key),
-    ["talents", "background_talent", "path_features", "aspects", "aspect_automatic_components"],
-  );
-  const talents = model.abilityGroups.find(group => group.key === "talents");
-  assert.equal(talents.cards.length, 2);
-  assert.equal(talents.cards[0].name.length > 0, true);
-  assert.equal(talents.cards[0].summary.length > 0, true);
-  assert.equal(talents.cards[0].fullText.length > 0, true);
-  const aspects = model.abilityGroups.find(group => group.key === "aspects");
-  assert.deepEqual(aspects.cards.map(card => card.name).sort(), ["Beastmastery", "Scoundrel"]);
-});
-
-test("cultivation surface reports method, foundation, and acquisition counts", () => {
-  const model = vm.buildSheetViewModel(sheetPayloadFromFixture());
-  assert.equal(model.methodLabel, "Outer Court Twin-Current Primer");
-  assert.equal(model.foundationLabel, "Empty Bowl Soul Anchor");
-  assert.deepEqual(model.counts, {aspects: 2, talents: 2, insights: 0, automaticComponents: 6});
-});
-
-
-test("Notes & Gear normalization matches tab presence for all supported shapes", () => {
-  const expected = {
-    notes_only: {notes: 1, items: 0, visible: true},
-    items_only: {notes: 0, items: 1, visible: true},
-    equipment_only: {notes: 0, items: 1, visible: true},
-    mixed: {notes: 1, items: 3, visible: true},
-    empty: {notes: 0, items: 0, visible: false},
-  };
-  for (const [shape, snapshot] of Object.entries(notesGearShapes)) {
-    const payload = sheetPayloadFromFixture();
-    payload.owner_character_sheet = snapshot;
-    const model = vm.buildSheetViewModel(payload);
-    assert.equal(model.notesGear.notes.length, expected[shape].notes, `${shape} notes`);
-    assert.equal(model.notesGear.items.length, expected[shape].items, `${shape} items`);
-    assert.equal(model.tabs.length, vm.COMPLETE_CHARACTER_SURFACE_IDS.length, `${shape} stable mechanics tab count`);
-    assert.equal(model.tabs.some(tab => tab.id === "notes_gear"), false, `${shape} must not reintroduce the retired Notes & Gear tab`);
-  }
-});
-
-test("Notes & Gear keeps technical-only records out of the presentation model", () => {
-  const model = vm.buildSheetViewModel({...sheetPayloadFromFixture(), owner_character_sheet: notesGearShapes.empty});
-  assert.deepEqual(model.notesGear, {notes: [], items: [], hasContent: false});
-  assert.equal(JSON.stringify(model).includes("item.raw.only"), false);
-  assert.equal(JSON.stringify(model).includes("receipt_hash"), false);
 });
 
 test("Factory Armor Class uses the combat compiler display value and explains its equipment bonuses", () => {

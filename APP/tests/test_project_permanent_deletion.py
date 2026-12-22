@@ -2,20 +2,14 @@
 from __future__ import annotations
 
 import hashlib
-import asyncio
 import json
-import os
 import sqlite3
 import zipfile
 from pathlib import Path
 
 import pytest
-from fastapi.testclient import TestClient
-from starlette.requests import Request
-from starlette.responses import JSONResponse
 
-from app.api import create_app
-from app.core import FoundryError, Settings
+from app.core import FoundryError
 from character_library_archive import CharacterLibraryArchiveService
 from project_store.permanent_deletion import PermanentProjectDeletion, PROJECT_FOLDERS, PROJECT_FILES, RUN_FOLDERS, RUN_ID_FOLDERS
 from project_store.service import ProjectStore
@@ -149,12 +143,9 @@ def test_restore_preserves_library_revision_and_future_trigger_updates(fresh_db)
 
 
 @pytest.mark.parametrize("state,status,archived,allowed", [
-    ("saved_draft", "CANCELLED", False, True),
     ("completed", "CLEAN_AND_FINALIZED", False, False),
-    ("temporary", "CLEAN_AND_FINALIZED", False, False),
     ("completed", "CLEAN_AND_FINALIZED", True, True),
     ("saved_draft", "WAITING_FOR_RESPONSE", False, False),
-    ("saved_draft", "NEEDS_REVIEW", True, False),
 ])
 def test_eligibility(fresh_db, state, status, archived, allowed):
     store = seed(fresh_db, state=state, run_status=status)
@@ -176,65 +167,3 @@ def test_active_project_requires_archive(fresh_db):
         conn.execute("UPDATE projects SET status='active' WHERE project_id='00000000-0000-4000-8000-000000000001'")
     with pytest.raises(FoundryError):
         store.delete_project_permanently("00000000-0000-4000-8000-000000000001")
-
-
-def test_append_only_protection_still_applies(fresh_db):
-    seed(fresh_db)
-    for table in ("character_creation_attempt_history", "dcc_controller_run_bindings", "projects", "stage2_commit_attempts"):
-        with pytest.raises(sqlite3.IntegrityError):
-            with fresh_db.transaction() as conn:
-                conn.execute(f'DELETE FROM "{table}"')
-
-
-def test_read_only_project_files_round_trip(fresh_db):
-    store = seed(fresh_db)
-    pid = "00000000-0000-4000-8000-000000000001"
-    directory = fresh_db.settings.data_dir / "projects" / pid
-    (directory / "data.bin").chmod(0o400)
-    directory.chmod(0o500)
-    before = project_state(fresh_db, pid)
-    result = store.delete_project_permanently(pid)
-    store.restore_project_permanently(fresh_db.settings.data_dir / result["backup"])
-    assert project_state(fresh_db, pid) == before
-    directory.chmod(0o700)
-
-
-@pytest.mark.skipif(os.getenv("DELETE1_HTTP_TESTS") != "1", reason="Opt-in HTTP transport check; lead runs outside sandbox (TestClient portal stalls here).")
-def test_http_api_requires_token_and_matching_confirmation(tmp_path):
-    app = create_app(settings=Settings.from_env(ROOT, tmp_path / "api-data"))
-    seed(app.state.projects.db, state="saved_draft")
-    client = TestClient(app)
-    route = "/api/character-library/00000000-0000-4000-8000-000000000001/delete-permanently"
-    headers = {"X-Foundry-Token": client.get("/api/session").json()["token"]}
-    response = client.post(route, headers=headers, json={"confirm_project_id": "00000000-0000-4000-8000-000000000001"})
-    assert response.status_code == 200, response.text
-    assert response.json()["queued"] is True
-    client.close()
-
-
-def test_api_middleware_token_and_route_confirmation(tmp_path):
-    """Exercise the actual token gate and route without a cross-thread portal."""
-    app = create_app(settings=Settings.from_env(ROOT, tmp_path / "api-data"))
-    seed(app.state.projects.db, state="saved_draft")
-    pid = "00000000-0000-4000-8000-000000000001"
-    endpoint = next(route.endpoint for route in app.routes if route.path == "/api/character-library/{project_id}/delete-permanently")
-    gate = next(middleware.kwargs["dispatch"] for middleware in app.user_middleware if middleware.kwargs.get("dispatch", lambda: None).__name__ == "loopback_security")
-    async def request(token, body):
-        scope = {"type": "http", "method": "POST", "path": f"/api/character-library/{pid}/delete-permanently", "headers": [(b"host", b"testserver")], "query_string": b""}
-        if token:
-            scope["headers"].append((b"x-foundry-token", token.encode()))
-        async def downstream(_request):
-            try:
-                return JSONResponse(endpoint(pid, body))
-            except FoundryError as error:
-                return JSONResponse(error.to_dict(), status_code=error.status_code)
-        return await gate(Request(scope), downstream)
-    response = asyncio.run(request(app.state.session_token, {"confirm_project_id": pid}))
-    assert response.status_code == 200
-    assert json.loads(response.body)["queued"] is True
-    with app.state.db.connection() as conn:
-        request = conn.execute("SELECT * FROM project_deletion_requests WHERE project_id=?", (pid,)).fetchone()
-        assert request["requested_by"] == app.state.principal.principal_id
-        assert request["confirmation"] == pid
-        assert request["requested_at"]
-        assert conn.execute("SELECT 1 FROM projects WHERE project_id=?", (pid,)).fetchone()

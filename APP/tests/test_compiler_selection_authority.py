@@ -1,67 +1,25 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import pytest
 
-from app.core import CORE_PACK_ID, CORE_PACK_VERSION, Database, FoundryError, Settings, sha256_json
+from app.core import CORE_PACK_ID, CORE_PACK_VERSION, Database, FoundryError, Settings
 from character_creation.compiler_selection_authority import (
-    CompilerSelectionAuthoritySnapshot,
-    NOT_COMPILER_BACKED_CODE,
-    PINNED_ACTIVE_SOURCE_INDEX_SHA256,
-    PINNED_CORPUS_SHA256,
     build_compiler_selection_authority,
-    normalize_canonical_option_name,
 )
 from character_creation.delegated_choice_authority import (
     build_delegated_choice_envelope,
     legal_slot_replacement_ids,
-    validate_delegated_choice_plan,
 )
 from character_creation.service import CharacterCreationExecutionService
-from character_creation import method_corpus_release
 from non_aspect_authority import NonAspectAuthorityService
 from path_method_authority import CANONICAL_PATH_IDS
 
 
 APP_ROOT = Path(__file__).resolve().parents[1]
-
-EXPECTED_NOT_BACKED_FOUNDATION_IDS = frozenset({
-    'FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR',
-    'ancient_desolate_sacred_body_v0_2C',
-    'ash_born_remnant_core_v0_2B',
-    'beast_echo_marrow_v0_2A',
-    'divine_king_body_v0_2B',
-    'dragon_wind_vessel_v0_2E',
-    'dream_mirror_soul_anchor_v0_2B',
-    'furnace_heart_record_v0_2B',
-    'glass_heart_meridian_v0_2A',
-    'golden_mandate_seal_v0_2B',
-    'heaven_devouring_shedding_womb_v0_2B',
-    'heaven_tyrant_body_v0_2D',
-    'heavenly_body_v0_2F',
-    'innate_sacred_body_dao_embryo_v0_2B',
-    'iron_oath_skin_v0_2B',
-    'jade_furnace_meridian_v0_2B',
-    'karma_knot_root_v0_2B',
-    'moon_mirror_still_water_v0_2B',
-    'mud_lotus_dantian_v0_2A',
-    'nine_bitter_heartfire_v0_2B',
-    'origin_spirit_body_v0_2B',
-    'red_lotus_ash_returning_v0_2B',
-    'seven_star_sword_heart_v0_2B',
-    'star_sovereign_core_imprint_v0_2B',
-    'sword_bones_v0_2B',
-    'taiyin_lunar_body_v0_2B',
-    'true_blackblood_physique_v0_2C',
-    'verdant_returning_spring_v0_2B',
-    'weak_reed_tendons_v0_2B',
-    'white_crane_cloud_step_v0_2B',
-})
-
 
 def _content_lock() -> dict:
     return {
@@ -172,107 +130,6 @@ def _project() -> dict:
     }
 
 
-def test_real_pinned_index_is_compiler_backed_and_excludes_known_unbacked_choices(pinned_authority: dict) -> None:
-    assert isinstance(pinned_authority, CompilerSelectionAuthoritySnapshot)
-    assert pinned_authority["factory"]["corpus_sha256"] == PINNED_CORPUS_SHA256
-    assert "factory_root_tree_sha256" not in pinned_authority["factory"]
-    assert pinned_authority["source_authority"]["active_source_index_sha256"] == method_corpus_release.ACTIVE_SOURCE_INDEX_SHA256
-
-    methods = pinned_authority["method_choice"]
-    foundations = pinned_authority["foundation_choice"]
-    assert "METHOD-002" in methods["compiler_backed_ids"]
-    method = methods["records"]["METHOD-002"]
-    assert method["source_path"] == method_corpus_release.SOURCE_MEMBER
-    assert method["normalized_canonical_name"] in normalize_canonical_option_name(method["source_text"])
-    assert method["source_excerpt_sha256"] == sha256(method["source_text"].encode("utf-8")).hexdigest()
-    # The methods release used by this fixture (include_complete_foundations=False)
-    # publishes no complete foundation sources: every current foundation record is unbacked.
-    assert set(foundations["records"]) == EXPECTED_NOT_BACKED_FOUNDATION_IDS
-    assert foundations["compiler_backed_ids"] == []
-    for foundation_id in EXPECTED_NOT_BACKED_FOUNDATION_IDS:
-        foundation = foundations["records"][foundation_id]
-        assert foundation["classification"] == "unbacked"
-        assert foundation["selectable"] is False
-        assert foundation["source_path"] is None
-        assert foundation["reason_code"] == NOT_COMPILER_BACKED_CODE
-    assert "METHOD-081" in methods["compiler_backed_ids"]
-    assert "FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR" not in foundations["compiler_backed_ids"]
-    assert methods["records"]["METHOD-081"]["source_path"] == method_corpus_release.SOURCE_MEMBER
-    assert foundations["records"]["FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR"]["reason_code"] == NOT_COMPILER_BACKED_CODE
-
-
-def test_project_content_lock_drift_rejects_frozen_authority(pinned_authority: dict, factory_environment) -> None:
-    with TemporaryDirectory(prefix="cg1-prompt-authority-") as temporary:
-        non_aspect = NonAspectAuthorityService(Database(_test_settings(Path(temporary), factory_environment["settings"].vendor_dir)))
-        drifted = _project()
-        drifted["content_lock"] = deepcopy(drifted["content_lock"])
-        drifted["content_lock"]["lock_hash"] = "d" * 64
-        with pytest.raises(FoundryError) as caught:
-            build_delegated_choice_envelope(
-                drifted,
-                _production_prompt(non_aspect),
-                execution_mode="MANUAL_CHAT",
-                idempotency_key="one-shot",
-                compiler_selection_authority=pinned_authority,
-            )
-        assert caught.value.code == "CG1_DELEGATED_COMPILER_AUTHORITY_CONTENT_STALE"
-
-
-def test_compiler_gate_binds_to_active_request_stage1_prompt_and_request_fields(pinned_authority: dict, factory_environment) -> None:
-    with TemporaryDirectory(prefix="cg1-request-binding-") as temporary:
-        non_aspect = NonAspectAuthorityService(Database(_test_settings(Path(temporary), factory_environment["settings"].vendor_dir)))
-        project = _project()
-        prompt = _production_prompt(non_aspect)
-        envelope = build_delegated_choice_envelope(
-            project,
-            prompt,
-            execution_mode="MANUAL_CHAT",
-            idempotency_key="one-shot",
-            compiler_selection_authority=pinned_authority,
-        )
-        assert envelope is not None
-
-        def run_for(request: dict) -> dict:
-            return {
-                "project_id": project["project_id"],
-                "starting_revision": project["revision"],
-                "execution_mode": "MANUAL_CHAT",
-                "idempotency_key": "one-shot",
-                "request": request,
-            }
-
-        base_request = {
-            "project_id": project["project_id"],
-            "project_revision": project["revision"],
-            "content_lock_hash": project["content_lock"]["lock_hash"],
-            "stage1_prompt": deepcopy(prompt),
-            "delegated_choice_envelope": envelope,
-        }
-        stale_prompt_request = deepcopy(base_request)
-        stale_prompt_request["stage1_prompt"]["prompt_id"] = "STALE-PROMPT"
-        with pytest.raises(FoundryError) as caught:
-            validate_delegated_choice_plan(
-                run_for(stale_prompt_request),
-                project,
-                {"canonical_selection_intent": {}},
-            )
-        assert caught.value.code == "CG1_DELEGATED_STAGE1_PROMPT_BINDING_MISMATCH"
-
-        stale_envelope_request = deepcopy(base_request)
-        stale_envelope = stale_envelope_request["delegated_choice_envelope"]
-        stale_envelope["binding"]["stage1_prompt_sha256"] = "STALE-HASH"
-        stale_envelope["envelope_sha256"] = sha256_json({
-            key: value for key, value in stale_envelope.items() if key != "envelope_sha256"
-        })
-        with pytest.raises(FoundryError) as caught:
-            validate_delegated_choice_plan(
-                run_for(stale_envelope_request),
-                project,
-                {"canonical_selection_intent": {}},
-            )
-        assert caught.value.code == "CG1_DELEGATED_STAGE1_PROMPT_BINDING_MISMATCH"
-
-
 def test_production_service_freezes_compiler_gate_and_never_calls_provider(factory_environment) -> None:
     with TemporaryDirectory(prefix="cg1-service-authority-") as temporary:
         data = Path(temporary)
@@ -304,12 +161,6 @@ def test_production_service_freezes_compiler_gate_and_never_calls_provider(facto
             provider=None,
             project_store=Store(),
         )
-        before = {
-            path: sha256(path.read_bytes()).hexdigest()
-            for path in (
-                factory_environment["root"] / "authority" / "bible" / "04_methods_and_foundations" / "01_cultivation_methods_catalog.md",
-            )
-        }
         class ForbiddenProvider:
             # The controller route binding reads this static identity seam
             # without invoking provider transport; ``None`` records the
@@ -329,12 +180,6 @@ def test_production_service_freezes_compiler_gate_and_never_calls_provider(facto
         assert envelope["compiler_selection_authority"]["schema"] == "TianxiaFoundry.CompilerSelectionAuthority.v3"
         assert "heavenly_body_v0_2F" in envelope["allowed_choice_ids_by_slot"]["foundation_choice"]
         assert envelope["compiler_selection_authority"]["provider_policy"]["response_prose_grants_no_authority"] is True
-        assert "exact pinned compiler corpus" in request["server_owned_authority"]["method_foundation_choices"]
-        provider_prompt = CharacterCreationExecutionService._provider_prompt({"request": request})
-        assert "closed world" in provider_prompt
-        assert "cannot grant" in provider_prompt
-        after = {path: sha256(path.read_bytes()).hexdigest() for path in before}
-        assert after == before
 
 
 def test_legal_replacements_are_limited_to_compiler_backed_ids(pinned_authority: dict, factory_environment) -> None:

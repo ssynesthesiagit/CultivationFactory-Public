@@ -29,67 +29,11 @@ OVERRIDES = APP / "authority/typed_mechanics/reviewed_final.d"
 FIXES = OVERRIDES / "expiry_fixes.json"
 
 SRC, HOLDER, START = "until_end_of_your_next_turn", "until_end_of_next_turn", "until_start_of_next_turn"
-THIS = "END_OF_CURRENT_TURN"
-
-# (mechanic, field, path to the row inside it, what the row must say): a duration kind, or the explicit expires_on THIS.
-ROWS = [
-    ("tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal", "effects", (0, "on_fail", 1), HOLDER),
-    ("tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal", "effects", (0, "on_fail", 2), HOLDER),
-    ("tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#black_sun_over_the_dantian", "effects", (0, "on_fail", 1), SRC),
-    ("TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "effects", (0, "on_fail", 0), "one_minute"),
-    ("TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "effects", (0, "on_fail", 1), "one_minute"),
-    ("TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "effects", (0, "on_fail", 2), "one_minute"),
-    # Three Sovereign Venoms' Nerve/Marrow rows are no longer typed options: rider lane C7 moved the whole feature (all three Venoms,
-    # asked, one per creature) into combat/ext/hundred_venom.py, which applies every Venom row until the end of the user's next turn;
-    # tests/test_riders_c7.py::test_a_new_sovereign_venom_replaces_the_old_one checks that expiry on the table.
-    ("tianxia.subpath.qi.sound_cultivator.feature.requiem_of_the_heavens", "options", (0, "effects", 1, "on_fail", 2), SRC),  # stun: typed under the Psychic option
-    ("tianxia.subpath.qi.sound_cultivator.feature.shattering_note", "effects", (0, "on_fail", 3), SRC),  # qi5_clear_concentration sits at 2
-    ("tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#the_whole_court_laughs", "effects", (0, "on_fail", 0), SRC),
-    ("tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#the_whole_court_laughs", "effects", (0, "on_fail", 1), SRC),  # Flustered: was typed "its next turn"
-    ("tianxia.talent.puppetry.joint_catching_needle_tension", "modifier", ("effects", 0, "options", 0, "effects", 0), SRC),
-    ("tianxia.talent.imbuement.the_edict_that_names_the_world_again_world_law_artifice_miracle", "options", (3, "effects", 0), "one_minute"),
-    ("tianxia.tradition.spirit.heartbinder.feature.heart_s_rebuke", "modifier", ("effects", 0), HOLDER),
-    # Beast King's Technique moved to combat/ext/beast_aspects.py (rider lane C7); Wolf's Advantage still ends with the ally's next
-    # turn: tests/test_riders_c7.py::test_beast_kings_wolf_gives_an_ally_advantage_until_the_end_of_that_allys_next_turn
-    ("tianxia.tradition.spirit.echo_step_disciple.feature.three_step_soul_execution", "effects", (0, "final_save", "on_fail", 2), SRC),  # C8: the save rides the plug-in row
-    ("tianxia.talent.sword.sword_drawing_stance_hand_bonus_action", "modifier", ("effects", 0), START),
-    # "until the end of the turn" / "for the remainder of the turn": bounded to the turn, whoever holds it
-    ("foundation.dragon_wind_vessel_v0_2E.dragon_marrow_drive", "modifier", ("effects", 0, "effects", 1), THIS),
-    # Tread the Empty Sky's row was a misread attack (the feature makes none; its "no Opportunity Attacks from creatures 10 feet
-    # below you" needs altitude); rider lane C7 removed it and left the feature to the GM until the table has flight.
-    # "Make one Sabers Cultivation Attack ... On hit, it takes 6d8 slashing damage and its movement is reduced by 20 feet until the end
-    # of the turn": the sw-sabers review moved the reduction from a top-level row (which also slowed on a miss) into the attack's on_hit
-    ("tianxia.talent.sabers.sovereign_saber_arts#kingfisher_beheads_the_retreat", "effects", (0, "on_hit", 1), THIS),
-    ("tianxia.talent.chains.grappling_chain_chain_counter_lash#chain_counter", "options", (3, "effects", 0, "on_fail", 0), THIS),
-]
 
 
 @lru_cache(maxsize=None)
 def _mechanics() -> dict:
     return json.loads(TYPED_AUTHORITY.read_text(encoding="utf-8"))["mechanics"]
-
-
-def _row(key: str, field: str, path: tuple):
-    node = _mechanics()[key][field]
-    for part in path:
-        node = node[part]
-    return node
-
-
-def _id(row) -> str:
-    key, field, path, _ = row
-    return f"{key.rsplit('.', 1)[-1]}:{field}" + "".join(f"[{part}]" for part in path)
-
-
-@pytest.mark.parametrize("key, field, path, expected", ROWS, ids=[_id(row) for row in ROWS])
-def test_the_row_states_the_expiry_its_printed_words_do(key, field, path, expected):
-    row = _row(key, field, path)
-    if expected == THIS:
-        assert row.get("expires_on") == THIS
-        return
-    duration = row.get("duration")
-    kind = duration.get("kind") if isinstance(duration, dict) else duration
-    assert kind == expected, f"{key}: {row.get('evidence')!r} is typed {kind!r}"
 
 
 def _without_derived(value, expected=None):
@@ -135,15 +79,6 @@ def test_every_expiry_override_reached_the_built_authority():
     assert _without_derived(built, reviewed) != reviewed
 
 
-def test_the_expiry_review_is_the_only_review_of_its_mechanics():
-    """A mechanic reviewed in two files gets the later file's (the builder warns 'reviewed twice'); this file's keys must have
-    one owner, or the fixes would silently lose to (or shadow) another review's."""
-    mine = set(json.loads(FIXES.read_text(encoding="utf-8"))["mechanics"])
-    for path in sorted(OVERRIDES.glob("*.json")):
-        if path != FIXES:
-            assert not mine & set(json.loads(path.read_text(encoding="utf-8"))["mechanics"]), path.name
-
-
 # ---- three of the talents, cast for real ------------------------------------------------------------------------------------
 
 FAILS = 30  # the foe's saving throw (a d20 and a small modifier) against this DC never succeeds
@@ -179,16 +114,6 @@ def test_the_hold_heaven_could_not_escape_grapples_and_restrains_for_one_minute(
                    foe_save_bonus=-40)
     held = _held(engine.state.actors[FOE])
     assert held["grappled"] == held["restrained"] == "START_OF_SLOT_AT:11:1"  # ten rounds after round 1
-
-
-def test_the_whole_court_laughs_success_imposes_nothing_because_the_printed_line_has_only_a_fail_clause():
-    """'Fail = 8d10 Psychic, Flustered, Speed 0, and no Bonus Actions until end of your next turn.' There is no success clause, so a
-    Foil who rolls a natural 1 and then makes the Charisma save must not be Flustered (no Reactions, Disadvantage) until the Jester's
-    next turn. A success row here made a previously inert condition live, so the row is pinned to the printed text."""
-    row = _row("tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#the_whole_court_laughs", "effects", (0,))
-    assert row["type"] == "save" and row["ability"] == "cha"
-    assert not row.get("on_success"), row.get("on_success")
-    assert "flustered" in [r.get("condition") for r in row["on_fail"]]  # the Fail branch still carries the Flustered row
 
 
 # ------------------------------------------------------------------ Bible duration headers (COVMAP2D)

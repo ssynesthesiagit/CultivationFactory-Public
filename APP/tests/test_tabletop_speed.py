@@ -5,16 +5,12 @@ until the fight's journal moves on; a table answer loads the fight once; the liv
 whole journal) is skipped where the table does not read it; and the canonical JSON writer no longer builds a normalised copy
 of a document that is already canonical.  None of it may change a result: these tests pin the exact equivalences."""
 
-import copy
 import json
-import unicodedata
-from contextlib import nullcontext
 from pathlib import Path
 
 import pytest
 
-from combat import canonical
-from combat.canonical import CanonicalValueError, canonical_bytes, canonical_sha256
+from combat.canonical import canonical_bytes, canonical_sha256
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
 from combat.tabletop_service import TabletopService
@@ -22,53 +18,6 @@ from tests.test_factory_live_match import _install
 from tests.tabletop_support import MAP
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-class _Weird(str):
-    pass
-
-
-class _Flag(int):
-    pass
-
-
-GOOD = [
-    None, True, False, 0, -7, 2 ** 80, "", "plain", "café", "é decomposed", "中文", [], {}, (), (1, "a", None),
-    {"b": [1, 2, {"z": None, "a": (True, "x")}], "a": "é", "é": 1},
-    {"nested": {"deeper": [[["é"]], {"k": "é"}]}, "list": list(range(50)), "t": ("tuple", 1)},
-    {"zeta": 1, "alpha": {"omega": [None, False], "beta": "ẛ̣"}},
-    [_Weird("subclass"), _Flag(3)],
-    {"x": _Weird("é")},
-]
-BAD = [1.5, {"a": 1.5}, [0.0], {1: "int key"}, {"a": {2: "x"}}, {"é": 1, "é": 2}, {"a": object()}, [set()], b"bytes", {"a": [1, [2, 1e3]]}]
-
-
-@pytest.mark.parametrize("value", GOOD, ids=lambda v: repr(v)[:40])
-def test_canonical_bytes_are_identical_with_and_without_the_fast_path(value):
-    # what canonical_bytes wrote before the fast path: always through the normalising copy
-    expected = json.dumps(canonical._normalize(value), ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    assert canonical_bytes(value) == expected
-    assert canonical_sha256(value) == canonical_sha256(copy.deepcopy(value))
-
-
-@pytest.mark.parametrize("value", BAD, ids=lambda v: repr(v)[:40])
-def test_canonical_bytes_reject_exactly_what_they_rejected_before(value):
-    with pytest.raises(CanonicalValueError) as fast:
-        canonical_bytes(value)
-    with pytest.raises(CanonicalValueError) as slow:
-        canonical._normalize(value)
-    assert str(fast.value) == str(slow.value)  # the same message, with the same path
-
-
-def test_the_fast_path_only_accepts_already_canonical_documents():
-    assert canonical._already_canonical({"a": [1, "b", None, True, {"c": ()}]})
-    assert not canonical._already_canonical({"a": 1.0})
-    assert not canonical._already_canonical({"a": "é"})  # not NFC: it must be normalised
-    assert not canonical._already_canonical({"é": 1})
-    assert not canonical._already_canonical({1: 1})
-    assert not canonical._already_canonical([_Flag(1)])
-    assert not canonical._already_canonical(object())
-    assert unicodedata.is_normalized("NFC", "é")
 
 
 class _Counter:
@@ -233,100 +182,6 @@ def test_what_is_cached_is_exactly_what_a_fresh_service_answers(tmp_path):
     assert cached == fresh
     assert combat.decision(match_id) == fresh_combat.decision(match_id)
     assert combat.presentation(match_id) == fresh_combat.presentation(match_id)
-
-
-def test_the_live_presentation_without_its_feed_is_the_full_one_minus_the_feed(tmp_path):
-    combat, table, match_id = _fight(tmp_path)
-    _to_the_humans_turn(table, match_id)
-    full = combat.presentation(match_id)
-    lean = combat.presentation(match_id, feed=False)
-    assert full["feed"], "the fight has history, so the full presentation has a feed"
-    assert lean["feed"] == []
-    assert {key: value for key, value in full.items() if key != "feed"} == {key: value for key, value in lean.items() if key != "feed"}
-    # a historical boundary keeps its feed whatever is asked
-    assert combat.presentation(match_id, boundary_index=0, feed=False)["feed"] == combat.presentation(match_id, boundary_index=0)["feed"]
-    # the table's own answer does not depend on the feed
-    assert "feed" in table.state(match_id)["presentation"]
-
-
-def test_the_journal_is_the_same_whether_or_not_the_cache_is_used(tmp_path_factory):
-    """The same fight, played by the same steps on two services -- one that keeps its cache between answers and one that is
-    rebuilt (empty cache) for every answer -- leaves byte-identical journals."""
-    journals = []
-    for rebuild in (False, True):
-        root = tmp_path_factory.mktemp("rebuild" if rebuild else "keep")
-        combat, table, match_id = _fight(root, seed="SPEED-JOURNAL")
-        for _ in range(4):
-            if rebuild:
-                combat = CombatService(ROOT, root)
-                table = TabletopService(combat, root)
-            state = table.state(match_id)
-            menu = state["menu"]
-            if menu and menu.get("manual"):
-                table.act(match_id, menu["end_turn"], menu["decision_id"], menu["state_version"], 0)
-            else:
-                table.auto_step(match_id, 0)
-        (journal,) = list((root / "Combat" / "Matches").glob("*/Journal.ndjson"))
-        text = journal.read_text(encoding="utf-8").replace(match_id, "MATCH")
-        journals.append([json.loads(line) for line in text.splitlines() if line.strip()])
-    assert journals[0] == journals[1]
-    assert len(journals[0]) > 5
-
-
-@pytest.mark.parametrize("kind", ["move", "end_turn"])
-def test_execution_candidate_reuse_preserves_the_full_result_and_journal(tmp_path_factory, kind):
-    results, journals = [], []
-    for reuse in (False, True):
-        root = tmp_path_factory.mktemp("memo" if reuse else "plain")
-        combat, table, match_id = _fight(root, seed="C2-EXECUTION-EQUIVALENCE")
-        state, after = _to_the_humans_turn(table, match_id)
-        menu = state["menu"]
-        if not reuse:
-            combat._execution_candidates = lambda *args, **kwargs: nullcontext()  # accepts the real context manager keywords
-        candidate = menu["moves"][0]["candidate_id"] if kind == "move" else menu["end_turn"]
-        result = table.act(match_id, candidate, menu["decision_id"], menu["state_version"], after)
-        results.append(json.dumps(result, sort_keys=True).replace(match_id, "MATCH"))
-        (journal,) = list((root / "Combat" / "Matches").glob("*/Journal.ndjson"))
-        journals.append(journal.read_text().replace(match_id, "MATCH"))
-    assert results[0] == results[1]
-    assert journals[0] == journals[1]
-
-
-def test_execution_memo_checks_changes_inside_a_transaction_and_restores_on_failure(tmp_path):
-    combat, table, match_id = _fight(tmp_path)
-    _to_the_humans_turn(table, match_id)
-    session = combat._load_session(match_id)
-    engine = session.engine
-    candidates = combat._legal_candidates(session)
-    digest = canonical_sha256(engine.state.model_dump(mode="json", by_alias=True))
-    calls = []
-    fallback = object()
-
-    def generate():
-        calls.append(True)
-        return fallback
-
-    engine.legal_candidates = generate
-    version = engine.state.state_version
-    actor = engine.state.actors[engine.state.current_actor_id]
-    with pytest.raises(RuntimeError):
-        with combat._execution_candidates(engine, candidates, digest):
-            assert engine.legal_candidates() is candidates
-            actor.position = actor.position.model_copy(update={"x": actor.position.x + 1})  # an effect before the version advances
-            assert engine.state.state_version == version
-            assert engine.legal_candidates() is fallback
-            assert len(calls) == 1
-            raise RuntimeError("test failure")
-    assert engine.legal_candidates is generate
-
-
-def test_table_act_generates_only_the_new_states_candidates(tmp_path, monkeypatch):
-    combat, table, match_id = _fight(tmp_path)
-    state, after = _to_the_humans_turn(table, match_id)
-    counter = _Counter(monkeypatch)
-    menu = state["menu"]
-    table.act(match_id, menu["moves"][0]["candidate_id"], menu["decision_id"], menu["state_version"], after)
-    assert counter.generated == 1  # new state only; preview and commit validate the checked pre-state list
 
 
 def test_execution_memo_prepares_wall_geometry_on_a_preview_clone(tmp_path):

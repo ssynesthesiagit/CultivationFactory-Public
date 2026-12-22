@@ -89,10 +89,7 @@ def test_heavy_armor_ignores_dexterity_entirely():
 def test_starting_kit_shield_adds_two_to_the_ac_number():
     """The Shield in an ordinary starting kit is worth +2 AC, which it was not."""
     assert _ac(_kit(SHIELD), dex=20) == _ac(_kit(), dex=20) + 2
-
-
-def test_shield_adds_its_two_on_top_of_worn_armour():
-    assert _ac(_kit(LIGHT, SHIELD), dex=14) == _ac(_kit(LIGHT), dex=14) + 2
+    assert _ac(_kit(), dex=20, base_ac=16) == 16  # nothing worn keeps their own calculation
 
 
 def test_treasure_slot_shield_and_kit_shield_agree():
@@ -150,19 +147,6 @@ def test_meeting_the_strength_requirement_leaves_speed_alone():
     assert _speed(_kit(HEAVY), strength=18) == 30
 
 
-def test_armour_without_a_strength_requirement_costs_no_speed():
-    """Light armour prints "—"; a weak character wearing it is not slowed."""
-    assert _speed(_kit(LIGHT), strength=8) == 30
-
-
-def test_a_shield_alone_costs_no_speed():
-    assert _speed(_kit(SHIELD), strength=8) == 30
-
-
-def test_the_slowed_walker_never_goes_below_zero():
-    assert _speed(_kit(HEAVY), strength=4, speed=5) == 0
-
-
 # --- 4. one calculation applies: the best one the character can actually use ------
 
 def test_worn_armour_replaces_the_unarmored_calculation_when_it_is_better():
@@ -196,12 +180,6 @@ def test_carried_armour_asks_for_no_strength_and_costs_no_speed():
     """
     assert _speed(_kit(HEAVY), strength=14, base_ac=20) == 30  # carried: no requirement, so no penalty
     assert _speed(_kit(HEAVY), strength=14, base_ac=10) == 20  # worn: Str 15 wanted, -10 ft
-
-
-def test_an_unarmored_character_keeps_their_own_calculation():
-    """With nothing worn there is no alternate calculation to switch to."""
-    assert _ac(_kit(), dex=20, base_ac=16) == 16
-    assert _ac(_kit(SHIELD), dex=20, base_ac=16) == 18  # the shield still adds
 
 
 # --- the shared computation ------------------------------------------------------

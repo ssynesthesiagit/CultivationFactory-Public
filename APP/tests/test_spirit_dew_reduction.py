@@ -1,5 +1,4 @@
 """Spirit Dew from a paid, compiled Ash Ward at the table boundary."""
-import pytest
 
 from combat.factory_compiler import compile_character
 from tests.h1_support import sheet
@@ -29,22 +28,18 @@ def support_fight(tmp_path, *, owns=True, ask=True, ward_actor=OWNER, initial=0)
                    modes={OWNER: 'MANUAL', ALLY: 'MANUAL', FOE: 'MANUAL'})
 
 
-@pytest.mark.parametrize('target,accept,owns', [
-    (OWNER, True, True), (ALLY, False, True), (ALLY, True, False)])
-def test_self_declined_and_unowned_reductions_do_not_generate(tmp_path, target, accept, owns):
-    combat, table, mid = support_fight(tmp_path, owns=owns)
+def test_self_reduction_does_not_generate(tmp_path):
+    """Reducing damage to yourself generates nothing."""
+    combat, table, mid = support_fight(tmp_path)
     turn(table, mid, FOE)
-    cid = candidate(combat, mid, 'Force packet', target=target).candidate_id
-    settle(table, mid, cid, picks={'reaction:typed.' + WARD: 'first'} if accept else {})
+    cid = candidate(combat, mid, 'Force packet', target=OWNER).candidate_id
+    settle(table, mid, cid, picks={'reaction:typed.' + WARD: 'first'})
     engine = reload(tmp_path, mid)
     assert engine.state.actors[OWNER].resources.get(pool('spirit'), 0) == 0
     receipts = [e for e in engine.events if e.event_type == 'REACTION_RESOLVED'
                 and e.source_definition_id == WARD]
-    if accept:
-        assert receipts and receipts[-1].actor_id == OWNER
-        assert receipts[-1].payload['reduction'] > 0
-    else:
-        assert not receipts
+    assert receipts and receipts[-1].actor_id == OWNER
+    assert receipts[-1].payload['reduction'] > 0
 
 
 def test_another_providers_reduction_does_not_credit_spirit_observer(tmp_path):

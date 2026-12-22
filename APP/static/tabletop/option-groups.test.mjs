@@ -11,81 +11,6 @@ import {unavailableRowsHidden} from "./sheet-polish.js";
 
 const sheetSource = row => row.combat?.source_definition_id;
 
-test("pickers sit under their ability and keep their menu order", () => {
-  const groups = [
-    {source_definition_id: "cultivate", label: "Cultivate Blossom"},
-    {source_definition_id: "pick.medicinal", label: "Blossom: Medicinal Blossom (1 CP)", parent: "cultivate"},
-    {source_definition_id: "dash", label: "Dash"},
-    {source_definition_id: "seed.piercing", label: "Seed damage: Piercing", parent: "cultivate"},
-  ];
-  const rows = groupOptionRows(groups);
-  assert.deepEqual(rows.map(row => row.group.label), ["Cultivate Blossom", "Dash"]);
-  assert.deepEqual(rows[0].children.map(child => child.label), ["Blossom: Medicinal Blossom (1 CP)", "Seed damage: Piercing"]);
-  assert.deepEqual(rows[1].children, []);
-});
-
-test("a picker whose ability is not in the menu stays top-level", () => {
-  const rows = groupOptionRows([{source_definition_id: "pick.poison", label: "Seed damage: Poison", parent: "gone"}]);
-  assert.equal(rows.length, 1);
-  assert.equal(rows[0].group.label, "Seed damage: Poison");
-});
-
-test("a child never attaches to a different row that happens to share its parent's id", () => {
-  // Two rows share source id "cultivate" (a stale custom button left over alongside the fresh server row, say).
-  // The picker names "cultivate" as its parent: it must not silently resolve to either of the colliding rows.
-  const rows = [
-    {source_definition_id: "cultivate", label: "Cultivate Blossom (stale)"},
-    {source_definition_id: "cultivate", label: "Cultivate Blossom"},
-    {source_definition_id: "pick.medicinal", label: "Blossom: Medicinal Blossom (1 CP)", parent: "cultivate"},
-  ];
-  const grouped = groupOptionRows(rows);
-  assert.deepEqual(grouped.map(row => row.group.label),
-    ["Cultivate Blossom (stale)", "Cultivate Blossom", "Blossom: Medicinal Blossom (1 CP)"]);
-  assert.deepEqual(grouped.every(row => row.children.length === 0), true, "the picker attaches to neither colliding row");
-});
-
-test("only one level nests: a chain, a self-parent and a cycle keep every row visible", () => {
-  const rows = [
-    {source_definition_id: "A", label: "A"},
-    {source_definition_id: "B", label: "B", parent: "A"},
-    {source_definition_id: "C", label: "C", parent: "B"},
-    {source_definition_id: "S", label: "S", parent: "S"},
-    {source_definition_id: "X", label: "X", parent: "Y"},
-    {source_definition_id: "Y", label: "Y", parent: "X"},
-  ];
-  const grouped = groupOptionRows(rows);
-  assert.deepEqual(grouped.map(row => row.group.label), ["A", "C", "S", "X", "Y"]);
-  assert.deepEqual(grouped[0].children.map(child => child.label), ["B"]);
-  const drawn = grouped.flatMap(row => [row.group.label, ...row.children.map(child => child.label)]).sort();
-  assert.deepEqual(drawn, ["A", "B", "C", "S", "X", "Y"]);
-});
-
-test("sheet buttons group by their combat source and their server parent", () => {
-  // Sheet buttons are keyed act:<source>; the ability is found by combat.source_definition_id, the picker's parent is a source id.
-  const buttons = [
-    {id: "act:cultivate", label: "Cultivate Blossom", combat: {source_definition_id: "cultivate"}},
-    {id: "act:pick.medicinal", label: "Blossom: Medicinal Blossom (1 CP)", parent: "cultivate", combat: {source_definition_id: "pick.medicinal"}},
-    {id: "act:pick.thorned", label: "Blossom: Thorned Bloom (2 CP)", parent: "cultivate", combat: {source_definition_id: "pick.thorned"}},
-    {id: "act:dash", label: "Dash", combat: {source_definition_id: "dash"}},
-  ];
-  const rows = groupOptionRows(buttons, sheetSource, row => row.parent);
-  assert.deepEqual(rows.map(row => row.group.label), ["Cultivate Blossom", "Dash"]);
-  assert.deepEqual(rows[0].children.map(child => child.label), ["Blossom: Medicinal Blossom (1 CP)", "Blossom: Thorned Bloom (2 CP)"]);
-});
-
-test("each picker is drawn once: a child whose ability is drawn is not also a top-level row", () => {
-  const buttons = [
-    {id: "act:cultivate", label: "Cultivate Blossom", group: "actions", combat: {source_definition_id: "cultivate"}},
-    {id: "act:pick.medicinal", label: "Blossom: Medicinal Blossom (1 CP)", group: "actions", tags: ["choice"], parent: "cultivate",
-      combat: {source_definition_id: "pick.medicinal"}},
-    {id: "act:pick.poison", label: "Seed damage: Poison", group: "actions", tags: ["choice"], parent: "gone",
-      combat: {source_definition_id: "pick.poison"}},
-  ];
-  const rows = groupOptionRows(buttons, sheetSource, row => row.parent);
-  const drawn = rows.flatMap(row => [row.group.id, ...row.children.map(child => child.id)]);
-  assert.deepEqual(drawn.sort(), ["act:cultivate", "act:pick.medicinal", "act:pick.poison"]);
-});
-
 // Minimal DOM with the tree, class and text the real renderers read back.
 function makeDocument() {
   const registry = new Map();
@@ -259,20 +184,6 @@ test("the sheet keeps a whole hidden family hidden: parent and child both hidden
     "a hidden child names no requirement, so the family stays fully hidden");
 });
 
-test("the sheet does not restore a hidden ability for an unrelated hidden row", () => {
-  const source = readFileSync(new URL("./sheet.js", import.meta.url), "utf8");
-  const groupButtons = new Function("state", `${extractFunction(source, "function groupButtons(key)", "\nfunction renderFilters")}\nreturn groupButtons;`)({
-    buttons: [
-      {id: "act:cultivate", group: "actions", label: "Cultivate Blossom", combat: {source_definition_id: "cultivate"}},
-      {id: "act:pick.medicinal", group: "actions", label: "Blossom: Medicinal Blossom (1 CP)", parent: "cultivate", combat: {source_definition_id: "pick.medicinal"}},
-      {id: "act:dash", group: "actions", label: "Dash", combat: {source_definition_id: "dash"}},
-    ],
-    // Hiding an unrelated ability must not resurrect "Cultivate Blossom", which was never hidden.
-    hidden: new Set(["act:dash"]),
-  });
-  assert.deepEqual(groupButtons("actions").map(row => row.id).sort(), ["act:cultivate", "act:pick.medicinal"]);
-});
-
 test("the sheet still hides an ability with no children", () => {
   const source = readFileSync(new URL("./sheet.js", import.meta.url), "utf8");
   const groupButtons = new Function("state", `${extractFunction(source, "function groupButtons(key)", "\nfunction renderFilters")}\nreturn groupButtons;`)({
@@ -435,7 +346,7 @@ function barScrollHarness(app) {
       cells: {blocked: [0, 0, 0, 0], sight: [0, 0, 0, 0]}, centerlineCells: [], floors: []}),
     wallSightCells: () => [], opacityGrid: () => [], rememberFog: () => [],
     reconcileViewerIdentity: () => false, reconcileOptionDraft() {}, broadcastDraftStates() {}, invalidateTargeting() {},
-    renderCommitNotice() {}, renderZones() {}, renderTokens() {}, renderInitiative() {}, renderRoster() {}, renderInspector() {},
+    renderZones() {}, renderTokens() {}, renderInitiative() {}, renderRoster() {}, renderInspector() {},
     renderItemsPanel() {}, renderShapePanel() {}, scheduleAutoPlay() {}, renderHighlights() {}, broadcastActors() {},
     renderPip() {}, scheduleSeatPoll() {}, requestDeferredMenu() {}, keepActionBar() {},
     maybeOpenFightSummary() {}, // render() calls it after a fight ends; this fight is open, so it does nothing

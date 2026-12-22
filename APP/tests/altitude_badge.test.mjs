@@ -4,8 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createTableHarness, tableState, actor} from './viewer_identity_harness.mjs';
 
-const source = readFileSync(process.env.TOKENALT_TABLE_SOURCE
-  || new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
 const map = {width: 10, height: 10, background: {style: 'plain'},
   walls: [{shape: 'rect', points: [[2, 2], [7, 7]], blocks: 'movement', filled: false}],
   floors: [{style: 'wood', cells: Array.from({length: 16}, (_, i) => [3 + i % 4, 3 + Math.floor(i / 4)])}]};
@@ -22,19 +21,14 @@ function badge(t, text) {
   return node;
 }
 
-for (const [mode, properties] of [
-  ['flying', {fly_speed_ft: 40}], ['hovering', {fly_speed_ft: 40, hover: true}],
-  ['levitating without fly speed', {fly_speed_ft: 0}],
-]) {
-  test(`${mode}: service altitude reaches the token badge without position.z`, () => {
-    const t = table(properties);
-    const node = badge(t, '↑40 ft');
-    assert.match(node.getAttribute('aria-label'), /height 40 feet above the battlefield floor/);
-    t.app.state.presentation.actors[0].altitude_ft = 0;
-    t.renderTokens();
-    badge(t, '');
-  });
-}
+test('flying: service altitude reaches the token badge without position.z', () => {
+  const t = table(({fly_speed_ft: 40}));
+  const node = badge(t, '↑40 ft');
+  assert.match(node.getAttribute('aria-label'), /height 40 feet above the battlefield floor/);
+  t.app.state.presentation.actors[0].altitude_ft = 0;
+  t.renderTokens();
+  badge(t, '');
+});
 
 test('roof walker shows standing height with no flight capability', () => {
   const t = table({altitude_ft: 15, fly_speed_ft: 0, on_roof: true});

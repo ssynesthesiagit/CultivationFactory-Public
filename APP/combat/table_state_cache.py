@@ -13,9 +13,8 @@ kept:
 
 * the fight's saved files: the journal by size, inode and full content digest (``CombatService._fingerprint``, not metadata-only
   modification time), every other file in the fight's folder by size, modification time and inode, small files
-  also by their bytes (seat and pause choices, the saved Ask-me prompt, the controller journal, divergence notes), and
+  also by their bytes (seat and pause choices, the saved Ask-me prompt, the controller journal), and
   its saved snapshots; resolving the fight's folder (which refuses colliding folders) runs again for every read;
-* the in-memory divergence note of the fight's last commit;
 * the owner-editable rules and printed text (``combat/rules``, ``authority``), the summon pictures that ship with the
   program and the engine's generated locks and battlefield (``combat_gate*/generated``; :data:`SHARED_TREES`);
 * what the table reads from user data besides the fight: round tokens and summon pictures, each character's saved

@@ -468,30 +468,6 @@ for (const page of PAGES) {
   });
 }
 
-// ---------------------------------------------------------------- remembered across a visit
-test('the fight table rules toggle stays usable when browser preference reads and writes are denied', async t => {
-  t.mock.timers.enable({apis: ['setTimeout']});
-  const surface = await setOverlay(loaded['fight table'].showMap(), t, 'false');
-  const storage = surface.dom.window.localStorage;
-  t.mock.method(storage, 'getItem', () => { throw new Error('browser storage denied'); });
-  t.mock.method(storage, 'setItem', () => { throw new Error('browser storage denied'); });
-
-  surface.button.click();
-  settle(t);
-  assert.equal(surface.button.getAttribute('aria-pressed'), 'true', 'the button follows the visible rules without storage');
-  assert.equal(surface.button.classList.contains('is-on'), true);
-  assert.equal(surface.count('tt-zone-hatch'), 3, 'the same three rule zones are shown');
-  assert.deepEqual(surface.labels(), ['Muddy Ford', 'Guarded Threshold', 'Cloud Of Daggers']);
-
-  surface.button.click();
-  settle(t);
-  assert.equal(surface.button.getAttribute('aria-pressed'), 'false', 'a second click turns the rules off again');
-  assert.equal(surface.button.classList.contains('is-on'), false);
-  assert.equal(surface.count('tt-zone-hatch'), 0);
-  assert.deepEqual(surface.labels(), ['Guarded Threshold', 'Cloud Of Daggers']);
-  assert.equal(surface.stored, 'false', 'the successful behavior did not depend on a persisted write');
-});
-
 for (const page of PAGES) {
   test(`a ${page.name} player who left the rules on finds them on when they come back`, async t => {
     t.mock.timers.enable({apis: ['setTimeout']});

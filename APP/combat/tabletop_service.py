@@ -22,7 +22,6 @@ from typing import Any
 from app.core import FoundryError
 import path_keys
 
-from .commit_diagnostics import latest_commit_divergence
 from . import ground_text
 from . import fight_stream, journal_feed
 from .history_feed import format_history_feed, concealed_condition_instances
@@ -434,21 +433,6 @@ class TabletopService:
     def _pending_action_path(self, match_id: str) -> Path:
         return self._match_dir(match_id) / "Tabletop_Pending_Action.json"
 
-    def _divergence_diagnostic(self, match_id: str) -> dict[str, Any] | None:
-        """The last recorded "this fight's result differed from the table's prediction" note, if any.
-
-        Read from the saved fight's own directory (combat/commit_diagnostics.py), so the table still
-        shows it after the service is reloaded or the fight is reopened on another day. The word
-        ``notice`` is the line meant for a player; the hashes beside it are for whoever reads the file.
-        """
-        return (getattr(self.combat, "commit_divergence_notices", {}).get(match_id)
-                or latest_commit_divergence(self._match_dir(match_id)))
-
-    def _diagnostic_fields(self, match_id: str) -> dict[str, Any]:
-        """Optional public table fields, absent for fights without a notice."""
-        diagnostic = self._divergence_diagnostic(match_id)
-        return {"divergence_diagnostic": diagnostic} if diagnostic is not None else {}
-
     def _pending_action(self, match_id: str, menu: dict[str, Any] | None) -> dict[str, Any] | None:
         try:
             value = json.loads(self._pending_action_path(match_id).read_text(encoding="utf-8"))
@@ -832,11 +816,9 @@ class TabletopService:
             raise LookupError("fight metadata is derived, not saved")
         data_root = self.buttons.root.parent
         library = getattr(self.combat, "combatant_library", None)
-        notice = getattr(self.combat, "commit_divergence_notices", {}).get(match_id)
         return (self.combat._fingerprint(match_id),
                 inputs.folder_files(match_dir, skip=("Journal.ndjson",)),
                 inputs.folder_files(match_dir / "Snapshots", content=False),
-                repr(notice),
                 inputs.shared_inputs(),
                 inputs.tree_files(data_root / "tabletop_tokens"),
                 inputs.folder_files(self.buttons.root),
@@ -1050,7 +1032,6 @@ class TabletopService:
                                                 remembered_ids) if engine is not None else None)
         return {
             "schema": "TianxiaTabletopState.v1",
-            **self._diagnostic_fields(match_id),
             "match_id": match_id,
             "presentation": presentation,
             "setup_owners": list(dict.fromkeys(task.actor_id for task in engine.state.setup_tasks)) if engine else [],
@@ -1931,8 +1912,7 @@ class TabletopService:
             if row['roll_id'] in anonymous_rolls:
                 row['label'] = anonymous_rolls[row['roll_id']] + ' · ' + row['kind'].title()
         return {"events": feed, "dice": dice, "last_sequence": last,
-                "state_version": engine.state.state_version,
-                **self._diagnostic_fields(match_id)}
+                "state_version": engine.state.state_version}
 
     @_one_at_a_time
     def preview_composition(self, match_id, payload):
@@ -2175,11 +2155,6 @@ class TabletopService:
         feed = self.events(match_id, after, engine=session.engine)
         committed = {"status": "COMMITTED", "events": feed,
                      "state": self.state(match_id, _session=session, **read)}
-        # A fight that has never had a commit disagree with the table's prediction answers exactly as it
-        # always has; the extra key appears only when there is a real diagnostic to show.
-        divergence = self._divergence_diagnostic(match_id)
-        if divergence is not None:
-            committed["divergence_diagnostic"] = divergence
         if defer_menu:
             # Start the background menu warm only after the acknowledgement
             # above is built: it contributes nothing to that answer, and
@@ -2339,8 +2314,7 @@ class TabletopService:
         feed = self.events(match_id, after, engine=committed.engine if committed is not None else None)
         answered = {"status": result.get("status"), "events": feed,
                     "state": self.state(match_id, _session=committed,
-                                        include_menu=not defer_menu, fog=defer_menu),
-                    **self._diagnostic_fields(match_id)}
+                                        include_menu=not defer_menu, fog=defer_menu)}
         if defer_menu and result.get("status") == "COMMITTED":
             # As in _act_locked: warm the next menu only after this answer is
             # built, so background work never contends with it.

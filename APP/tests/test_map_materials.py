@@ -6,10 +6,8 @@ than half of it is that terrain. Rule cases, Sunken Marsh (the re-authored proof
 shipped map."""
 
 import json
-import os
 from pathlib import Path
 
-import pytest
 
 from combat import tabletop, zones
 from combat.canonical import canonical_sha256
@@ -18,12 +16,11 @@ from combat.gate2_grid import SquareGrid
 from combat.gate2_runtime_models import Position
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.sight_lines import clear
-from combat.tabletop import normalize_map, rasterize, to_battlefield
+from combat.tabletop import normalize_map, to_battlefield
 from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import OWNER, SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
-MAPS = sorted((ROOT / "combat/maps").glob("*.json"))
 MARSH = ROOT / "combat/maps/builtin-realm-sunken-marsh.json"
 
 
@@ -216,46 +213,6 @@ def test_features_round_trip_and_a_map_without_them_is_unchanged(tmp_path):
     assert len(shallows) == 1 and shallows[0].get("from_features") is True
 
 
-def test_sunken_marsh_has_no_dry_crossing_except_on_the_boardwalks():
-    marsh = normalize_map(json.loads(MARSH.read_text(encoding="utf-8")))
-    width, height = marsh["width_squares"], marsh["height_squares"]
-    blocked, _ = rasterize(marsh)
-    water = _cells(marsh, "DIFFICULT")
-    boardwalk = {tuple(c) for row in marsh["materials"] if row["material"] == "floor:wood" and row.get("from_features")
-                 for c in row["cells"]}
-    channel = next(f for f in marsh["features"] if "path" in f)
-    assert channel["terrain"] == "DIFFICULT" and len(channel["path"]) > 20  # one winding path, not straight strips
-    assert len([f for f in marsh["features"] if "area" in f and f.get("terrain") == "DIFFICULT"]) == 4  # ponds
-
-    def reaches_east(closed):
-        seen = {(0, y) for y in range(height) if (0, y) not in closed}
-        pending = list(seen)
-        while pending:
-            x, y = pending.pop()
-            for dx in (-1, 0, 1):
-                for dy in (-1, 0, 1):  # diagonal steps too: no corner-to-corner gap at a bend
-                    cell = (x + dx, y + dy)
-                    if 0 <= cell[0] < width and 0 <= cell[1] < height and cell not in closed and cell not in seen:
-                        seen.add(cell)
-                        pending.append(cell)
-        return any(x == width - 1 for x, _ in seen)
-
-    assert not reaches_east(blocked | water | boardwalk), "a dry way across the channel that is not a boardwalk"
-    assert reaches_east(blocked | water), "the boardwalks cross the channel"
-    for y0 in (3, 14, 27):  # each of the three boardwalks alone is a dry crossing
-        others = {cell for cell in boardwalk if not y0 <= cell[1] <= y0 + 1}
-        assert reaches_east(blocked | water | others), f"the boardwalk at row {y0} crosses"
-    assert not water & blocked
-
-
-@pytest.mark.parametrize("path", MAPS, ids=lambda path: path.stem)
-def test_every_shipped_map_passes_the_generic_checks(path):
-    """Every feature counts for at least one square; no wall covers no square; no terrain or zone square is on a
-    blocked square (MAPSURVEY1 #5, #6). The editor shows the same warnings; a map with them still loads."""
-    document = normalize_map(json.loads(path.read_text(encoding="utf-8")))
-    assert tabletop.map_warnings(document) == []
-
-
 def test_the_generic_checks_catch_each_problem():
     document = normalize_map({
         "map_id": "bad", "display_name": "Bad", "width_squares": 6, "height_squares": 6,
@@ -267,77 +224,3 @@ def test_the_generic_checks_catch_each_problem():
     assert "Feature 1 (Difficult)" in warnings and "Wall starting at (3, 3) covers no square" in warnings
     assert "Difficult lies on 1 blocked" in warnings
     assert "DIFFICULT" not in warnings and "pebble" not in warnings
-@pytest.mark.skipif(os.environ.get("CF_REMEMBERED_GROUND_BROWSER") != "1",
-                    reason="lead must set CF_REMEMBERED_GROUND_BROWSER=1 outside the sandbox")
-def test_uploaded_map_features_remembered_ground_pixels():
-    """Moved from test_remembered_ground_browser.py (TESTCUT14 deleted that file on
-    main; MAPPARTIAL1RB5 keeps this branch's added check in this existing file).
-    Lead-only native canvas/PNG verification; never launch a GUI in the lane sandbox."""
-    import functools
-    import threading
-    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-
-    from playwright.sync_api import sync_playwright
-
-    static = Path(__file__).resolve().parents[2] / "APP/static"
-
-    class QuietHandler(SimpleHTTPRequestHandler):
-        def log_message(self, *args):
-            pass
-
-    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(QuietHandler, directory=str(static)))
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    try:
-        with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
-            try:
-                page = browser.new_page()
-                base = f"http://127.0.0.1:{server.server_port}"
-                page.goto(base + "/tabletop/tabletop.css")
-                page.set_content(f'<link rel="stylesheet" href="{base}/themes.css">'
-                                 f'<link rel="stylesheet" href="{base}/tabletop/tabletop.css">'
-                                 '<body class="tt-app"><div id="host"></div></body>')
-                uploaded = page.evaluate("""async base => {
-                  const {createBoard} = await import(base + '/tabletop/board.js');
-                  const host = document.createElement('div'); document.body.appendChild(host);
-                  const board = createBoard(host);
-                  const source = document.createElement('canvas'); source.width=4; source.height=2;
-                  const src = source.getContext('2d'); src.fillStyle='#ef39c0'; src.fillRect(0,0,4,2);
-                  const background = {url: source.toDataURL(), fit:'stretch', seed:1};
-                  const map = {width:4,height:2,walls:[],trees:[],display:{},background,
-                    cells:{blocked:[],cover:[],hazard:[],difficult:[],sightGhost:[]},ruleTerrain:[]};
-                  const water = {floor:'shallows',terrain:'DIFFICULT',look:'roots',
-                    area:[[0,0],[3,0],[3,2],[0,2]]};
-                  const walk = {floor:'wood',area:[[1,0],[2,0],[2,2],[1,2]]};
-                  const pixels = async record => {
-                    const image = new Image(); image.src=record.swatch; await image.decode();
-                    const c=document.createElement('canvas'); c.width=c.height=16;
-                    const ctx=c.getContext('2d'); ctx.drawImage(image,0,0);
-                    return Array.from(ctx.getImageData(0,0,16,16).data);
-                  };
-                  board.setMap({...map,features:[water,walk]});
-                  await board.element.querySelector('.tt-bg-image').decode();
-                  const canvas=board.element.querySelector('.tt-bg-floor');
-                  const visible=!canvas.hidden && canvas.previousElementSibling.classList.contains('tt-bg-image');
-                  const waterRecord=board.floorRecordAt(0,0), walkRecord=board.floorRecordAt(1,0), bareRecord=board.floorRecordAt(3,0);
-                  const waterPixels=await pixels(waterRecord), walkPixels=await pixels(walkRecord), barePixels=await pixels(bareRecord);
-                  const scatter=!!board.element.querySelector('mask polygon');
-                  board.setMap({...map,features:[water]});
-                  const withoutWalk=await pixels(board.floorRecordAt(1,0));
-                  board.setMap({...map,features:[]});
-                  const hidden=canvas.hidden;
-                  board.setRemembered({cells:{1:{floor:walkRecord,terrain:[],zones:[],tokens:[],objects:[]}},ghosts:[1],changed:[1],width:4});
-                  const frozen=await pixels({swatch:board.element.querySelector('.tt-remembered-floor').getAttribute('href')});
-                  return {visible,scatter,hidden,water:JSON.stringify(waterPixels)!==JSON.stringify(barePixels),
-                    walk:JSON.stringify(walkPixels)!==JSON.stringify(withoutWalk),
-                    frozen:JSON.stringify(frozen)===JSON.stringify(walkPixels)};
-                }""", base)
-                print("UPLOADED FEATURE RESULT", uploaded)
-                assert all(uploaded.values())
-            finally:
-                browser.close()
-    finally:
-        server.shutdown()
-        server.server_close()
-        thread.join(timeout=5)

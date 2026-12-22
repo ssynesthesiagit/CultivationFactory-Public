@@ -5,62 +5,13 @@ from pathlib import Path
 import pytest
 
 from combat import typed_executor
-from combat.factory_compiler import TYPED_AUTHORITY, _gm_lines
+from combat.factory_compiler import TYPED_AUTHORITY
 from combat.typed_executor import level as _exhaustion_level
-from combat.typed_numbers import authority_mechanics
-from combat.typed_reactions import rules
 from tests import auto_worker1_support as aw1
 from tests.thrum_grave_support import (ALLY, FOE, ME, MIND_SPIKE, TG_ALL, fight as thrum_fight, fixed_d20, heal, held,
                                       mark_resonance, use)
 
 ROOT = Path(__file__).parents[1]
-BLOOD = "foundation.true_blackblood_physique_v0_2C."
-REED = "foundation.weak_reed_tendons_v0_2B."
-BONE = "foundation.sword_bones_v0_2B."
-CRANE = "foundation.white_crane_cloud_step_v0_2B."
-
-
-def test_generated_authority_matches_wired_foundation_improvements():
-    authority = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text())
-    mechanics = authority["mechanics"]
-    rows = json.loads((ROOT / "combat/rules/feature_blocks.d/a2_foundations4.json").read_text())["features"]
-    resources = json.loads((ROOT / "combat/rules/feature_blocks.d/sys_resources-states.json").read_text())["features"]
-    providers = rules()["features"]
-
-    # These removed Refined riders are backed by specific consumer rows.
-    for base, expression in {
-        BLOOD + "blackblood_return": BLOOD + "refined_hidden_vitality_return",
-        BLOOD + "blackblood_guard": BLOOD + "refined_clotted_iron_blood",
-    }.items():
-        assert rows[base]["refined_expression"] == expression
-        assert all("Refined" not in r for r in mechanics[base]["riders"])
-    reed = providers[REED + "refined_verdant_sinews"]
-    assert reed["block"] == "foundation_conversion_bonus"
-    assert reed["selected"] and "reed_guard" in reed["conversions"] and reed["extra_pb"] == 1
-    assert all("Refined" not in r for r in mechanics[REED + "bend_without_breaking_guard"]["riders"])
-
-    wings = resources[CRANE + "refined_wings_remember_ground"]
-    assert (wings["block"], wings["kind"]) == ("foundation_spend", "wings_remember_ground")
-    assert any(e["type"] == "temp_hp" for e in mechanics[CRANE + "light_body_recovery"]["effects"])
-    assert not mechanics[CRANE + "light_body_recovery"]["riders"]
-
-    # Automated improvements must not remain as manual instructions; genuinely
-    # unwired improvements retain their riders.
-    assert rows[REED + "reed_sway_frame"]["rules"] == [{"kind": "speed_bonus", "ft": 5}]
-    for base in (BLOOD + "blackblood_return", BLOOD + "blackblood_guard",
-                 REED + "bend_without_breaking_guard"):
-        assert not any("Perfected" in rider for rider in mechanics[base]["riders"])
-    assert BLOOD + "perfected_self_owned_impurity" in providers
-    assert REED + "perfected_unbroken_reed" in providers
-    # What the fight does not add stays on the table as the printed line: the Integrated
-    # second 5 feet and the two Refined rows that add another PB to a roll.
-    for feature, printed in (
-        (REED + "reed_sway_frame", "Integrated: your speed increases by another 5 feet"),
-        (BLOOD + "refined_venom_dark_marrow", "Blackblood Refusal adds an additional PB to the same roll"),
-        (REED + "refined_river_reed_flexibility", "Reed Recovery adds another PB when the roll resists or escapes"),
-    ):
-        lines = _gm_lines([], authority_mechanics()[feature], [])
-        assert any(printed in line for line in lines), (feature, lines)
 
 
 # ---------------------------------------------------------------- retyped rider blocks (RIDERTYPE1A/1B)

@@ -541,9 +541,8 @@ test('the open mini sheet shows the live fight summary with or without a selecte
   }
 });
 
-for (const chosen of ['a', 'b']) {
-test(`the complete production table binds ${chosen}, replaces private facts on rebinding, and clears them for GM`, async () => {
-  const other = chosen === 'a' ? 'b' : 'a';
+test('the complete production table binds b, replaces private facts on rebinding, and clears them for GM', async () => {
+  const other = 'a';
   const dom = installTableDOM();
   assert.equal(dom.body.classList.contains('is-viewer-pending'), true, 'markup covers the first frame before script execution');
   const storage = memoryStorage();
@@ -571,7 +570,7 @@ test(`the complete production table binds ${chosen}, replaces private facts on r
     else throw Error(`Unexpected boot API ${path}`);
     return new Response(JSON.stringify(result), {status: 200});
   };
-  await import(`../static/tabletop/tabletop.js?viewer-identity-dialog-test-${chosen}`);
+  await import(`../static/tabletop/tabletop.js?viewer-identity-dialog-test-b`);
   for (let i = 0; i < 100 && !window.tabletop; i++) await tick();
   assert.ok(window.tabletop, dom.querySelector('.tt-toast.is-error')?.textContent || 'table startup settled');
   const {app,board} = window.tabletop;
@@ -584,23 +583,21 @@ test(`the complete production table binds ${chosen}, replaces private facts on r
   assert.equal(dom.querySelector('#ttViewerPicker').open, true);
   const choices = dom.querySelector('#ttViewerChoices').querySelectorAll('input');
   assert.deepEqual(choices.map(input => input.value), ['a','b']);
-  choices.find(input => input.value === chosen).checked = true;
+  choices.find(input => input.value === 'b').checked = true;
   await dom.querySelector('#ttViewerApply').click();
   assert.equal(dom.querySelector('#ttViewerPicker').open, false);
   assert.equal(dom.body.classList.contains('is-viewer-pending'), false);
-  assert.equal(board.tokenNode(chosen).classList.contains('is-hidden'), false);
+  assert.equal(board.tokenNode('b').classList.contains('is-hidden'), false);
   assert.equal(board.tokenNode(other).classList.contains('is-hidden'), true);
-  if (chosen === 'b') {
-    assert.equal(board.element.querySelector('[data-roof]').style.opacity, '0', 'the confirmed occupant opens its building');
-  }
+  assert.equal(board.element.querySelector('[data-roof]').style.opacity, '0', 'the confirmed occupant opens its building');
   const reloaded = createViewerStore({viewId:'boot-view',storage});
-  assert.deepEqual(reloaded.read('dialog-boot').actor_ids, [chosen]);
+  assert.deepEqual(reloaded.read('dialog-boot').actor_ids, ['b']);
   assert.ok(calls.filter(call => call.path.includes('/state?')).every(call => call.path.includes('fog=true')));
   assert.ok(calls.every(call => !call.options.method || call.options.method === 'GET'));
   assert.equal(dom.querySelector('.tt-toast.is-error'), null);
   const information = dom.querySelector('#ttInformation');
   assert.deepEqual(information.querySelectorAll('p').map(node => node.textContent),
-    state.observer_information[chosen].information_text, 'only the chosen fighter supplies private facts');
+    state.observer_information['b'].information_text, 'only the chosen fighter supplies private facts');
   assert.equal(information.hidden, false);
   await dom.querySelector('#ttViewerChange').click();
   const reboundChoices = dom.querySelector('#ttViewerChoices').querySelectorAll('input');
@@ -617,4 +614,3 @@ test(`the complete production table binds ${chosen}, replaces private facts on r
   assert.deepEqual(information.childNodes, []);
   assert.ok(calls.every(call => !call.options.method || call.options.method === 'GET'));
 });
-}

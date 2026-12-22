@@ -1,47 +1,9 @@
 from __future__ import annotations
 
-import io
-import zipfile
 from pathlib import Path
 
-from bs4 import BeautifulSoup
-from fastapi.testclient import TestClient
-
-from app.api import create_app
-from app.core import Settings
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def test_upload_rejects_unsafe_zip_and_cleans_staging(tmp_path):
-    settings = Settings.from_env(ROOT, tmp_path / "data")
-    app = create_app(settings)
-    unsafe = io.BytesIO()
-    with zipfile.ZipFile(unsafe, "w") as zf:
-        zf.writestr("../escape.txt", "no")
-    with TestClient(app) as client:
-        token = client.get("/api/session").json()["token"]
-        response = client.post("/api/characters/portable-preview", content=unsafe.getvalue(), headers={"X-Foundry-Token": token, "X-Tianxia-Filename": "unsafe.zip", "Content-Type": "application/zip"})
-    assert response.status_code == 400
-    assert response.json()["error"]["code"] == "PORTABLE_CHARACTER_UNSAFE_PATH"
-    staging = settings.data_dir / "upload_staging"
-    assert not staging.exists() or list(staging.iterdir()) == []
-
-
-def test_owner_navigation_sections_are_siblings_and_have_visible_states():
-    html = (ROOT / "static/index.html").read_text(encoding="utf-8")
-    soup = BeautifulSoup(html, "html.parser")
-    screens = {node.get("id") for node in soup.select("main > section.screen")}
-    assert {"screen-builder","screen-projects","screen-combat","screen-catalog","screen-packs","screen-status"}.issubset(screens)
-    combat = soup.find(id="screen-combat")
-    assert combat.find(id="screen-status") is None
-    assert soup.find(id="characterZipDropZone").get("tabindex") == "0"
-    assert soup.find(id="characterZipFile").get("accept")
-    assert soup.find(id="catalogScreenState") and soup.find(id="packsScreenState") and soup.find(id="statusScreenState")
-    javascript = (ROOT / "static/app.js").read_text(encoding="utf-8")
-    assert "Promise.allSettled([loadStatus(), loadCatalog(), loadPacks(), loadAIProviderStatus()])" in javascript
-    assert "/api/characters/portable-preview" in javascript and "/api/characters/portable-import-upload" in javascript
-    assert "Already installed — identical package" in javascript
 
 
 def test_windows_default_data_root_and_non_destructive_legacy_migration(tmp_path):

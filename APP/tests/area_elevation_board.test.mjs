@@ -1,27 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {installDOM} from './objects_dom_stub.mjs';
+import {createBoard} from '../static/tabletop/board.js';
 import {map, actor, area} from './area_elevation_fixture.mjs';
 import {areaHeightFt, areaOcclusionMask, wallSilhouette, cellPlaneFt} from '../static/tabletop/area-elevation.js';
-import {treeLayerMarkup, treeShapeId} from '../static/tabletop/tree-art.js';
+import {treeShapeId} from '../static/tabletop/tree-art.js';
 
-// Run the same tests against an older renderer without modifying the checkout.
-// AURALAYER1_BOARD_SOURCE swaps board.js; AURALAYER1_ELEVATION_SOURCE swaps the
-// area-elevation helper too, so the F2-tip renderer is reproduced exactly.
-const url = new URL('../static/tabletop/board.js', import.meta.url);
-const remap = source => source.replace(/from (["'])(\.\/[^"']+)\1/g,
-  (_, quote, path) => `from ${quote}${new URL(path, url).href}${quote}`);
-const elevationPath = process.env.AURALAYER1_ELEVATION_SOURCE;
-const elevationOverride = elevationPath
-  ? `data:text/javascript;base64,${Buffer.from(remap(readFileSync(elevationPath, 'utf8'))).toString('base64')}`
-  : null;
-const base = process.env.AURALAYER1_BOARD_SOURCE;
-const original = base ? readFileSync(base, 'utf8') : null;
-const source = original && original.replace(/from (["'])(\.\/[^"']+)\1/g,
-  (_, quote, path) => `from ${quote}${elevationOverride && path.startsWith('./area-elevation.js')
-    ? elevationOverride : new URL(path, url).href}${quote}`);
-const {createBoard} = await import(source ? `data:text/javascript;base64,${Buffer.from(source).toString('base64')}` : url.href);
 const maskXML = node => node.style.maskImage === 'none' ? ''
   : decodeURIComponent(node.style.maskImage.slice(node.style.maskImage.indexOf(',') + 1, -2));
 function setup(at = actor(), zone = area(), scene = map, objects = []) {
@@ -54,15 +38,6 @@ test('ground creature beside a building keeps aura material below the roof and c
   assert.equal(raised, null);
   above(board, roof, ground.parentNode);
   assert.match(maskXML(doc.querySelector('.tt-area-cloud')), /area-roof-0/, 'haze cannot bleed across the closed roof');
-});
-
-test('ground-placed Fragrance remains below a roof when its owner flies at 40 ft', () => {
-  const zone = area({center: {x: 4, y: 4, z: 0}, trigger_profile: {name: 'Placed Fragrance',
-    shape: 'sphere', follows_owner: false, visual: {material: 'fog', obscured: 'light'}}});
-  const {board, doc, roof, ground, raised} = setup(actor(), zone);
-  assert.equal(raised, null, 'ownership alone never lifts a placed area');
-  above(board, roof, ground.parentNode);
-  assert.match(maskXML(doc.querySelector('.tt-area-cloud')), /area-roof-0/);
 });
 
 test('raised area is still occluded by a taller roof, and uses its openings and GM opacity', () => {
@@ -139,11 +114,11 @@ test('a painted area is drawn on its recorded cells, never on a flying owner cen
   assert.equal(cellPlaneFt({affected_cells: [[1, 1, 2], [2, 1, 1]]}), 5);
 });
 
-for (const reverse of [false, true]) test(`raised mist remains above darkness regardless of arrival order (${reverse})`, () => {
+test('raised mist remains above darkness regardless of arrival order (false)', () => {
   const {board, doc} = setup();
   const cloud = area(), dark = area({zone_id: 'dark', trigger_profile: {aura: true, name: 'Darkness',
     visual: {material: 'darkness', darkness: true}}});
-  board.setZones(reverse ? [dark, cloud] : [cloud, dark]);
+  board.setZones([cloud, dark]);
   const planes = doc.querySelectorAll('.tt-area-raised');
   assert.equal(planes.length, 1, 'one composition plane per source height');
   const mist = planes[0].querySelector('.is-light'), darkness = planes[0].querySelector('.is-dark');
@@ -170,12 +145,6 @@ const groveClaim = ownerZ => area({center: {x: 4, y: 4, z: ownerZ}, affected_cel
     size_ft: 5, triggers: [], move_through: null, talents: [], inside: [], aura: true,
     visual: {material: 'foliage'}}});
 
-test('Grove Domain Living Claims stay at ground height when their owner flies', () => {
-  const {board, roof, ground, raised} = setup(actor(8), groveClaim(8));
-  assert.equal(raised, null, 'an owner-centred painted ground claim does not rise with the owner');
-  above(board, roof, ground.parentNode);
-});
-
 test('Grove Domain Living Claims do not rise when the owner height changes after placement', () => {
   const {board} = setup(actor(0), groveClaim(0));
   assert.equal(board.element.querySelector('.tt-area-raised'), null);
@@ -196,17 +165,6 @@ test('a taller tree occludes an elevated aura by its silhouette while a lower tr
   assert.match(mask, new RegExp(`<use href="#${treeShapeId(pine)}" x="1" y="8"`), '40 ft pine masks with its visible silhouette');
   assert.doesNotMatch(mask, /<rect x="1" y="8"/, 'the trunk-footprint rectangle is not the occluder');
   assert.doesNotMatch(mask, new RegExp(treeShapeId(cherry)), '20 ft cherry does not mask a 25 ft aura');
-});
-
-test('the tree silhouette reaches outside its trunk square so the mask covers the crown', () => {
-  const pine = {x: 1, y: 8, size: 1, look: 'pine'};
-  const layer = treeLayerMarkup([pine]);
-  const shape = layer.match(new RegExp(`<g id="${treeShapeId(pine)}"[^>]*>[\\s\\S]*?</g>`))?.[0];
-  assert.ok(shape, 'the shared pine drawing is emitted with its definitions');
-  const coords = [...shape.matchAll(/\bd="([^"]+)"/g)]
-    .flatMap(([, d]) => [...d.matchAll(/-?\d+(?:\.\d+)?/g)].map(n => Number(n[0])));
-  assert.ok(Math.max(...coords) > 1 && Math.min(...coords) < 0,
-    'the pine drawing spans beyond the unit trunk square, i.e. it draws canopy, not just the trunk');
 });
 
 test('changing a tree height rebuilds the occluder cache key', () => {

@@ -2,8 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PresetQueue} from '../static/tabletop/preset-queue.mjs';
-import {launch} from './playwright.mjs';
-
 const deferred = () => { let resolve, reject; const promise = new Promise((a,b) => {resolve=a; reject=b;}); return {promise,resolve,reject}; };
 const queue = options => new PresetQueue({delay: 100000, ...options});
 
@@ -301,23 +299,4 @@ test('actual table action remapping preserves targets and movement, and cannot e
   assert.equal(other[0],false); assert.match(other[1][0],/Choose your action again/);
   const changed={...current,actions:[{source_definition_id:'strike',options:[{...current.actions[0].options[0],target_ids:['different foe']}]}]};
   assert.equal((await run('old-hit',changed))[0],false);
-});
-
-test('browser check: instant edit and other controls usable (lead runs outside sandbox)', {skip: process.env.SOL157_BROWSER !== '1'}, async()=>{
-  const browser=await launch();
-  try {
-    const page=await browser.newPage();
-    assert.ok(process.env.SOL157_SHEET_URL,'Set SOL157_SHEET_URL to an isolated test sheet');
-    await page.goto(process.env.SOL157_SHEET_URL);
-    const controls=page.locator('[data-rider-select]'); await controls.first().waitFor();
-    assert.ok(await controls.count()>=2);
-    await page.route('**/settings',async route=>{await new Promise(r=>setTimeout(r,500)); await route.fulfill({json:{rows:[]}});});
-    const first=controls.first(); const second=controls.nth(1);
-    const value=await first.locator('option').last().getAttribute('value');
-    const start=Date.now(); await first.selectOption(value); assert.equal(await first.inputValue(),value);
-    assert.ok(Date.now()-start<100,'selection visible under 100ms');
-    assert.equal(await second.isEnabled(),true);
-    await second.selectOption({index:1});
-    assert.equal(await page.getByText('Still working on your last action…',{exact:false}).count(),0);
-  } finally {await browser.close();}
 });

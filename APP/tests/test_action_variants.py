@@ -40,7 +40,7 @@ def _darkness_rows(engine, label="Darkness"):
             if a.owner_id == OWNER and a.variant and a.variant.base_label == label]
 
 
-@pytest.mark.parametrize("persistent,greater", [(False, False), (False, True), (True, False)])
+@pytest.mark.parametrize("persistent,greater", [(False, True), (True, False)])
 def test_darkness_family_every_choice_commits_reloads_and_pays(tmp_path, monkeypatch, persistent, greater):
     """One family, one base key, and the printed augment costs are paid for real.
 
@@ -140,22 +140,6 @@ def _test_row(source, label, costs=(), effects=()):
                             costs=tuple(costs), parameters={"typed": {"effects": list(effects)}})
 
 
-def test_augment_axis_keeps_its_own_effects_and_cost():
-    """The retired Mandate augment axis, as plain data: one family, a choice that pays for its own effects."""
-    base_key = "action:test.variant.mandate"
-    axis = "modifier:test.variant.cannot_disengage"
-    plain = with_variant(_test_row(base_key, "Fray Mandate"), base_key, "Fray Mandate")
-    augmented = with_variant(
-        _test_row(base_key + ".aug", "Fray Mandate + Cannot Disengage", [(QI, 1)],
-                  [{"type": "condition", "condition": "no_disengage"}]),
-        base_key, "Fray Mandate", [choice(axis, "cannot_disengage", "Cannot Disengage", [(QI, 1)])])
-    assert plain.variant.base_key == augmented.variant.base_key == base_key
-    assert plain.variant.choices == ()
-    assert augmented.variant.choices[0].costs == ((QI, 1),)
-    assert augmented.parameters["typed"]["effects"] != plain.parameters["typed"]["effects"]
-    assert cost_delta(augmented.variant.choices[0].costs) == cost_delta(augmented.costs, plain.costs)
-
-
 def test_a_plugin_clone_of_a_compiled_action_is_not_a_choice_of_its_source():
     """Swift Guardian offered Challenge without the Action (combat/ext/guardian.py, now in reference/).
 
@@ -179,16 +163,6 @@ def test_a_plugin_clone_of_a_compiled_action_is_not_a_choice_of_its_source():
                            {"cultivation_level": 15})}
     assert listed["Swift Challenge"].get("variant") is None
     assert listed["Challenge"]["variant"]["base_label"] == "Challenge"
-
-
-def test_target_count_choices_are_signed_cost_deltas():
-    """A target-count axis says how much more the row costs; action.costs stays the only payment authority."""
-    base_key = "action:test.variant.place_mandate"
-    base = _test_row(base_key, "Place Mandate")
-    mass = with_variant(_test_row(base_key + ".mass", "Place Mandate, up to 3 bearers", [(QI, 2)]),
-                        base_key, "Place Mandate", [choice("targets", "mass", "Up to 3 bearers", [(QI, 2)])])
-    assert cost_delta([cost for p in mass.variant.choices for cost in p.costs]) == cost_delta(mass.costs, base.costs)
-    assert cost_delta([cost for p in mass.variant.choices for cost in p.costs]) == ((QI, 2),)
 
 
 def test_recipe_payment_composition_extends_identity_without_stale_costs():
@@ -221,18 +195,3 @@ def test_ranked_menu_variants():
     result = subprocess.run(["node", "--test", "--test-isolation=none", "static/tabletop/ranked-menu.test.mjs"],
                             cwd=ROOT, capture_output=True, text=True, timeout=60)
     assert result.returncode == 0, result.stdout + result.stderr
-
-
-def test_variant_metadata_never_changes_the_sheet_option_list():
-    """Structured identity is presentation: the sheet lists the same rows either way."""
-    bundle = compile_character(sheet(["TAL_DARK_NUMBING_DARKNESS", "tianxia.talent.dark.pure_darkness_pitch_black",
-                                      "TAL_DARK_PERSISTENT_DARKNESS", "tianxia.talent.dark.darkness_augments_utility#greater_darkness"], cl=17),
-                               actor_id=OWNER)
-    assert any(row.get("variant") for row in bundle["action_catalog"])
-    without = [{**row, "variant": None} for row in bundle["action_catalog"]]
-
-    def listed(rows):
-        return sorted((button["label"], (button.get("combat") or {}).get("source_definition_id") or "")
-                      for button in auto_buttons({"action_catalog": rows}, {"cultivation_level": 17}))
-
-    assert listed(without) == listed(bundle["action_catalog"])

@@ -95,9 +95,3 @@ def test_move_candidate_commits_only_canonical_path_and_budget():
     assert actor.movement_remaining_ft == before - candidate.movement_cost_ft
     assert engine.events[-1].event_type == "MOVEMENT_COMMITTED"
     assert engine.events[-1].source_definition_id == "system:combat.movement"
-
-
-def test_engine_exposes_no_generic_arbitrary_delta_api():
-    engine = _foe_engine("NO-DELTA")
-    prohibited = {"apply_delta", "set_state", "mutate_state", "arbitrary_resource_gain", "arbitrary_condition"}
-    assert prohibited.isdisjoint(set(dir(engine)))

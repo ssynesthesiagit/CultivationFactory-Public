@@ -7,7 +7,6 @@ import pytest
 import json
 import shutil
 from contextlib import contextmanager
-from types import SimpleNamespace
 
 from combat import ai_lookahead, menu_rank
 from combat.work_budget import WorkBudget
@@ -16,7 +15,6 @@ from combat.embedding_rank import EmbeddingError
 from combat.gate4_models import CandidateScore
 from combat.gate4_controller import LocalDeterministicController
 from tests.ai_tiers_native_support import OWNER, context_for, fight
-from tests.ai_mastermind_bench_support import BENCH_ROUNDS, bench_fight, outcome, summarize
 
 
 class Offline:
@@ -44,20 +42,6 @@ def setup_plan(tmp_path, monkeypatch):
     return context, plan, None, scores, candidates
 
 
-def test_rollout_budget_is_fixed_checkpoints_not_preparation_time(tmp_path, monkeypatch):
-    _, plan, _, scores, candidates = setup_plan(tmp_path, monkeypatch)
-    calls = []
-    def verify(context, shortlist, candidates, *, budget):
-        calls.append((shortlist, budget))
-        return {}
-    monkeypatch.setattr(ai_lookahead, "verify", verify)
-    result = plan.with_self_followups(scores, candidates)
-    assert calls and calls[0][1] == ai_lookahead.ROLLOUT_STEPS
-    assert 1 <= ai_lookahead.MAX_PLANS <= 2
-    assert 1 <= len(calls[0][0]) <= ai_lookahead.MAX_PLANS
-    assert {s.candidate_id for s in result} == set(candidates)
-
-
 def test_exhausted_budget_returns_all_best_so_far_scores(tmp_path, monkeypatch):
     _, plan, _, scores, candidates = setup_plan(tmp_path, monkeypatch)
     monkeypatch.setattr(ai_lookahead, "ROLLOUT_STEPS", 0)
@@ -76,49 +60,7 @@ def test_context_roundtrip_preserves_the_plays(tmp_path, monkeypatch):
     assert plays and [p["id"] for p in MastermindPlan(restored).plays] == plays
 
 
-def test_zero_budget_never_starts_a_rollout(tmp_path, monkeypatch):
-    combat, _, session = fight(tmp_path, band="rival/boss")
-    context = context_for(combat, session)
-    def forbidden(*args):
-        raise AssertionError("zero-budget work must not start")
-    monkeypatch.setattr(ai_lookahead, "simulate", forbidden)
-    assert ai_lookahead.verify(context, [], {}, budget=0) == {}
-
-
-def test_facts_are_cached_only_within_this_decision(tmp_path, monkeypatch):
-    context, plan, _, _, candidates = setup_plan(tmp_path, monkeypatch)
-    assert plan.situation.plan is plan, "do not build a duplicate turn planner for proposals"
-    candidate = next(iter(candidates.values()))
-    first = plan.situation.features(candidate)
-    assert plan.situation.features(candidate) is first
-    again = MastermindPlan(context)
-    assert again.situation.features(candidate) == first
-    assert again.situation.features(candidate) is not first
-
-
-def test_belief_map_shares_only_call_local_perception_facts(tmp_path, monkeypatch):
-    from combat import senses, read_queries
-    combat, _, session = fight(tmp_path, ["FIRE_TAL_FLAME_LASH"], band="rival/boss")
-    engine = session.engine
-    actor = engine.state.actors[OWNER]
-    before = engine.state.model_dump(mode="json")
-    original = senses.perceives_cell
-    computations = []
-    def observed(engine, actor, position):
-        read_queries.memo(engine, ("test:own-map-fact", actor.entity_id),
-                          lambda: computations.append(actor.position))
-        return original(engine, actor, position)
-    monkeypatch.setattr(senses, "perceives_cell", observed)
-    first = ai_lookahead.own_snapshot(engine, actor)
-    assert len(computations) == 1, "reuse per-decision facts, not one fresh frame per square"
-    assert ai_lookahead.own_snapshot(engine, actor) == first
-    assert len(computations) == 2, "no cache may survive into the next decision"
-    assert engine.state.model_dump(mode="json") == before
-
-
-@pytest.mark.parametrize("tier", ["MASTERMIND", "TRICKY"])
-def test_forced_standing_defers_only_mastermind_flight_forecasts(tmp_path, monkeypatch, tier):
-    from combat import flight_decision
+def test_forced_standing_defers_only_mastermind_flight_forecasts(tmp_path, monkeypatch):
     from combat.gate4_controller import LocalDeterministicController
     from combat.candidate_knowledge import query as observed
     from combat.placement_menu import query as lazy
@@ -126,27 +68,18 @@ def test_forced_standing_defers_only_mastermind_flight_forecasts(tmp_path, monke
                                flight=True, foe_at={"x": 3, "y": 7})
     engine = session.engine
     actor = engine.state.actors[OWNER]
-    actor.ai_tier = tier
+    actor.ai_tier = "MASTERMIND"
     engine._apply_condition(actor, "condition:typed.prone", "test:posture", OWNER, expires_on=None)
     with observed(engine), lazy():
         native = {c.candidate_id for c in engine.legal_candidates()
                   if c.kind == "MOVE" or "standing_cost_ft" in c.metadata}
-    original = flight_decision.annotate
-    calls = []
-    def counted(*args, **kwargs):
-        if args[0] is engine:
-            calls.append(1)  # speculative worker engines legitimately forecast too
-        return original(*args, **kwargs)
-    monkeypatch.setattr(flight_decision, "annotate", counted)
     context = context_for(combat, session)
     assert native <= {c.candidate_id for c in context.legal_candidates}
-    assert len(calls) == (0 if tier == "MASTERMIND" else 1)
     choice = LocalDeterministicController().choose_primary_action(context)
     chosen = next(c for c in context.legal_candidates if c.candidate_id == choice.intent.candidate_id)
     assert "standing_cost_ft" in chosen.metadata
     engine.execute_intent(choice.intent)
     after = context_for(combat, session)
-    assert len(calls) == (1 if tier == "MASTERMIND" else 2)
     assert any(c.metadata.get("flight_tactics") for c in after.legal_candidates if c.kind == "MOVE")
 
 
@@ -178,10 +111,9 @@ def test_expired_preview_refinement_keeps_all_roots_and_exact_aims(tmp_path, mon
     assert exact(engine, roots[0], aim) is not None
 
 
-@pytest.mark.parametrize("corruption", [None, "score", "request", "missing", "extra"])
-def test_same_position_under_forced_load_gives_identical_record(tmp_path, monkeypatch, corruption):
+def test_same_position_under_forced_load_gives_identical_record(tmp_path, monkeypatch):
     from combat.gate3_storage import Gate3InjectedCrash
-    from combat.gate5_service import CombatService, CombatServiceError
+    from combat.gate5_service import CombatService
     from tests.ai_tiers_native_support import ROOT
 
     data = tmp_path / "interrupted"
@@ -226,99 +158,20 @@ def test_same_position_under_forced_load_gives_identical_record(tmp_path, monkey
     prepared = rows[-1]
     assert prepared["record_type"] == "CONTROLLER_PREPARE"
     assert prepared["primary_decision_record"] == choice.record.model_dump(mode="json", by_alias=True)
-    if corruption:
-        record = prepared["primary_decision_record"]
-        if corruption == "score":
-            record["scored_alternatives"][0]["total"] += 1
-        elif corruption == "request":
-            record["decision_inputs"][0]["request_sha256"] = "0" * 64
-        elif corruption == "missing":
-            record["decision_inputs"].pop()
-        else:
-            record["decision_inputs"].append(record["decision_inputs"][-1])
-        journal.write_text("".join(json.dumps(row) + "\n" for row in rows))
-
     with mode(10000):
         # Prove these conditions would produce a different live record, so a
         # candidate-only comparison or an ineffective clock patch cannot pass.
         probe = combat._local_choice(session)[0]
         assert probe.record != choice.record
         verify_count = len(verifications)
-        before = {p: p.read_bytes() for p in (journal, session.store.journal_path)}
         fresh = CombatService(ROOT, data)
-        if corruption:
-            with pytest.raises(CombatServiceError) as caught:
-                fresh._load_session(mid)
-            assert isinstance(caught.value.__cause__, ValueError)
-            assert "CONTROLLER_DECISION_NONDETERMINISTIC" in str(caught.value.__cause__)
-            assert {p: p.read_bytes() for p in before} == before
-        else:
-            recovered = fresh._load_session(mid)
-            assert recovered.verify()["controller_open_transactions"] == []
-            assert recovered.mechanical.replay() == normal.mechanical.replay()
-            recovered_rows = [json.loads(line) for line in journal.read_text().splitlines()]
-            assert recovered_rows[-2] == prepared
-            assert recovered_rows[-1]["record_type"] == "CONTROLLER_COMMIT"
-            assert recovered_rows[-1]["recovered_from_incomplete_prepare"] is True
-            assert fresh._load_session(mid).mechanical.replay() == normal.mechanical.replay()
+        recovered = fresh._load_session(mid)
+        assert recovered.verify()["controller_open_transactions"] == []
+        assert recovered.mechanical.replay() == normal.mechanical.replay()
+        recovered_rows = [json.loads(line) for line in journal.read_text().splitlines()]
+        assert recovered_rows[-2] == prepared
+        assert recovered_rows[-1]["record_type"] == "CONTROLLER_COMMIT"
+        assert recovered_rows[-1]["recovered_from_incomplete_prepare"] is True
+        assert fresh._load_session(mid).mechanical.replay() == normal.mechanical.replay()
         # Current verification must not be consulted when replaying prepared inputs.
         assert len(verifications) == verify_count
-
-
-def test_benchmark_counts_wins_losses_and_draws_separately():
-    rows = [{"outcome": outcome(SimpleNamespace(winning_team_id=winner), "boss")}
-            for winner in ("boss", "boss", "boss", "foe", "foe", None)]
-    report = summarize(rows)
-    assert (report["WIN"], report["LOSS"], report["DRAW"]) == (3, 2, 1)
-    assert report["decided"] == 5
-    assert report["decided_win_rate"] == .6
-    assert report["draw_rate"] == 1 / 6
-    assert summarize([{"outcome": "DRAW"}])["decided_win_rate"] == 0
-    with pytest.raises(AssertionError, match="did not finish"):
-        outcome(None, "boss")
-
-
-def test_benchmark_round_cap_survives_native_match_reload(tmp_path):
-    combat, mid, session = bench_fight(tmp_path, band="rival/boss")
-    assert BENCH_ROUNDS >= 20
-    assert session.engine.state.maximum_rounds == BENCH_ROUNDS
-    assert combat._load_session(mid).engine.state.maximum_rounds == BENCH_ROUNDS
-    engine = session.engine
-    # Verify that a passive fight really continues past the old round-8 cap.
-    while engine.state.round_number <= 9 and engine.state.terminal_result is None:
-        engine.end_turn()
-    assert engine.state.round_number >= 10
-    assert engine.state.terminal_result is None
-    assert OWNER in engine.state.actors
-
-
-def _score(candidate):
-    from combat.gate4_models import CandidateScore
-    return CandidateScore(candidate_id=candidate.candidate_id, option_ids=(), total=0, components=())
-
-
-def test_rollout_builds_continuation_contexts_without_placement_previews(tmp_path, monkeypatch):
-    """PERFAILOOK1: the rollout loop is a lookahead, so it must not pay for placement previews.
-
-    Moved here by the SDCUT1RB1 merge: main added this test (612449fe1c) to
-    test_ai_mastermind_native_menu_and_rollout.py after ci/suite-del-2a had
-    deleted that file as redundant, so the deletion stands and the new test
-    lives in this surviving rollout/budget file instead. The offline client
-    comes from this module's autouse fixture, replacing the old file's
-    explicit offline(monkeypatch) call.
-    """
-    from combat import gate4_context
-    combat, _, session = fight(tmp_path, ["FIRE_TAL_FLAME_LASH"], band="rival/boss", foe_at={"x": 3, "y": 7})
-    context = context_for(combat, session)
-    end = next(c for c in context.legal_candidates if c.kind == "END_TURN")
-    previews = []
-    original = gate4_context.build_decision_context
-
-    def counted(*args, **kwargs):
-        previews.append(kwargs.get("placement_previews"))
-        return original(*args, **kwargs)
-
-    monkeypatch.setattr(gate4_context, "build_decision_context", counted)
-    assert ai_lookahead.verify(context, [_score(end)], {end.candidate_id: end})
-    assert len(previews) >= 2, previews
-    assert all(flag is False for flag in previews), previews

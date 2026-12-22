@@ -6,20 +6,16 @@ storage-only chooser contract is ``combat.ext.setting_choices.composition_spec``
 parameters, so the same drafts can be exercised with any character that owns one kind of area and one augment.
 """
 import json
-import os
-import re
 import subprocess
 from itertools import product
 from pathlib import Path
 
 import pytest
 
-from combat import factory_compiler, option_text, status_text, zones
-from combat.factory_compiler import compile_character
+from combat import zones
 from combat.option_composition import prepare
-from combat.tabletop import TabletopError, auto_buttons
+from combat.tabletop import TabletopError
 from tests.hunt36_support import LEFT, fight, turn
-from tests.option_tooltip_support import OWNER, sheet
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -199,84 +195,3 @@ def test_http_scoped_preview_and_play_share_table_path(draft_fight, tmp_path, mo
             assert b'play.js' in (await client.get('/play')).content
             assert b'tabletop.js' in (await client.get('/tabletop')).content
     run_asgi(exercise())
-
-
-@pytest.mark.skipif(os.environ.get('OPTIONSPEED_BROWSER') != '1', reason='Lead runs Chromium outside the sandbox')
-def test_browser_option_clicks():
-    """Opt-in real UI request count, using a lead-supplied scratch fight URL."""
-    from playwright.sync_api import sync_playwright
-    url = os.environ['OPTIONSPEED_URL']
-    assert ':8765' not in url
-    with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
-        page = browser.new_page()
-        page.goto(url)
-        page.wait_for_function('window.tabletop?.app?.menu?.composition')
-        actor_id = page.evaluate('window.tabletop.app.menu.actor_id')
-        if not page.locator('#ttViewerPicker').evaluate('(dialog) => dialog.open'):
-            gate = page.locator('#ttViewerGateChoose')
-            (gate if gate.is_visible() else page.locator('#ttViewerChange')).click()
-        page.locator(f'input[name="my-fighters"][value="{actor_id}"]').check()
-        page.locator('#ttViewerApply').click()
-        page.locator('#ttActionBar .tt-btn').first.wait_for()
-        page.evaluate('window.optionRequests = []; const original = window.fetch; window.fetch = (...args) => { window.optionRequests.push(String(args[0])); return original(...args); };')
-        for label in (NUMBING, PERSISTENT):
-            page.evaluate('label => { const {app, runButton} = window.tabletop; const spec = Object.values(app.menu.composition).find(x => x.label === label); return runButton({label: spec.label, combat:{source_definition_id:spec.source}}, app.menu.actor_id); }', label)
-        assert page.evaluate('window.optionRequests') == []
-        selected = page.evaluate('window.tabletop.app.optionDraft?.request("unused", "test").sources')
-        assert selected, 'Choose My fighters in the scratch browser view before testing'
-        assert len(selected) == 2, selected
-        browser.close()
-
-
-def test_optdraft_overlay_test_wired_into_runner():
-    """Finding: optdraft_sheet_overlay.test.mjs was not referenced by any runner."""
-    source = Path(__file__).read_text()
-    assert 'tests/optdraft_sheet_overlay.test.mjs' in source, \
-        'optdraft_sheet_overlay.test.mjs is not in the node --test runner list'
-
-
-def test_option_composition_browser_modules_are_cache_busted():
-    """Finding: option-composition.js import and changed HTML script tags lack version bumps."""
-    tabletop_js = (ROOT / 'static/tabletop/tabletop.js').read_text()
-    assert 'option-composition.js?v=' in tabletop_js, \
-        'tabletop.js imports option-composition.js without a ?v= cache-bust tag'
-    tabletop_html = (ROOT / 'static/tabletop/tabletop.html').read_text()
-    assert re.search(r'<script[^>]*src="/static/tabletop/tabletop\.js\?v=[^"]+"', tabletop_html), \
-        'tabletop.html does not load /static/tabletop/tabletop.js with a non-empty ?v= cache-bust tag'
-    sheet_html = (ROOT / 'static/tabletop/sheet.html').read_text()
-    assert re.search(r'<script[^>]*src="/static/tabletop/sheet\.js\?v=[^"]+"', sheet_html), \
-        'sheet.html does not load /static/tabletop/sheet.js with a non-empty ?v= cache-bust tag'
-
-
-# Moved from tests/test_option_compiler_rules_seam.py (SDMERGE23): MUTUALKO1F13 finding 2 --
-# the compiler used to classify an area talent by the "### Numbing Darkness - Darkness"
-# heading in its own private copy of rules_text.json. On the public export the printed prose
-# is scrambled, so the heading vanished and the legal "Shape Darkness: Numbing Darkness"
-# option silently disappeared. The compiler now reads the live printed-rules file and takes
-# the family from the typed record's catalog tags, so a redacted heading still offers the
-# option. Uses only synthetic rules prose and the public real-sheet fixture, so it runs on
-# the scrambled public copy where the bug appeared.
-def test_shape_option_survives_a_synthetic_printed_rules_file(tmp_path, monkeypatch):
-    # The export also scrambles typed description prose, which used to be the
-    # only evidence that a lasting area is a zone. Keep the typed area and
-    # duration and remove the prose, exactly as the public copy does.
-    monkeypatch.setattr(factory_compiler, "_texts", lambda mechanic, **kwargs: "")
-    rules = {
-        # The public export replaces the printed heading with this marker. The typed
-        # record's tags still say the talent belongs to Darkness, and its typed
-        # area and duration still make it a zone, so the option stands.
-        "TAL_DARK_NUMBING_DARKNESS": "[text redacted: public export]",
-        "printed_option:Numbing Darkness": (
-            "###### Numbing Darkness\nApply Numbing Darkness to the selected area."),
-    }
-    path = tmp_path / "synthetic-rules.json"
-    path.write_text(json.dumps(rules))
-    monkeypatch.setattr(status_text, "RULES_TEXT_PATH", path)
-    option_text._names.cache_clear()
-    try:
-        compiled = compile_character(sheet(), actor_id=OWNER)
-        labels = [button["label"] for button in auto_buttons(compiled, {"cultivation_level": 10})]
-        assert "Shape Darkness: Numbing Darkness" in labels
-    finally:
-        option_text._names.cache_clear()

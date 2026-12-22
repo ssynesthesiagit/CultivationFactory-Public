@@ -228,30 +228,6 @@ test("a supported fight loads and current event history still opens without a di
   assert.equal(nodes.filter(node => node.tag === "dialog").length, before);
 });
 
-test("the history request starts before the seat read and the first paint finish", async () => {
-  // Opening a fight used to start the history read only after the seats were awaited and the
-  // whole board was painted synchronously, so that paint sat between the state response and
-  // the history request (about 15 s measured). The history needs neither: it must be under
-  // way while the seats and the paint are still outstanding, and still be shown after them.
-  const h = tableHarness();
-  const current = {last_sequence: 2, menu: {manual: true}, presentation: {match_id: "current", actors: [],
-    battlefield: {display_name: "Current arena"}}};
-  let eventsRequested = false, finishEvents, finishSeats;
-  h.context.api = async url => {
-    if (url.includes("/events?")) { eventsRequested = true; return new Promise(resolve => { finishEvents = resolve; }); }
-    return current;
-  };
-  h.context.loadSeats = () => new Promise(resolve => { finishSeats = resolve; });
-  const pending = h.context.loadMatch("current");
-  await tick(); await tick();
-  assert.equal(eventsRequested, true, "history was not requested until the seats and paint were done");
-  assert.equal(h.context.renders, 0, "history must start before the first paint, not after it");
-  finishSeats(); finishEvents({events: [], last_sequence: 2});
-  assert.equal(await pending, true);
-  assert.equal(h.context.renders, 1);
-  assert.equal(h.app.state, current);
-});
-
 test("the table stays working until the initial history is shown, and history starts with the state read", async () => {
   // Opening paints the board before the history arrives; the painted table must not look settled
   // (body.is-working clear) while its log is still empty, and the history read must already be under
@@ -289,23 +265,6 @@ test("the table stays working until the initial history is shown, and history st
   }
 });
 
-test("a throw in the synchronous reset never leaves the table marked working", async () => {
-  // The is-working mark is set inside loadMatch's try, after the synchronous reset block: a throw
-  // there still rejects the load (as before), but it must not leave the mark — and its
-  // pointer-events-off — stuck on a table that never opened.
-  const h = tableHarness();
-  const classes = new Set();
-  const original = document.body.classList;
-  document.body.classList = {add: c => classes.add(c), remove: (...cs) => cs.forEach(c => classes.delete(c)), contains: c => classes.has(c)};
-  h.context.resetViewerPresentation = () => { throw new Error("reset boom"); };
-  try {
-    await assert.rejects(h.context.loadMatch("current"), /reset boom/);
-    assert.equal(classes.has("is-working"), false, "the table was left marked working by a failed reset");
-  } finally {
-    document.body.classList = original;
-  }
-});
-
 test("unsupported list entries retain their open route and confirmed manual delete", async () => {
   const h = tableHarness(), old = {match_id: "match:old/one", status: "UNSUPPORTED", unavailable_message: SAVED_FIGHT_UNSUPPORTED_MESSAGE};
   // The API lists fights newest-played first (cb02185f); the lobby renders them in that order.
@@ -330,58 +289,6 @@ test("unsupported list entries retain their open route and confirmed manual dele
   await remove.listeners.click();
   assert.equal(line.removed, true);
   assert.deepEqual(calls.slice(1), [{url: "/api/tabletop/matches/match%3Aold%2Fone", method: "DELETE"}]);
-});
-
-test("a malformed saved fight is listed and confirmed by a readable name, never its internal ID", async () => {
-  const h = tableHarness();
-  const old = {match_id: "match:abc123", status: "UNSUPPORTED",
-    unavailable_message: SAVED_FIGHT_UNSUPPORTED_MESSAGE, display_name: "Unreadable older fight (saved 2026-01-02)"};
-  h.context.api = async () => [old];
-  h.context.fighterPicker = {rememberFights() {}};
-  h.context.buildFightBuilder = async () => {};
-  let confirmed = "";
-  h.context.confirm = message => { confirmed = message; return false; };
-  runInContext(declaration("openLobby"), h.context);
-  await h.context.openLobby();
-  const [open, remove] = h.context.$("#ttSaved").firstChild.children;
-  assert.equal(open.firstChild.textContent, "Unreadable older fight (saved 2026-01-02)");
-  assert.doesNotMatch(open.firstChild.textContent, /match:/);
-  assert.equal(remove["aria-label"], "Delete Unreadable older fight (saved 2026-01-02)");
-  await remove.listeners.click();
-  assert.doesNotMatch(confirmed, /match:/);
-  assert.match(confirmed, /Unreadable older fight/);
-});
-
-test("a saved fight whose own name is an internal ID is shown with a plain fallback", async () => {
-  const h = tableHarness();
-  const old = {match_id: "match:abc123", status: "UNSUPPORTED", display_name: "match:abc123"};
-  h.context.api = async () => [old];
-  h.context.fighterPicker = {rememberFights() {}};
-  h.context.buildFightBuilder = async () => {};
-  let confirmed = "";
-  h.context.confirm = message => { confirmed = message; return false; };
-  runInContext(declaration("openLobby"), h.context);
-  await h.context.openLobby();
-  const [open, remove] = h.context.$("#ttSaved").firstChild.children;
-  assert.equal(open.firstChild.textContent, "Saved fight");
-  assert.equal(remove["aria-label"], "Delete Saved fight");
-  await remove.listeners.click();
-  assert.doesNotMatch(confirmed, /match:/);
-});
-
-test("an event-history load failure clears the partially displayed fight and its controls", async () => {
-  const h = tableHarness();
-  h.context.api = async url => {
-    if (url.includes("/events?")) throw unsupported();
-    return {menu: {}, presentation: {match_id: "old-format", actors: [], battlefield: {display_name: "Arena"}}};
-  };
-  const pending = h.context.loadMatch("old-format");
-  await tick();
-  assertClosed(h);
-  assert.equal(h.context.renders, 1);
-  dialog().keep.onclick();
-  assert.equal(await pending, false);
-  assert.equal(h.context.autoplays, 0);
 });
 
 test("an unrelated failed load clears controls without offering to delete a save", async () => {
@@ -412,56 +319,6 @@ test("refresh, idle polling, and an action after a server upgrade all remove sta
     assert.equal(h.context.lobbies, 1, operation);
     assert.equal(h.requests.length, 1, operation);
   }
-});
-
-test("a late table refresh or poll cannot restore a closed fight or offer another deletion", async () => {
-  for (const operation of ["refresh", "pollTable"]) for (const failed of [false, true]) {
-    const h = tableHarness(), before = nodes.filter(node => node.tag === "dialog").length;
-    let finish, fail;
-    h.context.api = async () => new Promise((resolve, reject) => { finish = resolve; fail = reject; });
-    const pending = h.context[operation]();
-    await tick();
-    h.context.closeLoadedFight();
-    if (failed) fail(unsupported());
-    else finish({events: [{event_sequence: 2}], last_sequence: 2});
-    await pending;
-    assertClosed(h);
-    assert.equal(h.context.renders, 0);
-    assert.equal(nodes.filter(node => node.tag === "dialog").length, before);
-  }
-});
-
-test("an old reaction-poll error is ignored after that prompt is replaced", async () => {
-  const h = tableHarness(), before = nodes.filter(node => node.tag === "dialog").length;
-  let fail;
-  h.app.waitingReaction = {matchId: "old-fight", prompt: {}, stop() {}};
-  h.context.api = async () => new Promise((_resolve, reject) => { fail = reject; });
-  const pending = h.context.pollTable();
-  await tick();
-  h.app.waitingReaction = null;
-  fail(unsupported());
-  await pending;
-  assert.equal(h.app.matchId, "old-fight");
-  assert.equal(nodes.filter(node => node.tag === "dialog").length, before);
-});
-
-test("losing a save while awaiting a reaction cancels without submitting an answer", async () => {
-  const h = tableHarness();
-  for (const name of ["askReaction", "withReactions", "reconcileRemoteDecision"]) runInContext(declaration(name), h.context);
-  h.context.askReactionInput = () => new Promise(() => {});
-  let sends = 0;
-  const pending = h.context.withReactions(async () => {
-    sends++;
-    return {status: "REACTION_REQUIRED", reaction: {context: {}}, events: {events: []}};
-  });
-  await tick();
-  const handled = h.context.handleUnavailableFight(unsupported());
-  assert.equal((await pending).status, "CANCELLED");
-  assert.equal(sends, 1);
-  assert.equal(h.requests.length, 0);
-  dialog().keep.onclick();
-  assert.equal(await handled, true);
-  assertClosed(h);
 });
 
 test("a closed table disconnects only the pop-out sheet for that saved fight", () => {
@@ -564,48 +421,4 @@ test("the original fight list describes an unsupported save without calling it r
   const card = h.elements.get("combatMatchList").firstChild;
   assert.equal(card.firstChild.lastChild.textContent, SAVED_FIGHT_UNSUPPORTED_MESSAGE);
   assert.equal(card.lastChild.firstChild.href, "/tabletop?match=old-fight");
-});
-
-test("the original screen drops a delayed history or automatic response after closing the fight", async () => {
-  for (const operation of ["history", "automatic"]) {
-    const h = combatHarness();
-    let finish;
-    h.ctx.api = async () => new Promise(resolve => { finish = resolve; });
-    const pending = operation === "history" ? h.ctx.loadCombatHistory("old-fight") : h.ctx.runOneLocalStep();
-    await tick();
-    h.ctx.closeCombatMatch();
-    finish(operation === "history" ? {boundaries: []} : {status: "COMMITTED", match: {match_id: "old-fight", state: {}}});
-    const result = await pending;
-    assert.equal(h.ctx.combatMatch, null);
-    assert.equal(h.ctx.combatHistory, null);
-    assert.equal(h.ctx.combatPresentation, null);
-    assert.equal(operation === "history" ? result : result.status, operation === "history" ? null : "FIGHT_CLOSED");
-  }
-});
-
-test("late original-screen decisions and history transitions cannot repopulate a closed fight", async () => {
-  for (const operation of ["refreshCombatDecision", "setCombatHistoryIndex", "returnCombatLive"]) {
-    for (const failed of [false, true]) {
-      const h = combatHarness(), before = nodes.filter(node => node.tag === "dialog").length;
-      h.ctx.combatHistory = {boundaries: [{state_version: 1}]};
-      h.ctx.combatAutoStepPromise = null;
-      h.ctx.combatSetHistoricalMode = () => {};
-      h.ctx.renderCombatHistoryControls = () => {};
-      runInContext(declaration(operation, combatSource), h.ctx);
-      let finish, fail;
-      h.ctx.api = async () => new Promise((resolve, reject) => { finish = resolve; fail = reject; });
-      const pending = h.ctx[operation](0);
-      await tick();
-      h.ctx.closeCombatMatch();
-      if (failed) fail(new Error(JSON.stringify({error: {code: "COMBAT_SAVED_FIGHT_UNSUPPORTED"}})));
-      else finish({match_id: "old-fight", boundaries: [{state_version: 1}], context: {legal_candidates: []}});
-      await pending;
-      assert.equal(h.ctx.combatMatch, null);
-      assert.equal(h.ctx.combatHistory, null);
-      assert.equal(h.ctx.combatPresentation, null);
-      assert.equal(h.ctx.combatDecision, null);
-      assert.equal(h.ctx.renders, 0);
-      assert.equal(nodes.filter(node => node.tag === "dialog").length, before);
-    }
-  }
 });

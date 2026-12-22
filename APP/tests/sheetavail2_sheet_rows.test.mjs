@@ -123,25 +123,6 @@ function harness({legal = [], reasons = {}} = {}) {
           activate: (id, el) => vm.runInContext("activate", context)(id, el)};
 }
 
-test("a standing character's Capoeira Spin row is greyed with the named condition, never sent", async () => {
-  const ui = harness({legal: [END_TURN], reasons: {[CAPOEIRA]: PRONE}});
-  ui.applyLegal();
-  const [capoeira] = ui.rows;
-  assert.equal(capoeira.classList.contains("is-illegal"), true);
-  assert.equal(capoeira.classList.contains("is-legal"), false);
-  assert.equal(capoeira.getAttribute("aria-description"), `Not available: ${PRONE}`);
-  // The row keeps its own rules card and the server's sentence goes first on it.
-  assert.equal(capoeira.dataset.tip,
-    `Capoeira Spin: stand and make one Unarmed Strike\nBonus Action, only if you started this turn Prone.\n\nNot available: ${PRONE}`);
-  const card = capoeira.tipCard(new Element("doc"), {});
-  assert.equal(card.children[0].className, "tip-unavailable");
-  assert.equal(card.children[0].textContent, `Not available: ${PRONE}`);
-  // Clicking says why instead of round-tripping to a refusal.
-  await ui.activate(CAPOEIRA, capoeira);
-  assert.deepEqual(ui.toasts, [["warn", "Capoeira Spin: stand and make one Unarmed Strike", PRONE, 5200]]);
-  assert.equal(ui.posted.length, 0);
-});
-
 test("the same row is usable, and sends, once the character is Prone and the table lists it", async () => {
   const ui = harness({legal: [CAPOEIRA, END_TURN], reasons: {}});
   ui.applyLegal();

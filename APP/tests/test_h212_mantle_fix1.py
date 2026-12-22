@@ -62,13 +62,13 @@ def test_mantle_first_qualifying_hit_each_turn_survives_reload(tmp_path, strike)
         "items": [{"item_id": "tianxia.mortal.weapon.dao"}]}},
         bundle_transform=prepare, foe_position={"x": 4, "y": 7}, seed="H212-MANTLE-" + strike)
     settle(table, mid, candidate(combat, mid, "True Lightning-God Mantle").candidate_id)
-    engine = reload(tmp_path, mid)
+    engine = combat._load_session(mid).engine
     assert not mantle_rolls(engine), "Mantle never rolls targetless damage on activation"
     assert any(m.target_field == "typed_on_hit" for m in engine.state.actors[OWNER].modifiers.values())
     turn(table, mid, FOE)
     turn(table, mid, OWNER)
     settle(table, mid, candidate(combat, mid, "Lightning Lash: Jolt", target=FOE).candidate_id)
-    assert len(mantle_rolls(reload(tmp_path, mid))) == 1, "a Lightning Lash hit carries the Mantle bonus"
+    assert len(mantle_rolls(combat._load_session(mid).engine)) == 1, "a Lightning Lash hit carries the Mantle bonus"
     turn(table, mid, FOE)
     turn(table, mid, OWNER)
     hit = method_hit(combat, table, mid, tmp_path)
@@ -80,7 +80,3 @@ def test_mantle_first_qualifying_hit_each_turn_survives_reload(tmp_path, strike)
              if e.sequence > rolls[0].sequence and FOE in e.target_ids]
     assert any(e.payload["damage_type"] == "LIGHTNING" and e.payload["hp_damage"] == rolls[0].payload["total"] for e in dealt)
     assert any(e.payload.get("provisional_hit") for e in events(engine, "ATTACK_ROLLED", hit.source_definition_id))
-    turn(table, mid, FOE)
-    turn(table, mid, OWNER)
-    method_hit(combat, table, mid, tmp_path)
-    assert len(mantle_rolls(reload(tmp_path, mid))) == 3

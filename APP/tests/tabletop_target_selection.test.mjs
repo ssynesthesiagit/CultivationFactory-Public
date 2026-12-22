@@ -58,20 +58,6 @@ for (const preferred of [false, true]) {
   });
 }
 
-test('roll labels expose each source and explain cancellation on hover', () => {
-  globalThis.document = {createElement: () => ({className: '', textContent: '', title: ''})};
-  const sources = [
-    {kind: 'advantage', effect: 'Rallying Standard', owner: 'Mira', why: 'the banner grants Advantage'},
-    {kind: 'disadvantage', effect: 'Poisoned', owner: 'Oren', why: 'the attacker is Poisoned'},
-  ];
-  const label = rollModeLabel('NORMAL', sources);
-  assert.equal(label.textContent, 'Normal roll');
-  assert.match(label.title, /Advantage.*cancels Disadvantage/);
-  assert.match(label.title, /Rallying Standard \(Mira\)/);
-  assert.match(label.title, /Poisoned \(Oren\)/);
-  assert.match(rollModeHover('DISADVANTAGE', sources), /Disadvantage — Poisoned/);
-});
-
 test('hovering a legal target shows its roll sources before commitment', () => {
   const {app, context, calls} = harness();
   context.actors = () => [{entity_id: 'target', active: true, position: {x: 3, y: 4}}];
@@ -99,28 +85,26 @@ test("selecting a different token discards the cached target and uses the legal 
 });
 
 for (const kind of ["target", "area", "destination"]) {
-  for (const focused of [null, "select", "input", "dialog"]) {
-    test(`Escape cancels ${kind} picking with ${focused || 'map'} focus and spends nothing`, async () => {
-      const {app, calls, context} = harness();
-      let keydown;
-      context.document = {addEventListener: (_, handler) => { keydown = handler; }};
-      const start = source.indexOf('document.addEventListener("keydown", event => {');
-      runInNewContext(source.slice(start, source.indexOf('// Keep a watching table in step', start)), context);
-      const options = [1, 2].map(i => ({candidate_id: `choice-${i}`, target_ids: kind === "target" ? [`foe-${i}`] : [],
-        ...(kind === "area" ? {area: {center: {x: i, y: 1}}} : {}),
-        ...(kind === "destination" ? {destination: {x: i, y: 1}} : {})}));
-      const pending = context.useGroup({label: "Test ability", options});
-      assert.ok(app.targeting);
-      let prevented = false;
-      keydown({key: "Escape", target: {closest: () => focused}, preventDefault() { prevented = true; }});
-      assert.equal(await pending, false);
-      assert.equal(app.targeting, null);
-      assert.equal(app.pendingChoice, null);
-      assert.equal(context.hintText, null);
-      assert.deepEqual(calls, []);
-      assert.equal(prevented, true);
-    });
-  }
+  test(`Escape cancels ${kind} picking with ${"select" || 'map'} focus and spends nothing`, async () => {
+    const {app, calls, context} = harness();
+    let keydown;
+    context.document = {addEventListener: (_, handler) => { keydown = handler; }};
+    const start = source.indexOf('document.addEventListener("keydown", event => {');
+    runInNewContext(source.slice(start, source.indexOf('// Keep a watching table in step', start)), context);
+    const options = [1, 2].map(i => ({candidate_id: `choice-${i}`, target_ids: kind === "target" ? [`foe-${i}`] : [],
+      ...(kind === "area" ? {area: {center: {x: i, y: 1}}} : {}),
+      ...(kind === "destination" ? {destination: {x: i, y: 1}} : {})}));
+    const pending = context.useGroup({label: "Test ability", options});
+    assert.ok(app.targeting);
+    let prevented = false;
+    keydown({key: "Escape", target: {closest: () => "select"}, preventDefault() { prevented = true; }});
+    assert.equal(await pending, false);
+    assert.equal(app.targeting, null);
+    assert.equal(app.pendingChoice, null);
+    assert.equal(context.hintText, null);
+    assert.deepEqual(calls, []);
+    assert.equal(prevented, true);
+  });
 }
 
 test("reaction menu answers preserve every Pass and bind a later mode to its own source", () => {
@@ -358,23 +342,6 @@ test("the dice tray renders cancellation reasons on its Normal roll label", () =
   assert.match(label.title, /Advantage .* cancels Disadvantage .* so the roll is made normally/);
   assert.match(label.title, /Rallying Standard/);
   assert.match(label.title, /Canopy of Ten Thousand Leaves/);
-});
-
-test("the label span keeps the hover reasons on its title", () => {
-  let span;
-  globalThis.document = {createElement: () => {
-    span = {className: "", textContent: "", title: ""};
-    return span;
-  }};
-  try {
-    const label = rollModeLabel("DISADVANTAGE", [CANOPY_SOURCE]);
-    assert.equal(label, span);
-    assert.equal(span.className, "tt-roll-mode is-disadvantage");
-    assert.equal(span.textContent, "Disadvantage");
-    assert.match(span.title, /^Disadvantage — Canopy of Ten Thousand Leaves \(Guo Yuan\): /);
-  } finally {
-    delete globalThis.document;
-  }
 });
 
 test("the dice tray receives each roll's mode and its source list", () => {

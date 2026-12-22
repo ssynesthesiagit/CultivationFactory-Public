@@ -14,8 +14,7 @@ import {retainMenuInspection} from '../static/tabletop/assisted-menu.js';
 import {combineLightPayloads} from '../static/tabletop/light_layer.js';
 import {renderBindings} from './render_bindings.mjs';
 
-const source = readFileSync(process.env.CF_COMMITSPEED_TABLE_SOURCE ||
-  new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
 function piece(name) {
   const start = source.indexOf(`function ${name}(`);
   assert.ok(start >= 0, `production ${name}`);

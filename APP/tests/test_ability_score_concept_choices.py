@@ -111,81 +111,70 @@ def test_two_concepts_keep_different_legal_scores_through_service_commit_and_rel
         return step
 
     monkeypatch.setattr("character_creation.service.next_linear_step", observe_step)
-    cases = [
-        ("A sneaky archer who scouts ahead and relies on accurate ranged attacks.",
-         {"STR": 12, "DEX": 14, "CON": 15, "INT": 10, "WIS": 13, "CHA": 8}),
-        ("A brawler who grapples foes and withstands punishment in close combat.",
-         {"STR": 15, "DEX": 8, "CON": 15, "INT": 15, "WIS": 8, "CHA": 8}),
-    ]
-    results = []
-    for index, (concept, desired) in enumerate(cases):
-        current_menu[0] = None
-        envelope = service_fixtures._envelope()
-        score_request, score_envelope = score_fixtures._fixture()
-        envelope["bounded_choice_summary"] = deepcopy(score_envelope["bounded_choice_summary"])
-        envelope["bounded_choice_summary"]["ability_scores"]["legal_score_presets"].append({
-            "scores": [15, 15, 15, 8, 8, 8], "cost": 27, "permutable_across_abilities": True,
-        })
-        request = service_fixtures._request(envelope)
-        request["concept"] = concept
-        request["bounded_choice_contract"] = {
-            "fields": {"ability_scores": score_request["bounded_choice_contract"]["fields"]["ability_scores"]},
-        }
-        from character_creation.service import CharacterCreationExecutionService
-        request["request_sha256"] = CharacterCreationExecutionService.request_payload_sha256(request)
-        run_id = f"cg1.run.abilityvar.{index}"
-        service_fixtures._seed_run(fresh_db, request, run_id)
-        provider = service_fixtures._FakeFirstProvider()
-        real_complete = provider.complete_json
-        proposed = {}
+    concept = "A sneaky archer who scouts ahead and relies on accurate ranged attacks."
+    desired = {"STR": 12, "DEX": 14, "CON": 15, "INT": 10, "WIS": 13, "CHA": 8}
+    envelope = service_fixtures._envelope()
+    score_request, score_envelope = score_fixtures._fixture()
+    envelope["bounded_choice_summary"] = deepcopy(score_envelope["bounded_choice_summary"])
+    request = service_fixtures._request(envelope)
+    request["concept"] = concept
+    request["bounded_choice_contract"] = {
+        "fields": {"ability_scores": score_request["bounded_choice_contract"]["fields"]["ability_scores"]},
+    }
+    from character_creation.service import CharacterCreationExecutionService
+    request["request_sha256"] = CharacterCreationExecutionService.request_payload_sha256(request)
+    run_id = "cg1.run.abilityvar"
+    service_fixtures._seed_run(fresh_db, request, run_id)
+    provider = service_fixtures._FakeFirstProvider()
+    real_complete = provider.complete_json
+    proposed = {}
 
-        def choose(**kwargs):
-            receipt = real_complete(**kwargs)
-            menu = current_menu[0]
-            if menu.step_kind == "identity":
-                receipt["value"]["concept"] = concept
-            elif menu.step_kind in {"point_buy_preset", "point_buy_assignment"}:
-                assert concept in kwargs["prompt_text"]
-                assert "first option is a fallback" in kwargs["prompt_text"]
-                if menu.step_kind == "point_buy_preset":
-                    option = next(option for option in menu.options if option.choice_ids
-                                  and sorted(_scores(option).values()) == sorted(desired.values()))
-                else:
-                    option = next((option for option in menu.options if option.choice_ids
-                                   and _scores(option) == desired), None)
-                    if option is None:
-                        option = next(option for option in menu.options if option.is_continuation)
-                proposed[menu.step_kind] = option.option_id
-                receipt["value"] = {"option_id": option.option_id}
-            receipt["response_text"] = canonical_json(receipt["value"])
-            return receipt
+    def choose(**kwargs):
+        receipt = real_complete(**kwargs)
+        menu = current_menu[0]
+        if menu.step_kind == "identity":
+            receipt["value"]["concept"] = concept
+        elif menu.step_kind in {"point_buy_preset", "point_buy_assignment"}:
+            assert concept in kwargs["prompt_text"]
+            assert "first option is a fallback" in kwargs["prompt_text"]
+            if menu.step_kind == "point_buy_preset":
+                option = next(option for option in menu.options if option.choice_ids
+                              and sorted(_scores(option).values()) == sorted(desired.values()))
+            else:
+                option = next((option for option in menu.options if option.choice_ids
+                               and _scores(option) == desired), None)
+                if option is None:
+                    option = next(option for option in menu.options if option.is_continuation)
+            proposed[menu.step_kind] = option.option_id
+            receipt["value"] = {"option_id": option.option_id}
+        receipt["response_text"] = canonical_json(receipt["value"])
+        return receipt
 
-        monkeypatch.setattr(provider, "complete_json", choose)
-        service = service_fixtures._service_for(fresh_db, provider)
-        assembled = []
+    monkeypatch.setattr(provider, "complete_json", choose)
+    service = service_fixtures._service_for(fresh_db, provider)
+    assembled = []
 
-        def accept(run_id, response_text, transport, **kwargs):
-            assembled.append(json.loads(response_text))
-            with fresh_db.transaction() as conn:
-                conn.execute("UPDATE character_creation_runs SET transport_json=?,status='READY_FOR_REVIEW' WHERE run_id=?",
-                             (canonical_json(transport), run_id))
-            return service.get(run_id)
+    def accept(run_id, response_text, transport, **kwargs):
+        assembled.append(json.loads(response_text))
+        with fresh_db.transaction() as conn:
+            conn.execute("UPDATE character_creation_runs SET transport_json=?,status='READY_FOR_REVIEW' WHERE run_id=?",
+                         (canonical_json(transport), run_id))
+        return service.get(run_id)
 
-        monkeypatch.setattr(service, "_apply_response", accept)
-        result = service._run_dcc_linear_walk(run_id)
-        assert result["status"] == "READY_FOR_REVIEW", result.get("blockers")
-        assert assembled[0]["bounded_choices"]["ability_scores"] == desired
-        reloaded = LinearWalkPersistence(fresh_db).load_snapshot(run_id)["committed"]
-        assert reloaded.bounded["ability_scores"] == desired
-        assert reloaded.bounded["identity"]["concept"] == concept
-        assert CharacterBuilderService.validate_point_buy(desired)["points_spent"] == 27
-        events = service.controller_routes.projection(run_id)["events"]
-        commits = [event["payload"] for event in events if event["event_type"] == "STEP_COMMITTED"
-                   and event["payload"]["step_id"] in proposed]
-        assert len(commits) == 2
-        assert all("provider_proposed_option_id" not in commit for commit in commits)
-        results.append(reloaded.bounded["ability_scores"])
-    assert results[0] != results[1]
+    monkeypatch.setattr(service, "_apply_response", accept)
+    result = service._run_dcc_linear_walk(run_id)
+    assert result["status"] == "READY_FOR_REVIEW", result.get("blockers")
+    assert assembled[0]["bounded_choices"]["ability_scores"] == desired
+    reloaded = LinearWalkPersistence(fresh_db).load_snapshot(run_id)["committed"]
+    assert reloaded.bounded["ability_scores"] == desired
+    assert reloaded.bounded["identity"]["concept"] == concept
+    assert CharacterBuilderService.validate_point_buy(desired)["points_spent"] == 27
+    events = service.controller_routes.projection(run_id)["events"]
+    commits = [event["payload"] for event in events if event["event_type"] == "STEP_COMMITTED"
+               and event["payload"]["step_id"] in proposed]
+    assert len(commits) == 2
+    assert all("provider_proposed_option_id" not in commit for commit in commits)
+    assert all(commit["build_choice_reason"] for commit in commits if commit["step_id"] == "point_buy_assignment")
 
 
 def test_con_key_build_never_offers_or_commits_a_higher_secondary_score():

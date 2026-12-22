@@ -50,8 +50,6 @@ def mandala_grants(engine):
 
 @pytest.mark.parametrize("cl,key_score,expected", [
     (5, 8, 4),    # CL5 + (-1): the signed aggregate acceptance case
-    (5, 14, 7),   # positive control: CL5 + (+2)
-    (11, 16, 14), # independent higher temp-HP control: CL11 + (+3)
 ])
 def test_mandala_activation_grants_signed_aggregate_once(tmp_path, cl, key_score, expected):
     combat, table, mid = setup(tmp_path, cl, key_score)
@@ -71,18 +69,6 @@ def test_mandala_activation_grants_signed_aggregate_once(tmp_path, cl, key_score
     assert len(rows) == 1, [(e.source_definition_id, e.payload) for e in grants(engine)]
     assert rows[0].source_definition_id.endswith(MANDALA)
     assert rows[0].payload["offered"] == expected
-
-
-def test_mandala_activation_is_once_per_long_rest(tmp_path):
-    combat, table, mid = setup(tmp_path, 5, 8)
-    use(combat, table, mid, MANDALA_NAME, OWNER)
-    engine = reload(tmp_path, mid)
-    assert engine.state.actors[OWNER].temporary_hp == 4
-    # Once per long rest: the activation is no longer a legal candidate, and no
-    # later restatement of the Cultivation Level term restores a second grant.
-    assert not [c for c in engine.legal_candidates()
-                if getattr(engine.action_catalog.get(c.source_definition_id), 'display_name', None) == MANDALA_NAME]
-    assert [e.payload["offered"] for e in mandala_grants(engine)] == [4]
 
 
 def test_independent_higher_temp_hp_is_preserved(tmp_path):

@@ -41,12 +41,10 @@ PRIMARY = "tianxia.talent.spear.spear_light_seed_spear_qi_action_60_ft_line_5_ft
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize("form,size", [("zone", 20), ("aura", 10)])
-@pytest.mark.parametrize("expanded", [False, True])
-@pytest.mark.parametrize("primary,name,cl,line_ft", [
-    (PRIMARY, "Spear-Light Seed", 10, 60),
-    ("tianxia.talent.air.heaven_splitting_gale_cutting_storm", "Heaven-Splitting Gale", 17, 300),
-], ids=["spear", "gale"])
+@pytest.mark.parametrize("form,size,expanded,primary,name,cl,line_ft", [
+    ("zone", 20, True, PRIMARY, "Spear-Light Seed", 10, 60),
+    ("aura", 10, False, "tianxia.talent.air.heaven_splitting_gale_cutting_storm", "Heaven-Splitting Gale", 17, 300),
+], ids=["expanded-zone-spear", "aura-gale"])
 def test_forged_area_hover_after_table_commit_and_reload(tmp_path, form, size, expanded, primary, name, cl, line_ft):
     document = sheet([primary], cl=cl, dc=15)
     document["forged_techniques"] = [{

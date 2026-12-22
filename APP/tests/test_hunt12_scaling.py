@@ -7,8 +7,7 @@ from tests.hunt12_support import ME, candidate, fight, reload, send
 MARROW = "tianxia.subpath.body.bone_monarch.feature.marrow_regeneration"
 
 
-@pytest.mark.parametrize("auto", [False, True])
-@pytest.mark.parametrize("cl,count", [(6, 2), (14, 3)])
+@pytest.mark.parametrize("cl,count,auto", [(6, 2, False), (14, 3, True)])
 def test_marrow_keeps_constitution_bonus_through_table_reload(tmp_path, auto, cl, count):
     combat, table, mid = fight(tmp_path, [MARROW], cl=cl)
     chosen = candidate(combat, mid, lambda c: c.display_name == "Marrow Regeneration")

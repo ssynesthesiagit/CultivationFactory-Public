@@ -5,8 +5,7 @@ from tests.hunt12_support import ME, FOE, STAMINA, candidate, fight, hit_dice, r
 SWORD = "tianxia.subpath.body.kensei.feature.sword_saint_incarnation"
 
 
-@pytest.mark.parametrize("auto", [False, True])
-@pytest.mark.parametrize("option", ["Deny Reactions", "Reduce Speed"])
+@pytest.mark.parametrize("auto,option", [(False, "Deny Reactions"), (True, "Reduce Speed")])
 def test_activation_and_first_hit_survive_table_reload(tmp_path, monkeypatch, auto, option):
     combat, table, mid = fight(tmp_path, [SWORD, "TAL_IRON_FIST_IRON_FIST_TRAINING"], dc=18)
     # riders/c7 (merge de0c0817) asks for the reach result after a failed save,
@@ -114,32 +113,3 @@ def test_golden_aura_failed_save_asks_path_results_menu(tmp_path, monkeypatch):
     assert send(combat, table, mid, chosen, [answer])["status"] == "COMMITTED"
     foe = reload(tmp_path, mid).state.actors[FOE]
     assert any(c.condition_id == "condition:typed.reaction_denied" for c in foe.conditions.values())
-
-
-def test_path_results_fallback_prompt_names_no_ability(monkeypatch):
-    # A path_results row with no prompt/name (Heaven-Breaking Knuckle's shape)
-    # falls back to the triggering action's name, never a hard-coded ability.
-    from types import SimpleNamespace
-
-    from combat import needle, path_numbers, typed_executor
-
-    seen, applied = {}, []
-
-    def fake_ask(engine, intent, checkpoint, chooser, choice_id, options, **kw):
-        seen.update(choice_id=choice_id, prompt=kw.get("prompt"))
-        return [options[0]]
-
-    monkeypatch.setattr(needle, "ask", fake_ask)
-    monkeypatch.setattr(typed_executor, "run_effects",
-                        lambda ctx, effects: applied.extend(effects))
-    ctx = SimpleNamespace(
-        engine=SimpleNamespace(state=SimpleNamespace(event_sequence=0)),
-        intent=None, actor=SimpleNamespace(entity_id=ME),
-        target=SimpleNamespace(entity_id=FOE, display_name="Ogre"),
-        action=SimpleNamespace(display_name="Iron Fist Strike"))
-    row = {"type": "path_results", "family": "heaven_breaking_knuckle", "count": 1,
-           "options": [{"label": "Push 15 Feet", "effects": [{"type": "forced_movement"}]}]}
-    path_numbers.choose_results(ctx, row)
-    assert seen["choice_id"] == "choice:needle.path_results.heaven_breaking_knuckle"
-    assert seen["prompt"] == "Iron Fist Strike: choose 1 result for Ogre."
-    assert applied == [{"type": "forced_movement"}]

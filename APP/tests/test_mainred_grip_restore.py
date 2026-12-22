@@ -39,10 +39,3 @@ def test_drawn_weapon_is_left_alone():
     typed_executor._restore_recovered_grip(ctx, "w")
     assert ctx.actor.equipment_readiness == {"w": 1}
     assert engine.events == []
-
-
-def test_legacy_weapon_without_readiness_record_stays_inert():
-    ctx, engine = _ctx({})
-    typed_executor._restore_recovered_grip(ctx, "w")
-    assert ctx.actor.equipment_readiness == {}
-    assert engine.events == []

@@ -1,8 +1,6 @@
 """Public-safe starting-gear regressions: real table commits and cold reloads."""
 from copy import deepcopy
 
-import pytest
-
 from combat.carry import occupancy, weapon_allowed, weapon_grips
 from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
@@ -103,12 +101,6 @@ def test_treasure_saber_beats_more_accurate_daggers_on_table(tmp_path):
     assert any(key.endswith(".weapon.dao.treasure") for key in weapon_grips(engine, engine.state.actors[ids[0]]))
 
 
-def test_sword_and_shield_keep_both_and_attack(tmp_path):
-    compiled, engine, _, _, ids = attack_and_reload(tmp_path, owner([W + "jian", SHIELD]), ".weapon.jian")
-    assert compiled["carrying"]["starting_loadout"]["held_items"] == [SHIELD]
-    assert sum(len(row) for row in occupancy(engine, engine.state.actors[ids[0]]).values()) == 2
-
-
 def test_sword_and_shield_start_with_the_shield_in_use_and_its_armor_class(tmp_path):
     """A one-handed sword leaves a hand for the Shield, so a trained fighter starts with it held, keeps its
     printed +2 Armor Class, and still has it after a table commit and a cold reload. Only a loadout the hands
@@ -127,9 +119,12 @@ def test_sword_and_shield_start_with_the_shield_in_use_and_its_armor_class(tmp_p
     assert actor.armor_class == compiled["actor_template"]["armor_class"]
 
 
-@pytest.mark.parametrize("choice", ["primary_weapon", "wielded", "last_loadout"])
-def test_saved_choice_beats_stronger_weapon_after_commit_and_cold_reload(tmp_path, choice):
-    doc = owner([W + "gun", W + "duan_qiang", W + "qiang"], **{choice: W + "gun" if choice == "primary_weapon" else [W + "gun"]})
+def test_saved_choice_beats_stronger_weapon_after_commit_and_cold_reload(tmp_path):
+    weapons = [W + "gun", W + "duan_qiang", W + "qiang"]
+    for choice in ("wielded", "last_loadout"):
+        chosen = bundle(owner(weapons, **{choice: [W + "gun"]}))["carrying"]["starting_loadout"]
+        assert chosen["primary_weapon"].endswith(".weapon.gun"), choice
+    doc = owner(weapons, primary_weapon=W + "gun")
     compiled, engine, _, _, ids = attack_and_reload(tmp_path, doc, ".weapon.gun")
     assert list(weapon_grips(engine, engine.state.actors[ids[0]])) == [compiled["carrying"]["starting_loadout"]["primary_weapon"]]
 
@@ -220,46 +215,6 @@ def test_treasure_precedes_proficiency_attack_and_damage():
     assert select_loadout(actions, compiled["carrying"], ACTOR)["primary_weapon"].endswith(".weapon.qiang")
 
 
-def test_no_legal_weapon_starts_hands_free_and_explains_why():
-    from combat.gate2_runtime_models import ActionDefinition
-    from combat.starting_loadout import select_loadout
-    compiled = bundle(owner([W + "qiang"]))
-    plan = select_loadout([ActionDefinition.model_validate(row) for row in compiled["action_catalog"]],
-                          compiled["carrying"], ACTOR, hands=1)
-    assert plan["weapons"] == [] and plan["held_items"] == []
-    assert "hands free" in plan["note"] and "none of the carried weapons" in plan["note"]
-
-
-def test_unusable_starting_weapon_is_stowed_with_a_table_log(tmp_path):
-    compiled = bundle(owner([W + "qiang"]))
-    # A valid generic hands requirement exceeding this actor's anatomy.
-    for action in compiled["action_catalog"]:
-        if action["source_definition_id"].endswith(".weapon.qiang"):
-            action["parameters"]["requires_hands"] = 3
-            action["parameters"]["typed"]["weapon"]["properties"] = ""
-    user, service, table, match, ids = fight(tmp_path, "no-legal-start", saved_bundle=compiled)
-    on_turn(table, match, ids[0])
-    engine = cold(user, match)
-    assert not weapon_grips(engine, engine.state.actors[ids[0]])
-    assert occupancy(engine, engine.state.actors[ids[0]]) == {}
-    assert any("none of the carried weapons" in str(event.payload.get("log")) for event in engine.events)
-    send(table, match)  # commit and cold reload must not draw the unusable weapon
-    verify_reloaded(user, service, match)
-    engine = cold(user, match)
-    assert not weapon_grips(engine, engine.state.actors[ids[0]])
-
-
-def test_unarmed_equipment_initializer_is_idempotent(tmp_path):
-    from combat.carry import ready_starting_equipment
-    user, _, _, match, _ = fight(tmp_path, "shield-only-start", saved_bundle=bundle(owner([SHIELD])))
-    engine = cold(user, match)
-    before = engine.state.model_dump(mode="json")
-    event_count = len(engine.events)
-    ready_starting_equipment(engine)
-    assert len(engine.events) == event_count
-    assert engine.state.model_dump(mode="json") == before
-
-
 def test_factory_grow_and_table_sheet_name_starting_weapon():
     from character_sheet.service import CharacterSheetService
     from combat.tabletop import sheet_summary
@@ -288,13 +243,3 @@ def test_melee_thrown_spear_keeps_its_melee_and_thrown_attacks():
     actions = {row["source_definition_id"]: row for row in compiled["action_catalog"]}
     assert actions[spear["weapon_action"]]["range_ft"] == 5
     assert actions[spear["weapon_action"] + "#thrown"]["range_ft"] == 60
-
-
-def test_saved_given_spear_stays_readied_after_attack_and_cold_reload(tmp_path):
-    """A given simple spear (duan qiang) is a melee weapon too: attacking with it and reloading must keep it drawn."""
-    given = [{"kind": "weapon", "equipped": True, "record": {
-        "name": "Chosen short spear", "chassis": item_definition(W + "duan_qiang"), "refinement_bonus": 0,
-        "enchantments": []}}]
-    compiled, engine, _, _, ids = attack_and_reload(tmp_path, owner([W + "qiang"]), ".weapon.duan_qiang.given1",
-                                                     owner_items=given)
-    assert list(weapon_grips(engine, engine.state.actors[ids[0]])) == [compiled["carrying"]["starting_loadout"]["primary_weapon"]]

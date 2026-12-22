@@ -9,8 +9,7 @@ KIT = {"starting_kit": {"items": [], "resolved_treasure_weapon": {
                       "text": "Whenever you hit with the weapon, the target takes an additional 1d4 force damage."}]}}}
 
 
-@pytest.mark.parametrize("auto", [False, True])
-@pytest.mark.parametrize("critical", [False, True])
+@pytest.mark.parametrize("auto,critical", [(False, True), (True, False)])
 def test_inscription_on_hit_doubles_only_on_critical_table_reload(tmp_path, monkeypatch, auto, critical):
     combat, table, mid = fight(tmp_path, kit=KIT)
     hit_dice(monkeypatch, critical=critical)

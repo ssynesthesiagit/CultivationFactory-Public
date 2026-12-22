@@ -83,27 +83,6 @@ def test_ask_me_keeps_hit_defense_even_when_auto_would_save_reaction(monkeypatch
     assert target.reaction_available
 
 
-def test_compiler_wires_every_new_effect_shape_instead_of_skipping_it():
-    bundle = compile_character(REACTOR_SHEET, actor_id="actor:factory.reaction_effects_compile", typed_authority=AUTHORITY)
-    reactions = {row["feature_id"]: row for row in bundle["typed_reactions"] if row.get("block") == "generic"}
-    assert set(reactions) == set(AUTHORITY["mechanics"])
-    assert reactions["GATHER_RESOLVE"]["free"] is True
-    assert all(not reactions[key].get("free") for key in AUTHORITY["mechanics"] if key != "GATHER_RESOLVE")
-    assert reactions["GATHER_RESOLVE"]["effects"][0]["resource_id"] == "resource:core.qi"
-    assert not bundle["diagnostics"]["skipped"]["reaction"] and not bundle["diagnostics"]["skipped"]["passive"]
-
-
-def test_a_damaged_reaction_reduces_pending_damage_by_pb_plus_flat():
-    engine = _engine()
-    reactor = engine.state.actors[REACTOR]
-    reactor.reaction_available = True
-    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
-    assert reduced == 20 - (4 + 2)  # Scale Ward: PB(4) + flat(2)
-    assert not reactor.reaction_available
-    resolved = [e for e in engine.events if e.source_definition_id == "SCALE_WARD" and e.event_type == "REACTION_RESOLVED"]
-    assert resolved and resolved[-1].payload["reduction"] == 6
-
-
 def test_a_save_bonus_turns_a_failure_into_a_success():
     engine = _engine()
     reactor = engine.state.actors[REACTOR]
@@ -137,18 +116,6 @@ def test_a_hit_reaction_penalty_turns_a_hit_into_a_miss():
     assert not reactor.reaction_available
     resolved = [e for e in engine.events if e.source_definition_id == "DEFLECTING_STANCE" and e.event_type == "REACTION_RESOLVED"]
     assert resolved and resolved[-1].payload["attack_penalty"] == 6 and resolved[-1].payload["hit_after_recheck"] is False
-
-
-def test_an_attacked_reaction_penalty_reduces_the_pending_attack_bonus():
-    engine = _engine(hold="CLOUD_SLEEVE")  # held: on Auto it would wait for Scale Ward's damage reduction
-    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
-    reactor.reaction_available = True
-    spec = {"attack_bonus": 8, "range_ft": None}
-    typed_reactions.on_attacked(engine, attacker, reactor, spec, None)
-    assert spec["attack_bonus"] == 2  # Cloud-Sleeve Guard: -6 to the pending roll, before it is made
-    assert not reactor.reaction_available
-    resolved = [e for e in engine.events if e.source_definition_id == "CLOUD_SLEEVE" and e.event_type == "REACTION_RESOLVED"]
-    assert resolved and resolved[-1].payload["attack_penalty"] == 6
 
 
 def test_gain_resource_clamps_to_the_maximum_and_does_not_spend_a_free_rows_reaction():

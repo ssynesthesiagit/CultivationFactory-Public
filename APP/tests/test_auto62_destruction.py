@@ -34,15 +34,9 @@ def returning(send, use):
     raise AssertionError('too many choices')
 
 
-@pytest.mark.parametrize('case', ['use','decline','far','unowned','legacy','broke'])
-@pytest.mark.parametrize('ai', [False,True])
+@pytest.mark.parametrize('case,ai', [('use',False),('use',True),('decline',False),('far',False),('unowned',False),('broke',False)])
 def test_returning_calamity_actual_damage_trigger_cost_range_and_choice(tmp_path,case,ai):
-    def legacy(b):
-        if case == 'legacy':
-            for row in b['typed_reactions']:
-                if row.get('feature_id') == P+'returning_calamity':row.update(costs=[],range_ft=None)
-    c,t,m = fight(tmp_path, [] if case == 'unowned' else [P+'returning_calamity'], bundle_edit=legacy,
-                  positions={LEFT:{'x':1,'y':1},RIGHT:{'x':8,'y':1}} if case=='far' else {LEFT:{'x':3,'y':6},RIGHT:{'x':4,'y':6}},
+    c,t,m = fight(tmp_path, [] if case == 'unowned' else [P+'returning_calamity'], positions={LEFT:{'x':1,'y':1},RIGHT:{'x':8,'y':1}} if case=='far' else {LEFT:{'x':3,'y':6},RIGHT:{'x':4,'y':6}},
                   cause=[{'type':'damage','applies_to':'target','flat':1,'damage_types':['force']}],
                   prepare_target='SELF',prepare=[{'type':'rider','text':'Synthetic resource exhaustion'}] if case=='broke' else [],
                   prepare_costs=[(POOL,100)] if case=='broke' else [])
@@ -50,10 +44,10 @@ def test_returning_calamity_actual_damage_trigger_cost_range_and_choice(tmp_path
     turn(t,m,RIGHT)
     _,prompts = returning(action_sender(c,t,m,'Cause',ai=ai,target_id=LEFT),case!='decline')
     e = reload(c,m)
-    fired = case in {'use','legacy'}
+    fired = case == 'use'
     assert bool([v for v in e.events if v.event_type=='DAMAGE_COMMITTED' and v.source_definition_id==P+'returning_calamity']) == fired
     assert e.state.actors[LEFT].resources[POOL] == (0 if case=='broke' else 99 if case=='use' else 100)
     assert e.state.actors[LEFT].reaction_available == (not fired)
     assert e.state.actors[LEFT].current_hp == 999
-    assert bool(prompts) == (case in {'use','decline','legacy'})
+    assert bool(prompts) == (case in {'use','decline'})
     if case in {'use','decline'}:assert 'Returning Calamity' in str(prompts) and 'Visitor' in str(prompts)

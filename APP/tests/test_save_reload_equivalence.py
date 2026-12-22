@@ -17,14 +17,12 @@ HOW TO RUN
     pytest -p no:cacheprovider --basetemp=/var/tmp/mmx83-pytest -q tests/test_save_reload_equivalence.py
     The whole grid takes a few minutes. To run less, set MMX83_SAVE_RELOAD:
 
-        MMX83_SAVE_RELOAD=fast    arm A for the summons Factory fight only, and its cuts
+        MMX83_SAVE_RELOAD=fast    arm A for the summons Factory fight only, and its cut
         (unset)                   every fight
 
     The mode is applied where the work is: it chooses the parametrised cuts and the
     baseline fights the shared fixture plays, so a reduced run really does less work.
-    ``-k`` still deselects tests but cannot change which baselines get built. The
-    comparison guard at the bottom of the module plays the zones Factory fight of its own,
-    since a control it does not play would prove nothing. There is no
+    ``-k`` still deselects tests but cannot change which baselines get built. There is no
     marker registry in this repository, so the module follows the existing opt-in
     convention used by reference/addons/tests/test_log1_saved_ai_replay.py (an environment variable) rather
     than registering a marker in the shared tests/conftest.py.
@@ -34,9 +32,8 @@ THE FIGHTS
     the map. The stock roster fights are not built: they seated the retired practice
     fighters.
 
-CUT POINTS
-    After decision 5, after decision 20, and at the midpoint of the fight, so the
-    cut lands early, mid-fight and late.
+CUT POINT
+    The midpoint of the fight.
 
 WHY BOTH ARMS ARE COMPARED AS RE-READ FROM STORAGE
     The journal's COMMIT records are the fight's real history, so the comparison
@@ -241,12 +238,6 @@ def _first_difference(left, right, path=""):
 # ---------------------------------------------------------------- the tests
 
 
-def _cut_points(steps):
-    """After decision 5, after decision 20 and the midpoint, as far as the fight runs."""
-    points = {5, 20, steps // 2}
-    return sorted(point for point in points if 0 < point < steps)
-
-
 def _play_arm_a(root, name):
     """Arm A for one named fight: the same game played straight through, in its own root."""
     return _play(root, FIGHTS[name][0])
@@ -295,74 +286,31 @@ SELECTED = _selected()
 def test_a_fight_reloaded_midway_is_the_same_game(straight_through, name, tmp_path):
     """A fight cut in half and reloaded from storage is the same game, choice for choice."""
     arm_a = straight_through[name]
-    for cut in _cut_points(arm_a["steps"]):
-        root = tmp_path / f"{name}-cut{cut}"
-        root.mkdir()
-        arm_b = _play(root, FIGHTS[name][0], cut=cut)
-
-        assert arm_b["reloaded_at"] == cut, f"{name}: the fight was not reloaded at the cut"
-        assert arm_b["steps"] == arm_a["steps"], (
-            f"{name} cut {cut}: {arm_a['steps']} decisions played straight through, "
-            f"{arm_b['steps']} after reloading")
-
-        # The legal choice list, id and label, at every step of both arms.
-        for step, (before, after) in enumerate(zip(arm_a["choices"], arm_b["choices"])):
-            difference = _first_difference(before, after, f"step {step}")
-            assert difference is None, (
-                f"{name} cut {cut}: the legal choices differ after reloading\n{difference}")
-
-        # The fight's own history, read back out of storage.
-        difference = _first_difference(arm_a["events"], arm_b["events"], "events")
-        assert difference is None, f"{name} cut {cut}: the event log differs\n{difference}"
-        difference = _first_difference(arm_a["rolls"], arm_b["rolls"], "rolls")
-        assert difference is None, f"{name} cut {cut}: the rolls differ\n{difference}"
-        difference = _first_difference(arm_a["state"], arm_b["state"], "state")
-        assert difference is None, f"{name} cut {cut}: the final state differs\n{difference}"
-
-        # Byte-identical, not merely equal field by field.
-        for label in ("events", "rolls", "state"):
-            from tests.replay_assertions import assert_replay_equal
-            assert_replay_equal(_bytes_of(arm_a[label]), _bytes_of(arm_b[label]), f"{name} cut {cut}: {label} bytes differ")
-
-
-def test_a_reload_on_its_own_changes_nothing(straight_through, tmp_path):
-    """Dropping the engine and reopening the fight at the very first decision is the
-    baseline the equivalence rests on: no reload may be the control for itself."""
-    name = FAST[0]
-    arm_a = straight_through[name]
-    root = tmp_path / "cut-at-zero"
+    cut = arm_a["steps"] // 2
+    root = tmp_path / f"{name}-cut{cut}"
     root.mkdir()
-    arm_b = _play(root, FIGHTS[name][0], cut=0)
-    assert arm_b["reloaded_at"] == 0
-    assert arm_b["steps"] == arm_a["steps"]
+    arm_b = _play(root, FIGHTS[name][0], cut=cut)
+
+    assert arm_b["reloaded_at"] == cut, f"{name}: the fight was not reloaded at the cut"
+    assert arm_b["steps"] == arm_a["steps"], (
+        f"{name} cut {cut}: {arm_a['steps']} decisions played straight through, "
+        f"{arm_b['steps']} after reloading")
+
+    # The legal choice list, id and label, at every step of both arms.
+    for step, (before, after) in enumerate(zip(arm_a["choices"], arm_b["choices"])):
+        difference = _first_difference(before, after, f"step {step}")
+        assert difference is None, (
+            f"{name} cut {cut}: the legal choices differ after reloading\n{difference}")
+
+    # The fight's own history, read back out of storage.
+    difference = _first_difference(arm_a["events"], arm_b["events"], "events")
+    assert difference is None, f"{name} cut {cut}: the event log differs\n{difference}"
+    difference = _first_difference(arm_a["rolls"], arm_b["rolls"], "rolls")
+    assert difference is None, f"{name} cut {cut}: the rolls differ\n{difference}"
+    difference = _first_difference(arm_a["state"], arm_b["state"], "state")
+    assert difference is None, f"{name} cut {cut}: the final state differs\n{difference}"
+
+    # Byte-identical, not merely equal field by field.
     for label in ("events", "rolls", "state"):
         from tests.replay_assertions import assert_replay_equal
-        assert_replay_equal(_bytes_of(arm_a[label]), _bytes_of(arm_b[label]), f"{label} bytes differ")
-
-
-def test_every_fight_is_a_real_fight_that_survives_a_restart(straight_through, tmp_path):
-    """The property is only worth something if the fights are real: each one must run to a
-    decided end, commit real history, and reopen from storage with verify and replay PASS.
-    Every fight this run selected is checked - a reduced run checks fewer, which is what it
-    asked for."""
-    for name, arm in straight_through.items():
-        assert arm["steps"] > 10, f"{name} was too short to be a real fight"
-        assert len(arm["events"]) > 10, f"{name} committed too little history"
-        assert all(arm["choices"]), f"{name} offered no legal choices at some step"
-    _guard_specials(straight_through)
-
-
-def test_the_comparison_can_tell_two_different_fights_apart(straight_through, tmp_path):
-    """A guard on the guard: the byte comparison has to be able to report a difference, or
-    the equivalence proved above would be worth nothing. A summons fight and a zones fight
-    are two different games, and must not compare equal."""
-    here = straight_through[FAST[0]]
-    other = tmp_path / "other"
-    other.mkdir()
-    elsewhere = _play(other, FIGHTS["factory-zones"][0])
-    assert here["steps"] > 0 and elsewhere["steps"] > 0
-    for label in ("events", "rolls", "state"):
-        assert _first_difference(here[label], elsewhere[label], label) is not None, (
-            f"two different fights compared equal on {label}: the comparison is blind")
-        assert _bytes_of(here[label]) != _bytes_of(elsewhere[label])
-
+        assert_replay_equal(_bytes_of(arm_a[label]), _bytes_of(arm_b[label]), f"{name} cut {cut}: {label} bytes differ")

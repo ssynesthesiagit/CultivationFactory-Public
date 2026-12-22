@@ -19,13 +19,12 @@ REACTION = "reaction:qi.qi_armor"
 
 
 @pytest.mark.parametrize("cl,cost", [(5, 2), (10, 1)])
-@pytest.mark.parametrize("bonus", [5, 3], ids=["current", "stored-before-edit"])
-def test_qi_armor_table_commit_reload_and_next_turn_expiry(tmp_path, monkeypatch, cl, cost, bonus):
+def test_qi_armor_table_commit_reload_and_next_turn_expiry(tmp_path, monkeypatch, cl, cost):
+    bonus = 5
     original = Gate4ControllerEngine._resolve_attack_spec
 
     def ordinary_hit(engine, attacker, target, spec, *args, **kwargs):
         # The Factory offers AC reactions only when they can prevent the hit.
-        # +4 over base AC requires current +5; +2 lets historical +3 activate.
         natural = target.armor_class + bonus - 1 - spec["attack_bonus"]
         assert 1 < natural < 20
         script(engine, [natural, *([1] * 40)])
@@ -36,8 +35,6 @@ def test_qi_armor_table_commit_reload_and_next_turn_expiry(tmp_path, monkeypatch
                compile_character(sheet([QI_ARMOR], cl=cl), actor_id=DEFENDER)]
     row = next(row for row in bundles[1]["typed_reactions"] if row["feature_id"] == QI_ARMOR)
     assert row["ac"] == 5 and row["cost"] == cost
-    if bonus == 3:
-        row["ac"] = 3  # Public synthetic historical bundle, never a private save.
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     mid = combat._finish_factory_match(

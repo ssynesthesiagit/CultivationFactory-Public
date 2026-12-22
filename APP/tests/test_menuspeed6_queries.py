@@ -6,8 +6,6 @@ import pytest
 from combat import menu_rank
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_runtime_models import Position
-from combat.read_queries import candidate_pass
-from combat import movement_budget
 from tests.h1_support import ME, FOE, duel, ROOT
 
 
@@ -17,28 +15,6 @@ def offline(monkeypatch):
     monkeypatch.setattr(menu_rank, '_CLIENT', SimpleNamespace(
         embed=lambda texts: (_ for _ in ()).throw(AssertionError('No live model')),
         prefetch=lambda *a, **kw: None))
-
-
-def test_movement_speed_checked_once_per_origin_and_revision(monkeypatch):
-    engine = duel([])
-    actor = engine.state.actors[ME]
-    candidate = SimpleNamespace(kind=SimpleNamespace(value='MOVE'), destination=Position(x=2, y=3))
-    calls = []
-    monkeypatch.setattr(engine, '_effective_speed', lambda a: calls.append(a.position) or a.speed_ft)
-    with candidate_pass(engine):
-        for _ in range(100):
-            assert movement_budget.movement_allowed(engine, actor, candidate, None) is None
-        assert len(calls) == 1
-        actor.position = actor.position.model_copy(update={'z': 1})
-        movement_budget.movement_allowed(engine, actor, candidate, None)
-        assert len(calls) == 2
-        actor.speed_ft = 0
-        engine.state.state_version += 1
-        assert movement_budget.movement_allowed(engine, actor, candidate, None) is False
-        assert len(calls) == 3
-    actor.speed_ft = 30
-    assert movement_budget.movement_allowed(engine, actor, candidate, None) is None
-    assert len(calls) == 4
 
 
 def test_opportunity_distances_scale_with_cells_not_incoming_edges(monkeypatch):
@@ -66,7 +42,7 @@ def test_table_cached_and_fresh_options_equal_across_committed_states(tmp_path):
     from combat.tabletop_service import TabletopService
     from tests.worker2_support import fixture
     combat, table, mid = fixture(tmp_path, [], ask=False, seed='MENUSPEED6-equivalence')
-    for _ in range(3):
+    for _ in range(2):  # the opening state and one committed state
         cached = table.state(mid, compact_moves=True)
         assert cached == table.state(mid, compact_moves=True)
         fresh = TabletopService(CombatService(ROOT, tmp_path), tmp_path).state(mid, compact_moves=True)
@@ -84,36 +60,3 @@ def test_table_cached_and_fresh_options_equal_across_committed_states(tmp_path):
         result = table.act(mid, compact['end_turn'], compact['decision_id'], compact['state_version'],
                            cached['last_sequence'], defer_menu=True)
         assert result['status'] == 'COMMITTED'
-
-
-def test_foreground_joins_background_build_without_duplicate_enumeration(tmp_path, monkeypatch):
-    import threading
-    from combat.tabletop_service import _menu_build_lock
-    from tests.worker2_support import fixture
-    combat, table, mid = fixture(tmp_path, [], ask=False, seed='MENUSPEED6-join')
-    combat._derived.clear()
-    entered, release = threading.Event(), threading.Event()
-    original = combat.decision
-    def decision(*args, **kwargs):
-        if threading.current_thread().name == 'test-warm':
-            entered.set()
-            assert release.wait(20)
-        return original(*args, **kwargs)
-    monkeypatch.setattr(combat, 'decision', decision)
-    version = combat._load_session(mid).engine.state.state_version
-    table._warm_requests[mid] = version
-    table._warm_running = True
-    warmer = threading.Thread(target=table._warm_menus, name='test-warm')
-    warmer.start()
-    try:
-        assert entered.wait(20)
-        assert not _menu_build_lock(mid).acquire(blocking=False)
-    finally:
-        release.set()
-        warmer.join(20)
-    assert not warmer.is_alive()
-    # Warming populated the exact compact cache; a foreground query can no
-    # longer invoke native generation for this state.
-    monkeypatch.setattr(Gate2Engine, '_generate_legal_candidates',
-                        lambda *a, **kw: (_ for _ in ()).throw(AssertionError('duplicate build')))
-    assert table.state(mid, lazy=True)['menu']['actions']

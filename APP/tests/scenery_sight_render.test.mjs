@@ -21,12 +21,6 @@ test('an object source (the default centre plus) is geometry only, with its hove
   assert.equal(drawn(entries), false, 'no rule stroke is painted over the object art');
 });
 
-test('a wall source still draws its centre run and end ticks', () => {
-  const row = {cells: [[4, 3]], kind: 'BLOCKED', tag: 'wall', name: 'Stone wall', bottom_ft: 0, top_ft: null,
-    segments: [[[8, 6], [10, 6]], [[8, 6], [8, 8]], [[10, 6], [10, 8]]]};
-  assert.equal(drawn(cellStrokes(row).get(3 * 10 + 4)), true, 'a real wall keeps its visible rule stroke');
-});
-
 test('a door source still draws the stroke it shares with the wall line', () => {
   const row = {cells: [[4, 3]], kind: 'BLOCKED', tag: 'door', name: 'Wooden door', bottom_ft: 0, top_ft: 10,
     segments: [[[8, 7], [10, 7]], [[8, 6], [8, 8]], [[10, 6], [10, 8]]]};

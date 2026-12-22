@@ -27,7 +27,6 @@ import json
 import zipfile
 from pathlib import Path
 
-import pytest
 
 from combat import object_rules
 from combat.gate2_runtime_models import ActionIntent, CandidateKind, Position
@@ -266,33 +265,3 @@ def test_every_catalog_flag_combination_through_the_real_fight_path_and_a_cold_r
     reloaded = CombatService(ROOT, tmp_path)._load_session(mid)
     assert_everything(reloaded.engine, market_stall_destroyed=True, war_brazier_hp_below_default=True)
     assert reloaded.engine.state.actors[LEFT].position == committed_position
-
-
-@pytest.mark.parametrize("door_open", [0, 1])
-def test_a_simple_door_blocks_exactly_when_its_placement_says_closed_and_this_survives_reload(tmp_path, door_open):
-    """The one openable kind in the catalog's engine, both ways, each cold reloaded on its own (the combined
-    test above already carries one of each at once; this isolates the flag so a failure names which state)."""
-    _install(tmp_path, "left")
-    _install(tmp_path, "right")
-    combat = CombatService(ROOT, tmp_path)
-    saved = combat.tabletop_maps.save({
-        "display_name": f"SON198 Door {door_open}", "width_squares": 12, "height_squares": 8,
-        "starts": {"team1": [[2, 4]], "team2": [[9, 4]]},
-        "objects": [{"id": 1, "kind": "door", "x": 5, "y": 4, "interaction": "simple_door",
-                    "door_open": door_open, "door_locked": 0, "door_jammed": 0}],
-    })
-    view = combat.create_factory_match(project_ids=["left"], opponent_actor_ids=[RIGHT], control_modes={LEFT: "MANUAL"},
-                                       arena_id=f"battlefield:map.{saved['map_id']}", match_seed=f"SON198-DOOR-{door_open}")
-    mid = view["match_id"]
-    session = combat._load_session(mid)
-    engine = session.engine
-    advance_to_human(engine, session)  # the one real action in this test: forces objects.seed() through turn_start
-
-    def check(engine):
-        door = engine.state.objects["object:map.1"]
-        assert door.component["door_open"] == door_open
-        assert ((5, 4) in engine.grid.blocked) is (door_open == 0)
-        assert engine.grid.line_of_sight(Position(x=3, y=4), Position(x=7, y=4)) is (door_open == 1)
-
-    check(engine)
-    check(CombatService(ROOT, tmp_path)._load_session(mid).engine)

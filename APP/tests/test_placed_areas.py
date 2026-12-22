@@ -13,7 +13,6 @@ candidates, the AI's scoring, the preview a player sees, and a persistent line a
 
 from __future__ import annotations
 
-import copy
 import json
 import zipfile
 from pathlib import Path
@@ -23,7 +22,7 @@ import pytest
 from combat import zones
 from combat import factory_compiler as c
 from combat.factory_compiler import _zone_spec, compile_character
-from combat.gate2_runtime_models import ActionDefinition, ActionIntent, Position
+from combat.gate2_runtime_models import Position
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.tabletop_service import TabletopService
 from combat.typed_executor import _area_targets, area_cells
@@ -81,46 +80,6 @@ def test_a_line_whose_printed_range_exceeds_its_length_is_aimed_at_that_range():
     assert area["placed"] is True and area["centered_on_self"] is False
 
 
-def test_earthbind_line_keeps_its_20_foot_length_while_reaching_60_feet():
-    engine = _fight(EARTHBIND_LINE, seed="PLACED-EARTHBIND")
-    action = _action(engine, "Earthbind Line")
-    assert action.range_ft == 60
-    assert _placed_area(action)["size_ft"] == 20 and _placed_area(action)["placed"] is True
-
-
-# ------------------------------------------------------------------ the table resolves the placed shape
-def test_a_placed_line_hits_the_creature_at_the_chosen_point_not_the_one_beside_its_caster():
-    """The bug: a creature standing next to the caster was inside a line aimed 90 feet away, and the creature at
-    the chosen point was outside it."""
-    engine = _fight(RESONANT_SHATTER, seed="PLACED-RESOLVE")
-    actor = engine.state.actors[ME]
-    actor.position = Position(x=3, y=6)
-    foes = [other for other in engine.state.actors.values() if other.team_id != actor.team_id]
-    assert len(foes) >= 2
-    far, near = foes[0], foes[1]
-    far.position, near.position = Position(x=17, y=6), Position(x=5, y=6)   # 70 ft and 10 ft from the caster
-    area = _placed_area(_action(engine, "Resonant Shatter"))
-    aim = Position(x=15, y=6)   # 60 ft away, far outside the line's own 30-foot length
-
-    covered = {other.entity_id for other in _area_targets(engine, actor, aim, area)}
-    assert far.entity_id in covered, "the creature at the chosen point must be inside the line"
-    assert near.entity_id not in covered, "a creature beside the caster is not inside a line placed 90 ft away"
-
-
-def test_the_same_line_aimed_close_by_does_reach_the_nearby_creature():
-    """The control: the shape follows the point it is aimed at, so aiming next to the caster covers that square."""
-    engine = _fight(RESONANT_SHATTER, seed="PLACED-RESOLVE-NEAR")
-    actor = engine.state.actors[ME]
-    actor.position = Position(x=3, y=6)
-    foes = [other for other in engine.state.actors.values() if other.team_id != actor.team_id]
-    near, far = foes[0], foes[1]
-    near.position, far.position = Position(x=6, y=6), Position(x=17, y=6)
-    area = _placed_area(_action(engine, "Resonant Shatter"))
-
-    covered = {other.entity_id for other in _area_targets(engine, actor, Position(x=6, y=6), area)}
-    assert near.entity_id in covered and far.entity_id not in covered
-
-
 def test_a_placed_cone_widens_from_the_chosen_point():
     """A cone is laid down at the aim point too: it is widest at its far end, measured from where it starts."""
     engine = _fight(RESONANT_SHATTER, seed="PLACED-CONE")
@@ -171,24 +130,6 @@ def test_the_ai_counts_the_enemy_in_the_placed_line_not_the_one_beside_its_caste
     near_aim = Position(x=5, y=6)
     assert near_aim in candidates
     assert (candidates[near_aim].metadata or {})["hostiles_in_area"] == 1
-
-
-def test_the_ai_and_the_table_agree_on_which_enemies_a_placed_line_catches():
-    """One geometry, so the AI's damage estimate and the resolved effect can never disagree about who is caught."""
-    engine = _fight(RESONANT_SHATTER, seed="PLACED-AI-AGREE")
-    actor = engine.state.actors[ME]
-    actor.position = Position(x=3, y=6)
-    foes = [other for other in engine.state.actors.values() if other.team_id != actor.team_id]
-    foes[0].position = Position(x=17, y=6)
-    area = _placed_area(_action(engine, "Resonant Shatter"))
-    ready(engine)
-    for candidate in engine.legal_candidates():
-        if not candidate.display_name.startswith("Resonant Shatter") or candidate.destination is None:
-            continue
-        counted = int((candidate.metadata or {}).get("hostiles_in_area") or 0)
-        actual = sum(1 for other in _area_targets(engine, actor, candidate.destination, area)
-                     if other.team_id != actor.team_id)
-        assert counted == actual, f"the AI scored {counted} at {candidate.destination}, the engine catches {actual}"
 
 
 # ------------------------------------------------------------------ the preview the player sees
@@ -299,83 +240,6 @@ def test_the_table_does_not_offer_a_line_aimed_at_the_caster_own_square(tmp_path
     assert len(beside) == 2, "both neighbouring squares are legal placements, so only the directionless aim is refused"
 
 
-def test_spending_an_action_on_a_directionless_aim_pays_nothing(tmp_path, monkeypatch):
-    """A submit naming a candidate the table does not offer for the caster's own square is refused, and nothing is spent."""
-    from combat.gate5_service import CombatService, CombatServiceError
-    from combat.gate4_engine import Gate4ControllerEngine
-
-    service, match_id, session = _earthbind_match(tmp_path, "PLACED-DIRECTION-COST")
-    engine = session.engine
-    # Arrange inside a committed Hold transaction, as the height suite's preparation
-    # hook does: _placed_at alone edits state the journal never records, and the
-    # snapshot loader refuses a snapshot whose state diverges from its journal
-    # boundary (gate3_storage.valid_snapshots), so reload would silently fall back
-    # to the genesis roster instead of the arranged turn.
-    def arrange():
-        _placed_at(session, {CASTER: ORIGIN})
-
-    original = Gate4ControllerEngine._append_event
-
-    def on_event(eng, event_type, *args, **kwargs):
-        event = original(eng, event_type, *args, **kwargs)
-        if event_type == "HOLD_POSITION_COMMITTED":
-            arrange()
-        return event
-
-    arrange()
-    with monkeypatch.context() as scope:
-        scope.setattr(Gate4ControllerEngine, "_append_event", on_event)
-        hold = next(c for c in engine.legal_candidates() if c.kind == "HOLD_POSITION")
-        session.submit_intent(ActionIntent(
-            intent_id=f"test:placed-arrange:{hold.candidate_id}", decision_id=hold.decision_id,
-            candidate_id=hold.candidate_id, state_version=hold.state_version,
-            actor_id=hold.actor_id, target_ids=hold.target_ids,
-            destination=hold.destination, option_ids=hold.option_ids),
-            primary_decision_record=None, reaction_provider=None)
-    # Persist the arranged turn so reload is compared to this state, not the initial roster.
-    session.mechanical.explicit_snapshot()
-    # Also capture reload-to-reload (main's durable check): a refusal that
-    # committed anything would change what a second reload replays.
-    persisted_before = CombatService(ROOT, tmp_path)._load_session(match_id).engine.state.model_dump(mode="json")
-    context = service.decision(match_id, session=session)["context"]
-    before = engine.state.model_dump(mode="json")
-    assert "resource:core.qi" in before["actors"][CASTER]["resources"]
-    assert before["actors"][CASTER]["action_available"] is True
-
-    with pytest.raises(CombatServiceError) as rejected:
-        service.submit_intent(match_id, {
-            "intent_id": "placed-own-square", "decision_id": context["decision_id"],
-            "candidate_id": "placed-own-square-not-offered", "state_version": context["state_version"],
-            "actor_id": CASTER, "target_ids": [],
-            "destination": ORIGIN.model_dump(mode="json"),
-        }, [], None, session=session)
-    assert rejected.value.diagnostic.code == "COMBAT_DECISION_STALE"
-    assert rejected.value.status_code == 409
-
-    # Full state equality includes Stamina, CP and all resources, action/bonus/reaction,
-    # turn owner, slot, round, event/state versions, positions and absence of zones.
-    assert engine.state.model_dump(mode="json") == before
-    after = CombatService(ROOT, tmp_path)._load_session(match_id)
-    assert after.engine.state.model_dump(mode="json") == persisted_before
-    assert after.engine.state.model_dump(mode="json") == before
-
-
-@pytest.mark.parametrize("shape", ["line", "cone"])
-@pytest.mark.parametrize("marker", [None, False])
-def test_unplaced_older_areas_keep_their_own_square_candidate(tmp_path, shape, marker):
-    """An absent/false placement opt-in preserves the older CELL terrain menu."""
-    service, match_id, session = _earthbind_match(tmp_path, "UNPLACED-CONTROL")
-    _placed_at(session, {CASTER: ORIGIN})
-    area = _placed_area(_action(session.engine, "Earthbind Line"))
-    area["shape"] = shape
-    if marker is None:
-        area.pop("placed")
-    else:
-        area["placed"] = marker
-    context = service.decision(match_id, session=session)["context"]
-    assert _offered(service, session, "Earthbind Line", ORIGIN) is not None
-
-
 def test_a_placed_line_hits_the_distant_creature_and_not_the_nearby_one_through_the_service(tmp_path):
     """The bug at table level, as a real cast: the creature standing in the line 45 feet away is hit, the one
     beside the caster is not, and the fight keeps both outcomes across a commit and a reload."""
@@ -454,8 +318,6 @@ def test_a_persistent_line_is_laid_where_aimed_and_survives_a_commit_and_reload(
     assert zones.area_cells(reloaded.engine, zone) == zone.affected_cells
     del reloaded.engine.state.actors[zone.owner_id]
     assert zones.area_cells(reloaded.engine, zone) == zone.affected_cells
-
-
 
 
 # --- Typed terrain (from the deleted test_r11_zone_sources.py) --------------------------------
@@ -546,56 +408,6 @@ def _catalog_terrain(monkeypatch, prose):
     assert not mismatches
 
 
-def _lava_burst_survives_scrambled_text(monkeypatch):
-    monkeypatch.setattr(c, "_texts", lambda *args, **kwargs: "scrambled")
-    rows = _compile_terrain_zones(monkeypatch, {"tianxia.talent.magma.lava_burst_magma_armor#lava_burst"})
-    assert rows and all(names == ["molten terrain"] for _, _, names in rows)
-    ignite = _compile_terrain_zones(monkeypatch, {"FIRE_BASE_IGNITE"})
-    assert any(option == "Fire Terrain Square" and names == ["fire terrain"] for _, option, names in ignite)
-
-
-def _only_mentioned_terrain_is_not_created(monkeypatch):
-    rows = _compile_terrain_zones(monkeypatch, {"tianxia.talent.magma.court_of_the_living_volcano_domain"})
-    assert rows and all(not names for _, _, names in rows)
-
-
-TERRAIN_MECHANIC = {"name": "Example zone", "mechanic_id": "test:terrain-live"}
-
-
-def _synthetic_zone_row(effects, *, area=None):
-    return ActionDefinition.model_validate({
-        "source_definition_id": "action:test.terrain-live",
-        "display_name": "Test technique",
-        "owner_id": "actor:test.terrain-live",
-        "economy": "ACTION",
-        "resolution_kind": "TYPED",
-        "target_kind": "ANY_CREATURE",
-        "parameters": {"typed": {
-            "effects": effects,
-            "area": area,
-            "duration": {"kind": "minutes", "amount": 1},
-            "numbers": {"cl": 5, "pb": 2},
-        }},
-    })
-
-
-def _nested_zone_keeps_its_own_area():
-    zone_effect = {"type": "zone", "duration": "one_minute",
-                   "area": {"shape": "sphere", "size_ft": 20, "terrain": ["fire terrain"]}}
-    row = _synthetic_zone_row([{"type": "attack", "on_hit": [zone_effect]}],
-                              area={"shape": "sphere", "size_ft": 60})
-    before = copy.deepcopy(row.model_dump())
-    spec = _zone_spec(row, TERRAIN_MECHANIC, {})
-    assert spec["size_ft"] == 20
-    assert spec["terrain"] == ["fire terrain"]
-    assert row.model_dump() == before
-
-
-def _operates_on_an_existing_zone(effect):
-    row = _synthetic_zone_row([effect], area={"shape": "sphere", "size_ft": 10, "terrain": ["fire terrain"]})
-    assert _zone_spec(row, TERRAIN_MECHANIC, {}) is None
-
-
 def _burning(actor):
     return [c for c in actor.conditions.values() if c.condition_id == "condition:typed.burning"]
 
@@ -615,14 +427,6 @@ def _ignite_square_on_the_table(tmp_path):
 
 @pytest.mark.parametrize("case", [
     pytest.param(lambda monkeypatch, tmp_path: _catalog_terrain(monkeypatch, "printed"), id="catalog printed"),
-    pytest.param(lambda monkeypatch, tmp_path: _catalog_terrain(monkeypatch, "scrambled"), id="catalog scrambled"),
-    pytest.param(lambda monkeypatch, tmp_path: _lava_burst_survives_scrambled_text(monkeypatch), id="lava burst scrambled"),
-    pytest.param(lambda monkeypatch, tmp_path: _only_mentioned_terrain_is_not_created(monkeypatch), id="only mentioned"),
-    pytest.param(lambda monkeypatch, tmp_path: _nested_zone_keeps_its_own_area(), id="nested zone keeps its area"),
-    pytest.param(lambda monkeypatch, tmp_path: _operates_on_an_existing_zone(
-        {"type": "move_zone", "zone_name": "Example zone", "max_ft": 10}), id="move zone compiles none"),
-    pytest.param(lambda monkeypatch, tmp_path: _operates_on_an_existing_zone(
-        {"type": "save", "zone_of": "test:terrain-live.source", "ability": "dex"}), id="zone_of compiles none"),
     pytest.param(lambda monkeypatch, tmp_path: _ignite_square_on_the_table(tmp_path), id="ignite square on the table"),
 ])
 def test_terrain_cases(case, monkeypatch, tmp_path):

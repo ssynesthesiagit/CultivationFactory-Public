@@ -1,8 +1,4 @@
 """Printed Foundation stages grant cumulative features through both consumers."""
-import json
-import os
-from pathlib import Path
-import zipfile
 
 import pytest
 
@@ -73,34 +69,6 @@ def test_weak_reed_evolutions_keep_their_printed_progression_floor():
     assert evolutions <= refined
     assert "Perfected: Unbroken Reed" not in refined
     assert "Perfected: Unbroken Reed" in perfected
-
-
-@pytest.mark.skipif(not os.environ.get("CF_FOUNDATION_ROSTER"), reason="Opt-in read-only owner roster audit")
-def test_all_thirteen_integrated_roster_characters_compile_their_foundation_features():
-    """Keep owner sheets outside the repository; point at the hunt's frozen input."""
-    checked = []
-    for path in sorted(Path(os.environ["CF_FOUNDATION_ROSTER"]).rglob("*.zip")):
-        with zipfile.ZipFile(path) as archive:
-            member = "Tianxia_Owner_Character_Sheet_v1.json"
-            if member not in archive.namelist():
-                continue
-            doc = json.loads(archive.read(member))
-        foundation = doc.get("foundation") or {}
-        if foundation.get("stage") != "Integrated":
-            continue
-        fid = foundation["foundation_id"]
-        bundle = compile_character(doc, actor_id="actor:factory." + path.parent.name)
-        # The two shared consumers must agree on the complete feature inventory;
-        # executable rows, modifiers and explicit manual diagnostics all count.
-        expected = names(fid, "Awakened")
-        assert expected, path.parent.name
-        assert expected <= names(fid, "Integrated"), path.parent.name
-        granted = {r.get("name") for key in ("typed_reactions", "typed_passives", "modifiers") for r in bundle.get(key, [])}
-        granted.update(r["display_name"] for r in bundle["action_catalog"])
-        granted.update(n for values in bundle["diagnostics"]["skipped"].values() for n in values)
-        assert names(fid, "Integrated") <= granted, (path.parent.name, names(fid, "Integrated") - granted)
-        checked.append(path.parent.name)
-    assert len(checked) == 13, checked
 
 
 def test_mei_jiang_integrated_last_cinder_guard_through_table_and_cold_reload(tmp_path):

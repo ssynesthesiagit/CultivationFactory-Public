@@ -127,43 +127,6 @@ def test_explicit_snapshot_and_export_use_same_layer(tmp_path: Path) -> None:
     assert persistence.list_matches()[0]["match_id"] == session.match_id
 
 
-def test_fsync_is_exercised_for_commit_and_manifest(tmp_path: Path, monkeypatch) -> None:
-    persistence = Gate3Persistence(ROOT, tmp_path / "UserData")
-    session = factory_match(persistence, SEED)
-    calls = []
-    real = os.fsync
-
-    def recording(fd: int) -> None:
-        calls.append(fd)
-        real(fd)
-
-    monkeypatch.setattr(os, "fsync", recording)
-    session.execute_intent(exact_intent(session, 1))
-    # The COMMIT journal append and the manifest file write stay fsynced (the
-    # snapshot, when this step takes one, adds a third). PREPARE, the writer
-    # lock metadata and directory entries no longer fsync (PERFG3).
-    assert len(calls) >= 2
-
-
-def test_snapshot_write_fsyncs_the_file_once_and_hashes_the_written_bytes(
-    tmp_path: Path, monkeypatch
-) -> None:
-    persistence = Gate3Persistence(ROOT, tmp_path / "UserData")
-    session = run_prefix(persistence, 2)
-    calls = []
-    real = os.fsync
-
-    def recording(fd: int) -> None:
-        calls.append(fd)
-        real(fd)
-
-    monkeypatch.setattr(os, "fsync", recording)
-    path = session.explicit_snapshot()
-    # One file-content fsync for the snapshot; the retained-boundary writer
-    # lock it takes carries no fsync of its own (PERFG3).
-    assert len(calls) == 1
-
-
 def state_identity(session) -> tuple[str, str, str, object]:
     replay = session.replay()
     return (

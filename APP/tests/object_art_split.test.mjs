@@ -1,14 +1,12 @@
-// The objart contact sheet (static/tabletop/objart.browser.test.mjs) places every object kind and expects each to be
-// drawn. A destructible wall piece (wall_section, sandbag_wall) is painted by the wall painter (wall-object-art.js),
-// not the prop painter, so a board-level count must include both -- the mistake the browser test made. This is the
-// non-browser half of that check: it runs the real board and asserts which painter draws each placed kind.
+// A destructible wall piece (wall_section, sandbag_wall) is painted by the wall painter (wall-object-art.js),
+// not the prop painter, so this runs the real board and asserts which painter draws
+// each placed kind.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {installDOM} from './objects_dom_stub.mjs';
 import {createBoard} from '../static/tabletop/board.js';
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js';
 
-// The unique object kinds the objart sheet places (SHEET_OBJECTS in objart.browser.test.mjs).
 const KINDS = ['barricade', 'wall_section', 'pillar', 'statue', 'ice_block', 'crate', 'barrel', 'chest', 'cart',
   'banner', 'rope', 'vine', 'bell', 'custom'];
 const WALL_PAINTED = new Set(['wall_section', 'sandbag_wall']);

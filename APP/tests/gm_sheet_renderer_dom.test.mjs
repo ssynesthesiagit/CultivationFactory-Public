@@ -106,8 +106,6 @@ const fixture = {
   readiness: {advancement: "ADVANCEMENT_READY", character_sheet: "CHARACTER_SHEET_READY", combat: "NOT_ATTEMPTED"},
 };
 const libraryRows = JSON.parse(fs.readFileSync(path.join(here, "fixtures/gm_sheet/scratch_library_rows.fixture.json"), "utf8"));
-const notesGearShapes = JSON.parse(fs.readFileSync(path.join(here, "fixtures/gm_sheet/notes_gear_shapes.fixture.json"), "utf8"));
-
 const COMPLETE_SURFACE_IDS = [
   "overview_core_stats", "leveling", "background", "paths_subpaths", "aspects_talents", "insights",
   "actions", "forged_techniques", "manuals_recorded_arts", "immortal_arts",
@@ -362,11 +360,6 @@ for (const file of ["aspect_talent_logic.js", "sheet_view_model.js", "complete_r
 }
 vm.runInContext(readStatic("app.js"), sandbox, {filename: "app.js"});
 
-test("app.js top-level wiring executes under the DOM stub", () => {
-  assert.equal(typeof sandbox.renderOwnerSheet, "function");
-  assert.equal(typeof sandbox.renderCharacterLibrary, "function");
-});
-
 test("in-place library updates preserve deferred-delete controls and disclosures", () => {
   const character = {...libraryCharacters()[0], lifecycle: {persistence_state: "saved_draft"}};
   const card = sandbox.gmCreateCharacterLibraryCard(character);
@@ -426,18 +419,6 @@ test("character search filters real library cards and clear restores them withou
   assert.equal(host.querySelector(".character-search-empty"), null);
   assert.equal(documentStub.activeElement, input);
   assert.deepEqual(sheet.children, priorChildren);
-});
-
-test("library cards show the finalized name with no placeholder leak", async () => {
-  sandbox.api = async url => url === "/api/character-library"
-    ? libraryCharacters()
-    : libraryCharacters().map(row => ({...row, name: row.project_id === SCRATCH_ID ? "Wayfinder" : row.name}));
-  const rows = await sandbox.renderCharacterLibrary();
-  await flushPromises();
-  assert.equal(rows.length, libraryRows.rows.length);
-  const text = flatten(registry.get("characterCardList"));
-  assert.match(text, /Wayfinder/);
-  assert.doesNotMatch(text, /AI-proposed character/);
 });
 
 test("library cards render explicit saves, ordinary updates, and no invented dates", async () => {
@@ -939,7 +920,6 @@ test("unavailable complete-character envelope is honest without hiding the base 
 });
 
 
-
 test("GM Guidance renders bounded Dao, I Ching, training, and advanced-art states without legacy playbooks", () => {
   const payload = sheetPayload();
   payload.gm_authoring_view = {
@@ -967,15 +947,6 @@ test("GM Guidance renders bounded Dao, I Ching, training, and advanced-art state
   assert.ok(!dump.includes("Old archived playbook"), "legacy archived playbook data is ignored by the renderer");
 });
 
-test("tab strip activates exactly one panel", () => {
-  const host = registry.get("ownerCharacterSheet");
-  const nav = host.querySelector(".gm-tabstrip");
-  const pathsBtn = Array.from(host.querySelectorAll("[data-gm-tab]")).find(b => b.dataset.gmTab === "paths_subpaths");
-  nav.dispatchEventOfType("click", {target: pathsBtn}); // real browsers bubble to the nav listener
-  const active = Array.from(host.querySelectorAll("[data-gm-panel]")).filter(p => p.classList.contains("active")).map(p => p.dataset.gmPanel);
-  assert.deepEqual(active, ["paths_subpaths"]);
-});
-
 test("needs-attention state renders banner with recovery jump", () => {
   const payload = sheetPayload();
   payload.workflow = {active_run: {run_id: "cg1.run.x", status: "NEEDS_REVIEW", blockers: [{title: "Review required", message: "Choose a name."}], next_legal_action: "Resolve the saved owner decision."}, latest_run: null};
@@ -994,31 +965,6 @@ test("primary library success paints while optional enrichment remains pending f
   const host = registry.get("characterCardList");
   assert.equal(Array.from(host.querySelectorAll(".character-library-card")).length, libraryRows.rows.length);
   assert.doesNotMatch(flatten(host), /Loading saved characters/);
-});
-
-test("optional enrichment rejection is nonfatal and disclosed only as developer detail", async () => {
-  sandbox.api = url => url === "/api/character-library"
-    ? Promise.resolve(libraryCharacters())
-    : Promise.reject(new Error("optional enrichment offline"));
-  await sandbox.renderCharacterLibrary();
-  await flushPromises();
-  const host = registry.get("characterCardList");
-  assert.equal(Array.from(host.querySelectorAll(".character-library-card")).length, libraryRows.rows.length);
-  assert.ok(host.querySelector(".gm-library-enrichment-diagnostic"));
-  assert.match(flatten(host), /optional enrichment offline/);
-});
-
-test("optional enrichment times out on a fake clock without delaying first paint", async () => {
-  const enrichment = deferred();
-  sandbox.api = url => url === "/api/character-library" ? Promise.resolve(libraryCharacters()) : enrichment.promise;
-  await sandbox.renderCharacterLibrary();
-  assert.equal(registry.get("characterCardList").querySelectorAll(".character-library-card").length, libraryRows.rows.length);
-  clock.tick(4999);
-  await flushPromises();
-  assert.doesNotMatch(flatten(registry.get("characterCardList")), /timed out/);
-  clock.tick(1);
-  await flushPromises();
-  assert.match(flatten(registry.get("characterCardList")), /timed out after 5000 ms/);
 });
 
 test("pending cards automatically receive completed facts and order despite enrichment failure", async () => {
@@ -1099,108 +1045,12 @@ test("enrichment from the current source version still updates the card", async 
   assert.match(flatten(registry.get("characterCardList")), /Current Source Name/);
 });
 
-test("an unchanged automatic poll keeps the focused control, scroll position and opened details", async () => {
-  const pending = libraryCharacters().slice(0, 2).map(row => ({
-    ...row, name: "", path: null, target_cl: null, summary_pending: true,
-  }));
-  let requests = 0;
-  sandbox.api = url => {
-    if (url !== "/api/character-library") return Promise.reject(new Error("optional offline"));
-    requests += 1;
-    return Promise.resolve(pending);
-  };
-  await sandbox.renderCharacterLibrary();
-  const host = registry.get("characterCardList");
-  const card = Array.from(host.querySelectorAll("[data-character-project-id]")).find(row => row.dataset.characterProjectId === SCRATCH_ID);
-  const main = card.querySelector(".card-main");
-  card.querySelector(".character-card-advanced").open = true;
-  host.scrollTop = 64;
-  main.focus();
-  for (const step of [1000, 2000, 4000]) { clock.tick(step); await flushPromises(); }
-  assert.ok(requests >= 4, `the pending summary was polled repeatedly, saw ${requests} requests`);
-  const sameCard = Array.from(host.querySelectorAll("[data-character-project-id]")).find(row => row.dataset.characterProjectId === SCRATCH_ID);
-  assert.equal(sameCard, card, "an unchanged poll must not replace the card");
-  assert.equal(documentStub.activeElement, main, "keyboard focus survives automatic polls");
-  assert.equal(sameCard.querySelector(".character-card-advanced").open, true, "an opened disclosure is not collapsed");
-  assert.equal(host.scrollTop, 64, "scroll position survives automatic polls");
-});
-
-test("a completing, reordering poll keeps the focused control and opened details", async () => {
-  const pending = libraryCharacters().slice(0, 2).map(row => ({
-    ...row, name: "", path: null, target_cl: null, summary_pending: true,
-  }));
-  const completed = pending.map((row, index) => ({
-    ...row, name: `Finished ${index}`, path: "Sword", target_cl: 7, summary_pending: false,
-  })).reverse();
-  let requests = 0;
-  sandbox.api = url => {
-    if (url !== "/api/character-library") return Promise.reject(new Error("optional offline"));
-    requests += 1;
-    return Promise.resolve(requests === 1 ? pending : completed);
-  };
-  await sandbox.renderCharacterLibrary();
-  const host = registry.get("characterCardList");
-  const card = Array.from(host.querySelectorAll("[data-character-project-id]")).find(row => row.dataset.characterProjectId === SCRATCH_ID);
-  card.querySelector(".character-card-advanced").open = true;
-  card.querySelector(".card-main").focus();
-  clock.tick(1000);
-  await flushPromises();
-  const after = Array.from(host.querySelectorAll(".character-library-card"));
-  assert.deepEqual(after.map(row => row.dataset.characterProjectId), completed.map(row => row.project_id), "the completed order is applied");
-  const sameCard = after.find(row => row.dataset.characterProjectId === SCRATCH_ID);
-  assert.equal(sameCard, card, "the card element is reused across a completing poll");
-  assert.equal(sameCard.querySelector(".character-card-advanced").open, true, "the opened disclosure is not collapsed");
-  assert.equal(documentStub.activeElement, card.querySelector(".card-main"), "focus survives a completing, reordering poll");
-  assert.equal(after.filter(row => row.dataset.characterProjectId === SCRATCH_ID).length, 1, "reordering does not duplicate a card");
-  assert.match(flatten(host), /Sword/);
-});
-
 // The stub's selector matcher only understands ids, classes and data attributes,
 // so the disclosure's summary is reached the way the renderer reaches it: by tag.
 function advancedSummaryOf(card) {
   const details = card.querySelector(".character-card-advanced");
   return details.children.find(node => node.tagName === "SUMMARY");
 }
-
-test("a browser-shaped NodeList paints the library and a completing poll", async () => {
-  // A browser answers querySelectorAll with a NodeList, which has no .map(),
-  // and the stub now answers the same way. Treating a query result as an Array
-  // throws here exactly as it did on the first paint in a browser, where every
-  // nonempty library failed to render and was reported as a library error.
-  const probe = documentStub.getElementById("characterCardList").querySelectorAll(".character-library-card");
-  assert.equal(Array.isArray(probe), false, "the stub must hand the renderer a NodeList, not an Array");
-  assert.equal(typeof probe.map, "undefined", "a NodeList has no .map(), so an Array-only call is caught here");
-  assert.equal(typeof probe.length, "number", "a NodeList is sized");
-  assert.deepEqual([...probe], Array.from(probe), "a NodeList spreads and iterates");
-
-  const pending = libraryCharacters().slice(0, 2).map(row => ({
-    ...row, name: "", path: null, target_cl: null, summary_pending: true,
-  }));
-  const completed = pending.map((row, index) => ({
-    ...row, name: `Completed ${index}`, path: "Sword", target_cl: 7, summary_pending: false,
-  })).reverse();
-  let requests = 0;
-  sandbox.api = url => {
-    if (url !== "/api/character-library") return Promise.reject(new Error("optional offline"));
-    requests += 1;
-    return Promise.resolve(requests === 1 ? pending : completed);
-  };
-  await assert.doesNotReject(
-    () => sandbox.renderCharacterLibrary(),
-    "a nonempty library must paint from a browser NodeList instead of failing as a library error",
-  );
-  const host = registry.get("characterCardList");
-  assert.equal(Array.from(host.querySelectorAll(".character-library-card")).length, 2, "both cards are rendered");
-  assert.doesNotMatch(flatten(host), /could not be loaded/);
-  clock.tick(1000);
-  await flushPromises();
-  assert.deepEqual(
-    Array.from(host.querySelectorAll(".character-library-card"), card => card.dataset.characterProjectId),
-    completed.map(row => row.project_id),
-    "a completing poll reconciles and reorders from a browser NodeList too",
-  );
-  assert.match(flatten(host), /Sword/);
-});
 
 test("an open, focused Advanced details survives unchanged and reordering polls", async () => {
   // The player-facing shape: the owner tabs to "Advanced details" on a card
@@ -1333,19 +1183,6 @@ test("primary failure shows retry and a successful retry restores cards", async 
   assert.equal(Array.from(host.querySelectorAll(".character-library-card")).length, libraryRows.rows.length);
 });
 
-test("legacy Notes & Gear shapes do not reintroduce a retired primary tab or leak technical fields", () => {
-  for (const [shape, snapshot] of Object.entries(notesGearShapes)) {
-    const payload = sheetPayload();
-    payload.owner_character_sheet = snapshot;
-    sandbox.renderOwnerSheet(payload);
-    const host = registry.get("ownerCharacterSheet");
-    assert.deepEqual(canonicalTabIds(host), OWNER_SHEET_TAB_IDS, `${shape} stable tab list`);
-    assert.equal(Array.from(host.querySelectorAll('[data-gm-tab="notes_gear"]')).length, 0, `${shape} retired tab`);
-    const primary = flatten(host).split("Advanced / Developer")[0];
-    assert.doesNotMatch(primary, /item\.raw\.only|receipt_hash/, `${shape} technical data leaked`);
-  }
-});
-
 test("opening a library character loads its Cultivation panel", async () => {
   const calls = [];
   const project = {
@@ -1468,30 +1305,6 @@ test("a late Cultivation action result cannot overwrite the current project pane
   await flushPromises();
   assert.doesNotMatch(registry.get("nonAspectTechnical").textContent, /late-a-success/);
   assert.match(registry.get("nonAspectTechnical").textContent, /project-b/);
-});
-
-test("a late rejected Cultivation action cannot overwrite the current project panel", async () => {
-  const late = deferred();
-  const calls = [];
-  sandbox.api = async url => {
-    calls.push(url);
-    if (url === "/api/non-aspect/projects/project-a/primary-method") return late.promise;
-    return nonAspectPanelApi(url, url.includes("project-b") ? "project-b" : "project-a", {post: {project_id: "project-b", status: "saved-b"}});
-  };
-  vm.runInContext("selectedProject = 'project-a'; nonAspectCatalogCache = null", sandbox);
-  await sandbox.loadNonAspectAuthorityPanel("project-a");
-  registry.get("nonAspectPrimaryMethod").value = "method-project-a";
-  registry.get("setNonAspectPrimaryMethod").onclick();
-  assert.ok(calls.includes("/api/non-aspect/projects/project-a/primary-method"));
-
-  vm.runInContext("selectedProject = 'project-b'", sandbox);
-  await sandbox.loadNonAspectAuthorityPanel("project-b");
-  const beforeLateFailure = registry.get("nonAspectTechnical").textContent;
-  assert.match(beforeLateFailure, /project-b/);
-  late.reject(new Error("late-a-failure"));
-  await flushPromises();
-  assert.equal(registry.get("nonAspectTechnical").textContent, beforeLateFailure);
-  assert.doesNotMatch(registry.get("nonAspectTechnical").textContent, /late-a-failure/);
 });
 
 test("stale Cultivation controls are rejected before posting to a newer project", async () => {

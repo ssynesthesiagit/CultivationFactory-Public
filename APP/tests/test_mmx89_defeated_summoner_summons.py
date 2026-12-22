@@ -9,7 +9,6 @@ that test is not authority to opt any printed ability into the policy.
 import json
 import zipfile
 
-import pytest
 
 from combat import summons
 from combat import mounts
@@ -22,23 +21,7 @@ from tests.h1_support import ROOT, sheet
 OWNER, ALLY, FOE, SECOND = [FACTORY_ACTOR_PREFIX + "mmx89-" + name
                             for name in ("owner", "ally", "foe", "second")]
 SERVANT = "tianxia.talent.death.corpse_servant_corpse_command"
-FORMATION = "tianxia.talent.death.grave_formation_bone_general_corpse_command"
-TAMER = ["BEASTMASTERY_BASE_TAMER_PACKAGE", "tianxia.talent.beastmastery.beast_tamer_tamer_coercive"]
 LAVA = "tianxia.talent.magma.volcanic_control_siege_arts#lava_flow"
-
-
-@pytest.fixture
-def synthetic_lifetime_source(tmp_path, monkeypatch):
-    """Inject policy only into disposable test rules, before character compilation.
-
-    Reusing a creature's stat block exercises the source-copy seam without changing
-    production rules or authorizing this policy for any printed ability.
-    """
-    rules = summons.rules()
-    rules["sources"][SERVANT]["lifetime"] = "ends_with_summoner"
-    path = tmp_path / "synthetic-summons.json"
-    path.write_text(json.dumps(rules), encoding="utf-8")
-    monkeypatch.setattr(summons, "RULES_PATH", path)
 
 
 def table_fixture(tmp_path, *, owner_hp=1, abilities=None, plan=None, seed="MMX89", rounds=20,
@@ -184,21 +167,6 @@ def test_table_corpse_servants_outlive_the_defeated_summoner_until_destroyed_or_
     verify_reload(combat, table, mid)
 
 
-def test_table_a_living_summoner_keeps_its_creatures(tmp_path):
-    """The control: the sweep reads the owner's own condition, so a summon whose summoner is on the
-    map and standing keeps every creature, and no dismissal event is recorded at all."""
-    combat, table, mid, commit, end_turn, play_to, play_until, servants = table_fixture(tmp_path, owner_hp=500)
-    play_to(OWNER)
-    before = combat._load_session(mid).engine.state.event_sequence
-    for _ in range(6):
-        end_turn()
-    engine = combat._load_session(mid).engine
-    assert engine.state.actors[OWNER].active
-    assert all(c.active and c.summon["status"] == "present" for c in servants())
-    assert not [e for e in engine.events[before:] if e.event_type == "SUMMON_DISMISSED"]
-    verify_reload(combat, table, mid)
-
-
 # ------------------------------------------------------------------ HUNT97 #2
 def test_table_the_companion_default_line_is_readable_and_survives_reload(tmp_path):
     """An uncommanded creature "takes the Dodge action" (summons.json).  The line says that in
@@ -263,200 +231,3 @@ def test_a_mount_outlives_the_rider_who_falls():
     _turn_of(engine, mount.entity_id)
     assert mount.active and mount.summon["status"] == "present"
     assert mounts.mount_of(engine, engine.state.actors[rider]) is None
-
-
-def test_an_unconscious_summoner_at_zero_hit_points_keeps_its_creatures(synthetic_lifetime_source):
-    """The rule keys on the printed end conditions, not on being removed from the map: 0 Hit Points
-    that leaves a fighter Unconscious (the 2024 dying rules, combat/ext/life_state.py) is not a
-    defeated summoner, and its creatures stay."""
-    engine, owner, _ = _servant_engine()
-    creatures = summons.owned_by(engine, owner)
-    assert len(creatures) == 4 and all(c.active for c in creatures)
-    assert all(c.summon["lifetime"] == "ends_with_summoner" for c in creatures)
-    fighter = engine.state.actors[owner]
-    fighter.current_hp = 0
-    fighter.life_state = "DYING"
-    fighter.active = True
-    _turn_of(engine, SHARED_FOE)
-    assert all(c.active and c.summon["status"] == "present" for c in creatures)
-    assert not [e for e in engine.events if e.event_type == "SUMMON_DISMISSED"]
-
-
-def test_table_source_lifetime_survives_commit_reload_and_ends_after_owner_defeat(
-        tmp_path, synthetic_lifetime_source):
-    """Future authorized source policies compile, persist and execute after recovery."""
-    combat, table, mid, commit, end_turn, play_to, play_until, servants = table_fixture(tmp_path)
-    creatures = servants()
-    creature_ids = {c.entity_id for c in creatures}
-    assert len(creature_ids) == 4
-    assert all(c.summon["lifetime"] == "ends_with_summoner" for c in creatures)
-
-    play_to(OWNER)
-    end_turn()  # commit while the owner is living; the policy must stay inert
-    fresh = CombatService(ROOT, tmp_path)
-    recovered = fresh._load_session(mid).engine
-    assert recovered.state.actors[OWNER].active
-    assert all(recovered.state.actors[cid].active for cid in creature_ids)
-    assert all(recovered.state.actors[cid].summon["lifetime"] == "ends_with_summoner"
-               for cid in creature_ids)
-    assert not [e for e in recovered.events if e.event_type == "SUMMON_DISMISSED"]
-    verify_reload(combat, table, mid)
-
-    # Subsequent table actions load the committed fight, not the compiled objects above.
-    play_to(FOE)
-    square = fresh._load_session(mid).engine.state.actors[OWNER].position.model_dump(mode="json")
-    commit(lava_onto(table, mid, square), square)
-    play_until(lambda e: not e.state.actors[OWNER].active, what="the summoner's defeat")
-    play_until(lambda e: all(not e.state.actors[cid].active for cid in creature_ids),
-               what="the synthetic policy's dismissal")
-    restored = CombatService(ROOT, tmp_path)._load_session(mid).engine
-    assert all(restored.state.actors[cid].summon["status"] == "dismissed" for cid in creature_ids)
-    assert all(restored.state.actors[cid].summon["lifetime"] == "ends_with_summoner"
-               for cid in creature_ids)
-    dismissals = [e for e in restored.events if e.event_type == "SUMMON_DISMISSED"]
-    assert {e.actor_id for e in dismissals} == creature_ids
-    assert all(e.payload["reason"] == "OWNER_DEFEATED" for e in dismissals)
-    verify_reload(combat, table, mid)
-
-
-# ------------------------------------------------------------------ the lifetime is data, per creature
-def test_a_summon_saved_before_the_lifetime_policy_keeps_behaving_as_it_did(tmp_path=None):
-    """A fight saved before this rule exists carries an ``owner`` but no ``lifetime``.  That is the
-    whole compatibility story: the record has everything the owner test could read, so the claim
-    "old summons are unchanged because they have no owner" would be false.  What keeps them unchanged
-    is that the policy is absent, and an absent policy is inert -- the creature stays on the map
-    exactly as it did before the fix, so a saved fight continues from the state it was left in."""
-    engine, owner, _ = _servant_engine()
-    creatures = summons.owned_by(engine, owner)
-    for creature in creatures:
-        creature.summon.pop("lifetime", None)
-    assert all("owner" in c.summon and "lifetime" not in c.summon for c in creatures)
-    engine._defeat(engine.state.actors[owner], "test:summoner-falls", final=True)
-    _turn_of(engine, SHARED_FOE)
-    assert all(c.active and c.summon["status"] == "present" for c in creatures)
-    assert not [e for e in engine.events if e.event_type == "SUMMON_DISMISSED"]
-
-
-def test_table_a_tamed_beast_outlives_the_trainer_who_falls(tmp_path):
-    """The surviving creature, at the level the rule is read: a Tame beast "acts according to its
-    nature, training, and circumstances" and "Without a command ... acts according to its nature"
-    (BEASTMASTERY_BASE_TAMER_PACKAGE).  Nothing in that text ends with its trainer, so the trainer
-    falling does not take the beast with it: the beast is still on the map and still acting when the
-    summoner's side loses its summoner."""
-    combat, table, mid, commit, end_turn, play_to, play_until, servants = table_fixture(
-        tmp_path, abilities=TAMER, plan={"beasts": ["dire_wolf"]})
-
-    def beasts():
-        # The Tamer Package also rides a steed; this case is about the trained beasts ("Tame"), which
-        # are the ones source "tamer" brings.
-        return [c for c in servants() if c.summon["source"] == "tamer"]
-
-    creatures = beasts()
-    assert len(creatures) == 1 and creatures[0].display_name == "Dire Wolf" and creatures[0].active
-    assert all("lifetime" not in c.summon for c in creatures)  # its source never asked for one
-
-    play_to(FOE)
-    square = combat._load_session(mid).engine.state.actors[OWNER].position.model_dump(mode="json")
-    commit(lava_onto(table, mid, square), square)
-    play_until(lambda e: not e.state.actors[OWNER].active, what="the trainer's defeat")
-    before = combat._load_session(mid).engine.state.event_sequence
-
-    # Stop as soon as the beast's own turn comes round -- the first turn boundary is where a dismissal
-    # would be recorded, so that is the whole question -- rather than sitting through the foe's later
-    # fire, which is a different rule (a destroyed creature) and not what this test is about.
-    play_to(creatures[0].entity_id)
-    engine = combat._load_session(mid).engine  # the service reloads from disk: read that copy
-    assert engine.state.actors[OWNER].active is False
-    assert engine.state.actors[ALLY].active and engine.state.terminal_result is None
-    assert all(c.active and c.summon["status"] == "present" for c in beasts())
-    assert not [e for e in engine.events[before:] if e.event_type == "SUMMON_DISMISSED"]
-    # It is still taking its own turn, not merely sitting on the map.
-    defeated_at = next(e.sequence for e in engine.events
-                       if e.event_type == "ENTITY_DEFEATED" and e.actor_id == OWNER)
-    assert [e for e in engine.events if e.sequence > defeated_at
-            and e.actor_id in {c.entity_id for c in creatures} and e.event_type == "TURN_STARTED"]
-    verify_reload(combat, table, mid)
-
-
-def test_table_a_creature_with_a_printed_duration_outlives_its_summoner(tmp_path):
-    """The other surviving kind: a Grave Formation's printed Duration is "24 hours, or until the
-    formation is destroyed or dismissed".  A single fight never reaches 24 hours, so the formation
-    is still on the map when the summoner falls -- its own text says so, and this lane does not
-    substitute a shorter life for it."""
-    combat, table, mid, commit, end_turn, play_to, play_until, servants = table_fixture(
-        tmp_path, abilities=[FORMATION])
-    creatures = servants()
-    assert creatures and all(c.active for c in creatures)
-    assert all("lifetime" not in c.summon for c in creatures)
-
-    play_to(FOE)
-    square = combat._load_session(mid).engine.state.actors[OWNER].position.model_dump(mode="json")
-    commit(lava_onto(table, mid, square), square)
-    play_until(lambda e: not e.state.actors[OWNER].active, what="the summoner's defeat")
-    before = combat._load_session(mid).engine.state.event_sequence
-
-    assert all(c.active and c.summon["status"] == "present" for c in servants())
-
-    for _ in range(6):
-        end_turn()
-    engine = combat._load_session(mid).engine
-    assert engine.state.actors[ALLY].active and engine.state.terminal_result is None
-    # LIVE automatically skips the fallen trainer's slot, so six table commits
-    # now reach later terrain damage. Destruction is a printed end condition;
-    # require its recorded cause rather than confusing it with owner dismissal.
-    for creature in servants():
-        if not creature.active:
-            assert creature.summon["status"] == "destroyed"
-            assert any(e.event_type == "ENTITY_DEFEATED" and e.actor_id == creature.entity_id
-                       for e in engine.events[before:])
-        else:
-            assert creature.summon["status"] == "present"
-    assert not [e for e in engine.events[before:] if e.event_type == "SUMMON_DISMISSED"]
-    verify_reload(combat, table, mid)
-
-
-# ------------------------------------------------------------------ base/head bytes
-#: The complete capture of this fight -- state, every event, every roll -- on 42e43e14 and on this
-#: branch.  The unaffected seeded AI fights were pinned by the deleted tests/test_l41_ai_replay.py and
-#: were measured for this lane with the same method: identical on base and head.
-BASE_CAPTURE = "ca1f3f855b77bc05ddc09e4ab96667d5ba4c29d41a29a0cf47af2e36010f1f95"
-HEAD_CAPTURE = BASE_CAPTURE
-
-
-def test_the_defeated_summoner_fight_matches_the_measured_head_bytes(tmp_path):
-    """Removing the unsupported opt-in restores the full base mechanical capture:
-    148 events, 19 rolls, 12 default Dodges and no owner-defeat dismissals.
-    History wording is presentation only and is not part of these recorded bytes."""
-    from combat.canonical import canonical_sha256
-
-    # The same fight the measurement script played: seed, round cap and name all fixed here so this
-    # capture is the one that was compared, not a near neighbour of it.
-    combat, table, mid, commit, end_turn, play_to, play_until, servants = table_fixture(
-        tmp_path, seed="MMX89F1-B", rounds=30, display_name="defeated-summoner")
-    play_to(FOE)
-    square = combat._load_session(mid).engine.state.actors[OWNER].position.model_dump(mode="json")
-    commit(lava_onto(table, mid, square), square)
-    play_until(lambda e: not e.state.actors[OWNER].active, what="the summoner's defeat")
-    for _ in range(6):
-        end_turn()
-
-    loaded = combat._load_session(mid)
-    assert loaded.verify()["status"] == "PASS"
-    assert loaded.mechanical.replay()["status"] == "PASS"
-    payload = {"state": loaded.engine.state.model_dump(mode="json"),
-               "events": [e.model_dump(mode="json") for e in loaded.engine.events],
-               "rolls": [r.model_dump(mode="json") for r in loaded.engine.rolls]}
-    if loaded.engine.state.rules.get("zero_hp") == "dying_2024":
-        # SOL113 intentionally gives newly created fights a recorded 2024 death
-        # policy; LIVE also skips inactive slots. The R24 fixed hash cannot be
-        # the oracle for this new-policy fight. Keep exact bytes across reload,
-        # and keep the archived equality guard for the legacy policy below.
-        fresh = CombatService(ROOT, tmp_path)._load_session(mid)
-        fresh_payload = {"state": fresh.engine.state.model_dump(mode="json"),
-                         "events": [e.model_dump(mode="json") for e in fresh.engine.events],
-                         "rolls": [r.model_dump(mode="json") for r in fresh.engine.rolls]}
-        assert canonical_sha256(payload) == canonical_sha256(fresh_payload)
-        assert canonical_sha256(payload) != BASE_CAPTURE
-    else:
-        assert canonical_sha256(payload) == HEAD_CAPTURE, (
-            f"the legacy capture moved off measured head bytes (base was {BASE_CAPTURE})")

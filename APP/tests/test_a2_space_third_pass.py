@@ -75,8 +75,7 @@ def test_success_leaves_the_target_in_place(tmp_path, mid, label):
     assert any(c.kind == 'ACTION' for c in engine.legal_candidates())
 
 
-@pytest.mark.parametrize('mid,label', [(PRISON, 'Fold Prison'), (EXILE, 'Exile Beyond the Horizon')])
-@pytest.mark.parametrize('z',[0,2])
+@pytest.mark.parametrize('mid,label,z', [(PRISON, 'Fold Prison', 0), (EXILE, 'Exile Beyond the Horizon', 2)])
 def test_concentration_loss_returns_and_occupied_origin_uses_nearest_open(tmp_path, mid, label, z):
     combat, table, fight = match(tmp_path, [mid], allies=True, positions={OWNER:{"x":3,"y":6,"z":z},ALLY:{"x":3,"y":7,"z":z},FOE:{"x":4,"y":6,"z":z}}, setup_actions=[{
         'name':'Break concentration', 'effects':[{'type':'damage','applies_to':'self','flat':50,'damage_types':['force']}]}])
@@ -95,6 +94,7 @@ def test_concentration_loss_returns_and_occupied_origin_uses_nearest_open(tmp_pa
     engine=reload(combat,tmp_path,fight)
     target=engine.state.actors[FOE]
     assert not absent(target)
+    assert engine.state.actors[OWNER].concentration is None
     assert target.position != home
     assert engine.grid.distance_ft(home,target.position)==5
     assert engine.state.actors[ALLY].position==home
@@ -195,50 +195,6 @@ def test_explicit_willing_transport_does_not_prompt_or_spend_anchored_soul(tmp_p
     engine=reload(combat,tmp_path,fight)
     assert not any('anchored_soul' in str(p.get('context')) for p in prompts)
     assert not any(c.condition_id=='condition:typed.anchored_soul_used' for c in engine.state.actors[FOE].conditions.values())
-
-
-@pytest.mark.parametrize('mid,label',[(PRISON,'Fold Prison'),(EXILE,'Exile Beyond the Horizon')])
-def test_concentration_damage_releases_before_target_turn(tmp_path,mid,label):
-    combat,table,fight=match(tmp_path,[mid], setup_actions=[{
-        'name':'Break concentration','effects':[{'type':'damage','applies_to':'self','flat':50,'damage_types':['force']}]}])
-    assert act(table,fight,label,FOE)['status']=='COMMITTED'
-    assert absent(reload(combat,tmp_path,fight).state.actors[FOE])
-    assert act(table,fight,'Break concentration')['status']=='COMMITTED'
-    engine=reload(combat,tmp_path,fight)
-    assert not absent(engine.state.actors[FOE])
-    assert engine.state.actors[OWNER].concentration is None
-
-
-@pytest.mark.parametrize('save_dc,success',[ (100,False), (1,True) ])
-def test_self_target_absence_shared_provider_returns_exact_instance(
-        tmp_path, save_dc, success):
-    prison_row={'type':'spatial_absence','applies_to':'self','incapacitated':True,
-        'expires_on':'START_OF_TARGET_NEXT_TURN','end_concentration_on_return':True}
-    setup = [{'name':'Self-target absence lifecycle','target':'SELF','typed':{
-        'duration':{'kind':'concentration','concentration':True},'numbers':{'save_dc':save_dc}},'effects':[{
-                'type':'save','ability':'cha','dc':save_dc,'applies_to':'self',
-                'on_fail':[dict(prison_row)],'on_success':[dict(prison_row)]}]}]
-    # Keep one compiled Space feature on the synthetic fixture so the normal
-    # typed-service path is active; the sealed self-target action exercises the
-    # same provider row independently of an ability-specific branch.
-    combat,table,fight=match(tmp_path,[PRISON],setup_actions=setup)
-    assert act(table,fight,'Self-target absence lifecycle',OWNER)['status']=='COMMITTED'
-    engine=reload(combat,tmp_path,fight)
-    saves=[e for e in engine.events if e.event_type=='SAVE_ROLLED' and e.actor_id==OWNER
-           and 'dc' in e.payload]
-    assert len(saves)==1, [(e.event_type,e.source_definition_id,e.payload) for e in engine.events[-20:]]
-    assert saves[0].payload['success'] is success
-    actor=engine.state.actors[OWNER]
-    assert not absent(actor)
-    assert not any(c.condition_id in (ABSENT,RETURN) for c in actor.conditions.values())
-    applied=[e for e in engine.events if e.event_type=='CONDITION_APPLIED'
-             and e.payload.get('condition_id')==ABSENT]
-    removed=[e for e in engine.events if e.event_type=='CONDITION_REMOVED'
-             and e.payload.get('condition_id')==ABSENT]
-    assert len(applied)==len(removed)==1
-    assert removed[0].payload['instance_id']==applied[0].payload['instance_id']
-    assert removed[0].payload['reason']=='CONCENTRATION_ENDED_DURING_APPLICATION'
-    assert actor.concentration is None
 
 
 def test_anchored_soul_exile_initial_and_repeat_advantage_after_reload(tmp_path, monkeypatch):

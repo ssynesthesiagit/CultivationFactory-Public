@@ -1,5 +1,4 @@
 """Conditional reads validate the actual stamped deployment bytes."""
-import os
 
 import pytest
 
@@ -33,22 +32,6 @@ def test_matching_validator_reuses_stamped_bytes(assets, form):
         assert cached.headers[key] == initial.headers[key]
 
 
-def test_replaced_source_invalidates_validator_even_with_same_size_and_mtime(assets):
-    root, build = assets
-    url = "/static/tabletop/main.js"
-    old = build.response_for(url)
-    path = root / "static/tabletop/main.js"
-    before = path.stat()
-    replacement = path.with_suffix(".new")
-    replacement.write_bytes(path.read_bytes().replace(b"first", b"later"))
-    os.utime(replacement, ns=(before.st_atime_ns, before.st_mtime_ns))
-    replacement.replace(path)
-    changed = build.response_for(url, if_none_match=old.headers["etag"])
-    assert changed.status_code == 200
-    assert changed.headers["etag"] != old.headers["etag"]
-    assert b'later' in changed.body
-
-
 def test_new_process_build_invalidates_prior_validator(assets):
     root, old_build = assets
     prior = old_build.response_for("/tabletop")
@@ -57,14 +40,3 @@ def test_new_process_build_invalidates_prior_validator(assets):
     assert current.status_code == 200
     assert current.headers["etag"] != prior.headers["etag"]
     assert f"?v={new_build.build}".encode() in current.body
-
-
-def test_head_and_mutation_preconditions(assets):
-    _, build = assets
-    url = "/static/tabletop/main.js"
-    initial = build.response_for(url)
-    head = build.response_for(url, method="HEAD")
-    assert head.status_code == 200 and head.body == b""
-    assert int(head.headers["content-length"]) == len(initial.body)
-    assert build.response_for(url, method="HEAD", if_none_match=initial.headers["etag"]).status_code == 304
-

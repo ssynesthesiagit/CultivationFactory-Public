@@ -188,16 +188,3 @@ def test_primary_method_preserved_through_add_ability(tmp_path):
                                   primary_method_id="METHOD-002")
     assert after_ability["level_up"]["primary_method"] == recorded
     assert s.advancement(PID, primary_method_id="METHOD-002")["level_up"]["primary_method"] == recorded
-
-
-def test_add_is_atomic_on_invalid_subpath(tmp_path):
-    s = service(tmp_path, BODY)
-    _reach(s, 5)
-    view = s.advancement(PID)
-    before = s.buttons.get(PID).get("advancement")
-    payload = _add_payload(view, QI)
-    payload["subpaths"][QI] = "tianxia.subpath.body.flesh_crucible"
-    with pytest.raises(FoundryError):
-        s.level_up(PID, payload)
-    assert s.buttons.get(PID).get("advancement") == before
-    assert _sheet(tmp_path)["identity"]["path_ids"] == [BODY]

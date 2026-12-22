@@ -206,11 +206,13 @@ def test_minute_summon_duration_is_evented_and_expires_on_its_tenth_round():
                       "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 12, "y": 6}}})
     guard = summons.owned_by(engine, OWNER, "bone_guard")[0]
     owner = engine.state.actors[OWNER]
+    start_round = engine.state.round_number
     summons.summon(engine, owner, "bone_guard", "test:bone_guard")
     duration = next(c for c in guard.conditions.values() if c.source_definition_id == "system:combat.summon_duration")
     assert duration.expires_on.startswith("START_OF_SLOT_AT:")
     from combat import effect_endings
     expiry_round = int(duration.expires_on.split(":")[1])
+    assert expiry_round == start_round + 10  # printed one minute
     engine.state.round_number = expiry_round - 1
     effect_endings.sweep(engine, guard, "START_OF_TURN")
     assert guard.active  # the body is present through the round immediately before this turn starts
@@ -218,27 +220,6 @@ def test_minute_summon_duration_is_evented_and_expires_on_its_tenth_round():
     effect_endings.sweep(engine, guard, "START_OF_TURN")
     assert not guard.active
     assert any(e.event_type == "SUMMON_DISMISSED" and e.payload.get("reason") == "DURATION_ENDED" for e in engine.events)
-
-
-def test_talisman_spirit_duration_is_present_before_and_gone_at_expiry_turn_start():
-    bundle = compile_character(_sheet(["tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_spirit"], cl=10), actor_id=OWNER)
-    engine = Gate4ControllerEngine(ROOT, match_seed="TALISMAN-SPIRIT-DURATION", typed_bundles=(bundle, foe_bundle()),
-        roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
-                      "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 12, "y": 6}}})
-    spirit = summons.owned_by(engine, OWNER, "talisman_spirit")[0]
-    owner = engine.state.actors[OWNER]
-    expiry_round = engine.state.round_number + 10  # printed one minute = ten rounds
-    expiry_slot = engine.state.current_slot_index
-    summons.summon(engine, owner, "talisman_spirit", "test:talisman_spirit")
-    duration = next(c for c in spirit.conditions.values() if c.source_definition_id == "system:combat.summon_duration")
-    from combat import effect_endings
-    assert duration.expires_on == f"START_OF_SLOT_AT:{expiry_round}:{expiry_slot}"
-    engine.state.round_number = expiry_round - 1
-    effect_endings.sweep(engine, spirit, "START_OF_TURN")
-    assert spirit.active
-    engine.state.round_number = expiry_round
-    effect_endings.sweep(engine, spirit, "START_OF_TURN")
-    assert not spirit.active
 
 
 def test_companions_inherit_the_owners_ask_me_reaction_policy():

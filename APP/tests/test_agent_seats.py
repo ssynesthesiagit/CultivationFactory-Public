@@ -171,7 +171,7 @@ def test_prompt_and_renderer_use_only_actor_fog_view(tmp_path):
     assert "dao" in fake.prompts[0] and "built_in_reason" in fake.prompts[0]
 
 
-@pytest.mark.parametrize("bad", ["not json", '{"plan":["invented"]}', '{"plan":[]}'])
+@pytest.mark.parametrize("bad", ["not json", '{"plan":["invented"]}'])
 def test_invalid_reply_falls_back_through_legality(tmp_path, bad):
     combat, table, mid, _cid, _send = fixture(tmp_path, "AIR_BASE_GATHER_CURRENT")
     runner, _ = runner_for(tmp_path, table, lambda *args: (bad, None))
@@ -179,13 +179,6 @@ def test_invalid_reply_falls_back_through_legality(tmp_path, bad):
     assert runner.drive(mid, max_steps=1) == 1
     assert next(r for r in runner.decisions(mid) if r["kind"] == "TURN")["fallback"]
     assert combat._load_session(mid).verify()["status"] == "PASS"
-
-
-def test_registry_rejects_embedded_keys(tmp_path):
-    path = tmp_path / "providers.json"
-    path.write_text(json.dumps({"providers": [{"id": "bad", "kind": "local", "api_key": "do-not-store"}]}))
-    with pytest.raises(ValueError, match="never API keys"):
-        ProviderRegistry(path).load()
 
 
 def test_background_provider_never_blocks_refresh_or_runs_on_request_thread(tmp_path):

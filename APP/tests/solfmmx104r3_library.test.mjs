@@ -10,12 +10,8 @@ const load = async name => import(new URL(name, root));
 const {renderRules, cleanRules, ruleSummary, renderTipCard, actionCardModel} = await load("rules.js");
 const {layoutText} = await load("presentation.js");
 const printed = JSON.parse(readFileSync(new URL("../authority/typed_mechanics/rules_text.json", import.meta.url), "utf8"));
-const ids = ["tianxia.path.body_refining.feature.core_tempering_expression", "TAL_UNMAKING_BLACK_TRACE"];
-// Standalone client expectations are independent of server formatting. The
-// Python service regression also pipes its real response through this renderer.
-const entries = process.argv.includes("--service") ? JSON.parse(readFileSync(0, "utf8")) :
-  ids.map(id => ({id, name: id === ids[0] ? "Core Tempering Expression" : "Black Trace",
-    text: printed[id], hover: {text: printed[id]}, status: "info"}));
+const id = "tianxia.path.body_refining.feature.core_tempering_expression";
+const entry = {id, name: "Core Tempering Expression", text: printed[id], hover: {text: printed[id]}, status: "info"};
 const document = installDOM("<body></body>");
 function h(tag, attrs, ...kids) {
   const node = document.createElement(tag);
@@ -30,10 +26,10 @@ const textOf = node => node.textContent + (node.childNodes || []).map(textOf).jo
 const find = (node, selector) => node.querySelectorAll(selector);
 const source = readFileSync(new URL("sheet.js", root), "utf8");
 const context = vm.createContext({document, h, renderRules, cleanRules, ruleSummary, layoutText, renderTipCard, actionCardModel,
-  state: {libOpen: new Set(ids), byId: new Map(), libPick: new Map()}, LIB_STATUS: {info: {cls: "", title: "", label: "Rules"}}});
+  state: {libOpen: new Set([id]), byId: new Map(), libPick: new Map()}, LIB_STATUS: {info: {cls: "", title: "", label: "Rules"}}});
 vm.runInContext(source.slice(source.indexOf("function inlineMd("), source.indexOf("function renderLibrary()")), context);
 
-for (const entry of entries) test(`library retains sections and associated rules: ${entry.name}`, () => {
+test("library retains sections and associated rules", () => {
   const node = context.libCard(entry, "");
   if (process.argv.includes("--service")) {
     const card = entry.hover.player_card;

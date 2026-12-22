@@ -89,11 +89,13 @@ def test_bone_guard_one_minute_expires_through_table_commit_reload_and_replay(tm
         if not guard.active:
             break
         _act(table, match_id)
-        loaded = CombatService(ROOT, tmp_path)._load_session(match_id)
+        loaded = table.fights.session(match_id)
         guard = loaded.engine.state.actors[guard.entity_id]
         clock = (loaded.engine.state.round_number, loaded.engine.state.current_slot_index)
         if clock < deadline:
             assert guard.active
+    loaded = CombatService(ROOT, tmp_path)._load_session(match_id)  # the expiry survives a cold reload
+    guard = loaded.engine.state.actors[guard.entity_id]
     assert not guard.active and guard.summon["status"] == "dismissed"
     assert any(event.event_type == "SUMMON_DISMISSED" and event.payload.get("reason") == "DURATION_ENDED"
                for event in loaded.engine.events)

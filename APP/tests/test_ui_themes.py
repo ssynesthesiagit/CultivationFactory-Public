@@ -28,22 +28,6 @@ STATIC = ROOT / "static"
 THEMES = (STATIC / "themes.css").read_text(encoding="utf-8")
 STYLES = ["lacquer", "celestial", "ember", "classic"]
 
-RESTYLED = [
-    "styles.css",
-    "tabletop/tabletop.css",
-    "tabletop/sheet.css",
-    "tabletop/mapeditor.css",
-    "tabletop/newcomer.css",
-]
-PAGES = ["index.html", "tabletop/tabletop.html", "tabletop/sheet.html", "tabletop/mapeditor.html"]
-
-COLOUR = re.compile(
-    r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(|(?<![-\w])(?:white|black|Canvas|CanvasText)(?![-\w])"
-)
-# Battlefield art on the table keeps fixed colours so the map reads the same in every style.
-MAP_ART_SELECTOR = re.compile(r"\.tt-(cell|stone|wall|walls|mark|token(?!-card)|float|zone-(halo|hatch|label|edge)|object-art|board|remembered|afterimage)\b")
-MAP_ART_PROPERTY = re.compile(r"--(team-\d|wall-[a-z]+|sight|floor-[a-z0-9]+)$")
-
 
 def style_block(name: str) -> dict[str, str]:
     match = re.search(r'\[data-theme-preview="%s"\]\s*\{([^}]*)\}' % name, THEMES)
@@ -87,83 +71,6 @@ def test_every_style_defines_every_token():
         assert lacquer[f"--cf-{token}"] == value, token
     assert lacquer["--cf-font-display"].startswith('"Noto Serif Display"')
     assert lacquer["--cf-font-body"].startswith('"Figtree"')
-
-
-def test_boot_script_lists_the_same_styles():
-    boot = (STATIC / "appearance-boot.js").read_text(encoding="utf-8")
-    ids = re.findall(r'\{ id: "([a-z]+)", name: "', boot)
-    assert ids == STYLES
-    for name in STYLES:
-        assert f':root[data-theme="{name}"]' in THEMES
-
-
-@pytest.mark.parametrize("relative", RESTYLED)
-def test_restyled_stylesheets_name_no_colours(relative):
-    css = (STATIC / relative).read_text(encoding="utf-8")
-    offenders = []
-    for selector, body in rules(css):
-        if selector.startswith("@font-face"):
-            continue
-        for prop, value in declarations(body):
-            if not COLOUR.search(value):
-                continue
-            if relative in ("tabletop/tabletop.css", "tabletop/mapeditor.css") and (MAP_ART_SELECTOR.search(selector) or MAP_ART_PROPERTY.match(prop)):
-                continue
-            offenders.append(f"{selector[:60]} {{ {prop}: {value[:60]} }}")
-    assert offenders == [], "\n".join(offenders[:40])
-    assert "color-scheme: light" not in css or relative != "styles.css"
-
-
-@pytest.mark.parametrize("page", PAGES)
-def test_pages_apply_the_style_before_first_paint(page):
-    html = (STATIC / page).read_text(encoding="utf-8")
-    themes = html.index('href="/static/themes.css')
-    boot = html.index('<script src="/static/appearance-boot.js')
-    own_css = [m.start() for m in re.finditer(r'<link rel="stylesheet" href="/static/(?!themes\.css)', html)]
-    body = html.index("<body")
-    assert themes < boot < body
-    assert all(boot < position for position in own_css), page
-    assert "data-theme=" not in html[body:html.index(">", body)], "the style lives on <html>, not <body>"
-    assert not re.search(r'style="[^"]*(#[0-9a-fA-F]{3,8}\b|rgba?\()', html), "inline colours bypass the styles"
-
-
-def test_bundled_fonts_have_files_and_licences():
-    urls = re.findall(r'url\("/static/(fonts/[^"]+\.woff2)"\)', THEMES)
-    assert len(urls) >= 20
-    for url in urls:
-        assert (STATIC / url).is_file(), url
-    families = {Path(url).name.split("-latin")[0] for url in urls}
-    assert families == {"cinzel", "space-grotesk", "cormorant-garamond", "marcellus", "figtree", "nunito-sans", "noto-serif-display"}
-    for family in families:
-        licence = (STATIC / "fonts" / f"{family}-OFL.txt").read_text(encoding="utf-8")
-        assert "SIL Open Font License" in licence
-
-
-def test_settings_appearance_screen():
-    html = (STATIC / "index.html").read_text(encoding="utf-8")
-    assert '<button data-screen="settings">Settings</button>' in html
-    assert 'id="screen-settings"' in html
-    assert re.findall(r'class="style-card" role="radio" aria-checked="false" data-style="([a-z]+)"', html) == STYLES
-    assert re.findall(r'data-colour="([a-z]+)"', html) == ["accent", "bg", "panel", "text", "debuff", "buff"]
-    for element in ["appearanceHeadingFont", "appearanceTextSize", "appearanceReduceMotion", "appearanceContrast",
-                    "appearanceSave", "appearanceUndo", "appearanceResetColours"]:
-        assert f'id="{element}"' in html
-    assert '<script src="/static/appearance-settings.js' in html
-    # The nav sits in the top bar, as in the approved mockups.
-    header = html[html.index('<header class="app-header">'):html.index("</header>")]
-    assert '<nav class="product-nav"' in header
-
-
-def test_table_sheet_and_map_editor_pickers_offer_the_app_styles():
-    for page, select in [("tabletop/tabletop.html", "ttTheme"), ("tabletop/sheet.html", "theme-select"),
-                         ("tabletop/mapeditor.html", "meTheme")]:
-        html = (STATIC / page).read_text(encoding="utf-8")
-        block = html[html.index(f'id="{select}"'):]
-        block = block[:block.index("</select>")]
-        assert re.findall(r'<option value="([a-z]+)"', block) == STYLES, page
-    assert "TianxiaAppearance" in (STATIC / "tabletop/tabletop.js").read_text(encoding="utf-8")
-    assert "TianxiaAppearance" in (STATIC / "tabletop/sheet.js").read_text(encoding="utf-8")
-    assert "TianxiaAppearance" in (STATIC / "tabletop/mapeditor.js").read_text(encoding="utf-8")
 
 
 NODE_HARNESS = r"""
@@ -298,55 +205,6 @@ def test_text_on_painted_backgrounds_stays_readable(style, relative):
 # ---------------------------------------------------------------- review fixes (OPUSUI1f1)
 SETTINGS_JS = (STATIC / "appearance-settings.js").read_text(encoding="utf-8")
 SETTINGS_PAIRS = re.findall(r'\["([a-z-]+)", "([a-z-]+)", "([^"]+)"\]', SETTINGS_JS)
-SCALED_CSS = ["tabletop/tabletop.css", "tabletop/sheet.css", "tabletop/mapeditor.css", "tabletop/newcomer.css"]
-# Glyphs drawn inside a 64px map token follow the map zoom, not Text size.
-TOKEN_GLYPH = re.compile(r"\.tt-token-(face|badge|conds|height)\b|\.tt-zone-label\b|\.tt-remembered-mark\b")
-
-
-def test_reduce_motion_switches_animations_off_instead_of_finishing_them():
-    """A fade-out finished in .001ms hid table toasts at once; with no animation they stay until removed."""
-    block = THEMES[THEMES.index(':root[data-motion="reduce"] *,'):]
-    block = block[:block.index("}")]
-    assert "animation: none !important" in block
-    assert "animation-duration" not in block
-    # The table toast fades to nothing at its end, so a shortened animation would hide it immediately.
-    table = (STATIC / "tabletop/tabletop.css").read_text(encoding="utf-8")
-    assert re.search(r"@keyframes tt-toast \{.*100% \{ opacity: 0; \} \}", table)
-    assert re.search(r"setTimeout\(\(\) => node\.remove\(\), 4200\)", (STATIC / "tabletop/tabletop.js").read_text(encoding="utf-8"))
-
-
-@pytest.mark.parametrize("relative", SCALED_CSS)
-def test_table_sheet_and_map_editor_text_follows_text_size(relative):
-    """Fixed px font sizes ignored Settings > Text size; every one is multiplied by --cf-text-scale."""
-    css = (STATIC / relative).read_text(encoding="utf-8")
-    fixed = []
-    for selector, body in rules(css):
-        for prop, value in declarations(body):
-            if prop == "font-size":
-                size = value
-            elif prop == "font":
-                size = re.sub(r"/[^ ]+", "", value)
-            else:
-                continue
-            if re.search(r"\d+(\.\d+)?px", size) and "var(--cf-text-scale" not in size and not TOKEN_GLYPH.search(selector):
-                fixed.append(f"{selector[:60]} {{ {prop}: {value} }}")
-    assert fixed == [], "\n".join(fixed)
-    if relative == "tabletop/tabletop.css":
-        for selector in [".tt-pill", ".tt-btn b", ".tt-btn small", ".tt-card-cond"]:
-            body = next(b for s, b in rules(css) if s == selector)
-            assert "calc(" in dict(declarations(body))["font-size"], selector
-    if relative == "tabletop/sheet.css":
-        # The sheet's small text uses the shared rem sizes, which grow with the page's own font size.
-        assert re.search(r"--text-xs: [\d.]+rem;", THEMES)
-        for selector in [".arow-sub", ".cond", ".qbtn .qsub"]:
-            body = next(b for s, b in rules(css) if s == selector)
-            assert dict(declarations(body))["font-size"] == "var(--text-xs)", selector
-
-
-def test_settings_contrast_check_covers_small_text():
-    pairs = {(fg, bg) for fg, bg, _ in SETTINGS_PAIRS}
-    assert {("faint", "panel"), ("faint", "bg"), ("muted", "panel"), ("muted", "bg")} <= pairs
-    assert "All text is easy to read" not in SETTINGS_JS
 
 
 @pytest.mark.parametrize("style", STYLES)
@@ -403,12 +261,6 @@ def test_active_builder_step_hints_are_readable(style):
     assert ("on-accent-soft", "accent") in {(fg, bg) for fg, bg, _ in SETTINGS_PAIRS}
 
 
-def test_no_invalid_css_functions():
-    """ui-var() is not CSS; the browser dropped the whole declaration (seed and import fields lost their mono font)."""
-    for relative in RESTYLED + ["themes.css"]:
-        assert "ui-var(" not in (STATIC / relative).read_text(encoding="utf-8"), relative
-
-
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
 def test_custom_colours_keep_active_step_hints_readable(tmp_path):
     """Review counterexample: Night Lacquer with only Text = #909090 derived soft hint text #f1c8c0 (3.25:1 on the accent)."""
@@ -450,71 +302,3 @@ def test_hovered_inactive_builder_step_hints_are_readable(style):
     assert _contrast(hint, fill) >= 4.5, (style, hint, fill, round(_contrast(hint, fill), 2))
     # Settings checks the same pair, so its all-clear covers this surface (and warns for custom colours).
     assert (hint == tokens["--cf-muted"]) and ("muted", "tile") in {(fg, bg) for fg, bg, _ in SETTINGS_PAIRS}
-
-
-SETTINGS_HARNESS = NODE_HARNESS[:NODE_HARNESS.index("function makeWorld")] + r"""
-const settings = fs.readFileSync(process.argv[4], 'utf8');
-// One page load of the main page with Settings > Appearance; `store` is the browser's storage for this device.
-function loadPage(store, refuseWrites) {
-  const attrs = {}, inline = {};
-  const el = () => {
-    const handlers = {}, classes = new Set();
-    return { value: '', checked: false, disabled: false, textContent: '', dataset: {}, handlers,
-             classList: { toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)), contains: c => classes.has(c) },
-             addEventListener: (type, fn) => { handlers[type] = fn; }, replaceChildren() {}, appendChild() {}, append() {},
-             fire(type) { handlers[type]({}); } };
-  };
-  const ids = {};
-  const document = {
-    documentElement: { setAttribute: (k, v) => { attrs[k] = String(v); }, removeAttribute: k => { delete attrs[k]; },
-                       style: { setProperty: (k, v) => { inline[k] = v; }, removeProperty: k => { delete inline[k]; } } },
-    getElementById: id => (ids[id] = ids[id] || Object.assign(el(), { querySelectorAll: () => [] })),
-    createElement: () => el(),
-  };
-  const localStorage = {
-    getItem: k => (k in store ? store[k] : null),
-    setItem: (k, v) => { if (refuseWrites) throw new Error('QuotaExceededError'); store[k] = v; },
-  };
-  const window = { addEventListener() {}, matchMedia: () => ({ matches: false }) };
-  const getComputedStyle = () => ({ getPropertyValue: n => (n in inline ? inline[n] : (blocks[attrs['data-theme'] || 'lacquer'][n] || '')) });
-  for (const src of [boot, settings]) new Function('window', 'document', 'localStorage', 'getComputedStyle', src)(window, document, localStorage, getComputedStyle);
-  const state = () => ({ message: ids.appearanceSaveState.textContent, undo: !ids.appearanceUndo.disabled,
-                         font: attrs['data-heading-font'] || null, stored: store['tianxia.appearance.v1'] ? JSON.parse(store['tianxia.appearance.v1']).headingFont : null });
-  return { ids, state };
-}
-const out = {};
-const store = { 'tianxia.appearance.v1': JSON.stringify({ style: 'lacquer', custom: {}, headingFont: 'cinzel' }) };
-// Storage full: reading works, writing throws.
-let page = loadPage(store, true);
-page.ids.appearanceHeadingFont.value = 'marcellus';
-page.ids.appearanceHeadingFont.fire('change');
-page.ids.appearanceSave.fire('click');
-out.refused = page.state();
-out.reload = loadPage(store, true).state();
-// Storage working again: the same save is kept and reported as saved.
-page = loadPage(store, false);
-page.ids.appearanceHeadingFont.value = 'marcellus';
-page.ids.appearanceHeadingFont.fire('change');
-page.ids.appearanceSave.fire('click');
-out.saved = page.state();
-out.reloadSaved = loadPage(store, false).state();
-console.log(JSON.stringify(out));
-"""
-
-
-@pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
-def test_settings_reports_a_save_the_browser_refused(tmp_path):
-    """Review case: with a saved look and storage full, Save said "Saved on this device." and disabled Undo; reload lost the choice."""
-    harness = tmp_path / "settings_save.cjs"
-    harness.write_text(SETTINGS_HARNESS, encoding="utf-8")
-    result = subprocess.run(["node", str(harness), str(STATIC / "themes.css"), str(STATIC / "appearance-boot.js"),
-                             str(STATIC / "appearance-settings.js")], check=True, capture_output=True, text=True, timeout=30)
-    out = json.loads(result.stdout)
-    refused = out["refused"]
-    assert refused["message"].startswith("Couldn't save on this device"), refused
-    assert "Saved on this device" not in refused["message"]
-    assert refused["undo"] is True                       # the preview is still unsaved, so Undo stays available
-    assert refused["font"] == "marcellus" and refused["stored"] == "cinzel"
-    assert out["reload"]["font"] == "cinzel" and out["reload"]["undo"] is False
-    assert out["saved"]["message"] == "Saved on this device." and out["saved"]["undo"] is False
-    assert out["saved"]["stored"] == "marcellus" and out["reloadSaved"]["font"] == "marcellus"

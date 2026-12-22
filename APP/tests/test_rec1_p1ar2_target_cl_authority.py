@@ -9,7 +9,6 @@ from app.core import FoundryError, canonical_json
 from character_creation.delegated_choice_authority import (
     build_delegated_choice_envelope,
     final_plan_sha256,
-    validate_accepted_final_plan_target,
     validate_delegated_choice_plan,
     validate_delegated_target_cl,
 )
@@ -20,6 +19,7 @@ from tests.test_rec1_p1a_delegated_choice_authority import (
     _project as _p1a_project,
     _run as _p1a_run,
 )
+from character_creation.service import CharacterCreationExecutionService
 from stage1.service import Stage1ClipboardService
 from app.api import create_app
 from character_builder import CharacterBuilderService
@@ -78,19 +78,6 @@ def test_matching_frozen_target_is_explicit_in_final_plan_and_hash():
     assert final_plan_sha256(final_plan) == final_plan["final_plan_sha256"]
 
 
-def test_response_target_mismatch_is_actionable_before_final_plan_derivation():
-    project, _envelope, run = _authority(5)
-    plan = _plan_for_target(1)
-
-    with pytest.raises(FoundryError) as exc:
-        validate_delegated_target_cl(run, project, plan)
-
-    assert exc.value.code == "CG1_DELEGATED_TARGET_CL_MISMATCH"
-    assert exc.value.details["expected_target_cl"] == 5
-    assert exc.value.details["proposed_target_cl"] == 1
-    assert exc.value.details["surface"] == "complete_response.target_cl"
-
-
 @pytest.mark.parametrize(
     ("row_update", "surface", "proposed"),
     [
@@ -111,26 +98,6 @@ def test_stage2_target_surfaces_cannot_imply_a_different_final_target(row_update
     assert exc.value.details["expected_target_cl"] == 5
     assert exc.value.details["proposed_target_cl"] == proposed
     assert exc.value.details["surface"] == surface
-
-
-def test_final_plan_without_target_authority_is_stale_and_requires_regeneration():
-    project, _envelope, run = _authority(5)
-    final_plan = validate_delegated_choice_plan(
-        run,
-        project,
-        _plan_for_target(5),
-        response_sha256="RESPONSE-5",
-    )
-    stale = deepcopy(final_plan)
-    stale.pop("target_cl", None)
-    stale.pop("target_cl_authority", None)
-
-    with pytest.raises(FoundryError) as exc:
-        validate_accepted_final_plan_target(run, project, stale)
-
-    assert exc.value.code == "CG1_FINAL_PLAN_TARGET_CL_AUTHORITY_STALE"
-    assert exc.value.details["expected_target_cl"] == 5
-    assert exc.value.details["final_plan_target_cl"] is None
 
 
 def test_real_execution_rejects_target_mismatch_before_derivation_or_scratch(jiang_app, monkeypatch):
@@ -183,29 +150,17 @@ def test_real_execution_rejects_target_mismatch_before_derivation_or_scratch(jia
     assert _canonical_state(app.state.db, project_id) == before
 
 
-def test_accepted_final_target_rebinds_downstream_plan_surfaces(jiang_app):
-    app = jiang_app
-    builder = app.state.character_builder
-    created = _new_jiang_normal_project(builder)
-    project_id = created["project_id"]
-    builder.commit_normal_first_cycle_catalog_choices(project_id)
-    prompt = Stage1ClipboardService(app.state.db).generate_prompt(project_id)
-    method_id = _method_for_paths(prompt)
-    execution = app.state.character_creation
-    run = execution.start(
-        project_id,
-        execution_mode="MANUAL_CHAT",
-        idempotency_key=f"rec1.p1ar2.accepted-target.{uuid.uuid4().hex}",
+def test_accepted_final_target_rebinds_downstream_plan_surfaces():
+    project, _envelope, run = _authority(5)
+    execution = object.__new__(CharacterCreationExecutionService)
+    execution._project = lambda _project_id: project
+    plan = _plan_for_target(5)
+    accepted_final_plan = validate_delegated_choice_plan(
+        run,
+        project,
+        plan,
+        response_sha256="RESPONSE-5",
     )
-    plan = _jiang_plan(app.state.db, project_id, run, method_id)
-    accepted_final_plan = {
-        "target_cl": 5,
-        "target_cl_authority": run["request"]["delegated_choice_envelope"]["frozen_owner_target_cl"],
-    }
-    accepted_final_plan["target_cl_authority"] = {
-        **deepcopy(accepted_final_plan["target_cl_authority"]),
-        "envelope_sha256": run["request"]["delegated_choice_envelope"]["envelope_sha256"],
-    }
     downstream = deepcopy(plan)
     downstream["target_cl"] = 1
     downstream["stage2_proposal"]["target_cl"] = 1

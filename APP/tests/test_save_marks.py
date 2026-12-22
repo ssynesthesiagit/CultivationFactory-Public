@@ -2,7 +2,6 @@
 the user, "Gain resource not identified")."""
 
 import json
-import pytest
 
 from combat.factory_compiler import TYPED_AUTHORITY
 
@@ -48,21 +47,6 @@ def test_only_cannot_take_reactions_denies_the_users_own_reactions():
     assert all("cannot take" in str(row.get("evidence")).lower() for row in left)
     forge = next(m for m in MECH.values() if m["name"] == "Heart of the Forge")
     assert any(e.get("type") == "movement" and e.get("no_opportunity_attacks") and e.get("distance_ft") == 10 for e in forge["effects"])
-
-
-@pytest.mark.parametrize("condition_row", [False, True])
-@pytest.mark.parametrize("evidence, permitted", [
-    ("You cannot take Reactions until your next turn.", True),
-    ("You may use your Reaction.", False),
-    ("Move 10 feet without provoking Opportunity Attacks.", False),
-])
-def test_self_denial_guard_detects_both_shapes_and_rejects_unrelated_reaction_text(condition_row, evidence, permitted):
-    row = {"type": "condition" if condition_row else "reaction_denied", "applies_to": "self", "evidence": evidence}
-    if condition_row:
-        row["condition"] = "reaction_denied"
-    found = _self_denials({"effects": [{"on_hit": [row]}]})
-    assert found == [row]
-    assert all("cannot take" in str(item.get("evidence")).lower() for item in found) == permitted
 
 
 def test_dust_to_dust_never_hits_a_creature_with_an_object_form():

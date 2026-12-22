@@ -63,19 +63,6 @@ def test_meaningful_intervention_resets_segment_without_mutation(boundary):
     assert engine.events == [move, stop]
 
 
-def test_old_context_and_movement_only_domain_remain_usable():
-    from tests.test_combat_gate4_controller import engine, choose
-    from tests.generic_reactions_support import FOE
-    _, ctx = choose(engine('L21-OLD-CONTEXT'), FOE)
-    payload = ctx.model_dump(mode='json')
-    payload.pop('movement_endpoints', None)
-    legacy = DecisionContext.model_validate(payload)
-    assert 'movement_endpoints' not in legacy.model_dump(mode='json')
-    move = next(c for c in ctx.legal_candidates if c.kind == 'MOVE')
-    only_move = ctx.model_copy(update={'legal_candidates': (move,), 'movement_endpoints': (move.destination,)})
-    assert LocalDeterministicController().choose_primary_action(only_move).intent.candidate_id == move.candidate_id
-
-
 def test_table_ai_plateau_does_not_revisit_endpoints_and_reload_keeps_history(tmp_path):
     # Start out of melee range so the AI has a reason to move before attacking.
     combat, table, mid = table_fight(tmp_path, [], ally_talents=[],

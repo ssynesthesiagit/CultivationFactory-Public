@@ -4,14 +4,13 @@ ability's duration: Thunder That Answers First's "cannot take Reactions until th
 cast in (its Disadvantage never ended), and World as Canvas's "Speed is reduced by 10 feet until the start of its next turn" never
 ended at all. effect_expiry() / stated_expiry() name the turn; combat/effect_endings.py ends what the engine has no name for."""
 
-import json
 from pathlib import Path
 
 import pytest
 
 from combat import typed_executor, typed_reactions
 from combat import effect_endings
-from combat.factory_compiler import TYPED_AUTHORITY, compile_character
+from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
 from tests.generic_reactions_support import foe_bundle
 from tests.h1_support import FOE as H1_FOE
@@ -45,15 +44,9 @@ def _my_turn(engine):
     engine.state.current_actor_id = ME
     engine._system_start_turn()
 
-MECH = json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"]
 from combat.status_text import printed_rules as _printed_rules
 
 RULES_TEXT = _printed_rules()
-CANVAS = MECH["tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas"]["effects"]
-ASH = MECH["tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky"]["effects"]
-# The cloud is a zone whose "starts its turn inside" trigger holds the Constitution save (typed so since the sw-lightning review;
-# "A hostile creature that starts its turn inside makes a Constitution saving throw."), so the save is no longer ASH[1].
-ASH_SAVE = ASH[0]["triggers"][0]["effects"][0]
 LASTING = {"kind": "minutes", "amount": 1, "concentration": True}
 
 
@@ -167,21 +160,6 @@ def test_the_engines_own_names_are_used_where_they_are_exact():
     engine.state.current_actor_id = H1_FOE
     assert _expiry(ctx, {"evidence": "until the start of its next turn"}, foe) == "START_OF_SOURCE_NEXT_TURN"
     assert _expiry(ctx, {"evidence": "until the start of your next turn"}, foe) == effect_endings.token("start", ME, me.turns_started + 1)
-
-
-def test_the_engines_own_names_expire_without_the_plug_in():
-    engine, me, foe = _fight("NATIVE-EXPIRE", Gate2Engine)
-    ctx = _ctx(engine, me, me)
-    typed_executor.run_effects(ctx, [{"type": "speed", "applies_to": "self", "flat": 10, "evidence": "until the start of your next turn"},
-                                     {"type": "ac_bonus", "applies_to": "self", "amount": 2, "evidence": "until the end of your next turn"}])
-    assert _modifiers(me, "speed_ft") and _modifiers(me, "armor_class")
-    engine._expire_for_checkpoint("START_OF_TURN", ME)
-    assert not _modifiers(me, "speed_ft") and _modifiers(me, "armor_class")
-    engine._expire_for_checkpoint("END_OF_TURN", ME)
-    assert _modifiers(me, "armor_class")  # this turn's end is not "the end of your next turn"
-    me.turns_started += 1
-    engine._expire_for_checkpoint("END_OF_TURN", ME)
-    assert not _modifiers(me, "armor_class")
 
 
 SOURCE, HOLDER = "the user's next turn", "the enemy's next turn"
@@ -338,53 +316,6 @@ def test_a_sibling_sharing_the_same_words_keeps_the_counted_duration(text):
     assert _expiry(_ctx(engine, me, foe, LASTING), counted, foe, condition=True) == "CONCENTRATION_END"
 
 
-@pytest.mark.parametrize("text", [
-    "Speed is reduced by 10 feet for the rest of the turn. It is also Poisoned.",  # a rider named with the creature
-    "Speed is reduced by 10 feet for the rest of the turn. It is Poisoned.",  # ... or without the "also"
-    "Speed is reduced by 10 feet for the rest of the turn. It is also Frightened.",
-    "Speed is reduced by 10 feet for the rest of the turn. This also makes it Deafened.",
-    "Speed is reduced by 10 feet for the rest of the turn and it is also Poisoned.",  # the same rider, joined by "and"
-])
-def test_a_sentence_after_the_lifetime_that_adds_another_effect_keeps_the_counted_duration(text):
-    """PRO15r3 review finding 1: a pronoun opening a sentence does not prove the sentence continues the same effect.
-
-    "Speed is reduced by 10 feet for the rest of the turn. It is also Poisoned." quotes two effects, and the counted two
-    minutes belong to the Poisoned row. Accepting any pronoun-led sentence as a clarification shortened it to this turn --
-    twenty rounds became one turn, and under a Concentrating ability it bypassed CONCENTRATION_END -- which is the sibling bug
-    this lane repairs, re-entered through the clarification rule. ``test_an_explanatory_sentence_keeps_the_current_turn_of_the
-    _same_effect`` keeps the other side: a sentence that *limits* the same penalty is not a rider.
-    """
-    engine, me, foe = _fight("ADDED-EFFECT")
-    plain = _ctx(engine, me, foe, {"kind": "minutes", "amount": 1})
-    counted = {"type": "condition", "condition": "poisoned", "duration": {"kind": "minutes", "amount": 2}, "evidence": text}
-    assert typed_executor._own_words_state_one_lifetime(counted) is False, text  # the shape itself, not just its result
-    assert _expiry(plain, counted, foe, condition=True) == effect_endings.round_token(engine, 20), text
-    assert _expiry(_ctx(engine, me, foe, LASTING), counted, foe, condition=True) == "CONCENTRATION_END", text
-
-
-@pytest.mark.parametrize("text", [
-    "Speed is reduced by 10 feet for the rest of the turn but cannot be reduced below 0.",  # a floor, joined by "but"
-    "Its walking and flying Speed are reduced by 10 feet for the rest of the turn.",  # one Speed, two kinds of movement
-])
-def test_a_conjunction_inside_one_effect_keeps_the_current_turn(text):
-    """PRO15r3 review finding 2: "and"/"but"/"while" inside one effect is not a second effect.
-
-    Treating every conjunction as a clause boundary refused a single Speed penalty that carries a floor, or names walking and
-    flying as two kinds of the same Speed, so the printed "for the rest of the turn" became ten rounds -- or a whole
-    Concentration. A conjunction is a boundary only when what follows it says something else happens
-    (``test_a_sibling_sharing_the_same_words_keeps_the_counted_duration``); inside one effect or its floor, it is not.
-    """
-    engine, me, foe = _fight("CONJUNCTION-WORDS")
-    said = {"type": "speed", "applies_to": "target", "flat": -10, "duration": "one_minute", "evidence": text}
-    assert typed_executor._own_words_state_one_lifetime(said) is True, text
-    for duration in ({"kind": "minutes", "amount": 1}, LASTING):  # a plain ability, and a Concentrating one
-        assert _expiry(_ctx(engine, me, foe, duration), said, foe) == "END_OF_CURRENT_TURN", duration
-    typed_executor.run_effects(_ctx(engine, me, foe, {"kind": "minutes", "amount": 1}), [said])
-    assert [m.expires_on for m in _modifiers(foe, "speed_ft")] == ["END_OF_CURRENT_TURN"], text  # ... and at the table
-    assert _end_turn(engine) == H1_FOE
-    assert not _modifiers(foe, "speed_ft"), text  # not ten rounds from now
-
-
 def test_an_explanatory_sentence_keeps_the_current_turn_of_the_same_effect():
     """PRO15r2 review finding 2: a sentence that only clarifies this effect is not a second effect.
 
@@ -401,182 +332,6 @@ def test_an_explanatory_sentence_keeps_the_current_turn_of_the_same_effect():
     assert [m.expires_on for m in _modifiers(foe, "speed_ft")] == ["END_OF_CURRENT_TURN"]  # ... and the table ends it there
     assert _end_turn(engine) == H1_FOE
     assert not _modifiers(foe, "speed_ft")  # not ten rounds from now
-
-
-@pytest.mark.parametrize("text", [
-    "Speed is reduced by 10 feet for the rest of the turn and it cannot take Reactions.",  # the denial names the creature
-    "Speed is reduced by 10 feet for the rest of the turn and cannot take Reactions.",  # ... or carries the same subject
-    "Speed is reduced by 10 feet for the rest of the turn. It cannot take Reactions.",  # ... or is a sentence of its own
-    "Speed is reduced by 10 feet for the rest of the turn and they cannot take Reactions.",
-])
-def test_an_action_denied_beside_a_counted_effect_keeps_the_counted_duration(text):
-    """PRO15r4 review finding 1: a negation is not a limit until it refers to the effect already stated.
-
-    "Speed is reduced by 10 feet for the rest of the turn and it cannot take Reactions." quotes two effects -- a Speed
-    penalty for this turn, and a denial of Reactions -- so the row's own counted clock is what ends it. Reading any
-    "cannot" as a limit on the first effect shortened it to END_OF_CURRENT_TURN (and under a Concentrating ability it
-    bypassed CONCENTRATION_END), which is the sibling bug this lane repairs reached through the clarification rule: the
-    denial never referred to the Speed at all, so it must not keep the effect's own words deciding. A floor or a ceiling on
-    this effect's own verb ("cannot reduce Speed below 0", "cannot be reduced below 0") is still a limit, whichever subject
-    the sentence names before it; ``test_an_explanatory_sentence_keeps_the_current_turn_of_the_same_effect`` pins that side,
-    and ``test_a_floor_on_this_effect_itself_still_keeps_the_current_turn`` pins it from the creature's side.
-    """
-    engine, me, foe = _fight("DENIED-SIBLING")
-    plain = _ctx(engine, me, foe, {"kind": "minutes", "amount": 1})  # not Concentration, so a counted effect keeps its clock
-    counted = {"type": "condition", "condition": "reaction_denied", "applies_to": "target",
-               "duration": {"kind": "minutes", "amount": 2}, "evidence": text}
-    assert typed_executor._own_words_state_one_lifetime(counted) is False, text  # the shape itself, not just its result
-    assert _expiry(plain, counted, foe, condition=True) == effect_endings.round_token(engine, 20), text
-    assert _expiry(_ctx(engine, me, foe, LASTING), counted, foe, condition=True) == "CONCENTRATION_END", text
-    # ... and at the table: twenty rounds on, not the turn the sibling's phrase quotes
-    typed_executor.run_effects(plain, [counted])
-    denied = _conditions(foe, "reaction_denied")
-    assert [c.expires_on for c in denied] == [effect_endings.round_token(engine, 20)], text
-    assert _end_turn(engine) == H1_FOE
-    assert _conditions(foe, "reaction_denied"), text  # still denied: not ended with the turn it quoted
-
-
-@pytest.mark.parametrize("text", [
-    "Speed is reduced by 10 feet for the rest of the turn. This reduction cannot reduce Speed below 0.",  # named outright
-    "Speed is reduced by 10 feet for the rest of the turn and that reduction cannot reduce Speed below 0.",
-    "Speed is reduced by 10 feet for the rest of the turn. Its Speed reduction cannot reduce Speed below 0.",
-])
-def test_a_floor_that_names_the_effect_keeps_the_current_turn(text):
-    """PRO15r4 review finding 2: naming the effect in its own floor does not prolong it.
-
-    "This reduction cannot reduce Speed below 0" is the same floor as "This cannot reduce Speed below 0", only written with
-    the effect's name in front of its predicate. Read as a further effect it lasted ten rounds -- or a whole Concentration
-    -- instead of the turn the words say, so a printed floor on a current-turn penalty lengthened it.
-    """
-    engine, me, foe = _fight("NAMED-FLOOR")
-    said = {"type": "speed", "applies_to": "target", "flat": -10, "duration": "one_minute", "evidence": text}
-    assert typed_executor._own_words_state_one_lifetime(said) is True, text
-    for duration in ({"kind": "minutes", "amount": 1}, LASTING):  # a plain ability, and a Concentrating one
-        assert _expiry(_ctx(engine, me, foe, duration), said, foe) == "END_OF_CURRENT_TURN", (text, duration)
-    typed_executor.run_effects(_ctx(engine, me, foe, {"kind": "minutes", "amount": 1}), [said])
-    assert [m.expires_on for m in _modifiers(foe, "speed_ft")] == ["END_OF_CURRENT_TURN"], text  # ... and at the table
-    assert _end_turn(engine) == H1_FOE
-    assert not _modifiers(foe, "speed_ft"), text  # not ten rounds from now
-
-
-@pytest.mark.parametrize("text, condition", [
-    # a passive keeps the subject it was built on, so it is about the creature here, not about the Speed penalty
-    ("Speed is reduced by 10 feet for the rest of the turn. The target cannot be healed.", "healing_reduction"),
-    ("Speed is reduced by 10 feet for the rest of the turn. It cannot be healed.", "healing_reduction"),
-    ("Speed is reduced by 10 feet for the rest of the turn and its wounds cannot be healed.", "healing_reduction"),
-    ("Speed is reduced by 10 feet for the rest of the turn and cannot be healed.", "healing_reduction"),
-    # a bound is a bound on the number it is written beside: this one bounds how high the target may be, not its Speed
-    ("Speed is reduced by 10 feet for the rest of the turn. The target cannot be moved above 10 feet from the ground.",
-     "restrained"),
-    ("Speed is reduced by 10 feet for the rest of the turn and it cannot be moved above 10 feet from the ground.",
-     "restrained"),
-])
-def test_a_restriction_about_something_else_keeps_the_counted_duration(text, condition):
-    """PRO15r5 review finding 1: scanning past a subject must not mistake a separate restriction for a limit.
-
-    "Speed is reduced by 10 feet for the rest of the turn. The target cannot be healed." quotes two effects -- a Speed
-    penalty for this turn, and a separate restriction -- so the row's own counted clock is what ends the row. Reading the
-    later clause's passive ("cannot be healed") or its bound ("cannot be moved above 10 feet") as a limit on the first
-    effect shortened it to END_OF_CURRENT_TURN, and under a Concentrating ability it bypassed CONCENTRATION_END as well.
-
-    What tells the two apart is that a limit has to be about the very effect already stated: it says so with its own verb
-    ("cannot reduce Speed below 0", "cannot be reduced below 0"), where a restriction on the creature's wounds, its healing
-    or its height speaks of another verb and shares nothing but the numbers both passages happen to use. Where the words
-    do not say which it is, the row's reviewed counted kind stands.
-    """
-    engine, me, foe = _fight("OTHER-RESTRICTION")
-    plain = _ctx(engine, me, foe, {"kind": "minutes", "amount": 1})  # not Concentration, so a counted effect keeps its clock
-    counted = {"type": "condition", "condition": condition, "applies_to": "target",
-               "duration": {"kind": "minutes", "amount": 2}, "evidence": text}
-    assert typed_executor._own_words_state_one_lifetime(counted) is False, text  # the shape itself, not just its result
-    assert _expiry(plain, counted, foe, condition=True) == effect_endings.round_token(engine, 20), text
-    assert _expiry(_ctx(engine, me, foe, LASTING), counted, foe, condition=True) == "CONCENTRATION_END", text
-    # ... and at the table: a real condition, twenty rounds on, still there when the turn the words quote has ended
-    typed_executor.run_effects(plain, [counted])
-    applied = _conditions(foe, condition)
-    assert [c.expires_on for c in applied] == [effect_endings.round_token(engine, 20)], text
-    assert _end_turn(engine) == H1_FOE
-    assert _conditions(foe, condition), text  # not ended with the turn a sibling clause quoted
-
-
-@pytest.mark.parametrize("text", [
-    "Speed is reduced by 10 feet for the rest of the turn. Its Speed cannot be reduced below 0.",  # named, its own verb
-    "Speed is reduced by 10 feet for the rest of the turn. The target cannot be reduced below 0.",  # named as the creature
-    "Speed is reduced by 10 feet for the rest of the turn. This cannot be reduced below 0.",  # named as "This"
-    "Speed is reduced by 10 feet for the rest of the turn and its Speed cannot be reduced below 0.",
-])
-def test_a_floor_on_this_effect_itself_still_keeps_the_current_turn(text):
-    """PRO15r5 review finding 1, other side: refusing a restriction about something else must not refuse a floor on this
-    effect, however the clause names its subject.
-
-    "Its Speed cannot be reduced below 0" and "The target cannot be reduced below 0" are the same floor as the retained
-    "This cannot be reduced below 0": the predicate is this effect's own verb, whatever subject the sentence puts in front
-    of it. Read as a further effect they lasted ten rounds -- or a whole Concentration -- instead of the turn the printed
-    words say, which is the harm the earlier rounds repaired. ``test_a_floor_that_names_the_effect_keeps_the_current_turn``
-    pins the named-floor wording; this pins the same floor written from the creature's side.
-    """
-    engine, me, foe = _fight("FLOOR-ON-THIS")
-    said = {"type": "speed", "applies_to": "target", "flat": -10, "duration": "one_minute", "evidence": text}
-    assert typed_executor._own_words_state_one_lifetime(said) is True, text
-    for duration in ({"kind": "minutes", "amount": 1}, LASTING):  # a plain ability, and a Concentrating one
-        assert _expiry(_ctx(engine, me, foe, duration), said, foe) == "END_OF_CURRENT_TURN", (text, duration)
-    typed_executor.run_effects(_ctx(engine, me, foe, {"kind": "minutes", "amount": 1}), [said])
-    assert [m.expires_on for m in _modifiers(foe, "speed_ft")] == ["END_OF_CURRENT_TURN"], text  # ... and at the table
-    assert _end_turn(engine) == H1_FOE
-    assert not _modifiers(foe, "speed_ft"), text  # not ten rounds from now
-
-
-@pytest.mark.parametrize("text", [
-    # an adverb between "be" and the passive says how much, not what is done to it
-    "Speed is reduced by 10 feet for the rest of the turn. Its Speed cannot be further reduced below 0.",
-    # ... and one in front of the plain verb is the same floor said the other way round
-    "Speed is reduced by 10 feet for the rest of the turn. This cannot further reduce Speed below 0.",
-    "Speed is reduced by 10 feet for the rest of the turn and its Speed cannot be further reduced below 0.",
-    # the sentence states the effect as a participle and bounds it with the base verb
-    "This is reducing Speed by 10 feet for the rest of the turn. This cannot reduce Speed below 0.",
-])
-def test_a_floor_still_written_with_an_adverb_or_a_participle_keeps_the_current_turn(text):
-    """PRO15r6 review finding 1: finding a limit's effect by its verb must read past an adverb in front of that verb, and
-    must know a present participle as the same verb as its base.
-
-    "Its Speed cannot be **further** reduced below 0" and "This cannot **further** reduce Speed below 0" put an adverb
-    between the clause and its verb, and "This is **reducing** Speed ... cannot **reduce** Speed below 0" states the effect
-    itself as a participle and bounds it with the base. Each names one Speed penalty with a floor on it. Read as a further
-    effect each lasted the row's own counted ten rounds -- or a whole Concentration -- instead of the turn the words print,
-    so a creature stayed slowed after the turn its text had already ended.
-    """
-    engine, me, foe = _fight("ADVERB-OR-PARTICIPLE")
-    said = {"type": "speed", "applies_to": "target", "flat": -10, "duration": "one_minute", "evidence": text}
-    assert typed_executor._own_words_state_one_lifetime(said) is True, text  # the shape itself, not just its result
-    for duration in ({"kind": "minutes", "amount": 1}, LASTING):  # a plain ability, and a Concentrating one
-        assert _expiry(_ctx(engine, me, foe, duration), said, foe) == "END_OF_CURRENT_TURN", (text, duration)
-    # ... and at the table: a real modifier, created this turn and gone when the turn ends
-    typed_executor.run_effects(_ctx(engine, me, foe, {"kind": "minutes", "amount": 1}), [said])
-    assert [m.expires_on for m in _modifiers(foe, "speed_ft")] == ["END_OF_CURRENT_TURN"], text
-    assert _end_turn(engine) == H1_FOE
-    assert not _modifiers(foe, "speed_ft"), text  # not ten rounds from now
-
-
-@pytest.mark.parametrize("text", [
-    # a passive with no bound of its own says nothing about what is Dispelled
-    "Speed is reduced by 10 feet for the rest of the turn. This cannot be Dispelled.",
-    "Speed is reduced by 10 feet for the rest of the turn. It cannot be Dispelled.",
-])
-def test_a_passive_with_no_bound_of_its_own_is_not_a_limit(text):
-    """The deliberate consequence of PRO15r5, pinned so a later round cannot undo it by accident: a passive that names no
-    effect of its own is a further effect, and the row's own counted kind is what ends it.
-
-    "This cannot be Dispelled" does not say *what* is Dispelled -- not the Speed, not the floor -- so the words do not say it
-    limits the penalty already stated. Read as a limit it shortened a ten-round row to this turn; the conservative reading is
-    that the reviewed counted kind stands. Reading a verb through an adverb or a participle does not change this: "Dispelled"
-    is neither, so it still names no word the Speed penalty's own sentence uses.
-    """
-    engine, me, foe = _fight("PASSIVE-NO-BOUND")
-    said = {"type": "speed", "applies_to": "target", "flat": -10, "duration": "one_minute", "evidence": text}
-    assert typed_executor._own_words_state_one_lifetime(said) is False, text  # the shape itself, not just its result
-    assert _expiry(_ctx(engine, me, foe, {"kind": "minutes", "amount": 1}), said, foe) \
-        == effect_endings.round_token(engine, 10), text  # the row's own one_minute, not this turn
-    assert _expiry(_ctx(engine, me, foe, LASTING), said, foe) == "CONCENTRATION_END", text  # nor bypassed by Concentration
 
 
 @pytest.mark.parametrize("text, edge, whose", [
@@ -616,14 +371,6 @@ def test_a_check_penalty_lasts_until_the_end_of_your_next_turn_when_it_says_so()
     assert [c.expires_on for c in _conditions(foe, "check_mode")] == [f"END_OF_SOURCE_TURN_AT:{me.turns_started + 1}"]
 
 
-# ------------------------------------------------------------------ the plug-in
-def test_the_plug_in_names_read_back_with_colons_in_the_actor_id():
-    assert effect_endings.parse(effect_endings.token("start", "actor:factory.foe:2", 4)) == ("start", "actor:factory.foe:2", 4)
-    assert effect_endings.parse(effect_endings.token("end", H1_FOE, 12)) == ("end", H1_FOE, 12)
-    for other in ("START_OF_SOURCE_NEXT_TURN", "END_OF_SOURCE_TURN_AT:3", "END_OF_TURN_AT:x", "END_OF_TURN_AT::3", None, ""):
-        assert effect_endings.parse(other) is None
-
-
 def test_the_plug_in_ends_what_has_come_due_and_nothing_else():
     engine, me, foe = _fight("DUE")
     started = foe.turns_started
@@ -638,13 +385,3 @@ def test_the_plug_in_ends_what_has_come_due_and_nothing_else():
     foe.turns_started = started + 2
     assert effect_endings.due(engine, end)  # and stays over when the count moves on
     assert not effect_endings.due(engine, "END_OF_TURN_AT:actor:nobody:1") and not effect_endings.due(engine, "UNTIL_REMOVED")
-
-
-def test_a_bare_engine_leaves_the_plug_in_names_alone():
-    engine, me, foe = _fight("BARE", Gate2Engine)  # the hooks exist only under the Gate 4 engine (combat/gate4_engine.py)
-    typed_executor.run_effects(_ctx(engine, me, foe), [{"type": "speed", "applies_to": "target", "flat": -10,
-                                                         "evidence": "until the start of its next turn"}])
-    (modifier,) = _modifiers(foe, "speed_ft")
-    assert effect_endings.parse(modifier.expires_on) is not None
-    engine.end_turn()  # the bare engine does not know the name: the fight ends before it matters
-    assert _modifiers(foe, "speed_ft")

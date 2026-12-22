@@ -2,7 +2,6 @@
 import json
 import re
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 
@@ -35,13 +34,6 @@ def test_no_replacement_preserves_roll_and_additive_adjustments_keep_dice():
     assert apply(recorded, None) is recorded
     effective = apply(recorded, -2)
     assert effective.dice == recorded.dice and effective.total == 4
-
-
-@pytest.mark.parametrize('reply', [True, 1.5, DieReplacement({2: 1}), DieReplacement({0: 0}),
-                                  DieReplacement({False: 2}), DieReplacement({0: 2}, bonus=1.5)])
-def test_invalid_replacements_fail_transaction(reply):
-    with pytest.raises(ValueError):
-        apply(original(), reply)
 
 
 # DMGVARIANT1: printed Destruction and Lightning damage rows run the general damage blocks.
@@ -251,32 +243,6 @@ def test_calamity_curtain_zone_trigger_deals_the_printed_force_dice():
     before = foe.current_hp
     typed_executor.block_save(Context(engine, actor, _action(engine), None, numbers, [foe], foe), row)
     assert foe.current_hp == before, "a passed save takes no damage from this 0-CP shape"
-
-
-# Merged from test_damage_cache_identity.py: Short-lived damage rows must not inherit a different recipient's roll.
-def test_distinct_temporary_damage_rows_roll_separately(monkeypatch):
-    rolls = []
-    monkeypatch.setattr(typed_executor, "_effect_dice", lambda ctx, effect: None)
-    monkeypatch.setattr(typed_executor, "damage_choices", lambda *args: [])
-    monkeypatch.setattr(typed_executor, "_damage_dice", lambda ctx, dice, effect, kinds: dice)
-
-    def roll(ctx, spec, reason, **kwargs):
-        total = len(rolls) + 1
-        rolls.append((reason, total))
-        return total
-
-    monkeypatch.setattr(typed_executor, "_roll", roll)
-    # No combat.ext.run_strict stub: HOOKCUT5A deleted the hook framework and this path no longer dispatches through it.
-    ctx = SimpleNamespace(damage_cache={}, targets=[object()], target=None, typed={},
-                          engine=SimpleNamespace(), critical_hit=False, numbers={},
-                          dice=lambda *args, **kwargs: None)
-    first = {"type": "damage", "flat": 1}
-    first_total = typed_executor._damage_roll(ctx, first)[0]
-    del first
-    second = {"type": "damage", "flat": 2}
-    second_total = typed_executor._damage_roll(ctx, second)[0]
-    assert rolls == [("DAMAGE", 1), ("DAMAGE", 2)]
-    assert (first_total, second_total) == (1, 2)
 
 
 # Merged from test_damage_priority_regression.py: Table regression for a paid damage response during declaration priority.

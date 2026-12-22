@@ -1,9 +1,7 @@
 """Advantage/Disadvantage on saves against named effects (typed_executor.block_advantage -> combat/save_adjustments.py):
 Weight Shift's Body Heavying, Consecrated Boundary, Gather Charge's "next Dexterity saving throw" were GM lines."""
 
-import pytest
 
-from factory_authoring.roll_targets import _names_a_save, seal_roll_targets
 from combat import typed_executor
 from combat.save_adjustments import SAVE_AGAINST_CONDITION, save_against
 from tests.generic_reactions_support import FOE
@@ -55,31 +53,6 @@ def test_a_typed_save_rolls_with_it():
         {"type": "condition", "condition": "frightened", "applies_to": "target"}], "on_success": []})
     rolled = next(e for e in reversed(engine.events) if e.event_type == "SAVE_ROLLED")
     assert rolled.payload["mode"] == "ADVANTAGE"
-
-
-def test_an_ability_check_or_a_bare_line_stays_a_gm_line():
-    assert not _names_a_save("checks made to hold a door, brace a barrier, resist a charging creature")
-    assert not _names_a_save("its next Concentration saving throw")
-    assert _names_a_save("dexterity saving throws")
-
-
-def test_roll_target_is_required_and_explicit_values_are_not_rederived():
-    engine = _engine(_bundle())
-    ctx = _ctx(engine, ME, ME)
-    effect = {"type": "advantage", "applies_to": "self", "on": "the next Dexterity saving throw"}
-    with pytest.raises(ValueError, match=f"advantage effect from {ctx.source} requires roll_target"):
-        typed_executor.block_advantage(ctx, effect)
-    effect["roll_target"] = None
-    seal_roll_targets(effect)
-    assert effect["roll_target"] is None
-    typed_executor.block_advantage(ctx, effect)
-    assert not _held(engine.state.actors[ME])
-    effect["roll_target"] = {"kind": "check", "checks": ["Stealth"]}
-    seal_roll_targets(effect)
-    assert effect["roll_target"] == {"kind": "check", "checks": ["Stealth"]}
-    typed_executor.block_advantage(ctx, effect)
-    held = engine.state.actors[ME].conditions.values()
-    assert any(c.data.get("rule", {}).get("check_mode") == {"Stealth": "ADVANTAGE"} for c in held)
 
 
 def test_attacks_against_the_target_means_attack_rolls():

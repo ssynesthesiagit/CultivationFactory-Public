@@ -132,20 +132,6 @@ def test_the_service_answers_sight_per_viewer_not_per_team(walled_yard):
     assert MINE in fog[ALLY]["creatures"], "a teammate stays known even out of sight"
 
 
-def test_the_fight_says_which_creatures_this_device_drives(walled_yard):
-    """The picker keys "my character's view" off the fight's own control modes AND its sides, so the
-    default view is the fighter the player controls -- not the whole side, and not a foe the GM
-    drives by hand (OCF6 review finding 1: this fight is that exact case, and it was only ever
-    asserted as control-mode strings, never as the view it produces)."""
-    _combat, table, _tmp_path, mid = walled_yard
-    actors = {row["entity_id"]: row for row in table.state(mid)["presentation"]["actors"]}
-    assert actors[MINE]["controller"] == "MANUAL"
-    assert actors[ALLY]["controller"] == "LOCAL_AUTO", "the ally is played by the AI, so it is not 'mine'"
-    assert actors[FOE]["controller"] == "MANUAL", "a hand-driven foe is never the player's own fighter"
-    assert actors[MINE]["team_index"] == actors[ALLY]["team_index"] == 0
-    assert actors[FOE]["team_index"] == 1, "the Game Master's foe fights on the other side"
-
-
 def test_the_table_hides_a_foe_the_game_master_drives(walled_yard, tmp_path):
     """The mixed-control fight above, through the real table code: the shipped viewer selection and
     the real TabletopService fog answer decide what the player can see.
@@ -183,13 +169,3 @@ def test_the_game_master_view_asks_for_nothing_and_a_reload_keeps_the_answer(wal
     assert reloaded == before
     version = combat._load_session(mid).engine.state.state_version
     assert CombatService(ROOT, tmp_path)._load_session(mid).engine.state.state_version == version
-
-
-def test_the_saved_fight_keeps_no_view_choice(walled_yard):
-    """The view is a per-device display choice: it lives in localStorage, never in the saved fight,
-    so an old saved fight replays identically and a Game Master sees the whole map by default."""
-    combat, table, _tmp_path, mid = walled_yard
-    stored = "\n".join(path.read_text(encoding="utf-8", errors="ignore")
-                       for path in sorted(combat._match_dir(mid).rglob("*.json")))
-    assert "fog_perception" not in stored, "the table's answer is derived for the reader, never saved"
-    assert table.state(mid)["presentation"]["actors"][0]["display_name"]

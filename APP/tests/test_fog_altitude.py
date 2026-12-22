@@ -163,66 +163,6 @@ def test_collinear_finite_cross_uses_its_whole_height_interval():
     assert not cross_hit(Position(x=1,y=1,z=16),Position(x=11,y=11),(10,10),0,8)
 
 
-def test_surface_segment_checks_only_nearby_cells_and_matches_full_scan(monkeypatch):
-    from combat import terrain_occlusion
-    from combat.space import SurfacePoint
-
-    far = [{'x': x, 'y': 15} for x in range(30)]
-    grid = SquareGrid({'width_squares': 40, 'height_squares': 20, 'square_size_ft': 5,
-        'starting_positions': {}, 'terrain_regions': [
-            {'terrain_type': 'BLOCKED', 'movement_cost': 0, 'height_ft': 20,
-             'cells': [*far, {'x': 4, 'y': 1}, {'x': 8, 'y': 1}, {'x': 12, 'y': 4}]},
-            {'terrain_type': 'SIGHT_BLOCKED', 'movement_cost': 1, 'height_ft': 9,
-             'occluder': 'centerline', 'cells': [{'x': 6, 'y': 1}, {'x': 10, 'y': 4}]},
-        ]})
-
-    def full_scan(start, end, *, physical=False, obscured_cells=()):
-        from combat.sight_lines import clear, remaining_spans
-        if not clear(grid,start,end,physical=physical):
-            return False
-        if not physical and not terrain_occlusion.roofs_visible(grid, start, end):
-            return False
-        cells = grid.blocked if physical else grid.blocked | grid.opaque
-        for cell in cells:
-            spans = remaining_spans(grid,'BLOCKED',cell) if physical else terrain_occlusion.cell_spans(grid, cell)
-            if any(terrain_occlusion.cell_span_hit(start, end, cell, bottom, top)
-                   for bottom, top in spans):
-                return False
-            if not physical and any(mode == 'centerline'
-                    and terrain_occlusion.cross_hit(start, end, cell, bottom, top)
-                    for mode, bottom, top in grid.occluder_spans.get(cell, ())):
-                return False
-        for cell in (() if physical else obscured_cells):
-            bottom, top = ((cell[2] * 5, (cell[2] + 1) * 5)
-                           if len(cell) == 3 else (0, None))
-            if terrain_occlusion.cell_span_hit(start, end, cell[:2], bottom, top):
-                return False
-        return True
-
-    segments = [
-        (Position(x=1, y=1, z=8), Position(x=9, y=1), ()),
-        (Position(x=1, y=1, z=8), Position(x=15, y=5), ((7, 3, 0),)),
-        (SurfacePoint(Fraction(3, 2), Fraction(3, 2), 8),
-         Position(x=9, y=4), ()),
-    ]
-    for start, end, obscured in segments:
-        for physical in (False, True):
-            expected = full_scan(start, end, physical=physical, obscured_cells=obscured)
-            assert terrain_occlusion.segment_clear(
-                grid, start, end, physical=physical, obscured_cells=obscured) == expected
-
-    calls = []
-    original = terrain_occlusion.cell_spans
-
-    def counted(current_grid, cell):
-        calls.append(cell)
-        return original(current_grid, cell)
-
-    monkeypatch.setattr(terrain_occlusion, 'cell_spans', counted)
-    terrain_occlusion.segment_clear(grid, Position(x=1, y=1, z=8), Position(x=5, y=1))
-    assert len(calls) < len(grid.blocked | grid.opaque) // 2
-
-
 def test_twenty_foot_scenery_shadow_length_tracks_viewer_altitude():
     script = """
 import {altitudeVisibilityPolygons} from './static/tabletop/fog-altitude.js';

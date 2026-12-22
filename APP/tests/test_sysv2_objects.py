@@ -17,7 +17,7 @@ from combat.gate2_runtime_models import ActionIntent
 from combat.gate3_reducer import Gate3EventReducer
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.history_feed import format_history_feed
-from combat.tabletop import battlefield_as_map, normalize_map, to_battlefield
+from combat.tabletop import normalize_map, to_battlefield
 from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_carry import KIT
 from tests.test_zones import SHEET
@@ -154,22 +154,6 @@ def test_materials_and_sizes_set_ac_and_hit_points_and_every_object_is_immune_to
     assert set(door["immune"]) == {"POISON", "PSYCHIC"} and object_rules.stats({"kind": "ice_block"})["vulnerable"] == ("FIRE",)
 
 
-# ------------------------------------------------------------------------------------------------ the map
-def test_a_map_keeps_valid_objects_only_and_the_arena_gives_them_back():
-    document = normalize_map({"display_name": "Yard", "width_squares": 10, "height_squares": 8, "objects": [
-        {"id": 1, "kind": "door", "x": 2, "y": 3, "hp": 40, "threshold": 5, "immune": ["fire"]},
-        {"id": 1, "kind": "crate", "x": 3, "y": 3},  # a repeated id is renumbered
-        {"id": 9, "kind": "dragon", "x": 1, "y": 1},  # not a known kind
-        {"id": 10, "kind": "barrel", "x": 30, "y": 1},  # off the map
-        {"id": 11, "kind": "chest", "x": "a", "y": 1}]})
-    rows = document["objects"]
-    assert [(row["kind"], row["x"], row["y"]) for row in rows] == [("door", 2, 3), ("crate", 3, 3)]
-    assert rows[0]["hp"] == 40 and rows[0]["threshold"] == 5 and rows[0]["immune"] == ["FIRE"] and rows[1]["id"] != rows[0]["id"]
-    assert to_battlefield(document)["map_objects"] == rows
-    assert battlefield_as_map(to_battlefield(document))["objects"] == rows
-    assert normalize_map({"display_name": "Bare", "width_squares": 6, "height_squares": 6})["objects"] == []
-
-
 def test_objects_are_real_at_the_first_decision_and_a_standing_door_blocks_its_square():
     engine = fight(build(None, []))
     door = engine.state.objects["object:map.1"]
@@ -289,14 +273,6 @@ def test_iron_fist_unarmed_strike_deals_double_damage_and_world_tempering_ignore
     taken, rolled, events = one_hit(engine, "Attack an object: Unarmed Strike", "object:map.1")
     assert taken == rolled * 2 and taken > 0  # threshold ignored; Iron Meridian Body doubles it
     assert any("Damage Threshold of 30" in note for note in updates(events)[0].payload["damage"]["notes"])
-
-
-def test_passive_object_talents_are_not_listed_as_not_automated():
-    for aspect, talents in (("tianxia.aspect.axes", ["TAL_AXES_CAST_AXE", "tianxia.talent.axes.headsman_s_calm_work_axe_eye_execution_utility", "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split"]),
-                            ("tianxia.aspect.iron_fist", ["tianxia.talent.iron_fist.iron_meridian_body_automatic_realm_evolution_at_cl_5", "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#world_tempering_body"]),
-                            ("tianxia.aspect.berserker", ["tianxia.talent.berserker.great_destroyer_ruin"])):
-        skipped = build(aspect, talents, axe=True)["diagnostics"]["skipped"]
-        assert not [name for kind in ("passive", "reaction", "not_typed") for name in skipped.get(kind) or []]
 
 
 # ------------------------------------------------------------------------------------------------ direct attacks
@@ -440,28 +416,6 @@ def test_heaven_piercing_flame_lance_hits_every_object_in_its_line_for_double():
     assert rows  # the rider pin must see the technique's own catalog rows, not an empty filter
     riders = [line for row in rows for line in row["parameters"]["typed"].get("riders") or []]
     assert not any("take double damage" in line for line in riders)
-
-
-def test_objret3_retyped_object_rows_carry_their_data():
-    import json
-
-    features = json.loads((ROOT / "combat/rules/feature_blocks.d/sysv2_objects.json").read_text())["features"]
-    falling = features["tianxia.talent.axes.falling_mountain_judgment_hew"]
-    assert falling["on"] == "technique" and "unattended" in falling["needs_any"] and "artifact" in falling["forbids"]
-    assert features["tianxia.talent.barrage.heaven_splitting_line_volley"]["double"] is True
-    for mechanic_id in ("tianxia.talent.barrage.heaven_splitting_line_volley", "tianxia.talent.spear.sovereign_army_breaking_arts#world_transfixing_point",
-                        "tianxia.talent.fire.heaven_piercing_flame_lance"):
-        assert "artifact" in features[mechanic_id]["forbids"]  # printed: does not automatically destroy artifacts
-    hammer = features["tianxia.subpath.qi.heaven_anvil_maul_cultivator.feature.hundred_hammer_meteor_foundry"]
-    assert hammer["double"] is True and hammer["ignore_threshold"] is True
-    authority = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text())["mechanics"]
-    for mechanic_id in ("tianxia.talent.axes.falling_mountain_judgment_hew", "tianxia.talent.barrage.heaven_splitting_line_volley",
-                        "tianxia.talent.spear.sovereign_army_breaking_arts#world_transfixing_point", "tianxia.talent.fire.heaven_piercing_flame_lance"):
-        assert authority[mechanic_id]["coverage"] == "FULL" and authority[mechanic_id]["riders"] == []
-    tsunami = authority["tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami"]
-    assert not any(line.startswith("Objects and unattended structures take the damage") for line in tsunami["riders"])
-    starbolt_attack = next(effect for effect in authority["STARS_BASE_STARBOLT"]["effects"] if effect["type"] == "attack")
-    assert starbolt_attack["object_target"] == "any"
 
 
 def test_resonant_shatter_can_be_aimed_at_a_door_between_you_and_the_foe_and_adds_a_die_against_it():

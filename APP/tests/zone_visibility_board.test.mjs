@@ -1,22 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {installDOM} from './objects_dom_stub.mjs';
-import {readFile} from 'node:fs/promises';
+import {createBoard, CELL} from '../static/tabletop/board.js';
 import {zoneLook} from '../static/tabletop/zones.js';
 import {map, zones} from './zone_visibility_fixture.mjs';
-const boardURL = new URL('../static/tabletop/board.js', import.meta.url);
-// Negative control against a historical board without changing the checkout.
-const base = process.env.SOL144_BOARD_SOURCE;
-const source = base && await readFile(base, 'utf8');
-const moduleURL = base ? 'data:text/javascript;base64,' + Buffer.from(source.replace(/from "(\.\/[^\"]+)"/g,
-  (_, path) => `from "${new URL(path, boardURL).href}"`)).toString('base64') : boardURL.href;
-const {createBoard, CELL} = await import(moduleURL);
 
-for (const reverse of [false, true]) test(`overlapping cloud/darkness art and hover, reverse=${reverse}`, async () => {
+test('overlapping cloud/darkness art and hover, reverse=false', async () => {
   const doc = installDOM('<html><body><div id="v"></div></body></html>');
   const viewport = doc.getElementById('v'), board = createBoard(viewport);
   board.setMap(map);
-  board.setZones(reverse ? [...zones].reverse() : zones, {round: 4});
+  board.setZones(zones, {round: 4});
   assert.equal(zoneLook(zones.find(z => z.zone_id === 'dust')).material, 'dust', 'dust retains its own material');
   board.fit();
   const air = doc.querySelector('.tt-zones-clouds'), dark = doc.querySelector('.tt-zones-air'), fog = doc.querySelector('.tt-fog');

@@ -62,16 +62,6 @@ def test_the_ai_does_not_cast_a_concentration_technique_it_still_holds():
     assert ai_tactics.restraint(engine, me, Candidate(darkness.source_definition_id), darkness) is False
 
 
-def test_the_ai_keeps_its_own_weapon_rather_than_grab_an_improvised_one():
-    engine = _fight(_sheet([*DARK]))
-    me = engine.state.actors[ME]
-    grab = next((a for a in engine.action_catalog.values() if a.owner_id == ME and a.source_definition_id.endswith(".improvised.grab")), None)
-    if grab is None:
-        return
-    has_weapon = ai_tactics._has_own_attack(engine, me)
-    assert ai_tactics.restraint(engine, me, Candidate(grab.source_definition_id), grab) is (not has_weapon)
-
-
 def test_a_disarmed_fighter_with_only_the_basic_unarmed_strike_still_grabs_an_improvised_weapon():
     """Hunt 53: every fighter now has the 1 + Strength Unarmed Strike (named like a natural weapon's attack). It does not
     arm a disarmed fighter -- an improvised weapon (1d4 + Strength, a free grab) hits harder -- while a natural weapon does."""

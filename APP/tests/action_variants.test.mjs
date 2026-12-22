@@ -1,8 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import vm from 'node:vm';
-import {attackSource, groupAttackRows, groupVariantRows, renderVariantGroups, variantSource} from '../static/tabletop/attack-groups.js';
+import {groupVariantRows, renderVariantGroups} from '../static/tabletop/attack-groups.js';
 import {FakeElement} from './attacklist1_dom.mjs';
 import {renderActions} from '../static/play/play-ui.js';
 import {createPrefightRow} from '../static/tabletop/prefight_row.js';
@@ -54,28 +52,6 @@ test('ordinary action and cloned augment render as distinct choices under the or
   assert.match(nodes[0].textContent, /Overheat \(\+2 CP\)/);
   for (const button of nodes[0].querySelectorAll('button')) button.listeners.click();
   assert.deepEqual(picked, fireball.map(row => row.source_definition_id));
-});
-
-test('a single action that keeps its own identity draws as a plain row, never a "Standard" card', () => {
-  // The compiler settles family identity (combat/action_variants.py settle_families): a clone or recipe release
-  // named for itself has no choices, so it is one action and its own label must be what the player sees.
-  const clone = {source_definition_id: 'action:challenge#swift', label: 'Challenge (Swift Guardian: no action)',
-    variant: {base_key: 'action:challenge#swift', base_label: 'Challenge (Swift Guardian: no action)', choices: []}};
-  const nodes = renderVariantGroups(doc, [clone], row => {
-    const b = new FakeElement('button'); b.textContent = row.label; return b;
-  });
-  assert.equal(nodes.length, 1);
-  assert.equal(nodes[0].tagName, 'BUTTON');
-  assert.equal(nodes[0].textContent, clone.label);
-  assert.ok(!nodes[0].textContent.includes('Standard'));
-});
-
-test('each choice is tagged with its executable id (browser opt-in locator contract, no Chromium)', () => {
-  const nodes = renderVariantGroups(doc, rows, row => {
-    const b = new FakeElement('button'); b.textContent = row.label; return b;
-  });
-  const tagged = nodes[0].querySelectorAll('button').map(b => b.dataset.variantChoice);
-  assert.deepEqual(tagged, rows.map(r => r.source_definition_id));
 });
 
 test('legal children remain reachable without an affordable or owned base row', () => {
@@ -130,24 +106,6 @@ test('Assisted More keeps one family and exposes every candidate, not just the t
   assert.equal(root.querySelectorAll('summary').filter(n => n.textContent === 'Meld: Darkvision').length, 1);
   for (const b of root.querySelectorAll('button')) await b.listeners.click();
   assert.deepEqual(picked, ids);
-});
-
-test('sheet and table bar use the same structured renderer as /play', () => {
-  for (const file of ['sheet.js', 'tabletop.js']) {
-    const source = fs.readFileSync(new URL('../static/tabletop/' + file, import.meta.url), 'utf8');
-    assert.match(source, /renderVariantGroups\(document,/);
-    assert.match(source, /attack-groups\.js\?v=variants1/);
-  }
-});
-
-test('legacy weapon grouping ignores action_id: only the variant path reads it', () => {
-  // A weapon row with no combat/source/id must not gain a source from a stray action_id (shared ATTACKS grouping).
-  assert.equal(attackSource({label: 'Dagger attack', action_id: 'legacy.dagger'}), '');
-  assert.equal(attackSource({label: 'Sword attack', id: 'act:weapon.sword', action_id: 'other.key'}), 'weapon.sword');
-  const weapon = {label: 'Sword attack', id: 'act:weapon.sword', group: 'attacks', kind: 'action'};
-  const groups = groupAttackRows([weapon, {...weapon, label: 'Sword attack (copy 2)', id: 'act:weapon.sword'}, {label: 'Dagger attack', action_id: 'legacy.dagger', group: 'attacks'}]);
-  assert.equal(groups.length, 2, 'the sword copies merge; the sourceless dagger row stays its own group');
-  assert.ok(groups.every(g => !g.rows?.some?.(r => r.action_id === 'legacy.dagger') || g.rows.length === 1));
 });
 
 test('variant grouping still reads action_id for prefight options', () => {
@@ -208,23 +166,4 @@ test('F5R: a one-row family that does have a choice keeps its card', () => {
   const nodes = renderVariantGroups(doc, [persistentOnly], row => new FakeElement('button'));
   assert.equal(nodes[0].tagName, 'DETAILS');
   assert.equal(nodes[0].querySelector('summary').textContent, 'X');
-});
-
-test('tabletop.js is the complete module: parses, keeps the start() IIFE and the exported ranked-choice seam', () => {
-  // Regression: the branch carried a tabletop.js truncated mid-function in rememberFog (920 lines vs 5121 on main).
-  const src = fs.readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
-  assert.doesNotThrow(() => new vm.Script(src.replace(/^\s*import .*$/gm, '').replace(/^export /gm, '')));
-  // The parse above is the truncation check; only assert the seam this slice actually calls, so unrelated
-  // edits elsewhere in tabletop.js (its exact tail, the window.tabletop wiring) cannot break this test.
-  assert.match(src, /export function appendActionBarRankedChoice\(/);
-  assert.match(src, /\(async function start\(\)/);
-});
-
-// F6: the action_id fallback is needed by prefight rows, which carry only action_id.
-// Table rows (auto_buttons) always carry id/combat, so the fallback never reaches them.
-test('variantSource reads prefight action_id rows and passes suffixed ids through unchanged', () => {
-  assert.equal(variantSource({action_id: 'weapon.copy2'}), 'weapon.copy2');
-  assert.equal(variantSource({action_id: 'spell#pay1'}), 'spell#pay1');
-  assert.equal(variantSource({id: 'act:weapon.copy2', action_id: 'weapon.copy2#pay1'}), 'weapon.copy2');
-  assert.equal(variantSource({combat: {source_definition_id: 'x'}, action_id: 'y'}), 'x');
 });

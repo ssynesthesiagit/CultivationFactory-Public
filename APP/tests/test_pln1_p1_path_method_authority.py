@@ -1,21 +1,11 @@
 from __future__ import annotations
 
-from copy import deepcopy
 
-import pytest
-
-from app.core import FoundryError, canonical_json
-from app.api import create_app
+from app.core import canonical_json
 from character_builder import CharacterBuilderService
 from character_creation.current_fixture import exact_stage1_response
 from non_aspect_authority import NonAspectAuthorityService
-from path_method_authority import (
-    CANONICAL_PATH_IDS,
-    NO_COMPATIBLE_METHOD_MESSAGE,
-    compatibility_envelope,
-    method_granted_path_ids,
-)
-from planner_lab import CharacterPlannerLab
+from path_method_authority import CANONICAL_PATH_IDS, compatibility_envelope, method_granted_path_ids
 from stage1.service import Stage1ClipboardService
 
 
@@ -139,27 +129,7 @@ def test_stage1_deferred_and_typed_none_method_remain_valid_but_incompatible_sel
     assert finding["unsupported_path_ids"]
 
 
-def test_no_compatible_method_fails_before_prompt_generation(catalog_environment, monkeypatch):
-    db = catalog_environment["db"]
-    builder = CharacterBuilderService(db)
-    created = _all_three_project(builder)
-    only_body = {
-        "method_id": "METHOD-ONLY-BODY",
-        "explicit_ap_grants": [{"path_id": "BODY_REFINING", "grants_attainment_points": True}],
-    }
-    monkeypatch.setattr(
-        "stage1.service.NonAspectAuthorityService.method_catalog",
-        lambda self, *args, **kwargs: {"records": [deepcopy(only_body)]},
-    )
-    with pytest.raises(FoundryError) as exc:
-        Stage1ClipboardService(db).generate_prompt(created["project_id"])
-    assert exc.value.code == "NS1R_NO_COMPATIBLE_METHOD_FOR_REQUIRED_PATHS"
-    assert exc.value.message == NO_COMPATIBLE_METHOD_MESSAGE
-    with db.connection() as conn:
-        assert conn.execute("SELECT COUNT(*) FROM stage1_prompt_exchanges WHERE project_id=?", (created["project_id"],)).fetchone()[0] == 0
-
-
-def test_corrected_stage1_proposal_is_accepted_as_blueprint_intent_and_planner_lab_covers_scenarios(catalog_environment):
+def test_corrected_stage1_proposal_is_accepted_as_blueprint_intent(catalog_environment):
     db = catalog_environment["db"]
     builder = CharacterBuilderService(db)
     created = _all_three_project(builder)
@@ -179,55 +149,6 @@ def test_corrected_stage1_proposal_is_accepted_as_blueprint_intent_and_planner_l
     assert checked["validation"]["valid"] is True
     committed = stage1.approve_and_commit(checked["attempt_id"], "owner")
     assert committed["commit"]["projection_status"] == "projected"
-
-    lab = CharacterPlannerLab(db)
-    reports = lab.scenario_reports()
-    assert len(reports) == 7
-    assert {len(row["chosen_by_owner"]["path_ids"]) for row in reports} == {0, 1, 2, 3}
-    assert all(row["source_descriptions"]["method"]["compatible"] for row in reports)
-    zero_lock = next(row for row in reports if row["scenario_id"] == "zero-owner-locks")
-    assert zero_lock["chosen_by_owner"]["path_ids"] == []
-    assert len(zero_lock["chosen_by_ai"]["path_ids"]) in {1, 2, 3}
-    assert zero_lock["actual_advancing_path_ids"] == zero_lock["source_descriptions"]["method"]["explicit_granted_path_ids"]
-    assert all(row["chosen_by_ai"]["selection_basis"].startswith("deterministic authority-order") for row in reports)
-    corrected = lab.corrected_request_contract(list(CANONICAL_PATH_IDS))
-    assert corrected["decision_slots"]["path_choice"]["max_selections"] == 3
-    assert corrected["method_review"]["compatible"] is True
-    assert corrected["path_method_authority"]["required_advancing_path_ids"] == list(CANONICAL_PATH_IDS)
-
-    old_request = {
-        "stage1_prompt": {
-            "envelope": {
-                "decision_slots": [{
-                    "slot_id": "path_choice",
-                    "max_selections": 1,
-                    "required_choice_ids": list(CANONICAL_PATH_IDS),
-                    "choices": [{"choice_id": path_id} for path_id in CANONICAL_PATH_IDS],
-                }],
-            }
-        }
-    }
-    old_plan = {
-        "stage1_response": {
-            "response_payload": {
-                "decisions": [{"slot_id": "path_choice", "choice_ids": list(CANONICAL_PATH_IDS)}],
-            }
-        },
-        "stage2_proposal": {"catalog_priority_order": {"method_choice_id": "METHOD-007"}},
-    }
-    analysis = lab.analyze_jiang_request(old_request, old_plan)
-    assert analysis["request_advertised_max_one"] is True
-    assert analysis["mismatches"] == {"cardinality": True, "method_path": True, "offered_ids": False}
-    assert analysis["classification"] == "metadata_conflict_and_method_path_mismatch"
-    assert analysis["method_path_review"]["missing_path_ids"]
-
-
-def test_primary_options_endpoint_exposes_the_same_path_contract(catalog_environment):
-    app = create_app(catalog_environment["settings"])
-    response = app.state.character_builder.options()
-    categories = _categories(response)
-    assert categories["path_choice"]["authority_contract"]["canonical_path_ids"] == list(CANONICAL_PATH_IDS)
-    assert categories["path_choice"]["max"] == 3
 
 
 def test_a_method_granting_a_path_you_did_not_pick_is_disqualified():

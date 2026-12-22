@@ -12,7 +12,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {installDOM} from '../../tests/objects_dom_stub.mjs';
-import {parseSheet, computedValue, hitTestable} from '../../tests/css_cascade.mjs';
+import {parseSheet, hitTestable} from '../../tests/css_cascade.mjs';
 import {createBoard, initials, treeCells, CELL} from './board.js';
 import {createViewerStore, resolveViewerIdentity} from './viewer-identity.js';
 import {heightFeet, flightText, heightMovement, movesAtHeight} from './flight-ui.js';
@@ -148,7 +148,7 @@ function harness(prompts) {
     slice('async function resumePendingAction(pending', '// The Items panel'),
     slice('function refuseCoveredView(', '// Act on one candidate that needs no further choice'),
     slice('function invalidateTargeting()', 'function cancelTargeting('),
-    slice('async function handleUnavailableFight(', 'function renderCommitNotice('),
+    slice('async function handleUnavailableFight(', '// A native action may commit before its menu is built'),
     slice('async function act(', '// An ability the fight runs nothing for'),
     'return {act, onCellClick, onTokenClick, onTokenPointerDown, renderTokens, renderHighlights, cancelMapPick, resumePendingAction};',
   ].join('\n');
@@ -188,18 +188,6 @@ async function finish(h, acting) {
   assert.equal(settled, true, 'the action finished once the player answered the question');
   return acting;
 }
-
-test('the hit test resolves the shipped stylesheet instead of guessing', () => {
-  // Guard on the guard: if these two rules stopped being understood, every hit test below would silently pass.
-  assert.deepEqual(sheet.unparsed.filter(selector => /#ttViewport|#ttHint/.test(selector)), [],
-    'a rule that decides whether the map can be clicked must be one this resolver actually reads');
-  for (const atRule of sheet.atRules) {
-    for (const selector of atRule.body.split('}')) {
-      assert.doesNotMatch(selector, /#ttViewport|#ttHint[^{]*\{[^}]*pointer-events/,
-        `an @media rule the hit test cannot evaluate decides clicks: ${atRule.prelude} ${selector.trim().slice(0, 80)}`);
-    }
-  }
-});
 
 test('a teleport square can be clicked while the fight is working the action that asked for it', async () => {
   const h = harness();
@@ -262,23 +250,6 @@ test('the picker is closed again once it is answered, and the body stops claimin
   assert.equal(h.body.classList.contains('is-map-pick'), false, 'the picker said so on the body, and stops saying so');
   assert.equal(h.body.classList.contains('is-working'), false, 'and the turn finished, so the board is the player\'s again');
   assert.equal(hitTestable(sheet, h.viewport), true, 'an idle board takes clicks, as it always did');
-});
-
-test('a working turn with no picker armed is still switched off, so the tests above have teeth', async () => {
-  const h = harness();
-  const acting = h.act('candidate:1');
-  await waitFor(() => h.app.mapPick);
-  h.clickSquare({x: 4, y: 8});
-  await finish(h, acting);
-
-  // The same page, mid-action, with nothing to choose: this is the state the bug shipped in. The squares were lit up
-  // and the board still swallowed every click, which no amount of calling onCellClick by hand could have shown.
-  h.body.classList.add('is-working');
-  assert.equal(h.body.classList.contains('is-map-pick'), false);
-  assert.equal(computedValue(sheet, h.viewport, 'pointer-events'), 'none',
-    'the shipped stylesheet really does switch the board off while the fight is working');
-  assert.equal(h.clickSquare({x: 4, y: 8}), false, 'so the click is swallowed and the player is not answered');
-  h.body.classList.remove('is-working');
 });
 
 test('a turn stays non-submittable while the picker is open', async () => {

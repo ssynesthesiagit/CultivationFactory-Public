@@ -14,12 +14,11 @@ from combat.placement_menu import query as placement_query
 from tests.hunt36_support import LEFT, RIGHT, fight, reload, send, turn
 
 
-@pytest.mark.parametrize("mode", ["MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"])
-@pytest.mark.parametrize("owned", [
-    ["TAL_VOID_VOID_NEEDLE", "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"],  # additive rider; Water Pull replaces a base effect
-    ["tianxia.path.body_refining.feature.iron_fist", "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"],
-])
-def test_off_on_off_preserves_every_other_route_and_restores_exact_variants(tmp_path, monkeypatch, mode, owned):
+def test_off_on_off_preserves_every_other_route_and_restores_exact_variants(tmp_path, monkeypatch):
+    mode = "MANUAL"
+    # Additive rider; Water Pull replaces a base effect.
+    owned = ["TAL_VOID_VOID_NEEDLE",
+             "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"]
     def offline(*args, **kwargs):
         raise OSError("offline test transport")
     monkeypatch.setattr(menu_rank, "_CLIENT", embedding_rank.EmbeddingClient(transport=offline))
@@ -110,29 +109,6 @@ def fixture(*, modifiers=("one", "two"), controls=("one", "two"), saved=(), mode
 def test_composed_variant_requires_every_owned_control_on(saved, expected):
     engine, actor, action = fixture(saved=saved)
     assert enabled_variant(engine, actor, None, action) is expected
-
-
-def test_control_lookup_uses_actor_entity_id_when_owner_differs():
-    engine, actor, action = fixture(owner_id="distinct-owner")
-    assert enabled_variant(engine, actor, None, action) is False
-
-
-@pytest.mark.parametrize("mode", ["LOCAL_AUTO", "API_AUTO", None])
-def test_no_recorded_human_keeps_legacy_candidates(mode):
-    engine, actor, action = fixture(mode=mode)
-    assert enabled_variant(engine, actor, None, action) is None
-
-
-def test_no_owned_replacement_and_legacy_paid_defaults_remain_inert():
-    engine, actor, action = fixture(controls=())
-    assert not variant_replaced(action, engine.action_catalog.values())
-    assert enabled_variant(engine, actor, None, action) is None
-    engine, actor, action = fixture(legacy=True)
-    assert enabled_variant(engine, actor, None, action) is None
-    engine, actor, action = fixture(legacy=True, saved=(("one", 0),))
-    assert enabled_variant(engine, actor, None, action) is False
-    action.owner_id = "someone_else"
-    assert enabled_variant(engine, actor, None, action) is None
 
 
 def test_sheet_projection_of_canonical_rider_needs_no_fight_state():

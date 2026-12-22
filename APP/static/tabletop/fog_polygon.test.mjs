@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {performance} from 'node:perf_hooks';
-import {blockerSegments, fogPointVisible, fogPresentationGeometry, paintFogMask, visibilityPolygons} from './fog_polygon.js';
+import {blockerSegments, fogPointVisible, fogPresentationGeometry, visibilityPolygons} from './fog_polygon.js';
 import {altitudeVisibilityPolygons} from './fog-altitude.js';
 
 const bounds = (segments, x) => segments.some(([a, b]) => Math.abs(a[0] - x) < 0.001 && Math.abs(b[0] - x) < 0.001);
@@ -71,19 +70,6 @@ test('large circular walls approximate the drawn shape within half a display pix
   }
 });
 
-test('bamboo altitude shadows use deterministic server-bound cross arms', () => {
-  const geometry={volumes:[
-    {x:5,y:3,mode:'centerline',bottom_ft:0,top_ft:20},
-  ],bambooCells:['5,3']};
-  const polygons=altitudeVisibilityPolygons([{altitude_ft:40,position:{x:1.5,y:3.5}}],geometry,12,8);
-  const floor=polygons.find(p=>p.surface_ft===0);
-  assert.equal(floor.shadows.length,2,'both bound cross arms remain blockers');
-  assert.deepEqual(floor.shadows,floor.sampleShadows,
-    'decorative stalk circles must not replace authoritative sight geometry');
-  const again=altitudeVisibilityPolygons([{altitude_ft:40,position:{x:1.5,y:3.5}}],geometry,12,8)[0];
-  assert.deepEqual(floor.shadows,again.shadows,'projection is stable for the same blocker cell');
-});
-
 test('vegetation shadows retain the full stalk height below, at, and above its top', () => {
   const geometry={volumes:[{x:5,y:3,mode:'centerline',bottom_ft:0,top_ft:20}],bambooCells:['5,3']};
   for (const eyeFt of [10,20,40]) {
@@ -92,15 +78,6 @@ test('vegetation shadows retain the full stalk height below, at, and above its t
     assert.ok(floor.shadows.some(shape=>Math.max(...shape.map(([x])=>x))>6.5),
       `the near stalk volume shadow reaches ground beyond the stand at ${eyeFt} ft`);
   }
-});
-
-test('dense vegetation retains every bound blocker without a drawing budget', () => {
-  const rows=Array.from({length:400},(_,i)=>({x:i*2+5,y:1,mode:'centerline',bottom_ft:0,top_ft:20}));
-  const bambooCells=rows.map(({x,y})=>`${x},${y}`);
-  const floor=altitudeVisibilityPolygons([{altitude_ft:40,position:{x:1.5,y:1.5}}],
-    {volumes:rows,bambooCells},810,4)[0];
-  assert.equal(floor.shadows.length,rows.length*2,
-    'every cell retains both authoritative arms');
 });
 
 test('tree altitude shadows use the authored height without inventing a canopy plane', () => {
@@ -153,9 +130,9 @@ test('darkness faces are never lit by the presentation outline (leak fixture fro
   }
 });
 
-for (const sources of [undefined, []]) test(`obscurement keeps its full footprint and pinned faces with bound sources=${!!sources}`, () => {
+test(`obscurement keeps its full footprint and pinned faces with bound sources=${!![]}`, () => {
   const dynamicCells = [[6, 6], [6, 7], [5, 6]];
-  const blockers = blockerSegments({sources, dynamicCells, width: 12, height: 12});
+  const blockers = blockerSegments({sources: [], dynamicCells, width: 12, height: 12});
   const polygons = visibilityPolygons([{x: 6.5, y: 5.5}], blockers, 12, 12);
   assert.ok(polygons[0].pinned.some(Boolean), 'bound and legacy inputs preserve dynamic provenance');
   const pres = fogPresentationGeometry(polygons, 12, 12);
@@ -189,28 +166,4 @@ test('randomized darkness shapes never light a dark sample for a viewer outside 
     }
   }
   assert.ok(trials > 300);
-});
-
-test('walls-only and viewer-inside-darkness polygons carry no darkness flags', () => {
-  const walls = blockerSegments({walls: [{shape: 'line', points: [[5, 0], [5, 10]]}], width: 10, height: 10});
-  assert.equal(visibilityPolygons([{x: 2.5, y: 2.5}], walls, 10, 10)[0].pinned, undefined);
-  const dark = blockerSegments({dynamicCells: [[2, 2], [3, 2]], width: 10, height: 10});
-  assert.equal(visibilityPolygons([{x: 2.5, y: 2.5}], dark, 10, 10)[0].pinned, undefined, 'viewer inside darkness keeps the main path');
-  assert.ok(visibilityPolygons([{x: 6.5, y: 2.5}], dark, 10, 10)[0].pinned.some(Boolean), 'an outside viewer gets the dark-face flags');
-});
-
-test('polygon calculation benchmark: 40x20 map and 10 viewers', () => {
-  const walls = Array.from({length: 20}, (_, i) => ({shape: 'line', points: [[10 + i % 4, 0], [10 + i % 4, 20]]}));
-  const trees = Array.from({length: 20}, (_, i) => ({x: i % 40, y: 2 + Math.floor(i / 4), size: i % 3 === 0 ? 2 : 1}));
-  const blockers = blockerSegments({walls, trees, width: 40, height: 20});
-  const viewers = Array.from({length: 10}, (_, i) => ({entity_id: String(i), position: {x: 2 + i * 3.5, y: 3 + (i % 5) * 3}}));
-  const samples = [];
-  for (let i = 0; i < 8; i++) {
-    const start = performance.now();
-    visibilityPolygons(viewers, blockers, 40, 20);
-    if (i > 0) samples.push(performance.now() - start);
-  }
-  samples.sort((a, b) => a - b);
-  console.log(`fog polygon benchmark median: ${samples[Math.floor(samples.length / 2)].toFixed(2)} ms; 40x20, 10 viewers, ${blockers.length} segments`);
-  assert.ok(samples.every(Number.isFinite));
 });

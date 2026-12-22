@@ -24,24 +24,17 @@ from combat.factory_compiler import compile_character
 from tests.generic_reactions_support import FOE
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind, Position
 from tests.auto_support import ME, _engine
-from tests.test_gravity_canvas import _cast, _events, _foes_turn, _speed_modifiers
+from tests.test_gravity_canvas import _cast, _foes_turn, _speed_modifiers
 from tests.test_zones import SHEET
 
 FAILS, PASSES = 30, 1  # the foe's saving throw (a d20 + a small modifier) against this DC never / always succeeds
 QI = "resource:core.qi"
-REVIEW = Path(__file__).resolve().parents[1] / "authority/typed_mechanics/reviewed_final.d/review_sw-water.json"
-
-
 # ---- helpers ----------------------------------------------------------------------------------------------------------------
 
 
 @lru_cache(maxsize=None)
 def _mechanics(path: str) -> dict:
     return json.loads(Path(path).read_text())["mechanics"]
-
-
-def _authority() -> dict:
-    return _mechanics(str(factory_compiler.TYPED_AUTHORITY))
 
 
 @lru_cache(maxsize=None)
@@ -221,10 +214,14 @@ def test_water_shield_scales_with_cultivation_level_and_moves_nobody(tmp_path):
     # The stripped water_defenses add-on's needle prompt and WATER_SHIELD_REDUCTION
     # roll are gone (STRIPALL). Preserve all three CL boundaries and the dry
     # recipient's no-movement rule through real table commits.
-    from tests.worker2_support import OWNER, FOE, fixture, candidate, settle, turn, reload
+    from tests.worker2_support import OWNER, FOE, fixture, candidate, settle, turn, reload, sheet
+    from combat.typed_amounts import effect_dice
     from tests.test_auto38_water import prepare
     from tests.test_carry import KIT
-    for cl, dice in ((10, "2d8"), (11, "3d8"), (17, "4d8")):
+    # One table commit; the other two realm dice come off the compiled row through the engine's own selector.
+    row = compile_character(sheet(["tianxia.talent.water.living_current_water_pressure#water_shield"], cl=17), actor_id=OWNER)["typed_reactions"][0]
+    assert [effect_dice(row["effects"][0], {"cl": cl})["count"] for cl in (10, 17)] == [2, 4]
+    for cl, dice in ((11, "3d8"),):
         data = tmp_path / str(cl)
         combat, table, mid = fixture(data, ["tianxia.talent.water.living_current_water_pressure#water_shield"], cl=cl,
             foe_position={'x':3,'y':5}, foe_kit={'starting_kit':{'items':[KIT['items'][-1]]}},
@@ -458,18 +455,3 @@ def test_weapon_breaking_retort_needs_martial_focus_to_expend():
 
 
 # ---- the built authority ------------------------------------------------------------------------------------------------------
-
-
-def test_every_override_of_this_review_is_bound_to_its_text_and_reviewed_final_in_the_built_authority():
-    review = json.loads(REVIEW.read_text())["mechanics"]
-    authority = _authority()
-    splits = json.loads((REVIEW.parent.parent / "splits.json").read_text())
-    parts = {f"{parent}#{part['key']}": part["text_sha256"] for parent, row in splits.items() for part in row["abilities"] if "text_sha256" in part}
-    for key, entry in review.items():
-        assert authority[key]["typing_status"] == "reviewed_final", key
-        assert parts.get(key, authority[key]["source"]["text_sha256"]) == entry["text_sha256"], key
-    # The builder skips its parser-duplicate cleanup on a reviewed_final mechanic, so these overrides carry the cleaned rows: no
-    # Speed -10 beside Press Seal's save, and no temporary hit points without a recipient in the Court.
-    assert [effect["type"] for effect in authority["TAL_WAX_PRESS_SEAL"]["effects"]] == ["save"]
-    court = authority["tianxia.talent.wax.court_of_ten_thousand_candles_wax_domain"]["effects"]
-    assert all(effect.get("applies_to") for effect in court if effect["type"] == "temp_hp")

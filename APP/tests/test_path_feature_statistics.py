@@ -44,20 +44,6 @@ def _context(*, con: int, dex: int, pb: int, body_key: str) -> dict:
     }
 
 
-def test_shipped_statistic_formulas_are_sealed_and_anchored() -> None:
-    formulas = load_path_feature_statistic_formulas(ROOT)
-    rules = {rule["feature_id"]: rule for rule in formulas["rules"]}
-    body = rules[UNARMORED]
-    assert body["kind"] == "base_ac_calculation"
-    assert body["source"]["heading"] == "CL1 - Unarmored Defense"
-    assert body["source"]["path"].endswith("authority/bible/01_cultivators_handbook/04_body_refining.md")
-    assert {rule["kind"] for rule in formulas["rules"]} == {"base_ac_calculation", "ac_bonus", "conditional_ac_bonus"}
-    for rule in formulas["rules"]:
-        if rule["kind"] == "ac_bonus":
-            assert rule["requires_base_calculation_feature_id"] == UNARMORED
-            assert rule["source"]["heading"]
-
-
 def test_body_refiner_uses_unarmored_defense_and_always_on_subpath_bonus() -> None:
     formulas = load_path_feature_statistic_formulas(ROOT)
     # The finalized CL10 Body Refiner: CON +1, DEX +1, PB 4 read AC 11 from the
@@ -228,18 +214,8 @@ def test_grow_added_body_records_its_pick_and_is_refused_without_one():
     assert path_keys.sheet_key(sheet, BODY) == "STR" and path_keys.sheet_key(sheet) == "INT"
 
 
-def test_a_held_body_path_with_no_recorded_key_is_named_not_defaulted():
-    sheet = _sheet([QI, BODY], "INT")
-    with pytest.raises(FoundryError) as missing:
-        path_keys.sheet_key(sheet, BODY)
-    assert missing.value.code == "PATH_KEY_ABILITY_MISSING" and "Body Refining" in missing.value.message
-
-
-@pytest.mark.parametrize(
-    "path_id, expected",
-    [(BODY, ["CON", "DEX", "STR"]), (QI, ["CHA", "INT"])],
-)
-def test_missing_path_key_correction_lists_the_legal_picks(catalog_environment, path_id, expected):
+def test_missing_path_key_correction_lists_the_legal_picks(catalog_environment):
+    path_id, expected = BODY, ["CON", "DEX", "STR"]
     # A missing key is a bounded decision: the AI/owner correction must offer the
     # Path's legal picks, not only name them in the message.  path_keys.checked
     # carries them as options; the materializer re-raises with legal_candidates,

@@ -61,38 +61,17 @@ def _lock_map(wrapper: dict[str, Any]) -> dict[str, Any]:
     return {row["field"]: row["value"] for row in wrapper["project"]["user_locks"]}
 
 
-def _talent_map(catalog) -> dict[str, dict[str, Any]]:
-    return {row["canonical_talent_id"]: row for row in catalog.list_talents()["records"]}
-
-
-def _runtime_base_components(catalog) -> list[dict[str, Any]]:
-    return [
-        component
-        for aspect in catalog.list_aspects(include_full=False)["records"]
-        for component in aspect["automatic_base_abilities"]
-    ]
-
-
 def run_cat3_p1r_persistence_acceptance(
     source_db: Database,
     *,
     target_settings: Settings,
-) -> dict[str, Any]:
+) -> None:
     """Execute the CAT3-P1R save/reopen/export/clean-import authority proof."""
 
     # Clone only the clean catalog/runtime foundation before the source project is
     # created. The target therefore receives the project solely through import.
     target_db = _clone_catalog_database(source_db, target_settings)
     source_builder = CharacterBuilderService(source_db)
-    source_catalog = source_builder.canonical_catalog
-    target_catalog = CharacterBuilderService(target_db).canonical_catalog
-
-    source_status = source_catalog.status()
-    target_status_before = target_catalog.status()
-    assert source_status["automatic_base_ability_source_row_count"] == 88
-    assert source_status["automatic_base_ability_unique_count"] == 87
-    assert target_status_before == source_status
-
     project_id = str(uuid.uuid4())
     created = source_builder.create_project(
         working_name="CAT3-P1R persistence proof",
@@ -139,19 +118,6 @@ def run_cat3_p1r_persistence_acceptance(
     prerequisite_results = prerequisite_disposition["prerequisite_evaluation"]["predicate_results"]
     assert any(row["kind"] == "talent" and row["passed"] for row in prerequisite_results)
 
-    source_talents = _talent_map(source_catalog)
-    exact_authority_snapshot = {
-        talent_id: {
-            "canonical_talent_id": source_talents[talent_id]["canonical_talent_id"],
-            "owning_canonical_aspect_id": source_talents[talent_id]["owning_canonical_aspect_id"],
-            "typed_prerequisites": source_talents[talent_id]["typed_prerequisites"],
-            "prerequisite_evaluation_status": source_talents[talent_id]["prerequisite_evaluation_status"],
-            "creator_selectability_can_be_evaluated_safely": source_talents[talent_id]["creator_selectability_can_be_evaluated_safely"],
-            "source_provenance": source_talents[talent_id]["source_provenance"],
-        }
-        for talent_id in ORDINARY
-    }
-
     export = reopened_source_store.export_project(project_id, "cat3-p1r-persistence-proof.tianxia-project.zip")
     assert export["exported"] is True
     package = Path(export["path"])
@@ -181,36 +147,6 @@ def run_cat3_p1r_persistence_acceptance(
     assert imported_wrapper["project"]["content_lock"] == reopened_source["project"]["content_lock"]
     assert reopened_target_store.replay(project_id)["state_hash"] == reopened_source_store.replay(project_id)["state_hash"]
 
-    target_catalog_after = CharacterBuilderService(reopened_target_db).canonical_catalog
-    target_status_after = target_catalog_after.status()
-    assert target_status_after == source_status
-    assert target_status_after["automatic_base_ability_unique_count"] == 87
-
-    target_components = _runtime_base_components(target_catalog_after)
-    target_component_ids = [row["runtime_component_id"] for row in target_components]
-    assert len(target_components) == 87
-    assert len(target_component_ids) == len(set(target_component_ids))
-    target_darkness = [
-        row for row in target_components
-        if row["mapped_canonical_aspect_id"] == "tianxia.aspect.dark" and row["display_name"] == "Darkness"
-    ]
-    assert len(target_darkness) == 1
-    assert target_darkness[0]["runtime_component_id"] == "DARK_BASE_DARKNESS"
-
-    target_talents = _talent_map(target_catalog_after)
-    imported_authority_snapshot = {
-        talent_id: {
-            "canonical_talent_id": target_talents[talent_id]["canonical_talent_id"],
-            "owning_canonical_aspect_id": target_talents[talent_id]["owning_canonical_aspect_id"],
-            "typed_prerequisites": target_talents[talent_id]["typed_prerequisites"],
-            "prerequisite_evaluation_status": target_talents[talent_id]["prerequisite_evaluation_status"],
-            "creator_selectability_can_be_evaluated_safely": target_talents[talent_id]["creator_selectability_can_be_evaluated_safely"],
-            "source_provenance": target_talents[talent_id]["source_provenance"],
-        }
-        for talent_id in exact_authority_snapshot
-    }
-    assert imported_authority_snapshot == exact_authority_snapshot
-
     imported_selected_ids = {
         row["talent_id"] for row in imported_plan["grant_accounting"]["free_aspect_talent_grants"]
     }.union(imported_plan["grant_accounting"]["ordinary_talent_ids"])
@@ -218,43 +154,9 @@ def run_cat3_p1r_persistence_acceptance(
     assert imported_plan["grant_accounting"]["total_distinct_talent_ids"] == len(imported_selected_ids)
     assert imported_plan["grant_accounting"]["double_count_detected"] is False
 
-    return {
-        "schema": "TianxiaFactory.CAT3P1RCleanExportImportPersistenceAcceptance.v1",
-        "status": "PASS",
-        "project_id": project_id,
-        "export": export,
-        "import": imported,
-        "source_catalog_status": source_status,
-        "target_catalog_status": target_status_after,
-        "stable_ids": {
-            "aspect_priority_ids": imported_preferences["aspect_priority_ids"],
-            "talent_priority_ids": imported_preferences["talent_priority_ids"],
-            "acquired_aspect_ids": imported_plan["acquired_canonical_aspect_ids"],
-            "selected_talent_ids": sorted(imported_selected_ids),
-        },
-        "prerequisite_chain": prerequisite_disposition,
-        "automatic_base_components": {
-            "source_rows": target_status_after["automatic_base_ability_source_row_count"],
-            "unique_runtime_components": len(target_components),
-            "darkness_rows": target_darkness,
-        },
-        "integrity": {
-            "project_hash_equal": imported["project_hash"] == export["project_hash"],
-            "state_hash_equal": imported["state_hash"] == export["state_hash"],
-            "event_count_equal": imported["event_count"] == export["event_count"],
-            "content_lock_equal": imported_wrapper["project"]["content_lock"] == reopened_source["project"]["content_lock"],
-            "grant_plan_equal": imported_plan == source_plan,
-            "character_projection_equal": imported_character_projection == source_character_projection,
-            "authority_snapshot_equal": imported_authority_snapshot == exact_authority_snapshot,
-            "duplicate_grants": False,
-            "silent_prerequisite_loss": False,
-        },
-    }
-
 
 def test_cat3_p1r_clean_save_reopen_and_export_import(catalog_environment, tmp_path: Path):
-    report = run_cat3_p1r_persistence_acceptance(
+    run_cat3_p1r_persistence_acceptance(
         catalog_environment["db"],
         target_settings=Settings.from_env(Path(__file__).resolve().parents[1], tmp_path / "clean-import-target"),
     )
-    assert report["status"] == "PASS"

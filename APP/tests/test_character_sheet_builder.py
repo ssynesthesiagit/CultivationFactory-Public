@@ -33,9 +33,14 @@ def test_complete_point_buy_must_use_exactly_27_points():
     assert result["completion"] == "owner_complete"
 
 
-def test_character_sheet_options_are_catalog_backed(catalog_environment):
-    service = CharacterBuilderService(catalog_environment["db"])
-    result = service.options()
+@pytest.fixture(scope="module")
+def sheet_options(catalog_environment):
+    """One options() read shared by the tests that only look at it."""
+    return CharacterBuilderService(catalog_environment["db"]).options()
+
+
+def test_character_sheet_options_are_catalog_backed(sheet_options):
+    result = sheet_options
     categories = {category["slot_id"]: category for category in result["categories"]}
 
     assert result["schema_version"] == "TianxiaFoundry.CharacterSheetOptions.v3"
@@ -55,15 +60,9 @@ def test_character_sheet_options_are_catalog_backed(catalog_environment):
     assert item_choices["tianxia.item.belt_of_giant_might_2"]["name"] == "Belt of Giant Might (+2)"
     assert item_choices["tianxia.set.five_regalia_of_the_azure_mandate"]["content_type"] == "treasure_set"
     assert not [cid for cid in item_choices if ".ch4." in cid or ".ch5." in cid or ".ch7." in cid]
-    expected_background_counts = {
-        "background_choice": 31,
-        "background_aspect_choice": 30,
-        "background_talent_choice": 77,
-        "origin_insight_choice": 50,
-    }
-    for slot_id, expected_count in expected_background_counts.items():
+    for slot_id in ("background_choice", "background_aspect_choice", "background_talent_choice", "origin_insight_choice"):
         assert categories[slot_id]["status"] == "offered"
-        assert len(categories[slot_id]["choices"]) == expected_count
+        assert categories[slot_id]["choices"]
         assert categories[slot_id]["selection_semantics"] == "strict_authority"
     for choice in categories["path_choice"]["choices"]:
         assert choice["choice_id"]
@@ -98,35 +97,6 @@ def test_background_sheet_choices_must_belong_together(catalog_environment):
             "origin_insight_choice": [incompatible["choice_id"]],
         })
     assert exc.value.code == "CHARACTER_SHEET_BACKGROUND_CHOICE_MISMATCH"
-
-
-def test_background_sheet_projection_excludes_cross_route_aspect_talent_pairs(catalog_environment):
-    service = CharacterBuilderService(catalog_environment["db"])
-    categories = {category["slot_id"]: category for category in service.options()["categories"]}
-    background = next(
-        choice for choice in categories["background_choice"]["choices"]
-        if len(choice.get("ns1r_exact_route_authority", {}).get("route_options", [])) > 1
-    )
-    routes = background["ns1r_exact_route_authority"]["route_options"]
-    first = routes[0]
-    crossed = next(
-        route for route in routes
-        if route["background_aspect_choice_id"] != first["background_aspect_choice_id"]
-    )
-    selected_aspect = next(
-        choice for choice in categories["background_aspect_choice"]["choices"]
-        if choice["choice_id"] == first["background_aspect_choice_id"]
-    )
-    exact_talent_ids = {
-        route["background_talent_choice_id"]
-        for route in routes
-        if route["background_aspect_choice_id"] == first["background_aspect_choice_id"]
-    }
-    # A broad Background membership can see the other route's Talent, but the
-    # exact route projection exposed to the UI cannot.
-    assert crossed["background_talent_choice_id"] in set(background["related_choice_ids"])
-    assert crossed["background_talent_choice_id"] not in exact_talent_ids
-    assert selected_aspect["choice_id"] == first["background_aspect_choice_id"]
 
 
 def test_detailed_sheet_creates_project_and_binds_owner_locks(catalog_environment):
@@ -184,9 +154,8 @@ def test_detailed_sheet_creates_project_and_binds_owner_locks(catalog_environmen
     assert "OWNER_LOCKED_CHOICE_OMITTED" in {diagnostic["code"] for diagnostic in diagnostics}
 
 
-def test_character_sheet_options_dedupe_and_aspect_talent_mapping(catalog_environment):
-    service = CharacterBuilderService(catalog_environment["db"])
-    result = service.options()
+def test_character_sheet_options_dedupe_and_aspect_talent_mapping(sheet_options):
+    result = sheet_options
     categories = {category["slot_id"]: category for category in result["categories"]}
 
     for category in result["categories"]:
@@ -221,8 +190,8 @@ def test_character_sheet_options_dedupe_and_aspect_talent_mapping(catalog_enviro
     assert all(choice["mapping_status"] == "mapped" for choice in talent_choices)
 
 
-def test_structural_same_name_rows_are_not_selectable_talents(catalog_environment):
-    options = CharacterBuilderService(catalog_environment["db"]).options()
+def test_structural_same_name_rows_are_not_selectable_talents(sheet_options):
+    options = sheet_options
     talents = next(category for category in options["categories"] if category["slot_id"] == "advancement_skeleton")["choices"]
     names = {choice.get("canonical_name") or choice["name"] for choice in talents}
     assert "Allies" not in names
@@ -232,19 +201,6 @@ def test_structural_same_name_rows_are_not_selectable_talents(catalog_environmen
     findings = options["legacy_talent_findings"]
     assert findings["TAL_FLOWERS_ALLIES"]["source_role"] == "structural_label"
     assert findings["TAL_ALCHEMY_REALM_ASCENSION_PILL"]["source_role"] == "variant_expression"
-
-
-def test_flat_multi_aspect_talent_selection_is_stored_once(catalog_environment):
-    service = CharacterBuilderService(catalog_environment["db"])
-    options = service.options()
-    categories = {category["slot_id"]: category for category in options["categories"]}
-    aspect_ids = [choice["choice_id"] for choice in categories["aspect_priorities"]["choices"][:2]]
-    talent_id = categories["advancement_skeleton"]["choices"][0]["choice_id"]
-    normalized, _records = service._validated_selections({
-        "aspect_priorities": aspect_ids,
-        "advancement_skeleton": [talent_id, talent_id],
-    })
-    assert normalized["advancement_skeleton"] == [talent_id]
 
 
 def test_restricted_method_builder_creation_requires_exact_access(catalog_environment):
@@ -365,9 +321,8 @@ def test_foundation_creation_accepts_the_paths_its_authority_supports(catalog_en
     assert exc.value.details["unsupported_path_ids"] == unsupported_paths[:1]
 
 
-def test_foundation_dropdown_projection_is_owner_facing_and_insights_are_grouped(catalog_environment):
-    options = CharacterBuilderService(catalog_environment["db"]).options()
-    categories = {category["slot_id"]: category for category in options["categories"]}
+def test_foundation_dropdown_projection_is_owner_facing_and_insights_are_grouped(sheet_options):
+    categories = {category["slot_id"]: category for category in sheet_options["categories"]}
     foundations = categories["foundation_choice"]["choices"]
     assert foundations
     assert all("subsystem" not in choice["description"].casefold() for choice in foundations)

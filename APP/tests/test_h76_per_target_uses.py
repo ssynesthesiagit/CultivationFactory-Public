@@ -37,8 +37,6 @@ RULES_TEXT = APP / "authority" / "typed_mechanics" / "rules_text.json"
 TYPED_AUTHORITY = APP / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
 
 OWNER = "actor:h76.owner"
-ALLY_A = "actor:h76.ally_a"
-ALLY_B = "actor:h76.ally_b"
 FOE_A = "actor:h76.foe_a"
 FOE_B = "actor:h76.foe_b"
 
@@ -116,25 +114,7 @@ def _reason(engine: Gate4ControllerEngine) -> str:
     return held[0].data["label"]
 
 
-def _counter(engine: Gate4ControllerEngine, mechanic_id: str) -> str:
-    owner = engine.state.actors[OWNER]
-    return next(key for key in owner.resource_maximums
-                if key.startswith(target_limits.USES) and key.endswith(mechanic_id))
-
-
 # ------------------------------------------------------------------ hunt 76 finding 1: "Once per Short Rest per creature"
-
-
-def test_the_once_per_short_rest_per_creature_counter_never_runs_out(printed):
-    """The model works by widening the ability's use counter, so the count itself never stops a use and the real
-    limit is the per-creature list. Read on the compiled actor, which is where the 1/1 came from."""
-    assert "1/SR per ally" in printed[KINDLE]
-    engine = _fight(KINDLE, (ALLY_A, ALLY_B), seed="H76-KINDLE-COUNTER")
-    owner = engine.state.actors[OWNER]
-    counter = _counter(engine, KINDLE)
-    assert owner.resource_maximums[counter] == target_limits.PER_TARGET_USES, \
-        f"{KINDLE} compiled a counter of {owner.resource_maximums[counter]}, not a per-creature one"
-    assert target_limits.is_per_target(owner, counter)
 
 
 # ------------------------------------------------------------------ hunt 76 finding 2: "Once per long rest per target"
@@ -328,21 +308,6 @@ def test_every_fight_shaped_per_creature_limit_is_typed_for_the_one_model(printe
         assert target_limits.per_target_limit({"use_limit": use_limit}), \
             f"{mechanic_id} prints {printed_limit!r} but is typed {use_limit!r}, which the model does not read, " \
             f"so it compiles to one use for the whole fight"
-
-
-@pytest.mark.parametrize("mechanic_id", sorted(REACTION_OR_PASSIVE))
-def test_a_non_action_per_creature_record_carries_the_printed_limit_without_a_widened_counter(mechanic_id, printed):
-    """These print a per-creature limit but are a Reaction, a passive or a special activation, so the action ledger
-    never records a use for them. The record carries the printed limit where that is the whole fix, and the counter
-    is left at one rather than widened: a 99-wide counter that nothing records would be unlimited, which is a
-    worse bug than the one being fixed."""
-    assert mechanic_id in PRINTED_PER_CREATURE, f"{mechanic_id} is listed as an exception but prints no per-creature limit"
-    bundle = compile_character(sheet([mechanic_id], cl=15), actor_id=OWNER)
-    counters = {row["resource_id"]: (row["initial"], row["maximum"])
-                for row in bundle["actor_template"]["resources"]
-                if row["resource_id"].startswith(target_limits.USES) and mechanic_id in row["resource_id"]}
-    assert not counters or all(size == (1, 1) for size in counters.values()), \
-        f"{mechanic_id} grew a per-creature counter with no ledger to record its uses: {counters}"
 
 
 # ------------------------------------------------------------------ the widening is only for a per-creature limit

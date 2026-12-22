@@ -59,19 +59,6 @@ def _use(engine: Gate2Engine, actor_id: str, action: ActionDefinition, target_id
                                        state_version=candidate.state_version, actor_id=actor_id, target_ids=candidate.target_ids))
 
 
-def test_a_negated_attack_is_never_rolled():
-    engine = _engine([_row("ally_attacked", [{"type": "negate_attack", "chance_d20": 1, "evidence": "negate it"}])])
-    attack = [{"type": "attack", "attack_kind": "cultivation", "count": 1, "on_hit": [{"type": "damage", "dice": {"count": 2, "sides": 6}}], "on_miss": []}]
-    _use(engine, FOE, _typed_action(engine, FOE, attack), ALLY)
-    ally = engine.state.actors[ALLY]
-    assert ally.current_hp == ally.maximum_hp
-    assert not any(e.event_type == "ATTACK_ROLLED" and e.actor_id == FOE for e in engine.events)
-    assert not engine.state.actors[REACTOR].reaction_available
-    engine = _engine([_row("ally_attacked", [{"type": "negate_attack", "chance_d20": 21}])])  # never succeeds
-    _use(engine, FOE, _typed_action(engine, FOE, attack), ALLY)
-    assert any(e.event_type == "ATTACK_ROLLED" and e.actor_id == FOE for e in engine.events)
-
-
 def test_sniper_intercepting_shot_negates_the_triggering_attack():
     # ENGPUSH218: Sniper Intercepting Shot was typed as the dead intercepting_shot effect (its ext
     # handler was stripped), so the Martial Focus Reaction only filed a GM rider and negated nothing.
@@ -92,6 +79,9 @@ def test_sniper_intercepting_shot_negates_the_triggering_attack():
     assert ally.current_hp == ally.maximum_hp
     assert not any(e.event_type == "ATTACK_ROLLED" and e.actor_id == FOE for e in engine.events)
     assert not engine.state.actors[REACTOR].reaction_available
+    engine = _engine([_row("ally_attacked", [{"type": "negate_attack", "chance_d20": 21}])])  # never succeeds
+    _use(engine, FOE, _typed_action(engine, FOE, attack), ALLY)
+    assert any(e.event_type == "ATTACK_ROLLED" and e.actor_id == FOE for e in engine.events)
 
 
 def test_a_reaction_move_closes_on_the_triggering_creature():

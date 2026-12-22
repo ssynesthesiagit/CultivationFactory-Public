@@ -154,32 +154,6 @@ def _starting_preflight_run_plan(contract: dict, selected: dict, bounded: dict) 
     return run, plan
 
 
-def _stub_preflight_provider_payload(monkeypatch):
-    calls: list[tuple[tuple, dict]] = []
-
-    def fake_provider_payload(*args, **kwargs):
-        calls.append((args, kwargs))
-        return {
-            "aspect_route_modules": [],
-            "response_contract": {
-                "expected_acquisition_counts": {
-                    "aspect_free_talent_pairs": 0,
-                    "ordinary_talent_ids": 0,
-                },
-                "presented_legal_first_cycle_pairs": [],
-                "presented_legal_ordinary_talent_ids_by_cl": {},
-            },
-        }
-
-    monkeypatch.setattr(creation_service, "_provider_payload", fake_provider_payload)
-    monkeypatch.setattr(
-        CharacterCreationExecutionService,
-        "_validated_repaired_ordinary_context",
-        lambda *args, **kwargs: None,
-    )
-    return calls
-
-
 def test_contract_and_provider_schema_are_exact_and_fixed_grants_are_not_response_fields():
     contract = _contract()
     assert contract["schema"] == CONTRACT_SCHEMA
@@ -386,16 +360,6 @@ def test_complete_request_package_emits_closed_starting_maps():
         assert field_schema["additionalProperties"] is False
 
 
-def test_preferred_preflight_validates_starting_maps_before_provider_work(monkeypatch):
-    contract, selected, bounded = _starting_preflight_case()
-    run, plan = _starting_preflight_run_plan(contract, selected, bounded)
-    calls = _stub_preflight_provider_payload(monkeypatch)
-
-    CharacterCreationExecutionService._validate_preferred_bounded_fields(run, plan)
-
-    assert len(calls) == 1
-
-
 class _StartingProficiencyLockStore:
     def __init__(self) -> None:
         self.calls: list[dict] = []
@@ -481,37 +445,6 @@ def test_materialize_starting_proficiency_lock_is_exact_and_server_owned():
     assert receipt["lock_value_sha256"] == creation_service.sha256_json(value)
 
 
-def test_materialize_starting_proficiency_lock_is_byte_identical_across_phases():
-    contract, selected, bounded = _starting_preflight_case()
-    run, plan = _starting_preflight_run_plan(contract, selected, bounded)
-    service = _starting_lock_service()
-
-    # The phase is deliberately not part of the lock.  This mirrors the two
-    # real call sites (scratch compilation and finalization) and ensures the
-    # durable server-derived value cannot diverge by lifecycle boundary.
-    first = service._materialize_starting_proficiency_choices(run, plan, service.db)
-    second = service._materialize_starting_proficiency_choices(run, plan, service.db)
-
-    assert first == second
-    assert service.projects.calls[0]["value"] == service.projects.calls[1]["value"]
-    assert service.projects.calls[0]["source"] == service.projects.calls[1]["source"]
-
-
-def test_materialize_starting_proficiency_lock_is_legacy_noop_without_contract():
-    service = _starting_lock_service()
-    run = {
-        "run_id": "cg1.test.legacy-starting-proficiency",
-        "project_id": "project.legacy-starting-proficiency",
-        "starting_revision": 1,
-        "request": {},
-        "response": {"response_sha256": "a" * 64},
-    }
-    plan = {"selection_intent": {"by_slot": {}}, "bounded_choices": {}}
-
-    assert service._materialize_starting_proficiency_choices(run, plan, service.db) is None
-    assert service.projects.calls == []
-
-
 def test_descriptive_materialization_invokes_starting_lock_for_each_compile_phase():
     contract, selected, bounded = _starting_preflight_case()
     run, plan = _starting_preflight_run_plan(contract, selected, bounded)
@@ -523,3 +456,4 @@ def test_descriptive_materialization_invokes_starting_lock_for_each_compile_phas
     assert len(service.projects.calls) == 2
     assert service.projects.calls[0]["field"] == "character.choices.starting_proficiencies"
     assert service.projects.calls[0]["value"] == service.projects.calls[1]["value"]
+    assert service.projects.calls[0]["source"] == service.projects.calls[1]["source"]

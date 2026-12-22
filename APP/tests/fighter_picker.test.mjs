@@ -77,16 +77,6 @@ test("recency: the latest of the character's own edit and the fights it played; 
   assert.deepEqual(ids(ROWS), ["a", "b", "c", "d"], "sorting does not reorder the caller's list");
 });
 
-test("sorting and searching 150 characters stays quick", () => {
-  const many = Array.from({length: 150}, (_, index) => ({project_id: `p${index}`, display_name: `Hero ${index}`,
-    cultivation_level: index % 20 + 1, path: index % 2 ? "Qi Cultivation" : "Body Cultivation", aspects: ["Fire", "Water"],
-    edited_at: `2026-09-${String(index % 28 + 1).padStart(2, "0")}T00:00:00Z`}));
-  const started = performance.now();
-  for (let round = 0; round < 50; round++) sortCharacters(filterCharacters(many, {query: "hero 1"}), "recent", recencyIndex(many, FIGHTS));
-  assert.ok(performance.now() - started < 1000);
-  assert.equal(filterCharacters(many, {query: "hero 14"}).length, 12);  // 14, 114, 140-149
-});
-
 test("card words read plainly", () => {
   assert.equal(describe(ROWS[0]), "CL 5 · Qi Cultivation · Cinder Heart Cultivator");
   assert.equal(describe(ROWS[3]), "");

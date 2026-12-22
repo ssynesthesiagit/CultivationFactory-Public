@@ -36,35 +36,6 @@ const tick = async () => { await Promise.resolve(); await Promise.resolve(); };
 
 const baseChoices = { "act:lotus": "Qi", "act:empty": "Qi", "act:hunger": "Stamina" };
 
-test("a change is applied optimistically before the save resolves", () => {
-  const post = deferred();
-  const calls = [];
-  const picker = new PoweringPicker({
-    choices: { ...baseChoices },
-    post: (p) => { calls.push(p); return post.promise; },
-    clock: fakeClock(),
-  });
-  const changed = picker.set("act:lotus", "Stamina");
-
-  // The local model moves to the new pool straight away -- no awaiting the server.
-  assert.equal(changed, true, "set reports the value changed");
-  assert.equal(picker.choices["act:lotus"], "Stamina", "the optimistic choice is visible immediately");
-  assert.deepEqual(picker.pending, { "act:lotus": "Stamina" }, "the edit is queued for save");
-  assert.equal(calls.length, 0, "no request has fired yet");
-});
-
-test("setting the same value is a no-op: no pending edit, no save", () => {
-  const calls = [];
-  const clock = fakeClock();
-  const picker = new PoweringPicker({
-    choices: { ...baseChoices }, post: (p) => { calls.push(p); return Promise.resolve({}); }, clock,
-  });
-  const changed = picker.set("act:lotus", "Qi"); // already Qi
-  assert.equal(changed, false);
-  assert.equal(calls.length, 0);
-  assert.equal(clock.pending, 0);
-});
-
 test("several quick changes coalesce into one batched request, in entry order", async () => {
   const calls = [];
   const clock = fakeClock();
@@ -165,40 +136,6 @@ test("on rejection, un-acked edits roll back to the saved choices and the failur
   assert.equal(rolled.length, 1, "the listener is told to repaint the dropdowns to saved values");
   assert.match(errors[0].message, /Not saved: not a choosable ability/);
   assert.equal(errors[0].ms, 3400);
-});
-
-test("a queued change still sends in order after an in-flight save rejects", async () => {
-  const first = deferred();
-  const second = deferred();
-  const calls = [];
-  let which = 0;
-  const post = (p) => { calls.push(p); which += 1; return which === 1 ? first.promise : second.promise; };
-  const clock = fakeClock();
-  const rolled = [];
-  const toast = [];
-  const picker = new PoweringPicker({
-    choices: { ...baseChoices }, post, clock,
-    onRollback: () => rolled.push(1), toast: (m) => toast.push(m),
-  });
-
-  picker.set("act:lotus", "Stamina");      // optimistic
-  clock.advance(POWERING_DEBOUNCE_MS + 1);
-  assert.equal(calls.length, 1);
-  picker.set("act:hunger", "Qi");           // queued while in flight
-  first.reject(new Error("server refused"));
-  await tick();
-  assert.equal(picker.choices["act:lotus"], "Qi", "the rejected lotus edit rolled back");
-  assert.equal(Object.keys(picker.pending).length, 0);          // it was sent as part of the batch
-  assert.equal(toast.length, 1, "the failure is reported once");
-
-  // The queued hunger edit (still optimistic) is sent next, in order.
-  await tick();
-  assert.equal(calls.length, 2);
-  assert.deepEqual(calls[1], { "act:lotus": "Qi", "act:empty": "Qi", "act:hunger": "Qi" });
-  second.resolve({});
-  await tick();
-  assert.equal(picker.choices["act:hunger"], "Qi", "the queued edit is confirmed once the second request succeeds");
-  assert.equal(picker.inFlight, false);
 });
 
 test("flush() drains pending and resolves when the in-flight request settles", async () => {

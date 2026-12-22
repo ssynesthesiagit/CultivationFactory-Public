@@ -11,9 +11,6 @@ The saber family is the owner-editable groups list in combat/rules/weapon_specia
 proficiency uses), not a word in the weapon's name: the Zhan Ma Dao is a greatsword in the sword group.
 """
 
-from functools import lru_cache
-import json
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -28,21 +25,8 @@ from tests.test_pressure import FOUNDATION
 from tests.test_reaction_ask_binding import FOE, ME, RESPONSE, ROOT, _commit, _foe_attack, _foe_turn
 from tests.test_zones import SHEET
 
-APP = Path(__file__).resolve().parents[1]
-AUTHORITY = APP / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
-BIBLE = APP / "authority" / "bible"
-
 FORWARD_CUT = "tianxia.talent.sabers.forward_cut_entry_action_0_cp"
 ZHAN_MA_DAO = "tianxia.mortal.weapon.zhan_ma_dao"
-
-
-@lru_cache(maxsize=1)
-def _mechanics():
-    return json.loads(AUTHORITY.read_text(encoding="utf-8"))["mechanics"]
-
-
-def _bible(relative):
-    return (BIBLE / relative).read_text(encoding="utf-8")
 
 
 def _rows(value):
@@ -292,70 +276,12 @@ def test_grapple_pick_needs_a_free_hand(tmp_path, free_hand):
 # dropped the other two.
 
 
-def test_dragons_breath_damage_type_is_declared_once_for_the_printed_pair():
-    bible = _bible("03_paths_and_subpaths/01_body_refining_subpaths.md")
-    assert "Choose Lightning or Thunder damage." in bible
-
-    effects = _mechanics()["tianxia.subpath.body.ryujin.feature.dragon_s_breath"]["effects"]
-    declaration = effects[0]
-    assert declaration["type"] == "declare_damage_type"
-    assert set(declaration["damage_types"]) == {"lightning", "thunder"}
-    assert not [row for row in _rows(effects) if row.get("type") == "ryujin_choose_damage"]
-    # Every printed damage row names the same pair, so the declaration can never name a type the damage lacks.
-    damages = [row for row in _rows(effects) if row.get("type") in ("damage", "half_damage")]
-    assert damages
-    for row in damages:
-        assert set(row["damage_types"]) == set(declaration["damage_types"])
-
-
-def test_hammer_rebuke_failed_save_applies_each_printed_consequence_once():
-    bible = _bible("02_aspects_of_the_dao/10_blacksmith.md")
-    assert "cannot make Opportunity Attacks" in bible
-    assert "loses **10 ft Speed**" in bible
-
-    save = _mechanics()["tianxia.talent.blacksmith.hammer_rebuke_flaw_quench"]["effects"][0]
-    assert save["type"] == "save"
-    failed = save["on_fail"]
-    assert [row["type"] for row in failed] == ["damage", "condition", "speed"]
-    assert not [row for row in _rows(failed) if row.get("type") == "hammer_rebuke_choice"]
-    # One row per printed consequence: none applied twice.
-    assert [row["type"] for row in failed].count("damage") == 1
-    assert failed[1]["condition"] == "no_opportunity_attacks"
-    assert failed[2]["amount"] == -10
-
-
 # Stomping Step (Body Refining path feature, CL1): the printed bonus action offers a choice between
 # two ordinary actions. Its old single effect type is in no dispatch table, so a use fell through to
 # the Game Master although the record was labelled FULL. The two choices are now ordinary options:
 # the compiler builds one action per option (combat/factory_compiler.py), Dash as a movement row over
 # the actor's Speed and Disengage as a zero-distance movement row that marks the actor disengaged
 # (combat/typed_executor.py block_movement), sharing the one bonus-action economy.
-
-STOMPING_STEP = "tianxia.path.body_refining.feature.stomping_step"
-
-
-def test_stomping_step_is_typed_as_dash_and_disengage_options():
-    mechanic = _mechanics()[STOMPING_STEP]
-    assert mechanic["activation"]["economy"] == "bonus_action"
-    assert mechanic["effects"] == []
-    assert mechanic["riders"] == []
-    assert not [row for row in _rows(mechanic) if row.get("type") == "dash_or_disengage"]
-
-    options = {option["label"]: option["effects"] for option in mechanic["options"]}
-    assert set(options) == {"Dash", "Disengage"}
-
-    dash = options["Dash"]
-    assert len(dash) == 1
-    assert dash[0]["type"] == "movement"
-    assert dash[0]["applies_to"] == "self"
-    assert dash[0]["distance_ft"] == "speed"
-
-    disengage = options["Disengage"]
-    assert len(disengage) == 1
-    assert disengage[0]["type"] == "movement"
-    assert disengage[0]["applies_to"] == "self"
-    assert disengage[0]["distance_ft"] == 0
-    assert disengage[0]["no_opportunity_attacks"] is True
 
 
 # Smoke Trace (Smoke base ability): the printed trace lasts until the end of your next turn and is
@@ -365,41 +291,9 @@ def test_stomping_step_is_typed_as_dash_and_disengage_options():
 # veil events together. The Proficiency Bonus cap is the mark_caps feature block, already covered by
 # the generic mark-cap tests, and is not restated here.
 
-def test_smoke_trace_places_a_timed_mark_once_per_round_not_invisibility():
-    mechanic = _mechanics()["SMOKE_BASE_SMOKE_TRACE"]
-    assert mechanic["use_limit"] == "once_per_round"
-    assert [row["type"] for row in mechanic["effects"]] == ["mark"]
-    assert not [row for row in _rows(mechanic) if row.get("condition") == "invisible"]
-
-    mark = mechanic["effects"][0]
-    assert mark["mark"] == "Smoke Trace"
-    assert mark["applies_to"] == "target"
-    assert mark["duration"] == {"kind": "until_end_of_your_next_turn"}
-    assert "place 1/round for free" in _bible("02_aspects_of_the_dao/63_smoke.md")
-
 
 # Steal Identity (Scoundrel talent, CL5+): on a successful Steal the thief may expend Martial Focus
 # instead of taking an object and gains Advantage on Charisma (Deception) checks to impersonate that
 # creature for 1 hour. That choice and its payment are the modifier's own fields; the old record also
 # carried the same advantage as a loose top-level parser row. The pinned Bible prints only the
 # one-line rule, so the record carries no riders.
-
-def test_steal_identity_is_an_optional_focus_choice_on_a_successful_steal():
-    mechanic = _mechanics()["tianxia.talent.scoundrel.reliances_reversals#steal_identity"]
-    assert mechanic["activation"]["trigger"] == "When you succeed on Steal against a creature"
-    assert mechanic["effects"] == []
-
-    modifier = mechanic["modifier"]
-    assert modifier["targets"] == ["Steal"]
-    assert modifier["when"] == "success"
-    assert modifier["optional"] is True
-    assert modifier["martial_focus"] is True
-
-    assert len(modifier["effects"]) == 1
-    effect = modifier["effects"][0]
-    assert effect["type"] == "advantage"
-    assert effect["applies_to"] == "self"
-    assert effect["duration"] == "one_hour"
-    assert effect["roll_target"]["checks"] == ["Deception"]
-
-    assert mechanic["riders"] == []

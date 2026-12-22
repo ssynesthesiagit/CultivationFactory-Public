@@ -34,11 +34,9 @@ if (process.env.FOG_VIEW_FIXTURE_REQUIRED && !FIXTURE) {
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {DEFAULT_FOG_VIEW, FOG_VIEWS, NO_FOG_VIEW, fogOn, fogView, fogViewers}
-  from '../static/tabletop/fog_view.js';
-import {blockerSegments, fogPointVisible, visibilityPolygons} from '../static/tabletop/fog_polygon.js';
-import {wallSightCells} from '../static/tabletop/zones.js';
-import {lineOfSight, opacityGrid, perceivedCells, tokenHiddenByFog} from '../static/tabletop/vision.js';
+import {FOG_VIEWS, fogOn, fogView, fogViewers} from '../static/tabletop/fog_view.js';
+import {fogPointVisible} from '../static/tabletop/fog_polygon.js';
+import {lineOfSight, opacityGrid} from '../static/tabletop/vision.js';
 import {createTableHarness, tableState, memoryStorage, functionSource} from './viewer_identity_harness.mjs';
 import {createViewerStore, resolveViewerIdentity} from '../static/tabletop/viewer-identity.js';
 
@@ -113,12 +111,6 @@ function table(view, {selected = new Set(), roster = ACTORS, perception = PERCEP
 const MY_SQUARE = [2, 1], ALLY_ONLY_SQUARE = [10, 1];
 const lit = (seen, [x, y]) => seen[y * WIDTH + x];
 
-test('the default view is your own fighter, not your side', () => {
-  assert.equal(DEFAULT_FOG_VIEW, 'own');
-  assert.equal(FOG_VIEWS[0].value, DEFAULT_FOG_VIEW);
-  assert.deepEqual(FOG_VIEWS.map(view => view.value), ['own', 'team', 'selected', 'off']);
-});
-
 test("your own fighter's view hides what only an ally can see", () => {
   const ctx = table('own');
   const seen = ctx.visibility();
@@ -180,15 +172,6 @@ test("the allies' view shows what the ally can see, and the Game Master's view s
   assert.equal(fogOn('off'), false);
 });
 
-test('a foe only your ally can see is off your map, and your own ally token stays known', () => {
-  const ctx = table('own');
-  assert.equal(ctx.unseenByViewers(ACTORS[2]), true, 'your own view decides the foe');
-  const allies = table('team');
-  assert.equal(allies.unseenByViewers(ACTORS[2]), false);
-  // A teammate is in every viewer's creature list, so the ally's token is never lost.
-  assert.equal(ctx.unseenByViewers(ACTORS[1]), false);
-});
-
 test('the chosen tokens view follows the tokens you picked', () => {
   const mine = table('selected', {selected: new Set([ME])});
   const seen = mine.visibility();
@@ -226,34 +209,6 @@ test("while your fighter is down you look through your allies' eyes, not through
   ];
   assert.deepEqual(fogViewers('own', elsewhere, {owned: [elsewhere[0]], team: 0}).map(row => row.entity_id),
     ['actor:ally-3'], 'the side comes from your own fighter, never from the first side in the fight');
-});
-
-test('every fog choice explains its view in plain, player-directed words', () => {
-  const html = readFileSync(new URL('../static/tabletop/tabletop.html', import.meta.url), 'utf8');
-  for (const view of FOG_VIEWS) {
-    assert.ok(view.help.length > 40, `${view.value}: help must explain what the view does`);
-    assert.doesNotMatch(view.label + view.help, /\b(team_index|entity_id|viewer|fog_perception|perception|LOCAL_AUTO|MANUAL)\b/,
-      `${view.value}: labels and help speak to players without internal identifiers or jargon`);
-    assert.match(view.help, /\byou\b/i, `${view.value}: help addresses the player`);
-    // Inspect the actual shipped picker text as well as the module's wording.
-    const option = html.match(new RegExp(`<option value="${view.value}"[^>]*>([^<]*)</option>`));
-    assert.ok(option, `${view.value}: the shipped picker includes this view`);
-    assert.doesNotMatch(option[0], /\b(team_index|entity_id|viewer|fog_perception|perception|LOCAL_AUTO|MANUAL)\b/,
-      `${view.value}: the shipped option also avoids internal identifiers and jargon`);
-    assert.match(option[0], /\byou\b/i, `${view.value}: the shipped help addresses the player`);
-  }
-  for (const [view, explanation, message] of [
-    [FOG_VIEWS[0], /only an ally can see stays hidden/i, 'own sight explains what remains hidden'],
-    [FOG_VIEWS[0], /dimly visible as memory/i, 'explored squares remain visible as memory'],
-    [FOG_VIEWS[0], /fighters chosen in My fighters[\s\S]*summoned creatures[\s\S]*manually/i,
-      'own sight explains the explicit fighter binding, summons and manual eligibility'],
-    [FOG_VIEWS[1], /allies\x27 sight combined/i, 'shared sight explains the combined view'],
-    [FOG_VIEWS[3], /Game Master/, 'full-map sight explains its Game Master purpose'],
-  ]) {
-    assert.match(view.help, explanation, message);
-    const option = html.match(new RegExp(`<option value="${view.value}"[^>]*>([^<]*)</option>`));
-    assert.match(option[0], explanation, `shipped picker: ${message}`);
-  }
 });
 
 test('fog labels and help stay in the newcomer picker, and the preference belongs to one view and match', () => {

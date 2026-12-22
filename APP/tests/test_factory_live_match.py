@@ -11,16 +11,18 @@ from tests.factory_character_support import SHEET
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _install(userdata: Path, project_id: str) -> None:
+def _install(userdata: Path, project_id: str, hit_points: int = 120) -> None:
     folder = userdata / "portable_characters" / project_id
     folder.mkdir(parents=True)
     with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(SHEET))
+        stats = {**SHEET["ability_scores_and_statistics"], "hit_points": json.dumps({"maximum": hit_points})}
+        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json",
+                         json.dumps({**SHEET, "ability_scores_and_statistics": stats}))
 
 
 def test_two_factory_characters_fight_each_other(tmp_path):
-    _install(tmp_path, "left")
-    _install(tmp_path, "right")
+    _install(tmp_path, "left", hit_points=8)  # frail: the duel ends within a few decisions
+    _install(tmp_path, "right", hit_points=8)
     service = CombatService(ROOT, tmp_path)
     left, right = FACTORY_ACTOR_PREFIX + "left", FACTORY_ACTOR_PREFIX + "right"
     view = service.create_factory_match(project_ids=["left"], opponent_actor_ids=[right], match_seed="FACTORY-DUEL-TEST")

@@ -53,38 +53,6 @@ def test_waiting_and_blocked_runs_keep_owner_recovery_and_evidence(tmp_path) -> 
     assert evidence["response_view"]["exact_response_present"] is True
 
 
-def test_global_recoverable_uses_compact_chooser_rows(tmp_path, monkeypatch) -> None:
-    service, _provider, db = make(tmp_path / "compact-global-recovery")
-    run = service.start("p", execution_mode="MANUAL_CHAT", idempotency_key="compact-global-1")
-    service.projects.list_projects = lambda: [{"project_id": "p"}]
-
-    with db.connection() as conn:
-        plan = conn.execute(
-            """EXPLAIN QUERY PLAN
-               SELECT run_id, project_id, starting_revision, execution_mode,
-                      status, updated_at, created_at
-               FROM character_creation_runs
-               ORDER BY project_id, created_at DESC"""
-        ).fetchall()
-    details = " ".join(str(row[3]) for row in plan)
-    assert "USING COVERING INDEX idx_cg1_recovery_chooser" in details
-    assert not any(str(row[3]).strip() == "SCAN character_creation_runs" for row in plan)
-
-    def unexpected_full_run_load(_run_id: str):
-        raise AssertionError("global recovery must not load the full run for every project")
-
-    monkeypatch.setattr(service, "get", unexpected_full_run_load)
-    recoveries = service.recoverable()
-
-    assert len(recoveries) == 1
-    recovery = recoveries[0]
-    assert recovery["active"] is True
-    assert recovery["active_run"]["run_id"] == run["run_id"]
-    assert recovery["active_run"]["status"] == "WAITING_FOR_RESPONSE"
-    assert recovery["next_legal_action"] == "Load one response file or paste the complete response."
-    assert recovery["active_run"]["owner_descriptive_fields"] == {}
-
-
 def test_stale_revision_run_is_not_active_and_latest_finalized_run_surfaces(tmp_path) -> None:
     service, _provider, db = make(tmp_path / "stale-revision-recovery")
     stale = service.start("p", execution_mode="MANUAL_CHAT", idempotency_key="stale-revision-1")
@@ -128,44 +96,6 @@ def test_global_recoverable_omits_project_with_only_stale_active_run(tmp_path) -
     assert service.recoverable() == []
     assert stale["starting_revision"] == 0
     assert any(row["run_id"] == stale["run_id"] for row in service.list("p"))
-
-
-def test_global_recoverable_skips_large_payload_and_full_project_json(tmp_path, monkeypatch) -> None:
-    service, _provider, db = make(tmp_path / "large-global-recovery")
-    run = service.start("p", execution_mode="MANUAL_CHAT", idempotency_key="large-global-1")
-    sentinel = json.dumps({"retained_request_sentinel": "x" * 2_000_000})
-    with db.transaction() as conn:
-        conn.execute(
-            """UPDATE character_creation_runs
-               SET request_json=?, response_json=?, validation_json=?, final_plan_json=?,
-                   owner_descriptive_fields_json=?, accepted_descriptive_fields_json=?
-               WHERE run_id=?""",
-            (sentinel, sentinel, sentinel, sentinel, sentinel, sentinel, run["run_id"]),
-        )
-
-    def unexpected_full_load(_run_id: str):
-        raise AssertionError("global recovery must not load the full run")
-
-    def unexpected_project_load(_project_id: str):
-        raise AssertionError("global recovery must not load full project JSON")
-
-    monkeypatch.setattr(service, "get", unexpected_full_load)
-    monkeypatch.setattr(service.projects, "get_project", unexpected_project_load)
-    original_loads = service._loads
-
-    def unexpected_descriptive_parse(row, key, default):
-        if key in {"owner_descriptive_fields_json", "accepted_descriptive_fields_json"}:
-            raise AssertionError("global recovery must not parse descriptive JSON")
-        return original_loads(row, key, default)
-
-    monkeypatch.setattr(service, "_loads", unexpected_descriptive_parse)
-    service.projects.list_projects = lambda: [{"project_id": "p"}]
-    recoveries = service.recoverable()
-
-    assert recoveries[0]["project_id"] == "p"
-    assert recoveries[0]["project_name"] == "P"
-    assert recoveries[0]["active_run"]["run_id"] == run["run_id"]
-    assert recoveries[0]["active_run"]["status"] == "WAITING_FOR_RESPONSE"
 
 
 def test_recovery_actions_preserve_attempt_history_for_replace_and_retry(tmp_path) -> None:

@@ -26,9 +26,6 @@ from app.core import CORE_PACK_ID, FoundryError, sha256_json
 COMPILER_SELECTION_AUTHORITY_SCHEMA = releases.DESCRIPTOR.release("base").data["schema"]
 RELEASED_COMPILER_SELECTION_AUTHORITY_SCHEMA = releases.DESCRIPTOR.release("methods").data["schema"]
 FOUNDATION_COMPILER_SELECTION_AUTHORITY_SCHEMA = releases.DESCRIPTOR.release("foundations").data["schema"]
-_BASE_RELEASE = releases.select_release(key="base")
-PINNED_CORPUS_SHA256 = releases.DESCRIPTOR.data["compiler"]["corpus_sha256"]
-PINNED_ACTIVE_SOURCE_INDEX_SHA256 = _BASE_RELEASE.data["active_source_index_sha256"]
 NOT_COMPILER_BACKED_CODE = "CG1_DELEGATED_CHOICE_NOT_COMPILER_BACKED"
 _SERVER_SNAPSHOT_TOKEN = object()
 

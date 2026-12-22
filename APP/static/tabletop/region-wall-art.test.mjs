@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, readdirSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {regionWallRows, regionWallIndex, regionWallCellMarkup} from './region-wall-art.js';
 import {unsealShapes} from './unseal-shapes.js';
 import {mapFromState as playMapFromState} from '../play/play-model.js';
@@ -32,25 +32,6 @@ test('table state carries arena regions with their heights to the board', () => 
     assert.equal(board.features[0].path[1][0], 0.504);
     assert.equal(board.features[0].width, 0.504);
   }
-});
-
-test('authored built-in wall styles select natural cliff rows using synthetic region footprints', () => {
-  const folder = new URL('../../combat/maps/', import.meta.url);
-  const affected = [];
-  for (const file of readdirSync(folder).filter(name => name.startsWith('builtin-') && name.endsWith('.json'))) {
-    const map = JSON.parse(readFileSync(new URL(file, folder), 'utf8'));
-    const walls = (map.walls || []).filter(w => (w.height_ft ?? 10) > 0 && w.blocks === 'sight_and_movement' && (!w.look || w.look === 'rock_cliff'));
-    if (!walls.length) continue;
-    affected.push(map.map_id);
-    // Selection inventory only: these four-cell rows do not model normalized map geometry or openings.
-    const rows = walls.map(w => ({...row, region_id: `wall.height.${w.id}`, height_ft: w.height_ft ?? 10}));
-    assert.equal(regionWallRows(rows, walls).length, walls.length, map.map_id);
-  }
-  assert.deepEqual(affected.sort(), [
-    'builtin-bamboo-forest-ravine', 'builtin-mist-courtyard', 'builtin-mountain-pass',
-    'builtin-pillar-arena', 'builtin-realm-waterfall-gorge', 'builtin-ruined-spirit-shrine',
-    'builtin-sect-trial-platform', 'builtin-sunken-cavern-lake',
-  ]);
 });
 
 test('finite natural region walls preserve architectural looks, trunks and roofs', () => {

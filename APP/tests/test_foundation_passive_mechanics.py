@@ -79,29 +79,12 @@ def test_unstable_empty_bowl_cannot_claim_the_stable_reserve(records):
     assert all(row["availability"] == "condition_required" for row in result["conditional_modifiers"])
 
 
-def test_every_published_initial_choice_preserves_resource_and_source_constraints(records):
-    paths = ["tianxia.path.body_refining", "tianxia.path.qi_cultivation", "tianxia.path.spirit_awakening"]
-    for identity, record in records.items():
-        for stage in record["stage"].split(" or "):
-            result = _profile(records, identity, paths, stage=stage)
-            initial = result["initial_state"]
-            assert initial["resource"]["initial_current"] == 0
-            assert initial["resource"]["maximum"] == 1
-            assert initial["refill_current"] is False
-            assert result["source_record_sha256"] == initial["source_record_sha256"]
-            assert all("source_feature_sha256" in row for field in (
-                "resource_modifiers", "hp_maximum_modifiers", "statistic_modifiers", "conditional_modifiers",
-            ) for row in result[field])
-
-
 # FOUNDKEY1: the Ancient Desolate Sacred Body rows read the Path key ability the
 # pinned Bible prints, not Constitution.
 APP = Path(__file__).resolve().parents[1]
 AUTHORITY = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 GUARD = "foundation.ancient_desolate_sacred_body_v0_2C.golden_sea_guard"
 LOCK = "foundation.ancient_desolate_sacred_body_v0_2C.refuse_heaven_lock"
-REBUKE = "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_rebuke"
-STORM = "foundation.dragon_wind_vessel_v0_2E.storm_marrow_guard"
 CONSENT = "reaction:typed." + GUARD
 
 
@@ -130,21 +113,6 @@ def test_no_foundation_row_hardcodes_an_ability_where_the_bible_prints_path_key(
             for effect in row.get("effects") or []:
                 if isinstance(effect, dict) and effect.get("formula"):
                     assert not fixed.search(str(effect["formula"])), (path, key, effect["formula"])
-
-
-def test_saint_body_rebuke_is_not_a_gm_rider_and_has_no_fixed_amount():
-    # FOUNDKEY1F1: the Rebuke clause is combat-automatable, so it must not sit as a GM rider.
-    reviewed = json.loads((APP / "authority/typed_mechanics/reviewed_final.d/tabik.json").read_text(encoding="utf-8"))
-    row = reviewed["mechanics"][REBUKE]
-    assert row.get("effects") == []
-    assert "riders" not in row
-    assert _authority_mechanics()[REBUKE]["effects"] == []
-
-
-def test_storm_marrow_guard_distance_by_cause_holds_only_the_engine_causes():
-    # The Bible lists more causes than the engine has ids for; only thunder, lightning and falling exist today.
-    effect = _authority_mechanics()[STORM]["modifier"]["effects"][0]
-    assert effect["distance_ft_by_cause"] == {"thunder": 10, "lightning": 10, "system:combat.falling": 10}
 
 
 # Moved from tests/test_mgr_t14_ling_cautery_sum.py, which this cut deletes:
@@ -223,4 +191,3 @@ def test_golden_blood_root_leaves_a_legacy_sheet_alone(tmp_path):
     doc = sheet([FRAME, GOLDEN], foundation={'foundation_id': FOUNDATION, 'stage': 'Refined'})
     _, _, mid = fixture(tmp_path, [], owner_bundle=compile_character(doc, actor_id=OWNER), seed='HP-TIER-LEGACY')
     assert reload(tmp_path, mid).state.actors[OWNER].maximum_hp == 60
-

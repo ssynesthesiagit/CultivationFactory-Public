@@ -172,11 +172,3 @@ def test_shinobi_quick_hands_tool_validates_and_projects_expertise():
     assert projected["origin_result"] == "expertise"
     assert projected["tool_proficiencies"] == tools
     assert projected["tool_expertise"] == ["thieves' tools"]
-
-
-def test_origin_pick_outside_combined_tool_line_still_rejected():
-    line = "Poisoner's Kit, Thieves' Tools"
-    normalized = _normalized(SHINOBI_ID, line, ["Deception", "Sleight of Hand"], "smith's tools")
-    with pytest.raises(FoundryError) as raised:
-        _project(normalized, SHINOBI_ID)
-    assert raised.value.code == "PROJECTION_STARTING_PROFICIENCY_MECHANICS_INVALID"

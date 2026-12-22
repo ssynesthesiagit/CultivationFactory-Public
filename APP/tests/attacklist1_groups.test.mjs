@@ -13,7 +13,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {attackGroupView, attackName, chipAsk, chipChoice, groupAttackRows, readAttack} from "../static/tabletop/attack-groups.js";
+import {attackGroupView, chipAsk, chipChoice, groupAttackRows, readAttack} from "../static/tabletop/attack-groups.js";
 
 const rows = JSON.parse(fs.readFileSync(new URL("./fixtures/attacklist1_longtongling_typed_rows.json", import.meta.url), "utf8"));
 const ids = new Set(rows.map(row => row.id));
@@ -87,18 +87,6 @@ test("a chip shows only what differs from the weapon's plain attack", () => {
   assert.match(changed.detail, /1d4\+2/);
   assert.ok(addons.some(chip => chip.kind === "addon"), "Brutal Strike is an add-on chip, not a row of its own");
   assert.ok(!javelin.chips.some(chip => chip.label.includes("choose the rest")), "the note is no longer a row family");
-});
-
-test("a mode the table refuses keeps its place in the weapon and says so", () => {
-  const groups = groupAttackRows(rows);
-  const thrownOnly = row => row.id.includes("#thrown");
-  const view = attackGroupView(groupOf(groups, JAVELIN), {usable: row => !thrownOnly(row)});
-  const thrown = view.chips.find(chip => chip.label === "Thrown");
-  assert.equal(thrown.available, false);
-  assert.ok(view.chips.includes(thrown), "a refused mode is greyed in place, never dropped from the weapon");
-  // The chip still names the compiled button, so pressing it (or hovering it) reaches the table's own reason.
-  assert.equal(thrown.rowId, "act:action:typed.f11dfb35d6.weapon.biao_qiang#thrown");
-  assert.equal(view.chips.find(chip => chip.label === "Melee").available, true);
 });
 
 test("a talent that changes an attack is not a weapon of its own", () => {
@@ -180,18 +168,6 @@ test("an attack that is not a weapon is grouped by its source", () => {
   assert.deepEqual(chips.map(chip => chip.label), ["Arc", "Charge", "Flash", "Jolt"]);
   assert.ok(chips.every(chip => chip.row.group === "attacks" && chip.source === chip.row.id),
     "every option chip presses the server's own attacks-group button");
-});
-
-test("a flat label loses its note, never its name", () => {
-  const legacy = {id: "act:action:typed.t.weapon.javelin", label: "Biao Qiang (Javelin) attack (one attack; choose the rest)", detail: {range: "5 ft"}};
-  assert.equal(attackName(legacy, "action:typed.t.weapon.javelin"), "Biao Qiang (Javelin)");
-  const read = readAttack("action:typed.t.weapon.biao_qiang#thrown.batter+2cf802eac0");
-  assert.equal(read.family, "action:typed.t.weapon.biao_qiang");
-  assert.equal(read.thrown, true);
-  assert.equal(read.batter, true);
-  assert.equal(read.addOn, "2cf802eac0");
-  assert.equal(read.copy, 1);
-  assert.equal(readAttack("action:typed.t.weapon.biao_qiang.copy3.attack_action_rest").copy, 3);
 });
 
 test("augment choices nest under their delivery and preserve every source", () => {

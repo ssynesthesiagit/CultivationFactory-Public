@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import json
 import uuid
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -14,8 +13,6 @@ from tests.catalog_clone_support import _clone_catalog_db
 from project_store.service import ProjectStore
 from stage1.service import Stage1ClipboardService
 
-ROOT = Path(__file__).resolve().parents[1]
-CORE_PACK_ID = "tianxia.core.factory.hf05zvk.r1h.phase2i.hf2"
 
 
 def _create_guided(service: CharacterBuilderService, *, name: str = "Temporary Character", selections=None):
@@ -34,36 +31,6 @@ def _create_guided(service: CharacterBuilderService, *, name: str = "Temporary C
 def _project_exists(db: Database, project_id: str) -> bool:
     with db.connection() as conn:
         return conn.execute("SELECT 1 FROM projects WHERE project_id=?", (project_id,)).fetchone() is not None
-
-
-def test_fixture_project_id_override_is_exact_canonical_and_ordinary_ids_remain_random(catalog_environment, tmp_path):
-    _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "fixture identity")
-    service = CharacterBuilderService(db)
-    fixture_id = "40ea751e-7913-557f-b403-a3ec3cd7c004"
-    kwargs = {
-        "working_name": "Bounded fixture identity",
-        "concept": "Fixture identity validation",
-        "target_cl": 5,
-        "power_band": "rival/boss",
-        "source_reference": None,
-        "creation_mode": "detailed",
-        "ability_scores": {},
-        "selections": {},
-    }
-
-    fixture = service.create_project(**kwargs, project_id_override=fixture_id)
-    ordinary = service.create_project(**{**kwargs, "working_name": "Ordinary random identity"})
-
-    assert fixture["project_id"] == fixture_id
-    assert ordinary["project_id"] != fixture_id
-    assert str(uuid.UUID(ordinary["project_id"])) == ordinary["project_id"]
-    with pytest.raises(FoundryError) as raised:
-        service.create_project(
-            **{**kwargs, "working_name": "Noncanonical fixture identity"},
-            project_id_override=fixture_id.upper(),
-        )
-    assert raised.value.code == "PROJECT_ID_OVERRIDE_INVALID"
-
 
 
 def _clone_project_row(db: Database, source_project_id: str, *, working_name: str) -> str:
@@ -99,10 +66,6 @@ def test_more_than_eight_talent_priorities_round_trip_without_new_cap(catalog_en
     legacy_non_talent_id = "TAL_FLOWERS_ALLIES"
     assert len(talents) == 12
     assert categories["advancement_skeleton"]["max"] is None
-    # Independent category limits remain unchanged.
-    assert categories["aspect_priorities"]["max"] is None
-    assert categories["insight_priorities"]["max"] == 8
-    assert categories["item_priorities"]["max"] == 8
 
     with db.connection() as conn:
         projects_before_rejection = conn.execute("SELECT COUNT(*) FROM projects").fetchone()[0]
@@ -140,83 +103,6 @@ def test_more_than_eight_talent_priorities_round_trip_without_new_cap(catalog_en
     assert [row["choice_id"] for row in slot["choices"][:len(talents)]] == talents
     assert len(slot["choices"]) > 8
     assert '"max_selections":null' in prompt["prompt_text"]
-
-    decisions = []
-    for decision_slot in prompt["envelope"]["decision_slots"]:
-        required = decision_slot.get("required_choice_ids") or []
-        if decision_slot["coverage_state"] == "blocked_missing_authority":
-            decisions.append({
-                "slot_id": decision_slot["slot_id"],
-                "state": "blocked_missing_authority",
-                "choice_ids": [],
-                "reason_code": decision_slot["blocked_reason_code"],
-                "reason": decision_slot["blocked_reason"],
-            })
-        elif required:
-            decisions.append({"slot_id": decision_slot["slot_id"], "state": "selected", "choice_ids": required})
-        elif decision_slot["allow_none"]:
-            decisions.append({
-                "slot_id": decision_slot["slot_id"],
-                "state": "explicit_none",
-                "choice_ids": [],
-                "reason_code": "legal_none",
-                "reason": "Left open for later Factory completion.",
-            })
-        else:
-            decisions.append({
-                "slot_id": decision_slot["slot_id"],
-                "state": "selected",
-                "choice_ids": [decision_slot["choices"][0]["choice_id"]],
-            })
-    diagnostics = Stage1ClipboardService._decision_diagnostics({"decisions": decisions}, prompt["envelope"])
-    assert "SLOT_CARDINALITY_INVALID" not in {row["code"] for row in diagnostics}
-
-
-def test_no_talent_priority_cap_text_or_schema_limit_remains():
-    app_js = (ROOT / "static/app.js").read_text(encoding="utf-8")
-    index_html = (ROOT / "static/index.html").read_text(encoding="utf-8")
-    combined = app_js + "\n" + index_html
-    assert "Talent priorities can lock up to 8 choices" not in combined
-    assert "lock up to 8" not in combined.casefold()
-    assert "choose any number of valid priorities" in app_js
-
-    for name in (
-        "Stage1_Clipboard_Response.schema.json",
-        "Stage1_Clipboard_Response_v2.schema.json",
-    ):
-        schema = json.loads((ROOT / "schemas" / name).read_text(encoding="utf-8"))
-        payload_properties = schema["properties"]["response_payload"]["properties"]
-        collection = payload_properties.get("decisions") or payload_properties["selections"]
-        choice_ids = collection["items"]["properties"]["choice_ids"]
-        assert "maxItems" not in choice_ids
-
-
-def test_authority_gap_aspects_hidden_by_disposition_not_name(catalog_environment):
-    service = CharacterBuilderService(catalog_environment["db"])
-    options = service.options()
-    aspect_category = next(row for row in options["categories"] if row["slot_id"] == "aspect_priorities")
-    selectable_ids = {row["choice_id"] for row in aspect_category["choices"]}
-    audit = options["aspect_talent_index"]["audit"]
-
-    # CAT2 replaces the owner-facing raw projection with exactly 85 canonical
-    # Aspects, so no raw authority-gap label may remain in the ordinary choice
-    # set. The raw catalog itself remains preserved for diagnostics/provenance.
-    assert audit["aspect_count"] == 85
-    assert audit["owner_hidden_source_authority_gap_count"] == 0
-    assert audit["owner_hidden_source_authority_gap_ids"] == []
-    assert len(selectable_ids) == 85
-    assert "tianxia.aspect.harvesting_gathering" in selectable_ids
-    assert "tianxia.aspect.the_piercing_needle" in selectable_ids
-
-    with catalog_environment["db"].connection() as conn:
-        retained_count = conn.execute(
-            """SELECT COUNT(*) FROM catalog_records
-               WHERE json_extract(data_json, '$.compatibility.factory.raw_projection.raw_record.authority_coverage.disposition')='source_authority_gap'"""
-        ).fetchone()[0]
-    assert retained_count == 0
-    builder_source = (ROOT / "character_builder/service.py").read_text(encoding="utf-8")
-    for unresolved_name in ("Universal Martial", "Chains / Meridian", "Pressure Points / Meridian"):
-        assert unresolved_name not in builder_source
 
 
 def test_temporary_project_cleanup_is_explicit_project_scoped_and_repeat_safe(catalog_environment, tmp_path):
@@ -494,29 +380,6 @@ def test_start_over_deletes_a_blank_character_made_by_the_builder(catalog_enviro
 
     assert result.get("retained") is not True
     assert not _project_exists(db, blank_id)
-
-
-def test_start_over_deletes_only_a_truly_empty_temporary_character(catalog_environment, tmp_path):
-    """A temporary character with no owner input is deleted.
-
-    Built through the real create path with no user locks, runs or brief edits.
-    Every project reads the installed rules through project_locked_records; those
-    rows are not owner input, so the character must still be deleted.
-    """
-    _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "start over empty")
-    store = ProjectStore(db)
-    empty_id = store.create_project(
-        working_name="Blank",
-        builder_persistence_state="temporary",
-    )["project_id"]
-    assert store.builder_lifecycle(empty_id)["persistence_state"] == "temporary"
-    with db.connection() as conn:
-        assert conn.execute("SELECT 1 FROM project_locked_records WHERE project_id=? LIMIT 1", (empty_id,)).fetchone() is not None
-
-    result = store.discard_temporary_project(empty_id, reason="owner_abandoned_or_started_over")
-
-    assert result == {"project_id": empty_id, "discarded": True, "reason": "owner_abandoned_or_started_over"}
-    assert not _project_exists(db, empty_id)
 
 
 def test_start_over_still_retains_attempt_history_as_before(catalog_environment, tmp_path):

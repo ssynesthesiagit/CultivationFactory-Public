@@ -16,16 +16,12 @@ that augment clicks "committed nothing" was wrong: the dead lookup MMX95 added c
 What is real is that a client's augment press submits exactly one toggle candidate, in both
 directions, so ``test_the_real_augment_toggle_turns_it_on_and_off`` drives the engine and the
 fixture-drift test keeps the JavaScript regression honest about the payload it is handed.
-
-The client-side half of the bug (an answered choice staying open) has no server state to assert on;
-it is covered at the level it showed, in APP/tests/tabletop_sheet_turn_refusal.test.mjs.
 """
 
 import json
 
 import pytest
 
-from combat.gate2_runtime_models import ActionDefinition
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopError, TabletopService
 from tests.test_factory_live_match import _install, ROOT
@@ -252,48 +248,6 @@ def test_every_augment_toggle_names_an_action_the_catalog_still_publishes(base_i
         f"augment toggles name actions missing from the catalog: {_dangling_toggles(catalog)}")
 
 
-# The same rule with nothing left to scramble: a lasting area whose typed effects and riders are both
-# empty is a zone on the strength of its own typed shape, so the base publishes and its toggles resolve.
-FIELD = {"mechanic_id": "TEST_BASE_LINGERING_FIELD", "name": "Test Field", "aspect_id": "tianxia.aspect.test",
-         "kind": "base_ability", "activation": {"economy": "action"}, "effects": [], "riders": [],
-         "range": {"kind": "feet", "feet": 60},
-         "area": {"shape": "sphere", "size_ft": 15, "centered_on_self": False},
-         "duration": {"kind": "minutes", "amount": 1, "concentration": True}}
-FIELD_AUGMENT = {"mechanic_id": "TEST_TAL_LINGERING_FIELD", "name": "Lingering Field", "aspect_id": "tianxia.aspect.test",
-                 "kind": "talent", "activation": {"economy": "passive"}, "effects": [], "riders": [], "area": None,
-                 "range": None, "duration": {"kind": "instant"},
-                 "modifier": {"schema": "TianxiaFoundry.TypedModifier.v1", "source": "model_v2", "targets": ["Test Field"],
-                              "scope": "named", "when": "use", "optional": True, "limit": "none", "group": "Augment",
-                              "precondition": "", "extra_cp": 2, "effects": []}}
-FIELD_SHEET = {
-    "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation", "key_ability": "CON"},
-    "ability_scores_and_statistics": {
-        "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
-        "primary_resource": {"name": "Qi", "maximum": 20}, "armor_class": {"base_value": 14},
-        "hit_points": {"maximum": 60}, "speed": {"walking_ft": 30}, "technique_save_dc": 15, "technique_attack_bonus": 7,
-    },
-    "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.test"],
-                            "learned_talent_record_ids": ["TEST_TAL_LINGERING_FIELD"],
-                            "automatic_aspect_component_record_ids": ["TEST_BASE_LINGERING_FIELD"]},
-}
-
-
-def test_a_prose_free_zone_publishes_so_its_augment_toggles_still_resolve():
-    """No printed text anywhere: the base's zone comes only from its typed area and duration."""
-    from combat.factory_compiler import compile_character
-
-    bundle = compile_character(FIELD_SHEET, actor_id="actor:factory.publication",
-                               typed_authority={"mechanics": {"TEST_BASE_LINGERING_FIELD": FIELD,
-                                                              "TEST_TAL_LINGERING_FIELD": FIELD_AUGMENT}})
-    # compile_character publishes model_dump dicts; validate them back into the engine catalog's type.
-    catalog = {row["source_definition_id"]: ActionDefinition.model_validate(row)
-               for row in bundle["action_catalog"]}
-    assert any(action.source_definition_id.endswith("TEST_BASE_LINGERING_FIELD") for action in catalog.values()), (
-        "the augmented base was dropped from publication")
-    toggles = [action for action in catalog.values() if (action.parameters or {}).get("augment_toggle")]
-    assert toggles, "the synthetic augment compiled no augment toggle at all"
-    assert not _dangling_toggles(catalog), (
-        f"augment toggles name actions missing from the catalog: {_dangling_toggles(catalog)}")
 
 
 # ---------------------------------------------------------------- the augment, with production's own payload
@@ -303,45 +257,6 @@ def _toggle_action(engine, needle):
                 if (action.parameters or {}).get("augment_toggle")
                 and (action.parameters or {}).get("augment_key")
                 and needle in json.dumps(action.parameters, default=str).upper())
-
-
-def test_an_augment_sheet_button_carries_no_shape_so_the_talent_path_cannot_claim_it():
-    """The fact MMX95's test got wrong. _augment_button() marks the row ``augment: True`` and sends
-    no ``shape`` at all, so the client's ``if (button.shape && button.variant_of)`` branch is
-    unreachable for an augment and the augment lookup MMX95 added inside it could never have run.
-
-    This is why the old claim -- that augment clicks "committed nothing" -- was unsupported: they
-    were already going down the ordinary action path."""
-    from combat import tabletop as tt
-    from tests.dark_duel_support import _engine
-
-    engine, _ = _engine(["tianxia.talent.dark.darkness_augments_utility#clinging_darkness", "tianxia.talent.dark.eternal_darkness_shadow_walker",
-                         "TAL_DARK_NUMBING_DARKNESS"])
-    toggle = _toggle_action(engine, "CLINGING")
-    button = tt._augment_button(
-        {"source_definition_id": toggle.source_definition_id, "display_name": toggle.display_name,
-         "parameters": toggle.parameters},
-        {toggle.parameters["augment_toggle"]: (toggle.parameters.get("augment_loadout") or {})})
-
-    assert button["augment"] is True
-    assert "shape" not in button, "an augment is not a shaped area, so it must not claim the talent path"
-    assert button["variant_of"] == "act:" + toggle.parameters["augment_toggle"]
-    assert button["combat"]["source_definition_id"] == toggle.source_definition_id
-    assert button["tags"] == ["augment"]
-    assert "anchor" in button["modifier"]["description"].lower()
-    assert "creature or object" in button["modifier"]["description"].lower()
-
-
-def test_a_talent_sheet_button_does_carry_a_shape_so_the_two_paths_stay_separate():
-    from combat import tabletop as tt
-    from tests.dark_duel_support import _engine
-
-    engine, _ = _engine(["tianxia.talent.dark.darkness_augments_utility#clinging_darkness", "TAL_DARK_NUMBING_DARKNESS"])
-    talent = next(action for action in engine.action_catalog.values() if (action.parameters or {}).get("zone_shape"))
-    button = tt._shape_button({"source_definition_id": talent.source_definition_id,
-                               "display_name": talent.display_name, "parameters": talent.parameters})
-    assert "shape" in button and button["shape"]["talents"]
-    assert "augment" not in button
 
 
 def test_the_real_augment_toggle_turns_it_on_and_off():

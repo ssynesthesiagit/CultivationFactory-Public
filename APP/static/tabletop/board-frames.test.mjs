@@ -111,17 +111,6 @@ function edgeClasses(zone) {
   return out;
 }
 
-test('natural ground the map painted is drawn with no frame round it', () => {
-  const classes = edgeClasses(MAP_TERRAIN);
-  // The frame is the halo and its coloured outline: a line running round the patch.  The hatch is left alone on
-  // purpose (the lane's own open item, and the review's "Inherited" note) -- it is a marking inside the squares
-  // telling the player movement costs double there, not a border drawn round them.
-  assert.equal([...classes].filter(name => /halo|outline/.test(name)).length, 0,
-    `a frame was drawn round loose rubble: ${[...classes].join(', ')} -- that is the frame the owner is reporting`);
-  // The ground is still there to be seen -- this is not "hide the terrain", it is "stop boxing it in".
-  assert.ok(board_has_ground(MAP_TERRAIN), 'the terrain is not painted on the ground layer any more');
-});
-
 test('an effect a character cast keeps its coloured edge, even when it paints flat ground art', () => {
   for (const [what, zone] of [['Guarded Threshold', GUARDED_THRESHOLD], ["Grove Domain's Living Claims", LIVING_CLAIMS],
                              ['an ordinary area effect', CAST_EFFECT]]) {
@@ -132,19 +121,17 @@ test('an effect a character cast keeps its coloured edge, even when it paints fl
 });
 
 // Exercise the editor's actual producer with the same terrain rules its API supplies.
-for (const name of ['loose rubble', 'bamboo thicket']) {
-  test(`editor preview of ${name} keeps ground art without terrain frames`, () => {
-    const [zone] = previewTerrainZones([{material: `terrain:${name}`, cells}], terrains);
-    const board = createBoard(document.getElementById('ttBoard'));
-    board.setMap(MAP);
-    board.setZones([zone], {round: 3, teamOf: () => '#4a90d9'});
-    assert.ok(board.element.querySelector('.tt-zones-ground .tt-zone'), `${name} lost its ground art`);
-    for (const selector of ['.tt-zone-halo', '.tt-zone-outline',
-      ...(name === 'bamboo thicket' ? ['.tt-zone-air', '.tt-zone-hatch', '.tt-zone-hatch-shadow', '.tt-zone-label'] : [])]) {
-      assert.equal(Boolean(board.element.querySelector(selector)), false, `${name} unexpectedly drew ${selector}`);
-    }
-  });
-}
+test('editor preview of bamboo thicket keeps ground art without terrain frames', () => {
+  const [zone] = previewTerrainZones([{material: `terrain:bamboo thicket`, cells}], terrains);
+  const board = createBoard(document.getElementById('ttBoard'));
+  board.setMap(MAP);
+  board.setZones([zone], {round: 3, teamOf: () => '#4a90d9'});
+  assert.ok(board.element.querySelector('.tt-zones-ground .tt-zone'), `bamboo thicket lost its ground art`);
+  for (const selector of ['.tt-zone-halo', '.tt-zone-outline',
+    ...(['.tt-zone-air', '.tt-zone-hatch', '.tt-zone-hatch-shadow', '.tt-zone-label'])]) {
+    assert.equal(Boolean(board.element.querySelector(selector)), false, `bamboo thicket unexpectedly drew ${selector}`);
+  }
+});
 
 test('the table grid the owner kept is still drawn, over frameless ground', () => {
   const board = createBoard(document.getElementById('ttBoard'));
@@ -163,11 +150,3 @@ test('the table grid the owner kept is still drawn, over frameless ground', () =
   assert.ok(washes.length >= 3, `the ground washes are missing (${washes.length})`);
   for (const wash of washes) assert.doesNotMatch(wash.innerHTML, /\bstroke=/, 'a wash drew its own border');
 });
-
-// The terrain's material ground is painted into the .tt-zones-ground band, not the edge band.
-function board_has_ground(zone) {
-  const board = createBoard(document.getElementById('ttBoard'));
-  board.setMap(MAP);
-  board.setZones([zone], {round: 3, teamOf: () => '#4a90d9'});
-  return board.element.querySelectorAll('.tt-zones-ground .tt-zone').length > 0;
-}

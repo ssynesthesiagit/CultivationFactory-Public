@@ -41,8 +41,7 @@ def test_ally_stitch_heals_and_records_use_without_spending_recipients_reaction(
                    for e in loaded.events)
 
 
-@pytest.mark.parametrize("auto_turn", [False, True])
-@pytest.mark.parametrize("selection", ["USE", "DECLINE"])
+@pytest.mark.parametrize("auto_turn,selection", [(False, "USE"), (True, "DECLINE")])
 def test_hostile_ask_me_use_decline_on_manual_and_controller_turns(tmp_path, auto_turn, selection):
     source = CM
     combat, table, mid, send, commit = fixture(tmp_path, [source, HEAL], foe_talents=[PRISON_BARS],

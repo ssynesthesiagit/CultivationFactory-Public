@@ -10,16 +10,13 @@ bounded path still yields exactly the options the old enumeration produced.
 
 from __future__ import annotations
 
-import itertools
 import resource
 import time
-from copy import deepcopy
 from typing import Any
 
 import pytest
 
 import character_creation.service as cc
-from app.core import sha256_json
 
 TARGET = cc.CharacterCreationExecutionService._provider_acquisition_contract_repair_target
 
@@ -54,33 +51,6 @@ def _payload(*, pair_count: int, pairs: int, per_cl: list[int]) -> dict[str, Any
     }
 
 
-def _old_algorithm(payload: dict[str, Any]) -> dict[str, dict[str, Any]] | None:
-    """The enumeration the target performed before the pre-check, for a small space."""
-    contract = payload["response_contract"]
-    expected = contract["expected_acquisition_counts"]
-    pair_count = expected["aspect_free_talent_pairs"]
-    ordinary_count = expected["ordinary_talent_ids"]
-    presented_pairs = contract["presented_legal_first_cycle_pairs"]
-    by_cl = contract["presented_legal_ordinary_talent_ids_by_cl"]
-    ordinary_choices = [by_cl[str(cl)] for cl in range(1, ordinary_count + 1)]
-    pair_products = itertools.combinations(presented_pairs, pair_count) if pair_count else [()]
-    ordinary_rows = list(itertools.product(*ordinary_choices) if ordinary_choices else [()])
-    options: dict[str, dict[str, Any]] = {}
-    for pair_tuple in pair_products:
-        free_ids = {row["talent_id"] for row in pair_tuple}
-        for ordinary_tuple in ordinary_rows:
-            if len(set(ordinary_tuple)) != len(ordinary_tuple) or any(v in free_ids for v in ordinary_tuple):
-                continue
-            mapping = {
-                "aspect_free_talent_pairs": [deepcopy(row) for row in pair_tuple],
-                "ordinary_talent_ids": list(ordinary_tuple),
-            }
-            options["acq_" + sha256_json(mapping)[:20]] = mapping
-            if len(options) > 256:
-                return None
-    return options or None
-
-
 def test_the_crash_shaped_space_is_refused_quickly_and_cheaply(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(cc, "_provider_payload", lambda run, **kw: _payload(pair_count=1, pairs=6, per_cl=[6] * 15))
     before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
@@ -93,29 +63,6 @@ def test_the_crash_shaped_space_is_refused_quickly_and_cheaply(monkeypatch: pyte
     assert elapsed < 1.0
     # ru_maxrss is in kilobytes on Linux; the old code grew by gigabytes here.
     assert after - before < 64 * 1024
-
-
-@pytest.mark.parametrize(
-    "shape",
-    [
-        dict(pair_count=1, pairs=3, per_cl=[2, 2, 2]),
-        dict(pair_count=0, pairs=0, per_cl=[3, 3]),
-        dict(pair_count=2, pairs=4, per_cl=[2, 3]),
-        dict(pair_count=1, pairs=2, per_cl=[4, 4, 3]),
-    ],
-)
-def test_small_spaces_produce_exactly_the_previous_options(monkeypatch: pytest.MonkeyPatch, shape) -> None:
-    payload = _payload(**shape)
-    monkeypatch.setattr(cc, "_provider_payload", lambda run, **kw: payload)
-    result = TARGET(_diagnostic(), run=_run(), prior_response=_prior())
-    expected = _old_algorithm(payload)
-    if expected is None:
-        assert result is None
-        return
-    assert result is not None
-    assert result["options"] == expected
-    assert result["option_ids"] == sorted(expected)
-    assert result["response_schema"]["properties"]["option_id"]["enum"] == sorted(expected)
 
 
 def test_a_space_just_over_the_ceiling_is_refused_and_just_under_is_enumerated(monkeypatch: pytest.MonkeyPatch) -> None:

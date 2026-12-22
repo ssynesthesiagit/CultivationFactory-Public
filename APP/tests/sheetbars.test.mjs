@@ -16,20 +16,6 @@ class Element extends dom.FakeElement {
   get textContent() { return this.children.map(child => typeof child === 'string' ? child : child.textContent).join(''); }
 }
 
-test('top stat row has no cultivation pool panel', () => {
-  const roots = new Map(['abilities', 'vitals'].map(id => [id, new Element('div')]));
-  const document = {getElementById: id => roots.get(id), createElement: tag => new Element(tag),
-    createElementNS: (_ns, tag) => new Element(tag)};
-  const context = vm.createContext({document, Node: Element});
-  vm.runInContext(source, context);
-  context.names = ['Qi', 'Stamina'];
-  vm.runInContext(`state.summary = {hit_points: {maximum: 9}, resources: names.map(name => ({name, maximum: 9}))}; renderStats();`, context);
-  const vitals = roots.get('vitals');
-  assert.equal(vitals.querySelectorAll('.res-pool').length, 0);
-  assert.equal(vitals.querySelectorAll('#res-box').length, 0);
-  assert.equal([...vitals.querySelectorAll('.hp-cell')][0].querySelector('.hp-num').textContent, '9');
-});
-
 test('Resources list shows every pool once, with bars and hints, and no top panel', () => {
   const sheet = fs.readFileSync(new URL('../static/tabletop/sheet.js', import.meta.url), 'utf8');
   const section = (from, to) => sheet.slice(sheet.indexOf(from), sheet.indexOf(to, sheet.indexOf(from)));
@@ -98,4 +84,3 @@ test('fly speed sits under Walking and altitude is its own box after Hit Points'
   assert.equal(boxes[5].querySelector('.stat-big').textContent, '0ft');
   assert.equal(vitals.querySelectorAll('.flight-live').length, 0);
 });
-

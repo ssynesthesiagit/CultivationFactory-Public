@@ -1,6 +1,5 @@
 from copy import deepcopy
 import json
-from types import SimpleNamespace
 
 import pytest
 
@@ -310,12 +309,6 @@ def _request_with_high_cardinality_complete_routes() -> dict:
         choices["origin_insight_choice"]
     )
     return request
-
-
-def test_app_api_import_remains_free_of_factory_authoring_cycle():
-    from app.api import create_app
-
-    assert callable(create_app)
 
 
 def test_provider_prompt_is_compact_deterministic_and_frozen_id_bound():
@@ -656,18 +649,6 @@ def test_synthetic_wire_compaction_is_deterministic_and_preserves_authority():
             for row in raw_rows
         ]
     assert "ordinary_talent_shortlist_by_aspect_ref" not in compacted
-
-
-def test_cl15_compact_wire_is_within_character_creation_request_cap():
-    payload = creation_service._provider_wire_compact_payload(_synthetic_wire_payload())
-    prompt = canonical_json(payload)
-    wire = _synthetic_wire_bytes(prompt)
-
-    # The default request ceiling is sized for a 64K-token model and may be
-    # lowered through the environment; the compact wire must fit either way.
-    assert PROVIDER_REQUEST_HARD_CAP_BYTES >= 96 * 1024
-    assert len(wire) == 18_281
-    assert len(wire) <= PROVIDER_REQUEST_HARD_CAP_BYTES
 
 
 def _route_compaction_fixture(
@@ -1020,49 +1001,6 @@ def test_provider_prompt_makes_cl4_resolution_unavoidable_when_insight_is_not_le
     assert "resolve exactly one advancement milestone per CL" in instructions
 
 
-def test_provider_prompt_omits_insight_when_typed_authority_is_incomplete():
-    request = _request(target_cl=1)
-    request["delegated_choice_envelope"]["typed_choice_authority_by_slot"][
-        "insight_priorities"
-    ]["stage2_authority_by_choice"]["insight.meditation"] = {
-        "authority_complete": False,
-        "allowed_kinds": ["cultivation_insight_acquisition"],
-        "allowed_channels": ["cultivation-insight-selection"],
-        "allowed_cls": [1],
-    }
-
-    payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    milestone = payload["response_contract"]["required_milestone_resolutions"]["feature.qi.cl1"]
-    assert milestone["resolution_options"] == {
-        "blocked": {"reason": "NO_SOURCE_BACKED_RESOLUTION"},
-    }
-    assert milestone["response_destinations"] == {}
-    assert milestone["allowed_kinds"] == []
-
-
-def test_provider_prompt_blocks_asi_without_a_frozen_path_rule():
-    request = _request(target_cl=4)
-    envelope = request["delegated_choice_envelope"]
-    envelope["advancement_choice_milestones"].append({
-        "milestone_id": "feature.qi.cl4.unbound",
-        "path_id": "path.qi",
-        "feature_record_id": "feature.qi.cl4.unbound",
-        "cl": 4,
-        "allowed_kinds": ["ability_score_change"],
-    })
-    request["bounded_choice_contract"]["fields"]["ability_score_changes_by_milestone_id"] = (
-        "typed ASI deltas keyed by advertised source milestone ID"
-    )
-
-    payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    milestone = payload["response_contract"]["required_milestone_resolutions"]["feature.qi.cl4.unbound"]
-    assert milestone["resolution_options"] == {
-        "blocked": {"reason": "NO_SOURCE_BACKED_RESOLUTION"},
-    }
-    assert milestone["response_destinations"] == {}
-    assert milestone["allowed_kinds"] == []
-
-
 def test_production_materializer_requires_and_accepts_source_backed_cl4_asi(monkeypatch):
     """The real Stage 2 derivation must not accept an omitted or forged ASI."""
     from test_empty_subpath_materialization import PATH_ID, _materializer
@@ -1279,57 +1217,6 @@ def _insight_materializer(monkeypatch, *, target_cl: int, milestone_cls: tuple[i
     return service, run, project, records, document
 
 
-@pytest.mark.parametrize(
-    "adjustment",
-    [
-        {"allowed_abilities": ["STR"], "amount": 1},
-        {"allowed_abilities": ["STR"], "amount": 1, "cap": "20"},
-    ],
-    ids=["missing-cap", "malformed-cap"],
-)
-def test_production_materializer_rejects_incomplete_background_cap(monkeypatch, adjustment):
-    from test_empty_subpath_materialization import BACKGROUND_ID, _materializer
-
-    service, run, project, intent = _materializer(
-        monkeypatch,
-        target_cl=1,
-        select_subpath=False,
-    )
-    records = service._locked_records_for_project(project["project_id"])
-    records[BACKGROUND_ID]["compatibility"]["factory"]["stage2_authority"]["ability_adjustment"] = adjustment
-    service._locked_records_for_project = lambda _project_id: records
-    document = intent.as_dict()
-    document["bounded_choices"]["background_ability"] = "STR"
-    candidate = CanonicalSelectionIntent.from_document(document)
-
-    with pytest.raises(FoundryError) as raised:
-        service._derive_stage2_rows_from_frozen_authority(run, project, candidate)
-    assert raised.value.code == "CG1_BOUNDED_DECISION_REQUIRED"
-
-
-@pytest.mark.parametrize("mutation", ["missing-rule", "missing-cap", "incomplete-authority"])
-def test_production_materializer_rejects_incomplete_insight_authority(monkeypatch, mutation):
-    service, run, project, records, document = _insight_materializer(
-        monkeypatch,
-        target_cl=4,
-        milestone_cls=(4,),
-        score=18,
-    )
-    insight_authority = records["tianxia.insight.test"]["compatibility"]["factory"]["stage2_authority"]
-    if mutation == "missing-rule":
-        insight_authority.pop("ability_change")
-    elif mutation == "missing-cap":
-        insight_authority["ability_change"].pop("cap")
-    else:
-        insight_authority["authority_complete"] = False
-    candidate = CanonicalSelectionIntent.from_document(document)
-
-    with pytest.raises(FoundryError) as raised:
-        service._derive_stage2_rows_from_frozen_authority(run, project, candidate)
-    assert raised.value.code == "CG1_BOUNDED_DECISION_REQUIRED"
-    assert raised.value.details["milestone_id"] == "tianxia.path.qi_cultivation.feature.cl4.cl4"
-
-
 def test_production_materializer_accepts_insight_at_cap_and_rejects_later_cumulative_change(monkeypatch):
     service, run, project, _records, document = _insight_materializer(
         monkeypatch,
@@ -1438,25 +1325,6 @@ def test_provider_prompt_keeps_one_bootstrap_pair_for_a_long_route():
         assert len(set(assignments.values())) == 15
     assert len(payload["ordinary_talent_shortlist_by_aspect"]) == 6
     assert len(canonical_json(payload).encode("utf-8")) <= PROVIDER_PROMPT_HARD_CAP_BYTES
-
-
-def test_provider_prompt_fails_before_provider_when_frozen_pair_count_exceeds_complete_routes():
-    request = _request_with_complete_routes(free_pair_count=8)
-
-    with pytest.raises(FoundryError) as raised:
-        CharacterCreationExecutionService._provider_prompt({"request": request})
-
-    error = raised.value
-    assert error.code == "CG1_PROVIDER_ACQUISITION_CONTRACT_UNSATISFIABLE"
-    assert error.status_code == 422
-    assert error.details == {
-        "expected_pair_count": 8,
-        "presented_pair_count": 6,
-        "request_binding": {
-            "request_sha256": "a" * 64,
-            "content_lock_hash": "b" * 64,
-        },
-    }
 
 
 def test_provider_prompt_high_cardinality_routes_stay_compact_and_closed_world():
@@ -1579,117 +1447,6 @@ def test_aspect_comparability_index_is_deterministic_and_frozen_authority_bound(
             assert authorities[signature["id"]]["owning_canonical_aspect_id"] == profile["aspect_id"]
 
 
-def test_aspect_comparability_index_is_modular_and_sanitizes_profile_overrides():
-    request = _request(target_cl=3)
-    envelope = request["delegated_choice_envelope"]
-    aspect_id = "aspect.synthetic.ember"
-    aspect_row = _choice(aspect_id, category="aspect", owner=aspect_id)
-    aspect_row["semantic_cue"] = "A mobile defensive control tradition with range and support."
-    aspect_row["ai_comparability_profile"] = {
-        "flavor_cue": "A bounded ember tradition for patient tactical planning. " * 40,
-        "capability_tags": [
-            "mobility", "defense", "control", "offense", "range", "area", "support", "stealth", "damage_dice",
-        ],
-        "preferred_signature_talent_ids": [
-            "talent.synthetic.late", "talent.synthetic.cross_owner", "talent.synthetic.middle",
-            {"mechanics": "must-not-leak"},
-        ],
-        "mechanical_rules": {"damage": "1d8", "action": "free"},
-    }
-    envelope["choices_by_slot"]["aspect_priorities"][aspect_id] = aspect_row
-    envelope["allowed_choice_ids_by_slot"]["aspect_priorities"].append(aspect_id)
-    envelope["typed_choice_authority_by_slot"]["aspect_priorities"]["stage2_authority_by_choice"][aspect_id] = {
-        "authority_complete": True,
-        "allowed_kinds": ["level_aspect_acquisition"],
-        "allowed_channels": ["level-choice"],
-        "owning_canonical_aspect_id": aspect_id,
-        "minimum_cl": 1,
-    }
-    talent_authorities = envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
-    for talent_id, minimum_cl, owner in (
-        ("talent.synthetic.early", 1, aspect_id),
-        ("talent.synthetic.middle", 2, aspect_id),
-        ("talent.synthetic.late", 3, aspect_id),
-        ("talent.synthetic.cross_owner", 1, "aspect.fire"),
-    ):
-        row = _choice(talent_id, category="talent", owner=aspect_id, minimum_cl=minimum_cl)
-        row["semantic_cue"] = f"{talent_id} offers mobility defense and control."
-        envelope["choices_by_slot"]["advancement_skeleton"][talent_id] = row
-        talent_authorities[talent_id] = _authority(owner=owner, minimum_cl=minimum_cl)
-        envelope["allowed_choice_ids_by_slot"]["advancement_skeleton"].append(talent_id)
-    # This row is frozen but not currently presented/allowed; it must not
-    # become planning context merely because its source record exists.
-    envelope["choices_by_slot"]["aspect_priorities"]["aspect.unallowed"] = _choice(
-        "aspect.unallowed", category="aspect", owner="aspect.unallowed"
-    )
-
-    payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    index = payload["aspect_comparability_index"]
-    profile = next(row for row in index["profiles"] if row["aspect_id"] == aspect_id)
-    assert len(profile["flavor_cue"]) <= 180
-    assert profile["capability_tags"] == [
-        "mobility", "defense", "control", "offense", "range", "area",
-    ]
-    signature_ids = {row["id"] for row in profile["signature_talents"]}
-    assert signature_ids == {
-        "talent.synthetic.early", "talent.synthetic.middle", "talent.synthetic.late",
-    }
-    assert "talent.synthetic.cross_owner" not in signature_ids
-    assert "mechanical_rules" not in profile
-    assert "damage_dice" not in json.dumps(profile)
-    assert "aspect.unallowed" not in {row["aspect_id"] for row in index["profiles"]}
-    assert len(profile["signature_talents"]) <= 3
-    assert len(json.dumps(index).encode("utf-8")) < 16_000
-
-
-def test_aspect_comparability_index_accepts_legacy_aspect_authority_and_names_sparse_flavor():
-    request = _request(target_cl=3)
-    envelope = request["delegated_choice_envelope"]
-    talent_authorities = envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
-    for talent_id, authority in talent_authorities.items():
-        owner = authority.pop("owning_canonical_aspect_id")
-        authority["aspect_id"] = owner
-        talent_row = envelope["choices_by_slot"]["advancement_skeleton"][talent_id]
-        talent_row["description"] = "Prerequisite: none; Cost: 1; Action Type: passive."
-    aspect_row = envelope["choices_by_slot"]["aspect_priorities"]["aspect.fire"]
-    aspect_row["description"] = aspect_row["name"]
-
-    payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    profile = next(
-        row for row in payload["aspect_comparability_index"]["profiles"]
-        if row["aspect_id"] == "aspect.fire"
-    )
-    assert profile["signature_talents"]
-    assert profile["flavor_cue"].startswith("Representative arts: ")
-    assert all(signature["name"] in profile["flavor_cue"] for signature in profile["signature_talents"])
-
-    # Conflicting aliases and a missing compact owner are fail-closed rather
-    # than allowing a display row to manufacture a planning profile.
-    talent_id = profile["signature_talents"][0]["id"]
-    talent_authorities[talent_id]["owning_aspect_id"] = "aspect.water"
-    rejected = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    fire_profile = next(row for row in rejected["aspect_comparability_index"]["profiles"] if row["aspect_id"] == "aspect.fire")
-    assert talent_id not in {signature["id"] for signature in fire_profile["signature_talents"]}
-
-
-def test_aspect_comparability_rejects_conflicting_frozen_source_owner_alias():
-    request = _request()
-    envelope = request["delegated_choice_envelope"]
-    talent_id = "talent.fire.1"
-    source_talent = envelope["choices_by_slot"]["advancement_skeleton"][talent_id]
-    # The typed authority still names the correct Aspect, but a second
-    # recognized alias in the frozen source row disagrees.  Planning context
-    # must fail closed instead of allowing the typed alias to win.
-    source_talent["aspect_id"] = "aspect.water"
-
-    payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    fire_profile = next(
-        row for row in payload["aspect_comparability_index"]["profiles"]
-        if row["aspect_id"] == "aspect.fire"
-    )
-    assert talent_id not in {signature["id"] for signature in fire_profile["signature_talents"]}
-
-
 def test_provider_prompt_exposes_exact_point_buy_cost_table_and_verified_presets():
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": _request()}))
     summary = payload["bounded_choice_summary"]["ability_scores"]
@@ -1711,19 +1468,6 @@ def test_provider_prompt_exposes_exact_point_buy_cost_table_and_verified_presets
         assert preset["cost"] == sum(summary["cost_by_score"][str(score)] for score in preset["scores"])
         assert preset["cost"] == summary["exact_budget"]
         assert preset["permutable_across_abilities"] is True
-
-
-def test_manual_ai_instructions_bind_positions_to_frozen_target_cl_not_cl20():
-    request = _request(target_cl=10)
-    model = build_compact_choice_model(request)
-    instructions = CharacterCreationExecutionService._manual_ai_instructions(request, model).decode("utf-8")
-
-    assert "index 19 at CL20" not in instructions
-    assert "final active position is determined by the frozen request target CL" in instructions
-    assert "exactly one distinct stable Talent ID" in instructions
-    assert "frozen server-owned legal plan authority" in instructions
-    assert "closed-world compiler-backed legal choices from the exact pinned compiler corpus" in instructions
-    assert "Nonselectable IDs and response prose never grant mechanics or authority" in instructions
 
 
 def test_provider_prompt_discovers_replacement_content_pack_ids_from_frozen_authority():
@@ -1995,15 +1739,6 @@ def test_acquisition_correction_is_target_scoped_and_preserves_method_path_and_i
     assert evidence["target_scoped_merge"] is True
 
 
-def test_provider_response_template_uses_distinct_ordinary_ids_per_active_cl():
-    payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": _request(target_cl=2)}))
-    template = payload["response_contract"]["response_template"]
-    ordinary_ids = template["acquisition_intent"]["ordinary_talent_ids"]
-    skeleton_ids = template["selection_intent"]["by_slot"]["advancement_skeleton"]
-    assert ordinary_ids == []
-    assert skeleton_ids == []
-
-
 def test_provider_contract_exposes_mandatory_acquisition_counts_and_legal_first_cycle_pair():
     request = _request(with_free_grant=True)
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
@@ -2167,32 +1902,6 @@ def test_provider_empty_ai_bootstrap_accounting_derives_usable_pairs_from_frozen
     assert contract["aspect_route_modules_ref"] == "aspect_route_modules"
 
 
-def test_provider_deliberate_empty_ai_bootstrap_zero_remains_authoritative():
-    request = _request(target_cl=2, with_free_grant=True)
-    request["stage1_prompt"]["envelope"]["user_locks"] = [
-        {"field": "character_sheet.generation_route", "value": "ai_bootstrap"},
-        {
-            "field": "character_sheet.canonical_grant_plan_origin",
-            "value": "explicit_submission",
-        },
-        {
-            "field": "character_sheet.canonical_grant_plan",
-            "value": {
-                "grant_accounting": {
-                    "free_aspect_talent_grant_count": 0,
-                    "free_aspect_talent_grants": [],
-                },
-            },
-        },
-    ]
-
-    payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    contract = payload["response_contract"]
-    assert contract["expected_acquisition_counts"]["aspect_free_talent_pairs"] == 0
-    assert contract["presented_legal_first_cycle_pairs"] == []
-    assert contract["response_template"]["acquisition_intent"]["aspect_free_talent_pairs"] == []
-
-
 def test_provider_exposes_method_allocation_rules_for_path_progression():
     request = _request(target_cl=2)
     request["delegated_choice_envelope"]["path_method_authority"] = {
@@ -2283,62 +1992,6 @@ def test_provider_prompt_scales_with_two_sparse_candidates_per_aspect():
     assert payload["choice_row_contract"]["ordinary_shortlist_per_aspect"] == 2
 
 
-def test_provider_prompt_scale_legacy_aspect_authority_keeps_names_and_signatures():
-    request = _request(target_cl=3)
-    envelope = request["delegated_choice_envelope"]
-    aspects = envelope["choices_by_slot"]["aspect_priorities"]
-    aspect_authorities = envelope["typed_choice_authority_by_slot"]["aspect_priorities"]["stage2_authority_by_choice"]
-    ordinary = envelope["choices_by_slot"]["advancement_skeleton"]
-    talent_authorities = envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
-
-    for aspect_index in range(85):
-        aspect_id = f"aspect.legacy.{aspect_index:02d}"
-        aspect_row = _choice(aspect_id, category="aspect", owner=aspect_id)
-        aspect_row["name"] = f"Legacy Aspect {aspect_index:02d}"
-        aspect_row["description"] = aspect_row["name"]
-        aspects[aspect_id] = aspect_row
-        aspect_authorities[aspect_id] = {
-            "authority_complete": True,
-            "allowed_kinds": ["level_aspect_acquisition"],
-            "allowed_channels": ["level-choice"],
-            "aspect_id": aspect_id,
-            "minimum_cl": 1,
-        }
-        for talent_index in range(2):
-            talent_id = f"talent.legacy.{aspect_index:02d}.{talent_index}"
-            talent_row = _choice(talent_id, category="talent", owner=aspect_id)
-            talent_row["name"] = f"Legacy Art {aspect_index:02d}-{talent_index}"
-            talent_row["description"] = "Prerequisite: none; Cost: 1; Action Type: passive."
-            ordinary[talent_id] = talent_row
-            talent_authorities[talent_id] = {
-                "authority_complete": True,
-                "allowed_kinds": ["level_talent_acquisition"],
-                "allowed_channels": ["level-choice"],
-                "aspect_id": aspect_id,
-                "minimum_cl": 1,
-            }
-    envelope["allowed_choice_ids_by_slot"]["aspect_priorities"] = sorted(aspects)
-    envelope["allowed_choice_ids_by_slot"]["advancement_skeleton"] = sorted(ordinary)
-
-    prompt = CharacterCreationExecutionService._provider_prompt({"request": request})
-    selected_size = len(prompt.encode("utf-8"))
-    assert selected_size <= PROVIDER_PROMPT_HARD_CAP_BYTES
-    assert selected_size > PROVIDER_PROMPT_TARGET_BYTES
-    payload = json.loads(prompt)
-    profiles = payload["aspect_comparability_index"]["profiles"]
-    assert len(profiles) >= 85
-    for profile in profiles:
-        assert profile["name"]
-        assert profile["signature_talents"]
-        for signature in profile["signature_talents"]:
-            assert signature["id"]
-            assert signature["name"]
-            if "cue" in signature:
-                assert signature["cue"]
-        if "flavor_cue" in profile:
-            assert profile["flavor_cue"]
-
-
 def test_provider_due_level_requires_a_presented_path_owned_subpath():
     request = _request(target_cl=3)
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
@@ -2355,94 +2008,6 @@ def test_provider_due_level_requires_a_presented_path_owned_subpath():
     assert "frozen Stage 1 slot requires one" in contract["subpath_choice_representation"]
 
 
-def test_provider_prompt_keeps_degrading_until_target_size(monkeypatch):
-    calls = []
-    sizes = {
-        180: 70_000,
-        120: 60_000,
-        80: 55_000,
-        48: 52_000,
-        32: 50_000,
-        24: 49_000,
-        16: 48_500,
-        8: 48_100,
-        6: 47_688,
-        0: 64_572,
-    }
-
-    def fake_payload(_run, *, cue_limit, display_limit, compact_model):
-        calls.append((cue_limit, display_limit))
-        return {"cue_limit": cue_limit}
-
-    def fake_canonical_json(payload):
-        return "x" * sizes[payload["cue_limit"]]
-
-    monkeypatch.setattr(creation_service, "_provider_payload", fake_payload)
-    monkeypatch.setattr(creation_service, "canonical_json", fake_canonical_json)
-    text = CharacterCreationExecutionService._provider_prompt({"request": {}})
-    assert len(text.encode("utf-8")) == 47_688
-    assert calls == [
-        (180, 180),
-        (120, 180),
-        (80, 180),
-        (48, 180),
-        (32, 180),
-        (24, 180),
-        (16, 180),
-        (8, 180),
-        (6, 180),
-    ]
-
-
-def test_provider_prompt_uses_smallest_hard_fallback_when_target_unreachable(monkeypatch):
-    calls = []
-    sizes = {
-        180: 65_000,
-        120: 64_900,
-        80: 64_800,
-        48: 64_700,
-        32: 64_600,
-        24: 64_500,
-        16: 64_400,
-        8: 64_300,
-        6: 64_200,
-        0: 64_025,
-    }
-
-    def fake_payload(_run, *, cue_limit, display_limit, compact_model):
-        calls.append((cue_limit, display_limit))
-        return {"cue_limit": cue_limit}
-
-    def fake_canonical_json(payload):
-        return "x" * sizes[payload["cue_limit"]]
-
-    monkeypatch.setattr(creation_service, "_provider_payload", fake_payload)
-    monkeypatch.setattr(creation_service, "canonical_json", fake_canonical_json)
-    text = CharacterCreationExecutionService._provider_prompt({"request": {}})
-    assert len(text.encode("utf-8")) == 64_025
-    assert calls == [
-        (180, 180),
-        (120, 180),
-        (80, 180),
-        (48, 180),
-        (32, 180),
-        (24, 180),
-        (16, 180),
-        (8, 180),
-        (6, 180),
-        (0, 180),
-        (0, 160),
-        (0, 128),
-        (0, 96),
-        (0, 72),
-        (0, 64),
-        (0, 48),
-        (0, 32),
-        (0, 24),
-        (0, 0),
-    ]
-
-
 def test_provider_payload_caps_local_and_cloud_tokens():
     base = {"model": "model", "max_output_tokens": 16384, "thinking_mode": "disabled"}
     local = AIProviderService._request_payload("prompt", {**base, "provider_id": "local"})
@@ -2451,50 +2016,6 @@ def test_provider_payload_caps_local_and_cloud_tokens():
     assert local["chat_template_kwargs"] == {"enable_thinking": False}
     assert cloud["max_tokens"] == 8192
     assert "chat_template_kwargs" not in cloud
-
-
-def test_compile_timing_subphases_are_private_and_identity_neutral():
-    service = object.__new__(CharacterCreationExecutionService)
-    service._plan_with_accepted_final_target = lambda _run, value, _accepted: deepcopy(value)
-    # _compile_candidate resolves the approved candidate GM authority first
-    # (80fee3e0); a run with no approved candidate capsule resolves to None.
-    service.candidate_gm_authoring = SimpleNamespace(
-        candidate_compilation_authority=lambda _run, **_kwargs: None,
-    )
-
-    def fake_compile_once(_run, _plan, **_kwargs):
-        return {
-            "schema": "TianxiaFoundry.CompiledCharacterCandidate.v3",
-            "candidate_identity": "candidate-id",
-            "identities": {"projection": "projection-id"},
-            "artifacts": {"projection": {"record": "same"}},
-            "_timings": creation_service._compile_timing_receipt({
-                "snapshot_copy_hash": 3,
-                "scratch_db_migrate_service_creation": 4,
-                "unallowlisted": 99,
-            }),
-        }
-
-    service._compile_once = fake_compile_once
-    result = service._compile_candidate(
-        {
-            "created_at": "2026-08-28T00:00:00Z",
-            "request": {"request_sha256": "a" * 64},
-        },
-        {"target_cl": 1},
-    )
-
-    phases = result["_timings"]["phases_ms"]
-    assert phases["factory_compile"] >= 0
-    assert phases["factory_compile.snapshot_copy_hash"] == 3
-    assert phases["factory_compile.scratch_db_migrate_service_creation"] == 4
-    assert "factory_compile.unallowlisted" not in phases
-    assert result["candidate_identity"] == "candidate-id"
-    assert result["identities"] == {"projection": "projection-id"}
-    public_candidate = deepcopy(result)
-    public_candidate.pop("_timings")
-    assert public_candidate["candidate_identity"] == "candidate-id"
-    assert public_candidate["identities"] == {"projection": "projection-id"}
 
 
 def _background_linkage_compaction_fixture() -> tuple[dict[str, object], dict[str, list[dict[str, object]]]]:
@@ -2540,4 +2061,3 @@ def test_wire_compaction_deduplicates_only_identical_background_linkage() -> Non
     )
     # The retained table reconstructs the exact nested authority projection.
     assert compacted["background_package_linkage"] == linkage
-

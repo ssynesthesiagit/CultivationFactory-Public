@@ -138,8 +138,9 @@ def test_cutting_wind_penalizes_only_the_next_concentration_save(tmp_path, cl, d
     engine = reload(tmp_path, mid)
     modes = [c for c in engine.state.actors[FOE].conditions.values() if c.condition_id.endswith('.concentration_mode')]
     assert bool(modes) is penalty
-    if penalty:
-        assert modes[0].data['rule']['next'] is True
+    if not penalty:
+        return
+    assert modes[0].data['rule']['next'] is True
     settle(table, mid, candidate(combat, mid, 'Test damage', target=FOE).candidate_id)
     engine = reload(tmp_path, mid)
     assert engine.state.actors[FOE].concentration is not None

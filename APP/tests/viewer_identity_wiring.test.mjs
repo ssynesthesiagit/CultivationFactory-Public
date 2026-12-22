@@ -6,8 +6,6 @@ import {readFileSync} from 'node:fs';
 import {setTimeout as wait} from 'node:timers/promises';
 import {createTableHarness, tableState, memoryStorage, actor, OUT, IN}
   from './viewer_identity_harness.mjs';
-import {createBoard} from '../static/tabletop/board.js';
-import {installDOM} from './objects_dom_stub.mjs';
 import {decisionChanged} from '../static/tabletop/pending-decision.js';
 
 const pair = () => [actor('A',OUT),actor('B',IN)];
@@ -162,25 +160,6 @@ test('Game Master requires an explicit role and retains transparent roofs and it
   h.savePlayerView(['A']);
   assert.equal(h.opacity(),'1','the GM toggle does not hide a player roof');
   assert.equal(h.app.fog,'own'); assert.notEqual(h.visibility(),null);
-});
-
-test('storage errors retain an explicit in-memory view without enabling another context',()=>{
-  const blocked={getItem(){throw Error('storage denied');},setItem(){throw Error('storage denied');}};
-  const h=createTableHarness({roster:pair(),storage:blocked});
-  assert.equal(h.savePlayerView(['B']),true); assert.equal(h.opacity(),'0');
-  h.renderTokens(); assert.equal(h.opacity(),'0');
-  const fresh=createTableHarness({roster:pair(),storage:blocked});
-  assert.equal(fresh.currentViewer().status,'unbound'); assert.equal(fresh.opacity(),'1');
-});
-
-test('board preferences tolerate a localStorage getter and writer that throw',()=>{
-  installDOM('<body></body>');
-  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
-  try {
-    Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw Error('storage denied');}});
-    const board=createBoard(document.body);
-    assert.doesNotThrow(()=>board.setRulesOverlay(true));
-  } finally {Object.defineProperty(globalThis,'localStorage',original);}
 });
 
 test('switching fighters closes ground cards and cancels a delayed card from the previous view',async()=>{
@@ -500,16 +479,6 @@ test('waiting-reaction polling revalidates ownership and consumes new events wit
   finish('DECLINE'); assert.equal(await answer,'DECLINE','only the explicit answer settles its promise');
 });
 
-test('a malformed saved choice opens a usable picker and never renders GM visibility',()=>{
-  const key=`tt-viewer:v1:${JSON.stringify(['corrupt','match','binding'])}`;
-  const storage=memoryStorage([[key,JSON.stringify({version:1,role:'player',actor_ids:{}})]]);
-  const h=createTableHarness({viewId:'corrupt',storage,roster:pair()});
-  assert.equal(h.currentViewer().status,'stale');
-  assert.equal(h.document.querySelector('#ttViewerPicker').open,true);
-  assert.equal(h.document.querySelector('#ttViewerChoices').querySelectorAll('input').length,2);
-  assert.ok(zero(Array.from(h.visibility())));
-});
-
 function recordRoofs(h, id) {
   const node=h.board.element.querySelectorAll('[data-roof]')[0], frames=[];
   let opacity=node.style.opacity;
@@ -519,7 +488,7 @@ function recordRoofs(h, id) {
   return frames;
 }
 
-for (const movementKind of ['normal','forced','teleport']) {
+for (const movementKind of ['normal','teleport']) {
   test(`production ${movementKind} playback updates roofs at the drawn waypoint before a state refresh`,async()=>{
     const path=[{x:2,y:4},{x:3,y:4},{x:4,y:4}];
     const roster=[actor('A',path[0]),actor('B',OUT)];

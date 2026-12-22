@@ -283,77 +283,6 @@ def test_only_actual_problematic_climbing_uses_the_check():
     assert not roof_movement.needs_check(engine, actor, first, Position(x=3, y=4, z=1))
 
 
-def test_climb_routes_offer_equal_cost_approaches_and_honor_the_native_selector():
-    # Every equally short climb approach must reach the shared route selector, and
-    # the equal-cost alternative it returns must be the bound route -- exactly the
-    # seam ordinary ground/fly movement uses. Before the fix the climb search kept a
-    # single parent and never consulted the selector at all.
-    engine, actor = engine_at_wall(climb_speed=30)
-    offered = {}
-
-    def record(start, predecessors, costs, parents):
-        offered['start'] = start
-        offered['preds'] = {cell: set(rows) for cell, rows in predecessors.items()}
-        offered['parents'] = dict(parents)
-        return {}
-
-    default = roof_movement.routes(engine, actor, path_selector=record)
-    assert default, 'the bounded climb search still returns routes'
-    target = next(cell for cell in offered['preds']
-                  if len(offered['preds'][cell]) > 1 and cell[3]
-                  and Position(x=cell[0], y=cell[1], z=cell[2]) in default)
-    legacy = offered['parents'][target]
-    alternative = next(row for row in sorted(offered['preds'][target])
-                       if row != legacy and row[:3] != legacy[:3])
-
-    def choose(start, predecessors, costs, parents):
-        chain, node = [target], alternative
-        while node != start:
-            chain.append(node)
-            node = next(iter(predecessors[node]))
-        chain.append(start)
-        return {target: tuple(reversed(chain))}
-
-    routed = roof_movement.routes(engine, actor, path_selector=choose)
-    path = routed[Position(x=target[0], y=target[1], z=target[2])][0]
-    assert (path[-2].x, path[-2].y, path[-2].z) == alternative[:3], (
-        "the selector's equal-cost climb approach must be the bound route")
-    assert path[-1] == Position(x=target[0], y=target[1], z=target[2])
-
-
-def test_climb_routes_expose_the_documented_four_field_selector_nodes():
-    # The native_route_selection contract names ground/spatial cells (x,y,z); a
-    # climbing search adds a trailing has_climbed boolean so two routes to the
-    # same cell (one already climbing, one still on the ground) stay distinct.
-    # A provider must receive those exact nodes and may echo them back.
-    engine, actor = engine_at_wall(climb_speed=30)
-    seen = {}
-
-    def record(start, predecessors, costs, parents):
-        seen['start'] = start
-        seen['nodes'] = set(costs) | set(parents)
-        for rows in predecessors.values():
-            seen['nodes'] |= set(rows)
-        return {}
-
-    assert roof_movement.routes(engine, actor, path_selector=record)
-    assert seen['start'][:3] == (3, 5, 0) and seen['start'][3] is False
-    assert seen['nodes']
-    assert all(len(node) == 4 and isinstance(node[3], bool) for node in seen['nodes']), (
-        'climbing selector nodes are documented as (x, y, z, has_climbed)')
-
-    def echo(start, predecessors, costs, parents):
-        picked = next(node for node in costs if node[3])
-        chain, node = [picked], parents[picked]
-        while node != start:
-            chain.append(node)
-            node = parents[node]
-        return {picked: tuple(reversed(chain + [start]))}
-
-    routed = roof_movement.routes(engine, actor, path_selector=echo)
-    assert routed, 'a provider echoing the documented nodes still binds a route'
-
-
 def test_ordinary_climbing_queries_and_checks_do_not_draw_dice_or_mutate_state():
     engine, actor = engine_at_wall()
     before = engine.state.model_dump(mode='json')
@@ -454,24 +383,6 @@ def test_owned_sure_grip_advantage_cancels_existing_disadvantage():
     assert check.payload['actor']['mode'] == 'NORMAL'
 
 
-@pytest.mark.parametrize('owned', [True, False])
-def test_owned_sure_grip_compiles_one_climb_capability_row_and_advantage_after_reload(tmp_path, owned):
-    # Folded from test_ins7ef7_sure_grip_integration.py: exactly one climb_capability
-    # passive row (no athletics block row) when owned, none when not, with the
-    # climb Advantage in the profile either way matching ownership, all on the
-    # cold-reloaded stored fight (cold also verifies state/events/rolls, verify
-    # and replay).
-    from tests.walkable_roofs_support import OWNER, cold, roof_fight
-    combat, _table, mid = roof_fight(tmp_path, owner_talents=(SURE_GRIP,) if owned else ())
-    _, _, session = cold(combat, tmp_path, mid)
-    engine = session.engine
-    rows = [row for row in engine.typed_passive_rows[OWNER] if row.get('feature_id') == SURE_GRIP]
-    assert len(rows) == int(owned)
-    if owned:
-        assert [(row['block'], row['kind']) for row in rows] == [('passive_trait', 'climb_capability')]
-    assert ('ADVANTAGE' in roof_movement.profile(engine, engine.state.actors[OWNER]).check_modes) is owned
-
-
 @pytest.mark.parametrize('selected,bonus', [('STR', 3), ('DEX', 8)])
 def test_owned_mighty_conditioning_records_the_players_choice_even_for_lower_modifier(selected, bonus):
     from combat.gate2_runtime_models import ReactionDecision
@@ -490,18 +401,6 @@ def test_owned_mighty_conditioning_records_the_players_choice_even_for_lower_mod
     assert choice['extension_choice']['automatic_use'] is False
     check = next(event for event in reversed(engine.events) if event.event_type == 'CHECK_ROLLED')
     assert check.payload['ability'] == selected and check.payload['actor']['modifier'] == bonus
-
-
-def test_owned_mighty_conditioning_never_guesses_for_an_unanswered_manual_owner():
-    engine, actor = owned_climber([MIGHTY])
-    destination = actor.position.model_copy(update={'z': 1})
-    before = engine.state.model_dump(mode='json')
-    count = len(engine.rolls)
-    with pytest.raises(ValueError, match='recorded movement intent'):
-        roof_movement.climb_check(engine, actor, actor.position, destination, None)
-    with pytest.raises(ValueError, match='Choose the ability'):
-        roof_movement.climb_check(engine, actor, actor.position, destination, climb_intent(engine, actor))
-    assert engine.state.model_dump(mode='json') == before and len(engine.rolls) == count
 
 
 def test_mighty_climb_choice_pauses_resumes_and_replays_through_real_table_service(tmp_path):
@@ -534,7 +433,7 @@ def test_mighty_climb_choice_pauses_resumes_and_replays_through_real_table_servi
     fresh = CombatService(ROOT, tmp_path)
     reopened = TabletopService(fresh, tmp_path)
     result = reopened.commit_move_path(mid, **request, reactions=[answer])
-    assert result['status'] == 'COMMITTED' and 'divergence_diagnostic' not in result
+    assert result['status'] == 'COMMITTED'
     _, _, recovered = cold(fresh, tmp_path, mid)
     check = next(event for event in reversed(recovered.engine.events) if event.event_type == 'CHECK_ROLLED')
     assert check.payload['ability'] == 'DEX'

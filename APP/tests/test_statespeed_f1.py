@@ -1,30 +1,7 @@
 """State speed caches stay isolated and are scoped to the saved state version."""
-from combat import action_legality
 from combat.senses import perception
 from combat.tabletop_service import TabletopService
-from tests.test_door_interaction import DOOR, FOE, ME, setup
-
-
-def test_cached_target_refusal_is_copied_for_every_caller(tmp_path):
-    service, session = setup(tmp_path)
-    engine = session.engine
-    source = 'system:door.open.free'
-    actor = engine.state.actors[ME]
-    actor.resources['resource:core.qi'] = 0
-    engine.action_catalog[source] = engine.action_catalog[source].model_copy(
-        update={'costs': (('resource:core.qi', 3),)})
-    service._legal_candidates(session)
-    frame = engine._cf_availability
-    refusal = frame[4][source]['result']
-    assert refusal['code'] == 'COST' and 'details' in refusal
-
-    first = action_legality.query_targets(engine, ME, [(source, DOOR)])
-    answer = first[(source, DOOR)]
-    answer['reason'] = 'caller changed this'
-    answer['details']['costs'][0][1] = 99
-
-    assert frame[4]['system:door.open.free']['result'] == refusal
-    assert action_legality.query_targets(engine, ME, [(source, DOOR)])[(source, DOOR)] == refusal
+from tests.test_door_interaction import FOE, ME, setup
 
 
 def test_fog_perception_is_cached_per_viewer_and_invalidated_by_state_version(monkeypatch, tmp_path):

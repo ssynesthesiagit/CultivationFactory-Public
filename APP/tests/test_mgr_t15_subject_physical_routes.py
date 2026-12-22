@@ -69,14 +69,6 @@ def test_ground_creature_route_never_steps_into_unsupported_air():
     assert sr.physical_routes(engine, subject, [Position(x=2, y=1, z=0)], 10, GROUND)
 
 
-def test_terrain_cost_route_is_not_the_forced_route_budget():
-    # Documents the defect: the terrain-costed search cannot reach a 10-ft square here.
-    engine = _engine(DIFFICULT)
-    start, goal = Position(x=0, y=1, z=0), Position(x=2, y=1, z=0)
-    assert engine.grid.shortest_path(start, goal, max_cost_ft=10) is None
-    assert sr.physical_routes(engine, SimpleNamespace(entity_id='s', position=start), [goal], 10, GROUND)
-
-
 def test_forced_route_respects_walls_and_distance_budget():
     engine = _engine([{'cells': [{'x': 1, 'y': 0}, {'x': 1, 'y': 1}, {'x': 1, 'y': 2}],
                        'terrain_type': 'BLOCKED', 'movement_cost': 1}])

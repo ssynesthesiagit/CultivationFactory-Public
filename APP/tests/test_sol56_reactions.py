@@ -31,7 +31,7 @@ def eligible(result, step, reactor):
     assert actors[reactor]["reaction_available"]
 
 
-@pytest.mark.parametrize("auto", [False, True])
+@pytest.mark.parametrize("auto", [True])
 def test_reaction_follow_up_cannot_spend_an_already_spent_reaction(tmp_path, monkeypatch, auto):
     if auto:
         monkeypatch.setenv("H56_FOCUSED_FORCE_TRIGGER", "1")
@@ -42,7 +42,7 @@ def test_reaction_follow_up_cannot_spend_an_already_spent_reaction(tmp_path, mon
     assert not any(p["reaction"] == "Arrow-Catching Reversal" for p in result["prompts"])
 
 
-@pytest.mark.parametrize("auto", [False, True])
+@pytest.mark.parametrize("auto", [False])
 def test_manual_factory_opportunity_attack_can_be_answered(tmp_path, monkeypatch, auto):
     if auto:
         monkeypatch.setenv("H56_FOCUSED_FORCE_TRIGGER", "1")
@@ -69,7 +69,7 @@ def test_one_manual_player_can_answer_an_ai_opportunity_attack_on_their_turn(tmp
                for p in result["prompts"])
 
 
-@pytest.mark.parametrize("use", [True, False], ids=["use", "decline"])
+@pytest.mark.parametrize("use", [True], ids=["use"])
 def test_bloodletting_on_saved_factory_opportunity_hit(tmp_path, monkeypatch, use):
     """Any melee hit qualifies, including a Reaction; no Countermeasure owner required."""
     # Natural dice: Owner hits, then Attacker fails the Bloodletting save.

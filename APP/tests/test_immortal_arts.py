@@ -107,27 +107,6 @@ QI_ARMOR_ART = {
         }}},
     },
 }
-FEATHERFALL_ART = {
-    "art_id": "tianxia.constructed.immortal_art.featherfall.test",
-    "name": "Featherfall — Fortification Immortal Art", "display_name": "Featherfall — Fortification Immortal Art",
-    "source_record_id": "tianxia.path.qi_cultivation.feature.featherfall", "path_id": "tianxia.path.qi_cultivation",
-    "key_ability": "INT", "activation_cp": 5,
-    "factors": [{"factor_id": "temporary_hp_fortification", "display_name": "Temporary HP Fortification",
-                "mechanical_chassis": "Default: target gains one Fortification Package temporary HP."}],
-    "action_surface": {
-        "action_type": "reaction", "dc_basis": "none",
-        "factor_application": {"factor_id": "temporary_hp_fortification", "effective_effect": {"factor_refinement": {"temporary_hp": "PBd6"}}},
-    },
-}
-SOUL_GAZE_ART = {
-    "art_id": "tianxia.constructed.immortal_art.soul_gaze.test",
-    "name": "Soul Gaze — Revelation Immortal Art", "display_name": "Soul Gaze — Revelation Immortal Art",
-    "source_record_id": "tianxia.path.spirit_awakening.feature.soul_gaze", "path_id": "tianxia.path.spirit_awakening",
-    "key_ability": "WIS", "activation_cp": 4,
-    "factors": [{"factor_id": "detect_presence", "display_name": "Detect Presence", "mechanical_chassis": "Detect whether a target category is present."}],
-    "action_surface": {"action_type": "action", "dc_basis": "The protecting effect's DC",
-                       "factor_application": {"factor_id": "detect_presence", "effective_effect": {}}},
-}
 
 SHEET = {
     "identity": {"key_ability": "INT", "proficiency_bonus": 6, "cultivation_level": 20},
@@ -181,32 +160,6 @@ def test_reaction_immortal_art_compiles_when_its_trigger_is_runnable():
     temp_hp = next(row for row in reaction["effects"] if row["type"] == "temp_hp")
     assert temp_hp["dice"] == {"count_formula": "pb", "sides": 6}
     assert any(row["type"] == "ac_bonus" for row in reaction["effects"])
-
-
-def test_reaction_immortal_art_with_unsupported_trigger_is_a_reported_gap():
-    """Featherfall's trigger ("begins falling") has no engine hook: a reported gap, not a silent drop
-    and not a crash."""
-    sheet = {**SHEET, "immortal_arts": [FEATHERFALL_ART]}
-    bundle = compile_character(sheet, actor_id="actor:test.featherfall", typed_authority=AUTHORITY)
-    assert not any(".immortal." in row["source_definition_id"] for row in bundle["action_catalog"])
-    assert not any("Featherfall" in row["name"] for row in bundle["typed_reactions"])
-    assert "Featherfall — Fortification Immortal Art" in bundle["diagnostics"]["skipped"]["reaction"]
-
-
-def test_immortal_art_with_no_typed_source_is_a_reported_gap():
-    """Soul Gaze's source mechanic has no typed effects at all (pure information); reported, not dropped."""
-    sheet = {**SHEET, "immortal_arts": [SOUL_GAZE_ART]}
-    bundle = compile_character(sheet, actor_id="actor:test.soul_gaze", typed_authority=AUTHORITY)
-    assert not any(".immortal." in row["source_definition_id"] for row in bundle["action_catalog"])
-    assert "Soul Gaze — Revelation Immortal Art" in bundle["diagnostics"]["skipped"]["not_typed"]
-
-
-def test_owner_sheet_immortal_arts_may_be_a_single_dict_or_null():
-    """owner_sheet["immortal_arts"] is a list, a single dict, or null (the gap description); either shape compiles."""
-    as_dict = compile_character({**SHEET, "immortal_arts": IRON_VOICE_ART}, actor_id="actor:test.dict", typed_authority=AUTHORITY)
-    assert any("Iron Voice" in row["display_name"] for row in as_dict["action_catalog"])
-    as_null = compile_character({**SHEET, "immortal_arts": None}, actor_id="actor:test.null", typed_authority=AUTHORITY)
-    assert not any(".immortal." in row["source_definition_id"] for row in as_null["action_catalog"])
 
 
 def test_art_save_dc_uses_its_own_ability_when_it_differs_from_the_sheet_default():

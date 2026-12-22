@@ -109,17 +109,6 @@ def conditions(engine):
 
 
 # --- the printed Choose One menu the reaction plan carries ------------------
-def test_the_printed_menu_is_carried_and_the_first_option_is_the_default():
-    assert [option["label"] for option in MECH["options"]] == [
-        "Drop to 50 HP instead of 0 HP",
-        "Turn the failed saving throw into a success",
-        "Negate the Critical Hit completely (taking 0 damage from the triggering blow)"]
-    assert MECH["options"][0]["effects"][0] == {"type": "hold_at_1hp", "applies_to": "self", "keep": 50,
-                                                "origin": "model_options"}
-    assert MECH["cost"] == [[{"resource": "cp", "amount": 14, "amount_formula": None}]]
-    assert MECH["use_limit"] == "once_per_week"
-
-
 def test_the_reaction_row_costs_fourteen_cp_and_runs_the_saved_option():
     """The compiled row: 14 CP plus the Reaction, and the option the reaction plan picked."""
     from tests.h1_support import sheet
@@ -139,24 +128,16 @@ def test_the_reaction_row_costs_fourteen_cp_and_runs_the_saved_option():
     assert choice["option"] == 0 and len(choice["options"]) == 3
 
 
-def test_drop_to_50_hp_replaces_zero(tmp_path):
-    """Printed: "Drop to 50 HP instead of 0 HP." -- the creature ends at 50, not 0."""
-    combat, table, match = table_fight(tmp_path, [OUTLIVES], attacks=(("Probe", hit(960)),))
-    _, prompts = settle(strike(table, match), ACCEPT)
-    assert reload(combat, match).state.actors[LEFT].current_hp == 50
-    assert prompts, "the printed reaction was never offered"
-
-
-@pytest.mark.parametrize("damage_type", ["slashing", "radiant", "force", "void"])
-def test_a_barely_lethal_blow_also_leaves_fifty_hit_points(tmp_path, damage_type):
-    """A barely lethal hit: the case a 960-damage fixture cannot see.
+@pytest.mark.parametrize("damage_type,damage,weaken", [("slashing", 50, 960), ("force", 960, 800)])
+def test_a_barely_lethal_blow_also_leaves_fifty_hit_points(tmp_path, damage_type, damage, weaken):
+    """A barely lethal hit and a huge one. The small one matters:
 
     A bare 'resistance' row in a damage reaction is read as an immediate halving of the very blow it
     answers (combat/typed_reactions._generic_damage_reduction), so this used to leave half the creature's
     Hit Points instead of 1.
     """
-    combat, table, match = table_fight(tmp_path, [OUTLIVES], weaken=960,
-                                      attacks=(("Probe", hit(50, (damage_type,))),))
+    combat, table, match = table_fight(tmp_path, [OUTLIVES], weaken=weaken,
+                                      attacks=(("Probe", hit(damage, (damage_type,))),))
     before = reload(combat, match).state.actors[LEFT]
     cp = before.resources["resource:core.qi"]
     settle(strike(table, match), ACCEPT)

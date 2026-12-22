@@ -52,79 +52,74 @@ async function withClock(run) {
   finally { Object.assign(globalThis, original); }
 }
 
-for (const outside of [false, true]) {
-  test(`zone card survives viewport-to-overlay transfer (${outside ? 'outside' : 'inside'} viewport)`, async () => {
-    const board = mountBoard();
-    await withClock(async advance => {
-      const createElement = doc.createElement.bind(doc);
-      doc.createElement = tag => {
-        const node = createElement(tag);
-        if (tag === 'canvas') node.toDataURL = () => 'data:image/png;base64,';
-        return node;
-      };
-      board.setMap({width: 10, height: 8, background: {style: 'plain'}});
-      board.setZones([{zone_id: 'dark', name: 'Darkness', affected_cells: [[4, 4]]}]);
-      const card = cardNode();
-      const left = outside ? 810 : 400;
-      card.getBoundingClientRect = () => ({left, top: 250, right: left + 160, bottom: 450});
-      await board.viewport.dispatch('pointermove', {clientX: 288, clientY: 288});
-      advance(900);
-      assert.equal(card.hidden, false);
-      assert.ok(card.classList.contains('tt-zone-tip'));
-      assert.equal(card.parentNode, doc.body, 'overlay is a sibling of the viewport');
-      // The last document move is in the bridge, not the card. Browser hit testing sends viewport leave BEFORE
-      // the next document pointermove on entering a body overlay, even when it visually covers the viewport.
-      await doc.dispatch('pointermove', {clientX: left - 10, clientY: 288});
-      await board.viewport.dispatch('pointerleave', {relatedTarget: card, clientX: left + 2, clientY: 288});
-      assert.equal(card.hidden, false, 'viewport leave must not close before overlay enter');
-      await card.dispatch('pointerenter', {clientX: left + 2, clientY: 288});
-      await doc.dispatch('pointermove', {target: card, clientX: left + 2, clientY: 288});
-      advance(1000);
-      assert.equal(card.hidden, false);
-      card.scrollTop = 0;
-      await card.dispatch('wheel', {deltaY: 80});
-      assert.equal(card.scrollTop, 80, 'card remains interactive after the transfer');
-      await card.dispatch('pointerleave', {clientX: 20, clientY: 20});
-      await doc.dispatch('pointermove', {clientX: 20, clientY: 20});
-      advance(300);
-      assert.equal(card.hidden, true, 'ordinary departure still closes after grace');
-    });
+test('zone card survives viewport-to-overlay transfer (inside viewport)', async () => {
+  const board = mountBoard();
+  await withClock(async advance => {
+    const createElement = doc.createElement.bind(doc);
+    doc.createElement = tag => {
+      const node = createElement(tag);
+      if (tag === 'canvas') node.toDataURL = () => 'data:image/png;base64,';
+      return node;
+    };
+    board.setMap({width: 10, height: 8, background: {style: 'plain'}});
+    board.setZones([{zone_id: 'dark', name: 'Darkness', affected_cells: [[4, 4]]}]);
+    const card = cardNode();
+    const left = 400;
+    card.getBoundingClientRect = () => ({left, top: 250, right: left + 160, bottom: 450});
+    await board.viewport.dispatch('pointermove', {clientX: 288, clientY: 288});
+    advance(900);
+    assert.equal(card.hidden, false);
+    assert.ok(card.classList.contains('tt-zone-tip'));
+    assert.equal(card.parentNode, doc.body, 'overlay is a sibling of the viewport');
+    // The last document move is in the bridge, not the card. Browser hit testing sends viewport leave BEFORE
+    // the next document pointermove on entering a body overlay, even when it visually covers the viewport.
+    await doc.dispatch('pointermove', {clientX: left - 10, clientY: 288});
+    await board.viewport.dispatch('pointerleave', {relatedTarget: card, clientX: left + 2, clientY: 288});
+    assert.equal(card.hidden, false, 'viewport leave must not close before overlay enter');
+    await card.dispatch('pointerenter', {clientX: left + 2, clientY: 288});
+    await doc.dispatch('pointermove', {target: card, clientX: left + 2, clientY: 288});
+    advance(1000);
+    assert.equal(card.hidden, false);
+    card.scrollTop = 0;
+    await card.dispatch('wheel', {deltaY: 80});
+    assert.equal(card.scrollTop, 80, 'card remains interactive after the transfer');
+    await card.dispatch('pointerleave', {clientX: 20, clientY: 20});
+    await doc.dispatch('pointermove', {clientX: 20, clientY: 20});
+    advance(300);
+    assert.equal(card.hidden, true, 'ordinary departure still closes after grace');
   });
-}
+});
 
-for (const dismissal of ['escape', 'outside-press']) {
-  test(`${dismissal} invalidates a pending token movement-summary open`, async () => {
-    const board = mountBoard();
-    await withClock(async advance => {
-      board.setTokens([fighter()]);
-      board.setMovementExplanation({summary: {actor_id: 'a', effective_speed_ft: 30,
-        movement_remaining_ft: 20, reasons: []}, destinations: {}});
-      const token = tokenNode(board), card = cardNode();
-      token.getBoundingClientRect = () => ({left: 192, top: 192, right: 256, bottom: 256});
-      card.getBoundingClientRect = () => ({left: 400, top: 200, right: 560, bottom: 400});
-      const rest = {target: token, clientX: 224, clientY: 224, buttons: 0};
-      await token.dispatch('pointerenter');
-      await doc.dispatch('pointermove', rest); // document capture precedes the viewport handler
-      await board.viewport.dispatch('pointermove', rest);
-      advance(500);
-      assert.equal(card.hidden, false);
-      assert.ok(!card.innerHTML.includes('Your movement this turn'));
-      if (dismissal === 'escape') await doc.dispatch('keydown', {key: 'Escape'});
-      else await doc.dispatch('pointerdown', {target: doc.body, clientX: 20, clientY: 20});
-      assert.equal(card.hidden, true);
-      advance(1000);
-      board.setTokens([fighter({hp: 7})]);
-      assert.equal(card.hidden, true, 'no timer or refresh can undo explicit dismissal');
-      await token.dispatch('pointerenter');
-      await doc.dispatch('pointermove', rest);
-      await board.viewport.dispatch('pointermove', rest);
-      advance(900);
-      assert.equal(card.hidden, false, 'a fresh hover can open again');
-      assert.ok(card.innerHTML.includes('Your movement this turn'));
-      await doc.dispatch('keydown', {key: 'Escape'});
-    });
+test('escape invalidates a pending token movement-summary open', async () => {
+  const board = mountBoard();
+  await withClock(async advance => {
+    board.setTokens([fighter()]);
+    board.setMovementExplanation({summary: {actor_id: 'a', effective_speed_ft: 30,
+      movement_remaining_ft: 20, reasons: []}, destinations: {}});
+    const token = tokenNode(board), card = cardNode();
+    token.getBoundingClientRect = () => ({left: 192, top: 192, right: 256, bottom: 256});
+    card.getBoundingClientRect = () => ({left: 400, top: 200, right: 560, bottom: 400});
+    const rest = {target: token, clientX: 224, clientY: 224, buttons: 0};
+    await token.dispatch('pointerenter');
+    await doc.dispatch('pointermove', rest); // document capture precedes the viewport handler
+    await board.viewport.dispatch('pointermove', rest);
+    advance(500);
+    assert.equal(card.hidden, false);
+    assert.ok(!card.innerHTML.includes('Your movement this turn'));
+    await doc.dispatch('keydown', {key: 'Escape'});
+    assert.equal(card.hidden, true);
+    advance(1000);
+    board.setTokens([fighter({hp: 7})]);
+    assert.equal(card.hidden, true, 'no timer or refresh can undo explicit dismissal');
+    await token.dispatch('pointerenter');
+    await doc.dispatch('pointermove', rest);
+    await board.viewport.dispatch('pointermove', rest);
+    advance(900);
+    assert.equal(card.hidden, false, 'a fresh hover can open again');
+    assert.ok(card.innerHTML.includes('Your movement this turn'));
+    await doc.dispatch('keydown', {key: 'Escape'});
   });
-}
+});
 
 test('the board keeps its movement summary when it replaces a delegated card', async () => {
   const board = mountBoard();

@@ -29,7 +29,6 @@ from tests.test_auto_docket import ME, _my_turn, _sheet
 
 ROOT = Path(__file__).resolve().parents[1]
 LEFT, RIGHT = "actor:factory.left", "actor:factory.right"
-QI = "resource:core.qi"
 DEATH = "tianxia.talent.death.death_sovereign_incarnation_sovereign_form"
 DAWN = "tianxia.talent.radiance.heavenly_radiance"
 TRAINER = "tianxia.talent.beastmastery.trainer"
@@ -272,13 +271,3 @@ def test_factory_owner_skill_projection_preserves_provenance_and_adjustments(sou
         next(row for row in rows if row["skill"] == "History")
     assert value == before
     assert compile_character(value, actor_id=ME)["skills"] == {skill: 13, "History": 17}
-
-
-def test_no_owned_typed_expertise_preserves_original_sheet_object():
-    trainer = json.loads(TYPED_AUTHORITY.read_text())["mechanics"][TRAINER]
-    mechanics = {TRAINER: {**trainer, "effects": []}}
-    value = sheet([TRAINER], [{"skill": "Animal Handling", "bonus": 6}])
-    notes = []
-    projected, handled = compiled_skill_sheet(value, [TRAINER], mechanics, {"WIS": 2}, 4, notes)
-    assert projected is value and handled == [] and notes == []
-

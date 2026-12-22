@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AFTERIMAGE_DETAIL, afterimageGhostArt, isAfterimageMarker} from './afterimage-ghost.js';
+import {AFTERIMAGE_DETAIL, isAfterimageMarker} from './afterimage-ghost.js';
 import {tableObjectTokens} from './object-presentation.js?v=afterimage-ghost-1';
 
 // Owner-neutral row as the table sends an Afterimage (combat/tabletop_service.py map_marker rows): no HP, no owner.
@@ -27,13 +27,4 @@ test('ordinary objects keep their own stats and are not afterimages', () => {
   assert.equal(token.maxHp, 15);
   assert.equal(isAfterimageMarker(crate), false);
   assert.equal(isAfterimageMarker(marker), true);
-});
-
-test('the Afterimage art is a translucent humanoid ghost, not a square or a glyph', () => {
-  const art = afterimageGhostArt();
-  assert.ok(art.startsWith('<svg viewBox="0 0 64 64" class="tt-afterimage-ghost"'));
-  assert.match(art, /<path class="tt-afterimage-body"/);
-  assert.match(art, /<path class="tt-afterimage-trail" transform="translate\(-3 1\)"/);
-  assert.doesNotMatch(art, /<rect|<text|▣|\bid=/);
-  assert.doesNotMatch(art, /\p{Extended_Pictographic}/u);
 });

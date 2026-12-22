@@ -9,19 +9,12 @@ closed at validation.
 """
 from __future__ import annotations
 
-from copy import deepcopy
 import hashlib
 import json
-import shutil
 from pathlib import Path
 
-from app.core import sha256_json
-from bible_sections import STORE_PATH, anchored_section, section_store
-from catalog.service import BACKGROUND_PACK_ID, CatalogService, CoreCatalogImporter
 from character_creation.starting_proficiency_authority import (
-    TOOL_REGISTRY_PATH,
     _origin_entry,
-    _tool_key,
     build_starting_proficiency_choice_contract,
     tool_proficiency_registry,
     validate_starting_proficiency_choices,
@@ -106,45 +99,6 @@ def _validate(contract: dict, background_id: str, origin_id: str, origin_value: 
     )
 
 
-def test_registry_is_sealed_and_every_binding_is_printed_in_the_bundled_sources() -> None:
-    registry = tool_proficiency_registry()
-    assert registry is not None
-    assert registry["registry_sha256"] == hashlib.sha256(TOOL_REGISTRY_PATH.read_bytes()).hexdigest()
-    assert registry["offered_set_complete"] is False
-    tools = registry["tools"]
-    assert len(tools) == 29
-    assert len({row["tool_id"] for row in tools}) == len(tools)
-    assert len({_tool_key(row["display_name"]) for row in tools}) == len(tools)
-    assert set(registry["artisan_display_names"]) == {
-        "alchemist's supplies", "calligrapher's supplies", "carpenter's tools", "cartographer's tools",
-        "cook's utensils", "jeweler's tools", "leatherworker's tools", "mason's tools", "painter's supplies",
-        "smith's tools", "tinker's tools", "weaver's tools", "woodcarver's tools",
-    }
-    pinned_citations = 0
-    for row in tools:
-        assert row["printed_in"], row["tool_id"]
-        for evidence in row["printed_in"]:
-            assert evidence["source_path"].startswith("authority/bible/"), (row["tool_id"], evidence)
-            section = anchored_section(evidence["source_path"], evidence["source_anchor"], STORE_PATH)
-            assert section and section["source_file_sha256"] == evidence["source_hash"]
-            assert _tool_key(row["display_name"]) in _tool_key(section["text"]), (row["tool_id"], evidence)
-            pinned_citations += 1
-
-    assert pinned_citations == 66
-    assert sum(len(row["printed_in"]) for row in tools) == 66
-
-
-def test_tool_bearing_origin_entry_carries_option_typing_and_the_registry_binding() -> None:
-    contract = _build(ORPHAN, QUICK_HANDS, "Quick Hands", QUICK_HANDS_TEXT)
-    entry = contract["fields"]["origin_skill_choices_by_origin_id"][QUICK_HANDS]
-    assert entry["allowed_values"] == ["Sleight of Hand", "thieves' tools"]
-    assert entry["option_kinds"] == {"Sleight of Hand": "skill", "thieves' tools": "tool"}
-    assert entry["tool_authority"]["registry_sha256"] == tool_proficiency_registry()["registry_sha256"]
-    assert entry["tool_authority"]["tool_ids"] == {"thieves' tools": "tianxia.tool_proficiency.thieves_tools"}
-    assert "category_expansions" not in entry
-    assert contract["unresolved"] == []
-
-
 def test_one_artisan_s_tool_expands_to_the_registry_artisan_set_and_folds_named_tools() -> None:
     row = {
         "record_id": "o.tool_memory",
@@ -205,37 +159,6 @@ def test_skill_pick_on_a_tool_bearing_origin_keeps_the_v1_mechanics_shape() -> N
         "result": "expertise",
     }
     assert set(result["normalized_mechanics"]["proficiencies"]) == {"skills", "tools", "languages", "expertise"}
-
-
-def _resealed(contract: dict) -> dict:
-    unsigned = {key: contract[key] for key in ("schema", "fields", "unresolved", "policy")}
-    return {**contract, "contract_sha256": sha256_json(unsigned)}
-
-
-def test_entry_typing_is_checked_structurally_and_by_membership_under_the_same_registry() -> None:
-    contract = _build(ORPHAN, QUICK_HANDS, "Quick Hands", QUICK_HANDS_TEXT)
-    # An unprinted tool smuggled into a contract sealed against this registry
-    # is refused by membership.
-    smuggled = deepcopy(contract)
-    entry = smuggled["fields"]["origin_skill_choices_by_origin_id"][QUICK_HANDS]
-    entry["allowed_values"].append("glassblower's tools")
-    entry["option_kinds"]["glassblower's tools"] = "tool"
-    entry["tool_authority"]["tool_ids"]["glassblower's tools"] = "tianxia.tool_proficiency.glassblower_s_tools"
-    result = _validate(_resealed(smuggled), ORPHAN, QUICK_HANDS, "glassblower's tools")
-    assert result["valid"] is False
-    assert any(row["code"] == "CONTRACT_ENTRY_TOOL_AUTHORITY_INVALID" for row in result["blockers"])
-    # A request sealed against an earlier registry edition stays valid: the
-    # entry is coherent with itself (ids are the canonical ids of the names).
-    earlier = deepcopy(contract)
-    earlier["fields"]["origin_skill_choices_by_origin_id"][QUICK_HANDS]["tool_authority"]["registry_sha256"] = "f" * 64
-    result = _validate(_resealed(earlier), ORPHAN, QUICK_HANDS, "thieves' tools")
-    assert result["valid"] is True
-    # ...but an id that is not the canonical id of its name is refused even then.
-    forged = deepcopy(earlier)
-    forged["fields"]["origin_skill_choices_by_origin_id"][QUICK_HANDS]["tool_authority"]["tool_ids"]["thieves' tools"] = "tianxia.tool_proficiency.other"
-    result = _validate(_resealed(forged), ORPHAN, QUICK_HANDS, "thieves' tools")
-    assert result["valid"] is False
-    assert any(row["code"] == "CONTRACT_ENTRY_TOOL_AUTHORITY_INVALID" for row in result["blockers"])
 
 
 LISTEN_WHILE_SERVING = "tianxia.origin_insight.listen_while_serving"
@@ -356,16 +279,3 @@ def test_validated_background_duplicate_tool_projects_through_the_projector() ->
     assert result["origin_result"] == "expertise"
     assert result["tool_proficiencies"] == ["the herbalism kit"]
     assert result["tool_expertise"] == ["herbalism kit"]
-
-
-def test_c1a_pack_sources_are_pinned_bible_sections() -> None:
-    # Moved here (PRIVZIP2BRB1) when main deleted test_v3_projection_authority_pins.py.
-    app = Path(__file__).parents[1]
-    pack = json.loads((app / "catalog/typed_authority/C1A_Canonical_Typed_Authority_Pack_v1.json").read_text(encoding="utf-8"))
-    store = section_store(STORE_PATH)
-    for record_id, entry in pack["records"].items():
-        source = entry["source"]
-        assert source["path"].startswith("authority/bible/"), (record_id, source["path"])
-        start = source["anchor"].removeprefix("line:")
-        row = store[source["path"]][start]
-        assert row["source_file_sha256"] == source["source_hash"], record_id

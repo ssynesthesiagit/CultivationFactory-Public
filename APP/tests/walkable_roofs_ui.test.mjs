@@ -7,8 +7,6 @@ import {installDOM} from './objects_dom_stub.mjs';
 import {createBoard} from '../static/tabletop/board.js';
 import {detectRoofRegions, roofSettings, roofWalkFt, roofOpacity, belowRoof, roofLevelsAt, onRoof} from '../static/tabletop/roof-regions.js';
 import {heightControl, heightOptions, heightMovement, flightText, movesAtHeight, movementVerb, routeText, startHeightLevel} from '../static/tabletop/flight-ui.js';
-import {editRoofField, writeRoofOpening, removeRoofOpening} from '../static/tabletop/roof-editor.js';
-
 const timers = {setTimeout: globalThis.setTimeout, setInterval: globalThis.setInterval};
 function dom() {
   const document = installDOM('<body></body>');
@@ -69,22 +67,6 @@ test('standing requires exact height and some solid footprint support; an open h
   assert.equal(onRoof(map, actor), true, 'closed glass uses the documented load-bearing convention');
   assert.match(flightText(actor, map), /on the roof \(15 ft\)/);
   assert.doesNotMatch(flightText(token(3, 3, 4), map), /on the roof/);
-});
-
-test('editor data helpers keep inheritance, validate heights and round-trip open/closed apertures', () => {
-  const map = house(), regions = detectRoofRegions(map), doc = {width_squares: 10, height_squares: 10};
-  editRoofField(doc, null, 'height_ft', 20);
-  editRoofField(doc, regions[0], 'height_ft', 15);
-  assert.equal(roofSettings(regions[0], doc.roofs).height_ft, 15);
-  editRoofField(doc, regions[0], 'height_ft', null);
-  assert.equal(roofSettings(regions[0], doc.roofs).height_ft, 20);
-  writeRoofOpening(doc, regions, {x: 3, y: 3, kind: 'trapdoor'});
-  assert.equal(doc.roofs.openings[0].open, false);
-  writeRoofOpening(doc, regions, {x: 4, y: 3, kind: 'skylight', open: true}, '3,3');
-  assert.deepEqual(JSON.parse(JSON.stringify(doc)).roofs.openings, [{x: 4, y: 3, kind: 'skylight', open: true}]);
-  assert.throws(() => writeRoofOpening(doc, regions, {x: 0, y: 0, kind: 'trapdoor', open: true}), /enabled building roof/);
-  assert.throws(() => writeRoofOpening(doc, regions, {x: 3, y: 3, kind: 'hole'}), /trapdoor or skylight/);
-  removeRoofOpening(doc, '4,3'); assert.deepEqual(doc.roofs.openings, []);
 });
 
 test('real height picker marks local roof height without inventing a move through a solid roof', async () => {

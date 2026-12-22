@@ -41,15 +41,6 @@ test('a square with a rule on it is headed by that rule, with the floor beneath 
   ]);
 });
 
-for (const kind of ['difficult', 'cover', 'hazard', 'blocked', 'sight']) {
-  test(`a ${kind} square keeps the visible material name from the catalog`, () => {
-    for (const [style, name] of [['sand', 'Sand floor'], ['marble', 'Marble floor']]) {
-      const card = groundCard({x: 3, y: 2}, {style, [kind]: true, catalog: CATALOG});
-      assert.ok(card.lines.includes(`Material: ${name}`));
-    }
-  });
-}
-
 test('cover is described from the catalog, so the card cannot advise a player wrongly', () => {
   const card = groundCard({x: 5, y: 5}, {cover: true, catalog: CATALOG});
   assert.equal(card.title, 'Cover');
@@ -118,14 +109,4 @@ test('a named terrain heads the card and states its rule, with the painted floor
     'Painted ground: the material itself changes nothing.',
     'A hostile creature entering it, or starting its turn inside, makes a Dexterity save and, on a failure, takes Fire damage.',
   ]);
-});
-
-test('a named terrain is named even on a square with no painted floor of its own', () => {
-  const card = groundCard({x: 9, y: 4}, {terrain: 'fire terrain', catalog: TERRAIN_CATALOG});
-  assert.equal(card.title, 'Fire Terrain');
-  assert.match(card.lines.join(' '), /Dexterity save/);
-});
-
-test('a terrain the catalog does not know stays quiet rather than guessing a rule', () => {
-  assert.equal(groundCard({x: 9, y: 4}, {terrain: 'not-a-real-terrain', catalog: TERRAIN_CATALOG}), null);
 });

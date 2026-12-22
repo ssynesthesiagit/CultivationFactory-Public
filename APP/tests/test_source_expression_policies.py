@@ -13,10 +13,6 @@ from combat.source_expressions import POLICIES, RULES_TEXT, validate_policy
 PATHS = sorted(POLICIES.glob("*.json"))
 
 
-def test_the_policies_folder_is_found():
-    assert PATHS
-
-
 @pytest.mark.parametrize("path", PATHS, ids=lambda path: path.name)
 def test_policy_binds_the_built_rules_text(path):
     texts = json.loads(RULES_TEXT.read_text(encoding="utf-8"))

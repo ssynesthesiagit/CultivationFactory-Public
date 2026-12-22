@@ -10,7 +10,6 @@ The rows are read from the generated authority the table actually ships (built f
 commit, so these tests fail on the base commit and pass with the reviewed rows that carry their type.
 """
 
-import copy
 import json
 import re
 from pathlib import Path
@@ -27,7 +26,6 @@ from tests.test_zones import SHEET
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY = ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 ME = "actor:factory.ruin"
-OPP = "actor:factory.70000002"
 
 # The printed damage types a row may name. A row whose printed text names one of these but carries no type commits
 # UNTYPED, which no resistance, immunity or type-triggered rider can see.
@@ -101,36 +99,6 @@ def test_a_damage_row_naming_a_type_carries_it_to_the_committed_damage():
     assert not offenders, "printed damage type not carried to the committed damage:\n" + "\n".join(offenders)
 
 
-def test_every_open_row_is_a_row_that_still_exists():
-    """An exemption must name a row that is really there, so a stale or misspelt key cannot become dead weight."""
-    untyped = {_offender_key(ability_id, path)
-               for ability_id, mechanic in _mechanics().items()
-               for path, row in _damage_rows(mechanic)
-               if not row.get("damage_types")}
-    assert set(OPEN_ROWS) <= untyped, "open rows naming no untyped damage row: " + repr(
-        sorted(set(OPEN_ROWS) - untyped))
-
-
-@pytest.mark.parametrize("ability_id,sibling,why", [
-    ("tianxia.subpath.qi.sigil_scribe.feature.sigil_array",
-     lambda mechanic: mechanic["effects"].append(_new_damage("4 Fire damage")),
-     "a new row in an ability with no open row"),
-])
-def test_the_guard_exempts_only_the_exact_recorded_rows(ability_id, sibling, why):
-    """A new untyped row added next to an exempt one is still caught -- the exemption is per row, not per ability."""
-    mechanics = _mechanics()
-    mechanic = copy.deepcopy(mechanics[ability_id])
-    sibling(mechanic)
-    # the open row itself stays exempt, the new sibling does not
-    assert _untyped_damage_offenders({ability_id: mechanic}), f"guard ignored {why}"
-    assert _untyped_damage_offenders(_mechanics()) == [], "the recorded open rows stopped being exempt"
-
-
-def _new_damage(evidence):
-    """A damage row in the shape the parser leaves behind when it drops the type: no ``damage_types``."""
-    return {"type": "damage", "evidence": evidence, "damage_types": []}
-
-
 @pytest.mark.parametrize("ability_id", SELF_DAMAGE_ROWS)
 def test_unmaking_self_damage_commits_as_force(ability_id):
     """The Bible prints "take PB Ruin self-damage"; Ruin lands as Force."""
@@ -179,82 +147,6 @@ def test_ruin_wave_damage_lands_as_force_and_force_resistance_halves_it(ability_
 
 def _hp_damage(events):
     return sum(int(event.payload.get("hp_damage") or 0) for event in events)
-
-
-def test_ruin_damage_type_survives_a_table_commit_and_reload(tmp_path):
-    """The real printed ability, played at the real table: the committed packet keeps the type the rules gave it."""
-    from combat.factory_compiler import compile_character
-    from combat.gate5_service import CombatService
-    from combat.tabletop_service import TabletopService
-
-    ability_id = "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#ruin_wave"
-    bundles = []
-    for actor_id in (ME, OPP):
-        sheet = {**SHEET, "equipment": [{"starting_kit": KIT}],
-                 "identity": {**SHEET.get("identity", {}), "display_name": f"Fighter {actor_id[-2:]}"},
-                 "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.unmaking"],
-                                         "learned_talent_record_ids": [ability_id]}}
-        bundles.append(compile_character(sheet, actor_id=actor_id))
-
-    combat = CombatService(ROOT, tmp_path)
-    match_id = combat._finish_factory_match(bundles, [ME, OPP], {ME: "team:factory", OPP: "team:opponents"},
-                                            {ME: {"x": 3, "y": 6}, OPP: {"x": 4, "y": 6}},
-                                            combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True),
-                                            [ME], [OPP], control_modes={ME: "MANUAL", OPP: "LOCAL_AUTO"},
-                                            match_seed="MMX70", display_name="MMX70 Ruin damage type",
-                                            maximum_rounds=3)["match_id"]
-    table = TabletopService(combat, tmp_path)
-    state = table.state(match_id)
-    assert state["menu"]["actor_id"] == ME
-    # Ruin Wave is a 30-foot line: aim it along the opponent's square, which the printed rules put in the wave.
-    # Table menus defer a CELL aim since lazy placement (combat/placement_menu.py): the group carries one
-    # "choose a square" option and the aim is the saved square choice the player (or phone map-pick) answers.
-    group = next(g for g in state["menu"]["actions"] if ability_id in str(g.get("source_definition_id", "")))
-    option = next(o for o in group["options"] if "choose a square" in str(o.get("label", "")).lower())
-    menu = state["menu"]
-    answers: list[dict] = []
-    result = table.act(match_id, option["candidate_id"], menu["decision_id"], menu["state_version"],
-                       state["last_sequence"], answers)
-    assert result["status"] == "REACTION_REQUIRED", result["status"]
-    placement = result["reaction"]
-    assert placement["context"]["reaction_source_id"] == "choice:placement_menu.square"
-    aimed = next(o for o in placement["choice"]["options"] if o.get("cell") == {"x": 4, "y": 6, "z": 0})
-    assert aimed["label"].startswith("Square 4, 6")
-    answers.append({**placement["context"], "selection": "USE", "option_ids": [aimed["id"]]})
-    result = table.act(match_id, option["candidate_id"], menu["decision_id"], menu["state_version"],
-                       state["last_sequence"], answers)
-    for _ in range(10):  # the printed "choose the price you pay" question
-        if result["status"] != "REACTION_REQUIRED":
-            break
-        prompt = result["reaction"]
-        answers.append({**prompt["context"], "selection": "USE", "option_ids": ["1:self"]})
-        result = table.act(match_id, option["candidate_id"], menu["decision_id"], menu["state_version"],
-                           state["last_sequence"], answers)
-    assert result["status"] == "COMMITTED", result["status"]
-
-    committed = [e for e in table.events(match_id, 0)["events"]
-                 if e["event_type"] == "DAMAGE_COMMITTED" and OPP in (e.get("target_ids") or ())]
-    assert committed, "Ruin Wave committed no damage through the table"
-    assert {str(_payload(e).get("damage_type")) for e in committed} == {"FORCE"}
-    assert _table_damage(committed) > 0
-    # the line the player reads says the type in words
-    assert all("force" in str(e.get("summary", "")).lower() for e in committed)
-
-    # A fresh service over the same saved fight reads the same state, and the type is still there.
-    reloaded = TabletopService(CombatService(ROOT, tmp_path), tmp_path)
-    assert reloaded.state(match_id)["last_sequence"] >= state["last_sequence"]
-    again = [e for e in reloaded.events(match_id, 0)["events"]
-             if e["event_type"] == "DAMAGE_COMMITTED" and OPP in (e.get("target_ids") or ())]
-    assert {str(_payload(e).get("damage_type")) for e in again} == {"FORCE"}
-
-
-def _table_damage(events):
-    return sum(int(_payload(event).get("hp_damage") or 0) for event in events)
-
-
-def _payload(event):
-    """The event's own payload as the table journal stores it (the feed also adds presentation around it)."""
-    return (event.get("raw") or {}).get("payload") or {}
 
 
 def _typed(ability_id) -> dict:

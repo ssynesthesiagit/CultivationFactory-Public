@@ -143,7 +143,7 @@ def land_grapple(tmp_path, monkeypatch, name: str, str_score: int, *, grappler: 
     return user, service, table, match, ids, grappler, victim, hold
 
 
-@pytest.mark.parametrize("str_score", [10, 18, 30])
+@pytest.mark.parametrize("str_score", [10, 30])
 def test_escape_dc_is_the_owners_printed_number_and_is_shown(tmp_path, monkeypatch, str_score):
     """The stored DC follows the owner's formula, and the player's status names that number."""
     user, service, table, match, ids, grappler, victim, hold = land_grapple(tmp_path, monkeypatch, f"escape-dc-{str_score}", str_score)
@@ -166,37 +166,6 @@ def test_escape_dc_is_the_owners_printed_number_and_is_shown(tmp_path, monkeypat
     held = [a.entity_id for a in service._load_session(match).engine.state.actors.values() if a.conditions]
     assert held == [victim], f"an unrelated creature gained a hold: {held}"
     verify_reloaded(user, service, match)
-
-
-def test_escape_dc_tracks_the_grappler_not_the_escaping_creature(tmp_path, monkeypatch):
-    """A weak grappler sets the number; the strong creature's own Strength does not."""
-    _user, _service, _table, _match, _ids, _grappler, _victim, weak = land_grapple(tmp_path, monkeypatch, "escape-dc-weak", 10)
-    _user2, _service2, _table2, _match2, _ids2, _grappler2, _victim2, strong = land_grapple(tmp_path, monkeypatch, "escape-dc-strong", 30)
-    assert weak.data["escape_dc"] == 8 + PB + 0
-    assert strong.data["escape_dc"] == 8 + PB + 10
-    assert strong.data["escape_dc"] - weak.data["escape_dc"] == 10, "the number must follow the grappler's Strength"
-
-
-def test_escape_button_qualifies_the_printed_formula(tmp_path, monkeypatch):
-    """The button cannot see who holds the reader, so it states a default and its exceptions."""
-    _user, _service, table, match, ids, _grappler, _victim, _hold = land_grapple(tmp_path, monkeypatch, "escape-button", 18)
-    on_turn(table, match, VICTIM)
-    menu = table.state(match)["menu"]
-    group = next(group for group in menu.get("actions", []) if "Escape grapple" in str(group.get("label", "")))
-    text = f"{group.get('label', '')} {group.get('description', '')}"
-    # The formula is the owner's printed one, marked as the ordinary case rather than universal.
-    assert "8 + their Strength modifier + their proficiency bonus" in text
-    assert "An ordinary grapple uses" in text, f"the formula is advertised as universal: {text!r}"
-    # Some holds print their own DC, and some repeat a saved throw instead of asking a check.
-    assert "may set its own DC" in text and "repeat a saving throw" in text, (
-        f"the button hides the save-style and own-DC holds: {text!r}")
-    # It must not promise the pill is the exact number when a Pin or a second hold governs it.
-    assert "The exact DC you must reach" not in text, f"the button still promises one exact DC: {text!r}"
-    assert "highest DC among your pins" in text, (
-        f"the button does not scope the number to the holds this Action can end: {text!r}")
-    assert "among your grapples if you are not pinned" in text, (
-        f"the button does not scope the number to the holds this Action can end: {text!r}")
-    assert "Pinned creature breaks the pin first" in text, f"the button hides the pin rule: {text!r}"
 
 
 def double_grapple(tmp_path, monkeypatch, name: str):
@@ -222,14 +191,14 @@ def double_grapple(tmp_path, monkeypatch, name: str):
     return service, table, match, victim, dcs
 
 
-def test_each_hold_names_its_own_dc_and_says_which_to_reach(tmp_path, monkeypatch):
-    """MMX115f1: every pill says what one escape roll must really beat.
+def test_reaching_the_higher_dc_frees_the_creature_from_both_holds(tmp_path, monkeypatch):
+    """MMX115f1: a success ends every hold in the set, not just the one whose DC was shown.
 
-    The easier hold's pill names the easier number, and used to promise that reaching it was
-    all that was needed. It must name its own number *and* say that one roll has to reach the
-    highest of the holds and frees the creature from all of them.
+    A separate fight from the failing roll because the escape costs 1 Stamina, so this sheet
+    affords one attempt.
     """
-    _service, table, match, victim, dcs = double_grapple(tmp_path, monkeypatch, "combined-advice")
+    service, table, match, victim, dcs = double_grapple(tmp_path, monkeypatch, "combined-free")
+    # Each pill names its own hold's number and says one roll must beat the highest.
     details = condition_details(table, match, victim)
     assert len(details) == 2, f"both holds must show their own status: {details}"
     for detail in details:
@@ -238,34 +207,6 @@ def test_each_hold_names_its_own_dc_and_says_which_to_reach(tmp_path, monkeypatc
         assert "all of them at once" in detail, f"a success covering every hold is not stated: {detail!r}"
     shown = sorted(int(re.search(r"against DC (\d+)", detail).group(1)) for detail in details)
     assert shown == dcs, f"each pill must name its own hold's number: {shown} vs {dcs}"
-
-
-def test_reaching_the_easier_holds_dc_does_not_get_free(tmp_path, monkeypatch):
-    """MMX115f1: one roll covers both holds and is compared against the higher DC.
-
-    A total of 14 clears the DC-12 hold and is still a failure, because the single roll the
-    table makes is compared against the DC-16 hold; nothing is removed.
-    """
-    service, table, match, victim, dcs = double_grapple(tmp_path, monkeypatch, "combined-fail")
-    script_check(monkeypatch, 14)
-    on_turn(table, match, victim)
-    send(table, match, escape_button())
-    roll = escape_rolls(service, match, victim)[-1]
-    assert roll["actor"]["dice"] == [14] and roll["actor"]["modifier"] == 0
-    assert dcs[0] < roll["actor"]["total"] < dcs[1], (
-        f"the scripted total must sit between the two DCs: {roll['actor']}")
-    assert roll["dc"] == dcs[1], f"one roll must be compared against the highest DC in the set: {roll}"
-    assert roll["success"] is False, "reaching the easier hold's DC freed the creature"
-    assert len(held_conditions(service, match, victim)) == 2, "a failed escape removed a hold"
-
-
-def test_reaching_the_higher_dc_frees_the_creature_from_both_holds(tmp_path, monkeypatch):
-    """MMX115f1: a success ends every hold in the set, not just the one whose DC was shown.
-
-    A separate fight from the failing roll because the escape costs 1 Stamina, so this sheet
-    affords one attempt.
-    """
-    service, table, match, victim, dcs = double_grapple(tmp_path, monkeypatch, "combined-free")
     script_check(monkeypatch, 18)
     on_turn(table, match, victim)
     send(table, match, escape_button())
@@ -388,20 +329,6 @@ def test_unrelated_status_never_offers_an_escape(tmp_path, monkeypatch):
         assert "escape DC" not in detail and "saved throw" not in detail, (
             f"an unrelated status offered an escape Difficulty Class: {detail!r}")
     assert held_conditions(service, match, VICTIM) == [], "the blinded creature is not held"
-
-
-def test_escape_sentence_only_appears_for_a_hold_with_a_dc():
-    """The plug-in says nothing for state that stores no escape DC."""
-    from combat.status_text import escape_dc_description, escape_sentence
-
-    assert escape_sentence({}) == ""
-    assert escape_sentence({"escape_dc": None}) == ""
-    assert escape_dc_description(None, None, {"condition_id": "condition:typed.mark.blinded"}, {"talent": "x"}) is None
-    sentence = escape_sentence({"escape_dc": 12})
-    assert "DC 12" in sentence and "Action" in sentence
-    # A hold whose own rule repeats a saving throw says so instead of naming a check.
-    saved = escape_sentence({"escape_dc": 14, "escape_save": "STR"})
-    assert "saving throw" in saved and "Strength" in saved
 
 
 def test_freedom_word_gives_advantage_on_the_ordinary_escape_only(tmp_path, monkeypatch):

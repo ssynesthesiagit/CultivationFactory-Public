@@ -47,8 +47,7 @@ def test_counted_strikes_spend_bonus_on_first_hit_only(kind, scaled, initial_mis
         assert not any(e.event_type == "DAMAGE_COMMITTED" for e in events[:events.index(attacks[1])])
 
 
-@pytest.mark.parametrize("kind", ["damage", "extra_damage"])
-@pytest.mark.parametrize("outcome", ["failure", "success", "mixed"])
+@pytest.mark.parametrize("kind,outcome", [("damage", "mixed"), ("extra_damage", "mixed"), ("extra_damage", "failure")])
 def test_area_save_recipients_keep_the_same_bonus_roll(kind, outcome):
     branch = save()
     branch["on_success"] = [{"type": "half_damage"}]

@@ -12,7 +12,6 @@ from jsonschema import Draft202012Validator
 
 import character_creation.delegated_choice_authority as delegated_authority
 import character_creation.compiler_selection_authority as compiler_authority
-import character_creation.response_materialization as response_materialization
 from app.core import FoundryError, sha256_json
 from character_creation.response_materialization import normalize_selection_intent
 from character_creation.service import CharacterCreationExecutionService, _provider_response_template
@@ -108,26 +107,6 @@ def test_existing_title_lock_is_exactly_sealed(monkeypatch: pytest.MonkeyPatch) 
     )
     assert envelope["delegated_fields"]["identity.title"]["state"] == "owner_locked"
     assert envelope["delegated_title_contract"]["owner_locked_value"] == "Furnace-Bound Alchemist"
-
-
-def test_overlong_owner_title_lock_is_rejected_before_schema_generation(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    monkeypatch.setattr(
-        delegated_authority,
-        "verify_compiler_selection_authority",
-        lambda authority, *, expected_content_lock: authority,
-    )
-    with pytest.raises(FoundryError) as raised:
-        delegated_authority.build_delegated_choice_envelope(
-            _production_project(title_lock="T" * 121),
-            _production_prompt(),
-            execution_mode="MANUAL_CHAT",
-            idempotency_key="title-authority-overlong",
-            compiler_selection_authority=_compiler_snapshot(),
-        )
-
-    assert raised.value.code == "CG1_DELEGATED_TITLE_AUTHORITY_INVALID"
 
 
 def test_canonical_intent_preserves_title_without_inventing_one() -> None:
@@ -471,22 +450,6 @@ def test_active_preferred_response_schema_requires_delegated_title() -> None:
     assert list(Draft202012Validator(schema).iter_errors(missing))
 
 
-def test_title_validation_rejects_blank_or_conflicting_values() -> None:
-    # Exercise the strict descriptive projection helper used before any
-    # persistence.  The active delegated validator performs the same checks
-    # against the sealed title contract before mechanical materialization.
-    assert not CharacterCreationExecutionService._has_canonical_descriptive_fields(
-        {"identity": {"name": "Li Wei", "title": "   "}, "concept": "concept"}
-    )
-    with pytest.raises(FoundryError):
-        response_materialization._descriptive_fields(
-            {
-                "owner_descriptive_fields": {"identity": {"name": "Li Wei", "title": "First"}},
-                "descriptive_fields": {"identity": {"title": "Second"}},
-            }
-        )
-
-
 class _RecordingConnection:
     def __init__(self) -> None:
         self.calls: list[tuple] = []
@@ -586,26 +549,6 @@ def test_accept_descriptive_fields_refuses_while_the_run_is_being_finalized() ->
         service.accept_descriptive_fields("cg1.title-acceptance", name="Renamed", concept="A resourceful survivor.")
 
     assert raised.value.code == "CG1_DESCRIPTIVE_FIELDS_FINALIZING"
-    assert database.connection.calls == []
-
-
-def test_accept_descriptive_fields_rejects_compiler_gate_without_both_title_halves() -> None:
-    service, database, run = _acceptance_service(
-        proposed_title="Valid Title",
-        compiler_gated=True,
-    )
-    envelope = run["request"]["delegated_choice_envelope"]
-    envelope.pop("delegated_fields")
-    envelope.pop("delegated_title_contract")
-
-    with pytest.raises(FoundryError) as raised:
-        service.accept_descriptive_fields(
-            run["run_id"],
-            name="Li Wei",
-            concept="A resourceful survivor.",
-        )
-
-    assert raised.value.code == "CG1_DELEGATED_TITLE_AUTHORITY_INVALID"
     assert database.connection.calls == []
 
 

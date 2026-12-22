@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {decisionChanged} from '../static/tabletop/pending-decision.js';
 import {createViewerStore, resolveViewerIdentity} from '../static/tabletop/viewer-identity.js';
 
-const source = fs.readFileSync(process.env.SOL150_CLIENT_SOURCE || new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
+const source = fs.readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
 const ask = source.slice(source.indexOf('async function askReaction(prompt'), source.indexOf('async function withReactions(send'));
 const pollStart = source.indexOf('async function pollTable(');
 const poll = source.slice(pollStart, source.indexOf('\n}', pollStart) + 2);

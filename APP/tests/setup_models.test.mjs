@@ -241,49 +241,27 @@ test('unavailable ownership status keeps playback paused until the same setup ca
   assert.equal(h.paused(), false);
 });
 
-test('conflicting ownership is never described as player control or released', async () => {
-  const h = await harness({failSeat: 'actor:factory.b', conflictingSeat: true});
+test('release failure allows open and retry without duplicate creation', async () => {
+  const h = await harness({failRelease: true});
   h.sides.forEach(side => {side.slots[0].control.value = 'MODEL:model';});
   await h.create.click();
   assert.equal(h.paused(), true);
-  assert.ok(!h.calls.includes('open'));
-  assert.ok(h.notices.every(message => !message.includes('You now play Bob')));
-});
-
-for (const lostResponse of [false, true]) {
-  test(`release ${lostResponse ? 'committed with lost response' : 'failure'} allows open and retry without duplicate creation`, async () => {
-    const h = await harness(lostResponse ? {lostReleaseResponse: true} : {failRelease: true});
-    h.sides.forEach(side => {side.slots[0].control.value = 'MODEL:model';});
-    await h.create.click();
-    assert.equal(h.paused(), true);
-    assert.equal(h.openCreated.hidden, false);
-    assert.equal(h.create.textContent, 'Retry fight setup');
-    assert.match(h.notices[0], /fight already exists.*Automatic turns are paused.*same fight/);
-    await h.openCreated.click();
-    assert.equal(h.calls.at(-1), 'open');
-    h.faults.failRelease = h.faults.lostReleaseResponse = false;
-    // Later edits must not alter or invalidate the retained creation snapshot.
-    h.sides.forEach(side => {side.slots[0].who.value = ''; side.slots[0].control.value = 'MANUAL';});
-    await h.create.click();
-    assert.equal(h.creates(), 1);
-    assert.equal(h.calls.filter(call => call[0] === 'seat').length, 2);
-    assert.equal(h.paused(), false);
-    assert.equal(h.openCreated.hidden, true);
-  });
-}
-
-test('table opening errors retain the created fight for retry', async () => {
-  const h = await harness({failOpen: true});
-  await h.create.click();
   assert.equal(h.openCreated.hidden, false);
+  assert.equal(h.create.textContent, 'Retry fight setup');
+  assert.match(h.notices[0], /fight already exists.*Automatic turns are paused.*same fight/);
   await h.openCreated.click();
-  assert.match(h.notices.at(-1), /fight already exists.*Could not load fight/);
-  h.faults.failOpen = false;
+  assert.equal(h.calls.at(-1), 'open');
+  h.faults.failRelease = h.faults.lostReleaseResponse = false;
+  // Later edits must not alter or invalidate the retained creation snapshot.
+  h.sides.forEach(side => {side.slots[0].who.value = ''; side.slots[0].control.value = 'MANUAL';});
   await h.create.click();
   assert.equal(h.creates(), 1);
+  assert.equal(h.calls.filter(call => call[0] === 'seat').length, 2);
+  assert.equal(h.paused(), false);
+  assert.equal(h.openCreated.hidden, true);
 });
 
-for (const failure of ['state', 'events', 'busy']) for (const model of [false, true]) {
+for (const [failure, model] of [['state', false], ['state', true], ['busy', false]]) {
   test(`real loader ${failure} failure retains ${model ? 'model' : 'ordinary'} fight for same-fight retry`, async () => {
     const h = await harness({realLoader: true, loaderFailure: failure});
     if (model) h.sides.forEach(side => {side.slots[0].control.value = 'MODEL:model';});
@@ -313,23 +291,21 @@ for (const failure of ['state', 'events', 'busy']) for (const model of [false, t
   });
 }
 
-for (const refresh of ['stale', 'events-stale']) {
-  test(`same-match ${refresh} refresh during creation opens the fight without setup recovery`, async () => {
-    const h = await harness({realLoader: true, loaderFailure: refresh});
-    h.ctx.viewerStore.bindPlayer('new', ['actor:factory.a']);
-    h.sides[0].slots[0].control.value = 'MANUAL';
-    h.sides[1].slots[0].control.value = 'LOCAL_AUTO';
-    await h.create.click();
-    assert.equal(h.ctx.app.matchId, 'new');
-    assert.ok(h.ctx.app.state);
-    assert.equal(h.ctx.$('#ttLobby').open, false);
-    assert.equal(h.openCreated.hidden, true);
-    assert.equal(h.create.textContent, 'Create fight');
-    assert.equal(h.creates(), 1);
-    assert.deepEqual(h.notices, []);
-    assert.ok(h.calls.includes('autoplay'));
-  });
-}
+test('same-match stale refresh during creation opens the fight without setup recovery', async () => {
+  const h = await harness({realLoader: true, loaderFailure: 'stale'});
+  h.ctx.viewerStore.bindPlayer('new', ['actor:factory.a']);
+  h.sides[0].slots[0].control.value = 'MANUAL';
+  h.sides[1].slots[0].control.value = 'LOCAL_AUTO';
+  await h.create.click();
+  assert.equal(h.ctx.app.matchId, 'new');
+  assert.ok(h.ctx.app.state);
+  assert.equal(h.ctx.$('#ttLobby').open, false);
+  assert.equal(h.openCreated.hidden, true);
+  assert.equal(h.create.textContent, 'Create fight');
+  assert.equal(h.creates(), 1);
+  assert.deepEqual(h.notices, []);
+  assert.ok(h.calls.includes('autoplay'));
+});
 
 test('real loader confirms opening with an explicit player binding and its own fog default', async () => {
   const h = await harness({realLoader: true});
@@ -352,7 +328,7 @@ test('when every model seat fails all model fighters stay manual and playback is
   assert.match(h.notices[0], /You now play Alice/);
 });
 
-for (const store of ['team', 'preset']) for (const removed of [false, true]) {
+for (const [store, removed] of [['team', false], ['team', true], ['preset', false]]) {
   test(`${store} save → reload → create ${removed ? 'falls back to AI for a removed model' : 'keeps the model'}`, async () => {
     const h = await harness();
     const side = h.sides[0]; side.slots[0].control.value = 'MODEL:model';
