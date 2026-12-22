@@ -608,6 +608,9 @@ def test_finalize_after_owner_edits_publishes_one_candidate_identity(tmp_path, m
         finalized = client.post(f"{url}/finalize", headers=headers, json={})
         assert finalized.status_code == 200, finalized.text
         assert finalized.json()["status"] == "CLEAN_AND_FINALIZED"
+        # The finished character opens at the table.
+        sheet = client.get(f"/api/tabletop/characters/{project_id}/sheet")
+        assert sheet.status_code == 200, sheet.text
         with db.connection() as conn:
             row = conn.execute(
                 "SELECT dry_run_json, quality_json, commit_json FROM character_creation_runs WHERE run_id=?",

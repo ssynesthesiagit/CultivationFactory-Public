@@ -383,9 +383,8 @@ _COMPLETE_CHARACTER_SURFACE_PROJECTION = {
 def _foundation_printed_chapter(foundation: Mapping[str, Any]) -> list[dict[str, str]] | None:
     """The Foundation's published chapter, split at its numbered headings.
 
-    Display only.  The section comes from the GM screen catalog (regenerated
-    from Bible Book 4) and must match the section hash the Foundation record
-    itself carries.
+    Display only.  The section comes from Bible Book 4 and must match the
+    section hash the Foundation record itself carries.
     """
 
     import re

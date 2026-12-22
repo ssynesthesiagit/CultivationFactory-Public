@@ -16,7 +16,6 @@ from hashlib import sha256
 import argparse
 import json
 from pathlib import Path
-import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -36,23 +35,20 @@ def rebuild_descriptor(app_root, template):
         registry_path = releases.relative_path(app_root, row["registry_path"])
         if key == "foundations":
             registry = json.loads(registry_path.read_bytes())
-            text = raw.decode()
-            headings = list(re.finditer(r"^## (\d+)\. (.+)$", text, re.M))
+            headings = releases.foundation_sections()
             if len(headings) != 30 or len(registry["orthodox"]) != 30:
                 raise releases.invalid("The complete playable Foundation source inventory changed.", kind=key)
             changed = False
             for number, record in enumerate(registry["orthodox"], 1):
-                heading = headings[number - 1]
-                following = headings[number] if number < len(headings) else None
-                if heading.group(1) != str(number) or heading.group(2) != record["display_name"]:
+                printed_number, printed_name, section = headings[number - 1]
+                if printed_number != str(number) or printed_name != record["display_name"]:
                     raise releases.invalid("A Foundation heading does not match its stable record.", kind=key)
-                section = text[heading.start():following.start() if following else len(text)].rstrip().encode()
-                source = {**record["source"], "artifact_sha256": row["source_sha256"],
+                source = {**record["source"], "authority_sha256": row["source_sha256"],
                           "section_sha256": sha256(section).hexdigest(), "section_number": number}
                 changed |= source != record["source"]
                 record["source"] = source
             if changed:
-                registry_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n")
+                registry_path.write_text(json.dumps(registry, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
         row["registry_sha256"] = sha256(registry_path.read_bytes()).hexdigest()
     methods_row = data["releases"]["methods"]
     data["compiler"] = {

@@ -1742,27 +1742,27 @@ class CharacterGMCommand5Profile:
             source = row.get("source")
             if isinstance(source, Mapping):
                 # The Foundation mechanics registry seals its locator as
-                # ``artifact``/``artifact_sha256`` and the projector carries
+                # ``authority``/``authority_sha256`` and the projector carries
                 # that object onto the master row.  The owner-sheet card maps
                 # the same locator to ``path``/``sha256`` with the canonical
                 # ``foundation:<id>`` anchor (non_aspect_authority.service), so
                 # read both shapes and compare one identity.
                 path = source.get("path")
                 if path is None:
-                    path = source.get("artifact")
+                    path = source.get("authority")
                 sha256 = source.get("sha256")
                 if sha256 is None:
                     sha256 = source.get("source_hash")
                 if sha256 is None:
                     sha256 = source.get("file_sha256")
                 if sha256 is None:
-                    sha256 = source.get("artifact_sha256")
+                    sha256 = source.get("authority_sha256")
                 anchor = source.get("anchor")
                 record_id = row.get("record_id")
                 if (
                     anchor is None
                     and name == "foundation"
-                    and source.get("artifact") is not None
+                    and source.get("authority") is not None
                     and isinstance(record_id, str)
                     and record_id.strip()
                 ):

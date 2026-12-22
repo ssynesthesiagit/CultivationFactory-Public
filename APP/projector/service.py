@@ -11,7 +11,7 @@ from typing import Any, Callable
 
 from jsonschema import Draft202012Validator, RefResolver
 
-from app.core import Database, FoundryError, canonical_json, resolve_stored_data_path, sha256_file, sha256_json, stored_data_path, utcnow
+from app.core import Database, FoundryError, canonical_json, sha256_file, sha256_json, stored_data_path, utcnow
 from character_creation.choice_snapshot import materialize_choice_snapshot, valid_choice_snapshot
 from contracts.registry import SchemaRegistry
 from non_aspect_authority.foundation_mechanics import has_acquired_foundation
@@ -261,7 +261,7 @@ class ProjectionService:
         self.projects = ProjectStore(db)
         self.registry = SchemaRegistry(db.settings.root_dir)
         self.reducer = EffectiveStateReducer(self.registry)
-        self.factory_root = factory_root.resolve() if factory_root else None
+        self.factory_root = (factory_root or db.settings.root_dir).resolve()
         # Raw ``project_locked_records`` rows bound by non-Aspect authority
         # events, captured by the most recent ``_inputs`` load for the bridge.
         self._last_locked_target_rows: dict[str, dict[str, Any]] = {}
@@ -301,17 +301,6 @@ class ProjectionService:
             # Foreign Windows paths can exceed NAME_MAX on POSIX.
             pass
         return candidate
-
-    def _factory_root(self) -> Path:
-        if self.factory_root and self.factory_root.exists():
-            return self.factory_root
-        config_path = self.db.settings.vendor_dir / "factory_adapter.json"
-        if config_path.is_file():
-            config = json.loads(config_path.read_text(encoding="utf-8"))
-            configured = resolve_stored_data_path(config.get("factory_root", ""), self.db.settings.data_dir)
-            if configured.is_dir():
-                return configured.resolve()
-        raise FoundryError("PROJECTION_FACTORY_NOT_CONFIGURED", "A copied HF05ZVK-R1H Factory root is required for ledger schema validation.")
 
     def _ledger_schema_path(self) -> Path:
         path = Path(__file__).resolve().parents[1] / "factory_authoring" / "final_compiler" / "schemas" / "character_master_ledger.schema.json"
@@ -836,7 +825,7 @@ class ProjectionService:
                 locked_records=records,
                 choice_snapshot=choice_snapshot,
                 locked_target_rows=self._last_locked_target_rows,
-                factory_root=self._factory_root(),
+                factory_root=self.factory_root,
             )
             # The complete immutable catalog snapshot is large and no longer needed
             # after deterministic reduction. Release it before artifact persistence and

@@ -216,7 +216,7 @@
 "TAL_BEASTMASTERY_CALL_BEAST": "### Call Beast\n**Prerequisite:** CL 5+ | **Bonus Action**\nSummon all Beast Allies within `CL miles` (same plane at CL 10+); they travel to you at their best safe speed.",
 "TAL_BEASTMASTERY_DEFENSIVE_RIDER": "### Rider Talents\n- **Defensive Rider:** Redirect any attack targeting your mount to yourself (no Action) while riding it.",
 "TAL_BEASTMASTERY_EXTRA_BEASTMASTERY_PACKAGE": "### General Mortal Talents\n- **Extra Beastmastery Package:** Gain the Beastmastery Package (**Rider** or **Tamer**) you do not yet possess.",
-"TAL_BEASTMASTERY_MOUNTED_MANEUVERS": "### Mounted Maneuvers — Climb & Overrun\n- **Climb onto a Bigger Creature (Action):** Against a creature at least two sizes larger, win contested Athletics/Acrobatics vs its Acrobatics to cling to its body, moving with it and gaining **Advantage** on attacks against it.\n- **Overrun (Action or Bonus Action):** Win contested Athletics vs a hostile creature's Athletics (Advantage if larger, Disadvantage if smaller) to move through its space once this turn.",
+"TAL_BEASTMASTERY_MOUNTED_MANEUVERS": "### Rider Talents\n- **Mounted Maneuvers:** Your mount may Dash, Disengage, Dodge, or Attack (to Shove); when you Shove while mounted, use your mount's Strength modifier.",
 "TAL_BERSERKER_BATTER": "### Batter\nGain the **Batter** Special Attack automatically.",
 "TAL_BERSERKER_BELL_RINGER": "### Exertion Talents\n- **Bell-Ringer:** Target has **Disadvantage** on Intelligence checks/saves and **Concentration saves** (including the save triggered by this hit) until the start of your next turn.",
 "TAL_BERSERKER_BERSERK": "### Adrenaline Talents\n- **Berserk:** Reduce **all damage** you take by **`PB`** (`2 × PB` at CL 15) before Resistance.",

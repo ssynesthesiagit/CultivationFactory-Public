@@ -202,17 +202,6 @@ _PLANNING_SLOT_IDS = frozenset({
 # above remain ordered and continue to require exact sequence agreement.
 _SET_SHAPED_SELECTION_SLOTS = frozenset({_PATH_SLOT, "subpath_choice"})
 
-# The current CAT3 envelope publishes the canonical Background-Talent record
-# ID, while the bounded historical Stage 2 fixture carries the older compact
-# TAL_ alias.  Keep this compatibility explicit and slot-bound: it is a
-# representation alias, never a second selectable record or a fuzzy name
-# match.
-_LEGACY_CHOICE_ALIASES = {
-    "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE": "tianxia.background_talent.scoundrel.hidden_tool_cache",
-    "tianxia.aspect.scoundrel": "tianxia.background_aspect.scoundrel",
-}
-
-
 def _locks(project: dict[str, Any]) -> dict[str, Any]:
     return {
         row.get("field"): deepcopy(row.get("value"))
@@ -245,18 +234,6 @@ def _choice_map(slot: dict[str, Any]) -> dict[str, dict[str, Any]]:
         for row in slot.get("choices") or []
         if isinstance(row, dict) and isinstance(row.get("choice_id"), str)
     }
-
-
-def _canonical_slot_choice_id(envelope: dict[str, Any], slot_id: str, choice_id: str) -> str:
-    """Resolve only the published, explicit legacy alias for a slot value."""
-
-    rows = (envelope.get("choices_by_slot") or {}).get(slot_id) or {}
-    if choice_id in rows:
-        return choice_id
-    canonical = _LEGACY_CHOICE_ALIASES.get(choice_id)
-    if canonical and canonical in rows:
-        return canonical
-    return choice_id
 
 
 def _slot_lock_values(lock_values: dict[str, Any], slot_id: str) -> list[str]:
@@ -1430,10 +1407,7 @@ def _resolved_slot_values(envelope: dict[str, Any], plan: dict[str, Any]) -> tup
             if isinstance(slot_id, str) and isinstance(values, list)
         }
         planning_preferences = {
-            slot_id: [
-                _canonical_slot_choice_id(envelope, slot_id, choice_id)
-                for choice_id in _values(values)
-            ]
+            slot_id: _values(values)
             for slot_id, values in (canonical_intent.get("planning_preferences_by_slot") or {}).items()
             if isinstance(slot_id, str)
         }
@@ -1521,42 +1495,27 @@ def _resolved_slot_values(envelope: dict[str, Any], plan: dict[str, Any]) -> tup
                 resolved[slot_id] = values
                 sources.setdefault(slot_id, []).append("server_materialized_stage2")
         for slot_id, values in resolved.items():
-            canonical_values = [
-                _canonical_slot_choice_id(envelope, slot_id, choice_id)
-                for choice_id in values
-            ]
-            resolved[slot_id] = canonical_values
-            _ensure_allowed(envelope, slot_id, canonical_values)
+            _ensure_allowed(envelope, slot_id, values)
             limits = (envelope.get("selection_limits_by_slot") or {}).get(slot_id) or {}
             minimum = limits.get("final_min")
             maximum = limits.get("final_max")
-            if minimum is not None and len(canonical_values) < int(minimum):
+            if minimum is not None and len(values) < int(minimum):
                 _raise(
                     "CG1_DELEGATED_CHOICE_COUNT_INVALID",
                     "The canonical delegated intent selected fewer IDs than the frozen slot minimum.",
-                    details={"slot_id": slot_id, "minimum": minimum, "actual": len(canonical_values)},
+                    details={"slot_id": slot_id, "minimum": minimum, "actual": len(values)},
                 )
-            if maximum is not None and len(canonical_values) > int(maximum):
+            if maximum is not None and len(values) > int(maximum):
                 _raise(
                     "CG1_DELEGATED_CHOICE_COUNT_INVALID",
                     "The canonical delegated intent selected more IDs than the frozen slot maximum.",
-                    details={"slot_id": slot_id, "maximum": maximum, "actual": len(canonical_values)},
+                    details={"slot_id": slot_id, "maximum": maximum, "actual": len(values)},
                 )
         return resolved, sources
 
     resolved: dict[str, list[str]] = {}
     sources: dict[str, list[str]] = {}
     for slot_id, entries in _selection_candidates(plan).items():
-        entries = [
-            (
-                source,
-                [
-                    _canonical_slot_choice_id(envelope, slot_id, choice_id)
-                    for choice_id in values
-                ],
-            )
-            for source, values in entries
-        ]
         final_entries = [
             (source, values)
             for source, values in entries
@@ -2808,7 +2767,7 @@ def validate_delegated_choice_plan(
             _ensure_allowed(
                 envelope,
                 slot_id,
-                [_canonical_slot_choice_id(envelope, slot_id, row["record_id"])],
+                [row["record_id"]],
             )
     proposed_path_ids = [row.get("record_id") for row in stage2_choices if isinstance(row, dict) and row.get("kind") in _PATH_KINDS and row.get("record_id")]
     if proposed_path_ids:

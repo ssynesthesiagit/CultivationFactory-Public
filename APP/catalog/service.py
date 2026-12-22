@@ -181,16 +181,13 @@ def promote_typed_retained_prerequisites(record: dict[str, Any]) -> bool:
 
 
 def derive_background_packages(record: dict[str, Any]) -> bool:
-    """Derive ``background_packages`` for Backgrounds whose authority omits them.
+    """Derive ``background_packages`` for every Background.
 
     The Backgrounds chapter offers each Background as "Choose one" (Aspect,
     named talent) pairs.  The catalog encodes those pairs only as record
     dependencies: ``tianxia.background_aspect.<key>`` and
-    ``tianxia.background_talent.<key>.<talent>``.  Only one of 31 Backgrounds
-    (Abandoned Orphan) carries a hand-authored ``background_packages`` list,
-    and Stage 1 offers no Background without one, so every project could only
-    ever be an Abandoned Orphan.  Pairs are derived by the shared Aspect key;
-    a hand-authored list is never overridden.  Returns True when changed.
+    ``tianxia.background_talent.<key>.<talent>``.  Pairs are derived by the
+    shared Aspect key.  Returns True when changed.
     """
 
     if record.get("content_type") != "background":

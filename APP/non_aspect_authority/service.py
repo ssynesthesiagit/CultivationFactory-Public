@@ -343,7 +343,7 @@ class NonAspectAuthorityService:
             options: list[dict[str, Any]] = []
             for route_id in BACKGROUND_ROUTE_IDS[background_id]:
                 route = routes[route_id]
-                canonical_aspect_id, aspect_choice_id = ROUTE_TARGETS[route_id]
+                canonical_aspect_id, aspect_choice_id, canonical_talent_id = ROUTE_TARGETS[route_id]
                 if canonical_catalog.resolve_aspect_id(canonical_aspect_id) != canonical_aspect_id:
                     raise FoundryError(
                         "NS1R_BACKGROUND_ROUTE_CANONICAL_ASPECT_INVALID",
@@ -357,6 +357,7 @@ class NonAspectAuthorityService:
                     "canonical_aspect_id": canonical_aspect_id,
                     "background_aspect_name": route.get("canonical_aspect_name"),
                     "background_talent_choice_id": route["background_route_record_id"],
+                    "canonical_talent_id": canonical_talent_id,
                     "background_talent_display_name": re.sub(r"\s*\([^)]*\)\s*$", "", route["display_name"]),
                     "record_commitment_sha256": route["record_commitment_sha256"],
                     "source_text": route["source_text"],
@@ -1418,7 +1419,7 @@ class NonAspectAuthorityService:
             # and authorizes this version from a sealed request or event.
             from non_aspect_authority.foundation_mechanics import verified_foundation_records
             foundation = verified_foundation_records().get(foundation_id)
-            display_name = summary = source_path = source_hash = None
+            display_name = summary = source_path = None
         if not isinstance(foundation, dict):
             raise FoundryError(
                 "NS1R_FOUNDATION_ID_UNKNOWN",
@@ -1431,10 +1432,9 @@ class NonAspectAuthorityService:
             from non_aspect_authority.foundation_mechanics import foundation_summary
 
             summary = foundation_summary(foundation) or foundation.get("display_name") or foundation_id
-        if source_path is None or source_hash is None:
-            source = foundation.get("source") if isinstance(foundation.get("source"), dict) else {}
-            source_path = str(source.get("path") or source.get("artifact") or "Foundation_Trait_Reference_v0_6.json")
-            source_hash = str(source.get("source_hash") or source.get("file_sha256") or source.get("artifact_sha256") or self.authority_snapshot_hash)
+        if source_path is None:
+            source_path = foundation["source"]["authority"]
+            source_hash = foundation["source"]["authority_sha256"]
         stage2_authority = {
             "authority_complete": True,
             "allowed_kinds": ["foundation_acquisition"],

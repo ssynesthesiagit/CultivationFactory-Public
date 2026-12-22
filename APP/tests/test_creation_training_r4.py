@@ -1121,6 +1121,8 @@ def _real_creation_intent(
             and "ai_bootstrap_talent_acquisition" in (_stage2_authority(talent).get("allowed_kinds") or [])
             and _stage2_authority(talent).get("free_aspect_talent_eligible", talent.get("free_aspect_talent_eligible", True)) is not False
             and owning_aspect(talent) == aspect_id
+            and _stage2_authority(talent).get("minimum_cl") == 1
+            and not talent.get("prerequisites")
         ),
         None,
     )
@@ -1731,7 +1733,7 @@ def test_real_frozen_request_publishes_exact_training_aspect_authority(catalog_e
         package for package in packages["tianxia.background.furnace_laborer"]
         if package["background_talent_choice_id"] == "tianxia.background_talent.blacksmith.field_repair"
     )
-    assert field_repair["canonical_talent_id"] == "tianxia.talent.blacksmith.field_repair"
+    assert field_repair["canonical_talent_id"] == "tianxia.talent.blacksmith.field_repair_portable_forge_kit"
     assert field_repair["talent_record_id"] == "tianxia.background_talent.blacksmith.field_repair"
     aspect_routes = {
         record_id: route

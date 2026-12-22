@@ -48,56 +48,25 @@ class FactoryAdapter:
     def __init__(self, db: Database):
         self.db = db
 
-    @property
-    def config_path(self) -> Path:
-        return self.db.settings.vendor_dir / "factory_adapter.json"
-
-    @property
-    def _home(self) -> Path:
-        return repo_factory_home(self.db.settings.root_dir)
-
-    def configure(self) -> dict[str, Any]:
-        home = self._home
-        missing = [rel for rel in REQUIRED_ENTRYPOINTS if not (home / rel).exists()]
-        if missing:
-            raise FoundryError("FACTORY_ENTRYPOINT_MISSING", "The repo Factory home is missing required entrypoints.", details={"missing": missing})
-        root = self.db.settings.root_dir
-        config = {
-            "schema_version": "TianxiaFoundry.FactoryAdapter.v1",
-            "factory_version": FACTORY_VERSION,
-            "factory_root": stored_data_path(root, self.db.settings.data_dir),
-            "configured_at": utcnow(),
-            "required_entrypoints": REQUIRED_ENTRYPOINTS,
-        }
-        self.config_path.write_text(canonical_json(config), encoding="utf-8")
-        return {**config, "factory_root": str(root)}
-
     def status(self) -> dict[str, Any]:
-        if not self.config_path.exists():
-            return {
-                "configured": False,
-                "factory_version": FACTORY_VERSION,
-                "factory_root": str(self.db.settings.root_dir),
-                "health": "NOT_CONFIGURED",
-            }
-        config = json.loads(self.config_path.read_text(encoding="utf-8"))
-        data_dir = self.db.settings.data_dir
-        if isinstance(config.get("factory_root"), str) and config["factory_root"]:
-            config = {**config, "factory_root": str(resolve_stored_data_path(config["factory_root"], data_dir))}
-        root = Path(config["factory_root"])
+        """Whether the app's own Factory source is complete. Nothing is stored: the home is always the app root."""
+        root = self.db.settings.root_dir
         home = repo_factory_home(root)
-        issues = []
-        if not root.exists():
-            issues.append("factory root missing")
-        for rel in REQUIRED_ENTRYPOINTS:
-            if not (home / rel).exists():
-                issues.append(f"missing entrypoint: {rel}")
+        issues = [f"missing entrypoint: {rel}" for rel in REQUIRED_ENTRYPOINTS if not (home / rel).exists()]
         return {
             "configured": True,
-            **config,
+            "factory_version": FACTORY_VERSION,
+            "factory_root": str(root),
+            "required_entrypoints": REQUIRED_ENTRYPOINTS,
             "health": "READY" if not issues else "INVALID",
             "issues": issues,
         }
+
+    def configure(self) -> dict[str, Any]:
+        status = self.status()
+        if status["health"] != "READY":
+            raise FoundryError("FACTORY_ENTRYPOINT_MISSING", "The repo Factory home is missing required entrypoints.", details=status)
+        return status
 
     def health_check(self, timeout_seconds: int = 90) -> dict[str, Any]:
         # ``timeout_seconds`` is kept for the old call signature; the check is
@@ -105,8 +74,8 @@ class FactoryAdapter:
         # to time out.
         del timeout_seconds
         status = self.status()
-        if not status.get("configured") or status.get("health") != "READY":
-            raise FoundryError("FACTORY_ADAPTER_NOT_READY", "Configure the repo Factory home before running the health check.", details=status)
+        if status["health"] != "READY":
+            raise FoundryError("FACTORY_ADAPTER_NOT_READY", "The repo Factory home is missing required entrypoints.", details=status)
         home = repo_factory_home(Path(status["factory_root"]))
         run_id = str(uuid.uuid4())
         run_dir = self.db.settings.logs_dir / "vendor" / run_id

@@ -17,7 +17,7 @@ from tools import build_typed_mechanics_authority as builder
 from tools import typed_mechanics_helpers as helper
 from combat.typed_numbers import authority_mechanics
 from non_aspect_authority.subpath_excerpts import bible_section, resolve_bible
-from non_aspect_authority.background_route_links import BACKGROUND_ROUTE_IDS
+from non_aspect_authority.background_route_links import BACKGROUND_ROUTE_IDS, ROUTE_TARGETS
 
 _Q = "tianxia.subpath.qi."
 _QI_BIBLE = "03_paths_and_subpaths/02_qi_cultivation_subpaths.md"
@@ -649,6 +649,11 @@ def test_background_catalog_uses_the_authority_rows_own_printed_section(tmp_path
         assert record["summary"] == section["text"]
         assert record["raw_record"]["talent_ids"] == list(BACKGROUND_ROUTE_IDS[rid])
         assert all(talent_id in choices for talent_id in BACKGROUND_ROUTE_IDS[rid])
+    # Every talent a Background grants is a real catalog talent of the granted Aspect.
+    catalog = json.loads((TYPED_APP / "catalog_authority/cat3/generated/catalog_authority.v1.json").read_bytes())
+    owners = {row["canonical_talent_id"]: row["owning_canonical_aspect_id"] for row in catalog["talents"]}
+    assert {route: owners.get(talent) for route, (_aspect, _background, talent) in ROUTE_TARGETS.items()} == {
+        route: aspect for route, (aspect, _background, _talent) in ROUTE_TARGETS.items()}
 
 
 # Source-path rebind (SRCREBIND1): one row per rebound family (catalog talent,

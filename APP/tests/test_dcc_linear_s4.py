@@ -1656,28 +1656,6 @@ def _copy_opt_in_li_wei_root() -> tuple[tempfile.TemporaryDirectory[str], Path, 
     if target_db.stat().st_ino == source_db.stat().st_ino:
         temporary.cleanup()
         pytest.skip("Li Wei COW copy did not produce a distinct database inode")
-
-    config_path = target_root / "vendor" / "factory_adapter.json"
-    if config_path.is_file():
-        try:
-            config = json.loads(config_path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-            temporary.cleanup()
-            pytest.fail(f"copied Factory adapter configuration is invalid: {exc}")
-
-        source_prefix = str(source_root)
-        target_prefix = str(target_root)
-
-        def rebase(value):
-            if isinstance(value, str) and (value == source_prefix or value.startswith(source_prefix + os.sep)):
-                return target_prefix + value[len(source_prefix):]
-            if isinstance(value, dict):
-                return {key: rebase(item) for key, item in value.items()}
-            if isinstance(value, list):
-                return [rebase(item) for item in value]
-            return value
-
-        config_path.write_text(canonical_json(rebase(config)), encoding="utf-8")
     return temporary, target_root, {"manifest": manifest, "source_db": source_db, "project_id": project_id}
 
 

@@ -2977,32 +2977,6 @@ class ProjectStore:
             raise FoundryError("PROJECT_FOUNDATION_EVENT_VERSION_MISMATCH", "Historical Foundation bindings do not match one exact source-proved version.", details={"record_id": record_id}, status_code=409)
         return record
 
-    def _aspect_talent_snapshot_rows(self, conn, project_id: str, canonical_aspect_id: str) -> list[dict[str, Any]]:
-        """Parsed locked talent rows of one Aspect, once per operation scope."""
-
-        memo = _PROJECT_LOCK_SCOPE_MEMO.get()
-        memo_key = ("aspect_talent_snapshot_rows", id(self.db), str(project_id), str(canonical_aspect_id))
-        if memo is not None:
-            cached = memo.get(memo_key)
-            if cached is not None:
-                return cached
-        rows: list[dict[str, Any]] = []
-        for candidate in conn.execute(
-            """SELECT record_id,record_hash,record_json FROM project_locked_records
-               WHERE project_id=?
-                 AND (record_id LIKE 'TAL\\_%' ESCAPE '\\' OR record_id LIKE 'tianxia.talent.%')
-                 AND json_extract(record_json, '$.content_type') = 'talent'
-                 AND json_extract(record_json, '$.compatibility.factory.stage2_authority.aspect_id') = ?
-               ORDER BY record_id""",
-            (project_id, canonical_aspect_id),
-        ):
-            if not candidate["record_id"].startswith(("TAL_", "tianxia.talent.")):
-                continue
-            rows.append(json.loads(candidate["record_json"]))
-        if memo is not None:
-            memo[memo_key] = rows
-        return rows
-
     def _resolve_project_locked_background_after_proof(self, conn, project_id: str, record_id: str) -> dict[str, Any] | None:
         """Attach typed C1A authority to the owner-facing Background projections.
 
@@ -3091,36 +3065,6 @@ class ProjectStore:
             if background is None:
                 return None
 
-            def executable_talent_id(owner_talent_id: str, canonical_aspect_id: str) -> str:
-                suffix = owner_talent_id.removeprefix("tianxia.background_talent.")
-                aspect_suffix = canonical_aspect_id.removeprefix("tianxia.aspect.")
-                talent_slug = suffix.rsplit(".", 1)[-1]
-                aspect_tokens = (aspect_suffix.replace("_", "").upper(), aspect_suffix.upper())
-                direct_candidates = tuple(dict.fromkeys(
-                    [
-                        *(f"TAL_{token}_{talent_slug.upper()}" for token in aspect_tokens),
-                        f"tianxia.talent.{aspect_suffix}.{talent_slug}",
-                        f"TAL_{suffix.replace('.', '_').upper()}",
-                        f"tianxia.talent.{suffix}",
-                    ]
-                ))
-                for candidate_id in direct_candidates:
-                    candidate = conn.execute(
-                        "SELECT record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
-                        (project_id, candidate_id),
-                    ).fetchone()
-                    if not candidate:
-                        continue
-                    value = json.loads(candidate["record_json"])
-                    candidate_authority = value.get("compatibility", {}).get("factory", {}).get("stage2_authority") or {}
-                    if (
-                        value.get("content_type") == "talent"
-                        and candidate_authority.get("authority_complete")
-                        and candidate_authority.get("aspect_id") == canonical_aspect_id
-                    ):
-                        return candidate_id
-                return owner_talent_id
-
             packages: list[dict[str, Any]] = []
             for route in route_authority.get("route_options") or []:
                 if not isinstance(route, dict):
@@ -3144,7 +3088,7 @@ class ProjectStore:
                 packages.append({
                     "route_record_id": route.get("background_route_record_id"),
                     "aspect_record_id": canonical_aspect_id,
-                    "talent_record_id": executable_talent_id(talent_choice_id, canonical_aspect_id),
+                    "talent_record_id": route["canonical_talent_id"],
                 })
             from non_aspect_authority.service import derive_background_ability_adjustment
             ability_adjustment = derive_background_ability_adjustment(background)
@@ -3177,46 +3121,13 @@ class ProjectStore:
                 )
             authority_record = snapshot_record_for(canonical_aspect_id)
         elif record_id.startswith("tianxia.background_talent."):
-            canonical_aspect_id = authenticated_canonical_aspect_id(record_id)
-            if canonical_aspect_id is None:
-                raise FoundryError(
-                    "PROJECT_LOCK_BACKGROUND_CANONICAL_ASPECT_UNRESOLVED",
-                    "An owner-facing Background Talent has no unique authenticated canonical Aspect target.",
-                    details={"project_id": project_id, "record_id": record_id},
-                    status_code=409,
-                )
-            display_name = str(record.get("display_name") or "")
-            display_name = display_name.rsplit("(", 1)[0].strip() if "(" in display_name else display_name.strip()
-            folded_name = "".join(character.casefold() for character in display_name if character.isalnum())
-            matches: list[dict[str, Any]] = []
-            # Narrow to this Aspect's talent rows inside SQLite; the typed
-            # checks below are unchanged and still decide the match.  The
-            # parsed rows of one Aspect are reused within an operation scope
-            # (locked rows are immutable), so each Background Talent of the
-            # same Aspect does not re-parse the whole Aspect.
-            for value in self._aspect_talent_snapshot_rows(conn, project_id, canonical_aspect_id):
-                candidate_authority = value.get("compatibility", {}).get("factory", {}).get("stage2_authority") or {}
-                candidate_name = "".join(character.casefold() for character in str(value.get("display_name") or "") if character.isalnum())
-                if (
-                    value.get("content_type") == "talent"
-                    and candidate_authority.get("authority_complete")
-                    and (
-                        "background_talent_acquisition" in candidate_authority.get("allowed_kinds", [])
-                        or "level_talent_acquisition" in candidate_authority.get("allowed_kinds", [])
-                    )
-                    and candidate_authority.get("aspect_id") == canonical_aspect_id
-                    and candidate_name == folded_name
-                ):
-                    matches.append(deepcopy(value))
-            if len(matches) == 1:
-                authority_record = matches[0]
-            elif len(matches) > 1:
-                raise FoundryError(
-                    "PROJECT_LOCK_BACKGROUND_AUTHORITY_AMBIGUOUS",
-                    "The owner-facing Background Talent maps to more than one typed authority record.",
-                    details={"project_id": project_id, "record_id": record_id, "matches": [item["record_id"] for item in matches]},
-                    status_code=409,
-                )
+            canonical_talent_id = next(
+                route["canonical_talent_id"]
+                for source in route_authority_sources
+                for route in source["route_options"]
+                if route["background_talent_choice_id"] == record_id
+            )
+            authority_record = snapshot_record_for(canonical_talent_id)
         if authority_record is not None and record_id.startswith(("tianxia.background_aspect.", "tianxia.background_talent.")):
             authority_record = deepcopy(authority_record)
             compatibility = deepcopy(authority_record.get("compatibility") or {})

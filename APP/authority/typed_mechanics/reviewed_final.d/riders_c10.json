@@ -475,10 +475,10 @@
    "aspect_id": "tianxia.aspect.beastmastery",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
-    "line": 36,
-    "end_line": 39,
+    "line": 48,
+    "end_line": 48,
     "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
-    "text_sha256": "a298dcdc9319271d40e3cb1376b4e30793b22e2c84d20b43cdf5c4d4b8a0bc03"
+    "text_sha256": "7daaec36d6b44e94fe6970b3f4a3cebbd22119804fe4acc001d556f194ef3c52"
    },
    "activation": {
     "economy": "passive",
