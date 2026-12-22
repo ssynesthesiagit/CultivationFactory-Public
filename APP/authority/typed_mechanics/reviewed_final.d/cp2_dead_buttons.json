@@ -1,0 +1,746 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.space.void_between_worlds#open_the_void_between_worlds": {
+   "text_sha256": "fc1fb43fd204302ad2678ffb7896323581e612df9daeec95d78aa4219625ebaf",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 20
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 15,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "text:1/Week",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:119",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 14,
+        "sides": 10
+       }
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 30,
+       "distance_ft": 30,
+       "direction": "away"
+      },
+      {
+       "type": "deny_teleport",
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      }
+     ],
+     "applies_to": "enemies_in_area"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.space.void_between_worlds#vanish_between_worlds": {
+   "text_sha256": "f2047dd85f360a1e9755448c5ebed6a32b211b51bc79180b6670650f070cad0e",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "Targeted by any attack, area, Domain, or Secret Inheritance",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "attacked"
+     }
+    ]
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 15,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "text:1/Week",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:119",
+   "effects": [
+    {
+     "type": "negate_attack",
+     "applies_to": "self"
+    },
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 120
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.space.sovereign_dimensional_arts#spatial_maze": {
+   "text_sha256": "821ae2d1a5912ee6b77b61a48bcfeed82c1ab5caad7abbea6d442fce9f48305a",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 30
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 9,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:106",
+   "effects": [
+    {
+     "type": "zone",
+     "difficult": "hostile"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.gravity.field_arts#gravitic_pull_gravitic_push": {
+   "text_sha256": "9dfa4f6e0b2498e204666d365124cf8936f7d774f57a757068d7b006bf194b7f",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:59",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Gravitic Pull & Gravitic Push",
+     "count": 1,
+     "options": [
+      {
+       "label": "Pull",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 15,
+           "distance_ft": 15,
+           "direction": "toward",
+           "max_cl": 9
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 20,
+           "distance_ft": 20,
+           "direction": "toward",
+           "min_cl": 10
+          }
+         ],
+         "on_success": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 5,
+           "distance_ft": 5,
+           "direction": "toward"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Push",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 15,
+           "distance_ft": 15,
+           "direction": "away",
+           "max_cl": 9
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 20,
+           "distance_ft": 20,
+           "direction": "away",
+           "min_cl": 10
+          }
+         ],
+         "on_success": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 5,
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "harmful": true
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.magma.core_volcanic_cataclysms#mantle_breach": {
+   "text_sha256": "c1b46b7efa9054cdefc2582638871f2a1c273bbff3b0ad0903604edd171f2e0a",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "area": {
+    "shape": "line",
+    "size_ft": 40,
+    "width_ft": 10
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:86",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "creatures_in_area",
+     "damage_types": [
+      "fire",
+      "bludgeoning"
+     ],
+     "dice": {
+      "count": 10,
+      "sides": 10
+     },
+     "harmful": true
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.magma.cooling_crust_reaction_when_hit_1_cp": {
+   "text_sha256": "b59afed8f93254223e106494421f32f184822b0dd053b78ef687dec142e653a2",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You are hit",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "hit"
+     }
+    ]
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:55",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 1,
+      "sides": 10
+     },
+     "formula": "key_ability_modifier"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.wax.the_last_candle_refuses_to_forget_the_departed_domain_preservation_miracle": {
+   "text_sha256": "e52d14bdbf2cf7bbef52faef0b912dc8806696f67b53c767fa36b6c8b84cc0ba",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 8,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "text:once per week *(or renewed by completing a major act of remembrance/justice)*",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:259",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "harmful": true,
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "dice": {
+        "count": 16,
+        "sides": 10
+       }
+      },
+      {
+       "type": "mark",
+       "mark": "Impressed",
+       "applies_to": "target",
+       "duration": {
+        "kind": "scene"
+       }
+      },
+      {
+       "type": "deny_invisible",
+       "applies_to": "target",
+       "duration": "one_minute"
+      },
+      {
+       "type": "suppress_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "force",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "psychic",
+        "radiant",
+        "slashing",
+        "thunder"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "ongoing",
+       "condition": "restrained",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "repeat_save": {
+        "ability": "CHA",
+        "when": "end"
+       },
+       "rule": {},
+       "turn_start_effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "fire"
+         ],
+         "dice": {
+          "count": 5,
+          "sides": 10
+         }
+        }
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "dice": {
+        "count": 8,
+        "sides": 10
+       }
+      },
+      {
+       "type": "deny_invisible",
+       "applies_to": "target",
+       "duration": "until_end_of_its_next_turn"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.retribution.sovereign_counter_timing#sovereign_counter_stance": {
+   "text_sha256": "7660a9f99fbbc12154b74ee73e43b472ac7963a0d047760bb6d9a4a9a7d172f5",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:89",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "amount": 3,
+     "duration": "one_minute"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 20,
+     "duration": "one_minute"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.weapons.core_formation_cl_10#court_of_ten_thousand_weapons": {
+   "text_sha256": "7f44b9176dcf6fa623d8724eaa2939c3ad749f162abe610e17f29d41e0f50651",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     },
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     },
+     {
+      "resource": "stamina",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:79",
+   "effects": [
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "area": {
+      "shape": "emanation",
+      "size_ft": 20,
+      "centered_on_self": true,
+      "follows_owner": true
+     },
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "inside": [
+      {
+       "id": "court",
+       "name": "Court of Ten Thousand Weapons",
+       "who": "hostile",
+       "rule": {
+        "attack_penalty": -1
+       }
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#phantom_erasure": {
+   "text_sha256": "0ba9ea1a8a25da13d5341a70079c141318e44e8a964cf1936f32b513aba6f407",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     },
+     {
+      "resource": "cp",
+      "amount": 8,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:150",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "invisible",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#spatial_barrier": {
+   "text_sha256": "d3ba078d796a74e80869cd58f72e45df8a5338fb559068c7602b6e7ba81b9169",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": {
+    "shape": "line",
+    "size_ft": 20,
+    "width_ft": 5
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:65",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "deferred": true,
+     "on_fail": [
+      {
+       "type": "stop_movement",
+       "applies_to": "target"
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  }
+ }
+}

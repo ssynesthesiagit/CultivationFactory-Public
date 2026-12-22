@@ -7,14 +7,7 @@
     "economy": "action",
     "source": "reviewed"
    },
-   "effects": [
-    {
-     "type": "fate_lone_lantern",
-     "applies_to": "target",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:62"
-    }
-   ],
+   "effects": [],
    "range": {
     "kind": "touch",
     "feet": 5
@@ -38,7 +31,8 @@
     "text": "One willing creature"
    },
    "modifier": null,
-   "options": []
+   "options": [],
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

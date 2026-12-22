@@ -245,6 +245,7 @@
     ]
    }
   },
+  "spatial barrier": {"length_ft": 20, "thick_ft": 5, "height_ft": 10, "material": "space", "see_through": true, "enter": {"on": ["enter"], "who": "any"}},
   "wind wall": {
    "length_ft": 40,
    "thick_ft": 5,

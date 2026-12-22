@@ -1,0 +1,1212 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.radiance.foundation_exorcism_dawn_arts#judgment_ray": {
+   "text_sha256": "cd9ce8ba26c01922a9b4560096743d1177002ea8fa712e080bc0aecb2428bed0",
+   "activation": {
+    "economy": "action",
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "line",
+    "size_ft": 120,
+    "centered_on_self": false,
+    "width_ft": 5
+   },
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant"
+       ],
+       "dice": {
+        "count": 5,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         5,
+         8
+        ],
+        [
+         10,
+         14,
+         7,
+         8
+        ],
+        [
+         15,
+         20,
+         9,
+         8
+        ]
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      }
+     ],
+     "applies_to": "creatures_in_area"
+    },
+    {
+     "type": "mark",
+     "applies_to": "enemies_in_area",
+     "mark": "Dawnmark",
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     }
+    }
+   ],
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.radiance.sovereign_dawn_arts#heaven_opening_judgment": {
+   "text_sha256": "46be843c3bd6baa85dc6c5d656f05a01ae37ef5f6c390a1bf66d8a384cbe7cfa",
+   "activation": {
+    "economy": "action",
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 150
+   },
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "effects": [],
+   "options": [
+    {
+     "label": "Pillar: 25-foot radius within 150 feet",
+     "range": {
+      "kind": "feet",
+      "feet": 150
+     },
+     "area": {
+      "shape": "sphere",
+      "size_ft": 25,
+      "centered_on_self": false
+     },
+     "effects": [
+      {
+       "type": "ignore_resistance",
+       "applies_to": "creatures_in_area",
+       "damage_types": [
+        "radiant"
+       ]
+      },
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "radiant"
+         ],
+         "dice": {
+          "count": 15,
+          "sides": 10
+         }
+        },
+        {
+         "type": "if_creature_kind",
+         "kinds": [
+          "unclean"
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "radiant"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 10
+           }
+          }
+         ]
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "blinded",
+         "duration": "one_round"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "stunned",
+         "duration": "one_round"
+        },
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Dawnmark",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        },
+        {
+         "type": "ongoing",
+         "applies_to": "target",
+         "condition": "no_healing",
+         "duration": "until_start_of_your_next_turn",
+         "rule": {
+          "healing_denied": true
+         },
+         "turn_start_effects": []
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ],
+       "applies_to": "creatures_in_area"
+      },
+      {
+       "type": "object_damage",
+       "dice": {
+        "count": 15,
+        "sides": 10
+       },
+       "damage_types": [
+        "radiant"
+       ],
+       "multiplier": 2,
+       "needs": [
+        "unattended"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Lance: 300-foot line",
+     "range": {
+      "kind": "self",
+      "feet": 0
+     },
+     "area": {
+      "shape": "line",
+      "size_ft": 300,
+      "centered_on_self": false,
+      "width_ft": 10
+     },
+     "effects": [
+      {
+       "type": "ignore_resistance",
+       "applies_to": "creatures_in_area",
+       "damage_types": [
+        "radiant"
+       ]
+      },
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "radiant"
+         ],
+         "dice": {
+          "count": 15,
+          "sides": 10
+         }
+        },
+        {
+         "type": "if_creature_kind",
+         "kinds": [
+          "unclean"
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "radiant"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 10
+           }
+          }
+         ]
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "blinded",
+         "duration": "one_round"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "stunned",
+         "duration": "one_round"
+        },
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Dawnmark",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        },
+        {
+         "type": "ongoing",
+         "applies_to": "target",
+         "condition": "no_healing",
+         "duration": "until_start_of_your_next_turn",
+         "rule": {
+          "healing_denied": true
+         },
+         "turn_start_effects": []
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ],
+       "applies_to": "creatures_in_area"
+      },
+      {
+       "type": "object_damage",
+       "dice": {
+        "count": 15,
+        "sides": 10
+       },
+       "damage_types": [
+        "radiant"
+       ],
+       "multiplier": 2,
+       "needs": [
+        "unattended"
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.monkey_style.trickster_reversals_stances#peach_thief_escape": {
+   "text_sha256": "6982aafd04baa64a1e2bd7cc14a162a66cc818f8bd5ef5417bb07be479f4a50e",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "when targeted or Grappled",
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "attacked"
+     },
+     {
+      "kind": "ally_condition_gained",
+      "conditions": [
+       "grappled",
+       "restrained"
+      ]
+     }
+    ]
+   },
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "self"
+   },
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "grappled"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "restrained"
+    },
+    {
+     "type": "disadvantage",
+     "applies_to": "target",
+     "roll_target": {
+      "kind": "attack"
+     },
+     "on": "triggering_attack"
+    },
+    {
+     "type": "reaction_move",
+     "applies_to": "self",
+     "direction": "away",
+     "distance_ft": 25
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.glass.heaven_reveals_the_single_faultline_shattering_counter_miracle": {
+   "text_sha256": "1aef76273524d172f3501a82ee06180ea1b20f18ce893a3a8d520b008acad01b",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A visible foe declares any attack, spell, Domain, Realm Evolution, or Secret technique",
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "attacked",
+      "range_ft": 120
+     }
+    ]
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 8,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "use_limit": "text:once per week",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "negate_attack",
+       "applies_to": "self"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "dice": {
+        "count": 15,
+        "sides": 10
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "dice": {
+        "count": 5,
+        "sides": 10
+       }
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.flowers.lotus_garden_sovereign_support_control_apex_grounded": {
+   "text_sha256": "c531d5734f2b23b1eccbb8bb22f1c97261bdb15dc9c5251b2f4d1c96c553330c",
+   "activation": {
+    "economy": "bonus_action",
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "use_limit": "once_per_long_rest",
+   "effects": [
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 20,
+     "duration": "one_minute"
+    },
+    {
+     "type": "ignore_difficult",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "poisoned",
+      "charmed"
+     ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "damage_types": [
+      "poison"
+     ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "slashing",
+      "psychic"
+     ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "one_minute",
+     "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "turn_start"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "area": {
+    "shape": "sphere",
+    "size_ft": 20,
+    "centered_on_self": true
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "TAL_KARMA_SEVER_THE_KARMIC_THREAD": {
+   "text_sha256": "b45aafddf36fa2461a4db44017588fbc1dbc9ca548020663140faf3a2e03a8c6",
+   "activation": {
+    "economy": "action",
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 15,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "use_limit": "text:once per week",
+   "effects": [
+    {
+     "type": "ignore_resistance",
+     "applies_to": "target",
+     "damage_types": [
+      "psychic",
+      "radiant"
+     ]
+    },
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic",
+        "radiant"
+       ],
+       "dice": {
+        "count": 15,
+        "sides": 10
+       }
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "beneficial",
+       "count": "all",
+       "on_success": "end"
+      },
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "no_healing",
+       "duration": "one_minute",
+       "rule": {
+        "healing_denied": true
+       },
+       "turn_start_effects": []
+      }
+     ],
+     "on_success": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic",
+        "radiant"
+       ],
+       "dice": {
+        "count": 5,
+        "sides": 10
+       }
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "beneficial",
+       "choose_instance": true,
+       "on_success": "end"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.puppetry.the_body_that_heaven_forgot_was_mine": {
+   "text_sha256": "26fdae68a7d2bd21a612649eb292bd9de0d9b944c28f68c0cc4b13d0441ee7d9",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You or an active Puppet Vessel within 120 feet is targeted by an attack, harmful effect, Domain, or Secret Inheritance.",
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "attacked",
+      "range_ft": 120
+     }
+    ]
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 12,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "use_limit": "text:once per week",
+   "effects": [
+    {
+     "type": "negate_attack",
+     "applies_to": "self"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "ASH_TAL_RUINOUS_ASH": {
+   "text_sha256": "5b2a2e71b2d8c2df9d2a978b499fa055a0ea9e190d5deecc0ac0886d3bb0d54c",
+   "activation": {
+    "economy": "action",
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "applies_to": "target",
+     "on_hit": [
+      {
+       "type": "if_creature_kind",
+       "kinds": [
+        "construct"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "fire",
+          "necrotic"
+         ],
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           5,
+           9,
+           6,
+           8
+          ],
+          [
+           10,
+           14,
+           8,
+           8
+          ],
+          [
+           15,
+           20,
+           10,
+           8
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "type": "object_damage",
+       "attack_roll": false,
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         5,
+         9,
+         6,
+         8
+        ],
+        [
+         10,
+         14,
+         8,
+         8
+        ],
+        [
+         15,
+         20,
+         10,
+         8
+        ]
+       ],
+       "damage_types": [
+        "fire",
+        "necrotic"
+       ],
+       "multiplier": 2
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#severing_silk": {
+   "text_sha256": "54ce3ed9f2fb0cc2a83fc7cb1f033f878a27c2bf7b82231faf1fd8cd3718d2ea",
+   "activation": {
+    "economy": "action",
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "applies_to": "target",
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force",
+        "slashing"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier"
+      },
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Cultivation Check"
+       },
+       "target_check": {
+        "kind": "dc",
+        "basis": "save_dc",
+        "label": "the target's Save DC"
+       },
+       "on_success": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "choose_instance": true,
+         "on_success": "end"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.thread.sovereign_thread_arts#borrowed_limb_scripture": {
+   "text_sha256": "8e99181a1cb3007a672215d20a707593a70b0eaa6ec911b3623569d705358948",
+   "activation": {
+    "economy": "action",
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "choose_effects",
+       "name": "Borrowed Limb",
+       "chooser": "self",
+       "count": 1,
+       "options": [
+        {
+         "label": "Drop a held weapon",
+         "effects": [
+          {
+           "type": "drop_item",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Step 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 5
+          }
+         ]
+        },
+        {
+         "label": "Fall Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "prone"
+          }
+         ]
+        },
+        {
+         "label": "Waste its Reaction",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.thread.sovereign_thread_arts#dao_spinning_cocoon": {
+   "text_sha256": "e9a7c6483404f1340d4fcc735b01cab2e7f2edfea1e6aa5c56148e584b70760a",
+   "activation": {
+    "economy": "action",
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "ac_becomes",
+     "applies_to": "target",
+     "formula": "save_dc",
+     "duration": "concentration"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "formula": "10*cl"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "target",
+     "damage_types": [
+      "slashing",
+      "piercing",
+      "bludgeoning",
+      "acid",
+      "cold",
+      "lightning",
+      "thunder",
+      "poison",
+      "psychic",
+      "radiant",
+      "necrotic"
+     ],
+     "duration": "concentration"
+    },
+    {
+     "type": "ongoing",
+     "applies_to": "target",
+     "condition": "cocooned",
+     "duration": "concentration",
+     "rule": {},
+     "turn_start_effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       }
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.music.core_concertos_heart_sound_palace#heart_sound_palace": {
+   "text_sha256": "3443f940f82fca88f5ff2f3a4bb7b359195e25aec150ca8b792187d8d4f55c93",
+   "activation": {
+    "economy": "action",
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "follows_owner": false,
+     "inside": [
+      {
+       "who": "ally",
+       "rule": {
+        "damage_resistances": [
+         "PSYCHIC",
+         "THUNDER"
+        ],
+        "condition_immunities": [
+         "charmed",
+         "frightened"
+        ]
+       }
+      }
+     ],
+     "triggers": [
+      {
+       "on": [
+        "turn_start"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "area": {
+    "shape": "sphere",
+    "size_ft": 30,
+    "centered_on_self": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.music.song_of_the_forgotten_name_grand_harmonic_severance_rally": {
+   "text_sha256": "990ce8000dff5bf82d8cc645b078b74de73356948de1d8b4cca4809a213e42c6",
+   "activation": {
+    "economy": "action",
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 12,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "use_limit": "text:once per week",
+   "effects": [
+    {
+     "type": "ignore_resistance",
+     "applies_to": "target",
+     "damage_types": [
+      "psychic",
+      "thunder"
+     ]
+    },
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic",
+        "thunder"
+       ],
+       "dice": {
+        "count": 15,
+        "sides": 10
+       }
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "beneficial",
+       "count": "all",
+       "on_success": "end"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "attack"
+       },
+       "duration": "one_minute"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save"
+       },
+       "duration": "one_minute"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic",
+        "thunder"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 10
+       }
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "beneficial",
+       "count": "all",
+       "on_success": "end"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  }
+ }
+}

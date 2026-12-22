@@ -780,13 +780,38 @@
    "text_sha256": "684d5e8f9596886a323d36f58b030e94ba7df7a0db75cf2e2a7e1617ce283790"
   },
   "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#borrowed_tomorrow": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "set_outcome",
+     "outcome": "success",
+     "applies_to": "target"
+    },
+    {
+     "type": "hold_at_1hp",
+     "applies_to": "target",
+     "keep": "3*cl"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "creature_save_failed",
+      "allies": true,
+      "range_ft": 60
+     },
+     {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 60
+     },
+     {
+      "kind": "drop_to_zero"
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -807,7 +832,7 @@
    },
    "target": null,
    "text_sha256": "c0f6b955a7759e5150e3dbb50d8d364f69b1c260e92c907e8a0e8fd6da24edb6",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#no_lie_before_the_ledger": {
    "effects": [
@@ -980,7 +1005,41 @@
    "text_sha256": "28d22e9e86006bd7b94eaa2bd2ca22961c40287e7841b0357443faa8fc6d58d2"
   },
   "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "charmed",
+      "frightened"
+     ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "damage_types": [
+      "psychic"
+     ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "radiant",
+      "necrotic"
+     ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "gain_sense",
+     "applies_to": "self",
+     "sense": "truesight",
+     "range_ft": 60,
+     "duration": "one_minute"
+    }
+   ],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1023,7 +1082,7 @@
    "target": null,
    "text_sha256": "798ae0828968edbd641a0b83b122a092955c7f050461bd4d92a8c31c36bf696a",
    "name": "Karma-Sovereign Incarnation *(Court Arbiter Apex — Grounded)*",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.karma.karmic_sight_action_60_ft_conc_10_min_1_cp": {
    "effects": [

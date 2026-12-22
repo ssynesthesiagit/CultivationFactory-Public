@@ -481,7 +481,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "adc5374268d311cfc908bb990847cd1bcfdcc8f65e7d08bcef4d9042132dbf52",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.spear.core_piercing_supremacy#formation_piercing_point": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1622,7 +1622,13 @@
     "economy": "reaction",
     "trigger": "When a creature within 60 feet would die",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_events": [
+     {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 60
+     }
+    ]
    },
    "header_economy": false,
    "cost": [
@@ -1635,7 +1641,10 @@
     ]
    ],
    "use_limit": "text:once per long rest per creature",
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "target": null,
    "duration": {
@@ -1643,14 +1652,21 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "hold_at_1hp",
+     "applies_to": "target",
+     "keep": 1
+    }
+   ],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "checked",
    "structure_source": "reviewed",
-   "text_sha256": "8d95d5abb672e098986a617cdf3eac5a049d8e8eb39f66b4f07c71e443658355"
+   "text_sha256": "8d95d5abb672e098986a617cdf3eac5a049d8e8eb39f66b4f07c71e443658355",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_YANG_SPENDING_A_RISING_MARK": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

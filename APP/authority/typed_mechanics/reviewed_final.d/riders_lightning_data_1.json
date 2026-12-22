@@ -1,40 +1,6 @@
 {
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
-  "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#talisman_burnout": {
-   "text_sha256": "d8d3b3e56cd177da50fa9567a58b6b541de5579371ec0296b28804eba334b477",
-   "effects": [],
-   "activation": {
-    "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "When a creature within 60 feet activates a talisman, verbal command, or spell",
-    "trigger_events": [],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
-    }
-   },
-   "cost": [
-    [
-     {
-      "amount": 1,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
-  },
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_breaks_command": {
    "text_sha256": "d8d3b3e56cd177da50fa9567a58b6b541de5579371ec0296b28804eba334b477",
    "effects": [

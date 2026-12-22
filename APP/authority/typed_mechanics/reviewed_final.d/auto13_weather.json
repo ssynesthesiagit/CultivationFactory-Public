@@ -480,7 +480,8 @@
    },
    "target": {
     "text": "One creature or unattended object"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

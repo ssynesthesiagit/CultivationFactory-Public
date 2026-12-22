@@ -908,15 +908,20 @@
   "tianxia.talent.music.core_concertos_heart_sound_palace#march_of_the_immortal_host": {
    "effects": [
     {
-     "type": "music_mark",
-     "mark": "music_march",
-     "range_ft": 60,
-     "label": "March of the Immortal Host",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:92",
-     "rule": {
-      "music_speed": 20,
-      "ignore_difficult": true
-     }
+     "type": "speed",
+     "applies_to": "allies_in_area",
+     "flat": 20,
+     "duration": "concentration"
+    },
+    {
+     "type": "ignore_difficult",
+     "applies_to": "allies_in_area",
+     "duration": "concentration"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "allies_in_area",
+     "flat": 20
     }
    ],
    "options": null,
@@ -928,10 +933,14 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "feet",
-    "feet": 60
+    "kind": "self",
+    "feet": 0
    },
-   "area": null,
+   "area": {
+    "shape": "sphere",
+    "size_ft": 60,
+    "centered_on_self": true
+   },
    "cost": [
     [
      {

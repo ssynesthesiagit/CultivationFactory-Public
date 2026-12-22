@@ -45,7 +45,37 @@
   "tianxia.talent.yang.furnace_backlash_1_cp_on_overheat_force": {
    "text_sha256": "0d8ed37eed8e94a87afcd55fed2ce95e93f92ac955cbe812db2f1501bb9bb50b",
    "effects": [],
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Overheat Force"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "attacker",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "reaction_denied",
+        "applies_to": "attacker",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
    "activation": {
     "economy": "no_action",
     "requirement": null,
@@ -66,7 +96,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   }
   },
   "tianxia.talent.yang.the_completed_action_beneath_heaven": {
    "text_sha256": "66a2073b5b16027fda805aa16d8bb2ea0ddbdccb6a551d1f7984b7138164daf1",

@@ -151,9 +151,10 @@ def answers(grid):
                       sorted(grid.opaque), grid.terrain_spans, grid.terrain_heights, grid.occluder_spans,
                       grid.solid_cross_spans, grid.walk_through_spans, grid.roof_surfaces,
                       getattr(grid, 'roof_tops', None)))
-        if len(_ANSWERS) >= 8 and walls not in _ANSWERS:
-            _ANSWERS.clear()
-        grid.answers = _ANSWERS.setdefault(walls, Answers())
+        kept = _ANSWERS.pop(walls, None)
+        _ANSWERS[walls] = grid.answers = Answers() if kept is None else kept
+        if len(_ANSWERS) > 8:
+            del _ANSWERS[next(iter(_ANSWERS))]  # the walls asked about longest ago
     if len(grid.answers) >= 100_000:
         grid.answers.clear()
     return grid.answers

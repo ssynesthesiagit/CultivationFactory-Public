@@ -321,7 +321,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.space.extended_fold_repeatable_twice": {
    "text_sha256": "360380829f7bd11e7df9e67506a8106076eb13c612d6b1f37e82fb0317fec261",

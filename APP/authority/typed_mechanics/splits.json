@@ -8770,7 +8770,7 @@
           0,
           5
         ],
-        "automation_coverage": "RIDERS_ONLY"
+        "automation_coverage": "FULL"
       },
       {
         "key": "twofold_waning",
@@ -11785,16 +11785,6 @@
         "text_lines": [
           0,
           7
-        ]
-      },
-      {
-        "key": "auspices",
-        "name": "Auspices",
-        "text_sha256": "6b9df8453fd9916676959fee88a4e67f11e3575f46f2402125db1f4946ba10bc",
-        "text_lines": [
-          0,
-          1,
-          2
         ]
       }
     ]
@@ -15371,24 +15361,6 @@
         ]
       },
       {
-        "key": "thunder_arrow_conductive_field",
-        "name": "Thunder Arrow & Conductive Field",
-        "text_sha256": "cf948c8978bff5be6551df76647a5a95de1c0d8fb0271bc676536ecf81b7976f",
-        "text_lines": [
-          0,
-          4
-        ]
-      },
-      {
-        "key": "talisman_burnout_thunder_breaks_command",
-        "name": "Talisman Burnout & Thunder Breaks Command",
-        "text_sha256": "148ba6cb5e79909ba2c53eacbb21663604154c1cf6059e4eeac2d1356f4a9dd9",
-        "text_lines": [
-          0,
-          5
-        ]
-      },
-      {
         "key": "lightning_chains",
         "name": "Lightning Chains",
         "text_sha256": "8faef148542ef71352b5ecc7950726809a0dc687d6bf2491a9632e6d0771362c",
@@ -15435,16 +15407,6 @@
           0,
           1,
           7
-        ]
-      },
-      {
-        "key": "talisman_burnout",
-        "name": "Talisman Burnout",
-        "text_sha256": "d8d3b3e56cd177da50fa9567a58b6b541de5579371ec0296b28804eba334b477",
-        "text_lines": [
-          0,
-          1,
-          5
         ]
       },
       {
@@ -20715,16 +20677,6 @@
           0,
           1,
           4
-        ]
-      },
-      {
-        "key": "core_sword_souls",
-        "name": "Core Sword Souls",
-        "text_sha256": "1ec6dcd4f658c3d9f5e123e7b12cee7bfc602421befe0fdc695602cb2aba37a8",
-        "text_lines": [
-          0,
-          1,
-          2
         ]
       }
     ]

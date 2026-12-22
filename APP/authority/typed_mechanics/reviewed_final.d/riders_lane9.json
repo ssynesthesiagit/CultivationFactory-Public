@@ -1102,7 +1102,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal#nine_palaces_killing_array": {
    "text_sha256": "eb7ce3c00630dc2ea1c7cea27739cd7a31e5ea001decc887b3d675dcfeec9a1b",
@@ -1317,7 +1318,8 @@
     "amount": 1,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#battle_stroke_scripture": {
    "text_sha256": "700b8ba5972ca823d144ea4fb08aa55b0c63da9b1e3810e8797c10d8e3898ec7",
@@ -1365,7 +1367,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.talismans.hidden_sleeve_preparation": {
    "text_sha256": "c817560947ff0c88f8532ccccd8f71cb20b5091c2e0c16fb4c49e35273917a4e",
@@ -5951,39 +5953,6 @@
    },
    "automation_coverage": "FULL"
   },
-  "tianxia.talent.fate.auspices_unique#auspices": {
-   "text_sha256": "6b9df8453fd9916676959fee88a4e67f11e3575f46f2402125db1f4946ba10bc",
-   "effects": [],
-   "activation": {
-    "economy": "special",
-    "trigger": null,
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "range": {
-    "kind": "touch",
-    "feet": 5
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 2,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "hours",
-    "amount": 1,
-    "concentration": true
-   },
-   "target": {
-    "text": "One willing creature"
-   }
-  },
   "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#execration_word": {
    "text_sha256": "cd3d5d64a6b6719dbdf1c431d93418c516c2d2bafabbc10f29a64863bc33bad6",
    "effects": [],
@@ -6615,14 +6584,7 @@
   },
   "tianxia.talent.fate.auspices_unique#turning_wheel_auspice": {
    "text_sha256": "23495145be93319a34a4a70bd37d51accf71306320a64e12794e87d4977d15ad",
-   "effects": [
-    {
-     "type": "fate_wheel",
-     "applies_to": "ally",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:99"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -6652,7 +6614,7 @@
    "target": {
     "text": "One willing creature"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_FATE_TWIST_OF_FATE": {
    "text_sha256": "801f2d039eda6f4bb0b11648cf6720b01c5e433ecfc725fd73b35f5c690ce8d0",
@@ -7528,14 +7490,7 @@
   },
   "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#heavenly_retribution": {
    "text_sha256": "215b0b16039ba4b8bd2eaf7c1859edfcc511f45a684c3dd18ea98628ea101d4a",
-   "effects": [
-    {
-     "type": "karma_retribution",
-     "harmful": true,
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:112"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -7563,7 +7518,142 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Consume 3 Debt Imprints",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Debt Imprint",
+       "applies_to": "target",
+       "count": 3
+      },
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "psychic",
+          "radiant"
+         ],
+         "dice": {
+          "count": 12,
+          "sides": 10
+         }
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "choose_instance": true,
+         "on_success": "end"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "choose_instance": true,
+         "on_success": "end"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "choose_instance": true,
+         "on_success": "end"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "stunned",
+         "duration": "until_start_of_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Consume 4 Debt Imprints",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Debt Imprint",
+       "applies_to": "target",
+       "count": 4
+      },
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "psychic",
+          "radiant"
+         ],
+         "dice": {
+          "count": 16,
+          "sides": 10
+         }
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "choose_instance": true,
+         "on_success": "end"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "choose_instance": true,
+         "on_success": "end"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "choose_instance": true,
+         "on_success": "end"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "choose_instance": true,
+         "on_success": "end"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "stunned",
+         "duration": "until_start_of_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#judgment_writ": {
    "text_sha256": "88cd4352a9421570720bea5dea7720df63a13f61e04a401645110189f8e2add9",

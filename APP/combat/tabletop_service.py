@@ -1401,7 +1401,7 @@ class TabletopService:
         ``economy`` is read from the action's own compiled row and is display only: nothing here gates, prices or
         hashes a candidate, so saved fights, candidate ids and the AI's own choice are untouched.
         """
-        from .tabletop import _cost_text, engine_button_description, engine_button_description_for_name, engine_button_layout, untyped_button_text
+        from .tabletop import _cost_text, engine_button_description, engine_button_description_for_name, engine_button_layout, text_only, untyped_button_text
         from .settings_service import is_setting_action
 
         if engine is not None:
@@ -1420,7 +1420,7 @@ class TabletopService:
                     group["stores_setting"] = is_setting_action(action)
                     # The engine's target kind, passed through as data: the bar groups a map-object action by it.
                     group["target_kind"] = str(action.target_kind)
-                    group["cost_label"] = _press_cost_label(action, _cost_text)
+                    group["cost_label"] = _press_cost_label(action, _cost_text) + (" · text only" if text_only(row) else "")
                     if (action.parameters or {}).get("menu_parent"):
                         group["parent"] = action.parameters["menu_parent"]
                     from .paid_relocation import action_destination_choice

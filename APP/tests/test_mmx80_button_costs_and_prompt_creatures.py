@@ -276,6 +276,10 @@ def test_a_real_button_names_its_pool_the_way_the_log_does():
     assert stated, f"{row['display_name']} shows no figure: {description[:200]!r}"
     assert stated[1] == "Qi", f"{row['display_name']} still names the generic CP: {description[:200]!r}"
     assert stated[0] == _charged_amount(row["costs"]), f"{row['display_name']} says {stated}"
+    assert "text only" not in description
+    # An ability the fight has no effect for says so before the player pays for it.
+    silent = {**row, "parameters": {**row["parameters"], "typed": {**row["parameters"]["typed"], "gm_text": "Printed text."}}}
+    assert engine_button_description(silent).startswith("The fight shows this ability's text only")
 
 
 # ------------------------------------------------------------------ Ask me prompts name the creature

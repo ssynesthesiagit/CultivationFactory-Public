@@ -77,7 +77,144 @@
     "kind": "feet",
     "feet": 60
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "mode": "move",
+     "distance_ft": 60,
+     "no_opportunity_attacks": true
+    },
+    {
+     "type": "choose_effects",
+     "name": "Sky-Shattering Hundred-Strike Barrage",
+     "count": 1,
+     "harmful": true,
+     "options": [
+      {
+       "label": "Single Target",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "force",
+            "bludgeoning"
+           ],
+           "dice": {
+            "count": 15,
+            "sides": 10
+           },
+           "formula": "key*2"
+          },
+          {
+           "type": "condition",
+           "condition": "stunned",
+           "applies_to": "target",
+           "duration": "until_end_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Split",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "force",
+            "bludgeoning"
+           ],
+           "dice": {
+            "count": 10,
+            "sides": 10
+           }
+          },
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target",
+           "duration": "until_removed"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "type": "extra_targets",
+         "count": 3,
+         "who": "hostile",
+         "range_ft": 60,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "force",
+              "bludgeoning"
+             ],
+             "dice": {
+              "count": 10,
+              "sides": 10
+             }
+            },
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target",
+             "duration": "until_removed"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   }
   },
   "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#deliver_the_dose": {
    "text_sha256": "211f9a1500211382a2226df442d7a8305d932b883a9daa0c263878e9400a03cd",

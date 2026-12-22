@@ -1768,14 +1768,41 @@
   },
   "tianxia.talent.daemonic_cultivation.steal_the_enemy_s_heaven_ten_thousand_demon_sutra#steal_the_enemy_s_heaven": {
    "text_sha256": "66206009cbdcffb8441d8c81446728da9b3ba2b46f5e42413abd72859554e646",
-   "effects": [],
+   "effects": [
+    {
+     "type": "contest_against",
+     "applies_to": "target",
+     "actor_check": {
+      "kind": "cultivation",
+      "label": "Cultivation Check"
+     },
+     "target_check": {
+      "kind": "cultivation",
+      "label": "Cultivation Check"
+     },
+     "on_success": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "devoured_essence",
+       "flat": 3
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
     "trigger": "against a non-Secret technique",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "technique_used",
+      "range_ft": 120
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -1802,7 +1829,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_DARK_ONE_WITH_THE_NIGHT": {
    "text_sha256": "e3c9a3195858deb16e258b9ccb465f9b212f8d6998b1768fc240131409fee5cf",

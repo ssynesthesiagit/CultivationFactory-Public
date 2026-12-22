@@ -2535,14 +2535,36 @@
     "economy": "no_action",
     "trigger": null,
     "requirement": "When you move at least 10 feet on your turn",
-    "source": "owner_choice"
+    "source": "owner_choice",
+    "trigger_events": [
+     {
+      "kind": "attacked",
+      "opportunity_only": true
+     }
+    ]
    },
    "effects": [
     {
-     "type": "beauty_motion",
-     "applies_to": "self",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:107"
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "negate_attack",
+       "applies_to": "self"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "attack"
+       },
+       "on": "triggering_attack"
+      }
+     ]
     }
    ],
    "cost": [
@@ -2564,9 +2586,10 @@
    "use_limit": null,
    "target": null,
    "text_sha256": "19459823bfd5bfa499ee688bbcdd58b053b1e15868170721d080eb8758099eac",
-   "coverage": "FULL",
+   "coverage": "CORE_WITH_RIDERS",
    "min_cl": 5,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.talent.beauty.social_perception_craft#unapproachable_poise": {
    "activation": {

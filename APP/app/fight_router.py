@@ -1,15 +1,13 @@
 """HTTP placement and lifetime of the at most three warm fight children."""
 from concurrent.futures import Future
 from contextlib import contextmanager
-from dataclasses import asdict
 from itertools import count
 import json
+import multiprocessing
+from multiprocessing.forkserver import ensure_running
 import os
-from pathlib import Path
 import socket
-import subprocess
 import sys
-import tempfile
 import threading
 import time
 from urllib.parse import urlencode
@@ -20,10 +18,13 @@ from starlette.concurrency import run_in_threadpool
 
 from app.core import FoundryError
 from app.fight_channel import PROVIDER_KEYS, Disconnected, FightChannel
+from app.fight_worker import serve
 from combat import fight_stream
 from combat.table_state_cache import folder_files
 
 
+# Copies of one ready process, so opening a fight loads no code or rule files.
+_PROCESSES = multiprocessing.get_context('forkserver')
 STARTUP_TIMEOUT_S = 60
 STOP_TIMEOUT_S = 5
 ADMISSION_TIMEOUT_S = 5
@@ -41,7 +42,7 @@ class Worker:
         except BaseException as exc:
             if self.process is not None:
                 self.stop()
-            code = self.process.returncode if self.process is not None else 'not started'
+            code = self.process.exitcode if self.process is not None else 'not started'
             print(f"Fight worker startup failed for {match_id} (exit code {code}): "
                   f"{str(exc) or type(exc).__name__}. See inherited stderr for the child error.",
                   file=sys.stderr, flush=True)
@@ -50,51 +51,29 @@ class Worker:
               file=sys.stderr, flush=True)
 
     def _start(self, match_id, settings, callback, on_exit):
-        # Only the rendezvous needs a pathname. Closing/unlinking the listener
-        # after accept leaves exactly one full-duplex connection to this child.
-        with tempfile.TemporaryDirectory(prefix='fight-') as directory, socket.socket(socket.AF_UNIX) as listener:
-            path = str(Path(directory) / 'front')
-            listener.bind(path)
-            listener.listen(1)
-            listener.settimeout(0.25)
-            env = os.environ.copy()
-            withheld = [name for name in PROVIDER_KEYS if name in env]
-            for name in withheld:
-                del env[name]
-            # Keep the service's cwd for relative seat registries and CLI commands.
-            code = str(Path(__file__).resolve().parents[1])
-            env['PYTHONPATH'] = os.pathsep.join(filter(None, (code, env.get('PYTHONPATH'))))
-            self.process = subprocess.Popen(
-                [sys.executable, '-m', 'app.fight_worker', '--match', match_id, '--socket', path],
-                env=env, stdin=subprocess.DEVNULL)
-            deadline = self.used + STARTUP_TIMEOUT_S
-            while True:
-                try:
-                    sock, _ = listener.accept()
-                    break
-                except TimeoutError:
-                    if self.process.poll() is not None or time.monotonic() >= deadline:
-                        raise Disconnected('The fight worker did not connect.')
+        def publish(kind, payload):
+            self.used = time.monotonic()
+            fight_stream.publish(match_id, kind, payload)
 
-            def publish(kind, payload):
-                self.used = time.monotonic()
-                fight_stream.publish(match_id, kind, payload)
-
-            self.channel = FightChannel(sock, callback, on_event=publish)
-            config = {'paths': asdict(settings), 'withheld': withheld}
-            sock.sendall(json.dumps(config, default=str).encode() + b'\n')
+        front, child = socket.socketpair()
+        self.channel = FightChannel(front, callback, on_event=publish)
+        withheld = [name for name in PROVIDER_KEYS if name in os.environ]
+        process = _PROCESSES.Process(target=serve, args=(match_id, settings, withheld, child), daemon=True)
+        with child:
+            process.start()
+        self.process = process
 
         def listen():
             try:
                 self.channel.listen()
             finally:
-                self.process.wait()
+                self.process.join()
                 on_exit(match_id, self)
 
         threading.Thread(target=listen, name='fight-worker-socket', daemon=True).start()
 
         try:
-            self.channel.call('ready', timeout=max(0, deadline - time.monotonic()))
+            self.channel.call('ready', timeout=STARTUP_TIMEOUT_S)
         except TimeoutError as exc:
             raise Disconnected('The fight worker did not finish loading.') from exc
 
@@ -102,16 +81,18 @@ class Worker:
         if self.channel is not None:
             self.channel.close()
         self.process.terminate()
-        try:
-            self.process.wait(timeout=STOP_TIMEOUT_S)
-        except subprocess.TimeoutExpired:
+        self.process.join(STOP_TIMEOUT_S)
+        if self.process.exitcode is None:
             self.process.kill()
-            self.process.wait()
+            self.process.join()
 
 
 class FightRouter:
     def __init__(self, settings, provider, seats, match_dir):
         self.enabled = os.environ.get('FACTORY_FIGHT_WORKERS') == '1'
+        if self.enabled:
+            _PROCESSES.set_forkserver_preload(['app.fight_preload'])
+            ensure_running()
         self.settings = settings
         self.provider = provider
         self.seats = seats
@@ -170,7 +151,7 @@ class FightRouter:
             if removed:
                 del self.workers[mid]
                 self._changed.notify_all()
-        if removed and worker.process.returncode != 0:
+        if removed and worker.process.exitcode != 0:
             fight_stream._reconnect_browsers(mid)
 
     def _retire(self, mid, worker):
@@ -318,7 +299,7 @@ class FightRouter:
                                     self._stop_retired(mid, worker)
                             else:
                                 # Another request owns teardown. Reap before checking the journal.
-                                worker.process.wait()
+                                worker.process.join()
                             if mutation and not (directory / 'Manifest.json').is_file():
                                 raise FoundryError('TABLETOP_STALE', 'The fight changed. Refresh the table before acting again.',
                                                    status_code=409) from None

@@ -5590,12 +5590,32 @@
    "text_sha256": "526bbd26de6a42b53ce3a4756240529283198ffc6265bf4742f9085f6fb03ab3",
    "effects": [
     {
-     "type": "music_mark",
-     "mark": "music_shared_measure",
-     "range_ft": 30,
-     "count": "pb",
-     "label": "Shared Measure",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:75"
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "halved": true,
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "attack"
+       },
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "on_success": [],
+     "applies_to": "enemies_in_area"
     }
    ],
    "options": null,
@@ -5606,8 +5626,15 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
-   "area": null,
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15,
+    "centered_on_self": true
+   },
    "cost": [
     [
      {

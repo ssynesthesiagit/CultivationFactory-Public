@@ -983,19 +983,15 @@
     "amount": 10,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "void_still_talisman",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:57"
-    }
-   ],
+   "effects": [],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "66508b73afebe02f6e4b1c5c8fd9c81b0a90962f961e145bcb2d483aa6d261da"
+   "text_sha256": "66508b73afebe02f6e4b1c5c8fd9c81b0a90962f961e145bcb2d483aa6d261da",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.void.core_void_nullification#no_purchase_body": {
    "text_sha256": "76e0cfbf343e788f358b78b735365284f1c02114ba19cb8d908d7e35ffdd232e",
@@ -1349,7 +1345,13 @@
     "trigger_reading": {
      "kind": "technique_used",
      "range_ft": 90
-    }
+    },
+    "trigger_events": [
+     {
+      "kind": "technique_used",
+      "range_ft": 90
+     }
+    ]
    },
    "header_economy": true,
    "cost": [
@@ -1377,14 +1379,19 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
-   "coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "counter_technique"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "762be0127dc556273020ad53c676a1dc7b0cfae67aa34bb78d6f73a4da0361fe"
+   "text_sha256": "762be0127dc556273020ad53c676a1dc7b0cfae67aa34bb78d6f73a4da0361fe",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.void.court_of_the_empty_horizon_domain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1716,7 +1723,13 @@
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "technique_targets",
+      "range_ft": 60
+     }
+    ]
    },
    "header_economy": true,
    "cost": [
@@ -1746,9 +1759,7 @@
    },
    "effects": [
     {
-     "type": "void_consume",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:69"
+     "type": "counter_technique"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",

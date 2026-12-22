@@ -103,7 +103,7 @@
    "duration": {
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "WEATHER_BASE_GATHER_WEATHER": {
    "text_sha256": "0e28461d0410034cdc5f6e18fa4ad941f16416bc222e07afc677d24b90c60daa",
@@ -143,7 +143,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.weather.core_stormlord_arts#stormlord_s_finger": {
    "text_sha256": "df8c3a921674e7a60945e6f61847620674ff4342ba3838a91d1bac3360b0d82e",

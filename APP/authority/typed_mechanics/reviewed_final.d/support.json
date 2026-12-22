@@ -478,15 +478,36 @@
     "economy": "reaction",
     "trigger": "a falling/shoved/Prone ally within Thread range",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "ally_forced_moved",
+      "range_ft": 30
+     },
+     {
+      "kind": "ally_condition_gained",
+      "conditions": [
+       "prone"
+      ],
+      "range_ft": 30
+     }
+    ]
    },
    "text_sha256": "611b9cd3384e1d06d1d76037ec5a8b79c5f0711f071a006beaa81681fefea05b",
    "effects": [
     {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:68"
+     "type": "prevent_condition",
+     "applies_to": "target",
+     "condition": "prone"
+    },
+    {
+     "type": "forced_movement",
+     "applies_to": "target",
+     "direction": "toward",
+     "distance_ft": 10
     }
-   ]
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_snare": {
    "text_sha256": "a6b3d433b729b85a4c5ef01b701a38457e4142f2d17ba78cabbdd0e97f17736b",
