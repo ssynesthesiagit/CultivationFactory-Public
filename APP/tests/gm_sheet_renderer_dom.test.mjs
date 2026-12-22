@@ -605,7 +605,7 @@ test("complete-character envelope renders every canonical surface and curated me
   assert.equal(markers.length, COMPLETE_SURFACE_IDS.length);
   assert.deepEqual(markers.map(section => section.dataset.completeSurface), COMPLETE_SURFACE_IDS);
   // 80fee3e0 (owner GM-Screen rebuild, 2026-09-13) gives every tab human cards
-  // plus one closed "Technical: sources, hashes and provenance" disclosure that
+  // plus one closed "Technical details" disclosure that
   // holds the source-shaped rendering and raw surface data. The same commit
   // retired the Overview verified-source summary
   // card, so that wording is no longer expected. Content may sit in either
@@ -625,7 +625,7 @@ test("complete-character envelope renders every canonical surface and curated me
   ]) assert.match(primary, new RegExp(expected), `missing complete-character content: ${expected}`);
   assert.doesNotMatch(human, /hide-me|request_sha256|candidate_sha256|raw_receipt|Execute|Spend|playbook\.cinder-opening|action\.cinder-touch/);
   // Synthetic training IDs stay out of every curated rendering; only the
-  // verbatim "Raw verified surface data" dump inside Technical may carry them.
+  // verbatim "Raw data" dump inside Technical may carry them.
   const rawDumps = technical.flatMap(details => Array.from(details.querySelectorAll(".developer-diagnostics")));
   const curated = flatten(host, 0, new Set(rawDumps)).split("Advanced / Developer")[0];
   assert.doesNotMatch(curated, /gm\.training/);
@@ -817,12 +817,12 @@ test("insight runtime boundary joins only one exact Path occurrence", () => {
     insight_occurrence: mismatched,
   }})]));
   panelText = flatten(panel);
-  assert.match(panelText, /Execution boundary not supplied for this occurrence\./);
+  assert.match(panelText, /Not described yet\./);
   assert.doesNotMatch(panelText, /Related Path acquisition boundary:/);
 
   panel = openInsights(payloadFor([parent(), parent({occurrence_id: "path-boundary-occurrence-2"})]));
   panelText = flatten(panel);
-  assert.match(panelText, /Execution boundary not supplied for this occurrence\./);
+  assert.match(panelText, /Not described yet\./);
   assert.doesNotMatch(panelText, /Related Path acquisition boundary:/);
 
   const conflictingBoundary = parent({selection: {
@@ -834,7 +834,7 @@ test("insight runtime boundary joins only one exact Path occurrence", () => {
   }});
   panel = openInsights(payloadFor([parent(), conflictingBoundary]));
   panelText = flatten(panel);
-  assert.match(panelText, /Execution boundary not supplied for this occurrence\./);
+  assert.match(panelText, /Not described yet\./);
   assert.doesNotMatch(panelText, /Related Path acquisition boundary:/);
 });
 
@@ -965,7 +965,7 @@ test("GM Guidance renders bounded Dao, I Ching, training, and advanced-art state
   for (const expected of [
     "Still Flame Dao", "Hexagram 30",
     "Outer Court Notes", "Forged Techniques", "Recorded Arts", "Immortal Arts",
-    "not a combat macro", "grant no action, bonus, resource change, legality, or execution authority",
+    "GM guidance only. It gives no actions or bonuses.",
   ]) assert.ok(dump.includes(expected), `missing GM Guidance content: ${expected}`);
   assert.ok(!dump.includes("Old archived playbook"), "legacy archived playbook data is ignored by the renderer");
 });
@@ -1419,11 +1419,11 @@ test("a slow Cultivation response for a prior selection cannot replace the curre
   await flushPromises();
   vm.runInContext("selectedProject = 'project-b'", sandbox);
   await sandbox.loadNonAspectAuthorityPanel("project-b");
-  assert.match(registry.get("nonAspectReadiness").textContent, /ready for this character/i);
+  assert.match(registry.get("nonAspectReadiness").textContent, /This character's cultivation is complete/);
   stale.resolve(stalePayload);
   await staleLoad;
   await flushPromises();
-  assert.match(registry.get("nonAspectReadiness").textContent, /ready for this character/i);
+  assert.match(registry.get("nonAspectReadiness").textContent, /This character's cultivation is complete/);
   assert.doesNotMatch(registry.get("nonAspectTechnical").textContent, /stale project/);
 });
 

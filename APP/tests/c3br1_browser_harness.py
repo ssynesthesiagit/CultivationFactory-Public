@@ -131,7 +131,7 @@ def _run_direct(*, root: Path, data: Path, output: Path, browser: str, screensho
 
         print("[browser] advanced screen", flush=True)
         page.get_by_role("button", name="Advanced Status", exact=True).click()
-        page.get_by_text("Authenticated producer corpus", exact=True).wait_for(timeout=60000)
+        page.get_by_text("Rules source", exact=True).wait_for(timeout=60000)
         print("[browser] advanced ready", flush=True)
         advanced_text = page.locator("#screen-status").inner_text()
         status_capture = screenshot_dir / "advanced_status_complete_identities.png"
@@ -161,7 +161,7 @@ def _run_direct(*, root: Path, data: Path, output: Path, browser: str, screensho
         print("[browser] validate click", flush=True)
         page.locator(".combat-candidate-card").filter(has_text="C1A Clean Fire-Qi Proof").get_by_role("button", name="Validate Pre-Encounter Draft", exact=True).click(timeout=10000)
         result = page.locator("#combatPreEncounterDraftResult")
-        result.get_by_text("Draft validated before placement", exact=True).wait_for(timeout=60000)
+        result.get_by_text("Fight checked", exact=True).wait_for(timeout=60000)
         print("[browser] draft ready", flush=True)
         result_text = result.inner_text()
         technical_text = result.locator("details pre").text_content() or ""
@@ -183,12 +183,12 @@ def _run_direct(*, root: Path, data: Path, output: Path, browser: str, screensho
         candidate_labels = [
             "Pre-Encounter Runtime Ready", "Combat runtime ready", "Encounter setup required",
             "Current Qi required", "Current Martial Focus required", "Opponent / team completion required",
-            "Battlefield owner choice not committed", "Token placement not committed",
+            "No battlefield chosen yet", "Fighters not placed yet",
             "Initiative not attempted", "Controllers not selected",
         ]
         advanced_labels = [
             "Application / process health", "Build and version", "Writable data root", "Project store / database",
-            "Authenticated producer corpus", "Factory adapter", "Core catalog", "GM consumer", "Combat runtime",
+            "Rules source", "Read by", "Core catalog", "GM consumer", "Combat runtime",
             "Combatant library", "Native Windows acceptance", "Recent errors",
         ]
         checks = {
@@ -196,7 +196,7 @@ def _run_direct(*, root: Path, data: Path, output: Path, browser: str, screensho
             "candidate_layered_readiness": all(label.casefold() in candidate_text.casefold() for label in candidate_labels),
             "advanced_status_complete": all(label.casefold() in advanced_text.casefold() for label in advanced_labels),
             "resource_fields_initially_empty": initially_empty,
-            "draft_validated": "Draft validated before placement" in result_text,
+            "draft_validated": "Fight checked" in result_text,
             "draft_nonpersistent_contract": all(token in technical_text for token in ['"persisted_event_count": 0', '"is_match": false', '"persistent": false']),
             "discard_noop": "never persisted" in discard_text,
             "data_fingerprint_unchanged": baseline == after,

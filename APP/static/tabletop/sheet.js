@@ -393,31 +393,16 @@ function armorTipCard(breakdown, actor) {
   return (doc, options) => renderTipCard(doc, model, options);
 }
 
-function statBox({ tag = "div", cls = "", label, big, sub, caption, buttonId, aria, title, tipCard, extra }) {
+function statBox({ tag = "div", cls = "", label, big, sub, caption, buttonId, aria, title, tipCard }) {
   const attrs = { class: `stat ${cls}`.trim(), title, tipCard };
   if (tag === "button") Object.assign(attrs, { type: "button", "data-button-id": buttonId, "aria-label": aria });
   return h(tag, attrs,
     tag === "button" && buttonId ? icon("d20", "roll-hint") : null,
-    extra || null,
     h("span", { class: "stat-label" }, label),
     h("span", { class: "stat-big" }, big),
     sub || null,
     caption ? h("span", { class: "stat-caption" }, caption) : null,
   );
-}
-
-function acShield() {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("class", "ac-shape");
-  svg.setAttribute("viewBox", "0 0 100 120");
-  svg.setAttribute("preserveAspectRatio", "none");
-  svg.setAttribute("aria-hidden", "true");
-  svg.innerHTML = `<defs><linearGradient id="ac-grad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" class="stop-a"/><stop offset="1" class="stop-b"/></linearGradient></defs>
-    <path class="outer" vector-effect="non-scaling-stroke" d="M50 1 L97 12 L97 58 C97 88 74 108 50 119 C26 108 3 88 3 58 L3 12 Z"/>
-    <path class="inner" vector-effect="non-scaling-stroke" d="M50 7 L91 16.5 L91 58 C91 84 71 101.5 50 111.5 C29 101.5 9 84 9 58 L9 16.5 Z"/>`;
-  return svg;
 }
 
 function renderStats() {
@@ -446,16 +431,15 @@ function renderStats() {
       aria: `Initiative, ${spoken(s.initiative)}. Roll.`, title: "Click to roll initiative" }),
     statBox({ tag: "button", cls: "ac", label: "Armor", big: String(s.armor_class ?? "—"), caption: "Class",
       aria: "Armor Class. Show breakdown.", title: TianxiaSheetViewModel.armorBreakdown(s.armor_breakdown || {}, state.actor),
-      tipCard: armorTipCard(s.armor_breakdown || {}, state.actor), extra: acShield() }),
+      tipCard: armorTipCard(s.armor_breakdown || {}, state.actor) }),
     h("div", { class: "stat meter-box hp", id: "hp-box", role: "group", "aria-label": "Hit points" },
       h("div", { class: "meter-head" },
         h("span", { class: "stat-label" }, "Hit Points"),
         h("span", { class: "meter-note", id: "hp-note" }, "Full")),
       h("div", { class: "hp-grid" },
-        h("div", { class: "hp-cell" }, h("span", { class: "hp-cap" }, "Current"), h("span", { class: "hp-num", id: "hp-cur" }, hpMax)),
+        h("div", { class: "hp-cell" }, h("span", { class: "sr-only" }, "Current"), h("span", { class: "hp-num", id: "hp-cur" }, hpMax)),
         h("span", { class: "hp-slash", "aria-hidden": "true" }, "/"),
-        h("div", { class: "hp-cell" }, h("span", { class: "hp-cap" }, "Max"), h("span", { class: "hp-num", id: "hp-max" }, hpMax)),
-        h("span", { class: "hp-rule", "aria-hidden": "true" }),
+        h("div", { class: "hp-cell" }, h("span", { class: "sr-only" }, "Max"), h("span", { class: "hp-num", id: "hp-max" }, hpMax)),
         h("div", { class: "hp-cell hp-temp", id: "hp-temp-cell" }, h("span", { class: "hp-cap" }, "Temp"), h("span", { class: "hp-num", id: "hp-temp" }, "—"))),
       h("div", { class: "meter", "aria-hidden": "true" }, h("span", { class: "meter-fill", id: "hp-fill" }), h("span", { class: "meter-temp", id: "hp-temp-fill" }))),
     h("div", { class: "stat height-box", id: "height-box", role: "group", "aria-label": "Height above the ground" },

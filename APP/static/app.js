@@ -106,6 +106,8 @@ function showScreen(name, {preserveNavigation = false} = {}) {
   // One "Create a Character" entry covers both creation modes (the duplicate
   // detailed entry was removed 2026-09-24), so highlight by screen alone.
   document.querySelectorAll("button[data-screen]").forEach(x => x.classList.toggle("active", x.dataset.screen === name));
+  // On a phone the menu is a strip that scrolls sideways.
+  document.querySelector?.(".product-nav button.active")?.scrollIntoView?.({block: "nearest", inline: "center"});
 }
 
 document.querySelectorAll("button[data-screen]").forEach(btn => btn.addEventListener("click", async () => {
@@ -197,7 +199,7 @@ async function itemsRenderForm() {
       host.append(itemsSelect(`Add an ${noun}`, legal.map(row => [row[idKey], `${row.name} (${row.family}${row.equivalent_bonus > 1 ? `, uses ${row.equivalent_bonus} slots` : ""})`]), "",
         async value => { if (value) { draft.chosen = [...draft.chosen, value]; await itemsRenderForm(); } }, {blank: `— choose an ${noun} —`}));
     } else {
-      host.append(itemsEl("p", {className: "action-meta", textContent: draft.chosen.length ? `No slots left at this grade.` : `No ${noun}s suit this item at this grade.`}));
+      host.append(itemsEl("p", {className: "field-help", textContent: draft.chosen.length ? `No slots left at this grade.` : `No ${noun}s suit this item at this grade.`}));
     }
     const name = itemsEl("input", {value: draft.name, placeholder: "Leave blank for an automatic name"});
     name.addEventListener("change", async () => { draft.name = name.value.trim(); await itemsRenderPreview(); });
@@ -214,7 +216,7 @@ async function itemsRenderForm() {
     if (draft.source === "custom") {
       const mine = (itemsCustom || []).filter(row => row.kind === draft.kind);
       if (!mine.length) {
-        host.append(itemsEl("p", {className: "action-meta", textContent: "No custom items of this kind yet. Make one with New custom item, or import some below."}));
+        host.append(itemsEl("p", {className: "field-help", textContent: "No custom items of this kind yet. Make one with New custom item, or import some below."}));
       } else {
         if (!mine.some(row => row.custom_id === draft.custom_id)) draft.custom_id = mine[0].custom_id;
         host.append(itemsSelect("Your items", mine.map(row => [row.custom_id, `${row.name} — ${row.grade}${row.source === "import" ? " (imported)" : ""}`]), draft.custom_id,
@@ -224,7 +226,7 @@ async function itemsRenderForm() {
           ({items: itemsCustom} = await api(`/api/items/custom/${encodeURIComponent(draft.custom_id)}`, {method: "DELETE"}));
           draft.custom_id = ""; await itemsRenderForm(); itemsRenderBrowse();
         });
-        host.append(itemsEl("div", {className: "items-actions"}, [remove]));
+        host.append(itemsEl("div", {className: "button-row"}, [remove]));
       }
       await itemsRenderPreview();
       return;
@@ -261,7 +263,7 @@ async function itemsRenderForm() {
           itemsStatus(plainAPIError(error, "The custom item could not be saved."), true);
         }
       });
-      host.append(itemsEl("div", {className: "items-actions"}, [save]));
+      host.append(itemsEl("div", {className: "button-row"}, [save]));
       clearNode(document.getElementById("itemsPreview"));
       return;
     }
@@ -324,8 +326,8 @@ async function itemsRenderOwned() {
   for (const item of items) {
     const card = itemsEl("article", {className: "items-owned-card"});
     card.append(itemsEl("strong", {textContent: `${item.name}${item.kind === "armour" ? (item.equipped ? " (worn)" : " (not worn)") : ""}`}),
-      itemsEl("span", {className: "action-meta", textContent: itemsDescribe(item)}));
-    const actions = itemsEl("div", {className: "items-actions"});
+      itemsEl("span", {className: "field-help", textContent: itemsDescribe(item)}));
+    const actions = itemsEl("div", {className: "button-row"});
     if (item.kind === "armour" && !item.equipped) {
       const wear = itemsEl("button", {type: "button", textContent: "Wear this armour"});
       wear.addEventListener("click", async () => { await api(`/api/items/owned/${encodeURIComponent(select.value)}/${encodeURIComponent(item.item_uid)}/equip`, {method: "POST", body: "{}"}); await itemsRenderOwned(); });
@@ -458,7 +460,8 @@ function renderQuickBuildRows() {
     const row = document.createElement("tr");
     const seed = Object.assign(document.createElement("input"), {value: prior.seed, maxLength: 64, spellcheck: false, autocomplete: "off"});
     seed.setAttribute("aria-label", `Seed for character ${index + 1}`);
-    const roll = Object.assign(document.createElement("button"), {type: "button", textContent: "🎲", title: "Roll a new seed"});
+    const roll = Object.assign(document.createElement("button"), {type: "button", className: "icon-button", title: "Roll a new seed", innerHTML: '<svg class="icon" aria-hidden="true"><use href="#icon-dice"/></svg>'});
+    roll.setAttribute("aria-label", `Roll a new seed for character ${index + 1}`);
     roll.addEventListener("click", () => { seed.value = quickBuildSeed(); });
     const route = document.createElement("select");
     route.setAttribute("aria-label", `Who builds character ${index + 1}`);
@@ -495,11 +498,11 @@ async function loadQuickBuilds() {
     for (const item of batch.items) {
       active = active || QUICK_BUILD_ACTIVE.has(item.status);
       const line = document.createElement("li"); line.className = `quick-build-item status-${item.status}`;
-      const badge = Object.assign(document.createElement("span"), {className: "quick-build-badge", textContent: QUICK_BUILD_LABELS[item.status] || item.status});
+      const badge = Object.assign(document.createElement("span"), {className: "owner-status-pill", textContent: QUICK_BUILD_LABELS[item.status] || item.status});
       const who = item.name || (item.route === "seeded" ? `Seed ${item.seed}` : "Local AI character");
       const timing = [item.walk_seconds != null ? `walk ${item.walk_seconds} s` : "", item.finalize_seconds != null ? `finalize ${Math.round(item.finalize_seconds / 60)} min` : ""].filter(Boolean).join(" · ");
       line.append(badge, Object.assign(document.createElement("strong"), {textContent: ` ${who}`}),
-        Object.assign(document.createElement("span"), {className: "action-meta", textContent: [item.name && item.seed ? `seed ${item.seed}` : "", timing, item.message].filter(Boolean).join(" · ")}));
+        Object.assign(document.createElement("span"), {className: "field-help", textContent: [item.name && item.seed ? `seed ${item.seed}` : "", timing, item.message].filter(Boolean).join(" · ")}));
       list.appendChild(line);
     }
     card.appendChild(list);
@@ -741,13 +744,13 @@ function stopGuidedControllerProgress() {
 
 function guidedControllerHeadline(progress) {
   const walk = progress?.walk;
-  if (!walk) return "Guided build: preparing the frozen request…";
+  if (!walk) return "Preparing the build…";
   const ordinal = Number.isInteger(walk.step_ordinal) ? walk.step_ordinal : 0;
   const estimate = Number.isInteger(walk.steps_estimate) && walk.steps_estimate > 0
     ? (ordinal > walk.steps_estimate ? ` (the estimate was ${walk.steps_estimate})` : ` of about ${walk.steps_estimate}`)
     : "";
   const title = walk.step_title ? ` — ${walk.step_title}` : "";
-  if (walk.state === "COMPLETED") return `Guided build: all ${ordinal} steps chosen; the Factory is validating and compiling`;
+  if (walk.state === "COMPLETED") return `All ${ordinal} steps chosen. Checking and putting the character together`;
   if (walk.state === "NEEDS_REVIEW") return `Guided build stopped at step ${ordinal}${title}`;
   return `Guided build: step ${ordinal}${estimate}${title}`;
 }
@@ -798,7 +801,7 @@ function startGuidedControllerProgress(projectId, runIdHint = null) {
   const box = document.getElementById("guidedControllerProgress");
   if (box) {
     box.hidden = false;
-    box.textContent = "Guided build: preparing the frozen request…";
+    box.textContent = "Preparing the build…";
   }
   let inFlight = false;
   const tick = async () => {
@@ -815,7 +818,7 @@ function startGuidedControllerProgress(projectId, runIdHint = null) {
       }
       if (generation !== guidedControllerProgressGeneration) return;
       if (!runId) {
-        setGuidedStatus(`Guided build: the Factory is assembling and freezing the request (the slow catalogue step) · ${formatGuidedElapsed(Date.now() - guidedControllerProgressStartedAt)} elapsed`);
+        setGuidedStatus(`Gathering the rules for this build. This is the slow step · ${formatGuidedElapsed(Date.now() - guidedControllerProgressStartedAt)} elapsed`);
         return;
       }
       const progress = await api(`/api/character-creation/runs/${encodeURIComponent(runId)}/controller/progress`);
@@ -920,7 +923,7 @@ function ownerDiagnosticMessage(diagnostic, fallback = "The requested action cou
     const expected = readableDiagnosticValue(details.required_path_ids || [], "required_path_ids");
     const proposed = readableDiagnosticValue(details.proposed_method_granted_path_ids || [], "proposed_method_granted_path_ids");
     const missing = readableDiagnosticValue(details.unsupported_path_ids || [], "unsupported_path_ids");
-    return `${message} Expected: the selected Method must support every locked Path (${expected || "no Path locks"}). Proposed: it supports ${proposed || "no matching locked Paths"}; missing ${missing || "none"}.`;
+    return `${message} The Method must support every chosen Path (${expected || "none chosen"}). This one supports ${proposed || "none of them"}; missing: ${missing || "none"}.`;
   }
   const expected = details.expected ?? details.required ?? details.expected_value;
   const proposed = details.proposed ?? details.actual ?? details.actual_value;
@@ -941,10 +944,10 @@ function ownerDiagnosticMessage(diagnostic, fallback = "The requested action cou
     const proposedChoices = details.choice_ids.map(id => choiceFor(details.slot_id, id)?.name || choiceFor(details.slot_id, id)?.canonical_name || id).join(", ");
     const slotLabel = details.slot_id === "aspect_priorities" ? "Aspect selections" : friendlyLabel(details.slot_id);
     const reasons = details.reasons && typeof details.reasons === "object"
-      ? Object.entries(details.reasons).map(([id, reason]) => `${choiceFor(details.slot_id, id)?.name || id}: ${reason === "origin_proficiency_grammar_unresolved" ? "its tool, kit, language or trade proficiency option is not typed yet; choose an Origin whose options are all skills" : friendlyLabel(String(reason))}`)
+      ? Object.entries(details.reasons).map(([id, reason]) => `${choiceFor(details.slot_id, id)?.name || id}: ${reason === "origin_proficiency_grammar_unresolved" ? "its tool, kit, language or trade options are not ready to use yet. Choose an Origin whose options are all skills" : friendlyLabel(String(reason))}`)
       : [];
     const why = reasons.length ? ` Why: ${reasons.join("; ")}.` : "";
-    return `${message} Expected: exact ${slotLabel.toLowerCase()} with their complete mechanical rows. Proposed: ${proposedChoices || "no selections"} were supplied as selection intent only.${why}`;
+    return `${message} Expected: ${slotLabel.toLowerCase()}. Received: ${proposedChoices || "nothing"}.${why}`;
   }
   return message;
 }
@@ -1015,7 +1018,7 @@ function setManualLineageStatus(message, state = "") {
   }
   const pill = document.getElementById("guidedManualLineageStatusPill");
   if (pill) {
-    pill.textContent = state === "error" ? "Choice unavailable" : state === "success" ? "Source sealed" : state === "prepared" ? "Approval prepared" : "Choice required";
+    pill.textContent = state === "error" ? "Choice unavailable" : state === "success" ? "Source saved" : state === "prepared" ? "Approval prepared" : "Choice required";
     pill.dataset.state = state || "pending";
   }
 }
@@ -1093,15 +1096,15 @@ function renderManualLineageRoutes(contract) {
     const available = route.available === true;
     if (route.route_id === "selected_ai_custom_training_source") {
       status.textContent = route.actionable_now === false
-        ? `${route.availability_status || "requires_explicit_ai_proposal"} — Not actionable now; an explicit server-owned AI proposal is required.`
+        ? `${route.availability_status || "requires_explicit_ai_proposal"} . Not open yet: it needs an AI proposal first.`
         : String(route.availability_status || "Proposal required");
     } else if (route.route_id === "locked_canonical_training_source") {
       status.textContent = available
-        ? `${Number(route.total_count) || 0} authenticated locked source${Number(route.total_count) === 1 ? "" : "s"} available.`
-        : "Unavailable — no authenticated project-locked source is available.";
+        ? `${Number(route.total_count) || 0} saved source${Number(route.total_count) === 1 ? "" : "s"} available.`
+        : "Not available: this character has no saved source.";
       if (!available) card.classList.add("unavailable");
     } else {
-      status.textContent = available ? "Available for explicit owner entry." : "Unavailable.";
+      status.textContent = available ? "You can fill this in yourself." : "Unavailable.";
     }
     card.appendChild(title);
     card.appendChild(status);
@@ -1112,7 +1115,7 @@ function renderManualLineageRoutes(contract) {
       const list = document.createElement("ul");
       for (const source of contract.locked_canonical_records.slice(0, 50)) {
         const item = document.createElement("li");
-        item.textContent = `${source.display_name || "Unnamed source"} · ${source.source_path || "authenticated source"}`;
+        item.textContent = `${source.display_name || "Unnamed source"} · ${source.source_path || "saved source"}`;
         list.appendChild(item);
       }
       card.appendChild(list);
@@ -1182,7 +1185,7 @@ async function loadManualLineageTargets() {
     renderManualLineageTargetOptions(type);
     return;
   }
-  if (status) status.textContent = "Loading authenticated legal targets…";
+  if (status) status.textContent = "Loading the choices…";
   const serial = manualLineageResolverRequestSerial;
   const queryString = query ? `&q=${encodeURIComponent(query)}` : "";
   try {
@@ -1190,11 +1193,11 @@ async function loadManualLineageTargets() {
     if (serial !== manualLineageResolverRequestSerial || !manualLineageResolver.active) return;
     manualLineageResolver.targetsByType.set(type, Array.isArray(result.records) ? result.records : []);
     renderManualLineageTargetOptions(type);
-    if (status) status.textContent = `${manualLineageResolver.targetsByType.get(type).length} authenticated ${type.replaceAll("_", " ")} target(s) shown; choose from the list.`;
+    if (status) status.textContent = `${manualLineageResolver.targetsByType.get(type).length} ${type.replaceAll("_", " ")} choices. Pick from the list.`;
     updateManualLineageButtons();
   } catch (error) {
     if (status) {
-      status.textContent = ownerDiagnosticMessage(parseAPIError(error), "Authenticated legal targets could not be loaded.");
+      status.textContent = ownerDiagnosticMessage(parseAPIError(error), "The choices could not be loaded.");
       status.classList.add("error");
     }
   }
@@ -1210,15 +1213,15 @@ async function loadManualLineageResolverContract() {
   if (!manualLineageResolver.active || !manualLineageResolver.projectId || manualLineageResolver.loading) return;
   manualLineageResolver.loading = true;
   const serial = ++manualLineageResolverRequestSerial;
-  setManualLineageStatus("Loading the exact server-owned choice contract…");
+  setManualLineageStatus("Loading the choices…");
   try {
     const contract = await api(`/api/projects/${encodeURIComponent(manualLineageResolver.projectId)}/manual-lineage-training-source`);
     if (serial !== manualLineageResolverRequestSerial || !manualLineageResolver.active) return;
     manualLineageResolver.contract = contract;
     renderManualLineageRoutes(contract);
     const requirement = document.getElementById("guidedManualLineageRequirement");
-    if (requirement) requirement.textContent = `${contract.requirement || "One source-backed training source"}. ${contract.owner_warning || "No route is selected automatically."}`;
-    setManualLineageStatus("No route is selected automatically. Owner-supplied source entry is available when you are ready.");
+    if (requirement) requirement.textContent = `${contract.requirement || "One training source"}. ${contract.owner_warning || "Nothing is chosen for you."}`;
+    setManualLineageStatus("Nothing is chosen for you. Fill in a source of your own when you are ready.");
     await loadManualLineageTargets();
   } catch (error) {
     if (serial === manualLineageResolverRequestSerial) manualLineageShowError(error, "The Manual Lineage choice contract could not be loaded.");
@@ -1279,22 +1282,22 @@ function initManualLineageResolver() {
     const prepare = document.getElementById("guidedManualLineagePrepare");
     if (!form.checkValidity() || !manualLineageSelectedTrainingTypes().length || !manualLineageResolver.selectedTargetIds.size) {
       form.reportValidity();
-      setManualLineageStatus("Complete the bounded source fields and choose authenticated legal targets before preparing approval.", "error");
+      setManualLineageStatus("Fill in the source and choose what it teaches first.", "error");
       return;
     }
     const envelope = manualLineageEnvelopeFromForm();
     manualLineageResolver.loading = true;
     if (prepare) prepare.disabled = true;
-    setManualLineageStatus("Preparing the exact approval challenge; nothing is sealed yet…");
+    setManualLineageStatus("Preparing the approval. Nothing is saved yet…");
     try {
       const issued = await api(`/api/projects/${encodeURIComponent(manualLineageResolver.projectId)}/manual-lineage-training-source/challenge`, {method: "POST", body: JSON.stringify({...envelope, ttl_seconds: 300})});
       manualLineageResolver.envelope = envelope;
       manualLineageResolver.challenge = issued;
       manualLineageResolver.approved = false;
       renderManualLineagePreview(issued);
-      setManualLineageStatus("Exact approval prepared. Review the source and hashes, then explicitly approve; nothing was sealed by this step.", "prepared");
+      setManualLineageStatus("Ready to approve. Check the source, then approve it. Nothing is saved until you do.", "prepared");
     } catch (error) {
-      manualLineageShowError(error, "The exact approval challenge could not be prepared.");
+      manualLineageShowError(error, "The approval could not be prepared.");
     } finally {
       manualLineageResolver.loading = false;
       updateManualLineageButtons();
@@ -1320,7 +1323,7 @@ function initManualLineageResolver() {
       manualLineageResolver.approved = true;
       const postApproval = document.getElementById("guidedManualLineagePostApproval");
       if (postApproval) postApproval.hidden = false;
-      setManualLineageStatus("The exact source is sealed. A new candidate revision and regenerated candidate/binding review are required before Finalize.", "success");
+      setManualLineageStatus("The source is saved. Build the character again and review it before you finalize.", "success");
       const advanced = document.getElementById("guidedManualLineageAdvancedDetails");
       if (advanced) advanced.textContent = pretty({challenge: receipt.approval || challenge, receipt});
       updateManualLineageButtons();
@@ -1344,13 +1347,13 @@ function ownerDisplayIdentity(run) {
   return identity && typeof identity === "object" ? identity : {};
 }
 
-function ownerText(value, fallback = "Pending owner review") {
+function ownerText(value, fallback = "Waiting for your review") {
   if (value === null || value === undefined || value === "") return fallback;
   if (typeof value === "string" || typeof value === "number") return String(value);
   return value.name || value.display_name || value.label || value.title || fallback;
 }
 
-function ownerCardLines(rows, fallback = "No validated owner-readable values are available yet.") {
+function ownerCardLines(rows, fallback = "Nothing to show yet.") {
   if (!Array.isArray(rows) || !rows.length) return [fallback];
   return rows.map(row => {
     if (typeof row === "string") return row;
@@ -1379,7 +1382,7 @@ function appendCompiledRecord(host, row, {kind = "record", showDescription = tru
   const card = document.createElement("article");
   card.className = `compiled-record-card compiled-record-${kind}`;
   const heading = document.createElement("strong");
-  heading.textContent = ownerText(row?.name || row?.display_name || row?.canonical_name || row?.title || row?.label || row?.insight || row?.talent_name || row?.aspect_name || row?.choice_id, "Unnamed source-backed value");
+  heading.textContent = ownerText(row?.name || row?.display_name || row?.canonical_name || row?.title || row?.label || row?.insight || row?.talent_name || row?.aspect_name || row?.choice_id, "Unnamed entry");
   card.appendChild(heading);
   const meta = [row?.aspect, row?.cl !== undefined && row?.cl !== null ? `CL ${row.cl}` : "", row?.category || row?.timing, row?.acquisition ? friendlyLabel(row.acquisition) : ""].filter(Boolean);
   if (meta.length) {
@@ -1553,7 +1556,7 @@ function renderCompiledOwnerStages(run = guidedRun) {
   const totalTalentCount = talents.length;
   if (!hasSheet) {
     if (hasProposal) {
-      if (insightIntro) insightIntro.textContent = "AI proposal received. These are planning and acquisition intents, not yet compiled or canonical; the Factory will replace them with the source-backed result after a bound clean build.";
+      if (insightIntro) insightIntro.textContent = "This is what the AI suggested. The checked result replaces it once the character is built.";
       if (aspectIntro) aspectIntro.textContent = "Review the proposed acquisitions by source. Background grants follow their activation rules. Training, free level Talents and new-Aspect bonuses are shown separately. Nothing is granted until compilation succeeds; priorities remain preferences.";
       const proposedInsights = Array.isArray(proposal.insights) ? proposal.insights : [];
       const proposedProgression = Array.isArray(proposal.progression) ? proposal.progression : [];
@@ -1619,22 +1622,22 @@ function renderCompiledOwnerStages(run = guidedRun) {
       return;
     }
     if (insightIntro) insightIntro.textContent = frozen
-      ? "This request is frozen. Load a matching response from the AI route to populate the review surface; planning priorities are closed for this request."
-      : "No compiled response is available yet. Continue from the AI route, then return here to review the actual character Insights and CL progression.";
+      ? "The brief is locked in for this build. Load an answer in the AI step to see the result here."
+      : "Nothing built yet. The Insights this character gains at each level appear here after the build.";
     if (aspectIntro) aspectIntro.textContent = frozen
-      ? "This request is frozen. Load a matching response from the AI route to populate the source-backed result."
-      : "No compiled response is available yet. This screen will replace the planning catalogue with compact, source-backed Aspect groups after import.";
+      ? "The brief is locked in for this build. Load an answer in the AI step to see the result here."
+      : "Nothing built yet. The character's Aspects appear here once an answer is loaded.";
     if (insightSummary) insightSummary.textContent = "Awaiting response";
     if (aspectsummary) aspectsummary.textContent = "Awaiting response";
     appendCompiledEmpty(insightBody, frozen
-      ? "No response has been loaded yet. Return to the AI route to load one; no Insight planning control is available after request freeze."
-      : "The compiled Insights view will be populated after a valid response is accepted. The ordinary planning catalogue remains above for pre-request planning.");
+      ? "No answer loaded yet. Go back to the AI step to load one. Insights can no longer be changed for this build."
+      : "You can still change your Insight priorities in step 2.");
     appendCompiledEmpty(aspectBody, frozen
       ? "No response has been loaded yet. Return to the AI route to load one; no acquisition is being implied."
-      : "The compiled Aspect view will be populated after a valid response is accepted. No acquisition is being implied yet.");
+      : "You can still change your Aspect priorities in step 2.");
     return;
   }
-  if (insightIntro) insightIntro.textContent = "These are the source-backed Insights in the compiled candidate. Open a CL group for descriptions and ability changes.";
+  if (insightIntro) insightIntro.textContent = "These are the character's Insights. Open a level to read them and see what they raise.";
   if (aspectIntro) aspectIntro.textContent = "Each group keeps the Aspect, its associated Talents, and automatic abilities together. Details open on demand.";
   if (insightSummary) insightSummary.textContent = `${insights.length} Insight${insights.length === 1 ? "" : "s"} · ${progression.length} CL group${progression.length === 1 ? "" : "s"}`;
   if (aspectsummary) aspectsummary.textContent = `${aspects.length} Aspect${aspects.length === 1 ? "" : "s"} · ${totalTalentCount} Talent${totalTalentCount === 1 ? "" : "s"}`;
@@ -1660,7 +1663,7 @@ function renderCompiledOwnerStages(run = guidedRun) {
         [row.features, "feature"],
       ].filter(([values]) => Array.isArray(values) && values.length).map(([values, label]) => `${values.length} ${label}${values.length === 1 ? "" : "s"}`);
       const summary = document.createElement("span");
-      summary.textContent = counts.join(" · ") || (row.status ? friendlyLabel(row.status) : "No source-backed acquisitions listed");
+      summary.textContent = counts.join(" · ") || (row.status ? friendlyLabel(row.status) : "Nothing listed");
       card.append(title, summary);
       grid.appendChild(card);
     }
@@ -1677,7 +1680,7 @@ function renderCompiledOwnerStages(run = guidedRun) {
       insightBody.appendChild(heading);
       const note = document.createElement("p");
       note.className = "compiled-planning-note";
-      note.textContent = "These AI-proposed Insights were retained for review but were not acquired by this deterministic build because the authoritative progression did not schedule them. No Insight is implied by this list.";
+      note.textContent = "The AI also suggested these Insights, but the character has no slot for them. They were not taken.";
       insightBody.appendChild(note);
       const grid = document.createElement("div");
       grid.className = "compiled-record-grid";
@@ -1687,7 +1690,7 @@ function renderCompiledOwnerStages(run = guidedRun) {
       }, {kind: "proposal", showDescription: true}));
       insightBody.appendChild(grid);
     } else {
-      appendCompiledEmpty(insightBody, "No source-backed Insights were acquired in this compiled candidate. The Factory did not substitute the planning catalogue for the character result.");
+      appendCompiledEmpty(insightBody, "This character took no Insights.");
     }
   } else {
     const heading = document.createElement("h4");
@@ -1708,7 +1711,7 @@ function renderCompiledOwnerStages(run = guidedRun) {
   }
 
   if (!aspects.length && !talents.length && !automatic.length) {
-    appendCompiledEmpty(aspectBody, "No acquired Aspects, Talents, or automatic abilities are projected in this compiled candidate.");
+    appendCompiledEmpty(aspectBody, "This character has no Aspects or Talents.");
   } else {
     const groups = new Map();
     function addToGroup(key, name, row, bucket) {
@@ -1748,7 +1751,7 @@ function renderCompiledOwnerStages(run = guidedRun) {
           appendCompiledRecord(grid, row.canonical_aspect_id ? {...row, aspect: group.name} : row, {kind});
         }
       }
-      if (!grid.childElementCount) appendCompiledEmpty(grid, "No associated source-backed records are listed for this group.");
+      if (!grid.childElementCount) appendCompiledEmpty(grid, "Nothing listed for this group.");
       details.appendChild(grid);
       aspectBody.appendChild(details);
     }
@@ -1782,15 +1785,15 @@ function renderGuidedResponseProcessing(run = guidedRun, phase = "idle") {
   const parserFailure = diagnostic?.boundary === "JSON_PARSING" || diagnostic?.code === "CG1_PLAN_JSON_INVALID";
   const serverEvidenceVisible = !["selected", "submitting"].includes(phase);
   const stageDefinitions = [
-    ["SOURCE_TRANSPORT", "Response uploaded and received", "The source is only selected locally until you choose Build Complete Candidate; server receipt appears after upload."],
-    ["JSON_PARSING", "JSON syntax parsed", "The Factory first parses the uploaded bytes as JSON."],
+    ["SOURCE_TRANSPORT", "Response uploaded and received", "The file is picked but not sent. Choose Build Character to send it."],
+    ["JSON_PARSING", "JSON syntax parsed", "Checking that the file can be read."],
     ["RESPONSE_SHAPE", "Response shape checked", "The parsed value must use the accepted complete-response object shape."],
-    ["RESPONSE_SCHEMA", "Response schema checked", "Stable IDs, acquisition intent, and bounded choices must match the frozen response contract."],
-    ["REQUEST_BINDING", "Bound to this exact request", "The response request hash must match the sealed request currently on screen."],
-    ["SEMANTIC_AUTHORITY", "Selection intent checked", "The Factory checks that the response only asks for choices offered by the frozen authority."],
-    ["LEGALITY", "Legality checked", "Paths, Path-owned Subpaths, Method access, Foundation, and other legal boundaries are checked."],
-    ["AI_CORRECTION", "AI correction required", "Response-authored mechanical omissions or illegal selections return to the same AI for correction."],
-    ["COMPILATION", "Compiled twice for review", "Two isolated server-owned builds create the review candidate and compare their deterministic results."],
+    ["RESPONSE_SCHEMA", "Answer has the right shape", "Every choice has to be filled in the way the build asked for it."],
+    ["REQUEST_BINDING", "Answer belongs to this build", "An answer written for another build does not fit here."],
+    ["SEMANTIC_AUTHORITY", "Selection intent checked", "The answer may only use choices the rules offered."],
+    ["LEGALITY", "Legality checked", "Paths, Subpaths, Method and Foundation are checked against the rules."],
+    ["AI_CORRECTION", "AI correction required", "Missing or illegal choices go back to the same AI to be corrected."],
+    ["COMPILATION", "Compiled twice for review", "The character is built twice and both results have to match."],
   ];
   const order = stageDefinitions.map(([key]) => key);
   const rawDiagnosticStage = diagnostic?.boundary || diagnostic?.stage || diagnostic?.category || "";
@@ -1814,8 +1817,8 @@ function renderGuidedResponseProcessing(run = guidedRun, phase = "idle") {
       if (key === "JSON_PARSING" && parserFailure) detail = "The response could not be parsed as JSON. Choose a corrected response file.";
       else if (key === "RESPONSE_SHAPE" || key === "RESPONSE_SCHEMA") detail = diagnostic?.message || "JSON was parsed, but the response shape was not accepted. This is not a malformed-JSON result.";
       else if (diagnostic?.message) detail = ownerDiagnosticMessage(diagnostic, description);
-    } else if (itemState === "active") detail = key === "SOURCE_TRANSPORT" ? "Reading the selected response source…" : "Validating the response through the server-owned pipeline…";
-    else if (phase === "selected" && index === 0) detail = "Selected locally. Choose Build Complete Candidate to upload it to the Factory.";
+    } else if (itemState === "active") detail = key === "SOURCE_TRANSPORT" ? "Reading the selected response source…" : "Checking the answer…";
+    else if (phase === "selected" && index === 0) detail = "File picked. Choose Build Character to send it.";
     const marker = document.createElement("span");
     marker.className = `response-processing-marker ${itemState}`;
     marker.textContent = itemState === "success" ? "✓" : itemState === "error" ? "!" : itemState === "active" ? "…" : "·";
@@ -1827,7 +1830,7 @@ function renderGuidedResponseProcessing(run = guidedRun, phase = "idle") {
     item.append(marker, copy);
     list.appendChild(item);
   }
-  if (ready) state.textContent = "Ready for owner review";
+  if (ready) state.textContent = "Ready for your review";
   else if (failedIndex >= 0) state.textContent = parserFailure ? "Parsing failed" : `${friendlyLabel(failedStage)} needs attention`;
   else if (phase === "submitting") state.textContent = "Processing response…";
   else if (sourceSelected) state.textContent = "File selected — ready to import";
@@ -1898,12 +1901,12 @@ function renderGuidedCandidateGMAuthoring() {
   const message = document.getElementById("guidedCandidateGMAuthoringStatus");
   if (message) {
     message.textContent = state.loading
-      ? "Working through the server-owned candidate GM path…"
+      ? "Working on the GM notes…"
       : approved
-        ? "The candidate GM workspace is owner-approved. Use Retry Local Build to bind it through the normal scratch and live gates."
+        ? "You approved the GM notes. Choose Build again without AI to add them."
         : authored
-          ? "A source-bound GM receipt is ready for review. Issue a challenge only after inspecting the evidence below."
-          : "A staged candidate exists, but no GM receipt has been authored yet.";
+          ? "The GM notes are ready. Read them below before you start the approval."
+          : "The character is built, but the GM notes are not written yet.";
     message.classList.toggle("success", approved);
     message.classList.toggle("error", false);
   }
@@ -2115,11 +2118,11 @@ function categoryMaximum(category) {
 }
 
 function categoryAvailabilityText(category) {
-  if (!category || category.status !== "offered") return category?.blocked_message || "No verified choices are installed for this section yet.";
+  if (!category || category.status !== "offered") return category?.blocked_message || "There is nothing to choose here yet.";
   const maximum = categoryMaximum(category);
   return maximum === null
-    ? `${category.choices.length} verified choices available; choose any number of valid priorities.`
-    : `${category.choices.length} verified choices available; lock up to ${maximum}.`;
+    ? `${category.choices.length} choices; choose any number of valid priorities.`
+    : `${category.choices.length} choices. Pick up to ${maximum}.`;
 }
 
 function planningIsEditable() {
@@ -2179,7 +2182,7 @@ function renderOwnerLockSummary() {
     ownerDetailPathSummary: `${pathCount} of 3 locked`,
     ownerDetailInsightSummary: `${insightCount} priorit${insightCount === 1 ? "y" : "ies"}`,
     ownerDetailaspectsummary: `${aspectCount} priorit${aspectCount === 1 ? "y" : "ies"}`,
-    ownerDetailFreezeSummary: planningIsEditable() ? "Choices can be edited" : "Frozen in server request",
+    ownerDetailFreezeSummary: planningIsEditable() ? "Choices can be edited" : "Locked in for this build",
   };
   for (const [id, text] of Object.entries(values)) {
     const node = document.getElementById(id);
@@ -2221,7 +2224,7 @@ function renderPlanningFreeze() {
   const editor = document.getElementById("guidedBriefEditor");
   if (editor) editor.hidden = !guidedBriefEdit?.locks;
   const buildButton = document.getElementById("guidedBuildButton");
-  if (buildButton) buildButton.textContent = guidedBriefEdit ? "Build from edited brief" : "Create project and choose AI route →";
+  if (buildButton) buildButton.textContent = guidedBriefEdit ? "Build from edited brief" : "Continue to building";
   renderOwnerLockSummary();
 }
 
@@ -2286,7 +2289,7 @@ function setCreationMode(mode) {
   const sheetPanel = document.getElementById("characterSheetPanel");
   const detailDisclosure = document.getElementById("ownerCustomizationDetails");
   if (sheetPanel) sheetPanel.hidden = productionOwnerShellReady ? true : !detailed;
-  if (detailDisclosure && detailed) detailDisclosure.open = true;
+  if (detailDisclosure) detailDisclosure.open = detailed;
   for (const [id, active] of [["builderModeQuick", !detailed], ["builderModeDetailed", detailed]]) {
     const button = document.getElementById(id);
     button.classList.toggle("active", active);
@@ -2306,7 +2309,7 @@ function optionLabel(choice) {
   return `${choice.name}${insightType}${minimum}${accessLabel}`;
 }
 
-function populateSheetSelect(select, category, promptText = "Auto — let the Factory choose") {
+function populateSheetSelect(select, category, promptText = "Let the Factory choose") {
   const priorValue = select.value;
   const choicesOverride = arguments.length > 3 ? arguments[3] : null;
   clearNode(select);
@@ -2316,7 +2319,7 @@ function populateSheetSelect(select, category, promptText = "Auto — let the Fa
   select.appendChild(automatic);
   if (!category || category.status !== "offered") {
     select.disabled = true;
-    automatic.textContent = "Auto — authority not installed yet";
+    automatic.textContent = "Not available yet";
     return;
   }
   select.disabled = false;
@@ -2329,7 +2332,7 @@ function populateSheetSelect(select, category, promptText = "Auto — let the Fa
     option.textContent = preferenceBlocked
       ? `${choice.name} — unavailable: ${choice.unavailable_reason || "not creator-ready"}`
       : initialMethodBlocked
-        ? `${choice.name} — unavailable: ${choice.initial_creation_unavailable_reason || "requires post-creation acquisition authority"}`
+        ? `${choice.name} (not available: ${choice.initial_creation_unavailable_reason || "can only be learned after creation"})`
         : optionLabel(choice);
     option.title = choice.unavailable_reason || choice.initial_creation_unavailable_reason || choice.description || choice.name;
      option.disabled = preferenceBlocked || initialMethodBlocked;
@@ -2349,7 +2352,7 @@ function populateSheetSelect(select, category, promptText = "Auto — let the Fa
           option.textContent = preferenceBlocked
             ? `${choice.name} — unavailable: ${choice.unavailable_reason || "not creator-ready"}`
             : initialMethodBlocked
-              ? `${choice.name} — unavailable: ${choice.initial_creation_unavailable_reason || "requires post-creation acquisition authority"}`
+              ? `${choice.name} (not available: ${choice.initial_creation_unavailable_reason || "can only be learned after creation"})`
               : optionLabel(choice);
           option.title = choice.unavailable_reason || choice.initial_creation_unavailable_reason || choice.description || choice.name;
           option.disabled = preferenceBlocked || initialMethodBlocked;
@@ -2384,7 +2387,7 @@ function renderOwnerMethodCompatibility() {
   const host = document.getElementById("ownerCompatibleMethods");
   const status = document.getElementById("ownerMethodCompatibilityStatus");
   const count = document.getElementById("ownerPathRequirementSummary");
-  if (count) count.textContent = `${selectedPathIds().length} of 3 requirements selected`;
+  if (count) count.textContent = `${selectedPathIds().length} of 3 chosen`;
   if (!host || !status) return;
   clearNode(host);
   const state = methodCompatibility.state;
@@ -2404,7 +2407,7 @@ function renderOwnerMethodCompatibility() {
     return;
   }
   const pendingSummary = document.getElementById("ownerCompatibleMethodsSummary");
-  if (pendingSummary) pendingSummary.textContent = state === "checking" ? "Compatible Methods — checking…" : state === "stale" ? "Compatible Methods — result is stale" : "Compatible Methods — not checked yet";
+  if (pendingSummary) pendingSummary.textContent = state === "checking" ? "Methods that fit: checking…" : state === "stale" ? "Methods that fit: check again" : "Methods that fit: not checked yet";
   if (state !== "accepted" || !methodCompatibility.result) {
     status.textContent = "Compatibility has not been checked.";
     status.dataset.state = "not_checked";
@@ -2412,47 +2415,46 @@ function renderOwnerMethodCompatibility() {
   }
   const methods = methodCompatibility.result.compatible_methods || [];
   status.textContent = methods.length
-    ? `${methods.length} validator-confirmed Method${methods.length === 1 ? "" : "s"} available.`
-    : "No confirmed Method satisfies the current Path requirement. Revise the requirement or leave it open for the legal Method route.";
+    ? `${methods.length} Method${methods.length === 1 ? " fits" : "s fit"} these Paths.`
+    : "No Method fits these Paths. Change the Paths, or leave the Method open.";
   status.dataset.state = methods.length ? "accepted" : "empty";
   const resultDetails = document.getElementById("ownerCompatibleMethodsDetails");
   const resultSummary = document.getElementById("ownerCompatibleMethodsSummary");
-  if (resultSummary) resultSummary.textContent = methods.length ? `Compatible Methods — ${methods.length} confirmed (show or hide)` : "Compatible Methods — none confirmed";
+  if (resultSummary) resultSummary.textContent = methods.length ? `Show the ${methods.length} Methods that fit` : "No Method fits these Paths";
   if (resultDetails) resultDetails.dataset.resultKey = methodCompatibilityKey();
    for (const method of methods) {
      const card = document.createElement("article");
      card.className = "owner-compatible-method";
      const name = document.createElement("strong"); name.textContent = method.name;
-     const paths = document.createElement("small"); paths.textContent = `Confirmed for ${method.supported_paths.join(", ") || "the legal Method route"}.`;
+     const paths = document.createElement("small"); paths.textContent = `Confirmed for ${method.supported_paths.join(", ") || "any Path"}.`;
      const access = document.createElement("div");
      access.className = "method-compatibility-access";
      const direct = document.createElement("small");
      direct.textContent = method.direct_access
-       ? "Direct access: available during initial creation."
-       : "Access required: compatibility does not grant access.";
+       ? "You can start with this Method."
+       : "Your character must first gain access to this Method.";
      const tier = document.createElement("small");
-     tier.textContent = `Access tier: ${method.access_tier || "not published"}.`;
-     const accessText = document.createElement("small");
-     accessText.textContent = method.access_text || method.owner_description || "No additional access text was published.";
+     tier.textContent = `Access: ${method.access_tier ? friendlyLabel(method.access_tier.toLowerCase()) : "not stated"}.`;
+     const accessText = renderCatalogRulesText(method.access_text || method.owner_description || "No more is written about access.");
      access.append(direct, tier, accessText);
      const routes = document.createElement("small");
      const routeOptions = method.owner_route_options || [];
      routes.textContent = routeOptions.length
-       ? `Owner route options: ${routeOptions.map(row => row.label || row.typed_route || row.choice_id).join(", ")}.`
-       : "Owner route options: none published.";
+       ? `Ways to learn it: ${routeOptions.map(row => row.label || row.typed_route || row.choice_id).join(", ")}.`
+       : "No way to learn it is listed.";
      const exact = document.createElement("small");
      const exactConfigurable = method.exact_lock_configurable ?? method.exact_selection_available ?? false;
-     exact.textContent = `Exact lock: ${exactConfigurable ? "configurable" : "not configurable"}.`;
+     exact.textContent = exactConfigurable ? "" : "It cannot be chosen by hand yet.";
       const choose = document.createElement("button");
-      choose.type = "button"; choose.className = "secondary-action"; choose.textContent = "Use this Method";
+      choose.type = "button"; choose.textContent = "Use this Method";
       choose.disabled = !planningIsEditable() || !exactConfigurable;
       choose.title = !planningIsEditable()
         ? PLANNING_FREEZE_MESSAGE
         : exactConfigurable
           ? method.access_required
-            ? "Open the exact Method route controls; a route or evidence is still required before compilation."
-            : "Lock this confirmed Method into the new project."
-          : "This compatible Method has no exact owner route that can be configured, so it remains unavailable.";
+            ? "Choose this Method, then say how the character learned it."
+            : "Use this Method for the new character."
+          : "This Method fits, but it cannot be set up yet, so it is not available.";
       choose.addEventListener("click", () => {
         if (!guardPlanningMutation()) return;
        const select = document.getElementById("sheetMethod");
@@ -2577,8 +2579,8 @@ function renderPathChoices(savedPicks) {
   const selected = selectedSet("path_choice");
    const maximum = Number(category.max ?? 3);
   const lockSummary = document.createElement("small");
-  lockSummary.className = "path-lock-summary";
-  lockSummary.textContent = `${selected.size} of ${maximum} Path locks selected`;
+  lockSummary.className = "field-help";
+  lockSummary.textContent = `${selected.size} of ${maximum} Paths chosen`;
   host.appendChild(lockSummary);
   for (const choice of category.choices || []) {
      const label = document.createElement("label");
@@ -2615,7 +2617,7 @@ function renderPathChoices(savedPicks) {
     };
      const copy = document.createElement("span");
      const name = document.createElement("strong"); name.textContent = choice.name;
-     const state = document.createElement("small"); state.textContent = input.checked ? "Advancing · attainment pending" : "Dormant · starts at level 0";
+     const state = document.createElement("small"); state.textContent = input.checked ? "Advancing, level not set yet" : "Dormant, starts at level 0";
      copy.append(name, state);
      label.append(input, copy);
      host.appendChild(label);
@@ -2789,7 +2791,7 @@ function insightChoiceMatches(choice, filters) {
 }
 
 function insightDisabledReason(choice) {
-  if (choice?.planning_priority_available === false) return choice.unavailable_reason || "This Insight is not available as an owner planning priority.";
+  if (choice?.planning_priority_available === false) return choice.unavailable_reason || "This Insight cannot be put on the wish list.";
   if (choice?.initial_creation_selectable === false) return choice.initial_creation_unavailable_reason || "This Insight is not selectable during initial creation.";
   return "";
 }
@@ -2826,7 +2828,7 @@ function appendInsightBrowseCard(host, choice, selected) {
   action.dataset.planningMutator = "true";
   action.disabled = Boolean(disabledReason) || !planningIsEditable();
   action.textContent = selected ? "Remove priority" : "Add priority";
-  action.title = !planningIsEditable() ? PLANNING_FREEZE_MESSAGE : disabledReason || "This records a planning priority only; the Factory decides legal acquisition.";
+  action.title = !planningIsEditable() ? PLANNING_FREEZE_MESSAGE : disabledReason || "This is a wish. The rules decide whether the character can take it.";
   action.setAttribute("aria-label", `${action.textContent} ${choice.name}`);
   action.setAttribute("aria-pressed", String(selected));
   action.onclick = () => {
@@ -2841,7 +2843,7 @@ function appendInsightBrowseCard(host, choice, selected) {
   details.append(heading, description, scope);
   card.appendChild(details);
   if (disabledReason) {
-    const reason = document.createElement("small"); reason.className = "disabled-reason"; reason.textContent = `Unavailable: ${disabledReason}`; card.appendChild(reason);
+    const reason = document.createElement("small"); reason.className = "field-help"; reason.textContent = `Unavailable: ${disabledReason}`; card.appendChild(reason);
   }
   card.appendChild(action);
   host.appendChild(card);
@@ -2866,7 +2868,7 @@ function renderInsightCards(choices, all, preserveVisible = false) {
   });
   for (const [group, groupRows] of Array.from(groups.entries()).sort(([left], [right]) => (INSIGHT_GROUP_LABELS[left] || left).localeCompare(INSIGHT_GROUP_LABELS[right] || right))) {
     const section = document.createElement("section"); section.className = "insight-category-group";
-    const heading = document.createElement("h5"); heading.textContent = `${INSIGHT_GROUP_LABELS[group] || "Other / needs authority"} (${choices.filter(choice => insightGroupId(choice) === group).length})`;
+    const heading = document.createElement("h5"); heading.textContent = `${INSIGHT_GROUP_LABELS[group] || "Other"} (${choices.filter(choice => insightGroupId(choice) === group).length})`;
     section.appendChild(heading);
     const subgroupMap = new Map();
     for (const choice of groupRows) {
@@ -2976,7 +2978,7 @@ function renderInsightAuthorityDetail() {
   const aspectMap = new Map((categoryFor("aspect_priorities")?.choices || []).map(row => [row.choice_id, row.name]));
   const facets = insightAspectFacetIds(choice).map(id => aspectMap.get(id) || id);
   const scope = path ? ` Path group: ${path}.` : facets.length ? ` Aspect facet: ${facets.join(", ")}.` : "";
-  host.textContent = `Category: ${group}.${scope} Requirements: ${authority.prerequisites || "None"}. ${authority.preference_only ? "This is a planning preference; it does not grant anything by itself." : ""}`;
+  host.textContent = `${group}.${scope} Requirements: ${authority.prerequisites || "none"}. ${authority.preference_only ? "This is a wish; it grants nothing by itself." : ""}`;
 }
 
 function setMethodPathAuthorityNotice(message = "", isError = false) {
@@ -2999,8 +3001,8 @@ async function refreshMethodPathChoices({announce = false, preserve = true, save
   renderOwnerMethodCompatibility();
   populateMethodPlanning();
   setMethodPathAuthorityNotice(previousPaths.length
-    ? `${previousPaths.length} Path lock${previousPaths.length === 1 ? "" : "s"} selected. Check the Factory for confirmed Methods.`
-    : "0 Path locks: the legal Method route may choose the advancing Paths. Add up to three locks when you want to require them.");
+    ? `${previousPaths.length} Path lock${previousPaths.length === 1 ? "" : "s"} chosen. Look up the Methods that fit.`
+    : "No Paths chosen: the Method decides which Paths advance. Pick up to three if you want to decide yourself.");
   refreshPathSubpathChoices({announce, preferredValues: preserve ? previousSubpaths : []});
   await requestMethodCompatibility(savedMethod);
 }
@@ -3021,7 +3023,7 @@ function refreshPathSubpathChoices({announce = false, preferredValue = null, pre
     option.disabled = true;
     subpathSelect.appendChild(option);
     const notice = document.getElementById("sheetSubpathAuthorityNotice");
-    if (notice) notice.textContent = "0 of 0 Path-owned Subpaths selected. Select a Path to browse its owned Subpaths or Traditions.";
+    if (notice) notice.textContent = "Choose a Path to see its Subpaths or Traditions.";
     return;
   }
   const oldValues = preferredValues !== null
@@ -3116,16 +3118,16 @@ function refreshPathSubpathChoices({announce = false, preferredValue = null, pre
     selected.clear();
     for (const choiceId of next) selected.add(choiceId);
     if (dropped.length) {
-      setGuidedStatus("Only one Subpath or Tradition can be bound to each selected Path; the duplicate binding was cleared.", true);
+      setGuidedStatus("Each Path can have only one Subpath or Tradition, so the extra one was removed.", true);
     }
     refreshPathSubpathChoices({announce: false});
     evaluateGuidedReadiness();
   };
   const notice = document.getElementById("sheetSubpathAuthorityNotice");
-  if (notice) notice.textContent = `${selected.size} of ${pathIds.length} Path-owned Subpath${pathIds.length === 1 ? "" : "s"} selected.${pathIds.length ? "" : " Select a Path to browse its owned Subpaths or Traditions."}`;
+  if (notice) notice.textContent = `${selected.size} of ${pathIds.length} Subpaths or Traditions chosen.${pathIds.length ? "" : " Choose a Path to see them."}`;
   renderAcquisitionChoices();
   if (announce && oldValues.some(choiceId => !allowed.has(choiceId))) {
-    setGuidedStatus("A previous Subpath binding no longer belongs to a selected Path, so it was cleared.", true);
+    setGuidedStatus("A Subpath was removed because its Path is no longer chosen.", true);
   }
 }
 
@@ -3258,7 +3260,7 @@ function removeSheetAspect(aspectId) {
     setAspectTalentNotice(`Removed ${selectedTalentNames(result.removed_talent_ids).join(", ")} because no remaining selected Aspect supports ${result.removed_talent_ids.length === 1 ? "it" : "them"}.`);
   } else {
     const aspect = choiceFor("aspect_priorities", aspectId);
-    setAspectTalentNotice(`${aspect?.canonical_name || aspect?.name || "Aspect"} removed. No selected Talent became orphaned.`);
+    setAspectTalentNotice(`${aspect?.canonical_name || aspect?.name || "Aspect"} removed. Your Talents are unchanged.`);
   }
   renderAspectTalentWorkspace();
 }
@@ -3292,21 +3294,21 @@ function canonicalTalentAvailability(talent) {
     return {
       selectable: true,
       status: "Restricted initial-creation priority",
-      reason: "This records initial-creation intent only. Exact provenance is recorded only if Stage 2 legally acquires the Talent; post-creation mutation still requires exact evidence."
+      reason: "This is a wish for the new character. The rules decide whether it gets the Talent."
     };
   }
   const minimum = Number.isInteger(talent.minimum_cl) ? talent.minimum_cl : null;
   if (!talent.creator_selectability_can_be_evaluated_safely) {
     return {
       selectable: true,
-      status: "Priority available; acquisition unresolved",
-      reason: talent.unresolved_reason || "The natural-language prerequisite remains unresolved for acquisition. The priority does not grant the Talent."
+      status: "Can be a wish; check the requirement",
+      reason: talent.unresolved_reason || "The Factory cannot check this requirement by itself. Putting it on the wish list does not grant the Talent."
     };
   }
   if (minimum !== null) {
-    return {selectable: true, status: "Priority available", reason: `Earliest known acquisition is CL ${minimum}; local Stage 2 authority must schedule it legally.`};
+    return {selectable: true, status: "Priority available", reason: `Can be learned from CL ${minimum}.`};
   }
-  return {selectable: true, status: "Priority available", reason: "This records planning direction only; local Stage 2 authority decides legal acquisition."};
+  return {selectable: true, status: "Priority available", reason: "This is a wish. The rules decide whether the character can learn it."};
 }
 
 // Server-rendered record HTML escapes all prose; controls remain ordinary DOM.
@@ -3330,7 +3332,7 @@ function appendTalentToggle(host, talent, selected, aspectContext = null) {
     ["Owning Aspect", talent.owning_canonical_aspect_name || talent.owning_canonical_aspect_id || "Unresolved"],
     ["Earliest known CL", Number.isInteger(talent.minimum_cl) ? `CL ${talent.minimum_cl}` : "No exact minimum recorded"],
     ["Prerequisite", talent.raw_prerequisite_prose || talent.unresolved_reason || (talent.typed_constraints || []).map(row => row.kind).join(", ") || "No additional exact prerequisite recorded"],
-    ["Creator state", talent.creator_ready ? "Creator-ready for exact acquisition validation" : (talent.creator_selectability_can_be_evaluated_safely ? "Acquisition requires Stage 2 validation" : "Unresolved for acquisition")],
+    ["Creator state", talent.creator_ready ? "Ready to use" : (talent.creator_selectability_can_be_evaluated_safely ? "Checked when the character is built" : "Requirement not checked")],
     ["Restriction", talent.restricted ? "Restricted" : "Not restricted"]
   ];
   for (const [label, value] of metaRows) {
@@ -3367,7 +3369,7 @@ function aspectBaseAbilities(aspect) {
 function aspectProjectionWarning(aspect, baseAbilities) {
   const explicit = aspect?.projection_warning || aspect?.projection_error || aspect?.owner_projection_warning;
   if (typeof explicit === "string" && explicit.trim()) return explicit.trim();
-  if (!baseAbilities.length) return "Base-ability projection is not available in the installed source for this Aspect.";
+  if (!baseAbilities.length) return "The base abilities of this Aspect are not available.";
   return "";
 }
 
@@ -3400,7 +3402,7 @@ function appendAspectBrowseCard(host, aspect, selected, acquiredIds, index) {
   explanation.append(explanationSummary, explanationPanel);
   const talentCount = aspectTalentLogic.talentIdsForAspect(index, aspect.choice_id).length;
   const meta = document.createElement("small");
-  meta.textContent = `${talentCount} child Talent${talentCount === 1 ? "" : "s"} · ${acquired ? "acquired result" : selected ? "planning preference only" : "not selected"}`;
+  meta.textContent = `${talentCount} Talent${talentCount === 1 ? "" : "s"} · ${acquired ? "this character has it" : selected ? "priority" : "not chosen"}`;
   const warning = aspectProjectionWarning(aspect, baseAbilities);
   let warningNode = null;
   if (warning) {
@@ -3414,8 +3416,8 @@ function appendAspectBrowseCard(host, aspect, selected, acquiredIds, index) {
   action.title = !planningIsEditable()
     ? PLANNING_FREEZE_MESSAGE
     : unavailable ? (aspect.unavailable_reason || "This Aspect is not available as a planning priority.")
-      : acquired ? "This Aspect is already present in the validated candidate; planning does not grant it again."
-        : "Record this Aspect as a planning priority. It does not acquire the Aspect by itself.";
+      : acquired ? "The character already has this Aspect."
+        : "Aim for this Aspect. The build takes it if the rules allow.";
   action.setAttribute("aria-label", `${action.textContent} ${displayName}`);
   action.onclick = () => {
     if (!guardPlanningMutation()) return;
@@ -3477,7 +3479,7 @@ function renderAspectTalentWorkspace() {
     if (!aspectIds.length) {
       const empty = document.createElement("p");
       empty.className = "aspect-empty-state";
-      empty.textContent = "No Aspect priority selected. Unavailable zero-talent Aspects remain visible in the list with an exact reason but cannot be added.";
+      empty.textContent = "No Aspect priority selected. An Aspect without Talents shows why it cannot be added.";
       aspectHost.appendChild(empty);
     }
     const acquiredIds = acquiredAspectIds();
@@ -3511,7 +3513,7 @@ function renderAspectTalentWorkspace() {
       associated.className = "aspect-card-talents";
       const baseAbilities = aspect.resolved_automatic_base_abilities || aspect.automatic_base_abilities || [];
       const acquired = acquiredIds.has(aspectId);
-      associated.textContent = `${acquired ? "Acquired result" : "Planning priority only"} — ${acquired ? "this card reflects a validated Aspect;" : "it does not acquire an Aspect or consume a grant;"} child Talent priorities: ${selectedForAspect.length ? selectedTalentNames(selectedForAspect).join(", ") : "none"}. Automatic base abilities cost no slot; free and ordinary Talent acquisition remains Factory-derived.`;
+      associated.textContent = `${acquired ? "The character has this Aspect." : "On the wish list."} Talents wished for: ${selectedForAspect.length ? selectedTalentNames(selectedForAspect).join(", ") : "none"}. Base abilities come with the Aspect and cost no slot.`;
       const grants = document.createElement("ul"); grants.className = "automatic-base-abilities";
       for (const ability of baseAbilities) {
         const item = document.createElement("li");
@@ -3531,12 +3533,12 @@ function renderAspectTalentWorkspace() {
         const technicalFields = document.createElement("dl"); technicalFields.className = "base-ability-fields";
         for (const [term, value] of [
           ["Base ability ID", ability.base_ability_id],
-          ["Component hash", ability.component_hash || ability.source_component_sha256 || ability.source_hash],
+          ["Component ID check", ability.component_hash || ability.source_component_sha256 || ability.source_hash],
           ["Record commitment", ability.record_commitment_sha256 || ability.commitment_sha256],
-          ["Factory routing", ability.factory_routing],
+          ["Used by", ability.factory_routing],
           ["Source section / path", ability.source_reference?.source_section || ability.source_reference?.source_path || ability.source_reference?.path],
           ["Source anchor", ability.source_reference?.source_anchor || ability.source_reference?.anchor],
-          ["Owner ruling", ability.owner_ruling_id || ability.ruling_id],
+          ["Table ruling", ability.owner_ruling_id || ability.ruling_id],
         ]) {
           if (value === null || value === undefined || value === "") continue;
           const dt = document.createElement("dt"); dt.textContent = term;
@@ -3577,8 +3579,8 @@ function renderAspectTalentWorkspace() {
     if (panelTitle) panelTitle.textContent = `Talents for ${activeName}`;
     const coverage = index.per_aspect_coverage?.[activeSheetAspectId] || {};
     if (message) message.textContent = coverage.selectable_talent_count === 0
-      ? (coverage.unavailable_reason || "Not currently creator-ready — no canonical selectable talent authority")
-      : "Canonical published Talents are shown as planning priorities. Current CL does not disable a priority; acquisition remains fail-closed in Stage 2.";
+      ? (coverage.unavailable_reason || "Not available yet: it has no Talents to choose")
+      : "Pick the Talents you would like. You can also wish for ones above the current level.";
     if (search) search.disabled = false;
     const query = String(search?.value || "").trim().toLowerCase();
     const talentMap = new Map((talentCategory?.choices || []).map(choice => [choice.choice_id, choice]));
@@ -3611,7 +3613,7 @@ function renderAspectTalentWorkspace() {
       empty.textContent = query
         ? "No source-authorized Talent matches this search."
         : (coverage.selectable_talent_count === 0
-          ? "Authority gap: no source-confirmed selectable Talent is available for this Aspect."
+          ? "This Aspect has no Talents to choose yet."
           : "No source-authorized Talent is available for this Aspect.");
       optionsHost.appendChild(empty);
     }
@@ -3637,11 +3639,11 @@ function renderAspectTalentWorkspace() {
       if (talent) {
         label.textContent = talent.canonical_name || talent.name;
       } else if (legacy) {
-        label.textContent = `${legacy.name || talentId} — needs review (${legacy.source_role || "unresolved source role"})`;
+        label.textContent = `${legacy.name || talentId} (needs a new choice)`;
         chip.title = `${legacy.finding || "This saved row is no longer a selectable Talent."} ${legacy.resolution || ""}`.trim();
       } else {
         label.textContent = `${talentId} — unavailable; preserved without substitution`;
-        chip.title = "This saved ID is not present in the current selectable authority. No replacement was inferred.";
+        chip.title = "This saved choice no longer exists in the rules. Pick another one.";
       }
       const remove = document.createElement("button");
      remove.type = "button";
@@ -3660,12 +3662,12 @@ function renderAspectTalentWorkspace() {
 
   const audit = index.audit || {};
   const talentHelp = document.getElementById("sheetTalentHelp");
-  if (talentHelp) talentHelp.textContent = `${audit.talent_count || 0} canonical Talents are accounted for exactly once. Priorities consume no grant or slot; restricted content remains unavailable.`;
+  if (talentHelp) talentHelp.textContent = `${audit.talent_count || 0} Talents to choose from. Wishes cost nothing.`;
   const aspectHelp = document.getElementById("sheetAspectHelp");
   if (aspectHelp) {
     const unavailable = (aspectCategory?.choices || []).filter(choice => choice.planning_priority_available === false).length;
      const maximum = categoryMaximum(aspectCategory);
-     aspectHelp.textContent = `${audit.aspect_count || aspectCategory?.choices?.length || 0} canonical Aspects; ${unavailable} are not creator-ready because they have no legal free-talent authority. ${maximum === null ? "There is no fixed priority cap." : `The installed authority allows up to ${maximum} priorities.`}`;
+     aspectHelp.textContent = `${audit.aspect_count || aspectCategory?.choices?.length || 0} Aspects; ${unavailable} cannot be chosen yet because they have no free Talent. ${maximum === null ? "Wish for as many as you like." : `Wish for up to ${maximum}.`}`;
   }
 
   const unassignedIds = aspectTalentLogic.uniqueIds(index.unassigned_talent_ids || []);
@@ -3754,7 +3756,7 @@ function addSheetChoice(slotId, requestedChoiceId = null) {
   }
    const choice = choiceFor(slotId, choiceId);
   if (slotId === "aspect_priorities" && choice?.planning_priority_available === false) {
-    setGuidedStatus(`${choice.name} cannot be prioritized: ${choice.unavailable_reason || "not creator-ready"}`, true);
+    setGuidedStatus(`${choice.name} cannot be chosen: ${choice.unavailable_reason || "not creator-ready"}`, true);
     select.focus();
     return;
   }
@@ -3783,7 +3785,7 @@ function setAbilitySelectState(message) {
 function populateAbilitySelects() {
   const pointBuy = characterBuilderOptions?.point_buy;
   if (!pointBuy) {
-    setAbilitySelectState("Verified choices unavailable");
+    setAbilitySelectState("Choices not available");
     return;
   }
   for (const select of document.querySelectorAll("[data-ability]")) {
@@ -3890,6 +3892,7 @@ function restoreGuidedForm(locks, fallbackName = "") {
   document.getElementById("guidedSeed").value = locks["character_creation.autogen_seed"] || "";
   const gear = new Set(locks["character_sheet.gear_preferences"] || []);
   for (const option of document.getElementById("guidedGear")?.options || []) option.selected = gear.has(option.value);
+  document.getElementById("guidedExtras").open = Boolean(gear.size || ["guidedSeed", "guidedSource"].some(id => document.getElementById(id).value));
   restoreCharacterSheet(locks);
 }
 
@@ -3969,7 +3972,7 @@ function syncFoundationAvailability() {
 
 async function loadCharacterBuilderOptions() {
   const status = document.getElementById("sheetOptionsStatus");
-  setAbilitySelectState("Loading verified choices…");
+  setAbilitySelectState("Loading the choices…");
   try {
     characterBuilderOptions = await api("/api/character-builder/options");
     populateAbilitySelects();
@@ -4017,7 +4020,7 @@ async function loadCharacterBuilderOptions() {
       option.textContent = `${option.textContent.split(" (")[0]} (${filterCounts.get(option.value) || 0})`;
     }
     const insightHelp = document.getElementById("sheetInsightHelp");
-    if (insightHelp) insightHelp.textContent = `${insightChoices.length} ordinary Insights are available. Background-Origin Insights remain separate and are not mixed into this browser. Filter Path groups or Aspect facets when useful.`;
+    if (insightHelp) insightHelp.textContent = `${insightChoices.length} Insights to choose from. The Insight from your Background is chosen above.`;
     insightFilter.onchange = renderInsightBrowser;
     document.getElementById("sheetInsightHierarchyFilter").onchange = renderInsightBrowser;
     document.getElementById("sheetInsightAspectFilter").onchange = renderInsightBrowser;
@@ -4034,18 +4037,18 @@ async function loadCharacterBuilderOptions() {
     const ordinaryInsightCount = insightChoices.filter(choice => choice.insight_authority?.authority_type !== "Background-Origin").length;
     const backgroundOriginCount = (categoryFor("origin_insight_choice")?.choices || []).filter(choice => choice.insight_authority?.authority_type === "Background-Origin").length;
     const automaticAspectComponentCount = counts.resolved_automatic_base_components ?? counts.automatic_base_components ?? 0;
-     status.textContent = `${counts.canonical_aspects || 0} canonical Aspects, ${counts.canonical_talents || 0} canonical Talents, and ${automaticAspectComponentCount} automatic Aspect components loaded. ${ordinaryInsightCount} ordinary Insights and ${backgroundOriginCount} separate Background-Origin Insights are available. ${counts.zero_talent_aspects || 0} zero-talent Aspects are explicitly unavailable in character creation.${blocked.length ? ` Auto remains required for: ${blocked.join(", ")}.` : ""}`;
+     status.textContent = `${counts.canonical_aspects || 0} Aspects, ${counts.canonical_talents || 0} Talents and ${ordinaryInsightCount + backgroundOriginCount} Insights to choose from.${blocked.length ? ` Left to the Factory: ${blocked.join(", ")}.` : ""}`;
      const insightCount = document.getElementById("ownerInsightCount");
      if (insightCount) insightCount.textContent = `${ordinaryInsightCount} ordinary · ${backgroundOriginCount} Background-Origin separate`;
      const aspectCount = document.getElementById("ownerAspectCount");
-     if (aspectCount) aspectCount.textContent = `${counts.canonical_aspects || 0} canonical Aspects · no planning cap`;
+     if (aspectCount) aspectCount.textContent = `${counts.canonical_aspects || 0} Aspects, no limit`;
      const diagnosticsCatalog = document.getElementById("diagnosticsCatalogState");
      if (diagnosticsCatalog) diagnosticsCatalog.textContent = `${ordinaryInsightCount} ordinary Insights · ${backgroundOriginCount} Background-Origin · ${counts.canonical_aspects || 0} Aspects · ${counts.canonical_talents || 0} Talents`;
     updatePointBuySummary();
     evaluateGuidedReadiness();
   } catch (error) {
     characterBuilderOptions = null;
-    setAbilitySelectState("Verified choices unavailable");
+    setAbilitySelectState("Choices not available");
     status.textContent = plainAPIError(error, "The Factory could not load the character-sheet choices.");
     status.classList.add("error");
   }
@@ -4282,7 +4285,7 @@ async function restoreGuidedActiveBuild(projectId = null, runId = null, inspect 
     restoreGuidedForm(locks, active.status === "CLEAN_AND_FINALIZED" ? resolved.identity?.name : "");
     guidedRun = restoredRun;
      applyGuidedExecutionPreference(active.execution_mode, guidedRun);
-    resetGuidedResponseSource("The run was restored from the Factory. If a response file was not submitted, choose it again; the server-side run and diagnostics remain saved.");
+    resetGuidedResponseSource("Your build is back. If you had not sent the answer file yet, choose it again.");
     showScreen("builder", {preserveNavigation: true});
     renderGuidedCandidate(guidedRun);
     hideGuidedStartupRecovery();
@@ -4292,7 +4295,7 @@ async function restoreGuidedActiveBuild(projectId = null, runId = null, inspect 
     return true;
   } catch (error) {
     if (!guidedNavigationIsCurrent(navigationGeneration)) return false;
-    setGuidedStatus(plainAPIError(error, "The active build could not be restored. The server-side run was kept."), true);
+    setGuidedStatus(plainAPIError(error, "The build could not be opened. It is still saved."), true);
     return false;
   }
 }
@@ -4326,8 +4329,9 @@ function renderActiveBuildRecovery(characters = []) {
     return;
   }
   host.hidden = false;
-  const heading = document.createElement("h3"); heading.textContent = "Characters in progress"; host.appendChild(heading);
-  const intro = document.createElement("p"); intro.textContent = "Your progress is saved. You can leave this screen and come back whenever you are ready."; host.appendChild(intro);
+  const disclosure = document.createElement("details"); disclosure.className = "disclosure";
+  const heading = document.createElement("summary"); heading.textContent = `Characters in progress (${recoveries.length})`;
+  disclosure.appendChild(heading); host.appendChild(disclosure);
   for (const recovery of recoveries) {
     const run = recovery.active_run;
     const card = document.createElement("article");
@@ -4368,12 +4372,12 @@ function renderActiveBuildRecovery(characters = []) {
     const technicalIdentity = document.createElement("p"); technicalIdentity.className = "technical-build-identity";
     technicalIdentity.textContent = `Run ${run.run_id} · ${run.status} · Step ${run.owner_stage || run.stage}. ${run.next_legal_action}`;
     const inspectActions = document.createElement("div"); inspectActions.className = "recovery-actions";
-    inspectActions.append(recoveryActionButton("Inspect Build / Errors", () => restoreGuidedActiveBuild(recovery.project_id, run.run_id, true)));
+    inspectActions.append(recoveryActionButton("Look at the build", () => restoreGuidedActiveBuild(recovery.project_id, run.run_id, true)));
     inspectDetails.append(inspectSummary, technicalIdentity, inspectActions);
     card.className = "recovery-row";
     const main = document.createElement("div"); main.className = "recovery-main";
     main.append(title, meta);
-    card.append(main, detail, actions, inspectDetails); host.appendChild(card);
+    card.append(main, detail, actions, inspectDetails); disclosure.appendChild(card);
   }
 }
 
@@ -4381,7 +4385,7 @@ document.getElementById("guidedBriefContinue")?.addEventListener("click", () => 
   setGuidedStep(2);
   setGuidedStatus(guidedBriefEdit
     ? "Change your choices, then start a new build."
-    : "Brief saved in this owner session. Choose zero to three Path requirements; the real project is created when you continue into the AI route.");
+    : "Brief saved for now. Choose up to three Paths, or none. The character is created when you continue to building.");
 });
 document.getElementById("ownerPathsBack")?.addEventListener("click", () => setGuidedStep(1));
 
@@ -4452,7 +4456,7 @@ document.getElementById("guidedCreate").addEventListener("submit", async event =
     if (!chosen.length) chosen = packs.filter(pack => pack.selectable === true && pack.authority === "canonical");
     if (!chosen.length) chosen = packs.filter(pack => pack.selectable === true);
     if (!chosen.length) {
-      throw new Error("No ready-to-use rules were found. This is a Factory setup problem, not something you need to fix.");
+      throw new Error("No rules are installed, so nothing can be chosen here. Install a rules pack under Manage Content.");
     }
     const {working_name: name, concept, autogen_seed: seed} = form;
     const created = await api("/api/character-builder/projects", {
@@ -4462,7 +4466,7 @@ document.getElementById("guidedCreate").addEventListener("submit", async event =
     selectedProject = created.project_id;
     guidedProjectId = created.project_id;
     guidedAutogenSeed = seed || null;
-    guidedProjectLifecycle = created.builder_lifecycle || {persistence_state: "temporary", is_temporary: true, display_label: "Temporary", plain_explanation: "Disappears if abandoned or the Factory closes before you save it."};
+    guidedProjectLifecycle = created.builder_lifecycle || {persistence_state: "temporary", is_temporary: true, display_label: "Temporary", plain_explanation: "Gone when you leave or close the Factory, unless you save it."};
     renderGuidedPersistence();
     const firstCycle = await api(`/api/character-builder/projects/${encodeURIComponent(created.project_id)}/normal-first-cycle-catalog-choice-lock`, {method: "POST", body: "{}"});
     await loadProjects();
@@ -4478,11 +4482,11 @@ document.getElementById("guidedCreate").addEventListener("submit", async event =
      const descriptiveNote = seed
        ? `Seed ${seed} will make every choice, including the name and concept; no AI is used, whichever build button you press.`
        : name || concept ? "Your supplied wording is locked for review." : "Name and Concept are delegated; the AI will propose both for your review.";
-    setGuidedStatus(`${ownerLabel} is temporary and ready. ${descriptiveNote} ${lockedCount} exact ${lockedCount === 1 ? "choice" : "choices"}; ${preferenceCount} planning ${preferenceCount === 1 ? "preference" : "preferences"}; ${acquiredAspectCount} first-cycle ${acquiredAspectCount === 1 ? "Aspect" : "Aspects"} and ${ordinaryTalentCount} ordinary Talent ${ordinaryTalentCount === 1 ? "slot" : "slots"} server-validated and frozen. Choose a complete-character build mode.`);
+    setGuidedStatus(`${ownerLabel} is ready to build. ${descriptiveNote} ${lockedCount} fixed ${lockedCount === 1 ? "choice" : "choices"}, ${preferenceCount} ${preferenceCount === 1 ? "wish" : "wishes"}, ${acquiredAspectCount} starting ${acquiredAspectCount === 1 ? "Aspect" : "Aspects"}, ${ordinaryTalentCount} Talent ${ordinaryTalentCount === 1 ? "slot" : "slots"}. Choose how to build it.`);
      setGuidedStep(3);
      updateGuidedModeUI();
    } catch (error) {
-     setGuidedStatus(plainAPIError(error, "The Factory could not start this character. Send me a screenshot and I will fix it."), true);
+     setGuidedStatus(plainAPIError(error, "The Factory could not start this character. Try again, or restart the Factory."), true);
    } finally {
      if (submit) submit.disabled = !planningIsEditable();
      renderPlanningFreeze();
@@ -4619,7 +4623,7 @@ function evaluateGuidedReadiness() {
     const selectedPaths = selectedPathIds();
     const grantedPathIds = new Set(selectedMethod?.related_choice_ids || []);
     if (selectedMethod && !grantedPathIds.size) {
-      blockers.push({fieldId: "sheetMethod", message: "The selected Cultivation Method grants no legal starting Path for initial creation."});
+      blockers.push({fieldId: "sheetMethod", message: "This Cultivation Method gives no starting Path for a new character."});
     }
     if (selectedMethod && selectedPaths.some(pathId => !grantedPathIds.has(pathId))) {
       blockers.push({fieldId: "sheetPaths", message: "The selected Method must support every selected Path."});
@@ -4641,12 +4645,12 @@ function evaluateGuidedReadiness() {
     if (spent > characterBuilderOptions.point_buy.budget) blockers.push({fieldId: "abilitySTR", message: `Ability locks use ${spent} points; reduce them to ${characterBuilderOptions.point_buy.budget} or fewer.`});
     for (const aspectId of selectedSet("aspect_priorities")) {
       const aspect = choiceFor("aspect_priorities", aspectId);
-      if (!aspect || aspect.planning_priority_available === false) blockers.push({fieldId: "sheetAspectAdd", message: `${aspect?.name || aspectId} cannot be prioritized: ${aspect?.unavailable_reason || "not creator-ready"}`});
+      if (!aspect || aspect.planning_priority_available === false) blockers.push({fieldId: "sheetAspectAdd", message: `${aspect?.name || aspectId} cannot be chosen: ${aspect?.unavailable_reason || "not creator-ready"}`});
     }
     for (const talentId of selectedSet("advancement_skeleton")) {
       const talent = choiceFor("advancement_skeleton", talentId);
-      const state = talent ? canonicalTalentAvailability(talent) : {selectable: false, reason: "not in current canonical authority"};
-      if (!state.selectable) blockers.push({fieldId: "sheetTalentOptions", message: `${talent?.canonical_name || talent?.name || talentId} cannot be prioritized: ${state.reason}`});
+      const state = talent ? canonicalTalentAvailability(talent) : {selectable: false, reason: "no longer in the rules"};
+      if (!state.selectable) blockers.push({fieldId: "sheetTalentOptions", message: `${talent?.canonical_name || talent?.name || talentId} cannot be chosen: ${state.reason}`});
       if (talent?.owning_canonical_aspect_id && !selectedSet("aspect_priorities").has(talent.owning_canonical_aspect_id)) blockers.push({fieldId: "sheetAspectAdd", message: `Prioritize ${talent.owning_canonical_aspect_name} before ${talent.canonical_name || talent.name}.`});
     }
   }
@@ -4766,13 +4770,13 @@ function guidedRunOwnerMessage(run) {
   const ownerDecisions = Array.isArray(owner.decisions) ? owner.decisions : [];
   const ownerBlockers = Array.isArray(owner.blockers) ? owner.blockers : [];
   const blockers = (ownerDecisions.length ? ownerDecisions : ownerBlockers.length ? ownerBlockers : (run.blockers || []))
-    .map(row => ownerDiagnosticMessage(row, "The candidate needs one correction before review."));
+    .map(row => ownerDiagnosticMessage(row, "The character needs one correction first."));
   if (blockers.length) return blockers.join(" ");
   if (run.status === "WAITING_FOR_RESPONSE") return "The complete request is ready. Load one matching response file or paste one complete response.";
-  if (run.status === "PREPARING_REQUEST") return "The Factory is preparing the complete request. The saved run remains available if the screen is changed.";
-  if (run.status === "READY_FOR_REVIEW") return "The complete candidate is ready for your review. No canonical character change has occurred.";
-  if (run.status === "NEEDS_REVIEW") return "The candidate needs review before it can be finalized. No canonical character change has occurred.";
-  if (run.status === "CANCELLED") return "This build was cancelled. No canonical character change was committed.";
+  if (run.status === "PREPARING_REQUEST") return "The Factory is preparing the build. You can leave this page; it is saved.";
+  if (run.status === "READY_FOR_REVIEW") return "The character is ready for your review. It is not saved yet.";
+  if (run.status === "NEEDS_REVIEW") return "The character needs a look before it can be finalized. It is not saved yet.";
+  if (run.status === "CANCELLED") return "This build was cancelled. Nothing was saved.";
   if (run.status === "REVISED") return "A replacement request is ready. Load one response for the revised run.";
   if (run.status === "CLEAN_AND_FINALIZED") return "The character is finalized and ready in Character Sheets.";
   return `The build is ${friendlyLabel(run.status || "unknown")}. Open Developer / Diagnostics for the recorded details.`;
@@ -4823,12 +4827,12 @@ function guidedResponseResultMessage(run) {
   const source = guidedResponseSourceName();
   const prefix = source === "none" ? "The stored response" : `“${source}”`;
   if (diagnostic) {
-    if (diagnostic.stage === "SOURCE_TRANSPORT" || diagnostic.category === "SOURCE_TRANSPORT") return `${prefix} was selected, but the Factory could not accept it at the upload/transport boundary.`;
+    if (diagnostic.stage === "SOURCE_TRANSPORT" || diagnostic.category === "SOURCE_TRANSPORT") return `${prefix} could not be sent to the Factory.`;
     if (diagnostic.boundary === "JSON_PARSING" || diagnostic.code === "CG1_PLAN_JSON_INVALID") return `${prefix} was received, but its JSON syntax could not be parsed.`;
     if (["RESPONSE_SHAPE", "RESPONSE_SCHEMA", "JSON_SCHEMA"].includes(diagnostic.boundary || diagnostic.stage || diagnostic.category)) return `${prefix} was received and parsed as JSON, but its response contract was not accepted.`;
-    return `${prefix} was received; ${friendlyLabel(diagnostic.stage || diagnostic.category || "validation")} needs attention.`;
+    return `${prefix} arrived; ${friendlyLabel(diagnostic.stage || diagnostic.category || "validation")} needs attention.`;
   }
-  if (run?.status === "READY_FOR_REVIEW" || run?.status === "CLEAN_AND_FINALIZED") return `${prefix} was accepted, bound to this request, and compiled. The owner-facing result is ready.`;
+  if (run?.status === "READY_FOR_REVIEW" || run?.status === "CLEAN_AND_FINALIZED") return `${prefix} was accepted. The character is ready to look at.`;
   return null;
 }
 
@@ -4904,7 +4908,7 @@ function renderGuidedCandidate(run) {
   }
   if (run.status === "CLEAN_AND_FINALIZED" && !commitPresent) {
     renderGuidedRecoveryActions(run, false);
-    setGuidedStatus("Finalized status was returned without a substantive canonical commit receipt. No finalized result can be displayed.", true);
+    setGuidedStatus("The build says it is finished, but the saved character is missing. Try Build again without AI.", true);
     renderOwnerPrimaryActions(run);
     setGuidedStep(3);
     return;
@@ -4939,29 +4943,29 @@ function renderGuidedCandidate(run) {
   clearNode(host);
   clearNode(technicalHost);
   appendCandidateLine(host, "Character", ownerText(identity.name, document.getElementById("guidedName").value || "Unnamed character"));
-  appendCandidateLine(host, "Title", ownerText(identity.title, "Title pending owner review"));
+  appendCandidateLine(host, "Title", ownerText(identity.title, "no title yet"));
   appendCandidateLine(host, "Identity wording", run.owner_descriptive_fields?.label || "AI proposal is available for review");
-  appendCandidateLine(host, "Concept", ownerText(identity.concept, document.getElementById("guidedConcept").value || "Concept pending owner review"));
+  appendCandidateLine(host, "Concept", ownerText(identity.concept, document.getElementById("guidedConcept").value || "no concept yet"));
   appendCandidateLine(host, "Target CL", ownerText(identity.target_cl, document.getElementById("guidedLevel").value || "pending"));
   const aiPerformance = guidedAIPerformanceSummary(run);
   if (aiPerformance) appendCandidateLine(host, "AI time & tokens", aiPerformance);
   const secondBuildPending = scratch.independent_compilations === 1;
   appendCandidateLine(
     technicalHost,
-    "Two isolated builds",
+    "Built twice",
     scratch.independent_compilations === 2 && scratch.deterministic
-      ? "PASS — deterministic identities match"
+      ? "Yes, both results match"
       : secondBuildPending
         ? "First build done — the independent second build runs with GM authoring or at Finalize, before anything is saved"
         : "Not verified",
     scratch.deterministic ? "success" : secondBuildPending ? "warning" : "error",
   );
-  appendCandidateLine(technicalHost, "Canonical mutation before Finalize", commitPresent ? "Unexpected commit present" : "None", commitPresent ? "error" : "success");
-  appendCandidateLine(technicalHost, "Quality gate", `${run.quality?.status || "Unknown"}${(run.warnings || []).length ? ` — ${(run.warnings || []).length} warning(s)` : ""}`, clean ? "success" : "warning");
+  appendCandidateLine(technicalHost, "Saved before you finalize", commitPresent ? "Unexpected commit present" : "None", commitPresent ? "error" : "success");
+  appendCandidateLine(technicalHost, "Quality check", `${run.quality?.status || "Unknown"}${(run.warnings || []).length ? ` — ${(run.warnings || []).length} warning(s)` : ""}`, clean ? "success" : "warning");
   appendCandidateLine(host, "Paths", (owner.paths || []).map(row => ownerCardSummary(row)).join("; ") || "No Path tracks are projected yet.");
-  appendCandidateLine(host, "Method", ownerText(owner.method?.name, "Method pending validated compilation"));
+  appendCandidateLine(host, "Method", ownerText(owner.method?.name, "Method not decided yet"));
   appendCandidateLine(host, "Foundation", ownerText(owner.foundation?.name, "Foundation pending"));
-  appendCandidateLine(host, "Path-owned Subpaths", (owner.subpath_bindings || owner.subpaths || []).map(row => ownerCardSummary(row)).join("; ") || "No Path-owned Subpath is projected yet.");
+  appendCandidateLine(host, "Path-owned Subpaths", (owner.subpath_bindings || owner.subpaths || []).map(row => ownerCardSummary(row)).join("; ") || "No Subpath from a Path yet.");
   appendCandidateLine(host, "Items / Equipment planning", (owner.planning_items || []).map(row => ownerCardSummary(row)).join("; ") || "No Items / Equipment planning proposal is recorded yet.");
   const proposal = owner.proposal || {};
   const aspectCount = (sheet.aspects || []).length;
@@ -4973,7 +4977,7 @@ function renderGuidedCandidate(run) {
     : proposalAcquisitionSummary(proposal));
   const decisionRows = ownerDecisionRows;
   const blockerRows = ownerBlockerRows;
-  if (decisionRows.length) appendCandidateLine(host, "What to decide next", decisionRows.map(row => `${row.title || "Review required"}: ${row.message || ownerDiagnosticMessage(row, "The candidate needs one correction before review.")}${row.resolving_action ? ` Action: ${row.resolving_action}.` : ""}`).join(" "), "error");
+  if (decisionRows.length) appendCandidateLine(host, "What to decide next", decisionRows.map(row => `${row.title || "Review required"}: ${row.message || ownerDiagnosticMessage(row, "The character needs one correction first.")}${row.resolving_action ? ` Action: ${row.resolving_action}.` : ""}`).join(" "), "error");
   else if (blockerRows.length) appendCandidateLine(host, "What blocks the build", blockerRows.map(row => `${row.title || "Build blocker"}: ${row.message || ownerDiagnosticMessage(row, "Replace the response and try again.")}${row.resolving_action ? ` Action: ${row.resolving_action}.` : ""}`).join(" "), "error");
   const provenanceSummary = Object.entries(owner.provenance_groups || {})
     .filter(([, rows]) => Array.isArray(rows) && rows.length)
@@ -5007,17 +5011,17 @@ function renderGuidedCandidate(run) {
   finalizeButton.disabled = !clean || run.status === "CLEAN_AND_FINALIZED" || guidedFinalizeInFlight;
   const leadBlocker = ownerBlockerRows[0] || (run.blockers || [])[0];
   const blockerHeadline = leadBlocker?.title || leadBlocker?.message;
-  setGuidedStatus(clean ? "The compiled proposal is clean and has not been committed. Review the source-backed result, then choose Finalize Character to accept it." : blockerHeadline ? `Stopped: ${blockerHeadline}` : "The complete candidate needs review. No canonical mutation occurred.", !clean);
+  setGuidedStatus(clean ? "The character passed every check. Look it over, then choose Finalize Character to save it." : blockerHeadline ? `Stopped: ${blockerHeadline}` : "The character needs a look. It is not saved yet.", !clean);
   const nextAction = document.getElementById("guidedNextAction");
   if (nextAction) nextAction.textContent = clean
-     ? "Next legal action: review the readable compiled result, then choose Finalize Character, Edit Brief / Create New Request, or Cancel Build."
+     ? "Next: read the character below, then choose Finalize Character, Change the brief or Cancel Build."
     : guidedRunAtGmGate(run)
-      ? "Next legal action: write the GM guidance in the Candidate GM review panel above (Author GM candidate, Build review, Issue approval challenge, approve), then Retry Local Build."
+      ? "Next: write and approve the GM notes in the panel above, then choose Build again without AI."
     : ownerDecisionRows.length
-      ? "Next legal action: use the named owner decision control above, then rebuild the candidate."
+      ? "Next: make the choice above, then build again."
       : ownerBlockerRows.length || (run.blockers || []).length
-      ? "Next legal action: use the named recovery action above, then submit one replacement response."
-       : "Next legal action: review the compiled result. No unresolved owner decision is reported unless one is named above.";
+      ? "Next: use the button above, then send one new answer."
+       : "Next: read the character below.";
   renderGuidedRecoveryActions(run, true);
   renderOwnerReviewGroups(run);
   renderOwnerProductionSheet(run, false);
@@ -5070,10 +5074,10 @@ function appendOwnerDecisionItem(list, row) {
   const item = document.createElement("li");
   item.className = "owner-decision-item";
   const title = document.createElement("strong");
-  title.textContent = row?.title || "Unresolved owner decision";
+  title.textContent = row?.title || "Your choice is needed";
   const reason = document.createElement("p");
   reason.className = "owner-decision-reason";
-  reason.textContent = row?.reason || row?.message || "The Factory cannot continue until this named decision is resolved.";
+  reason.textContent = row?.reason || row?.message || "The build continues once you have chosen.";
   item.append(title, reason);
 
   const proposal = document.createElement("p");
@@ -5089,24 +5093,24 @@ function appendOwnerDecisionItem(list, row) {
     const disclosure = document.createElement("details");
     disclosure.className = "owner-decision-choices";
     const summary = document.createElement("summary");
-    summary.textContent = `Show legal choices${choiceCount ? ` (${choiceCount})` : ""}`;
+    summary.textContent = `Show choices${choiceCount ? ` (${choiceCount})` : ""}`;
     disclosure.appendChild(summary);
     const controlLabel = document.createElement("label");
     controlLabel.className = "owner-decision-control-label";
-    controlLabel.textContent = "Choose the legal value";
+    controlLabel.textContent = "Choose one";
     const select = document.createElement("select");
     select.className = "owner-decision-control";
-    select.setAttribute("aria-label", `Choose legal value for ${row?.field || "owner decision"}`);
+    select.setAttribute("aria-label", `Choose ${row?.field || "a value"}`);
     choices.forEach((choice, index) => {
       const option = document.createElement("option");
       option.value = String(index);
-      option.textContent = ownerText(choice?.name, String(choice?.value ?? "Legal choice"));
+      option.textContent = ownerText(choice?.name, String(choice?.value ?? "Choice"));
       if (choice?.description) option.title = choice.description;
       select.appendChild(option);
     });
     controlLabel.appendChild(select);
     const note = document.createElement("p");
-    note.textContent = "The list is complete for this frozen request. Applying a value keeps the original response bytes and reruns the normal legality and deterministic build checks.";
+    note.textContent = "These are all the choices that fit. The character is checked and built again with the one you pick.";
     disclosure.append(controlLabel, note);
     item.appendChild(disclosure);
     const apply = document.createElement("button");
@@ -5117,7 +5121,7 @@ function appendOwnerDecisionItem(list, row) {
       const selected = choices[Number(select.value)];
       if (!selected || !guidedRun?.run_id) return;
       apply.disabled = true;
-      setGuidedStatus("Applying the bound owner decision and rebuilding the candidate…");
+      setGuidedStatus("Using your choice and building again…");
       try {
         guidedRun = await api(`/api/character-creation/runs/${encodeURIComponent(guidedRun.run_id)}/resolve-decision`, {
           method: "POST",
@@ -5134,10 +5138,10 @@ function appendOwnerDecisionItem(list, row) {
           }),
         });
         renderGuidedCandidate(guidedRun);
-        setGuidedStatus(guidedRun.status === "READY_FOR_REVIEW" ? "Decision applied. The deterministic candidate is ready for review." : guidedRunOwnerMessage(guidedRun), guidedRun.status === "NEEDS_REVIEW");
+        setGuidedStatus(guidedRun.status === "READY_FOR_REVIEW" ? "Done. The character is ready for your review." : guidedRunOwnerMessage(guidedRun), guidedRun.status === "NEEDS_REVIEW");
       } catch (error) {
         recordGuidedDiagnostic(error, "resolve_owner_decision");
-        setGuidedStatus(plainAPIError(error, "The owner decision could not be applied."), true);
+        setGuidedStatus(plainAPIError(error, "Your choice could not be used."), true);
         apply.disabled = false;
       }
     });
@@ -5151,13 +5155,13 @@ function appendOwnerDecisionItem(list, row) {
 
   const surface = document.createElement("p");
   surface.className = "owner-decision-surface";
-  surface.textContent = `Make this decision in: ${ownerText(row?.resolution_surface, "the named resolving step")}.`;
+  surface.textContent = `Choose this in: ${ownerText(row?.resolution_surface, "the step named here")}.`;
   item.appendChild(surface);
   if (!choices.length) {
     const action = document.createElement("button");
     action.type = "button";
-    action.className = "secondary-action owner-decision-action";
-    action.textContent = `${row?.recovery_action ? "Replace Response (recovery)" : ownerText(row?.resolving_action, "Open resolving step")} →`;
+    action.className = "owner-decision-action";
+    action.textContent = `${row?.recovery_action ? "Send a new answer" : ownerText(row?.resolving_action, "Open the step")}`;
     action.addEventListener("click", () => openOwnerDecisionResolution(row));
     item.appendChild(action);
   }
@@ -5177,8 +5181,8 @@ function renderOwnerReviewGroups(run) {
   const groupDefinitions = [
     ["Owner", "owner", "Owner choices"],
     ["AI proposed", "ai", "AI-proposed wording and choices"],
-    ["Automatic", "automatic", "Factory-derived results"],
-    ["Needs owner decision", "decision", "Unresolved decisions"],
+    ["Automatic", "automatic", "Worked out by the Factory"],
+    ["Needs owner decision", "decision", "Still to choose"],
   ];
   for (const [label, className, title] of groupDefinitions) {
     const rows = label === "Needs owner decision" && decisionRows.length
@@ -5198,12 +5202,12 @@ function renderOwnerReviewGroups(run) {
       const titleText = row?.title ? `${row.title}: ` : "";
       const messageText = row?.message || row?.note || "";
       const actionText = row?.resolving_action ? ` Action: ${row.resolving_action}.` : "";
-      item.textContent = `${titleText}${ownerText(row?.name, "Unlabeled review item")}${messageText && !row?.name ? messageText : row?.note ? ` — ${messageText}` : ""}${actionText}`;
+      item.textContent = `${titleText}${ownerText(row?.name, "Unnamed item")}${messageText && !row?.name ? messageText : row?.note ? ` — ${messageText}` : ""}${actionText}`;
       list.appendChild(item);
     }
     if (!rows.length) {
       const empty = document.createElement("p");
-      empty.textContent = label === "Needs owner decision" ? "No unresolved owner decisions are reported." : "No values are recorded for this provenance group yet.";
+      empty.textContent = label === "Needs owner decision" ? "Nothing left to choose." : "Nothing here yet.";
       card.append(badge, heading, empty);
     } else card.append(badge, heading, list);
     if (label === "Owner") {
@@ -5224,7 +5228,7 @@ function renderOwnerReviewGroups(run) {
   const identityCard = document.createElement("article"); identityCard.className = "owner-review-group full-width";
   const identityBadge = document.createElement("span"); identityBadge.className = "provenance-badge owner"; identityBadge.textContent = identity.name_provenance || "Owner";
   const identityTitle = document.createElement("h4"); identityTitle.textContent = ownerText(identity.name, "AI-proposed identity wording");
-  const identityText = document.createElement("p"); identityText.textContent = `Title: ${ownerText(identity.title, "Title pending owner review")} · ${ownerText(identity.concept, "Concept pending owner review")} · Target CL ${ownerText(identity.target_cl, "pending")}. Review or edit this wording in the identity fields below; it does not grant mechanics.`;
+  const identityText = document.createElement("p"); identityText.textContent = `Title: ${ownerText(identity.title, "no title yet")} · ${ownerText(identity.concept, "no concept yet")} · Target CL ${ownerText(identity.target_cl, "pending")}. You can change this wording below. It does not change any rules.`;
   identityCard.append(identityBadge, identityTitle, identityText); host.appendChild(identityCard);
 }
 
@@ -5240,7 +5244,7 @@ function renderOwnerProductionSheet(run = null, finalized = false, sheet = null)
     if (state) { state.textContent = "Persisted Character Sheet"; state.dataset.state = "ready"; }
     if (label) label.textContent = "Saved Character Sheet";
     if (intro) intro.textContent = "This view is rebuilt from the real /api/characters/{project_id}/sheet response after Finalize and reopen.";
-    appendOwnerSheetCard(host, "Identity and CL", `${identity.name || "Unnamed character"} · Title: ${identity.title || "Title pending owner review"} · CL ${identity.current_cl ?? "pending"} of target ${identity.target_cl ?? "pending"}. ${identity.concept || "No concept recorded."}`, true);
+    appendOwnerSheetCard(host, "Identity and CL", `${identity.name || "Unnamed character"} · Title: ${identity.title || "no title yet"} · CL ${identity.current_cl ?? "pending"} of target ${identity.target_cl ?? "pending"}. ${identity.concept || "No concept recorded."}`, true);
      const path = sheet.owner_character_sheet?.path_and_subpath || {};
      const savedPaths = (path.paths || []).map(row => `${row.name || row.display_name || row.path_id || "Path"}${row.attainment !== undefined ? ` · attainment ${row.attainment}` : ""}`);
      const savedSubpaths = (path.bindings || path.subpaths || []).map(row => {
@@ -5248,26 +5252,26 @@ function renderOwnerProductionSheet(run = null, finalized = false, sheet = null)
        const pathName = row.path || row.owning_path_name || row.path_id || "Path pending";
        return `${subpath} · ${pathName}`;
      });
-     appendOwnerSheetCard(host, "Paths and attainment", savedPaths.length ? savedPaths : path.path ? [String(path.path.name || path.path.display_name || path.path)] : "Path attainment is not available in this saved sheet.");
+     appendOwnerSheetCard(host, "Paths", savedPaths.length ? savedPaths : path.path ? [String(path.path.name || path.path.display_name || path.path)] : "No Paths recorded.");
      appendOwnerSheetCard(host, "Subpaths / Traditions", savedSubpaths.length ? savedSubpaths : "No Subpath or Tradition is recorded.");
-    appendOwnerSheetCard(host, "Method and Foundation", sheet.owner_character_sheet?.method?.name || sheet.identity?.path ? `${sheet.owner_character_sheet?.method?.name || "Method recorded in the saved sheet"}. Foundation values are shown only when source-backed.` : "Method and Foundation are pending.");
+    appendOwnerSheetCard(host, "Method and Foundation", sheet.owner_character_sheet?.method?.name || sheet.identity?.path ? `${sheet.owner_character_sheet?.method?.name || "Method not recorded"}.` : "Method and Foundation are pending.");
     const aspectsurface = sheet.owner_character_sheet?.aspects_and_talents || {};
-    appendOwnerSheetCard(host, "Aspects, Talents, and Insights", [`${(aspectsurface.aspect_record_ids || []).length} acquired Aspects`, `${(aspectsurface.learned_talent_record_ids || []).length} learned Talents`, `${(aspectsurface.cultivation_insight_record_ids || []).length} Insights`, `${(aspectsurface.automatic_aspect_component_record_ids || []).length} automatic Aspect components`]);
+    appendOwnerSheetCard(host, "Aspects, Talents, and Insights", [`${(aspectsurface.aspect_record_ids || []).length} acquired Aspects`, `${(aspectsurface.learned_talent_record_ids || []).length} learned Talents`, `${(aspectsurface.cultivation_insight_record_ids || []).length} Insights`, `${(aspectsurface.automatic_aspect_component_record_ids || []).length} automatic Aspect abilities`]);
     appendOwnerSheetCard(host, "Resources and actions", sheet.owner_character_sheet?.ability_scores_and_statistics ? "Compiled resources and actions are available in the saved Character Sheet sections." : "Resources and actions are pending.");
-    const unresolved = (sheet.workflow?.active_run?.blockers || []).map(row => ownerDiagnosticMessage(row, "Resolve the saved owner decision."));
-    appendOwnerSheetCard(host, "Unresolved owner decisions", unresolved.length ? unresolved : "No unresolved owner decisions are reported by the saved sheet.", true);
+    const unresolved = (sheet.workflow?.active_run?.blockers || []).map(row => ownerDiagnosticMessage(row, "Make the saved choice."));
+    appendOwnerSheetCard(host, "Still to choose", unresolved.length ? unresolved : "Nothing left to choose.", true);
     return;
   }
-  if (state) { state.textContent = "Proposal preview · not canonical"; state.dataset.state = "pending"; }
-  if (label) label.textContent = "Proposal preview · not yet canonical";
-  if (intro) intro.textContent = "Before Finalize, this is a server-derived scratch candidate. It is not the persisted Character Sheet.";
+  if (state) { state.textContent = "Preview, not saved"; state.dataset.state = "pending"; }
+  if (label) label.textContent = "Preview, not saved yet";
+  if (intro) intro.textContent = "This is a preview. The character is saved when you finalize it.";
   const owner = ownerViewFor(run);
   const identity = owner.identity || {};
   const scratch = owner.scratch_candidate || {};
   const previewSheet = scratch.sheet || {};
-  appendOwnerSheetCard(host, "Identity and CL", `${ownerText(identity.name, document.getElementById("guidedName")?.value || "Name pending owner review")} · Title: ${ownerText(identity.title, "Title pending owner review")} · target CL ${ownerText(identity.target_cl, "pending")}. ${ownerText(identity.concept, document.getElementById("guidedConcept")?.value || "Concept pending owner review.")}`, true);
-  appendOwnerSheetCard(host, "Paths and attainment", ownerCardLines(owner.paths, "All three level-zero Path tracks remain visible."));
-   appendOwnerSheetCard(host, "Method and Foundation", `${ownerText(owner.method?.name, "Method pending Factory validation")}. Foundation: ${ownerText(owner.foundation?.name, "pending")}.`);
+  appendOwnerSheetCard(host, "Identity and CL", `${ownerText(identity.name, document.getElementById("guidedName")?.value || "No name yet")} · Title: ${ownerText(identity.title, "no title yet")} · target CL ${ownerText(identity.target_cl, "pending")}. ${ownerText(identity.concept, document.getElementById("guidedConcept")?.value || "no concept yet.")}`, true);
+  appendOwnerSheetCard(host, "Paths", ownerCardLines(owner.paths, "All three level-zero Path tracks remain visible."));
+   appendOwnerSheetCard(host, "Method and Foundation", `${ownerText(owner.method?.name, "Method not decided yet")}. Foundation: ${ownerText(owner.foundation?.name, "pending")}.`);
    appendOwnerSheetCard(host, "Subpaths / Traditions", ownerCardLines(owner.subpath_bindings || owner.subpaths, "No Subpath or Tradition is projected yet."));
    appendOwnerSheetCard(host, "Planning preferences · non-acquisitive", [
      ...ownerCardLines(owner.planning_preferences?.aspect_priorities, "No Aspect planning priorities are recorded."),
@@ -5277,14 +5281,14 @@ function renderOwnerProductionSheet(run = null, finalized = false, sheet = null)
    ]);
    const resourceLines = Array.isArray(previewSheet.resources) && previewSheet.resources.length
     ? previewSheet.resources.map(row => `${ownerText(row?.name, "Resource")}: ${ownerText(row?.current, "pending")} / ${ownerText(row?.maximum, "pending")}`)
-    : ["Pending — the Factory has not compiled validated resource values for this proposal."];
+    : ["Not worked out yet."];
   appendOwnerSheetCard(host, "Resources", resourceLines);
   appendOwnerSheetCard(host, "Aspects, Talents, and abilities", [
     `${(previewSheet.aspects || []).length} acquired Aspect${(previewSheet.aspects || []).length === 1 ? "" : "s"}`,
     `${(previewSheet.free_talents || []).length} free Talent${(previewSheet.free_talents || []).length === 1 ? "" : "s"}`,
     `${(previewSheet.ordinary_talents || []).length} ordinary Talent${(previewSheet.ordinary_talents || []).length === 1 ? "" : "s"}`,
     `${(previewSheet.automatic_components || []).length} automatic base abil${(previewSheet.automatic_components || []).length === 1 ? "ity" : "ities"}`,
-    "Open Aspects, Talents and training above for the compact Aspect groups and on-demand source-backed details.",
+    "See Aspects, Talents and training above.",
   ]);
   appendOwnerSheetCard(host, "Insights, equipment, and progression", [
     `${(previewSheet.insights || []).length} compiled Insight${(previewSheet.insights || []).length === 1 ? "" : "s"}`,
@@ -5298,11 +5302,11 @@ function renderOwnerProductionSheet(run = null, finalized = false, sheet = null)
     : Array.isArray(owner.blockers) && owner.blockers.length
       ? owner.blockers
       : run?.blockers || [];
-  appendOwnerSheetCard(host, correctionRequired ? "AI correction status" : "Unresolved owner decisions", correctionRequired
-     ? "The same AI must correct the response-authored mechanical selection. No owner decision control is available and no canonical mutation has occurred."
+  appendOwnerSheetCard(host, correctionRequired ? "AI correction status" : "Still to choose", correctionRequired
+     ? "The AI has to correct its own choice. There is nothing for you to choose, and nothing is saved."
      : decisions.length
-       ? decisions.map(row => `${row.title || "Review required"}: ${row.message || ownerText(row.name, "Use the named recovery action.")}${row.resolving_action ? ` Action: ${row.resolving_action}.` : ""}`)
-       : "No unresolved owner decisions are reported. Review the proposal and choose Finalize Character when ready.", true);
+       ? decisions.map(row => `${row.title || "Review required"}: ${row.message || ownerText(row.name, "Use the button named here.")}${row.resolving_action ? ` Action: ${row.resolving_action}.` : ""}`)
+       : "Nothing left to choose. Read the character and choose Finalize Character when you are happy with it.", true);
 }
 
 async function loadFinalOwnerSheet() {
@@ -5343,9 +5347,9 @@ function renderOwnerExportAvailability(sheet = ownerCharacterSheet) {
     button.disabled = !available;
   });
   const completedReason = document.getElementById("ownerCompletedExportReason");
-  if (completedReason) completedReason.textContent = serverAvailability.completed_character?.reason || (finalized && !gmAvailable ? "Finalize succeeded, but the server reports that the GM/Character export gate is still pending." : finalized ? "Available from the real validated export state." : "Available only after validated Finalize.");
+  if (completedReason) completedReason.textContent = serverAvailability.completed_character?.reason || (finalized && !gmAvailable ? "The character is saved. The export file is not ready yet." : finalized ? "Ready." : "Available after you finalize.");
   const gmReason = document.getElementById("ownerGMExportReason");
-  if (gmReason) gmReason.textContent = serverAvailability.gm_package?.reason || (gmAvailable ? "The server reports a verified GM export." : "Available only after the real GM export gate.");
+  if (gmReason) gmReason.textContent = serverAvailability.gm_package?.reason || (gmAvailable ? "Ready." : "Available once the GM export is ready.");
 }
 
 function currentOwnerReviewBlocker(run) {
@@ -5379,7 +5383,7 @@ function ownerReviewBlockerRecordId(blocker) {
 
 function ownerReviewRecovery(blocker) {
   if (["CG1_IMMORTAL_ART_AUTHORITY_MISSING", "CG1_IMMORTAL_ART_SOURCE_UNAVAILABLE", "CG1_IMMORTAL_ART_SOURCE_DEPENDENCY_UNAVAILABLE", "CG1_PATH_ATTAINMENT_AUTHORITY_INVALID", "CG1_PATH_ATTAINMENT_POLICY_INVALID"].includes(blocker?.code)) {
-    return {label: "Factory update required", replaceResponse: false, factorySupport: true};
+    return {label: "Needs a Factory update", replaceResponse: false, factorySupport: true};
   }
   const details = blocker?.details && typeof blocker.details === "object" ? blocker.details : {};
   const control = blocker?.control && typeof blocker.control === "object" ? blocker.control : {};
@@ -5430,18 +5434,18 @@ function renderOwnerNextActionBlocker(run) {
   // The server's owner projection explains a gate in plain words; the raw
   // validator sentence stays available under the technical code.
   const message = (recovery.gmCandidate && blocker.owner_message)
-    || ownerDiagnosticMessage(blocker, "The current candidate needs a correction before it can continue.");
+    || ownerDiagnosticMessage(blocker, "The character needs a correction before the build can continue.");
   const codeNode = document.getElementById("ownerNextActionBlockerCode");
   const recordNode = document.getElementById("ownerNextActionBlockerRecord");
   const messageNode = document.getElementById("ownerNextActionBlockerMessage");
   const recoveryNode = document.getElementById("ownerNextActionBlockerRecovery");
   if (codeNode) codeNode.textContent = code;
   if (recordNode) {
-    recordNode.textContent = recovery.factorySupport ? "Source-action authority is incomplete in the Factory."
+    recordNode.textContent = recovery.factorySupport ? "The Factory does not have the full rules for one of these actions."
       : recovery.gmCandidate ? "The character build is complete; only its GM guidance has not been written yet."
       : methodName
       ? `Selected Method: ${methodName}${recordId ? ` · authority record ${recordId}` : ""}`
-      : recordId ? `Authority record: ${recordId}` : "";
+      : recordId ? `Rule: ${recordId}` : "";
     recordNode.hidden = !recordNode.textContent;
   }
   if (messageNode) messageNode.textContent = message;
@@ -5459,7 +5463,7 @@ function ownerNextActionDecision(run = guidedRun) {
   const serverAction = owner.next_legal_action;
   const blockerSummary = renderOwnerNextActionBlocker(run);
   const localFixAvailable = blockerSummary?.recovery.localAIFix === true;
-  let target = 1; let label = "Return to brief"; let heading = "Describe a character first"; let copy = "Optional Name and Concept, target CL, power band, and detail belong in the brief.";
+  let target = 1; let label = "Return to brief"; let heading = "Describe a character first"; let copy = "Set the level and power style in the brief. A name and a concept are optional.";
   let recovery = null; let disabled = false;
   const cleanCandidate = run?.status === "READY_FOR_REVIEW" && run?.quality?.status === "CLEAN"
     && !(run.blockers || []).length && !(owner.blockers || []).length && !(owner.decisions || []).length;
@@ -5471,7 +5475,7 @@ function ownerNextActionDecision(run = guidedRun) {
       heading: finalizing ? "Finalizing this character" : "Review, then finalize",
       copy: finalizing
         ? "The Factory is building and saving this character. This takes a few minutes; the saved sheet opens here when it finishes."
-        : "The candidate is clean. Review it below, then finalize to save it.",
+        : "The character passed every check. Look it over below, then finalize to save it.",
       target: 4, disabled: finalizing, recovery: "finalize", blockerSummary,
       onClick: () => {
         const live = document.getElementById("guidedFinalize");
@@ -5481,21 +5485,21 @@ function ownerNextActionDecision(run = guidedRun) {
   }
   if (blockerSummary?.recovery.factorySupport) {
     target = 4;
-    label = "Factory update required";
-    heading = "The Factory needs source support for this build";
-    copy = "Your choices are retained. This rules-authority gap requires a Factory update; replacing the response cannot resolve it.";
+    label = "Needs a Factory update";
+    heading = "The Factory cannot build this yet";
+    copy = "Your choices are kept. Some rules are missing from the Factory, so a new answer will not help. It needs an update.";
     disabled = true;
   } else if (blockerSummary?.recovery.gmCandidate) {
     target = 4;
     label = "Author GM candidate";
     heading = "Write the GM guidance to continue";
-    copy = "Your character build is done. GM guidance is the Factory's write-up of how a Game Master runs this character at the table; your Local AI writes it and you approve it. On this page, press Author GM candidate, then Build review from saved receipt, then Issue approval challenge and approve, then Retry Local Build. Nothing about the character changes.";
+    copy = "Your character is built. What is left are the GM notes: how a Game Master runs this character at the table. Your local AI writes them and you approve them. On this page, choose Write the notes, then Start approval, then Approve notes, then Build again without AI. The character itself does not change.";
     recovery = "gmCandidate";
   } else if (localFixAvailable) {
     target = 4;
     label = "Fix with Local AI";
     heading = "Fix the response with Local AI";
-    copy = "The selected Local AI will choose a bounded legal correction while the Factory preserves the frozen request and every unrelated choice.";
+    copy = "Your local AI will correct this one choice. Everything else stays as it is.";
     recovery = "localAIFix";
   } else if (blockerSummary?.recovery.editBrief) {
     target = 4;
@@ -5507,23 +5511,23 @@ function ownerNextActionDecision(run = guidedRun) {
     target = 3;
     label = "Replace Response";
     heading = "Replace the response to clear this blocker";
-    copy = "The current response cannot satisfy the selected authority contract. Use the existing Replace Response flow for this exact frozen request.";
+    copy = "This answer does not fit the rules. Send a new answer for the same build.";
     recovery = "replaceResponse";
   } else if (blockerSummary) {
     target = blockerSummary.target;
     label = blockerSummary.recovery.label;
     heading = "Resolve the current review blocker";
-    copy = "Use the named recovery action below; the current request remains server-bound and unchanged.";
-  } else if (serverAction?.label) { target = Number(serverAction.target_step) || owner.display_state?.step || 1; label = serverAction.label; heading = serverAction.label; copy = serverAction.description || "Follow the Factory's next legal action."; }
-  else if (run?.status === "CLEAN_AND_FINALIZED" && hasSubstantiveCommit(run.commit)) { target = 4; label = "Open character sheet"; heading = "Review the saved Character Sheet"; copy = "Finalize has completed. The sheet below is rebuilt from the persisted owner sheet."; recovery = "openSheet"; }
-  else if (run?.status === "READY_FOR_REVIEW" || run?.status === "NEEDS_REVIEW") { target = 4; label = "Resolve proposal review"; heading = "Review the imported proposal"; copy = "Compare Owner, AI proposed, Automatic, and Needs owner decision state before Finalize."; }
-  else if (run?.status === "WAITING_FOR_RESPONSE" || guidedWizardStep === 3) { target = 3; label = "Open AI route"; heading = "Bring one response back"; copy = "Manual Chat uses the sealed request ZIP and the shared paste/file/drop response path."; }
-  else if (guidedProjectId && guidedWizardStep < 3) { target = 3; label = "Choose AI route"; heading = "Choose an AI route"; copy = "The real project is ready. Manual Chat and API Provider share the same validator."; }
+    copy = "Use the button below. Your brief stays as it is.";
+  } else if (serverAction?.label) { target = Number(serverAction.target_step) || owner.display_state?.step || 1; label = serverAction.label; heading = serverAction.label; copy = serverAction.description || "Follow the next step below."; }
+  else if (run?.status === "CLEAN_AND_FINALIZED" && hasSubstantiveCommit(run.commit)) { target = 4; label = "Open character sheet"; heading = "Review the saved Character Sheet"; copy = "The character is saved. This is its sheet."; recovery = "openSheet"; }
+  else if (run?.status === "READY_FOR_REVIEW" || run?.status === "NEEDS_REVIEW") { target = 4; label = "Resolve proposal review"; heading = "Review the imported proposal"; copy = "Check your choices, what the AI chose and what comes automatically before you finalize."; }
+  else if (run?.status === "WAITING_FOR_RESPONSE" || guidedWizardStep === 3) { target = 3; label = "Open AI route"; heading = "Bring one response back"; copy = "Download the request, give it to any AI chat, and bring its answer back here."; }
+  else if (guidedProjectId && guidedWizardStep < 3) { target = 3; label = "Choose AI route"; heading = "Choose an AI route"; copy = "Ready to build. Choose how."; }
   const onClick = () => {
     if (recovery === "localAIFix") {
       const fix = document.getElementById("guidedRetryLocalAICorrection");
       if (fix && !fix.disabled) fix.click();
-      else setGuidedStatus("Fix with Local AI is not available from the current server state.", true);
+      else setGuidedStatus("Fix with Local AI is not available right now.", true);
       return;
     }
     if (recovery === "gmCandidate") {
@@ -5546,7 +5550,7 @@ function ownerNextActionDecision(run = guidedRun) {
     if (recovery === "replaceResponse") {
       const replace = document.getElementById("guidedReplaceResponse");
       if (replace && !replace.disabled) replace.click();
-      else setGuidedStatus("Replace Response is not available from the current server state.", true);
+      else setGuidedStatus("A new answer cannot be sent right now.", true);
       return;
     }
     if (recovery === "openSheet") {
@@ -5580,7 +5584,7 @@ async function openFinalizedSheetPreview() {
     const sheet = await api(`/api/characters/${encodeURIComponent(projectId)}/sheet`);
     if (host) renderOwnerSheet(sheet, host);
     renderOwnerExportAvailability(sheet);
-    setGuidedStatus("The saved Character Sheet is shown below, rebuilt from the persisted owner sheet.");
+    setGuidedStatus("The saved character sheet is shown below.");
   } catch (error) {
     if (host) {
       clearNode(host);
@@ -5599,12 +5603,12 @@ function ownerRunProgressing(run) {
 
 // The page-level copy describes the state the owner is actually in.
 const OWNER_REVIEW_INTRO = Object.freeze({
-  finalized: "The canonical commit is sealed and the saved Character Sheet is on this page. Nothing here changes the character.",
-  ready: "This candidate is compiled and clean. Nothing is committed until you press Finalize; everything about this character is on this page.",
-  attention: "The build stopped before compilation finished. The named recovery below is the next legal action; nothing has been committed.",
-  working: "The Factory is building this character. Nothing is committed yet; everything about the character will appear on this page.",
-  cancelled: "This build was cancelled. No canonical character changes were committed.",
-  default: "No canonical mutation has occurred until you press Finalize. Everything about this character is on this page.",
+  finalized: "The character is saved and its sheet is on this page. Nothing here changes it.",
+  ready: "The character passed every check. It is not saved until you finalize.",
+  attention: "The build stopped before it was done. Use the button below to go on. Nothing is saved yet.",
+  working: "The Factory is building this character. It will appear on this page. Nothing is saved yet.",
+  cancelled: "This build was cancelled. Nothing was saved.",
+  default: "Nothing is saved until you finalize.",
 });
 
 function renderOwnerReviewStatus(run = guidedRun) {
@@ -5628,7 +5632,7 @@ function renderOwnerReviewStatus(run = guidedRun) {
     : friendlyLabel(status || "Draft");
   pill.textContent = label;
   pill.dataset.state = state;
-  headline.textContent = decision ? decision.heading : "No complete-character build has started yet.";
+  headline.textContent = decision ? decision.heading : "No build has started yet.";
   const intro = document.getElementById("ownerReviewIntro");
   if (intro) intro.textContent = OWNER_REVIEW_INTRO[state] || OWNER_REVIEW_INTRO.default;
   // The status strip already names the next action, and the "Next legal action"
@@ -5642,7 +5646,7 @@ function appendOwnerActionButton(host, label, {onClick = null, title = null, pri
   if (!host) return null;
   const button = document.createElement("button");
   button.type = "button";
-  button.className = primary ? "primary-action" : "secondary-action";
+  if (primary) button.className = "primary-action";
   button.textContent = label;
   if (title) button.title = title;
   if (onClick) button.onclick = onClick;
@@ -5670,10 +5674,10 @@ function renderOwnerActionRow(host, run) {
   const decision = ownerNextActionDecision(run);
   if (ownerRunProgressing(run)) {
     const note = document.createElement("p");
-    note.className = "owner-action-note";
+    note.className = "field-help";
     note.textContent = status === "PREPARING_REQUEST"
-      ? "The Factory is preparing the complete-character request. Finalize appears as soon as a compiled candidate is ready."
-      : "The build is running. Finalize appears as soon as the compiled candidate is ready.";
+      ? "The Factory is preparing the build. Finalize appears when the character is ready."
+      : "The build is running. Finalize appears when the character is ready.";
     host.appendChild(note);
   }
   if (status === "CLEAN_AND_FINALIZED" && hasSubstantiveCommit(run.commit)) {
@@ -5702,7 +5706,7 @@ function renderOwnerActionRow(host, run) {
     });
   }
   if (decision.recovery === "gmCandidate") {
-    appendOwnerActionButton(host, "GM candidate controls", {onClick: () => {
+    appendOwnerActionButton(host, "GM notes", {onClick: () => {
       const panel = document.getElementById("guidedCandidateGMAuthoring");
       const disclosure = panel?.closest("details");
       if (disclosure) disclosure.open = true;
@@ -5725,7 +5729,7 @@ function renderOwnerNextAction() {
   if (!title || !text || !button) return;
   const decision = ownerNextActionDecision(guidedRun);
   const target = decision.target;
-  button.textContent = decision.disabled ? decision.label : `${decision.label} →`;
+  button.textContent = decision.label;
   button.dataset.ownerTarget = String(target);
   button.hidden = Boolean(decision.blockerSummary && decision.recovery !== "gmCandidate")
     || decision.recovery === "openSheet";
@@ -5744,17 +5748,17 @@ for (const button of document.querySelectorAll("[data-owner-export-kind]")) {
   button.addEventListener("click", async () => {
     if (button.disabled) return;
     const status = document.getElementById("ownerExportStatus");
-    if (status) status.textContent = "Staging the requested artifact through the existing Factory service…";
+    if (status) status.textContent = "Preparing the file…";
     try {
       const result = await api("/api/owner-artifacts/stage", {
         method: "POST",
         body: JSON.stringify({artifact_kind: button.dataset.ownerExportKind, project_id: guidedProjectId || selectedProject}),
       });
-      if (status) status.textContent = `${friendlyLabel(button.dataset.ownerExportKind)} staged: ${result.filename} (${result.bytes} bytes). Open Character Sheets → Advanced Exports for native Save As.`;
+      if (status) status.textContent = `${friendlyLabel(button.dataset.ownerExportKind)} is ready: ${result.filename}. Save it from Character Sheets, under Advanced exports.`;
       const diagnosticsState = document.getElementById("diagnosticsTechnicalState");
-      if (diagnosticsState) diagnosticsState.textContent = `${result.filename} staged through the real artifact API; technical identity is available in Character Sheets Advanced Exports.`;
+      if (diagnosticsState) diagnosticsState.textContent = `${result.filename} is ready. Save it from Character Sheets, under Advanced exports.`;
     } catch (error) {
-      if (status) status.textContent = plainAPIError(error, "The requested artifact is not available from the current server state.");
+      if (status) status.textContent = plainAPIError(error, "This file is not available right now.");
     }
   });
 }
@@ -5773,7 +5777,7 @@ function renderGuidedRecoveryActions(run, visible = true) {
     guidedReviewDownloadAICorrection: {
       available: correctionAvailable,
       reason: correctionAvailable
-        ? "Download the exact-response-bound correction packet for the same chat."
+        ? "Download the correction request and give it to the same chat."
         : "No AI correction packet is required for the current build.",
     },
     guidedRetryLocalBuild: availability.retry_local_build,
@@ -5821,7 +5825,7 @@ async function guidedCandidateGMAuthoringAction(action) {
   const runId = guidedRun?.run_id || guidedCandidateGMAuthoring.runId;
   if (!runId || guidedCandidateGMAuthoring.loading) return;
   if (action === "approve" && !guidedCandidateGMAuthoring.challenge) {
-    setGuidedStatus("Issue an approval challenge after reviewing the staged GM evidence.", true);
+    setGuidedStatus("Read the notes, then start the approval.", true);
     return;
   }
   guidedCandidateGMAuthoring.loading = true;
@@ -5850,15 +5854,15 @@ async function guidedCandidateGMAuthoringAction(action) {
       // computed availability and no client flag acts as authorization.
       guidedRun = await api(`/api/character-creation/runs/${encodeURIComponent(runId)}`);
       renderGuidedCandidate(guidedRun);
-      setGuidedStatus("The staged GM candidate is approved. Retry Local Build to run the normal two-scratch and live gates.");
+      setGuidedStatus("The GM notes are approved. Choose Build again without AI to finish.");
     } else if (action === "issue") {
-      setGuidedStatus("Approval challenge issued. Review the exact challenge details, confirm the checkbox, then approve the staged GM candidate.");
+      setGuidedStatus("Read the details, tick the box, then approve the notes.");
     } else if (result) {
-      setGuidedStatus(action === "author" ? "The candidate GM receipt is ready for review." : "The saved candidate GM receipt was rebuilt for review.");
+      setGuidedStatus(action === "author" ? "The GM notes are ready to read." : "The saved GM notes are ready to read.");
     }
   } catch (error) {
     recordGuidedDiagnostic(error, `candidate_gm_${action}`);
-    setGuidedStatus(plainAPIError(error, "The staged GM action could not be completed."), true);
+    setGuidedStatus(plainAPIError(error, "That did not work. The GM notes are unchanged."), true);
   } finally {
     guidedCandidateGMAuthoring.loading = false;
     renderGuidedCandidateGMAuthoring();
@@ -5886,13 +5890,13 @@ function renderGuidedFinal(run) {
   appendCandidateLine(host, "Name", descriptiveFieldValue(run.owner_descriptive_fields, "name") || "Unnamed character");
   appendCandidateLine(host, "Title", descriptiveFieldValue(run.owner_descriptive_fields, "title") || "No title supplied");
   appendCandidateLine(host, "Concept", descriptiveFieldValue(run.owner_descriptive_fields, "concept") || "No concept supplied");
-  appendCandidateLine(host, "Canonical commit", pretty(run.commit), "success");
-  appendCandidateLine(host, "Approved candidate identity", run.commit?.approved_candidate_identity || run.dry_run?.candidate_identity || "Recorded");
-  appendCandidateLine(host, "Approval authority", "Server-derived local principal");
+  appendCandidateLine(host, "Saved character", pretty(run.commit), "success");
+  appendCandidateLine(host, "Approved build", run.commit?.approved_candidate_identity || run.dry_run?.candidate_identity || "Recorded");
+  appendCandidateLine(host, "Approved by", "You, on this computer");
   const aiPerformance = guidedAIPerformanceSummary(run);
   if (aiPerformance) appendCandidateLine(host, "AI time & tokens", aiPerformance);
-  appendCandidateLine(host, "Portable Character", run.outputs?.portable_character ? "Produced and verified" : "See final output evidence");
-   appendCandidateLine(host, "GM output", run.outputs?.gm_model || run.outputs?.gm_consumer ? "Produced and verified" : "See final output evidence");
+  appendCandidateLine(host, "Portable Character", run.outputs?.portable_character ? "Done and checked" : "See final output evidence");
+   appendCandidateLine(host, "GM output", run.outputs?.gm_model || run.outputs?.gm_consumer ? "Done and checked" : "See final output evidence");
    setGuidedStatus("Character finalized. The saved Character Sheet and its exports are on this page.");
     renderOwnerProductionSheet(run, false);
     if (ownerCharacterSheet) renderOwnerProductionSheet(null, true, ownerCharacterSheet);
@@ -5924,7 +5928,7 @@ document.getElementById("guidedSaveDescriptiveFields").onclick = async () => {
       body: JSON.stringify({name: name || null, title: title || null, concept: concept || null}),
     });
     renderGuidedCandidate(guidedRun);
-    setGuidedStatus("Identity wording saved for this review. Mechanics and accepted catalog authority were not changed.");
+    setGuidedStatus("Wording saved. No rules were changed.");
   } catch (error) {
     recordGuidedDiagnostic(error, "save_descriptive_fields");
     setGuidedStatus(plainAPIError(error, "The identity wording could not be saved."), true);
@@ -5950,7 +5954,7 @@ document.getElementById("guidedDownloadEvidence").onclick = () => {
 function syncSeededConsentLabel() {
   const seeded = Boolean((document.getElementById("guidedSeed")?.value || "").trim());
   const label = document.querySelector("#guidedLocalAutoConsentPanel strong");
-  if (label) label.textContent = seeded ? "Allow this seeded build to save itself after a clean candidate (no AI is used)" : "Allow Local AI to save this build after a clean candidate";
+  if (label) label.textContent = seeded ? "Save the character by itself when it passes every check (no AI is used)" : "Let the local AI save the character when it passes every check";
 }
 document.getElementById("guidedSeed")?.addEventListener("input", syncSeededConsentLabel);
 document.addEventListener("DOMContentLoaded", syncSeededConsentLabel);
@@ -5988,7 +5992,7 @@ async function startGuidedCompleteBuild() {
     try {
       provider = await api("/api/ai-provider");
     } catch (error) {
-      return void setGuidedStatus(plainAPIError(error, "Provider status could not be loaded."), true);
+      return void setGuidedStatus(plainAPIError(error, "The AI status could not be loaded."), true);
     }
     if (provider?.provider_id !== chosenProvider) {
       return void setGuidedStatus(route === "ACCOUNT_LOGIN"
@@ -6025,17 +6029,17 @@ async function startGuidedCompleteBuild() {
   setGuidedStatus(mode === "MANUAL_CHAT"
     ? "Preparing the complete CG1 request ZIP…"
     : route === "LOCAL_AI" && mode === "AUTO_FINALIZE_WHEN_CLEAN"
-      ? "Local AI is filling the blank identity and legal choices, then will save only after a clean candidate. One bounded correction may run; a genuine blocker stops for review…"
+      ? "The local AI is filling in what you left open. It saves the character only if every check passes, and stops for you if something is in the way…"
       : route === "LOCAL_AI"
         ? "Local AI is building a preview for review. No automatic save is requested; review and Finalize when ready…"
-        : "Building the complete candidate through the accepted shared pipeline…");
+        : "Building the character…");
   const showAIWorking = mode !== "MANUAL_CHAT";
   if (showAIWorking && useController) {
     startGuidedControllerProgress(projectId);
   } else if (showAIWorking) {
     startGuidedAIWorking(route === "LOCAL_AI"
-      ? "Local AI is working on the complete character. A cold first reply can take up to 40 minutes; keep this page open and do not retry. The Factory will validate its result"
-      : "The selected AI provider is working on the complete character. The Factory will validate its result");
+      ? "The local AI is working on the character. The first answer can take up to 40 minutes. Keep this page open and do not start again. The Factory checks the result"
+      : "The AI is working on the character. The Factory checks the result");
   }
   try {
     if (!resumed) await api(`/api/character-builder/projects/${encodeURIComponent(projectId)}/normal-first-cycle-catalog-choice-lock`, {method: "POST", body: "{}"});
@@ -6071,8 +6075,8 @@ async function startGuidedCompleteBuild() {
         canonical_mutation: "None",
       });
       setGuidedStatus(fallbackWarnings.length
-        ? "The provider call failed or was unavailable. This run returned to Manual Chat, and no canonical mutation occurred. Follow the transfer instructions above."
-        : "Complete request ready. No canonical mutation occurred. Download the ZIP, obtain one complete response, then build the complete candidate.");
+        ? "The AI could not be reached. Nothing was saved. You can go on by hand: follow the steps above."
+        : "The request is ready. Download the ZIP, get one complete answer, then choose Build Character.");
       return;
     }
     if (route === "ACCOUNT_LOGIN" && guidedRun.transport?.awaiting_agent_response) {
@@ -6136,7 +6140,7 @@ function updateGuidedProviderProfileFields({resetModel = false} = {}) {
 }
 function providerStatusMessage(status, dirty = false) {
   const display = status?.profile?.display_name || status?.settings?.provider_id || "API Provider";
-  const saved = status?.readiness_reason || "Saved API Provider readiness is unknown.";
+  const saved = status?.readiness_reason || "It is not known whether the API key works.";
   const prefix = dirty ? "Settings not saved. " : "";
   if (["agent", "local", "lemonade"].includes(status?.provider_id)) {
     return `${prefix} A different route is saved. Save and test these API key settings to use them.`;
@@ -6247,8 +6251,8 @@ async function guidedAgentSubmitAnswer() {
 
 function localCandidateStatus(candidate) {
   if (candidate?.ready) return "Ready — explicit connection test still applies when selected.";
-  if (candidate?.loading) return "Loading / warming up — wait for the server to report ready.";
-  if (candidate?.server_reachable) return "Server reachable, but no ready model is reported.";
+  if (candidate?.loading) return "Starting up. Wait until it says ready.";
+  if (candidate?.server_reachable) return "The server answers, but no model is ready.";
   return "Not ready. Detection did not start or download this runtime.";
 }
 
@@ -6273,7 +6277,7 @@ function renderGuidedBundledRuntimeState() {
     host.textContent = `Bundled runtime setup failed: ${managed.error || "unknown error"}`;
     return;
   }
-  host.textContent = `Bundled runtime is not running. Its model (${managed.default_model || managed.model || "the bundled model"}) has to be downloaded before this path can be used. Any model your own local server already serves is usable now from the list above.`;
+  host.textContent = `The built-in AI is not running. Its model (${managed.default_model || managed.model || "the bundled model"}) has to be downloaded first. A model from your own local server can be used right away from the list above.`;
 }
 
 // Probe one owner-supplied endpoint for its model list.  This is an explicit
@@ -6367,7 +6371,7 @@ function renderGuidedLocalCandidates(candidates = []) {
   if (!usable.length) {
     const empty = document.createElement("p");
     empty.className = "availability-note";
-    empty.textContent = "No compatible running local model was found on the bounded loopback ports.";
+    empty.textContent = "No running local model was found on this computer.";
     host.appendChild(empty);
     return;
   }
@@ -6417,8 +6421,8 @@ async function loadGuidedLocalStatus() {
         ? `Active model: ${ownerSheetRunnableName(settings.model) || "selected"} at ${ownerSheetRunnableName(settings.endpoint) || "its endpoint"}.`
         : "";
       host.textContent = provider
-        ? [provider.readiness_reason || "Local AI status loaded.", active].filter(Boolean).join(" ")
-        : "Local AI status loaded.";
+        ? [provider.readiness_reason || "Local AI status is up to date.", active].filter(Boolean).join(" ")
+        : "Local AI status is up to date.";
     }
     if (provider && ["local", "lemonade"].includes(provider.provider_id)) setGuidedRoute("LOCAL_AI");
     renderGuidedBundledRuntimeState();
@@ -6441,12 +6445,12 @@ async function detectGuidedLocalAI() {
   const host = document.getElementById("guidedLocalStatus");
   const button = document.getElementById("guidedDetectLocalAI");
   if (button) button.disabled = true;
-  if (host) host.textContent = "Checking bounded loopback ports for running local models…";
+  if (host) host.textContent = "Looking for running local models…";
   try {
     const result = await api("/api/local-ai/detect", {method: "POST", body: "{}"});
     guidedLocalStatus = result;
     renderGuidedLocalCandidates(result.candidates || []);
-    if (host) host.textContent = `${(result.candidates || []).filter(row => row.provider_id === "local").length} running local model candidate(s) found. Nothing was started or downloaded.`;
+    if (host) host.textContent = `${(result.candidates || []).filter(row => row.provider_id === "local").length} running local models found.`;
   } catch (error) {
     if (host) host.textContent = plainAPIError(error, "Local AI detection failed.");
   } finally {
@@ -6457,7 +6461,7 @@ async function detectGuidedLocalAI() {
 async function selectGuidedLocalCandidate(candidate, button) {
   if (button) button.disabled = true;
   const host = document.getElementById("guidedLocalStatus");
-  if (host) host.textContent = `Selecting ${candidate.model} and running the explicit connection test…`;
+  if (host) host.textContent = `Choosing ${candidate.model} and testing the connection…`;
   try {
     const selected = await api("/api/local-ai/select", {method: "POST", body: JSON.stringify({endpoint: candidate.endpoint, model: candidate.model, provider_id: "local"})});
     setGuidedRoute("LOCAL_AI");
@@ -6465,7 +6469,7 @@ async function selectGuidedLocalCandidate(candidate, button) {
     const test = selected?.selection_test || guidedLocalStatus?.provider?.selection_test || {};
     if (host) {
       if (test.status === "FAILED") host.textContent = `That model did not pass its connection test: ${test.message || "unknown failure"}`;
-      else if (test.status === "PASS") host.textContent = `Selected ${candidate.model} at ${candidate.endpoint}. Its explicit connection test passed; the build can start now.`;
+      else if (test.status === "PASS") host.textContent = `Selected ${candidate.model} at ${candidate.endpoint}. The connection works, so you can start the build.`;
       else host.textContent = `Selected ${candidate.model} at ${candidate.endpoint}. Connection test status: ${test.status || "not reported"}.`;
     }
   } catch (error) {
@@ -6489,7 +6493,7 @@ async function selectGuidedManagedLocal() {
       const managed = guidedLocalStatus?.managed || {};
       host.textContent = managed.ready
         ? `Bundled runtime selected: ${managed.model}.`
-        : `Bundled runtime selected, but it is not running yet (state ${managed.state || "unknown"}). Press "Download and start bundled runtime", or use a model your own local server already serves.`;
+        : `The built-in AI is chosen, but it is not running yet (${managed.state || "unknown"}). Choose Download and start, or use a model from your own local server.`;
     }
   } catch (error) {
     if (host) host.textContent = plainAPIError(error, "The bundled Local AI could not be selected.");
@@ -6515,7 +6519,7 @@ async function prepareGuidedManagedLocal() {
         ? "Bundled runtime setup is running. Progress is polled here; this page stays usable."
         : managed.ready
           ? "Bundled runtime is ready."
-          : `Bundled runtime did not start. ${managed.error || "Check the staged messages above."} A model your own local server already serves needs no download.`;
+          : `The built-in AI did not start. ${managed.error || "See the messages above."} A model from your own local server needs no download.`;
     }
   } catch (error) {
     if (host) host.textContent = plainAPIError(error, "Bundled Local AI setup could not start.");
@@ -6572,7 +6576,7 @@ async function loadGuidedProviderStatus({restoreRoute = false} = {}) {
     }
     return status;
   } catch (error) {
-    host.textContent = plainAPIError(error, "Provider status could not be loaded.");
+    host.textContent = plainAPIError(error, "The AI status could not be loaded.");
     document.getElementById("guidedAccountStatus").textContent = host.textContent;
     return null;
   }
@@ -6615,25 +6619,25 @@ document.getElementById("guidedProviderSave").onclick = async () => {
     keyInput.value = "";
     await loadGuidedProviderStatus();
     if (guidedProviderStatus?.secret?.present && guidedProviderStatus?.settings?.enabled) {
-      host.textContent = "API Provider settings saved. Testing the configured connection once…";
+      host.textContent = "Saved. Testing the connection…";
       await api("/api/ai-provider/test", {method: "POST", body: "{}"});
       await loadGuidedProviderStatus();
       host.textContent = `${host.textContent} Connection test passed. (run Test Connection once remains available for a repeat check.)`;
     } else host.textContent = `${host.textContent} Save and test is ready when a protected key is available.`;
   } catch (error) {
     keyInput.value = "";
-    host.textContent = plainAPIError(error, "API Provider settings were not saved.");
+    host.textContent = plainAPIError(error, "The API settings were not saved.");
   }
 };
 document.getElementById("guidedProviderDeleteKey").onclick = async () => {
   try { await api("/api/ai-provider/key", {method: "DELETE"}); document.getElementById("guidedProviderKey").value = ""; await loadGuidedProviderStatus(); }
-  catch (error) { document.getElementById("guidedProviderStatus").textContent = plainAPIError(error, "The protected API Provider key was not deleted."); }
+  catch (error) { document.getElementById("guidedProviderStatus").textContent = plainAPIError(error, "The API key was not deleted."); }
 };
 document.getElementById("guidedProviderTest").onclick = async () => {
   const host = document.getElementById("guidedProviderStatus");
-  host.textContent = "Testing the configured API Provider connection once…";
+  host.textContent = "Testing the connection…";
   try { await api("/api/ai-provider/test", {method: "POST", body: "{}"}); await loadGuidedProviderStatus(); }
-  catch (error) { await loadGuidedProviderStatus(); host.textContent = `${host.textContent} ${plainAPIError(error, "API Provider connection test failed.")}`; }
+  catch (error) { await loadGuidedProviderStatus(); host.textContent = `${host.textContent} ${plainAPIError(error, "The connection test failed.")}`; }
 };
 ["guidedProviderProfile", "guidedProviderEndpoint", "guidedProviderModel", "guidedProviderEnabled", "guidedProviderAcknowledged", "guidedProviderActor"].forEach(id => {
   const input = document.getElementById(id);
@@ -6815,7 +6819,7 @@ document.getElementById("guidedSubmitCompleteResponse").onclick = async () => {
   if (source.kind === "none" || (source.kind === "paste" && !pasted) || (source.kind === "file" && !source.file)) {
     return void setGuidedStatus("Choose one complete response file or paste the complete response JSON. Remove the current source before selecting a different one.", true);
   }
-  setGuidedStatus("Validating the response and running two isolated complete-character builds…");
+  setGuidedStatus("Checking the answer and building the character…");
   renderGuidedResponseProcessing(guidedRun, "submitting");
   try {
     if (source.kind === "file") {
@@ -6898,12 +6902,12 @@ document.getElementById("guidedReplaceResponse").onclick = async () => {
   document.getElementById("guidedManualTransfer").hidden = false;
   document.getElementById("guidedDownloadCompleteRequest").disabled = false;
   resetGuidedResponseSource("Replace Response selected. Choose one corrected response for this exact request.");
-  setGuidedStatus("Replace Response keeps the frozen request and preserves the prior attempt history. Choose the corrected response now.");
+  setGuidedStatus("Choose the corrected answer now. Your brief and earlier attempts are kept.");
 };
 
 document.getElementById("guidedRetryLocalBuild").onclick = async () => {
   if (!guidedRun?.run_id) return;
-  setGuidedStatus("Retrying the saved response locally. No external provider call will be made…");
+  setGuidedStatus("Building again from the saved answer, without AI…");
   try {
     guidedRun = await api(`/api/character-creation/runs/${encodeURIComponent(guidedRun.run_id)}/retry-local-build`, {method: "POST", body: "{}"});
     renderGuidedCandidate(guidedRun);
@@ -6927,7 +6931,7 @@ document.getElementById("guidedResumeControllerWalk").onclick = async () => {
     if (guidedRun.status === "NEEDS_REVIEW") {
       setGuidedStatus("The guided build stopped again; the step and reason are listed above. Resume once the Local AI is responsive, or use another recovery action.", true);
     } else {
-      setGuidedStatus("The guided build resumed from its saved step and the Factory validated the result. Review it before Finalize.");
+      setGuidedStatus("The build went on from where it stopped and passed its checks. Look it over before you finalize.");
     }
   } catch (error) {
     stopGuidedAIWorking();
@@ -6942,7 +6946,7 @@ document.getElementById("guidedRetryLocalAICorrection").onclick = async () => {
   const runId = button.dataset.runId;
   if (!runId) return void setGuidedStatus("The on-screen build has no repair target. Reopen the saved build before trying again.", true);
   button.disabled = true;
-  startGuidedAIWorking("Local AI is working on one bounded repair. A cold first reply can take up to 40 minutes; keep this page open and do not retry. It will choose only the replacement needed for the blocker; every other saved character field remains untouched");
+  startGuidedAIWorking("The local AI is correcting one choice. The first answer can take up to 40 minutes. Keep this page open and do not start again. Everything else about the character stays as it is");
   try {
     const correctedRun = await api(`/api/character-creation/runs/${encodeURIComponent(runId)}/retry-local-ai-correction`, {method: "POST", body: "{}"});
     stopGuidedAIWorking();
@@ -6951,9 +6955,9 @@ document.getElementById("guidedRetryLocalAICorrection").onclick = async () => {
     if (guidedRun.transport?.local_correction?.status === "FAILED") {
       setGuidedStatus("Local AI could not produce an accepted correction. The original response remains retained; choose this action again or use Replace Response.", true);
     } else if (guidedRun.status === "NEEDS_REVIEW") {
-      setGuidedStatus("Local AI returned a correction, but the Factory still needs review. The request and attempt history remain frozen.", true);
+      setGuidedStatus("The local AI sent a correction, but something still needs your attention.", true);
     } else {
-      setGuidedStatus("Local AI returned a correction for the frozen request. Review it before Finalize.");
+      setGuidedStatus("The local AI sent a correction. Look it over before you finalize.");
     }
   } catch (error) {
     stopGuidedAIWorking();
@@ -7046,7 +7050,7 @@ document.getElementById("guidedCancel").onclick = async () => {
     guidedRun = await api(`/api/character-creation/runs/${encodeURIComponent(guidedRun.run_id)}/cancel`, {method: "POST", body: "{}"});
     renderGuidedRecoveryActions(guidedRun, false);
     document.getElementById("guidedBuildProgress").textContent = pretty(guidedRun);
-    setGuidedStatus("Build cancelled. No canonical character changes were committed.");
+    setGuidedStatus("Build cancelled. Nothing was saved.");
     renderOwnerPrimaryActions(guidedRun);
     setGuidedStep(4);
   } catch (error) { setGuidedStatus(plainAPIError(error, "The build could not be cancelled."), true); }
@@ -7120,10 +7124,10 @@ async function loadStatus() {
       ["Build and version", data.build || data.packaging],
       ["Writable data root", {data_root: data.readiness?.data_root, directories: data.directories}],
       ["Project store / database", data.project_store || data.readiness?.project_store],
-      ["Authenticated producer corpus", data.producer_corpus || data.readiness?.producer_corpus],
-      ["Factory adapter", data.factory_adapter],
+      ["Rules source", data.producer_corpus || data.readiness?.producer_corpus],
+      ["Read by", data.factory_adapter],
       ["Core catalog", data.catalog],
-      ["Canonical catalog authority", data.canonical_catalog_authority || data.readiness?.canonical_catalog_authority],
+      ["Rules catalogue", data.canonical_catalog_authority || data.readiness?.canonical_catalog_authority],
       ["GM consumer", data.gm_consumer || data.readiness?.gm_consumer],
       ["Combat runtime", data.combat_runtime || data.readiness?.combat_runtime],
       ["Combatant library", data.combatant_library],
@@ -7157,26 +7161,43 @@ function catalogRulesText(record) {
   return candidates.find(value => typeof value === "string" && value.trim())?.trim() || "";
 }
 
+// The rules text marks **bold** and *italic* words.
+function appendRulesInline(host, text) {
+  for (const part of text.split(/(\*\*.+?\*\*|\*[^*\s][^*]*\*)/)) {
+    const mark = part.match(/^(\*\*?)(.+?)\1$/);
+    if (!mark) { host.append(part); continue; }
+    const node = document.createElement(mark[1] === "**" ? "strong" : "em"); node.textContent = mark[2]; host.appendChild(node);
+  }
+}
+
 function renderCatalogRulesText(text) {
   const host = document.createElement("div"); host.className = "catalog-readable-rules";
-  let list = null;
+  let list = null, table = null;
   for (const sourceLine of text.split(/\r?\n/)) {
     const line = sourceLine.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/&nbsp;/gi, " ").trim();
-    if (!line) { list = null; continue; }
+    if (!line || /^-{3,}$/.test(line)) { list = null; table = null; continue; }
+    if (line.startsWith("|")) {
+      const cells = line.replace(/^\||\|$/g, "").split("|").map(cell => cell.trim());
+      if (cells.every(cell => /^:?-+:?$/.test(cell))) continue;
+      list = null;
+      if (!table) { table = document.createElement("table"); host.appendChild(table); }
+      const row = table.insertRow(); cells.forEach(cell => appendRulesInline(row.insertCell(), cell)); continue;
+    }
+    table = null;
     const headingMatch = line.match(/^(#{1,6})\s+(.+)$/);
     if (headingMatch) {
       list = null;
       const heading = document.createElement(headingMatch[1].length <= 2 ? "h4" : "h5");
-      heading.textContent = headingMatch[2]; host.appendChild(heading); continue;
+      appendRulesInline(heading, headingMatch[2]); host.appendChild(heading); continue;
     }
     const bulletMatch = line.match(/^[-*]\s+(.+)$/);
     if (bulletMatch) {
       if (!list) { list = document.createElement("ul"); host.appendChild(list); }
-      const item = document.createElement("li"); item.textContent = bulletMatch[1]; list.appendChild(item); continue;
+      const item = document.createElement("li"); appendRulesInline(item, bulletMatch[1]); list.appendChild(item); continue;
     }
     list = null;
     const paragraph = document.createElement(/^[“\"]/.test(line) ? "blockquote" : "p");
-    paragraph.textContent = line; host.appendChild(paragraph);
+    appendRulesInline(paragraph, line); host.appendChild(paragraph);
   }
   return host;
 }
@@ -7289,7 +7310,7 @@ async function packOperation(action) {
     || lastPackValidation.filename !== filename
     || lastPackValidation.result.trust_state !== "trusted_signed"
   )) {
-    document.getElementById("packResult").textContent = "Only an immediately validated trusted-signed pack may use this install button. Use exact-archive human trust for unsigned local packs.";
+    document.getElementById("packResult").textContent = "Check a signed pack first, then install it here. For a pack without a signature, use the trust option below.";
     return;
   }
   try {
@@ -7307,7 +7328,7 @@ async function installExactTrustedPack() {
   const filename = document.getElementById("packFilename").value.trim();
   const actor = document.getElementById("packApprover").value.trim();
   if (!lastPackValidation || lastPackValidation.filename !== filename || !lastPackValidation.result.valid) {
-    document.getElementById("packResult").textContent = "Validate this exact filename immediately before trusting it.";
+    document.getElementById("packResult").textContent = "Check this file first, then trust it.";
     return;
   }
   if (!actor) {
@@ -7623,15 +7644,15 @@ function buildOwnerSheetTechnicalSummary(sheet) {
 function ownerNextLegalAction(sheet) {
   const status = String(sheet?.build_status || "").toUpperCase();
   if (status === "TEMPORARY") return "Save Draft when you want to keep this character after closing the builder.";
-  if (status === "SAVED_DRAFT") return "Open the draft in the builder and prepare its complete-character request.";
-  if (status === "BLUEPRINT") return "Prepare the complete-character request for this saved plan.";
-  if (status === "ADVANCEMENT_READY") return "Build the owner-facing Character Sheet from the deterministic advancement result.";
+  if (status === "SAVED_DRAFT") return "Open this draft in the builder and build the character.";
+  if (status === "BLUEPRINT") return "The plan is saved. Build the character from it.";
+  if (status === "ADVANCEMENT_READY") return "Build the character sheet from the finished levels.";
   if (status === "CHARACTER_SHEET_READY") {
     return sheet?.gm_export?.available
-      ? "Open Advanced Exports only when you need a Character or GM ZIP."
-      : "Prepare the Factory workspace; GM export stays unavailable until its separate verification gate is complete.";
+      ? "The character is ready. Advanced exports has the ZIP files if you need them."
+      : "Prepare the GM notes. The GM export opens after they are checked.";
   }
-  if (status === "GM_READY") return "Open Advanced Exports if you need the validated GM-compatible ZIP.";
+  if (status === "GM_READY") return "The character is ready. Advanced exports has the ZIP for the GM Screen.";
   return "Select one action above to continue this character.";
 }
 
@@ -7736,7 +7757,7 @@ async function loadNonAspectAuthorityPanel(projectId = selectedProject) {
     }
     if (!isCurrent()) return;
     const {status, paths, foundations} = nonAspectCatalogCache;
-    statusNode.textContent = `${friendlyLabel(status.status)} · ${status.method_count} Methods · ${status.orthodox_foundation_count} orthodox Foundations · ${status.operative_pairwise_authority_rows} operative pairwise rows`;
+    statusNode.textContent = `${friendlyLabel(status.status)} · ${status.method_count} Methods · ${status.orthodox_foundation_count} orthodox Foundations`;
     if (!projectId) {
       document.getElementById("setNonAspectPrimaryMethod").disabled = true;
       document.getElementById("setNonAspectFoundation").disabled = true;
@@ -7762,7 +7783,7 @@ async function loadNonAspectAuthorityPanel(projectId = selectedProject) {
       if (record.authority_type === "ap_award") continue;
       nonAspectOption(evidenceSelect, record.evidence_id, `${friendlyLabel(record.authority_type)} · ${Object.values(record.targets || {}).join(" · ")}`, {selected: selectedEvidence.has(record.evidence_id)});
     }
-    if (!(evidenceLedger.evidence || []).some(record => record.authority_type !== "ap_award")) nonAspectOption(evidenceSelect, "", "No committed access/completion evidence available", {disabled:true});
+    if (!(evidenceLedger.evidence || []).some(record => record.authority_type !== "ap_award")) nonAspectOption(evidenceSelect, "", "Nothing on record yet", {disabled:true});
     const methodSelect = document.getElementById("nonAspectPrimaryMethod"); clearNode(methodSelect);
     nonAspectOption(methodSelect, "", "Choose one known or accessible Method", {selected: !state.primary_method_id});
     for (const row of methods.records.sort((a,b) => a.method_id.localeCompare(b.method_id))) {
@@ -7781,11 +7802,11 @@ async function loadNonAspectAuthorityPanel(projectId = selectedProject) {
     state.paths.forEach((path, index) => {
       const card = document.createElement("section"); card.className = "non-aspect-path-card";
       const title = document.createElement("h4"); title.textContent = path.display_name;
-      const statusLine = document.createElement("p"); statusLine.className = "path-status"; statusLine.textContent = `${path.status} · attainment ${path.attainment}/${state.target_cl}`;
-      const resource = document.createElement("p"); resource.textContent = `${path.resource.resource_name}: ${path.resource.current ?? "unresolved"} / ${path.resource.maximum ?? "unresolved"}`;
-      const methodProfile = document.createElement("small"); methodProfile.textContent = path.resource.method_profile ? "Primary Method resource profile is active for this Path." : "No Primary Method resource profile for this Path.";
+      const statusLine = document.createElement("p"); statusLine.className = "path-status"; statusLine.textContent = `${friendlyLabel(path.status.toLowerCase())}, level ${path.attainment} of ${state.target_cl}`;
+      const resource = document.createElement("p"); resource.textContent = `${path.resource.resource_name}: ${path.resource.maximum === null || path.resource.maximum === undefined ? "not set yet" : `${path.resource.current ?? 0} / ${path.resource.maximum}`}`;
+      const methodProfile = document.createElement("small"); methodProfile.textContent = path.resource.method_profile ? "Your Primary Method feeds this Path." : "Your Primary Method does not feed this Path.";
       const controls = document.createElement("div"); controls.className = "path-controls";
-      const attainmentLabel = document.createElement("p"); attainmentLabel.textContent = `Attainment ${path.attainment}; increases use the Method-gated advancement transaction below.`;
+      const attainmentLabel = document.createElement("p"); attainmentLabel.textContent = "Raise its level below.";
       controls.append(attainmentLabel);
       const currentLabel = document.createElement("label"); currentLabel.textContent = `Current ${path.resource.resource_name}`;
       const current = document.createElement("input"); current.type = "number"; current.min = "0"; current.value = path.resource.current ?? "";
@@ -7796,7 +7817,7 @@ async function loadNonAspectAuthorityPanel(projectId = selectedProject) {
       currentLabel.appendChild(current); maxLabel.appendChild(maximum); controls.append(currentLabel, maxLabel, setResource);
       const subLabel = document.createElement("label"); subLabel.textContent = "Subpath / Tradition";
       const subSelect = document.createElement("select");
-      nonAspectOption(subSelect, "", path.subpath_or_tradition_id ? "Clear not available from this bounded panel" : "None selected", {selected: !path.subpath_or_tradition_id});
+      nonAspectOption(subSelect, "", path.subpath_or_tradition_id ? "Cannot be cleared here" : "None selected", {selected: !path.subpath_or_tradition_id});
       const subRecords = new Map();
       for (const choice of subpathCatalogs[index].records) {
         subRecords.set(choice.canonical_id, choice);
@@ -7848,7 +7869,7 @@ async function loadNonAspectAuthorityPanel(projectId = selectedProject) {
     if (apEligibility.paths) {
       const inputs = {};
       for (const route of apEligibility.paths) {
-        const label = document.createElement("label"); label.textContent = `${friendlyLabel(route.path_id)} attainment increase`;
+        const label = document.createElement("label"); label.textContent = `${friendlyLabel(route.path_id)} level up`;
         const input = document.createElement("input"); input.type = "number"; input.min = "0"; input.value = "0"; input.disabled = !route.eligible;
         inputs[route.path_id] = input; label.appendChild(input); advanceHost.appendChild(label);
       }
@@ -7864,7 +7885,7 @@ async function loadNonAspectAuthorityPanel(projectId = selectedProject) {
       const button = document.createElement("button"); button.type = "button"; button.textContent = `Apply advancement (${apEligibility.numeric_burden_multiplier || "?"}× burden)`;
       button.onclick = () => {
         const allocations = Object.fromEntries(Object.entries(inputs).map(([pathId, input]) => [pathId, Number(input.value || 0)]));
-        if (!source.value) throw new Error("Select a committed AP-award evidence record.");
+        if (!source.value) throw new Error("Choose the AP award to spend.");
         updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/advancement`, {
           allocations, evidence_id: source.value, idempotency_key: crypto.randomUUID()
         }, actionContext);
@@ -7877,11 +7898,11 @@ async function loadNonAspectAuthorityPanel(projectId = selectedProject) {
     const readyNode = document.getElementById("nonAspectReadiness");
     const ready = Boolean(readiness.ready);
     readyNode.className = `non-aspect-readiness ${ready ? "ready" : "blocked"}`;
-    readyNode.textContent = ready ? "Non-Aspect authority is ready for this character." : `Blocked: ${(readiness.blockers || []).map(row => ownerDiagnosticMessage(row, "Cultivation selections remain incomplete.")).join(" · ") || "Cultivation selections remain incomplete."}`;
+    readyNode.textContent = ready ? "This character's cultivation is complete." : `Not finished: ${(readiness.blockers || []).map(row => ownerDiagnosticMessage(row, "Some cultivation choices are still open.")).join(" · ") || "Some cultivation choices are still open."}`;
     technical.textContent = pretty({state, readiness, ap_eligibility: apEligibility, authority: status});
   } catch (error) {
     if (!isCurrent()) return;
-    statusNode.textContent = plainAPIError(error, "Non-Aspect authority could not be loaded.");
+    statusNode.textContent = plainAPIError(error, "Cultivation could not be loaded.");
     technical.textContent = statusNode.textContent;
   }
 }
@@ -7891,7 +7912,7 @@ async function updateNonAspect(url, body, actionContext = currentNonAspectAction
   const technical = document.getElementById("nonAspectTechnical");
   try {
     if (!nonAspectActionIsCurrent(actionContext)) return rejectStaleNonAspectAction();
-    technical.textContent = "Saving canonical cultivation state…";
+    technical.textContent = "Saving…";
     const result = await api(url, {method: "POST", body: JSON.stringify(body)});
     if (!nonAspectActionIsCurrent(actionContext)) return;
     technical.textContent = pretty(result);
@@ -7917,12 +7938,6 @@ function ownerResolvedWorkflowName(sheet) {
 // Human kicker for the sheet header. The exact build-status enum stays in
 // Advanced / Developer (it is part of the technical summary); the primary
 // surface speaks product language only.
-function gmOwnerKicker(model) {
-  if (model.state.tone === "ready") return "Completed character";
-  if (model.state.tone === "attention") return "Character needs attention";
-  return "Character in progress";
-}
-
 // Safe views of payload surfaces that older or partial projects may omit.
 // Normalize in place so every later reference keeps its historical shape.
 function gmNormalizeSheetSurfaces(sheet) {
@@ -8181,7 +8196,7 @@ function gmCompleteFirst(documents, keys) {
   return null;
 }
 
-function gmCompleteRecordName(row, fallback = "Source-backed record") {
+function gmCompleteRecordName(row, fallback = "Unnamed entry") {
   if (!row || typeof row !== "object") return typeof row === "string" ? row : fallback;
   return row.display_name || row.name || row.title || row.label || row.item_name || row.equipment_name || fallback;
 }
@@ -8198,7 +8213,7 @@ function gmCompleteDetailDisclosure(row, fields) {
   if (!renderedFields.length) return null;
   const details = document.createElement("details");
   details.className = "gm-complete-record-details";
-  details.appendChild(gmEl("summary", null, "Full source-backed rules and provenance"));
+  details.appendChild(gmEl("summary", null, "Full rules and sources"));
   const body = gmEl("dl", "gm-complete-record-fields");
   for (const field of renderedFields) {
     body.appendChild(gmEl("dt", null, field.label));
@@ -8209,7 +8224,7 @@ function gmCompleteDetailDisclosure(row, fields) {
   return details;
 }
 
-function gmCompleteRecordCard(row, {className = "", fallback = "Source-backed record", runtimeBoundaryNote = ""} = {}) {
+function gmCompleteRecordCard(row, {className = "", fallback = "Unnamed entry", runtimeBoundaryNote = ""} = {}) {
   const article = gmEl("article", `gm-complete-record-card${className ? ` ${className}` : ""}`);
   if (row && typeof row === "object") {
     const occurrenceId = row.occurrence_id || row.feature_occurrence_id || row.insight_id
@@ -8240,7 +8255,7 @@ function gmCompleteRecordCard(row, {className = "", fallback = "Source-backed re
     ["choice_kind", "Choice"], ["ability", "Ability"], ["amount", "Amount"], ["ability_change_applied", "Ability change applied"],
     ["repeat_index", "Repeat"], ["type", "Type"], ["quantity", "Quantity"], ["state", "State"], ["status", "Status"],
     ["cost", "Cost"], ["cp", "CP"], ["mc", "MC"], ["dc", "DC"], ["training_choice_cost", "Trained-choice cost"],
-    ["manual_runtime_boundary", "Runtime boundary"], ["source_id", "Source"], ["source_record_hash", "Source record hash"],
+    ["manual_runtime_boundary", "Runtime boundary"], ["source_id", "Source"], ["source_record_hash", "Source record ID"],
   ]) {
     const value = row && typeof row === "object" ? row[key] : null;
     const rendered = gmCompleteDisplayValue(value);
@@ -8253,10 +8268,10 @@ function gmCompleteRecordCard(row, {className = "", fallback = "Source-backed re
     ["effective_rules_text", "Effective source rules"], ["source_rules_text", "Published source rules"],
     ["mechanics", "Mechanics"], ["effect", "Effect"], ["action", "Action"], ["actions", "Actions"],
     ["factors", "Factors"], ["factor_adapters", "Factor applications"], ["steps", "Construction steps"],
-    ["acquisition", "Acquisition"], ["attainment_event", "Attainment event"], ["acquisition_event", "Acquisition event"],
-    ["event", "Event provenance"], ["selection", "Selected choice and provenance"], ["source", "Source binding"], ["source_binding", "Source binding"],
+    ["acquisition", "Acquisition"], ["attainment_event", "Level event"], ["acquisition_event", "Acquisition event"],
+    ["event", "Event source"], ["selection", "Choice and source"], ["source", "Source binding"], ["source_binding", "Source binding"],
     ["source_packet_ids", "Source packets"], ["source_evidence", "Source evidence"], ["content_binding", "Content binding"],
-    ["execution_authority", "Execution authority"], ["construction", "Construction provenance"], ["automatic_construction", "Automatic construction"],
+    ["execution_authority", "Can run by itself"], ["construction", "How it was made"], ["automatic_construction", "Automatic construction"],
     ["contents", "Manual contents"], ["training_sources", "Training sources"], ["restrictions", "Restrictions"], ["risks", "Risks"], ["lineage", "Lineage"],
     ["deltas", "Selected deltas"], ["ability_scores_after", "Resulting ability scores"], ["ability_change_applied", "Ability change applied"],
   ]);
@@ -8282,9 +8297,9 @@ function gmCompleteSurfaceSection(surface, content, {className = ""} = {}) {
   section.appendChild(gmEl("h3", "gm-complete-surface-heading", surface.label));
   if (surface.available) {
     if (content && content.childElementCount) section.appendChild(content);
-    else section.appendChild(gmEl("p", "gm-muted", "No human-facing records reported by the verified source."));
+    else section.appendChild(gmEl("p", "gm-muted", "Nothing recorded here."));
   } else {
-    section.appendChild(gmEl("p", "gm-complete-unavailable", "This surface is unavailable for the current verified character source."));
+    section.appendChild(gmEl("p", "gm-complete-unavailable", "This part is not filled in yet."));
   }
   return section;
 }
@@ -8316,12 +8331,12 @@ function gmCompleteRecordSurfaceContent(documents, keys, title, {noneKeys = [], 
   if (rows.length) {
     const cards = gmEl("div", "gm-complete-record-grid");
     for (const row of rows) {
-      const card = gmCompleteRecordCard(row, {fallback: occurrence ? "Source-backed occurrence" : "Source-backed record"});
+      const card = gmCompleteRecordCard(row, {fallback: occurrence ? "Unnamed entry" : "Unnamed entry"});
       if (card) cards.appendChild(card);
     }
     content.appendChild(cards);
   } else if (gmCompleteNoneState(documents, noneKeys)) {
-    content.appendChild(gmInfoCard(title, "Explicitly none in the verified source."));
+    content.appendChild(gmInfoCard(title, "None."));
   }
   return content;
 }
@@ -8335,15 +8350,15 @@ function gmCompleteActionContent(documents) {
   const readinessLines = [];
   if (readiness) readinessLines.push(`Source status: ${friendlyLabel(readiness)}`);
   if (globalReadiness !== null && globalReadiness !== undefined) readinessLines.push(`Global combat readiness: ${gmCompleteDisplayValue(globalReadiness)}`);
-  if (authority !== null && authority !== undefined) readinessLines.push(`Readiness classification: ${gmCompleteDisplayValue(authority)}`);
-  if (Array.isArray(signature)) readinessLines.push(`Signature loadout: ${signature.length} source-bound record${signature.length === 1 ? "" : "s"}`);
-  if (readinessLines.length) content.appendChild(gmInfoCard("Action surface readiness", readinessLines));
+  if (authority !== null && authority !== undefined) readinessLines.push(`Rules status: ${gmCompleteDisplayValue(authority)}`);
+  if (Array.isArray(signature)) readinessLines.push(`Signature loadout: ${signature.length} entr${signature.length === 1 ? "y" : "ies"}`);
+  if (readinessLines.length) content.appendChild(gmInfoCard("Status", readinessLines));
   const actions = gmCompleteRows(documents, ["actions", "procedures"], {nested: false, objects: false});
   if (!actions.length) return content;
   const cards = gmEl("div", "gm-complete-action-grid");
   for (const action of actions) {
     const card = gmEl("article", "gm-complete-action-card");
-    card.appendChild(gmEl("h4", null, gmCompleteRecordName(action, "Source-backed action")));
+    card.appendChild(gmEl("h4", null, gmCompleteRecordName(action, "Unnamed action")));
     const badges = gmEl("div", "gm-badges");
     for (const [key, label] of [["action_type_label", "Type"], ["action_type", "Type"], ["type", "Type"], ["timing", "Timing"], ["category", "Category"], ["combat_execution_status", "Readiness"], ["capability_status", "Classification"]]) {
       const rendered = gmCompleteDisplayValue(action[key]);
@@ -8395,12 +8410,12 @@ function gmCompleteActionLookup(actionDocuments, composite) {
 function gmCompleteActionNameFromId(value, lookup) {
   const id = gmCompleteActionReference(value);
   if (!id) return "";
-  return gmCompleteRecordName(lookup.get(id), "Source-backed action");
+  return gmCompleteRecordName(lookup.get(id), "Unnamed action");
 }
 
 function gmCompleteActionMechanicsCard(action, {className = "gm-complete-action-card"} = {}) {
   const card = gmEl("article", className);
-  card.appendChild(gmEl("h4", null, gmCompleteRecordName(action, "Source-backed action")));
+  card.appendChild(gmEl("h4", null, gmCompleteRecordName(action, "Unnamed action")));
   const badges = gmEl("div", "gm-badges");
   for (const [key, label] of [["action_type_label", "Type"], ["action_type", "Type"], ["type", "Type"], ["timing", "Timing"], ["category", "Category"], ["combat_execution_status", "Readiness"], ["capability_status", "Classification"]]) {
     const rendered = gmCompleteDisplayValue(action?.[key]);
@@ -8472,7 +8487,7 @@ function gmCompleteLevelRowCard(level, index) {
     card.appendChild(gmEl("h5", "gm-complete-level-grants-heading", "Automatic grants at this level"));
     const list = gmEl("div", "gm-complete-occurrence-grid");
     for (const grant of grants) {
-      const grantCard = gmCompleteRecordCard(grant, {className: "gm-complete-occurrence-card", fallback: "Automatic feature occurrence"});
+      const grantCard = gmCompleteRecordCard(grant, {className: "gm-complete-occurrence-card", fallback: "Automatic feature"});
       if (grantCard) list.appendChild(grantCard);
     }
     card.appendChild(list);
@@ -8548,13 +8563,13 @@ function gmCompletePathsContent(documents) {
   }
   const heading = gmEl("section", "gm-complete-occurrence-groups");
   heading.appendChild(gmEl("h4", "gm-group-heading", "Earned features by owning Path and level"));
-  heading.appendChild(gmEl("p", "gm-muted", "Each earned occurrence is shown with its source binding; mechanical effects follow the canonical ledger, including valid later choices."));
+  heading.appendChild(gmEl("p", "gm-muted", "Every feature this character has earned."));
   for (const group of byPath.values()) {
     const groupSection = gmEl("section", "gm-complete-occurrence-group");
     groupSection.appendChild(gmEl("h5", null, `${group.pathName} · Path level ${group.level}`));
     const grid = gmEl("div", "gm-complete-occurrence-grid");
     for (const occurrence of group.rows) {
-      const card = gmCompleteRecordCard(occurrence, {className: "gm-complete-occurrence-card", fallback: "Earned feature occurrence"});
+      const card = gmCompleteRecordCard(occurrence, {className: "gm-complete-occurrence-card", fallback: "Earned feature"});
       if (card) grid.appendChild(card);
     }
     groupSection.appendChild(grid);
@@ -8632,10 +8647,10 @@ function gmCompleteInsightsContent(documents, pathDocuments = []) {
     for (const row of rows) {
       const boundary = gmCompleteInsightBoundaryForRow(row, pathDocuments);
       const card = gmCompleteRecordCard(row, {
-        fallback: "Cultivation insight occurrence",
+        fallback: "Insight",
         runtimeBoundaryNote: boundary
           ? `Related Path acquisition boundary: ${boundary}`
-          : "Execution boundary not supplied for this occurrence.",
+          : "Not described yet.",
       });
       if (card) cards.appendChild(card);
     }
@@ -8648,7 +8663,7 @@ function gmCompleteFoundationMethodContent(documents, key) {
   const content = gmEl("div", "gm-complete-surface-content");
   const value = gmCompleteFirst(documents, [key]);
   if (value && typeof value === "object") {
-    if (gmCompleteNoneState([{[key]: value}], [key])) content.appendChild(gmInfoCard(friendlyLabel(key), "Explicitly none in the verified source."));
+    if (gmCompleteNoneState([{[key]: value}], [key])) content.appendChild(gmInfoCard(friendlyLabel(key), "None."));
     else {
       const card = gmCompleteRecordCard(value);
       if (card) content.appendChild(card);
@@ -8684,7 +8699,7 @@ function gmCompleteEquipmentContent(documents) {
     }
     content.appendChild(cards);
   } else if (gmCompleteNoneState(documents, ["equipment", "none_state"])) {
-    content.appendChild(gmInfoCard("Equipment", "Explicitly none in the verified source."));
+    content.appendChild(gmInfoCard("Equipment", "None."));
   }
   return content;
 }
@@ -8767,7 +8782,7 @@ function gmCompleteDaoContent(documents) {
 function gmCompleteDiagnosticsContent(surface) {
   const details = document.createElement("details");
   details.className = "developer-diagnostics gm-complete-diagnostics";
-  details.appendChild(gmEl("summary", null, "Bounded verification details"));
+  details.appendChild(gmEl("summary", null, "Checks"));
   const body = gmEl("div", "gm-complete-diagnostic-body");
   const data = surface.data && typeof surface.data === "object" ? surface.data : {};
   const archive = data.archive && typeof data.archive === "object" ? data.archive : {};
@@ -8781,8 +8796,8 @@ function gmCompleteDiagnosticsContent(surface) {
     const values = [report.status, report.verdict, report.valid, report.issue_count, report.action_display_count, report.training_coverage_count].filter(value => value !== undefined && value !== null);
     if (values.length) reportLines.push(values.map(gmCompleteDisplayValue).filter(Boolean).join(" · "));
   }
-  if (reportLines.length) body.appendChild(gmCompleteListCard("Bounded report statuses", reportLines));
-  if (!body.childElementCount) body.appendChild(gmEl("p", "gm-muted", "No bounded diagnostic status was reported."));
+  if (reportLines.length) body.appendChild(gmCompleteListCard("Check results", reportLines));
+  if (!body.childElementCount) body.appendChild(gmEl("p", "gm-muted", "No checks recorded."));
   details.appendChild(body);
   return details;
 }
@@ -8816,16 +8831,16 @@ function gmBuildCompleteCharacterPanel(model) {
   panel.classList.add("gm-complete-character-panel");
   const complete = model.completeCharacter;
   if (!complete) {
-    panel.appendChild(gmInfoCard("Complete character mechanics", "No complete-character envelope was supplied for this saved sheet."));
+    panel.appendChild(gmInfoCard("Complete character", "This character is not finished yet."));
     return panel;
   }
   const status = gmEl("section", "gm-complete-status");
   const coverage = complete.coverage || {};
-  const coverageLabel = `${coverage.availableCount}/${coverage.requiredCount} surfaces verified`;
-  status.appendChild(gmEl("h3", null, complete.available && coverage.complete ? "Complete character verified" : "Complete character unavailable"));
+  const coverageLabel = `${coverage.availableCount}/${coverage.requiredCount} parts filled in`;
+  status.appendChild(gmEl("h3", null, complete.available && coverage.complete ? "Character complete" : "Character not finished"));
   status.appendChild(gmEl("p", null, `${complete.sourceLabel} · ${coverageLabel}.`));
-  if (!complete.available) status.appendChild(gmEl("p", "gm-complete-unavailable", "The existing character sheet and export readiness remain unchanged; complete mechanics are not available from a trustworthy matching source."));
-  else if (!coverage.complete) status.appendChild(gmEl("p", "gm-complete-unavailable", "Some canonical mechanics surfaces are unavailable and are shown as such."));
+  if (!complete.available) status.appendChild(gmEl("p", "gm-complete-unavailable", "The full rules for this character are not there yet."));
+  else if (!coverage.complete) status.appendChild(gmEl("p", "gm-complete-unavailable", "Some parts are not filled in yet."));
   if (complete.reason) status.appendChild(gmEl("p", "gm-muted", complete.reason));
   panel.appendChild(status);
   const surfaces = gmEl("div", "gm-complete-surface-grid");
@@ -8853,30 +8868,30 @@ function gmBuildCompleteCharacterPanel(model) {
  * ===================================================================== */
 
 const OWNER_SHEET_TAB_SUBTITLES = Object.freeze({
-  overview_core_stats: "Stable combat math and quick-read defenses.",
+  overview_core_stats: "Defenses, skills and ability scores at a glance.",
   leveling: "Every level, what it granted, and what changed.",
   background: "Where this cultivator came from and what that granted.",
   paths_subpaths: "The Paths walked, their Subpaths, and every earned feature.",
   aspects_talents: "Known Aspects with their automatic base abilities, and every learned Talent with its printed rules.",
   insights: "Each cultivation Insight, the milestone it was taken at, and what it raised.",
-  actions: "The GM-authored Actions this character can actually take.",
-  forged_techniques: "Custom techniques constructed from sealed Core tables.",
+  actions: "What this character can do on a turn.",
+  forged_techniques: "Techniques this character has forged.",
   manuals_recorded_arts: "Lineage Manuals and the Recorded Arts learned from them.",
   immortal_arts: "Immortal Arts, their Dao Divinity, factors, and burdens.",
-  foundation: "The Foundation, its stage benefits, and its lifecycle coverage.",
-  method: "The cultivation Method and the math it applies.",
+  foundation: "The Foundation and what each stage gives.",
+  method: "The cultivation Method and what it gives.",
   companions: "Companions, spirits, and beasts bound to this character.",
   equipment: "Carried items and the equipment direction recorded at creation.",
   resources_states_suppression: "Resources, active states, and suppressed rules.",
   dao_i_ching: "Combat doctrine and the I Ching reading.",
-  diagnostics: "Renderer, adapter, and build diagnostics.",
+  diagnostics: "Checks and records behind this sheet. You do not need these to play.",
 });
 
 // Owner decision 2026-09-13: the read-only GM guidance note belongs in exactly
 // one place — Diagnostics, the meta tab — not repeated at the top of every
 // guidance-bearing tab.
 const OWNER_SHEET_GUIDANCE_TABS = Object.freeze(["diagnostics"]);
-const OWNER_SHEET_GUIDANCE_NOTE = "Display-only guidance; grants no action or bonus. Dao, I Ching, training sources, and advanced-art states are display-only. They grant no action, bonus, resource change, legality, or execution authority.";
+const OWNER_SHEET_GUIDANCE_NOTE = "The GM guidance is for reading only. It gives no actions or bonuses.";
 
 // The rail portrait: a completed character's circle token, or its initials; clicking it (or dropping
 // a picture on it) opens the Picture and token dialog (static/tabletop/portrait.js).
@@ -9567,7 +9582,7 @@ function ownerRuleLinkItem(name, detail, tabId, recordId) {
   item.appendChild(gmEl("strong", null, name));
   if (ownerSheetRunnableName(detail)) item.appendChild(gmEl("span", "owner-action-origin", ` ${detail}`));
   if (recordId) {
-    const link = gmEl("button", "owner-action-rule-link", "Rules ↗");
+    const link = gmEl("button", "owner-action-rule-link", "Read the rule");
     link.type = "button";
     link.addEventListener("click", () => ownerOpenRuleCard(tabId, String(recordId)));
     item.appendChild(link);
@@ -9672,7 +9687,7 @@ function ownerLevelingContent(context) {
     previous = after || previous;
   });
   if (levels.length) content.appendChild(table);
-  else content.appendChild(gmEl("p", "gm-muted owner-sheet-empty", "No leveling ledger rows were recorded."));
+  else content.appendChild(gmEl("p", "gm-muted owner-sheet-empty", "No levels recorded yet."));
   return content;
 }
 
@@ -9950,7 +9965,7 @@ function ownerAspectsContent(context) {
         }
         body.push(list);
       } else {
-        body.push(gmEl("p", "gm-muted owner-sheet-empty", "This Aspect grants no automatic base ability in the verified source."));
+        body.push(gmEl("p", "gm-muted owner-sheet-empty", "This Aspect has no base ability."));
       }
     }
     const rows = group.talents.sort((left, right) => (clOf(left) - clOf(right))
@@ -10205,7 +10220,7 @@ function ownerActionsContent(context) {
   const repertoire = ownerActionRepertoire(context).filter(row => !row.base);
   const base = ownerBaseActionRows();
   if (!repertoire.length) {
-    content.appendChild(gmEl("p", "gm-muted owner-sheet-empty", "No owned record carries a printed action type in the verified source."));
+    content.appendChild(gmEl("p", "gm-muted owner-sheet-empty", "No actions recorded."));
   }
   const byType = new Map();
   for (const row of repertoire) {
@@ -10244,7 +10259,7 @@ function ownerActionsContent(context) {
       const ruleCell = gmEl("td");
       const tabId = OWNER_ACTION_RULE_TABS[row.sourceLabel];
       if (tabId) {
-        const link = gmEl("button", "owner-action-rule-link", "Rules ↗");
+        const link = gmEl("button", "owner-action-rule-link", "Read the rule");
         link.type = "button";
         link.title = `Open the full rules for ${row.name}`;
         link.addEventListener("click", () => ownerOpenRuleCard(tabId, row.recordId));
@@ -10268,7 +10283,7 @@ function ownerActionsContent(context) {
 function actionSurfaceStatusLine(surface) {
   const status = ownerSheetRunnableName(surface.status) || "ACTION_SURFACE_PARTIAL";
   if (status === "ACTION_SURFACE_COMPLETE") return "Every repertoire entry has an authored execution record.";
-  return "The Factory has not authored a full execution record for every repertoire entry yet, so the cards above carry the printed rules.";
+  return "The cards above show the printed rules.";
 }
 
 // ------------------------------------------------------- Immortal Arts
@@ -10589,7 +10604,7 @@ function ownerFoundationMethodContent(context, key) {
     const rendered = ownerSheetRunnableName(row[field]);
     if (rendered && rendered !== ownerSheetRunnableName(row.display_name)) facts.push(`${label}: ${rendered}`);
   }
-  content.appendChild(gmInfoCard(ownerSheetRunnableName(row.display_name || row.name) || friendlyLabel(key), facts.length ? facts : [surface.none_state ? "Explicitly none in the verified source." : "No detail was recorded."]));
+  content.appendChild(gmInfoCard(ownerSheetRunnableName(row.display_name || row.name) || friendlyLabel(key), facts.length ? facts : [surface.none_state ? "None." : "No detail was recorded."]));
   for (const [field, title] of [
     ["benefits", "Benefits"], ["passive_chassis", "Passive chassis"], ["mechanical_effects", "Mechanical effects"],
     ["applied_math", "Applied math"], ["resource_modifiers", "Resource modifiers"], ["primary_resource_modifiers", "Primary resource modifiers"],
@@ -10884,7 +10899,7 @@ function ownerDaoContent(context) {
       Array.isArray(built.dao_verbs) && built.dao_verbs.length ? `Dao verbs: ${built.dao_verbs.join(", ")}.` : null,
       "Each Aspect the character knows adds a layer, weighted by investment (√(talents + 1)); the Dao is the pattern the layers make.",
       Array.isArray(built.draft_aspects) && built.draft_aspects.length
-        ? `Draft profiles awaiting owner review: ${built.draft_aspects.join(", ")}.` : null,
+        ? `Drafts waiting for your review: ${built.draft_aspects.join(", ")}.` : null,
     ]);
     const list = gmEl("div", "owner-talent-list");
     for (const layer of layers) {
@@ -11000,9 +11015,9 @@ function ownerDaoContent(context) {
 function ownerControllerCard(context) {
   const route = (((context.sheet || {}).workflow || {}).latest_run || {}).controller_route_status;
   if (!route || typeof route !== "object") {
-    return gmInfoCard("Build controller", [
-      "No controller route status is recorded for this character's latest run.",
-    ]);
+    return {card: gmInfoCard("Build controller", [
+      "The latest build did not record which AI worked on it.",
+    ])};
   }
   const state = ownerSheetRunnableName(route.state) || "not recorded";
   const mode = ownerSheetRunnableName(route.mode || route.route_mode) || "not recorded";
@@ -11043,8 +11058,8 @@ function ownerDiagnosticsContent(context, surface) {
   const controller = ownerControllerCard(context);
   content.appendChild(controller.card);
   const guidance = gmInfoCard("Read-only GM guidance", [
-    "Dao, I Ching, training sources, and advanced-art states are display-only.",
-    "They grant no action, bonus, resource change, legality, or execution authority.",
+    "Dao, I Ching, training sources and advanced arts are here for the story.",
+    "They give no actions or bonuses.",
   ]);
   guidance.classList.add("owner-guidance-boundary-card");
   content.appendChild(guidance);
@@ -11081,7 +11096,7 @@ function ownerSurfaceHumanContent(context, surface) {
     case "resources_states_suppression": return ownerResourcesContent(context);
     case "dao_i_ching": return ownerDaoContent(context);
     case "diagnostics": return ownerDiagnosticsContent(context, surface);
-    default: return gmEl("p", "gm-muted owner-sheet-empty", "No human-facing records reported by the verified source.");
+    default: return gmEl("p", "gm-muted owner-sheet-empty", "Nothing recorded here.");
   }
 }
 
@@ -11220,7 +11235,7 @@ function ownerSurfaceTechnicalDetails(context, surface, { extraCards = [] } = {}
   const details = document.createElement("details");
   details.className = "owner-technical";
   const summary = document.createElement("summary");
-  summary.textContent = "Technical: sources, hashes and provenance";
+  summary.textContent = "Technical details";
   details.appendChild(summary);
   const body = gmEl("div", "owner-technical-body");
 
@@ -11234,19 +11249,19 @@ function ownerSurfaceTechnicalDetails(context, surface, { extraCards = [] } = {}
 
   const identity = context.snapshot.selected_record_identity_index || {};
   const identityRows = Object.entries(identity).map(([recordId, value]) => {
-    if (value && typeof value === "object") return `${recordId} — ${ownerSheetRunnableName(value.record_hash || value.hash || value.sha256) || "hash not recorded"}`;
-    return `${recordId} — ${ownerSheetRunnableName(value) || "no identity recorded"}`;
+    if (value && typeof value === "object") return `${recordId} — ${ownerSheetRunnableName(value.record_hash || value.hash || value.sha256) || "not recorded"}`;
+    return `${recordId} — ${ownerSheetRunnableName(value) || "not recorded"}`;
   });
-  if (identityRows.length) body.appendChild(gmInfoCard("Selected record identities", identityRows.slice(0, 400)));
+  if (identityRows.length) body.appendChild(gmInfoCard("Record IDs", identityRows.slice(0, 400)));
 
   const sections = context.snapshot.selected_record_sections || {};
   const sectionRows = Object.entries(sections).map(([kind, rows]) => `${kind}: ${Array.isArray(rows) ? rows.length : 0}`);
-  if (sectionRows.length) body.appendChild(gmInfoCard("Selected record sections", sectionRows));
+  if (sectionRows.length) body.appendChild(gmInfoCard("Records by kind", sectionRows));
 
   const provenance = context.snapshot.section_provenance;
-  if (provenance) body.appendChild(ownerSheetTextCard("Section provenance", pretty(provenance)));
+  if (provenance) body.appendChild(ownerSheetTextCard("Where each part comes from", pretty(provenance)));
   const authority = context.snapshot.authority_and_artifact_identity;
-  if (authority) body.appendChild(ownerSheetTextCard("Authority and artifact identity", pretty(authority)));
+  if (authority) body.appendChild(ownerSheetTextCard("File and rules IDs", pretty(authority)));
 
   const content = gmCompleteSurfaceContent(surface, {
     actionDocuments: gmCompleteDocuments(context.surfaceData("actions")),
@@ -11257,7 +11272,7 @@ function ownerSurfaceTechnicalDetails(context, surface, { extraCards = [] } = {}
   const raw = document.createElement("details");
   raw.className = "developer-diagnostics";
   const rawSummary = document.createElement("summary");
-  rawSummary.textContent = "Raw verified surface data";
+  rawSummary.textContent = "Raw data";
   const rawPre = gmEl("pre", null, pretty(surface.data || {}));
   raw.append(rawSummary, rawPre);
   body.appendChild(raw);
@@ -11277,7 +11292,7 @@ function gmBuildCompleteCharacterSurfacePanel(model, sheet, id) {
   const complete = model.completeCharacter;
   const surface = complete && complete.surfaces && complete.surfaces[id]
     ? complete.surfaces[id]
-    : {id, label, available: false, reason: "No verified complete-character source was supplied."};
+    : {id, label, available: false, reason: "This part is not filled in yet."};
 
   const heading = gmEl("header", "owner-sheet-surface-heading");
   heading.appendChild(gmEl("h2", "owner-sheet-surface-title", surface.label || label));
@@ -11292,14 +11307,14 @@ function gmBuildCompleteCharacterSurfacePanel(model, sheet, id) {
   }
 
   if (!surface.available) {
-    panel.appendChild(gmEl("p", "gm-complete-unavailable", surface.reason || "This surface is unavailable for the current verified character source."));
+    panel.appendChild(gmEl("p", "gm-complete-unavailable", surface.reason || "This part is not filled in yet."));
   } else {
     const content = ownerSurfaceHumanContent(context, surface);
     if (content && (content.childElementCount || content.tagName === "DIV")) panel.appendChild(content);
   }
   panel.appendChild(ownerSurfaceTechnicalDetails(context, surface, {
     extraCards: surface.id === "diagnostics" && controllerTechnicalRows.length
-      ? [{title: "Build controller route identity", rows: controllerTechnicalRows}]
+      ? [{title: "Build controller IDs", rows: controllerTechnicalRows}]
       : [],
   }));
   return panel;
@@ -11352,11 +11367,11 @@ function gmBuildOverviewPanel(model, sheet) {
   const workflowRun = workflow?.active_run || workflow?.latest_run;
   if (workflowRun) {
     const workflowSection = gmEl("section", workflow.active_run ? "workflow-recovery-section owner-sheet-section" : "workflow-recovery-section owner-sheet-section gm-latest-run");
-    workflowSection.appendChild(gmEl("h4", null, workflow.active_run ? "Incomplete build saved by the Factory" : "Latest complete-character build"));
+    workflowSection.appendChild(gmEl("h4", null, workflow.active_run ? "Unfinished build" : "Latest build"));
     workflowSection.appendChild(gmEl("p", null, `${friendlyLabel(workflowRun.status)}. ${workflowRun.next_legal_action || "Review the saved build status."}`));
     const workflowActions = gmEl("div", "recovery-actions");
-    if (workflow.active_run) workflowActions.appendChild(recoveryActionButton("Return to active build", async () => { showScreen("builder"); await restoreGuidedActiveBuild(sheet.project_id, workflowRun.run_id); }, true));
-    workflowActions.appendChild(recoveryActionButton("Inspect Build / Errors", async () => { showScreen("builder"); await restoreGuidedActiveBuild(sheet.project_id, workflowRun.run_id, true); }));
+    if (workflow.active_run) workflowActions.appendChild(recoveryActionButton("Return to the build", async () => { showScreen("builder"); await restoreGuidedActiveBuild(sheet.project_id, workflowRun.run_id); }, true));
+    workflowActions.appendChild(recoveryActionButton("Look at the build", async () => { showScreen("builder"); await restoreGuidedActiveBuild(sheet.project_id, workflowRun.run_id, true); }));
     workflowSection.appendChild(workflowActions);
     panel.appendChild(workflowSection);
   }
@@ -11518,12 +11533,12 @@ function gmBuildAuthoringPanel(model, sheet, {utility = false} = {}) {
   const view = sheet.gm_authoring_view || {};
   // Plan Part B: the orange "GM guidance only" banner is retired.  Dao, I
   // Dao and I Ching provide descriptive guidance; the workspace utility keeps this plain reminder.
-  panel.appendChild(gmEl("p", "owner-guidance-note", "GM guidance only — not a combat macro. Dao, I Ching, training sources, and advanced-art states are display-only. They grant no action, bonus, resource change, legality, or execution authority."));
+  panel.appendChild(gmEl("p", "owner-guidance-note", "GM guidance only. It gives no actions or bonuses."));
   const daoCard = gmRoleplayFromDaoCard(sheet && sheet.character_dao);
   if (daoCard) panel.appendChild(daoCard);
   if (view.available !== true) {
     panel.appendChild(gmInfoCard("GM authoring has not been prepared", [
-      "Use Prepare Command 1–4 Workspace below the sheet. The Factory will derive read-only guidance from this character's exact selected records without changing advancement or mechanics.",
+      "Choose Prepare the GM notes below the sheet. The Factory writes them from this character's own rules and changes nothing about the character.",
     ]));
     return panel;
   }
@@ -11534,8 +11549,8 @@ function gmBuildAuthoringPanel(model, sheet, {utility = false} = {}) {
   // character, so it is not shown as guidance.
   if (view.gm_authoring_actual !== true && view.gm_authorship?.origin === "project_selected_record_template") {
     panel.appendChild(gmInfoCard("GM guidance has not been written yet", [
-      "No model has authored this character's Dao or I Ching reading yet; the Factory only holds a placeholder list of the selected records.",
-      "Author the GM candidate for this character to write them.",
+      "The Dao and I Ching reading is not written yet.",
+      "Write the GM notes for this character to fill it in.",
     ]));
     return panel;
   }
@@ -11555,7 +11570,7 @@ function gmBuildAuthoringPanel(model, sheet, {utility = false} = {}) {
       }
     }
     panel.appendChild(gmInfoCard("Training Sources", sources.map(row => {
-      const name = row.display_name || row.source_name || namesById.get(row.source_id) || row.source_id || "Source-backed training context";
+      const name = row.display_name || row.source_name || namesById.get(row.source_id) || row.source_id || "Training";
       return `${name}${row.summary ? ` — ${row.summary}` : ""}`;
     })));
   }
@@ -11571,7 +11586,7 @@ function gmBuildAuthoringPanel(model, sheet, {utility = false} = {}) {
     recorded.note,
     `Immortal Arts: ${friendlyLabel(immortal.state || "not projected")}.`,
     immortal.note,
-    "These states are informational. Authoring and combat execution require separate source-backed schemas and validation.",
+    "For reading only.",
   ]));
   return panel;
 }
@@ -11670,10 +11685,7 @@ function renderOwnerSheet(sheet, targetHost = null) {
 
   const header = gmEl("header", "owner-sheet-header gm-sheet-header");
   const identityBlock = gmEl("div", "gm-identity-block");
-  identityBlock.append(
-    gmEl("p", "sheet-kicker", gmOwnerKicker(model)),
-    gmEl("h3", "gm-name", model.name || "Unnamed character"),
-  );
+  identityBlock.appendChild(gmEl("h3", "gm-name", model.name || "Unnamed character"));
   if (model.title) identityBlock.appendChild(gmEl("p", "gm-title", model.title));
   const conceptLine = model.concept || model.plainSummary;
   if (conceptLine) identityBlock.appendChild(gmEl("p", "gm-concept", conceptLine));
@@ -11699,22 +11711,21 @@ function renderOwnerSheet(sheet, targetHost = null) {
     const attention = gmEl("section", "gm-attention");
     attention.appendChild(gmEl("strong", null, "This character needs your attention before it is ready."));
     const blocker = model.blockers.find(row => row && (row.message || row.title)) || {};
-    attention.appendChild(gmEl("p", null, blocker.message ? `${blocker.title ? `${blocker.title}: ` : ""}${blocker.message}` : ownerDiagnosticMessage(blocker, "Resolve the saved owner decision.")));
     attention.appendChild(recoveryActionButton("Resolve in the builder", async () => { showScreen("builder"); await restoreGuidedActiveBuild(sheet.project_id, sheet.workflow?.active_run?.run_id); }, true));
+    const reason = gmEl("details", null);
+    reason.append(gmEl("summary", null, "What is missing"), gmEl("p", null, blocker.message ? `${blocker.title ? `${blocker.title}: ` : ""}${blocker.message}` : ownerDiagnosticMessage(blocker, "Make the saved choice.")));
+    attention.appendChild(reason);
     host.appendChild(attention);
   }
 
   const learningChoices = ownerLearningChoices(sheet);
 
-  // Left rail, as in the GM Screen viewer: avatar initials and the identity
-  // lines, then the quick-stat tiles as a 2 x 3 block, with the tab list under
+  // Left rail, as in the GM Screen viewer: the portrait, then the quick-stat tiles as a 2 x 3 block, with the tab list under
   // them.  The rail is built here; renderOwnerSheet places it beside the panel
   // column once the tabs exist.
   const rail = gmEl("aside", "owner-sheet-rail");
   const railSummary = gmEl("section", "owner-rail-summary");
   railSummary.appendChild(ownerRailPortrait(model, sheet));
-  railSummary.appendChild(gmEl("h4", null, model.name || "Unnamed character"));
-  railSummary.appendChild(gmEl("p", null, [model.pathLabel, model.foundationLabel, model.cl !== null && model.cl !== undefined ? `CL ${model.cl}` : null].filter(Boolean).join(" | ") || "Path and Foundation pending"));
   rail.appendChild(railSummary);
 
   // One quick-stat band.  The Overview tab no longer repeats these as tiles.
@@ -11798,13 +11809,34 @@ function renderOwnerSheet(sheet, targetHost = null) {
 
   const column = gmEl("div", "owner-sheet-column");
   if (learningChoices) column.appendChild(learningChoices);
-  column.append(nav, panelsWrap);
-  host.append(rail, column);
+  const unfinished = !["CHARACTER_SHEET_READY", "GM_READY"].includes(sheet.build_status);
+  if (unfinished) {
+    if (!model.blockers.length) column.append(
+      gmEl("p", null, "This character is not finished yet, so there is no sheet to show."),
+      recoveryActionButton("Open in the builder", async () => {
+        const run = sheet.workflow?.active_run;
+        if (!run) { await resumeCharacterLibraryDraft(sheet.project_id); return; }
+        showScreen("builder"); await restoreGuidedActiveBuild(sheet.project_id, run.run_id);
+      }, true),
+    );
+    const sections = gmEl("details", "owner-advanced-disclosure owner-sheet-sections");
+    sections.append(gmEl("summary", null, "Every section of the sheet"), rail, nav, panelsWrap);
+    column.appendChild(sections);
+  } else {
+    host.appendChild(rail);
+    column.append(nav, panelsWrap);
+  }
+  host.appendChild(column);
+  const management = document.getElementById("characterManagement");
+  if (management.dataset.projectId !== sheet.project_id) {
+    management.dataset.projectId = sheet.project_id;
+    management.open = !unfinished;
+  }
   wireGmTabs(nav, panelsWrap);
 
   const advanced = document.createElement("details");
   advanced.className = "sheet-technical-details developer-diagnostics gm-advanced";
-  const techSummary = document.createElement("summary"); techSummary.textContent = "Advanced / Developer: IDs, receipts, authority evidence, and raw records";
+  const techSummary = document.createElement("summary"); techSummary.textContent = "Advanced / Developer";
   const advancedBody = gmEl("div", "gm-advanced-body");
   const provenance = gmEl("div", "provenance-strip");
   for (const item of [sheet.provenance.owner_locks, sheet.provenance.ai_blueprint, sheet.provenance.advancement_projection, sheet.provenance.character_sheet_projection]) { if (!item) continue; const badge = document.createElement("div"); badge.className = `provenance-badge ${item.status}`; const strong = document.createElement("strong"); strong.textContent = item.label; const small = document.createElement("small"); small.textContent = item.status === "not_compiled" ? "Not compiled yet" : friendlyLabel(item.status); badge.append(strong, small); provenance.appendChild(badge); }
@@ -11863,18 +11895,18 @@ function renderOwnerSheet(sheet, targetHost = null) {
   const gmAuthoringActual = workspace.gm_authoring === "ACTUAL_GM_AUTHORING";
   const gmCandidateReady = workspace.command5 === "GM_MODEL_CANDIDATE_READY";
   document.getElementById("factoryWorkspaceExplanation").textContent = gmCandidateReady
-    ? "The Character/GM Command 5 candidate and schema-valid GM model candidate are sealed. GM Screen consumer verification has not been attempted, export remains unavailable, and combat execution remains untyped."
+    ? "The GM notes are built. They still have to be checked against the GM Screen before you can export."
     : workspaceRebuildPending
-    ? "Actual model-authored GM guidance is stored in a verified receipt, but its provider-free Factory workspace rebuild is pending. Rebuild the workspace before owner ratification or Command 5."
+    ? "The GM notes are written and saved. Prepare them again before you approve them."
     : gmAuthoringProvisional
-    ? "Project-derived GM guidance is provisional. Actual model authorship, source binding, and owner ratification are required before Command 5."
+    ? "These GM notes are a first draft made from the rules. An AI has to write the full ones, and you approve them."
     : gmAuthoringActual
-    ? "Actual model-authored GM guidance is bound to its source artifact. Owner ratification and the separately authorized Command 5 checkpoint remain pending."
+    ? "The GM notes are written. They wait for your approval."
     : workspaceComplete
-    ? "GM tactical authoring is complete and the deterministic Factory Command 1–4 input workspace is prepared for a separately authorized Command 5 checkpoint. GM Screen verification and combat execution remain unattempted."
+    ? "The GM notes are written and prepared. They still have to be built for the GM Screen."
     : workspace.status === "STALE"
-      ? "The prior Factory workspace is stale and must be rebuilt before later compilation."
-      : "Prepare source-backed training sources, Dao and I Ching guidance, and a descriptive AI behavior profile. This does not run Command 5 or Command 6.";
+      ? "The character changed since the GM notes were prepared. Prepare them again."
+      : "Prepare the training sources, the Dao and I Ching reading, and a description of how this character behaves.";
   const workspaceButton = document.getElementById("prepareFactoryWorkspace");
   workspaceButton.disabled = (!workspaceRebuildPending && workspaceComplete) || sheet.build_status !== "CHARACTER_SHEET_READY";
   workspaceButton.textContent = workspaceRebuildPending
@@ -11892,27 +11924,24 @@ function renderOwnerSheet(sheet, targetHost = null) {
   const ratifyButton = document.getElementById("ratifyGmAuthoring");
   if (ratifyButton) ratifyButton.disabled = !gmAuthoringRatificationChallenge || workspaceRebuildPending || workspace.gm_owner_ratified === true;
   document.getElementById("factoryWorkspaceResult").textContent = gmCandidateReady
-    ? "Character Sheet Ready · GM tactical authoring complete · Character/GM candidate built · GM Screen verification pending · Export unavailable · Combat not typed."
+    ? "The sheet is ready and the GM notes are built. Not checked for the GM Screen yet, so there is no export."
     : workspaceRebuildPending
-    ? "Character Sheet Ready · Actual GM guidance is stored · Provider-free workspace rebuild pending · Owner ratification remains unavailable until rebuild."
+    ? "The sheet is ready and the GM notes are saved. Prepare them again before you approve them."
     : gmAuthoringProvisional
-    ? "Character Sheet Ready · Provisional GM guidance prepared · Actual model authorship and owner ratification pending · Export unavailable."
+    ? "The sheet is ready. The GM notes are a first draft, so there is no export yet."
     : gmAuthoringActual
-    ? "Character Sheet Ready · Actual GM authoring bound · Owner ratification and Command 5 pending · Export unavailable."
+    ? "The sheet is ready. The GM notes wait for your approval, so there is no export yet."
     : workspaceComplete
-    ? "Character Sheet Ready · GM tactical authoring complete · Factory workspace prepared for Command 5 · GM Screen not verified · Combat not typed."
+    ? "The sheet is ready and the GM notes are prepared. Not checked for the GM Screen yet."
     : "GM tactical authoring has not been prepared.";
-  document.getElementById("gmExportExplanation").textContent = sheet.gm_export.available ? "GM Screen source verification passed. Export one Character ZIP that can be dragged into either the Factory or the bundled GM Screen. Native owner acceptance remains pending." : `${sheet.gm_export.blockers.join(" ")} ${sheet.gm_export.next_step || "GM authoring is the next step."}`;
+  document.getElementById("gmExportExplanation").textContent = sheet.gm_export.available ? "Ready to export. The character ZIP opens in the Factory and in the GM Screen." : `${sheet.gm_export.blockers.join(" ")} ${sheet.gm_export.next_step || "GM authoring is the next step."}`;
   const button = document.getElementById("gmExportCharacter"); button.disabled = !sheet.gm_export.available;
   document.getElementById("gmExportDownload").hidden = true;
-  document.getElementById("gmExportResult").textContent = sheet.gm_export.available ? "Character Sheet Ready · GM Model Built · GM Screen Source Verified · Character ZIP Ready · Native acceptance pending · Combat pending." : gmCandidateReady ? "GM model candidate built; Command 6 consumer verification has not been run, so export remains unavailable." : gmAuthoringProvisional ? "Project-derived GM guidance is provisional; actual model authorship and owner ratification are required before export." : gmAuthoringActual ? "Actual GM authoring is bound; owner ratification and Command 5 remain pending, so export remains unavailable." : workspaceComplete ? "Command 5 and Command 6 have not been run. GM export remains unavailable." : "Character Sheet complete; GM authoring and export have not been attempted.";
+  document.getElementById("gmExportResult").textContent = sheet.gm_export.available ? "The sheet, the GM notes and the character ZIP are ready." : gmCandidateReady ? "The GM notes are built but not checked for the GM Screen, so there is no export yet." : gmAuthoringProvisional ? "The GM notes are a first draft. They have to be written and approved before you can export." : gmAuthoringActual ? "The GM notes wait for your approval, so there is no export yet." : workspaceComplete ? "Command 5 and Command 6 have not been run. GM export remains unavailable." : "Character Sheet complete; GM authoring and export have not been attempted.";
 }
 
 function setSelectedCharacterWorkspaceVisible(visible) {
-  for (const id of ["nonAspectAuthorityPanel", "ownerWorkflowPanel"]) {
-    const panel = document.getElementById(id);
-    if (panel) panel.hidden = !visible;
-  }
+  document.getElementById("characterManagement").hidden = !visible;
 }
 
 function renderOwnerSheetPending() {
@@ -11928,8 +11957,8 @@ function renderOwnerSheetPending() {
 }
 
 const FINAL_CHARACTER_REVIEW_COMPONENTS = Object.freeze([
-  {id: "command4", label: "Command 4 Actions", summary: "Validated Command 4 Actions workspace"},
-  {id: "composite_controller", label: "Composite controller", summary: "Validated default Composite controller"},
+  {id: "command4", label: "Command 4 Actions", summary: "Actions"},
+  {id: "composite_controller", label: "Composite controller", summary: "Default controller"},
 ]);
 const FINAL_CHARACTER_REVIEW_COMPONENT_IDS = new Set(FINAL_CHARACTER_REVIEW_COMPONENTS.map(component => component.id));
 const FINAL_CHARACTER_REVIEW_PREVIEW_SCHEMA = "TianxiaFoundry.FinalCharacterReviewPreview.v1";
@@ -12055,14 +12084,14 @@ function finalCharacterReviewCanonicalJson(value) {
   if (value === null) return "null";
   if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
     const encoded = JSON.stringify(value);
-    if (encoded === undefined) throw new Error("The reviewed binding contains an unsupported scalar.");
+    if (encoded === undefined) throw new Error("This review contains a value the Factory cannot read.");
     return encoded;
   }
   if (Array.isArray(value)) return `[${value.map(item => finalCharacterReviewCanonicalJson(item)).join(",")}]`;
   if (finalCharacterReviewIsRecord(value)) {
     return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${finalCharacterReviewCanonicalJson(value[key])}`).join(",")}}`;
   }
-  throw new Error("The reviewed binding contains an unsupported value.");
+  throw new Error("This review contains a value the Factory cannot read.");
 }
 
 async function finalCharacterReviewSha256(value) {
@@ -12285,7 +12314,7 @@ function finalCharacterReviewBoundedMissingDetails(preview) {
   const missing = Array.isArray(preview?.details?.missing)
     ? preview.details.missing.filter(item => FINAL_CHARACTER_REVIEW_COMPONENT_IDS.has(item))
     : [];
-  if (!missing.length) return "The three sealed component receipts are not all available yet.";
+  if (!missing.length) return "Not every part of this character is ready yet.";
   const labels = FINAL_CHARACTER_REVIEW_COMPONENTS.filter(component => missing.includes(component.id)).map(component => component.label);
   return `Waiting for ${labels.join(", ")}. Nothing has been changed.`;
 }
@@ -12358,7 +12387,7 @@ function finalCharacterReviewRenderReceiptCards(host, receipts, binding = null) 
     card.append(
       gmEl("h4", null, component.label),
       gmEl("p", null, component.summary),
-      gmEl("span", "receipt-state", "Sealed receipt present"),
+      gmEl("span", "receipt-state", "Ready"),
     );
     cards.appendChild(card);
   }
@@ -12374,7 +12403,7 @@ function finalCharacterReviewRenderReceiptCards(host, receipts, binding = null) 
       gmEl("p", null, arts.length
         ? arts.map(art => `${art.name} (CL ${art.cl_created})`).join("; ")
         : "None: the character is below CL 15."),
-      gmEl("span", "receipt-state", "Rules-checked in the sealed character"),
+      gmEl("span", "receipt-state", "Checked against the rules"),
     );
     cards.appendChild(card);
   }
@@ -12420,7 +12449,7 @@ function renderFinalCharacterReviewPanel() {
   }
   if (state.previewLoading) {
     finalCharacterReviewStatusText(statusNode, "Checking exact readiness…", "working");
-    if (previewHost) previewHost.appendChild(gmEl("p", "final-character-review-empty", "Checking the selected character's current sealed inputs. No provider call or mutation is made."));
+    if (previewHost) previewHost.appendChild(gmEl("p", "final-character-review-empty", "Checking this character. Nothing is changed."));
   } else if (state.error) {
     finalCharacterReviewStatusText(statusNode, "Review unavailable", "error");
     if (previewHost) previewHost.appendChild(gmEl("p", "final-character-review-empty error", state.error));
@@ -12437,16 +12466,16 @@ function renderFinalCharacterReviewPanel() {
     const receipts = state.previewValidation?.receipts || null;
     if (!receipts) {
       finalCharacterReviewStatusText(statusNode, "Review unavailable", "error");
-      if (previewHost) previewHost.appendChild(gmEl("p", "final-character-review-empty error", "The preview did not contain exactly three recognized component receipts. Review controls remain disabled."));
+      if (previewHost) previewHost.appendChild(gmEl("p", "final-character-review-empty error", "The parts of this character could not be read, so the review cannot start."));
     } else {
       const binding = state.preview.binding || {};
       finalCharacterReviewStatusText(statusNode,
-        state.materialization ? "Materialized" : state.approval ? "Approved" : state.challenge ? "Challenge issued" : "Ready to review",
+        state.materialization ? "Materialized" : state.approval ? "Approved" : state.challenge ? "Review open" : "Ready to review",
         state.materialization ? "success" : state.approval ? "success" : state.challenge ? "warning" : "",
       );
       const summary = gmEl("p", "final-character-review-summary");
-      summary.appendChild(gmEl("strong", null, "Exact binding ready for owner review"));
-      summary.appendChild(gmEl("span", null, `Project ${state.projectId} is bound to one candidate, one projection, and one Command 4 workspace. Both component receipts are present and the Immortal Arts are rules-checked; provider calls: ${state.preview.provider_calls ?? 0}.`));
+      summary.appendChild(gmEl("strong", null, "Ready for your review"));
+      summary.appendChild(gmEl("span", null, `Every part of this character is ready and the Immortal Arts are checked.`));
       if (previewHost) {
         previewHost.appendChild(summary);
         finalCharacterReviewRenderReceiptCards(previewHost, receipts, state.previewValidation?.binding);
@@ -12454,19 +12483,19 @@ function renderFinalCharacterReviewPanel() {
       if (challengeStatus && state.challenge) {
         const expiresAt = state.challenge.challenge?.expires_at;
         const expires = expiresAt && Number.isFinite(Date.parse(expiresAt)) ? new Date(expiresAt).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) : null;
-        challengeStatus.textContent = expires ? `Challenge issued. It expires at ${expires}.` : "Challenge issued for this exact review.";
+        challengeStatus.textContent = expires ? `Review open until ${expires}.` : "Review open.";
       }
-      if (approvalStatus && state.approval) approvalStatus.textContent = "Approved. Materialization is still a separate owner action.";
+      if (approvalStatus && state.approval) approvalStatus.textContent = "Approved. Now save the final character.";
       if (materializeStatus && state.materialization) {
         materializeStatus.textContent = state.materialization.status === "ALREADY_MATERIALIZED"
-          ? "Already materialized. No additional output was written."
-          : "Materialized successfully. The bounded result receipt is recorded below.";
+          ? "Already saved. Nothing new was written."
+          : "Saved.";
       }
       if (technical) technical.textContent = pretty(finalCharacterReviewTechnicalSnapshot());
       if (advanced) advanced.hidden = false;
       if (issueButton) {
         issueButton.disabled = state.busy || Boolean(state.approval || state.materialization);
-        issueButton.textContent = state.challenge ? "Issue a new 5-minute challenge" : "Issue 5-minute review challenge";
+        issueButton.textContent = state.challenge ? "Start the review again" : "Start review";
       }
       if (approvalStage) approvalStage.hidden = !state.challenge || Boolean(state.approval || state.materialization);
       if (approvalConfirm) {
@@ -12511,7 +12540,7 @@ async function loadFinalCharacterReviewPreview(projectId, requestSerial = finalC
     const preview = await api(`/api/characters/${encodeURIComponent(projectId)}/factory-workspace/final-character/preview`);
     if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
     const validation = await finalCharacterReviewValidatePreview(preview, projectId);
-    if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial) || !validation) throw new Error("The preview did not contain a complete reviewed binding.");
+    if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial) || !validation) throw new Error("This character could not be read completely.");
     finalCharacterReviewState.preview = preview;
     finalCharacterReviewState.previewValidation = validation;
     finalCharacterReviewState.busy = false;
@@ -12542,14 +12571,14 @@ async function issueFinalCharacterReviewChallenge() {
       method: "POST", body: JSON.stringify({ttl_seconds: 300}),
     });
     if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    if (!await finalCharacterReviewValidChallenge(result, state.preview, projectId)) throw new Error("The challenge response did not match this reviewed binding.");
+    if (!await finalCharacterReviewValidChallenge(result, state.preview, projectId)) throw new Error("The character changed while the review was open.");
     state.challenge = result;
     state.busy = false;
     state.error = null;
     renderFinalCharacterReviewPanel();
   } catch (_error) {
     if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    finalCharacterReviewClearDownstream("The review challenge could not be issued. Reopen this character sheet to fetch a fresh preview.");
+    finalCharacterReviewClearDownstream("The review could not start. Open this character sheet again.");
   }
 }
 
@@ -12559,7 +12588,7 @@ async function approveFinalCharacterReview() {
   const projectId = state.projectId;
   const requestSerial = state.requestSerial;
   if (finalCharacterReviewChallengeExpired()) {
-    finalCharacterReviewClearDownstream("This review challenge has expired. Reopen this character sheet to fetch a fresh preview and issue a new challenge.");
+    finalCharacterReviewClearDownstream("The review ran out of time. Open this character sheet again and start a new one.");
     return;
   }
   const envelope = state.challenge.challenge;
@@ -12572,14 +12601,14 @@ async function approveFinalCharacterReview() {
       method: "POST", body: JSON.stringify({challenge_id: envelope.challenge_id, nonce: envelope.nonce}),
     });
     if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    if (!finalCharacterReviewValidApproval(result, state.preview, projectId, state.challenge)) throw new Error("The approval response did not match this issued challenge.");
+    if (!finalCharacterReviewValidApproval(result, state.preview, projectId, state.challenge)) throw new Error("The character changed while the review was open.");
     state.approval = result;
     state.busy = false;
     state.error = null;
     renderFinalCharacterReviewPanel();
   } catch (_error) {
     if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    finalCharacterReviewClearDownstream("Approval could not be completed safely. Reopen this character sheet to fetch a fresh preview and challenge.");
+    finalCharacterReviewClearDownstream("The approval did not go through. Open this character sheet again.");
   }
 }
 
@@ -12599,7 +12628,7 @@ async function materializeFinalCharacterReview() {
       method: "POST", body: JSON.stringify({review_record_id: reviewRecordId}),
     });
     if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    if (!finalCharacterReviewValidMaterialization(result, state.preview, projectId, reviewRecordId)) throw new Error("The materialization response did not match this approved review.");
+    if (!finalCharacterReviewValidMaterialization(result, state.preview, projectId, reviewRecordId)) throw new Error("The character changed after the approval.");
     state.materialization = result;
     state.challenge = null;
     state.busy = false;
@@ -12607,7 +12636,7 @@ async function materializeFinalCharacterReview() {
     renderFinalCharacterReviewPanel();
   } catch (_error) {
     if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    finalCharacterReviewClearDownstream("Materialization could not be completed safely. Reopen this character sheet to fetch a fresh preview and approval.");
+    finalCharacterReviewClearDownstream("The final character was not saved. Open this character sheet again.");
   }
 }
 
@@ -13004,6 +13033,8 @@ async function gmOpenCharacterLibraryCard(character) {
   updateAIProviderControls();
   document.getElementById("stage1Prompt").value = "";
   await openOwnerCharacterSheet(character.project_id);
+  // Below 860px the sheet sits under the list.
+  if (window.matchMedia?.("(max-width: 860px)").matches) document.getElementById("ownerCharacterSheet").scrollIntoView?.({block: "start"});
   const stage = await api(`/api/projects/${character.project_id}/stage1/status`);
   if (stage.current_prompt_id) {
     stage1PromptData = {
@@ -13089,8 +13120,16 @@ function gmBuildCharacterLibraryCardActions(card, character) {
     }, false));
     return;
   }
-  actions.appendChild(recoveryActionButton("Open", () => void gmOpenCharacterLibraryCard(gmLibraryCardRows.get(card)), true));
   const persistence = (character.lifecycle || character.builder_lifecycle || {}).persistence_state;
+  if (gmCharacterLibraryIsResumableDraft(character)) {
+    actions.appendChild(recoveryActionButton("Resume draft", () => resumeCharacterLibraryDraft(character.project_id), false));
+  }
+  if (character.workflow?.active_run) {
+    actions.appendChild(recoveryActionButton("Continue build", () => {
+      const run = gmLibraryCardRows.get(card)?.workflow?.active_run;
+      if (run) void restoreGuidedActiveBuild(character.project_id, run.run_id);
+    }, false));
+  }
   if (character.archived_at || persistence === "temporary" || persistence === "saved_draft") {
     actions.appendChild(recoveryActionButton("Delete permanently", async () => {
       const displayName = card.querySelector(".character-card-name").textContent;
@@ -13107,17 +13146,10 @@ function gmBuildCharacterLibraryCardActions(card, character) {
       } catch (error) { window.alert(error.message || "The character could not be deleted."); }
     }, false));
   }
-  if (gmCharacterLibraryIsResumableDraft(character)) {
-    actions.appendChild(recoveryActionButton("Resume draft", () => resumeCharacterLibraryDraft(character.project_id), false));
-  }
   if (!character.workflow?.active_run || !advanced) return;
-  actions.appendChild(recoveryActionButton("Continue build", () => {
-    const run = gmLibraryCardRows.get(card)?.workflow?.active_run;
-    if (run) void restoreGuidedActiveBuild(character.project_id, run.run_id);
-  }, false));
   const inspectActions = document.createElement("div");
   inspectActions.className = "recovery-actions character-card-inspect-actions";
-  inspectActions.appendChild(recoveryActionButton("Inspect Build / Errors", () => {
+  inspectActions.appendChild(recoveryActionButton("Look at the build", () => {
     const run = gmLibraryCardRows.get(card)?.workflow?.active_run;
     if (run) void restoreGuidedActiveBuild(character.project_id, run.run_id, true);
   }, false));
@@ -13185,7 +13217,7 @@ function gmRenderCharacterLibraryRows(characters) {
     setSelectedCharacterWorkspaceVisible(false);
     clearNode(host);
     const empty = document.createElement("div");
-    const message = document.createElement("p"); message.textContent = "No saved characters yet. Import a completed Character ZIP above or create a new character.";
+    const message = document.createElement("p"); message.textContent = "No saved characters yet. Create one, or import a Character ZIP.";
     const button = document.createElement("button"); button.type = "button"; button.className = "empty-library-actions"; button.textContent = "Create a Character";
     button.addEventListener("click", () => startNewCharacter("quick")); empty.append(message, button); host.appendChild(empty); applyCharacterLibrarySearch(); return;
   }
@@ -13479,7 +13511,7 @@ document.getElementById("approveCommitStage1").onclick = async () => {
     const host = document.getElementById("stage1ProjectionDownloads"); clearNode(host);
     if (result.commit && result.commit.projection_id) {
       const note = document.createElement("span");
-      note.textContent = `Blueprint intent projection ${result.commit.projection_id} is sealed with zero advancement-event delta.`;
+      note.textContent = `The plan is saved.`;
       host.appendChild(note);
     }
   } catch (e) { document.getElementById("stage1Result").textContent = e.message; }
@@ -13514,7 +13546,7 @@ function renderPortableCharacterPreview(preview) {
     ["Cultivation", [`CL ${character.cultivation_level ?? "?"}`, character.realm].filter(Boolean).join(" · ")],
     ["Path / subpath", [character.path, character.subpath].filter(Boolean).join(" · ") || "Not recorded"],
     ["Project ID", character.project_id || "Not recorded"],
-    ["Package hash", preview.package?.sha256 || "Not recorded"],
+    ["File ID", preview.package?.sha256 || "Not recorded"],
     ["Advancement", friendlyLabel(readiness.advancement || "PENDING")],
     ["Character Sheet", friendlyLabel(readiness.character_sheet || "PENDING")],
     ["GM Screen", friendlyLabel(readiness.gm_screen || "PENDING")],
@@ -13525,7 +13557,7 @@ function renderPortableCharacterPreview(preview) {
     ["Current Qi", readiness.current_qi_required ? "Required at encounter setup" : "Not required"],
     ["Current Martial Focus", readiness.current_martial_focus_required ? "Required at encounter setup" : "Not required"],
     ["Opponent / teams", readiness.opponent_team_completion_required ? "Completion required" : "Complete"],
-    ["Battlefield choice", readiness.battlefield_owner_choice_committed ? "Committed" : "Owner choice not committed"],
+    ["Battlefield choice", readiness.battlefield_owner_choice_committed ? "Committed" : "Not chosen yet"],
     ["Token placement", readiness.token_placement_committed ? "Committed" : "Not committed"],
     ["Initiative", readiness.initiative_attempted ? "Attempted" : "Not attempted"],
     ["Controllers", friendlyLabel(readiness.controller_selection || "NOT_ATTEMPTED")],
@@ -13562,7 +13594,7 @@ function selectCharacterZip(file) {
   previewButton.disabled = !(extensionValid && sizeValid);
   if (!extensionValid) setCharacterImportStatus("Choose a file ending in .zip.", "error");
   else if (!sizeValid) setCharacterImportStatus("The package must be larger than 0 bytes and no more than 128 MB.", "error");
-  else setCharacterImportStatus("Ready to validate. Preview will not change your saved characters.");
+  else setCharacterImportStatus("Ready to check. Your saved characters are not changed.");
 }
 
 function clearCharacterZipSelection(message = "No ZIP selected. Choose or drop one audited Character ZIP.") {
@@ -13578,7 +13610,7 @@ async function previewSelectedCharacterZip() {
   const previewButton = document.getElementById("previewCharacterZip");
   const importButton = document.getElementById("importCharacterZip");
   previewButton.disabled = true; importButton.disabled = true;
-  setCharacterImportStatus("Validating package safety, checksums, identity, and readiness…");
+  setCharacterImportStatus("Checking the file…");
   try {
     const preview = await api("/api/characters/portable-preview", {
       method: "POST",
@@ -13601,7 +13633,7 @@ async function previewSelectedCharacterZip() {
     selectedCharacterPreview = null;
     document.getElementById("characterZipTechnical").textContent = error.message || String(error);
     document.getElementById("characterZipDetails").hidden = false;
-    setCharacterImportStatus(plainAPIError(error, "The package could not be validated. No data was changed."), "error");
+    setCharacterImportStatus(plainAPIError(error, "The file could not be checked. Nothing was changed."), "error");
   } finally {
     previewButton.disabled = false;
   }
@@ -13612,7 +13644,7 @@ async function importSelectedCharacterZip() {
   const previewButton = document.getElementById("previewCharacterZip");
   const importButton = document.getElementById("importCharacterZip");
   previewButton.disabled = true; importButton.disabled = true;
-  setCharacterImportStatus("Importing the verified character and rebuilding its saved sheet…");
+  setCharacterImportStatus("Importing the character…");
   try {
     const result = await api("/api/characters/portable-import-upload", {
       method: "POST",
@@ -13663,8 +13695,8 @@ document.getElementById("refreshCharacters").addEventListener("click", async () 
   try {
     token = (await api("/api/session")).token;
   } catch (error) {
-    setGuidedStatus("The local Factory session could not start. Close and reopen the application.", true);
-    setScreenState("statusScreenState", "error", "The local Factory session could not start.", null, error);
+    setGuidedStatus("The Factory could not start. Close it and open it again.", true);
+    setScreenState("statusScreenState", "error", "The Factory could not start.", null, error);
     return;
   }
   const projectRows = await loadProjects().catch(() => []);
@@ -14217,7 +14249,7 @@ function renderCombatTeamSetup(preservedModes = null) {
     const teamCard = document.createElement("section");
     teamCard.className = `combat-team-card team-${team.team_index + 1}`;
     const heading = document.createElement("div");
-    heading.className = "combat-team-title";
+    heading.className = "section-heading";
     const title = document.createElement("h4");
     title.textContent = `Team ${team.team_index + 1}: ${team.display_name}`;
     const count = document.createElement("span");
@@ -14243,10 +14275,10 @@ function renderCombatTeamSetup(preservedModes = null) {
       for (const [value, text] of [["team:1","Team 1"],["team:2","Team 2"]]) { const option=document.createElement("option"); option.value=value; option.textContent=text; if ((actor.team_index||0)===1 && value==="team:2") option.selected=true; team.appendChild(option); }
       rosterRow.append(selectedLabel, team);
       const link = document.createElement("p");
-      link.className = "character-link-status";
+      link.className = "field-help";
       link.textContent = actor.installed_character
         ? "Installed Character · Combat Ready · Primary Combatant when selected"
-        : `Linked to ${actor.display_name}'s character sheet authority by stable character ID`;
+        : `Linked to ${actor.display_name}'s character sheet`;
       const uploadRow = document.createElement("div");
       uploadRow.className = "button-row fighter-upload-row";
       const input = document.createElement("input");
@@ -14271,7 +14303,7 @@ function renderCombatTeamSetup(preservedModes = null) {
       reset.addEventListener("click", () => resetCombatVisual("token", actor.runtime_entity_id));
       uploadRow.append(choose, input, reset);
       const authority = combatCatalog.c3c_p1_setup_authority?.[actor.runtime_entity_id] || {};
-      const setupGrid = document.createElement("div"); setupGrid.className = "fighter-owner-setup-grid";
+      const setupGrid = document.createElement("div"); setupGrid.className = "sheet-field-grid";
       for (const resourceName of ["stamina", "qi", "martial_focus", "resonance"]) {
         const resource = authority.resources?.[resourceName];
         if (!resource) continue;
@@ -14287,8 +14319,8 @@ function renderCombatTeamSetup(preservedModes = null) {
         input.dataset.c3cPlacement = axis; input.dataset.c3cActor = actor.runtime_entity_id;
         field.appendChild(input); setupGrid.appendChild(field);
       }
-      const footprint = document.createElement("p"); footprint.className = "field-note";
-      footprint.textContent = `Typed footprint: ${authority.footprint?.width || 1}×${authority.footprint?.height || 1} (combat authority; read-only)`;
+      const footprint = document.createElement("p"); footprint.className = "field-help";
+      footprint.textContent = `Size on the map: ${authority.footprint?.width || 1}×${authority.footprint?.height || 1}`;
       const advanced = document.createElement("details"); advanced.className = "combat-candidate-advanced";
       const advancedSummary = document.createElement("summary"); advancedSummary.textContent = "Advanced Details";
       const advancedPre = document.createElement("pre");
@@ -14321,7 +14353,7 @@ function renderCombatBackgroundSetup() {
   }
   const fit = selected?.calibration?.fit_mode;
   const alignment = !selected
-    ? "The typed battlefield grid remains authoritative."
+    ? "The grid stays as it is."
     : fit === "EXACT_PLAYABLE_RECT"
     ? "Exact gridless-map alignment is declared for new matches."
     : fit === "CONTAIN_DECORATIVE"
@@ -14330,8 +14362,8 @@ function renderCombatBackgroundSetup() {
   document.getElementById("combatBackgroundStatus").textContent = custom
     ? `Using uploaded background: ${selected.original_filename || "custom image"}. ${alignment} It will be copied into each new match.`
     : selected
-      ? `Using the built-in arena. ${alignment} The application grid and typed mechanics remain authoritative.`
-      : `No built-in artwork is published. Using the accessible CSS grid and generated fallback tokens. ${alignment}`;
+      ? `Using the built-in arena. ${alignment} The grid stays as it is.`
+      : `No picture chosen. The fight uses a plain grid and simple tokens. ${alignment}`;
 }
 
 function combatFileBase64(file) {
@@ -14443,7 +14475,7 @@ function renderCombatCandidateInventory() {
     card.dataset.candidateEntryId = candidate.entry_id;
 
     const heading = document.createElement("div");
-    heading.className = "combat-candidate-card-heading";
+    heading.className = "section-heading";
     const title = document.createElement("div");
     const name = document.createElement("h4");
     name.textContent = candidate.display_name;
@@ -14451,7 +14483,7 @@ function renderCombatCandidateInventory() {
     identity.textContent = `HP ${candidate.hp_maximum} · AC ${candidate.armor_class} · Speed ${candidate.speed_ft} ft`;
     title.append(name, identity);
     const badge = document.createElement("span");
-    badge.className = "readiness-badge";
+    badge.className = "owner-status-pill";
     badge.textContent = "Ready for setup";
     heading.append(title, badge);
     card.appendChild(heading);
@@ -14466,8 +14498,8 @@ function renderCombatCandidateInventory() {
       combatReadinessLine("Current Qi required", false),
       combatReadinessLine("Current Martial Focus required", false),
       combatReadinessLine("Opponent / team completion required", false),
-      combatReadinessLine("Battlefield owner choice not committed", false),
-      combatReadinessLine("Token placement not committed", false),
+      combatReadinessLine("No battlefield chosen yet", false),
+      combatReadinessLine("Fighters not placed yet", false),
       combatReadinessLine("Initiative not attempted", false),
       combatReadinessLine("Controllers not selected", false)
     );
@@ -14477,7 +14509,7 @@ function renderCombatCandidateInventory() {
     readinessDetails.append(readinessSummary, readiness); card.appendChild(readinessDetails);
 
     const form = document.createElement("div");
-    form.className = "combat-candidate-fields";
+    form.className = "sheet-field-grid";
     const qiLabel = document.createElement("label");
     qiLabel.textContent = `Current Qi (0–${candidate.resource_maxima["resource:core.qi"]})`;
     const qi = document.createElement("input");
@@ -14531,14 +14563,14 @@ function renderCombatCandidateInventory() {
   const blockedRows = combatCandidateInventory?.blocked_candidates || [];
   for (const blocked of blockedRows) {
     const card = document.createElement("article"); card.className = "combat-candidate-card blocked";
-    const heading = document.createElement("div"); heading.className = "combat-candidate-card-heading";
+    const heading = document.createElement("div"); heading.className = "section-heading";
     const title = document.createElement("div");
     const name = document.createElement("h4"); name.textContent = "Character unavailable";
     const message = document.createElement("p"); message.textContent = blocked.message || "This package is not available for combat.";
-    const badge = document.createElement("span"); badge.className = "readiness-badge"; badge.textContent = "Unavailable";
+    const badge = document.createElement("span"); badge.className = "owner-status-pill"; badge.textContent = "Unavailable";
     title.append(name, message); heading.append(title, badge); card.appendChild(heading);
     const details = document.createElement("details"); const summary = document.createElement("summary"); summary.textContent = "Advanced Details";
-    const reason = document.createElement("p"); reason.className = "honest-limit"; reason.textContent = `Blocked: ${blocked.code || "EXACT_VALIDATION_FAILED"}`;
+    const reason = document.createElement("p"); reason.className = "honest-limit"; reason.textContent = `Not finished: ${blocked.code || "EXACT_VALIDATION_FAILED"}`;
     const pre = document.createElement("pre"); pre.textContent = JSON.stringify({package_sha256: blocked.package_sha256, installed_record: blocked.installed_record, details: blocked.details}, null, 2);
     details.append(summary, reason, pre); card.appendChild(details); host.appendChild(card);
   }
@@ -14554,10 +14586,10 @@ function renderCombatDraftPreview(draft) {
   panel.className = "combat-draft-preview-card";
   const heading = document.createElement("h4");
   heading.textContent = draft.readiness_state === "DRAFT_VALIDATED_PRE_PLACEMENT"
-    ? "Draft validated before placement"
+    ? "Fight checked"
     : `Draft blocked: ${friendlyLabel(draft.readiness_state)}`;
   const explanation = document.createElement("p");
-  explanation.textContent = "This checksum-committed preview is not a match. It wrote no events, positions, initiative, controllers, journal, or combat history.";
+  explanation.textContent = "This is only a check. No fight has been created.";
   const requirements = document.createElement("ul");
   for (const item of draft.unresolved_requirements || []) {
     const row = document.createElement("li");
@@ -14565,7 +14597,7 @@ function renderCombatDraftPreview(draft) {
     requirements.appendChild(row);
   }
   const details = document.createElement("details");
-  const summary = document.createElement("summary"); summary.textContent = "Draft identity and validation";
+  const summary = document.createElement("summary"); summary.textContent = "Check details";
   const pre = document.createElement("pre");
   pre.textContent = JSON.stringify({
     draft_id: draft.draft_id,
@@ -14612,12 +14644,12 @@ async function previewCombatCandidateDraft(entryId, card) {
     battlefield_provenance_kind: battlefield ? "TEST_FIXTURE" : null,
     battlefield_provenance_id: battlefield ? `c3b-ui-preview:${battlefield.stable_id}` : null
   };
-  if (result) result.textContent = "Validating the non-persistent draft…";
+  if (result) result.textContent = "Checking the fight…";
   try {
     const draft = await api("/api/combat/pre-encounter-drafts/preview", {method: "POST", body: JSON.stringify(body)});
     renderCombatDraftPreview(draft);
   } catch (error) {
-    if (result) result.textContent = plainAPIError(error, "The draft could not be validated.");
+    if (result) result.textContent = plainAPIError(error, "The fight could not be checked.");
   }
 }
 
@@ -14685,7 +14717,7 @@ function setCombatWorkspaceActive(active) {
 
 function combatUsesBottomSheet() {
   const viewport = document.getElementById("combatBattlefieldViewport");
-  return window.matchMedia("(max-width: 760px)").matches || Boolean(viewport && viewport.clientWidth > 0 && viewport.clientWidth < 620);
+  return window.matchMedia("(max-width: 860px)").matches || Boolean(viewport && viewport.clientWidth > 0 && viewport.clientWidth < 620);
 }
 
 function combatUpdateSheetLayoutMode() {
@@ -14797,7 +14829,7 @@ async function loadCombatMatches() {
   clearNode(host);
   if (!rows.length) {
     const empty = document.createElement("p");
-    empty.textContent = "No persistent combat matches yet.";
+    empty.textContent = "No saved fights yet.";
     host.appendChild(empty);
     return rows;
   }
@@ -14805,14 +14837,14 @@ async function loadCombatMatches() {
     const card = document.createElement("div"); card.className = "match-card";
     const copy = document.createElement("div");
     const title = document.createElement("strong"); title.textContent = row.display_name || row.match_id;
-    const detail = document.createElement("div"); detail.className = "action-meta";
+    const detail = document.createElement("div"); detail.className = "field-help";
     detail.textContent = row.unavailable_message || (row.state_version == null ? "Saved fight"
-      : `${row.status || "Saved fight"} · state ${row.state_version} · ${row.paused ? "paused" : "ready"}`);
+      : `${row.status ? friendlyLabel(row.status) : "Saved fight"} · ${row.paused ? "paused" : "ready"}`);
     copy.append(title, detail);
     const button = document.createElement("button"); button.type = "button"; button.textContent = "Open Fight";
     button.addEventListener("click", () => openCombatMatch(row.match_id));
     // Owner 2026-09-25: the same fight on the table (grid, fog, action buttons, dice).
-    const table = Object.assign(document.createElement("a"), {href: `/tabletop?match=${encodeURIComponent(row.match_id)}`, target: "_blank", rel: "noopener", className: "button-link", textContent: "Open on table ↗"});
+    const table = Object.assign(document.createElement("a"), {href: `/tabletop?match=${encodeURIComponent(row.match_id)}`, target: "_blank", rel: "noopener", className: "button-link", innerHTML: 'Open on table <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>'});
     const actions = document.createElement("div"); actions.className = "button-row"; actions.append(table, button);
     card.append(copy, actions); host.appendChild(card);
   }
@@ -14901,7 +14933,7 @@ function renderCombatHistoryControls() {
   const boundaries = combatHistory?.boundaries || [];
   if (!boundaries.length) {
     slider.disabled = true; jump.disabled = true; previous.disabled = true; next.disabled = true;
-    status.textContent = "No committed history is available for this match.";
+    status.textContent = "This fight has no history yet.";
     clearNode(jump);
     return;
   }
@@ -15249,7 +15281,7 @@ function appendCombatMapLayer(host, mapAsset) {
   const label = combatMapCalibrationLabel(calibration);
   status.textContent = label;
   status.dataset.calibrationStatus = calibration?.status || "MISSING";
-  status.title = calibration?.message || "The background is presentation-only. Typed battlefield geometry remains authoritative.";
+  status.title = calibration?.message || "The background is only a picture. The grid stays as it is.";
   host.dataset.mapCalibrationStatus = calibration?.status || "MISSING";
   host.dataset.mapAssetId = mapAsset?.asset_id || "none";
   if (!mapAsset?.public_url) return;
@@ -16313,7 +16345,7 @@ document.getElementById("combatCreateMatch").onclick = async () => {
     setCombatWorkspaceView("owner");
     await loadCombatHistory(combatMatch.match_id);
     renderCombatMatch(); await refreshCombatDecision(); await loadCombatMatches();
-    status.textContent = "Fight created at the first legal decision point. Manual control is the default.";
+    status.textContent = "Fight created. You control every fighter unless you change it.";
     document.getElementById("combatWorkspace").scrollIntoView({behavior: "smooth", block: "start"});
   } catch (error) { combatError(error); }
 };
@@ -16637,12 +16669,12 @@ if (prepareFactoryWorkspaceButton) prepareFactoryWorkspaceButton.onclick = async
   if (!selectedProject) return;
   const result = document.getElementById("factoryWorkspaceResult");
   const pending = ownerCharacterSheet?.factory_workspace?.provider_free_rebuild_available === true;
-  result.textContent = pending ? "Rebuilding the Factory workspace from the stored GM receipt…" : "Preparing deterministic GM tactical authoring and Factory workspace…";
+  result.textContent = pending ? "Preparing the saved GM notes…" : "Preparing the GM notes…";
   try {
     const built = await api(`/api/characters/${encodeURIComponent(selectedProject)}/factory-workspace/build`, {method: "POST", body: "{}"});
     result.textContent = `Prepared ${friendlyLabel(built.workspace_status)}. Command 5 and Command 6 were not run.`;
     await openOwnerCharacterSheet(selectedProject);
-  } catch (error) { result.textContent = plainAPIError(error, "The Factory workspace could not be prepared."); }
+  } catch (error) { result.textContent = plainAPIError(error, "The GM notes could not be prepared."); }
 };
 
 const authorGmTacticalButton = document.getElementById("authorGmTactical");
@@ -16653,8 +16685,8 @@ if (authorGmTacticalButton) authorGmTacticalButton.onclick = async () => {
   try {
     const authored = await api(`/api/characters/${encodeURIComponent(selectedProject)}/factory-workspace/gm-author`, {method: "POST", body: "{}"});
     result.textContent = authored.status === "GM_AUTHORING_PERSISTED_REBUILD_PENDING"
-      ? `Actual GM guidance stored in ${authored.receipt_id}. The provider-free workspace rebuild failed; use Rebuild Command 1–4 workspace. Owner ratification remains separate.`
-      : `Actual GM guidance stored in ${authored.receipt_id}. Owner ratification remains separate.`;
+      ? `The GM notes are written and saved, but could not be prepared. Prepare them again, then approve them.`
+      : `The GM notes are written and saved. Read them, then approve them.`;
     await openOwnerCharacterSheet(selectedProject);
   } catch (error) { result.textContent = plainAPIError(error, "Local GM authoring could not be completed."); }
 };
@@ -16662,14 +16694,14 @@ const issueGmRatificationChallengeButton = document.getElementById("issueGmRatif
 if (issueGmRatificationChallengeButton) issueGmRatificationChallengeButton.onclick = async () => {
   if (!selectedProject) return;
   const result = document.getElementById("factoryWorkspaceResult");
-  result.textContent = "Preparing the exact-byte owner ratification challenge…";
+  result.textContent = "Preparing the approval…";
   try {
     const issued = await api(`/api/characters/${encodeURIComponent(selectedProject)}/factory-workspace/gm-author/ratification-challenge`, {method: "POST", body: JSON.stringify({ttl_seconds: 300})});
     gmAuthoringRatificationChallenge = issued.challenge;
     const ratify = document.getElementById("ratifyGmAuthoring");
     if (ratify) ratify.disabled = false;
-    result.textContent = `Review receipt ${issued.receipt_id}, then choose Ratify current GM guidance to record the owner decision.`;
-  } catch (error) { result.textContent = plainAPIError(error, "The owner ratification challenge could not be issued."); }
+    result.textContent = `Read the GM notes, then choose Approve.`;
+  } catch (error) { result.textContent = plainAPIError(error, "The approval could not start."); }
 };
 const ratifyGmAuthoringButton = document.getElementById("ratifyGmAuthoring");
 if (ratifyGmAuthoringButton) ratifyGmAuthoringButton.onclick = async () => {
@@ -16680,19 +16712,19 @@ if (ratifyGmAuthoringButton) ratifyGmAuthoringButton.onclick = async () => {
   if (workspaceRebuildPending) {
     gmAuthoringRatificationChallenge = null;
     ratifyGmAuthoringButton.disabled = true;
-    result.textContent = "The provider-free workspace rebuild is pending; owner ratification is unavailable until it completes.";
+    result.textContent = "Prepare the GM notes again before you approve them.";
     return;
   }
-  result.textContent = "Recording the explicit owner ratification decision…";
+  result.textContent = "Saving your approval…";
   try {
     const receiptId = (ownerCharacterSheet?.factory_workspace || {}).gm_receipt_id;
-    if (!receiptId) throw new Error("The current sheet has no verified GM receipt.");
+    if (!receiptId) throw new Error("This character has no GM notes yet.");
     const decided = await api(`/api/characters/${encodeURIComponent(selectedProject)}/factory-workspace/gm-author/ratify`, {method: "POST", body: JSON.stringify({receipt_id: receiptId, challenge_id: gmAuthoringRatificationChallenge.challenge_id, nonce: gmAuthoringRatificationChallenge.nonce})});
     gmAuthoringRatificationChallenge = null;
     ratifyGmAuthoringButton.disabled = true;
-    result.textContent = `Owner ratification recorded for ${decided.receipt_id}. Command 5 remains separately authorized.`;
+    result.textContent = `You approved the GM notes.`;
     await openOwnerCharacterSheet(selectedProject);
-  } catch (error) { result.textContent = plainAPIError(error, "The owner ratification could not be recorded."); }
+  } catch (error) { result.textContent = plainAPIError(error, "Your approval could not be saved."); }
 };
 
 
@@ -16712,7 +16744,7 @@ if (setNonAspectAccessSourcesButton) setNonAspectAccessSourcesButton.onclick = (
   try {
     updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(actionContext.projectId)}/access-sources`, {evidence_ids: readNonAspectEvidence(actionContext)}, actionContext);
   } catch (error) {
-    document.getElementById("nonAspectTechnical").textContent = plainAPIError(error, "Committed evidence selection is invalid.");
+    document.getElementById("nonAspectTechnical").textContent = plainAPIError(error, "That record cannot be used.");
   }
 };
 const setNonAspectFoundationButton = document.getElementById("setNonAspectFoundation");
@@ -16734,10 +16766,10 @@ function renderSelectedStage1State(project, stage) {
   if (heading) heading.textContent = `${name} — Stage 1`;
   if (!summary || !status) return;
   if (stage.stage1_sealed) {
-    summary.innerHTML = "<strong>Stage 1 plan sealed.</strong> This exact selected project can continue to the first legal advancement action.";
-    status.textContent = `Sealed for project revision ${stage.project_revision}.`;
+    summary.innerHTML = "<strong>Plan saved.</strong> The character can now gain levels.";
+    status.textContent = `Saved for version ${stage.project_revision}.`;
   } else if (stage.request_prepared) {
-    summary.innerHTML = "<strong>Stage 1 request prepared.</strong> Reuse the sealed request, then import, validate, and approve one response before continuation.";
+    summary.innerHTML = "<strong>Request ready.</strong> Bring back one answer, check it and approve it to go on.";
     status.textContent = `Request ready for project revision ${stage.project_revision}.`;
   } else {
     summary.innerHTML = "<strong>Ready to prepare Stage 1.</strong> Staging a Chat request will create one request for this exact project and revision.";
@@ -16748,7 +16780,7 @@ function ownerSelectedMatchId() { return combatMatch?.match_id || document.query
 for (const button of document.querySelectorAll("[data-artifact-kind]")) {
   button.addEventListener("click", async () => {
     const kind = button.dataset.artifactKind;
-    ownerArtifactResult.textContent = "Staging artifact through the existing Factory service…";
+    ownerArtifactResult.textContent = "Preparing the file…";
     try {
       const payload = {artifact_kind: kind, project_id: selectedProject || null, prompt_id: stage1PromptData?.prompt_id || null, match_id: ownerSelectedMatchId()};
       ownerStagedArtifact = await api("/api/owner-artifacts/stage", {method:"POST", body:JSON.stringify(payload)});
@@ -16770,7 +16802,7 @@ for (const button of document.querySelectorAll("[data-artifact-kind]")) {
     } catch (error) {
       ownerStagedArtifact = null;
       document.getElementById("ownerSaveAs").disabled = true;
-      ownerArtifactResult.textContent = plainAPIError(error, "The artifact could not be staged.");
+      ownerArtifactResult.textContent = plainAPIError(error, "The file could not be prepared.");
     }
   });
 }
@@ -16800,13 +16832,13 @@ if (xiangPrepare) xiangPrepare.addEventListener("click", async () => {
     renderSelectedStage1State({working_name: document.getElementById("stage1ContinuationHeading")?.textContent?.split(" — ")[0]}, stage);
     if (!stage.stage1_sealed) {
       status.textContent = stage.request_prepared
-        ? "The Stage 1 request is ready. Import, validate, and approve its response before continuing."
+        ? "The request is ready. Bring back its answer, check it and approve it to go on."
         : "Prepare or stage the Stage 1 request for this selected project first.";
       return;
     }
     showScreen("projects");
     document.getElementById("stage2Panel")?.scrollIntoView({behavior:"smooth",block:"start"});
-    status.textContent = "Stage 1 Plan Sealed. Prepare the typed advancement choices below; no character data has been changed.";
+    status.textContent = "The plan is saved. Choose the level-up below. Nothing about the character has changed yet.";
   } catch (error) { status.textContent = plainAPIError(error, "The Stage 1 continuation could not be prepared."); }
 });
 
@@ -16856,11 +16888,11 @@ function cgRender(run) {
   const identity = preview.identity?.identity || preview.identity || {};
   const readiness = Object.keys(preview.readiness || {}).sort();
   document.getElementById("cgCandidateSummary").textContent = [
-    `Candidate: ${identity.name || identity.display_name || "Unnamed character"}`,
+    `Character: ${identity.name || identity.display_name || "Unnamed character"}`,
     `Concept: ${preview.identity?.concept || identity.concept || "Not supplied"}`,
     `Target CL: ${preview.target_cl ?? "Not compiled"}`,
-    `Verified surfaces: ${readiness.length ? readiness.join(", ") : "None yet"}`,
-    `Combat: ${preview.readiness?.combat ? "Verified for this candidate" : "Not requested or not supported for this new identity"}`
+    `Parts filled in: ${readiness.length ? readiness.join(", ") : "None yet"}`,
+    `Combat: ${preview.readiness?.combat ? "Ready" : "Not included"}`
   ].join("\n");
   if (run.execution_mode === "MANUAL_CHAT" && run.request?.stage1_prompt?.prompt_id) {
     document.getElementById("cgProgress").textContent = "Waiting for response — use the existing Chat request ZIP or paste the structured response below.";
@@ -16927,7 +16959,7 @@ document.getElementById("cgAutoOptIn")?.addEventListener("click", async () => {
   try {
     const finalized = await api(`/api/character-creation/runs/${encodeURIComponent(cgRun.run_id)}/auto-finalize-opt-in`, {method:"POST", body:{}});
     cgRender(finalized);
-    document.getElementById("cgProgress").textContent = `Auto-Finalize consent recorded and candidate ${finalized.dry_run.candidate_identity.slice(0, 12)} finalized.`;
+    document.getElementById("cgProgress").textContent = `The character passed every check and is saved.`;
   } catch (error) {
     document.getElementById("cgProgress").textContent = plainAPIError(error, "Auto-Finalize opt-in could not be recorded.");
   }
