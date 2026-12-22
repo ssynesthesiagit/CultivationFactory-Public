@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- The app style (Settings > Appearance) is applied before first paint, so the sheet never flashes the wrong look. -->
-  <link rel="stylesheet" href="/static/themes.css?v=ui1">
-  <script src="/static/appearance-boot.js?v=ui1"></script>
+  <link rel="stylesheet" href="/static/themes.css?v=ui3">
+  <script src="/static/appearance-boot.js?v=ui3"></script>
   <link rel="stylesheet" href="/static/tabletop/newcomer.css?v=n4-1">
   <!-- The shared hover card (owner 2026-10-03), the same one the map uses. Before sheet.css, so the looks win. -->
   <link rel="stylesheet" href="/static/tabletop/hovercard.css?v=sol192">
   <meta name="color-scheme" content="dark light">
   <title>Character Sheet · Tianxia Character Foundry</title>
-  <link rel="stylesheet" href="/static/tabletop/sheet.css?v=sheetchip1f1">
-  <script type="module" src="/static/tabletop/sheet.js?v=sheetchip1f1"></script>
+  <link rel="stylesheet" href="/static/tabletop/sheet.css?v=ui3">
+  <script type="module" src="/static/tabletop/sheet.js?v=ui3"></script>
 </head>
 <body>
   <a class="skip-link" href="#tab-panels">Skip to actions</a>
 
   <div class="sheet" id="sheet" aria-busy="true">
-    <header class="hdr frame">
+    <header class="hdr">
       <div class="portrait" id="portrait" role="button" tabindex="0" title="Drop a picture here, or click to change the token"
            aria-label="Character token: drop a picture here, or press to change it"><span id="portrait-text">·</span>
-        <button type="button" class="portrait-gen" id="portrait-gen" title="Make a token with Anima Studio" aria-label="Make a token with Anima Studio">✨</button>
+        <button type="button" class="portrait-gen" id="portrait-gen" title="Make a token with Anima Studio" aria-label="Make a token with Anima Studio"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM18.5 3l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1zM18 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></button>
       </div>
       <div class="ident">
         <h1 class="ident-name" id="char-name">Loading…</h1>
-        <button type="button" class="btn rename-btn" id="rename-btn" title="Rename this character at the table and in fights">✎ Rename</button>
+        <button type="button" class="btn rename-btn" id="rename-btn" title="Rename this character at the table and in fights">Rename</button>
         <p class="ident-sub" id="char-sub"></p>
         <p class="ident-meta" id="char-meta"></p>
       </div>
@@ -42,7 +42,7 @@
             <option value="classic">Classic light</option>
           </select>
         </label>
-        <button type="button" class="btn btn-accent" id="edit-buttons">
+        <button type="button" class="btn" id="edit-buttons">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.25V20h2.75L17.8 8.94l-2.75-2.75L4 17.25zm15.7-9.04a1 1 0 0 0 0-1.41l-2.5-2.5a1 1 0 0 0-1.41 0l-1.83 1.83 3.91 3.91 1.83-1.83z"/></svg>
           Edit buttons
         </button>
@@ -57,7 +57,7 @@
     </div>
     <div class="banner banner-offline" id="conn-banner" role="status" hidden>
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-      <span>Table not connected — combat buttons need an open fight. Checks, saves and skills still roll here.</span>
+      <span>No fight is open. Checks, saves and skills roll here; combat buttons wait for a fight.</span>
     </div>
 
     <nav class="quickbar" id="quickbar" aria-label="Pinned buttons" hidden></nav>
@@ -69,25 +69,25 @@
 
     <main class="body" id="body">
       <aside class="col col-left" aria-label="Saves, senses and conditions">
-        <section class="panel frame" aria-labelledby="h-saves">
-          <h2 class="panel-title" id="h-saves">Saving Throws</h2>
+        <section class="panel" aria-labelledby="h-saves">
+          <h2 class="panel-title" id="h-saves">Saving throws</h2>
           <div class="saves" id="saves"></div>
         </section>
-        <section class="panel frame" aria-labelledby="h-senses">
-          <h2 class="panel-title" id="h-senses">Passive Senses</h2>
+        <section class="panel" aria-labelledby="h-senses">
+          <h2 class="panel-title" id="h-senses">Passive senses</h2>
           <div class="senses" id="senses"></div>
         </section>
-        <section class="panel frame" aria-labelledby="h-defenses">
-          <h2 class="panel-title" id="h-defenses">Defenses &amp; Conditions</h2>
+        <section class="panel" aria-labelledby="h-defenses">
+          <h2 class="panel-title" id="h-defenses">Defenses and conditions</h2>
           <div id="defenses"></div>
         </section>
         <section class="panel frame panel-log" aria-labelledby="h-log">
-          <h2 class="panel-title" id="h-log">Roll Log</h2>
+          <h2 class="panel-title" id="h-log">Roll log</h2>
           <ol class="roll-log" id="roll-log" aria-live="polite"></ol>
         </section>
       </aside>
 
-      <section class="col col-mid panel frame" aria-labelledby="h-skills">
+      <section class="col col-mid panel" aria-labelledby="h-skills">
         <h2 class="panel-title" id="h-skills">Skills</h2>
         <div class="skills-head" aria-hidden="true"><span></span><span>Mod</span><span>Skill</span><span>Bonus</span></div>
         <div class="skills" id="skills"></div>
@@ -155,7 +155,7 @@
 
   <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
-  <dialog class="editor frame" id="editor" aria-labelledby="editor-title">
+  <dialog class="editor" id="editor" aria-labelledby="editor-title">
     <form method="dialog" class="editor-form" id="editor-form" novalidate>
       <header class="editor-head">
         <h2 id="editor-title">Edit buttons</h2>

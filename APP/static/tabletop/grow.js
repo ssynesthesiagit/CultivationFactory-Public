@@ -306,9 +306,9 @@ function render(inPlace = false) {
       h("span", null, `CL ${data.cl} · ${data.realm} · ${(data.paths || []).map((p) => p.split(".").pop().replace(/_/g, " ")).join(" + ")}`),
       h("label", { class: "grow-gm", title: "Add what the rules don't allow; it is marked as a GM grant" },
         h("input", { type: "checkbox", id: "grow-gm", checked: gmOn || null }), " GM override")),
-    h("p", { class: "def-note" }, "What you add here is laid over the finished character for the table and every new fight; " +
-      "the Factory's sealed character is not changed. Legal means a Path can learn the Aspect, or the talent's Aspect is " +
-      "known and its prerequisites hold."));
+    h("p", { class: "def-note" }, "What you add here counts at the table and in every new fight. The character you built in the " +
+      "Factory stays as it was. An Aspect is open when one of your Paths can learn it; a talent is legal when you know its " +
+      "Aspect and meet its prerequisites."));
   const addedBlock = h("details", { class: "def-block def-details", open: true },
     h("summary", null, h("span", { class: "def-label" }, `Added at the table (${addedRows.length})`)),
     addedRows.length ? h("div", { class: "grow-list" }, ...addedRows.map(([kind, id, label, isGm, benefits, isLevel]) => h("div", { class: "grow-row" },
@@ -345,7 +345,7 @@ function render(inPlace = false) {
   const sourcePicker = h("label", { class: "powering-row" }, "Learning source ",
     h("select", { id: "grow-source", class: "input" }, ...(data.sources || ["campaign", "manual", "jade tablet"]).map((value) =>
       h("option", { value, selected: learningSource === value || null }, value === "campaign" ? "Campaign reward or training" : value === "manual" ? "Martial manual" : "Jade tablet"))));
-  const children = [head, featureChoiceBlock(), methodBlock(), levelBlock(), abilityBlock(), addedBlock, insightBlock(), immortalArtBlock(), sourcePicker, forgeBlock(), talentBlock, trainingBlock(), aspectBlock];
+  const children = [head, featureChoiceBlock(), methodBlock(), levelBlock(), abilityBlock(), addedBlock, insightBlock(), immortalArtBlock(), sourcePicker, forgeBlock(), talentBlock, trainingBlock(), aspectBlock].filter(Boolean);
   if (inPlace) patchGrowNode($("grow-root"), h("div", {id:"grow-root"}, ...children));
   else $("grow-root").replaceChildren(...children);
   refreshForgeInPlace();
@@ -708,7 +708,7 @@ function levelBlock() {
   if (review.length) content.push(h("button",{type:"button",class:"btn",disabled:busy || null,dataset:{levelUndo:"1"},
     title:"Undo one level at a time; remove any later campaign gains first."},"Undo last level"));
   return h("section",{id:"grow-level-panel",class:"def-block"},h("h3",null,"Level up"),
-    h("p",{class:"def-note"},"Choose benefits below, then apply them together. New fights use the updated sheet; existing fights and your sealed character package stay unchanged."),
+    h("p",{class:"def-note"},"Choose benefits below, then apply them together. New fights use the updated sheet; fights already under way and the character you built in the Factory stay as they were."),
     ...content,...review);
 }
 
