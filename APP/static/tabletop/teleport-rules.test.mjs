@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 
 test('a selected creature cannot bypass the resolving teleport map picker', async () => {
   const source = readFileSync(new URL('./tabletop.js', import.meta.url), 'utf8');
-  const start = source.indexOf('function useGroup(');
+  const start = source.indexOf('async function useGroup(');
   const end = source.indexOf('\nfunction chooseFromList(', start);
   const code = source.slice(start, end);
   const calls = [];
@@ -32,8 +32,8 @@ test('structured teleport hover does not repeat the printed rules', () => {
   assert.match(actionSummary(row), /Teleport to/);
 });
 
-test('distinct printed rule stays visible alongside contextual help', () => {
+test('a row with its own record keeps it; library text fills only an absent row', () => {
   const sheet = {library: {groups: [{entries: [{name: 'Step', text: 'Both ends must be in Darkness.'}]}]}};
-  assert.equal(rulesTextFor(sheet, {label: 'Step', description: 'This version costs 1 Qi.'}),
-    'This version costs 1 Qi.\n\nBoth ends must be in Darkness.');
+  assert.equal(rulesTextFor(sheet, {label: 'Step', description: 'This version costs 1 Qi.'}), 'This version costs 1 Qi.');
+  assert.equal(rulesTextFor(sheet, {label: 'Step', description: ''}), 'Both ends must be in Darkness.');
 });

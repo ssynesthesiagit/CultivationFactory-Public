@@ -451,7 +451,7 @@ test('the tooltip says what the ground does to you (owner 2026-09-27)', () => {
   const asFoe = zoneTooltip(ash, zoneLook(ash), {round: 1, foe: true}).lines;
   assert.ok(asFoe.includes('Difficult terrain for you'));
   assert.ok(asFoe.some(line => line.startsWith('Soot in the Lungs: Entering it or starting a turn in it (you')
-    && line.includes('Constitution save DC 16: Soot fills its lungs')
+    && line.includes('Constitution save DC 16: It can\'t take Reactions on a failure')
     && line.includes("It can't take Reactions on a failure")
     && line.includes("take Reactions on a success")));
   assert.ok(asFoe.some(line => line.startsWith('Moving more than 10 ft through it (you') && line.includes('take Reactions')));
