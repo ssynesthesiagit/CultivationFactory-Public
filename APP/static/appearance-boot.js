@@ -19,7 +19,7 @@
   "use strict";
   var KEY = "tianxia.appearance.v1";
   var STYLES = [
-    { id: "lacquer", name: "Night Lacquer", note: "Black lacquer and vermilion" },
+    { id: "lacquer", name: "Night Lacquer", note: "Cinnabar lacquer and mother-of-pearl" },
     { id: "celestial", name: "Celestial Court", note: "Midnight and gold" },
     { id: "ember", name: "Ember Forge", note: "Charred and orange" },
     { id: "classic", name: "Classic light", note: "The earlier cream and jade look" }
@@ -32,7 +32,7 @@
   var SIZES = ["normal", "large", "xlarge"];
   var DERIVED = [
     "--cf-accent", "--cf-accent-hover", "--cf-accent-text", "--cf-on-accent", "--cf-on-accent-soft", "--cf-chip",
-    "--cf-chip-text", "--cf-link", "--cf-link-hover", "--cf-focus", "--cf-deep-accent",
+    "--cf-chip-text", "--cf-link", "--cf-link-hover", "--cf-focus", "--cf-rail", "--cf-rail-deep",
     "--cf-bg", "--cf-bg-deep", "--cf-deep-bg",
     "--cf-panel", "--cf-panel-2", "--cf-tile", "--cf-input", "--cf-line", "--cf-line-strong",
     "--cf-deep-panel", "--cf-deep-panel-2", "--cf-deep-line",
@@ -131,7 +131,7 @@
     if (custom.panel || custom.text || custom.bg) {
       t["--cf-panel"] = c.panel;
       t["--cf-panel-2"] = mix(c.text, c.panel, 0.03);
-      t["--cf-tile"] = mix(c.text, c.panel, 0.06);
+      t["--cf-tile"] = mix(c.text, c.panel, 0.05);
       t["--cf-input"] = mix(c.bg, c.panel, 0.5);
       t["--cf-line"] = mix(c.text, c.panel, 0.12);
       t["--cf-line-strong"] = mix(c.text, c.panel, 0.25);
@@ -163,7 +163,10 @@
       t["--cf-link"] = accentText;
       t["--cf-link-hover"] = mix(c.text, accentText, 0.4);
       t["--cf-focus"] = readable(mix(c.text, c.accent, 0.35), c.bg, c.text, 3);
-      if (dark) t["--cf-deep-accent"] = accentText;
+      if (custom.accent) {
+        t["--cf-rail"] = readable(c.accent, styleValue("--cf-rail-text"), black, 5.5);
+        t["--cf-rail-deep"] = mix(black, t["--cf-rail"], 0.18);
+      }
     }
     [["debuff", "--cf-debuff"], ["buff", "--cf-buff"]].forEach(function (pair) {
       var k = pair[0], name = pair[1];

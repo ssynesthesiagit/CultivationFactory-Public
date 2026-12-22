@@ -20,17 +20,17 @@
     const code = error && error.code ? error.code : "REQUEST_FAILED";
     const guidance = {
       STALE_REVISION: "Reload the saved campaign before trying that action again.",
-      INVALID_REVISION: "Use the visible action controls so the server can supply the current revision.",
-      INVALID_REQUEST_FIELDS: "Use one of the visible controls; the server rejected this request shape.",
-      ITEM_UNAVAILABLE: "The item state changed; reload the saved campaign and try again.",
-      HIT_DICE_UNAVAILABLE: "Complete a qualifying Short Rest before spending a remaining Hit Die.",
-      NO_RECOVERY_WINDOW: "Complete a qualifying Short Rest before spending a remaining Hit Die.",
-      NO_ACTIVE_ACTIVITY: "The saved campaign is idle; use a visible supported activity first.",
-      SAVE_FAILED: "The canonical action was not published; retry the same supported action after reloading.",
-    }[code] || "Refresh the saved campaign and retry a supported action.";
+      INVALID_REVISION: "Reload the saved campaign, then use the buttons on this page.",
+      INVALID_REQUEST_FIELDS: "Use one of the buttons on this page.",
+      ITEM_UNAVAILABLE: "The item has moved. Reload the saved campaign and try again.",
+      HIT_DICE_UNAVAILABLE: "Finish a Short Rest first. Then you can spend a Hit Die.",
+      NO_RECOVERY_WINDOW: "Finish a Short Rest first. Then you can spend a Hit Die.",
+      NO_ACTIVE_ACTIVITY: "Nothing is under way. Start an action first.",
+      SAVE_FAILED: "The action was not saved. Reload and try it again.",
+    }[code] || "Reload the saved campaign and try again.";
     $("error-code").textContent = code;
-    $("error-message").textContent = " · " + ((error && error.message) || "The server rejected the request.");
-    $("error-guidance").textContent = " — " + guidance;
+    $("error-message").textContent = (error && error.message) || "The server refused the request.";
+    $("error-guidance").textContent = guidance;
   }
 
   function clearError() {
@@ -44,10 +44,10 @@
     sessionToken = result.token || sessionToken;
     if (!result.configured) {
       $("launch-button").disabled = true;
-      $("entry-note").textContent = "The server is waiting for a validated mortal record.";
+      $("entry-note").textContent = "No mortal character has been set up on this server yet, so the campaign cannot start.";
     } else {
       $("launch-button").disabled = false;
-      $("entry-note").textContent = "Validated export · trusted admission · canonical campaign state";
+      $("entry-note").textContent = "";
     }
     return result;
   }
@@ -82,7 +82,7 @@
     };
     actionButtonIds.forEach((id) => { $(id).disabled = busy || !actions[actionMap[id]]; });
     const localActions = state.local_test_actions || {};
-    document.querySelectorAll(".test-button").forEach((button) => {
+    document.querySelectorAll("[data-local-action]").forEach((button) => {
       const detail = localActions[button.dataset.localAction] || {};
       button.disabled = busy || detail.enabled === false;
       if (detail.reason) {
@@ -131,9 +131,9 @@
     $("hp-meter").style.width = Math.max(0, Math.min(100, (actor.hp / Math.max(1, actor.hp_max)) * 100)) + "%";
     const dice = Object.values(actor.hit_dice).map((die) => die.remaining + "/" + die.maximum + " d" + die.sides).join(" · ");
     $("dice-value").textContent = dice || "None";
-    $("revision-value").textContent = "rev " + state.revision;
+    $("revision-value").textContent = "Save " + state.revision;
     $("activity-value").textContent = actor.activity ? actor.activity.kind + " · " + actor.activity.status + " · " + actor.activity.elapsed + "s" : "Idle";
-    $("state-line").textContent = actor.dead ? "Unresolved zero-HP state" : "Canonical state saved";
+    $("state-line").textContent = actor.dead ? "At 0 Hit Points" : "Saved";
     renderConditions(actor.conditions || []);
     renderList("inventory-list", state.inventory, "Empty hands");
     renderList("nearby-list", state.nearby_items, "Nothing visible");
@@ -144,18 +144,18 @@
     const activity = actor.activity;
     let line = "The gate is quiet.";
     if (activity) {
-      if (activity.status === "completed") line = activity.kind + " completed at the canonical time.";
+      if (activity.status === "completed") line = activity.kind + " is finished.";
       else if (activity.status === "interrupted") line = activity.kind + " was interrupted.";
-      else line = "The host is observing " + activity.kind + ".";
+      else line = activity.kind + " is under way.";
     }
     $("journal-list").replaceChildren(Object.assign(document.createElement("li"), { textContent: line }));
     const nearbyToken = state.nearby_items.some((item) => item.instance_id === "starter-token");
     const ownedToken = state.inventory.some((item) => item.instance_id === "starter-token");
     $("scene-copy").textContent = nearbyToken
-      ? "The gate is quiet. A woven token rests beside the path, and the campaign clock belongs to the host."
+      ? "The gate is quiet. A woven token rests beside the path, and time passes only when the host says so."
       : ownedToken
-        ? "The gate is quiet. The woven token is in your inventory, and the campaign clock belongs to the host."
-        : "The gate is quiet. The campaign clock belongs to the host.";
+        ? "The gate is quiet. The woven token is in your inventory, and time passes only when the host says so."
+        : "The gate is quiet. Time passes only when the host says so.";
   }
 
   async function refresh() {
@@ -168,8 +168,8 @@
 
   async function launch() {
     try {
-      setBusy(true); clearError(); $("notice").textContent = "Opening the validated mortal record…";
-      const result = await mutate(API_PREFIX + "/launch", {}); render(result.state); $("notice").textContent = result.resumed ? "Saved campaign reopened." : "Campaign admitted and saved.";
+      setBusy(true); clearError(); $("notice").textContent = "Opening the campaign…";
+      const result = await mutate(API_PREFIX + "/launch", {}); render(result.state); $("notice").textContent = result.resumed ? "Saved campaign reopened." : "Campaign started and saved.";
     } catch (error) { showError(error); $("notice").textContent = ""; }
     finally { setBusy(false); }
   }
@@ -184,12 +184,12 @@
   async function action(name, local) {
     if (!state) return;
     try {
-      setBusy(true); clearError(); $("notice").textContent = "Submitting to the canonical controller…";
+      setBusy(true); clearError(); $("notice").textContent = "Working…";
       const result = await mutate(local ? API_PREFIX + "/local-test" : API_PREFIX + "/action", { action: name, request_id: requestId(name), expected_revision: state.revision });
       render(result.state);
       $("notice").textContent = result.warning
-        ? "Accepted and saved. " + result.warning
-        : result.duplicate ? "Existing request receipt returned." : "Accepted and saved.";
+        ? "Done and saved. " + result.warning
+        : result.duplicate ? "That was already done." : "Done and saved.";
     } catch (error) { showError(error); $("notice").textContent = ""; }
     finally { setBusy(false); }
   }
@@ -197,6 +197,6 @@
   $("launch-button").addEventListener("click", launch);
   $("reopen-button").addEventListener("click", reopen);
   actionButtonIds.forEach((id) => $(id).addEventListener("click", () => action($(id).dataset.action, false)));
-  document.querySelectorAll(".test-button").forEach((button) => button.addEventListener("click", () => action(button.dataset.localAction, true)));
+  document.querySelectorAll("[data-local-action]").forEach((button) => button.addEventListener("click", () => action(button.dataset.localAction, true)));
   refresh();
 }());

@@ -373,7 +373,7 @@ def test_production_owner_shell_has_one_eight_screen_contract_and_readable_respo
     assert 'data-planning-phase="pre-request-freeze"' in html
     assert 'id="ownerAspectHost" data-planning-surface="aspect-and-talent-priorities"' in html
     # a0c82a87 moved this note into the planning section itself.
-    assert "Set Aspect and Talent priorities here before the project request is created." in html
+    assert "No priority cap: choose as many as you like, in order of importance." in html
     assert "planningIsEditable" in javascript
     assert "ownerAspectHost" in javascript
     assert "aspect_priorities" in javascript and "advancement_skeleton" in javascript
