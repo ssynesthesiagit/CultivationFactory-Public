@@ -78,15 +78,15 @@ def test_every_style_defines_every_token():
     assert len(expected) >= 55
     for name, tokens in blocks.items():
         assert set(tokens) == expected, (name, sorted(expected ^ set(tokens)))
-    # Night Lacquer is the default (applies with no attribute) and uses the owner's palette.
+    # Night Lacquer is the default (applies with no attribute).
     assert re.search(r':root,\s*:root\[data-theme="lacquer"\],\s*\[data-theme-preview="lacquer"\]', THEMES)
     lacquer = blocks["lacquer"]
-    for token, value in {"bg": "#121214", "panel": "#1b1b1f", "line": "#2c2c33", "tile": "#232329", "text": "#ece7df",
-                         "muted": "#b3aca2", "faint": "#8a847b", "accent": "#c8402f", "on-accent": "#fff4ee",
-                         "chip": "#3a1d18"}.items():
+    for token, value in {"bg": "#25181a", "panel": "#302023", "line": "#4a363a", "tile": "#432f33", "text": "#f2e9e1",
+                         "muted": "#cdbdb6", "faint": "#b09c96", "accent": "#9ccfd1", "on-accent": "#12211f",
+                         "chip": "#274246"}.items():
         assert lacquer[f"--cf-{token}"] == value, token
-    assert lacquer["--cf-font-display"].startswith('"Cinzel"')
-    assert lacquer["--cf-font-body"].startswith('"Space Grotesk"')
+    assert lacquer["--cf-font-display"].startswith('"Noto Serif Display"')
+    assert lacquer["--cf-font-body"].startswith('"Figtree"')
 
 
 def test_boot_script_lists_the_same_styles():
@@ -133,7 +133,7 @@ def test_bundled_fonts_have_files_and_licences():
     for url in urls:
         assert (STATIC / url).is_file(), url
     families = {Path(url).name.split("-latin")[0] for url in urls}
-    assert families == {"cinzel", "space-grotesk", "cormorant-garamond", "marcellus", "figtree", "nunito-sans"}
+    assert families == {"cinzel", "space-grotesk", "cormorant-garamond", "marcellus", "figtree", "nunito-sans", "noto-serif-display"}
     for family in families:
         licence = (STATIC / "fonts" / f"{family}-OFL.txt").read_text(encoding="utf-8")
         assert "SIL Open Font License" in licence
@@ -336,9 +336,11 @@ def test_table_sheet_and_map_editor_text_follows_text_size(relative):
             body = next(b for s, b in rules(css) if s == selector)
             assert "calc(" in dict(declarations(body))["font-size"], selector
     if relative == "tabletop/sheet.css":
-        for selector in [".arow-label", ".arow-sub", ".cond", ".qbtn .qsub"]:
+        # The sheet's small text uses the shared rem sizes, which grow with the page's own font size.
+        assert re.search(r"--text-xs: [\d.]+rem;", THEMES)
+        for selector in [".arow-sub", ".cond", ".qbtn .qsub"]:
             body = next(b for s, b in rules(css) if s == selector)
-            assert "var(--cf-text-scale, 1)" in body, selector
+            assert dict(declarations(body))["font-size"] == "var(--text-xs)", selector
 
 
 def test_settings_contrast_check_covers_small_text():
