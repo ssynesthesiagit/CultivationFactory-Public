@@ -65,11 +65,6 @@
       "runtime": 1,
       "keeps_compiling": false
     },
-    "insight.iron-belly-foundation": {
-      "block": "d20_rewrite",
-      "kind": "hunger_iron_belly",
-      "text_sha256": "811b3cf5681f131f4adad94330ff156856e2e03d70b5a164e194a08ff3a81c38"
-    },
     "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles#demon_king_roast_method": {
       "block": "lane9_hunger",
       "kind": "demon_king",

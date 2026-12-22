@@ -20,10 +20,6 @@
       "block": "insights6",
       "text_sha256": "abf9bb793b1cb342bdde545d2dd0d60e0a50688cf34ecafaf52135933b83e013"
     },
-    "insight.logging-breath-body": {
-      "block": "insights6",
-      "text_sha256": "c415cae24404d737ef56396f0602aa06f2ac54532b9ae9485a322db2a005c5a0"
-    },
     "insight.mountain-core-stability": {
       "block": "insights6",
       "text_sha256": "b0ed44b156392fd80f230959e0dc27c2a9e476553fa63d2d40b590f41fde9772",

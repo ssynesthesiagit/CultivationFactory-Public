@@ -294,6 +294,12 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
             passives.append({**row, "kind": spec.get("kind")})  # combat/unmaking.py (Execution Through the Fault, Crack the Name)
         elif block == "granted_action":
             passives.append({**row, "action": spec.get("action") or {}})  # combat/factory_compiler.py builds it
+        elif block == "d20_rewrite":
+            from .d20_rewrite import compile_rows
+
+            passives.extend(compile_rows(spec, row, {**(character_numbers or {}), **source_numbers, "pb": pb, "key_mod": key_mod, "cl": cl}))
+            if spec.get("keeps_compiling"):
+                continue  # the feature is more than this: it still compiles as it did
         elif block == "opening":
             passives.append(row)  # Iron Fist's Opening and Open the Gate (combat/typed_executor.py open_guard)
         elif block == "motion":
@@ -303,7 +309,6 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
         elif block != "already_applied":
             from .attack_modes import compile_removal
             from .critical_attacks import _compile as critical_block
-            from .d20_rewrite import compile_row as d20_rewrite_block
             from .terrain_materials import aura_block
             from .mark_limits import _compile_block as mark_caps_block
             from .life_state import _block as life_state_block
@@ -320,7 +325,6 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
             made = [rows for rows in (
                 compile_removal(block, spec, row, numbers),
                 critical_block(block, spec, row, numbers),
-                d20_rewrite_block(block, spec, row, numbers),
                 aura_block(block, spec, row, numbers),
                 mark_caps_block(block, spec, row, numbers),
                 life_state_block(block, spec, row, numbers),

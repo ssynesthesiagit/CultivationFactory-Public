@@ -461,10 +461,9 @@ def _end_of_window(engine: Any, dead: Any, condition: Any) -> None:
                 del dead.conditions[iid]
                 engine._append_event("CONDITION_REMOVED", condition.source_definition_id, actor_id=dead.entity_id, target_ids=(dead.entity_id,),
                                      payload={"condition_id": SOUL, "instance_id": iid, "reason": "LAMP_ENDS"})
-        from .d20_rewrite import saving_throw_context
-
         # Keep the lamp's raw save: ordinary condition auto-failure would apply to its dead body.
-        with saving_throw_context(engine, dead, "CON", 20, "soul_lamp", source_name="Soul-Lamp Continuity"):
+        with engine.d20_scope({"kind": "save", "actor_id": dead.entity_id, "target_id": dead.entity_id, "ability": "CON",
+                               "dc": 20, "source_id": "soul_lamp"}):
             roll = engine.roller.d20(modifier=int(dead.saving_throws.get("CON", 0)), actor_id=dead.entity_id, reason="SAVE:soul_lamp:CON",
                                      mode=engine.direct_save_mode(dead, "CON", 20, "soul_lamp"))
         engine._record_roll(roll)

@@ -1,8 +1,0 @@
-{
-  "features": {
-    "tianxia.talent.illusion.high_tier_glamers_control#unreliable_witness": {
-      "block": "d20_rewrite",
-      "kind": "illusion_witness"
-    }
-  }
-}

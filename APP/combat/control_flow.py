@@ -6,6 +6,7 @@ imports nothing from the engine, so any module may import it without a cycle.
 """
 from __future__ import annotations
 
+import sys
 from contextvars import ContextVar
 
 
@@ -46,3 +47,17 @@ class OptionalFollowupTargetConflict(ValueError):
     decline can leave another consumer as the only apparent answer; every other
     error still surfaces (combat/gate5_service.py).
     """
+
+
+_LISTING = {"legal_candidates", "_action_candidates", "_candidates", "_move_candidates", "vetoing_hooks"}
+
+
+def while_listing() -> bool:
+    """Whether the engine is listing legal choices right now: a fight event written then changes every candidate id, so
+    every button the table shows would be refused as stale."""
+    frame = sys._getframe(1)
+    while frame is not None:
+        if frame.f_code.co_name in _LISTING:
+            return True
+        frame = frame.f_back
+    return False

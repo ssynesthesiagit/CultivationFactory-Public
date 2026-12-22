@@ -14,6 +14,29 @@
             "dream"
           ]
         }
+      ],
+      "also": [
+        {
+          "block": "d20_rewrite",
+          "rules": [
+            {
+              "name": "Dream Ward",
+              "against": [
+                "charmed",
+                "frightened",
+                "illusion",
+                "dream",
+                "asleep"
+              ],
+              "op": "bonus",
+              "bonus": [
+                "pb"
+              ],
+              "limit": "fight"
+            }
+          ],
+          "keeps_compiling": true
+        }
       ]
     }
   }

@@ -18,7 +18,7 @@ Three bases, all read from the defender's own sealed numbers (``combat/ext/needl
   ``save_dc``      the creature's own Save DC: the Save DC its sheet records, else
                    8 + Proficiency Bonus + Key Ability modifier.
   ``cultivation`` 8 + Proficiency Bonus + Key Ability modifier. The Cultivation Save DC a
-                   Aspect save uses (combat/ext/d20_rewrite.py ``save_dc``).
+                   Aspect save uses.
   ``Aspect``      the same 8 + Proficiency Bonus + Key Ability modifier, because a named
                    Aspect's talent casts from the Key Ability too; it can differ from
                    ``save_dc`` only where a sheet records a Save DC of its own.

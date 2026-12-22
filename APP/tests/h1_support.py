@@ -55,10 +55,12 @@ def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=
     """A character owning exactly ``mids`` (talents, aspect base abilities, path/subpath/tradition features, foundation features)."""
     mids = [mids] if isinstance(mids, str) else list(mids)
     mods = mechanics()
-    aspects, talents, features, found = [], [], [], None
+    aspects, talents, features, insights, found = [], [], [], [], None
     for mid in mids:
         mech = mods[mid]
-        if mech.get("aspect_id"):
+        if mech["kind"] == "cultivation_insight":
+            insights.append(mid)
+        elif mech.get("aspect_id"):
             if mech["aspect_id"] not in aspects:
                 aspects.append(mech["aspect_id"])
             talents.append(mid)
@@ -118,6 +120,8 @@ def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=
         out["aspects_and_talents"] = {"aspect_record_ids": aspects, "learned_talent_record_ids": talents, "automatic_aspect_component_record_ids": bases}
     if kit:
         out["equipment"] = [kit]
+    if insights:
+        out.setdefault("aspects_and_talents", {})["cultivation_insight_record_ids"] = insights
     if features:
         out["path_and_subpath"] = {"path_feature_record_ids": features}
     if found:

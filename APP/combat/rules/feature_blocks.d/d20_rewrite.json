@@ -1,0 +1,991 @@
+{
+ "features": {
+  "foundation.golden_mandate_seal_v0_2B.seal_of_final_authority": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Seal of Final Authority",
+     "who": "enemy",
+     "see": true,
+     "op": "bonus",
+     "bonus": [
+      "pb",
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "edict_seal": 1
+      }
+     ],
+     "reaction": true,
+     "then": {
+      "failure": [
+       {
+        "type": "condition",
+        "condition": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_target_next_turn"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "foundation.sword_bones_v0_2B.severing_clarity": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Severing Clarity",
+     "against": [
+      "disarmed",
+      "restrained",
+      "prone"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "severance_edge": 1
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.true_blackblood_physique_v0_2C.blackblood_refusal": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Blackblood Refusal",
+     "abilities": [
+      "CON"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "blackblood_pressure": 1
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.weak_reed_tendons_v0_2B.reed_recovery": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Reed Recovery",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "against": [
+      "grappled",
+      "restrained",
+      "forced_movement",
+      "prone"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "reed_flex": 1
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.origin_spirit_body_v0_2B.feed_the_living_circuit": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Feed the Living Circuit",
+     "who": "ally",
+     "range_ft": 30,
+     "concentration": true,
+     "op": "bonus",
+     "bonus": [
+      "pb",
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "spirit_source_dew": 1
+      }
+     ],
+     "reaction": true,
+     "then": {
+      "success": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "foundation.mud_lotus_dantian_v0_2A.humble_medicine_witness": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Humble Medicine Witness",
+     "against": [
+      "poisoned",
+      "diseased"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "lotus_dew": 1
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.famine_saint_intercession": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Famine Saint Intercession",
+     "who": "team",
+     "range_ft": 30,
+     "against": [
+      "frightened",
+      "exhaustion"
+     ],
+     "costs": [
+      {
+       "empty_bowl_mark": 1
+      }
+     ],
+     "reaction": true,
+     "then": {
+      "success": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb+key"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.talent.illusion.high_tier_glamers_control#unreliable_witness": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Unreliable Witness",
+     "rolls": [
+      "check"
+     ],
+     "who": "enemy",
+     "range_ft": 60,
+     "skills": [
+      "perception",
+      "insight",
+      "investigation"
+     ],
+     "op": "better",
+     "unwilling": "WIS",
+     "costs": [
+      {
+       "cp": 2
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "insight.hard-meridian-breathing": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Hard-Meridian Breathing",
+     "abilities": [
+      "STR",
+      "CON"
+     ],
+     "against": [
+      "grappled",
+      "restrained",
+      "forced_movement",
+      "prone"
+     ],
+     "costs": [
+      {
+       "cp": 1
+      }
+     ],
+     "limit": "fight"
+    }
+   ]
+  },
+  "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#broken_gourd_recovery": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Broken Gourd Recovery",
+     "abilities": [
+      "DEX"
+     ],
+     "costs": [
+      {
+       "focus": 1
+      }
+     ],
+     "limit": "fight",
+     "then": {
+      "success": [
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 10,
+        "no_opportunity_attacks": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.path.body_refining.feature.indomitable_body": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Indomitable Body",
+     "costs": [
+      {
+       "stamina": 3
+      }
+     ],
+     "limit": "round"
+    }
+   ]
+  },
+  "tianxia.subpath.body.phoenix_rebirth_body.feature.ash_shedding_reversal": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Ash-Shedding Reversal",
+     "abilities": [
+      "STR",
+      "DEX",
+      "CON"
+     ],
+     "costs": [
+      {
+       "rebirth_ember": 2
+      }
+     ],
+     "reaction": true,
+     "then": {
+      "success": [
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 5,
+        "no_opportunity_attacks": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#ancestral_battle_dress": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Ancestral Battle Dress",
+     "limit": "fight",
+     "uses": 2
+    }
+   ]
+  },
+  "tianxia.talent.chains.chain_utility_mastery#chain_breaker_s_lesson": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Chain-Breaker's Lesson",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "against": [
+      "grappled",
+      "restrained"
+     ],
+     "limit": "fight"
+    }
+   ]
+  },
+  "tianxia.subpath.qi.devil_heart_second_furnace.feature.heart_devil_counterflow": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Heart-Devil Counterflow",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "devil_qi": 2
+      }
+     ],
+     "reaction": true,
+     "limit": "round",
+     "then": {
+      "success": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic",
+         "necrotic"
+        ]
+       },
+       {
+        "type": "condition",
+        "condition": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_target_next_turn"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.subpath.qi.bloodline_cultivator.feature.ancestral_memory_unsealed": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Memory Before Thought",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "resonance": 2
+      }
+     ],
+     "reaction": true,
+     "limit": "round"
+    }
+   ]
+  },
+  "tianxia.tradition.spirit.ancestral_channeler.feature.possession_by_the_past": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Remembered Resistance",
+     "rolls": [
+      "save"
+     ],
+     "costs": [
+      {
+       "favor": 1
+      },
+      {
+       "resonance": 2
+      }
+     ],
+     "reaction": true
+    },
+    {
+     "name": "Inherited Method",
+     "rolls": [
+      "check"
+     ],
+     "costs": [
+      {
+       "favor": 1
+      },
+      {
+       "resonance": 2
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "tianxia.subpath.qi.samsara_wheel_cultivator.feature.wheel_turns_once": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Turn the Roll",
+     "rolls": [
+      "save",
+      "attack",
+      "check"
+     ],
+     "costs": [
+      {
+       "qi": 3
+      }
+     ],
+     "reaction": true,
+     "limit": "round",
+     "then": {
+      "always": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "formula": "pb"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.tradition.spirit.candlemaker.feature.candle_against_the_dark": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Candle Against the Dark",
+     "who": "team",
+     "range_ft": 30,
+     "abilities": [
+      "INT",
+      "WIS",
+      "CHA"
+     ],
+     "costs": [
+      {
+       "resonance": 2
+      }
+     ],
+     "reaction": true,
+     "against": [
+      "frightened",
+      "possession",
+      "dream",
+      "illusion"
+     ],
+     "then": {
+      "always": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb+key"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Candle Against the Dark",
+     "who": "team",
+     "range_ft": 30,
+     "abilities": [
+      "INT",
+      "WIS",
+      "CHA"
+     ],
+     "costs": [
+      {
+       "resonance": 2
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "tianxia.tradition.spirit.echo_scribe.feature.marginal_correction": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Reroute the Line",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "who": "team",
+     "range_ft": 60,
+     "against": [
+      "charmed",
+      "frightened",
+      "possession",
+      "dream",
+      "illusion"
+     ],
+     "op": "advantage",
+     "costs": [
+      {
+       "resonance": 6
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "tianxia.tradition.spirit.dreamweaver.feature.waking_dream_revision": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Rehearse Success",
+     "rolls": [
+      "save",
+      "attack",
+      "check"
+     ],
+     "who": "team",
+     "range_ft": 60,
+     "see": true,
+     "costs": [
+      {
+       "resonance": 3
+      }
+     ],
+     "reaction": true,
+     "limit": "round"
+    }
+   ]
+  },
+  "tianxia.tradition.spirit.fate_reader.feature.sever_one_thread": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Reroute the Roll",
+     "rolls": [
+      "save",
+      "attack",
+      "check"
+     ],
+     "who": "any",
+     "range_ft": 90,
+     "op": "better",
+     "unwilling": "CHA",
+     "costs": [
+      {
+       "resonance": 10
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "tianxia.talent.stars.comets_anchors_seven_star_steps#star_soul_guidance": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Star-Soul Guidance",
+     "who": "ally",
+     "range_ft": 30,
+     "against": [
+      "charmed",
+      "frightened",
+      "possession",
+      "unwilling_spatial_transport"
+     ],
+     "costs": [
+      {
+       "cp": 3
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#stitch_the_broken_technique": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Stitch the Broken Technique",
+     "concentration": true,
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "cp": 3
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#laughing_at_certain_death": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Laughing at Certain Death",
+     "rolls": [
+      "attack"
+     ],
+     "who": "enemy",
+     "when": "hit",
+     "op": "disadvantage",
+     "costs": [
+      {
+       "focus": 1
+      }
+     ],
+     "reaction": true,
+     "limit": "fight"
+    },
+    {
+     "name": "Laughing at Certain Death",
+     "abilities": [
+      "DEX",
+      "WIS"
+     ],
+     "op": "succeed",
+     "costs": [
+      {
+       "focus": 1
+      }
+     ],
+     "reaction": true,
+     "limit": "fight",
+     "then": {
+      "always": [
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 20,
+        "no_opportunity_attacks": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.subpath.body.drunken_fist.feature.empty_cup": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Empty Cup",
+     "rolls": [
+      "attack"
+     ],
+     "who": "enemy",
+     "when": "hit",
+     "op": "disadvantage",
+     "costs": [
+      {
+       "stamina": 2
+      }
+     ],
+     "reaction": true,
+     "limit": "round",
+     "then": {
+      "always": [
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 10,
+        "no_opportunity_attacks": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.talent.fate.calamity_finds_a_path_rewrite_the_disaster#rewrite_the_disaster": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Rewrite the Disaster",
+     "rolls": [
+      "save",
+      "attack",
+      "check"
+     ],
+     "who": "any",
+     "range_ft": 60,
+     "op": "set",
+     "unwilling": "CHA",
+     "costs": [
+      {
+       "cp": 12
+      }
+     ],
+     "reaction": true,
+     "limit": "fight"
+    }
+   ]
+  },
+  "tianxia.talent.fate.fortune_reversal_steal_the_auspicious_hour_reactions": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Fortune Reversal",
+     "rolls": [
+      "save",
+      "attack",
+      "check"
+     ],
+     "who": "any",
+     "range_ft": 60,
+     "when": "natural",
+     "op": "set",
+     "unwilling": "CHA",
+     "costs": [
+      {
+       "cp": 6
+      }
+     ],
+     "reaction": true,
+     "limit": "fight"
+    }
+   ]
+  },
+  "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#unbroken_brace": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Unbroken Brace",
+     "who": "team",
+     "range_ft": 5,
+     "abilities": [
+      "STR",
+      "DEX",
+      "CON"
+     ],
+     "against": [
+      "forced_movement",
+      "prone"
+     ],
+     "op": "succeed",
+     "costs": [
+      {
+       "cp": 5
+      }
+     ],
+     "reaction": true,
+     "limit": "fight"
+    }
+   ]
+  },
+  "insight.iron-belly-foundation": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Iron Belly Foundation",
+     "abilities": [
+      "CON"
+     ],
+     "against": [
+      "poisoned"
+     ],
+     "costs": [
+      {
+       "cp": 1
+      }
+     ],
+     "limit": "fight"
+    }
+   ]
+  },
+  "insight.qi-tempered-concentration": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Qi-Tempered Concentration",
+     "concentration": true,
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "qi": 2
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "insight.calm-hands-clear-current": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Calm Hands, Clear Current",
+     "concentration": ".qiweaving.",
+     "limit": "fight"
+    }
+   ]
+  },
+  "insight.imperial-officer-s-circulation": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Imperial Officer's Circulation",
+     "who": "ally",
+     "range_ft": 30,
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "qi": 2
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "insight.legacy-heavens-luck": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Heaven’s Luck",
+     "rolls": [
+      "save",
+      "attack"
+     ],
+     "limit": "fight",
+     "uses": 3
+    }
+   ]
+  },
+  "insight.legacy-persistent-technique": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Persistent Technique",
+     "who": "enemy",
+     "own_talent": true,
+     "costs": [
+      {
+       "cp": 3
+      }
+     ],
+     "limit": "round"
+    }
+   ]
+  },
+  "insight.legacy-unbroken-frame": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Unbroken Frame",
+     "abilities": [
+      "CON"
+     ],
+     "op": "succeed",
+     "limit": "fight",
+     "then": {
+      "always": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "conditions": [
+         "grappled",
+         "restrained"
+        ],
+        "select": "any",
+        "count": 1,
+        "on_success": "end"
+       },
+       {
+        "type": "stand_up",
+        "applies_to": "self"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "insight.legacy-will-manifestation": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Will Manifestation",
+     "op": "succeed",
+     "limit": "fight"
+    }
+   ]
+  },
+  "insight.logging-breath-body": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Rooted Hewing",
+     "abilities": [
+      "STR"
+     ],
+     "against": [
+      "forced_movement",
+      "prone",
+      "disarmed"
+     ],
+     "op": "succeed",
+     "limit": "fight"
+    }
+   ]
+  },
+  "insight.named-treasure-recall": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Named Treasure Recall",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "limit": "fight"
+    }
+   ]
+  },
+  "insight.tempered-reflexes": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Reflexive Reversal",
+     "abilities": [
+      "DEX"
+     ],
+     "limit": "fight"
+    }
+   ]
+  },
+  "insight.unshaken-rhythm": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Unshaken Rhythm",
+     "concentration": ".music.",
+     "op": "succeed",
+     "limit": "fight"
+    }
+   ]
+  },
+  "tianxia.subpath.qi.kiln_cultivator.feature.three_common_vessels": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Bell Jar",
+     "who": "team",
+     "range_ft": 30,
+     "against": [
+      "charmed",
+      "frightened"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "reaction": true
+    }
+   ]
+  }
+ }
+}
