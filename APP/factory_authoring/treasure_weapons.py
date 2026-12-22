@@ -20,7 +20,7 @@ from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Weapon_Authority_R1.json"
-AUTHORITY_SHA256 = "b1c3e4d70de8d779d7a6cc7eea930eb326b572e0033c73f5b63c2a222bb59b89"
+AUTHORITY_SHA256 = "6378a4e962075157376d0cd411f5b9f670922156f4f4573cb8bb6ef80d2c88fe"
 # Share of the character's treasure budget the signature weapon may take.
 WEAPON_BUDGET_SHARE = 0.6
 # Owner ruling 2026-09-24: from Nascent Soul (CL15) the weapon is at least Saint.

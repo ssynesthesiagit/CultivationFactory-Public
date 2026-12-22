@@ -292,15 +292,15 @@ def control_help(row: dict[str, Any]) -> str | None:
             if parameters.get("following_strike"):
                 text += (" Following Strike: after your off-hand Paired Strike, make this extra attack as part of the same Bonus action "
                          "or Attack action if Nick or Ambidexterity moved that strike there; once per turn. "
-                         "Target a different creature from that strike, and your lead weapon must have attacked a third creature this turn.")
+                         "Target a different creature from that strike; your lead weapon must have hit this turn.")
             # A turn flag is a general legality gate, not a paired-strike marker.
             elif typed.get("pair_role") == "answer" and row.get("economy") == "NONE" and parameters.get("requires_turn_flag"):
-                if typed.get("mastery") == "Nick":
-                    text += " Nick: after attacking with your other qualifying weapon, this off-hand attack is part of the Attack action instead of costing a Bonus action."
-                else:
+                if not (typed.get("weapon") or {}).get("omits_ability_damage"):
                     text += (" Ambidexterity: after attacking with your other qualifying weapon, expend Martial Focus "
                              "(your held combat focus; it is spent) to make this off-hand attack as part of the Attack action "
-                             "instead of costing a Bonus action; once per turn.")
+                             "instead of costing a Bonus action, with your ability modifier added to its damage; once per turn.")
+                else:
+                    text += " Nick: after attacking with your other qualifying weapon, this off-hand attack is part of the Attack action instead of costing a Bonus action."
             elif typed.get("pair_role") == "answer" and row.get("economy") == "BONUS_ACTION" and parameters.get("requires_turn_flag"):
                 text += " Make this off-hand attack after attacking with your other qualifying weapon as part of the Attack action."
             if typed.get("long_range_ft"):

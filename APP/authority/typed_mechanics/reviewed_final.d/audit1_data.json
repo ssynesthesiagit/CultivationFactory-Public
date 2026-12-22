@@ -55,7 +55,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.earth.patient_roadmaker_buried_trace_1_min_out_of_combat": {
    "text_sha256": "8368b32db16c590f95ba95ac21df1770f8296f5c19c368115bb7d6e50fade61a",
@@ -99,17 +99,23 @@
      "formula": "none",
      "on": "",
      "origin": "model_v2",
-     "type": "zone"
-    },
-    {
-     "applies_to": "target",
-     "duration": {
-      "kind": "until_removed"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:110",
-     "mark": "Burden Mark",
-     "origin": "structure",
-     "type": "mark"
+     "type": "zone",
+     "inside": [
+      {
+       "id": "province_road",
+       "who": "ally",
+       "name": "Province Road Scripture",
+       "rule": {},
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": 10
+        }
+       ],
+       "reading": "Allies inside have +10 ft Speed."
+      }
+     ]
     }
    ],
    "modifier": {
@@ -133,7 +139,16 @@
     "source": "model_v2",
     "trigger": null
    },
-   "cost": []
+   "cost": [],
+   "area": {
+    "shape": "line",
+    "size_ft": 60,
+    "width_ft": 10,
+    "preserve_size": true,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:110",
+    "source": "text"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

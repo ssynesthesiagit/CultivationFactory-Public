@@ -16,21 +16,6 @@
       "block": "qi_devourer",
       "text_sha256": "de1aaca8509211f5abcfca4d8e467f6c7df3005536d7f2a9dc3a5d4d5936e764"
     },
-    "insight.red-sash-pursuer": {
-      "block": "insights7_batch6",
-      "text_sha256": "34489c11d7f4c09eb8540c25c61666f973c89ebe9226ddd1bd571b4017b218f4",
-      "outcome": "Red Trail Pursuit moves up to half Speed plus 5 feet toward its triggering creature."
-    },
-    "insight.road-and-wall-adept": {
-      "block": "insights7_batch6",
-      "text_sha256": "7e623364e691a3d1e19517e013b047341fc457fa4ecb10111bf8ce37aa173017",
-      "outcome": "Once per scene improve an Earth wall, road, ramp, shelter, ridge or seal: CL more Hit Points, one printed duration step, or one extra 5-foot section."
-    },
-    "insight.silent-foundation": {
-      "block": "insights7_batch6",
-      "text_sha256": "ca59de4adbdd915bb44a5c3c5b1048045eb0f5f9e5e79c8249ccf60631c357e3",
-      "outcome": "Once per scene reroll a Dexterity Stealth check failed because of sound; add PB inside your own Dampen Sound or True Silence area."
-    },
     "insight.shieldhook-adept": {
       "block": "shieldhook_adept",
       "text_sha256": "98707c00c50d9c1e87bc04ee1b93204910d6626d6b100db3415eef34198ea29b"

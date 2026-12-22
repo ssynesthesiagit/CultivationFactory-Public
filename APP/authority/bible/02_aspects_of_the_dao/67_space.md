@@ -121,6 +121,7 @@ Local distance turns treacherous for everyone except you:
 Choose one mode when invoked:
 - **Vanish Between Worlds *(Reaction when targeted by any attack, area, Domain, or Secret Inheritance)*:** Step completely outside normal space until the start of your next turn—taking **0 damage** and escaping all non-anchored effects, then reappearing in any visible unoccupied space within **120 feet**.
 - **Open the Void Between Worlds *(Action, 90 ft, 20-ft radius)*:** Tear open a brief seam of unmeasured space—enemies inside make a Charisma saving throw or take **`14d10` Force damage** (half on save), are scattered up to **30 feet** into visible safe spaces of your choice, and cannot teleport or use movement techniques until the end of your next turn.
+- **Cast Beyond the Threshold *(Action, 60 ft, 1 creature)*:** Target makes a Charisma save: **Fail** = vanishes into the void between places until the end of your next turn, taking **`8d10` Psychic damage** on returning and unable to teleport for **1 minute**; **Success** = **`4d10` Psychic damage** and unable to teleport until the start of its next turn.
 
 ### Immortal Technique: True Teleport *(Post-20 / Immortal Realm Only)*
 True long-distance teleportation across provinces or to unseen destinations by name, memory, or star-map requires **CL 21+ (Immortal Realm)** or explicit GM approval via a sect-scale Gate Network.

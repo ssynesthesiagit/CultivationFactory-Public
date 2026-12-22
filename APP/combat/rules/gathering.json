@@ -1,5 +1,5 @@
 {
- "note": "Harvesting and Gathering journey rules (combat/ext/gathering.py). Every row is read from the printed Aspect text (authority/typed_mechanics/rules_text.json); features are named by their typed-mechanic id and only ever refine the base procedures.",
+ "note": "Harvesting and Gathering journey rules. Every row is read from the printed Aspect text (authority/typed_mechanics/rules_text.json); features are named by their typed-mechanic id and only ever refine the base procedures.",
  "base": {
   "clean_harvest": "HARVESTING_GATHERING_BASE_CLEAN_HARVEST",
   "read_the_sign": "HARVESTING_GATHERING_BASE_READ_THE_SIGN",
@@ -78,7 +78,6 @@
     "uncommon": 60
    },
    "disadvantage_unless": {
-    "prepared": true,
     "pay_cp": 1
    }
   },
@@ -86,15 +85,6 @@
    "label": "Jade Knife Clean Cut",
    "requires": "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#jade_knife_clean_cut",
    "pay_cp": 1,
-   "categories": [
-    "spiritual_plant",
-    "fungus",
-    "beast_remains",
-    "beast_core",
-    "venom",
-    "mineral",
-    "liquid"
-   ],
    "tiers": {
     "success": "pure",
     "fail_le5": "normal"
@@ -157,10 +147,7 @@
    ],
    "categories": [
     "herb",
-    "fungus",
-    "root",
-    "berry",
-    "field_material"
+    "fungus"
    ],
    "checks": [
     "clean_harvest",
@@ -175,9 +162,13 @@
    ],
    "categories": [
     "herb",
-    "fungus",
-    "root",
-    "berry"
+    "fungus"
+   ]
+  },
+  "tianxia.talent.harvesting_gathering.simple_beast_dressing": {
+   "categories": [
+    "beast_remains",
+    "venom"
    ]
   }
  },

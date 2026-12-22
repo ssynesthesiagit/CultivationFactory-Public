@@ -1,0 +1,132 @@
+"""The game's data says what the Bible prints.
+
+Every sentence in the shipped JSON is printed in the pinned Bible, or its file and key are listed
+with a reason in printed_prose_allowlist.json.
+
+Every number typed in an ability is printed in that ability's own section, or its record is listed
+with a reason in unprinted_number_allowlist.json.
+"""
+import json
+import re
+from fnmatch import fnmatch
+from pathlib import Path
+
+APP = Path(__file__).resolve().parents[1]
+BIBLE = APP / "authority/bible"
+OUT_OF_SCOPE = {"tests", "fixtures", "packaging", "bible", "vendor"}
+RUN = 5  # a passage counts as printed when every run of five words is
+PROSE = re.compile(r"[a-z]{3} [a-z]{3}", re.I)
+PARTS = re.compile(r"\n| (?:>|::|/|\||—|·) |(?<=[.!?:;)]) | (?=\()")
+
+
+def words(text):
+    return re.findall(r"[a-z0-9]+", text.lower().replace("’", "'").replace("'", ""))
+
+
+def runs(items, size):
+    return zip(*(items[start:] for start in range(size)))
+
+
+def strings(value, key="*"):
+    """Each string with the nearest plain field name above it."""
+    if isinstance(value, str):
+        yield key, value
+    elif isinstance(value, dict):
+        for name, item in value.items():
+            yield from strings(item, name if re.fullmatch(r"[a-z_]+", name) else key)
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item, key)
+
+
+def unprinted():
+    """(file, key) -> the sentences there that the Bible does not print."""
+    bible = words("\n".join(page.read_text(encoding="utf-8") for page in BIBLE.rglob("*.md")))
+    printed = {size: set(runs(bible, size)) for size in range(1, RUN + 1)}
+
+    def is_printed(text):
+        found = words(text)
+        size = min(RUN, len(found))
+        return not found or all(run in printed[size] for run in runs(found, size))
+
+    seen, result = {}, {}
+    for path in APP.rglob("*.json"):
+        name = path.relative_to(APP)
+        if OUT_OF_SCOPE & set(name.parts) or path.name.endswith(".schema.json"):
+            continue
+        for key, text in strings(json.loads(path.read_text(encoding="utf-8"))):
+            if text not in seen:
+                seen[text] = len(text) < 25 or all(is_printed(part) for part in PARTS.split(text) if PROSE.search(part))
+            if not seen[text]:
+                result.setdefault((name.as_posix(), key), []).append(text)
+    return result
+
+
+def test_every_sentence_is_printed_or_listed_with_a_reason():
+    allowed = json.loads((APP / "tests/printed_prose_allowlist.json").read_text(encoding="utf-8"))
+    found, used = unprinted(), set()
+    for (file, key), texts in list(found.items()):
+        for number, row in enumerate(allowed):
+            if key in row["keys"] and any(fnmatch(file, pattern) for pattern in row["files"]):
+                used.add((number, key))
+                found.pop((file, key), None)
+    assert not {place: texts[:3] for place, texts in found.items()}
+    assert not [(row["files"], key) for number, row in enumerate(allowed) for key in row["keys"] if (number, key) not in used]
+
+
+WORD_NUMBERS = {"touch": 5, "touched": 5, "melee": 5, "reach": 5, "mile": 5280, "twice": 2, "double": 2, "triple": 3, "thrice": 3}
+WORD_NUMBERS |= {word: number for number, word in enumerate(
+    "two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+    "eighteen nineteen twenty".split(), 2)}
+WORD_NUMBERS |= {word: number for number, word in enumerate("third fourth fifth sixth seventh eighth ninth tenth".split(), 3)}
+REALM_LEVELS = {"foundation": {5}, "core": {10}, "nascent": {15}, "immortal": {20}, "by realm": {5, 10, 15, 20}}
+
+
+def typed_numbers(value, key=""):
+    """(number, is it a level) for every number under value. 0 and 1 say nothing, a band's last level neither."""
+    if isinstance(value, dict):
+        for name, item in value.items():
+            if name != "max_cl" and (name, item) != ("width_ft", 5):  # one square wide
+                yield from typed_numbers(item, name)
+    elif isinstance(value, list):
+        if key.endswith("by_cl") and isinstance(value[0], int):  # [first level, last level, number, ...]
+            yield from typed_numbers(value[0], "min_cl")
+            value = value[2:]
+        for item in value:
+            yield from typed_numbers(item, key)
+    elif isinstance(value, str) and (key in ("hp", "ac") or key.endswith("formula")):
+        yield from ((int(number), False) for number in re.findall(r"(?<![a-z_])\d+", value) if int(number) > 1)
+    elif isinstance(value, int) and abs(value) > 1:
+        yield abs(value), key == "min_cl"
+
+
+def unprinted_numbers():
+    """record id -> the typed numbers its Bible section (heading to heading) does not print."""
+    authority = json.loads((APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))
+    pages, result = {}, {}
+    for record_id, record in authority["mechanics"].items():
+        source = record.get("source") or {}
+        if not source.get("path", "").startswith("authority/bible"):
+            continue
+        if source["path"] not in pages:
+            pages[source["path"]] = (APP / source["path"]).read_text(encoding="utf-8").lower().replace(",", "").splitlines()
+        lines, first, last = pages[source["path"]], source["line"] - 1, source["end_line"]
+        while first and not re.match("#{1,3} ", lines[first]):
+            first -= 1
+        while last < len(lines) and not re.match("#{1,3} ", lines[last]):
+            last += 1
+        text = "\n".join(lines[first:last])
+        printed = {int(number) for number in re.findall(r"\d+", text)}
+        printed |= {WORD_NUMBERS[word] for word in re.findall("[a-z]+", text) if word in WORD_NUMBERS}
+        levels = printed.union(*(found for name, found in REALM_LEVELS.items() if re.search(rf"\b{name}\b", text)))
+        typed = typed_numbers([record.get(part) for part in (
+            "effects", "options", "modifier", "riders", "area", "range", "cost", "duration", "use_limit", "activation", "target")])
+        missing = {number for number, is_level in typed if number not in (levels if is_level else printed)}
+        if missing:
+            result[record_id] = sorted(missing)
+    return result
+
+
+def test_every_typed_number_is_printed_or_listed_with_a_reason():
+    listed = json.loads(Path(__file__).with_name("unprinted_number_allowlist.json").read_text(encoding="utf-8"))
+    assert unprinted_numbers() == {row["id"]: row["numbers"] for row in listed}

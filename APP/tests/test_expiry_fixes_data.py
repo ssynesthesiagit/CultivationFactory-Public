@@ -54,7 +54,7 @@ ROWS = [
     ("tianxia.tradition.spirit.echo_step_disciple.feature.three_step_soul_execution", "effects", (0, "final_save", "on_fail", 2), SRC),  # C8: the save rides the plug-in row
     ("tianxia.talent.sword.sword_drawing_stance_hand_bonus_action", "modifier", ("effects", 0), START),
     # "until the end of the turn" / "for the remainder of the turn": bounded to the turn, whoever holds it
-    ("foundation.dragon_wind_vessel_v0_2E.dragon_marrow_drive", "modifier", ("effects", 1), THIS),
+    ("foundation.dragon_wind_vessel_v0_2E.dragon_marrow_drive", "modifier", ("effects", 0, "effects", 1), THIS),
     # Tread the Empty Sky's row was a misread attack (the feature makes none; its "no Opportunity Attacks from creatures 10 feet
     # below you" needs altitude); rider lane C7 removed it and left the feature to the GM until the table has flight.
     # "Make one Sabers Cultivation Attack ... On hit, it takes 6d8 slashing damage and its movement is reduced by 20 feet until the end

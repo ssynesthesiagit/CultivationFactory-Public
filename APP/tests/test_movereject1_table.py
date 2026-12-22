@@ -39,8 +39,8 @@ def test_menu_move_commit_reload(tmp_path, kind, submission):
     # fixture writers opt into historical geometry, as the sibling table
     # harnesses do. The old 'ruined-spirit-shrine' key is not a shipped arena.
     battlefield = combat.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena']
-    talents = ['tianxia.talent.beastmastery.beast_tamer_tamer_coercive'] if kind == 'summon' else []
-    bundles = (compile_character(sheet(talents), actor_id=OWNER), compile_character(sheet([]), actor_id=ENEMY))
+    talents = ['BEASTMASTERY_BASE_TAMER_PACKAGE'] if kind == 'summon' else []
+    bundles = (compile_character(sheet(talents), actor_id=OWNER, summon_plan={'beasts': ['wolf']}), compile_character(sheet([]), actor_id=ENEMY))
     session = combat.persistence.create_match(match_seed='MOVEREJECT-TABLE-'+kind, typed_bundles=bundles,
         battlefield=battlefield, roster_setup={'primary_actor_ids': [OWNER, ENEMY],
             'team_by_actor': {OWNER: 'team:a', ENEMY: 'team:b'},

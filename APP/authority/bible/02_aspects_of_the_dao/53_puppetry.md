@@ -122,7 +122,7 @@ Your fingertips trail golden-crimson threads and discarded frames snap to attent
 - **Heaven's Spare Body *(Substitute; Prereq: Marionette Substitution Body, 8 CP, 1/LR)*:** When dropped to **0 HP**, shatter an active vessel within control range to drop to **1 HP** (plus `25` Temp HP) and swap places with its splintered remains.
 - **Red Thread World-Puppet Array *(Prereq: Puppet Theater Domain)*:** Anchor *Puppet Theater Domain* to banners, pillars, or terrain—expanding it to a **60-ft Emanation**, making spaces within 5 feet of vessels Difficult Terrain for foes, and dealing **`3d8` Slashing/Force** (1/round) when an enemy fails a Puppetry save inside.
 - **Soul-Thread Warning *(Spirit Awakening / GM permission, Reaction)*:** Sense hostile intent before an enemy acts—shift a vessel half its Speed adjacent to them, applying a **Tension Mark** before their Action resolves.
-- **Forbidden Corpse-Puppet Method *(Forbidden — GM Permission, Vessel)*:** Raise a humanoid corpse (as a non-undead vessel) retaining one **Body Memory**: *Soldier's Arm* (`+1` die step on *Puppet Strike*), *Runner's Feet* (`+15 ft` Speed), *Guard's Spine* (`+2 AC` & `PB` DR), or *Scholar's Posture* (mimics natural gait/stature).
+- **Forbidden Corpse-Puppet Method *(Forbidden — GM Permission, Vessel)*:** Raise a humanoid corpse (as a non-undead vessel) retaining one **Body Memory**: *Soldier's Arm* (`+1` die step on *Puppet Strike*), *Runner's Feet* (`+15 ft` Speed), *Guard's Spine* (`+2 AC` & `PB` DR), *Scholar's Posture* (mimics natural gait/stature), *Laborer's Grip* (Advantage on saves to maintain a Grapple created by *Grasping Marionette*), or *Speaker's Jaw* (use *Voice Through the Doll* through it with Advantage on Performance checks to unsettle or warn).
 
 ---
 

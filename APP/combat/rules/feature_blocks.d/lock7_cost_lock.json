@@ -1,7 +1,0 @@
-{
-  "features": {
-    "TAL_VOID_COST_DENYING_NEEDLE": {
-      "block": "void_cost_deny"
-    }
-  }
-}

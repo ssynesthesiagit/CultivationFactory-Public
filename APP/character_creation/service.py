@@ -293,7 +293,7 @@ _IMMORTAL_FEATURE_SOURCE_ADAPTERS: dict[str, dict[str, Any]] = {
         "resource_cost": 2,
         "line_start": 870,
         "line_end": 885,
-        "source_file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+        "source_file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
         "section_sha256": "4e308625e31056e8a1b5af60796454de1c7d53809d2ba776d4d7e8e6e8395040",
     },
     "tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation": {
@@ -306,7 +306,7 @@ _IMMORTAL_FEATURE_SOURCE_ADAPTERS: dict[str, dict[str, Any]] = {
         "resource_cost": 5,
         "line_start": 887,
         "line_end": 916,
-        "source_file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+        "source_file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
         "section_sha256": "f4ab549a947025be5ef30be082b79cd27d9c50188c24678520d398a19269987a",
     },
     "tianxia.subpath.qi.heaven_splitting_conceptual_severance.feature.divide_heaven_and_earth": {
@@ -339,7 +339,7 @@ _IMMORTAL_FEATURE_SOURCE_ADAPTERS: dict[str, dict[str, Any]] = {
         "resource_cost": 3,
         "line_start": 458,
         "line_end": 474,
-        "source_file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+        "source_file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
         "section_sha256": "5971a237f868e376dd6fc33fb70c42bc31a702d86813ae0006527681933c00a7",
     },
     "tianxia.tradition.spirit.dreamweaver.feature.unreality_bites_back": {
@@ -11800,9 +11800,6 @@ class CharacterCreationExecutionService:
             for row in rows:
                 record_id = row["record_id"]
                 if record_id.startswith("tianxia.path.") and ".feature." in record_id:
-                    # Component IDs in the source index are evidence, not
-                    # executable catalog records.  Only selected top-level
-                    # feature authorities enter the materialization map.
                     if record_id not in selected_feature_ids:
                         continue
                     path_id = record_id.split(".feature.", 1)[0]
@@ -11812,25 +11809,15 @@ class CharacterCreationExecutionService:
                         continue
                     record = authority.project_locked_path_catalog_record(record_id)
                 else:
-                    try:
-                        record = selected_projects._resolve_locked_record_after_proof(
-                            conn,
-                            project_id,
-                            record_id,
-                            authority_service=authority,
-                            method_version=method_version,
-                            foundation_version=foundation_version,
-                            prefetched_row=row,
-                        )
-                    except FoundryError as exc:
-                        # P2A progression may name source-text component IDs
-                        # that are evidence inside a feature, not executable
-                        # Stage 2 records.  They remain in the immutable
-                        # snapshot but are intentionally absent from the
-                        # materialization map.
-                        if exc.code != "NS1R_PATH_FEATURE_ID_UNKNOWN":
-                            raise
-                        record = None
+                    record = selected_projects._resolve_locked_record_after_proof(
+                        conn,
+                        project_id,
+                        record_id,
+                        authority_service=authority,
+                        method_version=method_version,
+                        foundation_version=foundation_version,
+                        prefetched_row=row,
+                    )
                 if record is not None:
                     result[record_id] = record
                     continue
@@ -15647,7 +15634,6 @@ class CharacterCreationExecutionService:
             "minimum_realm_band": feature.get("minimum_realm_band"),
             "source_cl_basis": feature.get("source_cl_basis"),
             "source": deepcopy(exact_source),
-            "components": deepcopy(feature.get("components") or []),
             "feature_snapshot": deepcopy(feature),
             "feature_record_hash_kind": "subpath_progression_commitment",
         }

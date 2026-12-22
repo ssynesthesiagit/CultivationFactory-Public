@@ -38,7 +38,7 @@ Make a melee attack with an **Unarmed Strike**, a **Light/Finesse weapon**, or a
 
 ### Numbing Point *(Base Point)*
 **Trigger:** Touch the Point | **Save:** None | **Duration:** Until start of your next turn
-Choose one: **Numb Arm** (Disadvantage on next weapon/unarmed attack), **Numb Leg** (`-10 ft` Speed and no Opportunity Attacks), or **Numb Breath** (`-1d4` on next save or ability check).
+Choose one: **Numb Arm** (Disadvantage on next weapon/unarmed attack), **Numb Leg** (`-10 ft` Speed and no Opportunity Attacks), **Numb Breath** (`-1d4` on next save or ability check), **Numb Grip** (Disadvantage on the next Strength save, Strength [Athletics] check, or D20 Test to resist Disarm, maintain a Grapple, or keep hold of an object before the effect ends), or **Numb Reflex** (Disadvantage on the next Dexterity save or Dexterity [Acrobatics] check before the effect ends).
 
 ---
 

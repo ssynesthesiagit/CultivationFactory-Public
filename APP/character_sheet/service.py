@@ -1734,7 +1734,6 @@ class CharacterSheetService:
                     or feature_snapshot.get("canonical_id") != feature_id
                     or feature_snapshot.get("display_name") != occurrence.get("display_name")
                     or snapshot_threshold != required_level
-                    or feature_snapshot.get("components") != occurrence.get("components")
                     or feature_snapshot.get("minimum_realm_band") != occurrence.get("minimum_realm_band")
                     or feature_snapshot.get("source_cl_basis") != occurrence.get("source_cl_basis")
                     or not isinstance(snapshot_source, dict)

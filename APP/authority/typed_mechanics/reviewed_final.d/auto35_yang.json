@@ -76,7 +76,7 @@
      "ability": "con",
      "dc": "technique_save_dc",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:122",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:123",
      "on_fail": [
       {
        "type": "damage",
@@ -91,7 +91,7 @@
         "force"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:122",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:123",
        "origin": "reviewed"
       },
       {
@@ -99,7 +99,7 @@
        "applies_to": "target",
        "condition": "stunned",
        "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:122",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:123",
        "origin": "reviewed"
       }
      ],
@@ -117,7 +117,7 @@
         "force"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:122",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:123",
        "origin": "reviewed"
       }
      ]

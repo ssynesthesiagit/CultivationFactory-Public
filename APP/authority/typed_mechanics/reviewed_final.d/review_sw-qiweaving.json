@@ -347,40 +347,48 @@
   "tianxia.talent.radiance.court_of_unshadowed_dawn_domain": {
    "effects": [
     {
-     "type": "menu",
-     "id": "court_unshadowed_dawn_save",
-     "name": "Court of Unshadowed Dawn (saving throw)",
-     "label": "Constitution or Wisdom, chosen when you create the Domain",
-     "count": 1,
-     "options": [
-      "Constitution",
-      "Wisdom"
+     "type": "extra_damage",
+     "applies_to": "self",
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "damage_types": [
+      "radiant"
      ],
-     "default": [
-      "Constitution"
-     ],
-     "cast_only": true
+     "deferred": true,
+     "duration": "concentration",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": "",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:86"
     },
     {
-     "type": "menu",
-     "id": "court_unshadowed_dawn",
-     "name": "Court of Unshadowed Dawn",
-     "label": "Failed Save: choose one",
-     "count": 1,
-     "options": [
-      "Blinded",
-      "No Reactions",
-      "2d8 Radiant damage",
-      "No healing or Temporary HP",
-      "Suppress a corruption-derived benefit"
-     ],
-     "default": [
-      "Blinded"
-     ],
-     "gm": {
-      "Suppress a corruption-derived benefit": "suppress one ordinary corruption-derived temporary benefit on the creature until the start of its next turn (the GM picks which)."
+     "type": "extra_damage",
+     "applies_to": "allies_in_area",
+     "dice": {
+      "count": 1,
+      "sides": 8
      },
-     "cast_only": true
+     "damage_types": [
+      "radiant"
+     ],
+     "deferred": true,
+     "duration": "concentration",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": "",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:86"
     },
     {
      "type": "zone",
@@ -391,151 +399,105 @@
       {
        "id": "ward",
        "who": "ally",
+       "name": "Court of Unshadowed Dawn",
        "rule": {
-        "save_against": {
-         "mode": "ADVANTAGE",
-         "against": [
-          "charmed",
-          "frightened",
-          "possession",
-          "corruption"
-         ],
-         "abilities": []
-        }
+        "condition_immunities": [
+         "blinded",
+         "frightened"
+        ]
        },
        "modifiers": [
         {
          "field": "damage_resistance",
          "value": "NECROTIC"
+        },
+        {
+         "field": "damage_resistance",
+         "value": "RADIANT"
         }
        ]
-      },
-      {
-       "id": "unclean_recovery",
-       "who": "hostile",
-       "requires_kind": [
-        "Unclean"
-       ],
-       "rule": {
-        "healing_denied": true
-       }
       }
      ],
-     "menu_parts": [
+     "triggers": [
       {
-       "menu": "court_unshadowed_dawn_save",
-       "option": "Constitution",
-       "triggers": [
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "name": "Court of Unshadowed Dawn",
+       "effects": [
         {
-         "on": [
-          "start"
+         "type": "mark",
+         "mark": "Dawnmark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        },
+        {
+         "type": "if_creature_kind",
+         "kinds": [
+          "unclean"
          ],
-         "who": "hostile",
-         "name": "Court of Unshadowed Dawn",
          "effects": [
           {
            "type": "save",
-           "applies_to": "enemies_in_area",
            "ability": "con",
            "dc": "technique_save_dc",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:80",
            "on_fail": [
-            {
-             "type": "condition",
-             "applies_to": "target",
-             "condition": "blinded",
-             "expires_on": "START_OF_SELF_NEXT_TURN",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:80",
-             "menu": "court_unshadowed_dawn",
-             "option": "Blinded"
-            },
             {
              "type": "damage",
              "applies_to": "target",
-             "dice": {
-              "count": 3,
-              "sides": 8
-             },
              "damage_types": [
               "radiant"
              ],
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:80",
-             "menu": "court_unshadowed_dawn",
-             "option": "2d8 Radiant damage"
-            },
-            {
-             "type": "deny_temp_hp",
-             "applies_to": "target",
-             "expires_on": "START_OF_SELF_NEXT_TURN",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:80",
-             "menu": "court_unshadowed_dawn",
-             "option": "No healing or Temporary HP"
+             "dice": {
+              "count": 4,
+              "sides": 8
+             }
             }
            ],
-           "on_success": []
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ],
+           "applies_to": "target"
           }
-         ]
-        }
-       ]
-      },
-      {
-       "menu": "court_unshadowed_dawn_save",
-       "option": "Wisdom",
-       "triggers": [
-        {
-         "on": [
-          "start"
          ],
-         "who": "hostile",
-         "name": "Court of Unshadowed Dawn",
-         "effects": [
+         "else": [
           {
            "type": "save",
-           "applies_to": "enemies_in_area",
-           "ability": "wis",
+           "ability": "con",
            "dc": "technique_save_dc",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:80",
            "on_fail": [
-            {
-             "type": "condition",
-             "applies_to": "target",
-             "condition": "blinded",
-             "expires_on": "START_OF_SELF_NEXT_TURN",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:80",
-             "menu": "court_unshadowed_dawn",
-             "option": "Blinded"
-            },
             {
              "type": "damage",
              "applies_to": "target",
-             "dice": {
-              "count": 3,
-              "sides": 8
-             },
              "damage_types": [
               "radiant"
              ],
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:80",
-             "menu": "court_unshadowed_dawn",
-             "option": "2d8 Radiant damage"
-            },
-            {
-             "type": "deny_temp_hp",
-             "applies_to": "target",
-             "expires_on": "START_OF_SELF_NEXT_TURN",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:80",
-             "menu": "court_unshadowed_dawn",
-             "option": "No healing or Temporary HP"
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
             }
            ],
-           "on_success": []
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ],
+           "applies_to": "target"
           }
          ]
         }
        ]
       }
      ],
-     "recipient_text": "- Enemies starting their turn inside are automatically **Dawnmarked** and take **`3d8` Radiant** (`4d8` vs Unclean"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:86"
     }
    ],
    "options": null,
@@ -569,7 +531,8 @@
    },
    "target": null,
    "text_sha256": "2aa4e426e305d72bba0421e2cab8d6de48abd2e07f7608d4bfc0e2644a987b1f",
-   "min_cl": 10
+   "min_cl": 10,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.sovereign_dawn_arts#crown_of_the_unblinking_sun": {
    "effects": [
@@ -820,7 +783,7 @@
    },
    "target": null,
    "text_sha256": "a370118c120091e52c5a55411f69055af756e2c80f479daafad847c2df793190",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.sovereign_dawn_arts#sever_the_possessing_shadow": {
    "effects": [
@@ -883,124 +846,96 @@
   "tianxia.talent.radiance.solar_flare_aura_action_60_ft_10_ft_radius_1_cp": {
    "effects": [
     {
-     "type": "half_damage",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:46",
-     "origin": "parser"
-    },
-    {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:46",
-     "origin": "model"
-    },
-    {
-     "type": "damage",
-     "applies_to": "enemies_in_area",
-     "dice": {
-      "count": 2,
-      "count_formula": null,
-      "sides": 6,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "radiant"
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "applies_to": "creatures_in_area",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant"
+       ],
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         2,
+         6
+        ],
+        [
+         5,
+         10,
+         4,
+         6
+        ],
+        [
+         11,
+         14,
+         6,
+         6
+        ],
+        [
+         15,
+         20,
+         8,
+         6
+        ]
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Dawnmark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:46",
-     "origin": "model"
+     "on_success": [
+      {
+       "type": "half_damage"
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Blinding Flash"
-    ],
-    "scope": "named",
-    "when": "save_result",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 2,
-    "effects": [
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 10,
+    "width_ft": null,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
      {
-      "type": "save",
-      "on_fail": [
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "damage_types": [
-         "radiant"
-        ],
-        "dice_by_cl": [
-         [
-          1,
-          4,
-          2,
-          6
-         ],
-         [
-          5,
-          10,
-          4,
-          6
-         ],
-         [
-          11,
-          14,
-          6,
-          6
-         ],
-         [
-          15,
-          20,
-          8,
-          6
-         ]
-        ]
-       }
-      ],
-      "on_success": [
-       {
-        "type": "half_damage"
-       }
-      ]
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
      }
     ]
-   },
-   "activation": {
-    "economy": "passive",
-    "trigger": "When you use Blinding Flash",
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
+   ],
    "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "text": "creatures in the area"
+   },
    "text_sha256": "db890a7f62ad64aa8c7f65d3219bb276407ea14f3dd7ae2326154febd2b0b3c0",
    "automation_coverage": "FULL"
   },
@@ -1113,26 +1048,25 @@
    "effects": [
     {
      "type": "zone",
+     "applies_to": "creatures_in_area",
      "distance_ft": 60,
      "duration": "concentration",
      "triggers": [
       {
        "on": [
-        "enter",
         "start"
        ],
        "who": "hostile",
        "effects": [
         {
          "type": "save",
-         "recipient_text": "When a hostile creature enters the area for the first time on a turn or starts its turn inside, it makes a Constitution saving throw.",
          "applies_to": "enemies_in_area",
          "ability": "con",
          "dc": "technique_save_dc",
          "on_fail": [
           {
            "type": "damage",
-           "applies_to": "enemies_in_area",
+           "applies_to": "target",
            "dice": {
             "count": 6,
             "count_formula": null,
@@ -1145,95 +1079,74 @@
            "damage_types": [
             "radiant"
            ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
            "duration": "instant",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
-           "origin": "model_v2"
+           "origin": "reviewed"
           },
           {
            "type": "condition",
-           "applies_to": "enemies_in_area",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
+           "applies_to": "target",
            "condition": "blinded",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
-           "origin": "model_v2",
-           "expires_on": "START_OF_SELF_NEXT_TURN"
+           "origin": "reviewed"
           }
          ],
          "on_success": [
           {
-           "type": "reaction_denied",
-           "applies_to": "enemies_in_area",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
-           "origin": "model_v2",
-           "expires_on": "START_OF_SELF_NEXT_TURN"
+           "type": "half_damage",
+           "origin": "reviewed"
           },
           {
-           "type": "half_damage",
-           "origin": "model_v2"
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
+           "origin": "reviewed"
           }
          ],
-         "origin": "model_v2"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
+         "origin": "reviewed"
         }
        ]
       }
      ],
      "inside": [
       {
-       "id": "ward",
+       "id": "revealed_morning",
        "who": "ally",
-       "rule": {
-        "save_against": {
-         "mode": "ADVANTAGE",
-         "against": [
-          "charmed",
-          "frightened",
-          "possession",
-          "corruption"
-         ],
-         "abilities": []
-        }
-       },
+       "name": "World of Revealed Morning",
+       "rule": {},
        "modifiers": [
         {
-         "field": "damage_resistance",
-         "value": "NECROTIC"
-        },
-        {
-         "field": "damage_resistance",
-         "value": "RADIANT"
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 2
         }
-       ]
+       ],
+       "reading": "Allies inside have +2 AC."
       },
       {
-       "id": "unclean_recovery",
+       "id": "revealed_morning_foes",
        "who": "hostile",
-       "requires_kind": [
-        "Unclean"
-       ],
+       "name": "World of Revealed Morning",
        "rule": {
-        "healing_denied": true,
-        "temp_hp_denied": true
-       }
+        "suppress_hide": true,
+        "suppress_hide_invisibility_against_source": true
+       },
+       "reading": "Enemies inside cannot benefit from Stealth or Invisibility."
       }
-     ]
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
+     "origin": "reviewed"
+    },
+    {
+     "type": "save_bonus",
+     "applies_to": "ally",
+     "flat": 2,
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
+     "origin": "reviewed"
     }
    ],
    "options": null,
@@ -1269,7 +1182,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "3dd94db6c71fac99003f6b6ee250ec163eed194eed2476458499689b943b9308"
+   "text_sha256": "3dd94db6c71fac99003f6b6ee250ec163eed194eed2476458499689b943b9308",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.retribution.court_of_the_awaiting_blade_domain": {
    "effects": [

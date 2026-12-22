@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.beast_echo_marrow_v0_2A.beast_echo_marrow_state": {
-   "text_sha256": "96d8911d5c26c7f7f9a10862f9943170f33dad936a8afa28e4710c07f9656dd4",
+   "text_sha256": "b42cc6fd973fe012d468a841778d80f887c5f1f11dd2299742cc1a01a376d607",
    "cost": [
     [
      {

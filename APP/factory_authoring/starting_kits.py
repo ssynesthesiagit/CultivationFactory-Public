@@ -23,7 +23,7 @@ from factory_authoring.owner_text import without_owner_exclusions
 APP_ROOT = Path(__file__).resolve().parents[1]
 KIT_AUTHORITY_PATH = "authority/Tianxia_Starting_Kit_Authority_R1.json"
 CATALOG_PATH = "authority/Tianxia_Mundane_Equipment_Catalog_R1.json"
-CATALOG_SHA256 = "a670beb0a823d0c777284b1dd3189918dc60c853004286940e14b03ae3972f96"
+CATALOG_SHA256 = "ba64bf85f2ba37e2208952a11d61a71ac1b12a9b2f1d6808d50f50619a0ec039"
 PATH_OPTIONS = ("option_a", "option_b")
 _UNIT_CC = {"CC": 1, "ST": 10, "GT": 100}
 

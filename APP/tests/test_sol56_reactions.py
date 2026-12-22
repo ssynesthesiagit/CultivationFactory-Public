@@ -12,6 +12,7 @@ from tests.sol56_support import IDS, run
 ARROW = "tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal"
 SHOT = "tianxia.talent.barrage.intercepting_shot_guard"
 COUNTER = "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure"
+GUARD = "tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge"
 
 
 def checked(result):
@@ -26,12 +27,9 @@ def resolved(events, source, actor=None):
             and e["source_definition_id"] == source and (actor is None or e["actor_id"] == actor)]
 
 
-def eligible(result, step, reactor, subject):
+def eligible(result, step, reactor):
     actors = next(s["actors"] for s in result["mechanics_states"] if s["step"] == step)
     assert actors[reactor]["reaction_available"]
-    assert actors[reactor]["resources"]["resource:core.qi"] >= 1
-    assert any(c["condition_id"].startswith("condition:typed.mark.charged.")
-               for c in actors[subject]["conditions"].values())
 
 
 @pytest.mark.parametrize("auto", [False, True])
@@ -68,25 +66,26 @@ def test_a_third_creature_can_answer_a_reaction_to_a_reaction(tmp_path, monkeypa
 def test_manual_factory_opportunity_attack_can_be_answered(tmp_path, monkeypatch, auto):
     if auto:
         monkeypatch.setenv("H56_FOCUSED_FORCE_TRIGGER", "1")
-    result = run(tmp_path, "chain_opportunity", auto)
+    monkeypatch.setenv("H56_FOCUSED_SEED", "SOL56-BLOOD-OPPORTUNITY-92")  # Owner's Opportunity Attack hits.
+    result = run(tmp_path, "guard_opportunity", auto)
     events = checked(result)
     trigger = next(p for p in result["prompts"] if p["reaction"] == "Opportunity Attack" and p["reactor"] == "Owner")
-    eligible(result, trigger["step"], IDS[2], IDS[0])
-    assert resolved(events, COUNTER, IDS[2])
+    eligible(result, trigger["step"], IDS[2])
+    assert resolved(events, GUARD, IDS[2])
     if auto:
         assert not any(p['context']['reactor_id'] == IDS[2] for p in result['prompts'])
     else:
-        assert any(p["reaction"] == "Charged Countermeasure" for p in result["prompts"])
+        assert any(p["reaction"] == "Static Guard" for p in result["prompts"])
 
 
 def test_one_manual_player_can_answer_an_ai_opportunity_attack_on_their_turn(tmp_path, monkeypatch):
     monkeypatch.setenv("H56_FOCUSED_SEED", "F-chain-0-1-0")
-    result = run(tmp_path, "chain_player")
+    result = run(tmp_path, "guard_player")
     events = checked(result)
-    counter_prompt = next(p for p in result['prompts'] if p['context']['reactor_id'] == IDS[0] and p['reaction'] == 'Charged Countermeasure')
-    eligible(result, counter_prompt['step'], IDS[0], IDS[2])
+    counter_prompt = next(p for p in result['prompts'] if p['context']['reactor_id'] == IDS[0] and p['reaction'] == 'Static Guard')
+    eligible(result, counter_prompt['step'], IDS[0])
     assert resolved(events, "system:combat.opportunity_attack", IDS[2])
-    assert any(p["context"]["reactor_id"] == IDS[0] and p["reaction"] == "Charged Countermeasure"
+    assert any(p["context"]["reactor_id"] == IDS[0] and p["reaction"] == "Static Guard"
                for p in result["prompts"])
 
 

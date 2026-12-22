@@ -2,7 +2,11 @@
  "budget_gt_by_cl": [
   [
    1,
-   0
+   200
+  ],
+  [
+   3,
+   400
   ],
   [
    5,
@@ -30,7 +34,7 @@
   ],
   [
    20,
-   142000
+   160000
   ]
  ],
  "chassis": [
@@ -2339,7 +2343,7 @@
  "realm_cap_by_cl": [
   [
    1,
-   null
+   "Spiritual"
   ],
   [
    5,
@@ -2358,11 +2362,11 @@
  "sources": {
   "bible_book6": {
    "path": "authority/bible/06_treasury_and_armory/02_custom_forging_and_materials.md",
-   "sha256": "8d4fb5e7fe105ebb0bdfc7b5021ae1fa3f93f266db1e70dd7eae47f0ef7d1b68"
+   "sha256": "af75887d3a365d8c89ca722b415b833651917f8bdc245ff7e9c7c2f2ec10fae0"
   },
   "catalog": {
    "path": "authority/Tianxia_Mundane_Equipment_Catalog_R1.json",
-   "sha256": "a670beb0a823d0c777284b1dd3189918dc60c853004286940e14b03ae3972f96"
+   "sha256": "ba64bf85f2ba37e2208952a11d61a71ac1b12a9b2f1d6808d50f50619a0ec039"
   }
  }
 }

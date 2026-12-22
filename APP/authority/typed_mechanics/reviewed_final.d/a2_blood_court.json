@@ -25,22 +25,21 @@
        "who": "hostile",
        "effects": [
         {
-         "type": "if_bloodied",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105",
-         "effects": [
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
           {
-           "type": "save",
-           "applies_to": "enemies_in_area",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105",
-           "on_fail": [
+           "type": "if_target_state",
+           "applies_to": "target",
+           "bloodied": true,
+           "effects": [
             {
              "type": "damage",
              "applies_to": "target",
              "dice": {
-              "count": 3,
+              "count": 1,
               "count_formula": null,
               "sides": 8,
               "bonus": null,
@@ -51,31 +50,51 @@
              "damage_types": [
               "necrotic"
              ],
-             "ability": "none",
-             "condition": "none",
-             "distance_ft": 0,
-             "on": "",
              "duration": "instant",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105",
-             "origin": "model_v2"
-            },
-            {
-             "type": "healing_reduction",
-             "amount": "none",
-             "applies_to": "target",
-             "duration": "until_start_of_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105"
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:108",
+             "origin": "reviewed"
             }
            ],
-           "on_success": [
-            {
-             "type": "half_damage",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105",
-             "origin": "sw-blacksmith-review"
-            }
-           ]
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:108",
+           "origin": "reviewed"
+          },
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "necrotic"
+           ],
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:108",
+           "origin": "reviewed"
+          },
+          {
+           "type": "healing_reduction",
+           "applies_to": "target",
+           "amount": "none",
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:108",
+           "origin": "reviewed"
           }
-         ]
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "origin": "reviewed"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:108",
+         "origin": "reviewed"
         }
        ]
       }
@@ -96,10 +115,6 @@
       }
      ],
      "recipient_text": "enemies starting their turn inside make a Constitution save or take **`3d8` Necrotic damage** (`4d8` if Bloodied) and **cannot regain HP** until their next turn (half damage on success)"
-    },
-    {
-     "type": "blood_court_runtime",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105"
     }
    ],
    "activation": {
@@ -142,7 +157,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

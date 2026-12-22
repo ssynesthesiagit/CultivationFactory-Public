@@ -1,6 +1,6 @@
 # Chapter 11: Combat & Cultivation Actions
 
-Combat in Tianxia runs on the **2024 D&D 5e (5.5e)** turn structure—Initiative, Movement, Action, Bonus Action, Reaction, attack rolls, saving throws, and standard conditions—upgraded for high-power martial arts, 3D battlefields, and Realm-scaled Concentration.
+Combat in Tianxia runs on the **2024 D&D 5e (5.5e)** turn structure—Initiative, Movement, Action, Bonus Action, Reaction, attack rolls, saving throws, and standard conditions *(defined in Book 2, `00_how_aspects_work.md`, under **Shared Combat Conditions & Terrain Hazards**)*—upgraded for high-power martial arts, 3D battlefields, and Realm-scaled Concentration.
 
 ---
 
@@ -11,7 +11,16 @@ On each round you have:
 - **1 Action** (Attack, Cultivation Technique, Dash, Disengage, Dodge, Help, Hide, Influence, Ready, Search, Study, Utilize).
 - **1 Bonus Action** (if a feature or technique gives you one).
 - **1 Reaction** per round (resets at the start of your turn).
-- **1 Free Object Interaction** on your turn.
+- **1 Free Object Interaction** on your turn (for drawing, stowing, or handling gear on your person). Picking up a dropped or unattended weapon or item off the ground in combat—such as after being **Disarmed**—costs a **Bonus Action**.
+
+### Initiative & Ties
+At the start of combat, each combatant rolls `1d20 + Initiative bonus` (rolling with Advantage only when an explicit feature or encounter condition grants it). When two or more combatants tie on total Initiative, break ties in descending order:
+1. Higher **Initiative bonus**.
+2. Higher **Dexterity score**.
+3. If still tied, the GM decides (or, in digital play, ascending combatant ID order).
+
+### Dodge
+Taking the **Dodge** action focuses your guard until the start of your next turn. While dodging, attack rolls against you have **Disadvantage** if you can see the attacker, and you have **Advantage** on Dexterity saving throws. Dodge does not alter your AC, and its benefit ends early if you become **Incapacitated** or your Speed drops to **0**.
 
 ### Reactions & Clean Triggers
 A Reaction fires only when its exact printed trigger occurs (such as taking a named damage type, failing a named save, or holding a required resource).

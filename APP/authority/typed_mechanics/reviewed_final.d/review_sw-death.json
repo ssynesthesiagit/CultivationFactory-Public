@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#ghost_lantern": {
-   "text_sha256": "dbb97f085836c13bf40c2b5eec7f46fa2b9db2fa8fdebb9354a6e23168b8bc0c",
+   "text_sha256": "67b0fba21f0f397b87d187a886811640b20ccb3d7b76f532df4c789b1c0b1484",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1195,8 +1195,9 @@
       300
      ]
     ],
-    "area_width_ft": 10
-   }
+    "area_width_ft": 15
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.disease.contaminated_wound_trigger_hit_with_weapon_or_fever_seed_1_turn_1_cp": {
    "text_sha256": "6ea91df302e5ae0395944338e7fc57bc1e822dc75b382559736c7792d4d9cc89",
@@ -1227,7 +1228,7 @@
    "effects": [],
    "options": null,
    "modifier": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.disease.malaise_symptom_1_cp_on_fever_seed_hit": {
    "text_sha256": "f8233c6158d0e98ef764e19580f530ab9dc0bd421b597e1f3f8cc34504a6276e",

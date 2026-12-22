@@ -109,8 +109,8 @@ def test_foundation_catalog_and_standardized_repairs(authority):
     assert catalog["orthodox_count"] == 30
     assert catalog["theoretical_chakra_count"] == 0
     assert all(row["selectable"] is False and row["export_eligible"] is False and row["tournament_legal"] is False for row in catalog["theoretical_chakra"])
-    assert service.foundations["mud_lotus_dantian_v0_2A"]["repair_practice_names"] == ["Clean-Water Lotus Bath", "Root-and-Silt Circulation", "Humble Bloom Service"]
-    assert service.foundations["glass_heart_meridian_v0_2A"]["repair_practice_names"] == ["Warm Mirror-Meridian Treatment", "Trusted Witness Truth Rite", "Break the False Image"]
+    assert service.foundations["mud_lotus_dantian_v0_2A"]["repair_practice_names"] == ["Cleanse the Pond Basin", "Stir the Living Root", "Humble Clinic Service"]
+    assert service.foundations["glass_heart_meridian_v0_2A"]["repair_practice_names"] == ["Warm the Mirror Channels", "Confession Before a Witness", "Shatter the False Image"]
 
 
 def test_full_102_by_30_resolver_audit_is_deterministic(authority):

@@ -235,9 +235,8 @@ def test_sealed_scope_matches_prose_scope_for_every_shipped_harmful_area():
     from pathlib import Path
 
     from combat.area_recipients import _harmful
-    from tools.build_typed_mechanics_authority import bible_rules_texts
+    from combat.observer_information import printed_text
 
-    texts = bible_rules_texts()
     path = Path(__file__).resolve().parents[1] / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
     mechanics = json.loads(path.read_text(encoding="utf-8"))["mechanics"]
     mismatched = []
@@ -251,7 +250,7 @@ def test_sealed_scope_matches_prose_scope_for_every_shipped_harmful_area():
             if not any(isinstance(row, dict) and _harmful(row) for row in effects):
                 continue
             checked += 1
-            text = texts.get(key) or texts.get(key.split("#")[0]) or ""
+            text = printed_text(key) or ""
             plain = {k: v for k, v in area.items() if k != "printed_recipient_seal"}
             prose = scoped_area(copy.deepcopy(plain), effects, text)
             sealed = scoped_area(copy.deepcopy(area), effects, "")

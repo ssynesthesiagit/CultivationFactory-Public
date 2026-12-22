@@ -22,7 +22,7 @@
    },
    "target": null,
    "text_sha256": "44176d3ca399a23cf75d8ea434e4b579a4926f8e06dd8be033f5a81d8877a235",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_SNIPER_STILL_SCOPE_POSTURE": {
    "effects": [],

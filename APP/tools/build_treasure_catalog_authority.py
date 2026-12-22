@@ -26,7 +26,7 @@ _ENTRY = re.compile(
     r"^### (?P<name>[^\n]+)\n(?P<meta>\*\*Grade:\*\* [^\n]+)\n"
     r"(?P<body>.*?)(?=^#{1,3} |^---$|\Z)", re.M | re.S,
 )
-_FIELD = re.compile(r"\*\*([A-Za-z ]+):\*\* (.+)|\*(?:Aspects): (.+)\*")
+_FIELD = re.compile(r"\*\*([A-Za-z ]+):\*\* (.+)|\*(Aspects|Set): (.+)\*")
 _ENHANCEMENT = re.compile(
     r"\*\*\+(\d+) enhancement bonus to (Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)\*\*",
     re.I,
@@ -34,6 +34,8 @@ _ENHANCEMENT = re.compile(
 
 
 def _entries(raw: bytes):
+    """Every printed entry with a market price: Immortal entries are priceless and
+    the Treasure Set headings only name their pieces."""
     text = raw.decode("utf-8")
     for match in _ENTRY.finditer(text):
         start = text.count("\n", 0, match.start()) + 1
@@ -43,8 +45,9 @@ def _entries(raw: bytes):
             field = _FIELD.fullmatch(part)
             if field is None:
                 raise SystemExit(f"unreadable metadata for {match['name']}: {part!r}")
-            key, value, aspects = field.groups()
-            fields[key or "Aspects"] = value or aspects
+            fields[field[1] or field[3]] = field[2] or field[4]
+        if fields["Grade"] == "Immortal" or "Set Type" in fields:
+            continue
         yield match["name"], fields, match["body"].strip(), {
             "line_start": start, "line_end": start + section.count("\n"),
             "section_sha256": sha256_bytes(section.encode("utf-8")),
@@ -69,7 +72,9 @@ def _worn_forms(raw: bytes) -> dict[str, str]:
 
 
 def _wondrous(name: str, fields: dict, body: str, forms: dict[str, str]) -> dict:
-    item_type, _, body_slot = fields["Type"].partition(" (")
+    item_type, _, detail = fields["Type"].partition(" (")
+    detail = detail.removesuffix(")")
+    body_slot = detail if detail in forms.values() else ""  # otherwise the object's kind, e.g. Needle Case
     attunement = fields["Attunement"]
     slots = 0 if attunement == "No Attunement" else int(attunement.split()[0])
     # An explicit slot wins. For old unbracketed entries, match the form,
@@ -84,7 +89,7 @@ def _wondrous(name: str, fields: dict, body: str, forms: dict[str, str]) -> dict
     row = {
         "item_type": item_type, "attunement_slots": slots,
         "value_gt": int(fields["Appraisal"].removesuffix(" GT").replace(",", "")),
-        "body_slot": body_slot.removesuffix(")") or inferred_slot,
+        "body_slot": body_slot or inferred_slot,
     }
     if match := _ENHANCEMENT.search(body):
         if not row["body_slot"] or not slots:
@@ -111,6 +116,9 @@ def _rows(raw: bytes, existing: list[dict], kind: str, parse_fields, guarded_fie
     defaults = {} if kind == "wondrous" else {"tags": []}
     rows, seen, differences = [], set(), {}
     for name, fields, body, source in _entries(raw):
+        # Set weapons, armor and shields are equipment, not Wondrous Treasures.
+        if fields.get("Type", "").startswith(("Weapon", "Armor", "Shield")):
+            continue
         if name in seen:
             raise SystemExit(f"duplicate Bible entry: {name}")
         seen.add(name)
@@ -135,7 +143,7 @@ def _rows(raw: bytes, existing: list[dict], kind: str, parse_fields, guarded_fie
     return sorted(rows, key=lambda row: row["number"])
 
 
-def build(app: Path, baseline: dict, *, expected_counts=(208, 87)) -> dict:
+def build(app: Path, baseline: dict, *, expected_counts=(228, 87)) -> dict:
     """Resolve printed data against the catalog's published names and IDs."""
     wondrous = (app / WONDROUS).read_bytes()
     consumables = (app / CONSUMABLES).read_bytes()

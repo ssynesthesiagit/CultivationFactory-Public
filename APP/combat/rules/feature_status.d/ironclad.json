@@ -1,8 +1,5 @@
 {
  "features": {
-  "SMOKE_BASE_DENSE_SMOKE": {
-   "status": "definition"
-  },
   "SMOKE_BASE_SMOKE_TRACE": {
    "status": "applied"
   },
@@ -29,9 +26,6 @@
   },
   "tianxia.talent.blacksmith.quench_in_breath_quench": {
    "status": "table"
-  },
-  "TAL_IRON_FIST_MERCIFUL_HAND": {
-   "status": "applied"
   },
   "tianxia.talent.iron_fist.iron_fist_breaks_the_weapon_guard_meridian_prereq_empty_palm_stops_the_blade_reaction_expend_focus": {
    "status": "applied"

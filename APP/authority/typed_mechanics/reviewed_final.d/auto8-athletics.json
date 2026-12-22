@@ -58,7 +58,7 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.swift_movement_unimpeded_positioning_focus": {
    "text_sha256": "91a8facb23e6b71ae1e18f90ef33a1f5184651661c7f52e05a53ded71185e248",
@@ -122,6 +122,22 @@
      "rounds": 10,
      "hit_riders": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:117"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 30,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:120",
+     "origin": "reviewed"
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "ignore_difficult",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:120",
+     "origin": "reviewed"
     }
    ],
    "activation": {
@@ -145,7 +161,7 @@
     "kind": "minutes"
    },
    "min_cl": 10,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.moving_target_motion": {
    "text_sha256": "29f671e34a919010bd51e150e3fba40d924145fe2ef12fad0f79fb4cb3bfba33",
@@ -418,79 +434,109 @@
    "text_sha256": "055f973d7dbf4f1281d8c0648f54f57ac288f5d1cca0f4f44d31bcbbee41c68e",
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": 10,
-     "on": "Dash or Disengage taken as your Action",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:96"
-    },
-    {
      "type": "speed",
      "applies_to": "self",
      "flat": 40,
-     "cost": "martial_focus",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:96"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:97"
     },
     {
-     "type": "exhaustion",
+     "type": "ac_bonus",
      "applies_to": "self",
-     "flat": 1,
-     "on": "the boost ends",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:96"
+     "flat": 2,
+     "damage_types": [],
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:97"
     },
     {
-     "type": "activation_limit",
-     "applies_to": "self",
-     "condition": "exhaustion above 2",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:96"
+     "type": "stance",
+     "name": "Speed Boost",
+     "rounds": 10,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:97",
+     "origin": "reviewed",
+     "hit_riders": [
+      {
+       "attack_kinds": [
+        "any"
+       ],
+       "label": "its rush",
+       "effects": [
+        {
+         "type": "if_moved",
+         "min_ft": 20,
+         "once_per_turn": "speed_boost",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "bludgeoning",
+            "force"
+           ],
+           "on_hit_bonus": null,
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:97",
+           "origin": "reviewed",
+           "dice_by_cl": [
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             20,
+             4,
+             8
+            ]
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           }
+          }
+         ]
+        }
+       ],
+       "melee_only": true
+      }
+     ]
     }
    ],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "self",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 10,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:96",
-      "flat": 10,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "movement"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "taking Dash or Disengage as an Action",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Dash",
-     "Disengage"
-    ],
-    "when": "use"
-   },
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When taking Dash or Disengage as an Action"
+    "source": "printed_action_type",
+    "trigger": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 3
+     }
+    ]
+   ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
    },
    "min_cl": 5,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion#dizzying_tumble": {
    "text_sha256": "902f9e76a068b6168efd64eecd033f1c2bfed3c7e52fac74b48bd2cda17032aa",
@@ -621,7 +667,7 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.one_breath_ten_thousand_steps_sovereign_burst": {
    "text_sha256": "bfae96c5f545f1957019c0aae8403d5a3ce644fd0ea4b41dd339844acc9734ee",

@@ -42,14 +42,14 @@ Passively detect direction of corpses, undead, dying creatures (0 HP), ghosts, g
 
 ### Rouse Lesser Dead *(Corpse)*
 **Procedure (10 minutes)** | **Range:** Touch | **Duration:** 8 hours | **Cost:** 1 CP | **Control Load:** 1
-Animate one Common corpse as a **Lesser Corpse Servant** (**AC `10 + PB`**, **HP `3 × CL + key mod`**, Speed 25 ft, Poison/Charmed/Frightened immunity; **Grave Strike:** your Cultivation Attack, `1d6 + PB` Bludgeoning/Necrotic).
+Animate one Common corpse as a **Lesser Corpse Servant** (**AC `10 + PB`**, **HP `3 × CL + key mod`**, Speed 25 ft, Poison/Charmed/Frightened immunity; **Grave Strike:** your Cultivation Attack, `1d6 + key mod` Bludgeoning, Slashing, or Necrotic).
 
 ---
 
 ### Undead Servant Reference Stat Blocks
-- **Lesser Corpse Servant Stat Block:** Small/Medium Undead · **AC** `10 + PB` · **HP** `3 × CL + key mod` · **Speed** `30 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · Melee Slam: Cultivation Attack, `2d6 + key mod` Bludgeoning, Slashing, or Necrotic.
-- **Corpse Servant Stat Block:** Small/Medium Undead · **AC** `12 + PB` · **HP** `5 × CL + key mod` · **Speed** `30 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · Melee Strike: Cultivation Attack, `2d6 + key mod` Bludgeoning, Slashing, or Necrotic.
-- **Grave Formation Stat Block:** Large/Huge Undead · **AC** `12 + PB` · **HP** `10 × CL` · **Speed** `20 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · *Grave Assault*: Cultivation Attack, `4d8 + key mod` Bludgeoning, Slashing, or Necrotic (2 attacks at CL 15+).
+- **Lesser Corpse Servant Stat Block:** Small/Medium Undead · **AC** `10 + PB` · **HP** `3 × CL + key mod` · **Speed** `25 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · *Grave Strike*: Cultivation Attack, `1d6 + key mod` Bludgeoning, Slashing, or Necrotic · **Inert Servant:** If uncommanded, it takes the Dodge action.
+- **Corpse Servant Stat Block:** Small/Medium Undead · **AC** `12 + PB` · **HP** `5 × CL + key mod` · **Speed** `30 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · *Grave Strike*: Cultivation Attack, `2d6 + key mod` Bludgeoning, Slashing, or Necrotic (`2d10 + key mod` at CL 11) · **Grave Body:** Advantage on saving throws against effects that would Exhaust, Poison, or Frighten it.
+- **Grave Formation Stat Block:** Large/Huge Undead · **AC** `12 + PB` · **HP** `10 × CL` · **Speed** `20 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · *Grave Assault*: Cultivation Attack, `4d8 + key mod` Bludgeoning, Slashing, or Necrotic (2 attacks at CL 15+) · **Mass of Dead:** Occupies spaces as a Large or Huge creature and cannot squeeze through spaces too tight for its mass of remains · **Corpse Engine:** Starting its turn within 10 feet of a corpse restores `PB` HP (cannot heal it past half its maximum HP unless another talent allows it).
 
 ## Mortal Realm Talents (CL 1+)
 
@@ -79,7 +79,7 @@ Animate one Common corpse as a **Lesser Corpse Servant** (**AC `10 + PB`**, **HP
 
 ### Corpse Servant *(Corpse, Command)*
 **Prerequisite:** CL 5+ | **Procedure (1 hour)** | **Duration:** Until destroyed | **Cost:** 4 CP | **Control Load:** 1
-Animate a Common or Notable corpse (**AC `12 + PB`**, **HP `5 × CL + key mod`**, Speed 30 ft, Darkvision 60 ft; **Grave Strike:** `1d10 + key mod` Bludgeoning/Slashing/Necrotic, scaling to `2d10` at CL 11).
+Animate a Common or Notable corpse (**AC `12 + PB`**, **HP `5 × CL + key mod`**, Speed 30 ft, Darkvision 60 ft; **Grave Strike:** `2d6 + key mod` Bludgeoning, Slashing, or Necrotic, scaling to `2d10 + key mod` at CL 11).
 
 ### Deathless Guard *(Corpse, Command)*
 **Prerequisite:** CL 5+, *Corpse Servant*
@@ -93,7 +93,7 @@ Your Corpse Servant can take the Guard action to use its Reaction reducing damag
 ### Bone Bastion, Ghost Lantern, Deathly Passage & Soul Hook
 **Prerequisite:** CL 5+
 - **Bone Bastion (*Bone Ward*, Action, 30 ft, Conc 1 min, 3 CP):** Raise a 15-ft-long, 10-ft-high bone barricade (Three-Quarters Cover, AC 15, HP `5 × CL`).
-- **Ghost Lantern (Action, 30 ft, 1 hour, 3 CP):** Floating lantern (Bonus Action moves 30 ft; 20-ft Dim Light) reveals invisible ghosts, possession signs, and undead traces; Advantage on saves vs Frightened inside.
+- **Ghost Lantern (Action, 30 ft, 1 hour, 3 CP):** Floating lantern (`AC 14`, `1 HP`, Speed 30 ft, Immune to Poison and Psychic damage; Bonus Action moves 30 ft; 20-ft Dim Light) reveals invisible ghosts, possession signs, and undead traces; Advantage on saves vs Frightened inside.
 - **Deathly Passage (Bonus Action, 60 ft, 2 CP):** Teleport adjacent to any corpse, undead, 0-HP creature, your *Ghost Lantern*, or your servant within range.
 - **Soul Hook *(Forbidden, Action, 60 ft, Conc 1 min, 4 CP)*:** Ghost, undead, or possessing spirit saves (Charisma) or takes **`4d8` Necrotic**, Speed drops to **0** (tethered within 10 ft), and cannot phase or possess (repeats save end of turn).
 

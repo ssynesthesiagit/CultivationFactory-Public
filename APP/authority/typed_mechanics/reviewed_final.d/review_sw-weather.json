@@ -31,7 +31,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#heaven_breaks_the_banner": {
    "text_sha256": "d13eb1a43af303b78aba96b79f784969e418aeeca1cf0be168f3f4c07e6d0181",
@@ -181,7 +182,7 @@
    "automation_coverage": "FULL"
   },
   "TAL_WRESTLING_SLIP_AND_STRIKE": {
-   "text_sha256": "4e5433d8b0092ca0d502acb469c371cf17afebec6ecacb1f35a1459c3c9ada97",
+   "text_sha256": "2b8b72739fc73c3339ec0f37b98980c985834d09e81086fb188a4ff53181f3a8",
    "effects": [
     {
      "type": "attack",
@@ -563,56 +564,7 @@
      "origin": "model_v2"
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "a melee weapon wielded in two hands",
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "STR_OR_DEX",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:54",
-      "origin": "model_v2",
-      "on_fail": [
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "grappled",
-        "hold_kind": "ordinary_physical",
-        "condition_data": {
-         "hold_kind": "ordinary_physical",
-         "hold_cause": "equipment"
-        },
-        "until_escape": true,
-        "distance_ft": 0,
-        "on": "",
-        "duration": "special",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:54",
-        "origin": "model_v2"
-       }
-      ],
-      "on_success": []
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "modifies": "Hold",
@@ -687,7 +639,7 @@
      "distance_ft": 60,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:93",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:94",
      "origin": "model_v2"
     }
    ],
@@ -719,7 +671,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.yang.yang_domain_court_of_unfinished_noon_domain": {
    "text_sha256": "86b956f4f2dd18eee5ab5214a06f623a6343445e73475d14d5d6ab30415bd19b",
@@ -736,7 +689,7 @@
      "distance_ft": 30,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:82",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:83",
      "origin": "model_v2"
     }
    ],
@@ -777,7 +730,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:110",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:111",
      "flat": 0,
      "formula": "none",
      "on": "",
@@ -799,7 +752,7 @@
    "cost": [
     [
      {
-      "amount": 10,
+      "amount": 9,
       "amount_formula": null,
       "resource": "cp"
      }
@@ -810,7 +763,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.yang.sovereign_completion_arts#ten_thousand_motions_become_noon": {
    "text_sha256": "70b828c3b0c7e0810ff0ea80e927a500555bf4145cf9c1af7e189131e32ce00d",
@@ -826,9 +780,29 @@
      "distance_ft": 60,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:112",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:113",
      "origin": "model_v2",
-     "obscured": null
+     "obscured": null,
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Kindled Mark",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:113",
+         "origin": "reviewed"
+        }
+       ]
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -861,7 +835,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.yang.kindle_the_wounded_breath_bonus_action_60_ft_2_cp_1_sr_per_ally": {
    "text_sha256": "8763dbe9aaee0f498cd5a913901ddf1f1090ad555d53a4fabf2a2da1e7b423c5",
@@ -885,7 +860,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:61",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:62",
      "origin": "model_v2",
      "dice_by_cl": [
       [
@@ -915,7 +890,7 @@
      "duration": {
       "kind": "until_end_of_your_next_turn"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:61",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:62",
      "origin": "structure"
     }
    ],
@@ -953,7 +928,7 @@
      "type": "hold_at_1hp",
      "applies_to": "ally",
      "keep": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:92",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:93",
      "origin": "reviewed"
     },
     {
@@ -967,7 +942,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "until_end_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:92",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:93",
      "origin": "model_v2"
     },
     {
@@ -993,7 +968,7 @@
      "distance_ft": 0,
      "on": "saving throws against Frightened and effects that would reduce its Speed",
      "duration": "until_end_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:92",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:93",
      "origin": "model_v2"
     },
     {
@@ -1003,7 +978,7 @@
      "duration": {
       "kind": "until_end_of_your_next_turn"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:92",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:93",
      "origin": "structure"
     }
    ],
@@ -1055,7 +1030,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.yang.sovereign_completion_arts#dawn_commands_the_fallen_breath": {
    "text_sha256": "d4aa86b8ec407b46369bae4276fcd3d63a78d8754f00eb48a7e6fec161e87b3b",
@@ -1064,7 +1040,7 @@
      "type": "hold_at_1hp",
      "applies_to": "ally",
      "keep": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:111",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:112",
      "origin": "reviewed"
     },
     {
@@ -1078,7 +1054,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "until_end_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:111",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:112",
      "origin": "model_v2"
     },
     {
@@ -1093,7 +1069,7 @@
      "distance_ft": 0,
      "on": "Opportunity Attacks against it",
      "duration": "until_end_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:111",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:112",
      "origin": "model_v2"
     },
     {
@@ -1104,7 +1080,7 @@
       "kind": "minutes",
       "amount": 1
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:111",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:112",
      "origin": "structure"
     }
    ],
@@ -1159,7 +1135,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#twofold_rising": {
    "text_sha256": "5ff90f558e27a2122cc321fdd85f211a48fa7f43ac6ac2ea0d3f4e28b2146450",
@@ -1180,7 +1157,7 @@
        "duration": {
         "kind": "until_end_of_your_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:70"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:71"
       }
      ]
     },
@@ -1191,7 +1168,7 @@
        "type": "attack",
        "attack_kind": "cultivation_ranged",
        "count": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:70",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:71",
        "on_hit": [
         {
          "type": "damage",
@@ -1231,13 +1208,13 @@
           "radiant",
           "force"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:70"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:71"
         },
         {
          "type": "mark",
          "mark": "Overkindled Mark",
          "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:70",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:71",
          "duration": {
           "kind": "until_end_of_your_next_turn"
          }
@@ -1246,7 +1223,7 @@
          "type": "mark",
          "mark": "Kindled Mark",
          "applies_to": "self",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:70",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:71",
          "duration": {
           "kind": "until_end_of_your_next_turn"
          }
@@ -1278,6 +1255,81 @@
     "concentration": false,
     "kind": "instant"
    }
+  },
+  "tianxia.talent.yang.sovereign_yang_incarnation_sovereign_form": {
+   "text_sha256": "f7a4d77d9fe6bbd23491fbae898ffd9a3a98f7913a3a8340af0d102d687cf034",
+   "effects": [
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 60,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:104"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:104"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "damage_types": [
+      "fire",
+      "radiant"
+     ],
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:104"
+    },
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "sovereign_yang_incarnation",
+     "free_use": [
+      {
+       "of": [
+        "Kindle the Rising"
+       ],
+       "once": "turn"
+      }
+     ],
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:105"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 12,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

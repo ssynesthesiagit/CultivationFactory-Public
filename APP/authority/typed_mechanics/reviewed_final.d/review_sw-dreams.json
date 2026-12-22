@@ -65,22 +65,7 @@
        "result": "was hit",
        "options": [
         {
-         "label": "Drowsy until the start of your next turn",
-         "effects": [
-          {
-           "type": "condition",
-           "condition": "drowsy",
-           "applies_to": "target",
-           "duration": "until_start_of_your_next_turn",
-           "condition_data": {
-            "speed_delta": -10
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:34"
-          }
-         ]
-        },
-        {
-         "label": "Plant Dream Seed until the start of your next turn",
+         "label": "Dream Seed until the start of your next turn",
          "effects": [
           {
            "type": "mark",
@@ -94,11 +79,43 @@
          ]
         },
         {
-         "label": "Learn its strongest current emotion",
+         "label": "+1d4 Psychic if it is Drowsy or Seeded",
          "effects": [
           {
-           "type": "rider",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:34"
+           "type": "if_condition",
+           "condition": "drowsy",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "sides": 4
+             },
+             "damage_types": [
+              "psychic"
+             ],
+             "once_per_turn": "dream_needle"
+            }
+           ]
+          },
+          {
+           "type": "if_marked",
+           "mark": "Dream Seed",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "sides": 4
+             },
+             "damage_types": [
+              "psychic"
+             ],
+             "once_per_turn": "dream_needle"
+            }
+           ]
           }
          ]
         }
@@ -212,7 +229,7 @@
     "text": "One creature bearing your Dream Seed",
     "requires_mark": "Dream Seed"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.dreams.nightmare_chain_nightmare": {
    "text_sha256": "1a52dc6c5cbc121422a8620b6da6b38aea396ca2db2181f900ba0527f28ecd27",
@@ -1034,18 +1051,12 @@
        "type": "extra_damage"
       },
       {
-       "ability": "none",
+       "type": "condition",
        "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "until_end_of_turn",
+       "condition": "prone",
+       "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:134",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "reaction_denied"
+       "origin": "reviewed"
       }
      ],
      "on_miss": [],

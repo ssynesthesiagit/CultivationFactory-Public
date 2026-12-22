@@ -152,9 +152,8 @@ def recorded_art_expression_issues(
         if len(component_ids) != 1 or component_type(0) != "talent":
             issues.append({"code": "RECORDED_ART_EXACT_TALENT_GRAMMAR_INVALID", "record_id": record_id, "component_record_ids": component_ids, "component_types": [x.get("content_type") if isinstance(x, dict) else None for x in components]})
     elif kind == "exact_base_ability":
-        allowed_types = {"path_feature_component", "manual_expression"}
         role = component_authority(0).get("recorded_art_component_kind")
-        if len(component_ids) != 1 or component_type(0) not in allowed_types or role not in {"base_ability", "published_action"}:
+        if len(component_ids) != 1 or component_type(0) != "manual_expression" or role not in {"base_ability", "published_action"}:
             issues.append({"code": "RECORDED_ART_EXACT_BASE_GRAMMAR_INVALID", "record_id": record_id, "component_record_ids": component_ids, "component_role": role})
     elif kind == "base_plus_ordered_augments":
         base_role = component_authority(0).get("recorded_art_component_kind")
@@ -163,7 +162,7 @@ def recorded_art_expression_issues(
             component_type(index) == "talent" and component_authority(index).get("recorded_art_component_kind") == "augmented_talent"
             for index in range(1, len(component_ids))
         )
-        if len(component_ids) < 2 or base_type not in {"path_feature_component", "manual_expression"} or base_role not in {"base_ability", "published_action"} or not augments_valid:
+        if len(component_ids) < 2 or base_type != "manual_expression" or base_role not in {"base_ability", "published_action"} or not augments_valid:
             issues.append({"code": "RECORDED_ART_ORDERED_AUGMENT_GRAMMAR_INVALID", "record_id": record_id, "component_record_ids": component_ids})
     elif kind in {"published_aspect_package", "published_multi_aspect_expression"}:
         expected_package_kind = "aspect_package" if kind == "published_aspect_package" else "multi_aspect_expression"

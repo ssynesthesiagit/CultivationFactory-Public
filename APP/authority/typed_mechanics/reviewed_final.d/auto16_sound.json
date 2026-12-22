@@ -148,40 +148,6 @@
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:113",
      "origin": "model_v2",
-     "triggers": [
-      {
-       "on": [
-        "start"
-       ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "wis",
-         "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "type": "echoes_save_choice",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:113",
-           "origin": "reviewed_final"
-          }
-         ],
-         "on_success": [],
-         "origin": "model_v2"
-        }
-       ]
-      }
-     ],
      "inside": [
       {
        "id": "echoes_allied_stealth",
@@ -247,7 +213,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "cedfd82cf7cc877b0d29bac2e3467753924807b5126a840c9b340c5315012b67"
+   "text_sha256": "cedfd82cf7cc877b0d29bac2e3467753924807b5126a840c9b340c5315012b67",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sound.court_of_the_world_ringing_bell_domain": {
    "effects": [],
@@ -258,16 +225,24 @@
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
        "distance_ft": 60,
-       "on": "",
        "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
-       "origin": "model_v2",
+       "follows_owner": true,
+       "inside": [
+        {
+         "id": "ringing_court",
+         "who": "ally",
+         "name": "Ringing Court",
+         "rule": {},
+         "modifiers": [
+          {
+           "field": "damage_resistance",
+           "value": "THUNDER"
+          }
+         ],
+         "reading": "Allies inside have Resistance to Thunder damage."
+        }
+       ],
        "triggers": [
         {
          "on": [
@@ -281,6 +256,16 @@
            "ability": "con",
            "dc": "technique_save_dc",
            "on_fail": [
+            {
+             "type": "mark",
+             "applies_to": "target",
+             "mark": "Resonance",
+             "duration": {
+              "kind": "until_start_of_your_next_turn"
+             },
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
+             "origin": "reviewed"
+            },
             {
              "type": "damage",
              "applies_to": "target",
@@ -296,56 +281,27 @@
              "damage_types": [
               "thunder"
              ],
-             "ability": "none",
-             "condition": "none",
-             "distance_ft": 0,
-             "on": "",
              "duration": "instant",
              "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
-             "origin": "model_v2"
+             "origin": "reviewed"
             },
             {
-             "type": "mark",
-             "mark": "Resonance",
+             "type": "reaction_denied",
              "applies_to": "target",
-             "duration": {
-              "kind": "until_start_of_your_next_turn"
-             },
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82"
+             "duration": "until_start_of_your_next_turn",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
+             "origin": "reviewed"
             }
            ],
-           "on_success": [
-            {
-             "type": "mark",
-             "mark": "Resonance",
-             "applies_to": "target",
-             "duration": {
-              "kind": "until_start_of_your_next_turn"
-             },
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82"
-            }
-           ],
-           "origin": "model_v2"
+           "on_success": [],
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
+           "origin": "reviewed"
           }
          ]
         }
-       ]
-      },
-      {
-       "type": "resistance",
-       "applies_to": "ally",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "thunder"
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "concentration",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
-       "origin": "model_v2"
+       "origin": "reviewed"
       }
      ]
     },
@@ -355,58 +311,21 @@
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
        "distance_ft": 60,
-       "on": "",
        "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
-       "origin": "model_v2",
-       "triggers": [
+       "follows_owner": true,
+       "inside": [
         {
-         "on": [
-          "start"
-         ],
+         "id": "silent_court",
          "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "applies_to": "enemies_in_area",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "on_fail": [
-            {
-             "type": "condition",
-             "applies_to": "target",
-             "condition": "silenced",
-             "duration": "until_start_of_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82"
-            }
-           ],
-           "on_success": [],
-           "origin": "model_v2"
-          }
-         ]
+         "name": "Silent Court",
+         "rule": {},
+         "muffles": true,
+         "reading": "Enemies inside have Disadvantage on Perception checks that rely on hearing."
         }
-       ]
-      },
-      {
-       "roll_target": null,
-       "type": "advantage",
-       "applies_to": "ally",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "saving throws against voice, command, and sound effects",
-       "duration": "concentration",
+       ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
-       "origin": "model_v2"
+       "origin": "reviewed"
       }
      ]
     }
@@ -440,7 +359,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "30c441b252e64d590a0c5c6da6a44282c141bd9da3e6131819fb038d7e3f15f6"
+   "text_sha256": "30c441b252e64d590a0c5c6da6a44282c141bd9da3e6131819fb038d7e3f15f6",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#true_silence": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -469,54 +389,30 @@
         "silenced": true
        },
        "reading": "A creature entirely inside the field cannot use an ability that needs its own voice: a shout, chant, song, spoken command or Verbal component."
+      },
+      {
+       "id": "true_silence_deafened",
+       "who": "any",
+       "name": "True Silence",
+       "rule": {
+        "cant_hear": true
+       },
+       "reading": "Creatures inside are Deafened: they cannot hear, and anything that needs hearing fails."
+      },
+      {
+       "id": "true_silence_thunder",
+       "who": "any",
+       "name": "True Silence",
+       "rule": {},
+       "modifiers": [
+        {
+         "field": "damage_resistance",
+         "value": "THUNDER"
+        }
+       ],
+       "reading": "Thunder damage dealt to creatures inside is halved."
       }
      ]
-    },
-    {
-     "type": "condition",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "deafened",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:67",
-     "origin": "model_v2"
-    },
-    {
-     "type": "half_damage",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "thunder"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:67",
-     "origin": "model_v2"
-    },
-    {
-     "type": "resistance",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "thunder"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:67",
-     "origin": "model_v2"
     }
    ],
    "activation": {
@@ -580,35 +476,6 @@
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:91",
      "origin": "model_v2",
-     "triggers": [
-      {
-       "on": [
-        "enter",
-        "start"
-       ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "save",
-         "recipient_text": "hostile creatures entering for the first time on a turn or starting their turns there make Constitution saving throws.",
-         "applies_to": "enemies_in_area",
-         "ability": "con",
-         "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "type": "condition",
-           "condition": "silenced",
-           "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
-          }
-         ],
-         "on_success": [],
-         "origin": "model_v2"
-        }
-       ]
-      }
-     ],
      "inside": [
       {
        "id": "forbidden_silence",
@@ -641,11 +508,11 @@
        "rule": {},
        "modifiers": [
         {
-         "field": "damage_resistance",
+         "field": "damage_immunity",
          "value": "THUNDER"
         }
        ],
-       "reading": "Thunder damage dealt to creatures inside is halved."
+       "reading": "Thunder damage dealt to creatures inside is negated."
       }
      ]
     }
@@ -705,11 +572,29 @@
          "dc": "technique_save_dc",
          "on_fail": [
           {
-           "type": "condition",
-           "condition": "silenced",
+           "type": "damage",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "dice": {
+            "count": 4,
+            "count_formula": null,
+            "sides": 10,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "force"
+           ],
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:114",
+           "origin": "reviewed"
+          },
+          {
+           "type": "lose_concentration",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:114",
+           "origin": "reviewed"
           }
          ],
          "on_success": [],
@@ -724,8 +609,7 @@
        "who": "any",
        "name": "Silence That Swallows Thunder",
        "rule": {
-        "silenced": true,
-        "sound_hostile_thunder": "check"
+        "silenced": true
        },
        "reading": "A creature entirely inside the area cannot use an ability that needs its own voice: a shout, chant, song, spoken command or Verbal component."
       },
@@ -737,6 +621,19 @@
         "cant_hear": true
        },
        "reading": "Creatures are Deafened only while inside this area."
+      },
+      {
+       "id": "swallowed_hostile_thunder",
+       "who": "ally",
+       "name": "Silence That Swallows Thunder",
+       "rule": {},
+       "modifiers": [
+        {
+         "field": "damage_immunity",
+         "value": "THUNDER"
+        }
+       ],
+       "reading": "Hostile Thunder damage is reduced to 0."
       }
      ]
     }
@@ -774,7 +671,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "e0f95ebf4438627d6b9c38ddfaff26a11729cb229601072edf358d5ffd7b84cd"
+   "text_sha256": "e0f95ebf4438627d6b9c38ddfaff26a11729cb229601072edf358d5ffd7b84cd",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sound.the_first_sound_before_heaven": {
    "effects": [],
@@ -1017,38 +915,17 @@
            "type": "condition",
            "applies_to": "target",
            "condition": "frightened",
-           "duration": "until_end_of_your_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:94"
+           "duration": "until_end_of_your_next_turn"
           }
          ]
         },
         {
-         "label": "Cannot willingly move closer to you until the end of your next turn",
+         "label": "No Reactions until the end of your next turn",
          "effects": [
           {
-           "type": "held_at_distance",
+           "type": "reaction_denied",
            "applies_to": "target",
-           "mode": "closer",
-           "duration": "until_end_of_your_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:94"
-          }
-         ]
-        },
-        {
-         "label": "Disadvantage on its next saving throw against your Sound talents",
-         "effects": []
-        },
-        {
-         "label": "Apply Resonance until the end of your next turn",
-         "effects": [
-          {
-           "type": "mark",
-           "mark": "Resonance",
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_end_of_your_next_turn"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:94"
+           "duration": "until_end_of_your_next_turn"
           }
          ]
         }
@@ -1282,52 +1159,43 @@
      "target_check": {
       "options": [
        {
-        "kind": "dc",
-        "basis": "save_dc",
-        "label": "its Save DC"
-       },
-       {
-        "kind": "dc",
-        "basis": "cultivation",
-        "label": "its Cultivation Save DC"
-       },
-       {
-        "kind": "dc",
-        "basis": "aspect",
-        "label": "its named aspect Save DC"
+        "kind": "cultivation",
+        "label": "Sound Check"
        }
       ]
      },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:96",
      "on_success": [
       {
-       "roll_target": null,
-       "type": "advantage",
-       "on": "its saving throw",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:96",
-       "origin": "parser"
-      }
-     ],
-     "on_fail": [],
-     "success_by": [
-      {
-       "margin": 5,
-       "optional": true,
-       "label": "Resonance on the triggering creature",
-       "reading": "Resonance is a mark your Sound abilities use; leaving it on that creature costs you nothing extra and it lasts until the end of your next turn.",
-       "effects": [
+       "type": "choose_effects",
+       "name": "Shatter the Chant",
+       "count": 1,
+       "result": "lost the opposed Sound Check",
+       "options": [
         {
-         "type": "mark",
-         "mark": "Resonance",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:96"
+         "label": "Cancel the technique",
+         "effects": [
+          {
+           "type": "pending_technique_result",
+           "cancel": true,
+           "requires_voice": true
+          }
+         ]
+        },
+        {
+         "label": "Its targets save with Advantage",
+         "effects": [
+          {
+           "type": "pending_technique_result",
+           "save_mode": "ADVANTAGE",
+           "requires_voice": true
+          }
+         ]
         }
        ]
       }
-     ]
+     ],
+     "on_fail": []
     }
    ],
    "activation": {
@@ -1364,7 +1232,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

@@ -1,0 +1,327 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.qi.cinder_heart_cultivator.feature.heart_of_the_forge": {
+   "text_sha256": "b706bce6275c0ade35e24dee9212528a1c20fca2a1adb73a2281e16959b00e12",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A hostile creature or meaningful environmental hazard deals Fire damage to you.",
+    "trigger_events": [
+     {
+      "kind": "damaged",
+      "damage_types": [
+       "fire"
+      ]
+     }
+    ]
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "distance_ft": 10,
+     "duration": "instant",
+     "no_opportunity_attacks": true,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1528",
+     "origin": "reviewed"
+    }
+   ],
+   "options": [
+    {
+     "label": "Bank the Heat",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "flat": 0,
+       "formula": "double_pb",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1526",
+       "origin": "reviewed"
+      }
+     ]
+    },
+    {
+     "label": "Feed the Furnace",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "evidence": "Regain 1 Qi.",
+       "origin": "reviewed"
+      }
+     ]
+    },
+    {
+     "label": "Ride the Flame",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "flat": 0,
+       "distance_ft": 10,
+       "duration": "instant",
+       "no_opportunity_attacks": true,
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1528",
+       "origin": "reviewed"
+      }
+     ]
+    },
+    {
+     "label": "Refine the Spark",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "on": "your next Cultivation Attack",
+       "duration": "until_end_of_your_next_turn",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1529",
+       "origin": "reviewed"
+      }
+     ]
+    },
+    {
+     "label": "Clear the Ash",
+     "effects": [
+      {
+       "type": "repeat_save",
+       "applies_to": "self",
+       "conditions": [
+        "blinded",
+        "poisoned"
+       ],
+       "count": "1",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1530",
+       "origin": "reviewed"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "foundation.ash_born_remnant_core_v0_2B.last_cinder_guard": {
+   "text_sha256": "4fa8232bcb5b7522d92a59074d76667be053d7ae93fd385b02664201ae4d1868",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You or an ally within 30 feet takes hostile damage.",
+    "classification": {
+     "kinds": [
+      "ally_damaged"
+     ],
+     "includes_self": true
+    }
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Remnant Cinder"
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb+key",
+     "hostile_source_only": true,
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2565"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb",
+     "hostile_source_only": true,
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2565",
+     "only_damage_types": [
+      "necrotic"
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.false_image_guard": {
+   "text_sha256": "b125bd05365f927a6409070acfdf62fbb0a4625517bfb77c59d94b912daad9f5",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You take damage.",
+    "classification": {
+     "kinds": [
+      "damaged"
+     ]
+    }
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Mirror Trace"
+     }
+    ]
+   ],
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb+key",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2098"
+    }
+   ]
+  },
+  "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch": {
+   "text_sha256": "82b0224b904a36b1bb94926e71799fd418d7b1a2db304f483bbb1fa15491cb0d",
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "reviewed",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "fire"
+     ],
+     "evidence": "Gain Resistance to Fire damage.",
+     "origin": "reviewed"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [],
+    "scope": "any_aspect_technique",
+    "any_aspect": true,
+    "when": "hit",
+    "optional": false,
+    "limit": "once_per_turn",
+    "target_requires": {
+     "damage_types_any": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "radiant",
+      "slashing",
+      "thunder",
+      "void"
+     ]
+    },
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [
+       "fire"
+      ],
+      "evidence": "takes additional Fire damage equal to your Proficiency Bonus",
+      "origin": "reviewed"
+     }
+    ]
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.barrage.intercepting_shot_guard": {
+   "text_sha256": "9c9b8ed1c88b0e9297dbd6ed790ff570a183dcc734cb7640e891a7d98ac2e2de",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A ranged attack passes within 30 ft",
+    "trigger_events": [
+     {
+      "kind": "ally_attacked",
+      "ranged_only": true,
+      "includes_self": true
+     }
+    ]
+   },
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [
+    {
+     "type": "negate_attack",
+     "contest": "attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:88"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  }
+ }
+}

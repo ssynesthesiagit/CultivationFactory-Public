@@ -24,6 +24,7 @@
   - **Diminish Step:** Cut the marked creature's movement this turn by **`10 feet`** (`15 ft` CL 11).
   - **Diminish Power:** Reduce 1 temporary buff's duration/bonus (or cut Temp HP gained by **`PB + key mod`**).
   - **Diminish Recovery:** Cut 1 healing instance the marked foe receives by **`1d6 + key mod`** (`2d6` CL 5, `3d6` CL 11, `4d6` CL 17).
+  - **Diminish Readiness:** When the marked creature takes a Reaction or would gain Advantage on a roll, either prevent it from taking Reactions until the start of its next turn or cancel the triggering Advantage for that roll.
 
 ---
 

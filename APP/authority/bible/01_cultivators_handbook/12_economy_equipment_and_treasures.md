@@ -70,6 +70,18 @@ When building a character above CL 1, multiply the baseline CL budget by your **
 - **Wealthy (`×3`):** Exiled Noble
 - **Rich (`×4`):** Clan Heir, Merchant Clan Scion
 
+**Starting Wealth Fortune Roll (`1d20`):** When using the optional fortune roll, multiply your adjusted starting budget by the rolled multiplier (the Realm grade cap still applies):
+
+| `1d20` Roll | Fortune | Multiplier |
+|---:|---|---:|
+| **1** | Ruined | `×0.1` |
+| **2–4** | Hard Times | `×0.4` |
+| **5–8** | Lean | `×0.7` |
+| **9–12** | Ordinary | `×1.0` |
+| **13–16** | Fortunate | `×1.3` |
+| **17–19** | Prosperous | `×1.8` |
+| **20** | Windfall | `×3.0` |
+
 *(Even a rich heir cannot buy above their Realm grade cap—extra wealth buys superior mundane gear, pills, talismans, or more lower-grade treasures.)*
 
 ---

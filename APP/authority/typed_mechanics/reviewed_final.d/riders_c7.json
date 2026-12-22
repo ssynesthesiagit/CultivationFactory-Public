@@ -11,7 +11,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2945,
     "end_line": 2964,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "f1038e5c939066361b9f074ed3fe95dd427feb632bfd82a1fd7f54459a579939"
    },
    "activation": {
@@ -226,7 +226,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3669,
     "end_line": 3678,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "0212b607298045ce35c062663cf1ad17c061d1abc6ad6ea71cdf4a8a9afbefb3"
    },
    "activation": {
@@ -348,7 +348,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 859,
     "end_line": 868,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "51f59566f76137cad6d3288977dd3fdd9fc4abae42e1859f7a448b70266b6646"
    },
    "activation": {
@@ -417,7 +417,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 936,
     "end_line": 968,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "9a290ec37825238d16b0bda06729ce4de3ed754edb7cc2d682397eda691e56da"
    },
    "activation": {
@@ -489,7 +489,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 918,
     "end_line": 934,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "4b6dc8ef5dfb758f9bac23c0bf21c46ad279a7b8cfe67f4544da26b1004dfa21"
    },
    "activation": {
@@ -542,7 +542,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 918,
     "end_line": 934,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "4b6dc8ef5dfb758f9bac23c0bf21c46ad279a7b8cfe67f4544da26b1004dfa21"
    },
    "text_sha256": "4b6dc8ef5dfb758f9bac23c0bf21c46ad279a7b8cfe67f4544da26b1004dfa21",
@@ -591,7 +591,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 390,
     "end_line": 401,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "44248daba44261a53aaa29645fb21d68e4b7775707ce6531284ab81a4cfb7d3a"
    },
    "activation": {
@@ -684,7 +684,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 358,
     "end_line": 372,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "d862259d1775c30485c7e927ec800b4deb0e276dc52ecf1c84c4088587387c9c"
    },
    "activation": {
@@ -797,7 +797,8 @@
          "on": "",
          "duration": "until_start_of_next_turn",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:358",
-         "origin": "model_options"
+         "origin": "model_options",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ],
        "on_miss": []
@@ -817,7 +818,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2243,
     "end_line": 2248,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "5a7830c677f0000b0ce074c51bf9f6956ee14f3ba1fda5a50fcdb1b47a63ed22"
    },
    "activation": {
@@ -864,7 +865,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2250,
     "end_line": 2255,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "15ef591cb6c41320ab1b49bfbfe41fb11a54e682be503c1528fc34d8b96593cd"
    },
    "activation": {
@@ -910,7 +911,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2257,
     "end_line": 2261,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "e4ca21702e0fd1dc34162d0bcbe2e628c981df2eaaaf4be40bbf1b6ae922717d"
    },
    "activation": {
@@ -957,7 +958,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2263,
     "end_line": 2268,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "e7bd1cb8b5b728ba752fab607f4ec6585126a461474ab25f3389d53a56a0c7a0"
    },
    "activation": {
@@ -1004,7 +1005,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2270,
     "end_line": 2280,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "66db8ee10e24cc8683d963de95b2fb3bd319c76cd293dda9dff091bd0f34291d"
    },
    "activation": {
@@ -1051,7 +1052,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2660,
     "end_line": 2662,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "d3a94cc927cdb5a5056bceef7bf557bffe0a4b11c2eb20164fa2ef112ed736a5"
    },
    "activation": {
@@ -1096,7 +1097,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2678,
     "end_line": 2682,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "59c9b3f9b54aaec4f830943c9aa0b34f9c206bb7ee4850b643480776fa847c94"
    },
    "activation": {
@@ -1142,7 +1143,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2684,
     "end_line": 2690,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "5824344578b72085cb2d968c5c6fc75f2de7ffd1dde974ef16bb8ab96284292d"
    },
    "activation": {
@@ -1197,7 +1198,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2692,
     "end_line": 2707,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "69122735cdf8a0bcc0be993306ea00e4ab6132c873ea3b8aa2123cb9bf6b6d76"
    },
    "activation": {
@@ -1252,7 +1253,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2664,
     "end_line": 2676,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "bc8db296b9fdafdc24225d6f01358bf52700298ef7cc3e67ea313b22f562df1d"
    },
    "activation": {
@@ -1304,7 +1305,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 21,
     "end_line": 43,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "d066f6fcadce0ce1116b2731532253e4b39885e6fdfd29091673f91038b94cee"
    },
    "activation": {
@@ -1364,7 +1365,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 55,
     "end_line": 72,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "83050d611696593ce301539081bbe6e15cbd4c4c787d089f9c123439252d5172"
    },
    "activation": {
@@ -1445,7 +1446,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 74,
     "end_line": 89,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "c300e737a83c007d3efafe368bccb235efeb2e88809855ca28d37a81b481a43e"
    },
    "activation": {
@@ -1492,7 +1493,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 45,
     "end_line": 53,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "945322f7be193d2c8586db14b52ee3d004cdaedc067b5ab23c39187207779813"
    },
    "activation": {
@@ -1549,7 +1550,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 91,
     "end_line": 102,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "ea50780e08ec003d93209dcde7797998779e503c4cd99629700aeae91b3a225a"
    },
    "activation": {
@@ -1697,7 +1698,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1227,
     "end_line": 1240,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "cd67e00bcbed7a739041b170239d349dbf74071928465d1629e104f09ce5cd87"
    },
    "activation": {
@@ -1807,7 +1808,7 @@
                "type": "disadvantage",
                "applies_to": "target",
                "on": "its next attack roll",
-               "expires_on": "START_OF_SOURCE_NEXT_TURN",
+               "expires_on": "START_OF_TARGET_NEXT_TURN",
                "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1227"
               }
              ]
@@ -1816,7 +1817,7 @@
              "label": "Cannot benefit from Invisible",
              "effects": [
               {
-               "type": "no_invisible_benefit",
+               "type": "deny_invisible",
                "applies_to": "target",
                "expires_on": "START_OF_TARGET_NEXT_TURN",
                "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1227"
@@ -1830,7 +1831,8 @@
                "type": "reaction_denied",
                "applies_to": "target",
                "duration": "until_start_of_next_turn",
-               "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1227"
+               "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1227",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ]
             }
@@ -1840,7 +1842,7 @@
          ],
          "on_success": [
           {
-           "type": "no_invisible_benefit",
+           "type": "deny_invisible",
            "applies_to": "target",
            "expires_on": "START_OF_TARGET_NEXT_TURN",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1227"
@@ -1870,7 +1872,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1242,
     "end_line": 1270,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "2c23081fabe7c0f4c4febb6eee02ce4e7358d82ffd4e1643d7531ceab13c4249"
    },
    "activation": {
@@ -1929,7 +1931,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3223,
     "end_line": 3239,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "d09e4d51e21149154745e81c0e338aff320bec177d0ac894c012d0f7e88f0345"
    },
    "activation": {
@@ -2004,7 +2006,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3241,
     "end_line": 3248,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "364041f89006f423da686cec2e1489e18519ed646d66b6bebb43e6e953af0f02"
    },
    "activation": {
@@ -2050,7 +2052,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3250,
     "end_line": 3262,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "31942ce0ed2f3dd4f7fcdae272731950a5a1ce7f820b3645225f99e1e7781b04"
    },
    "activation": {
@@ -2104,7 +2106,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3264,
     "end_line": 3270,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "8b8e2357f8dfb50023e085dbc566eebe40b35903f4a1d029be2669cde4428642"
    },
    "activation": {
@@ -2150,7 +2152,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2544,
     "end_line": 2576,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "819fd3793df8486253aebc6923d97abfafbe3803e4d92749df26338e954f7fc7"
    },
    "activation": {
@@ -2219,7 +2221,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2578,
     "end_line": 2591,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "821aaaef2a6210d68fa5a6a70e211421eed8b44d3b5a815437e6676de4f305a4"
    },
    "activation": {
@@ -2464,7 +2466,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2593,
     "end_line": 2605,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "d1e22f2830b4233f08fe4c76132a6d602f73d2268c31b437b1ae843aae101ffd"
    },
    "activation": {
@@ -2511,8 +2513,8 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2620,
     "end_line": 2638,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
-    "text_sha256": "696fed168f3333906b396d0db3580213bcde14234ce4ba8039eb94597bc2ce18"
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
+    "text_sha256": "96374bf4931b7c98be5f84b647269bf465d439c41be21b10c7c5793453465595"
    },
    "activation": {
     "economy": "action",
@@ -2615,7 +2617,7 @@
    },
    "subpath_id": "tianxia.subpath.body.heaven_binding_chain_body",
    "structure_source": "model_v2",
-   "text_sha256": "696fed168f3333906b396d0db3580213bcde14234ce4ba8039eb94597bc2ce18"
+   "text_sha256": "96374bf4931b7c98be5f84b647269bf465d439c41be21b10c7c5793453465595"
   },
   "tianxia.subpath.body.heaven_binding_chain_body.feature.thousand_link_meridian_network": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2627,7 +2629,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2607,
     "end_line": 2618,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "2da02acfe00b6676a1992da413bb19122a1e4852deaa58d14de6ef3f49b1255e"
    },
    "activation": {
@@ -2683,7 +2685,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3513,
     "end_line": 3532,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "5bf2c0784d612b61e748c7fb4eb2ca9f29d4c689715aaa4f8165ba55c7a447aa"
    },
    "activation": {
@@ -2748,7 +2750,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3564,
     "end_line": 3577,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "6a900f20498c725a8a209afddac1be71e9a29f1f76cf320487f9ff17160e744d"
    },
    "activation": {
@@ -2801,7 +2803,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3534,
     "end_line": 3544,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "1d3adff8ece4067713e2b8417c9d4f077993c94dd1bef556998bb1982b3209b4"
    },
    "activation": {
@@ -2907,7 +2909,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3546,
     "end_line": 3562,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "a1456b5537d8dba2605903114c9ef44d22ce052bd7eda7a5bfa25ff62330f0c7"
    },
    "activation": {
@@ -2971,7 +2973,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3579,
     "end_line": 3607,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "940eca187d09bc0f43c5792b7ab50c9b986910efc1295a8fcc994c71acd9e995"
    },
    "activation": {
@@ -3033,7 +3035,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2468,
     "end_line": 2483,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "14d1533d4a98f709938f244982788c3277d12b9c08209bc56f903cacf2b3bb9e"
    },
    "activation": {
@@ -3173,7 +3175,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2498,
     "end_line": 2507,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "6d13860e75a11e5059fb850dc0a63c182b9e5f0835bd71bbf2eccb27989432b6"
    },
    "activation": {
@@ -3240,7 +3242,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2509,
     "end_line": 2517,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "91a6204752bab80d1e4fb0cc82f0146c2139ddad1fe93f28dd6a50d841006e8e"
    },
    "activation": {
@@ -3303,7 +3305,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2485,
     "end_line": 2496,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "b4d984238b5cd667995d44608bd7542d9b9586ad227693d456fe3dc85c69f858"
    },
    "activation": {
@@ -3395,7 +3397,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2519,
     "end_line": 2532,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "cf76ad7397bca5e8593fa59565ac188602a994eb152f53f5bc8af1f1e17b8691"
    },
    "activation": {
@@ -3493,7 +3495,8 @@
          "type": "reaction_denied",
          "applies_to": "target",
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2519"
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2519",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ],
        "exclude_self": true,
@@ -3521,7 +3524,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2305,
     "end_line": 2307,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "fb92b78ecc6e7ed5416626f3d4d45036c35111a2600d210e6ffd5c0f6d3b6cde"
    },
    "activation": {
@@ -3577,7 +3580,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2309,
     "end_line": 2311,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "a119f4d9439496508c209665aec4a309eca2156f5f640cbc7884daae2aa76342"
    },
    "activation": {
@@ -3624,7 +3627,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2332,
     "end_line": 2336,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "13d7f9cbf176dba00e8f4f2360b0da82132d3edf921988be1b1e76c92baa1df7"
    },
    "activation": {
@@ -3670,7 +3673,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2338,
     "end_line": 2356,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "93e6fcdc2778b4e4943f99171812e45961dfa05bf280f1146d06f559a1dad8db"
    },
    "activation": {
@@ -3729,7 +3732,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3055,
     "end_line": 3065,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "b5883dc85791fe3cf80b6d7d27ad28e30feb3f160addb7abc996cfd34de50416"
    },
    "activation": {
@@ -3776,7 +3779,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3067,
     "end_line": 3076,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "8876e82bd28ee50325f9c2ce2fa312a686a802945faacfa407368cbf9e37029a"
    },
    "activation": {
@@ -3829,7 +3832,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3078,
     "end_line": 3090,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "040dfc4f684df4fd46565155d4786f07073b208678ee05e79c9e4458e9fe0ca3"
    },
    "activation": {
@@ -3877,7 +3880,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3092,
     "end_line": 3106,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "4811d34e5b72cc7089698b06dd096340552c452a87853cc80894b8563fdcb5fd"
    },
    "activation": {
@@ -3930,7 +3933,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3108,
     "end_line": 3133,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "f578c7cd9435d3df5479ccd7d83f3d2f9b7e18f2bc7bda0de77e99f67ded1375"
    },
    "activation": {
@@ -3999,7 +4002,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2160,
     "end_line": 2170,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "9a23fe5673e44712dc7ea7c62e878889f30dc97a823f8288efb0bd1003fdfc7c"
    },
    "activation": {
@@ -4087,7 +4090,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2172,
     "end_line": 2187,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "61afbd6e5d014fae44e8a32491f8786337a7e6303a5e619d341436f2722bf44a"
    },
    "activation": {
@@ -4156,7 +4159,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2199,
     "end_line": 2208,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "b269def3b78ebfe3ea54191cb0352565abc366a4b72cf34ad8d1f7c75f47d0a1"
    },
    "activation": {
@@ -4204,7 +4207,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2210,
     "end_line": 2218,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "c2963e51a1ce6875abca9de219f96367be0135f54e724d05fcb777f547f1948e"
    },
    "activation": {
@@ -4260,7 +4263,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 114,
     "end_line": 118,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "f62814f35b92818e556f26557dc8467a89864950dc7e9c16dc5b48c4b04b07e6"
    },
    "activation": {
@@ -4307,7 +4310,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 120,
     "end_line": 126,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "2a935a305dfe099985684d3fe95a6de231e522b2838100d5770873522eef0e52"
    },
    "activation": {
@@ -4347,7 +4350,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 145,
     "end_line": 161,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "b72fafc05add21661b7ade0a1e6311b65cca7386107828908d47ef2dd9f31608"
    },
    "activation": {
@@ -4435,7 +4438,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 163,
     "end_line": 178,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "c1b9418b6d11e43d95f83a37bfbe2bfea60ff7c1acc4842b84602a357336214c"
    },
    "activation": {
@@ -4495,7 +4498,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1601,
     "end_line": 1614,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "8796e8f8a43e015463a15a4e6f04e8354722715543c1b18afd6c954024e8f31f"
    },
    "activation": {
@@ -4549,7 +4552,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1616,
     "end_line": 1630,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "f7d87693a1cf36eafd5f56763974bd5bd3b05ab93ec4fc4e257b9f8ba827ce35"
    },
    "activation": {
@@ -4597,7 +4600,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1632,
     "end_line": 1649,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "593e99192a42796b373fa8079de4275d7623a644ee940d1a08dcbfff68461460"
    },
    "activation": {
@@ -4750,7 +4753,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1651,
     "end_line": 1667,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "1b39b45f4b01009c96f8ca476f44ca1ea249d457fa5dfc6f0b7b65304c7ed15a"
    },
    "activation": {
@@ -4805,7 +4808,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1669,
     "end_line": 1692,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "d8d021a563b3a3c5e4745cda5d50b5d1b545a501fb77d1af2dff8a88e1447178"
    },
    "activation": {
@@ -4884,7 +4887,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 502,
     "end_line": 515,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "255cd22bb58bb9ee44cdc0d65a081def7828b14fbcfd9540b12e70f3a7cd9740"
    },
    "activation": {
@@ -4932,7 +4935,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 517,
     "end_line": 530,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "842141c366fe4a275bade8e46174bfed5a5dc39de140c3c0989d13b77c1d0ed7"
    },
    "activation": {
@@ -4987,7 +4990,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 532,
     "end_line": 541,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "29476fe76500637ea5ffa41e89c086f70304b9de63ecfce5ec7364b3324b3240"
    },
    "activation": {
@@ -5041,7 +5044,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 563,
     "end_line": 579,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "344a72e37e32ad3d7e0a35ce128187e2b3cbfc958941a26b55d7999016d942bb"
    },
    "activation": {
@@ -5123,7 +5126,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 691,
     "end_line": 695,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "8c4e6324a5b4391509e9163e510ad50c934fad7cd60cd91d32adbaabe71ab10a"
    },
    "activation": {
@@ -5168,7 +5171,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 697,
     "end_line": 707,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "241c71a0f7d6c171b42ba34dacde0376d3304b685339314979046f74b0e3c6f6"
    },
    "activation": {
@@ -5213,7 +5216,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 709,
     "end_line": 723,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "23590d030c5a776e541af1092e61222265ee232b8857141263a8374282a2f947"
    },
    "activation": {
@@ -5383,7 +5386,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 725,
     "end_line": 734,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "6386c895124809caed3d1f43299d37973717593d1607d0903b22cea1e2af7d31"
    },
    "activation": {
@@ -5427,7 +5430,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 736,
     "end_line": 763,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "5760306ee6d9044c0d8766d6aa4af30f6a1ca2c34ea8d10ec3dfbf75bc540af8"
    },
    "activation": {
@@ -5575,7 +5578,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1378,
     "end_line": 1393,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "3959272dafe9ca1aff095214c7aa76e160f915d8c650d3658dfed3cfa5727556"
    },
    "activation": {
@@ -5667,7 +5670,7 @@
          "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1378"
         },
         {
-         "type": "no_invisible_benefit",
+         "type": "deny_invisible",
          "applies_to": "target",
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
@@ -5731,7 +5734,7 @@
           "soul_affecting"
          ],
          "duration": {
-          "kind": "until_end_of_next_turn"
+          "kind": "until_end_of_your_next_turn"
          },
          "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1378"
         }
@@ -5761,7 +5764,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1361,
     "end_line": 1376,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "316fbf70b60b6d1245015ad5390a6cfecbb0671dfbdef578edbfcc26433fe7da"
    },
    "activation": {
@@ -5826,7 +5829,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1415,
     "end_line": 1431,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "2cde3fb41eaeec4b1db37b20cb4a9afd96799e2cc4fd5efba94c7d4f31ac9470"
    },
    "activation": {
@@ -5938,7 +5941,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1433,
     "end_line": 1460,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "9d673a640c97881dfc0811454110e8c2e39c20a6ed158160d2b6014334f2f02b"
    },
    "activation": {
@@ -6030,7 +6033,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 433,
     "end_line": 439,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "6cab1cfe47fce6cc6534bc596b1bb71681331f2745aed46669a475212fdde62c"
    },
    "activation": {
@@ -6087,7 +6090,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 441,
     "end_line": 450,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "e76ec4de9f6460b72fd48044e67bef2b1d64ff35d4c6668354376a8a80d5452e"
    },
    "activation": {
@@ -6165,7 +6168,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 452,
     "end_line": 456,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "51049778872f438a1a95608f176fb402d4c56e1fb58cf70b66d67ec0a92f8396"
    },
    "activation": {
@@ -6213,7 +6216,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 458,
     "end_line": 474,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "5971a237f868e376dd6fc33fb70c42bc31a702d86813ae0006527681933c00a7"
    },
    "activation": {
@@ -6274,7 +6277,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 476,
     "end_line": 490,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "3119049eb6665517f3a37a565f907ef6a7a088bf47b9855abec8ebf9c0ecdcc5"
    },
    "activation": {
@@ -6483,7 +6486,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2375,
     "end_line": 2388,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "c5f739b52d58e6f23f31312808c5e668c84eeac0cbca0611ecd4863b1985c4f3"
    },
    "activation": {
@@ -6638,7 +6641,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2390,
     "end_line": 2398,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "0b394870021bf12572b847bd81858e0aa9f391a9b6a20ac6fe9af3adefa92cde"
    },
    "activation": {
@@ -6710,7 +6713,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2400,
     "end_line": 2413,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "08fd395085c288adb93706655a2d954e4500988e300df833ef6010bc0b3de5bb"
    },
    "activation": {
@@ -6830,7 +6833,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2415,
     "end_line": 2429,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "a86883df4f64775389cc6b546bde8d451503e7640d0a70396eb676c8233566b9"
    },
    "activation": {
@@ -6878,7 +6881,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2431,
     "end_line": 2449,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "4de008edbe81331f75d2d3c6667938be42d9cda58afd76bb18afebb709510df5"
    },
    "activation": {
@@ -6960,6 +6963,33 @@
      "follows_owner": true,
      "difficult": "hostile",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2431"
+    },
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 4,
+      "sides": 8
+     },
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "force",
+      "radiant"
+     ],
+     "deferred": true,
+     "duration": "one_minute",
+     "on": "unarmed strike",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": " on a hit",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2443",
+     "origin": "reviewed"
     }
    ],
    "provenance": {
@@ -6970,7 +7000,7 @@
    "modifier": null,
    "text_sha256": "4de008edbe81331f75d2d3c6667938be42d9cda58afd76bb18afebb709510df5",
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.oni_blood.feature.oni_mask": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6982,7 +7012,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1490,
     "end_line": 1504,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "661cd66514f527909afb578b7fc94e9a83273027a8a6f863c4c1319892f2727e"
    },
    "activation": {
@@ -7072,7 +7102,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1506,
     "end_line": 1513,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "b34cd9dcaba74190d49745f011d57a2cbb40fb18a129f8f153ba97d30b55e3c5"
    },
    "activation": {
@@ -7119,7 +7149,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1515,
     "end_line": 1527,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "7ce945b6ed117ccf5d315d2e2df6b89bbeaaa53246149f41f58074360dc9c3fd"
    },
    "activation": {
@@ -7220,7 +7250,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1529,
     "end_line": 1548,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "44beb481cc4efd481a3862b1f5ba09daad6e7957c42cb52651cf4917ace6fc0a"
    },
    "activation": {
@@ -7358,7 +7388,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1550,
     "end_line": 1571,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "3c495be6cbd5e3b9c7a3414132f5966bba7f76f7adc0352efc0ebc1cb9502d33"
    },
    "activation": {
@@ -7424,7 +7454,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3156,
     "end_line": 3160,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "974a5da8e8d49acf44b2ffb048050bff320e34be57d13034500c8867adce679a"
    },
    "activation": {
@@ -7472,7 +7502,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3174,
     "end_line": 3180,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "4dde4b3f1347c5678be35e6d835115d14d23c778bbe72d9c059cbe8f3b554517"
    },
    "activation": {
@@ -7512,7 +7542,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3162,
     "end_line": 3172,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "5463b02e1e3684a354b11ecd342c33df87e388859d5dec3efba6aea000f688d0"
    },
    "activation": {
@@ -7567,7 +7597,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3182,
     "end_line": 3188,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "7a6a67942416f2193b0edc9e0aea91b317c3ab679434d3fca5611640e7f73602"
    },
    "activation": {
@@ -7621,7 +7651,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3190,
     "end_line": 3205,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "e00d1b418408c9c1e6f8ccd668a9e23196bfe306b586de5f5c65a4a9c1656d36"
    },
    "activation": {
@@ -7684,7 +7714,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1800,
     "end_line": 1812,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "b6d0ba798b1b0e9b49e2ce82a6b28aff3d8a776d1dddb595207b30fe1682ed7c"
    },
    "activation": {
@@ -7760,7 +7790,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1827,
     "end_line": 1839,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "47eeb98f3e65672ac419915efd69c466290e9f4bf1f13582ff990d3cbfe2f570"
    },
    "activation": {
@@ -7808,7 +7838,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1841,
     "end_line": 1861,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "b05555636f163a9d9c050feef348b117495952415cab61c33f1fcfc65564317f"
    },
    "activation": {
@@ -7890,7 +7920,8 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ],
        "on_success": [
@@ -7932,7 +7963,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1292,
     "end_line": 1303,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "1088623ce4b9a47e12fe353349a22832cce18746ae91257fd51721c82f58cf0e"
    },
    "activation": {
@@ -8042,7 +8073,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1317,
     "end_line": 1327,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "7f34d14317abeddbac08a661fd4cb1101a8edf4fcc4cf332aa36d3540fa44976"
    },
    "activation": {
@@ -8135,7 +8166,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1305,
     "end_line": 1315,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "1dc7001a17bb578bf9fab8ed7a5d2a856f4974476a4cab45470a682bca2d26ab"
    },
    "activation": {
@@ -8239,7 +8270,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1329,
     "end_line": 1347,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "b88adc94277751f1bd3612da47715dc5c566b00bb732eebffcfbf0c73d20f476"
    },
    "activation": {
@@ -8281,6 +8312,18 @@
      "label": "Ryūjin Ascendant Form",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1329"
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 60,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1337",
+     "origin": "reviewed"
     },
     {
      "type": "size_change",
@@ -8350,6 +8393,33 @@
        ]
       }
      ]
+    },
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 3,
+      "sides": 6
+     },
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "lightning",
+      "thunder"
+     ],
+     "deferred": true,
+     "duration": "one_minute",
+     "on": "unarmed strike",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": " on a hit",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1345",
+     "origin": "reviewed"
     }
    ],
    "provenance": {
@@ -8360,7 +8430,7 @@
    "modifier": null,
    "text_sha256": "b88adc94277751f1bd3612da47715dc5c566b00bb732eebffcfbf0c73d20f476",
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.seven_coiled_serpent_spine.feature.first_and_second_coils": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -8372,7 +8442,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2985,
     "end_line": 2988,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "c90783124e74b0ad4e70db96abc9a717b6d4410e4c0929f94eccbb1bc29f5257"
    },
    "activation": {
@@ -8420,7 +8490,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2990,
     "end_line": 2993,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "0922438e21c73c4e62f8ed9f12e5a406633d549a1d9b18fbc30e22c1f82aae70"
    },
    "activation": {
@@ -8467,7 +8537,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3008,
     "end_line": 3017,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "73454f92b852105e7b3b7bf70dfc4155b293a7b3ed27fb88b8879f62f384fa87"
    },
    "activation": {
@@ -8535,7 +8605,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3019,
     "end_line": 3035,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "e33d846fd054455e67afcf80501b3d23b50d0d3175d73637f65c24e9257c1045"
    },
    "activation": {
@@ -8591,7 +8661,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1142,
     "end_line": 1154,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "2bc6728f1db7c6ba97da9c101480f0f6e7d44baab2cadcf3e2febbceefb71b5f"
    },
    "activation": {
@@ -8638,7 +8708,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1080,
     "end_line": 1091,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "319dfda8d37580a73d7ac5c24e2f972d20b4f425a845cfe61a11f699668081c1"
    },
    "activation": {
@@ -8716,7 +8786,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1156,
     "end_line": 1176,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "9fcb2f66ef892f0de2193b7bc4b8544993d65e149d6cc6a69e0ed2ad1cd70bc9"
    },
    "activation": {
@@ -8798,7 +8868,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1706,
     "end_line": 1712,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "a0dd3c530d1e570ab16046135b4df686466490f9fec93ec51161e40b52a16419"
    },
    "activation": {
@@ -8845,7 +8915,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1714,
     "end_line": 1725,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "b5ee6cd74dff52a05524bcd73b998cab4064eee4a8f2288c1b02cc8e89bed5b3"
    },
    "activation": {
@@ -8899,7 +8969,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1752,
     "end_line": 1761,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "e8c9141682596af207bb5403340ba6297f2fda8353097c8c99138a80ac2e848d"
    },
    "activation": {
@@ -8947,7 +9017,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1741,
     "end_line": 1750,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "6d81e557143c34f63bea4c1fde7a65803a0a3271c68292cb725a8caf39069072"
    },
    "activation": {
@@ -9001,7 +9071,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2719,
     "end_line": 2735,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "d689c261b4fdce2d4c7391a6700f144e58e5e8f4e4c628e7c466cb34f6867a66"
    },
    "activation": {
@@ -9055,7 +9125,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2763,
     "end_line": 2772,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "a35942acc374b961b822e05e2c63e458d6ff9ee16a5516c9146c7af8f60b03ac"
    },
    "activation": {
@@ -9103,7 +9173,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2737,
     "end_line": 2746,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "42e09930dfb6e61479dcc282df3c590b7a7bd4228976c17193798de029faf15c"
    },
    "activation": {
@@ -9159,7 +9229,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2774,
     "end_line": 2792,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "e179bbb14c65ad0f1f1fbfa2c3f8fa463ad428b3ccf04666f8c7030dbecaa3a1"
    },
    "activation": {
@@ -9219,7 +9289,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 190,
     "end_line": 196,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "a71038047fbd1c3908b2a1a2846896492e38fe095e21a6fa4a24e5fd711a8a74"
    },
    "activation": {
@@ -9269,7 +9339,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 198,
     "end_line": 214,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "e99883de3e53ac200173c91470fc0122e1b8f0e36e95d57f85fafeb7fd5787a0"
    },
    "activation": {
@@ -9464,7 +9534,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 216,
     "end_line": 237,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "e6447043f319f68e420efed6437853e39d5d82453cea1e13c92c8d876fd52a9f"
    },
    "activation": {
@@ -9528,7 +9598,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 250,
     "end_line": 263,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "2027675c2b0e2ce1a11dd7859218dd8b87eff2dd20d04b8ada197c5273585e8d"
    },
    "activation": {
@@ -9628,7 +9698,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 239,
     "end_line": 248,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "085de85ec48b6563bb9c2cbf77cb028546eb9c7c096e0fbb16335434ab0f226e"
    },
    "activation": {
@@ -9759,7 +9829,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 300,
     "end_line": 309,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "7d40352b023382aacc7a1b30b408945d8e2d1f6fe270bf70940fa1200c2218c1"
    },
    "activation": {
@@ -9856,7 +9926,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 321,
     "end_line": 332,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "cb82fd91fe8df52f83af52ddd9530f046a02bbbca43c09c39b90018d894c781e"
    },
    "activation": {
@@ -9903,7 +9973,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 311,
     "end_line": 319,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "79db6f07f08255137f4b2a9428b0321310d96e950642cd0df7d32871dd87f681"
    },
    "activation": {
@@ -9943,7 +10013,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2071,
     "end_line": 2085,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "8dd8065d8c37f37ddd736c389437a97951bd39883fe777df98a5b4793581b606"
    },
    "activation": {
@@ -9996,7 +10066,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2087,
     "end_line": 2098,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "05db083fa1fccd2fff642998d6bbb164c1be1c12144b4a3bbccfabcebd991f44"
    },
    "activation": {
@@ -10051,7 +10121,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2100,
     "end_line": 2113,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "ab78830d74df09ccc96bcb13a99e40a1ef37e96b47c9d330ef818e55bafde4a9"
    },
    "activation": {
@@ -10105,7 +10175,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2130,
     "end_line": 2148,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "1668652ec8cc648804143c96bba5e86c014fe8f485b46e63db503eb010b529ea"
    },
    "activation": {
@@ -10230,7 +10300,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3740,
     "end_line": 3753,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "d91f8c0b6bcb3967615977b0699227cfe2ac7fd2e20bd0ecc1bfa1f8b92b2f2f"
    },
    "activation": {
@@ -10301,7 +10371,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3755,
     "end_line": 3763,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "99390578c677087722fe85a92c20a4367cff96bfd01756bb88a80d30d6e0136b"
    },
    "activation": {
@@ -10349,7 +10419,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3782,
     "end_line": 3793,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "d756567e85cdca9f56fb44e68cae2094aa02faa70a9be9013571d1e267d190ca"
    },
    "activation": {
@@ -10397,7 +10467,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3765,
     "end_line": 3780,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "795db8ca7f5911f3039bd71a86ced62ca426a3fd619fd57e055be2fb39e729f0"
    },
    "activation": {
@@ -10466,7 +10536,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3795,
     "end_line": 3824,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "b7da62c0d58fd4a8f475954f58153d3db50d249957635d1c563297ccfc629143"
    },
    "activation": {
@@ -10558,7 +10628,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3403,
     "end_line": 3409,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "428c373d6a1951472a11abd1a9708b486a0a51d75d76e0e97c7a2cad8f623936"
    },
    "activation": {
@@ -10605,7 +10675,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3422,
     "end_line": 3430,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "61809d83594ea5b022afffd60fbf70b9295d5d963c6fff204321b1c521a6e74b"
    },
    "activation": {
@@ -10652,7 +10722,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3411,
     "end_line": 3420,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "aff50af4f15fdcf14e8b90ccde326cbc4b29063f3db6b2c68585fd70c4977640"
    },
    "activation": {
@@ -10712,7 +10782,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3432,
     "end_line": 3454,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "e8c2cda88b460cacba9a4f4a4151dd4b62d11bae31f8c70b6baeddcba6673d35"
    },
    "activation": {
@@ -10772,7 +10842,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3456,
     "end_line": 3485,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "6a8214db6ecda7103e793bca60f6054534e73473544c745ce3ab843f15b18eb0"
    },
    "activation": {
@@ -10845,7 +10915,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2812,
     "end_line": 2816,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "e1385ed1f0f0b27068ac4f42ee43c03870fb7e7ef15fc1d604d8f01120647ed3"
    },
    "activation": {
@@ -10899,7 +10969,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2846,
     "end_line": 2854,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "6cac58ee086f262f92d16e454498caeca6364a39dc0183b42ec0b3e98238e407"
    },
    "activation": {
@@ -10947,7 +11017,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1883,
     "end_line": 1892,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "bf6076e0042d49df801ffd34eaf35d745efdcc65bf8732c803e653d93e5b8a03"
    },
    "activation": {
@@ -10995,7 +11065,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1905,
     "end_line": 1916,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "ef4f8b083fe6fc6e4e712540f80947f216633874cbce8a47e7c8a619ac2fb3b7"
    },
    "activation": {
@@ -11043,7 +11113,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1918,
     "end_line": 1927,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "56a8feb05b95a55ed9a3a0754c52b215dab2a6611f9b0a06c05a252c4575923a"
    },
    "activation": {
@@ -11090,7 +11160,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1894,
     "end_line": 1903,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "de9c9bca502867441cb024c1ddc8d1b012eb3c1f06b8152ea148b920b1d5f8de"
    },
    "activation": {
@@ -11146,7 +11216,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1929,
     "end_line": 1950,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "9e85812a3cbaa4fb42d37e39861812c868b6ac4520d0043793dc34a63f46b26d"
    },
    "activation": {
@@ -11205,7 +11275,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3296,
     "end_line": 3306,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "1404c7f50c55aca31fb6030684f98d329f6496378bf9047914eee766883174c2"
    },
    "activation": {
@@ -11252,7 +11322,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3308,
     "end_line": 3321,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "b34533fe404776b18e0cfc468afac6db71b5004fe8c4af743cc16a5b952330eb"
    },
    "activation": {
@@ -11307,7 +11377,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3323,
     "end_line": 3332,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "7e764dc1470a7ba749d5e7cb2a75eb5ac3aea74398525bf20733ee56f2d1a951"
    },
    "activation": {
@@ -11354,7 +11424,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3334,
     "end_line": 3344,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "2b49ead41642f4b7b7bbc590e0d2e775b93cd81383ee1075c59a97a542c13a14"
    },
    "activation": {
@@ -11415,7 +11485,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3346,
     "end_line": 3372,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "25ea70fb9f752893f551d9e592cd1881de73fb37a337632c6fd6a8c7ee3dcfb0"
    },
    "activation": {
@@ -11460,6 +11530,14 @@
      "ends_if_unconscious": true
     },
     {
+     "type": "size_change",
+     "applies_to": "target",
+     "size": "Huge",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3353",
+     "origin": "reviewed"
+    },
+    {
      "type": "resistance",
      "applies_to": "self",
      "damage_types": [
@@ -11492,7 +11570,35 @@
      "on": "difficult terrain",
      "follows_owner": true,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3346"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3346",
+     "difficult": "hostile"
+    },
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 4,
+      "sides": 8
+     },
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "bludgeoning",
+      "force"
+     ],
+     "deferred": true,
+     "duration": "one_minute",
+     "on": "unarmed strike",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": " on a hit",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3360",
+     "origin": "reviewed"
     }
    ],
    "provenance": {
@@ -11503,7 +11609,7 @@
    "modifier": null,
    "text_sha256": "25ea70fb9f752893f551d9e592cd1881de73fb37a337632c6fd6a8c7ee3dcfb0",
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.crescent_body_integration": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -11515,7 +11621,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1964,
     "end_line": 1989,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "f43cb57b736f04c0f26da1779e31c4a1004ad494bf85bd112bcc2b19924cc35c"
    },
    "activation": {
@@ -11559,12 +11665,6 @@
      "label": "Crescent-Body Integration",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1964",
      "own_turn": true
-    },
-    {
-     "type": "path_passive",
-     "kind": "heron",
-     "role": "integration",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1964"
     }
    ],
    "provenance": {
@@ -11574,7 +11674,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "f43cb57b736f04c0f26da1779e31c4a1004ad494bf85bd112bcc2b19924cc35c",
-   "options": null
+   "options": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.white_wing_crosses_the_reed_field": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -11586,7 +11687,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2026,
     "end_line": 2039,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "dd1f99b16cbc548bcafadc3ca35058ce06f6701dc7f02646d0204f53ba212ca2"
    },
    "activation": {
@@ -11617,12 +11718,6 @@
      "label": "White Wing Crosses the Reed Field",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2026",
      "own_turn": true
-    },
-    {
-     "type": "path_passive",
-     "kind": "heron",
-     "role": "white_wing",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2026"
     }
    ],
    "provenance": {
@@ -11633,7 +11728,7 @@
    "modifier": null,
    "text_sha256": "dd1f99b16cbc548bcafadc3ca35058ce06f6701dc7f02646d0204f53ba212ca2",
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.one_legged_guard": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -11645,7 +11740,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 1991,
     "end_line": 2007,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "c4ca8555ff93df3f6a290a26c79f81f85427e8e25ed8202b27a0e2c212eb8c09"
    },
    "activation": {
@@ -11699,7 +11794,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 2041,
     "end_line": 2055,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "c4ca907df18ce76b60bb513901728907248503bacbcc0cd344cda33bb58f282a"
    },
    "activation": {
@@ -11774,7 +11869,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 826,
     "end_line": 843,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "a21c933b0e443a3865da4219832b54394c21b2d3f802afa788c9aaa02cb0d31b"
    },
    "activation": {

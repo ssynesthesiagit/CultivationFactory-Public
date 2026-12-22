@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "TAL_AXES_HEWING_STRIKE": {
-   "text_sha256": "e3d4eb998d352a4a4ba7bf9cadabece49891e9e73cb5566b6b8a03e3c923e1b1",
+   "text_sha256": "1d080668cfe64d30a106dc25113f7c19294ff795e7d55a92e35d896ef14fe172",
    "options": [
     {
      "effects": [
@@ -13,7 +13,7 @@
         {
          "applies_to": "target",
          "duration": {
-          "kind": "until_start_of_next_turn"
+          "kind": "until_start_of_your_next_turn"
          },
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:33",
          "mark": "Bite",
@@ -37,7 +37,8 @@
          "direction": "away",
          "distance_ft": 10,
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:33",
-         "type": "forced_movement"
+         "type": "forced_movement",
+         "max_size_larger": 1
         }
        ],
        "on_miss": [],
@@ -57,7 +58,8 @@
          "direction": "toward",
          "distance_ft": 5,
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:33",
-         "type": "forced_movement"
+         "type": "forced_movement",
+         "max_size_larger": 1
         }
        ],
        "on_miss": [],
@@ -65,6 +67,35 @@
       }
      ],
      "label": "Hook"
+    },
+    {
+     "label": "Hook: Prone",
+     "effects": [
+      {
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:39"
+          }
+         ],
+         "on_success": [],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:39"
+        }
+       ],
+       "on_miss": [],
+       "type": "attack"
+      }
+     ]
     },
     {
      "effects": [
@@ -146,7 +177,7 @@
    "automation_coverage": "FULL"
   },
   "TAL_AXES_CAST_AXE": {
-   "text_sha256": "c7451d8b4f21821fc00d517a7d55157f4adc19405b8709245c55bc2956657a8a",
+   "text_sha256": "824a6aef90db16fc0aab29f6061339d2acffe3d7521680cd03d837a031f1bee1",
    "options": [
     {
      "label": "Shock Cast",
@@ -160,7 +191,7 @@
          "type": "reaction_denied",
          "applies_to": "target",
          "expires_on": "START_OF_TARGET_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:41"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:42"
         }
        ],
        "on_miss": []
@@ -180,9 +211,9 @@
          "mark": "Bite",
          "applies_to": "target",
          "duration": {
-          "kind": "until_start_of_next_turn"
+          "kind": "until_removed"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:41"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:42"
         }
        ],
        "on_miss": []
@@ -202,7 +233,60 @@
          "applies_to": "target",
          "flat": -10,
          "expires_on": "START_OF_TARGET_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:41"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:42"
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    },
+    {
+     "label": "Turning Cast",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_thrown",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "if_size_at_most",
+         "larger": 1,
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Turning Cast",
+           "chooser": "target",
+           "result": "was hit",
+           "options": [
+            {
+             "label": "Be pushed 5 feet",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "direction": "away",
+               "distance_ft": 5,
+               "applies_to": "target",
+               "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:49"
+              }
+             ]
+            },
+            {
+             "label": "Lose 5 feet of Speed",
+             "effects": [
+              {
+               "type": "speed",
+               "flat": -5,
+               "applies_to": "target",
+               "duration": "until_start_of_your_next_turn",
+               "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:49"
+              }
+             ]
+            }
+           ],
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:49"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:49"
         }
        ],
        "on_miss": []
@@ -214,7 +298,7 @@
     {
      "attack_kind": "cultivation_thrown",
      "count": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:41",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:42",
      "on_hit": [],
      "on_miss": [],
      "origin": "structure",
@@ -244,7 +328,8 @@
     "family": "axe",
     "kind": "thrown",
     "special_attack": true
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew#close_haft_strike": {
    "text_sha256": "62fd1420ec1ee0e4610aa29bce4319ef907af2608d0ce71a12374c253d6ead8b",
@@ -290,13 +375,13 @@
            12
           ]
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:62",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
          "formula": "attack_ability_modifier",
          "type": "damage"
         },
         {
          "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:62",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
          "mark": "Bite",
          "type": "spend_mark"
         },
@@ -304,7 +389,7 @@
          "applies_to": "target",
          "direction": "away",
          "distance_ft": 10,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:62",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
          "type": "forced_movement"
         }
        ],
@@ -355,14 +440,14 @@
            12
           ]
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:62",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
          "formula": "attack_ability_modifier",
          "type": "damage"
         },
         {
          "applies_to": "target",
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:62",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
          "type": "reaction_denied"
         }
        ],
@@ -420,7 +505,7 @@
        ],
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:62",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
        "flat": 0,
        "formula": "attack_ability_modifier",
        "on": "",
@@ -435,7 +520,7 @@
        "direction": "away",
        "distance_ft": 10,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:62",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -449,7 +534,7 @@
        "damage_types": [],
        "distance_ft": 0,
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:62",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
        "flat": 0,
        "formula": "none",
        "on": "if it keeps Bite",
@@ -577,7 +662,7 @@
         "duration": {
          "kind": "until_start_of_next_turn"
         },
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:79"
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:82"
        },
        {
         "type": "if_failed_by",
@@ -589,14 +674,14 @@
           "distance_ft": 5,
           "direction": "away",
           "duration": "instant",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:79"
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:82"
          }
         ],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:79"
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:82"
        }
       ],
       "on_success": [],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:79"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:82"
      }
     ]
    },
@@ -609,7 +694,7 @@
      "direction": "away",
      "distance_ft": 5,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:79",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:82",
      "flat": 0,
      "formula": "none",
      "on": "fails the save by 5 or more",
@@ -658,7 +743,7 @@
         "shield": true,
         "next": false,
         "axe": false,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:54"
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:57"
        }
       ],
       "on_success": [
@@ -668,10 +753,10 @@
         "shield": true,
         "next": true,
         "axe": true,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:54"
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:57"
        }
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:54"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:57"
      }
     ]
    },
@@ -679,7 +764,7 @@
     {
      "ability": "str",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:54",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:57",
      "on_fail": [],
      "on_success": [],
      "origin": "parser",
@@ -688,7 +773,7 @@
     {
      "ability": "str",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:54",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:57",
      "on_fail": [],
      "on_success": [],
      "origin": "parser",
@@ -710,11 +795,11 @@
    },
    "automation_coverage": "FULL",
    "notes": [
-    "Not typed in this row: Bearded Hook (authority/bible/02_aspects_of_the_dao/05_axes.md:53)."
+    "Not typed in this row: Bearded Hook (authority/bible/02_aspects_of_the_dao/05_axes.md:56)."
    ]
   },
   "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#shield_wall_splitter": {
-   "text_sha256": "8705329f9251c64d159efbd1d4b2d9b0bfc7acffdb942896624db2540c86a120",
+   "text_sha256": "58e3fa89b9e3881d44521a038e062f728e5a278dc18e2afc0c154ed6805f5daa",
    "modifier": {
     "cost": [
      [
@@ -749,7 +834,7 @@
        {
         "applies_to": "target",
         "axe": true,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:104",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:107",
         "next": false,
         "shield": true,
         "type": "break_guard"
@@ -760,7 +845,7 @@
      {
       "effects": [
        {
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:104",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:107",
         "type": "rider"
        }
       ],
@@ -823,7 +908,7 @@
       "duration": {
        "kind": "one_minute"
       },
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:94",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:97",
       "mark": "Bite",
       "type": "mark"
      }
@@ -851,7 +936,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:94",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:97",
      "flat": 1,
      "formula": "none",
      "on": "",
@@ -865,7 +950,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:94",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:97",
      "flat": 0,
      "formula": "none",
      "on": "",
@@ -881,7 +966,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:94",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:97",
      "flat": 0,
      "formula": "none",
      "on": "",
@@ -922,7 +1007,7 @@
     "effects": [
      {
       "type": "rider",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:61"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:64"
      },
      {
       "roll_target": {
@@ -940,13 +1025,13 @@
       "ability": "str",
       "on": "the next Strength (Athletics) check you make before the start of your next turn to pull, shove, drag, climb, hold, or break an object connected to that Bite",
       "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:61"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:64"
      }
     ]
    },
    "effects": [
     {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:61",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:64",
      "on": "the next Strength (Athletics) check you make before the start of your next turn to pull, shove, drag, climb, hold, or break an object connected to that Bite",
      "origin": "parser",
      "roll_target": {
@@ -3110,10 +3195,11 @@
       {
        "applies_to": "self",
        "deferred": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:71",
+       "evidence": "gain 1 Devoured Essence when it drops to 0 HP",
        "flat": 1,
        "formula": "none",
-       "type": "gain_resource"
+       "type": "gain_resource",
+       "resource_id": "resource:named.devoured_essence"
       },
       {
        "applies_to": "target",
@@ -3274,7 +3360,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#hell_opens_beneath_the_sect_gate": {
    "text_sha256": "e3fd638245ae0773abb352f8b478bcc8dce3a938807d6a4bc88ae5f4d7f1e6f2",
@@ -4418,7 +4504,7 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "text_sha256": "ed6815a66cd7ada3e6ff6805d73f7dfff7596dd58134b57d811dc89c3ba4d43e",
+   "text_sha256": "f1365f36c66e39585ef96d3332bd7b145ab58e1255b970c86c826589cf908379",
    "effects": []
   },
   "tianxia.talent.disease.plague_bearing_body_bonus_action_1_min_3_cp": {
@@ -5603,7 +5689,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.lunge_thrust_1_turn": {
-   "text_sha256": "99c76045fffd80430e0482c017fba208f08e12590f1554a1746ec73d58c8fd0f",
+   "text_sha256": "8c53290b3ce6c76be72e2891d514ebb9dcfb7f089f413818b18d351193c5502f",
    "effects": [
     {
      "type": "rider",
@@ -5731,7 +5817,7 @@
    "automation_coverage": "FULL"
   },
   "TAL_FENCING_READ_FOE": {
-   "text_sha256": "aa4e97eb88332aaba79aa88bade2525204ad33b0c4c1cd7941c8eee738ebe36d",
+   "text_sha256": "9d53e6ee3c62347c3f6e4940c334bfb1f206f9674b85a5b2ab02cfd26b5ee052",
    "effects": [
     {
      "type": "needle_read_foe",
@@ -5811,14 +5897,14 @@
       ]
      ],
      "formula": "pb",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:56"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:59"
     },
     {
      "type": "reaction_move",
      "applies_to": "self",
      "distance_ft": 5,
      "direction": "away",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:56",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:59",
      "only_if_zero": true
     }
    ],
@@ -5860,14 +5946,14 @@
         ]
        ],
        "formula": "pb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:56"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:59"
       },
       {
        "type": "reaction_move",
        "applies_to": "self",
        "distance_ft": 5,
        "direction": "away",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:56",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:59",
        "only_if_zero": true
       }
      ]
@@ -5909,7 +5995,7 @@
         ]
        ],
        "formula": "pb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:56"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:59"
       },
       {
        "type": "mark",
@@ -5919,7 +6005,7 @@
        "duration": {
         "kind": "until_start_of_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:56"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:59"
       }
      ]
     }

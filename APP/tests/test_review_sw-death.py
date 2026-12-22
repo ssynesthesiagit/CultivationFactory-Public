@@ -239,7 +239,7 @@ def test_world_ending_line_pays_three_cp_and_has_printed_dimensions():
     a=next(a for a in e.action_catalog.values() if 'World-Ending Line' in a.display_name)
     area=a.parameters['typed']['area']
     assert a.range_ft==300
-    assert {key:value for key,value in area.items() if key not in AREA_POLICY_KEYS}=={'shape':'line','size_ft':300,'width_ft':10}
+    assert {key:value for key,value in area.items() if key not in AREA_POLICY_KEYS}=={'shape':'line','size_ft':300,'width_ft':15}
     # Bible: Cultivator's Handbook Areas, Targeting & Friendly Fire
     assert {key:area[key] for key in AREA_POLICY_KEYS}=={
         'recipients':'all','harmful_recipients':'all','harmful_recipient_override':'other_creatures',

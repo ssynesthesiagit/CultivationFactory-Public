@@ -37,10 +37,6 @@
       "block": "mounts",
       "kind": "acrobatic_mount"
     },
-    "tianxia.talent.beastmastery.mount_training": {
-      "block": "mounts",
-      "kind": "mount_training"
-    },
     "tianxia.talent.beastmastery.pack_encirclement_shared_guard": {
       "block": "mounts",
       "kind": "beastback_relay"

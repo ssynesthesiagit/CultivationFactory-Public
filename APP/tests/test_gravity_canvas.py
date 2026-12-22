@@ -125,7 +125,7 @@ def test_a_set_made_while_a_grapple_holds_the_speed_at_zero_is_still_the_set_onc
 def test_gravity_domains_save_is_a_start_of_turn_trigger_of_its_zone_not_a_cast_time_effect():
     bundle, engine = _gravity()
     typed = _row(bundle, "Gravity Domain")["parameters"]["typed"]
-    assert [e["type"] for e in typed["effects"]] == ["zone", "disadvantage", "forced_movement"]  # no top-level save, no top-level Speed
+    assert [e["type"] for e in typed["effects"]] == ["zone"]  # no top-level save, no top-level Speed
     [trigger] = [t for t in typed["zone_spec"]["triggers"] if any(e["type"] == "save" for e in t["effects"])]
     assert trigger["on"] == ["start"] and trigger["who"] == "hostile"  # "When a hostile creature starts its turn inside the Domain"
     [save] = trigger["effects"]
@@ -133,20 +133,20 @@ def test_gravity_domains_save_is_a_start_of_turn_trigger_of_its_zone_not_a_cast_
 
     foe = engine.state.actors[FOE]
     _cast(engine, "Gravity Domain")
-    assert not _events(engine, "SAVE_ROLLED", "MODIFIER_APPLIED")  # nothing at the moment of casting
+    assert not _events(engine, "SAVE_ROLLED")  # nothing at the moment of casting
     assert engine._effective_speed(foe) == 30 and not _speed_modifiers(foe)
 
 
-def test_the_domain_never_speeds_a_foe_up_and_turn_after_turn_does_not_stack():
+def test_the_domain_never_changes_a_foes_speed_turn_after_turn():
     _, engine = _gravity(FAILS)
     foe = engine.state.actors[FOE]
+    foe.maximum_hp = foe.current_hp = 200
     _cast(engine, "Gravity Domain")
     for _ in range(3):
         _foes_turn(engine)
-        assert engine._effective_speed(foe) == 10 and len(_speed_modifiers(foe)) == 1
+        assert engine._effective_speed(foe) == 30 and not _speed_modifiers(foe)  # 31_gravity.md prints no Speed change for enemies
         engine.end_turn()  # its turn ends: the caster's comes round again, then the foe's
         assert engine.state.current_actor_id == ME
-        assert all(value <= 0 for value, _ in _speed_modifiers(foe))  # never faster than its own 30
 
 
 # ---- World as Canvas's cutting ground (39_ink.md) --------------------------------------------------------------------------

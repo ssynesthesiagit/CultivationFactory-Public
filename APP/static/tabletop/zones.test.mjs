@@ -451,15 +451,14 @@ test('the tooltip says what the ground does to you (owner 2026-09-27)', () => {
   const asFoe = zoneTooltip(ash, zoneLook(ash), {round: 1, foe: true}).lines;
   assert.ok(asFoe.includes('Difficult terrain for you'));
   assert.ok(asFoe.some(line => line.startsWith('Soot in the Lungs: Entering it or starting a turn in it (you')
-    && line.includes('Constitution save DC 16: It can\'t take Reactions on a failure')
-    && line.includes("It can't take Reactions on a failure")
+    && line.includes('Constitution save DC 16: A Smothered creature cannot take Reactions')
     && line.includes("take Reactions on a success")));
   assert.ok(asFoe.some(line => line.startsWith('Moving more than 10 ft through it (you') && line.includes('take Reactions')));
   const asOwner = zoneTooltip(ash, zoneLook(ash), {round: 1, foe: false}).lines;
   assert.ok(asOwner.includes('Difficult terrain for your foes (not you)'));
   assert.equal(effectText([{type: 'damage', dice: {count: 2, sides: 6}, damage_types: ['fire']}, {type: 'condition', condition: 'burning'}]),
-    "2d6 fire damage, it is on fire: it takes Fire damage at the start of each of its turns for the effect's duration."
-    + " It or an adjacent creature can use an Action to extinguish one Burn.");
+    "2d6 fire damage, The target takes Fire damage equal to the creator's PB at the start of each of its turns until the start of the creator's next turn"
+    + " (or until extinguished as an Action/submersion if longer).");
   assert.equal(effectText([{type: 'damage', formula: 'pb', damage_types: ['slashing']}], {pb: 4}), '4 slashing damage');
 });
 

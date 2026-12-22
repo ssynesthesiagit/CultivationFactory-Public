@@ -11,7 +11,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3630,
     "end_line": 3641,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "b0000585616458bca9ff3aaf5229d3c21bef59d9771727512215bc8246459c29"
    },
    "activation": {
@@ -139,7 +139,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3643,
     "end_line": 3654,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "85d577bab422e2bed2bf7869ef9ac294d9addfb070501b5109e3cc7a9be4c016"
    },
    "activation": {
@@ -243,7 +243,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 3656,
     "end_line": 3667,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "ccc6152ae729b1666c895fa436b020ce78da26843317ab8865dcaae08eddb007"
    },
    "activation": {
@@ -684,7 +684,8 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:4748",
-           "origin": "model_v2"
+           "origin": "model_v2",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": [
@@ -3500,7 +3501,8 @@
        "duration": {
         "kind": "until_start_of_next_turn"
        },
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5738"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5738",
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ]
     }
@@ -4138,7 +4140,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 591,
     "end_line": 603,
-    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
     "text_sha256": "f7584e9e39bc37a2e2230b960405ddbc26b0d3664878698c8729cf5730956766"
    },
    "activation": {
@@ -4644,7 +4646,8 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6494",
-           "origin": "model_v2"
+           "origin": "model_v2",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": [
@@ -5128,25 +5131,6 @@
    "text_sha256": "0cae1cb9886d1530ffe12ee0fe8a17bca152cffffb8b4658d2f04ec3e4e85c90",
    "effects": [
     {
-     "type": "candle_lantern",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3330",
-     "dice": {
-      "count": 10,
-      "count_formula": null,
-      "sides": 10,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "damage_types": [
-      "psychic",
-      "fire",
-      "necrotic"
-     ],
-     "formula": "key_ability_modifier",
-     "flat": 0
-    },
-    {
      "type": "zone",
      "follows_owner": true,
      "triggers": [],
@@ -5209,7 +5193,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.halo_eater.feature.taste_the_radiance": {
    "text_sha256": "a2398e66753e58b14e8c5030a81c4ebeafaf6049494775fb535cfd3f32959e86",
@@ -5319,7 +5304,7 @@
         "type": "reaction_denied",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_next_turn"
+         "kind": "until_end_of_your_next_turn"
         },
         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5923"
        },
@@ -5329,7 +5314,7 @@
         "flat": 0,
         "halved": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
+         "kind": "until_end_of_your_next_turn"
         },
         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5923"
        },
@@ -5371,7 +5356,8 @@
         "duration": {
          "kind": "until_start_of_next_turn"
         },
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5923"
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5923",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
        }
       ],
       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5923"

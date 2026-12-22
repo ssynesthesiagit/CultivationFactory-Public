@@ -10,6 +10,47 @@
      "count": 1,
      "on_hit": [
       {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "bludgeoning"
+       ],
+       "formula": "key_ability_modifier",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:35",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      },
+      {
        "type": "mark",
        "applies_to": "target",
        "mark": "Thread Line",
@@ -34,6 +75,47 @@
        "count": 1,
        "on_hit": [
         {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "bludgeoning"
+         ],
+         "formula": "key_ability_modifier",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:35",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         }
+        },
+        {
          "type": "mark",
          "applies_to": "target",
          "mark": "Thread Line",
@@ -47,25 +129,7 @@
          "applies_to": "target",
          "distance_ft": 5,
          "direction": "toward",
-         "max_size_larger": 0,
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
-        },
-        {
-         "type": "save",
-         "applies_to": "target",
-         "ability": "str",
-         "min_size_larger": 1,
-         "duration": "instant",
-         "on_fail": [
-          {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "distance_ft": 5,
-           "direction": "toward",
-           "duration": "instant"
-          }
-         ],
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
         }
        ],
@@ -84,6 +148,47 @@
        "count": 1,
        "on_hit": [
         {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "bludgeoning"
+         ],
+         "formula": "key_ability_modifier",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:35",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         }
+        },
+        {
          "type": "mark",
          "applies_to": "target",
          "mark": "Thread Line",
@@ -96,104 +201,7 @@
          "type": "speed",
          "applies_to": "target",
          "flat": -5,
-         "distance_ft": 10,
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
-        }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32",
-       "origin": "structure"
-      }
-     ]
-    },
-    {
-     "label": "Guide",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_ranged",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "mark",
-         "applies_to": "target",
-         "mark": "Thread Line",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
-        }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32",
-       "origin": "structure"
-      }
-     ]
-    },
-    {
-     "label": "Trip",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_ranged",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "mark",
-         "applies_to": "target",
-         "mark": "Thread Line",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
-        },
-        {
-         "type": "save",
-         "applies_to": "target",
-         "ability": "dex",
-         "max_size_larger": 1,
-         "duration": "instant",
-         "on_fail": [],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
-        }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32",
-       "origin": "structure"
-      }
-     ]
-    },
-    {
-     "label": "Disarm",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_ranged",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "mark",
-         "applies_to": "target",
-         "mark": "Thread Line",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
-        },
-        {
-         "type": "save",
-         "applies_to": "target",
-         "ability": "str",
-         "duration": "instant",
-         "on_fail": [
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "condition": "disarmed",
-           "duration": "instant"
-          }
-         ],
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
         }
        ],
@@ -233,10 +241,10 @@
    "target": {
     "text": "One creature, object, weapon, surface, or unattended item within range."
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "THREAD_BASE_THREADED_STRIKE": {
-   "text_sha256": "92dd2dd6bc5f5ff484baaff96200bc6ae3319b7953b44de6af796f8a512a611e",
+   "text_sha256": "dbab22a5721f5d608d6891df165dbf8b9bbe5620df0cd795717522a6cbe9a2f4",
    "effects": [],
    "modifier": {
     "effects": [],
@@ -548,32 +556,28 @@
       "label": "Weapon Hand",
       "effects": [
        {
-        "type": "bind_limb",
+        "type": "disadvantage",
         "applies_to": "target",
-        "mode": "hand",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:69"
+        "on": "attack rolls",
+        "duration": "until_end_of_next_turn",
+        "roll_target": {
+         "kind": "attack",
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        }
        }
       ]
      },
      {
-      "label": "Footwork",
+      "label": "Foot",
       "effects": [
        {
-        "type": "bind_limb",
+        "type": "speed",
         "applies_to": "target",
-        "mode": "footwork",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:69"
-       }
-      ]
-     },
-     {
-      "label": "Tail or Balance",
-      "effects": [
-       {
-        "type": "bind_limb",
-        "applies_to": "target",
-        "mode": "balance",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:69"
+        "flat": -15,
+        "duration": "until_end_of_next_turn"
        }
       ]
      },
@@ -581,10 +585,37 @@
       "label": "Wing",
       "effects": [
        {
-        "type": "bind_limb",
+        "type": "speed",
         "applies_to": "target",
-        "mode": "wing",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:69"
+        "flat": -20,
+        "duration": "until_end_of_next_turn",
+        "movement_mode": "fly"
+       }
+      ]
+     },
+     {
+      "label": "Tail or Balance",
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "save",
+         "abilities": [
+          "DEX"
+         ],
+         "preview": {
+          "kind": "save",
+          "group": "dexterity saving throws"
+         },
+         "inside": {
+          "saves": [
+           "DEX"
+          ]
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "Dexterity saving throws",
+        "duration": "until_end_of_next_turn"
        }
       ]
      }
@@ -606,13 +637,14 @@
    "range": null,
    "area": null,
    "target": null,
-   "text_sha256": "6ea78c984237751a9e164f3a6ca105a0f63b0fe073c1e68cf236ac135815f3af",
+   "text_sha256": "0bf65f755865dc26807eacc1dcafb55e26d3e66094f413f4ab9d1511abd2def7",
    "options": null,
    "use_limit": null,
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "min_cl": null
+   "min_cl": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#counter_archer_s_breath": {
    "text_sha256": "d98eff959a02b4c5b45919ec24ea0903282d8f4693952c054df1e46d3770d4c0",
@@ -1733,59 +1765,46 @@
      "type": "menu",
      "id": "mountain_ore_dictate",
      "name": "Mountain-Ore Dictate",
-     "label": "Choose one effect when you create the area",
+     "label": "Raise the wall or crush the area",
      "count": 1,
      "cast_only": true,
      "options": [
-      "Pull toward the center",
-      "Buried iron edges",
-      "Mineral ribs (half cover)",
-      "Lock a mechanism"
+      "Metal fortress wall",
+      "Collapsing iron pillars"
      ],
      "default": [
-      "Buried iron edges"
+      "Collapsing iron pillars"
      ],
-     "gm": {
-      "Mineral ribs (half cover)": "Mountain-Ore Dictate: temporary metal/mineral ribs grant half cover to creatures of your choice (the table has no cover marker).",
-      "Lock a mechanism": "Mountain-Ore Dictate: lock one non-artifact metal gate, chain, bridge, portcullis, or mechanism in place until the duration ends."
-     },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:102"
     },
     {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:102"
-    },
-    {
-     "type": "gm",
-     "menu": "mountain_ore_dictate",
-     "option": "Pull toward the center",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:102"
-    },
-    {
-     "recipient_text": "cause buried iron and mineral edges to deal **4d8 Piercing damage** to enemies who fail Dexterity saves;",
      "type": "save",
-     "applies_to": "enemies_in_area",
      "ability": "dex",
-     "duration": "instant",
-     "menu": "mountain_ore_dictate",
-     "option": "Buried iron edges",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:102",
+     "dc": "technique_save_dc",
      "on_fail": [
       {
        "type": "damage",
        "applies_to": "target",
+       "damage_types": [
+        "bludgeoning"
+       ],
        "dice": {
         "count": 11,
         "sides": 10
-       },
-       "damage_types": [
-        "piercing"
-       ],
-       "duration": "instant"
+       }
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "restrained",
+       "duration": "until_end_of_your_next_turn"
       }
      ],
-     "on_success": []
+     "on_success": [],
+     "applies_to": "enemies_in_area",
+     "menu": "mountain_ore_dictate",
+     "option": "Collapsing iron pillars",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:102"
     }
    ],
    "options": null,
@@ -1816,11 +1835,11 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "until_end_of_next_turn",
-    "amount": null,
+    "kind": "instant",
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.metal.core_metal_supremacy#metal_body_formation": {
    "text_sha256": "f5f20d200be59123c94a16e70bbcf7e20ee6d086a42a933986c73af7d8de1232",

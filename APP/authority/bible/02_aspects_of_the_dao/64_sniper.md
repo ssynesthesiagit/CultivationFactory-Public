@@ -118,6 +118,16 @@ Glowing sight-lines map every exposed angle across 120 feet:
 You release one impossible causal line across a mile of sky toward a target whose exact location you know:
 - Ignores **all Cover (including Total Cover)**, wind wards, non-Secret Barriers, and Resistance to Piercing/Force; rolls with **Advantage** (plus *Deadly Aim* reroll).
 - **Hit:** Deal **`19d10 + weapon damage`** Piercing/Force and force a Constitution saving throw: on a fail, the target is **Stunned** until the end of your next turn, loses Concentration, and cannot heal or teleport until the end of your next turn (on a save, half of any non-weapon extra secondary effect: loses Reactions and Concentration saves at Disadvantage). Against a siege engine, exposed Formation core, or gate-mechanism, shatters or disables it cleanly.
+- **Decisive Lines:** On a hit, also apply **three different Decisive Lines** (on a miss, pick one Decisive Line other than *Line Through the Heart* and apply it if the target fails the relevant save or opposed check; subject to artifact and major-villain limits):
+  - **Line Through the Heart:** Target makes a Constitution save; on a fail, it drops to **0 HP** if its remaining HP is half its maximum HP or less.
+  - **Line Through the Hand:** Target drops one held item, weapon, command implement, talisman, seal, or focus (protected items require winning an opposed Cultivation Check).
+  - **Line Through the Foot:** Target's Speed drops to **0** and it cannot teleport until the end of its next turn.
+  - **Line Through the Breath:** Target cannot speak, chant, roar, supply Verbal components, or use breath-keyed techniques until the end of its next turn.
+  - **Line Through the Eye:** Target is **Blinded** until the end of its next turn, and invisibility or ordinary concealment offers it no protection against you for **1 minute**.
+  - **Line Through the Formation:** Suppress one exposed formation anchor, ward node, barrier segment, domain focus, siege engine part, or command device until the end of your next turn.
+  - **Line Through the Technique:** End one non-Secret ongoing effect on the target whose rank is no higher than your PB (otherwise win an opposed Cultivation Check).
+  - **Line Through the Command:** One order, command aura, battlefield signal, prepared reaction, or commanded servant sequence from the target fails or is delayed until the end of its next turn.
+  - **Line Through the Escape:** If the target tries to move, teleport, or be carried away before the end of its next turn, use your Reaction to force a Charisma save or cancel that movement.
 
 ---
 

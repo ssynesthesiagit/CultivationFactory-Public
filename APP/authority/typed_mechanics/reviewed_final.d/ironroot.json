@@ -265,7 +265,7 @@
    }
   },
   "TAL_DEATH_ROUSE_LESSER_DEAD": {
-   "text_sha256": "77963c2eed582dc39f26fae98f9ab685d1f3769413aebb74a421eea1109f92e2",
+   "text_sha256": "a10435d50c824ba6dd7f84291d73823a49de08965ed4e65d2addbb53a81eb09c",
    "effects": [],
    "activation": {
     "economy": "ritual",

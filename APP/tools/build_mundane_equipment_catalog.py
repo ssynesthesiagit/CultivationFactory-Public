@@ -86,7 +86,7 @@ WEAPON_PROFICIENCY = {
     "tianxia.mortal.weapon.tie_bian": ("martial", "Martial melee"),
     "tianxia.mortal.weapon.tie_chi": ("simple", "Simple or martial melee"),
     "tianxia.mortal.weapon.tie_jian": ("martial", "Martial melee"),
-    "tianxia.mortal.weapon.tong_zhu": ("simple", "Simple ranged"),
+    "tianxia.mortal.weapon.tong_zhu": ("exotic", "Exotic ranged"),
     "tianxia.mortal.weapon.xi_jian": ("martial", None),
     "tianxia.mortal.weapon.yue": ("martial", None),
     "tianxia.mortal.weapon.yue_ya_chan": ("exotic", "Exotic martial melee"),

@@ -1,5 +1,5 @@
 // Presentation only. Shared by table, sheet and map editor; no fight state writes.
-import {RESOURCE_RULES} from "./newcomer-data.js?v=mfocustip1";
+import {RESOURCE_RULES} from "./newcomer-data.js?v=olddata1";
 import {suppressNativeTooltip} from "./hovercard.js?v=barheight-3";
 
 // Summaries of owner rules_text.json: source ids below are documentation, not

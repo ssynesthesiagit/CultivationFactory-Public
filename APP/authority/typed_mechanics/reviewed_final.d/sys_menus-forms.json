@@ -98,8 +98,7 @@
       "Enemies have Disadvantage on Wisdom saves"
      ],
      "gm": {
-      "Enemies have Disadvantage on attacks beyond 15 feet": "The table has no attack-range Disadvantage rule; the GM applies it.",
-      "Allies regain PB HP and clear Frightened at the start of their turns": "Heal PB HP and clear Frightened at turn start (GM applies it)."
+      "Enemies have Disadvantage on attacks beyond 15 feet": "The table has no attack-range Disadvantage rule; the GM applies it."
      },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:129",
      "origin": "sys_menus_forms"
@@ -145,6 +144,39 @@
           }
          },
          "reading": "Enemies inside the World of Dreams have Disadvantage on Wisdom saves."
+        }
+       ]
+      },
+      {
+       "menu": "world_of_dreams",
+       "option": "Allies regain PB HP and clear Frightened at the start of their turns",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "ally",
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "pb",
+           "damage_types": [],
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:137",
+           "origin": "reviewed"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "frightened",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:137",
+           "origin": "reviewed"
+          }
+         ],
+         "id": "tianxia.talent.dreams.world_of_dreams:repose",
+         "name": "World of Dreams: allies restored"
         }
        ]
       }
@@ -219,7 +251,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_SWORD_SEVERING_FATE": {
    "text_sha256": "2188d1db0cc6add05764969f437c0447286f5a087161473b0310e50ccb221384",
@@ -417,18 +449,8 @@
      ],
      "on_miss": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 7,
-        "sides": 10
-       },
-       "damage_types": [
-        "slashing",
-        "force"
-       ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:107"
+       "type": "half_damage",
+       "applies_to": "target"
       },
       {
        "type": "reaction_denied",
@@ -490,14 +512,14 @@
    "cost": [
     [
      {
-      "amount": 12,
+      "amount": 10,
       "amount_formula": null,
       "resource": "cp"
      }
     ],
     [
      {
-      "amount": 12,
+      "amount": 10,
       "amount_formula": null,
       "resource": "stamina"
      }
@@ -515,161 +537,81 @@
    "effects": [
     {
      "type": "rider_choose_area_recipients",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
-     "origin": "reviewed"
+     "origin": "reviewed",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117"
     },
     {
      "type": "menu",
      "id": "strip_the_battlefield_bare",
      "name": "Strip the Battlefield Bare",
-     "label": "Choose two (Failed Save) or one (Successful Save)",
+     "label": "Choose two (Failed Save)",
      "count": 2,
      "cast_only": true,
      "options": [
-      "Give it the Prone condition",
-      "Reduce each of its Speeds to 0 until the end of your next turn",
-      "Prevent it from taking Reactions until the end of your next turn",
-      "Apply Exploited Opening",
-      "Steal one accessible held or worn object",
-      "Suppress one ordinary Stance, Guard, or comparable temporary martial effect until the end of your next turn"
+      "Lose one held item",
+      "Fall Prone",
+      "Speed 0 until the end of your next turn",
+      "No Reactions until the end of your next turn",
+      "6d10 Slashing or Bludgeoning damage"
      ],
      "default": [
-      "Give it the Prone condition",
-      "Reduce each of its Speeds to 0 until the end of your next turn"
+      "Fall Prone",
+      "Speed 0 until the end of your next turn"
      ],
-     "success_options": [
-      "Give it the Prone condition",
-      "Reduce each of its Speeds to 0 until the end of your next turn",
-      "Prevent it from taking Reactions until the end of your next turn",
-      "Apply Exploited Opening"
-     ]
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117"
     },
     {
      "type": "save",
-     "applies_to": "enemies_in_area",
      "ability": "dex",
      "dc": "technique_save_dc",
      "on_fail": [
       {
        "type": "condition",
        "applies_to": "target",
-       "condition": "prone",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
+       "condition": "disarmed",
        "menu": "strip_the_battlefield_bare",
-       "option": "Give it the Prone condition"
+       "option": "Lose one held item"
       },
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "becomes": 0,
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
-       "menu": "strip_the_battlefield_bare",
-       "option": "Reduce each of its Speeds to 0 until the end of your next turn"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
-       "menu": "strip_the_battlefield_bare",
-       "option": "Prevent it from taking Reactions until the end of your next turn"
-      },
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "distance_ft": 20,
-       "direction": "away",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
-       "max_size_cells": 3,
-       "menu": "strip_the_battlefield_bare",
-       "option": "Move it up to 20 feet along the ground if it is Huge or smaller"
-      },
-      {
-       "type": "exploited_opening",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
-       "menu": "strip_the_battlefield_bare",
-       "option": "Apply Exploited Opening"
-      },
-      {
-       "type": "gm",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
-       "menu": "strip_the_battlefield_bare",
-       "option": "Steal one accessible held or worn object"
-      },
-      {
-       "type": "gm",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
-       "menu": "strip_the_battlefield_bare",
-       "option": "Suppress one ordinary Stance, Guard, or comparable temporary martial effect until the end of your next turn"
-      }
-     ],
-     "on_success": [
       {
        "type": "condition",
        "applies_to": "target",
        "condition": "prone",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
        "menu": "strip_the_battlefield_bare",
-       "option": "Give it the Prone condition",
-       "menu_success": true
+       "option": "Fall Prone"
       },
       {
        "type": "speed",
        "applies_to": "target",
        "becomes": 0,
        "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
        "menu": "strip_the_battlefield_bare",
-       "option": "Reduce each of its Speeds to 0 until the end of your next turn",
-       "menu_success": true
+       "option": "Speed 0 until the end of your next turn"
       },
       {
        "type": "reaction_denied",
        "applies_to": "target",
        "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
        "menu": "strip_the_battlefield_bare",
-       "option": "Prevent it from taking Reactions until the end of your next turn",
-       "menu_success": true
+       "option": "No Reactions until the end of your next turn"
       },
       {
-       "type": "forced_movement",
+       "type": "damage",
        "applies_to": "target",
-       "distance_ft": 20,
-       "direction": "away",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
-       "max_size_cells": 3,
+       "damage_types": [
+        "slashing",
+        "bludgeoning"
+       ],
+       "dice": {
+        "count": 6,
+        "sides": 10
+       },
        "menu": "strip_the_battlefield_bare",
-       "option": "Move it up to 20 feet along the ground if it is Huge or smaller",
-       "menu_success": true
-      },
-      {
-       "type": "exploited_opening",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
-       "menu": "strip_the_battlefield_bare",
-       "option": "Apply Exploited Opening",
-       "menu_success": true
-      },
-      {
-       "type": "gm",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
-       "menu": "strip_the_battlefield_bare",
-       "option": "Steal one accessible held or worn object",
-       "menu_success": true
-      },
-      {
-       "type": "gm",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117",
-       "menu": "strip_the_battlefield_bare",
-       "option": "Suppress one ordinary Stance, Guard, or comparable temporary martial effect until the end of your next turn",
-       "menu_success": true
+       "option": "6d10 Slashing or Bludgeoning damage"
       }
      ],
+     "on_success": [],
+     "applies_to": "enemies_in_area",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:117"
     }
    ],
@@ -712,7 +654,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.the_fist_that_taught_heaven_to_flinch_single_target_martial_execution": {
    "text_sha256": "8768202288e578b27cfb744506c8a781e05ce6744ce9459ab08f5d455f07eb8d",
@@ -720,7 +663,7 @@
     {
      "applies_to": "self",
      "duration": "next_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:149",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153",
      "on": "the next attack roll",
      "roll_target": {
       "kind": "attack",
@@ -737,13 +680,13 @@
       "thunder",
       "force"
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:149",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153",
      "type": "ignore_resistance"
     },
     {
      "attack_kind": "unarmed",
      "count": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:149",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153",
      "on_hit": [
       {
        "applies_to": "target",
@@ -756,14 +699,14 @@
         "count": 19,
         "sides": 10
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:149",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153",
        "on_hit_bonus": null,
        "type": "extra_damage"
       },
       {
        "ability": "con",
        "dc": "technique_save_dc",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:149",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153",
        "on_fail": [
         {
          "type": "condition",
@@ -776,7 +719,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "special",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:149"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153"
         },
         {
          "type": "repeat_save",
@@ -785,7 +728,7 @@
           "stunned"
          ],
          "count": "1",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:149"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153"
         }
        ],
        "on_success": [],
@@ -803,7 +746,7 @@
        "on": "",
        "duration": "instant",
        "direction": "away",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:149"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153"
       }
      ],
      "on_miss": [
@@ -819,7 +762,7 @@
        "on": "",
        "duration": "instant",
        "direction": "away",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:149"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153"
       }
      ],
      "strike_with": "unarmed",
@@ -1051,9 +994,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 140,
-    "end_line": 140,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 144,
+    "end_line": 144,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "bf9c514a891ef87146a84688156752f79e4a0c7a247f1a8ea3b58ee5126a670f"
    },
    "activation": {
@@ -1079,31 +1022,10 @@
    },
    "effects": [
     {
-     "cast_only": true,
-     "count": 3,
-     "default": [
-      "Leg Seal",
-      "Breath Seal",
-      "Voice Seal"
-     ],
-     "id": "nine_bell_seals",
-     "label": "Choose three seals (Failed Save) or one (Successful Save)",
-     "name": "Nine-Bell Meridian Palm",
-     "options": [
-      "Arm Seal",
-      "Leg Seal",
-      "Breath Seal",
-      "Voice Seal"
-     ],
-     "type": "menu"
-    },
-    {
      "attack_kind": "unarmed",
      "count": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:140",
      "on_hit": [
       {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:140",
        "type": "damage",
        "weapon_damage": true
       },
@@ -1117,90 +1039,65 @@
         "count": 6,
         "sides": 10
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:140",
-       "on_hit_bonus": null,
        "type": "extra_damage"
       },
       {
+       "type": "save",
        "ability": "con",
        "dc": "technique_save_dc",
-       "disadvantage_if_marked": "Opened",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:140",
        "on_fail": [
         {
+         "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "one_minute",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:140",
-         "menu": "nine_bell_seals",
-         "name": "Meridian-Sealing Palm seals",
-         "parts": {
-          "Arm Seal": {},
-          "Breath Seal": {
-           "next_concentration": "DISADVANTAGE",
-           "rule": {
-            "no_reactions": true
-           }
-          },
-          "Leg Seal": {
-           "speed": -15
-          },
-          "Voice Seal": {
-           "companions": [
-            "silenced"
-           ]
+         "duration": "until_end_of_your_next_turn"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "becomes": 0,
+         "duration": "until_end_of_your_next_turn"
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "attack rolls",
+         "duration": "until_end_of_your_next_turn",
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
           }
-         },
-         "repeat_save": {
-          "ability": "con",
-          "choice": true,
-          "ends": "one"
-         },
-         "type": "affliction"
+         }
         }
        ],
        "on_success": [
         {
+         "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_end_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:140",
-         "menu": "nine_bell_seals",
-         "menu_success": true,
-         "name": "Meridian-Sealing Palm seals",
-         "parts": {
-          "Arm Seal": {},
-          "Breath Seal": {
-           "next_concentration": "DISADVANTAGE",
-           "rule": {
-            "no_reactions": true
-           }
-          },
-          "Leg Seal": {
-           "speed": -15
-          },
-          "Voice Seal": {
-           "companions": [
-            "silenced"
-           ]
-          }
-         },
-         "type": "affliction"
+         "duration": "until_end_of_your_next_turn"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "halved": true,
+         "duration": "until_end_of_your_next_turn"
         }
-       ],
-       "type": "save"
+       ]
       }
      ],
-     "on_miss": [],
      "strike_with": "unarmed",
-     "type": "attack"
+     "type": "attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:144"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "text_sha256": "bf9c514a891ef87146a84688156752f79e4a0c7a247f1a8ea3b58ee5126a670f"
+   "text_sha256": "bf9c514a891ef87146a84688156752f79e4a0c7a247f1a8ea3b58ee5126a670f",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.brute.soul_sunder_manhandle": {
    "text_sha256": "f256f13c6c2fbfce1c5bb74ceaa68a2b629a0ac90cd5591118f944b3947be862",
@@ -1279,12 +1176,12 @@
      "attack_kind": "unarmed",
      "count": 1,
      "strike_with": "unarmed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:142",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:146",
      "on_hit": [
       {
        "type": "damage",
        "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:142"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:146"
       },
       {
        "type": "mark",
@@ -1294,7 +1191,7 @@
         "kind": "minutes",
         "amount": 1
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:142"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:146"
       }
      ],
      "on_miss": [],
@@ -1325,7 +1222,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step#meridian_cutting_strike": {
    "text_sha256": "39882f5f1104685f8a92f50d1d2f1467bc555e36a68c449da0e70fe663439b2d",
@@ -1661,9 +1559,20 @@
        "type": "condition",
        "condition": "flustered",
        "applies_to": "target",
-       "duration": "until_start_of_next_turn",
+       "duration": "until_start_of_your_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:49",
        "origin": "sys_menus_forms"
+      },
+      {
+       "type": "next_d20_mode",
+       "applies_to": "target",
+       "mode": "DISADVANTAGE",
+       "kinds": [
+        "attack",
+        "check"
+       ],
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:22"
       },
       {
        "roll_target": {
@@ -1686,7 +1595,7 @@
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": "until_start_of_next_turn",
+       "duration": "until_start_of_your_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:49",
        "origin": "sys_menus_forms"
       }
@@ -2151,11 +2060,24 @@
        "type": "condition",
        "condition": "flustered",
        "applies_to": "target",
-       "duration": "until_start_of_next_turn",
+       "duration": "until_start_of_your_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:67",
        "origin": "sys_menus_forms",
        "menu": "absurd_agreement",
        "option": "It becomes Flustered"
+      },
+      {
+       "type": "next_d20_mode",
+       "applies_to": "target",
+       "mode": "DISADVANTAGE",
+       "kinds": [
+        "attack",
+        "check"
+       ],
+       "duration": "until_start_of_your_next_turn",
+       "menu": "absurd_agreement",
+       "option": "It becomes Flustered",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:22"
       },
       {
        "type": "condition",
@@ -2221,7 +2143,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

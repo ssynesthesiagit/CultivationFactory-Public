@@ -19,7 +19,7 @@
       [
        5,
        9,
-       3,
+       4,
        8
       ],
       [
@@ -428,7 +428,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.unmaking.core_unraveling_execution#execution_through_the_fault": {
    "text_sha256": "90403566d0f2671878717c83a7b122a07c2e7c63ae6ca9d1449ecc8467e262cd",
@@ -478,9 +478,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 68,
-    "end_line": 68,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 71,
+    "end_line": 71,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "4befc8650499cb6d6738d78a47f18656dff89c84f5e8af48c10c053be2d82ceb"
    },
    "activation": {
@@ -513,16 +513,16 @@
      "attack_kind": "unarmed",
      "count": 1,
      "strike_with": "unarmed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:68",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:71",
      "on_hit": [
       {
        "type": "damage",
        "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:68"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:71"
       },
       {
        "type": "iron_form_on_hit",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:68"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:71"
       }
      ],
      "on_miss": []

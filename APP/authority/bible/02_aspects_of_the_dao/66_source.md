@@ -18,7 +18,7 @@
 ## Core Source Rules
 
 - **Mineral Surface & Source Token:** Earth, stone, cave floors, brick, tile, jade, ore, crystal, or metal-rich ground counts as a **Mineral Surface** (wood decks, snow, and open air do not unless a carried **Source Token**—jade shard, ore rod, spirit-stone compass—explicitly bridges a talent).
-- **Source Seals:** Condensed vein Qi placed on mineral objects, stone/metal doors, coffin-stones, or 5-foot mineral squares (lasts 1 minute; maintain up to **`PB`** at once). Choose one mode when placing: **Stillness Seal** (Advantage/stabilize against discharge or cracking), **Warning Seal** (chimes/flashes to you if disturbed within 120 ft), or **Reading Seal** (`+PB` on checks to inspect or safely cut it).
+- **Source Seals:** Condensed vein Qi placed on mineral objects, stone/metal doors, coffin-stones, or 5-foot mineral squares (lasts 1 minute; maintain up to **`PB`** at once). Choose one mode when placing: **Stillness Seal** (Advantage/stabilize against discharge or cracking), **Warning Seal** (chimes/flashes to you if disturbed within 120 ft), **Reading Seal** (`+PB` on checks to inspect or safely cut it), or **Fetter Seal** (5-ft mineral square only; the first time a chosen creature enters or starts its turn there before the seal ends, you may end the seal to trim its Speed by **10 feet** until the end of that turn).
 - **Niche Clarity:** Way of the Source excels at **appraisal, mine/tomb survival, anti-teleportation/ground-pinning control on mineral ground, and sealing dangerous relics**—without replacing Earth terrain-shaping or Destruction blasts.
 
 ---
@@ -40,7 +40,7 @@ Snap buried jade-light or heavy vein-pressure upward through the stone (ranged *
 
 ### Source Seal
 **Action** | **Range:** Touch | **Duration:** 1 minute | **Cost:** 0 CP
-Inscribe a **Stillness Seal**, **Warning Seal**, or **Reading Seal** onto an unattended mineral object (≤5-ft cube), stone/metal door, visible seal, or 5-ft mineral square.
+Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter Seal** onto an unattended mineral object (≤5-ft cube), stone/metal door, visible seal, or 5-ft mineral square.
 
 ---
 

@@ -127,7 +127,7 @@
         "amount": "-1d4",
         "consume": "next",
         "duration": "until_start_of_your_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:90",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:93",
         "menu": "bell_ringing_body_shot",
         "option": "Softened blows"
        }
@@ -167,7 +167,7 @@
       "applies_to": "target",
       "distance_ft": 5,
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50"
      },
      {
       "type": "if_marked",
@@ -178,7 +178,7 @@
         "applies_to": "target",
         "distance_ft": 5,
         "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47"
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50"
        },
        {
         "type": "movement",
@@ -186,10 +186,10 @@
         "distance_ft": 5,
         "duration": "instant",
         "no_opportunity_attacks": true,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47"
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50"
        }
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50"
      }
     ]
    },
@@ -201,7 +201,7 @@
      "damage_types": [],
      "distance_ft": 5,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50",
      "flat": 5,
      "formula": "none",
      "on": "",
@@ -215,7 +215,7 @@
      "damage_types": [],
      "distance_ft": 10,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50",
      "flat": 10,
      "formula": "none",
      "on": "",
@@ -229,7 +229,7 @@
      "damage_types": [],
      "distance_ft": 5,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50",
      "flat": 5,
      "formula": "none",
      "on": "",
@@ -265,7 +265,7 @@
        "sides": 6
       },
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:53",
       "on_hit_bonus": null,
       "type": "extra_damage"
      },
@@ -275,11 +275,11 @@
         "amount": -10,
         "applies_to": "target",
         "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:53",
         "type": "speed"
        }
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:53",
       "mark": "Opened",
       "type": "if_marked"
      }
@@ -311,7 +311,7 @@
      },
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:53",
      "flat": 0,
      "formula": "none",
      "on": "",
@@ -343,9 +343,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 52,
-    "end_line": 52,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 55,
+    "end_line": 55,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "f0f02748dafa8accee44be653050eaa0821fbbb11aad6d3f20d4f70ad52f8351"
    },
    "activation": {
@@ -375,7 +375,7 @@
      },
      "type": "disadvantage",
      "on": "attack rolls made with that object against creatures other than you",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:52",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:55",
      "origin": "parser"
     }
    ],
@@ -398,7 +398,7 @@
     "effects": [
      {
       "type": "iron_wrist",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:52"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:55"
      }
     ]
    },
@@ -419,14 +419,14 @@
      "applies_to": "self",
      "formula": "pb",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:66"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:69"
     },
     {
      "type": "damage_modifier",
      "applies_to": "self",
      "formula": "key_ability_modifier",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:66"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:69"
     },
     {
      "type": "mark",
@@ -436,7 +436,7 @@
      "duration": {
       "kind": "until_end_of_your_next_turn"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:66"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:69"
     }
    ],
    "cost": [],
@@ -455,9 +455,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 89,
-    "end_line": 89,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 92,
+    "end_line": 92,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "7bb0da2f8fe42df001b1c04c18cb682504ed8dd998d91d589f6437e40fd662e5"
    },
    "activation": {
@@ -480,7 +480,7 @@
    "effects": [
     {
      "type": "iron_empty_palm",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:89"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92"
     }
    ],
    "coverage": "FULL",
@@ -503,7 +503,7 @@
     "effects": [
      {
       "type": "iron_empty_palm",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:89"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92"
      }
     ]
    },
@@ -518,14 +518,13 @@
      "applies_to": "creatures_in_area",
      "distance_ft": 15,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:118"
     },
     {
      "type": "save",
      "applies_to": "creatures_in_area",
      "ability": "con",
      "dc": "technique_save_dc",
-     "disadvantage_if_marked": "Opened",
      "on_fail": [
       {
        "type": "damage",
@@ -539,7 +538,7 @@
         "force"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:118",
        "dice_by_cl": [
         [
          1,
@@ -559,7 +558,7 @@
        "type": "reaction_denied",
        "applies_to": "target",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:118"
       }
      ],
      "on_success": [
@@ -575,7 +574,7 @@
         "force"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:118",
        "dice_by_cl": [
         [
          1,
@@ -592,7 +591,7 @@
        ]
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:118"
     }
    ],
    "activation": {
@@ -644,10 +643,10 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 91,
-    "end_line": 91,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
-    "text_sha256": "abb350e13693a6c832961a880aab2ec8b83ac7cd6ec96cf67409a3fd79f0c477"
+    "line": 94,
+    "end_line": 94,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
+    "text_sha256": "24d5a8bd2fc03f21478b21fb2576fd37a364ca42989e06b6250fbffb002074f9"
    },
    "activation": {
     "economy": "passive",
@@ -668,80 +667,143 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "if_marked",
+     "mark": "Opened",
+     "effects": [
       {
-       "type": "speed",
-       "amount": -15,
-       "halved": false,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         2,
+         6
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         10
+        ],
+        [
+         15,
+         20,
+         4,
+         12
+        ]
+       ],
+       "damage_types": [
+        "force"
+       ],
+       "duration": "instant"
       },
       {
-       "type": "condition",
-       "condition": "reaction_denied",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "choose_effects",
+         "name": "Meridian-Sealing Palm",
+         "count": 1,
+         "result": "failed its Constitution saving throw",
+         "options": [
+          {
+           "label": "Arm Seal",
+           "effects": [
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "its next attack roll",
+             "duration": "until_end_of_next_turn",
+             "roll_target": {
+              "kind": "attack",
+              "preview": {
+               "kind": "attack",
+               "group": "attack"
+              },
+              "next": true
+             }
+            }
+           ]
+          },
+          {
+           "label": "Leg Seal",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "halved": true,
+             "duration": "until_end_of_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Breath Seal",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_end_of_next_turn"
+            },
+            {
+             "roll_target": {
+              "kind": "concentration",
+              "next": true,
+              "preview": {
+               "kind": "save",
+               "group": "its next concentration saving throw"
+              }
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "its next Concentration saving throw",
+             "duration": "until_end_of_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Voice Seal",
+           "effects": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "silenced",
+             "duration": "until_end_of_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
       }
      ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91",
-     "origin": "parser"
-    },
-    {
-     "type": "reaction_denied",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91",
-     "origin": "model"
-    },
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "speed",
-       "amount": -15,
-       "halved": false,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
-      },
-      {
-       "type": "condition",
-       "condition": "reaction_denied",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
-      }
-     ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91",
-     "origin": "parser"
-    },
-    {
-     "type": "menu",
-     "id": "iron_meridian_seals",
-     "name": "Meridian-Sealing Palm",
-     "label": "Choose one seal",
-     "count": 1,
-     "options": [
-      "Arm Seal",
-      "Leg Seal",
-      "Breath Seal",
-      "Voice Seal"
-     ],
-     "default": [
-      "Arm Seal"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:94"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -764,43 +826,142 @@
       "mark": "Opened",
       "effects": [
        {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          6
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          10
+         ],
+         [
+          15,
+          20,
+          4,
+          12
+         ]
+        ],
+        "damage_types": [
+         "force"
+        ],
+        "duration": "instant"
+       },
+       {
         "type": "save",
         "ability": "con",
         "dc": "technique_save_dc",
         "on_fail": [
          {
-          "type": "menu",
-          "id": "iron_meridian_seals",
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         },
+         {
+          "type": "choose_effects",
           "name": "Meridian-Sealing Palm",
-          "label": "Choose one seal",
           "count": 1,
+          "result": "failed its Constitution saving throw",
           "options": [
-           "Arm Seal",
-           "Leg Seal",
-           "Breath Seal",
-           "Voice Seal"
-          ],
-          "default": [
-           "Arm Seal"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+           {
+            "label": "Arm Seal",
+            "effects": [
+             {
+              "type": "disadvantage",
+              "applies_to": "target",
+              "on": "its next attack roll",
+              "duration": "until_end_of_next_turn",
+              "roll_target": {
+               "kind": "attack",
+               "preview": {
+                "kind": "attack",
+                "group": "attack"
+               },
+               "next": true
+              }
+             }
+            ]
+           },
+           {
+            "label": "Leg Seal",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "halved": true,
+              "duration": "until_end_of_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Breath Seal",
+            "effects": [
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "duration": "until_end_of_next_turn"
+             },
+             {
+              "roll_target": {
+               "kind": "concentration",
+               "next": true,
+               "preview": {
+                "kind": "save",
+                "group": "its next concentration saving throw"
+               }
+              },
+              "type": "disadvantage",
+              "applies_to": "target",
+              "on": "its next Concentration saving throw",
+              "duration": "until_end_of_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Voice Seal",
+            "effects": [
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "silenced",
+              "duration": "until_end_of_next_turn"
+             }
+            ]
+           }
+          ]
          }
         ],
         "on_success": [
          {
-          "type": "condition",
-          "condition": "no_opportunity_attacks",
-          "duration": "until_start_of_next_turn"
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
          }
-        ],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+        ]
        }
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:94"
      }
     ]
    },
-   "text_sha256": "abb350e13693a6c832961a880aab2ec8b83ac7cd6ec96cf67409a3fd79f0c477"
+   "text_sha256": "24d5a8bd2fc03f21478b21fb2576fd37a364ca42989e06b6250fbffb002074f9",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.meridian_lock_meridian_prereq_meridian_sealing_palm": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -810,9 +971,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 120,
-    "end_line": 120,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 124,
+    "end_line": 124,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "9ce41f9d59ed2985c3463ea90159f96ca7c7077c6a8b9a805463b2b83f31db87"
    },
    "activation": {
@@ -861,10 +1022,10 @@
         "applies_to": "target",
         "becomes": 0,
         "duration": "until_start_of_your_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:120"
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:124"
        }
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:120"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:124"
      }
     ]
    },
@@ -878,9 +1039,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 83,
-    "end_line": 83,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 86,
+    "end_line": 86,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "9975838e01a124b3b47d094953893bc5830e17b5bd119735ce8a3845f350f726"
    },
    "activation": {
@@ -903,7 +1064,7 @@
    "effects": [
     {
      "type": "iron_flurry",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:83"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:86"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -928,7 +1089,7 @@
     "effects": [
      {
       "type": "rider",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:83"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:86"
      }
     ]
    }
@@ -941,9 +1102,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 57,
-    "end_line": 57,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 60,
+    "end_line": 60,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "01c2021f14cc914f3d4f0c81b14076c4297a432faef65edc8267fca3e92ca6d6"
    },
    "activation": {
@@ -977,9 +1138,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 58,
-    "end_line": 58,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 61,
+    "end_line": 61,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "7d0ab6ef4691b5b75c5aee43e72fa978463088f55452d40a98e3a8569517ecc6"
    },
    "activation": {
@@ -1003,7 +1164,7 @@
     {
      "type": "iron_fist_rider",
      "kind": "rhythm",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:58",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:61",
      "menu": {
       "id": "riders_iron_rhythm",
       "name": "Hammer-and-Anvil Rhythm",
@@ -1050,7 +1211,7 @@
       "applies_to": "self",
       "distance_ft": 10,
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:56",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:59",
       "no_opportunity_attacks": true,
       "type": "movement"
      }
@@ -1068,7 +1229,7 @@
    "effects": [
     {
      "distance_ft": 10,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:56",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:59",
      "mode": "move",
      "no_opportunity_attacks": true,
      "origin": "parser",
@@ -1081,7 +1242,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:56",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:59",
      "flat": 0,
      "formula": "pb",
      "on": "",
@@ -1127,12 +1288,12 @@
      "attack_kind": "unarmed",
      "count": 1,
      "strike_with": "unarmed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:118",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:122",
      "on_hit": [
       {
        "type": "damage",
        "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:118"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:122"
       }
      ],
      "on_miss": []
@@ -1181,7 +1342,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:76",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:79",
      "flat": 0,
      "formula": "pb",
      "on": "",

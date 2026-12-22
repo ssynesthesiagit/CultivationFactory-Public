@@ -209,9 +209,9 @@ Object.assign(RESOURCE_RULES, {
   ],
   "CP": [
     {
-      "source": "authority/bible/01_cultivators_handbook/04_body_refining.md",
+      "source": "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md",
       "name": "CP",
-      "text": "Cultivation Points: Stamina (Body CL × STR, DEX, or CON modifier, minimum 0)"
+      "text": "CP (Cultivation Points): Spendable energy for techniques: Stamina (Body Refining), Qi (Qi Cultivation), or Resonance (Spirit Awakening)."
     }
   ],
   "CXP": [],
@@ -863,7 +863,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "foundation.true_blackblood_physique_v0_2C.perfected_self_owned_impurity",
       "name": "Perfected: Self-Owned Impurity",
-      "text": "- Perfected: Self-Owned Impurity: Perfected evolution: increase that conversion’s numeric benefit by PB. This stacks with the base conversion and with your selected Refined expression."
+      "text": "Features\n - Perfected: Self-Owned Impurity: Perfected evolution: increase that conversion’s numeric benefit by PB. This stacks with the base conversion and with your selected Refined expression."
     },
     {
       "source": "tianxia.talent.hunger.marrow_furnace_pulse_mantle",
@@ -878,9 +878,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "Combat Strokes & Mobility\n- Ink Step (Bonus Action, 30 ft, 1 CP): Teleport from your space to a visible Ink Mark, between two Ink Marks, or from shadow to an Ink Mark."
     },
     {
-      "source": "tianxia.talent.ink.ink_domain#enemies",
-      "name": "Enemies",
-      "text": "Ink Domain — Painted Battlefield (Domain)\n- Enemies: Starting turn inside save (Dexterity) or take 3d8 Slashing/Psychic, gain an Ink Mark, and suffer difficult terrain (half damage on success)."
+      "source": "INK_BASE_READ_THE_TRACE",
+      "name": "Read the Trace",
+      "text": "Living Ink, Press Mark & Read the Trace\n- Read the Trace (Action, Touch): Analyze any text, seal, rune, talisman, or Ink Mark to determine its origin, age, authenticity, and active curses/wards."
     }
   ],
   "Inner-Sea Depth": [
@@ -1298,7 +1298,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "foundation.ash_born_remnant_core_v0_2B.refined_smothering_remnant",
       "name": "Refined — Smothering Remnant",
-      "text": "- Refined — Smothering Remnant: When you spend Remnant Cinder on Ash-Remnant Strike, the damaged target cannot regain Hit Points until the start of your next turn. If the target is a remnant, undead, regeneration effect, ruin-fed creature, or creature currently feeding from destruction, also reduce one recovery, regeneration, or CP recovery event before then by your Proficiency Bonus. This is a secondary effect, not a second action or second Cinder spend."
+      "text": "Features\n - Refined — Smothering Remnant: When you spend Remnant Cinder on Ash-Remnant Strike, the damaged target cannot regain Hit Points until the start of your next turn. If the target is a remnant, undead, regeneration effect, ruin-fed creature, or creature currently feeding from destruction, also reduce one recovery, regeneration, or CP recovery event before then by your Proficiency Bonus. This is a secondary effect, not a second action or second Cinder spend."
     },
     {
       "source": "foundation.ash_born_remnant_core_v0_2B.ash_remnant_strike",
@@ -1331,7 +1331,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "TAL_YANG_SPENDING_A_RISING_MARK",
       "name": "Spending a Rising Mark",
-      "text": "Spending a Rising Mark (No Action, 1/round, 2/round in Sovereign Form)\nWhen a marked subject acts, spend its mark for one response:\n- Kindled Responses:\n - Complete Force: Add +1d6 + key mod (2d6 CL 5, 3d6 CL 11, 4d6 CL 17) to an ally's damage roll.\n - Complete Aim: Add +1d4 (+1d6 CL 11) to an ally's attack roll, OR subtract 1d4 from 1 enemy's save against the ally.\n - Complete Step: Add +10 ft Speed (+15 ft CL 11) for the ally's turn.\n - Complete Resolve: Add +1d4 (+1d6 CL 11) to an ally's saving throw.\n - Complete Breath: Add +1d6 + PB to an ally's healing or Temp HP gained.\n- Overkindled Responses:\n - Overheat Force: After the foe attacks, deals damage, or forces a save, it burns for 1d6 + key mod Fire or Radiant (2d6 CL 5, 3d6 CL 11, 4d6 CL 17).\n - Overexpose: When the foe tries to Hide, turn Invisible, or slip into shadow, it flashes bright—failing Stealth/obscurement until your next turn.\n - Overcommit Step: When the foe moves 10+ ft, push it 5 ft farther in its movement direction or deny its Reactions until your next turn.\n - Overgrown Recovery: When the foe regains HP, gains Temp HP, or restores CP, the first damage roll against it before the start of your next turn adds +PB damage."
+      "text": "Spending a Rising Mark (No Action, 1/round, 2/round in Sovereign Form)\nWhen a marked subject acts, spend its mark for one response:\n- Kindled Responses:\n - Complete Force: Add +1d6 + key mod (2d6 CL 5, 3d6 CL 11, 4d6 CL 17) to an ally's damage roll.\n - Complete Aim: Add +1d4 (+1d6 CL 11) to an ally's attack roll, OR subtract 1d4 from 1 enemy's save against the ally.\n - Complete Step: Add +10 ft Speed (+15 ft CL 11) for the ally's turn.\n - Complete Resolve: Add +1d4 (+1d6 CL 11) to an ally's saving throw.\n - Complete Breath: Add +1d6 + PB to an ally's healing or Temp HP gained.\n- Overkindled Responses:\n - Overheat Force: After the foe attacks, deals damage, or forces a save, it burns for 1d6 + key mod Fire or Radiant (2d6 CL 5, 3d6 CL 11, 4d6 CL 17).\n - Overexpose: When the foe tries to Hide, turn Invisible, or slip into shadow, it flashes bright—failing Stealth/obscurement until your next turn.\n - Overcommit Step: When the foe moves 10+ ft, push it 5 ft farther in its movement direction or deny its Reactions until your next turn.\n - Overgrown Recovery: When the foe regains HP, gains Temp HP, or restores CP, the first damage roll against it before the start of your next turn adds +PB damage.\n - Overstrain Technique: When the marked foe spends CP, uses a spell slot, activates a limited-use feature, or uses a named cultivation technique, if it uses that same named spell, Aspect talent, forged technique, creature action, or cultivation ability again before the end of its next turn, it immediately gains an Overkindled Mark after the repeated ability resolves."
     },
     {
       "source": "tianxia.talent.yang.yang_domain_court_of_unfinished_noon_domain",
@@ -1874,7 +1874,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "TAL_YIN_SPENDING_A_WANING_MARK",
       "name": "Spending a Waning Mark",
-      "text": "- Spending a Waning Mark (No Action, 1/round, 2/round in Sovereign Form): When a marked creature acts, spend its mark for one Diminishing Response:\n - Diminish Force: Reduce 1 damage roll by 1d6 + key mod (2d6 CL 5, 3d6 CL 11, 4d6 CL 17).\n - Diminish Aim: Subtract 1d4 (1d6 CL 11) from an attack roll, OR add +1d4 (+1d6 CL 11) to 1 ally's save against it.\n - Diminish Step: Cut the marked creature's movement this turn by 10 feet (15 ft CL 11).\n - Diminish Power: Reduce 1 temporary buff's duration/bonus (or cut Temp HP gained by PB + key mod).\n - Diminish Recovery: Cut 1 healing instance the marked foe receives by 1d6 + key mod (2d6 CL 5, 3d6 CL 11, 4d6 CL 17)."
+      "text": "- Spending a Waning Mark (No Action, 1/round, 2/round in Sovereign Form): When a marked creature acts, spend its mark for one Diminishing Response:\n - Diminish Force: Reduce 1 damage roll by 1d6 + key mod (2d6 CL 5, 3d6 CL 11, 4d6 CL 17).\n - Diminish Aim: Subtract 1d4 (1d6 CL 11) from an attack roll, OR add +1d4 (+1d6 CL 11) to 1 ally's save against it.\n - Diminish Step: Cut the marked creature's movement this turn by 10 feet (15 ft CL 11).\n - Diminish Power: Reduce 1 temporary buff's duration/bonus (or cut Temp HP gained by PB + key mod).\n - Diminish Recovery: Cut 1 healing instance the marked foe receives by 1d6 + key mod (2d6 CL 5, 3d6 CL 11, 4d6 CL 17).\n - Diminish Readiness: When the marked creature takes a Reaction or would gain Advantage on a roll, either prevent it from taking Reactions until the start of its next turn or cancel the triggering Advantage for that roll."
     },
     {
       "source": "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#stillness_has_teeth",

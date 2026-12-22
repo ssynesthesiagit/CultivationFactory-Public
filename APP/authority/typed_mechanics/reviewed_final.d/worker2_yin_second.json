@@ -8,9 +8,9 @@
    "aspect_id": "tianxia.aspect.yin",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 83,
-    "end_line": 83,
-    "file_sha256": "1f761a8d023a6815cff22fb9cd2eded2152b9196215f40d3f3e6dbabeea6269a",
+    "line": 84,
+    "end_line": 84,
+    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8",
     "text_sha256": "3496c18d41b549f7e408e45f055188903bbd01b624e16328def977f4273a10b5"
    },
    "activation": {
@@ -57,9 +57,9 @@
    "aspect_id": "tianxia.aspect.yin",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 49,
-    "end_line": 49,
-    "file_sha256": "1f761a8d023a6815cff22fb9cd2eded2152b9196215f40d3f3e6dbabeea6269a",
+    "line": 50,
+    "end_line": 50,
+    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8",
     "text_sha256": "8317933e32c45cf5c4ffb5617db64bd7e8ef6272f3045fe1045a3a0846977ec8"
    },
    "activation": {
@@ -91,8 +91,9 @@
      "distance_ft": 10,
      "on": "",
      "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:49",
-     "origin": "model_v2"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:50",
+     "origin": "model_v2",
+     "expires_on": "START_OF_TARGET_NEXT_TURN"
     }
    ],
    "coverage": "FULL",
@@ -121,7 +122,7 @@
      "type": "attack",
      "attack_kind": "cultivation_ranged",
      "count": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:35",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:36",
      "on_hit": [
       {
        "type": "damage",
@@ -161,13 +162,13 @@
         "necrotic",
         "psychic"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:35"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:36"
       },
       {
        "type": "mark",
        "mark": "Waning Mark",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:35",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:36",
        "duration": {
         "kind": "until_end_of_your_next_turn"
        }
@@ -190,9 +191,9 @@
    },
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 35,
-    "end_line": 40,
-    "file_sha256": "1f761a8d023a6815cff22fb9cd2eded2152b9196215f40d3f3e6dbabeea6269a",
+    "line": 36,
+    "end_line": 41,
+    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8",
     "text_sha256": "a016b4753cd22a50afeeacd43fbdf13f15999c00a33f95460cd919ec659e9635"
    },
    "split_of": "TAL_YIN_MARKING_A_CREATURE",

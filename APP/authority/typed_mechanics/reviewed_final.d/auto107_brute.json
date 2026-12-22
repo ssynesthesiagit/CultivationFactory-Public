@@ -1,7 +1,7 @@
 {
  "mechanics": {
   "TAL_BRUTE_GET_OVER_HERE": {
-   "text_sha256": "ee20a98ce9c0299f22f62a4e8d4cdf7462c9ec2ae2525fa03f6d25a65e3c8bc0",
+   "text_sha256": "1e972172fbbb0451557fa8fc70e2961c72e45ff5e8b41ffdc688a3ad63eec71e",
    "activation": {
     "economy": "passive",
     "trigger": "When you control one end of a tether attached to a creature",

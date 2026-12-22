@@ -34,22 +34,10 @@
     "tianxia.talent.equipment.robes_concealment_reactive_guard#field_maintenance": {
       "status": "outside"
     },
-    "EQUIPMENT_BASE_EQUIPMENT_TRAINING": {
-      "status": "build"
-    },
-    "EQUIPMENT_BASE_FITTED_ARMOR_DESIGNATION": {
-      "status": "build"
-    },
-    "EQUIPMENT_BASE_ONE_FREE_EQUIPMENT_TALENT": {
-      "status": "build"
-    },
     "tianxia.talent.equipment.proficiencies_mobility#proficiencies": {
       "status": "build"
     },
     "tianxia.talent.equipment.proficiencies_mobility#shield_training": {
-      "status": "build"
-    },
-    "BLACKSMITH_BASE_BLACKSMITH_TRAINING": {
       "status": "build"
     },
     "TAL_SAND_HIDDEN_CACHE_OF_GRAINS": {

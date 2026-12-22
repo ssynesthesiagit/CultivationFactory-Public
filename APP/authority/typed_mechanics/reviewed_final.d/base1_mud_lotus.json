@@ -131,7 +131,7 @@
    }
   },
   "foundation.mud_lotus_dantian_v0_2A.refined_pond_shelter_aura": {
-   "text_sha256": "98a6253838a39f025e8c06f5b02e89d0ad7ef04cfad6a097f279a1104b1f9d32",
+   "text_sha256": "27fb3a5c3d8fea75f0416158917abe70283f84fbf375bb9f287792ede2dc5488",
    "automation_coverage": "RIDERS_ONLY",
    "effects": [],
    "activation": {
@@ -157,7 +157,7 @@
    }
   },
   "foundation.mud_lotus_dantian_v0_2A.refined_muddy_filter_dantian": {
-   "text_sha256": "841ca381a1412a561538f61ef8b9d4eb51c258f2ba5a2ece30f1e58b61f5e399",
+   "text_sha256": "4cf02857d942d7da25ffb4b1baa9ef3f60137b90ba98b836ad8551a89e6cd50a",
    "automation_coverage": "RIDERS_ONLY",
    "effects": [],
    "activation": {
@@ -182,7 +182,7 @@
    }
   },
   "foundation.mud_lotus_dantian_v0_2A.lotus_recovery_field": {
-   "text_sha256": "529cd400596062ce79531bdcf207c025fdf4f06d8c6de5c06141f7bde9de81e5",
+   "text_sha256": "3730167e058458358c18f21376de875365a11aa5aeb10506ada46704ae8658ce",
    "automation_coverage": "CORE_WITH_RIDERS",
    "effects": [
     {
@@ -254,27 +254,6 @@
      "on": "when an ally in the field regains HP, receives temporary HP, or succeeds on a save against poison/disease/rot",
      "origin": "model_v2",
      "type": "temp_hp"
-    },
-    {
-     "ability": "none",
-     "applies_to": "enemies_in_area",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2659",
-     "flat": 0,
-     "formula": "none",
-     "on": "the first save DC contest or attack roll each turn",
-     "origin": "model_v2",
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "group": "attack",
-       "kind": "attack"
-      }
-     },
-     "type": "disadvantage"
     }
    ],
    "activation": {
@@ -320,9 +299,9 @@
    ],
    "use_limit": "once_per_long_rest",
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
    },
    "target": {
     "text": "Chosen allies in area"

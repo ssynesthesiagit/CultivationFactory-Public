@@ -508,7 +508,7 @@ def compile_native_sources(mechanics: dict, sections: dict) -> dict:
 
         catalog["features"][fid] = {
             "canonical_id": fid, "display_name": name, "granted_at_cl": grant,
-            "source_cl_basis": feature["source_cl_basis"], "components": feature["components"],
+            "source_cl_basis": feature["source_cl_basis"],
             "native_authority": {"owner_path_id": pid, "source": {"sha256": index_hash}},
             "source": source, "dependencies": dependencies, "factor": spec["factor"],
             "tags": spec["tags"], "action": action, "factor_effect": spec.get("factor_effect", {}),
@@ -560,53 +560,6 @@ def seal_built_areas(mechanics_by_key: dict, texts: dict[str, str]) -> None:
 
     for key, mechanic in mechanics_by_key.items():
         seal_mechanic_areas(mechanic, texts.get(key) or texts.get(key.split("#")[0]) or "")
-
-
-_CL_PREREQUISITE = re.compile(r"\s*Prerequisite:\s*CL\s+(\d+)\+\.?\s*", re.I)
-
-
-def promote_enforced_cl_prerequisites(mechanics: dict, texts: dict, talents: list) -> None:
-    """Promote exact CL headers only where construction and action admission enforce them.
-
-    Reviewed finals are authoritative, including deliberate rider or min_cl overrides.
-    Passive features and non-catalog abilities lack the same admission path. Compound
-    or unresolved prerequisites remain riders until every clause has an enforced form.
-    """
-    catalog = {row["canonical_talent_id"]: row for row in talents}
-    for key, mechanic in mechanics.items():
-        talent = catalog.get(key)
-        if not talent or mechanic.get("typing_status") == "reviewed_final" or mechanic.get("modifier") or (mechanic.get("activation") or {}).get("economy") not in {
-            "action", "bonus_action", "reaction"
-        }:
-            continue
-        clauses = talent.get("prerequisite_clauses") or []
-        if len(clauses) != 1 or clauses[0].get("resolution_status") != "resolved" or clauses[0].get("scope") != "acquisition":
-            continue
-        header = _CL_PREREQUISITE.fullmatch(clauses[0].get("raw_text") or "")
-        if not header or not any(_CL_PREREQUISITE.fullmatch(line) and
-                                 int(_CL_PREREQUISITE.fullmatch(line).group(1)) == int(header.group(1))
-                                 for line in (texts.get(key) or "").splitlines()):
-            continue
-        level = int(header.group(1))
-        if talent.get("minimum_cl") != level or talent.get("creator_selectability_can_be_evaluated_safely") is not True:
-            continue
-        predicates = {p["predicate_id"]: p for p in talent.get("typed_prerequisites") or []}
-        alternatives = clauses[0].get("alternatives") or []
-        if not alternatives or any(not any(
-            predicates.get(pid, {}).get("kind") == "minimum_cl"
-            and predicates[pid].get("value") == level
-            for pid in alternative.get("predicate_ids") or []
-        ) for alternative in alternatives):
-            continue
-        riders = mechanic.get("riders") or []
-        retained = [r for r in riders if not (isinstance(r, str) and _CL_PREREQUISITE.fullmatch(r)
-                                               and int(_CL_PREREQUISITE.fullmatch(r).group(1)) == level)]
-        if len(retained) == len(riders):
-            continue
-        mechanic["min_cl"] = max(level, int(mechanic.get("min_cl") or 0))
-        mechanic["riders"] = retained
-        if not retained and mechanic.get("coverage") == "CORE_WITH_RIDERS":
-            mechanic["coverage"] = _coverage(mechanic, typed=True)
 
 
 def drop_source_pointers(node) -> None:
@@ -846,7 +799,6 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
 
     drop_source_pointers(mechanics)
     seal_areas(mechanics)
-    promote_enforced_cl_prerequisites(mechanics, texts, catalog["talents"])
     result = {
         "schema": "TianxiaFoundry.TypedMechanicsAuthority.v1",
         "release": "R1",

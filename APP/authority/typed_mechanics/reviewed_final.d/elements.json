@@ -233,7 +233,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:62",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:63",
      "flat": 0,
      "formula": "pb",
      "on": "the damage from Overheat Force",
@@ -247,7 +247,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:62",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:63",
      "flat": -10,
      "formula": "none",
      "on": "Overcommit Step",
@@ -259,7 +259,7 @@
      "duration": {
       "kind": "until_removed"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:62",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:63",
      "mark": "Overkindled Mark",
      "origin": "structure",
      "type": "mark"
@@ -446,7 +446,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.water.wave_burst_action_15_ft_cone_or_10_ft_radius_around_a_basin_0_cp": {
    "text_sha256": "fe62f426eced45a375c1d7cbf17f1979f2f7b4d92aa3dacf3ad465199bfd1245",
@@ -455,7 +455,6 @@
     "effects": [
      {
       "cast_only": true,
-      "summary": "Strength save: failure pushes 10 feet away from the center and applies Soaked until the end of your next turn; success applies only Soaked.",
       "type": "rider_choose_area_recipients"
      },
      {
@@ -529,7 +528,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.water.pull_of_the_river_current": {
    "text_sha256": "f3f32de67bb7e3ea090953dd42a97ba330efeb015a1c09a1925b5137ab8a72e1",
@@ -833,7 +832,7 @@
    }
   },
   "WATER_BASE_SHAPE_CURRENT": {
-   "text_sha256": "49929dfd3eda23af8eac855a8020ff9e40de61d2f2a37deaab4e488cd6e7575f",
+   "text_sha256": "38a5f97315258f15db4eea55f2e9b442d482ac4a0b155831b255742608b6a074",
    "effects": [],
    "options": [
     {
@@ -1109,7 +1108,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.water.living_current_water_pressure": {
    "text_sha256": "3eb7c8da7254cf4b61b51eda11f51fd7f0d19e34e993c8a93023f73a2453c78d",
@@ -1278,7 +1278,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.water.water_breathing_drinking_the_rain_0_cp": {
    "text_sha256": "0ee3a266ee47db800a4335f9d39b178976e73d58f99ae0c3d0d7839fde1b853c",
@@ -1531,23 +1532,6 @@
     "Merged from sub-bullet rows (one key per pin card)."
    ]
   },
-  "EARTH_BASE_SPENDING_A_BURDEN_MARK": {
-   "text_sha256": "5a9cdff50bfaca44f58c51ca617c5c1e20b74783d329d5a61cbc9fb1ee1546e9",
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "modifies": null,
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "when a marked creature or object you can perceive performs a triggering act"
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
-  },
   "tianxia.talent.magma.cinderglass_shards_bonus_action_1_cp": {
    "effects": [
     {
@@ -1616,9 +1600,6 @@
     "feet": 60
    },
    "area": {
-    "terrain": [
-     "obsidian terrain"
-    ],
     "shape": "sphere",
     "size_ft": 10,
     "centered_on_self": false
@@ -1665,7 +1646,7 @@
        "bludgeoning"
       ],
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:69",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:70",
       "origin": "elements-review",
       "dice": {
        "count": 3,
@@ -1698,7 +1679,7 @@
       "on": "",
       "direction": "away",
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:69",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:70",
       "origin": "elements-review"
      },
      {
@@ -1707,7 +1688,7 @@
       "duration": {
        "kind": "until_start_of_next_turn"
       },
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:69",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:70",
       "origin": "elements-review"
      }
     ],
@@ -1812,7 +1793,7 @@
             "fire"
            ],
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:93",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:94",
            "origin": "elements-review",
            "dice": {
             "count": 4,
@@ -1843,7 +1824,7 @@
            "type": "deny_invisible",
            "applies_to": "target",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:93",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:94",
            "origin": "elements-review"
           }
          ],
@@ -1855,7 +1836,7 @@
            "origin": "elements-review"
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:93",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:94",
          "origin": "elements-review"
         }
        ]
@@ -1910,7 +1891,7 @@
    }
   },
   "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#glacier_wall": {
-   "text_sha256": "b123dc3d6c6106f0cd2c210389b2064780c604a0791b5d21f85558584834214d",
+   "text_sha256": "c1b12f6d6a6e0ff34e95f54a002962fcc760713e70d6249a16db4ca664eff43d",
    "effects": [],
    "activation": {
     "economy": "action",
@@ -1938,22 +1919,8 @@
    }
   },
   "tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart": {
-   "text_sha256": "373001efbb06a92f9bfff80e27c0b73eb36ec054d577f71d64035f3fc1febd69",
-   "effects": [
-    {
-     "type": "damage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "slashing"
-     ],
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:72",
-     "origin": "elements-review",
-     "deferred": true
-    }
-   ],
+   "text_sha256": "1be093e8ed733cb56ad6439c1a46b4a2f9eb3e5d30308cf0f808b0219fad8925",
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1977,10 +1944,11 @@
     "amount": 10,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp": {
-   "text_sha256": "29949c59fd60c7621e010c0c82e5476ade110122cdfd8c82d1acd170208a6bf5",
+   "text_sha256": "31afe93187f056159f29ae023a6ad55bb95bd863e90605e2fcc3e3fd620c5699",
    "range": {
     "kind": "feet",
     "feet": 30,
@@ -2108,7 +2076,7 @@
    "target": {
     "text": "One creature or object"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "GLASS_BASE_GLASS_SHARD": {
    "text_sha256": "7f50958e7adef0b549d7ed6887f043414534099b7705fa84b42bfd94cf3a9e22",
@@ -2243,24 +2211,6 @@
    "target": null,
    "text_sha256": "ef5b8cb614b954475a044abccde5b6dcb9cb6fb595eec2ed62883690b2430848",
    "automation_coverage": "FULL"
-  },
-  "TAL_YIN_MARK_LIMIT": {
-   "text_sha256": "9dec6f45a7790d596cfc2e205c0afa0235aa0caaf6eabf528852d9e0d871e07a",
-   "effects": [],
-   "automation_coverage": "FULL",
-   "activation": {
-    "economy": "passive",
-    "modifies": null,
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": null
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#borrowed_consequence": {
    "text_sha256": "8620ac28e6cffe88972bf02d38979670f000274d89c2e963d0a41d30600402ee",
@@ -2790,12 +2740,24 @@
       "distance_ft": 0,
       "on_fail": [
        {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        }
+       },
+       {
         "type": "condition",
         "applies_to": "target",
         "condition": "silenced",
         "duration": "until_end_of_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:124",
-        "origin": "rider-data"
+        "origin": "rider-data",
+        "expires_on": "END_OF_HOLDER_NEXT_TURN"
        },
        {
         "roll_target": {
@@ -2815,22 +2777,13 @@
         "applies_to": "target",
         "ability": "con",
         "on": "Constitution saving throws to maintain Concentration",
-        "duration": "until_end_of_turn",
+        "duration": "until_end_of_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:124",
-        "origin": "elements-review"
+        "origin": "elements-review",
+        "expires_on": "END_OF_HOLDER_NEXT_TURN"
        }
       ],
-      "on_success": [
-       {
-        "roll_target": null,
-        "type": "disadvantage",
-        "applies_to": "target",
-        "on": "the next check requiring speech, breath control, song, chant, roar, or verbal command",
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:124",
-        "origin": "elements-review"
-       }
-      ],
+      "on_success": [],
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:124",
       "origin": "elements-review"
      }
@@ -2838,78 +2791,64 @@
    },
    "effects": [
     {
+     "type": "save",
+     "requires_physiology": {
+      "any": [
+       "breath_dependent"
+      ]
+     },
      "ability": "con",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:124",
+     "applies_to": "target",
+     "distance_ft": 0,
      "on_fail": [
       {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       }
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "silenced",
+       "duration": "until_end_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:124",
-       "on": "Constitution saving throws made to maintain Concentration",
+       "origin": "rider-data",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      },
+      {
        "roll_target": {
-        "inside": {
-         "exclude": true
-        },
         "kind": "concentration",
         "next": false,
         "preview": {
-         "group": "constitution saving throws made to maintain concentration",
-         "kind": "save"
+         "kind": "save",
+         "group": "constitution saving throws to maintain concentration"
+        },
+        "inside": {
+         "saves": [
+          "CON"
+         ]
         }
        },
-       "type": "disadvantage"
-      }
-     ],
-     "on_success": [
-      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "ability": "con",
+       "on": "Constitution saving throws to maintain Concentration",
+       "duration": "until_end_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:124",
-       "on": "the next check requiring speech, breath control, song, chant, roar, or verbal command",
-       "roll_target": null,
-       "type": "disadvantage"
+       "origin": "elements-review",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
       }
      ],
-     "origin": "parser",
-     "type": "save"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_end_of_turn",
+     "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:124",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "reaction_denied"
-    },
-    {
-     "ability": "con",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:124",
-     "flat": 0,
-     "formula": "none",
-     "on": "Constitution saving throws to maintain Concentration",
-     "origin": "model_v2",
-     "roll_target": {
-      "inside": {
-       "saves": [
-        "CON"
-       ]
-      },
-      "kind": "concentration",
-      "next": false,
-      "preview": {
-       "group": "constitution saving throws to maintain concentration",
-       "kind": "save"
-      }
-     },
-     "type": "disadvantage"
+     "origin": "elements-review"
     }
    ],
    "activation": {
@@ -2927,85 +2866,61 @@
    },
    "automation_coverage": "FULL"
   },
-  "tianxia.talent.air.wind_borne_body_sky_step_sky_step#sky_step": {
-   "text_sha256": "c61fa2b985742137c594495f873c331856764709d859c29f3a08e87c9ab74b74",
+  "tianxia.talent.air.wind_borne_body_sky_step_sky_step#wind_borne_body": {
+   "text_sha256": "019a136cb5e31211cd9757c4e8b867c62b2c9de63033115d353b13c98945b2ae",
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "elements-review",
+    "source": "reviewed",
     "targets": [
      "Gather Current"
     ],
     "scope": "named",
     "when": "use",
-    "optional": true,
+    "optional": false,
     "limit": "none",
     "group": "",
-    "precondition": "replaces Gather Current's Vector with Step",
+    "precondition": "",
     "effects": [
      {
-      "type": "movement",
-      "applies_to": "ally",
-      "flat": 10,
-      "distance_ft": 10,
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:103",
-      "origin": "elements-review"
+      "type": "general_flight",
+      "applies_to": "self",
+      "speed_ft": 30,
+      "hover": false,
+      "duration": {
+       "kind": "rounds",
+       "amount": 1
+      },
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:105"
      },
      {
-      "type": "movement",
-      "applies_to": "ally",
-      "flat": 10,
-      "distance_ft": 10,
-      "min_cl": 11,
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:103",
-      "origin": "elements-review"
+      "type": "general_flight",
+      "applies_to": "self",
+      "speed_ft": 45,
+      "hover": false,
+      "duration": {
+       "kind": "rounds",
+       "amount": 1
+      },
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:105",
+      "min_cl": 10
      }
     ]
    },
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 10,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:103",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "movement"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 20,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:103",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "movement"
-    }
-   ],
    "activation": {
     "economy": "passive",
     "modifies": "Gather Current",
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you use Gather Current"
+    "source": "printed_action_type",
+    "trigger": null
    },
    "cost": [],
    "duration": {
+    "kind": "instant",
     "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt": {
    "text_sha256": "764e3ccc2fe31f474615daf0dd93fe8712b6762cf7c7692bfe8cd4b24d9896e4",
@@ -3025,7 +2940,7 @@
         "lightning"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
        "origin": "elements-review",
        "dice": {
         "count": 4,
@@ -3054,7 +2969,7 @@
       },
       {
        "type": "arc_begin",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
        "origin": "riders-lane1"
       },
       {
@@ -3064,7 +2979,7 @@
        "duration": {
         "kind": "until_start_of_your_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
        "origin": "elements-review"
       },
       {
@@ -3079,11 +2994,11 @@
          {
           "type": "arc_damage",
           "basis": "pb",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
           "origin": "riders-lane1"
          }
         ],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
         "origin": "riders-lane1"
        },
        "effects": [
@@ -3095,7 +3010,7 @@
           {
            "type": "arc_damage",
            "basis": "primary_half",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
            "origin": "riders-lane1"
           },
           {
@@ -3105,7 +3020,7 @@
            "duration": {
             "kind": "until_start_of_your_next_turn"
            },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
            "origin": "riders-lane1"
           }
          ],
@@ -3113,14 +3028,14 @@
           {
            "type": "arc_damage",
            "basis": "pb",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
            "origin": "riders-lane1"
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68"
         }
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
        "origin": "riders-lane1"
       }
      ],
@@ -3160,7 +3075,7 @@
    "text_sha256": "ff805a731bca87ee04e96ba03f80cc6b084d4fa350dd3db7c750c4a02c757883",
    "effects": [],
    "modifier": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -3175,12 +3090,12 @@
     "kind": "instant"
    },
    "notes": [
-    "Not typed in this row: Meridian-Stopping Spark (1 CP on Lightning hit) (authority/bible/02_aspects_of_the_dao/44_lightning.md:73).",
-    "Not typed in this row: Overload Ward (Action, 30 ft, 1 CP) (authority/bible/02_aspects_of_the_dao/44_lightning.md:74).",
-    "Not typed in this row: Thunder Arrow & Conductive Field (Action, 60 ft, 1 CP) (authority/bible/02_aspects_of_the_dao/44_lightning.md:75).",
-    "Not typed in this row: Talisman Burnout & Thunder Breaks Command (Reaction, 1 CP) (authority/bible/02_aspects_of_the_dao/44_lightning.md:76).",
-    "Not typed in this row: Lightning Chains (Action, 60 ft, 1 CP) (authority/bible/02_aspects_of_the_dao/44_lightning.md:77).",
-    "Not typed in this row: Lightning Wings Burst & Charged Countermeasure (1 CP) (authority/bible/02_aspects_of_the_dao/44_lightning.md:78)."
+    "Not typed in this row: Meridian-Stopping Spark (1 CP on Lightning hit) (authority/bible/02_aspects_of_the_dao/44_lightning.md:77).",
+    "Not typed in this row: Overload Ward (Action, 30 ft, 1 CP) (authority/bible/02_aspects_of_the_dao/44_lightning.md:78).",
+    "Not typed in this row: Thunder Arrow & Conductive Field (Action, 60 ft, 1 CP) (authority/bible/02_aspects_of_the_dao/44_lightning.md:79).",
+    "Not typed in this row: Talisman Burnout & Thunder Breaks Command (Reaction, 1 CP) (authority/bible/02_aspects_of_the_dao/44_lightning.md:80).",
+    "Not typed in this row: Lightning Chains (Action, 60 ft, 1 CP) (authority/bible/02_aspects_of_the_dao/44_lightning.md:81).",
+    "Not typed in this row: Lightning Wings Burst & Charged Countermeasure (1 CP) (authority/bible/02_aspects_of_the_dao/44_lightning.md:82)."
    ]
   },
   "TAL_LIGHTNING_GATHER_CHARGE": {
@@ -3208,7 +3123,7 @@
        "duration": {
         "kind": "until_start_of_your_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:31",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:35",
        "origin": "elements-review"
       }
      ]
@@ -3223,7 +3138,7 @@
        "duration": {
         "kind": "until_start_of_your_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:31",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:35",
        "origin": "elements-review"
       }
      ]
@@ -3234,7 +3149,7 @@
       {
        "type": "lightning_charge_weapon",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:31"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:35"
       }
      ]
     },
@@ -3250,7 +3165,7 @@
        "type": "zone",
        "applies_to": "creatures_in_area",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:31",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:35",
        "triggers": [
         {
          "on": [
@@ -3261,7 +3176,7 @@
          "effects": [
           {
            "type": "lightning_charge_discharge",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:31"
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:35"
           }
          ]
         }

@@ -212,3 +212,38 @@ def test_pinning_strike_failed_save_applies_intent_through_end_of_next_turn():
     foe = _stock_foe(engine)
     _use(engine, PINNING_INTENT)
     assert bears_mark(foe, ME, "Spear Intent")
+
+
+# ------------------------------------------------------------------------------------------------- Dual Wielding
+
+
+def test_following_strike_goes_at_a_different_enemy_once_a_lead_attack_has_hit():
+    """21_dual_wielding.md: Following Strike, Ambidexterity's ability modifier and Balanced Defense's +2 AC at CL 10."""
+    aspect = "tianxia.aspect.dual_wielding"
+    bundle = _bundle(aspect, ["TAL_DUAL_WIELDING_AMBIDEXTERITY", "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING",
+                              "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike"], DAGGER_PAIR_KIT)
+    assert bundle["actor_template"]["armor_class"] == _bundle(aspect, [], DAGGER_PAIR_KIT)["actor_template"]["armor_class"] + 2
+    bonus = {row["display_name"]: row["parameters"]["typed"]["weapon"]["damage"]["modifier"] for row in bundle["action_catalog"]
+             if "Paired Strike" in row["display_name"]}
+    assert (bonus["Bi Shou (Dagger) Paired Strike"], bonus["Bi Shou (Dagger) Paired Strike (Ambidexterity)"]) == (0, 3)
+
+    second = "actor:factory.second_foe"
+    engine = Gate4ControllerEngine(ROOT, match_seed="MARTIAL", typed_bundles=(bundle, foe_bundle(), foe_bundle(second)),
+                                   roster_setup={"primary_actor_ids": [ME, FOE, second], "team_by_actor": {ME: "team:a", FOE: "team:b", second: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}, second: {"x": 2, "y": 6}}})
+    engine.state.current_slot_index = engine.state.initiative_order.index(ME)
+    engine.state.current_actor_id = ME
+    engine._system_start_turn()
+    for foe in (FOE, second):
+        engine.state.actors[foe].armor_class = 1
+
+    def at(name, foe):
+        return [c for c in engine.legal_candidates() if c.display_name == name and foe in c.target_ids]
+
+    following = "Bi Shou (Dagger) (copy 2) Following Strike"
+    for name in ("Bi Shou (Dagger) attack", "Bi Shou (Dagger) (copy 2) Paired Strike"):
+        assert not at(following, second)
+        candidate = at(name, FOE)[0]
+        engine.execute_intent(ActionIntent(intent_id=name, decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
+                                           state_version=candidate.state_version, actor_id=ME, target_ids=candidate.target_ids))
+    assert at(following, second) and not at(following, FOE)

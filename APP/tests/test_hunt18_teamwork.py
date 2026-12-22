@@ -10,6 +10,15 @@ from tests.test_carry import KIT
 from tests.r10_fixup_support import cast_sender
 
 TEAMWORK = "tianxia.talent.beastmastery.defensive_teamwork_reaction"
+TAMER = "BEASTMASTERY_BASE_TAMER_PACKAGE"
+
+
+def tamer_fight(tmp_path, talents, **options):
+    """The left fighter owns the Tamer Package and brings one wolf."""
+    from combat.tabletop import ButtonStore
+    ButtonStore(tmp_path / "tabletop_buttons").save_summons(
+        fixtures.PROJECTS["left"], {"beasts": ["wolf"]}, {"tamer": True, "beasts": [{"key": "wolf"}]})
+    return table_fight(tmp_path, [TAMER, *talents], **options)
 
 
 @pytest.mark.parametrize("owner_distance", [10, 15])
@@ -23,7 +32,7 @@ def test_extended_beast_reach_after_spending_reaction_at_table(tmp_path, monkeyp
     rules_path = tmp_path / "summons.json"
     rules_path.write_text(json.dumps(rules))
     monkeypatch.setattr(summons, "RULES_PATH", rules_path)
-    combat, table, mid = table_fight(tmp_path, [TEAMWORK], kit={"starting_kit": KIT},
+    combat, table, mid = tamer_fight(tmp_path, [TEAMWORK], kit={"starting_kit": KIT},
                                      ask=True, ally_talents=[])
     engine = combat._load_session(mid).engine
     beast_id = next(a.entity_id for a in engine.state.actors.values()
@@ -95,7 +104,7 @@ def commit(send, *, use_teamwork=True, opportunity_actor=None):
 @pytest.mark.parametrize("attacker_ai", [False, True])
 @pytest.mark.parametrize("victim", ["beast", "self", "ordinary_ally"])
 def test_teamwork_recipient_and_single_attack_lifetime(tmp_path, monkeypatch, automatic, attacker_ai, victim):
-    combat, table, mid = table_fight(tmp_path, [TEAMWORK], kit={"starting_kit": KIT},
+    combat, table, mid = tamer_fight(tmp_path, [TEAMWORK], kit={"starting_kit": KIT},
                                      ask=not automatic, ally_talents=[])
     while table.state(mid)["menu"]["actor_id"] != RIGHT:
         assert act(table, mid, "end")["status"] == "COMMITTED"
@@ -192,7 +201,7 @@ def test_soul_gaze_offers_visible_enemy_without_hostile_effect(tmp_path, monkeyp
 
 
 def test_teamwork_names_opportunity_attack_during_movement(tmp_path):
-    combat, table, mid = table_fight(tmp_path, [TEAMWORK], kit={"starting_kit": KIT},
+    combat, table, mid = tamer_fight(tmp_path, [TEAMWORK], kit={"starting_kit": KIT},
                                      ask=True, ally_talents=[])
     # A completed action cannot become the source of an attack nested in Move.
     commit(cast_sender(combat, table, mid, "Hold position"))

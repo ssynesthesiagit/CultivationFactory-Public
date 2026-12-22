@@ -19,7 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import combat.factory_compiler as factory_compiler
-from combat import typed_reactions, zones
+from combat import typed_executor, typed_reactions, zones
 from combat.factory_compiler import compile_character
 from tests.generic_reactions_support import FOE
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind, Position
@@ -303,9 +303,10 @@ def test_mold_wax_soft_spread_lands_sixty_feet_away_costs_one_and_needs_concentr
     qi = _qi(engine)
     _cast(engine, "Mold Wax: Soft Spread")
     assert qi - _qi(engine) == 1 and _focused(engine)
-    assert not _kinds(engine, 0, "SAVE_ROLLED")  # printed trigger is entry/start, not creation
-    zones.on_turn_start(engine, engine.state.actors[FOE])
-    assert _kinds(engine, 0, "SAVE_ROLLED")
+    foe = engine.state.actors[FOE]
+    assert not typed_executor.bears_mark(foe, ME, "Impressed")  # printed trigger is entry/start, not creation
+    zones.on_turn_start(engine, foe)
+    assert typed_executor.bears_mark(foe, ME, "Impressed") and not _kinds(engine, 0, "SAVE_ROLLED")  # no save is printed
 
 
 def test_court_of_ten_thousand_candles_is_centred_within_sixty_feet_costs_four_and_needs_concentration():

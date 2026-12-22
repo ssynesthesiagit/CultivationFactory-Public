@@ -258,8 +258,8 @@ def test_the_alternatives_multiply_rows_not_the_choices_the_caps_count():
     bundle = _bundle(AXES, [HEWING, *keys], AXE_KIT)
     assert bundle["modifiers"] and all(row["status"] == "applied" and "capped" not in row for row in bundle["modifiers"])
     hook_rows = [name for name in _costs(bundle) if " + Hook the Giant's Knee" in name]
-    assert len(hook_rows) == 5 * 4  # the five Hewing Strike options, four ways each
-    assert len({name.split(" + Hook")[0] for name in hook_rows}) == 5
+    assert len(hook_rows) == 6 * 4  # the six Hewing Strike options, four ways each
+    assert len({name.split(" + Hook")[0] for name in hook_rows}) == 6
 
 
 # ------------------------------------------------------------------------------------------------ paying in the engine

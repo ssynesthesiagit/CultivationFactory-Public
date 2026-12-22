@@ -4,7 +4,7 @@
   "authority": "authenticated_printed_tool_names",
   "scope": "source-backed offered tool set; every entry is a tool, kit, supplies, utensils or vehicle proficiency name printed in the bundled Backgrounds book, Origin Insights book or ItemBook. Not a complete tool registry: the campaign's tool, language, or trade proficiency lists are not published.",
   "offered_set_complete": false,
-  "artisan_basis": "A tool is flagged artisan when it is one of the standard 5.5e artisan's tools (alchemist's, calligrapher's, painter's supplies; carpenter's, cartographer's, jeweler's, leatherworker's, mason's, smith's, tinker's, weaver's, woodcarver's tools; cook's utensils). The Backgrounds book lists navigator's, merchant's, farmer's, trapper's, fisher's, miner's and cleaning tools beside, not within, 'one artisan's tool'.",
+  "artisan_basis": "The 13 Artisan's Tools named in 06_treasury_and_armory/01_economy_and_mundane_gear.md.",
   "category_phrases": {
     "one artisan's tool": {
       "selector": "artisan",
@@ -22,17 +22,17 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:14"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:74"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:170"
         },
         {
@@ -55,22 +55,22 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:32"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:44"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:110"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:146"
         },
         {
@@ -85,7 +85,7 @@
         },
         {
           "source_path": "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md",
-          "source_hash": "0cbbc9da47531e1eb5757f0035fad0bb0be2317e3c3860459ff1f1108d329d66",
+          "source_hash": "0230bd2bed10b28b1e406fbed37e1d2fba7bb7b58bba881a47bacdf65d8c4848",
           "source_anchor": "line:203"
         }
       ]
@@ -98,7 +98,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:146"
         }
       ]
@@ -111,37 +111,37 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:38"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:80"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:92"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:116"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:128"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:140"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:188"
         },
         {
@@ -171,7 +171,7 @@
         },
         {
           "source_path": "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md",
-          "source_hash": "0cbbc9da47531e1eb5757f0035fad0bb0be2317e3c3860459ff1f1108d329d66",
+          "source_hash": "0230bd2bed10b28b1e406fbed37e1d2fba7bb7b58bba881a47bacdf65d8c4848",
           "source_anchor": "line:203"
         }
       ]
@@ -184,7 +184,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:50"
         }
       ]
@@ -197,7 +197,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:50"
         }
       ]
@@ -210,22 +210,22 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:56"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:62"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:164"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:182"
         },
         {
@@ -243,7 +243,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:122"
         }
       ]
@@ -256,7 +256,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:68"
         }
       ]
@@ -269,7 +269,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:74"
         },
         {
@@ -287,12 +287,12 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:86"
         },
         {
           "source_path": "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md",
-          "source_hash": "0cbbc9da47531e1eb5757f0035fad0bb0be2317e3c3860459ff1f1108d329d66",
+          "source_hash": "0230bd2bed10b28b1e406fbed37e1d2fba7bb7b58bba881a47bacdf65d8c4848",
           "source_anchor": "line:203"
         }
       ]
@@ -305,7 +305,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:86"
         }
       ]
@@ -318,7 +318,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:104"
         },
         {
@@ -328,7 +328,7 @@
         },
         {
           "source_path": "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md",
-          "source_hash": "0cbbc9da47531e1eb5757f0035fad0bb0be2317e3c3860459ff1f1108d329d66",
+          "source_hash": "0230bd2bed10b28b1e406fbed37e1d2fba7bb7b58bba881a47bacdf65d8c4848",
           "source_anchor": "line:203"
         }
       ]
@@ -341,12 +341,12 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:104"
         },
         {
           "source_path": "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md",
-          "source_hash": "0cbbc9da47531e1eb5757f0035fad0bb0be2317e3c3860459ff1f1108d329d66",
+          "source_hash": "0230bd2bed10b28b1e406fbed37e1d2fba7bb7b58bba881a47bacdf65d8c4848",
           "source_anchor": "line:203"
         }
       ]
@@ -359,7 +359,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:104"
         }
       ]
@@ -372,7 +372,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:104"
         },
         {
@@ -390,17 +390,17 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:116"
         },
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:128"
         },
         {
           "source_path": "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md",
-          "source_hash": "0cbbc9da47531e1eb5757f0035fad0bb0be2317e3c3860459ff1f1108d329d66",
+          "source_hash": "0230bd2bed10b28b1e406fbed37e1d2fba7bb7b58bba881a47bacdf65d8c4848",
           "source_anchor": "line:203"
         }
       ]
@@ -413,7 +413,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:122"
         }
       ]
@@ -426,7 +426,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:128"
         }
       ]
@@ -439,7 +439,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:164"
         }
       ]
@@ -452,12 +452,12 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:182"
         },
         {
           "source_path": "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md",
-          "source_hash": "0cbbc9da47531e1eb5757f0035fad0bb0be2317e3c3860459ff1f1108d329d66",
+          "source_hash": "0230bd2bed10b28b1e406fbed37e1d2fba7bb7b58bba881a47bacdf65d8c4848",
           "source_anchor": "line:203"
         }
       ]
@@ -470,7 +470,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:194"
         },
         {
@@ -493,7 +493,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-          "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5",
+          "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
           "source_anchor": "line:194"
         }
       ]
@@ -545,7 +545,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md",
-          "source_hash": "0cbbc9da47531e1eb5757f0035fad0bb0be2317e3c3860459ff1f1108d329d66",
+          "source_hash": "0230bd2bed10b28b1e406fbed37e1d2fba7bb7b58bba881a47bacdf65d8c4848",
           "source_anchor": "line:203"
         }
       ]
@@ -558,7 +558,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md",
-          "source_hash": "0cbbc9da47531e1eb5757f0035fad0bb0be2317e3c3860459ff1f1108d329d66",
+          "source_hash": "0230bd2bed10b28b1e406fbed37e1d2fba7bb7b58bba881a47bacdf65d8c4848",
           "source_anchor": "line:203"
         }
       ]
@@ -571,7 +571,7 @@
       "printed_in": [
         {
           "source_path": "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md",
-          "source_hash": "0cbbc9da47531e1eb5757f0035fad0bb0be2317e3c3860459ff1f1108d329d66",
+          "source_hash": "0230bd2bed10b28b1e406fbed37e1d2fba7bb7b58bba881a47bacdf65d8c4848",
           "source_anchor": "line:203"
         }
       ]

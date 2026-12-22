@@ -211,7 +211,7 @@
        },
        "type": "disadvantage",
        "applies_to": "target",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "on": "the next Opportunity Attack it makes",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:34"
       }
@@ -434,7 +434,7 @@
    "effects": [],
    "modifier": null,
    "text_sha256": "6b89581372d359a9fc767713f7a4a43165816b015d0bf4fd314e4072ed7025d9",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.gravity.weight_arts#light_body_flurry": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -707,7 +707,7 @@
     }
    ],
    "text_sha256": "21a875fa9d8e2daed9aea4988ae04846aa4426f2ddf21709346873b3906fe523",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.gravity.weight_arts#anchor_stance": {
    "text_sha256": "c917676ecc80d0adf8fd1ab944a4644514a24015055ff9051479f5a2ae3396cc",
@@ -1559,8 +1559,8 @@
     "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
     "line": 116,
     "end_line": 116,
-    "file_sha256": "4230de20c982adeff16f4510268501bfb98b8029704e1e4bf34b1e3d7e5a6e47",
-    "text_sha256": "0bef49ded5d19d665ebf3201486cf386c7d78682952887ad9bbfda8220b571c1"
+    "file_sha256": "9b1e25485ce1aba1d20f4ca0b34f2b23efef13e7d10a51e887e0b9adedd729a9",
+    "text_sha256": "312e41bdf5d445003981fc49d0e05ec2db5eaca689093acbfc65f174145b98d8"
    },
    "activation": {
     "economy": "action",
@@ -1670,7 +1670,7 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:116"
     }
    ],
-   "text_sha256": "0bef49ded5d19d665ebf3201486cf386c7d78682952887ad9bbfda8220b571c1",
+   "text_sha256": "312e41bdf5d445003981fc49d0e05ec2db5eaca689093acbfc65f174145b98d8",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp": {
@@ -1683,7 +1683,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
     "line": 52,
     "end_line": 52,
-    "file_sha256": "4230de20c982adeff16f4510268501bfb98b8029704e1e4bf34b1e3d7e5a6e47",
+    "file_sha256": "9b1e25485ce1aba1d20f4ca0b34f2b23efef13e7d10a51e887e0b9adedd729a9",
     "text_sha256": "a2ca965399841834fc5f4bfc1cf65fc1cdd88403590e376cdb91f43371edc8b3"
    },
    "activation": {
@@ -1768,7 +1768,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
     "line": 57,
     "end_line": 57,
-    "file_sha256": "4230de20c982adeff16f4510268501bfb98b8029704e1e4bf34b1e3d7e5a6e47",
+    "file_sha256": "9b1e25485ce1aba1d20f4ca0b34f2b23efef13e7d10a51e887e0b9adedd729a9",
     "text_sha256": "f34c56817bd199aee2317fba883ffc098c69fff7fec365dc6fbf92f418a26c95"
    },
    "activation": {
@@ -1818,7 +1818,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 52,
-    "file_sha256": "e149378af31b8f6b787c40d488d9a3ba4ed29e56a1a0a281b10cb62c1a15476f",
+    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34",
     "text_sha256": "a5e1e0f6810e30716c89bbacc71b9cf8081e4d25601c772c42754db3b5d02f93"
    },
    "activation": {
@@ -1869,7 +1869,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 50,
-    "file_sha256": "e149378af31b8f6b787c40d488d9a3ba4ed29e56a1a0a281b10cb62c1a15476f",
+    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34",
     "text_sha256": "1d55b78fdef6814f683be176436a66877e9b622764b0a1e4b1f06ad240075829"
    },
    "activation": {
@@ -1977,7 +1977,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 83,
-    "file_sha256": "e149378af31b8f6b787c40d488d9a3ba4ed29e56a1a0a281b10cb62c1a15476f",
+    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34",
     "text_sha256": "edd3f526585ca8ba707ceec51656d16ac85431924a840e8d27285bd67f5dfda5"
    },
    "activation": {
@@ -2018,7 +2018,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 53,
-    "file_sha256": "e149378af31b8f6b787c40d488d9a3ba4ed29e56a1a0a281b10cb62c1a15476f",
+    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34",
     "text_sha256": "ac1e171f15e13356c94222648be185ad65c960ad04b259202917a31c8ee94cf2"
    },
    "activation": {
@@ -2062,7 +2062,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 58,
-    "file_sha256": "e149378af31b8f6b787c40d488d9a3ba4ed29e56a1a0a281b10cb62c1a15476f",
+    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34",
     "text_sha256": "08165cd4284337b257b7a5407d54cab19c0425a3e6ce02be409e5b920af23861"
    },
    "activation": {
@@ -2124,7 +2124,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 120,
-    "file_sha256": "e149378af31b8f6b787c40d488d9a3ba4ed29e56a1a0a281b10cb62c1a15476f",
+    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34",
     "text_sha256": "4365bcfc0cd382e30db2e6e5e4678af6dcf8607c2fc0ca8b9adb913d0beed6d0"
    },
    "activation": {
@@ -2194,7 +2194,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 56,
-    "file_sha256": "e149378af31b8f6b787c40d488d9a3ba4ed29e56a1a0a281b10cb62c1a15476f",
+    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34",
     "text_sha256": "2e3e21319e3ea63f0cfc8e18e6fc985cd00d53db455e763d73b7ec12aef30964"
    },
    "activation": {
@@ -2300,7 +2300,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 62,
-    "file_sha256": "e149378af31b8f6b787c40d488d9a3ba4ed29e56a1a0a281b10cb62c1a15476f",
+    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34",
     "text_sha256": "8c47d7f085119ddf0faa1b923b4c11e99a93d3dd01cca7c22f0d52e4517baaa5"
    },
    "activation": {
@@ -2350,7 +2350,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 63,
-    "file_sha256": "e149378af31b8f6b787c40d488d9a3ba4ed29e56a1a0a281b10cb62c1a15476f",
+    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34",
     "text_sha256": "e6f4e03ca9b1370275f5b30dd4d12111869147edd20171c348d64b7d0736f91c"
    },
    "activation": {

@@ -9,7 +9,7 @@
      "duration": {
       "kind": "until_removed"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:87",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:88",
      "mark": "Waning Mark",
      "origin": "structure",
      "type": "mark"
@@ -69,7 +69,7 @@
        "duration": {
         "kind": "until_removed"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:104",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:105",
        "mark": "Waning Mark",
        "origin": "structure",
        "type": "mark"
@@ -112,7 +112,7 @@
        "duration": {
         "kind": "until_removed"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:65",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:66",
        "mark": "Waning Mark",
        "origin": "structure",
        "type": "mark"
@@ -167,14 +167,14 @@
      "distance_ft": 0,
      "on": "Charisma checks relying on speech",
      "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:53",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:54",
      "origin": "model_v2"
     },
     {
      "type": "spend_mark",
      "mark": "Waning Mark",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:53",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:54",
      "origin": "structure"
     }
    ],
@@ -215,7 +215,7 @@
    "cost": [
     [
      {
-      "amount": 10,
+      "amount": 8,
       "amount_formula": null,
       "resource": "cp"
      }
