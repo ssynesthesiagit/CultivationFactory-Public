@@ -7,28 +7,16 @@
   "tianxia.talent.harvesting_gathering.bitter_spore_caution_1_cp_stamina": {
    "status": "outside"
   },
-  "tianxia.talent.harvesting_gathering.camp_gatherer": {
-   "status": "outside"
-  },
   "HARVESTING_GATHERING_BASE_CLEAN_HARVEST": {
    "status": "outside"
   },
   "tianxia.talent.harvesting_gathering.clean_sickle_method_root_left_alive_method": {
    "status": "outside"
   },
-  "tianxia.talent.harvesting_gathering.cleansing_at_the_source": {
-   "status": "outside"
-  },
   "tianxia.talent.harvesting_gathering.farmer_s_eye_common_herbcraft": {
    "status": "outside"
   },
   "tianxia.talent.harvesting_gathering.dew_jar_method_drying_shed_method": {
-   "status": "outside"
-  },
-  "tianxia.talent.harvesting_gathering.drying_shed_method": {
-   "status": "outside"
-  },
-  "tianxia.talent.harvesting_gathering.farmer_s_eye": {
    "status": "outside"
   },
   "tianxia.talent.harvesting_gathering.field_ledger_market_bundle": {
@@ -40,40 +28,13 @@
   "tianxia.talent.harvesting_gathering.forager_s_quiet_step": {
    "status": "outside"
   },
-  "HARVESTING_GATHERING_BASE_HARVEST_LOTS_AND_LOT_QUALITY": {
-   "status": "outside"
-  },
   "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#hazardous_harvest": {
-   "status": "outside"
-  },
-  "tianxia.talent.harvesting_gathering.hidden_herb_scent": {
-   "status": "outside"
-  },
-  "tianxia.talent.harvesting_gathering.ingredient_compatibility": {
-   "status": "outside"
-  },
-  "tianxia.talent.harvesting_gathering.market_bundle": {
    "status": "outside"
   },
   "HARVESTING_GATHERING_BASE_READ_THE_SIGN": {
    "status": "outside"
   },
-  "tianxia.talent.harvesting_gathering.root_left_alive_method": {
-   "status": "outside"
-  },
   "HARVESTING_GATHERING_BASE_SEAL_THE_ESSENCE": {
-   "status": "outside"
-  },
-  "tianxia.talent.harvesting_gathering.sect_medicine_field_steward": {
-   "status": "outside"
-  },
-  "HARVESTING_GATHERING_BASE_TRAINING_AND_TOOLS": {
-   "status": "outside"
-  },
-  "tianxia.talent.alchemy.advanced_pill_forging": {
-   "status": "outside"
-  },
-  "ALCHEMY_BASE_ALCHEMY_CHECK": {
    "status": "outside"
   },
   "ALCHEMY_BASE_ALCHEMY_TRAINING": {
@@ -88,13 +49,7 @@
   "tianxia.talent.alchemy.refinement_foundations_refinement": {
    "status": "outside"
   },
-  "tianxia.talent.alchemy.eternal_pill_formula": {
-   "status": "outside"
-  },
   "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes": {
-   "status": "outside"
-  },
-  "TAL_ALCHEMY_FASTING_PILL": {
    "status": "outside"
   },
   "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying": {
@@ -103,35 +58,14 @@
   "tianxia.talent.alchemy.living_pill_spirit_grand_pill_hall_craft_engine_apex#living_pill_spirit": {
    "status": "outside"
   },
-  "tianxia.talent.alchemy.nine_revolution_refinement": {
-   "status": "outside"
-  },
-  "ALCHEMY_BASE_PILL_FORGING": {
-   "status": "outside"
-  },
-  "tianxia.talent.alchemy.pill_spirit_creation": {
-   "status": "outside"
-  },
   "ALCHEMY_BASE_REAGENT_STOCK": {
    "status": "applied"
   },
   "tianxia.talent.alchemy.refinement_foundations_refinement#sealed_dose_method": {
    "status": "applied"
   },
-  "tianxia.talent.alchemy.spirit_gathering_pill": {
-   "status": "outside"
-  },
-  "tianxia.talent.poison.cultivation_severing_toxin": {
-   "status": "outside"
-  },
-  "tianxia.talent.blood.blood_hound": {
-   "status": "outside"
-  },
   "tianxia.talent.blood.shared_veins_bloodline_reading_rites#bloodline_reading": {
    "status": "outside"
-  },
-  "tianxia.talent.karma.break_the_crooked_oath": {
-   "status": "table"
   },
   "tianxia.talent.life.purification_mastery_resuscitation#break_enchantment": {
    "status": "table"

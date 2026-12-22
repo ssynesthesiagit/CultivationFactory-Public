@@ -62,7 +62,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory#frozen_trajectory_seal": {
    "text_sha256": "2bb033f477bc59249204f16f2179bffa58b9bdb9779150b9a3713d1b2f993c05",
@@ -106,7 +107,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

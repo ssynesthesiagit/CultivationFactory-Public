@@ -125,23 +125,12 @@ from .display_text import one_paragraph, plain
 from .needle import ask, checkpoint_id
 
 
-def effect_text(effects: list[dict[str, Any]]) -> str:
-    """Describe nested effects and saves, allowing a plug-in's complete text."""
-    lines = []
-    for effect in effects:
-        # Some effect types (end_effect) carry on_success as a plain string such
-        # as "suppress", so only dicts are effect rows and only lists nest.
-        if not isinstance(effect, dict):
-            continue
-        if effect.get("evidence"):
-            lines.append(plain(effect["evidence"]))
-        if isinstance(effect.get("effects"), list):
-            lines.append(effect_text(effect["effects"]))
-        for branch, prefix in (("on_fail", "Failed save: "), ("on_success", "Successful save: ")):
-            nested = effect.get(branch)
-            if isinstance(nested, list) and nested:
-                lines.append(prefix + effect_text(nested))
-    return one_paragraph("\n".join(lines))
+def rule_text(source: str) -> str:
+    """The printed rule of one ability, or of each talent joined in a composed rider, as one paragraph."""
+    from .observer_information import printed_text
+
+    return one_paragraph("\n".join(plain(printed_text(part)).replace("\n- ", "\n").removeprefix("- ")
+                                    for part in source.split("+")))
 
 
 def apply_paid_effects(ctx: Any, target: Any, source: str, costs: list, effects: list) -> None:
@@ -236,11 +225,12 @@ def paid_hit(ctx: Any, target: Any, kind: str, *, confirmed=False):
         for option in options:
             price = ", ".join(f"{amount} {resource.rsplit('.', 1)[-1].replace('_', ' ').title()}"
                               for resource, amount in option["costs"])
-            labels[option["id"]] = f"{option['label']} (pay {price} for this hit). {effect_text(option['effects'])}"
+            labels[option["id"]] = f"{option['label']} (pay {price} for this hit)"
         picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "paid_hit", choice["id"], target.entity_id),
             ctx.actor, "choice:needle.paid_hit", list(labels), labels=labels, allow_decline=True,
             target_id=target.entity_id, name=choice["name"], feature_id=choice["id"],
             prompt=f"{choice['name']}: {ctx.action.display_name} hit {target.display_name}. "
+                   f"{rule_text(choice['id'])} "
                    "Choose an effect and pay its listed cost for this hit, or decline to keep the ordinary hit. "
                    "You pay separately for each hit; conditions last for the duration shown in the option. "
                    "Later attacks continue normally.")

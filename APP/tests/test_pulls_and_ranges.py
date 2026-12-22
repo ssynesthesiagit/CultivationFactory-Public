@@ -488,14 +488,7 @@ def _bible_range_rows() -> list[tuple[str, str, tuple[str, int], dict]]:
 # data, one lane each. A new disagreement fails this test; fixing one removes it from this set in
 # the same change. Compound printed values (Touch or 30 ft) are skipped in _bible_range_rows.
 _KNOWN_BIBLE_RANGE_MISMATCHES = {
-    "TAL_ALCHEMY_NUMBING_POWDER",
     "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
-    "tianxia.talent.alchemy.ten_thousand_dregs_field_volatile",
-    "tianxia.talent.alchemy.world_within_the_furnace_sovereign_furnace",
-    "tianxia.talent.ash.ashen_step",
-    "tianxia.tradition.spirit.mirror_speaker.feature.borrowed_reflection",
-    "tianxia.tradition.spirit.sovereign_will.feature.edict_of_heaven",
-    "tianxia.tradition.spirit.thrum_of_the_grave.feature.call_the_unquiet",
 }
 
 

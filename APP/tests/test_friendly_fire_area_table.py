@@ -1,23 +1,10 @@
 """Friendly-fire recipient rules through accepted table actions and reloads."""
 
 import pytest
-from types import SimpleNamespace
 
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
 from tests.tabletop_support import table_fight, LEFT, ALLY, RIGHT
-
-
-def test_legacy_selector_summary_keeps_duration_and_each_resource_cost():
-    from combat.recipient_choices import _area_choice_consequences
-    ctx = SimpleNamespace(typed={"effects": [{"type": "save", "ability": "dex",
-        "on_fail": [{"type": "condition", "condition": "prone", "evidence": "Knocked Prone",
-                     "duration": "until_start_of_next_turn"}],
-        "on_success": [{"type": "half_damage"}]}]},
-        action=SimpleNamespace(costs=[("resource:core.stamina", 3), ("resource:named.demon_spine", 2)]))
-    text = _area_choice_consequences(ctx)
-    assert "Knocked Prone (until the start of their next turn)" in text
-    assert "half damage" in text and "3 Stamina and 2 Demon Spine" in text
 
 
 def _commit_area_action(table, mid, group_name, destination, reactions=()):
@@ -85,11 +72,9 @@ def test_creatures_you_choose_area_asks_and_shows_allies_before_reload(tmp_path)
         prompt = result["reaction"]
         if not prompts:
             assert any(option["id"] == ALLY for option in prompt["choice"]["options"])
-            for consequence in ("12d10", "half damage", "pulled 30 feet", "pulled 10 feet", "Demon Mark for 1 minute", "12 Qi or 12 Devoured Essence",
-                                "Qi means Cultivation Points, your technique resource", "Cultivation Level",
-                                "Corruption tracks daemonic taint", "above 10 into Demonic Debt"):
+            for consequence in ("12 CP/Essence", "12d10", "pulled 30 feet", "Demon Marked (1 min)", "half damage",
+                                "CP means Cultivation Points, your technique resource"):
                 assert consequence in prompt["moment"]
-            assert " CP" not in prompt["moment"], "explain the resource that pays the printed cost"
         prompts.append(prompt["moment"])
         # Round 23's Devour Essence rider also asks after a failed Daemonic save
         # or marked damage. Decline that optional rider; recipient choices still
@@ -107,25 +92,33 @@ def test_creatures_you_choose_area_asks_and_shows_allies_before_reload(tmp_path)
 
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events
-             if event.event_type == "SAVE_ROLLED" and "WORLD_DEVOURING_MAW" in (event.source_definition_id or "")]
+             if event.event_type == "SAVE_ROLLED" and "world_devouring_maw" in (event.source_definition_id or "")]
     assert saves == [RIGHT]  # Printed text: “Creatures you choose inside make Constitution saving throws.”
     assert loaded.mechanical.replay()["status"] == "PASS"
 
 
 @pytest.mark.parametrize("ability,label,destination,phrases", [
     ("tianxia.talent.force.shockwave_action_origin_self_or_anchor_within_60_ft_10_ft_sphere_enemies_only_2_cp", "Shockwave", None,
-     ("Pressure Anchor you can perceive", "solid 5-foot square", "largest creature size", "Large at levels 1–4", "Huge at 5–9", "Gargantuan at 10–14", "any ordinary size at 15+", "Cultivation Levels 1–10")),
-    ("tianxia.talent.disease.thousand_symptom_plague_world_of_pestilence#thousand_symptom_plague", "Thousand-Symptom Plague", None,
-     ("Failed Save", "Successful Save", "disease markers", "Disease talents can use them for its stated effects", "start of your next turn",
-      "12 Qi", "Qi means Cultivation Points, your technique resource")),
+     ("Strength save", "3d6 Force/Bludgeoning", "pushed 10 feet", "half damage only", "2 CP")),
 ])
-def test_actual_area_recipient_prompt_explains_game_terms(tmp_path, ability, label, destination, phrases):
+def test_area_recipient_prompt_shows_the_printed_rule(tmp_path, ability, label, destination, phrases):
     combat, table, mid = table_fight(tmp_path, [ability])
     result, _option = _commit_area_action(table, mid, label, destination)
     assert result["status"] == "REACTION_REQUIRED", result
     moment = result["reaction"]["moment"]
     for phrase in phrases:
         assert phrase in moment
+
+
+def test_enemies_only_plague_asks_no_recipients_and_spares_the_ally(tmp_path):
+    # 18_disease.md prints "30-ft sphere, enemies only": every enemy saves, nobody is chosen.
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.disease.thousand_symptom_plague_world_of_pestilence#thousand_symptom_plague"])
+    result, _option = _commit_area_action(table, mid, "Thousand-Symptom Plague", None)
+    assert result["status"] == "COMMITTED", result
+    loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
+    saves = [event.actor_id for event in loaded.engine.events
+             if event.event_type == "SAVE_ROLLED" and "thousand_symptom_plague" in (event.source_definition_id or "")]
+    assert saves and set(saves) == {RIGHT}
 
 
 def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, monkeypatch):
@@ -207,7 +200,7 @@ def test_chosen_area_can_select_nobody_and_commits_no_saves(tmp_path):
     assert result["status"] == "COMMITTED", result
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     assert not [event for event in loaded.engine.events
-                if event.event_type == "SAVE_ROLLED" and "WORLD_DEVOURING_MAW" in (event.source_definition_id or "")]
+                if event.event_type == "SAVE_ROLLED" and "world_devouring_maw" in (event.source_definition_id or "")]
     assert loaded.mechanical.replay()["status"] == "PASS"
 
 

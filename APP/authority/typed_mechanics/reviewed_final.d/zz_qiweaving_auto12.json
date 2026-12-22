@@ -363,40 +363,44 @@
    },
    "effects": [
     {
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "kind": "attack",
-       "group": "attack"
-      }
-     },
-     "type": "disadvantage",
+     "type": "save",
      "applies_to": "target",
      "flat": 0,
      "formula": "none",
      "damage_types": [],
-     "ability": "none",
+     "ability": "int",
      "condition": "none",
      "distance_ft": 0,
-     "on": "attack rolls made as part of magical or cultivation techniques",
-     "duration": "until_end_of_turn",
+     "on": "",
+     "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:44",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throws against its magical or cultivation techniques",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:44",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "on_fail": [
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "attack rolls made as part of magical or cultivation techniques",
+       "duration": "until_end_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:44",
+       "origin": "model_v2",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      }
+     ],
+     "on_success": [],
+     "dc": "technique_save_dc"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -413,7 +417,7 @@
     ],
     "scope": "named",
     "when": "success",
-    "optional": false,
+    "optional": true,
     "limit": "none",
     "group": "",
     "precondition": "",
@@ -432,8 +436,32 @@
       "duration": "instant",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:44",
       "origin": "model_v2",
-      "on_fail": [],
-      "on_success": []
+      "on_fail": [
+       {
+        "roll_target": {
+         "kind": "attack",
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "attack rolls made as part of magical or cultivation techniques",
+        "duration": "until_end_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:44",
+        "origin": "model_v2",
+        "expires_on": "END_OF_HOLDER_NEXT_TURN"
+       }
+      ],
+      "on_success": [],
+      "dc": "technique_save_dc"
      }
     ]
    },

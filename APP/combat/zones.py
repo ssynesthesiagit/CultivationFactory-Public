@@ -41,6 +41,7 @@ from typing import Any, Callable, Iterable, Literal
 
 from . import senses
 from . import damage_context
+from .terrain_patches import create_patch, terrain_triggers as ground_triggers
 from .gate2_runtime_models import ActorState, Position, ZoneState
 from .read_queries import file_snapshot
 
@@ -824,9 +825,7 @@ def map_zones(engine: Any) -> list[ZoneState]:
             persisted = engine.state.zones.get(zone.zone_id)
             if persisted is not None:
                 zone.per_turn_triggered = copy.deepcopy(persisted.per_turn_triggered)
-            enter_start = (terrain_rules().get("terrains", {}).get(
-                str((zone.trigger_profile.get("terrain") or [""])[0])) or {}).get("enter_start") or {}
-            if enter_start and not enter_start.get("from_ability"):
+            if zone.trigger_profile.get("triggers"):
                 _restore_legacy_map_usage(engine, zone)
         return cached
     rows = (getattr(engine, "battlefield_document", None) or {}).get("map_terrain") or []
@@ -837,19 +836,8 @@ def map_zones(engine: Any) -> list[ZoneState]:
         cells = tuple(Position(x=int(x), y=int(y)) for x, y in row.get("cells") or [] if engine.grid.in_bounds((int(x), int(y))))
         if not rule or not cells:
             continue
-        enter_start = rule.get("enter_start") or {}
-        triggers = []
-        if enter_start and not enter_start.get("from_ability"):
-            triggers.append({
-                "id": f"zone:map:{index + 1}:terrain", "name": "terrain",
-                "on": ["enter", "start"], "who": enter_start.get("who") or "hostile",
-                "effects": [{
-                    "type": "save", "ability": enter_start.get("ability") or "DEX",
-                    "on_fail": copy.deepcopy(enter_start.get("on_fail") or []),
-                    "on_success": copy.deepcopy(enter_start.get("on_success") or []),
-                }],
-            })
         zone_id = f"zone:map:{index + 1}"
+        triggers = ground_triggers(zone_id, "terrain", rule)
         persisted_usage = engine.state.zones.get(zone_id)
         usage = copy.deepcopy(persisted_usage.per_turn_triggered) if persisted_usage else {}
         cached.append(ZoneState(
@@ -866,9 +854,7 @@ def map_zones(engine: Any) -> list[ZoneState]:
         ))
     engine.__dict__["_map_zones"] = cached
     for zone in cached:
-        enter_start = (terrain_rules().get("terrains", {}).get(
-            str((zone.trigger_profile.get("terrain") or [""])[0])) or {}).get("enter_start") or {}
-        if enter_start and not enter_start.get("from_ability"):
+        if zone.trigger_profile.get("triggers"):
             _restore_legacy_map_usage(engine, zone)
     return cached
 
@@ -1284,12 +1270,9 @@ def expire_owned_zones(engine: Any, actor: ActorState) -> None:
             cells = tuple(zone.affected_cells)
             remove(engine, zone, "DURATION_ENDED")
             if becomes:
-                from .terrain_patches import create_patch
-
                 create_patch(engine, owner_id=zone.owner_id, source=zone.source_definition_id,
                              center=zone.center, radius_ft=zone.radius_cells * engine.grid.square_size_ft,
-                             cells=cells, effect=becomes, numbers=zone.trigger_profile.get("numbers") or {},
-                             effects=zone.trigger_profile.get("terrain_effects") or [])
+                             cells=cells, effect=becomes, numbers=zone.trigger_profile.get("numbers") or {})
 
 
 def on_turn_start(engine: Any, actor: ActorState) -> None:

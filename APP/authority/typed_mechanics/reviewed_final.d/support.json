@@ -257,30 +257,9 @@
    "text_sha256": "affab697ecb42a0788fe63583f26d581e6b5533ada39e94261a8a75e2934702c",
    "area": {
     "shape": "emanation",
-    "size_ft_by_cl": [
-     [
-      1,
-      4,
-      5
-     ],
-     [
-      5,
-      10,
-      10
-     ],
-     [
-      11,
-      16,
-      15
-     ],
-     [
-      17,
-      20,
-      20
-     ]
-    ],
     "centered_on_self": true,
-    "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:32"
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:32",
+    "size_ft": 5
    },
    "effects": [
     {
@@ -296,7 +275,7 @@
        "on": [
         "technique"
        ],
-       "who": "any",
+       "who": "hostile",
        "effects": [
         {
          "type": "save",
@@ -306,6 +285,44 @@
          "duration": "special",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:32",
          "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "force"
+           ],
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             10,
+             2,
+             8
+            ],
+            [
+             11,
+             16,
+             3,
+             8
+            ],
+            [
+             17,
+             20,
+             4,
+             8
+            ]
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:32"
+          },
           {
            "type": "condition",
            "condition": "turbulent",
@@ -660,7 +677,19 @@
      "distance_ft": 30,
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:79",
-     "origin": "reviewed"
+     "origin": "reviewed",
+     "distance_ft_by_cl": [
+      [
+       1,
+       9,
+       30
+      ],
+      [
+       10,
+       20,
+       40
+      ]
+     ]
     }
    ],
    "activation": {
@@ -797,7 +826,7 @@
        "condition": "charmed",
        "applies_to": "target",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:89",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
        "repeat_save": {
         "ability": "CHA",
         "when": "start"
@@ -951,7 +980,7 @@
    ],
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.ink.marks_corrections#concealing_script": {
    "text_sha256": "3a39cede7c2844268bd97787a18d96139958d3385bf6f3952a8e42c1f95db6e7",
@@ -1004,22 +1033,12 @@
       "Teleport",
       "Turn Invisible",
       "Shapeshift",
-      "Open a marked passage",
       "Draw a marked weapon",
-      "Cast through a marked focus",
-      "Move more than 30 feet from the seal point"
+      "Move more than 30 feet from a point"
      ],
      "default": [
       "Speak commands"
      ],
-     "gm": {
-      "Speak commands": "GM: the table cannot tell a spoken command from other speech; policing that line is the GM's.",
-      "Shapeshift": "GM: the table cannot stop a shapeshift by itself; the GM rules whether the act is prevented.",
-      "Open a marked passage": "GM: which passage is marked is the GM's call; the table cannot stop it opening by itself.",
-      "Draw a marked weapon": "GM: which weapon is marked is the GM's call; the table cannot stop the draw by itself.",
-      "Cast through a marked focus": "GM: which focus is marked is the GM's call; the table cannot stop the casting by itself.",
-      "Move more than 30 feet from the seal point": "GM: the seal point and the distance are the GM's to judge; the table cannot stop the move by itself."
-     },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:94"
     },
     {
@@ -1058,35 +1077,9 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:94"
       }
      ],
-     "on_success": [
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "ink_edict",
-       "condition_label": "Black-Seal Edict",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:94"
-      },
-      {
-       "type": "deny_teleport",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "menu": "ink_edict",
-       "option": "Teleport",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:94"
-      },
-      {
-       "type": "deny_invisible",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "menu": "ink_edict",
-       "option": "Turn Invisible",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:94"
-      }
-     ],
-     "origin": "reviewed"
+     "on_success": [],
+     "origin": "reviewed",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:94"
     }
    ],
    "activation": {
@@ -1110,7 +1103,8 @@
    ],
    "target": {
     "text": "One creature bearing one of your Ink Marks."
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag": {
    "text_sha256": "18cc12c577c6070c907cf7cd81befc2155bfccd36cec66770b42ea96351b2352",
@@ -1161,25 +1155,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
-  },
-  "TAL_QIWEAVING_ADDITIONAL_QIWEAVING_PACKAGE": {
-   "text_sha256": "796586212f8a4b0bae6c71fb41f6b06926754809283801f8454979abdb1f4580",
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "modifies": null,
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": null
    },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

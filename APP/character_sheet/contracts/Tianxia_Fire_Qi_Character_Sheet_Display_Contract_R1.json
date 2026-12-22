@@ -229,7 +229,7 @@
       "source": {
         "path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
         "anchor": "line:14:heading:abandoned_orphan",
-        "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5"
+        "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc"
       },
       "stage2_rule_id": "c1a.tianxia.background.abandoned_orphan.v1",
       "subsection": "Background"
@@ -712,7 +712,7 @@
       "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch"
     ]
   },
-  "seal_sha256": "91b240f16a9a2837503ff6a5f9e8dd7160c83390eee97b8daa10ee0e89b0722b",
+  "seal_sha256": "853b1ce66ffa60c44cd59b79ceb09cd6bfed3d2a09d1430b2e3604d608a0fcae",
   "source_contracts": {
     "core_baseline_pack_id": "tianxia.core.character_baseline.r1",
     "projection_contract_id": "tianxia.projection.stage2_v3.c1a_fire_qi.r1",

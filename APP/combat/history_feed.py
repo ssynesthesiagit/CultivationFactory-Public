@@ -532,7 +532,9 @@ def format_history_feed(
             if isinstance(amount, int):
                 dealt_by = source
                 rolled = queued[0] if len(queued) == 1 else None
-                if rolled is not None:
+                if payload.get("damage_label") and not payload.get("display_name"):
+                    dealt_by = str(payload["damage_label"])
+                elif rolled is not None:
                     if not payload.get("display_name") and not payload.get("display_source_id") \
                             and payload.get("rolled_or_pending_damage") == rolled.get("amount") \
                             and rolled.get("name") and rolled["name"] != source:
@@ -853,15 +855,6 @@ def format_history_feed(
                 detailed = False
                 summary = "Detailed breakdown was not recorded for this event."
         elif event_type == "GM_RIDER":
-            if type(payload.get("completed_outcome_sequence")) is int and any(
-                    e.get("sequence") == payload["completed_outcome_sequence"]
-                    and e.get("event_type") in {"DAMAGE_COMMITTED", "MOVEMENT_GRANTED", "CONDITION_APPLIED"}
-                    and e.get("actor_id") == actor_id
-                    and e.get("trigger_or_intent_id") == event.get("trigger_or_intent_id")
-                    and (e.get("event_type") == "MOVEMENT_GRANTED" or
-                         set(target_ids).issubset(e.get("target_ids") or []))
-                    and e.get("sequence", 0) < event.get("sequence", 0) for e in events):
-                continue  # the recorded benefit already has its own outcome line
             # A "not automated" reminder is one line per use, so it stays whenever any strike of that use
             # resolved against a creature. It is hidden only when every strike was intercepted (its on-hit
             # effects never happened); the journal keeps it in full either way.

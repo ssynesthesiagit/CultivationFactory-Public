@@ -165,6 +165,14 @@
        "duration": "until_end_of_your_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:238",
        "origin": "AUTO75"
+      },
+      {
+       "type": "healing_reduction",
+       "applies_to": "target",
+       "amount": "none",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:241",
+       "origin": "reviewed"
       }
      ],
      "on_success": [
@@ -236,7 +244,7 @@
     "kind": "instant"
    },
    "min_cl": 15,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

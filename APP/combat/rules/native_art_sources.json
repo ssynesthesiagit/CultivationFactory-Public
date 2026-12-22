@@ -5,19 +5,10 @@
       "display_name": "Stamina Guard",
       "granted_at_cl": 2,
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
-      "components": [
-        {
-          "title": "Damage Procedure",
-          "slug": "damage_procedure",
-          "heading_level": 3,
-          "source_line": 286,
-          "canonical_id": "tianxia.path.body_refining.feature.stamina_guard.component.damage_procedure"
-        }
-      ],
       "native_authority": {
         "owner_path_id": "tianxia.path.body_refining",
         "source": {
-          "sha256": "af38afc3ab683953f401063adac73ce11d6b812313cff21e3c63febf77776578"
+          "sha256": "68e104d10f2cc27f8bc66a019d7a9f2f836170cc3a4893291b1e71d588acb093"
         }
       },
       "source": {
@@ -57,11 +48,10 @@
       "display_name": "Iron Voice",
       "granted_at_cl": 9,
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
-      "components": [],
       "native_authority": {
         "owner_path_id": "tianxia.path.body_refining",
         "source": {
-          "sha256": "af38afc3ab683953f401063adac73ce11d6b812313cff21e3c63febf77776578"
+          "sha256": "68e104d10f2cc27f8bc66a019d7a9f2f836170cc3a4893291b1e71d588acb093"
         }
       },
       "source": {
@@ -96,11 +86,10 @@
       "display_name": "Qi Armor",
       "granted_at_cl": 5,
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
-      "components": [],
       "native_authority": {
         "owner_path_id": "tianxia.path.qi_cultivation",
         "source": {
-          "sha256": "2870c7b907d9e428821900f74cbaba0521066af757eae46c79e4d1f998f21000"
+          "sha256": "0a9fcef153348cc206c63eccbe229ef50aa34ae5fede88ca4f66a7754b2e8f5a"
         }
       },
       "source": {
@@ -141,11 +130,10 @@
       "display_name": "Featherfall",
       "granted_at_cl": 7,
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
-      "components": [],
       "native_authority": {
         "owner_path_id": "tianxia.path.qi_cultivation",
         "source": {
-          "sha256": "2870c7b907d9e428821900f74cbaba0521066af757eae46c79e4d1f998f21000"
+          "sha256": "0a9fcef153348cc206c63eccbe229ef50aa34ae5fede88ca4f66a7754b2e8f5a"
         }
       },
       "source": {
@@ -171,7 +159,7 @@
         "duration": "1 minute",
         "action_type": "reaction",
         "resource_name": "Qi",
-        "trigger": "You or a creature within 60 feet begins falling."
+        "trigger": "You or any creature within 60 ft starts falling"
       },
       "factor_effect": {}
     },
@@ -180,11 +168,10 @@
       "display_name": "Soul Gaze",
       "granted_at_cl": 2,
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
-      "components": [],
       "native_authority": {
         "owner_path_id": "tianxia.path.spirit_awakening",
         "source": {
-          "sha256": "f20f02107be59fb4214113491ad4b32d41ae657cd160f7d80debbfd48f646c61"
+          "sha256": "ea67187d5f7f6f3c4001a77c198184b3a78d7598c90b5e251e8cbf99a7594a1a"
         }
       },
       "source": {
@@ -235,11 +222,10 @@
       "display_name": "Domain Pressure",
       "granted_at_cl": 5,
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
-      "components": [],
       "native_authority": {
         "owner_path_id": "tianxia.path.spirit_awakening",
         "source": {
-          "sha256": "f20f02107be59fb4214113491ad4b32d41ae657cd160f7d80debbfd48f646c61"
+          "sha256": "ea67187d5f7f6f3c4001a77c198184b3a78d7598c90b5e251e8cbf99a7594a1a"
         }
       },
       "source": {
@@ -309,7 +295,7 @@
   "parents": {
     "tianxia.path.body_refining": {
       "record_id": "tianxia.path.body_refining",
-      "record_hash": "be9b4d4b748b3046669ed8e00ca4bbece490821a5cf9bc3a8dada51027aa3731",
+      "record_hash": "607b48ac7aaca834474b7593e84a7029888e713f63a0633b2d89ae756d8faf92",
       "content_type": "path",
       "compatibility": {
         "factory": {
@@ -332,7 +318,7 @@
     },
     "tianxia.path.qi_cultivation": {
       "record_id": "tianxia.path.qi_cultivation",
-      "record_hash": "728960ecbc809e4a29cc5ee436c9feb20da0465e0b95af0234b5df1e6765c1b8",
+      "record_hash": "c85bb4156bade3291c45bcd23b8383c8448006493b842e61e38dfeb22bd666eb",
       "content_type": "path",
       "compatibility": {
         "factory": {
@@ -355,7 +341,7 @@
     },
     "tianxia.path.spirit_awakening": {
       "record_id": "tianxia.path.spirit_awakening",
-      "record_hash": "71f42cf9574b42fa25a6cae22c233e54f40217645aca52b34eea648cab2bab79",
+      "record_hash": "67e9d35772d396fd074a6a87230bc0c9fb36a60a4a139f74e3d4a70b2d382041",
       "content_type": "path",
       "compatibility": {
         "factory": {

@@ -136,15 +136,16 @@
            "radiant",
            "force"
           ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:91",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:92",
           "origin": "riders lane 2"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
           "duration": "until_start_of_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:91",
-          "origin": "riders lane 2"
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:92",
+          "origin": "riders lane 2",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ],
         "on_success": [
@@ -152,7 +153,7 @@
           "type": "half_damage"
          }
         ],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:91",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:92",
         "origin": "riders lane 2"
        }
       ]
@@ -1202,12 +1203,9 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "When You or an Ally Within 30 Feet Takes Damage"
+    "trigger": "When you take damage"
    },
-   "range": {
-    "feet": 30,
-    "kind": "feet"
-   },
+   "range": null,
    "cost": [
     [
      {
@@ -1223,7 +1221,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "Self or one ally within 30 ft"
+    "text": "Self"
    }
   },
   "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#grip_seal": {

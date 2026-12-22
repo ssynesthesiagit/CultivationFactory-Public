@@ -51,7 +51,7 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 - **Muffle Footfall *(Bonus Action, 30 ft, 10 min, 1 CP)*:** Target's steps, breath, and armor go silent (Advantage on Stealth vs hearing).
 - **Echo Position *(Bonus Action, 60 ft, 1 CP)*:** Project a decoy sound-position—hearing-reliant foes must pass a Wis save or swing/track the wrong square (Disadvantage on 1 attack).
 - **Bell-Shell Guard *(Reaction when you/ally within 30 ft takes Thunder damage, Deafened, or sonic Concentration loss, 1 CP/Focus)*:** Reduce Thunder damage by **`1d8 + key mod`** (`2d8` CL 10) or grant an immediate save reroll.
-- **Shatter Vessel *(Action, 60 ft, 1 CP)*:** Deal **`3d8 + PB` Thunder** to a fragile object, lock, bottle, bell, or brittle barrier section (if destroyed, bursts for `1d8` shrapnel or Deafens foes within 5 ft).
+- **Shatter Vessel *(Action, 60 ft, 1 CP)*:** Deal **`3d8 + PB` Thunder** to a fragile object, lock, bottle, bell, or brittle barrier section (if destroyed, choose whether enemies within 5 feet take **`1d8` shrapnel** damage or become **Deafened** until the end of your next turn).
 - **Carrying Bell:** Attune a chime/bell/bowl on a Long Rest—doubles *Carry Voice* range, grants Advantage on *Read the Vibration* vs walls/locks, and 1/SR fires a quiet *Resonant Note*.
 - **Body Resonance Strike *(Body Refining or GM approval, 1 Stamina/CP on melee/unarmed hit)*:** Add **`+1d6` Thunder** (`+2d6` CL 11) and apply **Resonance** vs armored/armed/Construct foes.
 - **Counter-Chant *(Reaction within 60 ft when foe casts Verbal spell or uses Voice/chant, 2 CP)*:** Opposed Sound Check—on success, crack its voice (impose Disadvantage on its attack/check, grant Advantage on saves vs it, or force a Concentration save).
@@ -66,7 +66,7 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 - **Resonant Shatter *(Action, 90 ft, 30-ft line or 10-ft radius, 3 CP)*:** Con save (`5d8` Thunder, `7d8` CL 10, `9d8` CL 15; half on save) + **Resonance**; adds `+1` bonus die against objects, Constructs, Barriers, and Formation anchors.
 - **True Silence *(Prereq: Dampen Sound, Action, 60 ft, 15-ft radius, Conc 1 min, 4 CP)*:** Affects **all creatures inside**—everyone inside is **Deafened**, audible sound and Verbal components fail, and Thunder damage inside is halved.
 - **Soundwalk Step *(Bonus Action, 30 ft, 2 CP)*:** Blink along an active sound, bell tone, or vibration line to an unoccupied space within 30 feet (no Opportunity Attacks).
-- **Echo Decoy *(Prereq: Echo Position, Action, 60 ft, Conc 1 min, 3 CP)*:** Create a moving phantom audio-double (footsteps, breathing, speech fragments; Investigation/Perception vs Save DC to disbelieve).
+- **Echo Decoy *(Prereq: Echo Position, Action, 60 ft, Conc 1 min, 3 CP)*:** Create a phantom audio-double (`AC 10`, `1 HP`, Speed 0 unless repositioned by an effect; footsteps, breathing, speech fragments; Investigation/Perception vs Save DC to disbelieve).
 - **Bell of Clarity *(Action, 30 ft, 3 CP)*:** Up to **`PB` allies** immediately repeat a save vs **Charmed, Frightened, Deafened, confusion, possession, or sonic compulsion** (with Advantage if you beat the caster's Realm).
 - **Steal Voice *(Prereq: Counter-Chant, Action, 60 ft, 3 CP)*:** Con save or target **cannot speak above a whisper or use Verbal/Voice abilities** until the end of its next turn (Disadvantage on next vocal check on save).
 - **Resonance Field *(Bonus Action, 15-ft Emanation, Conc 1 min, 3 CP)*:** Enemies entering/starting turn make a Con save or take **`PB` Thunder** (`2d6` CL 10) and gain **Resonance**.
@@ -92,7 +92,7 @@ Choose **Ringing Court** or **Silent Court** when raised:
 - **Sonic Cage *(Prereq: Resonance Field, Action, 90 ft, Conc 1 min, 6 CP)*:** Target 1 creature bearing **Resonance**: Con save or **Restrained** by screaming rings (taking **`3d8` Thunder** at start of each turn; `-10 ft` Speed on save).
 - **Soul-Echo Hearing *(0 CP)*:** Hear possession, lies under coercion, and spiritual strain in a creature's voice or heartbeat.
 - **Name-Striking Tone *(Action, 60 ft, 5 CP)*:** Shout a target's known name/title for **`6d8` Psychic/Thunder** (Wis save for half) + **Frightened** or **no Reactions**.
-- **Resonance Mirror *(Prereq: Echo Decoy, Reaction, 4 CP)*:** Wis save or a sound-tracking enemy's attack hits your decoy echo instead and **misses**.
+- **Resonance Mirror *(Prereq: Echo Decoy, Reaction, 60 ft of you or decoy, 4 CP)*:** When a sound-tracking enemy within 60 feet of you or your decoy makes an attack, it makes a Wis save or the attack hits your decoy echo instead and **misses**.
 - **Shatter the Chant *(Prereq: Counter-Chant, Reaction within 90 ft, 5 CP)*:** Opposed Sound Check vs a Verbal/Voice/Music technique to **cancel it outright** or grant all targets Advantage + Resistance.
 - **Bell That Breaks the Formation *(Prereq: Harmonic Weakness, Action, 120 ft, 6 CP)*:** Deal **`8d10` Thunder** (ignoring Resistance/hardness) to a Barrier, Formation Anchor, or gate-bell—destroying ordinary temporary Barriers outright.
 

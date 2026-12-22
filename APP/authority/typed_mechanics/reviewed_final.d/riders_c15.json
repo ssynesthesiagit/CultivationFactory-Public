@@ -65,6 +65,19 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "bludgeoning",
+        "slashing"
+       ],
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "duration": "instant"
+      },
+      {
        "type": "condition",
        "applies_to": "target",
        "flat": 0,
@@ -126,8 +139,8 @@
        "name": "Chain Prison",
        "kind": "chain",
        "material": "chains",
-       "ac": 17,
-       "hp": "8*cl",
+       "ac": "15+half_pb",
+       "hp": "5*cl",
        "native_lifecycle": true,
        "guards": [
         "restrained",
@@ -143,6 +156,10 @@
       }
      ],
      "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
       {
        "type": "condition",
        "condition": "bound",
@@ -182,7 +199,8 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.chains.shackling_chain_tether_prison": {
    "text_sha256": "493748003ff53d061ee22422d07fb7468b0435407c7ab7ef723823c5e719199d",
@@ -192,6 +210,19 @@
      "ability": "str",
      "dc": "technique_save_dc",
      "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "bludgeoning",
+        "slashing"
+       ],
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "duration": "instant"
+      },
       {
        "type": "condition",
        "applies_to": "target",
@@ -248,10 +279,14 @@
      ],
      "on_success": [
       {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
+      {
        "type": "condition",
        "condition": "bound",
        "applies_to": "target",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:75"
       },
       {
@@ -305,7 +340,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.chains.chain_utility_mastery#manacle_method": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -317,7 +352,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
     "line": 66,
     "end_line": 66,
-    "file_sha256": "fc83641d35c4afde9df7b0588e7385a4342ddad8c4a30a626fcdc2dd095943ed",
+    "file_sha256": "a0ad7ced157b2ac4ceaf5cf4bd8ee95065b0f41b94c5ce9c1169819a1e1d52b9",
     "text_sha256": "2a0e68f3fc475951c126cd9314b73f66e75a587d266a3cbe4eb45ca39ee31bb2"
    },
    "activation": {
@@ -437,7 +472,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
     "line": 128,
     "end_line": 128,
-    "file_sha256": "fc83641d35c4afde9df7b0588e7385a4342ddad8c4a30a626fcdc2dd095943ed",
+    "file_sha256": "a0ad7ced157b2ac4ceaf5cf4bd8ee95065b0f41b94c5ce9c1169819a1e1d52b9",
     "text_sha256": "c538a26e2f80adca03f12bb5b1051d9567a9bd9a71f511a281dc22cf427fda8e"
    },
    "activation": {
@@ -704,9 +739,9 @@
    "aspect_id": "tianxia.aspect.yin",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 48,
-    "end_line": 48,
-    "file_sha256": "1f761a8d023a6815cff22fb9cd2eded2152b9196215f40d3f3e6dbabeea6269a",
+    "line": 49,
+    "end_line": 49,
+    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8",
     "text_sha256": "a6a5b711b154e25210f2bb7a8a116d4d761116ff6e9d737c2d8fa5b50717e756"
    },
    "activation": {
@@ -738,7 +773,7 @@
      "each_from_cl": 11,
      "duration": "until_start_of_your_next_turn",
      "name": "Wound That Refuses Dawn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:48"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:49"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -774,7 +809,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 103,
     "end_line": 103,
-    "file_sha256": "e149378af31b8f6b787c40d488d9a3ba4ed29e56a1a0a281b10cb62c1a15476f",
+    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34",
     "text_sha256": "089e3815432902efeb459fa1bfe0812c394b8ed76cdec627ee3cf56833cc75bd"
    },
    "activation": {
@@ -873,8 +908,8 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
     "line": 21,
-    "end_line": 26,
-    "file_sha256": "1f761a8d023a6815cff22fb9cd2eded2152b9196215f40d3f3e6dbabeea6269a",
+    "end_line": 27,
+    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8",
     "text_sha256": "bb4d0f2c618e94353df7bb765641d5b7f59230466ad937be8f8a0f4c5f9441f7"
    },
    "split_of": "TAL_YIN_SPENDING_A_WANING_MARK",
@@ -887,7 +922,7 @@
    "text_sha256": "bb4d0f2c618e94353df7bb765641d5b7f59230466ad937be8f8a0f4c5f9441f7"
   },
   "TAL_YIN_SPENDING_A_WANING_MARK": {
-   "text_sha256": "e404ebb8d13a8a46a857e8309788765689a9e58023d11bbf81475d2e99e515f7",
+   "text_sha256": "b28307040742ca52663d66c1f4d24595f97a518d1287dd126784501022461298",
    "effects": [
     {
      "type": "damage_modifier",

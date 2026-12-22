@@ -426,7 +426,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.water.sovereign_oceanic_cataclysms#flood_the_battlefield": {
    "effects": [
@@ -527,7 +528,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "30f781afb1c6825f7d8ea3ce522d2572d142620836ded6cafb972c6f19feff90"
+   "text_sha256": "30f781afb1c6825f7d8ea3ce522d2572d142620836ded6cafb972c6f19feff90",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami": {
    "text_sha256": "d2d8ab5fe5c82228c96ac022b8bb48587ac7518863975d33c5b5dc9d409167f7",
@@ -682,7 +684,7 @@
    "name": "Ocean-Sovereign Incarnation *(Tidal Architect Apex — Wave-Surf)*"
   },
   "TAL_WATER_WHEN_THE_SEA_FORGETS_THE_SHORE": {
-   "text_sha256": "0e00b3ac0109a51608e492637935cc13a726b9acba34eb8eb44af7965e7e360a",
+   "text_sha256": "ea5f6b6ecb961d100dd466bd8427103ecb64e0d01ef6b3712cc88a03a9189bd7",
    "cost": [
     [
      {
@@ -699,6 +701,14 @@
      "ability": "str",
      "dc": "technique_save_dc",
      "on_fail": [
+      {
+       "type": "ignore_resistance",
+       "applies_to": "enemies_in_area",
+       "damage_types": [
+        "bludgeoning",
+        "cold"
+       ]
+      },
       {
        "type": "damage",
        "applies_to": "enemies_in_area",
@@ -741,7 +751,7 @@
        "type": "condition",
        "condition": "prone",
        "applies_to": "enemies_in_area",
-       "duration": "until_end_of_turn",
+       "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:114",
        "origin": "reviewed"
       },
@@ -749,9 +759,13 @@
        "type": "condition",
        "condition": "restrained",
        "applies_to": "enemies_in_area",
-       "duration": "until_end_of_turn",
+       "duration": "one_minute",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:114",
-       "origin": "reviewed"
+       "origin": "reviewed",
+       "repeat_save": {
+        "ability": "STR",
+        "when": "end"
+       }
       }
      ],
      "on_success": [
@@ -920,25 +934,16 @@
         {
          "effects": [
           {
-           "ability": "dex",
-           "applies_to": "enemies_in_area",
-           "dc": "technique_save_dc",
-           "on_fail": [
-            {
-             "applies_to": "target",
-             "duration": {
-              "kind": "until_end_of_your_next_turn"
-             },
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:49",
-             "mark": "Impressed",
-             "type": "mark"
-            }
-           ],
-           "on_success": [],
-           "type": "save"
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Impressed",
+           "duration": {
+            "kind": "one_minute"
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:49",
+           "origin": "reviewed"
           }
          ],
-         "first_each_round": true,
          "on": [
           "enter",
           "start"
@@ -2036,7 +2041,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wax.white_wax_edict_of_stillness_seal_domain": {
    "text_sha256": "a88b46c1b23fc4b3119b043f89057b76066713f0c0560f90bdf5790a6902397c",
@@ -2088,7 +2093,7 @@
     "size_ft": 30,
     "source": "text"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wax.waxen_city_of_one_breath_sovereign_mold": {
    "text_sha256": "a1e94b4b6552f331eb5f0ede3d889e1e9a86cfdcc4948bfb28cf1eef095d27f8",
@@ -2178,8 +2183,7 @@
        {
         "on": [
          "enter",
-         "start",
-         "prone"
+         "start"
         ],
         "who": "hostile",
         "first_each_round": true,
@@ -2295,7 +2299,41 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.water.core_oceanic_arts#water_clone": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "a23d67a81a3777aaebb13db16b364ef110751f979cf65db8ffac7434bb1a270a",
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

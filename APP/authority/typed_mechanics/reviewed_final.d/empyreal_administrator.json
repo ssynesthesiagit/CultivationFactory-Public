@@ -181,11 +181,12 @@
    ],
    "use_limit": null,
    "range": {
-    "kind": "self"
+    "kind": "feet",
+    "feet": 30
    },
    "area": null,
    "target": {
-    "kind": "self"
+    "text": "Up to your Proficiency Bonus in different willing allies you can see, including yourself"
    },
    "duration": {
     "kind": "minutes",
@@ -194,13 +195,42 @@
    },
    "effects": [
     {
-     "type": "empyreal_investiture"
+     "type": "ac_bonus",
+     "applies_to": "target",
+     "flat": 2,
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25202",
+     "origin": "reviewed"
+    },
+    {
+     "type": "save_bonus",
+     "applies_to": "target",
+     "flat": 2,
+     "abilities": [
+      "WIS"
+     ],
+     "against": [],
+     "on": "Wisdom saving throws",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25202",
+     "origin": "reviewed"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "dice": {
+      "count": 2,
+      "sides": 8
+     },
+     "formula": "key_ability_modifier",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25202",
+     "origin": "reviewed"
     }
    ],
    "options": null,
    "modifier": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

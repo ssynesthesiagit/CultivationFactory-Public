@@ -1,9 +1,6 @@
 {
   "schema": "TianxiaFoundry.FeatureBlocks.v1",
   "features": {
-    "tianxia.talent.athletics.polearm_vaulter_rope_swing_adept_unwilling_boost_technique": {
-      "block": "athletics_momentum"
-    },
     "tianxia.talent.athletics.wall_stunt_sure_grip_technique": {
       "block": "athletics",
       "kind": "sure_grip",
@@ -28,10 +25,6 @@
           "requires_owned_ids": []
         }
       ]
-    },
-    "tianxia.talent.athletics.mighty_conditioning_strong_lungs_technique": {
-      "block": "athletics_grip_lungs",
-      "kind": "strong_lungs"
     },
     "TAL_ATHLETICS_SHARK_SWIM": {
       "block": "athletics_grip_lungs",

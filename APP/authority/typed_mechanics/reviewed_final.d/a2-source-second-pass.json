@@ -89,19 +89,33 @@
   },
   "tianxia.talent.source.source_heaven_sealing_scripture": {
    "text_sha256": "2b953904e759eac6885bc806fb8c38e36953b341fe5a3d3a861bc87088fd4ad5",
-   "effects": [
-    {
-     "type": "source_lock_extension",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:109"
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Source Lock"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [],
+    "duration": {
+     "kind": "minutes",
+     "amount": 10,
+     "concentration": false
     }
-   ],
-   "modifier": null,
+   },
    "activation": {
     "economy": "passive",
     "modifies": "Source Lock",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Source Lock on a mineral object, sealed container, stone door, coffin-stone, or 5-foot section of mineral surface"
+    "trigger": null
    },
    "cost": [],
    "duration": {

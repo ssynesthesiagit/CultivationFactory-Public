@@ -621,7 +621,7 @@ def test_olddata_landed_fate_glass_clauses():
     assert jinxed["repeat_save"] == {"ability": "CHA", "when": "end"}
 
     # Living Pane Sutra: one Blinded-save advantage row, not the same row twice.
-    blinded = [node for node in nodes("tianxia.talent.glass.living_pane_sutra_spell_line_crack")
+    blinded = [node for node in nodes("tianxia.talent.glass.living_pane_sutra_spell_line_crack#living_pane_sutra")
                if node.get("type") == "advantage" and (node.get("roll_target") or {}).get("against") == ["blinded"]]
     assert len(blinded) == 1
 

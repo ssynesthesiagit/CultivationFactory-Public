@@ -4,46 +4,6 @@
   "tianxia.talent.monkey_style.court_of_the_laughing_sage_domain": {
    "effects": [
     {
-     "type": "save",
-     "applies_to": "enemies_in_area",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "roll_target": null,
-       "type": "disadvantage",
-       "applies_to": "attacker",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "The attack",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:76",
-       "origin": "model_v2"
-      }
-     ],
-     "on_success": [],
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
-     "type": "speed",
-     "applies_to": "self",
-     "flat": 15,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:76",
-     "origin": "model_v2"
-    },
-    {
      "roll_target": null,
      "type": "disadvantage",
      "applies_to": "self",
@@ -54,57 +14,30 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "opportunity attacks against you",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:76",
-     "origin": "model_v2"
-    },
-    {
-     "type": "speed",
-     "applies_to": "ally",
-     "flat": 10,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:76",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": null,
-      "inside": {
-       "exclude": true
-      }
-     },
-     "type": "advantage",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "checks made to escape Grappled or stand from Prone under pressure",
-     "duration": "concentration",
+     "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:76",
      "origin": "model_v2"
     },
     {
      "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:76",
-     "origin": "model_v2"
+     "follows_owner": true,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:79",
+     "inside": [
+      {
+       "id": "laughing_sage_allies",
+       "who": "ally",
+       "name": "Court of the Laughing Sage",
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": 15
+        }
+       ],
+       "reading": "You and allies inside gain +15 feet of Speed."
+      }
+     ]
     }
    ],
    "options": null,
@@ -492,14 +425,8 @@
   "tianxia.talent.monkey_style.sovereign_monkey_techniques#heaven_uprooting_staff": {
    "effects": [
     {
-     "type": "rider_choose_area_recipients",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:104",
-     "origin": "reviewed"
-    },
-    {
      "type": "save",
-     "recipient_text": "Creatures of your choice inside a 30-foot-radius sphere centered on that point make Dexterity saving throws.",
-     "applies_to": "creatures_in_area",
+     "applies_to": "enemies_in_area",
      "ability": "str",
      "dc": "technique_save_dc",
      "on_fail": [
@@ -540,6 +467,14 @@
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:104",
        "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "stunned",
+       "duration": "until_end_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:104",
+       "origin": "reviewed"
       }
      ],
      "on_success": [
@@ -563,6 +498,23 @@
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:104",
      "origin": "model_v2"
+    },
+    {
+     "type": "object_damage",
+     "dice": {
+      "count": 13,
+      "sides": 10
+     },
+     "damage_types": [
+      "bludgeoning",
+      "force"
+     ],
+     "multiplier": 2,
+     "needs": [
+      "unattended"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:104",
+     "origin": "reviewed"
     }
    ],
    "options": null,
@@ -603,7 +555,7 @@
    },
    "target": null,
    "text_sha256": "fbfaf75f8d3518fd9e24d125fe5a99b023c83e52f12fbae8e2cbc8c3c487c0d0",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.monkey_style.laughing_trip_finish": {
    "effects": [
@@ -772,57 +724,70 @@
   "tianxia.talent.monkey_style.sovereign_monkey_techniques#thousand_monkey_uprising": {
    "effects": [
     {
-     "type": "menu",
-     "id": "monkey_uprising_fail",
-     "count": 1,
-     "name": "Thousand-Monkey Uprising",
-     "label": "Failed Save: choose one",
-     "options": [
-      "Fall Prone",
-      "Drop one held object",
-      "Speed 0",
-      "3d8 damage"
-     ],
-     "default": [
-      "Fall Prone"
-     ],
-     "cast_only": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:105"
-    },
-    {
-     "type": "save",
-     "applies_to": "enemies_in_area",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
      "type": "zone",
      "applies_to": "enemies_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 30,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:105",
-     "origin": "model_v2",
      "follows_owner": true,
-     "difficult": "hostile",
-     "inside": [
+     "triggers": [
       {
-       "id": "no_reactions",
+       "on": [
+        "enter",
+        "traverse"
+       ],
        "who": "hostile",
-       "rule": {
-        "no_reactions": true
-       }
+       "id": "thousand_monkey_uprising",
+       "name": "Thousand-Monkey Uprising",
+       "choice_owner": "source",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "choose_effects",
+           "name": "Thousand-Monkey Uprising",
+           "count": 1,
+           "result": "failed its Wisdom saving throw",
+           "options": [
+            {
+             "label": "Drop one held object",
+             "effects": [
+              {
+               "type": "condition",
+               "applies_to": "target",
+               "condition": "disarmed"
+              }
+             ]
+            },
+            {
+             "label": "3d8 Psychic or Bludgeoning damage",
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "psychic",
+                "bludgeoning"
+               ],
+               "dice": {
+                "count": 3,
+                "sides": 8
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": [],
+         "applies_to": "target"
+        }
+       ]
       }
-     ]
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:105"
     }
    ],
    "options": null,
@@ -862,7 +827,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "b6d509ff2828678f06352577171771474cedbc39ce4952fa74cb7a4bba07fd21"
+   "text_sha256": "b6d509ff2828678f06352577171771474cedbc39ce4952fa74cb7a4bba07fd21",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.monkey_style.vaulting_strike_opener_link": {
    "effects": [
@@ -1185,7 +1151,7 @@
    },
    "target": null,
    "text_sha256": "08631c4234f60c03d2ebe3677735fc640d8a22b04b2f152a6a18c4d529d25564",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.core_concertos_heart_sound_palace#march_of_the_immortal_host": {
    "effects": [
@@ -1617,7 +1583,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "00f629326cc07bafb7003dbbecfba9ba73bd2527a7a55a3083cfbb577f160ad6"
+   "text_sha256": "00f629326cc07bafb7003dbbecfba9ba73bd2527a7a55a3083cfbb577f160ad6",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp": {
    "effects": [
@@ -2100,7 +2067,7 @@
         "enter",
         "start"
        ],
-       "who": "any",
+       "who": "hostile",
        "effects": [
         {
          "type": "save",
@@ -2148,6 +2115,17 @@
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:120",
            "origin": "model_v2",
            "expires_on": "START_OF_SELF_NEXT_TURN"
+          },
+          {
+           "type": "mark",
+           "mark": "Dose Mark",
+           "stacking": "PB",
+           "applies_to": "target",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:120"
           }
          ],
          "on_success": [
@@ -2185,21 +2163,7 @@
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Deliver the Dose"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "Inside the storm",
-    "add_range_ft": 30,
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,

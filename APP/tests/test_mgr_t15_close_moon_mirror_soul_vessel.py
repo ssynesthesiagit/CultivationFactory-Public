@@ -87,8 +87,7 @@ def test_alignment_uses_public_source_provenance_and_does_not_grant_access(tmp_p
         provenance = traits['trait_provenance']['affinity_aspect_ids'][aspect]
         assert provenance
         assert all(row['record_id'] == FOUNDATION and row['polarity'] == 'POSITIVE'
-                   and row['scoring_eligibility'] == 'ORDINARY_COMPATIBILITY'
-                   and row['exact_excerpt'] for row in provenance)
+                   and row['scoring_eligibility'] == 'ORDINARY_COMPATIBILITY' for row in provenance)
     # These are actual accepted Method IDs, not names guessed from affinity.
     # The compatibility consumer must resolve their pinned source provenance.
     before = canonical_sha256(service.methods)

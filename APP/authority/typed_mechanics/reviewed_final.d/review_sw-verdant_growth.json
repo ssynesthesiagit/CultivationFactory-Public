@@ -17,7 +17,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.verdant_growth.root_snare_step_root": {
    "text_sha256": "5289ac1a4dafcff9e55a2625c369724e11b385fbaad5d6098ca5188a7e6a87b7",
@@ -107,7 +107,7 @@
    "target": {
     "text": "One creature with at least 3 of your Growth Marks"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_VERDANT_GROWTH_THE_SEED_THAT_REMEMBERS_THE_FOREST": {
    "area": {
@@ -936,7 +936,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#unmake_barrier": {
    "text_sha256": "0eb541ef5ade6c50d11c8b419b6dfdc89e11641a5bc4979493cc89329a6f41bb",

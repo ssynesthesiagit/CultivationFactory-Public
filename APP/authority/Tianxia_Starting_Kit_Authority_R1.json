@@ -10,7 +10,7 @@
   "sources": {
     "catalog": {
       "path": "authority/Tianxia_Mundane_Equipment_Catalog_R1.json",
-      "sha256": "a670beb0a823d0c777284b1dd3189918dc60c853004286940e14b03ae3972f96"
+      "sha256": "ba64bf85f2ba37e2208952a11d61a71ac1b12a9b2f1d6808d50f50619a0ec039"
     }
   },
   "wealth": {
@@ -77,15 +77,13 @@
       "tianxia.mortal.weapon.lian",
       "tianxia.mortal.weapon.shou_chui",
       "tianxia.mortal.weapon.shou_fu",
-      "tianxia.mortal.weapon.tie_chi",
-      "tianxia.mortal.weapon.tong_zhu"
+      "tianxia.mortal.weapon.tie_chi"
     ],
     "simple_ranged": [
       "tianxia.mortal.weapon.bi_zhang_nu",
       "tianxia.mortal.weapon.dan_gong",
       "tianxia.mortal.weapon.duan_gong",
-      "tianxia.mortal.weapon.fei_biao",
-      "tianxia.mortal.weapon.tong_zhu"
+      "tianxia.mortal.weapon.fei_biao"
     ],
     "small_weapon": [
       "tianxia.mortal.weapon.bang",
@@ -798,15 +796,19 @@
         },
         {
           "printed": "brush & ink",
-          "kind": "item",
-          "item_id": "tianxia.mortal.gear.ink_pen",
-          "quantity": 1
-        },
-        {
-          "printed": "ink",
-          "kind": "item",
-          "item_id": "tianxia.mortal.gear.ink",
-          "quantity": 1
+          "kind": "bundle",
+          "items": [
+            {
+              "kind": "item",
+              "item_id": "tianxia.mortal.gear.ink_pen",
+              "quantity": 1
+            },
+            {
+              "kind": "item",
+              "item_id": "tianxia.mortal.gear.ink",
+              "quantity": 1
+            }
+          ]
         },
         {
           "printed": "school seal/token",
@@ -861,7 +863,7 @@
           "quantity": 1
         }
       ],
-      "wealth_tier": "modest"
+      "wealth_tier": "poor"
     },
     "tianxia.background.merchant_clan_scion": {
       "display_name": "Merchant Clan Scion",
@@ -961,7 +963,7 @@
           "quantity_printed": false
         }
       ],
-      "wealth_tier": "poor"
+      "wealth_tier": "modest"
     },
     "tianxia.background.monastery_novice": {
       "display_name": "Monastery Novice",
@@ -1046,7 +1048,7 @@
           "kind": "trinket"
         }
       ],
-      "wealth_tier": "modest"
+      "wealth_tier": "poor"
     },
     "tianxia.background.puppeteer_s_child": {
       "display_name": "Puppeteer’s Child",
@@ -1086,7 +1088,7 @@
           "kind": "trinket"
         }
       ],
-      "wealth_tier": "poor"
+      "wealth_tier": "modest"
     },
     "tianxia.background.river_child": {
       "display_name": "River Child",
@@ -1275,7 +1277,7 @@
           "kind": "trinket"
         }
       ],
-      "wealth_tier": "poor"
+      "wealth_tier": "modest"
     },
     "tianxia.background.talisman_apprentice": {
       "display_name": "Talisman Apprentice",

@@ -62,7 +62,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.berserker.court_of_the_unbroken_warpath_martial_domain": {
    "text_sha256": "c18b5dc8c6911e5724aec4b8f8ff54b374e2239ed1ba9efd80475edfdb029e4d",
@@ -81,6 +81,26 @@
      "applies_to": "self",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:94"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "saves against forced movement",
+     "duration": "one_minute",
+     "roll_target": {
+      "kind": "save",
+      "against": [
+       "forced_movement"
+      ],
+      "abilities": [],
+      "next": false,
+      "preview": {
+       "kind": "save",
+       "group": "saves against forced movement"
+      }
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:97",
+     "origin": "reviewed"
     }
    ],
    "activation": {
@@ -103,7 +123,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_BERSERKER_WORLD_BREAKING_RAMPAGE": {
    "text_sha256": "9e4847913bb5386c46c45ede8e3725d93af282a0b797e9e9f7734e7ba89e7dda",
@@ -231,6 +251,13 @@
      "count": 1,
      "on_hit": [
       {
+       "type": "ignore_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ]
+      },
+      {
        "ability": "none",
        "applies_to": "target",
        "condition": "none",
@@ -272,43 +299,41 @@
          "condition": "stunned",
          "damage_types": [],
          "distance_ft": 0,
-         "duration": "special",
+         "duration": "until_end_of_your_next_turn",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:144",
          "flat": 0,
          "formula": "none",
          "on": "",
          "origin": "model_v2",
          "type": "condition"
-        },
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [],
-         "direction": "away",
-         "distance_ft": 20,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:144",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "forced_movement"
         }
        ],
-       "on_success": [
-        {
-         "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:144",
-         "type": "reaction_denied"
-        }
-       ],
+       "on_success": [],
        "origin": "model_v2",
        "type": "save"
       }
      ],
-     "on_miss": [],
+     "on_miss": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "direction": "away",
+       "distance_ft": 20,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:144",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "forced_movement"
+      }
+     ],
      "origin": "model_v2",
      "type": "attack"
     }
@@ -754,7 +779,7 @@
    "target": {
     "text": "One creature bearing your Beauty Mark"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.beauty.beauty_that_judges": {
    "text_sha256": "1c48647e37284c0a34c11f7bb9fc1ee24db3144fe4ff407d5b4d4450fb7856a5",
@@ -821,17 +846,13 @@
     "kind": "minutes"
    },
    "min_cl": 10,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.beastmastery.ten_thousand_beast_procession_tamer_sovereign_form": {
    "text_sha256": "a1a0f8ac61ae32437d4db8b5efe4530ae29644dff6708714955dc4634e802db9",
    "effects": [
     {
      "type": "zone",
-     "applies_to": "creatures_in_area",
-     "distance_ft": 60,
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:140",
      "triggers": [
       {
        "on": [
@@ -841,32 +862,46 @@
        "effects": [
         {
          "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "wis",
+         "ability": "str",
          "dc": "technique_save_dc",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:140",
          "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "force",
+            "bludgeoning"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 10
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:144"
+          },
           {
            "type": "condition",
            "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "frightened",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:140",
-           "origin": "model_v2"
+           "condition": "prone",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:144"
           }
          ],
-         "on_success": []
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:144"
+          }
+         ],
+         "applies_to": "enemies_in_area",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:144"
         }
        ]
       }
      ],
-     "recipient_text": "Enemies starting their turn in the aura make a Strength save or take **`4d10` Force/Bludgeoning damage** and are knocked **Prone** (half damage on success)"
+     "duration": "one_minute",
+     "follows_owner": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:144",
+     "recipient_text": "Enemies starting their turn in the aura make a Strength save"
     },
     {
      "type": "speed",
@@ -881,56 +916,17 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:140",
      "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "kind": "attack",
-       "group": "attack"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "attack rolls against creatures threatened by another Beast Ally",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:140",
-     "origin": "model_v2"
     }
    ],
    "activation": {
-    "economy": "action",
+    "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
     "trigger": null
    },
-   "range": {
-    "feet": 120,
-    "kind": "feet"
-   },
+   "range": null,
    "area": {
     "centered_on_self": true,
-    "printed_recipient_seal": {
-     "chosen": false,
-     "cues": {
-      "allies": true,
-      "choice": false,
-      "enemy": true,
-      "in_area": false,
-      "self": false
-     },
-     "inclusive": false,
-     "other_creatures": false,
-     "payload_scopes": {
-      "6eb28bae218d569819dc8a0348cd5752a8e532e99379988a24ddfa7439db4730": "hostile"
-     }
-    },
     "shape": "emanation",
     "size_ft": 60
    },
@@ -944,9 +940,9 @@
    ],
    "use_limit": "once_per_long_rest",
    "duration": {
+    "kind": "minutes",
     "amount": 1,
-    "concentration": true,
-    "kind": "minutes"
+    "concentration": false
    }
   },
   "tianxia.talent.beastmastery.court_of_fang_and_rein_martial_domain": {

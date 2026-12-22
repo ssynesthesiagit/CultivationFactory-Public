@@ -15,11 +15,11 @@
     },
     "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#forbidden_silence_field": {
       "recipients": "everyone",
-      "reason": "The Field silences the whole area: its printed Inside-the-area rules (Deafened, voice and verbal components fail) apply to every creature inside, including its caster, and its caster restriction on Sound talents only makes sense if the caster is inside. The entering-save line names hostile creatures itself, so it stays hostile-only."
+      "reason": "65_sound.md, Forbidden Silence Field: affects all creatures inside, including allies and yourself."
     },
     "tianxia.talent.sound.sovereign_sound_cataclysms#silence_that_swallows_thunder": {
       "recipients": "everyone",
-      "reason": "Same area-wide Inside-the-area rules as Forbidden Silence Field; its printed 'You and allies may use Sound talents' exception confirms the caster and allies are inside. Its saves and Thunder reduction name hostile creatures or sources in the text itself, so those stay hostile-only."
+      "reason": "65_sound.md, Silence That Swallows Thunder: affects all creatures inside, including allies and yourself; the save and the Force damage name hostile creatures, so those stay hostile-only."
     }
   }
 }

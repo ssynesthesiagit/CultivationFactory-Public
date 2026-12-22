@@ -10,11 +10,6 @@
    "text_sha256": "b3528484ea6c7521e7e8ef46d5c0e6b8e5d95b951c3a930d5a190650bee4b563",
    "effects": [
     {
-     "type": "spend_projectiles",
-     "pieces": 5,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:75"
-    },
-    {
      "type": "save",
      "recipient_text": "Enemies inside make Dexterity saving throws.",
      "applies_to": "enemies_in_area",
@@ -139,13 +134,6 @@
   "tianxia.talent.barrage.hundred_arrow_passage_volley": {
    "text_sha256": "f58cf086afabe068cc7c1b688928f166895c3bc37f80affcd29f6f36c9c4cda0",
    "effects": [
-    {
-     "type": "spend_projectiles",
-     "per_ft": 10,
-     "length_ft": 120,
-     "minimum": 10,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:113"
-    },
     {
      "type": "save",
      "recipient_text": "Enemies inside make Dexterity saving throws.",
@@ -275,11 +263,6 @@
   "tianxia.talent.barrage.ten_thousand_projectile_rain_volley": {
    "text_sha256": "5bf24dcfb13a62afde51361bf0195c6fe7c89074167dc17af1abf843c93462b3",
    "effects": [
-    {
-     "type": "spend_projectiles",
-     "pieces": 20,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:142"
-    },
     {
      "type": "extra_targets",
      "count": "any",
@@ -449,13 +432,11 @@
      "condition": "none",
      "distance_ft": 25,
      "on": "",
-     "duration": "until_start_of_next_turn",
+     "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:119",
      "origin": "model_v2",
      "triggers": [
       {
-       "id": "sky_net_choice",
-       "name": "Sky-Net Suppression",
        "on": [
         "enter",
         "start"
@@ -463,10 +444,62 @@
        "who": "hostile",
        "effects": [
         {
-         "type": "barrage_sky_net",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:119"
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "piercing",
+            "slashing"
+           ],
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:122",
+           "origin": "reviewed"
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "halved": true,
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:122",
+           "origin": "reviewed"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "no_dash",
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:122",
+           "origin": "reviewed"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "origin": "reviewed"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:122",
+         "origin": "reviewed"
         }
-       ]
+       ],
+       "id": "sky_net",
+       "name": "Sky-Net Suppression"
       }
      ]
     }
@@ -494,7 +527,7 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

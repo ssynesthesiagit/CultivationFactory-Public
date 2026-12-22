@@ -5,11 +5,12 @@
   "tianxia.talent.ash.deep_cinder_brand_brand_augment": {
    "effects": [
     {
-     "type": "temp_hp",
-     "dice": null,
-     "formula": null,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:130",
-     "origin": "parser",
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 2,
+      "sides": 6
+     },
      "dice_by_cl": [
       [
        5,
@@ -29,35 +30,81 @@
        4,
        6
       ]
-     ]
+     ],
+     "damage_types": [
+      "fire",
+      "necrotic",
+      "psychic"
+     ],
+     "once_per_turn": "deep_cinder_brand",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:132"
     },
     {
-     "roll_target": {
-      "kind": "concentration",
-      "next": true,
-      "preview": {
-       "kind": "save",
-       "group": "its next concentration saving throw"
+     "type": "rider_menu",
+     "id": "deep_cinder_pressure",
+     "count": 1,
+     "options": [
+      {
+       "id": "speed",
+       "label": "Speed reduced by 15 feet",
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -15,
+         "damage_types": [],
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "id": "concentration",
+       "label": "Disadvantage on its next Concentration save and attack roll",
+       "effects": [
+        {
+         "roll_target": {
+          "kind": "concentration",
+          "next": true,
+          "preview": {
+           "kind": "save",
+           "group": "its next concentration saving throw"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next Concentration saving throw",
+         "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "duration": "until_start_of_your_next_turn",
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          },
+          "next": true
+         }
+        }
+       ]
+      },
+      {
+       "id": "healing",
+       "label": "Healing received is halved",
+       "effects": [
+        {
+         "type": "healing_reduction",
+         "amount": "half",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
       }
-     },
-     "type": "disadvantage",
-     "on": "its next Concentration saving throw",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:130",
-     "origin": "parser"
-    },
-    {
-     "type": "speed",
-     "applies_to": "target",
-     "flat": -15,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 15,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:130",
-     "origin": "model"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:132"
     }
    ],
    "modifier": {
@@ -76,37 +123,60 @@
     "extra_cp": 2,
     "effects": [
      {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        20,
+        4,
+        6
+       ]
+      ],
+      "damage_types": [
+       "fire",
+       "necrotic",
+       "psychic"
+      ],
+      "once_per_turn": "deep_cinder_brand"
+     },
+     {
       "type": "rider_menu",
       "id": "deep_cinder_pressure",
       "count": 1,
       "options": [
        {
-        "id": "healing",
-        "label": "Healing reduced by PB",
+        "id": "speed",
+        "label": "Speed reduced by 15 feet",
         "effects": [
          {
-          "type": "healing_reduction",
-          "amount": "half",
+          "type": "speed",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:130"
-         }
-        ]
-       },
-       {
-        "id": "temporary_hp",
-        "label": "Cannot gain Temporary HP",
-        "effects": [
-         {
-          "type": "deny_temp_hp",
-          "applies_to": "target",
+          "flat": -15,
+          "damage_types": [],
           "duration": "until_start_of_your_next_turn"
          }
         ]
        },
        {
         "id": "concentration",
-        "label": "Next Concentration save has Disadvantage",
+        "label": "Disadvantage on its next Concentration save and attack roll",
         "effects": [
          {
           "roll_target": {
@@ -119,46 +189,34 @@
           },
           "type": "disadvantage",
           "applies_to": "target",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
           "on": "its next Concentration saving throw",
-          "duration": "until_start_of_your_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:130",
-          "origin": "model_v2"
-         }
-        ]
-       },
-       {
-        "id": "speed",
-        "label": "Speed reduced by 10 feet",
-        "effects": [
+          "duration": "until_start_of_your_next_turn"
+         },
          {
-          "type": "speed",
+          "type": "disadvantage",
           "applies_to": "target",
-          "flat": -15,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
+          "on": "its next attack roll",
           "duration": "until_start_of_your_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:130",
-          "origin": "model_v2"
+          "roll_target": {
+           "kind": "attack",
+           "preview": {
+            "kind": "attack",
+            "group": "attack"
+           },
+           "next": true
+          }
          }
         ]
        },
        {
-        "id": "hide",
-        "label": "Visible cinder trail prevents hiding (GM)",
+        "id": "healing",
+        "label": "Healing received is halved",
         "effects": [
          {
-          "type": "rider",
-          "text": "The target cannot successfully Hide solely by becoming Heavily Obscured or moving behind cover while its visible cinder trail remains exposed (GM)."
+          "type": "healing_reduction",
+          "amount": "half",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
          }
         ]
        }
@@ -188,11 +246,7 @@
    },
    "text_sha256": "e5f438bc0bf79e3f766ffca01bd0f186914e023d0503553ee7f48f01c95eaf55",
    "min_cl": 5,
-   "notes": [
-    "Not typed in this row: Speed reduced by 15 feet (authority/bible/02_aspects_of_the_dao/03_ash.md:133).",
-    "Not typed in this row: Disadvantage on its next Concentration save and attack roll (authority/bible/02_aspects_of_the_dao/03_ash.md:134).",
-    "Not typed in this row: Healing received is halved (authority/bible/02_aspects_of_the_dao/03_ash.md:135)."
-   ]
+   "notes": []
   },
   "ASH_TAL_ASHEN_BURIAL": {
    "text_sha256": "59927604acd41ab85547eb2f32694bef9eb89946915b93664bfff1d528566b6b",
@@ -278,7 +332,8 @@
        "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:158",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ],
      "origin": "model_v2"
@@ -642,7 +697,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:49",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:50",
      "origin": "model_v2"
     },
     {
@@ -665,7 +720,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:49",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:50",
        "origin": "model_v2"
       }
      ],
@@ -683,7 +738,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:49",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:50",
        "origin": "model_v2"
       }
      ]
@@ -799,105 +854,90 @@
   "tianxia.talent.daemonic_cultivation.thousand_mouth_devouring_art_hunger": {
    "effects": [
     {
-     "type": "rider_defeats",
+     "type": "rider_targets",
+     "automatic_side": "enemies",
+     "range_ft": 60,
+     "count": "pb",
      "effects": [
       {
-       "type": "rider_targets",
-       "automatic_side": "enemies",
-       "range_ft": 60,
-       "count": "pb",
+       "type": "rider_save",
+       "disadvantage_if": {
+        "below_half_hp": true,
+        "conditions": [
+         "frightened"
+        ],
+        "marks": [
+         "Demon Mark"
+        ]
+       },
        "effects": [
         {
-         "type": "rider_save",
-         "disadvantage_if": {
-          "below_half_hp": true,
-          "conditions": [
-           "frightened"
-          ],
-          "marks": [
-           "Demon Mark"
-          ]
-         },
-         "effects": [
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
           {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "dice": {
-              "count": 6,
-              "count_formula": null,
-              "sides": 8,
-              "bonus": null,
-              "bonus_formula": null
-             },
-             "flat": 0,
-             "formula": "none",
-             "damage_types": [
-              "necrotic",
-              "psychic",
-              "force"
-             ],
-             "ability": "none",
-             "condition": "none",
-             "distance_ft": 0,
-             "on": "",
-             "duration": "instant",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:114",
-             "origin": "model_v2"
-            },
-            {
-             "type": "gain_resource",
-             "applies_to": "self",
-             "flat": 1,
-             "formula": "none",
-             "damage_types": [],
-             "ability": "none",
-             "condition": "none",
-             "distance_ft": 0,
-             "on": "",
-             "duration": "instant",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:114",
-             "resource_id": "resource:named.devoured_essence",
-             "origin": "model_v2"
-            }
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 6,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "necrotic",
+            "psychic",
+            "force"
            ],
-           "on_success": [
-            {
-             "type": "half_damage",
-             "applies_to": "target",
-             "flat": 0,
-             "formula": "none",
-             "damage_types": [],
-             "ability": "none",
-             "condition": "none",
-             "distance_ft": 0,
-             "on": "",
-             "duration": "instant",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:114",
-             "origin": "model_v2"
-            }
-           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:114",
+           "origin": "model_v2"
+          },
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "flat": 1,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:114",
+           "resource_id": "resource:named.devoured_essence",
            "origin": "model_v2"
           }
-         ]
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:114",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2"
         }
        ]
       }
-     ],
-     "threshold": 2,
-     "threshold_effects": [
-      {
-       "type": "gain_resource",
-       "resource_id": "resource:named.corruption",
-       "applies_to": "self",
-       "flat": 1
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:114"
+     ]
     }
    ],
    "activation": {
@@ -960,7 +1000,7 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -973,7 +1013,7 @@
        "duration": {
         "kind": "until_start_of_your_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
        "mark": "Charged",
        "origin": "riders-lane1",
        "type": "mark"
@@ -995,7 +1035,7 @@
             "sides": 8
            },
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
            "flat": 0,
            "formula": "none",
            "origin": "riders-lane1",
@@ -1004,7 +1044,7 @@
           {
            "applies_to": "target",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
            "origin": "riders-lane1",
            "type": "reaction_denied"
           }
@@ -1015,7 +1055,7 @@
            "damage_types": [
             "lightning"
            ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
            "origin": "riders-lane1",
            "type": "half_damage"
           }
@@ -1024,7 +1064,7 @@
          "type": "save"
         }
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
        "origin": "riders-lane1",
        "range_from_user": false,
        "range_ft": 20,
@@ -1043,12 +1083,12 @@
          "damage_types": [
           "lightning"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
          "formula": "pb",
          "type": "damage"
         }
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
        "origin": "riders-lane1",
        "range_from_user": false,
        "range_ft": 20,
@@ -1177,7 +1217,7 @@
            "sides": 8
           },
           "duration": "instant",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:121",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:125",
           "on_hit_bonus": null,
           "origin": "riders-lane1",
           "type": "extra_damage"
@@ -1188,7 +1228,7 @@
         "type": "if_moved"
        }
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:121",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:125",
       "names": [
        "lightning_god_body",
        "lightning_sovereign_incarnation"
@@ -1251,7 +1291,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:122",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:126",
        "origin": "model_v2"
       },
       {
@@ -1259,7 +1299,7 @@
        "applies_to": "target",
        "mode": "DISADVANTAGE",
        "all_held": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:122",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:126",
        "origin": "riders-lane1"
       },
       {
@@ -1281,7 +1321,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:122",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:126",
        "origin": "model_v2"
       },
       {
@@ -1292,7 +1332,7 @@
         "label": "GM-run maintenance check (eligible sustained effect, if any)",
         "rider": "The caster picks one sustained effect with the GM; no Disadvantage."
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:122",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:126",
        "origin": "riders-lane1"
       }
      ],

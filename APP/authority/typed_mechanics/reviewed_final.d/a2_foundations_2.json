@@ -307,7 +307,7 @@
    }
   },
   "foundation.heaven_tyrant_body_v0_2D.refined_tyrant_momentum": {
-   "text_sha256": "75b6214f4a89568bab0a71ee04e15a9ba40a652f2dbd2b2e16ad0f3abc02a9e2",
+   "text_sha256": "4f174ca7748738478bf9cc1f8fd711dc32c4e638f00fd82620697d72fc84aeda",
    "modifier": null,
    "effects": [],
    "activation": {
@@ -448,7 +448,7 @@
    }
   },
   "foundation.innate_sacred_body_dao_embryo_v0_2B.refined_origin_bell_resonance": {
-   "text_sha256": "a5dc3b3de2b4acdd245740821734171e55fd302b8fc21d3441fae9fcb636448a",
+   "text_sha256": "a4ace5cc901683919bc904b8d0bdad9cbdfe95bc37ad319499899992083b35f9",
    "modifier": null,
    "effects": [],
    "activation": {
@@ -597,7 +597,7 @@
    "automation_coverage": "FULL"
   },
   "foundation.heaven_devouring_shedding_womb_v0_2B.refined_imperishable_husk": {
-   "text_sha256": "3f94f8aaf9401bd750e7d054cb6548ddae9c92595bd9542aeb7b3c007589bcb9",
+   "text_sha256": "863d24db83fef7dcafe2d9a3076fc8c2088a19a81214dda297659fa442e620fd",
    "modifier": null,
    "effects": [],
    "activation": {
@@ -648,7 +648,7 @@
    }
   },
   "foundation.golden_mandate_seal_v0_2B.refined_edict_bites_deeper": {
-   "text_sha256": "f7c86da7bb7a8d63a744c070b82f6d491724262dee6f7669e687d2a9b4b5bd4e",
+   "text_sha256": "6f80149b2dcf6f3575d90f535bd15035ad6dfd29f767fe85b28c62832afc8162",
    "modifier": null,
    "effects": [],
    "activation": {
@@ -757,7 +757,7 @@
    "automation_coverage": "FULL"
   },
   "foundation.jade_furnace_meridian_v0_2B.refined_clean_residue_circulation": {
-   "text_sha256": "4196099b81be66540fcf111352811f4b2a2a0767f4e7ed0427a83bdb6a6941ce",
+   "text_sha256": "ee34e9e59e403470b674c52f6d8843f7ddd5c805447410472f65a5a1e3a51d47",
    "modifier": null,
    "effects": [],
    "activation": {
@@ -938,7 +938,7 @@
    }
   },
   "foundation.iron_oath_skin_v0_2B.oath_skin_mantle": {
-   "text_sha256": "8d1059115134017403ca3ce750fe111231c07d81757b57681ed58bbfa77ace1f",
+   "text_sha256": "c1109d49acf94381bc6d6c539c52061407c85fc12ef9d021239b746532ead4f9",
    "modifier": null,
    "effects": [],
    "activation": {
@@ -1196,7 +1196,7 @@
    "use_limit": "text:does not override physical silence, restraints, or lack of perceptible authority."
   },
   "foundation.heaven_tyrant_body_v0_2D.perfected_heaven_tyrant_blood_declaration": {
-   "text_sha256": "9286eb67cf216a90dcd4cf37af43c9e1203d8983ebed488a38fe12bcc2461d93",
+   "text_sha256": "be0c1c202286b4575c140571afce97880ab8a04fe6c5b341db079f8324979ab3",
    "modifier": null,
    "effects": [
     {
@@ -1237,22 +1237,45 @@
    "use_limit": "once_per_long_rest"
   },
   "foundation.innate_sacred_body_dao_embryo_v0_2B.perfected_no_beginning_origin_court": {
-   "text_sha256": "5124c4fa1e0dba7e7326bb937e5b4a0316ca758917b293cbc4ab0153f76b923a",
+   "text_sha256": "0e0aef778047b078fe8b74fefc8981addc3a677bb957aaacfaae5d9e58d4d146",
    "modifier": null,
    "effects": [
     {
-     "type": "foundation_combat_state",
-     "group": "origin",
-     "state": "origin_court",
-     "formula": "cl+key",
+     "type": "temp_hp",
      "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1118"
+     "formula": "cl+key",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1118",
+     "origin": "reviewed"
     },
     {
-     "type": "foundation_court_recipients",
-     "state": "origin_court",
-     "applies_to": "self"
+     "type": "zone",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "inside": [
+      {
+       "id": "origin_court",
+       "who": "ally",
+       "name": "No-Beginning Origin Court",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "forced_movement",
+          "prone",
+          "grappled",
+          "restrained"
+         ],
+         "abilities": [
+          "STR",
+          "CON"
+         ]
+        }
+       },
+       "reading": "Advantage on Strength and Constitution saves against forced movement, Prone, Grappled and Restrained."
+      }
+     ],
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1118",
+     "origin": "reviewed"
     }
    ],
    "range": {
@@ -1262,7 +1285,11 @@
    "target": {
     "text": "Self"
    },
-   "area": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
    "duration": {
     "kind": "one_minute"
    },
@@ -1280,10 +1307,11 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "use_limit": "once_per_long_rest"
+   "use_limit": "once_per_long_rest",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.heaven_devouring_shedding_womb_v0_2B.perfected_imperishable_heaven_womb": {
-   "text_sha256": "511a6a12e1f51cf0acde2b1c91dfc3db22c681794efa91d1279783f3c9a0a83a",
+   "text_sha256": "ab2aabcdb7acd395832436e6f69998c8f6f206274e582b93cfe6cf2cefadec91",
    "modifier": null,
    "effects": [
     {
@@ -1324,7 +1352,7 @@
    "use_limit": "once_per_long_rest"
   },
   "foundation.golden_mandate_seal_v0_2B.perfected_golden_mandate_court": {
-   "text_sha256": "51f0c5673feaed56f1fe35e56ac2af9ad79470b753b5c3fca8c89a113bb48b98",
+   "text_sha256": "3272fce4d9f47f1b90fc1cd08c6efad93f8b10e292908ce856596d845507eb77",
    "modifier": null,
    "effects": [
     {
@@ -1363,7 +1391,7 @@
    "use_limit": null
   },
   "foundation.jade_furnace_meridian_v0_2B.perfected_jade_furnace_meridian_cycle": {
-   "text_sha256": "221f5d45969ee155a8d3c7a2a04c0e90e6f0fe52d872ceed52fed0729cabfe07",
+   "text_sha256": "c50a2a696d55b0dfc2de5109aa831e68cf4391665d3581d1b9124d121a3cde68",
    "modifier": null,
    "effects": [
     {
@@ -1458,7 +1486,7 @@
    }
   },
   "foundation.glass_heart_meridian_v0_2A.perfected_glass_heart_refraction": {
-   "text_sha256": "b429d6e67a4f739337319887ca6f78fee810cb9ff1a1e557b793681ce78d1740",
+   "text_sha256": "6047359b5297363c24cfa7e88034b1723ecbee5c0bcd70970dfb36e577b52799",
    "modifier": null,
    "effects": [
     {
@@ -1467,7 +1495,35 @@
      "label": "Perfected Glass Heart Refraction",
      "applies_to": "self",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2736"
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2742"
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "resource_id": "resource:foundation.glass_reflection",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2742"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "charmed",
+       "frightened",
+       "illusion"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against being Charmed or Frightened and against illusions"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "Saving throws against being Charmed or Frightened and against illusions",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2742"
     }
    ],
    "duration": {
@@ -1477,7 +1533,7 @@
     "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You enter a major combat or emotionally decisive scene and choose to stand in transparent clarity rather than hide behind beauty, denial, or reflection."
+    "trigger": "You enter a major fight or an emotionally decisive scene"
    },
    "range": {
     "feet": 0,
@@ -1496,7 +1552,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

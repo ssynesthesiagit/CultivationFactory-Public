@@ -20,5 +20,5 @@ def _tamer(bundle):
 
 
 def test_distant_tamer_raises_beast_tamer_to_120_feet():
-    assert _tamer(_bundle(["tianxia.talent.beastmastery.beast_tamer_tamer_coercive"]))["range_ft"] == 30
-    assert _tamer(_bundle(["tianxia.talent.beastmastery.beast_tamer_tamer_coercive", "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#distant_tamer"]))["range_ft"] == 120
+    assert _tamer(_bundle(["tianxia.talent.beastmastery.beast_tamer_tamer_coercive#beast_tamer"]))["range_ft"] == 30
+    assert _tamer(_bundle(["tianxia.talent.beastmastery.beast_tamer_tamer_coercive#beast_tamer", "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#distant_tamer"]))["range_ft"] == 120

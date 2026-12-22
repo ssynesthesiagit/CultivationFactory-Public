@@ -26,10 +26,6 @@
    "block": "guardian",
    "kind": "cold_iron_call"
   },
-  "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned": {
-   "block": "guardian",
-   "kind": "punishment_returned"
-  },
   "tianxia.talent.guardian.guardian_s_focus_focus_1_round": {
    "block": "guardian",
    "kind": "guardians_focus",
@@ -71,10 +67,6 @@
   "tianxia.talent.brute.alternative_maneuvers": {
    "block": "brute_shove",
    "kind": "alternative_maneuvers"
-  },
-  "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance": {
-   "block": "brute_shove",
-   "kind": "mighty_hurl"
   },
   "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM": {
    "block": "verdant",

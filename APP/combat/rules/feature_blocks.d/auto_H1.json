@@ -21,10 +21,6 @@
       "block": "d20_rewrite",
       "kind": "ancestral_battle_dress"
     },
-    "tianxia.talent.equipment.ancestral_battle_dress_scripture": {
-      "block": "d20_rewrite",
-      "kind": "ancestral_battle_dress_scripture"
-    },
     "tianxia.talent.chains.chain_breaker_s_lesson": {
       "block": "d20_rewrite",
       "kind": "chain_breakers_lesson"
@@ -95,10 +91,6 @@
     "tianxia.subpath.qi.divination_cultivator.feature.stored_glimpse": {
       "block": "d20_rewrite",
       "kind": "stored_glimpse"
-    },
-    "tianxia.talent.berserker.extended_exertion_executioner_beat_down": {
-      "block": "d20_rewrite",
-      "kind": "executioner"
     },
     "tianxia.talent.fate.fortune_reversal_steal_the_auspicious_hour_reactions": {
       "block": "d20_rewrite",

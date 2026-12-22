@@ -192,7 +192,7 @@ def test_large_dragon_moves_with_full_footprint_and_uses_edge_reach_at_table(tmp
     assert moves
     assert not any(c.destination.x == 2 and c.destination.y == 1 for c in moves)
     # Move beside the foe with the dragon's right/bottom edge, not its anchor.
-    candidate = next(c for c in moves if (c.destination.x, c.destination.y) == (4, 4))
+    candidate = next(c for c in moves if (c.destination.x, c.destination.y, c.destination.z) == (4, 4, 0))
     assert table.act(match_id, candidate.candidate_id, state["menu"]["decision_id"],
                      state["menu"]["state_version"], state["last_sequence"])["status"] == "COMMITTED"
     reloaded = CombatService(ROOT, tmp_path)._load_session(match_id)

@@ -151,6 +151,18 @@
       }
      ],
      "type": "zone"
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 40,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1055",
+     "origin": "reviewed"
     }
    ],
    "modifier": null,
@@ -169,7 +181,7 @@
     "source": "printed_action_type",
     "trigger": null
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

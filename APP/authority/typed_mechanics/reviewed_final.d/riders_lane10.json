@@ -283,7 +283,7 @@
    "target": null,
    "automation_coverage": "FULL"
   },
-  "TAL_FENCING_EXPERT_FEINT": {
+  "tianxia.talent.the_piercing_needle.expert_feint_feint": {
    "text_sha256": "d8230dfd6a29a3c0eb2ffcd217629fe97172b805a65dfe7c8bbb459f6fb76fba",
    "effects": [],
    "options": null,
@@ -298,8 +298,13 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "",
-    "effects": []
+    "precondition": "from CL 1 onward",
+    "effects": [
+     {
+      "type": "rider"
+     }
+    ],
+    "economy": "bonus_action"
    },
    "activation": {
     "economy": "passive",
@@ -885,41 +890,117 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.the_one_opening_beneath_heaven_duelist_single_target_execution": {
-   "text_sha256": "f1681e3207030ec9cf61ab7cd82642a108d9ad3f132a944b36a936a7192a117f",
+   "text_sha256": "6454b91aef3e62e7de4b529b1353931c094e8d75b88e93236ac9850549a91832",
    "effects": [
     {
-     "type": "menu",
-     "id": "needle_one_opening",
-     "movement": {
-      "type": "move_then_attack",
-      "distance_ft": "speed",
-      "no_oa": true,
-      "ignore_nonmagical_difficult": false,
-      "hostile_spaces": 0,
-      "attack_during": false
+     "type": "move_then_attack",
+     "distance_ft": "speed",
+     "no_oa": true,
+     "ignore_nonmagical_difficult": true,
+     "hostile_spaces": 0,
+     "attack_during": false,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:147"
+    },
+    {
+     "type": "break_guard",
+     "applies_to": "target",
+     "shield": true,
+     "cover": false,
+     "next": true,
+     "axe": false,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:147"
+    },
+    {
+     "type": "target_cover_ignored",
+     "applies_to": "target",
+     "duration": "this_attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:147"
+    },
+    {
+     "type": "ignore_resistance",
+     "applies_to": "target",
+     "damage_types": [
+      "piercing",
+      "force"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:147"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "this attack roll",
+     "duration": "instant",
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
      },
-     "name": "The One Opening Beneath Heaven",
-     "label": "Choose three consequences",
-     "count": 3,
-     "cast_only": true,
-     "options": [
-      "No Reactions",
-      "Speed 0",
-      "Disadvantage on attack rolls",
-      "Lose weapon Resistance",
-      "End a Stance or Guard",
-      "Apply an Exploit",
-      "Move 20 feet"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:147"
+    },
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "piercing",
+        "force"
+       ],
+       "dice": {
+        "count": 16,
+        "sides": 10
+       },
+       "formula": "key_ability_modifier"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "beneficial",
+       "defensive_only": true,
+       "count": "all"
+      },
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "stunned",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ],
+       "on_success": []
+      }
      ],
-     "default": [
-      "No Reactions",
-      "Speed 0",
-      "Disadvantage on attack rolls"
+     "on_miss": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "break_guard",
+       "applies_to": "target",
+       "shield": true,
+       "cover": false,
+       "next": false,
+       "axe": false,
+       "by": "anyone",
+       "duration": "until_start_of_your_next_turn"
+      }
      ],
-     "gm": {
-      "End a Stance or Guard": "end one Stance, Guard, Domain, or comparable temporary martial effect affecting the target, subject to GM approval.",
-      "Apply an Exploit": "Apply three Exploits at once, as the printed Hit says (GM applies it)."
-     }
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:147"
     }
    ],
    "options": null,
@@ -946,7 +1027,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#three_step_feint": {
    "text_sha256": "4cff7947f1330a0b6d18a6333905b03d2aa0b0e43f4a7cb4a095025825cf3ff3",
@@ -1421,14 +1503,8 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.force.compression_field_pressure_pin_force_wall#force_wall": {
-   "text_sha256": "769542e7d9384d29818124b902fba0f59cb40c22e2387a6e34d09fa6305c5fbf",
+   "text_sha256": "59b64547c592050f304daec108dde9896a342977d6ca35b66cd8347769c751ab",
    "effects": [
-    {
-     "type": "force_geometry",
-     "feature": "tianxia.talent.force.compression_field_pressure_pin_force_wall",
-     "reach_ft": 60,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:83"
-    },
     {
      "type": "zone",
      "applies_to": "self",
@@ -1469,7 +1545,8 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#heaven_crushing_palm": {
    "text_sha256": "fd19814321df7311b670eaadf6607c12d009d993571d8586cccdd4cb034e0270",
@@ -1679,41 +1756,46 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:82",
+       "origin": "reviewed"
+      },
+      {
        "type": "condition",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
        "condition": "restrained",
-       "distance_ft": 0,
-       "on": "",
        "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:82",
-       "origin": "model_v2",
        "repeat_save": {
         "ability": "STR",
         "when": "end"
-       }
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:82",
+       "origin": "reviewed"
       }
      ],
      "on_success": [
       {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
+      {
        "type": "speed",
        "applies_to": "target",
        "flat": -10,
-       "formula": "none",
        "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 10,
-       "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:82",
-       "origin": "model_v2"
+       "origin": "reviewed"
       }
-     ],
-     "origin": "model_v2"
+     ]
     }
    ],
    "options": null,
@@ -1726,7 +1808,7 @@
    },
    "range": {
     "kind": "feet",
-    "feet": 70
+    "feet": 10
    },
    "area": null,
    "cost": [
@@ -1745,7 +1827,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#rebounding_passage": {
    "text_sha256": "64873ea7d8405cd2d2d140eda5d3b2eb5b0c3769b83ae38fd534920676d761f9",
@@ -2726,11 +2808,70 @@
    "target": null
   },
   "tianxia.talent.monkey_style.trickster_reversals_stances#mirror_monkey_technique": {
-   "text_sha256": "4fff8c6e110d92cccced9076498d747419697b598c8f3e4218e966e225fb5572",
+   "text_sha256": "dec08f932c32e61175f53176cca6c2859ae931ca1bb26bea38f5ed9863524963",
    "effects": [
     {
-     "type": "monkey_mirror",
-     "applies_to": "self",
+     "type": "attack",
+     "attack_kind": "weapon",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [],
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         4,
+         8
+        ],
+        [
+         10,
+         20,
+         6,
+         8
+        ]
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:70"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Mirror-Monkey Technique",
+       "count": 1,
+       "result": "was hit",
+       "options": [
+        {
+         "label": "Knock Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:70"
+          }
+         ]
+        },
+        {
+         "label": "Disarm",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "disarmed",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:70"
+          }
+         ]
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:70"
+      }
+     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:70"
     }
    ],
@@ -2742,7 +2883,15 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
+   "range": {
+    "kind": "reach",
+    "feet": 5,
+    "weapon_delivery": {
+     "kind": "any",
+     "family": null,
+     "special_attack": false
+    }
+   },
    "area": null,
    "cost": [
     [
@@ -2754,9 +2903,9 @@
     ],
     [
      {
+      "resource": "cp",
       "amount": 3,
-      "amount_formula": null,
-      "resource": "cp"
+      "amount_formula": null
      }
     ]
    ],
@@ -2767,7 +2916,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.monkey_style.mischievous_feint_bonus_action": {
    "text_sha256": "756c18440c18e2f3f78889b1b7ee5e8a79f747719e0866fea0badd5226e5bcc3",
@@ -2965,7 +3114,7 @@
    "target": null
   },
   "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage": {
-   "text_sha256": "84206c8ccd9f6b8298fe144fa8f99d7dacb4d6da3f43ee44b00b35ade042aef4",
+   "text_sha256": "4245e9eb9f86d345d4d7651a3bfbdd47d6c0813bd5eba70fb6529b9234225028",
    "effects": [
     {
      "type": "state",
@@ -4311,7 +4460,14 @@
          "Stealth": "ADVANTAGE"
         }
        },
-       "reading": "Advantage on Dexterity (Stealth) checks while inside the World of Living Shadows."
+       "reading": "+2 AC and Advantage on Dexterity (Stealth) checks while inside the World of Living Shadows.",
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 2
+        }
+       ]
       }
      ]
     }
@@ -4348,7 +4504,8 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.destruction.blast_type_refinements#ashen_denial": {
    "text_sha256": "58613f67f2419fa8f60a1307bfb2d5b7e652f9b9306e8303746aad943891e435",
@@ -4406,7 +4563,52 @@
      "distance_ft": 60,
      "duration": "concentration",
      "follows_owner": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:127"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:127",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "force"
+           ],
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:126",
+           "origin": "reviewed"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "origin": "reviewed"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:126",
+         "origin": "reviewed"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -4455,7 +4657,8 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.destruction.destructive_domain_field_of_falling_forms_domain": {
    "text_sha256": "a6ca384ccd35fd72dc7c3c0f357fe391ddaa0a2cb8d7b0fe34f8814d9936df36",
@@ -4822,13 +5025,38 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.disease.infection_of_the_cultivation_breath_quarantine_citadel#infection_of_the_cultivation_breath": {
-   "text_sha256": "6439e2556e0b0f13551a3b5c7bb4ae1d701fa0df8332fd9a94e57fa0d6beab29",
+   "text_sha256": "90570badf6cc8013935ebad3e6354d81a1eb352a8e048bf6af5b1fae1d8be35f",
    "effects": [
+    {
+     "type": "spend_mark",
+     "mark": "Contagion Token",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:125"
+    },
     {
      "type": "save",
      "ability": "con",
      "dc": "technique_save_dc",
      "on_fail": [
+      {
+       "type": "condition",
+       "condition": "no_cp_regain",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:125"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:125"
+      },
       {
        "roll_target": {
         "kind": "concentration",
@@ -4840,31 +5068,43 @@
        },
        "type": "disadvantage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "concentration saving throws",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:125",
-       "origin": "model_v2"
+       "on": "Concentration saving throws",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:125"
       }
      ],
-     "on_success": [],
-     "origin": "model_v2"
+     "on_success": [
+      {
+       "type": "condition",
+       "condition": "no_cp_regain",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:125"
+      }
+     ],
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:125"
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature bearing at least two of your Contagion Tokens spends CP",
+    "trigger": "A creature you can see within 60 feet bearing at least two of your Contagion Tokens spends CP",
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "technique_used",
+      "range_ft": 60,
+      "requires_mark": "Contagion Token"
+     }
+    ]
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -4874,8 +5114,9 @@
     "concentration": false
    },
    "target": null,
+   "min_cp_cost": 1,
    "min_cl": 15,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.disease.spreading_infection_1_round_2_cp": {
    "text_sha256": "a693abaaaa0a51d7570dbcdbe07363d07b8d6f2839f43bb16d388958aa9e6b31",
@@ -4937,59 +5178,57 @@
      "type": "menu",
      "id": "thousand_symptoms",
      "name": "Thousand-Symptom Plague",
-     "label": "Choose two symptoms (Failed Save) or one (Successful Save)",
-     "count": 2,
+     "label": "Choose three symptoms (Failed Save)",
+     "count": 3,
      "cast_only": true,
      "options": [
-      "No Reactions",
-      "Speed 0",
-      "Healing halved",
-      "Attack Disadvantage",
-      "Dexterity save Disadvantage",
-      "Wisdom save Disadvantage",
-      "Two Contagion Tokens",
-      "Poisoned",
-      "Frightened"
+      "Sickened",
+      "Feverish",
+      "Trembling",
+      "Exhausting"
      ],
      "default": [
-      "No Reactions",
-      "Attack Disadvantage"
-     ]
-    },
-    {
-     "type": "rider_choose_area_recipients"
+      "Feverish",
+      "Trembling",
+      "Exhausting"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:120"
     },
     {
      "type": "save",
-     "recipient_text": "Creatures of your choice inside the area make Constitution saving throws.",
-     "applies_to": "creatures_in_area",
      "ability": "con",
      "dc": "technique_save_dc",
      "on_fail": [
       {
        "type": "damage",
-       "applies_to": "creatures_in_area",
-       "dice": {
-        "count": 12,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
+       "applies_to": "target",
        "damage_types": [
         "necrotic",
         "poison",
         "psychic"
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:120",
-       "origin": "model_v2"
+       "dice": {
+        "count": 12,
+        "sides": 10
+       }
+      },
+      {
+       "type": "mark",
+       "mark": "Contagion Token",
+       "stacking": "PB",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      },
+      {
+       "type": "mark",
+       "mark": "Contagion Token",
+       "stacking": "PB",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
       },
       {
        "type": "affliction",
@@ -4998,143 +5237,46 @@
        "name": "Thousand-Symptom Plague",
        "duration": "until_start_of_your_next_turn",
        "parts": {
-        "No Reactions": {
+        "Sickened": {
          "rule": {
-          "no_reactions": true
-         }
-        },
-        "Speed 0": {
-         "speed": -200
-        },
-        "Healing halved": {
-         "rule": {
+          "check_mode": {
+           "CON": "DISADVANTAGE"
+          },
+          "concentration_mode": "DISADVANTAGE",
           "healing_halved": true
          }
         },
-        "Attack Disadvantage": {
+        "Feverish": {
          "rule": {
           "attacks_have": "DISADVANTAGE"
          }
         },
-        "Dexterity save Disadvantage": {
+        "Trembling": {
+         "speed": -15,
          "rule": {
-          "save_mode": {
-           "DEX": "DISADVANTAGE"
-          }
+          "no_reactions": true
          }
         },
-        "Wisdom save Disadvantage": {
+        "Exhausting": {
          "rule": {
-          "save_mode": {
-           "WIS": "DISADVANTAGE"
+          "check_mode": {
+           "STR": "DISADVANTAGE",
+           "DEX": "DISADVANTAGE",
+           "CON": "DISADVANTAGE"
           }
          }
         }
        }
-      },
-      {
-       "type": "disease_tokens",
-       "applies_to": "target",
-       "count": 2,
-       "menu": "thousand_symptoms",
-       "option": "Two Contagion Tokens"
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "poisoned",
-       "duration": "until_start_of_your_next_turn",
-       "menu": "thousand_symptoms",
-       "option": "Poisoned"
       }
      ],
      "on_success": [
       {
        "type": "half_damage",
-       "applies_to": "creatures_in_area",
-       "dice": {
-        "count": 12,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "necrotic",
-        "poison",
-        "psychic"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:120",
-       "origin": "model_v2"
-      },
-      {
-       "type": "affliction",
-       "applies_to": "target",
-       "menu": "thousand_symptoms",
-       "name": "Thousand-Symptom Plague",
-       "duration": "until_start_of_your_next_turn",
-       "parts": {
-        "No Reactions": {
-         "rule": {
-          "no_reactions": true
-         }
-        },
-        "Speed 0": {
-         "speed": -200
-        },
-        "Healing halved": {
-         "rule": {
-          "healing_halved": true
-         }
-        },
-        "Attack Disadvantage": {
-         "rule": {
-          "attacks_have": "DISADVANTAGE"
-         }
-        },
-        "Dexterity save Disadvantage": {
-         "rule": {
-          "save_mode": {
-           "DEX": "DISADVANTAGE"
-          }
-         }
-        },
-        "Wisdom save Disadvantage": {
-         "rule": {
-          "save_mode": {
-           "WIS": "DISADVANTAGE"
-          }
-         }
-        }
-       },
-       "menu_success": true
-      },
-      {
-       "type": "disease_tokens",
-       "applies_to": "target",
-       "count": 2,
-       "menu": "thousand_symptoms",
-       "option": "Two Contagion Tokens",
-       "menu_success": true
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "poisoned",
-       "duration": "until_start_of_your_next_turn",
-       "menu": "thousand_symptoms",
-       "option": "Poisoned",
-       "menu_success": true
+       "applies_to": "target"
       }
      ],
-     "origin": "model_v2"
+     "applies_to": "enemies_in_area",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:120"
     }
    ],
    "options": null,
@@ -5793,21 +5935,23 @@
    "text_sha256": "eed12ca0c1cbc5f584216b311a906d7dceb7bcedb067c729ff0521660f1402a7",
    "effects": [
     {
-     "type": "music_mark",
-     "mark": "music_war_song",
-     "range_ft": 45,
-     "label": "War Song",
+     "type": "zone",
+     "follows_owner": true,
+     "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:64",
-     "rule": {
-      "music_speed": 10,
-      "music_weapon_attack": 1,
-      "save_against": {
-       "mode": "ADVANTAGE",
-       "against": [
-        "frightened"
-       ]
+     "inside": [
+      {
+       "id": "war_song_allies",
+       "who": "ally",
+       "name": "War Song",
+       "rule": {
+        "condition_immunities": [
+         "frightened"
+        ]
+       },
+       "reading": "Allies inside are immune to Frightened."
       }
-     }
+     ]
     }
    ],
    "options": null,
@@ -5819,7 +5963,11 @@
     "source": "printed_action_type"
    },
    "range": null,
-   "area": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 45,
+    "centered_on_self": true
+   },
    "cost": [
     [
      {
@@ -5842,7 +5990,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.weapon_hymn_bonus_action_touch_or_30_ft_1_min_1_cp": {
    "text_sha256": "6789f7d4bf3f028bbbdbe46b26e206989240177d3a8e3d8d7139730ad922dae6",
@@ -6095,6 +6243,13 @@
    "text_sha256": "c3451878c5faf35d4dc136531571fee72d2850eace644d5a3d4c78b409909b13",
    "effects": [
     {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:105"
+    },
+    {
      "type": "resistance",
      "applies_to": "self",
      "damage_types": [
@@ -6114,7 +6269,11 @@
       "radiant"
      ],
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:102"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:102",
+     "conditions": [
+      "blinded",
+      "frightened"
+     ]
     },
     {
      "type": "condition",
@@ -6126,6 +6285,69 @@
       "label": "Heavenly Radiance: fly 60 feet and hover for 1 minute"
      },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:102"
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:107",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "name": "Solar Aura",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Dawnmark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        },
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 10
+           },
+           "damage_types": [
+            "radiant"
+           ]
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "blinded",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:107"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:107"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -6138,10 +6360,9 @@
    },
    "range": null,
    "area": {
-    "shape": "sphere",
+    "shape": "emanation",
     "size_ft": 30,
-    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:102",
-    "source": "text"
+    "centered_on_self": true
    },
    "cost": [
     [
@@ -6159,7 +6380,8 @@
     "concentration": false
    },
    "target": null,
-   "min_cl": 15
+   "min_cl": 15,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#radiant_aegis_of_the_heart": {
    "text_sha256": "53a61690baebdeebbd803da72fd80527afb584c74295b0ffcc15fb7ffb64b41d",

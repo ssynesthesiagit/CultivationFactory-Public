@@ -79,7 +79,7 @@ Roll an Intelligence/Calligrapher's check to read any visible talisman, ward tag
 - **Binding Talisman *(Uncommon Formula, Action, 30 ft or thrown 20/60 ft)*:** Str save or **Restrained** for 1 minute (repeat Str save at end of turn; `-10 ft` Speed on save).
 - **Ghost-Warding Talisman *(Uncommon Formula, Action/Triggered, Touch, 1 hour)*:** Undead, ghosts, and possessing spirits have Disadvantage on attacks/possession vs the warded door, weapon, or ally (`+2d8` Radiant burn if they strike it).
 - **Qi Storage Talisman *(Uncommon Formula, Bonus Action, Touch)*:** Store up to **`PB` CP** during crafting—activating restores that CP to the bearer.
-- **Talisman Array *(1-min setup, 15-ft radius, 3 CP + up to PB talismans)*:** Link talismans to amplify 1 primary tag (`+1` die, `+5 ft` radius, or `+1` round per supporting tag) or fire a synchronized multi-tag burst.
+- **Talisman Array *(1-min setup, 15-ft radius, 3 CP + up to PB talismans)*:** Choose one mode: **Reinforced Effect** (same family; consume supporting tags when one triggers for one boost per supporting tag—`+1` damage die, `+1` healing die, `+5 ft` radius, `+1` round duration, `+1` stored Save DC [max `+2`], `+30 ft` range, or Disadvantage on one target's first save) or **Layered Array** (up to three compatible talismans from different families, resolving each once in an order chosen when built).
 - **Formula Copyist:** Halve copying time and gain Advantage spotting trapped or tampered formulae.
 
 ---
@@ -89,7 +89,7 @@ Roll an Intelligence/Calligrapher's check to read any visible talisman, ward tag
 ### Talisman Spirits, Bombs & Permanent Jade
 **Prerequisite:** CL 10+
 - **Talisman Spirit *(Action, 1 min, 6 CP)*:** Animate a prepared talisman (`AC 15`, `5 × PB` HP, Fly 30 ft Hover) that carries and flies another prepared talisman into position and triggers it on your command.
-- **Talisman Bomb *(10-min prep; Action, 60 ft, 20-ft radius, 6 CP + up to PB tags)*:** Detonate a bundled packet—either stacking **+1 bonus die per tag** on one explosive formula (`up to 8d10+`) or firing up to **3 different compatible effects** simultaneously.
+- **Talisman Bomb *(10-min prep; Action, 60 ft, 20-ft radius, 6 CP + up to PB tags)*:** Detonate a bundled set in one mode (all tags consumed)—**Focused Bomb** (same family; resolve one primary formula improved once per extra tag, such as `+1` bonus die per tag up to `8d10+`) or **Layered Bomb** (up to **3 different compatible effects** resolved once each).
 - **Talisman Wall *(Action, 30 ft, 1 min, 1 CP/tag)*:** Erect a 30×10-ft shimmering script wall (`AC 15`, `10 HP` per consumed tag, Total Cover).
 - **Permanent Talisman *(Prereq: Reusable Talisman, 30 days, 500 GT [5 LSS], 0 CP)*:** Forge permanent jade/metal talismans storing Common, Uncommon, or Rare formulae (recharges daily).
 - **Grand Sealing Array *(with Formations)*:** Cut Formation build time by 10%, add `+2` to Formation checks, or embed triggered talisman defenses into Nodes.
@@ -104,7 +104,7 @@ Roll an Intelligence/Calligrapher's check to read any visible talisman, ward tag
 **Prerequisite:** CL 15+
 - **Legendary Talisman Crafting *(Realm Evolution)*:** Craft **Very Rare and Legendary** talismans, spend 5 CP to reroll a failed crafting check, and repair Cracked Talismans on a Long Rest.
 - **Talisman God Body *(Realm Evolution)*:** **Advantage on all Talisman Crafting Checks**, Immunity to backlash from Common–Rare tags, automatic identification of Common–Rare tags, **zero brush/ink needed** for *Emergency Stroke* (write in mid-air with pure Qi), and **`PB`/Long Rest** flash-draw an **Uncommon or Rare** talisman via *Emergency Stroke*.
-- **Talisman Reflection *(Reaction when targeted by single-target spell/technique, 5 CP + 1 compatible tag)*:** Talisman Check vs `10 + attacker PB + mod` to **catch and reflect the technique** straight back at its caster or another foe.
+- **Talisman Reflection *(Reaction when targeted by single-target spell/technique, 5 CP + 1 compatible tag)*:** Talisman Check vs `10 + attacker PB + mod` to **catch and reflect the technique** straight back at its caster or another foe within the technique's original range measured from you, using your Save DC or attack bonus.
 - **Heavenly Seal *(Strategic Ritual)*:** Inscribe monumental site seals protecting sect vaults, dragon-veins, tombs, or sealing slumbering horrors.
 - **Ten Thousand Tags Obey *(Prereq: Talisman Array)*:** Link up to **`2 × PB` talismans** in an Array, and 1/LR prevent a Common/Uncommon tag from being consumed on activation.
 - **Living Scripture Servitor *(Prereq: Talisman Spirit)*:** Upgrades Talisman Spirit to `10 × PB` HP, 10-min duration, carries **3 talismans**, triggers 1 on your **Bonus Action**, and has 1-mile telepathy.

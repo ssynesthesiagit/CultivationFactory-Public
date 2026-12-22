@@ -1,16 +1,6 @@
 {
  "schema": "TianxiaFoundry.FeatureBlocks.v1",
  "features": {
-  "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony": {
-   "block": "a2_glass",
-   "kind": "pride",
-   "keeps_compiling": true
-  },
-  "tianxia.talent.glass.living_pane_sutra_spell_line_crack": {
-   "block": "a2_glass",
-   "kind": "spell_line",
-   "keeps_compiling": false
-  },
   "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin": {
    "block": "a2_glass",
    "kind": "flaw",

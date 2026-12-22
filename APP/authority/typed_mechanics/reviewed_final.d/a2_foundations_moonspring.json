@@ -81,7 +81,7 @@
      "type": "damage_modifier",
      "applies_to": "ally",
      "formula": "pb",
-     "damage_types": [
+     "only_damage_types": [
       "poison",
       "necrotic"
      ]

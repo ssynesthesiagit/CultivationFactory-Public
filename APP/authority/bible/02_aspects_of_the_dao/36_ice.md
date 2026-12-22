@@ -68,7 +68,7 @@ Create **Frost Lattice** spaces on surfaces in range: **`2` spaces** (Mortal), *
 
 ### Glacier Wall, Frozen Meridian Bind & Crystal Step
 **Prerequisite:** CL 5+
-- **Glacier Wall (Action, 60 ft, 1 min, 2 CP):** Raise **six** contiguous 5-ft ice panels (`AC 12 + PB`, `HP 15 + 2 × CL` each).
+- **Glacier Wall (Action, 60 ft, 1 min, 2 CP):** Raise **six** contiguous 5-ft ice panels (`AC 12 + PB`, `HP 15 + 2 × CL` each, Immune to Poison and Psychic damage).
 - **Frozen Meridian Bind (+1 CP on *Catch Step* on/by Lattice):** Strength save or **Restrained** until end of its next turn (Action save to break).
 - **Crystal Step (Bonus Action, 1 CP):** Teleport from one Lattice Space you occupy to another visible Lattice Space within **60 feet** (bounce a Fracture Mark 10 ft on arrival).
 - **Avalanche Writing (Reaction, 60 ft, 1 CP):** When a foe falls Prone or is moved by your Ice, drop **`PB` free Lattice Spaces** along its path until end of your next turn.

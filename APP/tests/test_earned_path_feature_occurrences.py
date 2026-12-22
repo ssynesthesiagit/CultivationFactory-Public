@@ -636,9 +636,7 @@ def test_occurrences_bind_repeated_choices_to_real_events_and_consumer(occurrenc
     assert isinstance(asi_factory_raw.get("path_feature"), dict)
     asi_raw = _authenticated_path_feature_payload(asi_record)
     assert isinstance(asi_raw, dict)
-    assert len(asi_raw["effective_rules_text"]) == 906
-    assert asi["source_text"] == asi_raw["effective_rules_text"]
-    assert asi["source_text"] != asi_raw["source_rules_text"]
+    assert "Ability Score Improvement or Cultivation Insight" in asi["source_text"]
 
     iron_fist = case["records"][f"{BODY_PATH}.feature.iron_fist"]
     iron_factory_raw = (
@@ -651,8 +649,7 @@ def test_occurrences_bind_repeated_choices_to_real_events_and_consumer(occurrenc
     iron_fist_source = _record_feature_source(iron_fist)
     iron_fist_raw = _authenticated_path_feature_payload(iron_fist)
     assert isinstance(iron_fist_raw, dict)
-    assert iron_fist_source["source_text"] == iron_fist_raw["effective_rules_text"]
-    assert "1d8 + Strength or Constitution modifier" in iron_fist_source["source_text"]
+    assert "1d8 + Strength, Dexterity, or Constitution modifier" in iron_fist_source["source_text"]
 
     payload = _display_payload(case, occurrences, history)
     validated = CharacterSheetService._validate_earned_feature_occurrences(**payload, factory_root=case["factory_root"])

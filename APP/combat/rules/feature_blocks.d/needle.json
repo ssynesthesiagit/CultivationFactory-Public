@@ -20,10 +20,6 @@
       "block": "needle",
       "kind": "returning_point"
     },
-    "TAL_FENCING_EXPERT_FEINT": {
-      "block": "needle",
-      "kind": "expert_feint"
-    },
     "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#three_step_feint": {
       "block": "needle",
       "kind": "three_step"

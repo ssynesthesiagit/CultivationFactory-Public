@@ -2291,7 +2291,7 @@ function setCreationMode(mode) {
 
 function optionLabel(choice) {
   const minimum = Number.isInteger(choice.minimum_cl) ? ` — Available at CL ${choice.minimum_cl}` : "";
-  const access = choice.access?.canonical_category || choice.access?.printed_category || choice.access_category || "";
+  const access = choice.access?.canonical_category || (choice.access?.tier ? friendlyLabel(choice.access.tier) : choice.access_category) || "";
   const accessLabel = access ? ` — ${access}` : "";
   const insightType = choice.insight_authority?.authority_type ? ` — ${choice.insight_authority.authority_type}` : "";
   return `${choice.name}${insightType}${minimum}${accessLabel}`;
@@ -7748,7 +7748,7 @@ async function loadNonAspectAuthorityPanel(projectId = selectedProject) {
       const subRecords = new Map();
       for (const choice of subpathCatalogs[index].records) {
         subRecords.set(choice.canonical_id, choice);
-        const accessCategory = choice.access?.canonical_category || choice.access?.printed_category || "Open";
+        const accessCategory = choice.access.canonical_category || friendlyLabel(choice.access.tier);
         const kind = choice.option_type === "tradition" ? "Spirit Tradition" : `${choice.owning_path_name} Subpath`;
         nonAspectOption(subSelect, choice.canonical_id, `${choice.display_name} — ${kind} — ${accessCategory}`, {selected: choice.canonical_id === path.subpath_or_tradition_id});
       }

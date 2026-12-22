@@ -3,37 +3,16 @@
   "tianxia.talent.space.folded_reach_bonus_action_1_cp": {
    "status": "applied"
   },
-  "tianxia.talent.space.door_that_is_not_there": {
-   "status": "table"
-  },
   "TAL_SPACE_SPATIAL_AWARENESS": {
    "status": "outside"
-  },
-  "TAL_QIWEAVING_ADDITIONAL_QIWEAVING_PACKAGE": {
-   "status": "build"
   },
   "TAL_QIWEAVING_APPLY_MODULATION": {
    "status": "definition"
   },
-  "TAL_QIWEAVING_MINOR_QI_ARTS": {
-   "status": "outside"
-  },
-  "tianxia.talent.formations.borrowed_geometry": {
-   "status": "outside"
-  },
   "tianxia.talent.formations.gate_pulse_prepared_mastery#formation_thread_relay": {
    "status": "applied"
   },
-  "tianxia.talent.formations.linked_formation_network": {
-   "status": "table"
-  },
   "tianxia.talent.formations.additional_pattern_repeatable": {
-   "status": "build"
-  },
-  "tianxia.talent.formations.array_within_array": {
-   "status": "outside"
-  },
-  "FORMATIONS_BASE_FORMATION_TRAINING": {
    "status": "build"
   },
   "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#formation_devours_technique": {
@@ -54,9 +33,6 @@
   "tianxia.talent.beastmastery.run_down_skirmish_rider": {
    "status": "applied"
   },
-  "TAL_BEASTMASTERY_SKIRMISH_RIDER": {
-   "status": "applied"
-  },
   "tianxia.talent.beastmastery.steady_handler_focus": {
    "status": "outside"
   },
@@ -68,9 +44,6 @@
   },
   "TAL_BEASTMASTERY_CALL_BEAST": {
    "status": "outside"
-  },
-  "BEASTMASTERY_BASE_BEASTMASTERY_TRAINING": {
-   "status": "build"
   },
   "BEASTMASTERY_BASE_RIDER_PACKAGE": {
    "status": "applied"
@@ -108,17 +81,11 @@
   "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush#name_testing_brush": {
    "status": "outside"
   },
-  "tianxia.talent.ink.seal_the_passage": {
-   "status": "outside"
-  },
   "INK_BASE_LIVING_INK": {
    "status": "definition"
   },
   "tianxia.talent.talismans.hidden_sleeve_preparation": {
    "status": "applied"
-  },
-  "tianxia.talent.talismans.message_talisman": {
-   "status": "outside"
   },
   "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#featherfall_talisman": {
    "status": "table"
@@ -153,29 +120,14 @@
   "TALISMANS_BASE_TALISMAN_SCRIBE": {
    "status": "build"
   },
-  "tianxia.talent.talismans.formula_copyist": {
-   "status": "outside"
-  },
-  "tianxia.talent.talismans.reusable_talisman": {
-   "status": "outside"
-  },
-  "tianxia.talent.talismans.advanced_talisman_crafting": {
-   "status": "outside"
-  },
   "tianxia.talent.talismans.triggered_talisman": {
    "status": "outside"
   },
   "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#talisman_recall": {
    "status": "table"
   },
-  "tianxia.talent.talismans.permanent_talisman": {
-   "status": "outside"
-  },
   "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#battle_stroke_scripture": {
    "status": "applied"
-  },
-  "tianxia.talent.spirit_companions.call_the_little_shrine": {
-   "status": "outside"
   },
   "tianxia.talent.spirit_companions.host_the_small_god": {
    "status": "outside"
@@ -189,29 +141,14 @@
   "TAL_SPIRIT_COMPANIONS_COVENANT_BOND": {
    "status": "outside"
   },
-  "TAL_SPIRIT_COMPANIONS_SPIRIT_REGARD": {
-   "status": "outside"
-  },
-  "TAL_SPIRIT_COMPANIONS_TEMPORARY_SCENE_BOND": {
-   "status": "outside"
-  },
   "tianxia.talent.spirit_companions.covenant_spirit": {
    "status": "outside"
   },
   "tianxia.talent.spirit_companions.minor_spirit_agreements": {
    "status": "outside"
   },
-  "tianxia.talent.spirit_companions.spirit_speech": {
-   "status": "outside"
-  },
-  "tianxia.talent.spirit_companions.vessel_mark": {
-   "status": "outside"
-  },
   "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#independent_counsel": {
    "status": "applied"
-  },
-  "tianxia.talent.spirit_companions.oath_written_in_incense": {
-   "status": "outside"
   },
   "tianxia.talent.spirit_companions.gentle_offering_method": {
    "status": "outside"
@@ -219,38 +156,8 @@
   "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#exorcist_s_mercy": {
    "status": "outside"
   },
-  "tianxia.talent.spirit_companions.deep_hosting": {
-   "status": "outside"
-  },
-  "tianxia.talent.spirit_companions.court_of_small_spirits": {
-   "status": "outside"
-  },
-  "tianxia.talent.spirit_companions.spirit_court_command": {
-   "status": "outside"
-  },
-  "tianxia.talent.spirit_companions.spirit_pact_technique": {
-   "status": "outside"
-  },
-  "tianxia.talent.spirit_companions.shrine_anchor": {
-   "status": "outside"
-  },
-  "tianxia.talent.spirit_companions.first_nature_expression": {
-   "status": "build"
-  },
   "TAL_SPIRIT_COMPANIONS_MANIFESTATION_LIMITS": {
    "status": "definition"
-  },
-  "tianxia.talent.spirit_companions.external_spirit_source": {
-   "status": "table"
-  },
-  "tianxia.talent.spirit_companions.nature_talent_investment": {
-   "status": "build"
-  },
-  "tianxia.talent.spirit_companions.dual_nature_expression": {
-   "status": "build"
-  },
-  "tianxia.talent.spirit_companions.great_nature_expression": {
-   "status": "build"
   },
   "tianxia.talent.sect_stewardship.hall_access_audits_arbitration": {
    "status": "outside"
@@ -261,55 +168,13 @@
   "tianxia.talent.sect_stewardship.departmental_authority_logistics": {
    "status": "outside"
   },
-  "TAL_SECT_STEWARDSHIP_NOTICE_BOARD_READER": {
-   "status": "outside"
-  },
   "tianxia.talent.sect_stewardship.communal_rice_bowl_household": {
-   "status": "outside"
-  },
-  "TAL_SECT_STEWARDSHIP_FIELD_AND_KITCHEN_ROSTER": {
-   "status": "outside"
-  },
-  "TAL_SECT_STEWARDSHIP_OUTER_GATE_ROUTINE": {
-   "status": "outside"
-  },
-  "TAL_SECT_STEWARDSHIP_CLEAN_LEDGER_HAND": {
-   "status": "outside"
-  },
-  "TAL_SECT_STEWARDSHIP_DORMITORY_NETWORK": {
-   "status": "outside"
-  },
-  "TAL_SECT_STEWARDSHIP_SENIOR_BROTHER_S_ERRAND": {
-   "status": "outside"
-  },
-  "TAL_SECT_STEWARDSHIP_QUIET_APOLOGY_METHOD": {
-   "status": "outside"
-  },
-  "TAL_SECT_STEWARDSHIP_WORKER_S_FRIEND": {
    "status": "outside"
   },
   "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#contribution_exchange": {
    "status": "outside"
   },
   "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#medicine_hall_queue": {
-   "status": "outside"
-  },
-  "tianxia.talent.sect_stewardship.hall_apprenticeship": {
-   "status": "outside"
-  },
-  "tianxia.talent.sect_stewardship.common_scripture_notes": {
-   "status": "outside"
-  },
-  "tianxia.talent.sect_stewardship.inner_gate_pass": {
-   "status": "outside"
-  },
-  "tianxia.talent.sect_stewardship.public_dao_lecture": {
-   "status": "outside"
-  },
-  "tianxia.talent.sect_stewardship.inner_archive_index": {
-   "status": "outside"
-  },
-  "TAL_SECT_STEWARDSHIP_SECT_TOKEN_ETIQUETTE": {
    "status": "outside"
   },
   "SECT_STEWARDSHIP_BASE_ACCEPTING_A_DUTY": {
@@ -339,16 +204,10 @@
   "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#preserve_the_lineage": {
    "status": "outside"
   },
-  "SECT_STEWARDSHIP_BASE_LEARNING_SECT_STEWARDSHIP": {
-   "status": "build"
-  },
   "SECT_STEWARDSHIP_BASE_MERIT_DICE": {
    "status": "definition"
   },
   "SECT_STEWARDSHIP_BASE_SECT_CHECK": {
-   "status": "definition"
-  },
-  "SECT_STEWARDSHIP_BASE_STANDING": {
    "status": "definition"
   },
   "SECT_STEWARDSHIP_BASE_TAKING_A_PLACE": {

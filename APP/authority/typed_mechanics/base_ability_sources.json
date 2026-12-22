@@ -20,7 +20,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 43,
-    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7"
+    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259"
    }
   },
   "FLOWERS_BASE_FRAGRANCE": {
@@ -42,7 +42,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
     "line": 37,
-    "file_sha256": "a606c4174772e7c8d56c6714e5fcc423e96ee6bfde9a661f078bccf5e7931e28"
+    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a"
    },
    "granted_with": [
     "TAL_FORCE_COUNTERPRESSURE",
@@ -57,7 +57,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
     "line": 18,
-    "file_sha256": "a606c4174772e7c8d56c6714e5fcc423e96ee6bfde9a661f078bccf5e7931e28"
+    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a"
    },
    "granted_with": [
     "TAL_FORCE_COUNTERPRESSURE",
@@ -78,6 +78,15 @@
     "FLOWERS_BASE_FRAGRANCE",
     "TAL_FLOWERS_FRAGRANT_VEIL"
    ]
+  },
+  "WRESTLING_BASE_SAVE_ESCAPE_DC": {
+   "name": "Wrestling Save / Escape DC",
+   "aspect_id": "tianxia.aspect.wrestling",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
+    "line": 20,
+    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63"
+   }
   }
  }
 }

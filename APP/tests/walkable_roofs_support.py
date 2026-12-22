@@ -63,11 +63,8 @@ def roof_fight(tmp_path, *, owner_talents=(WIND,), foe_talents=(),
     ):
         document = sheet(talents, cl=11)
         if project == OWNER_PROJECT and owner_fly_speed_ft:
-            # Wind-Borne Body's temporary Fly Speed grant is add-on automation that no longer
-            # ships in APP (it lives in reference/addons/combat/ext/altitude_abilities.py), so a
-            # fixture that needs a flyer carries the source sheet's native Fly Speed instead --
-            # the same field the compiler reads for the actor's fly_speed_ft. The roof-routing
-            # tests then exercise route admission rather than the moved plug-in.
+            # Wind-Borne Body grants its Fly Speed only after Gather Current, so a fixture that
+            # needs a flyer from the start carries the sheet's native Fly Speed instead.
             document["ability_scores_and_statistics"]["speed"]["flying_ft"] = owner_fly_speed_ft
         if project == OWNER_PROJECT and owner_strength is not None:
             strength = next(row for row in document['ability_scores_and_statistics']['abilities']
@@ -113,7 +110,7 @@ def gather(combat, mid):
                if action.owner_id == engine.state.current_actor_id
                and action.parameters.get("typed", {}).get("source") == GATHER}
     session, _ = perform(combat, mid, lambda candidate: candidate.source_definition_id in sources)
-    assert flight.profile(session.engine, session.engine.state.actors[session.engine.state.current_actor_id]).speed_ft == 30
+    assert flight.profile(session.engine, session.engine.state.actors[session.engine.state.current_actor_id]).speed_ft == 45
 
 def end_turn(combat, mid):
     return perform(combat, mid, lambda candidate: candidate.kind == "END_TURN")[0]

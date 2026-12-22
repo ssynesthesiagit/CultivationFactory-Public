@@ -28,7 +28,7 @@
   - **Major Methods *(Expend Focus)*:**
     - *Hooking Method (Hooking / Pulling / Disarming / Flexible):* Str/Dex save or pull **10 ft**, deny **Reactions**, or impose **Disadvantage** on its next weapon attack.
     - *Pinning Method (Pinning / Reach / Thrust):* Str/Dex save or target's **Speed becomes 0** until the start of your next turn.
-    - *Breaking Method (Armor-Breaking / Smash / Sword-Breaker / Break):* Str save or **`-2 AC`** on target's Shield/armor or **`+2d6` bonus damage** to objects/Barriers.
+    - *Breaking Method (Armor-Breaking / Smash / Sword-Breaker / Break):* Str save or **`-2 AC`** on target's Shield/armor until the start of your next turn, or **`+2d6` bonus damage** to objects/Barriers.
 
 ---
 
@@ -89,45 +89,55 @@
 
 ---
 
+### Weapon Masteries & Weapon Maneuvers
+
+- **Weapon Masteries:** Each weapon profile carries one **Weapon Mastery** property (`Cleave`, `Graze`, `Nick`, `Push`, `Sap`, `Slow`, `Topple`, or `Vex`). Unlocking a weapon's Mastery requires knowing a matching Aspect: **Way of Weapons** unlocks Mastery for every weapon; **Way of the Sword** for swords; **Way of the Spear** for spears; **Way of the Saber** for sabers; **Way of the Axe** for axes; **Way of Chains** for chains; **Way of the Sniper** for ranged and thrown weapons; and **Monkey Style** for staffs.
+- **Weapon Maneuvers:** Any creature proficient with a weapon may attempt the **Maneuvers** listed on its profile (and practitioners of **The Piercing Needle** or **Way of the Brute** may also attempt **Disarm** with their weapons). Each maneuver forces a saving throw against `DC = 8 + PB + attack ability modifier` (Trip, Grapple, Pin, and Pull apply only to targets no more than one size larger than you):
+  - **Trip:** Strength or Dexterity save or knocked **Prone**.
+  - **Grapple:** Strength or Dexterity save or **Grappled** until the target escapes.
+  - **Disarm:** Strength or Dexterity save or **Disarmed** (drops one held weapon or item).
+  - **Pin:** Strength or Dexterity save or **Grappled** and **Pinned** until the target escapes.
+  - **Pull:** Strength save or pulled **10 feet** closer to you.
+
 ### Profile Lesson *(Foundation Rule)*
 When taking a Foundation Weapon Specialty talent from the Weapon Catalogue below, choose one matching weapon profile; the specialty functions with that profile (or a GM-approved near-identical arm).
 
 ## Classic Wuxia Weapon Catalogue & Profile Specialties *(32 Profiles)*
 
-| Weapon | Class / Die / Type | Properties & Tags | Foundation Profile Specialty *(Requires Profile Specialist)* |
-|---|---|---|---|
-| **Jian (Straight Sword)** | Martial · `1d8` P/S | Finesse, Vers `1d10`, Balanced · *Cut, Thrust, Guard* | 1/turn after hitting without moving away, **`+2`** to next attack vs same foe |
-| **Duan Jian (Short Sword)** | Martial · `1d6` P/S | Finesse, Light, Concealed · *Cut, Thrust, Hidden* | 1/turn shift **5 ft** around an adjacent struck foe freely |
-| **Dao (Saber)** | Martial · `1d8` S | Vers `1d10`, Chopping · *Cut, Smash, Sweep* | Moving 10+ ft adds **`+PB` Slashing** (and *Guard Pressured* with Way of the Saber) |
-| **Duan Dao (Short Saber)** | Martial · `1d6` S | Light, Thrown 20/60, Paired · *Cut, Cast, Hidden* | Ignore close-quarters/cramped-space Disadvantage |
-| **Hu Die Dao (Butterfly Sabers)** | Martial · `1d6` S | Finesse, Light, Paired, Guarding · *Cut, Guard, Bind* | 1/turn gain **`+1 AC`** vs struck foe while both hands are armed |
-| **Gou (Hook Swords)** | Exotic · `1d6` S | Finesse, Hooking, Paired · *Hook, Bind, Disarm* | Hit forces Str save or target **cannot make Opportunity Attacks** vs you |
-| **Fu (Short Axe)** | Martial · `1d6` S | Light, Thrown 20/60, Armor-Break · *Smash, Cut, Cast* | 1/turn add **`+PB` damage** vs objects, shields, doors, or guard stances |
-| **Tie Jian (Iron Sword-Breaker)** | Martial · `1d8` B | Sword-Breaker, Heavy-Headed · *Smash, Bind, Break* | 1/SR missing by 1–2 still leaves target *Guard Pressured* / `-1 AC` next hit |
-| **Tie Bian (Sectioned Iron Mace)** | Martial · `1d8` B | Sword-Breaker, Heavy-Headed · *Smash, Bind, Break* | Add **`+PB` Bludgeoning** vs armored foes & read armor vs flesh defense |
-| **Chui (War Hammer)** | Martial · `1d8` B | Heavy-Headed, Str 13 · *Smash, Break, Guard* | 1/turn hit forces Str save or push Large/smaller target **5 feet** |
-| **Tie Chi (Iron Ruler)** | Simple/Mart · `1d6` B | Finesse, Nonlethal, Disarming · *Guard, Bind, Disarm* | Hit on casting/drawing foe gives Disadvantage on its next OA/counter |
-| **Bi Shou (Dagger)** | Simple · `1d4` P/S | Finesse, Light, Thrown 20/60, Concealed · *Thrust, Hidden* | 1/turn hitting with Advantage adds **`+PB` damage** |
-| **Zi-Wu (Deer Horn Knives)** | Exotic · `1d4` S | Finesse, Light, Paired, Hooking · *Hook, Bind, Disarm* | Reaction when missed in melee: free Disarm, Bind, or Shove attempt |
-| **Emei Ci (Emei Piercers)** | Exotic · `1d4` P | Finesse, Light, Concealed, Paired · *Thrust, Hidden, Bind* | Struck target cannot benefit from Hidden against you until your next turn |
-| **Qiang (Spear)** | Martial · `1d8` P | Reach, Two-Handed · *Thrust, Guard, Pin* | Reaction 1/round: strike an enemy entering your reach |
-| **Mao (Long Lance)** | Martial · `1d10` P | Reach, Heavy, Two-Handed, Mounted · *Thrust, Pin, Break* | Moving 20+ ft before a hit adds **`+1d6` Piercing** (1/turn) |
-| **Gun (Staff)** | Simple · `1d8` B | Two-Handed, Reach, Nonlethal · *Guard, Sweep, Smash* | Dodging adds **`+PB` damage** to your first hit before end of next turn |
-| **Guandao (Moon Blade)** | Martial · `1d10` S | Reach, Heavy, Two-Handed, Sweeping · *Cut, Sweep, Smash* | Hit vs Large+ foe forces Str save or **`-10 ft` Speed** until next turn |
-| **Yue Ya Chan (Monk Spade)** | Exotic · `1d8` S/B | Reach, Two-Handed, Hooking · *Hook, Sweep, Guard* | Add **`+PB` damage** vs undead/spirits/corpses & sense spiritual unrest |
-| **Cha / Hu Cha (Tiger Fork)** | Martial · `1d8` P | Reach, Two-Handed, Pinning · *Pin, Thrust, Bind* | Str save or target's weapon/natural attack has Disadvantage vs you 1 round |
-| **Duan Cha (Short Trident)** | Martial · `1d6` P | Light, Thrown 20/60, Pinning · *Pin, Thrust, Cast* | Adjacent/grapple hit gives foe Disadvantage on next Grapple/Shove |
-| **Ji (Halberd)** | Martial · `1d10` P/S | Reach, Heavy, Two-Handed, Hooking · *Thrust, Hook, Cut* | Hit vs mounted/flying/charging foe cuts its Speed by **10 feet** |
-| **Ge (Dagger-Axe)** | Martial · `1d8` S | Reach, Two-Handed, Hooking, Pulling · *Hook, Cut, Sweep* | Hit vs moving foe forces Str save or pulls it **5–10 feet** |
-| **Sheng Biao (Rope Dart)** | Exotic · `1d4` P | Reach 15, Finesse, Two-Handed, Returning · *Cast, Bind* | Hit within 15 ft reels dart back & tugs 1 Tiny object 5 ft toward you |
-| **Liu Xing Chui (Meteor Hammer)** | Exotic · `1d6` B | Reach 15, Two-Handed, Flexible · *Smash, Flow, Sweep* | Missing bounces **`PB` Bludgeoning** to another foe within 5 ft (Dex save) |
-| **Jie Bian (Chain Whip)** | Exotic · `1d6` B/S | Reach 15, Finesse, Flexible · *Flow, Bind, Disarm* | 1/turn hit denies Reactions against your movement this turn |
-| **San Jie Gun (3-Section Staff)** | Exotic · `1d8` B | Two-Handed, Reach, Flexible · *Guard, Sweep, Flow* | When missed in melee, gain **`+2`** on your next attack with it |
-| **Gong Jian (Recurve Bow)** | Martial · `1d8` P | Ammo 150/600, Two-Handed · *Cast, Pin* | Hit on stationary foe adds **`+PB` Piercing** & reveals its square |
-| **Nu Gong (Crossbow)** | Simple/Mart · `1d8` P | Ammo 80/320, Loading · *Cast, Break* | First shot from cover or after aiming ignores **Half Cover** |
-| **Dan Gong (Pellet Bow)** | Simple · `1d4` B | Ammo 60/180, Nonlethal · *Cast, Hidden* | 1/turn add **`+PB`** damage vs fragile vials, talismans, or exposed triggers |
-| **Fei Biao (Flying Darts)** | Simple · `1d4` P | Finesse, Light, Thrown 20/60, Concealed · *Cast, Hidden* | Draw & throw same turn extends normal range by **`+10 feet`** |
-| **Tong Zhu (Hidden Sleeve Rod)** | Exotic · `1d6` B/P | Finesse, Concealed · *Hidden, Guard, Thrust* | First hit against an unaware foe denies its Reactions until your next turn |
+| Weapon | Class / Die / Type | Properties & Tags | Mastery / Maneuvers | Foundation Profile Specialty *(Requires Profile Specialist)* |
+|---|---|---|---|---|
+| **Jian (Straight Sword)** | Martial · `1d8` P/S | Finesse, Vers `1d10`, Balanced · *Cut, Thrust, Guard* | Sap · — | 1/turn after hitting without moving away, **`+2`** to next attack vs same foe |
+| **Duan Jian (Short Sword)** | Martial · `1d6` P/S | Finesse, Light, Concealed · *Cut, Thrust, Hidden* | Vex · — | 1/turn shift **5 ft** around an adjacent struck foe freely |
+| **Dao (Saber)** | Martial · `1d8` S | Vers `1d10`, Chopping · *Cut, Smash, Sweep* | Sap · — | Moving 10+ ft adds **`+PB` Slashing** (and *Guard Pressured* with Way of the Saber) |
+| **Duan Dao (Short Saber)** | Martial · `1d6` S | Light, Thrown 20/60, Paired · *Cut, Cast, Hidden* | Vex · — | Ignore close-quarters/cramped-space Disadvantage |
+| **Hu Die Dao (Butterfly Sabers)** | Martial · `1d6` S | Finesse, Light, Paired, Guarding · *Cut, Guard, Bind* | Nick · Disarm | 1/turn gain **`+1 AC`** vs struck foe while both hands are armed |
+| **Gou (Hook Swords)** | Exotic · `1d6` S | Finesse, Hooking, Paired · *Hook, Bind, Disarm* | Nick · Trip, Disarm | Hit forces Str save or target **cannot make Opportunity Attacks** vs you |
+| **Fu (Short Axe)** | Martial · `1d6` S | Light, Thrown 20/60, Armor-Break · *Smash, Cut, Cast* | Vex · — | 1/turn add **`+PB` damage** vs objects, shields, doors, or guard stances |
+| **Tie Jian (Iron Sword-Breaker)** | Martial · `1d8` B | Sword-Breaker, Heavy-Headed · *Smash, Bind, Break* | Push · Disarm | 1/SR missing by 1–2 still leaves target *Guard Pressured* / `-1 AC` next hit |
+| **Tie Bian (Sectioned Iron Mace)** | Martial · `1d8` B | Sword-Breaker, Heavy-Headed, Ribbed · *Smash, Bind, Break* | Sap · Disarm | Add **`+PB` Bludgeoning** vs armored foes & read armor vs flesh defense |
+| **Chui (War Hammer)** | Martial · `1d8` B | Heavy-Headed, Str 13 · *Smash, Break, Guard* | Push · — | 1/turn hit forces Str save or push Large/smaller target **5 feet** |
+| **Tie Chi (Iron Ruler)** | Simple/Mart · `1d6` B | Finesse, Nonlethal, Disarming · *Guard, Bind, Disarm* | Sap · Disarm | Hit on casting/drawing foe gives Disadvantage on its next OA/counter |
+| **Bi Shou (Dagger)** | Simple · `1d4` P/S | Finesse, Light, Thrown 20/60, Concealed · *Thrust, Hidden* | Nick · — | 1/turn hitting with Advantage adds **`+PB` damage** |
+| **Zi-Wu (Deer Horn Knives)** | Exotic · `1d4` S | Finesse, Light, Paired, Disarming, Hooking · *Hook, Bind, Disarm* | Nick · Trip, Disarm | Reaction when missed in melee: free Disarm, Bind, or Shove attempt |
+| **Emei Ci (Emei Piercers)** | Exotic · `1d4` P | Finesse, Light, Concealed, Paired, Spinning · *Thrust, Hidden, Bind* | Nick · Disarm | Struck target cannot benefit from Hidden against you until your next turn |
+| **Qiang (Spear)** | Martial · `1d8` P | Reach, Two-Handed, Tassel · *Thrust, Guard, Pin* | Push · Trip, Pin | Reaction 1/round: strike an enemy entering your reach |
+| **Mao (Long Lance)** | Martial · `1d10` P | Reach, Heavy, Two-Handed, Mounted · *Thrust, Pin, Break* | Topple · Pin | Moving 20+ ft before a hit adds **`+1d6` Piercing** (1/turn) |
+| **Gun (Staff)** | Simple · `1d8` B | Two-Handed, Reach, Nonlethal · *Guard, Sweep, Smash* | Topple · — | Dodging adds **`+PB` damage** to your first hit before end of next turn |
+| **Guandao (Moon Blade)** | Martial · `1d10` S | Reach, Heavy, Two-Handed, Sweeping · *Cut, Sweep, Smash* | Graze · Trip | Hit vs Large+ foe forces Str save or **`-10 ft` Speed** until next turn |
+| **Yue Ya Chan (Monk Spade)** | Exotic · `1d8` S/B | Reach, Two-Handed, Hooking, Sweeping · *Hook, Sweep, Guard* | Graze · Trip | Add **`+PB` damage** vs undead/spirits/corpses & sense spiritual unrest |
+| **Cha / Hu Cha (Tiger Fork)** | Martial · `1d8` P | Reach, Two-Handed, Pinning · *Pin, Thrust, Bind* | Push · Trip, Pin | Str save or target's weapon/natural attack has Disadvantage vs you 1 round |
+| **Duan Cha (Short Trident)** | Martial · `1d6` P | Light, Thrown 20/60, Pinning · *Pin, Thrust, Cast* | Topple · Pin | Adjacent/grapple hit gives foe Disadvantage on next Grapple/Shove |
+| **Ji (Halberd)** | Martial · `1d10` P/S | Reach, Heavy, Two-Handed, Hooking · *Thrust, Hook, Cut* | Cleave · Trip | Hit vs mounted/flying/charging foe cuts its Speed by **10 feet** |
+| **Ge (Dagger-Axe)** | Martial · `1d8` S | Reach, Two-Handed, Hooking, Pulling · *Hook, Cut, Sweep* | Graze · Trip, Pull | Hit vs moving foe forces Str save or pulls it **5–10 feet** |
+| **Sheng Biao (Rope Dart)** | Exotic · `1d4` P | Reach 15, Finesse, Two-Handed, Returning · *Cast, Bind* | Slow · Trip, Grapple | Hit within 15 ft reels dart back & tugs 1 Tiny object 5 ft toward you |
+| **Liu Xing Chui (Meteor Hammer)** | Exotic · `1d6` B | Reach 15, Two-Handed, Heavy-Headed, Flexible · *Smash, Flow, Sweep* | Sap · Trip | Missing bounces **`PB` Bludgeoning** to another foe within 5 ft (Dex save) |
+| **Jie Bian (Chain Whip)** | Exotic · `1d6` B/S | Reach 10, Finesse, Flexible · *Flow, Bind, Disarm* | Slow · Trip, Grapple | 1/turn hit denies Reactions against your movement this turn |
+| **San Jie Gun (3-Section Staff)** | Exotic · `1d8` B | Two-Handed, Reach, Flexible · *Guard, Sweep, Flow* | Sap · Trip | When missed in melee, gain **`+2`** on your next attack with it |
+| **Gong Jian (Recurve Bow)** | Martial · `1d8` P | Ammo 150/600, Two-Handed · *Cast, Pin* | Slow · — | Hit on stationary foe adds **`+PB` Piercing** & reveals its square |
+| **Nu Gong (Crossbow)** | Simple/Mart · `1d10` P | Ammo 100/400, Loading, Two-Handed · *Cast, Break* | Push · — | First shot from cover or after aiming ignores **Half Cover** |
+| **Dan Gong (Pellet Bow)** | Simple · `1d4` B | Ammo 30/120, Quiet · *Cast, Hidden* | Slow · — | 1/turn add **`+PB`** damage vs fragile vials, talismans, or exposed triggers |
+| **Fei Biao (Flying Darts)** | Simple · `1d4` P | Finesse, Light, Thrown 20/60, Concealed, Poison-Ready · *Cast, Hidden* | Vex · — | Draw & throw same turn extends normal range by **`+10 feet`** |
+| **Tong Zhu (Brass Chopsticks)** | Exotic · `1d4` P | Thrown 20/60, Concealed, Improvised-Familiar · *Hidden, Guard, Thrust* | Vex · — | First hit against an unaware foe denies its Reactions until your next turn |
 
 ---
 

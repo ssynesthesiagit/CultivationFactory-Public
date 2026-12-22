@@ -48,6 +48,34 @@
          "on_success": []
         }
        ]
+      },
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "force"
+         ],
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:122",
+         "origin": "reviewed"
+        }
+       ],
+       "requires_mark": "Pressure Point"
       }
      ]
     }
@@ -96,7 +124,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "984a54713632b667ed982890d9110402242aedcdf75c4eb92331bd9195ac9103"
+   "text_sha256": "984a54713632b667ed982890d9110402242aedcdf75c4eb92331bd9195ac9103",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.protection.bulwark_succor": {
    "effects": [
@@ -654,7 +683,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "8552a088c664558fc8553f0938bfdceb3ef64492987270c5cb16f6277b99957c"
+   "text_sha256": "b265c2243962208ab2bbd9324d912098a417cd93aa700f24858bb3df73a11ca6"
   },
   "tianxia.talent.puppetry.control_grapple_swarms#grasping_marionette": {
    "effects": [

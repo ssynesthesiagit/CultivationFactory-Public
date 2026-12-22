@@ -118,7 +118,7 @@ Hook a creature, construct, gate, or vehicle (Strength save): **Fail** = **`8d10
 
 ### Chain Clone
 **Prerequisite:** CL 10+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
-Manifest a Medium humanoid Chain Clone (**AC `14 + PB`**, **HP `6 × CL`**, Speed 30 ft; acts on your Bonus Action): **Chain Strike** (`2d8 + key mod` Bludgeoning/Slashing + **Bound** on failed Strength save) and serves as a mobile Tether anchor.
+Manifest a Medium humanoid Chain Clone (**AC `14 + PB`**, **HP `6 × CL`**, Speed 30 ft; acts on your Bonus Action): **Chain Strike** (`2d8 + key mod` Bludgeoning/Slashing + **Bound** on failed Strength save), **Hooking Links** (hitting with *Chain Strike* trims the target's Speed by **5 feet** until the start of your next turn), and serves as a mobile Tether anchor.
 
 ### Heavenly Anchor, Meridian Chain Lock, Oath-Lock Chain & Prisoner's Bell
 **Prerequisite:** CL 10+

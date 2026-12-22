@@ -3,7 +3,7 @@
  "note": "Monkey Style second pass A2MONKEYST (2026-10-11): the printed beast-form templates of Seventy-Two Earthly Transformations (each template is this ability's own option, so monkey_transform rides inside every template: an option action runs only its own option's effects), Hundred-Handed Trickster's free Borrowed Treasure, and Tail-Qi Hook's printed choose-one list. Rules text: APP/authority/typed_mechanics/rules_text.json.",
  "mechanics": {
   "tianxia.talent.monkey_style.seventy_two_earthly_transformations": {
-   "text_sha256": "7c54fec8d1f4facaa1232f728ddbe0cb423db69739d0ccb203895c56b329bef4",
+   "text_sha256": "6ffed568332499300bf74c102968f351aee542f59258bcab9d19b4fac6408385",
    "automation_coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "bonus_action",

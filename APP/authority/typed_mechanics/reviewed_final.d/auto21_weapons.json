@@ -267,13 +267,6 @@
          "amount": 1,
          "expires_on": "START_OF_SOURCE_NEXT_TURN",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:73"
-        },
-        {
-         "type": "speed",
-         "applies_to": "self",
-         "amount": -5,
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:73"
         }
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:73"
@@ -288,7 +281,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When wielding a Versatile, Staff, Polearm, Flexible, or Variable Reach weapon"
+    "trigger": "At the start of your turn, while wielding a Versatile, Polearm, or Flexible weapon"
    },
    "cost": [],
    "duration": {

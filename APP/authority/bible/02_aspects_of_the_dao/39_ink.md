@@ -53,7 +53,7 @@ Slash with a whip of razor calligraphy. Make a ranged **Cultivation Attack**:
 ### Marks & Corrections
 - **Concealing Script (Action, Touch, 1 hr, 1 CP):** Disguise an object, door, page, or 5-ft wall section (Investigation/Perception vs Save DC to notice).
 - **Revealing Script (Action, Touch, 1 hr, 1 CP):** Mark reveals an Invisible target to you, pierces disguises, or tracks direction within 1 mile.
-- **Wet Ink Warning (Action, Touch, 1 hr, 1 CP):** Silent mental alarm within 1 mile if the marked door, item, or square is disturbed.
+- **Wet Ink Warning (Action, Touch, 1 hr, 1 CP):** Silent mental alarm within 1 mile if the marked door, item, or square is disturbed. **Hidden Warning:** A creature that detects a concealed warning may avoid triggering it with a successful Sleight of Hand, Thieves' Tools, Calligrapher's Supplies, or Cultivation Check against your Save DC.
 - **Vermilion Correction (Reaction, 30 ft, 1 CP, 1/round):** Add or subtract **`1d4`** (`1d6` CL 10) from a Marked creature's ability check or save before outcome is announced.
 
 ---
@@ -69,7 +69,7 @@ Slash with a whip of razor calligraphy. Make a ranged **Cultivation Attack**:
 **Prerequisite:** CL 5+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 - **Painted Beast:** Animate an ink hound, tiger, crane, serpent, spider, or tortoise (**AC `12 + PB`**, **HP `5 × CL`**, Speed 40 ft, Poison/Psychic immunity; acts on Bonus Action; **Ink Fang:** `2d6 + key mod` Slashing/Psychic).
 - **Ink Doppelganger:** Paint a 1-HP moving decoy of a visible creature that takes the **Help** action and serves as an origin for your *Ink Lash*.
-- **Scripture Wall:** Raise a 20-ft × 10-ft wall of hardened calligraphy (`AC 14 + PB`, `HP 10 × PB`, blocks attacks and enemies).
+- **Scripture Wall:** Raise a 20-ft × 10-ft wall of hardened calligraphy (`AC 14 + PB`, `HP 10 × PB`, Immune to Poison and Psychic damage, blocks attacks and enemies). **Marked Wall:** You may place one simple Ink Mark on the wall as you create it.
 
 ### Seals & Scripts
 **Prerequisite:** CL 5+
@@ -113,9 +113,9 @@ Step into your own living scroll (darting instantaneously between painted Marks 
 
 ### World as Canvas, Heaven-Sealing Writ & Grand Scriptures
 **Prerequisite:** CL 15+
-- **World as Canvas (Action, 120 ft, 60-ft sphere, Conc 1 min, 12 CP, 1/LR):** Reshape the battlefield with **three** simultaneous strokes (up to 3 *Scripture Walls*, enemy difficult terrain dealing **`7d8` Slashing/Psychic** on failed Dexterity save, summon 2 *Living Illustrations*, or blanket Ink Marks on every foe inside).
+- **World as Canvas (Action, 120 ft, 60-ft sphere, Conc 1 min, 12 CP, 1/LR):** Reshape the battlefield with **three** simultaneous strokes (up to 3 *Scripture Walls*, enemy difficult terrain dealing **`7d8` Slashing/Psychic** on failed Dexterity save, summon 2 *Living Illustrations*, blanket Ink Marks on every foe inside, or raise a 20-ft-radius **Binding Zone** where enemies entering or starting their turn inside make a Strength save: **Fail** = Restrained until the start of their next turn; **Success** = Speed −10 feet until the start of their next turn).
 - **Heaven-Sealing Writ (Action, 120 ft, Conc 1 min, 12 CP, Marked target):** Stamp a colossal sealing character across a creature, portal, summoned entity, or active technique (Charisma save / Cultivation Check): **Fail** = **`11d10` Force/Psychic** and **Incapacitated / suppressed** until end of its next turn (repeats save end of turn); **Success** = half damage and no Reactions.
-- **Ten Thousand Illustrated Soldiers *(Rite, 1 hr, 24 hrs, 15 CP, 1/Week)*:** Paint a strategic ink army (represented in battle by up to **two Painted Formations**: Huge, `AC 15 + PB`, `HP 10 × CL`, **`4d10 + key mod`** sweeping strokes).
+- **Ten Thousand Illustrated Soldiers *(Rite, 1 hr, 24 hrs, 15 CP, 1/Week)*:** Paint a strategic ink army (represented in battle by up to **two Painted Formations**: Huge, `AC 15 + PB`, `HP 10 × CL`, Speed 30 ft, **`4d10 + key mod` Slashing** sweeping strokes, reach 5 ft).
 - **Immortal Scripture *(Rite, 8 hrs, 12 CP + 500 GT / 5 LSS)*:** Permanently inscribe a hidden archive, sealed vault, permanent *Ink River* anchor, or lasting ward.
 
 ---

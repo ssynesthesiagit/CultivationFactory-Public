@@ -5,8 +5,9 @@ from pathlib import Path
 import pytest
 
 from combat import typed_executor
-from combat.factory_compiler import TYPED_AUTHORITY
+from combat.factory_compiler import TYPED_AUTHORITY, _gm_lines
 from combat.typed_executor import level as _exhaustion_level
+from combat.typed_numbers import authority_mechanics
 from combat.typed_reactions import rules
 from tests import auto_worker1_support as aw1
 from tests.thrum_grave_support import (ALLY, FOE, ME, MIND_SPIKE, TG_ALL, fight as thrum_fight, fixed_d20, heal, held,
@@ -51,18 +52,15 @@ def test_generated_authority_matches_wired_foundation_improvements():
         assert not any("Perfected" in rider for rider in mechanics[base]["riders"])
     assert BLOOD + "perfected_self_owned_impurity" in providers
     assert REED + "perfected_unbroken_reed" in providers
-    # The Integrated clause's second 5 feet is not applied by the fight, so its
-    # rider must name the clause, the amount, and who adds it. A rider that
-    # claimed the fight applies it would be a false instruction.
-    sway_riders = mechanics[REED + "reed_sway_frame"]["riders"]
-    assert any("Integrated" in rider and "another 5 feet" in rider
-               and "person running the game" in rider for rider in sway_riders), sway_riders
-    blood_riders = mechanics[BLOOD + "blackblood_refusal"]["riders"]
-    assert any("selected Refined Venom-Dark Marrow is already added" in r for r in blood_riders)
-    reed_riders = mechanics[REED + "reed_recovery"]["riders"]
-    assert any("Refined: River-Reed Flexibility" in r and "person running the game adds another Proficiency Bonus by hand" in r for r in reed_riders)
-    for riders in (blood_riders, reed_riders):
-        assert all("Perfected" not in rider for rider in riders)
+    # What the fight does not add stays on the table as the printed line: the Integrated
+    # second 5 feet and the two Refined rows that add another PB to a roll.
+    for feature, printed in (
+        (REED + "reed_sway_frame", "Integrated: your speed increases by another 5 feet"),
+        (BLOOD + "refined_venom_dark_marrow", "Blackblood Refusal adds an additional PB to the same roll"),
+        (REED + "refined_river_reed_flexibility", "Reed Recovery adds another PB when the roll resists or escapes"),
+    ):
+        lines = _gm_lines([], authority_mechanics()[feature], [])
+        assert any(printed in line for line in lines), (feature, lines)
 
 
 # ---------------------------------------------------------------- retyped rider blocks (RIDERTYPE1A/1B)

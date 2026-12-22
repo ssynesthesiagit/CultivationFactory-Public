@@ -26,31 +26,6 @@
    "after": null,
    "min_cp_cost": null
   },
-  "HARVESTING_GATHERING_BASE_HARVEST_LOTS_AND_LOT_QUALITY": {
-   "text_sha256": "bce55c7c458a21cc3cf3ae5d1e019dfc1ba2deffaf02c18c335602b5ae47790d",
-   "effects": [],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
-  },
   "HARVESTING_GATHERING_BASE_READ_THE_SIGN": {
    "text_sha256": "d5a93f808787e3b2d5412c935dcc50c7addc32f344032d1b5b8ef3de2d9d6a62",
    "effects": [],

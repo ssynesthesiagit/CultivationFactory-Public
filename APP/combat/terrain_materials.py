@@ -265,8 +265,7 @@ def terrain_patch(ctx: Any, eff: dict[str, Any]) -> None:
         cells = tuple(engine.grid.footprint_cells(center, engine._footprint(target.entity_id)))
         cells = tuple(Position(x=cell[0], y=cell[1]) if isinstance(cell, tuple) else cell for cell in cells)
     create_patch(engine, owner_id=ctx.actor.entity_id, source=ctx.source, center=center,
-                 radius_ft=radius, cells=cells, effect=eff, numbers=ctx.numbers,
-                 effects=ctx.typed.get("effects") or [], ctx=ctx)
+                 radius_ft=radius, cells=cells, effect=eff, numbers=ctx.numbers)
 
 def if_target(ctx: Any, eff: dict[str, Any]) -> None:
     target = ctx.target

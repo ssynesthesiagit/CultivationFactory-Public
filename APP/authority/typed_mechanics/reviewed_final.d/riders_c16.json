@@ -137,7 +137,7 @@
     "line": 61,
     "end_line": 61,
     "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
-    "text_sha256": "68c572028e4245184f8a1e99ca9e08e6d8e2a117d98898cc390029beb4e2c870"
+    "text_sha256": "a0b3104590323d8cd240dd4e528e069a0c2fcbe93e092956e99e2424fe9ea01f"
    },
    "activation": {
     "economy": "passive",
@@ -168,7 +168,7 @@
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "68c572028e4245184f8a1e99ca9e08e6d8e2a117d98898cc390029beb4e2c870",
+   "text_sha256": "a0b3104590323d8cd240dd4e528e069a0c2fcbe93e092956e99e2424fe9ea01f",
    "automation_coverage": "FULL"
   },
   "TAL_BRUTE_HUMILIATE": {
@@ -962,7 +962,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "8007bbf6a555f775f76a58f7a0d49c8406eb3f329f668367e79d5a3bd832da2d",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_VERDANT_GROWTH_FEED_THE_ROOT": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

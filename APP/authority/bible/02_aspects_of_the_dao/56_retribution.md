@@ -47,7 +47,7 @@ When you learn Way of Retribution, you gain **Counterstrike** and choose **1 Mor
 - **Counter Focus *(Focus)*:** When your *Counterstrike* damages a meaningful foe, spend your restored Reaction to **regain Martial Focus**.
 - **Cross Counter *(Reaction when a foe makes an Opportunity Attack against you, expend Focus)*:** Strike the attacker first—on a hit, deal normal damage and impose **Disadvantage** on its Opportunity Attack.
 - **Headfake *(Guard)*:** While holding Martial Focus, Opportunity Attacks against you have **Disadvantage**.
-- **Intercepting Strike *(Guard)*:** Prepare *Counterstrike* to intercept a melee attack or physical projectile within reach—roll your attack against the incoming attack roll; if higher, **negate the attack completely**.
+- **Intercepting Strike *(Guard)*:** Prepare *Counterstrike* to intercept a melee attack or physical projectile within reach—roll your attack against the incoming attack roll; if equal or higher, **negate the attack completely**. **Reactive Interception:** Expend Martial Focus to use *Intercepting Strike* as a Reaction without preparing *Counterstrike* first.
 - **Set Up:** When preparing *Counterstrike*, make 1 zero-damage feint attack against a foe in reach—on a hit, it must end any willing movement adjacent to you until your next turn (Bonus Action Athletics/Acrobatics contest to break free).
 - **Sucker Punch *(Focus)*:** Expend Martial Focus on any Opportunity Attack to treat it as a **Counterstrike** with one Counter talent you know.
 - **Tight Guard *(Guard)*:** Preparing *Counterstrike* or Dodging grants **`+1 AC`** (`+2 AC` CL 11) until your next turn (stacks cleanly if you aren't wielding a Shield).

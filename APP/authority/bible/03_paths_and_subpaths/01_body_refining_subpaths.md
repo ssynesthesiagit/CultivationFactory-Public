@@ -2628,10 +2628,10 @@ You retain your normal number of Reactions.
 
 Each chosen hostile creature in the area makes a Strength saving throw.
 
-- **Failed Save:** Restrained, Tethered to the center, cannot willingly leave, and spatial movement outside requires a Cultivation Check; failure uses Failed Spatial Movement.
+- **Failed Save:** Restrained, bound by a **Prison Tether** to the center (separate from Meridian Tethers and not counting toward their maximum), cannot willingly leave, and spatial movement outside requires a Cultivation Check; failure uses Failed Spatial Movement.
 - **Successful Save:** Not Restrained; Speed halved until the start of its next turn.
 
-A Restrained creature repeats the Strength save at the end of each turn, ending Restrained on a success. It remains Tethered until the start of its following turn.
+A Restrained creature repeats the Strength save at the end of each turn, ending Restrained on a success. Its Prison Tether remains until the start of its following turn.
 
 You and chosen allies ignore movement restrictions. Hostile creatures treat the area as difficult terrain. Temporary barriers, unattended objects, and Formation Anchors take `4d8` Force damage when it appears.
 

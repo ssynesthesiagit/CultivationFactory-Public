@@ -32,7 +32,10 @@
 - When you take the Attack action using Unarmed Strikes, you may make **1 additional Unarmed Strike** as a **Bonus Action** (with full ability modifier damage).
 
 ### Open the Gate
-Once per turn when you hit a creature with an Unarmed Strike, it becomes **Opened** until the end of your next turn, and you may trigger **Centerline Impact** to deal **`+PB` Bludgeoning damage** on that hit.
+Once per turn when you hit a creature with an Unarmed Strike, it becomes **Opened** until the end of your next turn, and you may trigger one immediate effect:
+- **Centerline Impact:** Deal **`+PB` Bludgeoning damage** on that hit.
+- **Hooking Step:** Shift yourself **5 feet** without provoking Opportunity Attacks from the Opened creature, or shift the Opened creature **5 feet** into an open space if it is up to one size larger than you.
+- **Breath-Checking Strike:** The Opened creature cannot take **Opportunity Attacks** until the start of your next turn.
 
 ### Centered Breath
 - Taking the **Dodge** action while unarmed (or using only Unarmed Strikes) immediately **regains Martial Focus** if you do not hold it.
@@ -88,7 +91,7 @@ Your Unarmed Strikes count as **magical/cultivated**, may deal **Bludgeoning or 
 **Prerequisite:** CL 5+
 - **Empty Palm Stops the Blade *(Guard, Prereq: Iron Forearm Guard, Expend Focus)*:** When *Iron Forearm Guard* reduces a melee weapon attack's damage, make an Unarmed Strike roll against the attacker's AC: **Hit** = disarm the triggering weapon into an adjacent space, reduce the attacker's next attack damage by `Iron Fist Die + mod`, or render it **Opened** and push it 5 feet.
 - **Bell-Ringing Body Shot *(Meridian)*:** When hitting an **Opened** foe, choose one until the start of your next turn: Disadvantage on Perception checks, **cannot Dash**, or **`−1d4`** on its next attack roll.
-- **Meridian-Sealing Palm *(Meridian, Expend Focus on hit vs Opened foe)*:** Add **`+2 Iron Fist Dice` Force** (`+3` CL 10, `+4` CL 15) and target saves (Constitution): **Fail** = cannot take Reactions, Speed halved, and **cannot spend CP** until the start of your next turn; **Success** = no Reactions only.
+- **Meridian-Sealing Palm *(Meridian, Expend Focus on hit vs Opened foe)*:** Add **`+2 Iron Fist Dice` Force** (`+3` CL 10, `+4` CL 15) and target saves (Constitution): **Fail** = cannot take Reactions, cannot spend CP until the start of your next turn, and suffers one chosen seal until the end of its next turn—**Arm Seal** (Disadvantage on its next attack roll made with one arm or comparable limb), **Leg Seal** (Speed halved or reduced by 15 feet, whichever is greater), **Breath Seal** (no Reactions and Disadvantage on its next Concentration save), or **Voice Seal** (cannot speak above a whisper or activate abilities requiring clear speech); **Success** = no Reactions until the start of your next turn.
 - **One-Inch Heavenquake *(Action, Touch / 15-ft cone behind target, Expend Focus or 3 CP)*:** Drive a point-blank shockwave straight through a target (if the target was already **Opened**, the attack **ignores Resistance to Bludgeoning and Force damage**; Strength save): **Fail** = **`5d8 + ability mod` Force or Bludgeoning** (`7d8` CL 10, `9d8` CL 15), blasted **20 feet**, and knocked **Prone** (enemies in a 15-ft cone behind it take half damage); **Success** = half damage and pushed 5 ft.
 - **Medicine of the Closed Gate *(Meridian, Prereq: Medicine proficiency, 1 min, DC 15 Medicine)*:** Clear one muscle cramp, joint strain, breath disruption, or minor martial debuff on a willing creature and restore **`2 × PB` HP**.
 
@@ -111,6 +114,7 @@ Erupt in a blinding omnidirectional hurricane of fists, elbows, knees, and shock
 ### Core Form, Sequence, Guard & Meridian Talents
 **Prerequisite:** CL 10+
 - **Bell-Tower Body *(Guard, Realm Evolution)*:** While holding Martial Focus and not wearing Heavy armor: reduce nonmagical B/P/S damage by **PB**, gain **Advantage** vs Prone, and melee attackers that hit you take **`PB` Thunder/Bludgeoning recoil**.
+- **Stance of the Rooted Bell *(Guard, Prereq: Rooting Stance, CL 10+, Passive)*:** While unarmored with no Shield, your *Rooting Stance* grants **`+2 AC`** instead of `+1 AC` and lasts up to **1 minute** (ending early if you move or are moved). Once per round when a melee attack misses you while the stance holds, the bell tolls: the attacker takes **`PB` Thunder damage** and must pass a Strength save or be pushed **10 feet**.
 - **Fists Ring Like Bells *(Action, 15-ft cone, Expend Focus)*:** Unleash compressed bell-striking palm waves (Constitution save): **Fail** = **`6d8` Thunder or Force** (`8d8` CL 15) and **cannot take Reactions** until the start of your next turn; **Success** = half damage.
 - **Sky-Shattering Axe Kick *(Form, Prereq: Axe-Kick Descent, Action, Expend Focus)*:** Leap up to half your Speed (including vertically) to an adjacent space and slam a vertical kick down (melee Unarmed Strike with Advantage): **Hit** = **`+4d8` Bludgeoning/Force**, knocks the target **Prone** (Strength save negates Prone), and sends a 10-ft tremor knocking adjacent foes off balance.
 - **Hundred-Form Combination *(Sequence, Prereq: Flowing Combination)*:** When taking the Attack action with 2+ Unarmed Strikes, choose **two different Form talents**—each may apply once this turn without counting against your 1-Form-per-strike limit.

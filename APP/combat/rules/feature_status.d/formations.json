@@ -1,13 +1,11 @@
 {
  "features": {
   "FORMATIONS_BASE_SET_ARRAY": {"status": "applied"},
-  "FORMATIONS_BASE_FORMATION_TRAINING": {"status": "table"},
   "FORMATIONS_BASE_PULSE_ARRAY": {"status": "applied"},
   "FORMATIONS_BASE_COLLAPSE_ARRAY": {"status": "applied"},
   "tianxia.talent.formations.new_pattern_layers_layering#binding_array": {"status": "applied"},
   "tianxia.talent.formations.new_pattern_layers_layering#sealing_gate_pattern": {"status": "applied"},
   "tianxia.talent.formations.gate_keeper_gate": {"status": "applied"},
-  "tianxia.talent.formations.collapsing_exit": {"status": "applied"},
   "tianxia.talent.formations.reinforced_nodes_node": {"status": "applied"},
   "tianxia.talent.formations.node_mastery_sect_infrastructure#eye_of_the_formation_master": {"status": "applied"},
   "tianxia.talent.formations.formation_compass_disrupt_node_breaking#disrupt_node": {"status": "applied"},
@@ -21,12 +19,6 @@
   "tianxia.talent.formations.heaven_and_earth_become_the_diagram": {"status": "table"},
   "tianxia.talent.formations.grand_infrastructure_nascent_soul#formation_spirit": {"status": "outside"},
   "tianxia.talent.formations.grand_infrastructure_nascent_soul#heavenly_grand_formation": {"status": "outside"},
-  "tianxia.talent.formations.sect_formation_design": {"status": "outside"},
-  "tianxia.talent.formations.hidden_world_gate": {"status": "outside"},
-  "tianxia.talent.formations.triggered_array": {"status": "outside"},
-  "tianxia.talent.formations.self_sustaining_circuit": {"status": "outside"},
-  "tianxia.talent.formations.grand_infrastructure_nascent_soul#star_vein_astrolabe": {"status": "outside"},
-  "tianxia.talent.formations.vein_tapping_anchors": {"status": "outside"},
-  "tianxia.talent.formations.hidden_nodes": {"status": "outside"}
+  "tianxia.talent.formations.grand_infrastructure_nascent_soul#star_vein_astrolabe": {"status": "outside"}
  }
 }

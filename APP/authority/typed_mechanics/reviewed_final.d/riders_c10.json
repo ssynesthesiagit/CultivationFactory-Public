@@ -19,8 +19,8 @@
     "kind": "instant"
    },
    "notes": [
-    "Not typed in this row: Francisca Opening (authority/bible/02_aspects_of_the_dao/05_axes.md:69).",
-    "Not typed in this row: Bark-Splitting Cast (authority/bible/02_aspects_of_the_dao/05_axes.md:70)."
+    "Not typed in this row: Francisca Opening (authority/bible/02_aspects_of_the_dao/05_axes.md:72).",
+    "Not typed in this row: Bark-Splitting Cast (authority/bible/02_aspects_of_the_dao/05_axes.md:73)."
    ]
   },
   "ALCHEMY_BASE_REAGENT_STOCK": {
@@ -33,7 +33,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 37,
     "end_line": 37,
-    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
+    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
     "text_sha256": "10830dcea9daccdb516c6361f263e10cb74d863288390900a5c374977a1537d6"
    },
    "activation": {
@@ -152,7 +152,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 32,
     "end_line": 35,
-    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
     "text_sha256": "f840ff3fd344b9864e5b677fb68128d7e44408cda91f810dfdc0ba9efce4a400"
    },
    "activation": {
@@ -191,7 +191,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 84,
     "end_line": 84,
-    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
+    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
     "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0"
    },
    "activation": {
@@ -219,46 +219,6 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0"
-  },
-  "TAL_BARRAGE_MARTIAL_FOCUS": {
-   "schema": "TianxiaFoundry.TypedMechanic.v1",
-   "mechanic_id": "TAL_BARRAGE_MARTIAL_FOCUS",
-   "kind": "base_ability",
-   "name": "Martial Focus",
-   "aspect_id": "tianxia.aspect.barrage",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
-    "line": 39,
-    "end_line": 39,
-    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7",
-    "text_sha256": "6dde990dc76f6a6f1bb0bbaa566e00e57808bb9c4d00016c2235a6e9b2b6c35e"
-   },
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "header_economy": false,
-   "cost": [],
-   "use_limit": null,
-   "range": null,
-   "area": null,
-   "target": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "effects": [],
-   "coverage": "RIDERS_ONLY",
-   "provenance": {
-    "method": "typed-mechanics-parser.v1"
-   },
-   "typing_status": "model_v2_unchecked",
-   "structure_source": "model_v2",
-   "text_sha256": "6dde990dc76f6a6f1bb0bbaa566e00e57808bb9c4d00016c2235a6e9b2b6c35e",
-   "automation_coverage": "FULL"
   },
   "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#mixed_barrage": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -380,7 +340,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 46,
     "end_line": 46,
-    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
     "text_sha256": "ecc4cfd0195a7a44440bf3da976dfc1981d64c48a91c081abc5380f2dc072af4"
    },
    "activation": {
@@ -420,7 +380,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 126,
     "end_line": 126,
-    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
     "text_sha256": "ba8e90373de18dd63ac68bae0160206a1144838f9a6e435ebfaa924555f98e6d"
    },
    "activation": {
@@ -477,7 +437,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 48,
     "end_line": 48,
-    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
     "text_sha256": "7daaec36d6b44e94fe6970b3f4a3cebbd22119804fe4acc001d556f194ef3c52"
    },
    "activation": {
@@ -531,7 +491,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 50,
     "end_line": 50,
-    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
     "text_sha256": "fa8d0a59a7e432fd818606687b0e567ce13e6da012368f9e1429ff6de422b60b"
    },
    "activation": {
@@ -585,7 +545,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
     "line": 60,
     "end_line": 60,
-    "file_sha256": "0d0c717d6a2549dac4790570a140bee98121e3860fcb2f96f05285232d33e241",
+    "file_sha256": "eefea7d1d5c994bca9ff82ee8e57b30f9425f8685890ec2399800d06c90c5ef1",
     "text_sha256": "b26d18c9393064fca869efc6b3a0f8f849781878814dc184b6184432933541c8"
    },
    "activation": {
@@ -1065,9 +1025,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 93,
-    "end_line": 93,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 96,
+    "end_line": 96,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "76dc270597952667273d968e4ca49eaf5fdb9b79ab3957f11f3eac53d5305cf8"
    },
    "activation": {
@@ -1106,7 +1066,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 57,
     "end_line": 57,
-    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
     "text_sha256": "815e1b6058add8bda7b30d3954c9230ebbf5183f49d87a8cd8dd9b614520176e"
    },
    "activation": {
@@ -1239,7 +1199,7 @@
     "effects": []
    },
    "text_sha256": "1100fe1c4b19cfcd522c2473d551d6b26e37a876c25ff752f0100250ea5cc4c4",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#shared_spotlight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1306,7 +1266,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
     "line": 76,
     "end_line": 76,
-    "file_sha256": "791b81e1f229ef975472f5d48533fe90fdfaef944f6068867476d268f026a914",
+    "file_sha256": "c36d970bbf9609cad1454ffa293246021648090a48ce8466e83b9705619773a7",
     "text_sha256": "e3e7fa2a62fbabc30b624368d20825e273540c913e7e0dc31d29d39aa52f87a1"
    },
    "activation": {

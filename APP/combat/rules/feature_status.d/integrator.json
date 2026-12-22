@@ -1,9 +1,6 @@
 {
  "schema": "TianxiaFoundry.FeatureStatus.v1",
  "features": {
-  "tianxia.talent.puppetry.hidden_thread": {
-   "status": "outside"
-  },
   "tianxia.path.qi_cultivation.feature.domain_armament_damage_increase": {
    "status": "applied"
   }

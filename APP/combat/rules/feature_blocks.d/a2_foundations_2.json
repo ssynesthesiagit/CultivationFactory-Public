@@ -280,12 +280,6 @@
       "block": "foundation_combat",
       "resource": "foundation",
       "kind": "glass:glass_heart_reserve"
-    },
-    "foundation.glass_heart_meridian_v0_2A.perfected_glass_heart_refraction": {
-      "block": "foundation_combat",
-      "resource": "foundation",
-      "kind": "glass:perfected_glass_heart_refraction",
-      "action": true
     }
   }
 }

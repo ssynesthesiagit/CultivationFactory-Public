@@ -52,7 +52,7 @@
     "concentration": false,
     "kind": "until_start_of_next_turn"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_script_seal": {
    "text_sha256": "880386badb3f7cbec77d561d1411386708221f0094a87b1bfcee6118374ccdac",
