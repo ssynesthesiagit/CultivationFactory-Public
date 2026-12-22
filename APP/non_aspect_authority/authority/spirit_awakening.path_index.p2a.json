@@ -313,7 +313,6 @@
           "source_line_end": 26
         }
       ],
-      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -335,7 +334,6 @@
           "source_line_end": 61
         }
       ],
-      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -355,22 +353,6 @@
           "source_heading": "CL 1 — Spiritual Sense",
           "source_line_start": 63,
           "source_line_end": 67
-        }
-      ],
-      "components": [
-        {
-          "title": "Range",
-          "slug": "range",
-          "heading_level": 2,
-          "source_line": 305,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_sense.component.range"
-        },
-        {
-          "title": "Read the Spirit",
-          "slug": "read_the_spirit",
-          "heading_level": 2,
-          "source_line": 332,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_sense.component.read_the_spirit"
         }
       ],
       "shared_rule_id": null,
@@ -394,14 +376,6 @@
           "source_line_end": 74
         }
       ],
-      "components": [
-        {
-          "slug": "martial_and_weapon_interface",
-          "heading_level": 2,
-          "source_line": 374,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.mind_spike.component.martial_and_weapon_interface"
-        }
-      ],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -423,7 +397,6 @@
           "source_line_end": 79
         }
       ],
-      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -445,7 +418,6 @@
           "source_line_end": 82
         }
       ],
-      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -471,7 +443,6 @@
           "source_line_end": 53
         }
       ],
-      "components": [],
       "shared_rule_id": "tianxia.shared.advancement.ability_score_improvement_or_cultivation_insight",
       "authority_resolution": {
         "status": "authority_overlay_applied",
@@ -501,7 +472,6 @@
           "source_line_end": 88
         }
       ],
-      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -526,7 +496,6 @@
           "source_line_end": 82
         }
       ],
-      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -546,28 +515,6 @@
           "source_heading": "CL 7 — Astral Projection",
           "source_line_start": 90,
           "source_line_end": 95
-        }
-      ],
-      "components": [
-        {
-          "title": "Body and Range",
-          "slug": "body_and_range",
-          "heading_level": 2,
-          "source_line": 447,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.astral_projection.component.body_and_range"
-        },
-        {
-          "slug": "one_creature_two_positions",
-          "heading_level": 2,
-          "source_line": 464,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.astral_projection.component.one_creature_two_positions"
-        },
-        {
-          "title": "Projected Spirit",
-          "slug": "projected_spirit",
-          "heading_level": 2,
-          "source_line": 474,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.astral_projection.component.projected_spirit"
         }
       ],
       "shared_rule_id": null,
@@ -591,49 +538,6 @@
           "source_line_end": 103
         }
       ],
-      "components": [
-        {
-          "slug": "create_or_replace_the_vessel",
-          "heading_level": 2,
-          "source_line": 497,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel.component.create_or_replace_the_vessel"
-        },
-        {
-          "title": "Create a Vessel Imprint",
-          "slug": "create_a_vessel_imprint",
-          "heading_level": 2,
-          "source_line": 516,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel.component.create_a_vessel_imprint"
-        },
-        {
-          "title": "Duration",
-          "slug": "duration",
-          "heading_level": 3,
-          "source_line": 530,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel.component.duration"
-        },
-        {
-          "title": "Imprint Benefits",
-          "slug": "imprint_benefits",
-          "heading_level": 3,
-          "source_line": 537,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel.component.imprint_benefits"
-        },
-        {
-          "title": "Vessel Ward",
-          "slug": "vessel_ward",
-          "heading_level": 3,
-          "source_line": 546,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel.component.vessel_ward"
-        },
-        {
-          "title": "Sympathetic Rite at CL13",
-          "slug": "sympathetic_rite_at",
-          "heading_level": 3,
-          "source_line": 557,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel.component.sympathetic_rite_at"
-        }
-      ],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -655,7 +559,6 @@
           "source_line_end": 108
         }
       ],
-      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -675,29 +578,6 @@
           "source_heading": "CL 13 — Spiritual Exorcism",
           "source_line_start": 110,
           "source_line_end": 118
-        }
-      ],
-      "components": [
-        {
-          "title": "Exorcism DC",
-          "slug": "exorcism_dc",
-          "heading_level": 2,
-          "source_line": 601,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_exorcism.component.exorcism_dc"
-        },
-        {
-          "title": "Battlefield Exorcism",
-          "slug": "battlefield_exorcism",
-          "heading_level": 2,
-          "source_line": 613,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_exorcism.component.battlefield_exorcism"
-        },
-        {
-          "title": "Deep Exorcism Rite",
-          "slug": "deep_exorcism_rite",
-          "heading_level": 2,
-          "source_line": 635,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_exorcism.component.deep_exorcism_rite"
         }
       ],
       "shared_rule_id": null,
@@ -721,49 +601,6 @@
           "source_line_end": 126
         }
       ],
-      "components": [
-        {
-          "title": "Anchored Allies",
-          "slug": "anchored_allies",
-          "heading_level": 2,
-          "source_line": 688,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.anchored_allies"
-        },
-        {
-          "title": "Unfading Marks",
-          "slug": "unfading_marks",
-          "heading_level": 2,
-          "source_line": 701,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.unfading_marks"
-        },
-        {
-          "title": "Domain Pressure",
-          "slug": "domain_pressure",
-          "heading_level": 2,
-          "source_line": 705,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.domain_pressure"
-        },
-        {
-          "title": "Revealed Spirits",
-          "slug": "revealed_spirits",
-          "heading_level": 2,
-          "source_line": 711,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.revealed_spirits"
-        },
-        {
-          "slug": "subpath_domain_expression",
-          "heading_level": 2,
-          "source_line": 715,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.subpath_domain_expression"
-        },
-        {
-          "title": "Domain Collision",
-          "slug": "domain_collision",
-          "heading_level": 2,
-          "source_line": 719,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.domain_collision"
-        }
-      ],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -783,35 +620,6 @@
           "source_heading": "CL 17 — Soul Splitting",
           "source_line_start": 128,
           "source_line_end": 136
-        }
-      ],
-      "components": [
-        {
-          "title": "Soul Fragment Profile",
-          "slug": "soul_fragment_profile",
-          "heading_level": 2,
-          "source_line": 738,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_splitting.component.soul_fragment_profile"
-        },
-        {
-          "title": "Second Origin",
-          "slug": "second_origin",
-          "heading_level": 2,
-          "source_line": 754,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_splitting.component.second_origin"
-        },
-        {
-          "title": "Fragment Expression",
-          "slug": "fragment_expression",
-          "heading_level": 2,
-          "source_line": 762,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_splitting.component.fragment_expression"
-        },
-        {
-          "slug": "ending_severance_and_destruction",
-          "heading_level": 2,
-          "source_line": 773,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_splitting.component.ending_severance_and_destruction"
         }
       ],
       "shared_rule_id": null,
@@ -835,49 +643,6 @@
           "source_line_end": 143
         }
       ],
-      "components": [
-        {
-          "title": "Ageless Soul",
-          "slug": "ageless_soul",
-          "heading_level": 2,
-          "source_line": 795,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.ageless_soul"
-        },
-        {
-          "title": "Sovereign Identity",
-          "slug": "sovereign_identity",
-          "heading_level": 2,
-          "source_line": 801,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.sovereign_identity"
-        },
-        {
-          "title": "Continue Without the Body",
-          "slug": "continue_without_the_body",
-          "heading_level": 2,
-          "source_line": 816,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.continue_without_the_body"
-        },
-        {
-          "slug": "immortal_restoration_capacity",
-          "heading_level": 2,
-          "source_line": 830,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.immortal_restoration_capacity"
-        },
-        {
-          "title": "Return to the Anchor",
-          "slug": "return_to_the_anchor",
-          "heading_level": 2,
-          "source_line": 836,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.return_to_the_anchor"
-        },
-        {
-          "title": "Call Back the Departed",
-          "slug": "call_back_the_departed",
-          "heading_level": 2,
-          "source_line": 856,
-          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.call_back_the_departed"
-        }
-      ],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -885,8 +650,7 @@
   ],
   "counts": {
     "progression_levels": 20,
-    "unique_feature_records": 16,
-    "feature_components": 31
+    "unique_feature_records": 16
   },
   "authority_notes": [
     "The player Path chapter is the controlling source for the Path chassis and features.",

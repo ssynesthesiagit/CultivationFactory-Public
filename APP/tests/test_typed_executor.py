@@ -1084,16 +1084,9 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
 
     edict_rows = _move_rows("tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#black_seal_edict")
     menu_row = next(r for r in edict_rows if r.get("type") == "menu")
-    # RETYPE138: all eight printed forbiddances are choosable; the six the table cannot stop by itself
-    # (everything but Teleport and Turn Invisible) carry the menu's GM entries.
+    # The menu holds exactly the six printed actions (39_ink.md, Black-Seal Edict).
     assert menu_row["options"] == ["Speak commands", "Teleport", "Turn Invisible", "Shapeshift",
-                                   "Open a marked passage", "Draw a marked weapon", "Cast through a marked focus",
-                                   "Move more than 30 feet from the seal point"]
-    assert {o for o in menu_row["options"] if o not in ("Teleport", "Turn Invisible")} == set((menu_row.get("gm") or {}).keys())
-    # RETYPE138F2: the row rider must not invent damage the printed edict does not deal; before this it
-    # told the GM a violation deals 4d8 Psychic damage, which no printed clause grants.
-    edict_riders = " ".join(_printed_mechanic("tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#black_seal_edict").get("riders") or [])
-    assert "4d8" not in edict_riders and "Psychic" not in edict_riders
+                                   "Draw a marked weapon", "Move more than 30 feet from a point"]
     for row_type, option, condition_id in [
         ("deny_teleport", "Teleport", "condition:typed.deny_teleport"),
         ("deny_invisible", "Turn Invisible", typed_executor.NO_INVISIBLE),
@@ -1114,12 +1107,12 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
     # end when the edict instance ends -- Concentration end, or the bearer's successful end-of-turn
     # repeat save (which removes only the edict instance; reconcile releases the stops). Before this,
     # Turn Invisible was stopped only until the caster's next turn and Teleport stayed stopped after a
-    # successful repeat save. The on-success stops end at the start of the caster's next turn.
+    # successful repeat save. A successful save prints no effect, so each stop has one row.
     for row_type, option, condition_id in [
         ("deny_teleport", "Teleport", "condition:typed.deny_teleport"),
         ("deny_invisible", "Turn Invisible", typed_executor.NO_INVISIBLE),
     ]:
-        deny_rows = [r for r in edict_rows if r.get("type") == row_type]
+        (deny_row,) = [r for r in edict_rows if r.get("type") == row_type]
         engine = _move_engine()
         engine.__dict__["_menu_catalog"] = {"ink_edict": menu_row}
         mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
@@ -1127,7 +1120,7 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
         menus.pick(engine, mover, "ink_edict", option, "test:edict_pick")
         parent_row = next(r for r in edict_rows if r.get("type") == "condition"
                           and r.get("condition") == "ink_edict" and r.get("repeat_save"))
-        typed_executor.run_effects(_move_context(engine, mover, target), [parent_row, deny_rows[0]])
+        typed_executor.run_effects(_move_context(engine, mover, target), [parent_row, deny_row])
         parent_iid = next(iid for iid, c in target.conditions.items()
                           if c.condition_id == "condition:typed.ink_edict")
         stop = next(c for c in target.conditions.values() if c.condition_id == condition_id)
@@ -1137,14 +1130,6 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
         typed_executor.reconcile(engine)
         assert not any(c.condition_id == condition_id for c in target.conditions.values()), \
             f"{row_type} still stops after the edict ends"
-        engine = _move_engine()
-        engine.__dict__["_menu_catalog"] = {"ink_edict": menu_row}
-        mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
-        engine.state.actors[FOE].position = Position(x=15, y=15)
-        menus.pick(engine, mover, "ink_edict", option, "test:edict_pick")
-        typed_executor.run_effects(_move_context(engine, mover, target), [deny_rows[1]])
-        stop = next(c for c in target.conditions.values() if c.condition_id == condition_id)
-        assert stop.expires_on == "START_OF_SOURCE_NEXT_TURN", f"{row_type} on-success expiry"
 
 
 # RETYPE8 (roll_modes_bonuses): Daemonic Augment's two roll clauses already run on general blocks on main
@@ -2344,8 +2329,8 @@ def _probe_retype3_face_strike_physiology_gate_and_darkness_zone_row():
 
 def _probe_retype256_awe_before_violence_declaration_bar():
     # ENGPUSH256: Awe Before Violence's printed declaration save is the general declare_save
-    # bar on a self aura (combat/relations): vs source, perception, immune until the source's
-    # next turn, three passes to scene immunity. A failed save loses the attack (loss-only
+    # bar on a self aura (combat/relations): vs source, perception, one pass makes the creature
+    # immune (printed: 1 minute, the whole of its Concentration). A failed save loses the attack (loss-only
     # bar); choosing a different legal target and the damage ending stay riders.
     import copy
 
@@ -2359,8 +2344,7 @@ def _probe_retype256_awe_before_violence_declaration_bar():
     assert row["type"] == "condition" and row["condition"] == "awe_before_violence" and row["applies_to"] == "self"
     assert row["duration"] == "concentration"
     bar = row["condition_data"]["bar"]["declare_save"]
-    assert bar == {"ability": "wis", "vs": "source", "perception": True,
-                   "immune_until": "start_of_source_next_turn", "passes": 3}, bar
+    assert bar == {"ability": "wis", "vs": "source", "perception": True, "passes": 1}, bar
     conditions = json.loads((ROOT / "combat/rules/typed_conditions.json").read_text())["conditions"]
     assert conditions["awe_before_violence"]["pill_tone"] == "beneficial"
 
@@ -2395,17 +2379,13 @@ def _probe_retype256_awe_before_violence_declaration_bar():
     loss = relations.declare(engine, foe, me, None, {"source_id": "action:probe_attack", "attack_index": 1})
     assert loss and loss["force_miss"] is True, loss
 
-    # Successful saves: immune until the source's next turn is over; the third pass makes
-    # the creature immune for the rest of the fight (the printed 24 hours).
-    for expected in (1, 2, 3):
-        fresh_foe_turn()
-        script(engine, [20])
-        assert declare() is None
-        passes = [c for c in foe.conditions.values() if c.condition_id == relations.PASSES]
-        assert passes and passes[-1].data["count"] == expected, passes
-        immune = [c for c in foe.conditions.values() if c.condition_id == RESIST]
-        assert immune and immune[-1].data["ability"] == "tianxia.talent.beauty.awe_before_violence_beauty_in_motion#awe_before_violence", immune
-        assert immune[-1].expires_on == ("UNTIL_REMOVED" if expected == 3 else "START_OF_SOURCE_NEXT_TURN"), immune
+    # One successful save makes the creature immune (printed: 1 minute, the whole of the Concentration).
+    fresh_foe_turn()
+    script(engine, [20])
+    assert declare() is None
+    immune = [c for c in foe.conditions.values() if c.condition_id == RESIST]
+    assert immune and immune[-1].data["ability"] == "tianxia.talent.beauty.awe_before_violence_beauty_in_motion#awe_before_violence", immune
+    assert immune[-1].expires_on == "UNTIL_REMOVED", immune
 
 
 NAMED_STATE_C_PROBES = (
@@ -2852,7 +2832,7 @@ def test_duetrt_warleader_rows_behave(case, probe):
 # Cast Axe and Deep Bite named dead add-on kinds (axes_turning_cast,
 # axes_deep_bite_extend) that no live engine code handles since STRIPALL.
 # Both now ride existing general kinds typed to the pinned Bible
-# (05_axes.md:41-46 Cast Axe; 05_axes.md:92-94 Deep Bite). The real generated
+# (05_axes.md:42-49 Cast Axe; 05_axes.md:95-97 Deep Bite). The real generated
 # rows run through run_effects in a duel, so a dead kind creeping back (it
 # would only rider) or a wrong expiry fails here.
 
@@ -2862,10 +2842,10 @@ def _probe_retype107_cast_axe_rows_from_the_bible():
     assert not _r15_rows(mechanics, "TAL_AXES_CAST_AXE", "axes_turning_cast")
     options = {row["label"]: row["effects"][0]["on_hit"]
                for row in mechanics["TAL_AXES_CAST_AXE"]["options"]}
-    assert set(options) == {"Lodge", "Shock Cast", "Halt Cast"}  # Bible 05_axes.md:44-46
+    assert set(options) == {"Lodge", "Shock Cast", "Halt Cast", "Turning Cast"}  # Bible 05_axes.md:46-49
     lodge = options["Lodge"][0]
     assert lodge["type"] == "mark" and lodge["mark"] == "Bite" \
-        and lodge["duration"] == {"kind": "until_start_of_next_turn"}
+        and lodge["duration"] == {"kind": "until_removed"}  # Bible: "until retrieved or pulled"
     shock = options["Shock Cast"][0]
     assert shock["type"] == "reaction_denied" \
         and shock["expires_on"] == "START_OF_TARGET_NEXT_TURN"  # Bible: "until the start of its next turn"
@@ -2886,7 +2866,7 @@ def _probe_retype107_deep_bite_extends_bite_to_one_minute():
     assert modifier["targets"] == ["Hewing Strike: Bite", "Cast Axe: Lodge"]
     effects = modifier["effects"]
     assert [row["type"] for row in effects] == ["mark"] \
-        and effects[0]["mark"] == "Bite" and effects[0]["duration"] == {"kind": "one_minute"}  # Bible 05_axes.md:94
+        and effects[0]["mark"] == "Bite" and effects[0]["duration"] == {"kind": "one_minute"}  # Bible 05_axes.md:97
     engine = duel([])
     ctx, me, foe = _named_c_ctx(engine, {"kind": "instant", "amount": None, "concentration": False})
     bite = next(row for row in mechanics["TAL_AXES_HEWING_STRIKE"]["options"]
@@ -3190,7 +3170,7 @@ def _bell_probe_engine(source_id: str, *, opened: bool, pick: str | None = None)
 
 
 def test_bell_ringing_on_event_fires_only_on_counter_palm_hits_against_opened_foes():
-    # Bible 40_iron_fist.md:68 Counter Palm + :90 Bell-Ringing Body Shot: hitting an
+    # Bible 40_iron_fist.md:71 Counter Palm + :90 Bell-Ringing Body Shot: hitting an
     # already-Opened foe with the Counter Palm strike applies the chosen shot -- the real
     # record's own menu, option gating and default, derived from its one modifier set.
     mechanics = _named_c_mechanics()
@@ -3221,7 +3201,7 @@ def test_bell_ringing_on_event_fires_only_on_counter_palm_hits_against_opened_fo
                                                 opened=True, pick="No Dash")
     assert len(_on_event_fired(engine, _BELL_RINGING)) == 1
     no_dash = next(c for c in foe.conditions.values() if c.condition_id == "condition:typed.no_dash")
-    # Bible 40_iron_fist.md:90 groups all three choices "until the start of your next
+    # Bible 40_iron_fist.md:93 groups all three choices "until the start of your next
     # turn", No Dash included -- not until the end of its next turn.
     assert no_dash.expires_on == "START_OF_SOURCE_NEXT_TURN"
     assert not any(c.condition_id == ROLL_RECORD for c in foe.conditions.values())
@@ -3354,7 +3334,7 @@ def _duetrt_arena(seed):
 
 
 def test_sweeping_kick_deals_the_iron_fist_die_and_stops_opportunity_attacks():
-    # Bible 40_iron_fist.md:51: an Unarmed Shove that knocks a creature Prone deals the Iron Fist Die
+    # Bible 40_iron_fist.md:54: an Unarmed Shove that knocks a creature Prone deals the Iron Fist Die
     # plus the ability modifier in Bludgeoning and strips its Opportunity Attacks until your next turn.
     mechanics = _named_c_mechanics()
     damage_row = next(row for row in _move_rows(_SWEEPING) if row.get("type") == "damage")
@@ -5020,14 +5000,9 @@ def test_dynamic_chooser_rows(case, probe):
 
 def test_state_applies_to_target_and_default_user(tmp_path):
     """applies_to rows: Heat Pressure lands on the hostile target until its next turn; no applies_to lands on the user."""
-    from pathlib import Path as _Path
-
     from combat import typed_executor as states
     from tests.hunt14_support import ME, FOE, fight as hfight, reload as hreload
 
-    root = _Path(__file__).resolve().parents[1]
-    magma = (root / "authority" / "bible" / "02_aspects_of_the_dao" / "45_magma.md").read_text(encoding="utf-8").splitlines()
-    assert "suffers Heat Pressure until the start of its next turn" in magma[70]
     heat = "condition:typed.state.heat_pressure"
     seen = "condition:typed.state.auspice_seen"
 
@@ -6318,7 +6293,7 @@ def test_retype100_rows_do_what_the_bible_prints(case, probe):
 
 
 # --- Merged from tests/test_fencing.py ---
-# The Piercing Needle's base kit (owner 2026-09-28, "automate every aspect"): Feint, Exploits and Disarming Technique.
+# The Piercing Needle's base kit (owner 2026-09-28, "automate every aspect"): Feint and Exploits.
 # combat/factory_compiler.py, combat/typed_executor.py apply_exploit.
 _FENCING_ME = "actor:factory.needle"
 TALENTS = ["TAL_FENCING_FEINT", "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike"]
@@ -6335,7 +6310,7 @@ def test_the_kit_compiles_without_a_free_advantage_on_every_attack():
     names = [row["display_name"] for row in bundle["action_catalog"]]
     assert "Feint" in names and "Exploit: Chest Strike" in names
     assert not [name for name in names if name.endswith("+ Feint")]
-    assert any(name.endswith("attack: Disarm") for name in names)  # Disarming Technique on a melee weapon
+    assert not any(name.endswith("attack: Disarm") for name in names)  # the print gives the Aspect no Disarm of its own
     assert "Chest Strike" not in bundle["diagnostics"]["skipped"]["passive"]
 
 
@@ -6851,7 +6826,7 @@ def test_engpush196_trampling_line_options_and_limit_are_the_general_forms():
     mechanic = _rr7_mechanic(
         "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider#trampling_line")
     assert mechanic["typing_status"] == "reviewed_final"
-    assert mechanic["coverage"] == "FULL"
+    assert mechanic["coverage"] == "CORE_WITH_RIDERS"
     assert mechanic["riders"] == []
     modifier = mechanic["modifier"]
     assert modifier["targets"] == ["Overrun"] and modifier["when"] == "success"
@@ -8174,8 +8149,8 @@ def test_weapon_guard_rider_keeps_only_the_grip_and_proficient_weapon_clauses():
 
 
 # ---------------------------------------------------------------- DUETRT-ice retypes
-# Bible (rules_text.json): Crystallize Path creates 2/3/4/5 five-foot Lattice Spaces by CL and a
-# creature moving at least 10 feet across its lattice may gain a Fracture Mark; Ice Coffin and
+# Bible (rules_text.json): Crystallize Path creates 2/3/4/6 five-foot Lattice Spaces by CL and a
+# creature crossing its lattice gains a Fracture Mark; Ice Coffin and
 # Thousand-Facet Prison restrain with a Strength repeat save at each turn end; Bitter Edge coats
 # one weapon or strike for 1 minute, once on the wielder's turns dealing extra Cold or Piercing
 # damage equal to Proficiency Bonus; World-Fang Icefall's area is difficult terrain for hostile
@@ -8195,10 +8170,10 @@ def test_duetrt_ice_crystallize_path_makes_cl_sized_lattice_zone_with_move_mark(
     spec, row = _duetrt_ice_zone_spec("ICE_BASE_CRYSTALLIZE_PATH", "Crystallize Path")
     assert spec.get("shape") == "cube" and spec.get("size_ft") == 5
     cl = int((row["parameters"]["typed"].get("numbers") or {}).get("cl") or 1)
-    want = next(n for lo, hi, n in ((1, 4, 2), (5, 10, 3), (11, 16, 4), (17, 20, 5)) if lo <= cl <= hi)
+    want = next(n for lo, hi, n in ((1, 4, 2), (5, 9, 3), (10, 14, 4), (15, 20, 6)) if lo <= cl <= hi)
     assert spec.get("blocks") == want
     through = spec.get("move_through") or {}
-    assert through.get("min_ft") == 10 and through.get("who") == "hostile"
+    assert through.get("min_ft") == 5 and through.get("who") == "hostile"
     assert [e.get("type") for e in through.get("effects") or []] == ["mark"]
 
 
@@ -8207,7 +8182,7 @@ def test_icefall_leaves_lattice_ground_that_marks_a_crossing_enemy():
     spec, row = _duetrt_ice_zone_spec("tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory#world_fang_icefall", "World-Fang Icefall")
     assert (spec["shape"], spec["size_ft"]) == ("cylinder", 30)
     through = spec["move_through"]
-    assert (through["min_ft"], through["inclusive"], through["who"]) == (10, True, "hostile")
+    assert (through["min_ft"], through["inclusive"], through["who"]) == (5, True, "hostile")
     assert [e["mark"] for e in through["effects"]] == ["Fracture Mark"]
     save = next(e for e in row["parameters"]["typed"]["effects"] if e["type"] == "save")
     assert save["on_fail"][0]["dice"] == {"count": 12, "sides": 10}
@@ -8697,7 +8672,7 @@ def _probe_sdmerge42_damage_priority(tmp_path, monkeypatch):
 
 def _probe_sdmerge42_fencing(tmp_path, monkeypatch):
     # Folded from tests/test_fencing.py: the Piercing Needle kit compiles with
-    # Feint and Exploit actions, no free "+ Feint" on every attack, a Disarm
+    # Feint and Exploit actions, no free "+ Feint" on every attack, no Disarm
     # attack, and no Chest Strike left in the skipped passives.
     from tests.auto_support import SHEET
     from tests.test_carry import KIT
@@ -8709,7 +8684,7 @@ def _probe_sdmerge42_fencing(tmp_path, monkeypatch):
     names = [row["display_name"] for row in bundle["action_catalog"]]
     assert "Feint" in names and "Exploit: Chest Strike" in names
     assert not [name for name in names if name.endswith("+ Feint")]
-    assert any(name.endswith("attack: Disarm") for name in names)  # Disarming Technique on a melee weapon
+    assert not any(name.endswith("attack: Disarm") for name in names)  # the print gives the Aspect no Disarm of its own
     assert "Chest Strike" not in bundle["diagnostics"]["skipped"]["passive"]
 
 
@@ -8848,7 +8823,7 @@ def _sd36_move(table, match_id, commit, x, y):
     commit(move["candidate_id"])
 
 
-def _probe_ash_movement_accumulates_across_moves(tmp_path):
+def _probe_ash_terrain_asks_one_save_a_turn(tmp_path):
     from combat.gate5_service import CombatService
     from tests.placement_support import square_candidate
     from tests.r1i_service_support import fixture, OWNER, FOE, SECOND
@@ -8868,9 +8843,9 @@ def _probe_ash_movement_accumulates_across_moves(tmp_path):
     engine = combat._load_session(match_id).engine
     triggers = [event for event in engine.events
                 if event.event_type == "PASSIVE_TRIGGERED"
-                and event.payload.get("moment") == "move_through"
+                and event.payload.get("trigger") == "Ash Terrain"
                 and FOE in event.target_ids]
-    assert triggers, "three committed 5-foot moves through Ash Terrain exceed its 10-foot threshold"
+    assert [event.payload["moment"] for event in triggers] == ["start"], "the save at turn start is the only one that turn"
 
     fresh = CombatService(ROOT, tmp_path)._load_session(match_id)
     assert fresh.engine.state.model_dump(mode="json") == engine.state.model_dump(mode="json")
@@ -8882,7 +8857,7 @@ SDMERGE36_ROWS = (
     ("body as center off without insight", _probe_body_as_center_without_insight),
     ("foundation generation data packaged", _probe_foundation_generation_data_packaged),
     ("foundation generation registration kept", _probe_foundation_generation_registration_kept),
-    ("ash movement accumulates across moves", _probe_ash_movement_accumulates_across_moves),
+    ("ash terrain asks one save a turn", _probe_ash_terrain_asks_one_save_a_turn),
 )
 
 
@@ -9575,23 +9550,23 @@ def test_engpush120_extra_beastmastery_package_is_build_data_in_the_generated_au
 
 
 # ---------------------------------------------------------------- RETYPE135: World as Canvas choose-three menu
-# The printed three-of-four choice (Bible 39_ink.md) is the count-three cast menu
+# The printed three-of-five choice (Bible 39_ink.md) is the count-three cast menu
 # (combat/effect_eligibility.py run_menu): the ground zone runs only when its option is
-# picked, and the three options with no placement form post a Game Master line when picked.
+# picked, and the four options with no placement form post a Game Master line when picked.
 CANVAS_BINDING_OPTION = "Cover the ground in difficult terrain for enemies that cuts them"
 
 
 def test_retype135_world_as_canvas_is_a_choose_three_menu_with_a_gated_binding_zone():
     mechanic = _named_c_mechanics()["tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas"]
     assert mechanic["typing_status"] == "reviewed_final"
-    assert mechanic["coverage"] == "FULL"
+    assert mechanic["coverage"] == "CORE_WITH_RIDERS"
     assert mechanic["riders"] == []
     assert [row["type"] for row in mechanic["effects"]] == ["zone", "menu"]
     zone, menu = mechanic["effects"]
     assert zone["menu"] == "world_as_canvas" and zone["option"] == CANVAS_BINDING_OPTION
     assert zone["area"]["shape"] == "sphere" and zone["area"]["size_ft"] == 60
     assert menu["id"] == "world_as_canvas" and menu["count"] == 3 and menu["cast_only"] is True
-    assert len(menu["options"]) == 4 and CANVAS_BINDING_OPTION in menu["options"]
+    assert len(menu["options"]) == 5 and CANVAS_BINDING_OPTION in menu["options"]
     assert CANVAS_BINDING_OPTION in menu["default"]
     assert set(menu["gm"]) == set(menu["options"]) - {CANVAS_BINDING_OPTION}, menu["gm"]
 

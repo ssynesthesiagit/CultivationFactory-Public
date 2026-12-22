@@ -101,7 +101,7 @@ Inspect a creature, corpse, wound, room, or sample to detect any Disease, Contag
 
 ### Living Plague & Soul Plague Method
 **Prerequisite:** CL 10+
-- **Living Plague *(Forbidden, Action, 30 ft, Conc 1 min, 6 CP)*:** Summon a crawling plague construct (**AC `13 + PB`**, **HP `6 × CL`**, Speed 30 ft / Climb 30 ft; acts on your Bonus Action; **Plague Touch:** `2d8 + key mod` Necrotic, Poison, or Psychic + 1 Contagion Token).
+- **Living Plague *(Forbidden, Action, 30 ft, Conc 1 min, 6 CP)*:** Summon a crawling plague construct (**AC `13 + PB`**, **HP `6 × CL`**, Speed 30 ft / Climb 30 ft; acts on your Bonus Action; **Plague Touch:** `2d8 + key mod` Necrotic, Poison, or Psychic + 1 Contagion Token; **Contagious Body:** when destroyed, creatures of your choice within 5 feet make a Constitution save or gain **1 Contagion Token**).
 - **Soul Plague Method:** Your Disease talents affect spirits, ghosts, Incorporeal creatures, possessing entities, and soul-bound Constructs normally (dealing Psychic or Necrotic).
 
 ---
@@ -122,7 +122,7 @@ Radiate an inescapable 30-foot blight of fever and rot (grounded vector dominanc
 
 ### Infection of the Cultivation Breath & Quarantine Citadel
 **Prerequisite:** CL 15+
-- **Infection of the Cultivation Breath *(Forbidden, Reaction, Spend 1 Token when a foe with 2+ tokens spends CP)*:** Constitution save: **Fail** = cannot reduce CP costs, cannot regain CP, takes **`4d8` Psychic**, and Disadvantage on Concentration until your next turn; **Success** = cannot regain CP until your next turn.
+- **Infection of the Cultivation Breath *(Forbidden, Reaction, 60 ft, Spend 1 Token when a foe you can see within 60 feet with 2+ tokens spends CP)*:** Constitution save: **Fail** = cannot reduce CP costs, cannot regain CP, takes **`4d8` Psychic**, and Disadvantage on Concentration until your next turn; **Success** = cannot regain CP until your next turn.
 - **Quarantine Citadel *(Project, 30 days, 15 CP + 2,500 GT / 25 LSS)*:** Establish a permanent plague fortress, sanctuary hospital, or sealed containment hall with three permanent medical/quarantine benefits.
 
 ---

@@ -22,22 +22,6 @@ _FOUNDATION_MECHANICS = json.loads(
     (_APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"]
 _FOUNDATION_IDS = sorted(key for key in _FOUNDATION_MECHANICS if key.startswith("foundation."))
 
-# COVMAP2FF1 (review of COVMAP2F): one printed-vs-typed disagreement awaits an
-# owner ruling, so its id carries a strict xfail. The assertions still run:
-# a failure is the expected xfail, and a pass (the row fixed without removing
-# the mark) fails the run, forcing the mark off. Glass Heart: the Bible entry
-# prints no CP cost while the typed row charges 2 CP (the catalog's Cost).
-# Remove a mark only with the ruling that settles its row.
-_XFAIL_REASONS = {
-    "foundation.glass_heart_meridian_v0_2A.perfected_glass_heart_refraction":
-        "owner ruling pending: Bible entry prints no CP cost vs typed 2 CP for foundation.glass_heart_meridian_v0_2A.perfected_glass_heart_refraction",
-}
-_FOUNDATION_PARAMS = [
-    pytest.param(mechanic_id, marks=pytest.mark.xfail(strict=True, reason=_XFAIL_REASONS[mechanic_id]))
-    if mechanic_id in _XFAIL_REASONS else mechanic_id
-    for mechanic_id in _FOUNDATION_IDS
-]
-
 _STAGE_WORDS = ("Latent", "Common Expression", "Awakened", "Integrated", "Intermediate", "Refined", "Perfected")
 _STAGE_ALT = "(?:" + "|".join(re.escape(word) for word in _STAGE_WORDS) + ")"
 _STAGE_ALIASES = {"Intermediate": "Integrated"}
@@ -94,7 +78,7 @@ def _typed_cp(row):
     return sorted(amounts)
 
 
-@pytest.mark.parametrize("mechanic_id", _FOUNDATION_PARAMS)
+@pytest.mark.parametrize("mechanic_id", _FOUNDATION_IDS)
 def test_foundation_rows_carry_their_printed_gate_and_cp_cost(mechanic_id):
     if not (_APP / "authority/bible/PIN.txt").is_file():
         pytest.skip("The public snapshot does not include the pinned source Bible")

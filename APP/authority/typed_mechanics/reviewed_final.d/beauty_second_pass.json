@@ -119,8 +119,7 @@
         "ability": "wis",
         "vs": "source",
         "perception": true,
-        "immune_until": "start_of_source_next_turn",
-        "passes": 3
+        "passes": 1
        }
       },
       "label": "Awe Before Violence: the first time each creature's turn it targets you with an attack, it saves or loses that attack"

@@ -42,17 +42,6 @@
     }
    ]
   },
-  "tianxia.talent.lightning.lightning_sovereign_incarnation_sovereign_form": {
-   "block": "reaction_economy",
-   "grant": "free",
-   "covers": {
-    "features": [
-     "tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge"
-    ]
-   },
-   "while_state": "lightning_sovereign_incarnation",
-   "name": "Lightning Sovereign Incarnation"
-  },
   "TAL_AIR_SKY_SOVEREIGN_INCARNATION": {
    "block": "reaction_economy",
    "grant": "free",

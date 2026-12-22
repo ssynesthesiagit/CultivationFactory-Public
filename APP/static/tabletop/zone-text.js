@@ -1,7 +1,7 @@
 // General zone effect text from compiled values, shared by all zone abilities.
 // No ability-id dispatch and no rules execution. Missing values are described
 // as missing rather than replaced with invented damage, distance or deadlines.
-import {MARK_DURATIONS, CONDITION_READINGS as CONDITIONS, GM_RESOLVES} from "./zone-text-data.js?v=r25x2";
+import {MARK_DURATIONS, CONDITION_READINGS as CONDITIONS} from "./zone-text-data.js?v=r25x2";
 
 const ABILITIES = {STR: "Strength", DEX: "Dexterity", CON: "Constitution", INT: "Intelligence", WIS: "Wisdom", CHA: "Charisma"};
 export function saveName(value) {
@@ -20,13 +20,12 @@ export function saveName(value) {
 // (combat.condition_text.zone_readings) and shipped in zone-text-data.js. Re-exported under the old
 // name for the coverage guard in tests/test_zone_condition_text.py. A second hand-written dictionary
 // here is what let the two surfaces disagree about Stunned and Muffle; do not add one back.
-export {CONDITIONS, GM_RESOLVES};
+export {CONDITIONS};
 
-// The area reader's answer for one condition effect: the plain reading, never the internal key.
+// The area reader's answer for one condition effect: its reading, or its name when nothing prints one.
 export function conditionText(row) {
   const key = String(row?.condition ?? "").split(".").pop();
-  const reading = CONDITIONS[key];
-  return Array.isArray(reading) ? reading.join(" ") : reading || GM_RESOLVES;
+  return CONDITIONS[key]?.join(" ") || key.replaceAll("_", " ").replace(/\b[a-z]/g, letter => letter.toUpperCase());
 }
 
 // A reading that is about to be continued ("... on a failure") gives up its closing full stop.

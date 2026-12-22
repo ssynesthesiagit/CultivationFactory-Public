@@ -19,7 +19,7 @@ def _ctx(engine, actor_id, target_id):
 
 
 def _voiced(monkeypatch, record):
-    monkeypatch.setattr(speech, "rules", lambda: {"needs_voice": {record: {"name": "test", "why": "you roar"}}})
+    monkeypatch.setattr(speech, "rules", lambda: {"needs_voice": {record: {"name": "test"}}})
 
 
 def test_a_silenced_fighter_is_not_offered_an_ability_that_needs_its_voice(monkeypatch):

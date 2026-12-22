@@ -261,7 +261,7 @@ def test_a_summon_with_no_attack_and_a_character_are_left_alone():
 def _beast_turn(beast="wolf", at=None, foe_at=(19, 6), hp=1.0):
     """A tamed beast, which needs no command, at the start of its own turn with its whole Speed; by default beside the one
     enemy (its attack reaches 5 feet), at ``hp`` of its Hit Points."""
-    engine = summon_engine(["tianxia.talent.beastmastery.beast_tamer_tamer_coercive"], beasts=[beast])
+    engine = summon_engine(["BEASTMASTERY_BASE_TAMER_PACKAGE"], beasts=[beast])
     creature = summons.owned_by(engine, OWNER)[0]
     _turn_of(engine, OWNER)
     engine.end_turn()
@@ -500,17 +500,18 @@ def test_a_line_that_hurts_those_who_cross_it_is_a_hazard_across_it():
 
 
 def test_map_terrain_is_a_hazard_by_its_own_rule_for_moving_through_it():
-    """combat/rules/terrain.json: Shattered Glass cuts at any distance, Obsidian on a move of more than 10 feet, Ash costs a
-    Reaction, not blood. The map takes no side."""
+    """Shattered Glass (combat/rules/terrain.json) cuts at any distance, a rule with min_ft 10 on a move of more than 10 feet, and
+    one that costs a Reaction is no wound. The map takes no side."""
     terrains = zones.terrain_rules()["terrains"]
     engine, (servant, *_), _ = _summon_turn()
     cells = [(x, y) for x in range(1, 20) for y in range(14)]  # the servant stands on the bare ground at (0, 6)
     _lay(engine, cells, owner=zones.MAP_OWNER, on=None, move_through=terrains["shattered glass terrain"]["move_through"])
     assert zones.hazard_test(engine, servant)(Position(x=1, y=6))
-    _lay(engine, cells, owner=zones.MAP_OWNER, on=None, move_through=terrains["obsidian terrain"]["move_through"])
+    _lay(engine, cells, owner=zones.MAP_OWNER, on=None, move_through={"min_ft": 10, "ability": "DEX", "on_fail": [DAMAGE]})
     hurts = zones.hazard_test(engine, servant)
     assert not hurts(Position(x=2, y=6)) and hurts(Position(x=3, y=6))  # 10 feet, and 15
-    _lay(engine, cells, owner=zones.MAP_OWNER, on=None, move_through=terrains["ash terrain"]["move_through"])
+    _lay(engine, cells, owner=zones.MAP_OWNER, on=None, move_through={
+        "min_ft": 10, "ability": "CON", "on_fail": [{"type": "condition", "condition": "reaction_denied", "applies_to": "target"}]})
     assert zones.hazard_test(engine, servant) is None
 
 

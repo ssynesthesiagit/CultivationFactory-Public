@@ -24,9 +24,6 @@
   "tianxia.talent.death.deathless_guard_corpse_command": {
    "status": "applied"
   },
-  "tianxia.talent.death.bone_general": {
-   "status": "applied"
-  },
   "tianxia.tradition.spirit.soul_warden_necromancer.feature.speak_with_the_dead": {
    "status": "outside"
   },
@@ -36,16 +33,7 @@
   "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#borrow_the_monster_s_shape": {
    "status": "table"
   },
-  "TAL_WEAPONS_PROFILE_LESSON": {
-   "status": "build"
-  },
-  "tianxia.talent.weapons.qi_conduit_method": {
-   "status": "build"
-  },
   "tianxia.talent.weapons.hook_catch_and_turn": {
-   "status": "build"
-  },
-  "TAL_SWORD_FLOWING_WATER_SLASH": {
    "status": "build"
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step#meridian_cutting_strike": {

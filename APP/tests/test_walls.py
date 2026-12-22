@@ -33,20 +33,15 @@ def _raise(engine: Gate4ControllerEngine, name: str, at: tuple[int, int]) -> Non
                                        destination=candidate.destination))
 
 
-def test_a_lava_wall_stands_across_the_line_and_blocks_movement_and_sight():
+def test_a_lava_wall_stands_across_the_line_hides_and_can_be_entered():
     engine = _engine("tianxia.aspect.magma", ["tianxia.talent.magma.volcanic_control_siege_arts#lava_wall"])
     _raise(engine, "Lava Wall", (8, 6))
     [wall] = zones.typed_zones(engine)
     cells = {(cell.x, cell.y) for cell in wall.affected_cells}
     assert cells == {(8, y) for y in range(2, 10)}  # 40 feet long, across the line from the caster at (3,6)
-    assert wall.trigger_profile["visual"]["material"] == "lava" and wall.trigger_profile["wall"]["blocks_movement"]
-    assert cells <= engine.grid.blocked
-    assert not engine.grid.line_of_sight(Position(x=3, y=6), Position(x=14, y=6))
-    foe = engine.state.actors[FOE]
-    engine.state.current_actor_id = FOE
-    foe.movement_remaining_ft = 30
-    assert not any(c.destination.x <= 8 and 2 <= c.destination.y <= 9 for c in engine._movement_candidates(foe)
-                   if c.destination is not None and (c.destination.x, c.destination.y) in cells)
+    assert wall.trigger_profile["visual"]["material"] == "lava" and wall.trigger_profile["wall"]["height_ft"] == 10
+    assert not cells & engine.grid.blocked  # "a creature that enters the wall ... starts its turn inside"
+    assert zones.attack_mode(engine, engine.state.actors[OWNER], engine.state.actors[FOE]) == "DISADVANTAGE"  # not seen through
 
 
 def test_a_wall_of_smoke_hides_can_be_walked_through_gives_disadvantage_through_it_and_ends_with_its_concentration():
@@ -67,8 +62,8 @@ def test_a_wall_of_smoke_hides_can_be_walked_through_gives_disadvantage_through_
 
 
 def test_a_saved_fight_gets_its_walls_back_when_the_grid_is_rebuilt():
-    engine = _engine("tianxia.aspect.magma", ["tianxia.talent.magma.volcanic_control_siege_arts#lava_wall"])
-    _raise(engine, "Lava Wall", (8, 6))
+    engine = _engine("tianxia.aspect.ink", ["tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#scripture_wall"])
+    _raise(engine, "Scripture Wall", (8, 6))
     base = engine._wall_base
     engine.grid.blocked, engine.grid.opaque = set(base[0]), set(base[1])  # a fresh grid from the map, as on load
     del engine._wall_base
@@ -76,10 +71,12 @@ def test_a_saved_fight_gets_its_walls_back_when_the_grid_is_rebuilt():
     assert (8, 6) in engine.grid.blocked
 
 
-def test_a_dune_wall_costs_four_times_the_movement():
+def test_a_dune_wall_is_cover_and_difficult_ground_for_enemies():
     engine = _engine("tianxia.aspect.sand", ["tianxia.talent.sand.glass_burial_mirage_arts#dune_wall"])
     _raise(engine, "Dune Wall", (8, 6))
-    assert engine.grid.base_movement_cost[(8, 6)] == 4 and (8, 6) in engine.grid.cover and (8, 6) not in engine.grid.blocked
+    [wall] = zones.typed_zones(engine)
+    assert wall.trigger_profile["difficult"] == "hostile" and wall.trigger_profile["wall"]["cover"] == "three_quarters"
+    assert (8, 6) in engine.grid.cover and (8, 6) not in engine.grid.blocked
 
 
 def test_a_talent_that_shapes_an_area_as_a_wall_offers_that_wall():
@@ -93,10 +90,11 @@ def test_a_talent_that_shapes_an_area_as_a_wall_offers_that_wall():
     assert spec["visual"]["material"] == "smoke" and not spec["centered_on_self"]
 
 
-def test_a_lava_wall_leaves_obsidian_terrain_when_it_ends():
+def test_a_wall_whose_rule_leaves_ground_leaves_it_when_it_ends():
     engine = _engine("tianxia.aspect.magma", ["tianxia.talent.magma.volcanic_control_siege_arts#lava_wall"])
     _raise(engine, "Lava Wall", (8, 6))
     [wall] = zones.typed_zones(engine)
+    wall.trigger_profile["wall"]["leaves"] = {"terrain": "obsidian terrain", "duration": {"kind": "minutes", "amount": 1}}
     engine._end_concentration(engine.state.actors[OWNER], "TEST")
     [left] = zones.typed_zones(engine)
     assert left.trigger_profile["name"] == "Obsidian Terrain" and left.affected_cells == wall.affected_cells
@@ -104,11 +102,12 @@ def test_a_lava_wall_leaves_obsidian_terrain_when_it_ends():
     assert (8, 6) not in engine.grid.blocked
 
 
-def test_a_large_creature_forces_through_a_dune_wall_and_a_puzzle_wall_opens_for_a_turn():
+def test_a_large_creature_forces_through_a_wall_that_collapses_and_a_puzzle_wall_opens_for_a_turn():
     engine = _engine("tianxia.aspect.sand", ["tianxia.talent.sand.glass_burial_mirage_arts#dune_wall"])
     _raise(engine, "Dune Wall", (8, 6))
     [wall] = zones.typed_zones(engine)
     wall.trigger_profile["numbers"] = {**wall.trigger_profile["numbers"], "save_dc": -50}  # the check succeeds
+    wall.trigger_profile["wall"]["breach"] = {"ability": "STR", "skill": "Athletics", "min_size": "LARGE", "result": "collapse"}
     me = engine.state.actors[OWNER]
     me.position = Position(x=7, y=6)
     engine._system_start_turn()  # a fresh turn: raising the wall used the Action
@@ -141,11 +140,11 @@ def test_wall_sizes_and_entering_a_wind_wall():
         return next(row["parameters"]["typed"]["zone_spec"] for row in rows if (row["parameters"].get("typed") or {}).get("zone_spec", {}).get("wall"))
 
     assert spec("tianxia.aspect.earth", "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp", 4)["size_ft"] == 10
-    assert spec("tianxia.aspect.earth", "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp", 12)["size_ft"] == 20  # four sections at CL 11
+    assert spec("tianxia.aspect.earth", "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp", 12)["size_ft"] == 10  # two 5-foot berms at every level
     assert spec("tianxia.aspect.earth", "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step", 10)["size_ft"] == 30  # six sections
     wind = spec("tianxia.aspect.air", "tianxia.talent.air.wind_wall_guard_current", 10)
-    # "A creature that enters the wall for the first time on a turn or starts its turn there" (Air review, sw-air).
-    assert wind["triggers"] and wind["triggers"][0]["on"] == ["enter", "start"] and wind["triggers"][0]["effects"][0]["type"] == "save"
+    # "Enemies entering or crossing the wall make a Strength save" (01_air.md:109).
+    assert wind["triggers"] and wind["triggers"][0]["on"] == ["enter", "cross"] and wind["triggers"][0]["effects"][0]["type"] == "save"
     force = spec("tianxia.aspect.force", "tianxia.talent.force.compression_field_pressure_pin_force_wall", 10)
     assert force["wall"]["blocks_movement"] and force["wall"]["see_through"]
 
@@ -160,10 +159,13 @@ def test_a_scripture_wall_blocks_movement_and_sight_ten_feet_high():
     assert len(cells) == 4 and all(x == 8 for x, _y in cells)  # 20 feet long across the line from the caster at (3,6)
     rule = wall.trigger_profile["wall"]
     assert rule["blocks_movement"] and rule["height_ft"] == 10
-    assert rule["placement"] == "surface_or_anchors"  # the printed solid-surface placement, as data
-    assert rule["object"]["ac"] == "14" and rule["object"]["hp"] == "10*pb" and rule["object"]["scope"] == "wall"
+    assert rule["object"]["ac"] == "14+pb" and rule["object"]["hp"] == "10*pb" and rule["object"]["scope"] == "wall"
     assert rule["object"]["immune"] == ["POISON", "PSYCHIC"]
     owner = engine.state.actors[OWNER]
-    assert stats(wall)["ac"] == 14 and stats(wall)["hp"] == 10 * owner.proficiency_bonus
+    assert stats(wall)["ac"] == 14 + owner.proficiency_bonus and stats(wall)["hp"] == 10 * owner.proficiency_bonus
     assert cells <= engine.grid.blocked
     assert not engine.grid.line_of_sight(Position(x=3, y=6), Position(x=14, y=6))
+    foe = engine.state.actors[FOE]
+    engine.state.current_actor_id = FOE
+    foe.movement_remaining_ft = 30
+    assert not any((c.destination.x, c.destination.y) in cells for c in engine._movement_candidates(foe) if c.destination is not None)

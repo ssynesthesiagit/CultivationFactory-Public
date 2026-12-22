@@ -41,4 +41,4 @@ def test_a_hollowed_creature_gains_no_temporary_hp_and_regains_no_cp():
 
 def test_the_table_explains_hollowed():
     row = all_conditions()["hollowed"]
-    assert row["automated"] and "It can't gain Temporary Hit Points" in row["mechanics"]
+    assert row["automated"] and "Cannot gain Temporary HP" in row["reading"]

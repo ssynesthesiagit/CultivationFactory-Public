@@ -3,13 +3,7 @@
  "mechanics": {
   "tianxia.talent.weather.foundation_weather_field_storm_birth#foundation_weather_field": {
    "text_sha256": "fb6dea1b55016a0fd8a2536b608829f210935a97ef6cfbecc3d40df4e84e3246",
-   "effects": [
-    {
-     "type": "weather_runtime",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:58"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -24,17 +18,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.weather.core_stormlord_arts#core_weather_field": {
    "text_sha256": "8c072fc9cbf5df9dfa802fda01ccd4917e43c7115a2b6dddc7ea8827fb284c1c",
-   "effects": [
-    {
-     "type": "weather_runtime",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:83"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -49,17 +37,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.weather.foundation_weather_field_storm_birth#storm_birth": {
    "text_sha256": "8bd6d65cd9875f22ef9edd5f824783028201057f92a886894b466b13f2cb72b6",
-   "effects": [
-    {
-     "type": "weather_runtime",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:59"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -74,17 +56,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.weather.foundation_atmospheric_control#severe_shroud": {
    "text_sha256": "88296b8bbf1e6e3bd300fdb60a3ee1619cad07be06c67abfd8cbcb003592bbc1",
-   "effects": [
-    {
-     "type": "weather_runtime",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:63"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -98,7 +74,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.weather.foundation_atmospheric_control#sudden_shift": {
    "text_sha256": "62c4b34c5a02ba04f02ce71e9eb23a83a050a66719a543e859d24415cceb69f2",
@@ -233,13 +210,7 @@
   },
   "tianxia.talent.weather.scent_of_coming_rain_sky_bound_range_weather_cut": {
    "text_sha256": "674d839e0f5dc1784ba1aaecfe35ab77f687fa20de65110b2272316560679112",
-   "effects": [
-    {
-     "type": "weather_runtime",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:50"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -254,7 +225,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

@@ -85,14 +85,12 @@ def test_cyclone_lifts_and_releases_through_native_expiry(tmp_path, dc, lift):
     assert not any(c.data.get('flight_suspended') for c in engine.state.actors[FOE].conditions.values())
 
 
-# Updraft Gate (rules_text tianxia.talent.air.updraft_gate_current_sky_step): a hostile creature that starts its turn in the
-# Updraft makes the printed Strength save; "Successful Save: It is not lifted, but the Updraft's
-# space is Difficult Terrain for it." Typed (ENGPUSH138) as the general zone-trigger save plus the
-# marked-difficult form, so the space costs that creature extra movement and no one else. The
-# failed-save rise/suspension and the willing 20-foot rise stay riders: no typed vertical kind
-# dispatches a lift on main (see the Cyclone note above).
-def test_updraft_gate_success_makes_its_space_difficult_for_that_creature_only(tmp_path):
-    combat, table, mid = fixture(tmp_path, ['tianxia.talent.air.updraft_gate_current_sky_step'], owner_dc=-100,
+# Updraft Gate (01_air.md:120): an enemy starting its turn inside makes a Strength save or takes 3d6
+# Bludgeoning; a successful save has no printed effect, and the area is not Difficult Terrain.
+# The printed rise has no typed vertical movement yet.
+@pytest.mark.parametrize('dc,harmed', [(100, True), (-100, False)])
+def test_updraft_gate_harms_only_on_a_failed_save(tmp_path, dc, harmed):
+    combat, table, mid = fixture(tmp_path, ['tianxia.talent.air.updraft_gate_current_sky_step'], owner_dc=dc,
         bundle_transform=prepare, positions={
             OWNER: {'x': 3, 'y': 6}, ALLY: {'x': 4, 'y': 6}, FOE: {'x': 6, 'y': 6}},
         seed='A2-UPDRAFT-SUCCESS')
@@ -100,23 +98,12 @@ def test_updraft_gate_success_makes_its_space_difficult_for_that_creature_only(t
     settle(table, mid, cast.candidate_id)
     turn(table, mid, FOE)
     engine = reload(tmp_path, mid)
-    from combat import typed_executor, zones
+    from combat import zones
     foe, ally = engine.state.actors[FOE], engine.state.actors[ALLY]
-    assert typed_executor.bears_mark(foe, OWNER, 'Updraft Gate')
-    assert (foe.position.x, foe.position.y) in zones.difficult_cells(engine, foe)
-    assert not typed_executor.bears_mark(ally, OWNER, 'Updraft Gate')
-    assert (ally.position.x, ally.position.y) not in zones.difficult_cells(engine, ally)
-    # Player-facing text (rule 13): the zone card must say the difficult terrain is only
-    # for creatures bearing this mark, and the foe's mark pill must say what the mark does
-    # instead of falling back to "the mark does nothing on its own".
-    presentation = table.state(mid)["presentation"]
-    zone_text = " ".join(str(v) for z in presentation.get("zones") or []
-                         for v in z.values() if isinstance(v, str))
-    assert "marked by the Updraft Gate" in zone_text
-    foe_rows = next(a for a in presentation["actors"] if a["entity_id"] == FOE)["conditions"]
-    mark_text = " ".join(str(v) for r in foe_rows if "updraft_gate" in str(r.get("condition_id"))
-                         for v in r.values() if isinstance(v, str))
-    assert "the Updraft's space is Difficult Terrain for it" in mark_text
+    lost = foe.maximum_hp - foe.current_hp
+    assert (3 <= lost <= 18) if harmed else lost == 0
+    assert ally.current_hp == ally.maximum_hp
+    assert (foe.position.x, foe.position.y) not in zones.difficult_cells(engine, foe)
 
 
 # Cutting Wind's printed precondition is "When Wind Lash deals slashing damage"
@@ -125,8 +112,8 @@ def test_updraft_gate_success_makes_its_space_difficult_for_that_creature_only(t
 # effect_eligibility gates them on this strike actually dealing slashing damage. The
 # bludgeoning entry pins that gate (it lived in the retired Air add-on's
 # slashing_rider_allowed gate under STRIPALL; the general seam above replaced it).
-# Below CL 11 the Concentration rider's own min_cl keeps it absent on slashing hits.
-@pytest.mark.parametrize('cl,damage_type,penalty', [(10, 'slashing', False), (11, 'slashing', True), (11, 'bludgeoning', False)])
+# Below CL 10 the Concentration rider's own min_cl keeps it absent on slashing hits.
+@pytest.mark.parametrize('cl,damage_type,penalty', [(9, 'slashing', False), (10, 'slashing', True), (10, 'bludgeoning', False)])
 def test_cutting_wind_penalizes_only_the_next_concentration_save(tmp_path, cl, damage_type, penalty):
     def setup(bundles):
         prepare(bundles)

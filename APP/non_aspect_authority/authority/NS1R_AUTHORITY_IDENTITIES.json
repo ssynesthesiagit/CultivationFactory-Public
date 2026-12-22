@@ -11,20 +11,20 @@
   },
   "files": {
     "Background_Core_Authority_v1.json": {
-      "sha256": "2c6a835e3f48711350f5ebc4c4d13875c633d870a9acbabc9d2d0e75ae188962",
-      "size": 34687
+      "sha256": "7dd1b44570e95b6cc8ed41f1558efc6d35952923f991411aeae7ea7ac9c9e72b",
+      "size": 34879
     },
     "Exact_Named_Method_Foundation_Overrides_v0_6.json": {
-      "sha256": "e58850961eacd6393de92703e301eecdf3a0d61bba5432537dc57179f0258d3a",
+      "sha256": "c4c631bc29aba414b5a60d098edfee995b121667f8e8cc486168664c4491de7b",
       "size": 37349
     },
     "Foundation_Runtime_Authority_v0_4C.json": {
-      "sha256": "3feefae830d2b2bc601e3ffa8c31998ff0cacc715fe10e735c58925f624ad3c4",
-      "size": 507907
+      "sha256": "61bdb130f0ba5f6323a3436778f7459e2835c4db23f070769bf16a2ed8d84582",
+      "size": 509908
     },
     "Foundation_Trait_Reference_v0_6.json": {
-      "sha256": "9251b4e609f6da69d842f2448f63b1c24a8d597d0e5b0129906d2c0b41afb581",
-      "size": 4157402
+      "sha256": "f229f73683e1b1f6d47f68caae5069aa1b587913bb3de14b5b7d77a4f1118e73",
+      "size": 694940
     },
     "Tianxia_Compatibility_Result_v0_6.schema.json": {
       "sha256": "70faa29f349a360cb4e010252bf01ca527b78ef670de11fdc6ea08ced191e963",
@@ -47,36 +47,36 @@
       "size": 2594
     },
     "Tianxia_Methods_Typed_Registry_v0_6.json": {
-      "sha256": "4d0e526b91f749c70b123df5e6cbfad1692bf288c6fa7bba485e192dbe6d3d1c",
-      "size": 2063756
+      "sha256": "cc42b6863bed3fd7b22d3aa6b35145223722358b154e33d9f6672455eba3ead1",
+      "size": 1607501
     },
     "Tianxia_Path_Index_Master_P2A.json": {
-      "sha256": "8982af439e9cc0f7a75412639ec5eb432511303d0d4c13a0f7e4f3916432414e",
-      "size": 65413
+      "sha256": "41b522f536d9e7f347fcbdc3b077d0e0c547fdaebe075bbfd338ef315c693f38",
+      "size": 30965
     },
     "Tianxia_Subpath_Tradition_Index_Master_P2B.json": {
-      "sha256": "093f60f8d5bcd85304c7aeb57418288c0f167e7b58b88b80b3884187a9d0cf0d",
-      "size": 1561254
+      "sha256": "dce6726ad6256af4e13e9759144841c43949c522e4b3178970a0a219aa04ca25",
+      "size": 1087915
     },
     "Tianxia_Trait_Provenance_v0_6.schema.json": {
-      "sha256": "f7aaa96f4438cef62c9c9fd8951597a431e22dc73d1e67d086569292c9d50f62",
-      "size": 1539
+      "sha256": "626543fb7837f30e93479bbd1d0fc6876c0750129d3e4779c6c7b64f767310c4",
+      "size": 1443
     },
     "body_refining.path_index.p2a.json": {
-      "sha256": "af38afc3ab683953f401063adac73ce11d6b812313cff21e3c63febf77776578",
-      "size": 27714
+      "sha256": "68e104d10f2cc27f8bc66a019d7a9f2f836170cc3a4893291b1e71d588acb093",
+      "size": 22744
     },
     "open_ended_compatibility_resolver.py": {
       "sha256": "c1d421d768adf8ee3b4e22f044ec1520128a19469909476c3a0fad6bcf6a3fac",
       "size": 8864
     },
     "qi_cultivation.path_index.p2a.json": {
-      "sha256": "2870c7b907d9e428821900f74cbaba0521066af757eae46c79e4d1f998f21000",
-      "size": 33212
+      "sha256": "0a9fcef153348cc206c63eccbe229ef50aa34ae5fede88ca4f66a7754b2e8f5a",
+      "size": 21105
     },
     "spirit_awakening.path_index.p2a.json": {
-      "sha256": "f20f02107be59fb4214113491ad4b32d41ae657cd160f7d80debbfd48f646c61",
-      "size": 27830
+      "sha256": "ea67187d5f7f6f3c4001a77c198184b3a78d7598c90b5e251e8cbf99a7594a1a",
+      "size": 19158
     }
   },
   "operative_pairwise_authority_rows": 0,

@@ -178,7 +178,7 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "the next weapon/unarmed attack",
-        "duration": "until_start_of_next_turn",
+        "duration": "until_start_of_your_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41",
         "origin": "model_options"
        }
@@ -197,29 +197,83 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "",
-        "duration": "until_start_of_next_turn",
+        "duration": "until_start_of_your_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41",
         "origin": "model_options"
        },
        {
-        "type": "reaction_denied",
+        "type": "condition",
+        "condition": "no_opportunity_attacks",
         "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "Opportunity Attacks",
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41",
-        "origin": "model_options"
+        "duration": "until_start_of_your_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41"
        }
       ]
      },
      {
       "label": "Numb Breath",
-      "effects": []
+      "effects": [
+       {
+        "type": "roll_modifier",
+        "applies_to": "target",
+        "rolls": [
+         "save",
+         "check"
+        ],
+        "amount": "-1d4",
+        "consume": "next",
+        "duration": "until_start_of_your_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41"
+       }
+      ]
+     },
+     {
+      "label": "Numb Grip",
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "against": [],
+         "abilities": [
+          "STR"
+         ],
+         "preview": {
+          "kind": "save",
+          "group": "its next strength saving throw"
+         }
+        },
+        "on": "its next Strength saving throw",
+        "duration": "until_start_of_your_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41"
+       }
+      ]
+     },
+     {
+      "label": "Numb Reflex",
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "against": [],
+         "abilities": [
+          "DEX"
+         ],
+         "preview": {
+          "kind": "save",
+          "group": "its next dexterity saving throw"
+         }
+        },
+        "on": "its next Dexterity saving throw",
+        "duration": "until_start_of_your_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41"
+       }
+      ]
      }
     ]
    },
@@ -234,12 +288,13 @@
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "until_start_of_next_turn",
+    "kind": "until_start_of_your_next_turn",
     "amount": null,
     "concentration": false
    },
    "target": null,
-   "text_sha256": "36af6c127228ecfe6a75ba5d39078ebb6d3461ac5a942852ef8443649e33b415"
+   "text_sha256": "56932f51651106be20532f1f1c0d2ec0e6292c6c4c36273cb7832d33ac83e552",
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

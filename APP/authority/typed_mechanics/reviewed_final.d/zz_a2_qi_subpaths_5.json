@@ -397,7 +397,8 @@
         },
         {
          "type": "reaction_denied",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ],
        "qi5_delivery": "either"
@@ -460,7 +461,8 @@
         },
         {
          "type": "reaction_denied",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ],
        "qi5_delivery": "either"
@@ -532,7 +534,8 @@
        "condition": "reaction_denied",
        "applies_to": "target",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:658"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:658",
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:658"
@@ -575,7 +578,7 @@
    "min_cl": null,
    "weapon_delivery": null,
    "text_sha256": "f1c89be2bf02c3b35445a4f5c1fdfa0e6d1575d21740170d9a4fce883e5a0f29",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.cloud_walker.feature.cloud_step": {
    "effects": [

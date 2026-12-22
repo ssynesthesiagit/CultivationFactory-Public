@@ -2,23 +2,6 @@
  "schema": "TianxiaFoundry.ReviewFinal.d.v1",
  "note": "FORMTRAIN1F1: learning choices are resolved by character_creation/feature_choices.py and projected into the existing formation_patterns sheet field, not adjudicated during combat.",
  "mechanics": {
-  "FORMATIONS_BASE_FORMATION_TRAINING": {
-   "text_sha256": "75715cda15acacbe31a74d0c9872f45a9c499fe0088293db324ee22df53467cc",
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "modifies": null,
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you gain the Formations aspect"
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
-  },
   "tianxia.talent.formations.additional_pattern_repeatable": {
    "text_sha256": "a62e3bc865a4ca234fc2dcd349ccde3ff4e95d89d4fcd3378a498ca3149e8089",
    "effects": [],

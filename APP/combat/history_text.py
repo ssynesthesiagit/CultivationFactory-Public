@@ -39,7 +39,7 @@ def history_name(stable_id: str | None, names: dict[str, str]) -> str:
     """Resolve a display name without exposing namespaces, hashes or option IDs."""
     if not stable_id:
         return "System"
-    if not any(character in stable_id for character in (":", ".", "_", "#", "+")):
+    if " " in stable_id or not any(character in stable_id for character in (":", ".", "_", "#", "+")):
         return stable_id
     if stable_id in names and names[stable_id] != stable_id:
         return names[stable_id]
@@ -47,8 +47,12 @@ def history_name(stable_id: str | None, names: dict[str, str]) -> str:
         return SYSTEM_SOURCE_NAMES[stable_id]
     if stable_id.startswith("resource:uses."):
         return history_name(stable_id[len("resource:uses."):], names) + " uses"
-    clean = stable_id.split("#", 1)[0].split("+", 1)[0]
     vocabulary = _vocabulary()
+    whole = stable_id.split("+", 1)[0]
+    clean = whole.split("#", 1)[0]
+    for ability in (whole, whole.split(":")[-1]):  # one ability of a heading that prints several
+        if ability in vocabulary:
+            return vocabulary[ability]
     if clean in vocabulary:
         return vocabulary[clean]
     for piece in reversed(clean.split(".")):

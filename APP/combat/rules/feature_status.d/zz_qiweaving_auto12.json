@@ -1,12 +1,6 @@
 {
  "schema": "TianxiaFoundry.FeatureStatus.v1",
  "features": {
-  "TAL_QIWEAVING_DRAW_CURRENT": {
-   "status": "applied"
-  },
-  "TAL_QIWEAVING_FEED_CURRENT": {
-   "status": "applied"
-  },
   "tianxia.talent.qiweaving.throttle_current_bonus_action_0_cp": {
    "status": "applied"
   },

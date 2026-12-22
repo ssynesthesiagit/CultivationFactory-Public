@@ -32,7 +32,7 @@ DROPPED = {
     'tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#seal_the_repetition': 3,
     'tianxia.talent.yin.sovereign_yin_incarnation_sovereign_form': 12,
     'tianxia.talent.yin.the_quiet_after_speech_1_cp_on_spending_mark_from_a_speaking_casting_shouting_foe': 1,
-    'tianxia.talent.yin.sovereign_stillness_arts#the_still_corpse_remembers': 10,
+    'tianxia.talent.yin.sovereign_stillness_arts#the_still_corpse_remembers': 8,
 }
 
 # This lane's reviewed overrides; each is keyed by ability id and may supply effects.

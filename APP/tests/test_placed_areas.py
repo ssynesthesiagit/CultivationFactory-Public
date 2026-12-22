@@ -476,12 +476,14 @@ TERRAIN_CREATES = {
     "tianxia.talent.magma.volcanic_control_siege_arts#lava_flow": ["molten terrain"],
     "tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain": ["obsidian terrain"],
     "tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption": ["molten terrain"],
-    "tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption": ["molten terrain"],
+    "tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp": ["molten terrain"],
+    "tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp": ["molten terrain"],
     "SAND_BASE_GATHER_SAND": ["shallow sand terrain"],
     "tianxia.talent.sand.core_dune_glass_arts#devouring_dune_mouth": ["deep sand terrain"],
     "tianxia.talent.sand.sovereign_desert_cataclysms#glass_desert_judgment": ["glass terrain"],
     "tianxia.talent.sand.dune_heart_sand_quicksand_gate#quicksand_gate": ["deep sand terrain"],
     "tianxia.talent.sand.sovereign_desert_cataclysms#thousand_mile_sandstorm_body": ["storming sand terrain"],
+    "tianxia.talent.sand.sand_sovereign_incarnation_desert_architect_apex": ["storming sand terrain"],
 }
 TERRAIN_OPTIONS = {
     ("FIRE_BASE_IGNITE", "Fire Terrain Square"): ["fire terrain"],
@@ -492,9 +494,10 @@ TERRAIN_MENTIONS = {
     "tianxia.talent.magma.furnace_step_bonus_action_1_cp", "tianxia.talent.magma.core_volcanic_cataclysms#magma_prison", "tianxia.talent.magma.sovereign_mantle_techniques#mantle_dragon_emerges",
     "tianxia.talent.sand.court_of_ten_thousand_dunes_domain", "tianxia.talent.sand.core_dune_glass_arts#dune_sea_advance", "tianxia.talent.sand.sand_step_dune_slide#dune_slide",
     "tianxia.talent.sand.core_dune_glass_arts#sand_clone_decoy", "tianxia.talent.sand.sand_drag_action_60_ft_0_cp", "tianxia.talent.sand.glass_burial_mirage_arts#sand_needle_volley",
-    "tianxia.talent.sand.sand_sovereign_incarnation_desert_architect_apex", "tianxia.talent.ash.ash_clone",
+    "tianxia.talent.ash.ash_clone",
     "tianxia.talent.fire.first_spark_that_burned_the_sky", "tianxia.talent.fire.phoenix_step",
     "tianxia.talent.fire.sun_devouring_firestorm", "tianxia.talent.magma.sea_of_molten_heaven",
+    "tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption",
 }
 
 

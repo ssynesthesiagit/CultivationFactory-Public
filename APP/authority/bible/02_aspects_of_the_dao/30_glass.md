@@ -100,7 +100,7 @@ Explode a Glass Surface (or launch a fan of refracted blades) into enemies (Dext
 ### Living Pane Sutra & Spell-Line Crack
 **Prerequisite:** CL 10+
 - **Living Pane Sutra (*Walking Pane Body*):** Gain **Resistance to Slashing**, Advantage vs Blinded, place **2 Marks** on foes that crit you, and **1/Short Rest** shatter your outer shell when dropping to 0 HP to stand at **`2 × CL` HP** dealing **`4d8` Slashing** to adjacent foes.
-- **Spell-Line Crack (*Hidden Crack Study*, Reaction, Spend Mark when marked foe casts/spends CP):** Wisdom save: **Fail** = cut its effect's damage by **`3d8 + PB`**, grant an ally Advantage on its save, or deal **`4d8` Psychic/Slashing** backlash.
+- **Spell-Line Crack (*Hidden Crack Study*, Reaction, 60 ft, Spend Mark when a marked foe within 60 feet casts/spends CP):** Wisdom save: **Fail** = choose one: cut its effect's damage by **`3d8 + PB`**, grant an ally Advantage on its save, or deal **`4d8` Psychic/Slashing** backlash.
 
 ### Palace Lens Array, Break the Proud Weapon, Ten-Angle Refraction & Testimony
 **Prerequisite:** CL 10+

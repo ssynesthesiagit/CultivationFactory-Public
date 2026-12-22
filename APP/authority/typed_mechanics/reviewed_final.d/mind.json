@@ -1,64 +1,7 @@
 {
  "mechanics": {
   "BEAUTY_BASE_CATCH_THE_EYE": {
-   "effects": [
-    {
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "applies_to": "target",
-       "condition": "captivated",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
-       "type": "condition",
-       "condition_data": {
-        "bar": {
-         "captivated": true,
-         "declare_save": {
-          "remedy": "choose",
-          "ability": "wis",
-          "vs": "others"
-         },
-         "fragile": "source_side"
-        }
-       }
-      },
-      {
-       "applies_to": "target",
-       "duration": {
-        "kind": "one_minute"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
-       "mark": "Beauty Mark",
-       "type": "mark"
-      }
-     ],
-     "on_success": [
-      {
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_end_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
-       "mark": "Beauty Mark",
-       "type": "mark"
-      },
-      {
-       "type": "resist_ability",
-       "applies_to": "target",
-       "mode": "advantage",
-       "duration": {
-        "kind": "minutes",
-        "amount": 10
-       },
-       "name": "Catch the Eye",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29"
-      }
-     ],
-     "type": "save",
-     "advantage_if_immune": "charmed"
-    }
-   ],
+   "effects": [],
    "text_sha256": "15db3c633210e32dd176cb0b8b31dd2b94c25d8fccb79bb89e749f3a0a762f1e",
    "activation": {
     "economy": "action",
@@ -74,12 +17,144 @@
    "duration": {
     "amount": null,
     "concentration": false,
-    "kind": "until_end_of_turn"
+    "kind": "until_end_of_your_next_turn"
    },
    "target": {
     "text": "One creature that can perceive you"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Beauty Mark and Captivated",
+     "effects": [
+      {
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "applies_to": "target",
+         "condition": "captivated",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
+         "type": "condition",
+         "condition_data": {
+          "bar": {
+           "captivated": true,
+           "declare_save": {
+            "remedy": "choose",
+            "ability": "wis",
+            "vs": "others"
+           },
+           "fragile": "source_side"
+          }
+         },
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        },
+        {
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
+         "mark": "Beauty Mark",
+         "type": "mark"
+        }
+       ],
+       "on_success": [],
+       "type": "save",
+       "advantage_if_immune": "charmed"
+      }
+     ]
+    },
+    {
+     "label": "Also Psychic damage",
+     "effects": [
+      {
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "psychic"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29"
+        },
+        {
+         "applies_to": "target",
+         "condition": "captivated",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
+         "type": "condition",
+         "condition_data": {
+          "bar": {
+           "captivated": true,
+           "declare_save": {
+            "remedy": "choose",
+            "ability": "wis",
+            "vs": "others"
+           },
+           "fragile": "source_side"
+          }
+         },
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        },
+        {
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
+         "mark": "Beauty Mark",
+         "type": "mark"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ],
+       "type": "save",
+       "advantage_if_immune": "charmed"
+      }
+     ]
+    }
+   ]
   },
   "TAL_SCOUNDREL_RANGED_TRICKERY": {
    "modifier": {

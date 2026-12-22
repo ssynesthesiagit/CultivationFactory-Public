@@ -6,8 +6,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Deep Reservoir — increase max Path resource by PB\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible forge-body, marrow, or pressure-bearing breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible fire, metal, furnace, or qi circulation breakthrough checks; −PB to incompatible Ice or Dreams breakthrough checks\n- **Foundation Shape:** Focused — furnace, metal, body-as-cauldron, Jade Furnace Meridian, Furnace Heart Record, Sword Bones.\n\nAn integrated Body + Qi furnace route with unequal resource pressure.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1017",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1019",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "jade_furnace_meridian_v0_2B",
       "foundation_name": "Jade Furnace Meridian",
@@ -24,8 +24,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Deep Reservoir — increase max Path resource by PB\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible forge-body, marrow, or pressure-bearing breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible fire, metal, furnace, or qi circulation breakthrough checks; −PB to incompatible Ice or Dreams breakthrough checks\n- **Foundation Shape:** Focused — furnace, metal, body-as-cauldron, Jade Furnace Meridian, Furnace Heart Record, Sword Bones.\n\nAn integrated Body + Qi furnace route with unequal resource pressure.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1017",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1019",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "sword_bones_v0_2B",
       "foundation_name": "Sword Bones",
@@ -42,8 +42,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Deep Reservoir — increase max Path resource by PB\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible forge-body, marrow, or pressure-bearing breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible fire, metal, furnace, or qi circulation breakthrough checks; −PB to incompatible Ice or Dreams breakthrough checks\n- **Foundation Shape:** Focused — furnace, metal, body-as-cauldron, Jade Furnace Meridian, Furnace Heart Record, Sword Bones.\n\nAn integrated Body + Qi furnace route with unequal resource pressure.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1017",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1019",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "furnace_heart_record_v0_2B",
       "foundation_name": "Furnace Heart Record",
@@ -60,8 +60,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Spirit Awakening Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible bone, oath, guardian, or ancestral duty breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible ancestor spirits, ghosts, memory, or lantern rites breakthrough checks; −PB to incompatible Unmaking breakthrough checks\n- **Foundation Shape:** Focused — Beast-Echo Marrow, Iron Oath Skin, Empty Bowl Soul Anchor, Dream-Mirror Soul Anchor; strained with foundations that reject ancestor contact.\n\nAn integrated Body + Spirit covenant built on ancestry and embodied duty.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1030",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1032",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR",
       "foundation_name": "Empty Bowl Soul Anchor",
@@ -78,8 +78,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Spirit Awakening Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible bone, oath, guardian, or ancestral duty breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible ancestor spirits, ghosts, memory, or lantern rites breakthrough checks; −PB to incompatible Unmaking breakthrough checks\n- **Foundation Shape:** Focused — Beast-Echo Marrow, Iron Oath Skin, Empty Bowl Soul Anchor, Dream-Mirror Soul Anchor; strained with foundations that reject ancestor contact.\n\nAn integrated Body + Spirit covenant built on ancestry and embodied duty.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1030",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1032",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "dream_mirror_soul_anchor_v0_2B",
       "foundation_name": "Dream-Mirror Soul Anchor",
@@ -96,8 +96,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Spirit Awakening Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible bone, oath, guardian, or ancestral duty breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible ancestor spirits, ghosts, memory, or lantern rites breakthrough checks; −PB to incompatible Unmaking breakthrough checks\n- **Foundation Shape:** Focused — Beast-Echo Marrow, Iron Oath Skin, Empty Bowl Soul Anchor, Dream-Mirror Soul Anchor; strained with foundations that reject ancestor contact.\n\nAn integrated Body + Spirit covenant built on ancestry and embodied duty.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1030",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1032",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "iron_oath_skin_v0_2B",
       "foundation_name": "Iron Oath Skin",
@@ -114,8 +114,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Spirit Awakening Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible bone, oath, guardian, or ancestral duty breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible ancestor spirits, ghosts, memory, or lantern rites breakthrough checks; −PB to incompatible Unmaking breakthrough checks\n- **Foundation Shape:** Focused — Beast-Echo Marrow, Iron Oath Skin, Empty Bowl Soul Anchor, Dream-Mirror Soul Anchor; strained with foundations that reject ancestor contact.\n\nAn integrated Body + Spirit covenant built on ancestry and embodied duty.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1030",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1032",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "beast_echo_marrow_v0_2A",
       "foundation_name": "Beast-Echo Marrow",
@@ -132,8 +132,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible clean circulation, water, glass, or reflection breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Stable — +PB to compatible dream, illusion, truth, or self-reflection breakthrough checks\n- **Foundation Shape:** Focused — Origin-Spirit Body, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor, Glass Heart Meridian.\n\nAn integrated Qi + Spirit scripture centered on reflection and truthful milestones.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1043",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1045",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "origin_spirit_body_v0_2B",
       "foundation_name": "Origin-Spirit Body",
@@ -150,8 +150,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible clean circulation, water, glass, or reflection breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Stable — +PB to compatible dream, illusion, truth, or self-reflection breakthrough checks\n- **Foundation Shape:** Focused — Origin-Spirit Body, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor, Glass Heart Meridian.\n\nAn integrated Qi + Spirit scripture centered on reflection and truthful milestones.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1043",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1045",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "moon_mirror_still_water_v0_2B",
       "foundation_name": "Moon-Mirror Still-Water",
@@ -168,8 +168,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible clean circulation, water, glass, or reflection breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Stable — +PB to compatible dream, illusion, truth, or self-reflection breakthrough checks\n- **Foundation Shape:** Focused — Origin-Spirit Body, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor, Glass Heart Meridian.\n\nAn integrated Qi + Spirit scripture centered on reflection and truthful milestones.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1043",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1045",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "dream_mirror_soul_anchor_v0_2B",
       "foundation_name": "Dream-Mirror Soul Anchor",
@@ -186,8 +186,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible clean circulation, water, glass, or reflection breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Stable — +PB to compatible dream, illusion, truth, or self-reflection breakthrough checks\n- **Foundation Shape:** Focused — Origin-Spirit Body, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor, Glass Heart Meridian.\n\nAn integrated Qi + Spirit scripture centered on reflection and truthful milestones.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1043",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1045",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "glass_heart_meridian_v0_2A",
       "foundation_name": "Glass Heart Meridian",
@@ -204,8 +204,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Severe — +2 × PB to compatible body integrity or burden-bearing breakthrough checks; −2 × PB to incompatible breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Severe — +2 × PB to compatible clean circulation or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible soul integrity or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks\n- **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Ancient Desolate Sacred Body, Heavenly Body, or Ash-Born Remnant Core.\n\nA severe triple-orthodox route whose burden is greater than its breadth.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1078",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1080",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "ancient_desolate_sacred_body_v0_2C",
       "foundation_name": "Ancient Desolate Sacred Body",
@@ -222,8 +222,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Severe — +2 × PB to compatible body integrity or burden-bearing breakthrough checks; −2 × PB to incompatible breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Severe — +2 × PB to compatible clean circulation or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible soul integrity or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks\n- **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Ancient Desolate Sacred Body, Heavenly Body, or Ash-Born Remnant Core.\n\nA severe triple-orthodox route whose burden is greater than its breadth.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1078",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1080",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "heavenly_body_v0_2F",
       "foundation_name": "Heavenly Body",
@@ -240,8 +240,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Severe — +2 × PB to compatible body integrity or burden-bearing breakthrough checks; −2 × PB to incompatible breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Severe — +2 × PB to compatible clean circulation or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible soul integrity or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks\n- **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Ancient Desolate Sacred Body, Heavenly Body, or Ash-Born Remnant Core.\n\nA severe triple-orthodox route whose burden is greater than its breadth.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1078",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1080",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "ash_born_remnant_core_v0_2B",
       "foundation_name": "Ash-Born Remnant Core",
@@ -258,8 +258,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Corrective — +PB to breakthrough checks for damaged meridians, wrong-route circulation, Foundation repair, or transition stabilization\n- **Foundation Shape:** Corrective — Mud Lotus Dantian, Glass Heart Meridian, Jade Furnace Meridian, Origin-Spirit Body where the printed repair/challenge route applies.\n\nA fail-closed transitional Method that redirects future advancement into Qi without erasing history.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#298",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#300",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "origin_spirit_body_v0_2B",
       "foundation_name": "Origin-Spirit Body",
@@ -276,8 +276,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Corrective — +PB to breakthrough checks for damaged meridians, wrong-route circulation, Foundation repair, or transition stabilization\n- **Foundation Shape:** Corrective — Mud Lotus Dantian, Glass Heart Meridian, Jade Furnace Meridian, Origin-Spirit Body where the printed repair/challenge route applies.\n\nA fail-closed transitional Method that redirects future advancement into Qi without erasing history.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#298",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#300",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "jade_furnace_meridian_v0_2B",
       "foundation_name": "Jade Furnace Meridian",
@@ -294,8 +294,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Corrective — +PB to breakthrough checks for damaged meridians, wrong-route circulation, Foundation repair, or transition stabilization\n- **Foundation Shape:** Corrective — Mud Lotus Dantian, Glass Heart Meridian, Jade Furnace Meridian, Origin-Spirit Body where the printed repair/challenge route applies.\n\nA fail-closed transitional Method that redirects future advancement into Qi without erasing history.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#298",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#300",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "mud_lotus_dantian_v0_2A",
       "foundation_name": "Mud Lotus Dantian",
@@ -312,8 +312,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Corrective — +PB to breakthrough checks for damaged meridians, wrong-route circulation, Foundation repair, or transition stabilization\n- **Foundation Shape:** Corrective — Mud Lotus Dantian, Glass Heart Meridian, Jade Furnace Meridian, Origin-Spirit Body where the printed repair/challenge route applies.\n\nA fail-closed transitional Method that redirects future advancement into Qi without erasing history.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#298",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#300",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "glass_heart_meridian_v0_2A",
       "foundation_name": "Glass Heart Meridian",
@@ -330,8 +330,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible light body, survival, or guarded travel breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Corrective — +PB to breakthrough checks for haunting, grief, night watch, or spirit contact\n- **Foundation Shape:** Compatible — Weak Reed Tendons, Iron Oath Skin, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor.\n\nA setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1056",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1058",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "moon_mirror_still_water_v0_2B",
       "foundation_name": "Moon-Mirror Still-Water",
@@ -348,8 +348,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible light body, survival, or guarded travel breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Corrective — +PB to breakthrough checks for haunting, grief, night watch, or spirit contact\n- **Foundation Shape:** Compatible — Weak Reed Tendons, Iron Oath Skin, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor.\n\nA setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1056",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1058",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "weak_reed_tendons_v0_2B",
       "foundation_name": "Weak Reed Tendons",
@@ -366,8 +366,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible light body, survival, or guarded travel breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Corrective — +PB to breakthrough checks for haunting, grief, night watch, or spirit contact\n- **Foundation Shape:** Compatible — Weak Reed Tendons, Iron Oath Skin, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor.\n\nA setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1056",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1058",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "dream_mirror_soul_anchor_v0_2B",
       "foundation_name": "Dream-Mirror Soul Anchor",
@@ -384,8 +384,8 @@
       "evidence": {
         "direct_quote": "- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible light body, survival, or guarded travel breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Corrective — +PB to breakthrough checks for haunting, grief, night watch, or spirit contact\n- **Foundation Shape:** Compatible — Weak Reed Tendons, Iron Oath Skin, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor.\n\nA setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1056",
-        "source_parent_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1058",
+        "source_parent_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
       },
       "foundation_id": "iron_oath_skin_v0_2B",
       "foundation_name": "Iron Oath Skin",

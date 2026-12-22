@@ -1,8 +1,5 @@
 {
  "features": {
-  "TAL_BARRAGE_MARTIAL_FOCUS": {
-   "status": "applied"
-  },
   "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#mixed_barrage": {
    "status": "applied"
   },

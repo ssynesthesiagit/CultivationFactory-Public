@@ -9,9 +9,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 65,
-    "end_line": 65,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 68,
+    "end_line": 68,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "65cc5a63a429989766034368ae4669f66672dd76e77f57deb8ae4a514b0f22f4"
    },
    "activation": {
@@ -34,7 +34,7 @@
    "effects": [
     {
      "type": "iron_open_hand",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:65"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:68"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -67,9 +67,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 48,
-    "end_line": 48,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 51,
+    "end_line": 51,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "7747a9ade26b460be5e4c3a75109d7805486895c97af143fb0673b894cdfd93e"
    },
    "activation": {
@@ -111,7 +111,7 @@
     "effects": [
      {
       "type": "iron_elbow_space",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:48"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:51"
      }
     ],
     "options": []
@@ -126,10 +126,10 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 122,
-    "end_line": 122,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
-    "text_sha256": "fe2e789b0b153f3457815251f21126468483251f0d068f7da504a56321d91338"
+    "line": 126,
+    "end_line": 126,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
+    "text_sha256": "be3b1ee7df278dfa62ef9eb87f49b7809bac550d24117a52df3fe86c01e323d0"
    },
    "activation": {
     "economy": "action",
@@ -156,7 +156,7 @@
      "type": "iron_diagnosis",
      "range_ft": 30,
      "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:122"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:126"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -166,7 +166,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "fe2e789b0b153f3457815251f21126468483251f0d068f7da504a56321d91338"
+   "text_sha256": "be3b1ee7df278dfa62ef9eb87f49b7809bac550d24117a52df3fe86c01e323d0"
   },
   "tianxia.talent.iron_fist.tiger_crane_alternation_sequence": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -176,9 +176,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 117,
-    "end_line": 117,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 121,
+    "end_line": 121,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "3eb3f70c5236f332b63eab5810e69ce6a293a0bb41adcafee053839eea169e3a"
    },
    "activation": {
@@ -202,7 +202,7 @@
     {
      "type": "iron_fist_rider",
      "kind": "alternation",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:117"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:121"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -223,9 +223,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 137,
-    "end_line": 137,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 141,
+    "end_line": 141,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "9f3307b03a92b73994a5656c8f91ada7b72e82903664a8c2cba2df39468c27ef"
    },
    "activation": {
@@ -257,13 +257,13 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:137",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:141",
      "origin": "model_v2"
     },
     {
      "type": "iron_fist_rider",
      "kind": "world_body",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:137"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:141"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -283,9 +283,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 139,
-    "end_line": 139,
-    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "line": 143,
+    "end_line": 143,
+    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
     "text_sha256": "b963a4dfc08e57f7dd7a6ac942d966d454032ed5756c27fce3e454ce784740e4"
    },
    "activation": {
@@ -309,7 +309,7 @@
     {
      "type": "iron_fist_rider",
      "kind": "heaven_clinch",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:139"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:143"
     }
    ],
    "coverage": "FULL",
@@ -388,21 +388,6 @@
    "text_sha256": "cb7b9a54bc40d2f4054603542d60be30ff7dbfa32d23af6b3710bd1bb157d44b",
    "effects": [
     {
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:81",
-     "on_fail": [
-      {
-       "condition": "prone",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:81",
-       "type": "condition"
-      }
-     ],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
-    },
-    {
      "ability": "none",
      "applies_to": "target",
      "condition": "none",
@@ -419,28 +404,72 @@
      },
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:81",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
      "flat": 0,
      "formula": "none",
      "on": "",
      "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
+     "origin": "model_v2",
+     "type": "extra_damage",
+     "dice_by_cl": [
+      [
+       5,
+       9,
+       2,
+       6
+      ],
+      [
+       10,
+       14,
+       3,
+       6
+      ],
+      [
+       15,
+       20,
+       4,
+       6
+      ]
+     ]
     },
     {
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:81",
-     "on_fail": [
+     "effects": [
       {
-       "condition": "prone",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:81",
-       "type": "condition"
+       "ability": "str",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_fail": [
+        {
+         "ability": "none",
+         "applies_to": "target",
+         "condition": "prone",
+         "damage_types": [],
+         "distance_ft": 0,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "origin": "model_v2",
+         "type": "condition"
+        }
+       ],
+       "on_success": [],
+       "origin": "model_v2",
+       "type": "save"
       }
      ],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
+     "mark": "Opened",
+     "origin": "structure",
+     "type": "if_marked"
     }
    ],
    "modifier": {
@@ -462,13 +491,33 @@
       },
       "distance_ft": 0,
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:81",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
       "flat": 0,
       "formula": "none",
       "on": "",
       "on_hit_bonus": null,
       "origin": "model_v2",
-      "type": "extra_damage"
+      "type": "extra_damage",
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        20,
+        4,
+        6
+       ]
+      ]
      },
      {
       "effects": [
@@ -479,7 +528,7 @@
         "damage_types": [],
         "distance_ft": 0,
         "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:81",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
         "flat": 0,
         "formula": "none",
         "on": "",
@@ -491,7 +540,7 @@
           "damage_types": [],
           "distance_ft": 0,
           "duration": "instant",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:81",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
           "flat": 0,
           "formula": "none",
           "on": "",
@@ -504,7 +553,7 @@
         "type": "save"
        }
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:81",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
       "mark": "Opened",
       "origin": "structure",
       "type": "if_marked"
@@ -512,7 +561,7 @@
     ],
     "group": "",
     "limit": "none",
-    "optional": false,
+    "optional": true,
     "precondition": "fall at least 10 feet, jump down, or descend from a higher space",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
@@ -553,7 +602,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:113",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:116",
      "origin": "model_v2"
     },
     {
@@ -579,7 +628,7 @@
      "distance_ft": 0,
      "on": "saving throws against being knocked Prone",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:113",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:116",
      "origin": "model_v2"
     },
     {
@@ -595,7 +644,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:113",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:116",
      "origin": "model_v2"
     },
     {
@@ -613,7 +662,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:113",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:116",
      "origin": "model"
     }
    ],
@@ -646,7 +695,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:61",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:64",
      "origin": "model_v2"
     },
     {
@@ -662,7 +711,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:61",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:64",
      "origin": "model_v2"
     },
     {
@@ -678,7 +727,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:61",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:64",
      "origin": "model"
     }
    ],
@@ -714,7 +763,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:63",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:66",
      "origin": "model"
     }
    ],
@@ -816,19 +865,19 @@
      "type": "iron_fist_rider",
      "kind": "sovereign_counterstrike",
      "bodily_martial_effect": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:128",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:132",
      "origin": "riders_lane2"
     },
     {
      "type": "iron_fist_rider",
      "kind": "sovereign_forms",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:128",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:132",
      "origin": "riders_lane2"
     },
     {
      "type": "iron_fist_rider",
      "kind": "sovereign_insight",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:128",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:132",
      "origin": "riders_lane2"
     },
     {
@@ -847,7 +896,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:128",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:132",
      "origin": "model_v2"
     },
     {
@@ -1049,7 +1098,7 @@
    "automation_coverage": "FULL"
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overcommit_step": {
-   "text_sha256": "a5451a6f47e0a9605c790190114fc0468fa94478e9b5a2a9c04185e088ab7963",
+   "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
    "effects": [
     {
      "type": "reaction_denied",
@@ -1085,7 +1134,7 @@
    "free": true
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overgrown_recovery": {
-   "text_sha256": "a5451a6f47e0a9605c790190114fc0468fa94478e9b5a2a9c04185e088ab7963",
+   "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
    "effects": [
     {
      "type": "next_damage_taken_bonus",
@@ -1122,7 +1171,7 @@
    "free": true
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overexpose": {
-   "text_sha256": "a5451a6f47e0a9605c790190114fc0468fa94478e9b5a2a9c04185e088ab7963",
+   "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
    "effects": [
     {
      "type": "exposed",
@@ -1158,7 +1207,7 @@
    "free": true
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overstrain_technique": {
-   "text_sha256": "a5451a6f47e0a9605c790190114fc0468fa94478e9b5a2a9c04185e088ab7963",
+   "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
    "effects": [
     {
      "type": "overstrain_watch",
@@ -1192,6 +1241,173 @@
     "concentration": false
    },
    "free": true
+  },
+  "TAL_YANG_KINDLED_RESPONSES#complete_force": {
+   "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 1,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       6
+      ],
+      [
+       5,
+       10,
+       2,
+       6
+      ],
+      [
+       11,
+       16,
+       3,
+       6
+      ],
+      [
+       17,
+       20,
+       4,
+       6
+      ]
+     ],
+     "formula": "key_ability_modifier",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
+     "origin": "reviewed"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Kindled Mark",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "After you hit a hostile creature",
+    "requirement": null,
+    "source": "split"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "free": true
+  },
+  "TAL_YANG_OVERKINDLED_RESPONSES#overheat_force": {
+   "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "attacker",
+     "dice": {
+      "count": 1,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       6
+      ],
+      [
+       5,
+       10,
+       2,
+       6
+      ],
+      [
+       11,
+       16,
+       3,
+       6
+      ],
+      [
+       17,
+       20,
+       4,
+       6
+      ]
+     ],
+     "formula": "key_ability_modifier",
+     "damage_types": [
+      "fire",
+      "radiant"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
+     "origin": "reviewed"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Overkindled Mark",
+     "applies_to": "attacker",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "When a creature bearing your Overkindled Mark makes an attack roll against you",
+    "requirement": null,
+    "source": "split"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "free": true
+  },
+  "YIN_BASE_RECEIVE_OVEREXTENSION#receive_overextension": {
+   "text_sha256": "0a118bff3e8636bc67a462071bc737b5343b5eff660f6e0f677398f4fe9a0c23",
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Waning Mark",
+     "applies_to": "attacker",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:35",
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     },
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When a creature within 60 feet hits you or an ally with an attack",
+    "requirement": null,
+    "source": "split"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   }
   }
  }
 }

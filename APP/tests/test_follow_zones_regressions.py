@@ -44,11 +44,14 @@ from tests.tabletop_support import LEFT as _H6_LEFT, RIGHT as _H6_RIGHT, table_f
 from tests.worker2_support import FOE as _W2_FOE, OWNER as _W2_OWNER, candidate, fixture as _w2_fixture, reload as _w2_reload, sealed_native_attack, settle, turn as _w2_turn
 
 GRAVITY = "tianxia.talent.gravity.gravity_domain"
-INK = "tianxia.talent.ink.ink_domain"
+INK = "tianxia.talent.ink.ink_domain#ink_domain"
 ELEGANCE = "tianxia.talent.beauty.aura_of_unapproachable_elegance_jewel_mind_reflection#aura_of_unapproachable_elegance"
 RIDER_PACKAGE = "BEASTMASTERY_BASE_RIDER_PACKAGE"
 RUN_DOWN = "tianxia.talent.beastmastery.run_down_skirmish_rider"
 ASHFALL = "ASH_BASE_ASHFALL"
+# A rule on moving more than ten feet through the ground, laid on Ashfall's terrain by the four tests on that mark.
+THROUGH = {"who": "hostile", "min_ft": 10, "ability": "CON", "on_fail": [
+    {"type": "condition", "condition": "reaction_denied", "applies_to": "target", "expires_on": "START_OF_TARGET_NEXT_TURN"}]}
 CRUSHING = "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts"
 REVIEWED = Path(ROOT) / "authority" / "typed_mechanics" / "reviewed_final.d"
 
@@ -70,6 +73,15 @@ def mounted(tmp_path, owner_talents, *, positions, foe_talents=(), seed, wide=Fa
         tmp_path, list(owner_talents) + [RIDER_PACKAGE], foe_talents=list(foe_talents),
         positions=positions, seed=seed, wide=wide)
     return combat, table, mid, commit
+
+
+def ten_foot_ground(tmp_path, monkeypatch):
+    """Ashfall's ground with the rule THROUGH, in a rules file of the test's own."""
+    rules = zones.terrain_rules()
+    rules["terrains"]["ash terrain"]["move_through"] = THROUGH
+    path = tmp_path / "terrain_rules.json"
+    path.write_text(json.dumps(rules), encoding="utf-8")
+    monkeypatch.setattr(zones, "RULES_PATH", path)
 
 
 def turn_to(table, mid, commit, actor_id):
@@ -447,11 +459,11 @@ def test_forced_fall_from_outside_fires_the_hostile_zone_entry(tmp_path, monkeyp
     assert any(c.condition_id == mounts.PRONE for c in rider.conditions.values())
 
 
-def test_walking_then_willingly_dismounting_past_the_mark_asks_the_terrain_save(tmp_path):
-    """Ash Terrain: "moving more than 10 feet through" it makes a Constitution save, and the distance
-    is read from the walk the creature chose.  Ten feet of walking plus the five feet of a dismount is
+def test_walking_then_willingly_dismounting_past_the_mark_asks_the_terrain_save(tmp_path, monkeypatch):
+    """Terrain with a save for moving more than 10 feet through it: the distance is read from the walk the creature chose.  Ten feet of walking plus the five feet of a dismount is
     more than ten, so the save is asked -- which it was not while a dismount was filed as forced
     movement (MMX64).  "During your move, you can ... dismount" is ordinary movement."""
+    ten_foot_ground(tmp_path, monkeypatch)
     combat, table, mid, commit = mounted(tmp_path, [], positions=SOUTH,
                                          foe_talents=[ASHFALL], seed="MMX64-DISMOUNT-THRESHOLD")
     turn_to(table, mid, commit, FOE)
@@ -477,9 +489,10 @@ def test_walking_then_willingly_dismounting_past_the_mark_asks_the_terrain_save(
         "and it is the dismount's own five feet that carried the day past the mark"
 
 
-def test_a_willing_dismount_short_of_the_mark_does_not_ask_the_save(tmp_path):
+def test_a_willing_dismount_short_of_the_mark_does_not_ask_the_save(tmp_path, monkeypatch):
     """The other side of that threshold, so the test above is about the mark and not about dismounting:
     five feet of walking plus five feet of dismounting is ten feet, and ten is not *more than* ten."""
+    ten_foot_ground(tmp_path, monkeypatch)
     combat, table, mid, commit = mounted(tmp_path, [], positions=SOUTH,
                                          foe_talents=[ASHFALL], seed="MMX64-DISMOUNT-UNDER")
     turn_to(table, mid, commit, FOE)
@@ -495,11 +508,12 @@ def test_a_willing_dismount_short_of_the_mark_does_not_ask_the_save(tmp_path):
     assert not moments(reloaded, "move_through", OWNER), "ten feet through Ash Terrain is not more than ten"
 
 
-def test_willingly_mounting_past_the_mark_asks_the_terrain_save(tmp_path):
+def test_willingly_mounting_past_the_mark_asks_the_terrain_save(tmp_path, monkeypatch):
     """The same mark, reached the other way round, for the other willing step.  Five feet of walking
     plus the five feet of a dismount is ten feet and asks nothing; stepping back into the saddle is a
     fifth foot of movement the rider chose, which carries the day past ten.  Mounting is "During your
     move, you can mount a creature that is within 5 feet of you" -- ordinary movement (MMX64)."""
+    ten_foot_ground(tmp_path, monkeypatch)
     combat, table, mid, commit = mounted(tmp_path, [], positions=SOUTH,
                                          foe_talents=[ASHFALL], seed="MMX64-MOUNT-THRESHOLD")
     turn_to(table, mid, commit, FOE)
@@ -526,8 +540,8 @@ def test_willingly_mounting_past_the_mark_asks_the_terrain_save(tmp_path):
 
 
 def test_a_rider_thrown_off_a_prone_mount_lands_in_terrain_without_being_offered_the_save(tmp_path, monkeypatch):
-    """The other half of the printed line, and the twin of the dismount test above.  Ash Terrain asks
-    its save for movement "more than 10 feet through" that the creature chose.  A rider walks ten feet
+    """The other half of the printed line, and the twin of the dismount test above.  The ground
+    asks its save for movement of more than 10 feet that the creature chose.  A rider walks ten feet
     through it and is then thrown off a mount knocked Prone: the fall is five more feet of the same
     turn, into the same ground, and it is not movement the rider chose, so it does not carry the day
     past the mark and the save is not offered.  File that fall as willing and the test fails, which is
@@ -538,6 +552,7 @@ def test_a_rider_thrown_off_a_prone_mount_lands_in_terrain_without_being_offered
     set up the conditions they need, so the throw is the mount rules' own reaction."""
     from tests.tabletop_support import HOLD, on_hold
 
+    ten_foot_ground(tmp_path, monkeypatch)
     combat, table, mid, commit = mounted(tmp_path, [], positions=SOUTH,
                                          foe_talents=[ASHFALL], seed="MMX64-FORCED-THROUGH")
     turn_to(table, mid, commit, FOE)

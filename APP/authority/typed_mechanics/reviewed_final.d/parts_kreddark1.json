@@ -2,7 +2,7 @@
   "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
   "mechanics": {
     "tianxia.talent.dark.pure_darkness_pitch_black#pitch_black": {
-      "text_sha256": "3fc21861ff4a0fc8b014550f16d7b0148bf048c6baefadbbc3b4068cb274778e",
+      "text_sha256": "ada9d24d8e9f1876a09c4dd87da6c49ecc810e81c78171d866aae2d92bf703bd",
       "modifier": null,
       "effects": [],
       "cost": [

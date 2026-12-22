@@ -38,6 +38,7 @@ Hurl a dense sphere of incandescent stone at one creature or object (ranged **Cu
 - **Foundation (CL 5–9):** `2d10 + key mod` Fire or Bludgeoning
 - **Core Formation (CL 10–14):** `3d10 + key mod` Fire or Bludgeoning
 - **Nascent Soul (CL 15–19):** `4d10 + key mod` Fire or Bludgeoning
+- **Immortal (CL 20):** `4d10 + key mod` Fire or Bludgeoning
 - **Molten Splash:** On a hit, the target's 5-foot square becomes **Molten Terrain** until the end of your next turn (and you may spend **1 CP** to splatter a second adjacent enemy for `PB` Fire damage).
 
 ---
@@ -64,12 +65,12 @@ Hurl a dense sphere of incandescent stone at one creature or object (ranged **Cu
 
 ### Volcanic Control & Siege Arts
 **Prerequisite:** CL 5+
-- **Lava Wall (Action, 90 ft, 40 ft long × 10 ft high × 5 ft thick, Conc 1 min, 3 CP):** Raise a glowing wall of magma; a creature that enters the wall for the first time on a turn, starts its turn inside, or ends its turn within 5 feet of it makes a Dexterity save or takes **`4d8` Fire + `2d8` Bludgeoning damage** (half on save). Cool it with *Shape the Crust* into solid stone/obsidian (AC 16, `15 × CL` HP).
+- **Lava Wall (Action, 90 ft, 40 ft long × 10 ft high × 5 ft thick, Conc 1 min, 3 CP):** Raise an opaque glowing wall of magma that blocks sight; a creature that enters the wall for the first time on a turn, starts its turn inside, or ends its turn within 5 feet of it makes a Dexterity save or takes **`4d8` Fire + `2d8` Bludgeoning damage** (half on save). Cool it with *Shape the Crust* into solid stone/obsidian (AC 16, `15 × CL` HP).
 - **Obsidian Cage (Action, 60 ft, Conc 1 min, 3 CP):** Surround one grounded creature in erupting volcanic glass spires: Dex save or **Restrained** inside a cage (AC 16, `10 × CL` HP; Action Strength check vs your Save DC to break free), taking **`1d8` Slashing damage** at the start of each of its turns while Restrained inside.
 - **Eruption Strike (1/turn when you hit with *Magma Glob*, a melee attack, or a Magma attack roll; 2 CP):** Add **`+3d8` Fire or Bludgeoning** (`+4d8` CL 10), knock the target **10 feet** away, and leave Molten Terrain under its feet; objects, structures, and Barriers take **double damage**.
 - **Lava Flow (Action, 60-ft line, 10 ft wide, Conc 1 min, 3 CP):** Surge a persistent river of Molten Terrain; enemies entering for the first time on a turn or starting their turn inside make a Dexterity save or take **`6d6` Fire damage** (`8d6` CL 10; half on save), are pushed **15 feet** on initial surge, and lose **10 feet of Speed** until the start of their next turn. As a **Bonus Action** on your turn, shift the flow up to **10 feet**.
 - **Furnace Mantle (Passive):** Permanent **Resistance to Fire damage** and Immunity to nonmagical heat exhaustion; once per turn, add **`+key mod`** to one Magma damage roll against a creature standing on Molten or Obsidian Terrain; and the first hostile creature that starts its turn within 5 feet of you each round takes **`PB` Fire damage** and suffers Heat Pressure until the start of its next turn.
-- **Blackglass Rampart (Action, 60 ft, 2 CP):** Raise a 20-ft curved obsidian fortress wall granting Three-Quarters Cover (`12 × CL` HP) and slashing melee attackers for `PB` damage.
+- **Blackglass Rampart (Action, 60 ft, 2 CP):** Raise a 20-ft-long × 10-ft-high × 1-ft-thick curved obsidian fortress wall granting Three-Quarters Cover (`AC 16`, `12 × CL` HP, Immune to Poison and Psychic damage) and slashing melee attackers for `PB` damage.
 
 ---
 
@@ -86,7 +87,7 @@ The earth fractures into glowing magma seams and smoking obsidian plates:
 **Prerequisite:** CL 10+
 - **Volcanic Eruption (Action, 120 ft, 25-ft radius, Conc 1 min, 6 CP):** Erupt a sustained caldera zone (turning the ground into persistent 10-minute Molten Terrain and dealing **double damage** to structures). Enemies entering for the first time on a turn or starting their turn inside make a Dexterity save: **Fail** = **`6d6` Fire + `3d6` Bludgeoning damage** (`8d6` Fire + `4d6` Bludgeoning at CL 17), knocked **Prone**, and **cannot take Reactions** until the start of their next turn; **Success** = half damage.
 - **Magma Prison (Action, 60 ft, 5 CP, Conc 1 min):** Encase a Huge or smaller creature in hardening magma: Str save or **Restrained** and takes **`2d8` Fire + `2d8` Bludgeoning damage** at the start of each of its turns while Restrained (target takes half damage and Speed 0 on initial save; repeats save at end of each turn).
-- **Lava Beast (Action, 60 ft, Conc 1 min, 5 CP):** Sculpt a Large **Magma Elemental** (`AC 16`, `10 × CL` HP, Speed 40 ft, Slam `3d8 + key mod` Fire/Bludgeoning, moves on your Bonus Action, leaves Molten Terrain); a creature that starts its turn Grappling the Lava Beast takes **`PB` Fire damage**.
+- **Lava Beast (Action, 60 ft, Conc 1 min, 5 CP):** Sculpt a Large **Magma Elemental** (`AC 16`, `10 × CL` HP, Speed 40 ft, Slam reach 5 ft, `3d8 + key mod` Fire/Bludgeoning, moves and may Slam, Grapple, Shove, or Help within 5 ft on your Bonus Action, leaves Molten Terrain); a creature that starts its turn Grappling the Lava Beast takes **`PB` Fire damage**.
 - **Obsidian Rain (Action, 120 ft, 20-ft radius, 5 CP):** Rain razor volcanic glass from overhead: Dex save (`10d8` Slashing or Piercing, half on save) + area becomes **Obsidian Terrain** for 1 minute.
 - **Mantle Breach (Action, 90 ft, 5 CP):** Tear a 40-ft-long, 10-ft-wide glowing fissure or rupture an object, structure, vehicle, temporary Barrier, exposed Formation Anchor, or 20-ft cube of ordinary terrain: targets take **`10d10` Fire or Bludgeoning damage** (enemies along a fissure get a Dex save to avoid falling 20 feet onto bubbling magma, climb DC = your Save DC). This damage **ignores ordinary hardness and Resistance from mundane materials**.
 - **Blackglass River (Action, 60-ft curving river × 15 ft wide, Conc 1 min, 5 CP):** Send a persistent curving flood of obsidian-crusted lava; enemies entering for the first time on a turn or starting their turn inside make a Dexterity save: **Fail** = **`7d6` Fire + `2d6` Slashing damage**, Speed reduced by **15 feet**, and **Restrained** until the start of their next turn; **Success** = half damage. As a **Bonus Action** on your turn, shift the river up to **10 feet**.

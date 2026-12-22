@@ -46,40 +46,35 @@
           "display_name": "Empyreal Investiture",
           "granted_at_cl": 3,
           "minimum_realm_band": "Mortal",
-          "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise",
-          "components": []
+          "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise"
         },
         {
           "canonical_id": "tianxia.subpath.qi.empyreal_administrator.feature.edict_of_shared_purpose",
           "display_name": "Edict of Shared Purpose",
           "granted_at_cl": 6,
           "minimum_realm_band": "Foundation",
-          "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise",
-          "components": []
+          "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise"
         },
         {
           "canonical_id": "tianxia.subpath.qi.empyreal_administrator.feature.court_of_duty",
           "display_name": "Court of Duty",
           "granted_at_cl": 10,
           "minimum_realm_band": "Foundation",
-          "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise",
-          "components": []
+          "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise"
         },
         {
           "canonical_id": "tianxia.subpath.qi.empyreal_administrator.feature.white_sun_judgment",
           "display_name": "White Sun Judgment",
           "granted_at_cl": 14,
           "minimum_realm_band": "Core Formation",
-          "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise",
-          "components": []
+          "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise"
         },
         {
           "canonical_id": "tianxia.subpath.qi.empyreal_administrator.feature.court_beneath_the_colorless_star",
           "display_name": "Court Beneath the Colorless Star",
           "granted_at_cl": 18,
           "minimum_realm_band": "Nascent Soul",
-          "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise",
-          "components": []
+          "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise"
         }
       ]
     }

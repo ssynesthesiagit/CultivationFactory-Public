@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.red_lotus_ash_returning_v0_2B.refined_ash_mercy_boundary": {
-   "text_sha256": "4fc8bb308149509bad19c824dc47aeac273435301fba0d78463f19fbe73c7692",
+   "text_sha256": "d99208993128a7be8a7f91bce68b29b30e2ac0139613617399e803024830f315",
    "activation": {
     "economy": "no_action",
     "trigger": "When you spend Funeral Ash and choose not to reduce a helpless or defeated creature to 0 HP.",
@@ -27,7 +27,7 @@
    }
   },
   "foundation.origin_spirit_body_v0_2B.refined_shared_circuit_memory": {
-   "text_sha256": "8d3c362074cc9fb2403313cfe479a0d0e70f85d6fef4a34ca804e9da3269df10",
+   "text_sha256": "f7130b8afd3f571778ac11c60cdd69d5f19386f9dc751504e414ca9b49f35d66",
    "activation": {
     "economy": "no_action",
     "trigger": "When Returning Source Guard or Feed the Living Circuit changes damage/failure for an ally.",
@@ -538,7 +538,7 @@
    }
   },
   "foundation.nine_bitter_heartfire_v0_2B.refined_pain_becomes_method": {
-   "text_sha256": "725d44dfbb7ba174b1aadc66f4825fa5c39274efd1cebd14fd67eb079d8417b3",
+   "text_sha256": "4eedb494e64bec11300c89c4d09b1351f3289ee088853b9ab23139e535e8cbaf",
    "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",

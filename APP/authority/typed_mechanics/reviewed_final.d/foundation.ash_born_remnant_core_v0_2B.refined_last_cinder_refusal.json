@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.ash_born_remnant_core_v0_2B.refined_last_cinder_refusal": {
-   "text_sha256": "dbdec9873d944c2cff3ea855e4cac89e38d53876589fad6161e6bfa7194fa15a",
+   "text_sha256": "d14a7817bc4ca8f50c923853f805b781416aa85546bba14e54db2afda08102f9",
    "activation": {
     "economy": "no_action",
     "requirement": null,

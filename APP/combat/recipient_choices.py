@@ -417,88 +417,9 @@ def choose_area_recipients(ctx: Any, spec: dict[str, Any]) -> None:
 
 
 def _area_choice_consequences(ctx: Any) -> str:
-    """Describe all printed consequences before choosing recipients.
+    """The ability's printed rule, read before choosing its recipients."""
+    from .loadout import rule_text
+    from .observer_information import source_of
 
-    Reviewed selectors carry their source-backed summary, including alternatives,
-    movement, marks, benefits, durations and payment. Older saved action trees
-    without it use each outcome's evidence rather than omitting unfamiliar rows.
-    """
-    typed = ctx.typed
-    ability_names = {"str": "Strength", "dex": "Dexterity", "con": "Constitution",
-                     "int": "Intelligence", "wis": "Wisdom", "cha": "Charisma"}
-    durations = {"until_end_of_turn": "until the end of this turn",
-                 "until_end_of_your_next_turn": "until the end of your next turn",
-                 "until_start_of_next_turn": "until the start of their next turn",
-                 "until_start_of_your_next_turn": "until the start of your next turn"}
-    outcomes: list[str] = []
-    summaries: list[str] = []
-    glossary: list[str] = []
-    def walk(value: Any) -> None:
-        if isinstance(value, dict):
-            if value.get("type") == "rider_choose_area_recipients" and value.get("summary"):
-                summaries.append(str(value["summary"]))
-                glossary.extend(str(entry) for entry in value.get("glossary") or [])
-            if value.get("type") == "save":
-                save_name = ability_names.get(str(value.get("ability") or "").lower())
-                if save_name:
-                    outcomes.append(f"Each selected creature makes a {save_name} saving throw")
-                for key, lead in (("on_fail", "On a failure"), ("on_success", "On a success")):
-                    for effect_row in value.get(key) or []:
-                        if not isinstance(effect_row, dict):
-                            continue
-                        condition = str(effect_row.get("condition") or "").replace("_", " ")
-                        duration_value = effect_row.get("duration") or ""
-                        if isinstance(duration_value, dict):
-                            duration_value = duration_value.get("kind") or ""
-                        duration = durations.get(str(duration_value))
-                        evidence = str(effect_row.get("evidence") or "").strip()
-                        if evidence:
-                            consequence = evidence
-                        elif effect_row.get("type") == "half_damage":
-                            consequence = "creatures take half damage"
-                        elif effect_row.get("type") == "damage":
-                            dice = effect_row.get("dice") or {}
-                            amount = (f"{dice.get('count')}d{dice.get('sides')}" if dice.get("count") and dice.get("sides")
-                                      else str(effect_row.get("flat") or effect_row.get("formula") or "the stated"))
-                            kinds = " or ".join(str(kind).title() for kind in effect_row.get("damage_types") or [])
-                            consequence = f"creatures take {amount} {kinds} damage"
-                        elif effect_row.get("type") == "forced_movement":
-                            consequence = f"creatures move {effect_row.get('distance_ft', 0)} feet " + str(effect_row.get("on") or "")
-                        elif condition and condition != "none":
-                            consequence = f"creatures are {condition}" + (f" {duration}" if duration else "")
-                        elif effect_row.get("type") == "reaction_denied":
-                            consequence = "creatures cannot take Reactions" + (f" {duration}" if duration else "")
-                        else:
-                            consequence = str(effect_row.get("label") or "")
-                            if not consequence:
-                                continue
-                        if duration and duration not in consequence:
-                            consequence += f" ({duration})"
-                        outcomes.append(f"{lead}, {consequence}")
-            for child in value.values():
-                walk(child)
-        elif isinstance(value, list):
-            for child in value:
-                walk(child)
-    walk(typed.get("effects") or [])
-    if summaries:
-        reading = " ".join(dict.fromkeys(summaries))
-        if "CP" in reading:
-            glossary.append("CP means Cultivation Points, your technique resource.")
-        if "Stamina" in reading:
-            glossary.append("Stamina is the resource you spend on martial techniques.")
-        # A small printed progression table reads as sentences inside a prompt.
-        reading = re.sub(r"\| Cultivation Level \| Damage \| \| --- \| --- \| \| 1-10 \| 2d6 \| \| 11-16 \| 3d6 \| \| 17-20 \| 4d6 \|",
-                         "Damage: 2d6 at Cultivation Levels 1–10, 3d6 at 11–16, and 4d6 at 17–20.", reading)
-        return reading + " " + " ".join(dict.fromkeys(glossary))
-    # Each node may be reached through multiple typed wrappers; retain the
-    # order while removing duplicate summaries.
-    outcomes = list(dict.fromkeys(outcomes))
-    resource_names = {"resource:core.qi": "Cultivation Points", "resource:core.stamina": "Stamina",
-                      "resource:core.resonance": "Resonance"}
-    costs = [f"{int(amount)} {resource_names.get(resource, resource.rsplit('.', 1)[-1].replace('_', ' ').title())}"
-             for resource, amount in getattr(ctx.action, "costs", ()) if int(amount)]
-    parts = ["; ".join(outcomes)] if outcomes else []
-    if costs:
-        parts.append("Cost: " + " and ".join(costs) + ".")
-    return ". ".join(parts) + ("." if parts and not parts[-1].endswith(".") else "")
+    text = rule_text(source_of(ctx.action))
+    return text + (" CP means Cultivation Points, your technique resource." if re.search(r"\bCP\b", text) else "")

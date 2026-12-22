@@ -15,6 +15,6 @@ def test_c3d_p1_api_ui_contract_includes_martial_focus_and_owner_labels():
     assert 'badge.textContent = "Ready for setup"' in javascript
     assert 'badge.textContent = "Unavailable"' in javascript
     assert 'advancedSummary.textContent = "Advanced Details"' in javascript
-    assert "select any installed <strong>combat ready</strong> primary combatants" in html.casefold()
+    assert "choose any two teams of <strong>combat ready</strong> fighters" in html.casefold()
 
 

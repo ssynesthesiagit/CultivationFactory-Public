@@ -5,40 +5,41 @@
    "text_sha256": "f0f694940759f7a88e4eb6850ebe94929f4587aa93f564d3a80d08b115460047",
    "effects": [
     {
-     "type": "sovereign_shield_soul",
+     "type": "ac_bonus",
      "applies_to": "self",
+     "flat": 4,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:103",
-     "origin": "reviewed"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:106"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing",
+      "force"
+     ],
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:106"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "prone"
+     ],
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:106"
     },
     {
      "type": "state",
      "name": "sovereign_shield_soul_incarnation",
      "duration": "one_minute",
-     "range_for": {
-      "TAL_SHIELD_COVER_ALLY": 60
-     },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:103"
     }
    ],
-   "modifier": {
-    "add_range_ft": 60,
-    "area_size_ft": 20,
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Projected Shield Face",
-     "Cover Ally",
-     "Active Defense"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -59,7 +60,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "name": "Sovereign Shield-Soul Bastion *(Absolute Defense Apex — Grounded)*"
   },
   "tianxia.talent.shield.sovereign_bastion_techniques#shield_soul_never_falls": {
@@ -555,7 +556,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#recall_spirit": {
    "text_sha256": "6e25b1aec8e2239d170a0b25bcaefb612cd0196e31aa0637c1e7482e0ca8ef87",

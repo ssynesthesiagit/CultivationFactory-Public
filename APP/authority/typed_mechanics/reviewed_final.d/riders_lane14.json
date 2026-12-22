@@ -674,7 +674,18 @@
    },
    "effects": [
     {
-     "type": "eye_domain"
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": "one_minute",
+     "origin": "reviewed"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 20,
+     "duration": "one_minute",
+     "origin": "reviewed"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -854,7 +865,7 @@
     "line": 92,
     "end_line": 92,
     "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
-    "text_sha256": "27bf398d2cb16c7112a065135cf5046841be7ecf1386547412e57a75988e8c3b"
+    "text_sha256": "006532f552bb77548d68e8ef1927e14988fc06b925ae882ad3750e1de1366c40"
    },
    "activation": {
     "economy": "passive",
@@ -886,7 +897,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "27bf398d2cb16c7112a065135cf5046841be7ecf1386547412e57a75988e8c3b"
+   "text_sha256": "006532f552bb77548d68e8ef1927e14988fc06b925ae882ad3750e1de1366c40"
   },
   "TAL_THE_HIDDEN_EYE_FAST_STEALTH": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

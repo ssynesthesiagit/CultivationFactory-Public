@@ -48,6 +48,7 @@ When a marked subject acts, spend its mark for one response:
   - *Overexpose:* When the foe tries to Hide, turn Invisible, or slip into shadow, it flashes bright—failing Stealth/obscurement until your next turn.
   - *Overcommit Step:* When the foe moves 10+ ft, push it **5 ft** farther in its movement direction or deny its **Reactions** until your next turn.
   - *Overgrown Recovery:* When the foe regains HP, gains Temp HP, or restores CP, the first damage roll against it before the start of your next turn adds **`+PB` damage**.
+  - *Overstrain Technique:* When the marked foe spends CP, uses a spell slot, activates a limited-use feature, or uses a named cultivation technique, if it uses that same named spell, Aspect talent, forged technique, creature action, or cultivation ability again before the end of its next turn, it immediately gains an **Overkindled Mark** after the repeated ability resolves.
 
 ---
 

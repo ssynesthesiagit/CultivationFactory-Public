@@ -178,7 +178,7 @@
       "source": {
         "anchor": "line:14",
         "path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-        "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5"
+        "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc"
       },
       "stage2_authority": {
         "ability_adjustment": {
@@ -736,7 +736,7 @@
   },
   "schema_version": "TianxiaFactory.TypedAuthorityPack.v1",
   "scope": "Exact C1A proof vertical slice only",
-  "seal_sha256": "7a347af85eb2845039b6ffe7f7d0201aaf1c4782242950bbfed37bbceecdc474",
+  "seal_sha256": "5c086fc559431c7daf4360938f39393e196dbf2ca0737ee88051c8c7e912a3f5",
   "source_factory_sha256": "799d1f781067bed5b2743cc12fb7cfa81fac592e8af3d098e9572ca130766b8f",
   "version": "1.0.0"
 }

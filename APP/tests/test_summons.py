@@ -101,23 +101,20 @@ def test_the_lava_beast_is_called_with_its_printed_statistics():
     _turn_of(engine, OWNER)
     _use(engine, OWNER, "tianxia.talent.magma.core_volcanic_cataclysms#lava_beast")
     assert beast.active and beast.summon["status"] == "present"
-    assert beast.armor_class == 18 and beast.maximum_hp == 70 and beast.speed_ft == 30  # AC 14+PB; HP 7xCL; Speed 30
+    assert beast.armor_class == 16 and beast.maximum_hp == 100 and beast.speed_ft == 40  # AC 16; HP 10xCL; Speed 40
     assert beast.summon["size"] == "large"
     order = engine.state.initiative_order
     assert order[order.index(OWNER) + 1] == beast.entity_id  # acts immediately after your turn
-    assert engine.grid.distance_ft(beast.position, owner.position) <= 30
+    assert engine.grid.distance_ft(beast.position, owner.position) <= 60
     owner.action_available = True
     assert not any(c.source_definition_id.endswith("tianxia.talent.magma.core_volcanic_cataclysms#lava_beast") for c in engine.legal_candidates())  # only one at a time: already out
     slam = next(row for row in engine.action_catalog.values()
-               if row.owner_id == beast.entity_id and row.display_name == "Molten Slam")
-    assert slam.range_ft == 10
-    assert typed_reactions.defend(engine, beast, 20, "FIRE", "test:fire", FOE) == 0  # Immunity: Fire, Poison, Psychic
-    assert typed_reactions.defend(engine, beast, 20, "PSYCHIC", "test:psychic", FOE) == 0
-    from types import SimpleNamespace
-    engine.action_catalog["test:mundane_club"] = SimpleNamespace(parameters={"typed": {"effects": [{"type": "attack", "attack_kind": "weapon"}], "mundane": True}})
-    engine.action_catalog["test:flaming_club"] = SimpleNamespace(parameters={"typed": {"effects": [{"type": "attack", "attack_kind": "weapon"}], "mundane": False}})
-    assert typed_reactions.defend(engine, beast, 20, "BLUDGEONING", "test:mundane_club", FOE) == 10  # Resistance to nonmagical Bludgeoning, Piercing, Slashing
-    assert typed_reactions.defend(engine, beast, 20, "BLUDGEONING", "test:flaming_club", FOE) == 20  # a magical source is not held back
+               if row.owner_id == beast.entity_id and row.display_name == "Slam")
+    assert slam.parameters["typed"]["weapon"]["damage"] == {"count": 3, "sides": 8, "modifier": 2}  # 3d8 + key modifier
+    for kind in ("FIRE", "PSYCHIC", "BLUDGEONING"):  # the printed block names no Immunity and no Resistance
+        assert typed_reactions.defend(engine, beast, 20, kind, "test:hit", FOE) == 20
+
+
 def test_the_shadow_doppelganger_twin_is_summoned_with_its_printed_stats():
     # OLDDATAODRC13F1 (review finding 3): the printed twin (61_shadow.md:91 -- AC 15,
     # HP 5 x CL, Speed 35, Bonus Action command) is a real summons.json source and
@@ -186,17 +183,19 @@ def test_servants_are_immune_to_fear_and_the_lantern_is_not_armour():
     assert lantern.parameters.get("inert")  # nothing to fight with: left to a player, not the AI
 
 
-def test_a_formation_below_half_uses_its_weaker_assault():
+def test_a_formation_below_half_keeps_its_printed_assault():
     engine = _engine(["tianxia.talent.ink.ten_thousand_illustrated_soldiers"], painted_formation=1)
     formation = summons.owned_by(engine, OWNER)[0]
+    strike = next(a for a in engine.action_catalog.values() if a.owner_id == formation.entity_id and a.source_definition_id.endswith(".attack0"))
+    assert strike.parameters["typed"]["weapon"]["damage"] == {"count": 4, "sides": 10, "modifier": 2}  # 4d10 + key modifier
     foe = engine.state.actors[FOE]
-    foe.position = Position(x=formation.position.x + 1, y=formation.position.y)
+    foe.position = Position(x=formation.position.x + engine._footprint(formation).width_cells, y=formation.position.y)
     engine.state.current_actor_id = formation.entity_id
     formation.action_available = True
     attacks = lambda: {c.source_definition_id.rsplit(".", 1)[-1] for c in engine.legal_candidates() if "attack" in c.source_definition_id}  # noqa: E731
     assert attacks() == {"attack0"}
     formation.current_hp = formation.maximum_hp // 2
-    assert attacks() == {"weak"}
+    assert attacks() == {"attack0"}
 
 
 def test_minute_summon_duration_is_evented_and_expires_on_its_tenth_round():
@@ -306,7 +305,7 @@ def test_follow_policy_stays_when_frightened_from_approaching_owner():
 
 def test_a_tamer_gets_a_beast_that_needs_no_command():
     assert compile_character(_sheet(["tianxia.talent.beastmastery.mounted_offense"]), actor_id=OWNER)["summons"] == []  # a Rider only
-    engine = _engine(["tianxia.talent.beastmastery.beast_tamer_tamer_coercive"], beasts=["tiger"])
+    engine = _engine(["BEASTMASTERY_BASE_TAMER_PACKAGE"], beasts=["tiger"])
     beast = summons.owned_by(engine, OWNER)[0]
     assert beast.display_name == "Tiger" and beast.maximum_hp == 37 and beast.summon["command"] == "free"
     assert not any(".command." in a.source_definition_id for a in engine.action_catalog.values() if a.owner_id == OWNER)
@@ -335,7 +334,7 @@ def test_the_owner_picks_how_many_come_and_which_beasts(tmp_path):
 
     from combat.tabletop import ButtonStore, TabletopError
 
-    talents = ["tianxia.talent.beastmastery.beast_tamer_tamer_coercive", "tianxia.talent.death.corpse_servant_corpse_command"]
+    talents = ["BEASTMASTERY_BASE_TAMER_PACKAGE", "tianxia.talent.death.corpse_servant_corpse_command"]
     options = compile_character(_sheet(talents), actor_id=OWNER)["summon_options"]
     store, pid = ButtonStore(tmp_path), "0123abcd-0000"
     saved = store.save_summons(pid, {"counts": {"corpse_servant": 2}, "beasts": ["tiger", "hawk"]}, options)["summons"]

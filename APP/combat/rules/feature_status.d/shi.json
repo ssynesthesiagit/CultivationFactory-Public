@@ -4,12 +4,9 @@
     "BEASTMASTERY_BASE_RIDER_PACKAGE": {"status": "applied"},
     "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#enduring_control": {"status": "applied"},
     "TAL_MONKEY_STYLE_MONKEY_GRIP": {"status": "table"},
-    "TAL_SPIRIT_COMPANIONS_SPIRIT_REGARD": {"status": "outside"},
     "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations": {"status": "applied"},
-    "tianxia.talent.spirit_companions.spirit_body": {"status": "applied"},
     "tianxia.talent.spirit_companions.ancestral_ear": {"status": "outside"},
     "tianxia.talent.spirit_companions.minor_spirit_agreements": {"status": "outside"},
-    "PRESSURE_POINTS_BASE_READING_TOUCH": {"status": "outside"},
     "tianxia.talent.monkey_style.trickster_reversals_stances#borrowed_treasure": {"status": "table"}
   }
 }

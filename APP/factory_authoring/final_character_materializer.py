@@ -240,7 +240,7 @@ _PACKET_INSIGHT_SOURCE_PATH = "catalog_authority/cat3/generated/catalog_authorit
 _PACKET_INSIGHT_SOURCE_SHA256 = "b84f07d2c2c22b051ea936becb05434bee14727379d321346b22c05cd3cab5ae"
 _PACKET_SUBPATH_MASTER_PATH = "non_aspect_authority/authority/Tianxia_Subpath_Tradition_Index_Master_P2B.json"
 _PACKET_PATH_MASTER_PATH = "non_aspect_authority/authority/Tianxia_Path_Index_Master_P2A.json"
-_PACKET_PATH_MASTER_SHA256 = "8982af439e9cc0f7a75412639ec5eb432511303d0d4c13a0f7e4f3916432414e"
+_PACKET_PATH_MASTER_SHA256 = "41b522f536d9e7f347fcbdc3b077d0e0c547fdaebe075bbfd338ef315c693f38"
 _PACKET_PATH_PROOFS: dict[str, dict[str, str]] = {
     "tianxia.path.body_refining": {
         "index_path": "non_aspect_authority/authority/body_refining.path_index.p2a.json",

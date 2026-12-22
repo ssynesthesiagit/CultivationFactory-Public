@@ -12,10 +12,6 @@
     "confidence": {
       "type": "string"
     },
-    "exact_excerpt": {
-      "minLength": 1,
-      "type": "string"
-    },
     "may_produce_strong_result": {
       "type": "boolean"
     },
@@ -60,7 +56,6 @@
     "source_artifact_sha256",
     "record_id",
     "source_field_path",
-    "exact_excerpt",
     "classification",
     "confidence",
     "may_produce_strong_result",

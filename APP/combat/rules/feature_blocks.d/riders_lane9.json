@@ -9,25 +9,31 @@
    "covers": []
   },
   "tianxia.talent.equipment.mountain_pattern_grand_shell": {
-   "block": "lane9_equipment",
-   "kind": "grand_shell"
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "reduction",
+     "amount": "pb",
+     "damage_types": [
+      "BLUDGEONING",
+      "PIERCING",
+      "SLASHING"
+     ],
+     "requires": [
+      "medium_or_heavy_armor"
+     ],
+     "once_per_round": true
+    }
+   ]
   },
   "tianxia.talent.equipment.circuit_armor_guard": {
    "block": "lane9_equipment",
    "kind": "circuit",
    "keeps_compiling": true
   },
-  "tianxia.talent.equipment.beast_hide_harness_scripture": {
-   "block": "lane9_equipment",
-   "kind": "beast_hide"
-  },
   "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#qi_conductive_lacing": {
    "block": "lane9_equipment",
    "kind": "qi_lacing"
-  },
-  "tianxia.talent.equipment.black_armor_legion_scripture": {
-   "block": "lane9_equipment",
-   "kind": "legion"
   },
   "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#a_fine_display": {
    "block": "lane9_jester",
@@ -237,11 +243,6 @@
     }
    ]
   },
-  "tianxia.talent.glass.living_pane_sutra_spell_line_crack": {
-   "block": "lane9_glass",
-   "kind": "living_pane",
-   "keeps_compiling": true
-  },
   "TAL_GLASS_CAREFUL_FEET_ON_BROKEN_LIGHT": {
    "block": "lane9_glass",
    "kind": "careful_feet",
@@ -271,11 +272,6 @@
    "block": "lane9_retribution",
    "kind": "headfake",
    "keeps_compiling": true
-  },
-  "EARTH_BASE_SPENDING_A_BURDEN_MARK": {
-   "block": "lane9_earth",
-   "kind": "burden",
-   "keeps_compiling": false
   },
   "tianxia.talent.earth.sinking_foot_rebuke_earth_response": {
    "block": "lane9_earth",

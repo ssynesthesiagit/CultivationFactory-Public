@@ -82,7 +82,7 @@ Wisdom save:
 ### Dream Mirror & False Awakening
 **Prerequisite:** CL 5+
 - **Dream Mirror (Reaction, 60 ft, 3 CP):** Trigger: A foe targets you with Charmed, Frightened, Psychic damage, *Dream Sleep*, or mental intrusion. Attacker saves (Wisdom) or choose one: the effect fails against you, attacker takes **`4d8` Psychic**, attacker becomes **Drowsy**, or attacker has Disadvantage on its next attack.
-- **False Awakening (Reaction, CL 7+, 2 CP, 1/round):** Trigger: A Seeded foe passes a save against your Dreams talent. Force a second Wisdom save: **Fail** = **Drowsy** and **no Reactions** until your next turn.
+- **False Awakening (Reaction, 60 ft, CL 7+, 2 CP, 1/round):** Trigger: A Seeded foe within 60 feet passes a save against your Dreams talent. Force a second Wisdom save: **Fail** = **Drowsy** and **no Reactions** until your next turn.
 
 ### Lucid Veil, Shared Dream & Memory Garden
 **Prerequisite:** CL 5+

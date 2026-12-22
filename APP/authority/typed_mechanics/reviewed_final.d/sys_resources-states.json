@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.star_sovereign_core_imprint_v0_2B.star_sovereign_core_state": {
-   "text_sha256": "5fff391dddfc226e547774a44d0bc2cc1d9079e30a6c08c960205f9f9c87a985",
+   "text_sha256": "3ecb234497e72e59a465e6811809ecb6e47d11a161f02711ae2179bb2ad7cf6d",
    "effects": [
     {
      "type": "state",
@@ -2075,7 +2075,7 @@
        "amount": "-1d4",
        "consume": "next",
        "duration": {
-        "kind": "until_end_of_next_turn"
+        "kind": "until_end_of_your_next_turn"
        },
        "kind": "debt",
        "harmful": true,
@@ -2104,7 +2104,7 @@
        "amount": "1d4",
        "consume": "next",
        "duration": {
-        "kind": "until_end_of_next_turn"
+        "kind": "until_end_of_your_next_turn"
        },
        "kind": "grace",
        "harmful": false,
@@ -2518,7 +2518,29 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.karma.grace_exchange_oathcraft#grace_shelters_the_innocent": {
-   "text_sha256": "b3d4e6ed0ec96c09018fe2d1fbd85e73c2dc66a3f396222343e4dc8e7b6e3cfc",
+   "text_sha256": "261c0e1560fa78fced8c0f22a9ec89de402d3ad8761479baf6b7559f6c892572",
+   "effects": [
+    {
+     "type": "spend_mark",
+     "mark": "Grace Imprint",
+     "applies_to": "ally",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:73"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "An ally you can see within 60 feet fails a saving throw",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_events": []
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
    "cost": [
     [
      {
@@ -2528,37 +2550,14 @@
      }
     ]
    ],
-   "effects": [
-    {
-     "type": "karma_shelter",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:73"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": null,
-   "area": null,
    "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.karma.grace_exchange_oathcraft#karmic_exchange": {
    "text_sha256": "180acb23a64047e980938ffce99b687fca1f812dff4e33ab18ceb90bad52738b",

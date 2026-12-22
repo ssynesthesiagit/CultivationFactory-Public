@@ -70,64 +70,35 @@
          "ability": "con",
          "on_fail": [
           {
-           "type": "choose_effects",
-           "name": "Garden of the Hundred Blossoms",
-           "result": "starts its turn in your garden and failed its Constitution save; choose its penalty",
-           "options": [
-            {
-             "label": "Poisoned",
-             "effects": [
-              {
-               "type": "condition",
-               "condition": "poisoned",
-               "applies_to": "target",
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ],
-             "display_label": "Poisoned until the start of its next turn"
-            },
-            {
-             "label": "No Reactions",
-             "effects": [
-              {
-               "type": "reaction_denied",
-               "applies_to": "target",
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ],
-             "display_label": "No Reactions until the start of its next turn"
-            },
-            {
-             "label": "Poison Damage",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "dice": {
-                "count": 3,
-                "sides": 8
-               },
-               "damage_types": [
-                "poison"
-               ]
-              }
-             ],
-             "display_label": "Take 2d8 Poison damage now"
-            }
-           ]
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "poison"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           }
+          },
+          {
+           "type": "condition",
+           "condition": "drowsy",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "condition_data": {
+            "speed_delta": -10
+           }
           }
          ],
          "on_success": [
           {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -10,
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "type": "half_damage",
+           "applies_to": "target"
           }
          ]
         }
-       ],
-       "choice_owner": "source"
+       ]
       }
      ]
     }
@@ -173,7 +144,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances#beguiling_perfume": {
    "text_sha256": "8b62a024615aecdf07f2e908faebe10d2e94fe99b277d5fb5d9eab719381a601",

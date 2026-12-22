@@ -10,7 +10,7 @@
       "scope": "tianxia.aspect.iron_fist",
       "source_prefix": "TAL_IRON_FIST_",
       "attack_kind": "unarmed",
-      "abilities": ["STR", "DEX"]
+      "abilities": ["STR", "DEX", "CON"]
     }
   ]
 }

@@ -169,7 +169,8 @@
      "formula": "none",
      "on": "",
      "origin": "model_v2",
-     "type": "condition"
+     "type": "condition",
+     "expires_on": "START_OF_TARGET_NEXT_TURN"
     },
     {
      "ability": "none",
@@ -281,15 +282,13 @@
         "applies_to": "target",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:54",
         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "on": "ability checks",
+        "on": "its next attack roll",
         "roll_target": {
-         "checks": [
-          "ALL"
-         ],
-         "kind": "check",
+         "kind": "attack",
+         "next": true,
          "preview": {
-          "group": "ability checks",
-          "kind": "check"
+          "kind": "attack",
+          "group": "its next attack roll"
          }
         },
         "type": "disadvantage"
@@ -1594,7 +1593,7 @@
    "automation_coverage": "FULL"
   },
   "POISON_BASE_INGRAIN_THE_TOXIN": {
-   "text_sha256": "b18ec8202072ac8c88aa9a7868e47ee4f1592a856352be80c49bd3fb38840eb2",
+   "text_sha256": "a18f69c6113c1419e510491d2be3d4f79293ba3ef9a73fd2ec4e2bdec003a09c",
    "effects": [],
    "options": [
     {
@@ -1641,7 +1640,7 @@
          "condition": "none",
          "distance_ft": 0,
          "on": "its next Constitution saving throw",
-         "duration": "special",
+         "duration": "until_removed",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:43",
          "origin": "claude"
         }
@@ -1679,9 +1678,42 @@
          "condition": "none",
          "distance_ft": 0,
          "on": "",
-         "duration": "special",
+         "duration": "until_removed",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:43",
          "origin": "claude"
+        }
+       ],
+       "on_success": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:43",
+       "origin": "model_v2"
+      }
+     ]
+    },
+    {
+     "label": "Clouded Meridian",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Dose Mark",
+       "stacking": "PB",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:43",
+       "origin": "claude",
+       "count": 2
+      },
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "roll_modifier",
+         "applies_to": "target",
+         "roll": "save",
+         "amount": "-1d4",
+         "consume": "next",
+         "duration": "until_removed",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:45"
         }
        ],
        "on_success": [],
@@ -1717,9 +1749,10 @@
          "condition": "none",
          "distance_ft": 0,
          "on": "",
-         "duration": "special",
+         "duration": "until_removed",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:43",
-         "origin": "claude"
+         "origin": "claude",
+         "next": true
         }
        ],
        "on_success": [],
@@ -1795,7 +1828,7 @@
          "condition": "none",
          "distance_ft": 0,
          "on": "its next Dexterity saving throw",
-         "duration": "special",
+         "duration": "until_removed",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:43",
          "origin": "claude"
         },
@@ -1841,7 +1874,8 @@
    },
    "target": {
     "text": "One creature with at least 2 Dose Marks from you"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.alchemy.poison_pill_recipe_volatile": {
    "activation": {
@@ -2082,7 +2116,8 @@
          ]
         },
         {
-         "type": "healing_reduction", "amount": "none",
+         "type": "healing_reduction",
+         "amount": "none",
          "applies_to": "target",
          "duration": "one_minute",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:96"
@@ -2111,78 +2146,56 @@
    },
    "effects": [
     {
-     "type": "rider_choose_area_recipients",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115",
-     "origin": "reviewed"
-    },
-    {
-     "type": "save",
-     "applies_to": "enemies_in_area",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "enemies_in_area",
-       "dice": {
-        "count": 4,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "poison"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115",
-       "origin": "model_v2"
-      },
-      {
-       "type": "condition",
-       "condition": "silenced",
-       "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "enemies_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115",
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "model_v2"
-    },
-    {
      "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 15,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115",
-     "origin": "model_v2"
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "poison"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 8
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115"
+          },
+          {
+           "type": "condition",
+           "condition": "silenced",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ],
+         "applies_to": "enemies_in_area"
+        }
+       ]
+      }
+     ],
+     "obscured": "heavy",
+     "visual": {
+      "obscured": "heavy"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115"
     }
    ],
    "range": {
@@ -2191,22 +2204,23 @@
    },
    "area": {
     "shape": "sphere",
-    "size_ft": 10,
+    "size_ft": 15,
     "centered_on_self": false
    },
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "2 CP and one Reagent Stock."
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
      }
     ]
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
    },
    "target": null,
    "text_sha256": "c41a28a34ca3da7ca59c366b92782abb73516e37d8e448b3be1d966d3f729080"
@@ -2221,7 +2235,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 64,
     "end_line": 69,
-    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
+    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
     "text_sha256": "d503abb98fadf97f3b0f67de37500be45dbd4992ac00fcbe5bcfe711a15e46a7"
    },
    "activation": {
@@ -2380,7 +2394,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 50,
     "end_line": 50,
-    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
+    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
     "text_sha256": "a3e83714ab2ca98a37eb711f5fcddab4f62c76d8a84660bd67407abd26ffeddc"
    },
    "activation": {
@@ -2390,17 +2404,10 @@
     "source": "printed_action_type"
    },
    "header_economy": true,
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 CP and one Reagent Stock."
-     }
-    ]
-   ],
+   "cost": [],
    "range": {
     "kind": "feet",
-    "feet": 30
+    "feet": 60
    },
    "duration": {
     "kind": "instant",
@@ -2456,8 +2463,14 @@
         ],
         [
          15,
-         20,
+         19,
          4,
+         8
+        ],
+        [
+         20,
+         20,
+         5,
          8
         ]
        ]
@@ -2472,7 +2485,7 @@
        "condition": "none",
        "distance_ft": 0,
        "on": "",
-       "duration": "until_start_of_next_turn",
+       "duration": "until_start_of_your_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:50",
        "origin": "model_v2"
       }
@@ -2483,7 +2496,8 @@
        "origin": "model_v2"
       }
      ],
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "applies_to": "enemies_in_area"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -2493,7 +2507,12 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "a3e83714ab2ca98a37eb711f5fcddab4f62c76d8a84660bd67407abd26ffeddc",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "area": {
+    "shape": "sphere",
+    "size_ft": 10,
+    "centered_on_self": false
+   }
   },
   "tianxia.talent.alchemy.explosive_pill_recipe_volatile": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2505,7 +2524,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 90,
     "end_line": 95,
-    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
+    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
     "text_sha256": "0d006d5c789522fbd208e2d34f3af42996117c732427024cc1b3975a7ab3a63e"
    },
    "activation": {
@@ -2684,7 +2703,7 @@
    },
    "target": null,
    "text_sha256": "63b2fc12e61b883cc06cf09bfcbed1c5f266161527a03ed3477c11a6d18e735e",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#pill_of_restoration": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2696,7 +2715,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 109,
     "end_line": 109,
-    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
+    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
     "text_sha256": "2941edae82fdb0694f529ca8b7bc76cf8b87ade3f4df61c6c65282d47911c261"
    },
    "activation": {
@@ -2799,7 +2818,7 @@
      "condition": "none",
      "distance_ft": 30,
      "on": "",
-     "duration": "one_minute",
+     "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:127",
      "origin": "model_v2",
      "triggers": [
@@ -2810,19 +2829,90 @@
        "who": "ally",
        "effects": [
         {
-         "type": "alchemy_furnace_target",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "pb",
-           "duration": "one_minute",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:127"
-          }
-         ]
+         "type": "healing",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "pb",
+         "damage_types": [],
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:127",
+         "origin": "reviewed"
         }
        ]
+      },
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "acid",
+            "fire",
+            "poison",
+            "force"
+           ],
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:127",
+           "origin": "reviewed"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "poisoned",
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:127",
+           "origin": "reviewed"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "origin": "reviewed"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:127",
+         "origin": "reviewed"
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "three_legged_cauldron",
+       "who": "ally",
+       "name": "Court of the Three-Legged Cauldron",
+       "rule": {},
+       "modifiers": [
+        {
+         "field": "damage_resistance",
+         "value": "POISON"
+        },
+        {
+         "field": "damage_resistance",
+         "value": "ACID"
+        }
+       ],
+       "reading": "Allies inside have Resistance to Poison and Acid damage."
       }
      ]
     },
@@ -2840,57 +2930,9 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:127",
      "origin": "model_v2"
-    },
-    {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": -1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:127",
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
-     "type": "court_cauldron_damage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "damage_types": [
-      "acid",
-      "fire",
-      "poison",
-      "force"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:127",
-     "origin": "reviewed_final"
     }
    ],
-   "modifier": {
-    "add_range_ft": 30,
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Field Formula"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -2909,17 +2951,24 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "Expend Martial Focus if you have it, or spend 5 CP if you do not."
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 5
      }
     ]
    ],
-   "use_limit": "once_per_short_rest",
+   "use_limit": null,
    "duration": {
+    "kind": "minutes",
     "amount": 1,
-    "concentration": false,
-    "kind": "minutes"
-   }
+    "concentration": true
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.alchemy.pill_devouring_volatile": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2931,7 +2980,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 137,
     "end_line": 140,
-    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
+    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
     "text_sha256": "d466723cde22b47cfaf42db8eecc1b7ab50ba2e643885223605b4c309bbaf45d"
    },
    "activation": {
@@ -3169,7 +3218,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.karma.court_of_cause_and_effect_karma_domain": {
    "text_sha256": "d3e8b302def6df3b2141dad92e42f4ab095d4825b3b8337b5219372b53bb3d9c",
@@ -3181,19 +3230,6 @@
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:82",
      "origin": "reviewed"
-    },
-    {
-     "type": "karma_court",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:82"
     }
    ],
    "activation": {
@@ -3220,7 +3256,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#fragrant_mirage": {
    "text_sha256": "23cb7c4b3eaa2d599a6e8b2fba33a6480589d3a1b53349fdfd503ea34f3ee453",
@@ -3299,19 +3336,17 @@
      "count": 2,
      "cast_only": true,
      "options": [
-      "Serpent",
-      "Scorpion",
-      "Spider",
-      "Toad",
-      "Centipede",
-      "Wasp",
-      "Moth",
-      "Corrosive Slime"
+      "Heart-Burn",
+      "Tendon-Rot",
+      "Eye-Haze",
+      "Breath-Choke",
+      "Weak-Pulse"
      ],
      "default": [
-      "Serpent",
-      "Scorpion"
-     ]
+      "Heart-Burn",
+      "Tendon-Rot"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:91"
     },
     {
      "type": "save",
@@ -3325,7 +3360,7 @@
        "name": "Five-Venom Formula",
        "duration": "concentration",
        "parts": {
-        "Serpent": {
+        "Heart-Burn": {
          "periodic": {
           "dice": {
            "count": 3,
@@ -3336,45 +3371,42 @@
           ]
          }
         },
-        "Scorpion": {
+        "Tendon-Rot": {
+         "companions": [
+          "no_dash"
+         ]
+        },
+        "Eye-Haze": {
+         "companions": [
+          "blinded"
+         ]
+        },
+        "Breath-Choke": {
          "rule": {
           "no_reactions": true
-         }
+         },
+         "companions": [
+          "silenced"
+         ]
         },
-        "Spider": {
-         "speed": -20
-        },
-        "Toad": {
+        "Weak-Pulse": {
          "rule": {
-          "save_mode": {
-           "CON": "DISADVANTAGE"
-          }
+          "healing_halved": true
          }
-        },
-        "Centipede": {
-         "healing_minus": "pb"
-        },
-        "Wasp": {
-         "rule": {
-          "attacks_have": "DISADVANTAGE"
-         }
-        },
-        "Moth": {
-         "rule": {
-          "save_mode": {
-           "WIS": "DISADVANTAGE"
-          }
-         }
-        },
-        "Corrosive Slime": {
-         "ac": -1
         }
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:91",
        "repeat_save": {
         "ability": "con",
         "ends": "all"
        }
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "halved": true,
+       "duration": "until_end_of_next_turn",
+       "menu": "five_venom_formula",
+       "option": "Tendon-Rot"
       }
      ],
      "on_success": [
@@ -3385,7 +3417,7 @@
        "name": "Five-Venom Formula",
        "duration": "until_start_of_your_next_turn",
        "parts": {
-        "Serpent": {
+        "Heart-Burn": {
          "periodic": {
           "dice": {
            "count": 3,
@@ -3396,41 +3428,39 @@
           ]
          }
         },
-        "Scorpion": {
+        "Tendon-Rot": {
+         "companions": [
+          "no_dash"
+         ]
+        },
+        "Eye-Haze": {
+         "companions": [
+          "blinded"
+         ]
+        },
+        "Breath-Choke": {
          "rule": {
           "no_reactions": true
-         }
+         },
+         "companions": [
+          "silenced"
+         ]
         },
-        "Spider": {
-         "speed": -20
-        },
-        "Toad": {
+        "Weak-Pulse": {
          "rule": {
-          "save_mode": {
-           "CON": "DISADVANTAGE"
-          }
+          "healing_halved": true
          }
-        },
-        "Centipede": {
-         "healing_minus": "pb"
-        },
-        "Wasp": {
-         "rule": {
-          "attacks_have": "DISADVANTAGE"
-         }
-        },
-        "Moth": {
-         "rule": {
-          "save_mode": {
-           "WIS": "DISADVANTAGE"
-          }
-         }
-        },
-        "Corrosive Slime": {
-         "ac": -1
         }
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:91",
+       "menu_success": true
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "halved": true,
+       "duration": "until_start_of_your_next_turn",
+       "menu": "five_venom_formula",
+       "option": "Tendon-Rot",
        "menu_success": true
       }
      ],
@@ -3464,56 +3494,60 @@
    "target": {
     "text": "One creature with at least 1 Dose Mark or Toxin Burden from you"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.poison.delayed_lingering_venom_body_arts#lingering_meridian_venom": {
-   "text_sha256": "8b763d9d35b3ecb8df8c69afd6fb07ce702fca9f788eac2f1517c0842cacbfef",
+   "text_sha256": "565a185a7595d1e9d43035c27639a60aa2258afbafa31555b28b0fde1f86ec45",
    "effects": [
     {
      "type": "save",
      "ability": "con",
      "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2"
-    },
-    {
-     "type": "healing_reduction",
      "applies_to": "target",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:74",
-     "origin": "model"
-    },
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "healing_reduction",
+       "type": "roll_modifier",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "pb",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "special",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:74",
-       "origin": "claude"
+       "roll": "save",
+       "amount": -1,
+       "consume": "held",
+       "duration": "until_removed",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:74"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Venom symptom",
+       "result": "failed",
+       "options": [
+        {
+         "label": "Meridian Numbness",
+         "effects": []
+        },
+        {
+         "label": "Bitter Foundation",
+         "effects": []
+        },
+        {
+         "label": "Closed Channels",
+         "effects": []
+        },
+        {
+         "label": "Toxin Fatigue",
+         "effects": [
+          {
+           "type": "exhaustion",
+           "amount": 1,
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:74"
+          }
+         ]
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:74"
       }
      ],
      "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:74",
-     "origin": "model_v2"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:74"
     }
    ],
    "activation": {
@@ -3543,7 +3577,8 @@
    },
    "target": {
     "text": "One creature with at least 1 Toxin Burden from you"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "LIFE_BASE_LIFE_INITIATION": {
    "text_sha256": "1dda2b7ab2386995b9210b022c2fc817b0bfb4bc67a34640b8706f7e8aaad961",

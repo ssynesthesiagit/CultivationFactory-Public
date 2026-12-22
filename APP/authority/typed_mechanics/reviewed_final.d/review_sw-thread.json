@@ -298,7 +298,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "68c41b7342083e7a7c430c879c448fdb2e03640f55e851fae47fc7dfacae9f10"
+   "text_sha256": "d88a6842938c82b67abc902a144525a14f3f6426b12b718db6d786e32200a725"
   },
   "TAL_THREAD_THE_SINGLE_THREAD_THROUGH_HEAVEN": {
    "effects": [
@@ -631,14 +631,45 @@
   "tianxia.talent.thread.sovereign_thread_arts#heaven_net_casting": {
    "effects": [
     {
-     "type": "zone",
-     "difficult": "hostile",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:105"
+     "type": "save",
+     "applies_to": "enemies_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "slashing"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:105",
+       "origin": "reviewed"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "restrained",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:105",
+       "origin": "reviewed"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:105",
+     "origin": "reviewed"
     },
     {
-     "type": "thread_heaven_net",
-     "applies_to": "creatures_in_area",
-     "cast_only": true,
+     "type": "zone",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:105"
     }
    ],
@@ -671,7 +702,7 @@
     "size_ft": 30,
     "centered_on_self": false
    },
-   "text_sha256": "a7d562453d0dfcce16b7cc5fe3d07792f9f8bd6a7c23a1dc87074d4eb92fa01c",
+   "text_sha256": "67cc61352f92a00e3bc5a2d6fdbe613f7a4ffcf793849784b4b1e9d994c351c4",
    "options": null,
    "modifier": null,
    "use_limit": null,
@@ -680,7 +711,7 @@
    "min_cp_cost": null,
    "weapon_delivery": null,
    "min_cl": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#meridian_lock": {
    "effects": [
@@ -1084,7 +1115,7 @@
    "target": {
     "text": "One willing creature or yourself."
    },
-   "text_sha256": "be54e681fd88cc13ff48794b8b675ea666430a9e9c81c71afbea12e93e1d200d"
+   "text_sha256": "677a23ed40b11b4b7f4d9423557dbd32eae9bf4530977f868786f543bf24f65d"
   },
   "tianxia.talent.thread.ten_thousand_thread_domain_domain_sovereign_loom": {
    "effects": [
@@ -1459,7 +1490,7 @@
    },
    "target": null,
    "text_sha256": "8b0617f4ac410d58a6f70b3c9aa4a36bd5472321d7d0e7200da91dc3323ef83c",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.unmaking.fifth_sixth_ruin_forms#fifth_ruin_form_domain_of_collapse": {
    "effects": [
@@ -1470,42 +1501,7 @@
     }
    ],
    "options": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": false,
-    "limit": "once_per_turn",
-    "group": "",
-    "precondition": "to a creature in the area",
-    "effects": [
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "dice": {
-       "count": 4,
-       "count_formula": null,
-       "sides": 10,
-       "bonus": null,
-       "bonus_formula": null
-      },
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [
-       "ruin"
-      ],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:107",
-      "origin": "reviewed"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1537,7 +1533,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "3faebf5d3c3184f9d8ca7db332bfda5ed2faec12a68daa98e5106751904d7785"
+   "text_sha256": "3faebf5d3c3184f9d8ca7db332bfda5ed2faec12a68daa98e5106751904d7785",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.unmaking.core_unraveling_execution#hollowing_field": {
    "activation": {

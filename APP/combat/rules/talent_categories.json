@@ -1,42 +1,27 @@
 {
- "schema": "TianxiaCombat.TalentCategories.v1",
- "note": "Talent categories of which only one applies to one use. A talent's category is the tag printed in its heading (\"### Draw Past - Response\"). combat/factory_compiler.py: an ability's modifiers from a one-per category are choices (one variant each) instead of all at once. Area categories (Darkness, Dreamscape, Fragrance, Ashfall, Conflagration) are the areas' shapes; the Way of Darkness's Meld is combat/senses.py.",
- "one_per": {
-  "tianxia.aspect.flowing_river": {
-   "Response": {
-    "evidence": "apply only one Response talent to one successful Flowing Response;",
-    "note": "Flowing Response's Response talents are one choice in combat/ext/flowing_river.py (another worker's); listed for completeness."
-   }
-  },
-  "tianxia.aspect.retribution": {
-   "Counter": {
-    "evidence": "A Counter talent modifies one Counterstrike. ... apply only one Counter talent to one Counterstrike;"
-   }
-  },
-  "tianxia.aspect.brute": {
-   "Manhandle": {
-    "evidence": "apply only one Manhandle talent to one Brutal Shove."
-   }
-  },
-  "tianxia.aspect.barrage": {
-   "Blitz": {
-    "evidence": "apply only one Blitz talent to one Barrage;"
-   }
-  },
-  "tianxia.aspect.sniper": {
-   "Snipe": {
-    "evidence": "only one Snipe talent applies to a Snipe Shot;"
-   }
-  },
-  "tianxia.aspect.berserker": {
-   "Exertion": {
-    "evidence": "When making a Batter attack, apply one Exertion talent you know."
-   }
-  },
-  "tianxia.aspect.athletics": {
-   "Motion": {
-    "evidence": "apply only one Motion talent to a single movement sequence;"
-   }
+  "schema": "TianxiaCombat.TalentCategories.v1",
+  "note": "Talent categories of which only one applies to one use. A talent's category is the tag printed in its heading (\"### Draw Past - Response\"). combat/factory_compiler.py: an ability's modifiers from a one-per category are choices (one variant each) instead of all at once. Area categories (Darkness, Dreamscape, Fragrance, Ashfall, Conflagration) are the areas' shapes; the Way of Darkness's Meld is combat/senses.py.",
+  "one_per": {
+    "tianxia.aspect.flowing_river": [
+      "Response"
+    ],
+    "tianxia.aspect.retribution": [
+      "Counter"
+    ],
+    "tianxia.aspect.brute": [
+      "Manhandle"
+    ],
+    "tianxia.aspect.barrage": [
+      "Blitz"
+    ],
+    "tianxia.aspect.sniper": [
+      "Snipe"
+    ],
+    "tianxia.aspect.berserker": [
+      "Exertion"
+    ],
+    "tianxia.aspect.athletics": [
+      "Motion"
+    ]
   }
- }
 }

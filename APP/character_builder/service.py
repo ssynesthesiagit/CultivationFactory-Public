@@ -1417,7 +1417,7 @@ class CharacterBuilderService:
                 "schema": "TianxiaFactory.AcquisitionProvenance.v1",
                 "canonical_content_id": subpath_id,
                 "content_type": "Spirit Tradition" if subpath.get("option_type") == "tradition" else f"{subpath.get('owning_path_name') or 'Path'} Subpath",
-                "access_category": access.get("canonical_category") or access.get("printed_category") or "Open",
+                "access_category": access.get("canonical_category") or access["tier"].capitalize(),
                 "source": "initial-character-creation",
                 "recorded": True,
             }

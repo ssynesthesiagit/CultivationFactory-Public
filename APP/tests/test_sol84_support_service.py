@@ -8,7 +8,7 @@ import pytest
 
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
-from tests.r1i_service_support import fixture, candidate, force_ai_candidate, OWNER, FOE, SECOND
+from tests.r1i_service_support import fixture, candidate, force_ai_candidate, OWNER, FOE
 from tests.test_hunt74_support import REFLECTION, HEAL, PRISON_BARS, LIGHTNING_GOD_BODY
 
 STITCH = "tianxia.talent.thread.surgeon_s_stitch_action_touch_1_cp_or_focus"
@@ -45,8 +45,8 @@ def test_ally_stitch_heals_and_records_use_without_spending_recipients_reaction(
 @pytest.mark.parametrize("selection", ["USE", "DECLINE"])
 @pytest.mark.parametrize("answer", ["reflection", "countermeasure"])
 def test_hostile_ask_me_use_decline_on_manual_and_controller_turns(tmp_path, auto_turn, selection, answer):
-    combat, table, mid, send, commit = fixture(tmp_path, [REFLECTION, HEAL],
-        foe_talents=[PRISON_BARS], second_talents=[CM] if answer == "countermeasure" else (),
+    source = CM if answer == "countermeasure" else REFLECTION
+    combat, table, mid, send, commit = fixture(tmp_path, [source, HEAL], foe_talents=[PRISON_BARS],
         seed="SOL84-HOSTILE", owner_dc=50)
     _until(table, mid, commit, FOE)
     # The service enforces Prison Bars' Charge prerequisite. Lash: Jolt is a
@@ -56,8 +56,6 @@ def test_hostile_ask_me_use_decline_on_manual_and_controller_turns(tmp_path, aut
         force_ai_candidate(combat, mid, FOE, cid)
     engine = combat._load_session(mid).engine
     before = engine.state.model_dump(mode="json")
-    reactor = SECOND if answer == "countermeasure" else OWNER
-    source = CM if answer == "countermeasure" else REFLECTION
     answers, prompts = [], []
     for _ in range(12):
         result = send(cid, answers, auto=auto_turn)
@@ -75,21 +73,21 @@ def test_hostile_ask_me_use_decline_on_manual_and_controller_turns(tmp_path, aut
     asked = [p for p in prompts if p["context"]["reaction_source_id"].endswith(source)]
     assert len(asked) == 1
     prompt = asked[0]
-    assert prompt["context"]["reactor_id"] == reactor
+    assert prompt["context"]["reactor_id"] == OWNER
     assert ("Charged Countermeasure" if answer == "countermeasure" else "Talisman Reflection") in prompt["reaction"]
     text = str(prompt)
     assert "Owner" in text
-    assert ("Talisman Reflection" if answer == "countermeasure" else "Lightning Lash") in text
+    assert "Lightning Lash" in text
     loaded = CombatService(ROOT, tmp_path)._load_session(mid).engine
-    actor = loaded.state.actors[reactor]
+    actor = loaded.state.actors[OWNER]
     qi = "resource:core.qi"
-    assert actor.resources[qi] == before["actors"][reactor]["resources"][qi] - (
-        (1 if answer == "countermeasure" else 5) if selection == "USE" else 0)
+    assert actor.resources[qi] == before["actors"][OWNER]["resources"][qi] - (
+        5 if answer == "reflection" and selection == "USE" else 0)
     assert actor.reaction_available == (selection == "DECLINE")
     resolved = [e for e in loaded.events if e.event_type == "REACTION_RESOLVED" and e.source_definition_id == source]
     assert bool(resolved) == (selection == "USE")
     if answer == "countermeasure":
-        assert any(e.event_type == "SAVE_ROLLED" and e.source_definition_id == CM for e in loaded.events) == (selection == "USE")
+        assert any(e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id == CM for e in loaded.events) == (selection == "USE")
 
 
 def test_live_buff_restraint_survives_service_commit_and_reload(tmp_path):

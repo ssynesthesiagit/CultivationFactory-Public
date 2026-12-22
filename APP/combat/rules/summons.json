@@ -36,13 +36,14 @@
    "count": 1,
    "command": "free",
    "concentration": true,
-   "range_ft": 30
+   "range_ft": 60
   },
   "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_lurk": {
    "creature": "shadow_lurk",
    "arrives": "action",
    "count": 1,
    "command": "free",
+   "command_range_ft": 300,
    "concentration": true,
    "range_ft": 5
   },
@@ -87,8 +88,10 @@
    "creature": "shadow_afterimage",
    "arrives": "action",
    "count": 1,
-   "command": "none",
-   "range_ft": 15
+   "command": "free",
+   "command_range_ft": 300,
+   "range_ft": 15,
+   "duration_rounds": 10
   },
   "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#echo_decoy": {
    "creature": "echo_decoy",
@@ -109,14 +112,13 @@
   },
   "tianxia.talent.ash.ash_clone": {
    "appearance_traits": {
-    "label": "Ash Clone: Fly 30 feet and Hover; destruction leaves Ash Terrain until the caster next starts a turn",
-    "fly_speed_ft": 30,
+    "label": "Ash Clone: Fly 40 feet and Hover; destruction leaves Ash Terrain",
+    "fly_speed_ft": 40,
     "flight_hover": true,
     "destroyed_terrain": {
      "name": "Ash Terrain",
      "terrain": "ash terrain",
-     "radius_ft": 10,
-     "until_owner_next_start": true
+     "radius_ft": 15
     }
    },
    "choose_visible_space": true,
@@ -169,7 +171,7 @@
    "count": 1,
    "command": "bonus_action",
    "command_range_ft": 1000,
-   "range_ft": 30,
+   "range_ft": 60,
    "concentration": true
   },
   "tianxia.tradition.spirit.soul_warden_necromancer.feature.raise_specter": {
@@ -275,6 +277,77 @@
    "command_range_ft": 120,
    "range_ft": 30,
    "concentration": true
+  },
+  "tianxia.talent.dreams.dream_beast": {
+   "creature": "dream_beast",
+   "arrives": "action",
+   "count": 1,
+   "command": "bonus_action",
+   "command_range_ft": 1000,
+   "range_ft": 30,
+   "concentration": true
+  },
+  "tianxia.talent.fire.firebird_avatar": {
+   "creature": "firebird_avatar",
+   "arrives": "action",
+   "count": 1,
+   "command": "bonus_action",
+   "command_range_ft": 1000,
+   "range_ft": 30,
+   "concentration": true
+  },
+  "tianxia.talent.wax.procession_of_wax_attendants_effigy_talent": {
+   "creature": "wax_attendant",
+   "arrives": "action",
+   "count": 3,
+   "command": "bonus_action",
+   "command_range_ft": 1000,
+   "range_ft": 30,
+   "concentration": true
+  },
+  "tianxia.talent.water.core_oceanic_arts#water_clone": {
+   "creature": "water_clone",
+   "arrives": "action",
+   "count": 1,
+   "command": "bonus_action",
+   "command_range_ft": 1000,
+   "range_ft": 30,
+   "concentration": true
+  },
+  "tianxia.talent.sword.core_sword_souls_crescents#sword_soul": {
+   "creature": "sword_soul",
+   "arrives": "action",
+   "count": 1,
+   "command": "bonus_action",
+   "command_range_ft": 1000,
+   "range_ft": 30,
+   "concentration": true
+  },
+  "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp": {
+   "creature": "flying_sword",
+   "arrives": "action",
+   "count": 1,
+   "command": "bonus_action",
+   "command_range_ft": 1000,
+   "range_ft": 30,
+   "concentration": true
+  },
+  "tianxia.talent.magma.sovereign_mantle_techniques#mantle_dragon_emerges": {
+   "creature": "magma_wyrm",
+   "arrives": "action",
+   "count": 1,
+   "command": "bonus_action",
+   "command_range_ft": 1000,
+   "range_ft": 120,
+   "concentration": true
+  },
+  "tianxia.subpath.qi.paper_cultivator.feature.paper_clone": {
+   "creature": "paper_clone",
+   "arrives": "action",
+   "count": 1,
+   "command": "free",
+   "range_ft": 30,
+   "duration_rounds": 100
   }
  },
  "control_limits": {
@@ -283,20 +356,9 @@
   }
  },
  "tamer_talents": [
-  "Beast Tamer",
-  "Accomplice",
-  "Focusing Connection",
-  "Double Team",
-  "Defensive Teamwork",
-  "Call Beast",
-  "Distant Tamer",
-  "Enduring Control",
-  "Steady Handler",
-  "Beast Companion"
+  "Tamer Package"
  ],
- "tamer_default": [
-  "wolf"
- ],
+ "tamer_default": [],
  "mount_default": "warhorse",
  "improvements": {
   "tianxia.talent.shadow.shadow_ambush_binding_lurks#animated_shadow": {
@@ -349,6 +411,23 @@
    "creature": "talisman_spirit",
    "hp": "5*pb",
    "evidence": "Upgrades Talisman Spirit to `10 × PB` HP"
+  },
+  "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#living_illustration": {
+   "creature": "painted_beast",
+   "ac": 2,
+   "hp": "cl",
+   "evidence": "Upgrade *Painted Beast* (**AC `14 + PB`**, **HP `6 × CL`**) with a signature form"
+  },
+  "insight.living-illustration-adept": {
+   "creature": "painted_beast",
+   "ac": 2,
+   "hp": "2*cl",
+   "evidence": "*Painted Beast* gains `+2 AC`, `+2 × CL` HP"
+  },
+  "insight.black-lantern-commander": {
+   "creature": "grave_formation",
+   "hp": "cl",
+   "evidence": "*Grave Formations* gain `+10 ft` Speed, `+CL` HP"
   }
  },
  "creatures": {
@@ -369,7 +448,36 @@
       "BLUDGEONING",
       "SLASHING"
      ],
-     "reach_ft": 5
+     "reach_ft": 5,
+     "save_dc": "dc",
+     "on_hit_effects": [
+      {
+       "type": "save",
+       "ability": "STR",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:121",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "bound",
+         "applies_to": "target",
+         "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
+         "condition_data": {
+          "tether_ft": 30
+         }
+        }
+       ],
+       "on_success": []
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -5,
+       "formula": "none",
+       "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:121"
+      }
+     ]
     }
    ],
    "specials": [
@@ -483,6 +591,8 @@
    "ac": "13+pb",
    "hp": "5*cl",
    "speed": 30,
+   "fly_speed_ft": 30,
+   "hover": true,
    "attacks": [
     {
      "name": "Star Strike",
@@ -502,11 +612,12 @@
   "living_plague": {
    "name": "Living Plague",
    "ac": "13+pb",
-   "hp": "5*cl",
+   "hp": "6*cl",
    "speed": 30,
+   "climb_speed_ft": 30,
    "attacks": [
     {
-     "name": "Infected Strike",
+     "name": "Plague Touch",
      "attack_bonus": "atk",
      "dice": "2d8",
      "bonus": "key",
@@ -560,14 +671,13 @@
    "ac": 15,
    "hp": "5*pb",
    "speed": 30,
-   "immune_conditions": [
-    "poisoned",
-    "prone"
-   ],
+   "fly_speed_ft": 30,
+   "hover": true,
    "attacks": []
   },
   "corpse_servant": {
    "name": "Corpse Servant",
+   "creature_type": "Undead",
    "ac": "12+pb",
    "hp": "5*cl+key",
    "speed": 30,
@@ -579,14 +689,29 @@
     "frightened",
     "poisoned"
    ],
+   "senses": [
+    {
+     "sense": "darkvision",
+     "range_ft": 60
+    }
+   ],
    "attacks": [
     {
      "name": "Grave Strike",
      "attack_bonus": "atk",
      "dice": "2d6",
      "bonus": "key",
-     "damage_type": "NECROTIC",
-     "reach_ft": 5
+     "damage_type": "BLUDGEONING",
+     "damage_types": [
+      "BLUDGEONING",
+      "SLASHING",
+      "NECROTIC"
+     ],
+     "reach_ft": 5,
+     "dice_by_cl": {
+      "1": "2d6",
+      "11": "2d10"
+     }
     }
    ]
   },
@@ -594,6 +719,7 @@
    "name": "Grave Formation",
    "creature_type": "Undead",
    "footprint": "large",
+   "size_category": "large",
    "ac": "12+pb",
    "hp": "10*cl",
    "speed": 20,
@@ -605,12 +731,17 @@
     "frightened",
     "poisoned"
    ],
+   "senses": [
+    {
+     "sense": "darkvision",
+     "range_ft": 60
+    }
+   ],
    "attacks": [
     {
      "name": "Grave Assault",
      "attack_bonus": "atk",
      "dice": "4d8",
-     "bloodied_dice": "2d8",
      "bonus": "key",
      "damage_type": "NECROTIC",
      "damage_types": [
@@ -624,6 +755,7 @@
   },
   "lesser_corpse_servant": {
    "name": "Lesser Corpse Servant",
+   "creature_type": "Undead",
    "ac": "10+pb",
    "hp": "3*cl+key",
    "speed": 25,
@@ -635,13 +767,24 @@
     "frightened",
     "poisoned"
    ],
+   "senses": [
+    {
+     "sense": "darkvision",
+     "range_ft": 60
+    }
+   ],
    "attacks": [
     {
      "name": "Grave Strike",
      "attack_bonus": "atk",
      "dice": "1d6",
      "bonus": "key",
-     "damage_type": "NECROTIC",
+     "damage_type": "BLUDGEONING",
+     "damage_types": [
+      "BLUDGEONING",
+      "SLASHING",
+      "NECROTIC"
+     ],
      "reach_ft": 5
     }
    ]
@@ -687,12 +830,8 @@
    "hp": "5*cl",
    "speed": 40,
    "immune_damage": [
-    "POISON"
-   ],
-   "immune_conditions": [
-    "charmed",
-    "frightened",
-    "poisoned"
+    "POISON",
+    "PSYCHIC"
    ],
    "attacks": [
     {
@@ -701,6 +840,10 @@
      "dice": "2d6",
      "bonus": "key",
      "damage_type": "SLASHING",
+     "damage_types": [
+      "SLASHING",
+      "PSYCHIC"
+     ],
      "reach_ft": 5
     }
    ]
@@ -708,13 +851,19 @@
   "ash_clone": {
    "name": "Ash Clone",
    "ac": "13+pb",
-   "hp": "5*cl",
+   "hp": "6*cl",
    "speed": 30,
+   "fly_speed_ft": 40,
+   "hover": true,
+   "immune_damage": [
+    "FIRE",
+    "POISON"
+   ],
    "attacks": [
     {
      "name": "Cinder Strike",
      "attack_bonus": "atk",
-     "dice": "2d8",
+     "dice": "2d10",
      "bonus": "key",
      "damage_type": "FIRE",
      "damage_types": [
@@ -723,23 +872,37 @@
       "PSYCHIC"
      ],
      "reach_ft": 5
+    },
+    {
+     "name": "Cinder Strike (Ranged)",
+     "attack_bonus": "atk",
+     "dice": "2d10",
+     "bonus": "key",
+     "damage_type": "FIRE",
+     "damage_types": [
+      "FIRE",
+      "NECROTIC",
+      "PSYCHIC"
+     ],
+     "reach_ft": 30
     }
    ]
   },
   "painted_formation": {
    "name": "Painted Formation",
-   "ac": "13+pb",
+   "footprint": "huge",
+   "size_category": "huge",
+   "ac": "15+pb",
    "hp": "10*cl",
    "speed": 30,
    "attacks": [
     {
      "name": "Formation Assault",
      "attack_bonus": "atk",
-     "dice": "4d8",
+     "dice": "4d10",
      "bonus": "key",
      "damage_type": "SLASHING",
-     "reach_ft": 5,
-     "bloodied_dice": "2d8"
+     "reach_ft": 5
     }
    ]
   },
@@ -799,9 +962,12 @@
   "paper_dragon": {
    "name": "Paper Dragon",
    "size": "large",
+   "size_category": "large",
    "ac": "14+pb",
    "hp": "5*cl",
    "speed": 30,
+   "fly_speed_ft": 50,
+   "saves_from_owner": true,
    "resist_damage": [
     "BLUDGEONING",
     "PIERCING",
@@ -818,6 +984,16 @@
     "charmed",
     "frightened",
     "poisoned"
+   ],
+   "senses": [
+    {
+     "sense": "darkvision",
+     "range_ft": 60
+    },
+    {
+     "sense": "qi_sensing",
+     "range_ft": 30
+    }
    ],
    "attacks": [
     {
@@ -840,41 +1016,31 @@
   },
   "lava_beast": {
    "name": "Lava Beast",
-   "creature_type": "Construct",
+   "creature_type": "Elemental",
    "size": "large",
-   "ac": "14+pb",
-   "hp": "7*cl",
-   "speed": 30,
-   "immune_damage": [
-    "FIRE",
-    "POISON",
-    "PSYCHIC"
-   ],
-   "resist_damage": [
-    "BLUDGEONING",
-    "PIERCING",
-    "SLASHING"
-   ],
-   "resist_mundane_only": true,
+   "size_category": "large",
+   "ac": 16,
+   "hp": "10*cl",
+   "speed": 40,
    "attacks": [
     {
-     "name": "Molten Slam",
+     "name": "Slam",
      "attack_bonus": "atk",
-     "dice": "2d10",
+     "dice": "3d8",
      "bonus": "key",
      "damage_type": "FIRE",
      "damage_types": [
       "FIRE",
       "BLUDGEONING"
      ],
-     "reach_ft": 10
+     "reach_ft": 5
     }
    ],
    "specials": [
     {
      "id": "grapple",
      "name": "Grapple",
-     "range_ft": 10,
+     "range_ft": 5,
      "target_kind": "HOSTILE_ENTITY",
      "effects": [
       {
@@ -898,7 +1064,7 @@
     {
      "id": "shove_prone",
      "name": "Shove: Prone",
-     "range_ft": 10,
+     "range_ft": 5,
      "target_kind": "HOSTILE_ENTITY",
      "effects": [
       {
@@ -921,7 +1087,7 @@
     {
      "id": "shove_push",
      "name": "Shove: Push 5 ft",
-     "range_ft": 10,
+     "range_ft": 5,
      "target_kind": "HOSTILE_ENTITY",
      "effects": [
       {
@@ -963,6 +1129,8 @@
    "ac": "dc",
    "hp": "6*pb",
    "speed": 40,
+   "fly_speed_ft": 40,
+   "hover": true,
    "saves_from_owner": [
     "INT",
     "WIS",
@@ -988,15 +1156,19 @@
      "dice": "2d10",
      "bonus": "wis",
      "damage_type": "NECROTIC",
+     "damage_types": [
+      "NECROTIC",
+      "PSYCHIC"
+     ],
      "reach_ft": 5
     }
    ]
   },
   "bonded_spirit": {
    "name": "Bonded Spirit",
-   "ac": "12+pb+1",
-   "hp": "5+5*cl+5*3",
-   "speed": 30,
+   "ac": "14+pb",
+   "hp": "10+9*cl",
+   "speed": 35,
    "scores": {
     "STR": 16,
     "DEX": 12,
@@ -1005,6 +1177,12 @@
     "WIS": 12,
     "CHA": 10
    },
+   "senses": [
+    {
+     "sense": "darkvision",
+     "range_ft": 60
+    }
+   ],
    "attacks": [
     {
      "name": "Companion Strike",
@@ -1229,6 +1407,214 @@
      ]
     }
    ]
+  },
+  "dream_beast": {
+   "name": "Dream Beast",
+   "ac": "13+pb",
+   "hp": "6*cl",
+   "speed": 40,
+   "fly_speed_ft": 30,
+   "resist_damage": [
+    "PSYCHIC"
+   ],
+   "attacks": [
+    {
+     "name": "Symbolic Strike",
+     "attack_bonus": "atk",
+     "dice": "2d10",
+     "bonus": "key",
+     "damage_type": "PSYCHIC",
+     "reach_ft": 5,
+     "save_dc": "dc",
+     "on_hit_effects": [
+      {
+       "type": "save",
+       "ability": "WIS",
+       "applies_to": "target",
+       "evidence": "Drowsy on failed Wisdom save",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "drowsy",
+         "applies_to": "target",
+         "condition_data": {
+          "speed_delta": -10
+         },
+         "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
+  },
+  "firebird_avatar": {
+   "name": "Firebird Avatar",
+   "ac": "13+pb",
+   "hp": "6*cl",
+   "speed": 0,
+   "fly_speed_ft": 60,
+   "hover": true,
+   "immune_damage": [
+    "FIRE"
+   ],
+   "attacks": [
+    {
+     "name": "Flame Talon",
+     "attack_bonus": "atk",
+     "dice": "2d10",
+     "bonus": "key",
+     "damage_type": "FIRE",
+     "reach_ft": 5,
+     "on_hit_effects": [
+      {
+       "type": "condition",
+       "condition": "burning",
+       "applies_to": "target",
+       "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
+       "evidence": "applies Burn"
+      }
+     ]
+    }
+   ]
+  },
+  "wax_attendant": {
+   "name": "Wax Attendant",
+   "size_category": "small",
+   "ac": "13+pb",
+   "hp": "3*cl",
+   "speed": 30,
+   "attacks": [
+    {
+     "name": "Wax Grasp",
+     "attack_bonus": "atk",
+     "dice": "1d10",
+     "bonus": "key",
+     "damage_type": "FIRE",
+     "damage_types": [
+      "FIRE",
+      "BLUDGEONING"
+     ],
+     "reach_ft": 5
+    }
+   ]
+  },
+  "water_clone": {
+   "name": "Water Clone",
+   "ac": 15,
+   "hp": "5*cl",
+   "speed": 40,
+   "attacks": [
+    {
+     "name": "Water Lash",
+     "attack_bonus": "atk",
+     "dice": "3d8",
+     "bonus": "key",
+     "damage_type": "BLUDGEONING",
+     "damage_types": [
+      "BLUDGEONING",
+      "COLD",
+      "SLASHING"
+     ],
+     "reach_ft": 5
+    },
+    {
+     "name": "Water Lash (Ranged)",
+     "attack_bonus": "atk",
+     "dice": "3d8",
+     "bonus": "key",
+     "damage_type": "BLUDGEONING",
+     "damage_types": [
+      "BLUDGEONING",
+      "COLD",
+      "SLASHING"
+     ],
+     "reach_ft": 60
+    }
+   ]
+  },
+  "sword_soul": {
+   "name": "Sword Soul",
+   "ac": "15+pb",
+   "hp": "5*cl",
+   "speed": 0,
+   "fly_speed_ft": 50,
+   "attacks": [
+    {
+     "name": "Sword Soul Strike",
+     "attack_bonus": "atk",
+     "dice": "3d8",
+     "bonus": "key",
+     "damage_type": "SLASHING",
+     "damage_types": [
+      "SLASHING",
+      "FORCE",
+      "PSYCHIC"
+     ],
+     "reach_ft": 5
+    }
+   ]
+  },
+  "flying_sword": {
+   "name": "Flying Sword",
+   "ac": 15,
+   "hp": "2*cl",
+   "speed": 0,
+   "fly_speed_ft": 40,
+   "attacks": [
+    {
+     "name": "Flying Sword Slash",
+     "attack_bonus": "atk",
+     "dice": "1d8",
+     "bonus": "key",
+     "damage_type": "SLASHING",
+     "damage_types": [
+      "SLASHING",
+      "FORCE"
+     ],
+     "reach_ft": 5
+    }
+   ]
+  },
+  "magma_wyrm": {
+   "name": "Magma Wyrm",
+   "footprint": "huge",
+   "size_category": "huge",
+   "ac": 18,
+   "hp": "15*cl",
+   "speed": 0,
+   "fly_speed_ft": 50,
+   "burrow_speed_ft": 50,
+   "attacks": [
+    {
+     "name": "Bite",
+     "attack_bonus": "atk",
+     "dice": "4d10",
+     "bonus": "key",
+     "damage_type": "FIRE",
+     "damage_types": [
+      "FIRE",
+      "BLUDGEONING",
+      "PIERCING"
+     ],
+     "reach_ft": 5
+    }
+   ]
+  },
+  "paper_clone": {
+   "name": "Paper Clone",
+   "ac": 14,
+   "hp": 1,
+   "speed": 30,
+   "vulnerable_damage": [
+    "FIRE"
+   ],
+   "immune_damage": [
+    "POISON",
+    "PSYCHIC"
+   ],
+   "attacks": []
   }
  },
  "companion_dice_by_cl": {
@@ -1335,6 +1721,7 @@
    "name": "Warhorse",
    "cr": "1/2",
    "size": "large",
+   "size_category": "large",
    "mountable": true,
    "ac": 11,
    "hp": 19,
@@ -1362,6 +1749,7 @@
    "name": "Dire Wolf",
    "cr": "1",
    "size": "large",
+   "size_category": "large",
    "mountable": true,
    "ac": 14,
    "hp": 37,
@@ -1394,6 +1782,7 @@
    "name": "Tiger",
    "cr": "1",
    "size": "large",
+   "size_category": "large",
    "mountable": true,
    "ac": 12,
    "hp": 37,
@@ -1429,6 +1818,7 @@
    "name": "Brown Bear",
    "cr": "1",
    "size": "large",
+   "size_category": "large",
    "mountable": true,
    "ac": 11,
    "hp": 34,
@@ -1463,9 +1853,11 @@
   "hawk": {
    "name": "Hawk",
    "cr": "0",
+   "size_category": "tiny",
    "ac": 13,
    "hp": 1,
-   "speed": 60,
+   "speed": 10,
+   "fly_speed_ft": 60,
    "scores": {
     "STR": 5,
     "DEX": 16,

@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn": {
-   "text_sha256": "12f452bc21f746224cfbedb39ce783548cfc5a345583e3d152f336734b852f8a",
+   "text_sha256": "7268a11af8be966c8b6bfd2566319dc46d8a209c5e195f46269abf4c5886fdc0",
    "options": [
     {
      "label": "Tremorsense",
@@ -627,16 +627,6 @@
         "type": "reaction_denied",
         "applies_to": "target",
         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:69"
-       }
-      ]
-     },
-     {
-      "label": "No Healing",
-      "effects": [
-       {
-        "type": "deny_temp_hp",
-        "applies_to": "target",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:69"
        }
       ]

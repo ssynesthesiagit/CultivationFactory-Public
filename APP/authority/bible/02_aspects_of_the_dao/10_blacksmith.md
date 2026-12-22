@@ -49,7 +49,7 @@ Make an Intelligence (Smith's Tools) check (`DC = target's AC` or GM DC). On a s
 - **Set Edge (Bonus Action):** Temper a weapon or tool: next hit before your next turn adds **`+PB` damage** (or `+PB` to a tool check).
 - **Fit Armor (Bonus Action):** Temper armor or a shield until your next turn: grant **`+1 AC`**, reduce the next physical hit by **`PB`**, or ignore 5 ft forced movement.
 - **Close the Crack (Action or 1 Minute):** Restore **`2d8 + key mod + PB` HP** to a damaged object or Construct (`4d8` at CL 10).
-- **Expose the Flaw (Bonus Action):** Hostile gear/Construct makes a Constitution save (or holder's save): on a failure, the next attack against it has **Advantage** and deals **`+1d8` bonus damage** (`+2d8` CL 10).
+- **Expose the Flaw (Bonus Action, Touch — or 30 ft if you can already project your craft at that range):** Hostile gear/Construct makes a Constitution save (or holder's save): on a failure, the next attack against it before the start of your next turn has **Advantage** and deals **`+1d8` bonus damage** (`+2d8` CL 10).
 - **Temper the Tool (Bonus Action):** Next tool check with the workpiece has **Advantage**.
 - **Name the Purpose (Procedure, 1 min):** Declare a specific task for the item; once before the next scene ends, its wielder gains **Advantage** on one attack or check fulfilling that purpose.
 
@@ -145,7 +145,7 @@ When you or an ally rolls damage with a marked weapon, reroll up to `PB` damage 
 **Prerequisite:** CL 10+
 - **Unmake by Knowing (Action, 2 CP + 1 Mark):** On a workpiece you analyzed with *Read the Flaw*, win Smith's Tools vs target DC to deal **`7d8` Force damage** (to Constructs/Barriers/objects) and **suppress one non-artifact magical property** until the end of your next turn (or end of scene on unattended gear).
 - **Ring-Test the Artifact (2 CP):** *Read the Flaw* on an artifact or spirit weapon reveals three deep properties (strongest role, what angers/pleases it, curses, or dormant spirit state).
-- **Dragon-Bellows Method (*Furnace Discipline*, CL 12+):** Shift forge heat between *Clean* (purify), *Hungry* (half crafting time), *Quiet* (silent/smokeless), or *Roaring* (`+2d8` Fire damage on your next *Forge-Strike* or *Set Edge* hit).
+- **Dragon-Bellows Method (*Furnace Discipline*, CL 12+):** Shift controlled forge heat between **Clean Flame** (Advantage on checks to clear impurity, rust, poison residue, or corruption from a workpiece), **Hungry Flame** (halve mundane forging time, though a failed check adds a flaw), **Quiet Flame** (forge without noticeable smoke, sparks, or noise past 10 feet), or **Roaring Flame** (`+2d8` Fire damage on your next *Forge-Strike* or *Set Edge* hit).
 - **Anvil Remembers the Disciple (*Apprentice's Anvil*):** Training 1 hour with an ally grants them one free `+PB` bonus to an attack, check, or damage reduction that day.
 
 ---

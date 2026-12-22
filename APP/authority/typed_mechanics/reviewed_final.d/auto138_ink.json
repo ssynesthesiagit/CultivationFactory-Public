@@ -25,7 +25,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.living-illustration-adept": {
    "text_sha256": "3acfab1a567cca253e57db90774d8856a71756e2a66307cc788e0c271fc0b308",

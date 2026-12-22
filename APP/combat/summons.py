@@ -305,7 +305,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
             options["mount"] = chosen_mount
         else:
             options["mount"] = ""
-    trained = "tianxia.talent.beastmastery.mount_training" in owned  # "Tame Creatures count as trained mounts" (owner)
+    trained = "tianxia.talent.beastmastery.lookout_mount_training" in owned  # 07_beastmastery.md, Mount Training
     riding = trained or "BEASTMASTERY_BASE_RIDER_PACKAGE" in owned
     for key, source_id, source, creature, count in groups:
         extra = [row for row_id, row in (table.get("improvements") or {}).items() if row_id in owned and row.get("creature") == key]

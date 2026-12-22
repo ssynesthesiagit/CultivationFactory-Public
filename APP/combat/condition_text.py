@@ -13,17 +13,65 @@ from __future__ import annotations
 
 import re
 import functools
+from pathlib import Path
 from typing import Any
+
+from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section
 
 from .typed_executor import rules
 from .display_text import (ends_sentence, keep_owner_words_in_note, one_paragraph, reading as _player_reading,
                            rule_after_a_citation,
                            source_reading as _source_reading)
 
-# Hand-written condition glosses were stored paraphrases (OLDDATAALL5): every surface now says
-# what the typed rules do (mechanics below) plus the Bible display text, or that the Game Master
-# resolves it. READING stays as the empty extension point those readers consult.
-READING: dict[str, str] = {}
+_BIBLE = Path(__file__).resolve().parents[1] / "authority/bible"
+_ASPECTS, _TRADITIONS = "02_aspects_of_the_dao", "03_paths_and_subpaths/03_spirit_awakening_traditions"
+
+# Where the Bible prints a condition's own entry: {condition key: (book, how the printed line starts)}.
+PRINTED = {
+    "battered": (f"{_ASPECTS}/09_berserker", "- **Batter:**"),
+    "bitter_edge": (f"{_ASPECTS}/36_ice", "- **Bitter Edge "),
+    "bound": (f"{_ASPECTS}/13_chains", "- **Bound:**"),
+    "buried": (f"{_ASPECTS}/58_sand", "- **Buried:**"),
+    "captivated": (f"{_ASPECTS}/08_beauty", "- **Captivated:**"),
+    "choke_hold": (f"{_ASPECTS}/83_wrestling", "- **Choke Hold:**"),
+    "confession_crack": (_TRADITIONS, "While cracked:"),
+    "creeping_lethargy": (f"{_ASPECTS}/15_dark", "- **Creeping Lethargy "),
+    "diamond_rime": (f"{_ASPECTS}/36_ice", "- **Diamond Rime Body "),
+    "dizzying_combination": (f"{_ASPECTS}/21_dual_wielding", "- **Dizzying Combination:**"),
+    "drowsy": (f"{_ASPECTS}/19_dreams", "- **Drowsy:**"),
+    "far_sided": (_TRADITIONS, "While Far-Sided:"),
+    "flustered": (f"{_ASPECTS}/41_jester", "- **Flustered:**"),
+    "heat_pressure": (f"{_ASPECTS}/45_magma", "- **Heat Pressure:**"),
+    "hollowed": (f"{_ASPECTS}/77_void", "- **Hollowed:**"),
+    "kindled": (f"{_ASPECTS}/25_fire", "- **Kindled:**"),
+    "meat_shield": (f"{_ASPECTS}/07_beastmastery", "- **Meat Shield "),
+    "perfect_witness": (_TRADITIONS, "While under Perfect Witness"),
+    "sickened": (f"{_ASPECTS}/18_disease", "- **Sickened:**"),
+    "smothered": (f"{_ASPECTS}/03_ash", "- **Smothered:**"),
+    "starpath_step": (f"{_ASPECTS}/70_stars", "- **Starpath Step "),
+}
+
+
+def _printed_readings() -> dict[str, str]:
+    """{condition key: its printed text}: the shared conditions table, then each entry in PRINTED."""
+    shared = bible_section(f"{_ASPECTS}/00_how_aspects_work.md", "Shared Combat Conditions & Terrain Hazards")
+    readings = {}
+    for names, text in re.findall(r"^\| \*\*(.+?)\*\* \| (.+) \|$", shared.text, re.M):
+        if "Terrain" not in names:
+            readings[names.split(" / ")[-1].lower()] = text
+    for key, (book, start) in PRINTED.items():
+        lines = (_BIBLE / f"{book}.md").read_text(encoding="utf-8").splitlines()
+        first = last = next(no for no, line in enumerate(lines) if line.startswith(start))
+        # The list printed under the entry belongs to it.
+        bullet = "  - " if start.startswith("- ") else "- "
+        while lines[last + 1].startswith(bullet) or (not lines[last + 1] and lines[last + 2].startswith(bullet)):
+            last += 1
+        text = bible_line_span(f"{book}.md", first + 1, last + 1).text
+        readings[key] = re.sub(r"^- \*\*.+?:?\*\*:?\s*", "", text)
+    return readings
+
+
+READING: dict[str, str] = _printed_readings()
 
 
 def mechanics(rule: dict[str, Any]) -> list[str]:
@@ -208,10 +256,10 @@ def _all_conditions_from(source: dict[str, Any], *, readings: dict[str, str] | N
         if set(rule) == {"pill_tone"} and canonical not in readings and canonical not in extension:
             continue
         lines = mechanics(rule)
-        # A hand-written READING is already player prose, but the raw evidence
-        # sentence the engine falls back on cites the file that typed the
-        # condition, so both go through the same cleaner before the table can
-        # show either.
+        # The printed entry already says everything the engine applies.
+        shown = [] if readings.get(canonical) else lines
+        # The raw evidence sentence the engine falls back on cites the file that typed
+        # the condition, so it goes through the cleaner before the table can show it.
         raw_rule = rule.get("_rule") or ""
         source_text = readings.get(canonical) or (plain_reading(raw_rule) if raw_rule else "") or extension.get(canonical, "")
         # An extension entry is a quote of the printed record, so it keeps the
@@ -222,13 +270,11 @@ def _all_conditions_from(source: dict[str, Any], *, readings: dict[str, str] | N
             text = _player_reading(source_text)
         display = record_display(None)
         out[key] = {"name": canonical.replace("_", " ").title(), "reading": plain_card_text(display["text"]) if display else text,
-                    **({"player_card": display} if display else {}), "mechanics": lines,
+                    **({"player_card": display} if display else {}), "mechanics": shown,
                     "automated": bool(lines), "rule": rule}
     return out
 
 
-# What a lasting area shows for a condition it has no plain reading and no engine rule for.
-GM_FALLBACK = "The Game Master resolves what this does"
 
 # A parenthetical that names the workshop rather than the fight: a file, a lane, a rule key, a
 # collector class or a book. A player hovers a zone to learn what will happen to them, so these go.
@@ -451,10 +497,14 @@ def zone_readings() -> dict[str, str]:
 
     Built from the same reading and the same engine mechanics the sheet hover uses, so a player
     reading an area and a player reading a condition pill are told the same thing. A condition with
-    neither a plain reading nor an engine rule says the Game Master resolves it."""
+    neither a printed entry nor an engine rule has no line here: the area shows its name."""
+    aliases = rules().get("condition_aliases") or {}
     out: dict[str, str] = {}
     for key, row in all_conditions().items():
-        out[key] = _together(plain_reading(row["reading"]), row["mechanics"]) or GM_FALLBACK
+        printed = aliases.get(key, key) in READING
+        text = row["reading"] if printed else _together(plain_reading(row["reading"]), row["mechanics"])
+        if text:
+            out[key] = text
     return out
 
 

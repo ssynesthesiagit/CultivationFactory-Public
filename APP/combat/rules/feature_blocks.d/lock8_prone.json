@@ -1,8 +1,5 @@
 {
   "features": {
-    "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#falling_gate_seal": {
-      "block": "shi_pp_seal"
-    },
     "tianxia.subpath.qi.kiai_master.feature.commanding_voice": {
       "block": "imperial_kneel"
     }

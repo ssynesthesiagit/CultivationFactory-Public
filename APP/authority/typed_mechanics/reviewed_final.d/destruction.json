@@ -275,7 +275,6 @@
      "applies_to": "creatures_in_area",
      "condition": "none",
      "damage_types": [],
-     "distance_ft": 5,
      "duration": "until_start_of_next_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:53",
      "flat": 0,
@@ -1207,7 +1206,8 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": true
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.destruction.blast_shapes#returning_calamity": {
    "text_sha256": "271642fe6ea0d159982bcfb5afc468accb9bc7c33acdf47cc7877f7ad4c7d2b2",

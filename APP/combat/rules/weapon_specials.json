@@ -196,9 +196,7 @@
    "maneuvers": [
     "Trip",
     "Grapple"
-   ],
-   "reach_ft": 30,
-   "damage": "1d2 Piercing"
+   ]
   },
   "tianxia.mortal.weapon.tie_bian": {
    "weight": "2 lb.",
@@ -260,7 +258,10 @@
     "qiang",
     "mao",
     "cha_hu_cha",
-    "duan_cha"
+    "duan_cha",
+    "duan_qiang",
+    "chang_qiang",
+    "gang_cha"
    ],
    "sword": [
     "jian",
@@ -305,7 +306,16 @@
     "bi_shou",
     "duan_dao",
     "duan_cha",
-    "fu"
+    "fu",
+    "duan_gong",
+    "bi_zhang_nu",
+    "shou_nu",
+    "chui_jian_tong",
+    "biao_qiang",
+    "duan_qiang",
+    "gang_cha",
+    "shou_chui",
+    "shou_fu"
    ],
    "any": "*",
    "improvised": [
@@ -364,15 +374,18 @@
    "TAL_DRUNKEN_STYLE_ACCIDENTAL_WEAPON": {
     "group": "improvised"
    },
-   "TAL_DUAL_WIELDING_MIXED_DEFENSE": {
-    "group": "improvised"
+   "AXES_BASE_AXE_TRAINING": {
+    "group": "axe"
+   },
+   "insight.chain-tool-familiarity": {
+    "group": "chain"
    },
    "tianxia.talent.jester.ridiculous_weapon": {
     "group": "improvised"
    }
   }
  },
- "aspect_maneuvers": {"tianxia.aspect.the_piercing_needle": ["Disarm"], "tianxia.aspect.brute": ["Disarm"]},
+ "aspect_maneuvers": {"tianxia.aspect.brute": ["Disarm"]},
  "pick_up_economy": "BONUS_ACTION",
  "mastery_aspects": {
   "tianxia.aspect.weapons": "any",
@@ -406,7 +419,15 @@
     "cut",
     "smash",
     "thrust",
-    "sweep"
+    "sweep",
+    "balanced edge",
+    "chopping edge",
+    "guarding hilt",
+    "armor-breaking",
+    "heavy-headed",
+    "spear",
+    "staff",
+    "polearm"
    ],
    "effects": [
     {
@@ -418,18 +439,37 @@
     }
    ]
   },
-  "Measuring": {
+  "Measuring: +1 to hit": {
    "kind": "minor",
    "requires": [
     "reach",
     "long",
     "projectile",
-    "thrust"
+    "cast"
+   ],
+   "effects": [
+    {
+     "type": "roll_modifier",
+     "roll": "attack",
+     "amount": 1,
+     "consume": "next",
+     "applies_to": "self",
+     "duration": "until_end_of_your_next_turn"
+    }
+   ]
+  },
+  "Measuring: Slow": {
+   "kind": "minor",
+   "requires": [
+    "reach",
+    "long",
+    "projectile",
+    "cast"
    ],
    "effects": [
     {
      "type": "speed",
-     "amount": -10,
+     "amount": -5,
      "applies_to": "target",
      "expires_on": "START_OF_SOURCE_NEXT_TURN"
     }
@@ -443,11 +483,12 @@
    ],
    "effects": [
     {
+     "type": "deny_reactions_against",
+     "applies_to": "target"
+    },
+    {
      "type": "damage",
-     "dice": {
-      "count": 1,
-      "sides": 4
-     },
+     "formula": "pb",
      "damage_types": [
       "<weapon_damage_type>"
      ],
@@ -468,7 +509,7 @@
    "on_fail": [
     {
      "type": "forced_movement",
-     "distance_ft": 5,
+     "distance_ft": 10,
      "direction": "toward",
      "applies_to": "target"
     }
@@ -515,13 +556,10 @@
    "requires": [
     "pinning",
     "reach",
-    "fork",
-    "spear",
-    "staff",
-    "polearm"
+    "thrust",
+    "spear"
    ],
-   "save": "STR",
-   "advantage_if_larger": 1,
+   "save": "STR_OR_DEX",
    "on_fail": [
     {
      "type": "condition",
@@ -538,31 +576,16 @@
     "sword-breaker",
     "heavy-headed",
     "chopping edge",
-    "smash"
+    "smash",
+    "break"
    ],
-   "effects": [
+   "save": "STR",
+   "on_fail": [
     {
-     "type": "damage",
-     "formula": "pb",
-     "damage_types": [
-      "<weapon_damage_type>"
-     ],
-     "applies_to": "target"
-    }
-   ]
-  },
-  "Sweeping": {
-   "kind": "major",
-   "requires": [
-    "sweeping",
-    "flexible",
-    "staff",
-    "polearm",
-    "heavy-headed"
-   ],
-   "effects": [
-    {
-     "type": "sweep"
+     "type": "ac_bonus",
+     "applies_to": "target",
+     "amount": -2,
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
     }
    ]
   }

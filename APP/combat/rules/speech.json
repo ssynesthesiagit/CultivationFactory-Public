@@ -1,108 +1,80 @@
 {
- "note": "Abilities that need their user's own voice (a roar, kiai, shout, chant, song, spoken command or Verbal component): a Silenced creature cannot use them (combat/speech.py). record id -> {name, why (the printed words), options (only these options need it)}. Owner-editable. (Sound and Music abilities can be performed without a voice, so they are not listed).",
+ "note": "Abilities that need their user's own voice (a roar, kiai, shout, chant, song, spoken command or Verbal component): a Silenced creature cannot use them (combat/speech.py). record id -> {name, options (only these options need it)}. Owner-editable. (Sound and Music abilities can be performed without a voice, so they are not listed).",
  "needs_voice": {
   "tianxia.talent.air.breath_of_no_distance_world_wind_road_utility#breath_of_no_distance": {
-   "name": "Breath of No Distance",
-   "why": "\"Send and receive a 100-word whisper on the wind\" (01_air.md)."
+   "name": "Breath of No Distance"
   },
   "tianxia.talent.berserker.unyielding_advance_rift_strike": {
-   "name": "Rift Strike",
-   "why": "\"Roar and strike with enough force to tear open a temporary rift.\" No alternative delivery is given."
+   "name": "Rift Strike"
   },
   "TAL_SAND_THE_MOUNTAIN_REMEMBERS_IT_IS_DUST": {
-   "name": "The Mountain Remembers It Is Dust",
-   "why": "\"You speak the first erosion scripture: the law that every shape is temporary.\" Explicit, no alternative given."
-  },
-  "TAL_SOUND_SOUND_INITIATION": {
-   "name": "Sound Initiation",
-   "why": "\"you may create one harmless sound ..., throw your voice to a visible point, dampen one small noise, cause one unattended object to hum, or cause a small surface to vibrate\" -- only the 'throw your vo",
-   "options": [
-    "throw your voice to a visible point"
-   ]
+   "name": "The Mountain Remembers It Is Dust"
   },
   "WARLEADER_BASE_FIERCE_SHOUT": {
-   "name": "Fierce Shout",
-   "why": "Title \"Fierce Shout\"; body text gives no non-vocal alternative delivery (unlike Thunderclap Palm's disjunctive list). Base ability for the Warleader 'Shout' family."
+   "name": "Fierce Shout"
   },
   "tianxia.path.body_refining.feature.iron_voice": {
-   "name": "Iron Voice",
-   "why": "\"Iron Voice is blocked by total silence ... or a feature explicitly suppressing cultivation pressure or bodily sound\" -- a vocal/bodily-sound projection at a creature that can hear you."
+   "name": "Iron Voice"
   },
   "tianxia.subpath.body.oni_blood.feature.demon_roar": {
-   "name": "Demon Roar",
-   "why": "\"The roar does not force movement, compel attacks...\" -- explicitly a roar (body-origin sound), consistent with the Roar family (see Dragon's Roar)."
+   "name": "Demon Roar"
   },
   "tianxia.subpath.body.ryujin.feature.dragon_s_roar": {
-   "name": "Dragon's Roar",
-   "why": "\"The roar is a Sound- and body-origin effect. Silence ... can contest or prevent it\" -- explicit roar/vocalization requirement."
+   "name": "Dragon's Roar"
   },
   "tianxia.subpath.qi.kiai_master.feature.commanding_voice": {
-   "name": "Commanding Voice (Imperial Command)",
-   "why": "Target: \"One creature that can hear and understand you\"; \"Choose one command before the saving throw\" -- an issued verbal command."
+   "name": "Commanding Voice (Imperial Command)"
   },
   "tianxia.subpath.qi.kiai_master.feature.heaven_s_roar": {
-   "name": "Heaven's Roar",
-   "why": "Title \"Heaven's Roar\", 60-ft cone Thunder attack; same Kiai Master roar/shout-cone family as Dragon's Roar/Demon Roar, no alternative delivery given."
+   "name": "Heaven's Roar"
   },
   "tianxia.subpath.qi.kiai_master.feature.kiai": {
-   "name": "Kiai",
-   "why": "\"Kiai\" is itself a canonical martial shout; Bonus Action targeting a creature that can hear you, Wisdom save to Frighten."
+   "name": "Kiai"
   },
   "tianxia.subpath.qi.kiai_master.feature.shattering_shout": {
-   "name": "Shattering Shout",
-   "why": "Title \"Shattering Shout\"; Kiai Master cone attack, same shout family as Heaven's Roar, no alternative delivery given."
+   "name": "Shattering Shout"
   },
   "tianxia.talent.imbuement.the_edict_that_names_the_world_again_world_law_artifice_miracle": {
-   "name": "The Edict That Names the World Again",
-   "why": "\"You speak an Edict that briefly renames one property of the battlefield.\" Explicit, unlike other (non-vocal) Edict talents."
-  },
-  "tianxia.talent.stars.sovereign_celestial_arts#star_name_seal": {
-   "name": "Star Name Seal",
-   "why": "\"You speak the star-name assigned to its current position.\" Explicit, no alternative given."
+   "name": "The Edict That Names the World Again"
   },
   "tianxia.talent.warleader.call_attention_shout": {
-   "name": "Call Attention",
-   "why": "\"Use this Shout to draw hostile attention.\" Part of the Warleader Shout family, no non-vocal alternative given."
+   "name": "Call Attention"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#darklands_cry": {
-   "name": "Darklands Cry",
-   "why": "\"Darklands Cry - Shout, Morale\"; part of the Warleader Shout family, no non-vocal alternative given."
+   "name": "Darklands Cry"
   },
   "tianxia.talent.warleader.focusing_cry_shout_expend_focus": {
-   "name": "Focusing Cry",
-   "why": "\"Focusing Cry - Shout, Focus\"; part of the Warleader Shout family, no non-vocal alternative given."
+   "name": "Focusing Cry"
   },
   "tianxia.talent.warleader.frightful_roar_shout_expend_focus": {
-   "name": "Frightful Roar",
-   "why": "\"Frightful Roar - Shout, Morale\"; part of the Warleader Shout family (uses the Fierce Shout action), no non-vocal alternative given."
+   "name": "Frightful Roar"
   },
   "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue": {
-   "name": "Harangue",
-   "why": "\"Harangue - Shout, Morale\"; part of the Warleader Shout family, no non-vocal alternative given."
+   "name": "Harangue"
   },
   "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rallying_speech": {
-   "name": "Rallying Speech",
-   "why": "\"Rallying Speech - Shout, Morale\"; part of the Warleader Shout family, no non-vocal alternative given."
+   "name": "Rallying Speech"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#recall_spirit": {
-   "name": "Recall Spirit",
-   "why": "\"Recall Spirit - Shout, Morale\"; part of the Warleader Shout family (\"Choose one creature within your Shout area\"), no non-vocal alternative given."
+   "name": "Recall Spirit"
   },
   "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rousing_claxon": {
-   "name": "Rousing Claxon",
-   "why": "\"Rousing Claxon - Shout, Morale\"; part of the Warleader Shout family, no non-vocal alternative given."
+   "name": "Rousing Claxon"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#thunder_banner_cry": {
-   "name": "Thunder Banner Cry",
-   "why": "\"Thunder Banner Cry - Shout\"; part of the Warleader Shout family, no non-vocal alternative given."
+   "name": "Thunder Banner Cry"
   },
   "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.forced_confession": {
-   "name": "Forced Confession",
-   "why": "\"Choose one question from the following list and speak it aloud.\" Explicit."
+   "name": "Forced Confession"
   },
   "tianxia.tradition.spirit.sovereign_will.feature.commanding_voice": {
-   "name": "Commanding Voice",
-   "why": "\"Speak one brief command to one creature that can hear you or spiritually perceive your authority.\" Explicit."
+   "name": "Commanding Voice"
+  },
+  "TAL_DEATH_NO_RETURN_EDICT": {
+   "name": "No Return Edict"
+  },
+  "TAL_QIWEAVING_RETURN_THE_TEN_THOUSAND_CURRENTS_TO_ONE_BREATH": {
+   "name": "Return the Ten Thousand Currents to One Breath"
   }
  }
 }

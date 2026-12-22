@@ -80,7 +80,7 @@ When *Counterpressure* reduces physical/kinetic damage from a creature within 60
 **Prerequisite:** CL 5+ | **Action** | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 - **Compression Field (15-ft sphere around Self/Anchor):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`3d8` Force** and lose 10 ft Speed (half damage on success).
 - **Pressure Pin (10 ft from Self/Anchor):** One foe saves (Strength): **Fail** = **`4d8` Force** and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed.
-- **Force Wall (Origin: Self/Anchor):** Raise up to **30 ft long × 10 ft high** contiguous 5-ft Force panels (`AC 15 + PB`, `HP 6 × CL` per panel).
+- **Force Wall (Origin: Self/Anchor):** Raise up to **30 ft long × 10 ft high** contiguous 5-ft Force panels (`AC 15 + PB`, `HP 6 × CL` per panel, Immune to Poison and Psychic damage).
 
 ### Force Mantle, Anchored Passage & Rising Step
 **Prerequisite:** CL 5+
