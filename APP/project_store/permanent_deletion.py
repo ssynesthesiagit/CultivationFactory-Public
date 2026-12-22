@@ -216,7 +216,7 @@ class PermanentProjectDeletion:
         if active:
             refuse("Cancel or finish this character's active build before deleting it permanently.")
 
-    def paths(self, project_id, rows, *, review_records=None):
+    def paths(self, project_id, rows):
         paths = [f"{folder}/{project_id}" for folder in PROJECT_FOLDERS]
         paths += [f"{folder}/{project_id}.json" for folder in PROJECT_FILES]
         for row in rows.get("character_creation_runs", []):
@@ -226,22 +226,6 @@ class PermanentProjectDeletion:
             digest = hashlib.sha256(row["run_id"].encode("utf-8")).hexdigest()
             paths += [f"{folder}/{digest[:length]}" for folder, length in RUN_FOLDERS.items()]
             paths += [f"diagnostics/character_creation/{digest[:32]}.jsonl"]
-        # Review receipts live in a shared directory. Select individual files
-        # only by their explicit project binding, never by a filename glob.
-        if review_records is None:
-            review_records = {}
-            directory = self.checked("factory_final_character/reviews")
-            if directory.exists():
-                for path in sorted(directory.iterdir()):
-                    if re.fullmatch(r"final-review\.[0-9a-f]{64}\.json", path.name):
-                        self.checked(path.relative_to(self.root))
-                        document = json.loads(path.read_bytes())
-                        if document.get("binding", {}).get("project_id") == project_id:
-                            review_records[path.name] = document
-        for name, document in review_records.items():
-            if not re.fullmatch(r"final-review\.[0-9a-f]{64}\.json", name) or document.get("binding", {}).get("project_id") != project_id or document.get("record_id") != name[:-5]:
-                refuse("A final-character review file has an invalid project binding.")
-            paths.append(f"factory_final_character/reviews/{name}")
         return sorted(set(paths))
 
     def tree(self, roots):
@@ -323,12 +307,7 @@ class PermanentProjectDeletion:
                 refuse("This backup belongs to a different character data root.")
             pid = identifier(manifest["project_id"])
             rows = {t: [{k: decode(v) for k, v in r.items()} for r in rs] for t, rs in manifest["rows"].items()}
-            review_records = {
-                Path(name).name: json.loads(archive.read("files/" + name))
-                for name, entry in manifest["entries"].items()
-                if name.startswith("factory_final_character/reviews/") and entry["kind"] == "file"
-            }
-            if manifest["roots"] != self.paths(pid, rows, review_records=review_records):
+            if manifest["roots"] != self.paths(pid, rows):
                 refuse("The backup contains an unexpected character folder.")
             expected = {"manifest.json"}
             contents = {}

@@ -14,7 +14,7 @@ Hunt 90 findings (two P2 and a P3), all read off a real table at ``fa5e61b5``:
     the triggering action AND the creature affected.
   * The rules print a Path resource as "CP" while the fight log names the pool it is taken from ("Zou
     Chenzhen spent 8 Stamina" beside a "Cost: 8 CP" button).  Both were correct -- "CP means the
-    character's current Path resource" (Core Rules Reference v0_2C, Terms) -- but a newcomer met two names
+    character's current Path resource" -- but a newcomer met two names
     for one pool on one button.
 
 The first fights through a real service, a real compiled fight and the real menu answer the browser

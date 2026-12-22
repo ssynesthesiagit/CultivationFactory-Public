@@ -228,7 +228,7 @@
      "on_hit_bonus": {
       "attach_to_attack": true,
       "bound": false,
-      "clause": " on a hit",
+      "clause": "",
       "limit": "once_per_turn",
       "named": false,
       "trigger": "hit"

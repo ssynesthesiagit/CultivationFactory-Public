@@ -2,15 +2,13 @@
 
 The pre-Bible Factory zip is gone. The adapter now points at the plain
 source the zip used to supply, shipped in the repo under
-``APP/factory_authoring/final_compiler/`` (validators, schemas, tools and
-the v2 compiler). ``factory_root`` in the status/config dicts is the app
+``APP/factory_authoring/final_compiler/`` (schemas and the ZIP sealer). ``factory_root`` in the status/config dicts is the app
 root (``APP/``); the plain-source home hangs off it as
 ``factory_authoring/final_compiler``.
 """
 
 from __future__ import annotations
 
-import importlib.util
 import json
 import time
 import uuid
@@ -28,9 +26,6 @@ from app.core import (
 )
 
 REQUIRED_ENTRYPOINTS = [
-    "compile_character_v2.py",
-    "validators/validate_item_integration_p2e.py",
-    "validators/validate_semantic_requirements.py",
     "tools/seal_character_zip.py",
     "schemas/character_master_ledger.schema.json",
     "schemas/gm_character_view_model.schema.json",
@@ -68,7 +63,7 @@ class FactoryAdapter:
 
     def health_check(self, timeout_seconds: int = 90) -> dict[str, Any]:
         # ``timeout_seconds`` is kept for the old call signature; the check is
-        # in-process (import validators, parse schemas) and has no subprocess
+        # in-process (parse schemas) and has no subprocess
         # to time out.
         del timeout_seconds
         status = self.status()
@@ -82,18 +77,10 @@ class FactoryAdapter:
         stderr_path = run_dir / "stderr.log"
         started = utcnow()
         start_monotonic = time.monotonic()
-        validators: list[str] = []
         errors: list[str] = []
         schemas_parsed = 0
         exit_code = 0
         try:
-            for path in sorted((home / "validators").glob("validate_*.py")):
-                spec = importlib.util.spec_from_file_location(f"tianxia_repo_validator_{path.stem}", path)
-                if not spec or not spec.loader:
-                    raise FoundryError("VALIDATOR_LOAD_FAILED", "Could not load a repo validator module.", details={"validator": str(path)})
-                module = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(module)
-                validators.append(path.name)
             for path in sorted((home / "schemas").glob("*.json")):
                 json.loads(path.read_text(encoding="utf-8"))
                 schemas_parsed += 1
@@ -101,29 +88,25 @@ class FactoryAdapter:
             exit_code = 1
             errors.append(str(exc))
         duration_ms = int((time.monotonic() - start_monotonic) * 1000)
-        stdout_path.write_text(
-            "".join(f"validator imported: {name}\n" for name in validators) + f"schemas parsed: {schemas_parsed}\n",
-            encoding="utf-8",
-        )
+        stdout_path.write_text(f"schemas parsed: {schemas_parsed}\n", encoding="utf-8")
         stderr_path.write_text("".join(f"error: {error}\n" for error in errors), encoding="utf-8")
         verdict = "PASS" if exit_code == 0 else "FAIL"
         details = {
             "factory_version": FACTORY_VERSION,
             "repo_factory_home": str(home),
-            "validators_imported": validators,
             "schemas_parsed": schemas_parsed,
             "errors": errors,
-            "capability_boundary": "HEALTH_CHECK_ONLY_REPO_VALIDATOR_IMPORT_AND_SCHEMA_PARSE",
+            "capability_boundary": "HEALTH_CHECK_ONLY_REPO_SCHEMA_PARSE",
         }
         ended = utcnow()
-        command = ["repo-validators+schemas", str(home)]
+        command = ["repo-schemas", str(home)]
         with self.db.connection() as conn:
             conn.execute(
                 """INSERT INTO vendor_runs(run_id,operation,started_at,ended_at,duration_ms,exit_code,command_json,
                 stdout_path,stderr_path,verdict,details_json) VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                 (
                     run_id,
-                    "repo_validator_schema_health_check",
+                    "repo_schema_health_check",
                     started,
                     ended,
                     duration_ms,

@@ -126,12 +126,7 @@ from app.models import (
     Stage2ProposalRequest,
     Stage2ApproveRequest,
     ApprovalChallengeRequest,
-    CustomTrainingSourceChallengeRequest,
-    CustomTrainingSourceApprovalRequest,
     Stage2CommitRequest,
-    FinalCharacterApprovalChallengeRequest,
-    FinalCharacterApproveRequest,
-    FinalCharacterMaterializeRequest,
     GMAuthoringRatificationChallengeRequest,
     GMAuthoringRatificationRequest,
     CandidateGMAuthoringApprovalChallengeRequest,
@@ -173,7 +168,7 @@ from character_sheet import CharacterSheetService
 from gm_export import GMCharacterExportService
 from portable_character import PortableCharacterPackageService
 from portable_character.service import MAX_ARCHIVE_BYTES
-from factory_authoring import FactoryAuthoringWorkspaceService, FinalCharacterWorkflowService
+from factory_authoring import FactoryAuthoringWorkspaceService
 from content_packs.service import ContentPackManager
 from project_store.service import ProjectStore
 from projector.service import ProjectionService, ARTIFACT_MEDIA
@@ -182,7 +177,6 @@ from contracts.registry import SchemaRegistry
 from stage1.service import Stage1ClipboardService
 from stage2.service import PROPOSAL_V2, Stage2AdvancementService
 from security.local_identity import BoundPrincipalProvider, PrincipalProvider, ProcessPrincipalProvider
-from security.integrity import IntegrityService
 from ai_provider.service import AIProviderService
 from character_creation import CharacterCreationExecutionService
 from character_creation.service import (
@@ -208,35 +202,6 @@ from path_method_authority import PATH_DISPLAY_NAMES
 
 
 _LOOPBACK_ORIGIN_HOSTS = {"127.0.0.1", "::1", "localhost", "testserver"}
-_FINAL_CHARACTER_ROUTE_MARKER = "/factory-workspace/final-character/"
-_ABSOLUTE_PATH_IN_ERROR = re.compile(r"(?<![A-Za-z0-9_.-])/(?:[^/\s\"'<>]+/)*[^/\s\"'<>]+(?:/[^\s\"'<>]*)?")
-_WINDOWS_PATH_IN_ERROR = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s\"'<>]+")
-
-
-def _is_final_character_route(request: Request) -> bool:
-    return request.url.path.startswith("/api/characters/") and _FINAL_CHARACTER_ROUTE_MARKER in request.url.path
-
-
-def _redact_final_character_error_value(value: Any) -> Any:
-    """Remove server filesystem paths from a final-character API error."""
-
-    if isinstance(value, dict):
-        return {
-            _redact_final_character_error_value(key) if isinstance(key, str) else key: _redact_final_character_error_value(item)
-            for key, item in value.items()
-        }
-    if isinstance(value, list):
-        return [_redact_final_character_error_value(item) for item in value]
-    if isinstance(value, tuple):
-        return tuple(_redact_final_character_error_value(item) for item in value)
-    if not isinstance(value, str):
-        return value
-    if value == "/":
-        return "<server-path>"
-    redacted = _WINDOWS_PATH_IN_ERROR.sub("<server-path>", value)
-    return _ABSOLUTE_PATH_IN_ERROR.sub("<server-path>", redacted)
-
-
 def _choice_snapshot_api_binding(snapshot: dict[str, Any] | None) -> dict[str, Any]:
     value = snapshot if isinstance(snapshot, dict) else {}
     return {
@@ -1966,18 +1931,12 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
     portable = outputs.get("portable_character") or {}
     portable_audit = portable.get("audit") if isinstance(portable, dict) else None
     portable_audit = portable_audit if isinstance(portable_audit, dict) else {}
-    portable_clean_import = portable.get("clean_import") if isinstance(portable, dict) else None
-    portable_clean_import = portable_clean_import if isinstance(portable_clean_import, dict) else {}
-    portable_first_import = portable_clean_import.get("first") if isinstance(portable_clean_import.get("first"), dict) else {}
-    portable_second_import = portable_clean_import.get("second") if isinstance(portable_clean_import.get("second"), dict) else {}
     portable_verified = (
         bool(portable.get("package_sha256"))
         and portable_audit.get("sha256") == portable.get("package_sha256")
         and isinstance(portable_audit.get("bytes"), int)
         and portable_audit.get("crc_validation", {}).get("status") == "VALID"
         and portable_audit.get("checksum_manifest", {}).get("coverage_status") == "EXACT"
-        and portable_first_import.get("status") in {"IMPORTED", "ALREADY_INSTALLED_IDENTICAL"}
-        and portable_second_import.get("status") in {"ALREADY_INSTALLED_IDENTICAL", "IMPORTED"}
     )
     completed_available = status == "CLEAN_AND_FINALIZED" and portable_verified
     selected_foundation_id = resolution.get("foundation_id") or (
@@ -2116,8 +2075,6 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
         },
         "scratch_candidate": {
             "available": bool(scratch_sheet),
-            "deterministic": dry_run.get("deterministic") is True,
-            "independent_compilations": dry_run.get("independent_compilations") if dry_run else None,
             "sheet": scratch_sheet,
         },
         "diagnostics_available": True,
@@ -2178,9 +2135,6 @@ def _bounded_portable_output(portable: Any) -> dict[str, Any] | None:
     if not isinstance(portable, dict):
         return None
     audit = portable.get("audit") if isinstance(portable.get("audit"), dict) else {}
-    clean = portable.get("clean_import") if isinstance(portable.get("clean_import"), dict) else {}
-    first = clean.get("first") if isinstance(clean.get("first"), dict) else {}
-    second = clean.get("second") if isinstance(clean.get("second"), dict) else {}
     gm_export = portable.get("gm_export") if isinstance(portable.get("gm_export"), dict) else {}
     return {
         "package_sha256": portable.get("package_sha256"),
@@ -2190,8 +2144,6 @@ def _bounded_portable_output(portable: Any) -> dict[str, Any] | None:
             and audit.get("sha256") == portable.get("package_sha256")
             and audit.get("crc_validation", {}).get("status") == "VALID"
             and audit.get("checksum_manifest", {}).get("coverage_status") == "EXACT"
-            and first.get("status") == "IMPORTED"
-            and second.get("status") == "ALREADY_INSTALLED_IDENTICAL"
         ),
         "audit": {
             "bytes": audit.get("bytes"),
@@ -2200,12 +2152,6 @@ def _bounded_portable_output(portable: Any) -> dict[str, Any] | None:
             "crc_status": audit.get("crc_validation", {}).get("status"),
             "checksum_coverage": audit.get("checksum_manifest", {}).get("coverage_status"),
         } if audit else None,
-        "clean_import": {
-            "first_status": first.get("status"),
-            "second_status": second.get("status"),
-            "character_sheet_semantic_equal": (clean.get("character_sheet") or {}).get("semantic_equal"),
-            "gm_model_semantic_equal": (clean.get("gm_model") or {}).get("semantic_equal"),
-        } if clean else None,
         "gm_export": {
             key: gm_export.get(key)
             for key in ("available", "status", "package_sha256", "sha256")
@@ -2264,8 +2210,6 @@ def _character_creation_api_view(run: dict[str, Any]) -> dict[str, Any]:
             "schema",
             "candidate_identity",
             "identities",
-            "deterministic",
-            "independent_compilations",
         )
         if key in dry
     }
@@ -2633,18 +2577,7 @@ def register_error_handlers(app, db):
     @app.exception_handler(FoundryError)
     async def foundry_error_handler(request: Request, exc: FoundryError):
         db.record_error(exc.code, exc.message, exc.details)
-        if not _is_final_character_route(request):
-            return JSONResponse(status_code=exc.status_code, content=exc.to_dict())
-        return JSONResponse(
-            status_code=exc.status_code,
-            content={
-                "error": {
-                    "code": exc.code,
-                    "message": _redact_final_character_error_value(exc.message),
-                    "details": _redact_final_character_error_value(exc.details),
-                }
-            },
-        )
+        return JSONResponse(status_code=exc.status_code, content=exc.to_dict())
 
     @app.exception_handler(CombatServiceError)
     async def combat_error_handler(_request: Request, exc: CombatServiceError):
@@ -2661,11 +2594,7 @@ def register_error_handlers(app, db):
     @app.exception_handler(Exception)
     async def unexpected_error_handler(request: Request, exc: Exception):
         db.record_error("UNEXPECTED_ERROR", str(exc))
-        if _is_final_character_route(request):
-            details = _redact_final_character_error_value(str(exc))
-        else:
-            details = str(exc)
-        return JSONResponse(status_code=500, content={"error": {"code": "UNEXPECTED_ERROR", "message": "An unexpected local application error occurred.", "details": details}})
+        return JSONResponse(status_code=500, content={"error": {"code": "UNEXPECTED_ERROR", "message": "An unexpected local application error occurred.", "details": str(exc)}})
 
 
 def create_app(
@@ -2696,9 +2625,8 @@ def create_app(
     source_principal_provider = principal_provider or ProcessPrincipalProvider()
     principal = source_principal_provider.current_principal()
     principal_provider = BoundPrincipalProvider(principal)
-    final_character_integrity = IntegrityService.for_database(db)
     packs = ContentPackManager(db, principal_provider=principal_provider)
-    projects = ProjectStore(db, principal_provider=principal_provider)
+    projects = ProjectStore(db)
     character_library_archives = CharacterLibraryArchiveService(db)
     vendor = FactoryAdapter(db)
     projections = ProjectionService(db)
@@ -2708,16 +2636,9 @@ def create_app(
     character_sheets = CharacterSheetService(db)
     gm_exports = GMCharacterExportService(db)
     portable_characters = PortableCharacterPackageService(db)
-    final_character_workflow = FinalCharacterWorkflowService(
-        db,
-        principal_provider=principal_provider,
-        integrity=final_character_integrity,
-    )
     factory_authoring = FactoryAuthoringWorkspaceService(
         db,
         principal_provider=principal_provider,
-        integrity=final_character_integrity,
-        final_character_workflow=final_character_workflow,
     )
     ai_provider = AIProviderService(db, transport=ai_transport, secret_store=ai_secret_store)
     stage2 = Stage2AdvancementService(db, principal_provider=principal_provider)
@@ -2765,7 +2686,6 @@ def create_app(
     app.state.gm_exports = gm_exports
     app.state.portable_characters = portable_characters
     app.state.factory_authoring = factory_authoring
-    app.state.final_character_workflow = final_character_workflow
     app.state.ai_provider = ai_provider
     app.state.character_creation = character_creation
     # Quick Build: batches of seeded or Local AI characters (owner 2026-09-24).
@@ -3372,31 +3292,6 @@ def create_app(
     def character_factory_workspace_build(project_id: str) -> dict[str, Any]:
         return factory_authoring.build(project_id)
 
-    @app.post("/api/characters/{project_id}/factory-workspace/command4-author")
-    def character_factory_workspace_command4_author(project_id: str) -> dict[str, Any]:
-        """Explicitly run the bounded local Command 4 authoring action."""
-        return factory_authoring.author_command4(project_id, ai_provider)
-
-    @app.post("/api/characters/{project_id}/factory-workspace/command5-rebind")
-    def character_factory_workspace_command5_rebind(project_id: str) -> dict[str, Any]:
-        """Recompile the candidate with its current server-owned Command 4 overlay."""
-        with final_character_workflow._current_action(project_id) as (receipt, _):
-            overlay = (
-                settings.logs_dir / "factory_command4_authoring"
-                / "command4_authoring_overlays" / receipt["overlay_id"]
-            )
-            result = CharacterProductionReleaseAdapter(db).compile(
-                project_id,
-                output_root=settings.logs_dir / "factory_command5_rebind" / project_id / receipt["receipt_id"],
-                reviewed_overlay_root=overlay,
-            )
-            candidate = result["command5"]
-            component = final_character_workflow.record_action_workspace(project_id, {
-                "valid": True, "overlay_path": candidate["workspace"],
-                "candidate_sha256": candidate["candidate_sha256"], "projection_id": candidate["projection_id"],
-            })
-            return {**result, "final_character_component": component}
-
     @app.post("/api/characters/{project_id}/factory-workspace/gm-author")
     def character_factory_workspace_gm_author(project_id: str) -> dict[str, Any]:
         """Explicitly invoke local model GM authoring; build/status remain provider-free."""
@@ -3416,39 +3311,9 @@ def create_app(
     ) -> dict[str, Any]:
         return factory_authoring.ratify_gm_authoring(project_id, body.receipt_id, body.challenge_id, body.nonce)
 
-    @app.post("/api/characters/{project_id}/factory-workspace/composite-controller-author")
-    def character_factory_workspace_composite_controller_author(project_id: str) -> dict[str, Any]:
-        """Explicitly run one bounded local composite-controller proposal."""
-        return factory_authoring.author_composite_controller(project_id, ai_provider)
-
     @app.get("/api/characters/{project_id}/factory-workspace/view")
     def character_factory_workspace_view(project_id: str) -> dict[str, Any]:
         return factory_authoring.view(project_id)
-
-    @app.get("/api/characters/{project_id}/factory-workspace/final-character/preview")
-    def character_factory_workspace_final_character_preview(project_id: str) -> dict[str, Any]:
-        return final_character_workflow.preview_current_triplet(project_id)
-
-    @app.post("/api/characters/{project_id}/factory-workspace/final-character/approval-challenge")
-    def character_factory_workspace_final_character_approval_challenge(
-        project_id: str,
-        body: FinalCharacterApprovalChallengeRequest,
-    ) -> dict[str, Any]:
-        return final_character_workflow.issue_review_challenge(project_id, body.ttl_seconds)
-
-    @app.post("/api/characters/{project_id}/factory-workspace/final-character/approve")
-    def character_factory_workspace_final_character_approve(
-        project_id: str,
-        body: FinalCharacterApproveRequest,
-    ) -> dict[str, Any]:
-        return final_character_workflow.approve_current_triplet(project_id, body.challenge_id, body.nonce)
-
-    @app.post("/api/characters/{project_id}/factory-workspace/final-character/materialize")
-    def character_factory_workspace_final_character_materialize(
-        project_id: str,
-        body: FinalCharacterMaterializeRequest,
-    ) -> dict[str, Any]:
-        return final_character_workflow.materialize_current_triplet(project_id, body.review_record_id)
 
     @app.get("/api/characters/{project_id}/gm-export/status")
     def character_gm_export_status(project_id: str) -> dict[str, Any]:
@@ -4462,70 +4327,6 @@ def create_app(
     @app.get("/api/projects/{project_id}/content-locks")
     def project_locks(project_id: str) -> list[dict[str, Any]]:
         return projects.get_project(project_id)["content_locks"]
-
-    def _custom_training_source_envelope(body: Any, *, exclude: set[str] | None = None) -> dict[str, Any]:
-        values = body.model_dump()
-        for key in exclude or set():
-            values.pop(key, None)
-        return values
-
-    @app.get("/api/projects/{project_id}/manual-lineage-training-source")
-    @app.get("/api/projects/{project_id}/manual-lineage-training-source/contract")
-    def manual_lineage_training_source_contract(project_id: str) -> dict[str, Any]:
-        """Read-only owner contract; it never chooses a route or calls AI."""
-        return projects.custom_training_source_contract(project_id)
-
-    @app.get("/api/projects/{project_id}/manual-lineage-training-source/targets")
-    @app.get("/api/projects/{project_id}/manual-lineage-training-source/legal-targets")
-    def manual_lineage_training_source_targets(
-        project_id: str,
-        training_type: str = Query(..., pattern="^(new_aspect|known_aspect_talent|recorded_art)$"),
-        q: str | None = Query(default=None, max_length=200),
-        limit: int = Query(default=50, ge=1, le=50),
-    ) -> dict[str, Any]:
-        return projects.search_custom_training_source_targets(
-            project_id,
-            training_type,
-            query=q,
-            limit=limit,
-        )
-
-    @app.post("/api/projects/{project_id}/manual-lineage-training-source/challenge")
-    def manual_lineage_training_source_challenge(
-        project_id: str,
-        body: CustomTrainingSourceChallengeRequest,
-    ) -> dict[str, Any]:
-        envelope = _custom_training_source_envelope(body, exclude={"ttl_seconds"})
-        issued = projects.issue_custom_training_source_challenge(
-            project_id,
-            envelope,
-            ttl_seconds=body.ttl_seconds,
-        )
-        return {
-            **issued,
-            "status": "challenge_issued",
-            "sealed": False,
-            "owner_warning": "Review the exact source text and hashes before approval. Approval seals one immutable project record; a new candidate revision and regenerated review are still required.",
-        }
-
-    @app.post("/api/projects/{project_id}/manual-lineage-training-source/approve")
-    def manual_lineage_training_source_approve(
-        project_id: str,
-        body: CustomTrainingSourceApprovalRequest,
-    ) -> dict[str, Any]:
-        envelope = _custom_training_source_envelope(body, exclude={"challenge_id", "nonce"})
-        receipt = projects.approve_and_seal_custom_training_source(
-            project_id,
-            envelope,
-            body.challenge_id,
-            body.nonce,
-        )
-        return {
-            **receipt,
-            "sealed": True,
-            "candidate_revision_required": True,
-            "owner_message": "The exact source is sealed. Create a new candidate revision and regenerate candidate/binding review before Finalize.",
-        }
 
     @app.get("/api/projects/{project_id}/catalog/effective")
     def project_effective_catalog(

@@ -77,7 +77,7 @@ test('the conditions that decide an attack say what the engine applies (MMX9r fi
 
 test('Stunned says what the rules do, not what they do not do (MMX9r finding 2)', () => {
   // combat/rules/typed_conditions.json: Stunned auto-fails Strength and Dexterity saves only and
-  // never sets Speed to 0; condition_text.READING says its Speed is unchanged.
+  // never sets Speed to 0.
   const stunned = tipFor(['stunned']);
   assert.ok(stunned.includes('automatically fails Strength and Dexterity saving throws'), stunned);
   assert.ok(!stunned.includes('Speed is unchanged'), stunned);

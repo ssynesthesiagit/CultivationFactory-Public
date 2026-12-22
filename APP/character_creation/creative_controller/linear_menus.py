@@ -56,7 +56,7 @@ MAX_PAGES_PER_STEP = 3
 # 15 milestones with ability follow-ups, priorities, proficiencies), so the
 # ceiling sits well above that while still failing a runaway walk closed.
 MAX_WALK_STEPS = 200
-# Rulebook Realm entry for Foundations (Core Rules Reference 1.2 / 8.2).
+# Rulebook Realm entry for Foundations.
 FOUNDATION_REALM_ENTRY_CL = 5
 MAX_CUE_LENGTH = 160
 
@@ -6190,7 +6190,7 @@ def build_starting_kit_choice_menu(request, envelope, committed=None, *, step_id
 def treasure_context(request: Any, envelope: Any, committed: Any) -> dict[str, Any] | None:
     """The character's treasure inputs once the starting kit's Background and Path are known.
 
-    Item Book Chapters 2-5: the server sets every finished grade and the budget
+    Treasury and Armory: the server sets every finished grade and the budget
     split (``factory_authoring.treasure_catalog.treasure_plan``); the model picks
     the weapon, the armour, Wondrous Treasures and consumables from closed
     menus.  All of it is carried by the constructed starting-kit record.

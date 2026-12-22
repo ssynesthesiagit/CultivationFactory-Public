@@ -164,7 +164,7 @@ def test_real_execution_rejects_target_mismatch_before_derivation_or_scratch(jia
         raise AssertionError("target mismatch reached scratch compilation")
 
     monkeypatch.setattr(execution, "_derive_delegated_final_grant_plan", derivation_trap)
-    monkeypatch.setattr(execution, "_compile_twice", compile_trap)
+    monkeypatch.setattr(execution, "_compile_candidate", compile_trap)
     result = execution.submit_manual(
         run["run_id"],
         response_text=canonical_json(plan),

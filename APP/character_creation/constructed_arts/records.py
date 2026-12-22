@@ -738,6 +738,17 @@ def constructed_art_contract(record: Mapping[str, Any]) -> dict[str, Any] | None
 def render_constructed_art_display(
     record: Mapping[str, Any], *, projected_kind: str | None = None,
 ) -> dict[str, Any] | None:
+    """An art saved under field names the builders no longer read keeps its name and says it is older."""
+    try:
+        return _rebuilt_art_display(record, projected_kind)
+    except KeyError:
+        from factory_authoring.record_display import OLDER_VERSION_LINE
+
+        return {"summary": OLDER_VERSION_LINE, "display_projection": {
+            "short_description": OLDER_VERSION_LINE, "full_description": OLDER_VERSION_LINE}}
+
+
+def _rebuilt_art_display(record: Mapping[str, Any], projected_kind: str | None) -> dict[str, Any] | None:
     """Render an authenticated constructed record for display, not for storage.
 
     Returns None for ordinary catalog records. For constructed records the
@@ -1097,7 +1108,7 @@ def construct_starting_kit(
     """Resolve the controller's kit decision into one typed, deterministic kit.
 
     ``treasure_weapon`` ({chassis_id, material_id, enchantment_ids, target_cl})
-    adds the character's signature treasure weapon (Item Book Chapter 2);
+    adds the character's signature treasure weapon (Treasury and Armory);
     ``treasure_armor`` ({chassis_id, material_id, enhancement_ids, target_cl})
     its treasure armour (Chapter 3); ``treasure_purchases`` ({wondrous_ids,
     consumable_ids, target_cl}) Wondrous Treasures and consumables (Chapters 4-5).

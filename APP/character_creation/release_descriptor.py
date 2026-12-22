@@ -110,8 +110,7 @@ def load_descriptor(trust):
         for member in row.get("members", {}):
             for nested in member.split("::"):
                 relative_path(trust.app_root, nested)
-    for field in ("compiler_relative_path", "corpus_relative_path"):
-        relative_path(trust.app_root, data["compiler"][field])
+    relative_path(trust.app_root, data["compiler"]["corpus_relative_path"])
     return Descriptor(trust, freeze(data))
 
 

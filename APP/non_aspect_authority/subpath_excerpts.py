@@ -261,6 +261,19 @@ def bible_section_at_line(rel_path: str | Path, line_start: int) -> BibleSection
     raise ValueError(f"{rel_path}: no Bible heading at line {line_start}")
 
 
+def bible_opening_at_line(rel_path: str | Path, line_start: int) -> str:
+    """The opening of the printed section at that line, before its detail.
+
+    An Aspect opens with its title, header table and Dao Profile, up to the first divider; any other section (a Path
+    chapter, a Subpath or Tradition) runs to its first sub-heading.
+    """
+    lines = bible_section_at_line(rel_path, line_start).text.split("\n")
+    aspect = str(rel_path).startswith("02_aspects_of_the_dao/")
+    stop = next((i for i, line in enumerate(lines)
+                 if i and (line.strip() == "---" if aspect else line.startswith("#"))), len(lines))
+    return "\n".join(lines[:_section_end(lines, stop)])
+
+
 def bible_line_span(rel_path: str | Path, line_start: int, line_end: int, *,
                     root: Path | None = None, pin_list: str = "PIN.txt") -> BibleSection:
     """One pinned inclusive line span, for printed lines that are not headings.

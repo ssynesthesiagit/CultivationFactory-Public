@@ -702,30 +702,6 @@ def _foundation_card_and_records(candidate_context) -> tuple[dict, dict, dict]:
     return next(row for row in cards if row["record_id"] == foundation_id), raw, resolved
 
 
-def _fixture_project_lock_proof(db, project_id: str) -> dict:
-    """Return the exact snapshot hash used by the test-only proof injection."""
-    with db.connection() as conn:
-        rows = conn.execute(
-            "SELECT record_id,pack_id,pack_version,record_hash,record_json "
-            "FROM project_locked_records WHERE project_id=? ORDER BY record_id",
-            (project_id,),
-        ).fetchall()
-    snapshot = [
-        {
-            "record_id": row["record_id"],
-            "record_hash": row["record_hash"],
-            "pack_id": row["pack_id"],
-            "pack_version": row["pack_version"],
-        }
-        for row in rows
-    ]
-    return {
-        "record_snapshot_hash": sha256_json(snapshot),
-        "sealed_member_records": [dict(row) for row in rows],
-        "authorized_extra_records": [],
-    }
-
-
 def _path_family_fixture_records(record_id: str, content_type: str) -> tuple[dict, dict]:
     """Build raw lock bytes plus a distinct authenticated projected card."""
     raw_base = {
@@ -803,55 +779,6 @@ def _insert_path_family_fixture(candidate_context, raw: dict, projected: dict) -
         "section": "other",
     }
     return card
-
-
-def test_project_lock_snapshot_preserves_sealed_member_order_and_rejects_changed_extra():
-    sealed = {
-        "record_id": "z-sealed-member",
-        "pack_id": CORE_PACK_ID,
-        "pack_version": "2.9.5",
-        "record_hash": "s" * 64,
-        "record_json": canonical_json({"record_id": "z-sealed-member", "value": "sealed"}),
-    }
-    extra = {
-        "record_id": "a-authorized-extra",
-        "pack_id": "tianxia.non_aspect.authority",
-        "pack_version": "P2A",
-        "record_hash": "e" * 64,
-        "record_json": canonical_json({"record_id": "a-authorized-extra", "value": "extra"}),
-    }
-    rows = [sealed, extra]
-    ordered = [sealed, extra]
-    proof_rows = [
-        {
-            "record_id": row["record_id"],
-            "record_hash": row["record_hash"],
-            "pack_id": row["pack_id"],
-            "pack_version": row["pack_version"],
-        }
-        for row in ordered
-    ]
-    proof = {
-        "record_snapshot_hash": sha256_json(proof_rows),
-        "sealed_member_records": [sealed],
-        "authorized_extra_records": [extra],
-    }
-
-    CandidateGMCapsuleStore._assert_project_lock_snapshot(
-        proof,
-        rows,
-        project_id="project.lock-order-fixture",
-    )
-
-    changed_extra = deepcopy(extra)
-    changed_extra["record_json"] = canonical_json({"record_id": extra["record_id"], "value": "changed"})
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore._assert_project_lock_snapshot(
-            proof,
-            [sealed, changed_extra],
-            project_id="project.lock-order-fixture",
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
 
 
 def _sheet_with_foundation_card(fixture, card: dict) -> dict:
@@ -1471,12 +1398,6 @@ def test_capture_binds_path_family_cards_to_proof_bound_projection(
 ):
     raw, projected = _path_family_fixture_records(record_id, content_type)
     card = _insert_path_family_fixture(candidate_context, raw, projected)
-    proof = _fixture_project_lock_proof(candidate_context.scratch, PROJECT_ID)
-    monkeypatch.setattr(
-        CandidateGMCapsuleStore,
-        "_project_lock_proof",
-        staticmethod(lambda _db, _project_id: deepcopy(proof)),
-    )
 
     def resolve(_store, _conn, _project_id, requested_id, **_kwargs):
         assert requested_id == record_id
@@ -1511,12 +1432,6 @@ def test_path_family_rejects_pack_mismatched_projection(candidate_context, monke
     wrong_projection["record_hash"] = canonical_record_hash(
         {key: value for key, value in wrong_projection.items() if key != "record_hash"}
     )
-    proof = _fixture_project_lock_proof(candidate_context.scratch, PROJECT_ID)
-    monkeypatch.setattr(
-        CandidateGMCapsuleStore,
-        "_project_lock_proof",
-        staticmethod(lambda _db, _project_id: deepcopy(proof)),
-    )
     from project_store.service import ProjectStore
 
     monkeypatch.setattr(
@@ -1534,12 +1449,6 @@ def test_path_namespace_rejects_non_path_source_type(candidate_context, monkeypa
     raw_base = {**raw, "content_type": "talent"}
     raw = {**raw_base, "record_hash": canonical_record_hash(raw_base)}
     card = _insert_path_family_fixture(candidate_context, raw, projected)
-    proof = _fixture_project_lock_proof(candidate_context.scratch, PROJECT_ID)
-    monkeypatch.setattr(
-        CandidateGMCapsuleStore,
-        "_project_lock_proof",
-        staticmethod(lambda _db, _project_id: deepcopy(proof)),
-    )
     with pytest.raises(FoundryError) as caught:
         _capture(candidate_context, sheet=_sheet_with_card_section(candidate_context, card))
     assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
@@ -1789,11 +1698,6 @@ def test_capture_binds_versioned_foundation_card_to_candidate_source(candidate_c
             ),
         )
 
-    monkeypatch.setattr(
-        CandidateGMCapsuleStore,
-        "_project_lock_proof",
-        staticmethod(_fixture_project_lock_proof),
-    )
     store, summary = _capture(
         candidate_context,
         sheet=_sheet_with_foundation_card(candidate_context, card),
@@ -1815,11 +1719,6 @@ def test_capture_binds_versioned_foundation_card_to_candidate_source(candidate_c
 
 def test_capture_binds_authenticated_origin_projection_and_retains_raw_identity(candidate_context, monkeypatch):
     card, raw, resolved = _origin_card_and_records(candidate_context)
-    monkeypatch.setattr(
-        CandidateGMCapsuleStore,
-        "_project_lock_proof",
-        staticmethod(_fixture_project_lock_proof),
-    )
 
     store, summary = _capture(
         candidate_context,
@@ -2230,7 +2129,6 @@ def test_apply_response_persists_capsule_after_release_block_and_cleanup(
             service,
             compile_run,
             compile_plan,
-            1,
             final_plan=candidate_context.final_plan,
         )
 
@@ -2270,11 +2168,6 @@ def test_capture_binds_authenticated_background_projection_and_retains_raw_ident
     """Background cards carry the ProjectStore authority projection hash, not the raw lock hash."""
     card, raw, resolved = _background_card_and_records(candidate_context)
     assert resolved["record_hash"] != raw["record_hash"]
-    monkeypatch.setattr(
-        CandidateGMCapsuleStore,
-        "_project_lock_proof",
-        staticmethod(_fixture_project_lock_proof),
-    )
 
     store, summary = _capture(
         candidate_context,
@@ -2307,11 +2200,6 @@ def test_capture_rejects_background_card_that_disagrees_with_projection(candidat
     raw sealed hash (a sealed row whose typed authority was already complete,
     so ProjectStore returns it unchanged) keeps the ordinary raw-lock path."""
     card, raw, _resolved = _background_card_and_records(candidate_context)
-    monkeypatch.setattr(
-        CandidateGMCapsuleStore,
-        "_project_lock_proof",
-        staticmethod(_fixture_project_lock_proof),
-    )
     forged = {**card, "record_hash": "b" * 64}
     with pytest.raises(FoundryError) as caught:
         _capture(candidate_context, sheet=_sheet_with_origin_card(candidate_context, forged))
@@ -2350,13 +2238,12 @@ def test_production_release_hands_off_the_single_factory_build_once(tmp_path: Pa
     monkeypatch.setattr(production_release, "FactoryAuthoringWorkspaceService", _Factory)
     monkeypatch.setattr(production_release, "CharacterGMCommand5Profile", _Profile)
 
-    with pytest.raises(RuntimeError, match="forced production failure after factory_authoring"):
-        release.compile(
-            PROJECT_ID,
-            output_root=tmp_path / "output",
-            fail_after="factory_authoring",
-            _candidate_authoring_callback=captured.append,
-        )
+    def capture(authoring):
+        captured.append(authoring)
+        raise RuntimeError("handed off")
+
+    with pytest.raises(RuntimeError, match="handed off"):
+        release.compile(PROJECT_ID, output_root=tmp_path / "output", _candidate_authoring_callback=capture)
     assert calls["build"] == 1
     assert captured == [{"project_id": PROJECT_ID, "workspace_id": "workspace.once"}]
 

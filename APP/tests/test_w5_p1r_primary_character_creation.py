@@ -82,6 +82,8 @@ def test_w5_p1r_planning_preferences_never_become_canonical_grants(catalog_envir
         "talent_priority_ids": [row["choice_id"] for row in ice_talents],
     }
     assert sheet["canonical_grant_plan"]["acquired_canonical_aspect_ids"] == []
+    # A character stores its own talents, never a row for every catalog talent.
+    assert "talent_dispositions" not in sheet["canonical_grant_plan"]
     assert sheet["canonical_character_projection"]["automatic_base_abilities"] == []
     assert sheet["canonical_character_projection"]["free_aspect_talent_grants"] == []
     assert sheet["canonical_character_projection"]["ordinary_talent_ids"] == []

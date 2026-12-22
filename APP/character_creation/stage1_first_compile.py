@@ -8,13 +8,13 @@ def compile_once_stage1_first(
     self: Any,
     run: dict[str, Any],
     plan: dict[str, Any],
-    index: int,
     *,
     prior_attempt_id: str | None = None,
     accepted_final_plan: dict[str, Any] | None = None,
     final_plan: dict[str, Any] | None = None,
     candidate_gm_authority: dict[str, Any] | None = None,
     candidate_action_authoring: dict[str, Any] | None = None,
+    keep_build: bool = False,
     _timing_sink: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Compile one isolated candidate with the frozen Stage 1 boundary first.
@@ -22,11 +22,10 @@ def compile_once_stage1_first(
     The delegated final grant plan is materialized before Stage 1 so the frozen
     compile sees the accepted catalog authority. Exact Method materialization is
     a separate server-owned native mutation after Stage 1 and before Stage 2.
-    The remainder of the production compilation path is intentionally identical
-    to ``CharacterCreationExecutionService._compile_once``.
+    With ``keep_build`` the finished files and rows are kept for finalization.
     """
 
-    from . import service as _service
+    from . import finalization, service as _service
 
     compile_timings: dict[str, Any] = (
         _timing_sink if isinstance(_timing_sink, dict) else {}
@@ -39,13 +38,9 @@ def compile_once_stage1_first(
         )
 
     choice_snapshot = self._require_frozen_choice_snapshot(run)
-    # Keep the stage1-first adapter behaviorally identical to the central
-    # compiler: descriptive server-owned fields are materialized in the
-    # scratch database before Stage 1/Stage 2 outputs are compared with live
-    # finalization.
     plan = self._execution_descriptive_fields(run, plan)
     with _service.tempfile.TemporaryDirectory(
-        prefix=f"cg1-scratch-{index}-",
+        prefix="cg1-scratch-",
         ignore_cleanup_errors=True,
     ) as td:
         root = Path(td)
@@ -53,6 +48,9 @@ def compile_once_stage1_first(
         phase_started = _service.time.perf_counter()
         self._snapshot_data(data, hash_tree=False)
         self._snapshot_external_security(data)
+        if keep_build:
+            baseline = finalization.file_stats(data)
+            baseline_modes = finalization.directory_modes(data)
         finish_timing("snapshot_copy_hash", phase_started)
         source_settings = self.db.settings
         settings = _service.Settings(
@@ -72,6 +70,8 @@ def compile_once_stage1_first(
         scratch_db = _service.Database(settings)
         scratch_db.migrate()
         self._prepare_scratch_compilation_run(run, scratch_db, scratch_root=root)
+        if keep_build:
+            finalization.record_rows(scratch_db)
         services = self._scratch_services(scratch_db)
         finish_timing("scratch_db_migrate_service_creation", phase_started)
         stage1 = services["stage1"]
@@ -80,14 +80,12 @@ def compile_once_stage1_first(
             run,
             plan,
             scratch_db,
-            phase="scratch_compile",
         )
         if accepted_final_plan is not None:
             self._materialize_delegated_final_grant_plan(
                 run,
                 accepted_final_plan,
                 scratch_db,
-                phase="scratch_compile",
             )
         finish_timing("descriptive_grant_materialization", phase_started)
 
@@ -128,7 +126,6 @@ def compile_once_stage1_first(
         method_access_receipt = self._materialize_method_hard_lock(
             run,
             scratch_db,
-            phase="scratch_compile",
             plan=plan,
         )
         finish_timing("method_lock", phase_started)
@@ -136,36 +133,28 @@ def compile_once_stage1_first(
         constructed_arts_receipt = self._materialize_constructed_arts(
             run,
             scratch_db,
-            phase="scratch_compile",
             plan=plan,
         )
         finish_timing("constructed_arts", phase_started)
         delegated_path_ids = self._delegated_path_ids_from_canonical_intent(
             plan.get("canonical_selection_intent"),
         )
-        path_authority_handoff: dict[str, Any] = {}
+
+        acquisition_evidence: dict[str, Any] = {}
 
         def build_scratch_projection_inside_stage2_scope() -> Any:
-            self._issue_initial_catalog_provenance(
+            acquisition_evidence["value"] = self._issue_initial_catalog_provenance(
                 run,
                 frozen_snapshot=choice_snapshot,
-                phase="scratch_compile",
                 authority_db=scratch_db,
-                _finalization_authority=_service._SERVER_SCRATCH_COMPILATION_AUTHORITY,
                 accepted_final_plan=accepted_final_plan,
             )
-            projection = self._build_character_creation_projection(
+            return self._build_character_creation_projection(
                 services["projections"],
                 services["stage2"],
                 run["project_id"],
                 choice_snapshot,
             )
-            if services.get("production_release") is not None:
-                path_authority_handoff["value"] = self._capture_character_creation_path_authority(
-                    services["stage2"],
-                    delegated_path_ids,
-                )
-            return projection
 
         phase_started = _service.time.perf_counter()
         stage2_validation, stage2_commit, projection = self._stage2_commit(
@@ -173,7 +162,6 @@ def compile_once_stage1_first(
             deepcopy(plan["stage2_proposal"]),
             self.owner_principal,
             creation_run=run,
-            phase="scratch_compile",
             delegated_path_ids=delegated_path_ids,
             after_commit=build_scratch_projection_inside_stage2_scope,
             _timing_sink=compile_timings,
@@ -231,9 +219,8 @@ def compile_once_stage1_first(
                 finish_timing("gm_candidate_context_capture", phase_started)
 
             release_kwargs = {
-                "output_root": root / "release",
-                "register": False,
-                "output_profile": deepcopy(plan.get("output_profile") or {}),
+                "output_root": settings.logs_dir / "cg1_release" / run["run_id"],
+                "register": True,
                 "_timing_sink": compile_timings,
             }
             if candidate_gm_authority is None:
@@ -242,8 +229,6 @@ def compile_once_stage1_first(
                 # that candidate; capturing again would replace the current
                 # capsule pointer and orphan the approved authority.
                 release_kwargs["_candidate_authoring_callback"] = capture_candidate_workspace
-            if path_authority_handoff.get("value") is not None:
-                release_kwargs["_character_creation_path_authority"] = path_authority_handoff["value"]
             phase_started = _service.time.perf_counter()
             try:
                 release = services["production_release"].compile(
@@ -269,7 +254,8 @@ def compile_once_stage1_first(
             portable = {
                 "package_sha256": release["portable_audit"].get("sha256"),
                 "audit": release["portable_audit"],
-                "clean_import": release["clean_import"],
+                "registration": release["registration"],
+                "gm_export": release["gm_export"],
                 "release_identity": release["production_artifact_identity"],
             }
             stable_release = services["production_release"]._stable(release)
@@ -291,16 +277,13 @@ def compile_once_stage1_first(
             )
 
         combat = None
-        if bool((plan.get("output_profile") or {}).get("combat_ready")):
+        if services.get("production_release") is None and bool((plan.get("output_profile") or {}).get("combat_ready")):
             phase_started = _service.time.perf_counter()
-            if services.get("production_release") is not None:
-                combat = _service._production_release_combat_receipt(release)
-            else:
-                combat = self._invoke(
-                    services["combat_readiness"],
-                    ("compile", "build", "verify"),
-                    run["project_id"],
-                )
+            combat = self._invoke(
+                services["combat_readiness"],
+                ("compile", "build", "verify"),
+                run["project_id"],
+            )
             finish_timing("optional_combat", phase_started)
         phase_started = _service.time.perf_counter()
         artifacts = {
@@ -316,6 +299,8 @@ def compile_once_stage1_first(
             "portable_character": portable,
             "combat": combat,
         }
+        # The build is reviewed and finalized as it would sit in the live data root.
+        artifacts = finalization.relocate(artifacts, data, source_settings.data_dir)
         identity_artifacts = artifacts
         if services.get("production_release") is not None:
             identity_artifacts = {
@@ -325,7 +310,6 @@ def compile_once_stage1_first(
                 "portable_character": {
                     "package_sha256": stable_release["portable_audit"].get("sha256"),
                     "audit": stable_release["portable_audit"],
-                    "clean_import": stable_release["clean_import"],
                     "release_identity": release["production_artifact_identity"],
                 },
             }
@@ -365,6 +349,18 @@ def compile_once_stage1_first(
             }
         )
         finish_timing("identity_preview_construction", phase_started)
+        if keep_build:
+            finalization.store_build(
+                self.db, run["run_id"], scratch_db,
+                candidate_identity=candidate_identity,
+                outputs={
+                    **{key: value for key, value in artifacts.items() if value is not None},
+                    "catalog_acquisition_evidence": {
+                        **acquisition_evidence["value"], "candidate_identity": candidate_identity,
+                    },
+                },
+                baseline=baseline, baseline_modes=baseline_modes,
+            )
         return {
             "schema": "TianxiaFoundry.CompiledCharacterCandidate.v3",
             "candidate_identity": candidate_identity,

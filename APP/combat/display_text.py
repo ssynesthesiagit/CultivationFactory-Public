@@ -323,38 +323,6 @@ def _drop_developer_note(text: str) -> str:
     return re.sub(r"\s?\(([^()\n]*)\)", _keep_paren, text)
 
 
-# A whole parenthetical, so a caller holding one note can hand it over unchanged.
-_ONE_NOTE = re.compile(r"\s?\(([^()\n]*)\)")
-
-
-def keep_owner_words_in_note(note: str) -> str:
-    """One whole parenthetical, rebuilt from the player's own words, or "" when it held none.
-
-    ``plain()`` judges every bracket it meets through ``_keep_paren``, so it never loses the rule
-    printed next to a citation. ``combat.condition_text.plain_reading()`` reads the same evidence
-    first, to lift out the duties the note hands the Game Master, and it needs the same judgement for
-    the rest of the note rather than a second copy of the rules that would drift. Both callers see
-    the same note, so the ability name and the rule it explains survive the file in either one.
-
-    The note comes back with its brackets, because the caller puts it back where it was.
-    """
-    match = _ONE_NOTE.fullmatch(note.strip())
-    if match is None:
-        return ""
-    kept = _owner_words(match[1])
-    return f" ({', '.join(kept)})" if kept else ""
-
-
-def rule_after_a_citation(clause: str) -> str:
-    """The rule that followed a citation the build wrote as the clause's subject, or "".
-
-    ``_drop_citation_clauses`` rescues it where the clause stood; ``combat.condition_text`` cuts a
-    sentence at the same citation and would drop the rule with the clause, so it asks here rather
-    than keeping a second copy of what counts as a rule with a file for a subject.
-    """
-    return _rule_whose_subject_was_a_file((clause or "").strip())
-
-
 def _drop_citation_clauses(text: str) -> str:
     """Drop the clause that is about the build, not about the creature.
 
@@ -592,19 +560,3 @@ def log_text(text: Any) -> str:
 def log_plain(text: Any) -> str:
     """log_text() as the single paragraph a log line is."""
     return one_paragraph(log_text(text))
-
-
-def reading(text: Any) -> str:
-    """A condition-pill hover: clean, plain, and never addressed to the GM.
-
-    ``all_conditions`` falls back to the engine's raw evidence sentence for
-    keys with no hand-written reading. That sentence cites the file that typed
-    the condition and sometimes an internal row name, so it is cleaned here
-    before it can reach the table.
-    """
-    return plain(text)
-
-
-def source_reading(text: Any) -> str:
-    """``reading`` for a printer's quote: cleaned evidence, without a card reflow."""
-    return source_plain(text)

@@ -22,7 +22,6 @@ const sandbox = {
 sandbox.window = sandbox;
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-documentStub.getElementById("guidedManualLineageTrainingTypes").options = [{selected: false}];
 for (const file of ["aspect_talent_logic.js", "sheet_view_model.js", "complete_request_save.js", "app.js"]) {
   vm.runInContext(fs.readFileSync(path.join(staticRoot, file), "utf8"), sandbox, {filename: file});
 }

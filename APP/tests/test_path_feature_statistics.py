@@ -163,18 +163,6 @@ def test_every_path_index_and_master_row_lists_exactly_the_bible_key_abilities()
     assert body["resource_rules"]["minimum_formula"] == "0"  # 04_body_refining.md:9 "minimum 0"
 
 
-def test_final_compiler_accepts_exactly_each_paths_recorded_key_options():
-    # The final compiler is a second reader of the recorded pick: it must accept
-    # every key the Path index offers (STR/DEX Body, CHA Qi) and no other, or a
-    # legal STR/DEX Body character is refused at materialization.
-    from factory_authoring.final_compiler.compile_character_v2 import PATH_RULES
-
-    for path_id, display in ((BODY, "Body Refining"), (QI, "Qi Cultivation"), (SPIRIT, "Spirit Awakening")):
-        options = path_keys.key_options(path_id)
-        expected = set(options) | {path_keys.ABILITY_NAMES[code] for code in options}
-        assert set(PATH_RULES[display]["key_abilities"]) == expected
-
-
 # ------------------------------------------------------------------ creator
 def test_body_walk_asks_strength_dexterity_or_constitution_once_and_spirit_asks_nothing():
     state = CommittedState.empty().with_identity("Key Student", "Student", "A wrestler").with_slot("path_choice", [BODY])

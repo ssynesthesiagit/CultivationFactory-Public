@@ -197,7 +197,7 @@ _COMPLETE_CHARACTER_ASPECT_FIELDS = frozenset({
 _COMPLETE_CHARACTER_ASPECT_NESTED_FIELDS = frozenset({
     *_COMPLETE_CHARACTER_INSIGHT_OCCURRENCE_NESTED_FIELDS,
     "record_id", "display_name", "name", "one_line_description", "full_description", "full_description_source",
-    "rules_text_source_locator", "description", "section",
+    "description", "section",
     "subsection", "parent_aspect_id", "stage2_rule_id", "timing_or_category", "acquisition_cl", "acquisition_route",
     "owner_ruling", "display_only_not_execution_authority", "combat_execution_note", "capabilities", "ai_policy",
     "character_sheet", "combat_execution", "gm_display", "automatic_component_flags", "automatic_component_authority",
@@ -859,54 +859,6 @@ class CharacterSheetService:
             })
         return rows
 
-    # Sections whose display cards are catalog rule text rather than a
-    # one-line mechanical summary.  The catalog normalizer fills the sealed
-    # display contract's full_description with the printed entry's first line
-    # ("Action Type: Bonus Action"), so the real rules paragraph has to come
-    # from the locked source block at the record's own anchor.
-    _RULES_TEXT_SECTIONS = ("talents", "background_talent", "aspect_automatic_components", "aspects", "background_origin", "insights")
-    # A sealed display text shorter than this is the catalog's first line, not
-    # a rules paragraph; only those cards are worth re-reading the pack for.
-    _RULES_TEXT_MIN_CHARS = 200
-
-    def _authenticated_app_root(self) -> Path:
-        """Return the app root; Bible records quote from the pinned Bible there."""
-
-        return self.db.settings.root_dir
-
-    def _authenticated_rules_block(
-        self,
-        source: dict[str, Any],
-        factory_root: Path | None,
-    ) -> tuple[str, str]:
-        """Return (rules text, section identity) for one locked source anchor.
-
-        The block is read from the pinned Bible and the source file must hash
-        to the record's sealed ``source_hash``; anything unverifiable yields an
-        empty string rather than a guess.
-        """
-
-        if factory_root is None or not isinstance(source, dict):
-            return "", ""
-        path_value = source.get("path")
-        anchor_value = source.get("anchor")
-        source_hash = source.get("sha256") or source.get("source_hash")
-        if not all(isinstance(value, str) and value for value in (path_value, anchor_value, source_hash)):
-            return "", ""
-        try:
-            from character_creation.constructed_arts.records import published_source_text
-
-            block = published_source_text(
-                factory_root,
-                {"path": path_value, "anchor": anchor_value, "source_hash": source_hash},
-            )
-        except (FoundryError, OSError, TypeError, ValueError):
-            return "", ""
-        if not isinstance(block, str) or not block.strip():
-            return "", ""
-        section_identity = f"{path_value}::{anchor_value}"
-        return block.strip(), section_identity
-
     @staticmethod
     def _character_dao(snapshot: Any) -> dict[str, Any] | None:
         """The character's Dao from the Aspects it knows and the Talents learned in each."""
@@ -997,7 +949,6 @@ class CharacterSheetService:
         displays = {}
         if cards:
             with self.db.connection() as conn:
-                self.projects.project_lock_proof(conn, project_id)
                 for record_id, card in cards.items():
                     record = self.projects._resolve_locked_record(conn, project_id, record_id)
                     if not record or record.get("record_hash") != card.get("record_hash"):
@@ -1010,28 +961,6 @@ class CharacterSheetService:
                     if display is not None:
                         displays[record_id] = display["display_projection"]
         return overlay_constructed_art_display(snapshot, locked_displays=displays)
-
-    def _with_authenticated_rules_text(self, snapshot: Any) -> Any:
-        """Return a deep-copied snapshot whose rule-text cards carry real rules.
-
-        The sealed and cached owner snapshot keeps the display contract's text.
-        This overlay adds the printed rules paragraph to current-rule cards,
-        including complete cards and path features.
-        It changes display text only, never hashes, ids or sealed artifacts.
-        """
-
-        state: dict[str, Any] = {"root": None, "resolved": False}
-
-        def factory_root() -> Path | None:
-            if not state["resolved"]:
-                state["root"] = self._authenticated_app_root()
-                state["resolved"] = True
-            return state["root"]
-
-        return overlay_owner_current_rules(
-            snapshot, authenticated_rules_block=self._authenticated_rules_block,
-            factory_root=factory_root,
-        )
 
     @staticmethod
     def _card_groups(cards: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
@@ -2889,9 +2818,6 @@ class CharacterSheetService:
             for index, row in enumerate(ledger.get(key) or []):
                 if not isinstance(row, dict):
                     continue
-                current = row.get("full_description")
-                if isinstance(current, str) and len(current.strip()) >= self._RULES_TEXT_MIN_CHARS:
-                    continue
                 targets.append((key, index, row))
         if not targets:
             return surfaces
@@ -2952,9 +2878,7 @@ class CharacterSheetService:
             return surfaces
 
         overlay = {"selected_record_sections": {"talents": [row for _m, _k, _i, row in targets]}}
-        enriched = self._with_authenticated_rules_text(overlay)
-        if enriched is overlay:
-            return surfaces
+        enriched = overlay_owner_current_rules(overlay)
         enriched_rows = enriched["selected_record_sections"]["talents"]
 
         result = deepcopy(surfaces)
@@ -2967,9 +2891,7 @@ class CharacterSheetService:
             if not isinstance(target, dict):
                 continue
             target["full_description"] = source_text
-            if replacement.get("full_description_source"):
-                target["full_description_source"] = replacement["full_description_source"]
-            target["rules_text_source_locator"] = replacement.get("rules_text_source_locator")
+            target["full_description_source"] = replacement["full_description_source"]
         return result
 
     def _complete_character_with_portable(
@@ -3740,7 +3662,7 @@ class CharacterSheetService:
             # requires the returned owner_character_sheet to equal the sealed
             # artifact bytes exactly (candidate_gm._sheet_snapshot).
             display_snapshot = self._with_starting_loadout(
-                self._with_foundation_method_text(self._with_authenticated_rules_text(snapshot)))
+                self._with_foundation_method_text(overlay_owner_current_rules(snapshot)))
             if not compact:
                 display_snapshot = self._with_constructed_art_display(project_id, display_snapshot)
 
@@ -3859,13 +3781,12 @@ class CharacterSheetService:
         # ``recorded_art_rows`` at the top of this method (before the snapshot
         # and the complete-character envelope); nothing is stored on ``self``.
         if not compact:
-            # The locked Insight records carry the printed text.  Index them from
-            # the sealed snapshot BEFORE the complete-character envelope is
+            # The display copy's Insight rows carry today's printed text.  Index them BEFORE the complete-character envelope is
             # built, because that envelope is where the insight surface rows are
             # enriched -- populating this afterwards had no effect.  The lookup is
             # request-local: a shared instance attribute was overwritten by a
             # concurrent non-compact sheet() for another project.
-            insight_text_lookup = self._index_insight_text_lookup(snapshot)
+            insight_text_lookup = self._index_insight_text_lookup(display_snapshot)
             complete_character, portable_verified = self._complete_character_with_portable(
                 project_id,
                 projection_status,

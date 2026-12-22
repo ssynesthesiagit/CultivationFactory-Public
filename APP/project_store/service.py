@@ -10,7 +10,7 @@ from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
 from copy import deepcopy
 from pathlib import Path, PurePosixPath
-from typing import Any, Collection, Mapping
+from typing import Any, Mapping
 
 from app.power_band import DEFAULT_POWER_BAND
 from app.core import (
@@ -33,7 +33,6 @@ from contracts.canonical import (
 from contracts.registry import ContractValidationError, SchemaRegistry
 from catalog.service import CatalogService
 from content_packs.membership import PackSeal, verify_pack_seal
-from security.approval_challenges import ApprovalChallengeService
 from security.integrity import IntegrityService
 
 ALLOWED_DRAFT_EVENT_TYPES = {
@@ -153,15 +152,10 @@ class ProjectStore:
 
         return PermanentProjectDeletion(self.db).restore(backup_path)
 
-    def __init__(self, db: Database, *, integrity: IntegrityService | None = None, principal_provider: Any | None = None):
+    def __init__(self, db: Database, *, integrity: IntegrityService | None = None):
         self.db = db
         self.integrity = integrity or IntegrityService.for_database(db)
         self.registry = SchemaRegistry(db.settings.root_dir)
-        self.challenges = ApprovalChallengeService(
-            db,
-            principal_provider=principal_provider,
-            integrity=self.integrity,
-        )
 
     def _cached_non_aspect_authority(self):
         """Load the authenticated non-Aspect authority once per store.
@@ -656,830 +650,6 @@ class ProjectStore:
         }
         return {**proof, "lock_proof_hash": sha256_json(proof)}
 
-    @staticmethod
-    def _custom_training_source_approval_binding(
-        project_id: str,
-        normalized: dict[str, Any],
-        record: dict[str, Any],
-        project_row: Any,
-        proof_before: dict[str, Any],
-    ) -> dict[str, Any]:
-        contract = record["compatibility"]["factory"]["custom_training_source"]
-        return {
-            "schema_version": "TianxiaFoundry.ProjectCustomTrainingSourceApprovalBinding.v1",
-            "project_id": project_id,
-            "project_revision": int(project_row["revision"]),
-            "project_canonical_hash": project_row["canonical_project_hash"],
-            "route_id": normalized["route_id"],
-            "owner_confirmation_id": normalized["owner_confirmation_id"],
-            "record_id": record["record_id"],
-            "record_hash": record["record_hash"],
-            "source_id": record["source"]["source_id"],
-            "source_hash": record["source"]["source_hash"],
-            "source_path": record["source"]["path"],
-            "source_anchor": record["source"]["anchor"],
-            "access_mode": normalized["access_mode"],
-            "training_types": list(normalized["training_types"]),
-            "target_record_ids": list(contract["target_record_ids"]),
-            "project_lock_proof_hash": proof_before["lock_proof_hash"],
-        }
-
-    @staticmethod
-    def _custom_training_source_evidence_context(
-        binding: dict[str, Any],
-    ) -> dict[str, Any]:
-        return {
-            "schema_version": "TianxiaFoundry.ProjectCustomTrainingSourceApprovalContext.v1",
-            "project_id": binding["project_id"],
-            "record_id": binding["record_id"],
-            "record_hash": binding["record_hash"],
-            "source_id": binding["source_id"],
-            "source_hash": binding["source_hash"],
-            "route_id": binding["route_id"],
-            "project_lock_proof_hash": binding["project_lock_proof_hash"],
-        }
-
-    def _validate_custom_training_source_targets(
-        self,
-        conn,
-        project_id: str,
-        record: dict[str, Any],
-    ) -> list[dict[str, Any]]:
-        from character_creation.custom_training_source_authority import (
-            CUSTOM_TRAINING_TYPE_TO_CONTENT_TYPE,
-        )
-
-        contract = record["compatibility"]["factory"]["custom_training_source"]
-        allowed_types = {
-            CUSTOM_TRAINING_TYPE_TO_CONTENT_TYPE[item]
-            for item in contract["training_types"]
-        }
-        target_identities: list[dict[str, Any]] = []
-        for target_id in contract["target_record_ids"]:
-            if target_id == record["record_id"]:
-                raise FoundryError(
-                    "PROJECT_CUSTOM_TRAINING_SOURCE_TARGET_INVALID",
-                    "A custom training source cannot target itself.",
-                    details={"record_id": record["record_id"], "target_record_id": target_id},
-                )
-            target_row = conn.execute(
-                "SELECT record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
-                (project_id, target_id),
-            ).fetchone()
-            if not target_row:
-                raise FoundryError(
-                    "PROJECT_CUSTOM_TRAINING_SOURCE_TARGET_INVALID",
-                    "Every custom training-source target must already be in the immutable project snapshot.",
-                    details={"record_id": record["record_id"], "target_record_id": target_id},
-                )
-            try:
-                target = json.loads(target_row["record_json"])
-            except (TypeError, json.JSONDecodeError) as exc:
-                raise FoundryError(
-                    "PROJECT_CUSTOM_TRAINING_SOURCE_TARGET_INVALID",
-                    "A custom training-source target is not valid canonical JSON.",
-                    details={"target_record_id": target_id},
-                ) from exc
-            publication = target.get("publication") if isinstance(target, dict) else None
-            compatibility = target.get("compatibility") if isinstance(target, dict) else None
-            factory = compatibility.get("factory") if isinstance(compatibility, dict) else None
-            stage2_authority = factory.get("stage2_authority") if isinstance(factory, dict) else None
-            if (
-                not isinstance(target, dict)
-                or canonical_json(target) != target_row["record_json"]
-                or target.get("record_hash") != target_row["record_hash"]
-                or canonical_record_hash(target) != target.get("record_hash")
-                or not isinstance(publication, dict)
-                or publication.get("status") != "published"
-                or target.get("content_type") not in allowed_types
-                or not isinstance(target.get("display_name"), str)
-                or not target["display_name"].strip()
-                or not isinstance(stage2_authority, dict)
-                or stage2_authority.get("authority_complete") is not True
-            ):
-                raise FoundryError(
-                    "PROJECT_CUSTOM_TRAINING_SOURCE_TARGET_INVALID",
-                    "A custom training-source target is not a published supported canonical record.",
-                    details={"target_record_id": target_id, "allowed_content_types": sorted(allowed_types)},
-                )
-            report = self.registry.report(target)
-            if not report["valid"]:
-                raise FoundryError(
-                    "PROJECT_CUSTOM_TRAINING_SOURCE_TARGET_INVALID",
-                    "A custom training-source target fails canonical record validation.",
-                    details={"target_record_id": target_id, "diagnostics": report["diagnostics"]},
-                )
-            target_identities.append(
-                {
-                    "record_id": target["record_id"],
-                    "display_name": target["display_name"],
-                    "content_type": target["content_type"],
-                    "record_hash": target_row["record_hash"],
-                }
-            )
-        return target_identities
-
-    @staticmethod
-    def _reject_unbound_selected_ai_custom_training_source(
-        normalized: dict[str, Any],
-    ) -> None:
-        """Keep the generic owner-envelope path closed to selected-AI bytes.
-
-        The selected-AI route is only a contract label until a separate
-        server-owned proposal flow binds the generated proposal to the exact
-        bytes, project, and review.  The generic challenge/seal path must not
-        turn an owner envelope into such a proposal merely because its route
-        field says selected-AI.
-        """
-        if normalized.get("route_id") != "selected_ai_custom_training_source":
-            return
-        raise FoundryError(
-            "CUSTOM_TRAINING_SOURCE_AI_PROPOSAL_REQUIRED",
-            "The selected-AI route requires a separate server-owned generated-proposal identifier and exact proposal-to-bytes/project/review binding.",
-            details={
-                "route_id": normalized.get("route_id"),
-                "required_binding": "server_owned_generated_proposal_identifier_and_exact_proposal_to_bytes_project_review_binding",
-            },
-            status_code=409,
-        )
-
-    def _custom_training_source_snapshot(self, project_id: str) -> dict[str, Any]:
-        """Return the authenticated immutable records used by custom-source APIs.
-
-        Discovery and target lookup are deliberately project-lock scoped.  They
-        never fall back to the live catalog: every returned record must be the
-        exact canonical JSON/hash pair already held by this project and must
-        satisfy the installed schema.  The lock proof itself remains the
-        authority for pack membership and authorized project extras.
-        """
-        with self.db.connection() as conn:
-            project_row = conn.execute(
-                "SELECT project_id FROM projects WHERE project_id=?",
-                (project_id,),
-            ).fetchone()
-            if not project_row:
-                raise FoundryError(
-                    "PROJECT_NOT_FOUND",
-                    "No character project has that ID.",
-                    status_code=404,
-                )
-            proof = self.project_lock_proof(conn, project_id)
-            rows = conn.execute(
-                """SELECT record_id,pack_id,pack_version,record_hash,record_json
-                   FROM project_locked_records WHERE project_id=? ORDER BY record_id""",
-                (project_id,),
-            ).fetchall()
-            records: list[dict[str, Any]] = []
-            for row in rows:
-                try:
-                    record = json.loads(row["record_json"])
-                except (TypeError, json.JSONDecodeError) as exc:
-                    raise FoundryError(
-                        "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                        "A project-locked record is not canonical JSON.",
-                        details={"project_id": project_id, "record_id": row["record_id"]},
-                    ) from exc
-                try:
-                    record_hash = canonical_record_hash(record)
-                except (TypeError, ValueError, KeyError) as exc:
-                    raise FoundryError(
-                        "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                        "A project-locked record cannot reproduce its canonical hash.",
-                        details={"project_id": project_id, "record_id": row["record_id"]},
-                    ) from exc
-                if (
-                    not isinstance(record, dict)
-                    or record.get("record_id") != row["record_id"]
-                    or record.get("record_hash") != row["record_hash"]
-                    or record_hash != row["record_hash"]
-                    or canonical_json(record) != row["record_json"]
-                ):
-                    raise FoundryError(
-                        "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                        "A project-locked record is not an exact schema-valid canonical snapshot.",
-                        details={
-                            "project_id": project_id,
-                            "record_id": row["record_id"],
-                        },
-                    )
-                records.append({
-                    "record_id": row["record_id"],
-                    "pack_id": row["pack_id"],
-                    "pack_version": row["pack_version"],
-                    "record_hash": row["record_hash"],
-                    "record": record,
-                })
-            return {"project_id": project_id, "lock_proof": proof, "records": records}
-
-    def _authenticated_canonical_training_source_options(
-        self,
-        snapshot: dict[str, Any],
-    ) -> list[dict[str, Any]]:
-        """Return only deeply authenticated canonical training-source options.
-
-        The contract endpoint is an owner-facing discovery surface, so it must
-        not turn the presence of a vaguely-shaped Stage-2 field into an
-        actionable canonical route.  Every source and target below comes from
-        the same project-lock snapshot already authenticated by
-        ``_custom_training_source_snapshot``.
-        """
-        from character_creation.custom_training_source_authority import (
-            CUSTOM_TRAINING_TYPE_TO_CONTENT_TYPE,
-        )
-
-        source_content_types = {
-            "source_document",
-            "aspect",
-            "tradition",
-            "item",
-            "companion",
-            "manual",
-            "martial_manual",
-            "manual_expression",
-        }
-        lock_hashes = {
-            (lock["pack_id"], lock["version"]): lock["pack_hash"]
-            for lock in snapshot["lock_proof"].get("locks", [])
-            if isinstance(lock, dict)
-        }
-        by_id = {row["record_id"]: row for row in snapshot["records"]}
-
-        def clean_list(value: Any, *, maximum: int) -> list[str] | None:
-            if not isinstance(value, list) or not value or len(value) > maximum:
-                return None
-            if any(
-                not isinstance(item, str)
-                or not item
-                or item != item.strip()
-                or any(ord(char) < 32 for char in item)
-                for item in value
-            ):
-                return None
-            if len(set(value)) != len(value):
-                return None
-            return list(value)
-
-        options: list[dict[str, Any]] = []
-        for row in snapshot["records"]:
-            record = row["record"]
-            if record.get("content_type") not in source_content_types:
-                continue
-            factory = (record.get("compatibility") or {}).get("factory")
-            stage2 = factory.get("stage2_authority") if isinstance(factory, dict) else None
-            access = stage2.get("training_source_access") if isinstance(stage2, dict) else None
-            binding = record.get("content_binding")
-            publication = record.get("publication")
-            lock_hash = lock_hashes.get((row["pack_id"], row["pack_version"]))
-            if (
-                not isinstance(factory, dict)
-                or not isinstance(stage2, dict)
-                or stage2.get("authority_complete") is not True
-                or not isinstance(stage2.get("allowed_kinds"), list)
-                or "training_source_access" not in stage2["allowed_kinds"]
-                or not isinstance(access, dict)
-                or access.get("mode") != "requires_access_event"
-                or not isinstance(binding, dict)
-                or binding.get("pack_id") != row["pack_id"]
-                or binding.get("pack_version") != row["pack_version"]
-                or (lock_hash is not None and binding.get("pack_hash") != lock_hash)
-                or not isinstance(publication, dict)
-                or publication.get("status") != "published"
-                or record.get("custom_design") is True
-                or factory.get("custom_design") is True
-                or record.get("authority") in {"user_directive", "original_design", "inspiration_source"}
-                or factory.get("authority_classification") in {"user_directive", "original_design", "inspiration_source"}
-            ):
-                continue
-            if "access_modes" in access:
-                access_modes_value = access.get("access_modes")
-            elif record.get("content_type") in {"manual", "martial_manual", "manual_expression"}:
-                manual = stage2.get("manual")
-                access_modes_value = manual.get("access_modes") if isinstance(manual, dict) else None
-            else:
-                access_modes_value = None
-            access_modes = clean_list(access_modes_value, maximum=50)
-            training_types = clean_list(access.get("training_types"), maximum=3)
-            target_record_ids = clean_list(access.get("target_record_ids"), maximum=50)
-            if access_modes is None or training_types is None or target_record_ids is None:
-                continue
-            if any(training_type not in CUSTOM_TRAINING_TYPE_TO_CONTENT_TYPE for training_type in training_types):
-                continue
-            expected_target_types = {
-                CUSTOM_TRAINING_TYPE_TO_CONTENT_TYPE[training_type]
-                for training_type in training_types
-            }
-            target_identities: list[dict[str, Any]] = []
-            valid_targets = True
-            for target_id in target_record_ids:
-                target_row = by_id.get(target_id)
-                if target_row is None or target_id == row["record_id"]:
-                    valid_targets = False
-                    break
-                target = target_row["record"]
-                target_factory = (target.get("compatibility") or {}).get("factory")
-                target_stage2 = target_factory.get("stage2_authority") if isinstance(target_factory, dict) else None
-                target_binding = target.get("content_binding")
-                target_publication = target.get("publication")
-                if (
-                    target.get("content_type") not in expected_target_types
-                    or not isinstance(target_publication, dict)
-                    or target_publication.get("status") != "published"
-                    or not isinstance(target_stage2, dict)
-                    or target_stage2.get("authority_complete") is not True
-                    or not isinstance(target.get("display_name"), str)
-                    or not target["display_name"].strip()
-                    or not isinstance(target_binding, dict)
-                or target_binding.get("pack_id") != target_row["pack_id"]
-                or target_binding.get("pack_version") != target_row["pack_version"]
-                or (
-                    lock_hashes.get((target_row["pack_id"], target_row["pack_version"])) is not None
-                    and target_binding.get("pack_hash") != lock_hashes[(target_row["pack_id"], target_row["pack_version"])]
-                )
-                ):
-                    valid_targets = False
-                    break
-                if not self.registry.report(target).get("valid"):
-                    valid_targets = False
-                    break
-                target_identities.append(
-                    {
-                        "record_id": target_id,
-                        "display_name": target.get("display_name"),
-                        "content_type": target.get("content_type"),
-                        "record_hash": target_row["record_hash"],
-                    }
-                )
-            if not valid_targets or not self.registry.report(record).get("valid"):
-                continue
-            source = record.get("source") if isinstance(record.get("source"), dict) else {}
-            options.append(
-                {
-                    "record_id": row["record_id"],
-                    "record_hash": row["record_hash"],
-                    "content_type": record["content_type"],
-                    "display_name": record.get("display_name"),
-                    "source_path": source.get("path"),
-                    "access_modes": access_modes,
-                    "training_types": training_types,
-                    "target_record_ids": target_record_ids,
-                    "target_identities": target_identities,
-                }
-            )
-        options.sort(key=lambda item: (str(item.get("display_name") or "").casefold(), item["record_id"]))
-        return options
-
-    def custom_training_source_contract(self, project_id: str) -> dict[str, Any]:
-        """Describe the owner decision required for manual-lineage training."""
-        snapshot = self._custom_training_source_snapshot(project_id)
-        canonical_records = self._authenticated_canonical_training_source_options(snapshot)
-        exposed_records = canonical_records[:50]
-        canonical_count = len(canonical_records)
-        canonical_truncated = canonical_count > len(exposed_records)
-        routes = [
-            {
-                "route_id": "selected_ai_custom_training_source",
-                "requirements": "Requires an explicit owner-started AI proposal; discovery never calls a provider.",
-                "available": True,
-                "actionable_now": False,
-                "availability_status": "requires_explicit_ai_proposal",
-                "selection": "Not auto-selected.",
-                "review": "Candidate/binding review must be regenerated.",
-                "candidate_revision": "A new candidate revision is required.",
-            },
-            {
-                "route_id": "owner_supplied_custom_training_source",
-                "requirements": "Requires explicit owner-supplied source fields and a user directive.",
-                "available": True,
-                "actionable_now": True,
-                "availability_status": "available_for_owner_entry",
-                "selection": "Not auto-selected.",
-                "review": "Candidate/binding review must be regenerated.",
-                "candidate_revision": "A new candidate revision is required.",
-            },
-            {
-                "route_id": "locked_canonical_training_source",
-                "requirements": "Requires an authenticated project-locked canonical training-source record and exact packet.",
-                "available": bool(exposed_records),
-                "actionable_now": bool(exposed_records),
-                "availability_status": "available" if exposed_records else "unavailable_no_authenticated_project_locked_source",
-                "record_ids": [item["record_id"] for item in exposed_records],
-                "total_count": canonical_count,
-                "truncated": canonical_truncated,
-                "selection": "Not auto-selected.",
-                "review": "Candidate/binding review must be regenerated.",
-                "candidate_revision": "A new candidate revision is required.",
-            },
-        ]
-        return {
-            "schema": "TianxiaFoundry.ManualLineageTrainingSourceContract.v1",
-            "project_id": project_id,
-            "slot_id": "manual_lineage_training_source",
-            "requirement": "one source-backed training source",
-            "selected_route": None,
-            "resolution_routes": routes,
-            "locked_canonical_records": exposed_records,
-            "locked_canonical_record_count": canonical_count,
-            "locked_canonical_records_truncated": canonical_truncated,
-            "lock_proof_hash": snapshot["lock_proof"]["lock_proof_hash"],
-            "owner_warning": "No route is selected automatically. Any sealed source requires a new candidate revision and regenerated candidate/binding review.",
-        }
-
-    def search_custom_training_source_targets(
-        self,
-        project_id: str,
-        training_type: str,
-        *,
-        query: str | None = None,
-        limit: int = 50,
-    ) -> dict[str, Any]:
-        """Search only authenticated legal targets in this project's lock."""
-        from character_creation.custom_training_source_authority import (
-            CUSTOM_TRAINING_SOURCE_PACK_ID,
-            CUSTOM_TRAINING_TYPE_TO_CONTENT_TYPE,
-        )
-
-        content_type = CUSTOM_TRAINING_TYPE_TO_CONTENT_TYPE.get(training_type)
-        if content_type is None:
-            raise FoundryError(
-                "CUSTOM_TRAINING_SOURCE_TARGET_TYPE_INVALID",
-                "The requested training type is not part of the supported target contract.",
-                details={"training_type": training_type},
-            )
-        if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1 or limit > 50:
-            raise FoundryError(
-                "CUSTOM_TRAINING_SOURCE_TARGET_LIMIT_INVALID",
-                "Target search limit must be between 1 and 50.",
-                details={"limit": limit},
-            )
-        if query is not None and (not isinstance(query, str) or query != query.strip() or len(query) > 200):
-            raise FoundryError(
-                "CUSTOM_TRAINING_SOURCE_TARGET_QUERY_INVALID",
-                "Target search query must be a bounded trimmed string.",
-                details={"query": query},
-            )
-        snapshot = self._custom_training_source_snapshot(project_id)
-        from character_creation.constructed_arts.records import render_constructed_art_display
-
-        needle = query.casefold() if query else ""
-        matches: list[dict[str, Any]] = []
-        for row in snapshot["records"]:
-            record = row["record"]
-            factory = (record.get("compatibility") or {}).get("factory")
-            stage2 = factory.get("stage2_authority") if isinstance(factory, dict) else None
-            publication = record.get("publication")
-            binding = record.get("content_binding")
-            if (
-                record.get("content_type") != content_type
-                or not isinstance(publication, dict)
-                or publication.get("status") != "published"
-                or not isinstance(factory, dict)
-                or not isinstance(stage2, dict)
-                or stage2.get("authority_complete") is not True
-                or not isinstance(binding, dict)
-                or binding.get("pack_id") == CUSTOM_TRAINING_SOURCE_PACK_ID
-                or factory.get("custom_design") is True
-                or factory.get("authority_classification") in {"user_directive", "original_design", "inspiration_source"}
-                or record.get("authority") in {"user_directive", "original_design", "inspiration_source"}
-            ):
-                continue
-            if not self.registry.report(record).get("valid"):
-                continue
-            aliases = record.get("aliases") if isinstance(record.get("aliases"), list) else []
-            display_name = record.get("display_name")
-            display = render_constructed_art_display(record) or record
-            projection = display.get("display_projection")
-            description = projection.get("short_description") if isinstance(projection, dict) else None
-            description = description or display.get("summary") or ""
-            search_text = " ".join([str(record.get("record_id") or ""), str(display_name or ""), str(description), *(str(item) for item in aliases)])
-            if needle and needle not in search_text.casefold():
-                continue
-            matches.append({
-                "record_id": row["record_id"],
-                "display_name": display_name,
-                "content_type": content_type,
-                "description": description,
-                "record_hash": row["record_hash"],
-            })
-        matches.sort(key=lambda item: (str(item.get("display_name") or "").casefold(), item["record_id"]))
-        return {
-            "schema": "TianxiaFoundry.ManualLineageTrainingTargetSearch.v1",
-            "project_id": project_id,
-            "training_type": training_type,
-            "content_type": content_type,
-            "query": query,
-            "limit": limit,
-            "count": len(matches[:limit]),
-            "records": matches[:limit],
-            "lock_proof_hash": snapshot["lock_proof"]["lock_proof_hash"],
-        }
-
-    def custom_training_source_target_preview(
-        self,
-        project_id: str,
-        target_record_ids: list[str],
-    ) -> list[dict[str, Any]]:
-        """Return stable owner display identities for already-authenticated targets."""
-        snapshot = self._custom_training_source_snapshot(project_id)
-        by_id = {row["record_id"]: row for row in snapshot["records"]}
-        result: list[dict[str, Any]] = []
-        for record_id in target_record_ids:
-            row = by_id.get(record_id)
-            if row is None:
-                raise FoundryError(
-                    "PROJECT_CUSTOM_TRAINING_SOURCE_TARGET_INVALID",
-                    "The requested target is not in the project's authenticated lock.",
-                    details={"project_id": project_id, "target_record_id": record_id},
-                )
-            record = row["record"]
-            if not self.registry.report(record).get("valid"):
-                raise FoundryError(
-                    "PROJECT_CUSTOM_TRAINING_SOURCE_TARGET_INVALID",
-                    "The requested target is not a schema-valid canonical record.",
-                    details={"project_id": project_id, "target_record_id": record_id},
-                )
-            result.append({
-                "record_id": record_id,
-                "display_name": record.get("display_name"),
-                "content_type": record.get("content_type"),
-                "record_hash": row["record_hash"],
-            })
-        return result
-
-    def _prepare_custom_training_source(
-        self,
-        conn,
-        project_id: str,
-        envelope: dict[str, Any],
-    ) -> dict[str, Any]:
-        from character_creation.custom_training_source_authority import (
-            build_custom_training_source_record,
-            normalize_custom_training_source,
-        )
-
-        normalized = normalize_custom_training_source(envelope)
-        self._reject_unbound_selected_ai_custom_training_source(normalized)
-        record = build_custom_training_source_record(normalized)
-        project_row = conn.execute(
-            "SELECT project_id,revision,project_json,canonical_project_hash FROM projects WHERE project_id=?",
-            (project_id,),
-        ).fetchone()
-        if not project_row:
-            raise FoundryError(
-                "PROJECT_NOT_FOUND",
-                "No character project has that ID.",
-                status_code=404,
-            )
-        proof_before = self.project_lock_proof(conn, project_id)
-        target_identities = self._validate_custom_training_source_targets(conn, project_id, record)
-        self._validate_or_raise(
-            record,
-            boundary="custom_training_source_seal",
-            family="rules_catalog_record",
-            key=record["record_id"],
-            conn=conn,
-        )
-        binding = self._custom_training_source_approval_binding(
-            project_id,
-            normalized,
-            record,
-            project_row,
-            proof_before,
-        )
-        return {
-            "normalized": normalized,
-            "record": record,
-            "project_row": project_row,
-            "proof_before": proof_before,
-            "binding": binding,
-            "target_identities": target_identities,
-            "exact_bytes": canonical_json(record).encode("utf-8"),
-        }
-
-    def _insert_custom_training_source(
-        self,
-        conn,
-        material: dict[str, Any],
-        approval_evidence: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
-        from character_creation.custom_training_source_authority import (
-            CUSTOM_TRAINING_SOURCE_PACK_ID,
-            CUSTOM_TRAINING_SOURCE_PACK_VERSION,
-        )
-
-        project_id = material["binding"]["project_id"]
-        normalized = material["normalized"]
-        record = material["record"]
-        contract = record["compatibility"]["factory"]["custom_training_source"]
-        existing = conn.execute(
-            "SELECT pack_id,pack_version,record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
-            (project_id, record["record_id"]),
-        ).fetchone()
-        if existing:
-            exact = (
-                existing["pack_id"] == CUSTOM_TRAINING_SOURCE_PACK_ID
-                and existing["pack_version"] == CUSTOM_TRAINING_SOURCE_PACK_VERSION
-                and existing["record_hash"] == record["record_hash"]
-                and existing["record_json"] == material["exact_bytes"].decode("utf-8")
-            )
-            if not exact:
-                raise FoundryError(
-                    "PROJECT_CUSTOM_TRAINING_SOURCE_CONFLICT",
-                    "The deterministic custom training-source identity is already bound to different bytes.",
-                    details={"project_id": project_id, "record_id": record["record_id"]},
-                )
-            status = "idempotent"
-        else:
-            conn.execute(
-                "INSERT INTO project_locked_records(project_id,record_id,pack_id,pack_version,record_hash,record_json) VALUES(?,?,?,?,?,?)",
-                (
-                    project_id,
-                    record["record_id"],
-                    CUSTOM_TRAINING_SOURCE_PACK_ID,
-                    CUSTOM_TRAINING_SOURCE_PACK_VERSION,
-                    record["record_hash"],
-                    material["exact_bytes"].decode("utf-8"),
-                ),
-            )
-            status = "inserted"
-
-        proof_after = self.project_lock_proof(conn, project_id)
-        receipt = {
-            "schema": "TianxiaFoundry.ProjectCustomTrainingSourceSeal.v1",
-            "project_id": project_id,
-            "route_id": normalized["route_id"],
-            "record_id": record["record_id"],
-            "record_hash": record["record_hash"],
-            "source_id": record["source"]["source_id"],
-            "source_hash": record["source"]["source_hash"],
-            "target_record_ids": list(contract["target_record_ids"]),
-            "lock_proof_hash_before": material["proof_before"]["lock_proof_hash"],
-            "lock_proof_hash_after": proof_after["lock_proof_hash"],
-            "record_snapshot_hash_before": material["proof_before"]["record_snapshot_hash"],
-            "record_snapshot_hash_after": proof_after["record_snapshot_hash"],
-            "status": status,
-        }
-        if approval_evidence is not None:
-            principal = approval_evidence["principal"]
-            challenge = approval_evidence["challenge"]
-            receipt["approval"] = {
-                "schema": "TianxiaFoundry.ProjectCustomTrainingSourceApprovalEvidence.v1",
-                "challenge_id": challenge["challenge_id"],
-                "challenge_hash": approval_evidence["challenge_hash"],
-                "evidence_id": approval_evidence["evidence_id"],
-                "evidence_hash": approval_evidence["evidence_hash"],
-                "principal_id": principal["principal_id"],
-                "principal_hash": sha256_json(principal),
-                "binding_hash": approval_evidence["binding_hash"],
-                "project_lock_proof_hash": approval_evidence["project_lock_hash"],
-            }
-        return receipt
-
-    def issue_custom_training_source_challenge(
-        self,
-        project_id: str,
-        envelope: dict[str, Any],
-        *,
-        ttl_seconds: int = 300,
-    ) -> dict[str, Any]:
-        """Issue one exact-byte approval challenge for a custom source."""
-        from character_creation.custom_training_source_authority import (
-            CUSTOM_TRAINING_SOURCE_APPROVAL_OPERATION,
-            CUSTOM_TRAINING_SOURCE_APPROVAL_SUBJECT_TYPE,
-        )
-
-        with self.db.connection() as conn:
-            material = self._prepare_custom_training_source(conn, project_id, envelope)
-        binding = material["binding"]
-        exact_bytes = material["exact_bytes"]
-        preview = {
-            "schema": "TianxiaFoundry.ProjectCustomTrainingSourceExactPreview.v1",
-            "route_id": material["normalized"]["route_id"],
-            "display_name": material["normalized"]["display_name"],
-            "summary": material["normalized"]["summary"],
-            "source_text": material["normalized"]["source_text"],
-            "source_anchor": material["normalized"]["source_anchor"],
-            "source_path": material["normalized"]["source_path"],
-            "source_text_sha256": material["normalized"]["source_text_sha256"],
-            "access_mode": material["normalized"]["access_mode"],
-            "training_types": list(material["normalized"]["training_types"]),
-            "target_record_ids": list(material["normalized"]["target_record_ids"]),
-            "target_identities": deepcopy(material["target_identities"]),
-            "record_id": material["record"]["record_id"],
-            "record_hash": material["record"]["record_hash"],
-            "exact_record_bytes_sha256": sha256_bytes(exact_bytes),
-            "binding": deepcopy(binding),
-            "project_lock_proof_hash": material["proof_before"]["lock_proof_hash"],
-            "seals_nothing": True,
-        }
-        challenge = self.challenges.issue(
-            operation=CUSTOM_TRAINING_SOURCE_APPROVAL_OPERATION,
-            subject_type=CUSTOM_TRAINING_SOURCE_APPROVAL_SUBJECT_TYPE,
-            subject_id=material["record"]["record_id"],
-            exact_bytes=exact_bytes,
-            binding=binding,
-            project_lock_hash=material["proof_before"]["lock_proof_hash"],
-            ttl_seconds=ttl_seconds,
-        )
-        if preview["exact_record_bytes_sha256"] != challenge["challenge"]["exact_bytes_hash"]:
-            raise FoundryError(
-                "PROJECT_CUSTOM_TRAINING_SOURCE_PREVIEW_MISMATCH",
-                "The human preview does not bind the exact bytes sealed by the approval challenge.",
-                details={
-                    "preview_exact_record_bytes_sha256": preview["exact_record_bytes_sha256"],
-                    "challenge_exact_bytes_hash": challenge["challenge"]["exact_bytes_hash"],
-                },
-                status_code=409,
-            )
-        return {
-            "schema": "TianxiaFoundry.ProjectCustomTrainingSourceApprovalChallenge.v1",
-            "project_id": project_id,
-            "route_id": material["normalized"]["route_id"],
-            "record_id": material["record"]["record_id"],
-            "record_hash": material["record"]["record_hash"],
-            "source_id": material["record"]["source"]["source_id"],
-            "source_hash": material["record"]["source"]["source_hash"],
-            "target_record_ids": list(binding["target_record_ids"]),
-            "binding": deepcopy(binding),
-            "project_lock_proof_hash": material["proof_before"]["lock_proof_hash"],
-            "preview": preview,
-            **challenge,
-        }
-
-    def approve_and_seal_custom_training_source(
-        self,
-        project_id: str,
-        envelope: dict[str, Any],
-        challenge_id: str,
-        nonce: str,
-    ) -> dict[str, Any]:
-        """Consume a one-time challenge and atomically insert the exact source."""
-        from character_creation.custom_training_source_authority import (
-            CUSTOM_TRAINING_SOURCE_APPROVAL_OPERATION,
-            CUSTOM_TRAINING_SOURCE_APPROVAL_SUBJECT_TYPE,
-        )
-
-        with self.db.connection() as conn:
-            initial = self._prepare_custom_training_source(conn, project_id, envelope)
-        initial_binding = initial["binding"]
-        initial_exact = initial["exact_bytes"]
-        initial_lock_hash = initial["proof_before"]["lock_proof_hash"]
-        evidence_context = self._custom_training_source_evidence_context(initial_binding)
-
-        def protected_seal(conn, approval_evidence):
-            current = self._prepare_custom_training_source(conn, project_id, envelope)
-            if (
-                current["exact_bytes"] != initial_exact
-                or current["binding"] != initial_binding
-                or current["proof_before"]["lock_proof_hash"] != initial_lock_hash
-            ):
-                raise FoundryError(
-                    "PROJECT_CUSTOM_TRAINING_SOURCE_APPROVAL_MATERIAL_CHANGED",
-                    "The project, source, target bindings, or exact record changed before approval consumption.",
-                    status_code=409,
-                )
-            return self._insert_custom_training_source(conn, current, approval_evidence)
-
-        _evidence, receipt = self.challenges.consume_with_action(
-            challenge_id=challenge_id,
-            nonce=nonce,
-            operation=CUSTOM_TRAINING_SOURCE_APPROVAL_OPERATION,
-            subject_type=CUSTOM_TRAINING_SOURCE_APPROVAL_SUBJECT_TYPE,
-            subject_id=initial["record"]["record_id"],
-            exact_bytes=initial_exact,
-            binding=initial_binding,
-            project_lock_hash=initial_lock_hash,
-            evidence_context=evidence_context,
-            action=protected_seal,
-        )
-        assert receipt is not None
-        return receipt
-
-    def seal_custom_training_source(
-        self,
-        project_id: str,
-        envelope: dict[str, Any],
-        *,
-        challenge_id: str | None = None,
-        nonce: str | None = None,
-    ) -> dict[str, Any]:
-        """Compatibility wrapper requiring an exact one-time approval."""
-        if not challenge_id or not nonce:
-            from character_creation.custom_training_source_authority import normalize_custom_training_source
-
-            normalized = normalize_custom_training_source(envelope)
-            self._reject_unbound_selected_ai_custom_training_source(normalized)
-            raise FoundryError(
-                "APPROVAL_CHALLENGE_REQUIRED",
-                "Custom training-source sealing requires an explicitly issued one-time exact-byte challenge.",
-                status_code=409,
-            )
-        return self.approve_and_seal_custom_training_source(
-            project_id,
-            envelope,
-            challenge_id,
-            nonce,
-        )
-
     def add_server_locked_records(self, project_id: str, records: list[dict[str, Any]]) -> dict[str, Any]:
         """Freeze source-backed non-pack records offered by a server request.
 
@@ -1900,7 +1070,6 @@ class ProjectStore:
                 self._set_builder_lifecycle(
                     conn, project_id, builder_persistence_state, source="guided_builder_create"
                 )
-            self.project_lock_proof(conn, project_id)
         return self.get_project(project_id)
 
     def list_projects(self) -> list[dict[str, Any]]:
@@ -2296,8 +1465,6 @@ class ProjectStore:
         conn,
         project_id: str,
         record_id: str,
-        *,
-        authorized_delegated_path_ids: Collection[str] | None = None,
     ) -> dict[str, Any] | None:
         # Live catalog rows are discovery/read-model projections only.
         # Authority resolution is strictly from the project's locked snapshot.
@@ -2305,7 +1472,6 @@ class ProjectStore:
             conn,
             project_id,
             record_id,
-            authorized_delegated_path_ids=authorized_delegated_path_ids,
         )
 
     def verified_pack_seal(self, conn, pack_id: Any, version: Any, pack_hash: Any) -> PackSeal:
@@ -2323,7 +1489,6 @@ class ProjectStore:
         record_id: str,
         *,
         authority_service: Any | None = None,
-        authorized_delegated_path_ids: Collection[str] | None = None,
         method_version: str | None = None,
         foundation_version: str | None = None,
         prefetched_row: Any = None,
@@ -2350,7 +1515,6 @@ class ProjectStore:
                 project_id,
                 record_id,
                 authority_service=authority_service,
-                authorized_delegated_path_ids=authorized_delegated_path_ids,
             )
         record = json.loads(row["record_json"])
         if foundation_version is not None and record.get("content_type") == "foundation":
@@ -2363,28 +1527,10 @@ class ProjectStore:
             )
             if fallback is not None:
                 return fallback
-        if record_id.startswith("tianxia.path.") and ".feature." in record_id:
-            fallback = self._resolve_project_locked_path_after_proof(
-                conn,
-                project_id,
-                record_id,
-                authority_service=authority_service,
-                authorized_delegated_path_ids=authorized_delegated_path_ids,
+        if record_id.startswith("tianxia.path."):
+            return self._resolve_project_locked_path_after_proof(
+                conn, project_id, record_id, authority_service=authority_service,
             )
-            if fallback is not None:
-                return fallback
-            return None
-        if record_id.startswith("tianxia.path.") and ".feature." not in record_id:
-            fallback = self._resolve_project_locked_path_after_proof(
-                conn,
-                project_id,
-                record_id,
-                authority_service=authority_service,
-                authorized_delegated_path_ids=authorized_delegated_path_ids,
-            )
-            if fallback is not None:
-                return fallback
-            return None
         if record_id.startswith(("tianxia.subpath.", "tianxia.tradition.")):
             fallback = self._resolve_project_locked_subpath_after_proof(
                 conn, project_id, record_id, authority_service=authority_service,
@@ -2490,7 +1636,6 @@ class ProjectStore:
         record_id: str,
         *,
         authority_service: Any | None = None,
-        authorized_delegated_path_ids: Collection[str] | None = None,
     ) -> dict[str, Any] | None:
         return (
             self._resolve_project_locked_non_aspect_after_proof(
@@ -2498,7 +1643,6 @@ class ProjectStore:
                 project_id,
                 record_id,
                 authority_service=authority_service,
-                authorized_delegated_path_ids=authorized_delegated_path_ids,
             )
             or self._resolve_project_locked_background_after_proof(conn, project_id, record_id)
             or self._resolve_project_locked_origin_insight_after_proof(conn, project_id, record_id)
@@ -2512,7 +1656,6 @@ class ProjectStore:
         record_id: str,
         *,
         authority_service: Any | None = None,
-        authorized_delegated_path_ids: Collection[str] | None = None,
     ) -> dict[str, Any] | None:
         return (
             self._resolve_project_locked_method_after_proof(
@@ -2523,7 +1666,6 @@ class ProjectStore:
                 project_id,
                 record_id,
                 authority_service=authority_service,
-                authorized_delegated_path_ids=authorized_delegated_path_ids,
             )
             or self._resolve_project_locked_subpath_after_proof(
                 conn, project_id, record_id, authority_service=authority_service,
@@ -2956,62 +2098,23 @@ class ProjectStore:
         record_id: str,
         *,
         authority_service: Any | None = None,
-        authorized_delegated_path_ids: Collection[str] | None = None,
     ) -> dict[str, Any] | None:
-        """Resolve a selected Path from the authenticated non-Aspect index."""
+        """Resolve a Path or one of its features from the non-Aspect index."""
         if not isinstance(record_id, str) or not record_id.startswith("tianxia.path."):
             return None
-        locks = self._project_user_lock_values(conn, project_id)
-        if locks is None:
+        if self._project_user_lock_values(conn, project_id) is None:
             return None
-        authorized_paths = frozenset(
-            value for value in (authorized_delegated_path_ids or ())
-            if isinstance(value, str) and value.startswith("tianxia.path.")
-        )
-        delegated_path = record_id in authorized_paths
-        locked_choices = locks.get("character_sheet.locked_choices")
-        selected_paths = locked_choices.get("path_choice") or [] if isinstance(locked_choices, dict) else []
-        feature_path_id = record_id.split(".feature.", 1)[0] if ".feature." in record_id else None
-        if feature_path_id is not None:
-            if feature_path_id not in selected_paths and feature_path_id not in authorized_paths:
-                return None
-            if feature_path_id in authorized_paths:
-                snapshot_row = conn.execute(
-                    "SELECT record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
-                    (project_id, feature_path_id),
-                ).fetchone()
-                if not snapshot_row:
-                    return None
-            authority = authority_service or self._cached_non_aspect_authority()
-            memo = _PROJECT_LOCK_SCOPE_MEMO.get()
-            memo_key = ("path_catalog_record", authority.authority_snapshot_hash, feature_path_id, record_id) if memo is not None else None
-            if memo is not None and memo_key in memo:
-                record = deepcopy(memo[memo_key])
-            else:
-                record = authority.project_locked_path_feature_catalog_record(feature_path_id, record_id)
-                if memo is not None:
-                    memo[memo_key] = deepcopy(record)
-            return record
-        if record_id not in selected_paths and not delegated_path:
-            return None
-        if delegated_path:
-            snapshot_row = conn.execute(
-                "SELECT record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
-                (project_id, record_id),
-            ).fetchone()
-            if not snapshot_row:
-                # A live authenticated Path is still only discovery data until
-                # the exact immutable project snapshot row is present.
-                return None
         authority = authority_service or self._cached_non_aspect_authority()
         memo = _PROJECT_LOCK_SCOPE_MEMO.get()
-        memo_key = ("path_catalog_record", authority.authority_snapshot_hash, record_id) if memo is not None else None
+        memo_key = ("path_catalog_record", authority.authority_snapshot_hash, record_id)
         if memo is not None and memo_key in memo:
-            record = deepcopy(memo[memo_key])
+            return deepcopy(memo[memo_key])
+        if ".feature." in record_id:
+            record = authority.project_locked_path_feature_catalog_record(record_id.split(".feature.", 1)[0], record_id)
         else:
             record = authority.project_locked_path_catalog_record(record_id)
-            if memo is not None:
-                memo[memo_key] = deepcopy(record)
+        if memo is not None:
+            memo[memo_key] = deepcopy(record)
         return record
 
     @staticmethod
@@ -3386,19 +2489,13 @@ class ProjectStore:
         project_id: str,
         *,
         verify_chain: bool = True,
-        lock_proof_already_verified: bool = False,
         record_cache: dict[str, dict[str, Any] | None] | None = None,
     ) -> dict[str, Any]:
         rows = conn.execute("SELECT sequence_no,event_hash,previous_event_hash,event_json,canonical_schema_version FROM events WHERE project_id=? ORDER BY sequence_no", (project_id,)).fetchall()
-        # A replay verifies many event prefixes. Proving the complete immutable
-        # project lock inside every prefix reduction turned a bounded replay into
-        # repeated full-catalog hashing. Prove the complete HF2 lock once, then use
-        # the already-proved snapshot resolver for every reduction in this replay.
+        # Projects locked before the HF2 bindings existed replay from their raw rows.
         locks = self._project_locks(conn, project_id)
         required = ("record_set_hash", "payload_files_hash", "install_receipt_hash", "membership_snapshot_hash")
         lock_already_proved = bool(locks) and all(all(lock.get(field) for field in required) for lock in locks)
-        if lock_already_proved and not lock_proof_already_verified:
-            self.project_lock_proof(conn, project_id)
         record_cache = record_cache if record_cache is not None else {}
         type_cache: dict[str, str | None] = {}
         previous_hash = ZERO_HASH
@@ -3516,7 +2613,6 @@ class ProjectStore:
             self._reject_generic_stage_draft(conn, draft_id, draft, operation="commit_draft")
             if draft_row["status"] != "approved":
                 raise FoundryError("DRAFT_NOT_APPROVED", "Only an approved draft event can be committed.")
-            self.project_lock_proof(conn, draft_row["project_id"])
             # Revalidate against current head so concurrent commits cannot stale the preview.
             issues, subject, _stable_ids, target = self._draft_issues(conn, draft_row["project_id"], draft)
             if issues or subject is None:
@@ -3575,7 +2671,6 @@ class ProjectStore:
                     project_id = draft_row["project_id"]
                 elif draft_row["project_id"] != project_id:
                     raise FoundryError("DRAFT_BATCH_PROJECT_MISMATCH", "All drafts in an atomic batch must belong to one project.")
-                self.project_lock_proof(conn, draft_row["project_id"])
                 issues, subject, _stable_ids, target = self._draft_issues(conn, draft_row["project_id"], draft)
                 if issues or subject is None:
                     raise FoundryError("DRAFT_REVALIDATION_FAILED", "An approved draft is no longer valid.", details={"draft_id": draft_id, "issues": issues})
@@ -3690,13 +2785,17 @@ class ProjectStore:
         if Path(filename).name != filename:
             raise FoundryError("UNSAFE_FILENAME", "Export filename must be a plain filename.")
         target = self.db.settings.exports_dir / filename
-        with self.db.connection() as conn, ensure_project_lock_proof_cache_scope():
+        with self.db.connection() as conn:
             events = self._event_rows(conn, project_id)
-            records = [json.loads(r[0]) for r in conn.execute("SELECT record_json FROM project_locked_records WHERE project_id=? ORDER BY record_id", (project_id,))]
+            # The installed packs hold every other locked record.
+            records = [json.loads(r[0]) for r in conn.execute(
+                "SELECT record_json FROM project_locked_records r WHERE project_id=? AND NOT EXISTS ("
+                "SELECT 1 FROM project_content_locks l WHERE l.project_id=r.project_id AND l.pack_id=r.pack_id AND l.version=r.pack_version"
+                ") ORDER BY record_id",
+                (project_id,),
+            )]
             for event in events:
                 self._validate_or_raise(event, boundary="event_export", family="advancement_event", key=event["event_id"], conn=conn)
-            for record in records:
-                self._validate_or_raise(record, boundary="record_export", family="rules_catalog_record", key=record["record_id"], conn=conn)
         files: dict[str, bytes] = {
             "project.json": canonical_json(project).encode("utf-8"),
             "content-lock.json": canonical_json(project["content_lock"]).encode("utf-8"),
@@ -3812,30 +2911,6 @@ class ProjectStore:
             raise FoundryError("PROJECT_CANONICAL_HASH_MISMATCH", "Imported canonical project hash does not match its manifest.")
         for event in events:
             self._validate_or_raise(event, boundary="event_import_parse", family="advancement_event", key=event.get("event_id", "unknown"))
-        # Do not repeat a full JSON-Schema walk over thousands of exported lock records.
-        # The exact archive member hash was verified above, and every supplied record is
-        # compared byte-for-byte with the externally keyed immutable installed pack seal
-        # inside the transaction below before any project row can commit.
-        if not isinstance(records, list) or any(
-            not isinstance(record, dict)
-            or not isinstance(record.get("record_id"), str)
-            or not record.get("record_id")
-            for record in records
-        ):
-            raise FoundryError("PROJECT_LOCK_SNAPSHOT_INVALID", "The imported locked-record set is malformed.")
-        seen_record_ids: set[str] = set()
-        duplicate_record_ids: set[str] = set()
-        for record in records:
-            record_id = record["record_id"]
-            if record_id in seen_record_ids:
-                duplicate_record_ids.add(record_id)
-            seen_record_ids.add(record_id)
-        if duplicate_record_ids:
-            raise FoundryError(
-                "PROJECT_LOCK_SNAPSHOT_INVALID",
-                "The imported locked-record set contains duplicate record IDs.",
-                details={"duplicate_record_ids": sorted(duplicate_record_ids)},
-            )
         with self.db.transaction() as conn:
             imported_seals = [
                 verify_pack_seal(
@@ -3876,90 +2951,11 @@ class ProjectStore:
                  canonical_json(compatibility_status), "NOT_IMPLEMENTED_PHASE2R", "NOT_RUN_NO_COMPILED_CHARACTER",
                  canonical_project_hash(project), project["schema_version"], "valid"),
             )
-            expected_exported_records = {
-                member["record_id"]: member["record_json"]
-                for seal in imported_seals
-                for member in seal.records
-            }
-            supplied_exported_records = {record["record_id"]: canonical_json(record) for record in records}
-            supplied_pack_records = {
-                record_id: record_json
-                for record_id, record_json in supplied_exported_records.items()
-                if record_id in expected_exported_records
-            }
-            if supplied_pack_records != expected_exported_records:
-                raise FoundryError(
-                    "PROJECT_LOCK_SNAPSHOT_INCOMPLETE",
-                    "The imported locked-record set is not exactly the complete immutable membership of its pack locks.",
-                    details={
-                        "missing": sorted(set(expected_exported_records) - set(supplied_exported_records)),
-                        "extra": sorted(set(supplied_exported_records) - set(expected_exported_records)),
-                    },
-                )
-            imported_non_pack_records: list[dict[str, Any]] = []
-            extra_record_ids = sorted(set(supplied_exported_records) - set(expected_exported_records))
-            if extra_record_ids:
-                from non_aspect_authority import NonAspectAuthorityService
-
-                authority = NonAspectAuthorityService(self.db)
-                invalid_extra_record_ids: list[str] = []
-                records_by_id = {record["record_id"]: record for record in records}
-                from character_creation.constructed_arts.records import CONSTRUCTED_ART_PACK_IDS
-                for record_id in extra_record_ids:
-                    record = records_by_id[record_id]
-                    binding = record.get("content_binding")
-                    if isinstance(binding, dict) and binding.get("pack_id") in CONSTRUCTED_ART_PACK_IDS:
-                        try:
-                            self._validate_constructed_art_record(record)
-                        except FoundryError:
-                            invalid_extra_record_ids.append(record_id)
-                            continue
-                        self._validate_or_raise(
-                            record,
-                            boundary="constructed_art_import_record",
-                            family="rules_catalog_record",
-                            key=record_id,
-                            conn=conn,
-                        )
-                        imported_non_pack_records.append(record)
-                        continue
-                    if not isinstance(binding, dict) or binding.get("pack_id") != "tianxia.non_aspect.authority":
-                        invalid_extra_record_ids.append(record_id)
-                        continue
-                    try:
-                        expected = authority.reconstruct_locked_method_catalog_record(record)
-                    except FoundryError as exc:
-                        if exc.code != "NS1R_METHOD_ID_UNKNOWN":
-                            raise
-                        invalid_extra_record_ids.append(record_id)
-                        continue
-                    expected_binding = expected.get("content_binding")
-                    if (
-                        not isinstance(expected_binding, dict)
-                        or expected_binding.get("pack_id") != "tianxia.non_aspect.authority"
-                        or canonical_json(expected) != canonical_json(record)
-                    ):
-                        invalid_extra_record_ids.append(record_id)
-                        continue
-                    self._validate_or_raise(
-                        expected,
-                        boundary="non_aspect_method_import_record",
-                        family="rules_catalog_record",
-                        key=record_id,
-                        conn=conn,
-                    )
-                    imported_non_pack_records.append(expected)
-                if invalid_extra_record_ids:
-                    raise FoundryError(
-                        "PROJECT_LOCK_SNAPSHOT_INCOMPLETE",
-                        "The imported locked-record set contains an unauthenticated or non-deterministic non-pack extra.",
-                        details={
-                            "missing": [],
-                            "extra": invalid_extra_record_ids,
-                        },
-                    )
+            # Packages written before 2026-12-22 also list every pack record.
+            pack_record_ids = {member["record_id"] for seal in imported_seals for member in seal.records}
+            own_records = [record for record in records if record["record_id"] not in pack_record_ids]
             self._snapshot_pack_seals(conn, project_id, imported_seals, locked_at=project["created_at"])
-            for record in imported_non_pack_records:
+            for record in own_records:
                 binding = record["content_binding"]
                 conn.execute(
                     "INSERT INTO project_locked_records(project_id,record_id,pack_id,pack_version,record_hash,record_json) VALUES(?,?,?,?,?,?)",
@@ -3972,9 +2968,6 @@ class ProjectStore:
                         canonical_json(record),
                     ),
                 )
-            # imported_seals were externally keyed and fully verified immediately above;
-            # avoid a second simultaneous full-catalog materialization while their exact
-            # bytes are still resident. Future reads independently re-prove the lock.
             method_bindings: dict[str, list[Any]] = {}
             for event in events:
                 record_id = (event.get("subject") or {}).get("record_id")
@@ -4008,7 +3001,7 @@ class ProjectStore:
                     "INSERT INTO events(project_id,sequence_no,event_id,event_hash,previous_event_hash,created_at,event_json,legacy_event_hash,canonical_schema_version,contract_status) VALUES(?,?,?,?,?,?,?,?,?,?)",
                     (project_id, event["sequence"], event["event_id"], event["event_hash"], event["previous_event_hash"] or ZERO_HASH, event["created_at"], canonical_json(event), None, event["schema_version"], "valid"),
                 )
-            replay = self._replay_events(conn, project_id, lock_proof_already_verified=True)
+            replay = self._replay_events(conn, project_id)
             if replay["state_hash"] != manifest["state_hash"] or replay["state_hash"] != expected_replay["state_hash"]:
                 raise FoundryError("PROJECT_STATE_HASH_MISMATCH", "Imported project replay did not reproduce the exported state hash.")
             if replay["latest_event_hash"] != manifest["latest_event_hash"]:
@@ -4047,6 +3040,6 @@ class ProjectStore:
         result = {"imported": True, "project_id": project_id, "project_hash": canonical_project_hash(project), "state_hash": replay["state_hash"], "latest_event_hash": replay["latest_event_hash"], "event_count": len(events)}
         # Drop the exported full-catalog snapshot and verified seal material before
         # the caller begins projection and Character Sheet reconstruction.
-        del records, imported_seals, expected_exported_records, supplied_exported_records, imported_non_pack_records
+        del records, imported_seals
         gc.collect()
         return result

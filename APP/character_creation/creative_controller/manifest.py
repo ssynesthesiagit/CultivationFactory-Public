@@ -52,7 +52,7 @@ OPTION_KEYS = {
     "meaningful_tradeoffs", "progression_consequences", "complexity", "visual_narrative_cues", "distinctness_cue", "fit_summary", "proof",
 }
 FIT_KEYS = {"overall", "strengths", "cautions", "ranking_receipt_sha256"}
-PROOF_REQUIRED_KEYS = {"legal_plan_sha256", "validation_receipt_sha256", "double_compile_identity_sha256"}
+PROOF_REQUIRED_KEYS = {"legal_plan_sha256", "validation_receipt_sha256"}
 PROOF_KEYS = PROOF_REQUIRED_KEYS | {"factory_validator_authority_sha256"}
 MANIFEST_REQUIRED_KEYS = {"schema", "manifest_id", "manifest_kind", "decision_scope", "binding", "manifest_context_sha256", "page", "options", "response_schema", "manifest_sha256"}
 MANIFEST_OPTIONAL_KEYS = {"factory_validator_authority_sha256"}
@@ -299,7 +299,6 @@ def build_manifest(
     maximum_visible_for_intent: int | None = None,
     card_metadata_by_plan: Mapping[str, Mapping[str, Any]] | None = None,
     identifier_registry: IdentifierRegistry | None = None,
-    double_compile_identity_by_plan: Mapping[str, str] | None = None,
     ranking_receipt_sha256: str | None = None,
     factory_validator_authority_sha256: str | None = None,
 ) -> ManifestArtifact:
@@ -396,7 +395,6 @@ def build_manifest(
         proof = {
             "legal_plan_sha256": row.legal_plan_sha256,
             "validation_receipt_sha256": row.plan.proof["final_validator_receipt"]["receipt_sha256"],
-            "double_compile_identity_sha256": (double_compile_identity_by_plan or {}).get(row.legal_plan_sha256, sha256_json(row.plan.plan_payload)),
         }
         if factory_validator_authority_sha256 is not None:
             proof["factory_validator_authority_sha256"] = factory_validator_authority_sha256
@@ -404,8 +402,6 @@ def build_manifest(
             require_digest(proof[field], path=f"manifest.option.proof.{field}")
         if "factory_validator_authority_sha256" in proof:
             require_digest(proof["factory_validator_authority_sha256"], path="manifest.option.proof.factory_validator_authority_sha256")
-        if proof["double_compile_identity_sha256"] != row.legal_plan_sha256:
-            fail("DCC_MANIFEST_PROOF_INVALID", "The manifest double-compile identity is not bound to the compiled plan.")
         card["fit_summary"] = qualitative_fit_summary(row, ranking_receipt_sha256=ranking_receipt_sha256)
         card["proof"] = proof
         card["option_id"] = option_id

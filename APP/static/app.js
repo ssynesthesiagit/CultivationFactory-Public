@@ -40,18 +40,6 @@ let guidedCandidateGMAuthoring = {
   loading: false,
   generation: 0,
 };
-let manualLineageResolver = {
-  active: false,
-  projectId: null,
-  contract: null,
-  targetsByType: new Map(),
-  selectedTargetIds: new Set(),
-  envelope: null,
-  challenge: null,
-  loading: false,
-  approved: false,
-};
-let manualLineageResolverRequestSerial = 0;
 const INSIGHT_BROWSER_PAGE_SIZE = 24;
 const insightOpenCardIds = new Set();
 const ASPECT_BROWSER_PAGE_SIZE = 36;
@@ -959,383 +947,6 @@ function recordGuidedDiagnostic(error, context = "") {
   host.textContent = pretty({context: context || "owner_action", code: diagnostic.code, message: diagnostic.message, details: diagnostic.details});
 }
 
-function isManualLineageBoundedChoiceDiagnostic(diagnostic) {
-  return diagnostic?.code === "FINAL_CHARACTER_BOUNDED_CHOICE_REQUIRED"
-    && diagnostic?.details?.slot_id === "manual_lineage_training_source";
-}
-
-function manualLineageDiagnosticFromRun(run) {
-  if (!run) return null;
-  const owner = ownerViewFor(run);
-  const candidates = [
-    run.submission_error,
-    run.validation?.last_submission_error,
-    ...(Array.isArray(run.blockers) ? run.blockers : []),
-    ...(Array.isArray(owner.blockers) ? owner.blockers : []),
-    ...(Array.isArray(owner.decisions) ? owner.decisions : []),
-  ];
-  return candidates.find(isManualLineageBoundedChoiceDiagnostic) || null;
-}
-
-function manualLineageResetState() {
-  manualLineageResolverRequestSerial += 1;
-  manualLineageResolver = {
-    active: false,
-    projectId: null,
-    contract: null,
-    targetsByType: new Map(),
-    selectedTargetIds: new Set(),
-    envelope: null,
-    challenge: null,
-    loading: false,
-    approved: false,
-  };
-  const host = document.getElementById("guidedManualLineageResolver");
-  if (host) host.hidden = true;
-  const routes = document.getElementById("guidedManualLineageRoutes");
-  if (routes) clearNode(routes);
-  const ownerForm = document.getElementById("guidedManualLineageOwnerForm");
-  if (ownerForm) ownerForm.hidden = true;
-  const preview = document.getElementById("guidedManualLineagePreview");
-  if (preview) preview.hidden = true;
-  const previewFields = document.getElementById("guidedManualLineagePreviewFields");
-  if (previewFields) clearNode(previewFields);
-  const advanced = document.getElementById("guidedManualLineageAdvancedDetails");
-  if (advanced) advanced.textContent = "";
-  const confirm = document.getElementById("guidedManualLineageApprovalConfirm");
-  if (confirm) confirm.checked = false;
-  const targetOptions = document.getElementById("guidedManualLineageTargetOptions");
-  if (targetOptions) clearNode(targetOptions);
-}
-
-function setManualLineageStatus(message, state = "") {
-  const successful = state === "success" || state === "prepared";
-  const status = document.getElementById("guidedManualLineageStatus");
-  if (status) {
-    status.textContent = message;
-    status.classList.toggle("error", state === "error");
-    status.classList.toggle("success", successful);
-  }
-  const pill = document.getElementById("guidedManualLineageStatusPill");
-  if (pill) {
-    pill.textContent = state === "error" ? "Choice unavailable" : state === "success" ? "Source saved" : state === "prepared" ? "Approval prepared" : "Choice required";
-    pill.dataset.state = state || "pending";
-  }
-}
-
-function appendManualLineagePreviewField(host, label, value, {fullWidth = false, pre = false} = {}) {
-  const field = document.createElement("div");
-  field.className = `manual-lineage-preview-field${fullWidth ? " full-width" : ""}`;
-  const heading = document.createElement("strong");
-  heading.textContent = label;
-  field.appendChild(heading);
-  if (pre) {
-    const content = document.createElement("pre");
-    content.textContent = value === null || value === undefined ? "" : String(value);
-    field.appendChild(content);
-  } else {
-    const content = document.createElement("code");
-    content.textContent = value === null || value === undefined ? "" : String(value);
-    field.appendChild(content);
-  }
-  host.appendChild(field);
-}
-
-function renderManualLineagePreview(challengeResponse) {
-  const preview = challengeResponse?.preview || {};
-  const host = document.getElementById("guidedManualLineagePreviewFields");
-  const previewPanel = document.getElementById("guidedManualLineagePreview");
-  if (!host || !previewPanel) return;
-  clearNode(host);
-  appendManualLineagePreviewField(host, "Display name", preview.display_name);
-  appendManualLineagePreviewField(host, "Summary", preview.summary, {fullWidth: true, pre: true});
-  appendManualLineagePreviewField(host, "Exact source text", preview.source_text, {fullWidth: true, pre: true});
-  appendManualLineagePreviewField(host, "Source path", preview.source_path);
-  appendManualLineagePreviewField(host, "Source anchor", preview.source_anchor);
-  appendManualLineagePreviewField(host, "Source text SHA-256", preview.source_text_sha256);
-  appendManualLineagePreviewField(host, "Access mode", preview.access_mode);
-  appendManualLineagePreviewField(host, "Training types", (preview.training_types || []).join(", "));
-  appendManualLineagePreviewField(host, "Target identities", pretty(preview.target_identities || []), {fullWidth: true, pre: true});
-  appendManualLineagePreviewField(host, "Record identity", `${preview.record_id || ""} · ${preview.record_hash || ""}`, {fullWidth: true});
-  appendManualLineagePreviewField(host, "Exact record bytes SHA-256", preview.exact_record_bytes_sha256, {fullWidth: true});
-  appendManualLineagePreviewField(host, "Approval binding", pretty(preview.binding || challengeResponse.binding || {}), {fullWidth: true, pre: true});
-  appendManualLineagePreviewField(host, "Project lock proof SHA-256", preview.project_lock_proof_hash || challengeResponse.project_lock_proof_hash, {fullWidth: true});
-  const advanced = document.getElementById("guidedManualLineageAdvancedDetails");
-  if (advanced) {
-    advanced.textContent = pretty({
-      challenge_id: challengeResponse.challenge?.challenge_id,
-      nonce: challengeResponse.challenge?.nonce,
-      exact_bytes_hash: challengeResponse.challenge?.exact_bytes_hash,
-      binding: challengeResponse.binding,
-      project_lock_proof_hash: challengeResponse.project_lock_proof_hash,
-    });
-  }
-  previewPanel.hidden = false;
-  const postApproval = document.getElementById("guidedManualLineagePostApproval");
-  if (postApproval) postApproval.hidden = !manualLineageResolver.approved;
-  const confirm = document.getElementById("guidedManualLineageApprovalConfirm");
-  if (confirm) confirm.checked = false;
-  updateManualLineageButtons();
-}
-
-function renderManualLineageRoutes(contract) {
-  const host = document.getElementById("guidedManualLineageRoutes");
-  if (!host) return;
-  clearNode(host);
-  const routes = Array.isArray(contract?.resolution_routes) ? contract.resolution_routes : [];
-  for (const route of routes) {
-    if (!route || typeof route !== "object") continue;
-    const card = document.createElement("article");
-    card.className = "manual-lineage-route-card";
-    card.dataset.routeId = String(route.route_id || "");
-    card.dataset.selected = "false";
-    const title = document.createElement("h5");
-    title.textContent = String(route.route_id || "Manual Lineage route").replaceAll("_", " ");
-    const status = document.createElement("p");
-    status.className = "manual-lineage-route-status";
-    const available = route.available === true;
-    if (route.route_id === "selected_ai_custom_training_source") {
-      status.textContent = route.actionable_now === false
-        ? `${route.availability_status || "requires_explicit_ai_proposal"} . Not open yet: it needs an AI proposal first.`
-        : String(route.availability_status || "Proposal required");
-    } else if (route.route_id === "locked_canonical_training_source") {
-      status.textContent = available
-        ? `${Number(route.total_count) || 0} saved source${Number(route.total_count) === 1 ? "" : "s"} available.`
-        : "Not available: this character has no saved source.";
-      if (!available) card.classList.add("unavailable");
-    } else {
-      status.textContent = available ? "You can fill this in yourself." : "Unavailable.";
-    }
-    card.appendChild(title);
-    card.appendChild(status);
-    const requirements = document.createElement("small");
-    requirements.textContent = String(route.requirements || "");
-    card.appendChild(requirements);
-    if (route.route_id === "locked_canonical_training_source" && available && Array.isArray(contract.locked_canonical_records)) {
-      const list = document.createElement("ul");
-      for (const source of contract.locked_canonical_records.slice(0, 50)) {
-        const item = document.createElement("li");
-        item.textContent = `${source.display_name || "Unnamed source"} · ${source.source_path || "saved source"}`;
-        list.appendChild(item);
-      }
-      card.appendChild(list);
-    }
-    host.appendChild(card);
-  }
-  const ownerRoute = routes.find(route => route?.route_id === "owner_supplied_custom_training_source");
-  const ownerForm = document.getElementById("guidedManualLineageOwnerForm");
-  if (ownerForm) ownerForm.hidden = ownerRoute?.actionable_now !== true;
-}
-
-function manualLineageSelectedTrainingTypes() {
-  const select = document.getElementById("guidedManualLineageTrainingTypes");
-  if (!select) return [];
-  return [...select.selectedOptions].map(option => option.value).filter(Boolean);
-}
-
-function renderManualLineageTargetOptions(trainingType = manualLineageSelectedTrainingTypes()[0] || "new_aspect") {
-  const select = document.getElementById("guidedManualLineageTargetOptions");
-  if (!select) return;
-  clearNode(select);
-  const records = manualLineageResolver.targetsByType.get(trainingType) || [];
-  for (const record of records) {
-    const option = document.createElement("option");
-    option.value = String(record.record_id || "");
-    option.textContent = `${record.display_name || "Unnamed target"} · ${record.content_type || trainingType}`;
-    option.selected = manualLineageResolver.selectedTargetIds.has(option.value);
-    select.appendChild(option);
-  }
-}
-
-function updateManualLineageButtons() {
-  const form = document.getElementById("guidedManualLineageOwnerForm");
-  const prepare = document.getElementById("guidedManualLineagePrepare");
-  const approve = document.getElementById("guidedManualLineageApprove");
-  const confirm = document.getElementById("guidedManualLineageApprovalConfirm");
-  const ready = Boolean(form?.checkValidity()) && manualLineageSelectedTrainingTypes().length > 0 && manualLineageResolver.selectedTargetIds.size > 0;
-  if (prepare) prepare.disabled = !ready || manualLineageResolver.loading || manualLineageResolver.approved;
-  if (approve) approve.disabled = !manualLineageResolver.challenge || !confirm?.checked || manualLineageResolver.approved;
-}
-
-function manualLineageEnvelopeFromForm() {
-  const value = id => document.getElementById(id)?.value.trim() || "";
-  return {
-    route_id: "owner_supplied_custom_training_source",
-    owner_confirmation_id: value("guidedManualLineageOwnerConfirmation"),
-    display_name: value("guidedManualLineageDisplayName"),
-    summary: value("guidedManualLineageSummary"),
-    source_text: value("guidedManualLineageSourceText"),
-    source_anchor: value("guidedManualLineageSourceAnchor"),
-    access_mode: value("guidedManualLineageAccessMode"),
-    training_types: manualLineageSelectedTrainingTypes(),
-    target_record_ids: [...manualLineageResolver.selectedTargetIds].sort(),
-  };
-}
-
-async function loadManualLineageTargets() {
-  if (!manualLineageResolver.active || !manualLineageResolver.projectId) return;
-  const types = manualLineageSelectedTrainingTypes();
-  const type = types[0] || "new_aspect";
-  const queryNode = document.getElementById("guidedManualLineageTargetQuery");
-  const rawQuery = queryNode?.value || "";
-  const query = rawQuery.trim();
-  const status = document.getElementById("guidedManualLineageTargetStatus");
-  if (rawQuery && !query) {
-    if (status) status.textContent = "Enter a name or leave Search blank; whitespace-only queries are not sent.";
-    renderManualLineageTargetOptions(type);
-    return;
-  }
-  if (status) status.textContent = "Loading the choices…";
-  const serial = manualLineageResolverRequestSerial;
-  const queryString = query ? `&q=${encodeURIComponent(query)}` : "";
-  try {
-    const result = await api(`/api/projects/${encodeURIComponent(manualLineageResolver.projectId)}/manual-lineage-training-source/targets?training_type=${encodeURIComponent(type)}&limit=50${queryString}`);
-    if (serial !== manualLineageResolverRequestSerial || !manualLineageResolver.active) return;
-    manualLineageResolver.targetsByType.set(type, Array.isArray(result.records) ? result.records : []);
-    renderManualLineageTargetOptions(type);
-    if (status) status.textContent = `${manualLineageResolver.targetsByType.get(type).length} ${type.replaceAll("_", " ")} choices. Pick from the list.`;
-    updateManualLineageButtons();
-  } catch (error) {
-    if (status) {
-      status.textContent = ownerDiagnosticMessage(parseAPIError(error), "The choices could not be loaded.");
-      status.classList.add("error");
-    }
-  }
-}
-
-function manualLineageShowError(error, fallback) {
-  const diagnostic = parseAPIError(error);
-  recordGuidedDiagnostic(error, "manual_lineage_training_source");
-  setManualLineageStatus(ownerDiagnosticMessage(diagnostic, fallback), "error");
-}
-
-async function loadManualLineageResolverContract() {
-  if (!manualLineageResolver.active || !manualLineageResolver.projectId || manualLineageResolver.loading) return;
-  manualLineageResolver.loading = true;
-  const serial = ++manualLineageResolverRequestSerial;
-  setManualLineageStatus("Loading the choices…");
-  try {
-    const contract = await api(`/api/projects/${encodeURIComponent(manualLineageResolver.projectId)}/manual-lineage-training-source`);
-    if (serial !== manualLineageResolverRequestSerial || !manualLineageResolver.active) return;
-    manualLineageResolver.contract = contract;
-    renderManualLineageRoutes(contract);
-    const requirement = document.getElementById("guidedManualLineageRequirement");
-    if (requirement) requirement.textContent = `${contract.requirement || "One training source"}. ${contract.owner_warning || "Nothing is chosen for you."}`;
-    setManualLineageStatus("Nothing is chosen for you. Fill in a source of your own when you are ready.");
-    await loadManualLineageTargets();
-  } catch (error) {
-    if (serial === manualLineageResolverRequestSerial) manualLineageShowError(error, "The Manual Lineage choice contract could not be loaded.");
-  } finally {
-    if (serial === manualLineageResolverRequestSerial) {
-      manualLineageResolver.loading = false;
-      updateManualLineageButtons();
-    }
-  }
-}
-
-function openManualLineageResolver(diagnostic) {
-  if (!isManualLineageBoundedChoiceDiagnostic(diagnostic) || !guidedProjectId) return;
-  if (manualLineageResolver.projectId !== guidedProjectId) manualLineageResetState();
-  manualLineageResolver.active = true;
-  manualLineageResolver.projectId = guidedProjectId;
-  const host = document.getElementById("guidedManualLineageResolver");
-  if (host) host.hidden = false;
-  if (!manualLineageResolver.contract && !manualLineageResolver.loading) void loadManualLineageResolverContract();
-}
-
-function syncManualLineageResolverForRun(run) {
-  const diagnostic = manualLineageDiagnosticFromRun(run);
-  if (diagnostic) openManualLineageResolver(diagnostic);
-  else if (!manualLineageResolver.approved) {
-    const host = document.getElementById("guidedManualLineageResolver");
-    if (host) host.hidden = true;
-    manualLineageResolver.active = false;
-  }
-}
-
-function initManualLineageResolver() {
-  const form = document.getElementById("guidedManualLineageOwnerForm");
-  const typeSelect = document.getElementById("guidedManualLineageTrainingTypes");
-  const search = document.getElementById("guidedManualLineageTargetSearch");
-  const query = document.getElementById("guidedManualLineageTargetQuery");
-  const targetOptions = document.getElementById("guidedManualLineageTargetOptions");
-  const confirm = document.getElementById("guidedManualLineageApprovalConfirm");
-  const approve = document.getElementById("guidedManualLineageApprove");
-  if (typeSelect) {
-    typeSelect.options[0].selected = true;
-    typeSelect.addEventListener("change", () => { renderManualLineageTargetOptions(); void loadManualLineageTargets(); updateManualLineageButtons(); });
-  }
-  if (search) search.addEventListener("click", () => void loadManualLineageTargets());
-  if (query) query.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); void loadManualLineageTargets(); } });
-  if (targetOptions) targetOptions.addEventListener("change", () => {
-    for (const option of targetOptions.options) {
-      if (option.selected) manualLineageResolver.selectedTargetIds.add(option.value);
-      else manualLineageResolver.selectedTargetIds.delete(option.value);
-    }
-    updateManualLineageButtons();
-  });
-  form?.addEventListener("input", updateManualLineageButtons);
-  form?.addEventListener("change", updateManualLineageButtons);
-  form?.addEventListener("submit", async event => {
-    event.preventDefault();
-    if (!manualLineageResolver.active || !manualLineageResolver.contract || manualLineageResolver.approved) return;
-    const prepare = document.getElementById("guidedManualLineagePrepare");
-    if (!form.checkValidity() || !manualLineageSelectedTrainingTypes().length || !manualLineageResolver.selectedTargetIds.size) {
-      form.reportValidity();
-      setManualLineageStatus("Fill in the source and choose what it teaches first.", "error");
-      return;
-    }
-    const envelope = manualLineageEnvelopeFromForm();
-    manualLineageResolver.loading = true;
-    if (prepare) prepare.disabled = true;
-    setManualLineageStatus("Preparing the approval. Nothing is saved yet…");
-    try {
-      const issued = await api(`/api/projects/${encodeURIComponent(manualLineageResolver.projectId)}/manual-lineage-training-source/challenge`, {method: "POST", body: JSON.stringify({...envelope, ttl_seconds: 300})});
-      manualLineageResolver.envelope = envelope;
-      manualLineageResolver.challenge = issued;
-      manualLineageResolver.approved = false;
-      renderManualLineagePreview(issued);
-      setManualLineageStatus("Ready to approve. Check the source, then approve it. Nothing is saved until you do.", "prepared");
-    } catch (error) {
-      manualLineageShowError(error, "The approval could not be prepared.");
-    } finally {
-      manualLineageResolver.loading = false;
-      updateManualLineageButtons();
-    }
-  });
-  confirm?.addEventListener("change", updateManualLineageButtons);
-  approve?.addEventListener("click", async () => {
-    const issued = manualLineageResolver.challenge;
-    const challenge = issued?.challenge;
-    if (!challenge || !confirm?.checked || manualLineageResolver.approved) return;
-    approve.disabled = true;
-    setManualLineageStatus("Sealing the reviewed exact source through the one-time approval…");
-    try {
-      const receipt = await api(`/api/projects/${encodeURIComponent(manualLineageResolver.projectId)}/manual-lineage-training-source/approve`, {
-        method: "POST",
-        body: JSON.stringify({
-          ...manualLineageEnvelopeFromForm(),
-          ...(manualLineageResolver.envelope || {}),
-          challenge_id: challenge.challenge_id,
-          nonce: challenge.nonce,
-        }),
-      });
-      manualLineageResolver.approved = true;
-      const postApproval = document.getElementById("guidedManualLineagePostApproval");
-      if (postApproval) postApproval.hidden = false;
-      setManualLineageStatus("The source is saved. Build the character again and review it before you finalize.", "success");
-      const advanced = document.getElementById("guidedManualLineageAdvancedDetails");
-      if (advanced) advanced.textContent = pretty({challenge: receipt.approval || challenge, receipt});
-      updateManualLineageButtons();
-    } catch (error) {
-      manualLineageShowError(error, "The exact source could not be approved.");
-      updateManualLineageButtons();
-    }
-  });
-}
-
-initManualLineageResolver();
-
 function ownerViewFor(run) {
   return run?.owner_view && typeof run.owner_view === "object" ? run.owner_view : {};
 }
@@ -2025,7 +1636,6 @@ function resetGuidedBuilder() {
   const localBuildMode = document.querySelector('input[name="guidedLocalBuildMode"][value="LOCAL_AUTO"]');
   if (localBuildMode) localBuildMode.checked = true;
   guidedFinalizeInFlight = false;
-  manualLineageResetState();
   setGuidedRoute(guidedProviderStatus?.provider_id === "agent" ? "ACCOUNT_LOGIN" : "LOCAL_AI");
   updateGuidedModeUI();
   setGuidedStatus("");
@@ -2051,7 +1661,6 @@ async function startNewCharacter(mode = "quick") {
   }
   hideGuidedStartupRecovery();
   selectedProject = null;
-  resetFinalCharacterReviewState();
   guidedProjectId = null;
   guidedAutogenSeed = null;
   guidedProjectLifecycle = null;
@@ -2606,7 +2215,10 @@ function renderPathChoices(savedPicks) {
      const copy = document.createElement("span");
      const name = document.createElement("strong"); name.textContent = choice.name;
      const state = document.createElement("small"); state.textContent = input.checked ? "Advancing, level not set yet" : "Dormant, starts at level 0";
-     copy.append(name, state);
+     const about = document.createElement("details"); about.className = "aspect-browse-explanation";
+     const aboutSummary = document.createElement("summary"); aboutSummary.textContent = "View explanation";
+     about.append(aboutSummary, recordCard(choice.player_card));
+     copy.append(name, state, about);
      label.append(input, copy);
      host.appendChild(label);
    }
@@ -3057,7 +2669,7 @@ function refreshPathSubpathChoices({announce = false, preferredValue = null, pre
         const option = document.createElement("option");
         option.value = choiceId;
         option.textContent = optionLabel(choice);
-        option.title = choice.description || choice.name;
+        option.title = recordCard(choice.player_card).textContent.trim() || choice.name;
         option.selected = selected.has(choiceId);
         group.appendChild(option);
       }
@@ -3378,15 +2990,18 @@ function appendAspectBrowseCard(host, aspect, selected, acquiredIds, index) {
   state.textContent = acquired ? "Acquired" : selected ? "Priority" : "Available";
   heading.append(title, state);
   const baseAbilities = aspectBaseAbilities(aspect);
-  const first = baseAbilities[0];
-  const abilityName = first?.display_name || first?.name || "Automatic base ability";
 
   const explanation = document.createElement("details"); explanation.className = "aspect-browse-explanation";
   const explanationSummary = document.createElement("summary"); explanationSummary.textContent = "View explanation";
   const explanationPanel = document.createElement("div"); explanationPanel.className = "aspect-browse-explanation-panel";
-  const abilityHeading = document.createElement("h6"); abilityHeading.className = "aspect-browse-ability-name"; abilityHeading.textContent = abilityName;
-  const rules = recordCard(first?.player_card); rules.className = "aspect-browse-explanation-text";
-  explanationPanel.append(abilityHeading, rules);
+  const opening = recordCard(aspect.player_card); opening.className = "aspect-browse-explanation-text";
+  explanationPanel.appendChild(opening);
+  for (const ability of baseAbilities) {
+    const abilityHeading = document.createElement("h6"); abilityHeading.className = "aspect-browse-ability-name";
+    abilityHeading.textContent = ability.display_name || ability.name || "Automatic base ability";
+    const rules = recordCard(ability.player_card); rules.className = "aspect-browse-explanation-text";
+    explanationPanel.append(abilityHeading, rules);
+  }
   explanation.append(explanationSummary, explanationPanel);
   const talentCount = aspectTalentLogic.talentIdsForAspect(index, aspect.choice_id).length;
   const meta = document.createElement("small");
@@ -4853,7 +4468,6 @@ function renderGuidedCandidate(run) {
   void refreshGuidedCandidateGMAuthoring(run);
   updateGuidedControllerResume(run);
   refreshGuidedControllerProgress(run);
-  syncManualLineageResolverForRun(run);
   recordGuidedRunDiagnostics(run);
   renderGuidedResponseProcessing(run, "result");
   const responseResult = guidedResponseResultMessage(run);
@@ -4924,17 +4538,6 @@ function renderGuidedCandidate(run) {
   appendCandidateLine(host, "Target CL", ownerText(identity.target_cl, document.getElementById("guidedLevel").value || "pending"));
   const aiPerformance = guidedAIPerformanceSummary(run);
   if (aiPerformance) appendCandidateLine(host, "AI time & tokens", aiPerformance);
-  const secondBuildPending = scratch.independent_compilations === 1;
-  appendCandidateLine(
-    technicalHost,
-    "Built twice",
-    scratch.independent_compilations === 2 && scratch.deterministic
-      ? "Yes, both results match"
-      : secondBuildPending
-        ? "First build done — the independent second build runs with GM authoring or at Finalize, before anything is saved"
-        : "Not verified",
-    scratch.deterministic ? "success" : secondBuildPending ? "warning" : "error",
-  );
   appendCandidateLine(technicalHost, "Saved before you finalize", commitPresent ? "Unexpected commit present" : "None", commitPresent ? "error" : "success");
   appendCandidateLine(technicalHost, "Quality check", `${run.quality?.status || "Unknown"}${(run.warnings || []).length ? ` — ${(run.warnings || []).length} warning(s)` : ""}`, clean ? "success" : "warning");
   appendCandidateLine(host, "Paths", (owner.paths || []).map(row => ownerCardSummary(row)).join("; ") || "No Path tracks are projected yet.");
@@ -6857,7 +6460,6 @@ document.getElementById("guidedFinalize").onclick = async () => {
     setGuidedStatus(networkFailure
       ? "The Factory was restarting; press Finalize again."
       : plainAPIError(error, "The character could not be finalized."), true);
-    if (!networkFailure && isManualLineageBoundedChoiceDiagnostic(diagnostic)) openManualLineageResolver(diagnostic);
   } finally {
     guidedFinalizeInFlight = false;
     if (button && (failed || guidedRun?.status !== "CLEAN_AND_FINALIZED")) button.disabled = false;
@@ -10894,7 +10496,7 @@ function ownerCoinText(copper) {
   return [gold ? `${gold} GT` : "", silver ? `${silver} ST` : "", cash ? `${cash} CC` : ""].filter(Boolean).join(" ") || "0 CC";
 }
 
-// Item Book rules text is authored in Markdown; the sheet shows plain text.
+// Treasury and Armory rules text is authored in Markdown; the sheet shows plain text.
 // A material property's own bold heading ("**Material Property — X.**") is
 // dropped because the card already names the property.
 function ownerItemBookText(text, heading) {
@@ -10951,7 +10553,7 @@ function ownerStartingKitContent(context) {
     }
     lines.push(`Appraised value: ${Number(weapon.value_gt || 0).toLocaleString()} GT`);
     card.appendChild(gmInfoCard(`${weapon.name} — ${weapon.grade_label}`, lines));
-    content.appendChild(ownerSheetSection("Treasure weapon", card, {subtitle: "Built by Item Book Chapter 2: chassis, Primary Material, grade, enchantments."}));
+    content.appendChild(ownerSheetSection("Treasure weapon", card, {subtitle: "Built by Treasury and Armory: chassis, Primary Material, grade, enchantments."}));
   }
   const armor = kit.resolved_treasure_armor;
   if (armor && typeof armor === "object") {
@@ -10967,7 +10569,7 @@ function ownerStartingKitContent(context) {
     }
     lines.push(`Appraised value: ${Number(armor.value_gt || 0).toLocaleString()} GT`);
     card.appendChild(gmInfoCard(`${armor.name} — ${armor.grade_label}`, lines));
-    content.appendChild(ownerSheetSection("Treasure armour", card, {subtitle: "Built by Item Book Chapter 3: profile, Primary Material, grade, enhancements."}));
+    content.appendChild(ownerSheetSection("Treasure armour", card, {subtitle: "Built by Treasury and Armory: profile, Primary Material, grade, enhancements."}));
   }
   const bought = kit.resolved_treasure_purchases;
   if (bought && typeof bought === "object") {
@@ -10978,7 +10580,7 @@ function ownerStartingKitContent(context) {
         const attune = row.attunement_slots ? "Requires Attunement" : "No Attunement";
         wrap.appendChild(gmInfoCard(`${row.name} — ${row.grade} ${row.item_type}`, [`${row.family} · ${attune} · ${Number(row.value_gt || 0).toLocaleString()} GT`, ...ownerItemBookText(row.text).split("\n").filter(Boolean)]));
       }
-      content.appendChild(ownerSheetSection(`Wondrous Treasures (${wondrous.length})`, wrap, {subtitle: "Item Book Chapter 4, bought from the treasure budget."}));
+      content.appendChild(ownerSheetSection(`Wondrous Treasures (${wondrous.length})`, wrap, {subtitle: "Treasury and Armory, bought from the treasure budget."}));
     }
     const consumables = Array.isArray(bought.consumables) ? bought.consumables : [];
     if (consumables.length) {
@@ -10986,7 +10588,7 @@ function ownerStartingKitContent(context) {
       for (const row of consumables) {
         wrap.appendChild(gmInfoCard(`${row.name} ×${row.batch_quantity} ${row.batch_unit} — ${row.grade}`, [`${row.family} · ${row.activation} · ${Number(row.batch_price_gt || 0).toLocaleString()} GT per batch`, ...ownerItemBookText(row.text).split("\n").filter(Boolean)]));
       }
-      content.appendChild(ownerSheetSection(`Consumables (${consumables.length} batches)`, wrap, {subtitle: "Item Book Chapter 5, bought from the treasure budget."}));
+      content.appendChild(ownerSheetSection(`Consumables (${consumables.length} batches)`, wrap, {subtitle: "Treasury and Armory, bought from the treasure budget."}));
     }
   }
   const items = Array.isArray(kit.items) ? kit.items : [];
@@ -11634,703 +11236,9 @@ function renderOwnerSheetPending() {
   host.appendChild(shell);
 }
 
-const FINAL_CHARACTER_REVIEW_COMPONENTS = Object.freeze([
-  {id: "command4", label: "Command 4 Actions", summary: "Actions"},
-  {id: "composite_controller", label: "Composite controller", summary: "Default controller"},
-]);
-const FINAL_CHARACTER_REVIEW_COMPONENT_IDS = new Set(FINAL_CHARACTER_REVIEW_COMPONENTS.map(component => component.id));
-const FINAL_CHARACTER_REVIEW_PREVIEW_SCHEMA = "TianxiaFoundry.FinalCharacterReviewPreview.v1";
-const FINAL_CHARACTER_REVIEW_CHALLENGE_SCHEMA = "TianxiaFoundry.FinalCharacterReviewApprovalChallenge.v1";
-const FINAL_CHARACTER_REVIEW_SUMMARY_SCHEMA = "TianxiaFoundry.FinalCharacterReviewSummary.v1";
-const FINAL_CHARACTER_REVIEW_MATERIALIZATION_SCHEMA = "TianxiaFoundry.FinalCharacterMaterializationSummary.v1";
-const FINAL_CHARACTER_REVIEWED_BINDING_SCHEMA = "TianxiaFoundry.FinalCharacterReviewedBinding.v2";
-const FINAL_CHARACTER_CONSTRUCTED_IMMORTAL_ART_BINDING_SCHEMA = "TianxiaFoundry.ConstructedImmortalArtBinding.v1";
-const FINAL_CHARACTER_CONSTRUCTED_IMMORTAL_ART_KEYS = Object.freeze([
-  "immortal_art_id", "name", "cl_created", "action_id", "art_sha256", "action_sha256",
-]);
-const FINAL_CHARACTER_REVIEW_APPROVAL_OPERATION = "final_character_reviewed_overlay_pair.approve";
-const FINAL_CHARACTER_REVIEW_APPROVAL_SUBJECT_TYPE = "final_character_reviewed_overlay_pair";
-const FINAL_CHARACTER_REVIEW_BINDING_KEYS = Object.freeze([
-  "schema_version", "project_id", "candidate_sha256", "projection_id",
-  "source_workspace_sha256", "composite_overlay", "constructed_immortal_arts", "binding_sha256",
-]);
-const FINAL_CHARACTER_REVIEW_OVERLAY_KEYS = Object.freeze([
-  "overlay_id", "artifact_sha256", "overlay_tree_sha256", "files_tree_sha256",
-]);
-const FINAL_CHARACTER_REVIEW_RECEIPT_KEYS = Object.freeze([
-  "receipt_id", "receipt_sha256", "component", "project_id", "overlay_id",
-  "artifact_sha256", "overlay_tree_sha256", "files_tree_sha256", "candidate_sha256",
-  "projection_id", "source_workspace_sha256", "request_sha256", "response_sha256",
-]);
-const FINAL_CHARACTER_REVIEW_DIGEST_PATTERN = /^[0-9a-f]{64}$/;
-const FINAL_CHARACTER_REVIEW_PROJECT_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,119}$/;
-const FINAL_CHARACTER_REVIEW_IDENTIFIER_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,239}$/;
-const FINAL_CHARACTER_REVIEW_RECEIPT_PATTERN = /^component\.(command4|composite_controller)\.[0-9a-f]{64}$/;
-const FINAL_CHARACTER_REVIEW_RECORD_PATTERN = /^final-review\.[0-9a-f]{64}$/;
-const FINAL_CHARACTER_REVIEW_BINDING_OVERLAY_BY_COMPONENT = Object.freeze({
-  composite_controller: "composite_overlay",
-});
-let finalCharacterReviewRequestSerial = 0;
-let finalCharacterReviewOperationSerial = 0;
-let finalCharacterReviewState = {
-  projectId: null,
-  requestSerial: 0,
-  operationSerial: 0,
-  panelVisible: false,
-  preview: null,
-  previewValidation: null,
-  challenge: null,
-  approval: null,
-  materialization: null,
-  busy: false,
-  previewLoading: false,
-  error: null,
-};
-
-function resetFinalCharacterReviewState(projectId = null) {
-  finalCharacterReviewRequestSerial += 1;
-  finalCharacterReviewOperationSerial += 1;
-  finalCharacterReviewState = {
-    projectId,
-    requestSerial: finalCharacterReviewRequestSerial,
-    operationSerial: finalCharacterReviewOperationSerial,
-    panelVisible: false,
-    preview: null,
-    previewValidation: null,
-    challenge: null,
-    approval: null,
-    materialization: null,
-    busy: false,
-    previewLoading: false,
-    error: null,
-  };
-  const panel = document.getElementById("finalCharacterReviewPanel");
-  if (panel) panel.hidden = true;
-  renderFinalCharacterReviewPanel();
-  return finalCharacterReviewState.requestSerial;
-}
-
-function finalCharacterReviewBeginOperation() {
-  finalCharacterReviewOperationSerial += 1;
-  finalCharacterReviewState.operationSerial = finalCharacterReviewOperationSerial;
-  return finalCharacterReviewState.operationSerial;
-}
-
-function finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial) {
-  return finalCharacterReviewState.projectId === projectId
-    && finalCharacterReviewState.requestSerial === requestSerial
-    && selectedProject === projectId
-    && (operationSerial === undefined || finalCharacterReviewState.operationSerial === operationSerial);
-}
-
-function finalCharacterReviewIsRecord(value) {
-  return Boolean(value && typeof value === "object" && !Array.isArray(value));
-}
-
-function finalCharacterReviewHasKeys(value, required, optional = []) {
-  if (!finalCharacterReviewIsRecord(value)) return false;
-  const allowed = new Set([...required, ...optional]);
-  const actual = Object.keys(value);
-  return required.every(key => Object.prototype.hasOwnProperty.call(value, key))
-    && actual.every(key => allowed.has(key));
-}
-
-function finalCharacterReviewSafeProjectId(value) {
-  return typeof value === "string" && FINAL_CHARACTER_REVIEW_PROJECT_PATTERN.test(value);
-}
-
-function finalCharacterReviewSafeIdentifier(value) {
-  return typeof value === "string" && FINAL_CHARACTER_REVIEW_IDENTIFIER_PATTERN.test(value);
-}
-
-function finalCharacterReviewDigest(value) {
-  return typeof value === "string" && FINAL_CHARACTER_REVIEW_DIGEST_PATTERN.test(value);
-}
-
-function finalCharacterReviewOptionalDigest(value) {
-  return value === null || value === undefined || finalCharacterReviewDigest(value);
-}
-
-function finalCharacterReviewTimestamp(value) {
-  return typeof value === "string"
-    && value.length <= 64
-    && !/[\u0000\r\n]/.test(value)
-    && Number.isFinite(Date.parse(value));
-}
-
-function finalCharacterReviewCanonicalJson(value) {
-  if (value === null) return "null";
-  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
-    const encoded = JSON.stringify(value);
-    if (encoded === undefined) throw new Error("This review contains a value the Factory cannot read.");
-    return encoded;
-  }
-  if (Array.isArray(value)) return `[${value.map(item => finalCharacterReviewCanonicalJson(item)).join(",")}]`;
-  if (finalCharacterReviewIsRecord(value)) {
-    return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${finalCharacterReviewCanonicalJson(value[key])}`).join(",")}}`;
-  }
-  throw new Error("This review contains a value the Factory cannot read.");
-}
-
-async function finalCharacterReviewSha256(value) {
-  const cryptoApi = globalThis.crypto;
-  if (!cryptoApi?.subtle?.digest || typeof globalThis.TextEncoder !== "function") return null;
-  const bytes = new globalThis.TextEncoder().encode(finalCharacterReviewCanonicalJson(value));
-  const digest = await cryptoApi.subtle.digest("SHA-256", bytes);
-  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
-}
-
-function finalCharacterReviewBindingShape(binding, projectId) {
-  if (!finalCharacterReviewHasKeys(binding, FINAL_CHARACTER_REVIEW_BINDING_KEYS)
-    || binding.schema_version !== FINAL_CHARACTER_REVIEWED_BINDING_SCHEMA
-    || !finalCharacterReviewSafeProjectId(binding.project_id)
-    || binding.project_id !== projectId
-    || !finalCharacterReviewDigest(binding.candidate_sha256)
-    || !finalCharacterReviewSafeIdentifier(binding.projection_id)
-    || !finalCharacterReviewDigest(binding.source_workspace_sha256)
-    || !finalCharacterReviewDigest(binding.binding_sha256)) return null;
-  const overlay = binding.composite_overlay;
-  if (!finalCharacterReviewHasKeys(overlay, FINAL_CHARACTER_REVIEW_OVERLAY_KEYS)
-    || !finalCharacterReviewSafeIdentifier(overlay.overlay_id)
-    || !finalCharacterReviewDigest(overlay.artifact_sha256)
-    || !finalCharacterReviewDigest(overlay.overlay_tree_sha256)
-    || !finalCharacterReviewDigest(overlay.files_tree_sha256)) return null;
-  const arts = binding.constructed_immortal_arts;
-  if (!finalCharacterReviewHasKeys(arts, ["schema_version", "arts", "binding_sha256"])
-    || arts.schema_version !== FINAL_CHARACTER_CONSTRUCTED_IMMORTAL_ART_BINDING_SCHEMA
-    || !Array.isArray(arts.arts)
-    || !finalCharacterReviewDigest(arts.binding_sha256)) return null;
-  for (const art of arts.arts) {
-    if (!finalCharacterReviewHasKeys(art, FINAL_CHARACTER_CONSTRUCTED_IMMORTAL_ART_KEYS)
-      || !finalCharacterReviewSafeIdentifier(art.immortal_art_id)
-      || typeof art.name !== "string" || !art.name.trim()
-      || !Number.isInteger(art.cl_created) || art.cl_created < 15
-      || !finalCharacterReviewSafeIdentifier(art.action_id)
-      || !finalCharacterReviewDigest(art.art_sha256)
-      || !finalCharacterReviewDigest(art.action_sha256)) return null;
-  }
-  return binding;
-}
-
-async function finalCharacterReviewValidatedBinding(binding, projectId) {
-  const shaped = finalCharacterReviewBindingShape(binding, projectId);
-  if (!shaped) return null;
-  const unsigned = {};
-  for (const key of [...FINAL_CHARACTER_REVIEW_BINDING_KEYS].sort()) {
-    if (key !== "binding_sha256") unsigned[key] = shaped[key];
-  }
-  const expected = await finalCharacterReviewSha256(unsigned);
-  return expected && expected === shaped.binding_sha256 ? shaped : null;
-}
-
-function finalCharacterReviewReceipts(preview, binding = null) {
-  if (!preview || preview.status !== "READY_FOR_OWNER_APPROVAL" || preview.available !== true) return null;
-  if (!finalCharacterReviewSafeProjectId(preview.project_id)
-    || !Array.isArray(preview.components)
-    || preview.components.length !== FINAL_CHARACTER_REVIEW_COMPONENTS.length) return null;
-  const reviewedBinding = binding || finalCharacterReviewBindingShape(preview.binding, preview.project_id);
-  if (!reviewedBinding) return null;
-  const byId = new Map();
-  for (const receipt of preview.components) {
-    if (!finalCharacterReviewHasKeys(receipt, FINAL_CHARACTER_REVIEW_RECEIPT_KEYS)
-      || receipt.project_id !== preview.project_id
-      || !FINAL_CHARACTER_REVIEW_RECEIPT_PATTERN.test(receipt.receipt_id)
-      || !finalCharacterReviewDigest(receipt.receipt_sha256)
-      || !FINAL_CHARACTER_REVIEW_COMPONENT_IDS.has(receipt.component)
-      || !finalCharacterReviewSafeIdentifier(receipt.overlay_id)
-      || !finalCharacterReviewDigest(receipt.artifact_sha256)
-      || !finalCharacterReviewDigest(receipt.overlay_tree_sha256)
-      || !finalCharacterReviewDigest(receipt.files_tree_sha256)
-      || !finalCharacterReviewOptionalDigest(receipt.candidate_sha256)
-      || (receipt.projection_id !== null && receipt.projection_id !== undefined && !finalCharacterReviewSafeIdentifier(receipt.projection_id))
-      || !finalCharacterReviewOptionalDigest(receipt.source_workspace_sha256)
-      || !finalCharacterReviewOptionalDigest(receipt.request_sha256)
-      || !finalCharacterReviewOptionalDigest(receipt.response_sha256)
-      || byId.has(receipt.component)
-      || !receipt.receipt_id.startsWith(`component.${receipt.component}.`)) return null;
-    for (const field of ["candidate_sha256", "projection_id", "source_workspace_sha256"]) {
-      if (receipt[field] !== undefined && receipt[field] !== null && receipt[field] !== reviewedBinding[field]) return null;
-    }
-    const bindingOverlayName = FINAL_CHARACTER_REVIEW_BINDING_OVERLAY_BY_COMPONENT[receipt.component];
-    if (bindingOverlayName) {
-      const overlay = reviewedBinding[bindingOverlayName];
-      for (const field of ["overlay_id", "artifact_sha256", "overlay_tree_sha256", "files_tree_sha256"]) {
-        if (receipt[field] !== overlay[field]) return null;
-      }
-    }
-    byId.set(receipt.component, receipt);
-  }
-  const ordered = FINAL_CHARACTER_REVIEW_COMPONENTS.map(component => byId.get(component.id));
-  return ordered.every(Boolean) ? ordered : null;
-}
-
-async function finalCharacterReviewValidatePreview(preview, projectId) {
-  if (!finalCharacterReviewIsRecord(preview)
-    || preview.schema_version !== FINAL_CHARACTER_REVIEW_PREVIEW_SCHEMA
-    || preview.project_id !== projectId
-    || !finalCharacterReviewSafeProjectId(preview.project_id)
-    || preview.provider_calls !== 0) return null;
-  if (preview.status === "NOT_READY") {
-    return preview.available === false && finalCharacterReviewHasKeys(preview, ["schema_version", "project_id", "status", "available", "provider_calls", "details"])
-      ? {binding: null, receipts: null}
-      : null;
-  }
-  if (preview.status !== "READY_FOR_OWNER_APPROVAL"
-    || preview.available !== true
-    || !finalCharacterReviewHasKeys(preview, ["schema_version", "project_id", "status", "available", "provider_calls", "binding", "components"])) return null;
-  const binding = await finalCharacterReviewValidatedBinding(preview.binding, projectId);
-  const receipts = binding ? finalCharacterReviewReceipts(preview, binding) : null;
-  return binding && receipts ? {binding, receipts} : null;
-}
-
-function finalCharacterReviewContextMatchesPreview(context, preview) {
-  if (context === undefined || context === null) return true;
-  const contextKeys = [
-    "schema_version", "operation", "subject_type", "subject_id", "project_id",
-    "candidate_sha256", "projection_id", "source_workspace_sha256", "binding_sha256",
-  ];
-  if (!finalCharacterReviewHasKeys(context, contextKeys)) return false;
-  const binding = preview?.binding;
-  const expected = {
-    schema_version: "TianxiaFoundry.FinalCharacterReviewApprovalContext.v1",
-    project_id: preview?.project_id,
-    candidate_sha256: binding?.candidate_sha256,
-    projection_id: binding?.projection_id,
-    source_workspace_sha256: binding?.source_workspace_sha256,
-    binding_sha256: binding?.binding_sha256,
-    project_lock_hash: binding?.source_workspace_sha256,
-    operation: FINAL_CHARACTER_REVIEW_APPROVAL_OPERATION,
-    subject_type: FINAL_CHARACTER_REVIEW_APPROVAL_SUBJECT_TYPE,
-    subject_id: binding?.binding_sha256,
-  };
-  for (const [field, value] of Object.entries(expected)) {
-    if (Object.prototype.hasOwnProperty.call(context, field) && context[field] !== value) return false;
-  }
-  return true;
-}
-
-function finalCharacterReviewOptionalCorrelationMatches(result, preview) {
-  if (!finalCharacterReviewIsRecord(result)) return false;
-  const binding = preview?.binding;
-  for (const field of ["project_id", "binding_sha256"]) {
-    if (Object.prototype.hasOwnProperty.call(result, field) && result[field] !== (field === "project_id" ? preview.project_id : binding?.binding_sha256)) return false;
-  }
-  for (const field of ["binding", "reviewed_binding"]) {
-    if (Object.prototype.hasOwnProperty.call(result, field)) {
-      if (!finalCharacterReviewIsRecord(result[field]) || finalCharacterReviewCanonicalJson(result[field]) !== finalCharacterReviewCanonicalJson(binding)) return false;
-    }
-  }
-  return finalCharacterReviewContextMatchesPreview(result.context, preview)
-    && finalCharacterReviewContextMatchesPreview(result.evidence_context, preview);
-}
-
-async function finalCharacterReviewValidChallenge(result, preview, projectId) {
-  const required = ["schema_version", "project_id", "status", "provider_calls", "challenge"];
-  const envelopeKeys = ["challenge_id", "challenge_hash", "operation", "subject_type", "subject_id", "exact_bytes_hash", "binding_hash", "project_lock_hash", "issued_at", "expires_at", "nonce"];
-  const challenge = result?.challenge;
-  if (!finalCharacterReviewHasKeys(result, required, ["binding", "binding_sha256", "context", "evidence_context"])
-    || result.schema_version !== FINAL_CHARACTER_REVIEW_CHALLENGE_SCHEMA
-    || result.project_id !== projectId
-    || result.status !== "ISSUED"
-    || result.provider_calls !== 0
-    || !finalCharacterReviewHasKeys(challenge, envelopeKeys, ["binding", "binding_sha256", "context", "evidence_context"])
-    || !finalCharacterReviewSafeIdentifier(challenge.challenge_id)
-    || !finalCharacterReviewSafeIdentifier(challenge.nonce)
-    || !finalCharacterReviewDigest(challenge.challenge_hash)
-    || challenge.operation !== FINAL_CHARACTER_REVIEW_APPROVAL_OPERATION
-    || challenge.subject_type !== FINAL_CHARACTER_REVIEW_APPROVAL_SUBJECT_TYPE
-    || challenge.subject_id !== preview?.binding?.binding_sha256
-    || challenge.project_lock_hash !== preview?.binding?.source_workspace_sha256
-    || !finalCharacterReviewTimestamp(challenge.issued_at)
-    || !finalCharacterReviewTimestamp(challenge.expires_at)) return false;
-  const issued = Date.parse(challenge.issued_at);
-  const expires = Date.parse(challenge.expires_at);
-  if (!Number.isFinite(issued) || !Number.isFinite(expires) || expires <= issued) return false;
-  const fullBindingHash = await finalCharacterReviewSha256(preview.binding);
-  if (!fullBindingHash || challenge.exact_bytes_hash !== fullBindingHash || challenge.binding_hash !== fullBindingHash) return false;
-  return finalCharacterReviewOptionalCorrelationMatches(result, preview)
-    && finalCharacterReviewOptionalCorrelationMatches(challenge, preview);
-}
-
-function finalCharacterReviewValidApproval(result, preview, projectId, challenge) {
-  if (!finalCharacterReviewHasKeys(result, ["schema_version", "project_id", "status", "provider_calls", "challenge_id", "evidence_id", "review_record_id", "record_sha256", "binding_sha256"], ["binding", "reviewed_binding", "context", "evidence_context"])
-    || result.schema_version !== FINAL_CHARACTER_REVIEW_SUMMARY_SCHEMA
-    || result.project_id !== projectId
-    || result.status !== "APPROVED"
-    || result.provider_calls !== 0
-    || result.challenge_id !== challenge?.challenge?.challenge_id
-    || !finalCharacterReviewSafeIdentifier(result.evidence_id)
-    || !FINAL_CHARACTER_REVIEW_RECORD_PATTERN.test(result.review_record_id)
-    || !finalCharacterReviewDigest(result.record_sha256)
-    || result.binding_sha256 !== preview?.binding?.binding_sha256) return false;
-  return finalCharacterReviewOptionalCorrelationMatches(result, preview);
-}
-
-function finalCharacterReviewValidMaterialization(result, preview, projectId, reviewRecordId) {
-  if (!finalCharacterReviewHasKeys(result, ["schema_version", "project_id", "status", "provider_calls", "idempotent", "review_record_id", "materialization_id", "binding_sha256", "output_tree_sha256"], ["binding", "reviewed_binding", "context", "evidence_context"])
-    || result.schema_version !== FINAL_CHARACTER_REVIEW_MATERIALIZATION_SCHEMA
-    || result.project_id !== projectId
-    || !["MATERIALIZED", "ALREADY_MATERIALIZED"].includes(result.status)
-    || result.provider_calls !== 0
-    || typeof result.idempotent !== "boolean"
-    || (result.status === "MATERIALIZED" && result.idempotent !== false)
-    || (result.status === "ALREADY_MATERIALIZED" && result.idempotent !== true)
-    || result.review_record_id !== reviewRecordId
-    || !finalCharacterReviewSafeIdentifier(result.materialization_id)
-    || result.binding_sha256 !== preview?.binding?.binding_sha256
-    || !finalCharacterReviewDigest(result.output_tree_sha256)) return false;
-  return finalCharacterReviewOptionalCorrelationMatches(result, preview);
-}
-
-function finalCharacterReviewBoundedMissingDetails(preview) {
-  const missing = Array.isArray(preview?.details?.missing)
-    ? preview.details.missing.filter(item => FINAL_CHARACTER_REVIEW_COMPONENT_IDS.has(item))
-    : [];
-  if (!missing.length) return "Not every part of this character is ready yet.";
-  const labels = FINAL_CHARACTER_REVIEW_COMPONENTS.filter(component => missing.includes(component.id)).map(component => component.label);
-  return `Waiting for ${labels.join(", ")}. Nothing has been changed.`;
-}
-
-function finalCharacterReviewSafeChallenge(challenge) {
-  const envelope = challenge?.challenge;
-  if (!envelope || typeof envelope !== "object") return null;
-  return {
-    challenge_id: envelope.challenge_id,
-    challenge_hash: envelope.challenge_hash,
-    operation: envelope.operation,
-    subject_type: envelope.subject_type,
-    subject_id: envelope.subject_id,
-    exact_bytes_hash: envelope.exact_bytes_hash,
-    binding_hash: envelope.binding_hash,
-    project_lock_hash: envelope.project_lock_hash,
-    issued_at: envelope.issued_at,
-    expires_at: envelope.expires_at,
-  };
-}
-
-function finalCharacterReviewTechnicalSnapshot() {
-  const state = finalCharacterReviewState;
-  return {
-    project_id: state.projectId,
-    preview_status: state.preview?.status || null,
-    provider_calls: state.preview?.provider_calls ?? 0,
-    binding: state.preview?.binding || null,
-    components: state.preview?.components || [],
-    challenge: finalCharacterReviewSafeChallenge(state.challenge),
-    approval: state.approval || null,
-    materialization: state.materialization || null,
-  };
-}
-
-function finalCharacterReviewChallengeExpired() {
-  const expiresAt = finalCharacterReviewState.challenge?.challenge?.expires_at;
-  if (!expiresAt) return true;
-  const expires = Date.parse(expiresAt);
-  return !Number.isFinite(expires) || Date.now() >= expires;
-}
-
-function finalCharacterReviewClearDownstream(message = null, {clearPreview = true} = {}) {
-  finalCharacterReviewState.challenge = null;
-  finalCharacterReviewState.approval = null;
-  finalCharacterReviewState.materialization = null;
-  finalCharacterReviewState.busy = false;
-  finalCharacterReviewState.previewLoading = false;
-  finalCharacterReviewState.error = message;
-  if (clearPreview) {
-    finalCharacterReviewState.preview = null;
-    finalCharacterReviewState.previewValidation = null;
-  }
-  renderFinalCharacterReviewPanel();
-}
-
-function finalCharacterReviewStatusText(statusNode, text, state = "") {
-  if (!statusNode) return;
-  statusNode.textContent = text;
-  statusNode.dataset.state = state;
-}
-
-function finalCharacterReviewRenderReceiptCards(host, receipts, binding = null) {
-  const cards = document.createElement("div");
-  cards.className = "final-character-review-receipts";
-  for (const component of FINAL_CHARACTER_REVIEW_COMPONENTS) {
-    const card = document.createElement("article");
-    card.className = "final-character-review-receipt";
-    card.dataset.component = component.id;
-    card.append(
-      gmEl("h4", null, component.label),
-      gmEl("p", null, component.summary),
-      gmEl("span", "receipt-state", "Ready"),
-    );
-    cards.appendChild(card);
-  }
-  const arts = binding?.constructed_immortal_arts?.arts;
-  if (Array.isArray(arts)) {
-    // Immortal Arts are built by the creative controller inside the sealed
-    // character; the review shows the rules-checked Arts it will compile.
-    const card = document.createElement("article");
-    card.className = "final-character-review-receipt";
-    card.dataset.component = "immortal_arts";
-    card.append(
-      gmEl("h4", null, "Immortal Arts"),
-      gmEl("p", null, arts.length
-        ? arts.map(art => `${art.name} (CL ${art.cl_created})`).join("; ")
-        : "None: the character is below CL 15."),
-      gmEl("span", "receipt-state", "Checked against the rules"),
-    );
-    cards.appendChild(card);
-  }
-  host.appendChild(cards);
-  return receipts;
-}
-
-function renderFinalCharacterReviewPanel() {
-  const panel = document.getElementById("finalCharacterReviewPanel");
-  if (!panel) return;
-  const state = finalCharacterReviewState;
-  panel.hidden = !state.panelVisible || !state.projectId;
-  const statusNode = document.getElementById("finalCharacterReviewStatus");
-  const previewHost = document.getElementById("finalCharacterReviewPreview");
-  const issueButton = document.getElementById("finalCharacterReviewIssueChallenge");
-  const challengeStatus = document.getElementById("finalCharacterReviewChallengeStatus");
-  const approvalStage = document.getElementById("finalCharacterReviewApprovalStage");
-  const approvalConfirm = document.getElementById("finalCharacterReviewApprovalConfirm");
-  const approveButton = document.getElementById("finalCharacterReviewApprove");
-  const approvalStatus = document.getElementById("finalCharacterReviewApprovalStatus");
-  const materializeStage = document.getElementById("finalCharacterReviewMaterializeStage");
-  const materializeConfirm = document.getElementById("finalCharacterReviewMaterializeConfirm");
-  const materializeButton = document.getElementById("finalCharacterReviewMaterialize");
-  const materializeStatus = document.getElementById("finalCharacterReviewMaterializeStatus");
-  const advanced = document.getElementById("finalCharacterReviewAdvanced");
-  const technical = document.getElementById("finalCharacterReviewTechnical");
-  if (previewHost) clearNode(previewHost);
-  if (challengeStatus) challengeStatus.textContent = "";
-  if (approvalStatus) approvalStatus.textContent = "";
-  if (materializeStatus) materializeStatus.textContent = "";
-  if (!state.projectId) {
-    finalCharacterReviewStatusText(statusNode, "Select a character", "");
-    if (issueButton) issueButton.disabled = true;
-    if (approvalStage) approvalStage.hidden = true;
-    if (materializeStage) materializeStage.hidden = true;
-    if (approvalConfirm) { approvalConfirm.checked = false; approvalConfirm.disabled = true; }
-    if (approveButton) approveButton.disabled = true;
-    if (materializeConfirm) { materializeConfirm.checked = false; materializeConfirm.disabled = true; }
-    if (materializeButton) materializeButton.disabled = true;
-    if (advanced) advanced.hidden = true;
-    if (technical) technical.textContent = "";
-    return;
-  }
-  if (state.previewLoading) {
-    finalCharacterReviewStatusText(statusNode, "Checking exact readiness…", "working");
-    if (previewHost) previewHost.appendChild(gmEl("p", "final-character-review-empty", "Checking this character. Nothing is changed."));
-  } else if (state.error) {
-    finalCharacterReviewStatusText(statusNode, "Review unavailable", "error");
-    if (previewHost) previewHost.appendChild(gmEl("p", "final-character-review-empty error", state.error));
-  } else if (!state.preview) {
-    finalCharacterReviewStatusText(statusNode, "Preview unavailable", "error");
-    if (previewHost) previewHost.appendChild(gmEl("p", "final-character-review-empty error", "A fresh preview is required before review controls are available."));
-  } else if (state.preview.project_id !== state.projectId) {
-    finalCharacterReviewStatusText(statusNode, "Review unavailable", "error");
-    if (previewHost) previewHost.appendChild(gmEl("p", "final-character-review-empty error", "The preview did not match this selected character. Review controls remain disabled."));
-  } else if (state.preview.status === "NOT_READY" || state.preview.available !== true) {
-    finalCharacterReviewStatusText(statusNode, "Not ready", "warning");
-    if (previewHost) previewHost.appendChild(gmEl("p", "final-character-review-empty", finalCharacterReviewBoundedMissingDetails(state.preview)));
-  } else {
-    const receipts = state.previewValidation?.receipts || null;
-    if (!receipts) {
-      finalCharacterReviewStatusText(statusNode, "Review unavailable", "error");
-      if (previewHost) previewHost.appendChild(gmEl("p", "final-character-review-empty error", "The parts of this character could not be read, so the review cannot start."));
-    } else {
-      const binding = state.preview.binding || {};
-      finalCharacterReviewStatusText(statusNode,
-        state.materialization ? "Materialized" : state.approval ? "Approved" : state.challenge ? "Review open" : "Ready to review",
-        state.materialization ? "success" : state.approval ? "success" : state.challenge ? "warning" : "",
-      );
-      const summary = gmEl("p", "final-character-review-summary");
-      summary.appendChild(gmEl("strong", null, "Ready for your review"));
-      summary.appendChild(gmEl("span", null, `Every part of this character is ready and the Immortal Arts are checked.`));
-      if (previewHost) {
-        previewHost.appendChild(summary);
-        finalCharacterReviewRenderReceiptCards(previewHost, receipts, state.previewValidation?.binding);
-      }
-      if (challengeStatus && state.challenge) {
-        const expiresAt = state.challenge.challenge?.expires_at;
-        const expires = expiresAt && Number.isFinite(Date.parse(expiresAt)) ? new Date(expiresAt).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) : null;
-        challengeStatus.textContent = expires ? `Review open until ${expires}.` : "Review open.";
-      }
-      if (approvalStatus && state.approval) approvalStatus.textContent = "Approved. Now save the final character.";
-      if (materializeStatus && state.materialization) {
-        materializeStatus.textContent = state.materialization.status === "ALREADY_MATERIALIZED"
-          ? "Already saved. Nothing new was written."
-          : "Saved.";
-      }
-      if (technical) technical.textContent = pretty(finalCharacterReviewTechnicalSnapshot());
-      if (advanced) advanced.hidden = false;
-      if (issueButton) {
-        issueButton.disabled = state.busy || Boolean(state.approval || state.materialization);
-        issueButton.textContent = state.challenge ? "Start the review again" : "Start review";
-      }
-      if (approvalStage) approvalStage.hidden = !state.challenge || Boolean(state.approval || state.materialization);
-      if (approvalConfirm) {
-        if (!state.challenge || state.approval) approvalConfirm.checked = false;
-        approvalConfirm.disabled = state.busy || !state.challenge;
-      }
-      if (approveButton) approveButton.disabled = state.busy || !state.challenge || Boolean(state.approval) || !approvalConfirm?.checked;
-      if (materializeStage) materializeStage.hidden = !state.approval || state.approval.status !== "APPROVED";
-      if (materializeConfirm) {
-        if (!state.approval) materializeConfirm.checked = false;
-        materializeConfirm.disabled = state.busy || !state.approval || Boolean(state.materialization);
-      }
-      if (materializeButton) materializeButton.disabled = state.busy || !state.approval || state.approval.status !== "APPROVED" || Boolean(state.materialization) || !materializeConfirm?.checked;
-      return;
-    }
-  }
-  if (issueButton) issueButton.disabled = true;
-  if (approvalStage) approvalStage.hidden = true;
-  if (materializeStage) materializeStage.hidden = true;
-  if (approvalConfirm) { approvalConfirm.checked = false; approvalConfirm.disabled = true; }
-  if (approveButton) approveButton.disabled = true;
-  if (materializeConfirm) { materializeConfirm.checked = false; materializeConfirm.disabled = true; }
-  if (materializeButton) materializeButton.disabled = true;
-  if (advanced) advanced.hidden = true;
-  if (technical) technical.textContent = "";
-}
-
-async function loadFinalCharacterReviewPreview(projectId, requestSerial = finalCharacterReviewState.requestSerial) {
-  if (!projectId || !finalCharacterReviewIsCurrent(projectId, requestSerial)) return;
-  const operationSerial = finalCharacterReviewBeginOperation();
-  finalCharacterReviewState.panelVisible = true;
-  finalCharacterReviewState.preview = null;
-  finalCharacterReviewState.previewValidation = null;
-  finalCharacterReviewState.challenge = null;
-  finalCharacterReviewState.approval = null;
-  finalCharacterReviewState.materialization = null;
-  finalCharacterReviewState.busy = true;
-  finalCharacterReviewState.previewLoading = true;
-  finalCharacterReviewState.error = null;
-  renderFinalCharacterReviewPanel();
-  try {
-    const preview = await api(`/api/characters/${encodeURIComponent(projectId)}/factory-workspace/final-character/preview`);
-    if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    const validation = await finalCharacterReviewValidatePreview(preview, projectId);
-    if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial) || !validation) throw new Error("This character could not be read completely.");
-    finalCharacterReviewState.preview = preview;
-    finalCharacterReviewState.previewValidation = validation;
-    finalCharacterReviewState.busy = false;
-    finalCharacterReviewState.previewLoading = false;
-    finalCharacterReviewState.error = null;
-    renderFinalCharacterReviewPanel();
-  } catch (_error) {
-    if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    finalCharacterReviewClearDownstream("The exact preview could not be loaded. Reopen this character sheet to fetch a fresh preview.");
-  }
-}
-
-async function issueFinalCharacterReviewChallenge() {
-  const state = finalCharacterReviewState;
-  const receipts = state.previewValidation?.receipts || null;
-  if (state.busy || !state.projectId || selectedProject !== state.projectId || !receipts) return;
-  const projectId = state.projectId;
-  const requestSerial = state.requestSerial;
-  const operationSerial = finalCharacterReviewBeginOperation();
-  state.challenge = null;
-  state.approval = null;
-  state.materialization = null;
-  state.busy = true;
-  state.error = null;
-  renderFinalCharacterReviewPanel();
-  try {
-    const result = await api(`/api/characters/${encodeURIComponent(projectId)}/factory-workspace/final-character/approval-challenge`, {
-      method: "POST", body: JSON.stringify({ttl_seconds: 300}),
-    });
-    if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    if (!await finalCharacterReviewValidChallenge(result, state.preview, projectId)) throw new Error("The character changed while the review was open.");
-    state.challenge = result;
-    state.busy = false;
-    state.error = null;
-    renderFinalCharacterReviewPanel();
-  } catch (_error) {
-    if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    finalCharacterReviewClearDownstream("The review could not start. Open this character sheet again.");
-  }
-}
-
-async function approveFinalCharacterReview() {
-  const state = finalCharacterReviewState;
-  if (state.busy || !state.projectId || selectedProject !== state.projectId || !state.challenge || !document.getElementById("finalCharacterReviewApprovalConfirm")?.checked) return;
-  const projectId = state.projectId;
-  const requestSerial = state.requestSerial;
-  if (finalCharacterReviewChallengeExpired()) {
-    finalCharacterReviewClearDownstream("The review ran out of time. Open this character sheet again and start a new one.");
-    return;
-  }
-  const envelope = state.challenge.challenge;
-  const operationSerial = finalCharacterReviewBeginOperation();
-  state.busy = true;
-  state.error = null;
-  renderFinalCharacterReviewPanel();
-  try {
-    const result = await api(`/api/characters/${encodeURIComponent(projectId)}/factory-workspace/final-character/approve`, {
-      method: "POST", body: JSON.stringify({challenge_id: envelope.challenge_id, nonce: envelope.nonce}),
-    });
-    if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    if (!finalCharacterReviewValidApproval(result, state.preview, projectId, state.challenge)) throw new Error("The character changed while the review was open.");
-    state.approval = result;
-    state.busy = false;
-    state.error = null;
-    renderFinalCharacterReviewPanel();
-  } catch (_error) {
-    if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    finalCharacterReviewClearDownstream("The approval did not go through. Open this character sheet again.");
-  }
-}
-
-async function materializeFinalCharacterReview() {
-  const state = finalCharacterReviewState;
-  if (state.busy || !state.projectId || selectedProject !== state.projectId || !state.approval || state.approval.status !== "APPROVED" || !document.getElementById("finalCharacterReviewMaterializeConfirm")?.checked) return;
-  const projectId = state.projectId;
-  const requestSerial = state.requestSerial;
-  const reviewRecordId = state.approval.review_record_id;
-  if (!reviewRecordId) return;
-  const operationSerial = finalCharacterReviewBeginOperation();
-  state.busy = true;
-  state.error = null;
-  renderFinalCharacterReviewPanel();
-  try {
-    const result = await api(`/api/characters/${encodeURIComponent(projectId)}/factory-workspace/final-character/materialize`, {
-      method: "POST", body: JSON.stringify({review_record_id: reviewRecordId}),
-    });
-    if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    if (!finalCharacterReviewValidMaterialization(result, state.preview, projectId, reviewRecordId)) throw new Error("The character changed after the approval.");
-    state.materialization = result;
-    state.challenge = null;
-    state.busy = false;
-    state.error = null;
-    renderFinalCharacterReviewPanel();
-  } catch (_error) {
-    if (!finalCharacterReviewIsCurrent(projectId, requestSerial, operationSerial)) return;
-    finalCharacterReviewClearDownstream("The final character was not saved. Open this character sheet again.");
-  }
-}
-
-function wireFinalCharacterReviewControls() {
-  const issue = document.getElementById("finalCharacterReviewIssueChallenge");
-  const approvalConfirm = document.getElementById("finalCharacterReviewApprovalConfirm");
-  const approve = document.getElementById("finalCharacterReviewApprove");
-  const materializeConfirm = document.getElementById("finalCharacterReviewMaterializeConfirm");
-  const materialize = document.getElementById("finalCharacterReviewMaterialize");
-  if (issue) issue.onclick = () => { void issueFinalCharacterReviewChallenge(); };
-  if (approvalConfirm) approvalConfirm.onchange = () => renderFinalCharacterReviewPanel();
-  if (approve) approve.onclick = () => { void approveFinalCharacterReview(); };
-  if (materializeConfirm) materializeConfirm.onchange = () => renderFinalCharacterReviewPanel();
-  if (materialize) materialize.onclick = () => { void materializeFinalCharacterReview(); };
-}
-
-wireFinalCharacterReviewControls();
-
 async function openOwnerCharacterSheet(projectId, refreshNonAspect = true) {
   const requestGeneration = ++gmSheetRequestGeneration;
   invalidateNonAspectPanelActions();
-  const finalReviewRequestSerial = resetFinalCharacterReviewState(projectId);
   renderOwnerSheetPending();
   try {
     const sheet = await api(`/api/characters/${encodeURIComponent(projectId)}/sheet`);
@@ -12346,7 +11254,6 @@ async function openOwnerCharacterSheet(projectId, refreshNonAspect = true) {
     if (requestGeneration !== gmSheetRequestGeneration || selectedProject !== projectId) return;
     setSelectedCharacterWorkspaceVisible(true);
     renderOwnerSheet(sheet);
-    void loadFinalCharacterReviewPreview(projectId, finalReviewRequestSerial);
     if (refreshNonAspect) void loadNonAspectAuthorityPanel(projectId);
   } catch (error) {
     if (requestGeneration !== gmSheetRequestGeneration || selectedProject !== projectId) return;

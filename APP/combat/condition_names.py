@@ -58,11 +58,11 @@ _OWNER_SEGMENT = re.compile(
 
 # The owner's own wording, for the conditions whose slug is not readable English.
 # Each value is a short noun phrase, not a sentence: the log reads
-# "<who> applied <this> to <target>", and ``condition_text.READING`` already says
+# "<who> applied <this> to <target>", and ``condition_text`` already says
 # what the condition does. Keys are the name segment of a condition id (see
 # condition_key()).
 NAMES = {
-    # Void (combat/ext hollowed riders). condition_text.READING: "It can't gain
+    # Void (combat/ext hollowed riders): "It can't gain
     # Temporary Hit Points." / "It can't turn Invisible from an ordinary
     # temporary supernatural effect."
     "no_temp_hp": "No Temporary Hit Points",
@@ -137,13 +137,12 @@ def _canonical_names() -> dict[str, str]:
     expensive to redo for every log line. An alias resolves to the condition it
     stands for, so "suppressed.no_temp_hp" is named like "no_temp_hp".
     """
-    from .condition_text import READING
     from .typed_executor import rules
 
     table = rules().get("conditions") or {}
     aliases = rules().get("condition_aliases") or {}
     names: dict[str, str] = {}
-    for key in set(table) | set(aliases) | set(READING):
+    for key in set(table) | set(aliases):
         canonical = str(aliases.get(key, key))
         titled = _title(canonical)
         if titled:

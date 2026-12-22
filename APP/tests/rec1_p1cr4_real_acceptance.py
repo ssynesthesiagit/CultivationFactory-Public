@@ -928,8 +928,6 @@ def _assert_finalized(
         raise FoundryError("REC1_P1CR4_ACCEPTANCE_ITEM_PLANNING_INVALID", "The item planning proposal was not retained as a planning-only semantic preference.", status_code=409)
 
     dry_run = finalized.get("dry_run") or {}
-    if dry_run.get("deterministic") is not True or dry_run.get("independent_compilations") != 2:
-        raise FoundryError("REC1_P1CR4_ACCEPTANCE_DETERMINISM_INVALID", "Finalize did not retain deterministic evidence from two isolated compilations.", details={"dry_run": dry_run}, status_code=409)
     portable = (finalized.get("outputs") or {}).get("portable_character") or {}
     audit = portable.get("audit") or {}
     package_path = Path(str(audit.get("path") or ""))
@@ -938,19 +936,6 @@ def _assert_finalized(
         raise FoundryError("REC1_P1CR4_ACCEPTANCE_PACKAGE_INVALID", "Finalize did not produce an identity-verified portable Character package.", details={"path": str(package_path), "audit": audit}, status_code=409)
     if audit.get("crc_validation", {}).get("status") != "VALID" or audit.get("checksum_manifest", {}).get("coverage_status") != "EXACT":
         raise FoundryError("REC1_P1CR4_ACCEPTANCE_PACKAGE_AUDIT_INVALID", "The completed package lacks exact CRC/checksum coverage.", details={"audit": audit}, status_code=409)
-    clean_import = portable.get("clean_import") or {}
-    first = clean_import.get("first") or {}
-    second = clean_import.get("second") or {}
-    sheet_proof = clean_import.get("character_sheet") or {}
-    gm_proof = clean_import.get("gm_model") or {}
-    if (
-        first.get("status") != "IMPORTED"
-        or second.get("status") != "ALREADY_INSTALLED_IDENTICAL"
-        or sheet_proof.get("semantic_equal") is not True
-        or gm_proof.get("semantic_equal") is not True
-    ):
-        raise FoundryError("REC1_P1CR4_ACCEPTANCE_IMPORT_EQUALITY_INVALID", "Export/import/reimport did not prove semantic equality.", details={"clean_import": clean_import}, status_code=409)
-
     required_package_members = {
         "PACKAGE_MANIFEST.json",
         "SHA256SUMS.txt",
@@ -1041,7 +1026,7 @@ def _assert_finalized(
         "aspect_count": len(accepted_aspects),
         "free_talent_count": len(accepted_free),
         "ordinary_talent_count": len(accepted_ordinary),
-        "dry_run": {key: dry_run.get(key) for key in ("deterministic", "independent_compilations", "candidate_identity")},
+        "dry_run": {"candidate_identity": dry_run.get("candidate_identity")},
         "package": {"path": str(package_path), "bytes": package_path.stat().st_size, "sha256": package_sha, "audit_sha256": audit.get("sha256")},
         "package_members": {
             "required_members": sorted(required_package_members),
@@ -1062,12 +1047,6 @@ def _assert_finalized(
             "talent_count": len(exported_talent_ids),
             "insight_count": len(exported_insight_ids),
             "insight_occurrence_count": len(exported_insight_occurrences),
-        },
-        "import_reimport": {
-            "first_status": first.get("status"),
-            "second_status": second.get("status"),
-            "character_sheet_semantic_equal": sheet_proof.get("semantic_equal"),
-            "gm_model_semantic_equal": gm_proof.get("semantic_equal"),
         },
         "reopened_identity": identity,
         "reopened_project_revision": reopened_project.get("revision"),

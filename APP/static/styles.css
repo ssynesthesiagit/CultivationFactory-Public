@@ -365,11 +365,11 @@ main { width: 100%; max-width: 1320px; padding: var(--space-6) var(--space-6) va
 .gm-loading { display: grid; gap: var(--space-3); }
 .gm-skeleton { height: 40px; border-radius: var(--cf-radius); background: var(--cf-panel-2); }
 
-/* Under an opened sheet: progress, exports and the final review. */
+/* Under an opened sheet: progress and exports. */
 .character-library-layout ~ * { margin-top: var(--space-5); }
-.non-aspect-authority-panel, .owner-workflow-panel, .final-character-review-panel, .gm-export-panel, .continuation-panel, .non-aspect-advancement, .non-aspect-readiness { display: grid; gap: var(--space-4); min-width: 0; }
-.non-aspect-heading p, .owner-workflow-heading p, .final-character-review-heading p { margin-top: var(--space-2); color: var(--cf-muted); }
-.non-aspect-heading, .owner-workflow-heading, .final-character-review-heading { display: flex; gap: var(--space-5); justify-content: space-between; align-items: flex-start; }
+.non-aspect-authority-panel, .owner-workflow-panel, .gm-export-panel, .continuation-panel, .non-aspect-advancement, .non-aspect-readiness { display: grid; gap: var(--space-4); min-width: 0; }
+.non-aspect-heading p, .owner-workflow-heading p { margin-top: var(--space-2); color: var(--cf-muted); }
+.non-aspect-heading, .owner-workflow-heading { display: flex; gap: var(--space-5); justify-content: space-between; align-items: flex-start; }
 .non-aspect-controls, .non-aspect-evidence-controls, .save-as-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: end; }
 .non-aspect-controls label, .save-as-row label { flex: 1 1 14rem; }
 .non-aspect-path-tracks, .artifact-grid, .provider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-4); }
@@ -381,12 +381,7 @@ main { width: 100%; max-width: 1320px; padding: var(--space-6) var(--space-6) va
 .non-aspect-subpath-detail:empty { display: none; }
 .non-aspect-readiness:empty { display: none; }
 .advanced-exports, .advanced-project-tools { min-width: 0; border-top: 1px solid var(--cf-line); }
-.advanced-exports > summary, .advanced-project-tools > summary, .final-character-review-advanced > summary { padding: var(--space-3) 0; color: var(--cf-accent-text); font-weight: 600; cursor: pointer; }
-.final-character-review-stages { display: grid; gap: var(--space-4); }
-.final-character-review-stage { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--cf-line); }
-.final-character-review-stage > div { display: grid; gap: var(--space-2); justify-items: start; }
-.final-character-review-status { padding: 2px var(--space-3); border-radius: 999px; background: var(--cf-info-bg); color: var(--cf-info-text); font-size: var(--text-xs); }
-.final-character-review-status[data-state="warning"] { background: var(--cf-warn-bg); color: var(--cf-warn-text); }
+.advanced-exports > summary, .advanced-project-tools > summary { padding: var(--space-3) 0; color: var(--cf-accent-text); font-weight: 600; cursor: pointer; }
 
 /* ---------- Shared pieces ---------- */
 .screen.active:not(.combat-match-open) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-content: start; }
@@ -405,9 +400,9 @@ main { width: 100%; max-width: 1320px; padding: var(--space-6) var(--space-6) va
 :is(ol, ul):where([class]), .quick-build-batch > ol { margin: 0; padding: 0; list-style: none; }
 
 /* A choice you pick: route, Path, Method, style, item kind, rule. */
-.build-mode-options, .path-choice-list, .manual-lineage-route-grid, .style-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: var(--space-3); }
+.build-mode-options, .path-choice-list, .style-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: var(--space-3); }
 .build-mode-options > legend, .path-choice-list > .field-help { grid-column: 1 / -1; }
-.build-mode-card, .owner-path-choice-card, .method-mode-choices > label, .style-card, .manual-lineage-route-card, .aspect-browse-card, .insight-browse-card, .aspect-card, .talent-option {
+.build-mode-card, .owner-path-choice-card, .method-mode-choices > label, .style-card, .aspect-browse-card, .insight-browse-card, .aspect-card, .talent-option {
   min-width: 0;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--cf-line);
@@ -427,12 +422,12 @@ button.build-mode-card { flex-direction: column; gap: 2px; }
 :is(.build-mode-card:is([aria-selected="true"], .active, :has(:checked)), .owner-path-choice-card.selected, .style-card.is-active, .aspect-browse-card.selected, .insight-browse-card.selected, .aspect-card.active, .talent-option.selected) small { color: inherit; }
 
 /* A row in a list: divided by a rule, never boxed. */
-.record, .match-card, .combat-candidate-card, .local-ai-candidate, .items-owned-card, .items-browse-list > *, .quick-build-item, .fighter-setup-card, .owner-review-group, .owner-decision-item, .attempt-history-item, .control-mode-card, .readiness-card, .path-track-card, .compiled-record-card, .compiled-overview-card, .final-character-review-receipt { min-width: 0; padding: var(--space-4) 0; border-top: 1px solid var(--cf-line); }
+.record, .match-card, .combat-candidate-card, .local-ai-candidate, .items-owned-card, .items-browse-list > *, .quick-build-item, .fighter-setup-card, .owner-review-group, .owner-decision-item, .attempt-history-item, .control-mode-card, .readiness-card, .path-track-card, .compiled-record-card, .compiled-overview-card { min-width: 0; padding: var(--space-4) 0; border-top: 1px solid var(--cf-line); }
 .match-card, .local-ai-candidate, .items-owned-card, .quick-build-item, .table-callout { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); justify-content: space-between; align-items: center; }
 .numbered-action { display: flex; gap: var(--space-3); align-items: flex-start; }
 .step-number { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--cf-chip); color: var(--cf-chip-text); font-weight: 600; font-variant-numeric: tabular-nums; }
-.saved-fights, .fight-builder, .items-make, .items-owned, .combat-candidate-panel, .descriptive-review-panel, .recovery-action-panel, .manual-lineage-resolver, .manual-lineage-owner-form, .manual-lineage-preview, .manual-complete-transfer, .manual-fallback-disclosure, .response-processing-panel, .owner-review-section[open], .compiled-owner-stage, .local-ai-setup, .aspect-talent-collection, .owner-early-aspect-plan, .catalog-results-panel, .combat-legacy-setup[open], #combatFriendlySetup, #combatAdvancedSetup, #builderDone, .settings-group, .settings-main, .settings-preview, .combat-panel, #statusCards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; }
-.owner-step-panel > :is(.owner-early-aspect-plan, .descriptive-review-panel, .recovery-action-panel, .manual-lineage-resolver, .compiled-owner-stage, .owner-next-action-card, .response-processing-panel) { padding-top: var(--space-5); border-top: 1px solid var(--cf-line); }
+.saved-fights, .fight-builder, .items-make, .items-owned, .combat-candidate-panel, .descriptive-review-panel, .recovery-action-panel, .manual-complete-transfer, .manual-fallback-disclosure, .response-processing-panel, .owner-review-section[open], .compiled-owner-stage, .local-ai-setup, .aspect-talent-collection, .owner-early-aspect-plan, .catalog-results-panel, .combat-legacy-setup[open], #combatFriendlySetup, #combatAdvancedSetup, #builderDone, .settings-group, .settings-main, .settings-preview, .combat-panel, #statusCards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; }
+.owner-step-panel > :is(.owner-early-aspect-plan, .descriptive-review-panel, .recovery-action-panel, .compiled-owner-stage, .owner-next-action-card, .response-processing-panel) { padding-top: var(--space-5); border-top: 1px solid var(--cf-line); }
 .availability-note { color: var(--cf-muted); font-size: var(--text-xs); }
 :is(.auto-finalize-consent, .quick-build-finalize, .settings-check, .method-mode-choices > label, .path-track-card, .items-preview, .colour-field, .manual-lineage-confirmation) > span > :is(strong, small, b), .path-track-card > *, .items-preview > strong { display: block; }
 .auto-finalize-consent small, .settings-check small, .method-mode-choices small { color: var(--cf-muted); font-weight: 400; }
@@ -501,7 +496,7 @@ button.build-mode-card { flex-direction: column; gap: 2px; }
 .response-processing-marker.success, .owner-status-pill[data-state="success"] { background: var(--cf-ok-bg); color: var(--cf-ok-text); }
 .response-processing-marker.active, .owner-status-pill[data-state="active"] { background: var(--cf-info-bg); color: var(--cf-info-text); }
 .response-processing-marker.error, .owner-status-pill[data-state="error"] { background: var(--cf-danger-bg); color: var(--cf-danger-text); }
-.candidate-review-summary, .compiled-overview-grid, .compiled-record-grid, .manual-lineage-preview-fields, .readiness-grid, .control-mode-grid, .owner-export-grid, .sheet-readable-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0 var(--space-5); }
+.candidate-review-summary, .compiled-overview-grid, .compiled-record-grid, .readiness-grid, .control-mode-grid, .owner-export-grid, .sheet-readable-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0 var(--space-5); }
 .owner-review-status, .owner-finalize-row, .review-flow-footer, .combat-create-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .review-flow-footer { justify-content: space-between; }
 .owner-review-disclosure > summary { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; padding: var(--space-3) 0; cursor: pointer; }
@@ -511,7 +506,6 @@ button.build-mode-card { flex-direction: column; gap: 2px; }
 .owner-decision-item.decision { background: none; }
 .owner-production-sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 .owner-readable-log, .sheet-readable-json { max-height: 20rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
-.manual-lineage-target-options { display: grid; gap: var(--space-2); max-height: 20rem; overflow-y: auto; }
 
 /* ---------- Quick Build and Items ---------- */
 .quick-build-rows :is(th, td):first-child { width: 3rem; }
@@ -966,7 +960,7 @@ main:has(> .combat-match-open.active) { max-width: none; padding: var(--space-2)
 }
 @media (max-width: 560px) {
   .builder-card, .owner-character-sheet, .non-aspect-authority-panel, .owner-workflow-panel { padding: var(--space-4); }
-  .page-heading, .section-heading, .gm-sheet-header, .non-aspect-heading, .owner-workflow-heading, .final-character-review-heading { flex-direction: column; }
+  .page-heading, .section-heading, .gm-sheet-header, .non-aspect-heading, .owner-workflow-heading { flex-direction: column; }
   .page-heading { flex-direction: row; }
   .gm-sheet-header { margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0; padding: var(--space-4); }
   .gm-name { font-size: var(--text-2xl); }

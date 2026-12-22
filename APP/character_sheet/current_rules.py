@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from typing import Any, Callable
+import json
+from pathlib import Path
+from typing import Any
 
 
+APP = Path(__file__).resolve().parents[1]
 RULES_TEXT_SECTIONS = ("talents", "background_talent", "aspect_automatic_components", "aspects", "background_origin", "insights")
-RULES_TEXT_MIN_CHARS = 200
 
 
 def overlay_constructed_art_display(
@@ -57,62 +59,60 @@ def overlay_constructed_art_display(
     return result
 
 
-def overlay_owner_current_rules(
-    snapshot: Any,
-    *,
-    authenticated_rules_block: Callable[[dict[str, Any], Any], tuple[str, str]],
-    factory_root: Callable[[], Any],
-) -> Any:
-    """Copy display rows and authenticate missing printed prose."""
-    if not isinstance(snapshot, dict):
-        return snapshot
-    sections = snapshot.get("selected_record_sections")
-    if not isinstance(sections, dict):
-        return snapshot
-    from character_sheet.build_provenance import effective_component_rules, present_build_provenance
+def _authority(path: str) -> Any:
+    return json.loads((APP / path).read_text(encoding="utf-8"))
 
-    changed = False
-    result = snapshot
-    # Fill genuinely incomplete acquisition cards first, so receipt fallback
-    # cannot introduce superseded prose after the overlay.
-    components = {row.get("component_id"): row for row in
-                  (snapshot.get("aspects_and_talents") or {}).get("automatic_aspect_components") or []}
-    for index, row in enumerate(sections.get("aspect_automatic_components") or []):
-        display = effective_component_rules(row, components.get(row.get("record_id")) or {})
-        if display is not row:
-            if not changed:
-                result = deepcopy(snapshot)
-                changed = True
-            result["selected_record_sections"]["aspect_automatic_components"][index] = display
-    sections = result["selected_record_sections"]
-    for kind, rows in sections.items():
-        if not isinstance(rows, list):
-            continue
-        for index, row in enumerate(rows):
-            if not isinstance(row, dict):
-                continue
-            if kind not in RULES_TEXT_SECTIONS:
-                continue
-            current = row.get("full_description")
-            current_text = current.strip() if isinstance(current, str) else ""
-            if len(current_text) >= RULES_TEXT_MIN_CHARS:
-                continue
-            block, identity = current_text, row.get("rules_text_source_locator")
-            source_label = row.get("full_description_source")
-            # A short authenticated rule is complete current text, not evidence
-            # that a longer historical source should replace it.
-            if len(current_text) < RULES_TEXT_MIN_CHARS and not source_label and not identity:
-                authenticated, locator = authenticated_rules_block(row.get("source"), factory_root())
-                if len(authenticated) > len(current_text):
-                    block, identity = authenticated, locator
-                    source_label = "locked_catalog_record_rules_text"
-            if block == current_text and source_label == row.get("full_description_source"):
-                continue
-            if not changed:
-                result = deepcopy(snapshot)
-                changed = True
-            target = result["selected_record_sections"][kind][index]
-            target["full_description"] = block
-            target["full_description_source"] = source_label
-            target["rules_text_source_locator"] = identity or None
+
+def _printed_section(record_id: str, name: str) -> str | None:
+    """The printed section of a record that the card presenter holds no text for."""
+    from canonical_catalog.service import CanonicalCatalogAuthorityService
+    from combat.origin_acquisition import ORIGIN_RECORDS
+    from non_aspect_authority.subpath_excerpts import bible_opening_at_line, bible_section_at_line, resolve_bible
+
+    if record_id.startswith("tianxia.aspect."):
+        aspect = CanonicalCatalogAuthorityService(APP)._load()["aspect_by_id"].get(record_id)
+        return aspect and bible_opening_at_line(
+            aspect["source_provenance"]["source_path"].removeprefix("authority/bible/"),
+            aspect["source_provenance"]["source_line"])
+    # Backgrounds and origin Insights: the authority files the installed catalog is built from. The table's sheet
+    # has no catalog database.
+    if record_id.startswith("tianxia.background."):
+        for row in _authority("non_aspect_authority/authority/Background_Core_Authority_v1.json")["backgrounds"]:
+            if row["background_id"] == record_id:
+                source = row["source"]
+                return bible_section_at_line(source["path"].removeprefix("authority/bible/"),
+                                             int(source["anchor"].removeprefix("line:"))).text
+        return None
+    if record_id.startswith("tianxia.origin_insight."):
+        return (_authority(ORIGIN_RECORDS).get(record_id) or {}).get("text")
+    resolved = resolve_bible(record_id, name)
+    return resolved[0] if resolved else None
+
+
+def current_rules_text(record_id: str, name: str) -> str | None:
+    """Today's printed text of a record, by its id; None when the game no longer has the record."""
+    from factory_authoring.player_rules import plain_card_text
+    from factory_authoring.record_display import record_display
+
+    display = record_display(record_id)
+    if not display:
+        printed = _printed_section(record_id, name)
+        display = record_display("", fallback=printed) if printed else None
+    return plain_card_text(display["text"]) if display else None
+
+
+def overlay_owner_current_rules(snapshot: Any) -> Any:
+    """Give every rules row today's printed text. Display copies only: ids, hashes and sealed artifacts stay."""
+    if not isinstance(snapshot, dict) or not isinstance(snapshot.get("selected_record_sections"), dict):
+        return snapshot
+    from character_sheet.build_provenance import present_build_provenance
+    from factory_authoring.record_display import OLDER_VERSION_LINE
+
+    result = deepcopy(snapshot)
+    for kind in RULES_TEXT_SECTIONS:
+        for row in result["selected_record_sections"].get(kind) or []:
+            text = current_rules_text(str(row.get("record_id") or ""), str(row.get("display_name") or ""))
+            text = text or OLDER_VERSION_LINE
+            summary = next((line for line in text.split("\n") if line.strip() and line[0] not in "#|"), "")
+            row.update(full_description=text, one_line_description=summary, full_description_source="printed_rules")
     return present_build_provenance(result)

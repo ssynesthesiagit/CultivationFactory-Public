@@ -315,7 +315,6 @@ def build_mortal_level0_package(
         GM_VIEW_NAME: _canon(view),
         f"source/C2B3_{GM_MODEL_NAME}": _canon(model),
         f"source/C2B3_{GM_VIEW_NAME}": _canon(view),
-        f"source/C2B3_{OWNER_SHEET_MEMBER}": _canon(owner_sheet),
         "READINESS.json": _canon({
             "schema_version": READINESS_SCHEMA,
             "completed_level0": True,

@@ -429,20 +429,26 @@ def current_core_pack(conn: sqlite3.Connection) -> dict[str, Any] | None:
     return {"version": row["version"], "pack_hash": row["pack_hash"]}
 
 
-def _publish_pack_version(conn: sqlite3.Connection, pack_id: str, pack_version: str) -> None:
-    """Publish the installed row and supersede the pack's other published rows.
+def _drop_pack_versions(conn: sqlite3.Connection, pack_id: str, *, keep: str | None = None) -> None:
+    """Remove a shipped pack's versions, except ``keep`` and any a character in progress is locked to."""
+    stale = [row["version"] for row in conn.execute(
+        """SELECT version FROM content_packs p WHERE pack_id=? AND version IS NOT ? AND NOT EXISTS(
+               SELECT 1 FROM project_content_locks l WHERE l.pack_id=p.pack_id AND l.version=p.version)""",
+        (pack_id, keep)).fetchall()]
+    for version in stale:
+        conn.execute("DELETE FROM catalog_fts WHERE row_id IN(SELECT row_id FROM catalog_records WHERE pack_id=? AND pack_version=?)", (pack_id, version))
+        conn.execute("DELETE FROM content_pack_record_membership WHERE pack_id=? AND pack_version=?", (pack_id, version))
+        conn.execute("DELETE FROM content_packs WHERE pack_id=? AND version=?", (pack_id, version))
+    conn.execute("UPDATE content_packs SET lifecycle_state='superseded' WHERE pack_id=? AND version IS NOT ?", (pack_id, keep))
 
-    Superseded rows stay installed: a project locked to an older identity keeps
-    resolving it, while unscoped readers offer only the current one.
-    """
+
+def _publish_pack_version(conn: sqlite3.Connection, pack_id: str, pack_version: str) -> None:
+    """Publish the installed row; it replaces the pack's other versions."""
     conn.execute(
         "UPDATE content_packs SET lifecycle_state='published' WHERE pack_id=? AND version=?",
         (pack_id, pack_version),
     )
-    conn.execute(
-        "UPDATE content_packs SET lifecycle_state='superseded' WHERE pack_id=? AND version<>? AND lifecycle_state='published'",
-        (pack_id, pack_version),
-    )
+    _drop_pack_versions(conn, pack_id, keep=pack_version)
 
 
 FOUNDATIONS_AUTHORITY = APP_ROOT / "non_aspect_authority/authority/Foundation_Runtime_Authority_v0_4C.json"
@@ -1288,7 +1294,7 @@ class CatalogService:
                     record_directory="owner-subpaths")
                 for item in supplements
             ]
-            self._supersede_unshipped_owner_subpath_packs(conn, {item["pack_id"] for item in supplements})
+            self._drop_unshipped_owner_subpath_packs(conn, {item["pack_id"] for item in supplements})
             core_result = self._install_shipped_pack(
                 conn, core, factory_root, pack_id=CORE_PACK_ID, declared_version=CORE_PACK_VERSION,
                 manifest={
@@ -1352,26 +1358,12 @@ class CatalogService:
         }
 
     @staticmethod
-    def _supersede_unshipped_owner_subpath_packs(conn, shipped_pack_ids: set[str]) -> None:
-        """Stop offering Subpath packs that no longer ship; keep their rows for locked characters.
-
-        Records are never deleted and no alias is kept.  A published owner Subpath pack
-        whose pack id is absent from the shipped set becomes 'superseded', which removes
-        its records from legal_choices while exact pack locks still read them.
-        """
-        retired = [
-            (row["pack_id"], row["version"])
-            for row in conn.execute(
-                "SELECT pack_id,version,manifest_json FROM content_packs WHERE lifecycle_state='published'"
-            ).fetchall()
-            if json.loads(row["manifest_json"] or "{}").get("schema_version") == "TianxiaFoundry.OwnerSubpathsPack.v1"
-            and row["pack_id"] not in shipped_pack_ids
-        ]
-        for pack_id, version in retired:
-            conn.execute(
-                "UPDATE content_packs SET lifecycle_state='superseded' WHERE pack_id=? AND version=? AND lifecycle_state='published'",
-                (pack_id, version),
-            )
+    def _drop_unshipped_owner_subpath_packs(conn, shipped_pack_ids: set[str]) -> None:
+        """Remove Subpath packs that no longer ship."""
+        for row in conn.execute("SELECT DISTINCT pack_id,manifest_json FROM content_packs").fetchall():
+            if (json.loads(row["manifest_json"] or "{}").get("schema_version") == "TianxiaFoundry.OwnerSubpathsPack.v1"
+                    and row["pack_id"] not in shipped_pack_ids):
+                _drop_pack_versions(conn, row["pack_id"])
 
     def _install_shipped_pack(self, conn, projections: list[dict[str, Any]], factory_root: Path, *,
                               pack_id: str, declared_version: str, manifest: dict[str, Any],
@@ -1379,7 +1371,7 @@ class CatalogService:
         """Install one pack this code ships and make it the pack's published version.
 
         The pack installs under its content identity (_identify_pack): changed
-        records install as a new row and supersede the old one, which stays for
+        records install as a new row and replace the old one, which stays only for
         projects locked to it; unchanged records install nothing.
         """
         pack_version, pack_hash = _identify_pack(pack_id, declared_version, projections)

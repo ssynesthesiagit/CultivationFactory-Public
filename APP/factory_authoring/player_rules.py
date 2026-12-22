@@ -410,6 +410,7 @@ def render_player_card(card: dict) -> str:
     for name, items in card['groups'].items():
         out.append('<section><h4>' + name + '</h4><ul>' + ''.join(
             '<li>' + prose(item) + '</li>' for item in items) + '</ul></section>')
-    out.append('<details><summary>Rules</summary><pre style="white-space:pre-wrap">'
-               + glossary(player_safe_rules(card['rules'])) + '</pre></details></article>')
-    return '\n'.join(out)
+    if card['rules']:
+        out.append('<details><summary>Rules</summary><pre style="white-space:pre-wrap">'
+                   + glossary(player_safe_rules(card['rules'])) + '</pre></details>')
+    return '\n'.join(out) + '</article>'

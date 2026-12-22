@@ -1,4 +1,4 @@
-"""Treasure weapons built by Item Book Chapter 2 and carried in the starting-kit record."""
+"""Treasure weapons built by Treasury and Armory and carried in the starting-kit record."""
 
 import pytest
 

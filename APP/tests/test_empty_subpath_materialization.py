@@ -100,9 +100,6 @@ def _materializer(monkeypatch, *, target_cl: int, select_subpath: bool):
         }
 
     class _Projects:
-        def project_lock_proof(self, _conn, _project_id):
-            return None
-
         def _resolve_locked_record_after_proof(self, _conn, _project_id, record_id, **_kwargs):
             return records.get(record_id)
 

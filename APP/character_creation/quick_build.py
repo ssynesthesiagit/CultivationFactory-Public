@@ -51,9 +51,7 @@ class QuickBuildQueue:
         self._start_run = start_run
         self._finalize_run = finalize_run
         self._lock = threading.RLock()
-        # Walks and finalizes take turns: a finalize's second isolated compilation
-        # can disagree with the first when another build writes to the database
-        # meanwhile (tournament 2026-09-24: CG1_NONDETERMINISTIC_COMPILATION).
+        # Walks and finalizes take turns: both write the same project database.
         self._turn = threading.Lock()
         self._build_queue: queue.Queue[tuple[str, int]] = queue.Queue()
         self._finalize_queue: queue.Queue[tuple[str, int]] = queue.Queue()

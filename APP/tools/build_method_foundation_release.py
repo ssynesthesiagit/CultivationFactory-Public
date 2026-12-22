@@ -3,9 +3,8 @@
 
 This is a release-authoring operation, not a runtime trust-on-first-use path.
 The base corpus is derived from the pinned Bible (Book 4) sources; the old
-Factory zip corpus is never read. The compiler pin points at the repo compiler
-(factory_authoring/final_compiler/compile_character_v2.py) and the corpus pin
-at the Bible methods catalog. No release_trust.py pin is written.
+Factory zip corpus is never read. The corpus pin points at the Bible methods
+catalog. No release_trust.py pin is written.
 source/registry/member/record/projection commitments are derived, never copied
 into consumers. Foundation registry source locators are regenerated from the
 accepted book; its gameplay fields are not rewritten.
@@ -20,9 +19,6 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from character_creation import release_descriptor as releases
-
-
-REPO_COMPILER_PATH = "factory_authoring/final_compiler/compile_character_v2.py"
 
 
 def rebuild_descriptor(app_root, template):
@@ -52,11 +48,6 @@ def rebuild_descriptor(app_root, template):
         row["registry_sha256"] = sha256(registry_path.read_bytes()).hexdigest()
     methods_row = data["releases"]["methods"]
     data["compiler"] = {
-        # Kept only while the materializer still names the extracted bundle;
-        # no code in this release chain reads the Factory zip.
-        "factory_archive_sha256": template["compiler"]["factory_archive_sha256"],
-        "compiler_relative_path": REPO_COMPILER_PATH,
-        "compiler_sha256": sha256(releases.relative_path(app_root, REPO_COMPILER_PATH).read_bytes()).hexdigest(),
         "corpus_relative_path": methods_row["source_path"],
         "corpus_sha256": methods_row["source_sha256"],
     }

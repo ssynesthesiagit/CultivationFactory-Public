@@ -391,25 +391,6 @@ class ApprovalChallengeRequest(StrictModel):
     ttl_seconds: int = Field(default=300, ge=1, le=900)
 
 
-class FinalCharacterApprovalChallengeRequest(StrictModel):
-    """Only the bounded lifetime is caller-controlled for final review."""
-
-    ttl_seconds: int = Field(default=300, ge=1, le=900)
-
-
-class FinalCharacterApproveRequest(StrictModel):
-    """Consume one server-issued final-character challenge."""
-
-    challenge_id: str = Field(min_length=1, max_length=240, pattern=r"^[A-Za-z0-9._:-]+$")
-    nonce: str = Field(min_length=1, max_length=240, pattern=r"^[A-Za-z0-9._:-]+$")
-
-
-class FinalCharacterMaterializeRequest(StrictModel):
-    """Select only a persisted server-issued review record."""
-
-    review_record_id: str = Field(pattern=r"^final-review\.[0-9a-f]{64}$")
-
-
 class GMAuthoringRatificationChallengeRequest(StrictModel):
     """Issue an exact-byte owner challenge for the current GM receipt."""
 
@@ -435,43 +416,6 @@ class CandidateGMAuthoringApprovalRequest(StrictModel):
 
     challenge_id: str = Field(min_length=1, max_length=240, pattern=r"^[A-Za-z0-9._:-]+$")
     nonce: str = Field(min_length=1, max_length=240, pattern=r"^[A-Za-z0-9._:-]+$")
-
-
-# Descriptive aliases keep the transport names discoverable to callers while
-# retaining one strict schema definition for each mutating operation.
-FinalCharacterApprovalRequest = FinalCharacterApproveRequest
-FinalCharacterMaterializationRequest = FinalCharacterMaterializeRequest
-
-
-class CustomTrainingSourceEnvelopeRequest(StrictModel):
-    """The exact owner-authored custom training-source boundary.
-
-    Semantic normalization remains in ``custom_training_source_authority``;
-    this model only rejects malformed transport types and unknown fields before
-    the request reaches that authority.
-    """
-
-    route_id: Literal[
-        "selected_ai_custom_training_source",
-        "owner_supplied_custom_training_source",
-    ]
-    owner_confirmation_id: str = Field(min_length=1, max_length=200)
-    display_name: str = Field(min_length=1, max_length=300)
-    summary: str = Field(min_length=1, max_length=8000)
-    source_text: str = Field(min_length=1, max_length=65536)
-    source_anchor: str = Field(min_length=1, max_length=512)
-    access_mode: str = Field(min_length=1, max_length=200)
-    training_types: list[str] = Field(min_length=1, max_length=3)
-    target_record_ids: list[str] = Field(min_length=1, max_length=50)
-
-
-class CustomTrainingSourceChallengeRequest(CustomTrainingSourceEnvelopeRequest):
-    ttl_seconds: int = Field(default=300, ge=1, le=900)
-
-
-class CustomTrainingSourceApprovalRequest(CustomTrainingSourceEnvelopeRequest):
-    challenge_id: str = Field(min_length=1, max_length=240)
-    nonce: str = Field(min_length=1, max_length=512)
 
 
 class Stage2CommitRequest(StrictModel):

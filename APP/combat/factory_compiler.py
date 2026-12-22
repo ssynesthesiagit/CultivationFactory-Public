@@ -524,7 +524,7 @@ def _unattuned(kit: dict[str, Any], owner_items: list[dict[str, Any]], attuned: 
 
 
 def _item_weight(catalog: dict[str, Any], item_id: Any) -> Any:
-    """The catalog's printed weight, or for an Item Book weapon without one, the 2024 weight of its SRD equivalent
+    """The catalog's printed weight, or for a Treasury and Armory weapon without one, the 2024 weight of its SRD equivalent
     (combat/rules/weapon_specials.json, owner-editable)."""
     return (catalog.get(item_id) or {}).get("weight") or (weapon_specials().get(str(item_id)) or {}).get("weight")
 
@@ -1583,7 +1583,7 @@ def _one_way(mechanic: dict[str, Any], alternative: list[dict[str, Any]], primar
             costs.append((named_cost[0]["resource_id"], int(named_cost[1] or amount)))
             note_variable(named_cost[0]["resource_id"], int(named_cost[1] or amount), part)
             # "1 CP and one Reagent Stock", "2 Stamina and 3 Marks": every part is paid (audit F6).
-            # "2 Path resource" is CP: "CP means the character's current Path resource" (Core Rules Reference v0_2C, Terms),
+            # "2 Path resource" is CP: "CP means the character's current Path resource",
             # sys-resources-states 2026-09-29 -- Star-Sovereign Core State, Dream Mirror Domain, Iron Oath Boundary.
             for amount_text, pool_name in re.findall(r"\b(\d+)\s+(CP|Path resources?|Qi|Stamina|Resonance)\b", part.get("text") or "", re.I):
                 if pool_name.upper() == "CP" or pool_name.lower().startswith("path"):
@@ -2528,7 +2528,7 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
         melee_kind = str(book_row.get("attack_kind") or "").lower() == "melee"
         also_thrown = bool(thrown) and "thrown" in properties.lower() and ("melee" in weapon_class or (not weapon_class and melee_kind))
         # Loading: one shot per action whatever Extra Attack allows. Heavy: Disadvantage without Strength 13 (melee)
-        # or Dexterity 13 (ranged), as does the Item Book's "Strength 13" (2024 rules).
+        # or Dexterity 13 (ranged), as does Treasury and Armory's "Strength 13" (2024 rules).
         count = 1 if _has_property(properties, "Loading") else attacks
         needs = "DEX" if _has_property(properties, "Heavy") and "ammunition" in properties.lower() else \
             "STR" if _has_property(properties, "Heavy") or "strength 13" in properties.lower() else None
@@ -5307,7 +5307,7 @@ _METHOD_SYNONYMS = {"hook": "hooking", "pin": "pinning", "disarm": "disarming"}
 
 
 def _weapon_words(rules: dict[str, Any], item_id: str, properties: str) -> set[str]:
-    """What a Weapon Method's requirement can name: the Item Book tags and properties, plus the weapon's kind."""
+    """What a Weapon Method's requirement can name: the Treasury and Armory tags and properties, plus the weapon's kind."""
     from factory_authoring.starting_kits import _authorities
 
     info = _authorities()[1].get(item_id) or {}

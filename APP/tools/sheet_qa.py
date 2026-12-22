@@ -53,8 +53,7 @@ def table_library(sheet):
     from character_sheet.current_rules import overlay_owner_current_rules
     from combat.factory_compiler import compile_character
     from combat.tabletop import auto_buttons, sheet_library, sheet_summary
-    display = overlay_owner_current_rules(sheet,
-        authenticated_rules_block=lambda _s, _r: ("", ""), factory_root=lambda: APP)
+    display = overlay_owner_current_rules(sheet)
     bundle = compile_character(display, actor_id="sheetqa:character")
     buttons = auto_buttons(bundle, sheet_summary(display))
     automated = {r.get("feature_id") for key in ("typed_passives", "typed_reactions") for r in bundle.get(key) or []}

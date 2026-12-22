@@ -612,7 +612,7 @@ class PortableCharacterPackageService:
             snapshot_hash = manifest.get("typed_choice_snapshot_sha256")
             if snapshot_hash and (root_model.get("metadata") or {}).get("typed_choice_snapshot_sha256") != snapshot_hash:
                 raise FoundryError("PORTABLE_CHARACTER_CHOICE_SNAPSHOT_MISMATCH", "The portable package and GM model do not share the frozen typed choice snapshot.")
-            provenance_member = "source/advancement_projection/Projection_Provenance_Map.json"
+            provenance_member = "Projection_Provenance_Map.json"
             if snapshot_hash:
                 if provenance_member not in zf.namelist():
                     raise FoundryError("PORTABLE_CHARACTER_CHOICE_SNAPSHOT_MISSING", "The exact frozen typed choice snapshot provenance is missing.")
@@ -703,8 +703,6 @@ class PortableCharacterPackageService:
         source_view_member = f"source/C2B3_{GM_VIEW_NAME}"
         files[source_view_member] = _canon(original_view)
         if owner_sheet_path is not None:
-            if "Tianxia_Owner_Character_Sheet_v1.json" in files:
-                files["source/C2B3_Tianxia_Owner_Character_Sheet_v1.json"] = files["Tianxia_Owner_Character_Sheet_v1.json"]
             files["Tianxia_Owner_Character_Sheet_v1.json"] = Path(owner_sheet_path).read_bytes()
         profile = detect_profile(original_model, runtime_package=False)
         selected = {"model": original_model, "path": LEGACY_GM_MODEL_NAME, "manifest": {}, "profile": profile, "model_sha256": sha256_bytes(_canon(original_model)), "runtime_package": False}
@@ -744,10 +742,7 @@ class PortableCharacterPackageService:
         files[PROJECT_MEMBER] = project_export.read_bytes()
         projection_references: dict[str, str] = {}
         for artifact_name, artifact_path in sorted((projection_artifacts or {}).items()):
-            data = Path(artifact_path).read_bytes()
-            member = f"source/advancement_projection/{artifact_name}"
-            files[member] = data
-            projection_references[artifact_name] = sha256_bytes(data)
+            projection_references[artifact_name] = sha256_file(Path(artifact_path))
         model_metadata = gm2_model.get("metadata") if isinstance(gm2_model.get("metadata"), dict) else {}
         model_capability = gm2_model.get("capability_readiness") if isinstance(gm2_model.get("capability_readiness"), dict) else {}
 
@@ -1039,14 +1034,6 @@ class PortableCharacterPackageService:
 
     def import_into_factory(self, package: Path) -> dict[str, Any]:
         """Import through the ordinary public, fail-closed projector path."""
-        return self._import_into_factory(package)
-
-    def _import_into_factory(
-        self,
-        package: Path,
-        *,
-        _character_creation_path_authority: Any | None = None,
-    ) -> dict[str, Any]:
         if not self.projects or not self.db:
             raise RuntimeError("A Database is required for Factory import.")
         audit = self.audit(package)
@@ -1066,24 +1053,6 @@ class PortableCharacterPackageService:
                 status_code=503,
             )
         project_id = str(manifest["project_id"])
-        authority_handoff = _character_creation_path_authority
-        if authority_handoff is not None:
-            from stage2.service import _CharacterCreationPathAuthorityHandoff
-
-            if not isinstance(authority_handoff, _CharacterCreationPathAuthorityHandoff):
-                raise FoundryError(
-                    "PORTABLE_CHARACTER_AUTHORITY_HANDOFF_INVALID",
-                    "Portable import accepts only the process-local authority capability issued by private Stage 2.",
-                    details={"project_id": project_id},
-                    status_code=409,
-                )
-            if not authority_handoff._validate_package_manifest(manifest):
-                raise FoundryError(
-                    "PORTABLE_CHARACTER_AUTHORITY_HANDOFF_INVALID",
-                    "The portable package is not the exact package bound by the private creation authority.",
-                    details={"project_id": project_id},
-                    status_code=409,
-                )
         with self.db.connection() as conn:
             row = conn.execute("SELECT project_json FROM projects WHERE project_id=?", (project_id,)).fetchone()
         if row:
@@ -1100,13 +1069,6 @@ class PortableCharacterPackageService:
                 "canonical_project_hash": manifest.get("canonical_project_hash"),
             }
             if current_identity == expected:
-                if authority_handoff is not None and not authority_handoff._validate_reopened_project(self.db, project_id):
-                    raise FoundryError(
-                        "PORTABLE_CHARACTER_AUTHORITY_HANDOFF_INVALID",
-                        "The identical re-import project does not match the private creation authority.",
-                        details={"project_id": project_id},
-                        status_code=409,
-                    )
                 install_root = self.db.settings.data_dir / "portable_characters" / project_id
                 installed = install_root / "current.zip"
                 pointer_path = install_root / "current.json"
@@ -1151,7 +1113,7 @@ class PortableCharacterPackageService:
             expected_sheet_sha = sha256_bytes(zf.read("Tianxia_Owner_Character_Sheet_v1.json"))
             frozen_choice_snapshot = None
             if manifest.get("typed_choice_snapshot_sha256"):
-                provenance_member = "source/advancement_projection/Projection_Provenance_Map.json"
+                provenance_member = "Projection_Provenance_Map.json"
                 projection_provenance = json.loads(zf.read(provenance_member))
                 frozen_choice_snapshot = projection_provenance.get("typed_choice_snapshot") or {}
                 if (
@@ -1163,37 +1125,11 @@ class PortableCharacterPackageService:
                         "PORTABLE_CHARACTER_CHOICE_SNAPSHOT_MISMATCH",
                         "Clean Factory import requires the package's exact frozen typed choice snapshot.",
                     )
-            if authority_handoff is not None and not authority_handoff._validate_reopened_project(
-                self.db,
-                project_id,
-                choice_snapshot=frozen_choice_snapshot,
-            ):
-                raise FoundryError(
-                    "PORTABLE_CHARACTER_AUTHORITY_HANDOFF_INVALID",
-                    "The imported project and typed choice snapshot do not match the private creation authority.",
-                    details={"project_id": project_id},
-                    status_code=409,
-                )
-        projection_service = ProjectionService(self.db, factory_root=self.db.settings.root_dir)
-        if authority_handoff is None:
-            projection = projection_service.build(
-                project_id,
-                force=True,
-                **({"choice_snapshot": frozen_choice_snapshot} if frozen_choice_snapshot is not None else {}),
-            )
-        else:
-            projection = projection_service._build(
-                project_id,
-                force=True,
-                choice_snapshot=frozen_choice_snapshot,
-                private_record_resolver=lambda conn, reopened_project_id, record_id: authority_handoff._resolve_record_after_proof(
-                    self.db,
-                    conn,
-                    reopened_project_id,
-                    record_id,
-                    choice_snapshot=frozen_choice_snapshot,
-                ),
-            )
+        projection = ProjectionService(self.db, factory_root=self.db.settings.root_dir).build(
+            project_id,
+            force=True,
+            choice_snapshot=frozen_choice_snapshot,
+        )
         references = manifest.get("advancement_projection_references") or {}
         rebuilt = {row["artifact_name"]: row["sha256"] for row in projection.get("artifacts", [])}
         mismatched = {name: {"expected": expected, "actual": rebuilt.get(name)} for name, expected in references.items() if rebuilt.get(name) != expected}
@@ -1213,7 +1149,6 @@ class PortableCharacterPackageService:
             "project_id": project_id,
             "package_path": stored_data_path(installed.resolve(), self.db.settings.data_dir), "package_sha256": audit["sha256"],
             "manifest_identity": {key: manifest.get(key) for key in ("project_revision", "event_head_hash", "replay_state_hash", "content_lock_hash", "canonical_project_hash", "source_command5_candidate_sha256", "typed_choice_snapshot_sha256")},
-            "factory_import_status": "IMPORTED",
             "projection_id": projection.get("projection_id"), "projection_hashes": rebuilt,
             "character_sheet_sha256": actual_sheet_sha, "native_or_interactive_acceptance": "NOT_RUN",
             **combat_fields,
@@ -1238,12 +1173,10 @@ class PortableCharacterPackageService:
             "native_or_interactive_acceptance": "NOT_RUN", **combat_fields,
         }
 
-    def register_verified(self, project_id: str, *, package: Path, factory_import_report: dict[str, Any]) -> dict[str, Any]:
+    def register_verified(self, project_id: str, *, package: Path) -> dict[str, Any]:
         if not self.db:
             raise RuntimeError("A Database is required to register a verified package.")
         audit = self.audit(package)
-        if factory_import_report.get("status") not in {"IMPORTED", "ALREADY_INSTALLED_IDENTICAL"}:
-            raise FoundryError("PORTABLE_CHARACTER_FACTORY_IMPORT_REQUIRED", "The package has not passed clean Factory import verification.")
         root = self.db.settings.data_dir / "portable_characters" / project_id
         root.mkdir(parents=True, exist_ok=True)
         target = root / "current.zip"
@@ -1259,7 +1192,6 @@ class PortableCharacterPackageService:
             "project_id": project_id,
             "package_path": stored_data_path(target.resolve(), self.db.settings.data_dir), "package_sha256": audit["sha256"],
             "manifest_identity": {key: manifest.get(key) for key in ("project_revision", "event_head_hash", "replay_state_hash", "content_lock_hash", "source_command5_candidate_sha256", "typed_choice_snapshot_sha256")},
-            "factory_import_status": factory_import_report.get("status"),
             "native_or_interactive_acceptance": "NOT_RUN", **combat_fields,
             "cpk1_schemas_registered": bool(package_readiness.get("cpk1_schemas_registered", manifest.get("cpk1_schemas_registered", False))),
             "verified_at": utcnow(),

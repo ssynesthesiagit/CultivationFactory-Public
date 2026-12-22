@@ -55,7 +55,6 @@ COMMAND4_LOCAL_PROVIDER_IDS = frozenset({"local", "lemonade"})
 # contract as a local model; the local-only set still governs local-runtime
 # identity and wire-format behavior.
 COMMAND4_AUTHORING_PROVIDER_IDS = COMMAND4_LOCAL_PROVIDER_IDS | {"agent"}
-_LEGACY_SIGNATURE_LOADOUT_CONTRACT = "10–14 distinct action records; procedures are not eligible; choose only supplied IDs."
 # A provider can select this token only when the server proves that the
 # sealed source has no substantive, field-specific span.  It is deliberately
 # not a free-form value and never becomes provider evidence.
@@ -1697,7 +1696,7 @@ class Command4ProviderAuthoring:
         mechanic = authority_mechanics().get(record_id)
         if mechanic is None:
             raise FoundryError("LOCKED_MECHANICS_SOURCE_NOT_FOUND", "The ability has no typed mechanics.", details={"record_id": record_id})
-        if any(issue.get("code") in {"LOCKED_MECHANICS_OWNER_MISMATCH", "LOCKED_MECHANICS_SOURCE_AMBIGUOUS_OR_OWNER_INVALID"}
+        if any(issue.get("code") in {"LOCKED_MECHANICS_OWNER_MISMATCH"}
                for issue in candidate.get("diagnostics", [])) or not _owns_packet_record(
             record_id, candidate.get("parent_aspect_id"), mechanic, packet_ids, packets
         ):
@@ -2050,18 +2049,6 @@ class Command4ProviderAuthoring:
         # provider receives the resulting value explicitly and the transport
         # still binds the final wire bytes separately via provider_request_sha256.
         request_sha256 = sha256_bytes(canonical_json(prompt_payload).encode("utf-8"))
-        legacy_prompt_payload = deepcopy(prompt_payload)
-        legacy_contract = legacy_prompt_payload.get("contract")
-        if not isinstance(legacy_contract, Mapping):
-            raise FoundryError(
-                "COMMAND4_REQUEST_CONTRACT_INVALID",
-                "The sealed Command 4 prompt contract cannot produce a legacy compatibility identity.",
-            )
-        legacy_contract["signature_loadout"] = _LEGACY_SIGNATURE_LOADOUT_CONTRACT
-        legacy_contract.pop("signature_loadout_bounds", None)
-        legacy_provider_request_sha256 = sha256_bytes(
-            canonical_json(legacy_prompt_payload).encode("utf-8")
-        )
         prompt_payload["response_constants"] = {
             "schema": self.response_schema,
             "request_sha256": request_sha256,
@@ -2116,7 +2103,6 @@ class Command4ProviderAuthoring:
             "prompt_text": prompt_text,
             "system_message": self.system_message,
             "request_sha256": request_sha256,
-            "legacy_provider_request_sha256": legacy_provider_request_sha256,
             "request_bytes": len(request_bytes),
             "max_request_bytes": self.max_request_bytes,
             "response_schema": response_schema,

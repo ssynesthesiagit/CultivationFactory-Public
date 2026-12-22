@@ -4,9 +4,7 @@ The Stage 1 catalog is intentionally broader than the compiler's active rules
 corpus.  This module creates the small, server-owned intersection used by the
 delegated-choice boundary.  It never accepts a path from a request and never
 uses the application catalog as compiler evidence: every selectable row must
-be proved by an active source in the Bible-derived release corpus.  The
-compiler identity is the repo compiler (compile_character_v2.py); there is no
-Factory-tree, compiler-hash or corpus-hash gate against an extracted zip.
+be proved by an active source in the Bible-derived release corpus.
 """
 
 from __future__ import annotations
@@ -17,12 +15,9 @@ from pathlib import Path
 import re
 from typing import Any, Iterable
 
-from . import foundation_corpus_release, method_corpus_release
 from . import release_descriptor as releases
 from .release_projection import (
     normalize_canonical_option_name,
-    _foundation_excerpt as _project_foundation_excerpt,
-    _method_excerpt as _project_method_excerpt,
 )
 
 from app.core import CORE_PACK_ID, FoundryError, sha256_json
@@ -32,7 +27,6 @@ COMPILER_SELECTION_AUTHORITY_SCHEMA = releases.DESCRIPTOR.release("base").data["
 RELEASED_COMPILER_SELECTION_AUTHORITY_SCHEMA = releases.DESCRIPTOR.release("methods").data["schema"]
 FOUNDATION_COMPILER_SELECTION_AUTHORITY_SCHEMA = releases.DESCRIPTOR.release("foundations").data["schema"]
 _BASE_RELEASE = releases.select_release(key="base")
-PINNED_COMPILER_SHA256 = releases.DESCRIPTOR.data["compiler"]["compiler_sha256"]
 PINNED_CORPUS_SHA256 = releases.DESCRIPTOR.data["compiler"]["corpus_sha256"]
 PINNED_ACTIVE_SOURCE_INDEX_SHA256 = _BASE_RELEASE.data["active_source_index_sha256"]
 NOT_COMPILER_BACKED_CODE = "CG1_DELEGATED_CHOICE_NOT_COMPILER_BACKED"
@@ -64,18 +58,6 @@ class CompilerSelectionAuthoritySnapshot(dict[str, Any]):
 def _error(code: str, message: str, *, details: Any = None, status_code: int = 503) -> FoundryError:
     return FoundryError(code, message, details=details, status_code=status_code)
 
-
-
-def _method_excerpt(zf, canonical_name, active):
-    """Bible-catalog Method excerpt seam used by the final-character materializer."""
-    return _project_method_excerpt(zf, canonical_name, active,
-                                   source_member=method_corpus_release.SOURCE_MEMBER,
-                                   source_sha256=method_corpus_release.SOURCE_SHA256)
-
-
-def _foundation_excerpt(zf, canonical_name, active):
-    return _project_foundation_excerpt(zf, canonical_name, active,
-                                       member_prefix=foundation_corpus_release.MEMBER_PREFIX)
 
 
 def _content_binding(content_lock: dict[str, Any]) -> dict[str, Any]:
@@ -264,7 +246,6 @@ def verify_compiler_selection_authority(
                 or not isinstance(row.get("canonical_name"), str)
                 or row.get("normalized_canonical_name") != normalize_canonical_option_name(row.get("canonical_name"))
                 or row.get("corpus_sha256") != corpus_hash
-                or row.get("compiler_sha256") != PINNED_COMPILER_SHA256
             ):
                 raise _error("CG1_DELEGATED_COMPILER_AUTHORITY_INVALID", "The delegated compiler-selection authority contains an invalid option record.", status_code=409, details={"slot_id": slot_id, "choice_id": choice_id})
             if row.get("selectable") is True:
@@ -275,7 +256,6 @@ def verify_compiler_selection_authority(
                     or source_path not in source_index
                     or row.get("source_file_sha256") != source_index[source_path]
                     or row.get("corpus_sha256") != corpus_hash
-                    or row.get("compiler_sha256") != PINNED_COMPILER_SHA256
                     or not isinstance(row.get("source_text"), str)
                     or row.get("source_excerpt_sha256") != sha256(row["source_text"].encode("utf-8")).hexdigest()
                     or normalize_canonical_option_name(row.get("canonical_name")) not in normalize_canonical_option_name(row.get("source_text"))

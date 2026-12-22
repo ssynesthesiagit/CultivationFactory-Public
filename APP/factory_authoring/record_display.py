@@ -14,6 +14,8 @@ from .player_rules import (build_player_text, card_default_text, display_prose, 
 
 DATA = Path(__file__).resolve().parents[1] / "authority/typed_mechanics"
 SECTIONS = DATA / "record_sections.json"
+# What a sheet says for a record the game no longer has.
+OLDER_VERSION_LINE = "Made with an older version of the game."
 
 
 @lru_cache(maxsize=1)
@@ -198,6 +200,30 @@ def _record_display(stamp, record, section, feature_section):
             "html": render_player_card(card)}
 
 
+def _printed_opening(choice):
+    """The printed opening of a creation choice that is a whole section: an Aspect, Path, Subpath or Tradition."""
+    from non_aspect_authority.subpath_excerpts import bible_opening_at_line, subpath_excerpt
+
+    kind = choice.get("content_type") if "choice_id" in choice else None
+    if kind in ("subpath", "spirit_tradition"):
+        return subpath_excerpt(choice["choice_id"])  # the Subpath catalog already holds exactly the opening
+    if kind == "aspect":
+        path, line = choice["source_reference"]["source_path"], choice["source_reference"]["source_line"]
+    elif kind == "path":
+        place = choice["ns1r_authority"]["source"]
+        path, line = place["corpus_path"], place["line_start"]
+    else:
+        return None
+    return bible_opening_at_line(path.removeprefix("authority/bible/"), line)
+
+
+def _opening_card(record_id, opening):
+    """An opening is shown whole and held once: no plain copy beside the HTML and nothing under Rules."""
+    title, _, body = display_prose(opening).partition("\n")
+    card = {"title": title, "summary": body.strip(), "facts": [], "groups": {}, "rules": ""}
+    return {"record_id": record_id, "html": render_player_card(card)}
+
+
 def present_records(value):
     """Decorate response copies only; builder choices and library entries share this seam."""
     if isinstance(value, list):
@@ -205,6 +231,9 @@ def present_records(value):
     if not isinstance(value, dict):
         return value
     out = {key: present_records(item) for key, item in value.items()}
+    if opening := _printed_opening(value):
+        out["player_card"] = _opening_card(value["choice_id"], opening)
+        return out
     display = next((display for key in ("record_id", "candidate_record_id", "base_ability_id",
                     "canonical_talent_id", "preserved_legacy_id", "choice_id", "id")
                     if value.get(key) and (display := record_display(value[key]))), None)

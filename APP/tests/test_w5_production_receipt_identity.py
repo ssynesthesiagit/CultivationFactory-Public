@@ -1,10 +1,4 @@
-from pathlib import Path
-
-import pytest
-
-from app.core import FoundryError, sha256_file
 from character_creation.production_release import CharacterProductionReleaseAdapter
-from character_creation.service import CharacterCreationExecutionService
 
 
 def test_stable_production_authority_ignores_isolated_copy_paths():
@@ -50,51 +44,3 @@ def test_structure_aware_release_identity_retains_mechanics_but_ignores_package_
     }
     assert CharacterProductionReleaseAdapter._stable(first) != CharacterProductionReleaseAdapter._stable(second)
     assert CharacterProductionReleaseAdapter._stable(first)["portable_audit"] == CharacterProductionReleaseAdapter._stable(second)["portable_audit"]
-
-
-def test_completed_release_gate_rejects_different_installed_gm_artifact(tmp_path: Path, monkeypatch):
-    package = tmp_path / "character.zip"
-    installed = tmp_path / "installed-current.zip"
-    package.write_bytes(b"original")
-    installed.write_bytes(b"different-installed-artifact")
-    package_sha = sha256_file(package)
-    audit = {
-        "valid": True,
-        "sha256": package_sha,
-        "bytes": package.stat().st_size,
-        "entry_count": 0,
-        "checksum_count": 0,
-        "member_inventory_sha256": "inventory",
-        "member_inventory": [],
-        "checksum_manifest": {},
-        "crc_validation": {},
-    }
-    monkeypatch.setattr("portable_character.service.PortableCharacterPackageService.audit", staticmethod(lambda _path: audit))
-    release = {
-        "command6": {"portable_character_zip": str(package)},
-        "portable_zip_sha256": package_sha,
-        "portable_audit": audit,
-        "clean_import": {"first": {"status": "IMPORTED"}, "second": {"status": "ALREADY_INSTALLED_IDENTICAL"}},
-        "registration": {"package_sha256": package_sha},
-        "completion_proof": {
-            "schema": "TianxiaFoundry.CharacterProductionCompletionProof.v1",
-            "package": {"path": str(package), "filename": package.name, "bytes": package.stat().st_size, "sha256": package_sha, "member_inventory": [], "checksum_manifest": {}, "crc_validation": {}},
-            "clean_import": {"first_status": "IMPORTED", "second_status": "ALREADY_INSTALLED_IDENTICAL", "identical_reimport": True},
-            "character_sheet": {"producer_semantic_hash": "sheet", "reopened_semantic_hash": "sheet", "semantic_equal": True},
-            "gm": {
-                "producer_model_sha256": "producer",
-                "package_semantic_hash": "package",
-                "installed_semantic_hash": "package",
-                "package_sha256": package_sha,
-                "installed_package_path": str(installed),
-                "semantic_equal": True,
-                "source_conversion": {"valid": True},
-                "equalities": {"package_installed_bytes_equal": True},
-            },
-            "combat": {"schema_version": "TianxiaFoundry.CharacterProductionCombatEvidence.v1", "equality": True, "raw_evidence_hashes": {"producer": "p"}, "equalities": {"x": True}},
-        },
-    }
-    with pytest.raises(FoundryError) as exc:
-        CharacterCreationExecutionService._assert_completed_release_gate({"_production_release": release})
-    assert exc.value.code == "CG1_COMPLETED_PACKAGE_GATE_FAILED"
-    assert "installed_gm_package" in (exc.value.details or {})

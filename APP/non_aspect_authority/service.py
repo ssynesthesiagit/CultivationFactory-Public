@@ -34,8 +34,6 @@ class _InitialCatalogFinalizationContext:
     starting_revision: int
     content_lock_hash: str
     typed_choice_snapshot_sha256: str
-    phase: str
-    candidate_identity: str | None
     _seal: object
 
 
@@ -46,8 +44,6 @@ def _server_initial_catalog_finalization_context(
     starting_revision: int,
     content_lock_hash: str,
     typed_choice_snapshot_sha256: str,
-    phase: str = "finalization",
-    candidate_identity: str | None = None,
     _authority: object | None = None,
 ) -> _InitialCatalogFinalizationContext:
     if _authority is not _TRUSTED_INITIAL_CATALOG_FINALIZATION:
@@ -56,16 +52,12 @@ def _server_initial_catalog_finalization_context(
             "Only the server finalization operation can create initial catalog issuance context.",
             status_code=403,
         )
-    if phase not in {"scratch_compile", "finalization"}:
-        raise FoundryError("NS1R_INITIAL_CATALOG_CONTEXT_PHASE_INVALID", "The server issuance phase is invalid.", status_code=409)
     return _InitialCatalogFinalizationContext(
         run_id=run_id,
         project_id=project_id,
         starting_revision=int(starting_revision),
         content_lock_hash=content_lock_hash,
         typed_choice_snapshot_sha256=typed_choice_snapshot_sha256,
-        phase=phase,
-        candidate_identity=candidate_identity,
         _seal=_TRUSTED_INITIAL_CATALOG_FINALIZATION,
     )
 
@@ -405,6 +397,8 @@ class NonAspectAuthorityService:
                 "progression": profile["progression"],
                 "features": profile["features"],
                 "source_cl_rules": profile["source_cl_rules"],
+                # The Path's chapter: its title is the first line of the file.
+                "source": {"corpus_path": profile["source"]["corpus_path"], "line_start": 1},
                 "ap_authority": "Primary Method explicit_ap_grants and typed allocation transaction only",
             })
         return {"schema": "Tianxia.NonAspectPathCatalog.v1", "records": records, "count": 3}
@@ -2262,26 +2256,12 @@ class NonAspectAuthorityService:
         if run is None or project is None:
             raise FoundryError("NS1R_INITIAL_CATALOG_CONTEXT_STALE", "The trusted finalization context no longer exists.", status_code=409)
         request = json.loads(run["request_json"] or "{}")
-        quality = json.loads(run["quality_json"] or "{}")
-        candidate = json.loads(run["dry_run_json"] or "{}")
         snapshot = request.get("typed_choice_snapshot") or {}
         project_doc = json.loads(project["project_json"] or "{}")
-        phase_valid = (
-            context.phase == "scratch_compile"
-            and run["status"] in {"PREPARING_REQUEST", "WAITING_FOR_RESPONSE"}
-            and context.candidate_identity is None
-        ) or (
-            context.phase == "finalization"
-            and run["status"] in {"READY_FOR_REVIEW", "NEEDS_REVIEW"}
-            and quality.get("status") == "CLEAN"
-            and bool(context.candidate_identity)
-            and candidate.get("candidate_identity") == context.candidate_identity
-        )
         # Saving identity wording is a descriptive owner decision; it changes
         # no mechanics and must not invalidate the finalization context.
         if (
-            not phase_valid
-            or run["owner_decision"] not in (None, "ACCEPT_DESCRIPTIVE_FIELDS")
+            run["owner_decision"] not in (None, "ACCEPT_DESCRIPTIVE_FIELDS")
             or run["completed_at"] is not None
             or int(run["starting_revision"]) != context.starting_revision
             or request.get("project_revision") != context.starting_revision
@@ -2959,7 +2939,7 @@ class NonAspectAuthorityService:
                 seq=int(last["sequence_no"])+1 if last else 1; prev=last["event_hash"] if last else ZERO_HASH
                 lock_proof=store.project_lock_proof(conn, project_id)
                 locked_bindings=self._locked_target_bindings(conn, project_id, targets, lock_proof)
-                before=store._replay_events(conn,project_id,lock_proof_already_verified=True)
+                before=store._replay_events(conn,project_id)
                 event_id="nsae_"+operation_hash[:32]
                 details={**targets,"authority_type":authority_type,"amount_awarded":amount_awarded,"creation_authority":"AUTHENTICATED_PROJECT_AUTHORITY_SERVICE","operation_hash":operation_hash}
                 target_bindings = [row for row in locked_bindings if row.get("role") != "project_lock_proof"]
@@ -2999,7 +2979,7 @@ class NonAspectAuthorityService:
                 provisional["state_after_hash"]=sha256_json(after); provisional["event_hash"]=canonical_event_hash(provisional)
                 store._validate_or_raise(provisional,boundary="non_aspect_authority_commit",family="advancement_event",key=event_id,conn=conn)
                 conn.execute("INSERT INTO events(project_id,sequence_no,event_id,event_hash,previous_event_hash,created_at,event_json,canonical_schema_version,contract_status) VALUES(?,?,?,?,?,?,?,?,?)",(project_id,seq,event_id,provisional["event_hash"],prev,provisional["created_at"],canonical_json(provisional),self.AUTHORITY_EVENT_SCHEMA,"valid"))
-                replay=store._replay_events(conn,project_id,lock_proof_already_verified=True)
+                replay=store._replay_events(conn,project_id)
                 store._update_project_after_commit(conn,project_id,replay)
                 conn.execute(
                     "INSERT OR REPLACE INTO snapshots(project_id,sequence_no,state_hash,state_json,created_at) VALUES(?,?,?,?,?)",

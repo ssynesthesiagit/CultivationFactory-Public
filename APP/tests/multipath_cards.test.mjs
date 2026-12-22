@@ -21,7 +21,6 @@ const sandbox = {
 sandbox.window = sandbox;
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-documentStub.getElementById("guidedManualLineageTrainingTypes").options = [{selected: false}];
 for (const file of ["aspect_talent_logic.js", "sheet_view_model.js", "complete_request_save.js", "app.js"])
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, {filename: file});
 const descendants = node => [node, ...(node.children || []).flatMap(descendants)];
@@ -81,4 +80,15 @@ test("pop-out sheet header displays both Paths without changing single-Path text
   context.state.summary.path_summary = null;
   vm.runInContext("renderHeader();", context);
   assert.equal(registry.get("char-sub").textContent, "CL 10 · Spirit Awakening");
+});
+
+test("Aspect explanation shows the printed opening and then every automatic ability", () => {
+  const host = documentStub.createElement("div");
+  const ability = name => ({name, player_card: {html: `${name} rules`}});
+  sandbox.appendAspectBrowseCard(host, {choice_id: "fixture-aspect", name: "Fixture Aspect",
+    player_card: {html: "printed opening"}, resolved_automatic_base_abilities: [ability("First"), ability("Second")]},
+    false, new Set(), {});
+  const panel = descendants(host).find(n => n.className === "aspect-browse-explanation-panel");
+  assert.deepEqual(panel.children.map(n => n.innerHTML || n.textContent),
+    ["printed opening", "First", "First rules", "Second", "Second rules"]);
 });

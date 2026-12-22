@@ -177,7 +177,7 @@ def _prepare_candidate_actions(service: Any, gm: Any, run_id: str, phases: dict[
                 try:
                     try:
                         service._compile_once(
-                            run, plan, 0, accepted_final_plan=final_plan, final_plan=final_plan,
+                            run, plan, accepted_final_plan=final_plan, final_plan=final_plan,
                             candidate_action_authoring=capsule,
                             _timing_sink=compile_timings,
                         )

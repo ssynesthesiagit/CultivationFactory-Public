@@ -311,7 +311,6 @@ _COMMIT_DIAGNOSTIC_IDENTIFIER_LIMIT = 160
 _COMMIT_LOCKS_GUARD = threading.Lock()
 _COMMIT_LOCKS: dict[str, threading.RLock] = {}
 _TRUSTED_CHARACTER_CREATION_EXECUTION = object()
-_INITIAL_CREATION_HANDOFF_ISSUER = object()
 
 
 def _bounded_commit_diagnostic_identifier(value: Any) -> str | None:
@@ -386,8 +385,6 @@ class _InitialCreationExecutionContext:
     typed_choice_snapshot_sha256: str
     request_sha256: str | None
     authorized_delegated_path_ids: tuple[str, ...]
-    phase: str
-    candidate_identity: str | None
 
 
 _INITIAL_CREATION_EXECUTION: ContextVar[_InitialCreationExecutionContext | None] = ContextVar(
@@ -488,15 +485,11 @@ _STAGE2_EVENT_BINDING_FIELDS = (
     "canonical_schema_version",
     "contract_status",
 )
-_STAGE2_RUN_SCRATCH_BINDING_FIELDS = (
+_STAGE2_RUN_BINDING_FIELDS = (
     "project_id",
     "starting_revision",
     "request_json",
     "status",
-)
-_STAGE2_RUN_FINAL_BINDING_FIELDS = _STAGE2_RUN_SCRATCH_BINDING_FIELDS + (
-    "quality_json",
-    "dry_run_json",
 )
 
 
@@ -668,216 +661,6 @@ def _stage2_digest_rows(rows: Any, fields: tuple[str, ...]) -> str:
             _stage2_digest_update(digest, _stage2_row_value(row, field))
     digest.update(b"end")
     return digest.hexdigest()
-
-
-@dataclass(frozen=True, slots=True)
-class _CharacterCreationPathAuthorityHandoff:
-    """Process-local proof for the one clean-import Path authority bridge.
-
-    This object is intentionally not part of a request, package, event, or
-    public projector API.  It is minted only while the authenticated Stage 2
-    creation scope is active.  The clean database can use its hashes to prove
-    that the imported project and selected Path snapshot are the exact bytes
-    bound by the original creation request, but it never receives a caller-
-    supplied authority list or the original catalog record itself.
-    """
-
-    _issuer: object
-    run_id: str
-    project_id: str
-    choice_snapshot_project_revision: int
-    project_revision: int
-    project_canonical_hash: str
-    event_head_hash: str | None
-    content_lock_hash: str
-    catalog_build_id: str
-    typed_choice_snapshot_sha256: str
-    request_sha256: str
-    delegated_choice_envelope_sha256: str
-    authorized_delegated_path_ids: tuple[str, ...]
-    path_bindings: tuple[tuple[str, str, str, str, str], ...]
-    path_feature_bindings: tuple[tuple[str, str, str, str], ...]
-    phase: str
-    candidate_identity: str | None
-
-    def _binding(self, record_id: str) -> tuple[str, str, str, str, str] | None:
-        for binding in self.path_bindings:
-            if binding[0] == record_id:
-                return binding
-        return None
-
-    def _path_feature_binding(self, record_id: str) -> tuple[str, str, str, str] | None:
-        """Return only the exact process-local binding for one Path feature."""
-        for binding in self.path_feature_bindings:
-            if isinstance(binding, tuple) and len(binding) == 4 and binding[0] == record_id:
-                return binding
-        return None
-
-    @staticmethod
-    def _path_feature_parent_id(record_id: str) -> str | None:
-        if not isinstance(record_id, str) or not record_id.startswith("tianxia.path."):
-            return None
-        parent_path_id, marker, feature_id = record_id.partition(".feature.")
-        if (
-            not marker
-            or not parent_path_id
-            or not feature_id
-            or re.fullmatch(r"cl\d+(?:\.\d+)*", feature_id)
-        ):
-            return None
-        return parent_path_id
-
-    def _validate_package_manifest(self, manifest: dict[str, Any]) -> bool:
-        """Bind a portable package manifest to the original creation proof."""
-        return (
-            self._issuer is _INITIAL_CREATION_HANDOFF_ISSUER
-            and isinstance(manifest, dict)
-            and manifest.get("project_id") == self.project_id
-            and manifest.get("project_revision") == self.project_revision
-            and manifest.get("event_head_hash") == self.event_head_hash
-            and manifest.get("content_lock_hash") == self.content_lock_hash
-            and manifest.get("canonical_project_hash") == self.project_canonical_hash
-            and manifest.get("typed_choice_snapshot_sha256") == self.typed_choice_snapshot_sha256
-        )
-
-    def _validate_reopened_project(
-        self,
-        db: Database,
-        project_id: str,
-        *,
-        choice_snapshot: dict[str, Any] | None = None,
-    ) -> bool:
-        """Validate the imported project and exact selected Path rows."""
-        if (
-            self._issuer is not _INITIAL_CREATION_HANDOFF_ISSUER
-            or project_id != self.project_id
-        ):
-            return False
-        with db.connection() as conn:
-            project_row = conn.execute(
-                "SELECT revision,project_json,canonical_project_hash FROM projects WHERE project_id=?",
-                (project_id,),
-            ).fetchone()
-            if project_row is None:
-                return False
-            try:
-                project_json = project_row["project_json"]
-                project = json.loads(project_json or "{}")
-                if not isinstance(project, dict):
-                    return False
-                row_revision = int(project_row["revision"])
-                document_revision = int(project.get("revision"))
-            except (TypeError, ValueError, json.JSONDecodeError):
-                return False
-            if (
-                canonical_json(project) != project_json
-                or project.get("project_id") != self.project_id
-                or row_revision != self.project_revision
-                or document_revision != self.project_revision
-                or project_row["canonical_project_hash"] != self.project_canonical_hash
-                or canonical_project_hash(project) != self.project_canonical_hash
-            ):
-                return False
-            content_lock = project.get("content_lock") or {}
-            event_stream = project.get("event_stream") or {}
-            if (
-                not isinstance(content_lock, dict)
-                or content_lock.get("lock_hash") != self.content_lock_hash
-                or str(content_lock.get("catalog_build_id") or "") != self.catalog_build_id
-                or event_stream.get("head_hash") != self.event_head_hash
-            ):
-                return False
-            if choice_snapshot is not None and (
-                not isinstance(choice_snapshot, dict)
-                or choice_snapshot.get("schema") != "TianxiaFoundry.TypedProjectChoiceSnapshot.v1"
-                or choice_snapshot.get("canonical_project_id") != self.project_id
-                or choice_snapshot.get("project_revision") != self.choice_snapshot_project_revision
-                or choice_snapshot.get("content_lock_hash") != self.content_lock_hash
-                or choice_snapshot.get("snapshot_sha256") != self.typed_choice_snapshot_sha256
-                or sha256_json({key: value for key, value in choice_snapshot.items() if key != "snapshot_sha256"}) != self.typed_choice_snapshot_sha256
-            ):
-                return False
-            for record_id in self.authorized_delegated_path_ids:
-                binding = self._binding(record_id)
-                row = conn.execute(
-                    "SELECT record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
-                    (project_id, record_id),
-                ).fetchone()
-                if binding is None or row is None:
-                    return False
-                raw = row["record_json"]
-                try:
-                    record = json.loads(raw or "{}")
-                except (TypeError, json.JSONDecodeError):
-                    return False
-                if (
-                    not isinstance(record, dict)
-                    or canonical_json(record) != raw
-                    or record.get("record_id") != record_id
-                    or record.get("content_type") != "path"
-                    or row["record_hash"] != binding[1]
-                    or record.get("record_hash") != binding[1]
-                    or sha256_bytes(raw.encode("utf-8")) != binding[2]
-                ):
-                    return False
-        return True
-
-    def _resolve_record_after_proof(
-        self,
-        db: Database,
-        conn,
-        project_id: str,
-        record_id: str,
-        *,
-        authority_service: Any | None = None,
-        choice_snapshot: dict[str, Any] | None = None,
-    ) -> dict[str, Any] | None:
-        """Return one exact canonical Path projection after clean-root proof."""
-        if not isinstance(record_id, str):
-            return None
-        feature_binding = None
-        if record_id in self.authorized_delegated_path_ids:
-            pass
-        elif ".feature." in record_id:
-            feature_binding = self._path_feature_binding(record_id)
-            parent_path_id = self._path_feature_parent_id(record_id)
-            if (
-                feature_binding is None
-                or parent_path_id is None
-                or parent_path_id != feature_binding[1]
-                or parent_path_id not in self.authorized_delegated_path_ids
-            ):
-                return None
-        else:
-            return None
-        if not self._validate_reopened_project(db, project_id, choice_snapshot=choice_snapshot):
-            return None
-        projects = ProjectStore(db)
-        projected = projects._resolve_locked_record_after_proof(
-            conn,
-            project_id,
-            record_id,
-            authority_service=authority_service,
-            authorized_delegated_path_ids=self.authorized_delegated_path_ids,
-        )
-        if projected is None:
-            return None
-        binding = feature_binding or self._binding(record_id)
-        if binding is None:
-            return None
-        expected_record_hash = binding[2] if feature_binding is not None else binding[3]
-        expected_canonical_sha256 = binding[3] if feature_binding is not None else binding[4]
-        if (
-            projected.get("record_id") != record_id
-            or projected.get("record_hash") != expected_record_hash
-            or sha256_bytes(canonical_json(projected).encode("utf-8")) != expected_canonical_sha256
-        ):
-            raise FoundryError(
-                "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                "The clean-import canonical Path projection differs from the authenticated creation proof.",
-                details={"project_id": project_id, "record_id": record_id},
-            )
-        return projected
 
 
 def _commit_lock(proposal_id: str) -> threading.RLock:
@@ -1329,8 +1112,6 @@ class RulesCausalStage2Service:
         typed_choice_snapshot_sha256: str,
         request_sha256: str | None = None,
         authorized_delegated_path_ids: Collection[str] | None = None,
-        phase: str,
-        candidate_identity: str | None,
         _server_authority: object | None = None,
     ) -> Iterator[None]:
         """Bind a private server execution scope without creating provenance.
@@ -1345,8 +1126,6 @@ class RulesCausalStage2Service:
                 "Initial creation evaluation requires the private server execution boundary.",
                 status_code=403,
             )
-        if phase not in {"scratch_compile", "finalization"}:
-            raise FoundryError("STAGE2_INITIAL_CREATION_SCOPE_INVALID", "The server creation phase is invalid.", status_code=409)
         raw_path_ids = tuple(authorized_delegated_path_ids or ())
         if any(
             not isinstance(path_id, str)
@@ -1367,272 +1146,12 @@ class RulesCausalStage2Service:
             typed_choice_snapshot_sha256=typed_choice_snapshot_sha256,
             request_sha256=request_sha256,
             authorized_delegated_path_ids=tuple(sorted(raw_path_ids)),
-            phase=phase,
-            candidate_identity=candidate_identity,
         )
         reset = _INITIAL_CREATION_EXECUTION.set(context)
         try:
             yield
         finally:
             _INITIAL_CREATION_EXECUTION.reset(reset)
-
-    def _issue_character_creation_path_authority_handoff(self) -> _CharacterCreationPathAuthorityHandoff:
-        """Mint the process-local Path proof while the private scope is live."""
-        context = _INITIAL_CREATION_EXECUTION.get()
-        if context is None or not context.authorized_delegated_path_ids or not context.request_sha256:
-            raise FoundryError(
-                "STAGE2_INITIAL_CREATION_HANDOFF_UNAVAILABLE",
-                "The clean-import Path authority handoff requires an authenticated initial-creation scope.",
-                status_code=409,
-            )
-        with self.db.connection() as conn:
-            authorized = self._validated_initial_creation_delegated_path_ids(
-                conn,
-                context.project_id,
-                context.authorized_delegated_path_ids[0],
-            )
-            expected_ids = frozenset(context.authorized_delegated_path_ids)
-            if authorized != expected_ids:
-                raise FoundryError(
-                    "STAGE2_INITIAL_CREATION_HANDOFF_INVALID",
-                    "The delegated Path authority no longer matches the authenticated creation request.",
-                    details={"project_id": context.project_id},
-                    status_code=409,
-                )
-            run_row = conn.execute(
-                "SELECT request_json FROM character_creation_runs WHERE run_id=? AND project_id=?",
-                (context.run_id, context.project_id),
-            ).fetchone()
-            project_row = conn.execute(
-                "SELECT revision,project_json,canonical_project_hash FROM projects WHERE project_id=?",
-                (context.project_id,),
-            ).fetchone()
-            if run_row is None or project_row is None:
-                raise FoundryError(
-                    "STAGE2_INITIAL_CREATION_HANDOFF_INVALID",
-                    "The authenticated creation run or project disappeared before clean import.",
-                    details={"project_id": context.project_id, "run_id": context.run_id},
-                    status_code=409,
-                )
-            try:
-                request = json.loads(run_row["request_json"] or "{}")
-                project_json = project_row["project_json"] or "{}"
-                project = json.loads(project_json)
-            except (TypeError, json.JSONDecodeError) as exc:
-                raise FoundryError(
-                    "STAGE2_INITIAL_CREATION_HANDOFF_INVALID",
-                    "The authenticated creation request or project is not canonical JSON.",
-                    details={"project_id": context.project_id},
-                    status_code=409,
-                ) from exc
-            if not isinstance(request, dict) or not isinstance(project, dict) or canonical_json(project) != project_json:
-                raise FoundryError(
-                    "STAGE2_INITIAL_CREATION_HANDOFF_INVALID",
-                    "The authenticated creation request or project is not canonical.",
-                    details={"project_id": context.project_id},
-                    status_code=409,
-                )
-            envelope = request.get("delegated_choice_envelope") or {}
-            content_lock = project.get("content_lock") or {}
-            event_stream = project.get("event_stream") or {}
-            if not isinstance(envelope, dict) or not isinstance(content_lock, dict) or not isinstance(event_stream, dict):
-                raise FoundryError(
-                    "STAGE2_INITIAL_CREATION_HANDOFF_INVALID",
-                    "The authenticated creation authority boundary is incomplete.",
-                    details={"project_id": context.project_id},
-                    status_code=409,
-                )
-            if (
-                project.get("project_id") != context.project_id
-                or content_lock.get("lock_hash") != context.content_lock_hash
-                or request.get("request_sha256") != context.request_sha256
-                or envelope.get("envelope_sha256") is None
-            ):
-                raise FoundryError(
-                    "STAGE2_INITIAL_CREATION_HANDOFF_INVALID",
-                    "The clean-import Path authority is not bound to the original request and content lock.",
-                    details={"project_id": context.project_id},
-                    status_code=409,
-            )
-            self.projects.project_lock_proof(conn, context.project_id)
-            referenced_path_ids: set[str] = set()
-            for event in self.projects.timeline(context.project_id):
-                subject = event.get("subject")
-                subject_record_id = subject.get("record_id") if isinstance(subject, dict) else None
-                if isinstance(subject_record_id, str) and subject_record_id.startswith("tianxia.path."):
-                    referenced_path_ids.add(subject_record_id)
-                advancement = event.get("advancement")
-                if not isinstance(advancement, dict):
-                    continue
-                calculation = advancement.get("calculation")
-                outputs = calculation.get("outputs") if isinstance(calculation, dict) else None
-                # A multi-Path (equal initial attainment) level event names one
-                # representative feature; every Path's native features at that
-                # level are event-referenced through native_path_progressions
-                # and need the same authenticated binding for a clean rebuild.
-                if advancement.get("kind") == "level_advance" and isinstance(outputs, dict):
-                    for entry in outputs.get("native_path_progressions") or []:
-                        if isinstance(entry, dict):
-                            referenced_path_ids.update(
-                                record_id
-                                for record_id in entry.get("automatic_feature_record_ids") or []
-                                if isinstance(record_id, str) and record_id.startswith("tianxia.path.")
-                            )
-                if advancement.get("kind") != "subpath_acquisition":
-                    continue
-                granted = outputs.get("granted_feature_record_ids") if isinstance(outputs, dict) else None
-                if isinstance(granted, list):
-                    referenced_path_ids.update(
-                        record_id
-                        for record_id in granted
-                        if isinstance(record_id, str) and record_id.startswith("tianxia.path.")
-                    )
-            path_bindings: list[tuple[str, str, str, str, str]] = []
-            for record_id in context.authorized_delegated_path_ids:
-                row = conn.execute(
-                    "SELECT record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
-                    (context.project_id, record_id),
-                ).fetchone()
-                if row is None:
-                    raise FoundryError(
-                        "STAGE2_INITIAL_CREATION_HANDOFF_INVALID",
-                        "A delegated Path is absent from the immutable project snapshot.",
-                        details={"project_id": context.project_id, "record_id": record_id},
-                        status_code=409,
-                    )
-                raw = row["record_json"]
-                try:
-                    snapshot_record = json.loads(raw or "{}")
-                except (TypeError, json.JSONDecodeError) as exc:
-                    raise FoundryError(
-                        "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                        "The delegated Path snapshot is not canonical JSON.",
-                        details={"project_id": context.project_id, "record_id": record_id},
-                        status_code=409,
-                    ) from exc
-                if (
-                    not isinstance(snapshot_record, dict)
-                    or canonical_json(snapshot_record) != raw
-                    or snapshot_record.get("record_id") != record_id
-                    or snapshot_record.get("content_type") != "path"
-                    or snapshot_record.get("record_hash") != row["record_hash"]
-                ):
-                    raise FoundryError(
-                        "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                        "The delegated Path snapshot does not match its immutable project binding.",
-                        details={"project_id": context.project_id, "record_id": record_id},
-                        status_code=409,
-                    )
-                projected = self._resolve_record_after_proof(conn, context.project_id, record_id)
-                if projected is None:
-                    raise FoundryError(
-                        "STAGE2_INITIAL_CREATION_HANDOFF_INVALID",
-                        "The authenticated delegated Path could not be projected from the immutable snapshot.",
-                        details={"project_id": context.project_id, "record_id": record_id},
-                        status_code=409,
-                    )
-                path_bindings.append(
-                    (
-                        record_id,
-                        str(row["record_hash"]),
-                        sha256_bytes(raw.encode("utf-8")),
-                        str(projected.get("record_hash") or ""),
-                        sha256_bytes(canonical_json(projected).encode("utf-8")),
-                    )
-                )
-            path_feature_bindings: list[tuple[str, str, str, str]] = []
-            for record_id in sorted(referenced_path_ids - expected_ids):
-                parent_path_id = _CharacterCreationPathAuthorityHandoff._path_feature_parent_id(record_id)
-                if ".feature." not in record_id or parent_path_id is None or parent_path_id not in expected_ids:
-                    raise FoundryError(
-                        "STAGE2_INITIAL_CREATION_HANDOFF_INVALID",
-                        "An event-referenced Path feature is malformed or outside the authenticated Path authority.",
-                        details={
-                            "project_id": context.project_id,
-                            "record_id": record_id,
-                            "parent_path_id": parent_path_id,
-                        },
-                        status_code=409,
-                    )
-                try:
-                    projected = self._resolve_record_after_proof(conn, context.project_id, record_id)
-                except FoundryError as exc:
-                    if exc.code == "PROJECT_LOCK_SNAPSHOT_MISMATCH":
-                        raise
-                    raise FoundryError(
-                        "STAGE2_INITIAL_CREATION_HANDOFF_INVALID",
-                        "An event-referenced Path feature could not be projected from the authenticated Path authority.",
-                        details={
-                            "project_id": context.project_id,
-                            "record_id": record_id,
-                            "parent_path_id": parent_path_id,
-                            "cause_code": exc.code,
-                        },
-                        status_code=409,
-                    ) from exc
-                if not isinstance(projected, dict) or projected.get("record_id") != record_id:
-                    raise FoundryError(
-                        "STAGE2_INITIAL_CREATION_HANDOFF_INVALID",
-                        "An event-referenced Path feature returned the wrong record identity.",
-                        details={
-                            "project_id": context.project_id,
-                            "record_id": record_id,
-                            "parent_path_id": parent_path_id,
-                        },
-                        status_code=409,
-                    )
-                projected_record_hash = projected.get("record_hash")
-                if not isinstance(projected_record_hash, str) or not projected_record_hash:
-                    raise FoundryError(
-                        "STAGE2_INITIAL_CREATION_HANDOFF_INVALID",
-                        "An event-referenced Path feature returned no projected record hash.",
-                        details={
-                            "project_id": context.project_id,
-                            "record_id": record_id,
-                            "parent_path_id": parent_path_id,
-                        },
-                        status_code=409,
-                    )
-                try:
-                    projected_canonical = canonical_json(projected)
-                except (TypeError, ValueError) as exc:
-                    raise FoundryError(
-                        "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                        "An event-referenced Path feature is not canonical JSON.",
-                        details={
-                            "project_id": context.project_id,
-                            "record_id": record_id,
-                            "parent_path_id": parent_path_id,
-                        },
-                        status_code=409,
-                    ) from exc
-                path_feature_bindings.append(
-                    (
-                        record_id,
-                        parent_path_id,
-                        projected_record_hash,
-                        sha256_bytes(projected_canonical.encode("utf-8")),
-                    )
-                )
-            return _CharacterCreationPathAuthorityHandoff(
-                _issuer=_INITIAL_CREATION_HANDOFF_ISSUER,
-                run_id=context.run_id,
-                project_id=context.project_id,
-                choice_snapshot_project_revision=context.starting_revision,
-                project_revision=int(project_row["revision"]),
-                project_canonical_hash=str(project_row["canonical_project_hash"] or canonical_project_hash(project)),
-                event_head_hash=event_stream.get("head_hash"),
-                content_lock_hash=context.content_lock_hash,
-                catalog_build_id=str(content_lock.get("catalog_build_id") or ""),
-                typed_choice_snapshot_sha256=context.typed_choice_snapshot_sha256,
-                request_sha256=context.request_sha256,
-                delegated_choice_envelope_sha256=str(envelope.get("envelope_sha256")),
-                authorized_delegated_path_ids=tuple(context.authorized_delegated_path_ids),
-                path_bindings=tuple(path_bindings),
-                path_feature_bindings=tuple(path_feature_bindings),
-                phase=context.phase,
-                candidate_identity=context.candidate_identity,
-            )
 
     def _validated_initial_creation_delegated_path_ids(
         self,
@@ -1673,8 +1192,6 @@ class RulesCausalStage2Service:
             context.typed_choice_snapshot_sha256,
             context.request_sha256,
             context.authorized_delegated_path_ids,
-            context.phase,
-            context.candidate_identity,
         )
         for cache in (commit_proof_cache, proof_cache):
             if cache is not None and proof_cache_key in cache:
@@ -1729,90 +1246,6 @@ class RulesCausalStage2Service:
             return None
         if _delegated_request_sha256(request) != context.request_sha256:
             return None
-        if context.phase == "scratch_compile":
-            if run_row["status"] not in {"WAITING_FOR_RESPONSE", "PREPARING_REQUEST", "READY_FOR_REVIEW", "NEEDS_REVIEW"} or context.candidate_identity is not None:
-                return None
-        else:
-            try:
-                quality = json.loads(run_row["quality_json"] or "{}")
-                candidate = json.loads(run_row["dry_run_json"] or "{}")
-            except (TypeError, json.JSONDecodeError):
-                return None
-            if not isinstance(quality, dict) or not isinstance(candidate, dict):
-                return None
-            # Keep the pre-finalization acceptance predicate unchanged.  A
-            # finalized run gets a separate, stricter proof below so a
-            # historical clean import cannot be treated as merely reviewable.
-            if quality.get("status") != "CLEAN" or not context.candidate_identity or candidate.get("candidate_identity") != context.candidate_identity:
-                return None
-            run_status = run_row["status"]
-            if run_status in {"READY_FOR_REVIEW", "NEEDS_REVIEW"}:
-                pass
-            elif run_status == "CLEAN_AND_FINALIZED":
-                # The finalized capability is historical evidence only.  It
-                # is accepted when the current project is still exactly the
-                # revision which was released and every persisted release
-                # proof agrees on one package identity.
-                if not isinstance(context.candidate_identity, str) or not context.candidate_identity:
-                    return None
-                if quality.get("candidate_identity") != context.candidate_identity:
-                    return None
-                if type(project_row["revision"]) is not int or type(run_row["final_revision"]) is not int or project_row["revision"] != run_row["final_revision"]:
-                    return None
-
-                commit_raw = run_row["commit_json"]
-                output_raw = run_row["output_json"]
-                if not isinstance(commit_raw, str) or not isinstance(output_raw, str):
-                    return None
-                try:
-                    commit = json.loads(commit_raw)
-                    output = json.loads(output_raw)
-                except (TypeError, json.JSONDecodeError):
-                    return None
-                if (
-                    not isinstance(commit, dict)
-                    or canonical_json(commit) != commit_raw
-                    or not isinstance(output, dict)
-                    or canonical_json(output) != output_raw
-                    or commit.get("schema") != "TianxiaFoundry.CharacterCreationCanonicalCommit.v2"
-                    or commit.get("approved_candidate_identity") != context.candidate_identity
-                    or commit.get("typed_choice_snapshot_sha256") != context.typed_choice_snapshot_sha256
-                    or not isinstance(commit.get("outputs"), dict)
-                ):
-                    return None
-                portable = output.get("portable_character")
-                if not isinstance(portable, dict):
-                    return None
-                if commit["outputs"].get("portable_character") != sha256_json(portable):
-                    return None
-                package_sha256 = portable.get("package_sha256")
-                if not isinstance(package_sha256, str) or re.fullmatch(r"[0-9a-f]{64}", package_sha256) is None:
-                    return None
-                audit = portable.get("audit")
-                registration = portable.get("registration")
-                clean_import = portable.get("clean_import")
-                if not isinstance(audit, dict) or not isinstance(registration, dict) or not isinstance(clean_import, dict):
-                    return None
-                first = clean_import.get("first")
-                second = clean_import.get("second")
-                if not isinstance(first, dict) or not isinstance(second, dict):
-                    return None
-                if (
-                    audit.get("sha256") != package_sha256
-                    or audit.get("valid") is not True
-                    or registration.get("package_sha256") != package_sha256
-                    or first.get("package_sha256") != package_sha256
-                    or first.get("status") != "IMPORTED"
-                    or first.get("imported") is not True
-                    or first.get("project_id") != context.project_id
-                    or second.get("package_sha256") != package_sha256
-                    or second.get("status") != "ALREADY_INSTALLED_IDENTICAL"
-                    or second.get("imported") is not False
-                    or second.get("project_id") != context.project_id
-                ):
-                    return None
-            else:
-                return None
         binding = envelope.get("binding") or {}
         prompt = request.get("stage1_prompt") or {}
         if (
@@ -1884,8 +1317,7 @@ class RulesCausalStage2Service:
         context = _INITIAL_CREATION_EXECUTION.get()
         if context is None or not context.authorized_delegated_path_ids:
             return None
-        # This verifies run, request hash, frozen envelope, project/revision,
-        # phase and (for finalization/import) the exact candidate receipts.
+        # This verifies run, request hash, frozen envelope and project/revision.
         authorized = self._validated_initial_creation_delegated_path_ids(
             conn, project_id, context.authorized_delegated_path_ids[0],
         )
@@ -1920,12 +1352,9 @@ class RulesCausalStage2Service:
         authority_service: Any | None = None,
     ) -> dict[str, Any] | None:
         """Resolve records through private request or committed event authority."""
-        authorized = self._validated_initial_creation_delegated_path_ids(conn, project_id, record_id)
         kwargs: dict[str, Any] = {}
         if authority_service is not None:
             kwargs["authority_service"] = authority_service
-        if authorized is not None:
-            kwargs["authorized_delegated_path_ids"] = authorized
         if isinstance(record_id, str) and record_id.startswith("METHOD-"):
             version = self._validated_initial_method_version(conn, project_id, record_id)
             if version is not None:
@@ -1977,22 +1406,7 @@ class RulesCausalStage2Service:
                 "The record does not match its source and authenticated version selection.",
                 details={"project_id": project_id, "record_id": record_id}, status_code=409,
             )
-        if not isinstance(record_id, str) or not record_id.startswith("tianxia.path."):
-            self.projects._assert_snapshot_record(conn, project_id, record)
-            return
-
-        authorized = self._validated_initial_creation_delegated_path_ids(conn, project_id, record_id)
-        if authorized is None:
-            self.projects._assert_snapshot_record(conn, project_id, record)
-            return
-
-        expected = self._resolve_record_after_proof(conn, project_id, record_id)
-        if expected is None or canonical_json(expected) != canonical_json(record):
-            raise FoundryError(
-                "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                "A committed event references bytes outside the immutable project record snapshot.",
-                details={"project_id": project_id, "record_id": record_id},
-            )
+        self.projects._assert_snapshot_record(conn, project_id, record)
 
     def _trusted_initial_talent_selection(
         self,
@@ -2023,19 +1437,6 @@ class RulesCausalStage2Service:
             or project.get("content_lock", {}).get("lock_hash") != context.content_lock_hash
         ):
             return False
-        if context.phase == "scratch_compile":
-            if run_row["status"] not in {"WAITING_FOR_RESPONSE", "PREPARING_REQUEST", "NEEDS_REVIEW"} or context.candidate_identity is not None:
-                return False
-        else:
-            quality = json.loads(run_row["quality_json"] or "{}")
-            candidate = json.loads(run_row["dry_run_json"] or "{}")
-            if (
-                run_row["status"] not in {"READY_FOR_REVIEW", "NEEDS_REVIEW"}
-                or quality.get("status") != "CLEAN"
-                or not context.candidate_identity
-                or candidate.get("candidate_identity") != context.candidate_identity
-            ):
-                return False
         grant_plan = committed_catalog_grant_plan(project)
         if not isinstance(grant_plan, dict) or grant_plan.get("schema") != "TianxiaFactory.CanonicalGrantPlan.v1":
             return False
@@ -2063,7 +1464,7 @@ class RulesCausalStage2Service:
         """Return the sealed R4 contract only inside trusted initial creation."""
 
         context = _INITIAL_CREATION_EXECUTION.get()
-        if context is None or context.project_id != project_id or context.phase not in {"scratch_compile", "finalization"}:
+        if context is None or context.project_id != project_id:
             return None
         row = conn.execute(
             "SELECT request_json FROM character_creation_runs WHERE run_id=? AND project_id=?",
@@ -3076,7 +2477,7 @@ class RulesCausalStage2Service:
         acquisition_input = (parameters or {}).get("forging_acquisition") if isinstance(parameters, Mapping) else None
         creation_context = _INITIAL_CREATION_EXECUTION.get()
         creator_policy_active = False
-        if creation_context is not None and creation_context.project_id == project_id and creation_context.phase in {"scratch_compile", "finalization"} and conn is not None:
+        if creation_context is not None and creation_context.project_id == project_id and conn is not None:
             try:
                 run_row = conn.execute(
                     "SELECT request_json FROM character_creation_runs WHERE run_id=? AND project_id=?",
@@ -3668,7 +3069,7 @@ class RulesCausalStage2Service:
     def _creator_proof_policy_active(self, conn, project_id: str) -> bool:
         """True inside a trusted creation compile whose request carries the v2 server nonce."""
         creation_context = _INITIAL_CREATION_EXECUTION.get()
-        if creation_context is None or creation_context.project_id != project_id or creation_context.phase not in {"scratch_compile", "finalization"} or conn is None:
+        if creation_context is None or creation_context.project_id != project_id or conn is None:
             return False
         try:
             run_row = conn.execute(
@@ -5366,7 +4767,7 @@ class RulesCausalStage2Service:
             actual_immortal_arts = len(state.get("immortal_arts", [])) if isinstance(state.get("immortal_arts"), list) else 0
             if actual_immortal_arts < 1 and not causally_none("immortal_arts"):
                 blockers.append(_block("IMMORTAL_ARTS_RESOLUTION_REQUIRED", "/final_state/immortal_arts", "A complete character at Nascent Soul or above requires a causal Immortal Art acquisition or a current causal typed-none resolution.", required=1, actual=actual_immortal_arts))
-            # Core Rules Reference §17.6 / opening rules Step 7 (owner ruling
+            # Immortal Art construction, Step 7 (owner ruling
             # 2026-09-11): the tier Mandate Threshold caps the refined count.
             tier = immortal_art_tier_for_cl(target_cl)
             ceiling = immortal_art_count_ceiling(target_cl)
@@ -5706,14 +5107,8 @@ class RulesCausalStage2Service:
                 ("typed_choice_snapshot_sha256", context.typed_choice_snapshot_sha256),
                 ("request_sha256", context.request_sha256),
                 ("authorized_delegated_path_ids", context.authorized_delegated_path_ids),
-                ("phase", context.phase),
-                ("candidate_identity", context.candidate_identity),
             )
-            run_fields = (
-                _STAGE2_RUN_FINAL_BINDING_FIELDS
-                if context.phase != "scratch_compile"
-                else _STAGE2_RUN_SCRATCH_BINDING_FIELDS
-            )
+            run_fields = _STAGE2_RUN_BINDING_FIELDS
             run_row = conn.execute(
                 "SELECT " + ",".join(run_fields) +
                 " FROM character_creation_runs WHERE run_id=? AND project_id=?",
@@ -8853,8 +8248,6 @@ class Stage2AdvancementService(LegacyStage2AdvancementService):
     def _trusted_character_creation_scope(self, **kwargs: Any):
         return self.hf1._trusted_character_creation_scope(**kwargs)
 
-    def _issue_character_creation_path_authority_handoff(self) -> _CharacterCreationPathAuthorityHandoff:
-        return self.hf1._issue_character_creation_path_authority_handoff()
 
     def _resolve_record_after_proof(
         self,

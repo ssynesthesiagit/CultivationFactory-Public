@@ -360,9 +360,6 @@ vm.createContext(sandbox);
 for (const file of ["aspect_talent_logic.js", "sheet_view_model.js", "complete_request_save.js", "character_search.js"]) {
   vm.runInContext(readStatic(file), sandbox, {filename: file});
 }
-// The permissive stub does not parse HTML select options; seed the one option
-// read by the existing manual-lineage initializer before loading app.js.
-documentStub.getElementById("guidedManualLineageTrainingTypes").options = [{selected: false}];
 vm.runInContext(readStatic("app.js"), sandbox, {filename: "app.js"});
 
 test("app.js top-level wiring executes under the DOM stub", () => {
@@ -1371,7 +1368,6 @@ test("opening a library character loads its Cultivation panel", async () => {
     if (url === "/api/characters") return [];
     if (url === `/api/characters/${SCRATCH_ID}/sheet`) return sheetPayload();
     if (url === `/api/characters/${SCRATCH_ID}/factory-workspace/view`) return {available: false};
-    if (url === `/api/characters/${SCRATCH_ID}/factory-workspace/final-character/preview`) return {available: false};
     if (url === `/api/projects/${SCRATCH_ID}`) return project;
     if (url === `/api/projects/${SCRATCH_ID}/character-creation/preference`) return {};
     if (url === `/api/projects/${SCRATCH_ID}/read-models`) return {};

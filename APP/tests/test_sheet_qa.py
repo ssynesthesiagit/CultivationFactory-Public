@@ -9,6 +9,7 @@ import pytest
 from character_sheet.build_provenance import component_purpose, present_build_provenance
 from character_sheet.current_rules import overlay_owner_current_rules
 from combat.tabletop import sheet_library
+from factory_authoring.record_display import OLDER_VERSION_LINE
 from tools.sheet_qa import audit_character, browser_capture, library_entries, main
 
 
@@ -38,15 +39,60 @@ def test_owner_sheet_library_excludes_grant_keeps_concrete_choice_and_fitting_ru
     assert sheet == sealed
 
 
-def test_factory_overlay_retains_sealed_provenance_and_is_idempotent():
-    sheet = fixture_sheet(); sealed = deepcopy(sheet)
-    overlay = lambda s: overlay_owner_current_rules(s,
-        authenticated_rules_block=lambda s,r: ("", ""), factory_root=lambda: None)
-    display = overlay(sheet)
-    assert display["selected_record_sections"]["aspect_automatic_components"] == sealed["selected_record_sections"]["aspect_automatic_components"]
-    assert "build_provenance" not in display
-    assert sheet == sealed and overlay(display) == display
+def test_overlay_gives_todays_text_by_record_id_and_is_idempotent():
+    """A saved character reads today's rules; a record the game no longer has keeps its name and says so."""
+    sheet = fixture_sheet()
+    rows = sheet["selected_record_sections"]
+    rows["aspects"].append({"record_id": "tianxia.aspect.air", "display_name": "Way of Air", "full_description": "Way of Air"})
+    rows["background_origin"] = [
+        {"record_id": "tianxia.background.abandoned_orphan", "display_name": "Abandoned Orphan", "full_description": "old"},
+        {"record_id": "tianxia.origin_insight.street_hardened", "display_name": "Street-Hardened", "full_description": "old"}]
+    sealed = deepcopy(sheet)
+    display = overlay_owner_current_rules(sheet)
+    shown = {row["record_id"]: row for kind in display["selected_record_sections"].values() for row in kind}
+    assert "Fitted Armor" in shown["EQUIPMENT_BASE_ARMAMENTS_TRAINING"]["full_description"]
+    assert "Dao Profile" in shown["tianxia.aspect.air"]["full_description"]
+    assert shown["tianxia.aspect.air"]["one_line_description"][:1] not in ("", "#", "|")
+    assert "Sleight of Hand" in shown["tianxia.background.abandoned_orphan"]["full_description"]
+    assert "Initiative" in shown["tianxia.origin_insight.street_hardened"]["full_description"]
+    assert shown["chosen-talent"]["display_name"] == "Reinforced Robes"
+    assert shown["chosen-talent"]["full_description"] == OLDER_VERSION_LINE
+    assert sheet == sealed and overlay_owner_current_rules(display) == display
     assert present_build_provenance(json.loads(json.dumps(display))) == display
+
+
+def test_table_sheet_opens_a_character_with_an_art_saved_under_older_names(tmp_path, monkeypatch):
+    """Characters made before the Aspect rename have such a Forged Technique; their sheet answered with an error."""
+    import zipfile
+
+    from character_creation.constructed_arts.records import FORGED_TECHNIQUE_PACK_ID
+    from combat.gate5_service import CombatService
+    from combat.tabletop_service import TabletopService
+    from contracts.canonical import canonical_record_hash
+    from portable_character.service import PROJECT_MEMBER
+    from tests.ac_sheet_support import ROOT, AXE, _kit, _sheet
+
+    technique = {"schema": "TianxiaFoundry.ForgedTechnique.v1", "name": "Old Needle", "action_type": "action",
+                 "primary_sphere_effect": {"talent_id": "TAL_GONE"}}
+    record = {"record_id": "tianxia.constructed.forged_technique.old",
+              "content_binding": {"pack_id": FORGED_TECHNIQUE_PACK_ID},
+              "compatibility": {"factory": {"constructed_art": {"kind": "forged_technique", "technique": technique}}}}
+    record["record_hash"] = canonical_record_hash(record)
+    sheet = _sheet(_kit(AXE), strength=16, dex=12)
+    sheet.setdefault("selected_record_sections", {})["talents"] = []
+    sheet["forged_techniques"] = [{**technique, "record_id": record["record_id"], "record_hash": record["record_hash"]}]
+    project = tmp_path / "project.zip"
+    with zipfile.ZipFile(project, "w") as archive:
+        archive.writestr("locked-records.json", json.dumps([record]))
+    package = tmp_path / "current.zip"
+    with zipfile.ZipFile(package, "w") as archive:
+        archive.write(project, PROJECT_MEMBER)
+    combat = CombatService(ROOT, tmp_path)
+    monkeypatch.setattr(combat, "_factory_owner_sheet", lambda _pid: deepcopy(sheet))
+    monkeypatch.setattr(combat, "require_factory_character", lambda _pid: package)
+    result = TabletopService(combat, tmp_path).sheet("0badc0de-0000-4000-8000-000000000190")
+    rows = {r.get("name"): r for _, r in library_entries(result["library"])}
+    assert rows["Old Needle"]["text"] == OLDER_VERSION_LINE
 
 
 def test_table_service_sheet_retains_fight_compilation_and_reload(tmp_path, monkeypatch):
