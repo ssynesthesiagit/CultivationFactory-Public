@@ -1,0 +1,30 @@
+{
+  "base_commit": "10a610670f31acafa4a00a259b2a40b7131a5ecc",
+  "candidate_tree": "b946c25be8787e2bc648bd15f016bfdb86abdc8c",
+  "file_count": 106,
+  "added_lines": 1785,
+  "removed_lines": 4244,
+  "net_removed_lines": 2459,
+  "by_area": {
+    "other": {
+      "added": 195,
+      "removed": 337,
+      "files": 19
+    },
+    "runtime": {
+      "added": 348,
+      "removed": 1384,
+      "files": 21
+    },
+    "frontend": {
+      "added": 217,
+      "removed": 126,
+      "files": 10
+    },
+    "tests": {
+      "added": 1025,
+      "removed": 2397,
+      "files": 56
+    }
+  }
+}

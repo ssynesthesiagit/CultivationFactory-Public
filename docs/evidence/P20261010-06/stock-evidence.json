@@ -1,0 +1,414 @@
+{
+  "schema": "P20261010-06.frozen-stock-evidence.v1",
+  "status": "PASS",
+  "baseline_commit": "10a610670f31acafa4a00a259b2a40b7131a5ecc",
+  "candidate_commit": "1ecd490de8edc8d0e4e970c2378e36ca12851e96",
+  "candidate_tree": "b946c25be8787e2bc648bd15f016bfdb86abdc8c",
+  "candidate_APP_files_verified_before_and_after": 4184,
+  "candidate_source_stable": true,
+  "case_count": 6,
+  "equal_count": 6,
+  "comparison": {
+    "differences": {},
+    "equal_cases": [
+      "GATE4-AN-1",
+      "GATE4-LEE",
+      "GATE4-TEST",
+      "LOCK5-A",
+      "LOCK5-B",
+      "LOCK5-C"
+    ],
+    "left_comparison_sha256": "6d04e3b500f8184b0398e19163be1cee519baf20aebe66c44fb050a075a2825d",
+    "right_comparison_sha256": "6d04e3b500f8184b0398e19163be1cee519baf20aebe66c44fb050a075a2825d",
+    "status": "PASS"
+  },
+  "source_files_changed_during_commands": {
+    "base": [],
+    "final": [],
+    "compare-final": []
+  },
+  "totals_per_run": {
+    "base": {
+      "decisions": 366,
+      "choice_boundaries": 366,
+      "candidate_entries": 35510,
+      "commit_batches": 366,
+      "events": 1559,
+      "rolls": 224,
+      "summons": 0,
+      "zones": 10
+    },
+    "final": {
+      "decisions": 366,
+      "choice_boundaries": 366,
+      "candidate_entries": 35510,
+      "commit_batches": 366,
+      "events": 1559,
+      "rolls": 224,
+      "summons": 0,
+      "zones": 10
+    }
+  },
+  "file_sha256": {
+    "base-capture.json": "d9553e87bebdc7302bf179d96ed0ad7aba21e040582fba34caf4be87ca39ce0d",
+    "final-capture.json": "09c8f0be77385f14618cd2c83132e42f65743e9ded8abb5b71d5385efd2af2c9",
+    "stock-final-comparison.json": "4c77c3643615a22730441f898c9130bd2546058b08a6e111e0e6190567243dc9",
+    "stock-baseline-files.json": "bfe193cddb9706f14ef1375b1c4660a1d63ddc8e6035aa60d293989ee1054225",
+    "stock-final-files-before.json": "784468dccd55c1bea146a148be8751ff1aee2b2ec954393222684030fd5f26e4",
+    "stock-final-files-after.json": "784468dccd55c1bea146a148be8751ff1aee2b2ec954393222684030fd5f26e4"
+  },
+  "commands": {
+    "base": {
+      "mode": "base",
+      "command": [
+        "/workspace/scratch/dc9185def22e/CultivationFactory/.venv/bin/python",
+        "-u",
+        "tests/paid_relocation_compat_capture.py",
+        "stock",
+        "--data",
+        "/workspace/scratch/dc9185def22e/CultivationFactory/.job-evidence/stock-base-data",
+        "--output",
+        "/workspace/scratch/dc9185def22e/CultivationFactory/.job-evidence/base-capture.json"
+      ],
+      "cwd": "/workspace/scratch/dc9185def22e/CultivationFactory/.job-tools/stock-base/APP",
+      "started_utc": "2026-10-10T18:35:28.003920+00:00",
+      "python_version": "Python 3.12.14",
+      "environment_changes": {
+        "PYTHONPATH": "removed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "source_sha256_before": {
+        "tests/paid_relocation_compat_capture.py": "2c069bbe219f48422c1515a8b50fff5a6b286c448fc5453f458086a5bbd156c5",
+        "tests/test_save_reload_equivalence.py": "232c79acd24829c2c8ab9933731abe8b90b3315dd5fcbf0063f2861297bf6764",
+        "tests/h1_support.py": "d7cdbf1ea147a0d12fbc84a10f30e2368499cc850576a997d6ebfd17d6afd540",
+        "combat/gate2_engine.py": "c54eb7034fe851a1d36041dc3a310279af742355c6772969296687b53bc9e875",
+        "combat/gate4_controller.py": "27c6955e96e53ba25fb4a8c04d235da0e80d582692d0b1c6fb746c454ac98370",
+        "combat/gate4_persistence.py": "08af80bcca5f04b9b1fb8a4c2dc003cdb0ec89bb6fcc38839fde7094d9ad45ee",
+        "combat/gate3_storage.py": "6d0ec7b66ae2c16b6af8654004980adf4b6fa4dbf402c5522d652811726e6427",
+        "combat/gate5_service.py": "d74399988323f73095edc53145a82e7ad50f5cdd61ca837c3da3e61aae9446d8"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-10-10T18:40:28.434783+00:00",
+      "source_sha256_after": {
+        "tests/paid_relocation_compat_capture.py": "2c069bbe219f48422c1515a8b50fff5a6b286c448fc5453f458086a5bbd156c5",
+        "tests/test_save_reload_equivalence.py": "232c79acd24829c2c8ab9933731abe8b90b3315dd5fcbf0063f2861297bf6764",
+        "tests/h1_support.py": "d7cdbf1ea147a0d12fbc84a10f30e2368499cc850576a997d6ebfd17d6afd540",
+        "combat/gate2_engine.py": "c54eb7034fe851a1d36041dc3a310279af742355c6772969296687b53bc9e875",
+        "combat/gate4_controller.py": "27c6955e96e53ba25fb4a8c04d235da0e80d582692d0b1c6fb746c454ac98370",
+        "combat/gate4_persistence.py": "08af80bcca5f04b9b1fb8a4c2dc003cdb0ec89bb6fcc38839fde7094d9ad45ee",
+        "combat/gate3_storage.py": "6d0ec7b66ae2c16b6af8654004980adf4b6fa4dbf402c5522d652811726e6427",
+        "combat/gate5_service.py": "d74399988323f73095edc53145a82e7ad50f5cdd61ca837c3da3e61aae9446d8"
+      },
+      "log_sha256": "e972c7272307641c0055713532b6b9f19d3311de9127a82462398d0d08942a43",
+      "capture_sha256": "d9553e87bebdc7302bf179d96ed0ad7aba21e040582fba34caf4be87ca39ce0d",
+      "capture_bytes": 4127404,
+      "case_names": [
+        "GATE4-AN-1",
+        "GATE4-LEE",
+        "GATE4-TEST",
+        "LOCK5-A",
+        "LOCK5-B",
+        "LOCK5-C"
+      ],
+      "case_count": 6
+    },
+    "final": {
+      "mode": "final",
+      "command": [
+        "/workspace/scratch/dc9185def22e/CultivationFactory/.venv/bin/python",
+        "-u",
+        "tests/paid_relocation_compat_capture.py",
+        "stock",
+        "--data",
+        "/workspace/scratch/dc9185def22e/CultivationFactory/.job-evidence/stock-final-data",
+        "--output",
+        "/workspace/scratch/dc9185def22e/CultivationFactory/.job-evidence/final-capture.json"
+      ],
+      "cwd": "/workspace/scratch/dc9185def22e/CultivationFactory/.job-tools/candidate/APP",
+      "started_utc": "2026-10-10T18:46:23.771171+00:00",
+      "python_version": "Python 3.12.14",
+      "environment_changes": {
+        "PYTHONPATH": "removed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "source_sha256_before": {
+        "tests/paid_relocation_compat_capture.py": "b18b69910f4d6bc6e73c86ec468a97fa42bc03fdfdc88024e9fe671a51b772d7",
+        "tests/test_save_reload_equivalence.py": "03c8ad645bf6154f01ab53efefc54b16d8f252a935273797194a2f045f9b45fc",
+        "tests/h1_support.py": "d7cdbf1ea147a0d12fbc84a10f30e2368499cc850576a997d6ebfd17d6afd540",
+        "combat/gate2_engine.py": "c54eb7034fe851a1d36041dc3a310279af742355c6772969296687b53bc9e875",
+        "combat/gate4_controller.py": "27c6955e96e53ba25fb4a8c04d235da0e80d582692d0b1c6fb746c454ac98370",
+        "combat/gate4_persistence.py": "32852dc7518f9fa35bae38a5ad6836d1549321d34d3a5424f7f32cbbb1148ce6",
+        "combat/gate3_storage.py": "4463aacd57a3f3d29a51cb856bf160f3e8521bcb4da9d18ede6afb69794f0cda",
+        "combat/gate5_service.py": "22f222ca9417d7d51a468fd61bbc14633b579fb2e0ff6404865693b44ef6179d"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-10-10T18:48:18.594385+00:00",
+      "source_sha256_after": {
+        "tests/paid_relocation_compat_capture.py": "b18b69910f4d6bc6e73c86ec468a97fa42bc03fdfdc88024e9fe671a51b772d7",
+        "tests/test_save_reload_equivalence.py": "03c8ad645bf6154f01ab53efefc54b16d8f252a935273797194a2f045f9b45fc",
+        "tests/h1_support.py": "d7cdbf1ea147a0d12fbc84a10f30e2368499cc850576a997d6ebfd17d6afd540",
+        "combat/gate2_engine.py": "c54eb7034fe851a1d36041dc3a310279af742355c6772969296687b53bc9e875",
+        "combat/gate4_controller.py": "27c6955e96e53ba25fb4a8c04d235da0e80d582692d0b1c6fb746c454ac98370",
+        "combat/gate4_persistence.py": "32852dc7518f9fa35bae38a5ad6836d1549321d34d3a5424f7f32cbbb1148ce6",
+        "combat/gate3_storage.py": "4463aacd57a3f3d29a51cb856bf160f3e8521bcb4da9d18ede6afb69794f0cda",
+        "combat/gate5_service.py": "22f222ca9417d7d51a468fd61bbc14633b579fb2e0ff6404865693b44ef6179d"
+      },
+      "log_sha256": "e972c7272307641c0055713532b6b9f19d3311de9127a82462398d0d08942a43",
+      "capture_sha256": "09c8f0be77385f14618cd2c83132e42f65743e9ded8abb5b71d5385efd2af2c9",
+      "capture_bytes": 4127410,
+      "case_names": [
+        "GATE4-AN-1",
+        "GATE4-LEE",
+        "GATE4-TEST",
+        "LOCK5-A",
+        "LOCK5-B",
+        "LOCK5-C"
+      ],
+      "case_count": 6
+    },
+    "compare-final": {
+      "mode": "compare-final",
+      "command": [
+        "/workspace/scratch/dc9185def22e/CultivationFactory/.venv/bin/python",
+        "-u",
+        "tests/paid_relocation_compat_capture.py",
+        "compare",
+        "--left",
+        "/workspace/scratch/dc9185def22e/CultivationFactory/.job-evidence/base-capture.json",
+        "--right",
+        "/workspace/scratch/dc9185def22e/CultivationFactory/.job-evidence/final-capture.json",
+        "--output",
+        "/workspace/scratch/dc9185def22e/CultivationFactory/.job-evidence/stock-final-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/dc9185def22e/CultivationFactory/.job-tools/stock-base/APP",
+      "started_utc": "2026-10-10T18:49:00.282722+00:00",
+      "python_version": "Python 3.12.14",
+      "environment_changes": {
+        "PYTHONPATH": "removed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "source_sha256_before": {
+        "tests/paid_relocation_compat_capture.py": "2c069bbe219f48422c1515a8b50fff5a6b286c448fc5453f458086a5bbd156c5",
+        "tests/test_save_reload_equivalence.py": "232c79acd24829c2c8ab9933731abe8b90b3315dd5fcbf0063f2861297bf6764",
+        "tests/h1_support.py": "d7cdbf1ea147a0d12fbc84a10f30e2368499cc850576a997d6ebfd17d6afd540",
+        "combat/gate2_engine.py": "c54eb7034fe851a1d36041dc3a310279af742355c6772969296687b53bc9e875",
+        "combat/gate4_controller.py": "27c6955e96e53ba25fb4a8c04d235da0e80d582692d0b1c6fb746c454ac98370",
+        "combat/gate4_persistence.py": "08af80bcca5f04b9b1fb8a4c2dc003cdb0ec89bb6fcc38839fde7094d9ad45ee",
+        "combat/gate3_storage.py": "6d0ec7b66ae2c16b6af8654004980adf4b6fa4dbf402c5522d652811726e6427",
+        "combat/gate5_service.py": "d74399988323f73095edc53145a82e7ad50f5cdd61ca837c3da3e61aae9446d8"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-10-10T18:49:02.797546+00:00",
+      "source_sha256_after": {
+        "tests/paid_relocation_compat_capture.py": "2c069bbe219f48422c1515a8b50fff5a6b286c448fc5453f458086a5bbd156c5",
+        "tests/test_save_reload_equivalence.py": "232c79acd24829c2c8ab9933731abe8b90b3315dd5fcbf0063f2861297bf6764",
+        "tests/h1_support.py": "d7cdbf1ea147a0d12fbc84a10f30e2368499cc850576a997d6ebfd17d6afd540",
+        "combat/gate2_engine.py": "c54eb7034fe851a1d36041dc3a310279af742355c6772969296687b53bc9e875",
+        "combat/gate4_controller.py": "27c6955e96e53ba25fb4a8c04d235da0e80d582692d0b1c6fb746c454ac98370",
+        "combat/gate4_persistence.py": "08af80bcca5f04b9b1fb8a4c2dc003cdb0ec89bb6fcc38839fde7094d9ad45ee",
+        "combat/gate3_storage.py": "6d0ec7b66ae2c16b6af8654004980adf4b6fa4dbf402c5522d652811726e6427",
+        "combat/gate5_service.py": "d74399988323f73095edc53145a82e7ad50f5cdd61ca837c3da3e61aae9446d8"
+      },
+      "log_sha256": "4c77c3643615a22730441f898c9130bd2546058b08a6e111e0e6190567243dc9",
+      "capture_sha256": "4c77c3643615a22730441f898c9130bd2546058b08a6e111e0e6190567243dc9",
+      "capture_bytes": 304,
+      "case_names": [
+        "GATE4-AN-1",
+        "GATE4-LEE",
+        "GATE4-TEST",
+        "LOCK5-A",
+        "LOCK5-B",
+        "LOCK5-C"
+      ],
+      "case_count": 6
+    }
+  },
+  "cases": [
+    {
+      "seed": "LOCK5-A",
+      "equal": true,
+      "base_comparison_sha256": "ae70fc8817350bf616f4b5e7252190f2a5b38e259d95537a53ee886c494778d5",
+      "final_comparison_sha256": "ae70fc8817350bf616f4b5e7252190f2a5b38e259d95537a53ee886c494778d5",
+      "base_counts": {
+        "decisions": 67,
+        "choice_boundaries": 67,
+        "candidate_entries": 5950,
+        "commit_batches": 67,
+        "events": 266,
+        "rolls": 29,
+        "summons": 0,
+        "zones": 2
+      },
+      "final_counts": {
+        "decisions": 67,
+        "choice_boundaries": 67,
+        "candidate_entries": 5950,
+        "commit_batches": 67,
+        "events": 266,
+        "rolls": 29,
+        "summons": 0,
+        "zones": 2
+      },
+      "base_verify": "PASS",
+      "final_verify": "PASS",
+      "base_replay": "PASS",
+      "final_replay": "PASS",
+      "round_limit": 3
+    },
+    {
+      "seed": "LOCK5-B",
+      "equal": true,
+      "base_comparison_sha256": "83f7c07b645aa03d055c6c51b4875c63041d6f8d77d795ecd9a3a9a2af24f673",
+      "final_comparison_sha256": "83f7c07b645aa03d055c6c51b4875c63041d6f8d77d795ecd9a3a9a2af24f673",
+      "base_counts": {
+        "decisions": 66,
+        "choice_boundaries": 66,
+        "candidate_entries": 5609,
+        "commit_batches": 66,
+        "events": 258,
+        "rolls": 26,
+        "summons": 0,
+        "zones": 2
+      },
+      "final_counts": {
+        "decisions": 66,
+        "choice_boundaries": 66,
+        "candidate_entries": 5609,
+        "commit_batches": 66,
+        "events": 258,
+        "rolls": 26,
+        "summons": 0,
+        "zones": 2
+      },
+      "base_verify": "PASS",
+      "final_verify": "PASS",
+      "base_replay": "PASS",
+      "final_replay": "PASS",
+      "round_limit": 3
+    },
+    {
+      "seed": "LOCK5-C",
+      "equal": true,
+      "base_comparison_sha256": "8701620a623fc0a09d1f15e385cea8ade5127a70450c11c3bfd0a4987897dbd1",
+      "final_comparison_sha256": "8701620a623fc0a09d1f15e385cea8ade5127a70450c11c3bfd0a4987897dbd1",
+      "base_counts": {
+        "decisions": 66,
+        "choice_boundaries": 66,
+        "candidate_entries": 5399,
+        "commit_batches": 66,
+        "events": 306,
+        "rolls": 42,
+        "summons": 0,
+        "zones": 2
+      },
+      "final_counts": {
+        "decisions": 66,
+        "choice_boundaries": 66,
+        "candidate_entries": 5399,
+        "commit_batches": 66,
+        "events": 306,
+        "rolls": 42,
+        "summons": 0,
+        "zones": 2
+      },
+      "base_verify": "PASS",
+      "final_verify": "PASS",
+      "base_replay": "PASS",
+      "final_replay": "PASS",
+      "round_limit": 3
+    },
+    {
+      "seed": "GATE4-TEST",
+      "equal": true,
+      "base_comparison_sha256": "d760a15963d25f72b15f1ddf37a71aec556df53639d8fa73c5fb25238c7bba9d",
+      "final_comparison_sha256": "d760a15963d25f72b15f1ddf37a71aec556df53639d8fa73c5fb25238c7bba9d",
+      "base_counts": {
+        "decisions": 56,
+        "choice_boundaries": 56,
+        "candidate_entries": 5027,
+        "commit_batches": 56,
+        "events": 244,
+        "rolls": 37,
+        "summons": 0,
+        "zones": 2
+      },
+      "final_counts": {
+        "decisions": 56,
+        "choice_boundaries": 56,
+        "candidate_entries": 5027,
+        "commit_batches": 56,
+        "events": 244,
+        "rolls": 37,
+        "summons": 0,
+        "zones": 2
+      },
+      "base_verify": "PASS",
+      "final_verify": "PASS",
+      "base_replay": "PASS",
+      "final_replay": "PASS",
+      "round_limit": 3
+    },
+    {
+      "seed": "GATE4-AN-1",
+      "equal": true,
+      "base_comparison_sha256": "406a6db679c6044326e5e1f5f6e1c9815ccf3ce64ab657426969d8c496d91250",
+      "final_comparison_sha256": "406a6db679c6044326e5e1f5f6e1c9815ccf3ce64ab657426969d8c496d91250",
+      "base_counts": {
+        "decisions": 56,
+        "choice_boundaries": 56,
+        "candidate_entries": 6843,
+        "commit_batches": 56,
+        "events": 229,
+        "rolls": 39,
+        "summons": 0,
+        "zones": 1
+      },
+      "final_counts": {
+        "decisions": 56,
+        "choice_boundaries": 56,
+        "candidate_entries": 6843,
+        "commit_batches": 56,
+        "events": 229,
+        "rolls": 39,
+        "summons": 0,
+        "zones": 1
+      },
+      "base_verify": "PASS",
+      "final_verify": "PASS",
+      "base_replay": "PASS",
+      "final_replay": "PASS",
+      "round_limit": 3
+    },
+    {
+      "seed": "GATE4-LEE",
+      "equal": true,
+      "base_comparison_sha256": "8f5e13a33b218fe8392a5532895193e021286796e18de0d764574d94ca28625e",
+      "final_comparison_sha256": "8f5e13a33b218fe8392a5532895193e021286796e18de0d764574d94ca28625e",
+      "base_counts": {
+        "decisions": 55,
+        "choice_boundaries": 55,
+        "candidate_entries": 6682,
+        "commit_batches": 55,
+        "events": 256,
+        "rolls": 51,
+        "summons": 0,
+        "zones": 1
+      },
+      "final_counts": {
+        "decisions": 55,
+        "choice_boundaries": 55,
+        "candidate_entries": 6682,
+        "commit_batches": 55,
+        "events": 256,
+        "rolls": 51,
+        "summons": 0,
+        "zones": 1
+      },
+      "base_verify": "PASS",
+      "final_verify": "PASS",
+      "base_replay": "PASS",
+      "final_replay": "PASS",
+      "round_limit": 3
+    }
+  ]
+}

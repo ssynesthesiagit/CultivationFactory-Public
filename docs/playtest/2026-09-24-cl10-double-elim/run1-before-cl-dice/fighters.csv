@@ -1,0 +1,5 @@
+place,name,builder,seed,path,hp,ac,matches_won,matches_lost,fights_won,fights_lost,fights_drawn,fight_errors,avg_damage,eliminated_in,project_id,compile_error
+1,Wen Xue,seeded,QB-3ABDF3,Spirit Awakening,63,9,3,0,6,1,0,0,74.9,,14d8bdcd-ddf8-49ec-9937-b015be8eef4b,
+2,Lianhui of the Tidal Veil,local_ai,,Qi Cultivation,77,15,2,2,5,4,5,0,90.9,,7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0,
+3,Lingfeng Ironclad,local_ai,,Body Refining,133,20,1,2,2,4,5,0,44.1,LB2,14926a84-fb80-49de-9d9d-3968170db65d,
+4,Jiang Xi,seeded,QB-F023CB,Spirit Awakening,63,11,0,2,0,4,0,0,4.5,LB1,9c7bd1a8-b914-4e98-8f50-f87e0f56a931,

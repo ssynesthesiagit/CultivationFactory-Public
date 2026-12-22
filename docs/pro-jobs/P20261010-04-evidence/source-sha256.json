@@ -1,0 +1,9 @@
+{
+  "APP/combat/candidate_knowledge.py": "b5f86617fe17ce233470c9b2a9b90c6f28b85d840b262f4b203e74dcfbbe546e",
+  "APP/combat/flight_decision.py": "042d6e73ad1ff41a9b60dd8bb1d277fda5c1b8b6e2518d589be28664f1174f99",
+  "APP/combat/gate2_grid.py": "1965a049082922480f69d8df9d98a9f82c780b196209c1e9dba90029f32185c4",
+  "APP/combat/gate4_context.py": "6dda11b1b58858c5e89c1489c6091381e0b87f3036010c80afe458c4761bcca9",
+  "APP/combat/gate4_controller.py": "080e902eb324d24269b7c625afff9bbd31eacde59cca0d763b9fbaa65c2f490f",
+  "APP/combat/target_knowledge.py": "d16edcd44d237da69e2d2db91bc012edf30111f5334a556456b5dccc0ae5b378",
+  "APP/tests/test_p20261010_04_height_ai.py": "2b53aae1f939805188103d2cd6c1e863b6ee58d5559665adf5d2d98271dc0b69"
+}

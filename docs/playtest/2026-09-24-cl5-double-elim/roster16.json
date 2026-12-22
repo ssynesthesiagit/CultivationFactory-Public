@@ -1,0 +1,98 @@
+[
+ {
+  "project_id": "732f27c2-838d-4a7c-a659-f7b6d1d35ec2",
+  "builder": "local_ai",
+  "seed": null,
+  "note": "local AI wrote the concept and made every choice"
+ },
+ {
+  "project_id": "5df1009e-eac0-446e-9eb5-302e86f350a9",
+  "builder": "local_ai",
+  "seed": null,
+  "note": "blank brief with the Factory's seeded inspiration; local AI made every choice"
+ },
+ {
+  "project_id": "26501402-8b26-45bb-9abf-ccf305b4b127",
+  "builder": "local_ai",
+  "seed": null,
+  "note": "blank brief with the Factory's seeded inspiration; local AI made every choice"
+ },
+ {
+  "project_id": "4bfc77e4-a997-4922-b245-463e142d750c",
+  "builder": "local_ai",
+  "seed": null,
+  "note": "blank brief with the Factory's seeded inspiration; local AI made every choice"
+ },
+ {
+  "project_id": "2641f02c-d209-411a-92f9-f9faa892f9f9",
+  "builder": "local_ai",
+  "seed": null,
+  "note": "blank brief with the Factory's seeded inspiration; local AI made every choice"
+ },
+ {
+  "project_id": "8a777c54-6907-44dd-b29d-8b0d7b2c7e46",
+  "builder": "local_ai",
+  "seed": null,
+  "note": "blank brief with the Factory's seeded inspiration; local AI made every choice"
+ },
+ {
+  "project_id": "79236261-7e24-4456-8842-e82da51a074f",
+  "builder": "seeded",
+  "seed": "QB-C093F8",
+  "note": "seed made every choice, no AI"
+ },
+ {
+  "project_id": "b3891db3-dd19-44b2-8212-7cd50691753c",
+  "builder": "seeded",
+  "seed": "QB-687369",
+  "note": "seed made every choice, no AI"
+ },
+ {
+  "project_id": "b7e3351b-1f18-410a-8d0f-fc989a566a44",
+  "builder": "seeded",
+  "seed": "QB-1B4D5F",
+  "note": "seed made every choice, no AI"
+ },
+ {
+  "project_id": "5278b2f2-bd46-43df-a1a1-fbe063cc5e47",
+  "builder": "seeded",
+  "seed": "QB-890893",
+  "note": "seed made every choice, no AI"
+ },
+ {
+  "project_id": "8a8d2bb6-4d6a-4623-8de5-498bf11d1be1",
+  "builder": "seeded",
+  "seed": "QB-28CB0F",
+  "note": "seed made every choice, no AI"
+ },
+ {
+  "project_id": "950998a1-3474-4aa1-9419-06998011980f",
+  "builder": "seeded",
+  "seed": "QB-7F2065",
+  "note": "seed made every choice, no AI"
+ },
+ {
+  "project_id": "9a8f9644-83ff-47c8-ab8b-9e27a040af29",
+  "builder": "seeded",
+  "seed": "QB-6D7FD2",
+  "note": "seed made every choice, no AI"
+ },
+ {
+  "project_id": "bf220c76-56f8-49e2-9c1d-e4069465dada",
+  "builder": "seeded",
+  "seed": "QB-6C9102",
+  "note": "seed made every choice, no AI"
+ },
+ {
+  "project_id": "80131bd3-bb8e-4007-980b-c8fb20dabdc4",
+  "builder": "seeded",
+  "seed": "QB-E69471",
+  "note": "seed made every choice, no AI"
+ },
+ {
+  "project_id": "8caefa80-8c43-4fdc-96f1-bcce0f344777",
+  "builder": "seeded",
+  "seed": "QB-3DC5BD",
+  "note": "seed made every choice, no AI (finalize retried once)"
+ }
+]

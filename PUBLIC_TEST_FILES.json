@@ -1,0 +1,1 @@
+["APP/tests/test_ci_artifact_packaging.py", "APP/tests/test_ci_contract.py", "APP/tests/test_ci_public_shard_pack.py", "APP/tests/test_ci_source_verification.py", "APP/tests/test_public_ci_shard_guard.py"]

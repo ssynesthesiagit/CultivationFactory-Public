@@ -1,0 +1,5 @@
+place,name,builder,seed,path,hp,ac,matches_won,matches_lost,fights_won,fights_lost,fights_drawn,fight_errors,avg_damage,eliminated_in,project_id,compile_error
+1,Ning Kai,seeded,QB-C15BAA,Body Refining,231,23,3,0,6,0,0,0,167.3,,b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9,
+2,Lingfeng Frostblade,local_ai,,Qi Cultivation,163,17,2,2,4,4,0,0,167.8,,e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd,
+3,Lingyue Frostveil,local_ai,,Qi Cultivation,155,16,1,2,2,4,0,0,167.7,LB2,bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2,
+4,Ye Yi,seeded,QB-0C4E36,Spirit Awakening,143,12,0,2,0,4,0,0,102.8,LB1,c65930d2-591a-4040-8b50-7e5a068a64e1,

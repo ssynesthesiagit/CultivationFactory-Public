@@ -1,0 +1,136 @@
+P20261010-04 final acceptance evidence
+
+Working directory: /workspace/scratch/26c50568710e/CultivationFactory/APP
+Base commit: 7a3ab26e5ee019b87782fe95aec185f26499daa1
+Implementation commit: 807853422ec7d783154a775992356fe2750ddc1d
+Test commit: 1821b7128b8a20d7d3f65e5e3096d0e68b67c470
+Runtime: Python 3.12.14; pytest 9.0.2
+All four final pytest commands exited 0.
+
+## Height AI: service, intent execution and cold recovery
+
+COMMAND
+../.venv/bin/python -m pytest tests/test_p20261010_04_height_ai.py -q --basetemp ../.p20261010-04/pytest-height-accepted > ../.p20261010-04/evidence/height_ai_accepted.log 2>&1
+
+CAPTURED OUTPUT
+.........................                                                [100%]
+=============================== warnings summary ===============================
+projector/service.py:12
+projector/service.py:12
+  /workspace/scratch/26c50568710e/CultivationFactory/APP/projector/service.py:12: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import Draft202012Validator, RefResolver
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 2 warnings in 614.89s (0:10:14)
+
+## Six retained-base stock captures
+
+COMMAND
+set -o pipefail
+PYTHONDONTWRITEBYTECODE=1 SOL150_REPLAY_BASE=7a3ab26e5ee019b87782fe95aec185f26499daa1 SOL150_REPLAY_EVIDENCE=/workspace/scratch/26c50568710e/CultivationFactory/.p20261010-04/evidence/stock_final ../.venv/bin/python -m pytest -q -s -p no:cacheprovider --basetemp=/workspace/scratch/26c50568710e/CultivationFactory/.p20261010-04/stock_final_01 tests/test_sol150_replay.py -k stock -x 2>&1 | tee /workspace/scratch/26c50568710e/CultivationFactory/.p20261010-04/evidence/stock_final.log
+
+CAPTURED OUTPUT
+......
+6 passed, 2 deselected in 518.47s (0:08:38)
+
+## Existing native-flight regression suites
+
+COMMAND
+set -o pipefail
+PYTHONDONTWRITEBYTECODE=1 ../.venv/bin/python -m pytest -q -s -p no:cacheprovider --basetemp=/workspace/scratch/26c50568710e/CultivationFactory/.p20261010-04/native_final_01 tests/test_lock10_flight_movement.py tests/test_lock10_flight_abilities.py tests/test_lock11_flight_review.py -x 2>&1 | tee /workspace/scratch/26c50568710e/CultivationFactory/.p20261010-04/evidence/native_flight_final.log
+
+CAPTURED OUTPUT
+...............................
+=============================== warnings summary ===============================
+projector/service.py:12
+projector/service.py:12
+  /workspace/scratch/26c50568710e/CultivationFactory/APP/projector/service.py:12: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import Draft202012Validator, RefResolver
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+31 passed, 2 warnings in 162.15s (0:02:42)
+
+## Saved-fight and prior-save continuation
+
+COMMAND
+set -o pipefail
+PYTHONDONTWRITEBYTECODE=1 ../.venv/bin/python -m pytest -q -s -p no:cacheprovider --basetemp=/workspace/scratch/26c50568710e/CultivationFactory/.p20261010-04/compat_final_01 tests/test_saved_fight_compat.py tests/test_hunt25_prior_save_continuation.py -k 'not api and not dialog' -x 2>&1 | tee /workspace/scratch/26c50568710e/CultivationFactory/.p20261010-04/evidence/compatibility_final.log
+
+CAPTURED OUTPUT
+....................
+=============================== warnings summary ===============================
+projector/service.py:12
+projector/service.py:12
+  /workspace/scratch/26c50568710e/CultivationFactory/APP/projector/service.py:12: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import Draft202012Validator, RefResolver
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 2 deselected, 2 warnings in 92.95s (0:01:32)
+
+## Actual prior-save compatibility inspection
+
+COMMAND
+set -o pipefail
+PYTHONDONTWRITEBYTECODE=1 ../.venv/bin/python - <<'PY' 2>&1 | tee /workspace/scratch/26c50568710e/CultivationFactory/.p20261010-04/evidence/saved_fight_report_final.log
+from pathlib import Path
+import json
+from combat.gate3_storage import Gate3MatchStore
+from combat.gate5_service import CombatService
+from combat.saved_fight_compat import inventory
+root = Path.cwd()
+data = root.parent / ".p20261010-04/compat_inspection_final_01"
+fixture = json.loads((root / "tests/fixtures/lock5_prior_save.json").read_text())
+store = Gate3MatchStore(data, fixture["match_id"])
+for name, content in fixture["files"].items():
+    path = store.match_dir / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content)
+before = inventory(store.match_dir)
+service = CombatService(root, data)
+try:
+    service._load_session(store.match_id)
+    strict = "LOADED"
+except Exception as exc:
+    strict = getattr(getattr(exc, "diagnostic", None), "code", type(exc).__name__)
+report = service.saved_fight_compatibility(store.match_id)
+public = {key: report[key] for key in (
+    "mode", "saved_state_source", "record_sequence", "state_version", "later_commits",
+    "replay", "original_preserved")}
+public.update(fixture="APP/tests/fixtures/lock5_prior_save.json",
+              strict_load=strict, inventory_unchanged=before == inventory(store.match_dir))
+print(json.dumps(public, indent=2, sort_keys=True))
+PY
+
+CAPTURED OUTPUT
+{
+  "fixture": "APP/tests/fixtures/lock5_prior_save.json",
+  "inventory_unchanged": true,
+  "later_commits": 0,
+  "mode": "CONTINUE_SAVED_STATE",
+  "original_preserved": true,
+  "record_sequence": 2,
+  "replay": {
+    "matched_commits": 0,
+    "reason": "The current engine produced a different committed state.",
+    "record_sequence": 2,
+    "status": "DIVERGED"
+  },
+  "saved_state_source": "JOURNAL_HEAD",
+  "state_version": 2,
+  "strict_load": "COMBAT_COMPATIBILITY_REQUIRED"
+}
+
+## Recorded before/after source verification for the height run
+
+{
+  "added": [],
+  "changed": [],
+  "combined_sha256": "bee529d0173a634c119d5fe42b70917a0bdfb00012e1603d8463a280578a53d8",
+  "files_after": 813,
+  "files_before": 813,
+  "removed": [],
+  "unchanged": true
+}
+
+The changed combat/test file SHA-256 values are in source-sha256.json.
+The complete stock capture comparisons are in stock-captures.json.

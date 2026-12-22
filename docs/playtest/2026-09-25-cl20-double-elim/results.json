@@ -1,0 +1,1432 @@
+{
+ "bracket_seed": "CL20-DE-20260925",
+ "fighters": {
+  "c65930d2-591a-4040-8b50-7e5a068a64e1": {
+   "project_id": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+   "builder": "seeded",
+   "seed": "QB-0C4E36",
+   "note": "CL20 seed made every choice, no AI",
+   "name": "Ye Yi",
+   "title": "the Thunder Wanderer",
+   "cl": 20,
+   "path": "Spirit Awakening",
+   "concept": "A cynical bodyguard from a floating market on a lake who fights with a saber, whose cultivation is shaped by thunder.",
+   "hp": 143,
+   "ac": 12,
+   "actions": [
+    "Adorn the Moment",
+    "Catch the Eye",
+    "Cone of Death",
+    "Court of Falling Stars",
+    "Heaven-Splitting Line",
+    "Hundred-Arrow Passage",
+    "Needle-Rain Burst",
+    "Sky-Net Suppression",
+    "Sovereign Arsenal Incarnation",
+    "Stair Shot",
+    "Ten-Thousand Projectile Rain",
+    "Chain Bolt",
+    "Conductive Field",
+    "Court of Charged Paths",
+    "Fivefold Thunder Circuit",
+    "Formation-Extinguishing Edict",
+    "Formation-Splitting Bolt",
+    "Gather Charge",
+    "Lightning-God Body",
+    "Lightning Lash",
+    "Lightning Prison Bars",
+    "Lightning Sovereign Incarnation",
+    "Lightning Wings Burst",
+    "One Circuit Under Heaven",
+    "Overload Ward",
+    "Thousand-Spark Volley",
+    "Thunderclap Palm",
+    "Astral Projection",
+    "Domain Manifestation",
+    "Domain Pressure",
+    "Mind Spike",
+    "Soul Gaze",
+    "Soul Splitting",
+    "Soul Vessel",
+    "Spiritual Exorcism",
+    "Spiritual Sense",
+    "Aura of Unapproachable Elegance",
+    "Beauty Beyond Form",
+    "Beauty That Ends War",
+    "Forward Cut",
+    "Hard Draw Cut",
+    "Funeral Light",
+    "Thousand-Year Lantern",
+    "Wick of the Self",
+    "Bi Shou (Dagger) attack",
+    "Fei Biao (Flying Dart) attack",
+    "Dragon-Patterned Abyssal Gold Guandao / Yanyuedao +4 attack"
+   ],
+   "skipped": {
+    "reaction": [
+     "Red Trail Pursuit",
+     "Guard-Cutting Parry",
+     "Wrap the Head, Return the Edge",
+     "Intercepting Shot",
+     "Thunder Breaks Command",
+     "Arrow-Catching Reversal",
+     "Thunder That Answers First",
+     "Charged Countermeasure",
+     "Talisman Burnout",
+     "Turn the Blade Aside",
+     "Soulward Response",
+     "Candle Against the Dark",
+     "Last Flame"
+    ],
+    "passive": [
+     "Charged Needle",
+     "Conductive Strike",
+     "Ozone Reading",
+     "Arc Primer",
+     "Shield-Hacking Rhythm",
+     "Spark-Instrument Method",
+     "Saber Scare",
+     "Crackling Arrow",
+     "Flash Reveal",
+     "Quick-Draw Arsenal",
+     "Short Saber Infighting",
+     "Battlefield Scavenger",
+     "Blitz Focus",
+     "Blowback Barrage",
+     "Lightning Chains",
+     "Covering Volley",
+     "Mobile Barrage",
+     "Returning Arsenal",
+     "Ceaseless Ammunition",
+     "Electric Fist Method",
+     "Spinning Shot",
+     "Thunder Arrow",
+     "Hammering Shots",
+     "Mixed Barrage",
+     "Splitting Rhythm",
+     "Cascading Barrage",
+     "True Lightning-God Mantle",
+     "Suppressing Fire",
+     "Pinning Volley",
+     "Current Beyond the Skin",
+     "Meridian-Stopping Spark",
+     "Vigilant Sharpshooter",
+     "Storm-Heart Engine",
+     "Grounding Breath",
+     "Redirection",
+     "Lightning Wings of the Heavenly Body",
+     "Spark Lattice Preservation",
+     "Thunderhead Lattice",
+     "Admiring Crowd Method",
+     "Beautiful Warning",
+     "Spirit-Circuit Shock",
+     "Unapproachable Poise",
+     "Ricochet Scripture",
+     "Sky-Fire Nerve Net",
+     "Distracting Shot",
+     "Saber-Line Method",
+     "Saber-Line Pressure",
+     "Martial Focus",
+     "First Circuit Method",
+     "Soul Anchor",
+     "Spirit Awakening Subpath",
+     "Subpath Feature",
+     "Soul Armor",
+     "Immortal Spirit",
+     "Ability Score Improvement or Cultivation Insight"
+    ],
+    "not_typed": [
+     "Stair Shot",
+     "Overload Ward",
+     "Formation-Splitting Bolt",
+     "Soul Gaze"
+    ],
+    "not_in_authority": []
+   }
+  },
+  "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": {
+   "project_id": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+   "builder": "local_ai",
+   "seed": null,
+   "note": "CL20 local AI made every choice",
+   "name": "Lingyue Frostveil",
+   "title": "The Frostbound Mercy Monk",
+   "cl": 20,
+   "path": "Qi Cultivation",
+   "concept": "A merciful wandering monk from a salt-flat trading post by the sea, whose cultivation is shaped by frost.",
+   "hp": 155,
+   "ac": 16,
+   "actions": [
+    "Gather Current",
+    "Wind Lash",
+    "Field Formula",
+    "Breathless Chamber",
+    "Breath of No Distance",
+    "Court of the Four Winds",
+    "Cyclone Prison",
+    "Downburst Seal",
+    "Empty-Lung Edict",
+    "Heaven-Splitting Gale",
+    "Sky Road",
+    "Sky-Sovereign Incarnation",
+    "Storm Without Direction",
+    "Updraft Gate",
+    "When Heaven Exhales",
+    "Wind Wall",
+    "Antidote Pill",
+    "Binding Dregs",
+    "Choking Smoke Pellet",
+    "Explosive Pill",
+    "Furnace Vent",
+    "Numbing Powder",
+    "Qi Infusion Pill",
+    "Stamina Boiling Pill",
+    "Destructive Blast",
+    "Domain Armament",
+    "Golden Core Form",
+    "Meridian Regulation",
+    "Nine Heavens Gaze",
+    "Qi Sensing",
+    "Dream Ascension",
+    "Dream Refinement",
+    "Lucid Strike",
+    "Shared Dream Concordance",
+    "Court of the Three-Legged Cauldron",
+    "Pill Devouring",
+    "Bi Shou (Dagger) attack",
+    "Gun (Staff) attack",
+    "Heaven-Mark Violet Gold Yue Ya Chan +4 attack"
+   ],
+   "skipped": {
+    "reaction": [
+     "Arrow-Turning Breath",
+     "Drawing Breath",
+     "Cauldron Guard",
+     "Feather-Fall Breath",
+     "Cloud-Sleeve Guard",
+     "Backdraft Fumes",
+     "Turn the Hundred Arrows",
+     "Pill of Restoration",
+     "Ten-Thousand Arrow Reversal",
+     "Cultivated Response",
+     "Qi Armor",
+     "Featherfall",
+     "Nascent Soul"
+    ],
+    "passive": [
+     "Airless Step",
+     "Breath-Braced Body",
+     "Clear the Air",
+     "Flowing Step",
+     "Cutting Wind",
+     "Sleeve-Fan Method",
+     "Whisper-Carrying Wind",
+     "Wind-Sense",
+     "Clean Furnace Method",
+     "Fasting Pill",
+     "Gale Push",
+     "Healing Pill",
+     "Breath Beyond the Skin",
+     "Breath-Stealing Palm",
+     "Sky-Step",
+     "Batch Refinement",
+     "Pressure Break",
+     "Vacuum Needle",
+     "Wind-Borne Body",
+     "Wind-Riding Weapon",
+     "Wind-Script Delivery",
+     "Enhanced Pill Effect",
+     "Furnace Mastery",
+     "Meridian-Sealing Pill",
+     "Gale-Command Banner",
+     "Sky-Cleaving Pressure",
+     "Invisible Blade Current",
+     "Storm-Eye Stillness",
+     "Wind Gate Geometry",
+     "Bitter Dregs",
+     "Corrosive Distillate",
+     "Ingredient Substitution",
+     "Pill Appraisal",
+     "Poison Pill",
+     "Sealed Dose Method",
+     "Smoke of Returning Breath",
+     "World-Wind Road",
+     "False Medicine Pill",
+     "Rapid Refinement",
+     "Advanced Pill Forging",
+     "Eternal Pill Formula",
+     "Heaven-Defying Pill",
+     "Formula Intensification",
+     "Living Pill Spirit",
+     "Nine-Revolution Refinement",
+     "Pill Spirit Creation",
+     "Calamity Form",
+     "Calamity Mantle",
+     "Wandering Calamity",
+     "Calming Heart Pill",
+     "Wind-Hand Training",
+     "Alchemy Check",
+     "Alchemy Training",
+     "Pill Forging",
+     "Reagent Stock",
+     "Qi Technique Potency",
+     "Qi Cultivation Subpath",
+     "Subpath Feature",
+     "Golden Core Efficiency",
+     "Domain Armament Link",
+     "Domain Armament damage increase",
+     "Perfected Golden Core",
+     "Immortal of Qi",
+     "Second Golden Core Form",
+     "Dreamer’s Rest",
+     "Ability Score Improvement or Cultivation Insight"
+    ],
+    "not_typed": [
+     "Breath of No Distance",
+     "Destructive Blast",
+     "Qi Sensing",
+     "Nine Heavens Gaze"
+    ],
+    "not_in_authority": []
+   }
+  },
+  "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": {
+   "project_id": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+   "builder": "local_ai",
+   "seed": null,
+   "note": "CL20 local AI made every choice",
+   "name": "Lingfeng Frostblade",
+   "title": "The Frostbound Scholar",
+   "cl": 20,
+   "path": "Qi Cultivation",
+   "concept": "A cynical scholar from a border village between warring clans, whose cultivation is shaped by frost.",
+   "hp": 163,
+   "ac": 17,
+   "actions": [
+    "Gather Current",
+    "Wind Lash",
+    "Breathless Chamber",
+    "Breath of No Distance",
+    "Court of the Four Winds",
+    "Cyclone Prison",
+    "Downburst Seal",
+    "Empty-Lung Edict",
+    "Heaven-Splitting Gale",
+    "Sky Road",
+    "Sky-Sovereign Incarnation",
+    "Storm Without Direction",
+    "Updraft Gate",
+    "When Heaven Exhales",
+    "Wind Wall",
+    "Body Beyond Distance",
+    "Capoeira Spin",
+    "Court of Ten Thousand Steps",
+    "One Breath, Ten Thousand Steps",
+    "Court of the Unbroken Warpath",
+    "Domain Armament",
+    "Golden Core Form",
+    "Meridian Regulation",
+    "Nine Heavens Gaze",
+    "Qi Sensing",
+    "Dream Ascension",
+    "Dream Refinement",
+    "Lucid Strike",
+    "Shared Dream Concordance",
+    "Feathered Celestial Green Gold Bi Shou +4 attack",
+    "Gun (Staff) attack"
+   ],
+   "skipped": {
+    "reaction": [
+     "Arrow-Turning Breath",
+     "Drawing Breath",
+     "Feather-Fall Breath",
+     "Cloud-Sleeve Guard",
+     "Turn the Hundred Arrows",
+     "Helicopter Descent",
+     "Ten-Thousand Arrow Reversal",
+     "Sure Grip",
+     "Tumbling Recovery",
+     "Unbroken Pursuit",
+     "The Step Taken Before Intention",
+     "Cultivated Response",
+     "Qi Armor",
+     "Featherfall",
+     "Nascent Soul"
+    ],
+    "passive": [
+     "Airless Step",
+     "Breath-Braced Body",
+     "Clear the Air",
+     "Flowing Step",
+     "Cutting Wind",
+     "Gale Push",
+     "Sleeve-Fan Method",
+     "Whisper-Carrying Wind",
+     "Wind-Riding Weapon",
+     "Wind-Sense",
+     "Close Quarters Training",
+     "Dizzying Tumble",
+     "Mighty Conditioning",
+     "Breath Beyond the Skin",
+     "Breath-Stealing Palm",
+     "Pressure Break",
+     "Afterimage",
+     "Sky-Step",
+     "Shark Swim",
+     "Vacuum Needle",
+     "Wind-Borne Body",
+     "Wind-Script Delivery",
+     "Flowing Pursuit",
+     "Mobility",
+     "Moving Target",
+     "Multiple Motions",
+     "Polearm Vaulter",
+     "Powerful Wings",
+     "Rapid Motion",
+     "Gale-Command Banner",
+     "Invisible Blade Current",
+     "Sky-Cleaving Pressure",
+     "Storm-Eye Stillness",
+     "Flash Step",
+     "Wind Gate Geometry",
+     "Meridian-Threading Dash",
+     "Scale Foe",
+     "Strong Lungs",
+     "Rope Swing Adept",
+     "Speed Boost",
+     "Spider’s Touch",
+     "Sudden Flank",
+     "World-Wind Road",
+     "Heaven-Treading Body",
+     "Terrain Glide",
+     "Unimpeded Positioning",
+     "Wall Stunt",
+     "Air Stunt",
+     "Sparrow’s Path",
+     "Whirlwind Flip",
+     "Advancing Carnage",
+     "Atavism",
+     "Swift Movement",
+     "Wind-Hand Training",
+     "Athletic Training",
+     "Coordinated Movement",
+     "Batter",
+     "Qi Technique Potency",
+     "Qi Cultivation Subpath",
+     "Subpath Feature",
+     "Golden Core Efficiency",
+     "Domain Armament Link",
+     "Domain Armament damage increase",
+     "Perfected Golden Core",
+     "Immortal of Qi",
+     "Second Golden Core Form",
+     "Dreamer’s Rest",
+     "Ability Score Improvement or Cultivation Insight"
+    ],
+    "not_typed": [
+     "Breath of No Distance",
+     "Body Beyond Distance",
+     "Qi Sensing",
+     "Nine Heavens Gaze"
+    ],
+    "not_in_authority": []
+   }
+  },
+  "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": {
+   "project_id": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+   "builder": "seeded",
+   "seed": "QB-C15BAA",
+   "note": "CL20 seed made every choice, no AI",
+   "name": "Ning Kai",
+   "title": "the Thunder Guardian",
+   "cl": 20,
+   "path": "Body Refining",
+   "concept": "A devout former soldier from a mountain mining town who fights with a saber, whose cultivation is shaped by thunder.",
+   "hp": 231,
+   "ac": 23,
+   "actions": [
+    "Gather Current",
+    "Wind Lash",
+    "Ink Lash",
+    "Press Mark",
+    "Read the Trace",
+    "Storm Without Direction",
+    "Chain Bolt",
+    "Conductive Field",
+    "Court of Charged Paths",
+    "Fivefold Thunder Circuit",
+    "Flash Step",
+    "Formation-Extinguishing Edict",
+    "Formation-Splitting Bolt",
+    "Gather Charge",
+    "Lightning-God Body",
+    "Lightning Lash",
+    "Lightning Prison Bars",
+    "Lightning Sovereign Incarnation",
+    "Lightning Wings Burst",
+    "One Circuit Under Heaven",
+    "Overload Ward",
+    "Thousand-Spark Volley",
+    "Thunderclap Palm",
+    "World-Nerve Judgment",
+    "Core Tempering Expression",
+    "Iron Voice",
+    "Stomping Step",
+    "Flowing Blade Stance",
+    "Sword Saint Incarnation",
+    "Binding Script",
+    "Black-Seal Edict",
+    "Concealing Script",
+    "Heaven-Sealing Writ",
+    "Ink Cloud",
+    "Ink Domain",
+    "Ink Doppelganger",
+    "Ink Step",
+    "Name-Testing Brush",
+    "Painted Beast",
+    "Scripture Prison",
+    "Scripture Wall",
+    "Seal the Passage",
+    "Thousand Brushstrokes",
+    "World as Canvas",
+    "Forward Cut",
+    "Hard Draw Cut",
+    "Tribulation Steel Dao +6 attack"
+   ],
+   "skipped": {
+    "reaction": [
+     "Guard-Cutting Parry",
+     "Red Trail Pursuit",
+     "Wrap the Head, Return the Edge",
+     "Static Guard",
+     "Thunder Breaks Command",
+     "Brushstroke Shield",
+     "Charged Countermeasure",
+     "Ride the Return Stroke",
+     "Talisman Burnout",
+     "Thunder That Answers First",
+     "Vermilion Correction",
+     "Cloud-Sleeve Guard",
+     "Arrow-Turning Breath",
+     "Feather-Fall Breath",
+     "Stamina Guard"
+    ],
+    "passive": [
+     "Arc Primer",
+     "Conductive Strike",
+     "Crackling Arrow",
+     "Electric Fist Method",
+     "Flash Reveal",
+     "Spark-Instrument Method",
+     "Ozone Reading",
+     "Shield-Hacking Rhythm",
+     "Grounding Breath",
+     "Saber Scare",
+     "Short Saber Infighting",
+     "Thunder Arrow",
+     "Current Beyond the Skin",
+     "Spark Lattice Preservation",
+     "Hooked Character",
+     "Lightning Chains",
+     "Meridian-Stopping Spark",
+     "Spark Step",
+     "Storm-Heart Engine",
+     "Thunderhead Lattice",
+     "Sky-Fire Nerve Net",
+     "Perfect Copy Scripture",
+     "True Lightning-God Mantle",
+     "Return Stroke Through the Void",
+     "Ten Thousand Illustrated Soldiers",
+     "Ink River Passage",
+     "Lightning Wings of the Heavenly Body",
+     "Scripted Technique",
+     "Immortal Scripture",
+     "Painted Law of the Scene",
+     "Airless Step",
+     "Breath-Braced Body",
+     "Storm-Eye Stillness",
+     "Breath-Stealing Palm",
+     "Wind-Hand Training",
+     "Living Ink",
+     "Saber-Line Method",
+     "Saber-Line Pressure",
+     "First Circuit Method",
+     "Iron Fist",
+     "Tempered Response",
+     "Unarmored Defense",
+     "Body Refining Subpath",
+     "Body Tempering",
+     "Extra Attack",
+     "Refined Iron Fist",
+     "Subpath Feature",
+     "Meridian Reinforcement",
+     "Extra Attack Improvement",
+     "Indomitable Body",
+     "Blood Pump",
+     "Heavenly Fist",
+     "Perfected Core Tempering",
+     "Immortal Body",
+     "Second Core Tempering Expression",
+     "Blade Fist",
+     "Ability Score Improvement or Cultivation Insight",
+     "Sword Draws Before Thought",
+     "Severing Palm"
+    ],
+    "not_typed": [
+     "Overload Ward",
+     "Concealing Script",
+     "Formation-Splitting Bolt",
+     "Ink Step",
+     "Seal the Passage",
+     "Ink Lash",
+     "Read the Trace",
+     "Stomping Step"
+    ],
+    "not_in_authority": []
+   }
+  }
+ },
+ "matches": [
+  {
+   "label": "WB1-1",
+   "a": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+   "b": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+   "winner": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+   "loser": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+   "score": [
+    0,
+    2
+   ],
+   "damage": [
+    206,
+    328
+   ],
+   "decided_by": "fights",
+   "fights": [
+    {
+     "west": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+     "east": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "seed": "DE-CL20-DE-20260925-WB1-1-0",
+     "steps": 10,
+     "rounds": 2,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 69
+     },
+     "hp": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": [
+       75,
+       155
+      ],
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": [
+       0,
+       143
+      ]
+     },
+     "winner": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "actions_used": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": {
+       "Heaven-Splitting Gale at 5,1": 1,
+       "Stamina Boiling Pill": 1,
+       "Heaven-Splitting Gale at 0,11": 1
+      },
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": {
+       "One Circuit Under Heaven": 1,
+       "Hard Draw Cut": 1
+      }
+     },
+     "damage": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 156,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 80
+     },
+     "gm_riders": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 1,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 2
+     },
+     "seconds": 5.3
+    },
+    {
+     "west": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "east": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+     "seed": "DE-CL20-DE-20260925-WB1-1-1",
+     "steps": 28,
+     "rounds": 3,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 141
+     },
+     "hp": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": [
+       29,
+       155
+      ],
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": [
+       0,
+       143
+      ]
+     },
+     "winner": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "actions_used": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": {
+       "Heaven-Splitting Gale at 5,1": 1,
+       "Stamina Boiling Pill": 1,
+       "Heaven-Splitting Gale at 13,13": 1,
+       "Pill Devouring": 1,
+       "Heaven-Splitting Gale at 1,2": 1
+      },
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": {
+       "One Circuit Under Heaven": 2,
+       "Hard Draw Cut": 1,
+       "Wick of the Self": 1
+      }
+     },
+     "damage": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 172,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 126
+     },
+     "gm_riders": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 3,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 5
+     },
+     "seconds": 8.4
+    }
+   ]
+  },
+  {
+   "label": "WB1-2",
+   "a": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+   "b": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+   "winner": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+   "loser": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+   "score": [
+    2,
+    0
+   ],
+   "damage": [
+    465,
+    233
+   ],
+   "decided_by": "fights",
+   "fights": [
+    {
+     "west": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "east": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+     "seed": "DE-CL20-DE-20260925-WB1-2-0",
+     "steps": 30,
+     "rounds": 3,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 179
+     },
+     "hp": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": [
+       0,
+       231
+      ],
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": [
+       53,
+       163
+      ]
+     },
+     "winner": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "actions_used": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": {
+       "World-Nerve Judgment": 3,
+       "Lightning Wings Burst": 1,
+       "Gather Charge": 1,
+       "Sword Saint Incarnation": 1
+      },
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": {
+       "Heaven-Splitting Gale at 8,0": 1,
+       "Domain Armament": 1,
+       "Heaven-Splitting Gale at 18,9": 1,
+       "One Breath, Ten Thousand Steps": 1,
+       "Heaven-Splitting Gale at 19,0": 1
+      }
+     },
+     "damage": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": 116,
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 235
+     },
+     "gm_riders": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": 14,
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 2
+     },
+     "seconds": 9.1
+    },
+    {
+     "west": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+     "east": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "seed": "DE-CL20-DE-20260925-WB1-2-1",
+     "steps": 31,
+     "rounds": 3,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 165
+     },
+     "hp": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": [
+       0,
+       231
+      ],
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": [
+       52,
+       163
+      ]
+     },
+     "winner": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "actions_used": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": {
+       "World-Nerve Judgment": 3,
+       "Lightning Wings Burst": 1,
+       "Gather Charge": 1,
+       "Gather Current": 1
+      },
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": {
+       "Heaven-Splitting Gale at 9,3": 1,
+       "Domain Armament": 2,
+       "Heaven-Splitting Gale at 1,7": 2
+      }
+     },
+     "damage": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": 117,
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 230
+     },
+     "gm_riders": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": 12,
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 2
+     },
+     "seconds": 7.8
+    }
+   ]
+  },
+  {
+   "label": "WB2-1",
+   "a": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+   "b": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+   "winner": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+   "loser": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+   "score": [
+    2,
+    0
+   ],
+   "damage": [
+    363,
+    299
+   ],
+   "decided_by": "fights",
+   "fights": [
+    {
+     "west": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "east": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "seed": "DE-CL20-DE-20260925-WB2-1-0",
+     "steps": 33,
+     "rounds": 3,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 168
+     },
+     "hp": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": [
+       9,
+       155
+      ],
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": [
+       0,
+       163
+      ]
+     },
+     "winner": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "actions_used": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": {
+       "Heaven-Splitting Gale at 8,2": 1,
+       "Court of the Unbroken Warpath": 1,
+       "Heaven-Splitting Gale at 4,4": 1,
+       "Domain Armament": 1,
+       "Feathered Celestial Green Gold Bi Shou +4 attack": 1,
+       "Gather Current": 1
+      },
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": {
+       "Heaven-Splitting Gale at 5,10": 1,
+       "Pill Devouring": 1,
+       "Heaven-Splitting Gale at 4,6": 1,
+       "Domain Armament": 1,
+       "Heaven-Splitting Gale at 2,5": 1
+      }
+     },
+     "damage": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 146,
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 195
+     },
+     "gm_riders": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 2,
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 3
+     },
+     "seconds": 9.8
+    },
+    {
+     "west": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "east": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "seed": "DE-CL20-DE-20260925-WB2-1-1",
+     "steps": 31,
+     "rounds": 3,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 147
+     },
+     "hp": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": [
+       2,
+       155
+      ],
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": [
+       0,
+       163
+      ]
+     },
+     "winner": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "actions_used": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": {
+       "Heaven-Splitting Gale at 5,1": 1,
+       "Stamina Boiling Pill": 1,
+       "Heaven-Splitting Gale at 9,9": 1,
+       "Golden Core Form": 1,
+       "Heaven-Splitting Gale at 15,11": 1
+      },
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": {
+       "Heaven-Splitting Gale at 12,12": 1,
+       "One Breath, Ten Thousand Steps": 1,
+       "Heaven-Splitting Gale at 12,1": 1,
+       "Domain Armament": 1
+      }
+     },
+     "damage": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 168,
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 153
+     },
+     "gm_riders": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 1,
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 2
+     },
+     "seconds": 7.2
+    }
+   ]
+  },
+  {
+   "label": "LB1-1",
+   "a": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+   "b": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+   "winner": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+   "loser": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+   "score": [
+    2,
+    1
+   ],
+   "damage": [
+    728,
+    353
+   ],
+   "decided_by": "fights",
+   "fights": [
+    {
+     "west": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+     "east": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+     "seed": "DE-CL20-DE-20260925-LB1-1-0",
+     "steps": 23,
+     "rounds": 3,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 162
+     },
+     "hp": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": [
+       13,
+       231
+      ],
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": [
+       0,
+       143
+      ]
+     },
+     "winner": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+     "actions_used": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": {
+       "World-Nerve Judgment": 3,
+       "Lightning Wings Burst": 1,
+       "Gather Charge": 1,
+       "Hard Draw Cut": 1
+      },
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": {
+       "One Circuit Under Heaven": 3,
+       "Gather Charge": 3
+      }
+     },
+     "damage": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": 134,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 230
+     },
+     "gm_riders": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": 13,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 9
+     },
+     "seconds": 5.5
+    },
+    {
+     "west": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+     "east": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+     "seed": "DE-CL20-DE-20260925-LB1-1-1",
+     "steps": 42,
+     "rounds": 4,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 225
+     },
+     "hp": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": [
+       0,
+       231
+      ],
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": [
+       42,
+       143
+      ]
+     },
+     "winner": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+     "actions_used": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": {
+       "World-Nerve Judgment": 3,
+       "Lightning Wings Burst": 1,
+       "Gather Charge": 1,
+       "Sword Saint Incarnation": 1,
+       "Thousand Brushstrokes": 1,
+       "Lightning Sovereign Incarnation": 1
+      },
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": {
+       "One Circuit Under Heaven": 4,
+       "Gather Charge": 1,
+       "Hard Draw Cut": 2
+      }
+     },
+     "damage": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": 101,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 238
+     },
+     "gm_riders": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": 16,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 8
+     },
+     "seconds": 8.0
+    },
+    {
+     "west": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+     "east": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+     "seed": "DE-CL20-DE-20260925-LB1-1-2",
+     "steps": 38,
+     "rounds": 4,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 239
+     },
+     "hp": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": [
+       0,
+       231
+      ],
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": [
+       19,
+       143
+      ]
+     },
+     "winner": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+     "actions_used": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": {
+       "World-Nerve Judgment": 4,
+       "Lightning Wings Burst": 1,
+       "Gather Charge": 1,
+       "Core Tempering Expression": 2
+      },
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": {
+       "One Circuit Under Heaven": 4,
+       "Gather Charge": 2,
+       "Wick of the Self": 1
+      }
+     },
+     "damage": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": 118,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 260
+     },
+     "gm_riders": {
+      "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9": 21,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 10
+     },
+     "seconds": 6.2
+    }
+   ]
+  },
+  {
+   "label": "LB2-1",
+   "a": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+   "b": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+   "winner": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+   "loser": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+   "score": [
+    0,
+    2
+   ],
+   "damage": [
+    227,
+    294
+   ],
+   "decided_by": "fights",
+   "fights": [
+    {
+     "west": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+     "east": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "seed": "DE-CL20-DE-20260925-LB2-1-0",
+     "steps": 13,
+     "rounds": 2,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 76
+     },
+     "hp": {
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": [
+       0,
+       143
+      ],
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": [
+       95,
+       163
+      ]
+     },
+     "winner": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "actions_used": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": {
+       "Heaven-Splitting Gale at 8,2": 1,
+       "Court of the Unbroken Warpath": 1,
+       "Heaven-Splitting Gale at 5,0": 1
+      },
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": {
+       "One Circuit Under Heaven": 1,
+       "Hard Draw Cut": 1
+      }
+     },
+     "damage": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 145,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 68
+     },
+     "gm_riders": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 1,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 2
+     },
+     "seconds": 3.6
+    },
+    {
+     "west": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "east": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+     "seed": "DE-CL20-DE-20260925-LB2-1-1",
+     "steps": 28,
+     "rounds": 3,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 135
+     },
+     "hp": {
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": [
+       0,
+       143
+      ],
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": [
+       4,
+       163
+      ]
+     },
+     "winner": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "actions_used": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": {
+       "Heaven-Splitting Gale at 4,10": 1,
+       "Court of the Unbroken Warpath": 1,
+       "Heaven-Splitting Gale at 3,0": 1,
+       "Capoeira Spin": 1,
+       "Feathered Celestial Green Gold Bi Shou +4 attack": 1
+      },
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": {
+       "One Circuit Under Heaven": 2,
+       "Hard Draw Cut": 1,
+       "Wick of the Self": 1
+      }
+     },
+     "damage": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 149,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 159
+     },
+     "gm_riders": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 3,
+      "c65930d2-591a-4040-8b50-7e5a068a64e1": 5
+     },
+     "seconds": 5.8
+    }
+   ]
+  },
+  {
+   "label": "GF-1",
+   "a": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+   "b": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+   "winner": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+   "loser": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+   "score": [
+    2,
+    1
+   ],
+   "damage": [
+    476,
+    428
+   ],
+   "decided_by": "fights",
+   "fights": [
+    {
+     "west": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "east": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "seed": "DE-CL20-DE-20260925-GF-1-0",
+     "steps": 18,
+     "rounds": 2,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 121
+     },
+     "hp": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": [
+       18,
+       155
+      ],
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": [
+       0,
+       163
+      ]
+     },
+     "winner": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "actions_used": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": {
+       "Heaven-Splitting Gale at 8,2": 1,
+       "Court of the Unbroken Warpath": 1,
+       "Heaven-Splitting Gale at 4,4": 1,
+       "Domain Armament": 1
+      },
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": {
+       "Heaven-Splitting Gale at 5,10": 1,
+       "Pill Devouring": 1,
+       "Heaven-Splitting Gale at 4,6": 1,
+       "Domain Armament": 1
+      }
+     },
+     "damage": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 137,
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 168
+     },
+     "gm_riders": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 2,
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 3
+     },
+     "seconds": 5.2
+    },
+    {
+     "west": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "east": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "seed": "DE-CL20-DE-20260925-GF-1-1",
+     "steps": 31,
+     "rounds": 3,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 152
+     },
+     "hp": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": [
+       0,
+       155
+      ],
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": [
+       24,
+       163
+      ]
+     },
+     "winner": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "actions_used": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": {
+       "Heaven-Splitting Gale at 4,10": 1,
+       "Golden Core Form": 1,
+       "Heaven-Splitting Gale at 1,7": 1,
+       "Domain Armament": 1,
+       "Heaven-Splitting Gale at 17,4": 1
+      },
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": {
+       "Heaven-Splitting Gale at 16,1": 1,
+       "Court of the Four Winds": 1,
+       "Heaven-Splitting Gale at 9,10": 1,
+       "Pill Devouring": 1
+      }
+     },
+     "damage": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 161,
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 139
+     },
+     "gm_riders": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 4,
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 1
+     },
+     "seconds": 6.0
+    },
+    {
+     "west": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "east": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+     "seed": "DE-CL20-DE-20260925-GF-1-2",
+     "steps": 18,
+     "rounds": 2,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 121
+     },
+     "hp": {
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": [
+       25,
+       155
+      ],
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": [
+       0,
+       163
+      ]
+     },
+     "winner": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+     "actions_used": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": {
+       "Heaven-Splitting Gale at 8,2": 1,
+       "Court of the Unbroken Warpath": 1,
+       "Heaven-Splitting Gale at 4,4": 1,
+       "Domain Armament": 1
+      },
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": {
+       "Heaven-Splitting Gale at 5,10": 1,
+       "Pill Devouring": 1,
+       "Heaven-Splitting Gale at 4,6": 1,
+       "Domain Armament": 1
+      }
+     },
+     "damage": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 130,
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 169
+     },
+     "gm_riders": {
+      "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd": 2,
+      "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2": 3
+     },
+     "seconds": 4.7
+    }
+   ]
+  }
+ ],
+ "standings": [
+  {
+   "place": 1,
+   "name": "Lingyue Frostveil",
+   "builder": "local_ai",
+   "seed": "",
+   "path": "Qi Cultivation",
+   "hp": 155,
+   "ac": 16,
+   "matches_won": 3,
+   "matches_lost": 0,
+   "fights_won": 6,
+   "fights_lost": 1,
+   "fights_drawn": 0,
+   "fight_errors": 0,
+   "avg_damage": 166.7,
+   "eliminated_in": "",
+   "project_id": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+   "compile_error": ""
+  },
+  {
+   "place": 2,
+   "name": "Lingfeng Frostblade",
+   "builder": "local_ai",
+   "seed": "",
+   "path": "Qi Cultivation",
+   "hp": 163,
+   "ac": 17,
+   "matches_won": 2,
+   "matches_lost": 2,
+   "fights_won": 5,
+   "fights_lost": 4,
+   "fights_drawn": 0,
+   "fight_errors": 0,
+   "avg_damage": 165.1,
+   "eliminated_in": "",
+   "project_id": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+   "compile_error": ""
+  },
+  {
+   "place": 3,
+   "name": "Ye Yi",
+   "builder": "seeded",
+   "seed": "QB-0C4E36",
+   "path": "Spirit Awakening",
+   "hp": 143,
+   "ac": 12,
+   "matches_won": 1,
+   "matches_lost": 2,
+   "fights_won": 2,
+   "fights_lost": 5,
+   "fights_drawn": 0,
+   "fight_errors": 0,
+   "avg_damage": 165.9,
+   "eliminated_in": "LB2",
+   "project_id": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+   "compile_error": ""
+  },
+  {
+   "place": 4,
+   "name": "Ning Kai",
+   "builder": "seeded",
+   "seed": "QB-C15BAA",
+   "path": "Body Refining",
+   "hp": 231,
+   "ac": 23,
+   "matches_won": 0,
+   "matches_lost": 2,
+   "fights_won": 1,
+   "fights_lost": 4,
+   "fights_drawn": 0,
+   "fight_errors": 0,
+   "avg_damage": 117.2,
+   "eliminated_in": "LB1",
+   "project_id": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+   "compile_error": ""
+  }
+ ]
+}

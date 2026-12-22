@@ -1,0 +1,1459 @@
+{
+ "bracket_seed": "CL10-DE-20260924",
+ "fighters": {
+  "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": {
+   "project_id": "9c7bd1a8-b914-4e98-8f50-f87e0f56a931",
+   "builder": "seeded",
+   "seed": "QB-F023CB",
+   "note": "CL10 seed made every choice, no AI",
+   "name": "Jiang Xi",
+   "title": "the Frost Shadow",
+   "cl": 10,
+   "path": "Spirit Awakening",
+   "concept": "A grieving outcast from a salt-flat trading post by the sea who fights with a bow, whose cultivation is shaped by frost.",
+   "hp": 63,
+   "ac": 11,
+   "actions": [
+    "Destructive Blast",
+    "Astral Projection",
+    "Domain Pressure",
+    "Mind Spike",
+    "Soul Gaze",
+    "Soul Vessel",
+    "Spiritual Sense",
+    "River-Cut Passage",
+    "Calamity-Tempered Imperial Gold Bi Shou +2 attack",
+    "Gun (Staff) attack"
+   ],
+   "skipped": {
+    "reaction": [
+     "Returning Calamity",
+     "Soulward Response",
+     "Turn the Pursuer"
+    ],
+    "passive": [
+     "Calamity Pearl",
+     "Heaven-Piercing Ray",
+     "Leaping Ruin",
+     "Notice Board Reader",
+     "Ruin-Crossing Step",
+     "Communal Rice Bowl",
+     "Field and Kitchen Roster",
+     "Outer Gate Routine",
+     "Clean Ledger Hand",
+     "Dormitory Network",
+     "Senior Brother’s Errand",
+     "Staggering Break",
+     "Calamity Form",
+     "Controlled Ruin",
+     "Quiet Apology Method",
+     "Worker’s Friend",
+     "Calamity Mantle",
+     "Contribution Exchange",
+     "Medicine Hall Queue",
+     "Ruin-Binding Tether",
+     "Calamity Curtain",
+     "Courtyard Allotment",
+     "Crushing Break",
+     "Discipline Mediation",
+     "Fracturing Break",
+     "Scouring Break",
+     "Stipend Discipline",
+     "Wandering Calamity",
+     "Hall Apprenticeship",
+     "Hammer Through the Line",
+     "Ruin-Tempered Armament",
+     "Ruinous Interruption",
+     "Break the Guard",
+     "Common Scripture Notes",
+     "Inner Gate Pass",
+     "Public Dao Lecture",
+     "Deacon’s Seal",
+     "Department Ledger",
+     "Inner Archive Index",
+     "Mission Team Organizer",
+     "Sect Token Etiquette",
+     "Accepting a Duty",
+     "Learning Sect Stewardship",
+     "Merit Dice",
+     "Petitioning the Hall",
+     "Sect Check",
+     "Standing",
+     "Taking a Place",
+     "Soul Anchor",
+     "Spirit Awakening Subpath",
+     "Subpath Feature",
+     "Enter the Black Current",
+     "Ability Score Improvement or Cultivation Insight"
+    ],
+    "not_typed": [
+     "Destructive Blast",
+     "Soul Gaze"
+    ],
+    "not_in_authority": []
+   }
+  },
+  "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": {
+   "project_id": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+   "builder": "seeded",
+   "seed": "QB-3ABDF3",
+   "note": "CL10 seed made every choice, no AI",
+   "name": "Wen Xue",
+   "title": "the Zither Wanderer",
+   "cl": 10,
+   "path": "Spirit Awakening",
+   "concept": "A cold and exacting sect servant from an ancestral shrine deep in old forest who fights with twin blades, whose cultivation is shaped by music.",
+   "hp": 63,
+   "ac": 9,
+   "actions": [
+    "Keep the Measure",
+    "Opening Phrase",
+    "Resonant Note",
+    "Radiance Strike",
+    "Blinding Flash",
+    "Dawn-Cleansing Wave",
+    "Judgment Ray",
+    "Astral Projection",
+    "Domain Pressure",
+    "Mind Spike",
+    "Soul Gaze",
+    "Soul Vessel",
+    "Spiritual Sense",
+    "Battle Cadence",
+    "Bell That Reveals False Notes",
+    "Captivating Melody",
+    "Dissonant Note",
+    "Echo Performer",
+    "Echoing Step",
+    "Harmonizing Breath",
+    "Healing Hymn",
+    "Lullaby of Settled Breath",
+    "Mocking Rhythm",
+    "Shared Measure",
+    "Shattering Chorus",
+    "Silence-Breaking Note",
+    "Spirit-Calling Tune",
+    "War Song",
+    "Weapon Hymn",
+    "Consecrated Boundary",
+    "Dawn Step",
+    "Mercy of Morning",
+    "Revealing Light",
+    "Forward Cut",
+    "Hard Draw Cut",
+    "Deed Follows Word",
+    "Phoenix-Blood Scarlet Gold Dao +2 attack",
+    "Gun (Staff) attack"
+   ],
+   "skipped": {
+    "reaction": [
+     "Guard-Cutting Parry",
+     "Red Trail Pursuit",
+     "Wrap the Head, Return the Edge",
+     "Bell of Warning",
+     "Dawnlit Rebuke",
+     "Rhythmic Guard",
+     "Dawn Ward",
+     "Mirror of Clean Dawn",
+     "Soulward Response",
+     "Unspoken Intention Made Visible"
+    ],
+    "passive": [
+     "Saber Scare",
+     "Short Saber Infighting",
+     "Shield-Hacking Rhythm",
+     "Daybreak Seal",
+     "Unbroken Rhythm",
+     "Dawnmark Scripture",
+     "Consecrated Recovery",
+     "Festival of Ten Thousand Listeners",
+     "Consecrated Lantern",
+     "Saber-Line Method",
+     "Saber-Line Pressure",
+     "Soul Anchor",
+     "Spirit Awakening Subpath",
+     "Subpath Feature",
+     "Word and Hand",
+     "Ability Score Improvement or Cultivation Insight"
+    ],
+    "not_typed": [
+     "Echoing Step",
+     "Silence-Breaking Note",
+     "Echo Performer",
+     "Keep the Measure",
+     "Soul Gaze"
+    ],
+    "not_in_authority": []
+   }
+  },
+  "14926a84-fb80-49de-9d9d-3968170db65d": {
+   "project_id": "14926a84-fb80-49de-9d9d-3968170db65d",
+   "builder": "local_ai",
+   "seed": null,
+   "note": "CL10 local AI made every choice",
+   "name": "Lingfeng Ironclad",
+   "title": "The Forge-Wardening Sentinel",
+   "cl": 10,
+   "path": "Body Refining",
+   "concept": "A cheerful bodyguard from a floating market on a lake, whose cultivation is shaped by iron and forge smoke.",
+   "hp": 133,
+   "ac": 20,
+   "actions": [
+    "Hammer the Mark",
+    "Set the Workpiece",
+    "Smoke Veil",
+    "Fists Ring Like Bells",
+    "Smoke Domain: Court of Hidden Witnesses",
+    "Core Tempering Expression",
+    "Iron Voice",
+    "Stomping Step",
+    "Cha / Hu Cha (Fork / Tiger Fork) attack",
+    "Jian (Straight Sword) attack",
+    "Spirit Iron Tie Bian +1 attack"
+   ],
+   "skipped": {
+    "reaction": [
+     "Blacken the Flame",
+     "Iron Forearm Guard",
+     "Smother the Breath",
+     "Counter Palm",
+     "Field Repair",
+     "Stamina Guard",
+     "Bell Strike"
+    ],
+    "passive": [
+     "Portable Forge Kit",
+     "Second Veil",
+     "Smoke Step",
+     "Soot-Marked Witness",
+     "Body Conditioning",
+     "Iron Shirt Practice",
+     "Spark Without Furnace",
+     "Ash on the Footprints",
+     "Dense Veil",
+     "Sweeping Kick",
+     "Breaking Knuckle",
+     "Hammer-and-Anvil Rhythm",
+     "Quench in Breath",
+     "Scent-Eating Smoke",
+     "Empty Palm Stops the Blade",
+     "Forge-Fitted Armor",
+     "Iron Fist Flurry",
+     "Iron Meridian Body",
+     "Axe-Kick Descent",
+     "Forge-Fitted Weapon",
+     "Smoke Mirror Trail",
+     "Wall of Smoke",
+     "Bell-Ringing Body Shot",
+     "Breath-Extended Strike",
+     "Crane-Step Combination",
+     "Dragon-Step Clinch",
+     "Driving Heel",
+     "Elbow in the Door",
+     "Falling Leaf Sweep",
+     "Flowing Combination",
+     "Focusing Breath",
+     "Merciful Hand",
+     "Meridian-Sealing Palm",
+     "Iron Fist Breaks the Weapon",
+     "Meridian Lock",
+     "Blacksmith Training",
+     "Quench the Mark",
+     "Read the Flaw",
+     "Dense Smoke",
+     "Smoke Responses",
+     "Smoke Trace",
+     "Centered Breath",
+     "Iron Fist Training",
+     "Iron Fist",
+     "Tempered Response",
+     "Unarmored Defense",
+     "Body Refining Subpath",
+     "Body Tempering",
+     "Extra Attack",
+     "Refined Iron Fist",
+     "Subpath Feature",
+     "Meridian Reinforcement",
+     "Iron Shirt",
+     "Ability Score Improvement or Cultivation Insight",
+     "Tempered Flesh"
+    ],
+    "not_typed": [
+     "Smoke Veil",
+     "Stomping Step"
+    ],
+    "not_in_authority": []
+   }
+  },
+  "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+   "project_id": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+   "builder": "local_ai",
+   "seed": null,
+   "note": "CL10 local AI made every choice",
+   "name": "Lianhui of the Tidal Veil",
+   "title": "Tide-Walker of the Mountain Depths",
+   "cl": 10,
+   "path": "Qi Cultivation",
+   "concept": "A devout hunter from a mountain mining town whose cultivation is shaped by tides, drawing power from the rhythmic rise and fall of the sea and the hidden depths of the earth.",
+   "hp": 77,
+   "ac": 15,
+   "actions": [
+    "Set Foundation",
+    "Weight-Seeking Clod",
+    "Deep Root Stance",
+    "Doorstone Seal",
+    "Earthbind Line",
+    "Earthen Handhold",
+    "Earth Domain: Court of Bearing Ground",
+    "Humble Wall",
+    "Sink the Wheel-Rut",
+    "Stone-Lung Shelter",
+    "Terraced Ascent",
+    "Court of the Hidden Eye",
+    "Discern Illusions",
+    "Domain Armament",
+    "Golden Core Form",
+    "Meridian Regulation",
+    "Qi Sensing",
+    "Mountain’s Aegis",
+    "Stone Sense",
+    "Bi Shou (Dagger) attack",
+    "Five-Phase Alloy Mao +2 attack"
+   ],
+   "skipped": {
+    "reaction": [
+     "Load-Bearing Back",
+     "Brigandine Robe Scripture",
+     "Adroit Focus",
+     "Cultivated Response",
+     "Qi Armor",
+     "Featherfall"
+    ],
+    "passive": [
+     "Buried Trace",
+     "Deadly Strike",
+     "Identify Rhythms",
+     "Tremor-Listening Palm",
+     "Hidden Focus",
+     "Patient Roadmaker",
+     "Uncanny Stalker",
+     "Expedited Cunning",
+     "Furrow Shield",
+     "Packed Road Step",
+     "Stealth Surge",
+     "Assassinate",
+     "Sinking Foot Rebuke",
+     "Burden the Blade",
+     "Ox-Bearing Foundation",
+     "Mule-Shoulder Method",
+     "Weight-Seal Strike",
+     "The Ground Keeps Score",
+     "Advisory Stalker",
+     "Assault Analysis",
+     "Cooperative Perception",
+     "Cooperative Stealth",
+     "Advisory Researcher",
+     "Expert Scout",
+     "Exploit Weakness",
+     "Mountain-Pattern Shell",
+     "Mountain-Root Body",
+     "Hidden Plates",
+     "Spending a Burden Mark",
+     "Equipment Training",
+     "Fitted Armor designation",
+     "One free Equipment talent",
+     "BASE ASPECT FEATURES",
+     "Skill Affinity: Stealth",
+     "Qi Technique Potency",
+     "Qi Cultivation Subpath",
+     "Subpath Feature",
+     "Ability Score Improvement or Cultivation Insight",
+     "Earth Resilience"
+    ],
+    "not_typed": [
+     "Humble Wall",
+     "Terraced Ascent",
+     "Set Foundation",
+     "Qi Sensing",
+     "Stone Sense"
+    ],
+    "not_in_authority": []
+   }
+  }
+ },
+ "matches": [
+  {
+   "label": "WB1-1",
+   "a": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+   "b": "14926a84-fb80-49de-9d9d-3968170db65d",
+   "winner": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+   "loser": "14926a84-fb80-49de-9d9d-3968170db65d",
+   "score": [
+    2,
+    0
+   ],
+   "damage": [
+    635,
+    178
+   ],
+   "decided_by": "fights",
+   "fights": [
+    {
+     "west": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "east": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "seed": "DE-CL10-DE-20260924-WB1-1-0",
+     "steps": 186,
+     "rounds": 21,
+     "terminal": {
+      "kind": "DRAW_DURATION",
+      "winning_team_id": null,
+      "reason": "Maximum round limit reached.",
+      "event_sequence": 865
+     },
+     "hp": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": [
+       34,
+       133
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       53,
+       77
+      ]
+     },
+     "winner": null,
+     "actions_used": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": {
+       "Dodge": 1,
+       "Stomping Step": 1,
+       "Fists Ring Like Bells": 1,
+       "Iron Voice": 5,
+       "Spirit Iron Tie Bian +1 attack": 18,
+       "Hammer the Mark": 8,
+       "Core Tempering Expression": 6
+      },
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 1,
+       "Earth Domain: Court of Bearing Ground": 1,
+       "Five-Phase Alloy Mao +2 attack": 19,
+       "Domain Armament": 10,
+       "Deep Root Stance": 9
+      }
+     },
+     "damage": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 24,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 123
+     },
+     "gm_riders": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 156,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 56
+     },
+     "seconds": 36.6
+    },
+    {
+     "west": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "east": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "seed": "DE-CL10-DE-20260924-WB1-1-1",
+     "steps": 145,
+     "rounds": 14,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 622
+     },
+     "hp": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": [
+       0,
+       133
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       55,
+       77
+      ]
+     },
+     "winner": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "actions_used": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 1,
+       "Court of the Hidden Eye": 1,
+       "Dash": 1,
+       "Domain Armament": 10,
+       "Five-Phase Alloy Mao +2 attack": 12,
+       "Deep Root Stance": 3
+      },
+      "14926a84-fb80-49de-9d9d-3968170db65d": {
+       "Dodge": 4,
+       "Iron Voice": 3,
+       "Fists Ring Like Bells": 1,
+       "Spirit Iron Tie Bian +1 attack": 8,
+       "Core Tempering Expression": 3,
+       "Hammer the Mark": 4,
+       "Set the Workpiece": 3
+      }
+     },
+     "damage": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 146,
+      "14926a84-fb80-49de-9d9d-3968170db65d": 22
+     },
+     "gm_riders": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 32,
+      "14926a84-fb80-49de-9d9d-3968170db65d": 97
+     },
+     "seconds": 24.2
+    },
+    {
+     "west": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "east": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "seed": "DE-CL10-DE-20260924-WB1-1-2",
+     "steps": 224,
+     "rounds": 21,
+     "terminal": {
+      "kind": "DRAW_DURATION",
+      "winning_team_id": null,
+      "reason": "Maximum round limit reached.",
+      "event_sequence": 1054
+     },
+     "hp": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": [
+       86,
+       133
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       33,
+       77
+      ]
+     },
+     "winner": null,
+     "actions_used": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 1,
+       "Court of the Hidden Eye": 1,
+       "Dash": 1,
+       "Domain Armament": 5,
+       "Five-Phase Alloy Mao +2 attack": 18,
+       "Deep Root Stance": 14
+      },
+      "14926a84-fb80-49de-9d9d-3968170db65d": {
+       "Dodge": 1,
+       "Iron Voice": 8,
+       "Fists Ring Like Bells": 1,
+       "Spirit Iron Tie Bian +1 attack": 18,
+       "Core Tempering Expression": 10,
+       "Hammer the Mark": 2
+      }
+     },
+     "damage": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 87,
+      "14926a84-fb80-49de-9d9d-3968170db65d": 44
+     },
+     "gm_riders": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 74,
+      "14926a84-fb80-49de-9d9d-3968170db65d": 231
+     },
+     "seconds": 32.5
+    },
+    {
+     "west": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "east": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "seed": "DE-CL10-DE-20260924-WB1-1-3",
+     "steps": 206,
+     "rounds": 21,
+     "terminal": {
+      "kind": "DRAW_DURATION",
+      "winning_team_id": null,
+      "reason": "Maximum round limit reached.",
+      "event_sequence": 897
+     },
+     "hp": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": [
+       22,
+       133
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       29,
+       77
+      ]
+     },
+     "winner": null,
+     "actions_used": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": {
+       "Dodge": 2,
+       "Stomping Step": 2,
+       "Fists Ring Like Bells": 1,
+       "Iron Voice": 8,
+       "Spirit Iron Tie Bian +1 attack": 17,
+       "Hammer the Mark": 4,
+       "Core Tempering Expression": 5,
+       "Set the Workpiece": 1
+      },
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 13,
+       "Earth Domain: Court of Bearing Ground": 1,
+       "Five-Phase Alloy Mao +2 attack": 3,
+       "Deep Root Stance": 10,
+       "Domain Armament": 9,
+       "Disengage": 4
+      }
+     },
+     "damage": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 48,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 131
+     },
+     "gm_riders": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 146,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 56
+     },
+     "seconds": 27.3
+    },
+    {
+     "west": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "east": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "seed": "DE-CL10-DE-20260924-WB1-1-4",
+     "steps": 200,
+     "rounds": 19,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 845
+     },
+     "hp": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": [
+       0,
+       133
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       37,
+       77
+      ]
+     },
+     "winner": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "actions_used": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": {
+       "Dodge": 3,
+       "Stomping Step": 1,
+       "Fists Ring Like Bells": 1,
+       "Iron Voice": 6,
+       "Spirit Iron Tie Bian +1 attack": 15,
+       "Core Tempering Expression": 4,
+       "Hammer the Mark": 5,
+       "Set the Workpiece": 3
+      },
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 1,
+       "Earth Domain: Court of Bearing Ground": 1,
+       "Five-Phase Alloy Mao +2 attack": 17,
+       "Deep Root Stance": 9,
+       "Domain Armament": 9,
+       "Dash": 1
+      }
+     },
+     "damage": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 40,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 148
+     },
+     "gm_riders": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 132,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 55
+     },
+     "seconds": 29.7
+    }
+   ]
+  },
+  {
+   "label": "WB1-2",
+   "a": "9c7bd1a8-b914-4e98-8f50-f87e0f56a931",
+   "b": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+   "winner": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+   "loser": "9c7bd1a8-b914-4e98-8f50-f87e0f56a931",
+   "score": [
+    0,
+    2
+   ],
+   "damage": [
+    18,
+    136
+   ],
+   "decided_by": "fights",
+   "fights": [
+    {
+     "west": "9c7bd1a8-b914-4e98-8f50-f87e0f56a931",
+     "east": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "seed": "DE-CL10-DE-20260924-WB1-2-0",
+     "steps": 19,
+     "rounds": 3,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 94
+     },
+     "hp": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": [
+       53,
+       63
+      ],
+      "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": [
+       0,
+       63
+      ]
+     },
+     "winner": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "actions_used": {
+      "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": {
+       "Dodge": 2,
+       "Calamity-Tempered Imperial Gold Bi Shou +2 attack": 1
+      },
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": {
+       "Dawn-Cleansing Wave": 3,
+       "Mocking Rhythm": 2
+      }
+     },
+     "damage": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 71,
+      "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": 10
+     },
+     "gm_riders": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 18,
+      "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": 2
+     },
+     "seconds": 1.8
+    },
+    {
+     "west": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "east": "9c7bd1a8-b914-4e98-8f50-f87e0f56a931",
+     "seed": "DE-CL10-DE-20260924-WB1-2-1",
+     "steps": 12,
+     "rounds": 2,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 69
+     },
+     "hp": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": [
+       55,
+       63
+      ],
+      "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": [
+       0,
+       63
+      ]
+     },
+     "winner": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "actions_used": {
+      "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": {
+       "Dodge": 1,
+       "Calamity-Tempered Imperial Gold Bi Shou +2 attack": 1
+      },
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": {
+       "Dawn-Cleansing Wave": 2,
+       "Mocking Rhythm": 1,
+       "Hard Draw Cut": 1
+      }
+     },
+     "damage": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 65,
+      "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": 8
+     },
+     "gm_riders": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 12,
+      "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": 2
+     },
+     "seconds": 1.0
+    }
+   ]
+  },
+  {
+   "label": "WB2-1",
+   "a": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+   "b": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+   "winner": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+   "loser": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+   "score": [
+    1,
+    2
+   ],
+   "damage": [
+    114,
+    217
+   ],
+   "decided_by": "fights",
+   "fights": [
+    {
+     "west": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "east": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "seed": "DE-CL10-DE-20260924-WB2-1-0",
+     "steps": 44,
+     "rounds": 5,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 191
+     },
+     "hp": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": [
+       24,
+       63
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       0,
+       77
+      ]
+     },
+     "winner": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "actions_used": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": {
+       "Dodge": 1,
+       "Dawn Step": 1,
+       "Dawn-Cleansing Wave": 4,
+       "Hard Draw Cut": 2,
+       "Mocking Rhythm": 1
+      },
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 3,
+       "Earthen Handhold": 2,
+       "Five-Phase Alloy Mao +2 attack": 1,
+       "Domain Armament": 2
+      }
+     },
+     "damage": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 85,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 39
+     },
+     "gm_riders": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 27,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 13
+     },
+     "seconds": 4.5
+    },
+    {
+     "west": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "east": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "seed": "DE-CL10-DE-20260924-WB2-1-1",
+     "steps": 37,
+     "rounds": 4,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 197
+     },
+     "hp": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": [
+       0,
+       63
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       23,
+       77
+      ]
+     },
+     "winner": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "actions_used": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": {
+       "Dodge": 1,
+       "Dawn Step": 1,
+       "Dawn-Cleansing Wave": 3,
+       "Mocking Rhythm": 1,
+       "Weapon Hymn": 1,
+       "Mercy of Morning": 1
+      },
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dash": 1,
+       "Domain Armament": 4,
+       "Five-Phase Alloy Mao +2 attack": 2,
+       "Disengage": 1
+      }
+     },
+     "damage": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 66,
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 54
+     },
+     "gm_riders": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 26,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 10
+     },
+     "seconds": 3.8
+    },
+    {
+     "west": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "east": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "seed": "DE-CL10-DE-20260924-WB2-1-2",
+     "steps": 38,
+     "rounds": 4,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 171
+     },
+     "hp": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": [
+       54,
+       63
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       0,
+       77
+      ]
+     },
+     "winner": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "actions_used": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 2,
+       "Court of the Hidden Eye": 1,
+       "Dash": 1,
+       "Deep Root Stance": 2,
+       "Five-Phase Alloy Mao +2 attack": 1,
+       "Earth Domain: Court of Bearing Ground": 1
+      },
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": {
+       "Dawn-Cleansing Wave": 4,
+       "Mocking Rhythm": 1,
+       "Hard Draw Cut": 2,
+       "Weapon Hymn": 1
+      }
+     },
+     "damage": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 78,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 9
+     },
+     "gm_riders": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 22,
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 24
+     },
+     "seconds": 3.7
+    }
+   ]
+  },
+  {
+   "label": "LB1-1",
+   "a": "14926a84-fb80-49de-9d9d-3968170db65d",
+   "b": "9c7bd1a8-b914-4e98-8f50-f87e0f56a931",
+   "winner": "14926a84-fb80-49de-9d9d-3968170db65d",
+   "loser": "9c7bd1a8-b914-4e98-8f50-f87e0f56a931",
+   "score": [
+    2,
+    0
+   ],
+   "damage": [
+    131,
+    0
+   ],
+   "decided_by": "fights",
+   "fights": [
+    {
+     "west": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "east": "9c7bd1a8-b914-4e98-8f50-f87e0f56a931",
+     "seed": "DE-CL10-DE-20260924-LB1-1-0",
+     "steps": 71,
+     "rounds": 8,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 282
+     },
+     "hp": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": [
+       133,
+       133
+      ],
+      "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": [
+       0,
+       63
+      ]
+     },
+     "winner": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "actions_used": {
+      "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": {
+       "Dodge": 5,
+       "Calamity-Tempered Imperial Gold Bi Shou +2 attack": 3
+      },
+      "14926a84-fb80-49de-9d9d-3968170db65d": {
+       "Dodge": 1,
+       "Iron Voice": 4,
+       "Fists Ring Like Bells": 1,
+       "Hammer the Mark": 2,
+       "Spirit Iron Tie Bian +1 attack": 6,
+       "Core Tempering Expression": 1
+      }
+     },
+     "damage": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 65
+     },
+     "gm_riders": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 42
+     },
+     "seconds": 5.0
+    },
+    {
+     "west": "9c7bd1a8-b914-4e98-8f50-f87e0f56a931",
+     "east": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "seed": "DE-CL10-DE-20260924-LB1-1-1",
+     "steps": 105,
+     "rounds": 11,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 437
+     },
+     "hp": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": [
+       133,
+       133
+      ],
+      "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": [
+       0,
+       63
+      ]
+     },
+     "winner": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "actions_used": {
+      "9c7bd1a8-b914-4e98-8f50-f87e0f56a931": {
+       "Dodge": 7,
+       "Calamity-Tempered Imperial Gold Bi Shou +2 attack": 4
+      },
+      "14926a84-fb80-49de-9d9d-3968170db65d": {
+       "Dodge": 1,
+       "Iron Voice": 5,
+       "Fists Ring Like Bells": 1,
+       "Spirit Iron Tie Bian +1 attack": 9,
+       "Core Tempering Expression": 3,
+       "Hammer the Mark": 2
+      }
+     },
+     "damage": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 66
+     },
+     "gm_riders": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 86
+     },
+     "seconds": 7.7
+    }
+   ]
+  },
+  {
+   "label": "LB2-1",
+   "a": "14926a84-fb80-49de-9d9d-3968170db65d",
+   "b": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+   "winner": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+   "loser": "14926a84-fb80-49de-9d9d-3968170db65d",
+   "score": [
+    0,
+    2
+   ],
+   "damage": [
+    176,
+    504
+   ],
+   "decided_by": "fights",
+   "fights": [
+    {
+     "west": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "east": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "seed": "DE-CL10-DE-20260924-LB2-1-0",
+     "steps": 214,
+     "rounds": 21,
+     "terminal": {
+      "kind": "DRAW_DURATION",
+      "winning_team_id": null,
+      "reason": "Maximum round limit reached.",
+      "event_sequence": 932
+     },
+     "hp": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": [
+       69,
+       133
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       25,
+       77
+      ]
+     },
+     "winner": null,
+     "actions_used": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": {
+       "Dodge": 1,
+       "Stomping Step": 1,
+       "Fists Ring Like Bells": 1,
+       "Iron Voice": 5,
+       "Spirit Iron Tie Bian +1 attack": 18,
+       "Hammer the Mark": 8,
+       "Core Tempering Expression": 6
+      },
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 15,
+       "Earth Domain: Court of Bearing Ground": 1,
+       "Five-Phase Alloy Mao +2 attack": 5,
+       "Deep Root Stance": 12,
+       "Domain Armament": 7
+      }
+     },
+     "damage": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 52,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 88
+     },
+     "gm_riders": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 157,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 62
+     },
+     "seconds": 30.5
+    },
+    {
+     "west": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "east": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "seed": "DE-CL10-DE-20260924-LB2-1-1",
+     "steps": 225,
+     "rounds": 21,
+     "terminal": {
+      "kind": "DRAW_DURATION",
+      "winning_team_id": null,
+      "reason": "Maximum round limit reached.",
+      "event_sequence": 916
+     },
+     "hp": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": [
+       33,
+       133
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       29,
+       77
+      ]
+     },
+     "winner": null,
+     "actions_used": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": {
+       "Dodge": 1,
+       "Stomping Step": 2,
+       "Fists Ring Like Bells": 1,
+       "Iron Voice": 9,
+       "Spirit Iron Tie Bian +1 attack": 18,
+       "Hammer the Mark": 5,
+       "Core Tempering Expression": 4
+      },
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 14,
+       "Earth Domain: Court of Bearing Ground": 1,
+       "Five-Phase Alloy Mao +2 attack": 5,
+       "Domain Armament": 9,
+       "Deep Root Stance": 10,
+       "Disengage": 1
+      }
+     },
+     "damage": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 48,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 116
+     },
+     "gm_riders": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 126,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 56
+     },
+     "seconds": 34.0
+    },
+    {
+     "west": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "east": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "seed": "DE-CL10-DE-20260924-LB2-1-2",
+     "steps": 187,
+     "rounds": 18,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 753
+     },
+     "hp": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": [
+       0,
+       133
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       35,
+       77
+      ]
+     },
+     "winner": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "actions_used": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 1,
+       "Court of the Hidden Eye": 1,
+       "Dash": 1,
+       "Domain Armament": 11,
+       "Five-Phase Alloy Mao +2 attack": 16,
+       "Deep Root Stance": 6
+      },
+      "14926a84-fb80-49de-9d9d-3968170db65d": {
+       "Dodge": 3,
+       "Iron Voice": 7,
+       "Fists Ring Like Bells": 1,
+       "Spirit Iron Tie Bian +1 attack": 13,
+       "Core Tempering Expression": 2,
+       "Hammer the Mark": 5,
+       "Set the Workpiece": 2,
+       "Stomping Step": 1
+      }
+     },
+     "damage": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 145,
+      "14926a84-fb80-49de-9d9d-3968170db65d": 42
+     },
+     "gm_riders": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 48,
+      "14926a84-fb80-49de-9d9d-3968170db65d": 88
+     },
+     "seconds": 26.3
+    },
+    {
+     "west": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "east": "14926a84-fb80-49de-9d9d-3968170db65d",
+     "seed": "DE-CL10-DE-20260924-LB2-1-3",
+     "steps": 193,
+     "rounds": 19,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 843
+     },
+     "hp": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": [
+       0,
+       133
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       43,
+       77
+      ]
+     },
+     "winner": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "actions_used": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": {
+       "Dodge": 4,
+       "Stomping Step": 2,
+       "Fists Ring Like Bells": 1,
+       "Iron Voice": 4,
+       "Spirit Iron Tie Bian +1 attack": 14,
+       "Hammer the Mark": 6,
+       "Core Tempering Expression": 5,
+       "Set the Workpiece": 2
+      },
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 1,
+       "Earth Domain: Court of Bearing Ground": 1,
+       "Five-Phase Alloy Mao +2 attack": 17,
+       "Domain Armament": 11,
+       "Deep Root Stance": 7,
+       "Dash": 1
+      }
+     },
+     "damage": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 34,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 155
+     },
+     "gm_riders": {
+      "14926a84-fb80-49de-9d9d-3968170db65d": 144,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 46
+     },
+     "seconds": 30.3
+    }
+   ]
+  },
+  {
+   "label": "GF-1",
+   "a": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+   "b": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+   "winner": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+   "loser": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+   "score": [
+    2,
+    0
+   ],
+   "damage": [
+    171,
+    20
+   ],
+   "decided_by": "fights",
+   "fights": [
+    {
+     "west": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "east": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "seed": "DE-CL10-DE-20260924-GF-1-0",
+     "steps": 23,
+     "rounds": 3,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:factory",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 105
+     },
+     "hp": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": [
+       63,
+       63
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       0,
+       77
+      ]
+     },
+     "winner": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "actions_used": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 2,
+       "Court of the Hidden Eye": 1,
+       "Dash": 1,
+       "Deep Root Stance": 1,
+       "Discern Illusions": 1
+      },
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": {
+       "Dawn-Cleansing Wave": 3,
+       "Mocking Rhythm": 1,
+       "Weapon Hymn": 1
+      }
+     },
+     "damage": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 85
+     },
+     "gm_riders": {
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 13,
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 17
+     },
+     "seconds": 2.8
+    },
+    {
+     "west": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+     "east": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "seed": "DE-CL10-DE-20260924-GF-1-1",
+     "steps": 29,
+     "rounds": 4,
+     "terminal": {
+      "kind": "VICTORY",
+      "winning_team_id": "team:opponents",
+      "reason": "Opposing primary combatants are inactive.",
+      "event_sequence": 129
+     },
+     "hp": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": [
+       43,
+       63
+      ],
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": [
+       0,
+       77
+      ]
+     },
+     "winner": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+     "actions_used": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": {
+       "Dodge": 1,
+       "Dawn Step": 1,
+       "Dawn-Cleansing Wave": 3,
+       "Hard Draw Cut": 1,
+       "Mocking Rhythm": 1
+      },
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": {
+       "Dodge": 2,
+       "Earthen Handhold": 1,
+       "Five-Phase Alloy Mao +2 attack": 1,
+       "Domain Armament": 1,
+       "Deep Root Stance": 1
+      }
+     },
+     "damage": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 86,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 20
+     },
+     "gm_riders": {
+      "14d8bdcd-ddf8-49ec-9937-b015be8eef4b": 22,
+      "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0": 9
+     },
+     "seconds": 3.2
+    }
+   ]
+  }
+ ],
+ "standings": [
+  {
+   "place": 1,
+   "name": "Wen Xue",
+   "builder": "seeded",
+   "seed": "QB-3ABDF3",
+   "path": "Spirit Awakening",
+   "hp": 63,
+   "ac": 9,
+   "matches_won": 3,
+   "matches_lost": 0,
+   "fights_won": 6,
+   "fights_lost": 1,
+   "fights_drawn": 0,
+   "fight_errors": 0,
+   "avg_damage": 74.9,
+   "eliminated_in": "",
+   "project_id": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b",
+   "compile_error": ""
+  },
+  {
+   "place": 2,
+   "name": "Lianhui of the Tidal Veil",
+   "builder": "local_ai",
+   "seed": "",
+   "path": "Qi Cultivation",
+   "hp": 77,
+   "ac": 15,
+   "matches_won": 2,
+   "matches_lost": 2,
+   "fights_won": 5,
+   "fights_lost": 4,
+   "fights_drawn": 5,
+   "fight_errors": 0,
+   "avg_damage": 90.9,
+   "eliminated_in": "",
+   "project_id": "7c685d41-3fdc-4eaa-86ce-7fa2af0dc0c0",
+   "compile_error": ""
+  },
+  {
+   "place": 3,
+   "name": "Lingfeng Ironclad",
+   "builder": "local_ai",
+   "seed": "",
+   "path": "Body Refining",
+   "hp": 133,
+   "ac": 20,
+   "matches_won": 1,
+   "matches_lost": 2,
+   "fights_won": 2,
+   "fights_lost": 4,
+   "fights_drawn": 5,
+   "fight_errors": 0,
+   "avg_damage": 44.1,
+   "eliminated_in": "LB2",
+   "project_id": "14926a84-fb80-49de-9d9d-3968170db65d",
+   "compile_error": ""
+  },
+  {
+   "place": 4,
+   "name": "Jiang Xi",
+   "builder": "seeded",
+   "seed": "QB-F023CB",
+   "path": "Spirit Awakening",
+   "hp": 63,
+   "ac": 11,
+   "matches_won": 0,
+   "matches_lost": 2,
+   "fights_won": 0,
+   "fights_lost": 4,
+   "fights_drawn": 0,
+   "fight_errors": 0,
+   "avg_damage": 4.5,
+   "eliminated_in": "LB1",
+   "project_id": "9c7bd1a8-b914-4e98-8f50-f87e0f56a931",
+   "compile_error": ""
+  }
+ ]
+}

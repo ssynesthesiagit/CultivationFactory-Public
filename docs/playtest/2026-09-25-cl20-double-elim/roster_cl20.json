@@ -1,0 +1,26 @@
+[
+ {
+  "project_id": "c65930d2-591a-4040-8b50-7e5a068a64e1",
+  "builder": "seeded",
+  "seed": "QB-0C4E36",
+  "note": "CL20 seed made every choice, no AI"
+ },
+ {
+  "project_id": "bc0d6d5d-0ad7-48d4-ab3b-34fce51bb4a2",
+  "builder": "local_ai",
+  "seed": null,
+  "note": "CL20 local AI made every choice"
+ },
+ {
+  "project_id": "e1f35b3a-1aca-4338-917e-1d0a5ca6a6fd",
+  "builder": "local_ai",
+  "seed": null,
+  "note": "CL20 local AI made every choice"
+ },
+ {
+  "project_id": "b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9",
+  "builder": "seeded",
+  "seed": "QB-C15BAA",
+  "note": "CL20 seed made every choice, no AI"
+ }
+]

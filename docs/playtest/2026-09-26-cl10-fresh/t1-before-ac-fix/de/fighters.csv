@@ -1,0 +1,9 @@
+place,name,builder,seed,path,hp,ac,matches_won,matches_lost,fights_won,fights_lost,fights_drawn,fight_errors,avg_damage,eliminated_in,project_id,compile_error
+1,He Zhenbo,seeded,QB-N26-60C4DC,Qi Cultivation,81,13,4,0,8,1,0,0,89.3,,faaf70e1-d831-4e51-81f8-cf965f0b60b4,
+2,Wen Ying,seeded,QB-N26-BA09C8,Qi Cultivation,91,14,4,2,5,4,10,0,72.5,,5a19ea30-ac1e-4e96-a69f-3594061c783e,
+3,He Ruohong,seeded,QB-N26-ED6E99,Spirit Awakening,67,12,2,2,4,4,0,0,73.4,LB4,d9ca6cc6-5d9b-4e31-8fd2-5caa9f235194,
+4,Du Daoyuan,seeded,QB-N26-646B61,Body Refining,113,18,2,2,4,3,5,0,54.8,LB3,e46b2c64-b337-4df6-8d8b-e09fc60fe697,
+5,Liu Ling,seeded,QB-N26-F9768B,Body Refining,115,19,1,2,4,4,0,0,88.9,LB2,96d51dc3-a04c-424c-8c41-a52dcdcebff8,
+5,Hua Muruo,seeded,QB-N26-A4F016,Body Refining,119,19,1,2,2,3,4,0,59.2,LB2,29218ee0-ee23-44b2-8390-3653ec8aa7da,
+7,Lu Bo,seeded,QB-N26-F94E9A,Spirit Awakening,73,12,0,2,0,4,0,0,42,LB1,a911a1d4-d261-4fd3-9199-97f468ad10dc,
+7,Mo Ruo,seeded,QB-N26-898655,Qi Cultivation,63,15,0,2,0,4,1,0,30.6,LB1,3fd809e6-dcc8-48cf-894a-df1fd4c85d73,

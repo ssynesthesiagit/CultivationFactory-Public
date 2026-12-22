@@ -1,0 +1,17 @@
+{
+  "fixture": "APP/tests/fixtures/lock5_prior_save.json",
+  "inventory_unchanged": true,
+  "later_commits": 0,
+  "mode": "CONTINUE_SAVED_STATE",
+  "original_preserved": true,
+  "record_sequence": 2,
+  "replay": {
+    "matched_commits": 0,
+    "reason": "The current engine produced a different committed state.",
+    "record_sequence": 2,
+    "status": "DIVERGED"
+  },
+  "saved_state_source": "JOURNAL_HEAD",
+  "state_version": 2,
+  "strict_load": "COMBAT_COMPATIBILITY_REQUIRED"
+}

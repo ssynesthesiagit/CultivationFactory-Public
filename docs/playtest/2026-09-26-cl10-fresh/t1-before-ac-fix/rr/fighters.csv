@@ -1,0 +1,9 @@
+name,builder,seed,path,cl,hp,ac,actions,skipped,wins,losses,draws,errors,win_pct,avg_damage,avg_rounds,gm_riders,top_actions,project_id,compile_error
+He Zhenbo,seeded,QB-N26-60C4DC,Qi Cultivation,10,81,13,26,4,13,1,0,0,92.9,97.4,6.1,389,Piercing Shot x48; Domain Armament x35; Wind Lash x22; Demon Mark + Daemonic Augment x21,faaf70e1-d831-4e51-81f8-cf965f0b60b4,
+He Ruohong,seeded,QB-N26-ED6E99,Spirit Awakening,10,67,12,39,4,8,6,0,0,57.1,80.6,4.7,394,"Lightning Lash + Crackling Arrow x58; Gather Charge x48; Lightning-God Body + True Lightning-God Mantle x15; Conductive Field at 1,7 x3",d9ca6cc6-5d9b-4e31-8fd2-5caa9f235194,
+Wen Ying,seeded,QB-N26-BA09C8,Qi Cultivation,10,91,14,27,4,6,3,5,0,42.9,75.9,11.9,324,Domain Armament x143; Dragon-Patterned Abyssal Gold Dao +1 attack x81; Bi Shou (Dagger) attack x16; Golden Core Form x10,5a19ea30-ac1e-4e96-a69f-3594061c783e,
+Liu Ling,seeded,QB-N26-F9768B,Body Refining,10,115,19,16,4,6,4,4,0,42.9,73.7,13.1,877,Iron Voice x146; Wind Lash + Invisible Blade Current x100; Wind Lash x72; Stomping Step x27,96d51dc3-a04c-424c-8c41-a52dcdcebff8,
+Du Daoyuan,seeded,QB-N26-646B61,Body Refining,10,113,18,30,4,4,4,6,0,28.6,60.6,14.7,501,Coagulate x69; Deliver the Dose + Corrosive Dose x65; Coated Weapon x44; Stomping Step x44,e46b2c64-b337-4df6-8d8b-e09fc60fe697,
+Mo Ruo,seeded,QB-N26-898655,Qi Cultivation,10,63,15,38,4,2,5,7,0,14.3,56.9,13.3,282,Domain Armament x87; Dodge x81; Dragon-Spear Charge x72; Talisman Recall x41,3fd809e6-dcc8-48cf-894a-df1fd4c85d73,
+Hua Muruo,seeded,QB-N26-A4F016,Body Refining,10,119,19,30,4,2,7,5,0,14.3,52.9,15.1,576,Iron Voice x136; Dodge x88; Iron Fist attack x71; Deathly Passage x17,29218ee0-ee23-44b2-8390-3653ec8aa7da,
+Lu Bo,seeded,QB-N26-F94E9A,Spirit Awakening,10,73,12,25,4,1,12,1,0,7.1,33,6.9,265,Dodge x40; Yokai’s Bargain x34; Unmasking x21; Hard Draw Cut x20,a911a1d4-d261-4fd3-9199-97f468ad10dc,

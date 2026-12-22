@@ -1,0 +1,274 @@
+{
+  "job": "P20261010-04",
+  "base_commit": "7a3ab26e5ee019b87782fe95aec185f26499daa1",
+  "implementation_commit": "807853422ec7d783154a775992356fe2750ddc1d",
+  "test_commit": "1821b7128b8a20d7d3f65e5e3096d0e68b67c470",
+  "scope": "Executed-behavior base/head equality through the existing retained-base import harness; physical source bindings remain current checkout files.",
+  "capture_budget": 120,
+  "captures": [
+    {
+      "scenario": "stock:GATE4-AN-1",
+      "base": "7a3ab26e5ee019b87782fe95aec185f26499daa1",
+      "fields": {
+        "choices": {
+          "base_sha256": "b3f37f58115c3fa5a58c19c1166e5738ed7d66b92244b32ed076efe21e1cb37f",
+          "head_sha256": "b3f37f58115c3fa5a58c19c1166e5738ed7d66b92244b32ed076efe21e1cb37f",
+          "identical": true,
+          "base_count": 93,
+          "head_count": 93
+        },
+        "controller_journal": {
+          "base_sha256": "4b1ff10973f3a4a1e0e75162ef36f67b982de21441ad088910decc95eed67a08",
+          "head_sha256": "4b1ff10973f3a4a1e0e75162ef36f67b982de21441ad088910decc95eed67a08",
+          "identical": true,
+          "base_count": 186,
+          "head_count": 186
+        },
+        "events": {
+          "base_sha256": "dc1faa93b2a0ec8cd9613ef934b75e03580c1e54b9bf3cbd7887f99481a01f21",
+          "head_sha256": "dc1faa93b2a0ec8cd9613ef934b75e03580c1e54b9bf3cbd7887f99481a01f21",
+          "identical": true,
+          "base_count": 383,
+          "head_count": 383
+        },
+        "rolls": {
+          "base_sha256": "d9ee7a77950ffba0424253313175ff7563cfacd382db132b86b986fab55f96dd",
+          "head_sha256": "d9ee7a77950ffba0424253313175ff7563cfacd382db132b86b986fab55f96dd",
+          "identical": true,
+          "base_count": 71,
+          "head_count": 71
+        },
+        "state": {
+          "base_sha256": "d435aeb7d7c3cbe8f4685916318ac89672f10abd1aede78ed53f215a951b1654",
+          "head_sha256": "d435aeb7d7c3cbe8f4685916318ac89672f10abd1aede78ed53f215a951b1654",
+          "identical": true,
+          "base_count": 19,
+          "head_count": 19
+        }
+      },
+      "base_terminal": true,
+      "head_terminal": true,
+      "changed_paths": []
+    },
+    {
+      "scenario": "stock:GATE4-LEE",
+      "base": "7a3ab26e5ee019b87782fe95aec185f26499daa1",
+      "fields": {
+        "choices": {
+          "base_sha256": "ae864cc36054c1a8a381d2231d7fa69a7adca7e4312fda32183421f837765dc7",
+          "head_sha256": "ae864cc36054c1a8a381d2231d7fa69a7adca7e4312fda32183421f837765dc7",
+          "identical": true,
+          "base_count": 62,
+          "head_count": 62
+        },
+        "controller_journal": {
+          "base_sha256": "9bc502c3e1c76ab1ca50cb2d3699e980d4403219ad5cde8e6512b1d813434e4a",
+          "head_sha256": "9bc502c3e1c76ab1ca50cb2d3699e980d4403219ad5cde8e6512b1d813434e4a",
+          "identical": true,
+          "base_count": 124,
+          "head_count": 124
+        },
+        "events": {
+          "base_sha256": "312d624fc4637292f313af965aa19453595168985a07126d6b891643e930ac7b",
+          "head_sha256": "312d624fc4637292f313af965aa19453595168985a07126d6b891643e930ac7b",
+          "identical": true,
+          "base_count": 304,
+          "head_count": 304
+        },
+        "rolls": {
+          "base_sha256": "d4e33191c700dc60befb029fdbab07e755935dc4a236405bb720983272759a86",
+          "head_sha256": "d4e33191c700dc60befb029fdbab07e755935dc4a236405bb720983272759a86",
+          "identical": true,
+          "base_count": 66,
+          "head_count": 66
+        },
+        "state": {
+          "base_sha256": "6e13ed582d85a8a58eac00c7f3f98b67ec064ec7fb910c6ebd977c157c7eddf2",
+          "head_sha256": "6e13ed582d85a8a58eac00c7f3f98b67ec064ec7fb910c6ebd977c157c7eddf2",
+          "identical": true,
+          "base_count": 19,
+          "head_count": 19
+        }
+      },
+      "base_terminal": true,
+      "head_terminal": true,
+      "changed_paths": []
+    },
+    {
+      "scenario": "stock:GATE4-TEST",
+      "base": "7a3ab26e5ee019b87782fe95aec185f26499daa1",
+      "fields": {
+        "choices": {
+          "base_sha256": "3518b2aa005f4bd742d3cdb8f8ba27f2ed84d7f02b428acdea0bc45c0b042134",
+          "head_sha256": "3518b2aa005f4bd742d3cdb8f8ba27f2ed84d7f02b428acdea0bc45c0b042134",
+          "identical": true,
+          "base_count": 102,
+          "head_count": 102
+        },
+        "controller_journal": {
+          "base_sha256": "853aea685e56dcb2f8d68522e4589817432a8f1e10e231270672c5fd6c5722d8",
+          "head_sha256": "853aea685e56dcb2f8d68522e4589817432a8f1e10e231270672c5fd6c5722d8",
+          "identical": true,
+          "base_count": 204,
+          "head_count": 204
+        },
+        "events": {
+          "base_sha256": "eb72718fa5f4f6cb1b51436e8a3710720d898c1c9b62fd8fbbef7c5faaf71617",
+          "head_sha256": "eb72718fa5f4f6cb1b51436e8a3710720d898c1c9b62fd8fbbef7c5faaf71617",
+          "identical": true,
+          "base_count": 439,
+          "head_count": 439
+        },
+        "rolls": {
+          "base_sha256": "f8aba71853741e4365546adce136f005a55f080811e80905080899bed93f88a9",
+          "head_sha256": "f8aba71853741e4365546adce136f005a55f080811e80905080899bed93f88a9",
+          "identical": true,
+          "base_count": 70,
+          "head_count": 70
+        },
+        "state": {
+          "base_sha256": "b86ce01133ba1dd5306ce9575f64cf640c0eeae04caa0586cbc225bfcc700a5b",
+          "head_sha256": "b86ce01133ba1dd5306ce9575f64cf640c0eeae04caa0586cbc225bfcc700a5b",
+          "identical": true,
+          "base_count": 19,
+          "head_count": 19
+        }
+      },
+      "base_terminal": true,
+      "head_terminal": true,
+      "changed_paths": []
+    },
+    {
+      "scenario": "stock:LOCK5-A",
+      "base": "7a3ab26e5ee019b87782fe95aec185f26499daa1",
+      "fields": {
+        "choices": {
+          "base_sha256": "f6b83715e15d3f1a2d967e817a274b4f8d0e349746d6e29928be7afb0ddd2981",
+          "head_sha256": "f6b83715e15d3f1a2d967e817a274b4f8d0e349746d6e29928be7afb0ddd2981",
+          "identical": true,
+          "base_count": 114,
+          "head_count": 114
+        },
+        "controller_journal": {
+          "base_sha256": "06afbe3c73d296e207a4b7337682647d0226acce1e69031247e98d167c251220",
+          "head_sha256": "06afbe3c73d296e207a4b7337682647d0226acce1e69031247e98d167c251220",
+          "identical": true,
+          "base_count": 228,
+          "head_count": 228
+        },
+        "events": {
+          "base_sha256": "b256d864e4b20da52c33dd0a530da2b6fd8cd6e25795b7870cc4a4164c1bcf99",
+          "head_sha256": "b256d864e4b20da52c33dd0a530da2b6fd8cd6e25795b7870cc4a4164c1bcf99",
+          "identical": true,
+          "base_count": 485,
+          "head_count": 485
+        },
+        "rolls": {
+          "base_sha256": "af2e4bc6a11443163885e83402541565a195da6aef5f5e27400e9d9dc97d6a40",
+          "head_sha256": "af2e4bc6a11443163885e83402541565a195da6aef5f5e27400e9d9dc97d6a40",
+          "identical": true,
+          "base_count": 66,
+          "head_count": 66
+        },
+        "state": {
+          "base_sha256": "0208d6e79befb89702d2fa217965116a2886f2f31d1228b4b7a3cf207f7bf1ae",
+          "head_sha256": "0208d6e79befb89702d2fa217965116a2886f2f31d1228b4b7a3cf207f7bf1ae",
+          "identical": true,
+          "base_count": 19,
+          "head_count": 19
+        }
+      },
+      "base_terminal": true,
+      "head_terminal": true,
+      "changed_paths": []
+    },
+    {
+      "scenario": "stock:LOCK5-B",
+      "base": "7a3ab26e5ee019b87782fe95aec185f26499daa1",
+      "fields": {
+        "choices": {
+          "base_sha256": "ac402ea668baa1134abb27182040201176d06f06867d542837b0cceb17246aaa",
+          "head_sha256": "ac402ea668baa1134abb27182040201176d06f06867d542837b0cceb17246aaa",
+          "identical": true,
+          "base_count": 85,
+          "head_count": 85
+        },
+        "controller_journal": {
+          "base_sha256": "90c72b2d5a997d4e228aeea03271b4be55a165d7090af40f074c6622d4b10eae",
+          "head_sha256": "90c72b2d5a997d4e228aeea03271b4be55a165d7090af40f074c6622d4b10eae",
+          "identical": true,
+          "base_count": 170,
+          "head_count": 170
+        },
+        "events": {
+          "base_sha256": "a161387783f5795e0bb2c184b0f6bbe1c2f54a6267d4715c566f0a8ffb4101ad",
+          "head_sha256": "a161387783f5795e0bb2c184b0f6bbe1c2f54a6267d4715c566f0a8ffb4101ad",
+          "identical": true,
+          "base_count": 377,
+          "head_count": 377
+        },
+        "rolls": {
+          "base_sha256": "ecd9c130cc71c99080419baaa61dad192b710dded109c2ca61b865c676aa275f",
+          "head_sha256": "ecd9c130cc71c99080419baaa61dad192b710dded109c2ca61b865c676aa275f",
+          "identical": true,
+          "base_count": 51,
+          "head_count": 51
+        },
+        "state": {
+          "base_sha256": "ad85c0bbf4b8fdcdb1a9fd6befa2351f50202d748feeccbb891fe71a780ac2ae",
+          "head_sha256": "ad85c0bbf4b8fdcdb1a9fd6befa2351f50202d748feeccbb891fe71a780ac2ae",
+          "identical": true,
+          "base_count": 19,
+          "head_count": 19
+        }
+      },
+      "base_terminal": true,
+      "head_terminal": true,
+      "changed_paths": []
+    },
+    {
+      "scenario": "stock:LOCK5-C",
+      "base": "7a3ab26e5ee019b87782fe95aec185f26499daa1",
+      "fields": {
+        "choices": {
+          "base_sha256": "71ba26487a82d82a7e03d4f8f16b82b4dd13576e434bb156c98aba411c97ff6c",
+          "head_sha256": "71ba26487a82d82a7e03d4f8f16b82b4dd13576e434bb156c98aba411c97ff6c",
+          "identical": true,
+          "base_count": 74,
+          "head_count": 74
+        },
+        "controller_journal": {
+          "base_sha256": "4cc7b5743e503421553b51a20a04fe2fab1f53f77527340d855681f545ef2996",
+          "head_sha256": "4cc7b5743e503421553b51a20a04fe2fab1f53f77527340d855681f545ef2996",
+          "identical": true,
+          "base_count": 148,
+          "head_count": 148
+        },
+        "events": {
+          "base_sha256": "68058639aa7ac013e8a7078d879c05fe04b3de853cca0216117d32b9914ca84b",
+          "head_sha256": "68058639aa7ac013e8a7078d879c05fe04b3de853cca0216117d32b9914ca84b",
+          "identical": true,
+          "base_count": 352,
+          "head_count": 352
+        },
+        "rolls": {
+          "base_sha256": "adb0bc0a4af5e21182027a537b5af9eaf30d0481b59000494f35a8bf8e35dd8b",
+          "head_sha256": "adb0bc0a4af5e21182027a537b5af9eaf30d0481b59000494f35a8bf8e35dd8b",
+          "identical": true,
+          "base_count": 50,
+          "head_count": 50
+        },
+        "state": {
+          "base_sha256": "acf9bfd39e0d9b34455382445677d312c32f351c8fe457006e66ab14b2588dbc",
+          "head_sha256": "acf9bfd39e0d9b34455382445677d312c32f351c8fe457006e66ab14b2588dbc",
+          "identical": true,
+          "base_count": 19,
+          "head_count": 19
+        }
+      },
+      "base_terminal": true,
+      "head_terminal": true,
+      "changed_paths": []
+    }
+  ]
+}

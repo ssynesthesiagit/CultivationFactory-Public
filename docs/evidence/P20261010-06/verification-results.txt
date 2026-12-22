@@ -1,0 +1,327 @@
+P20261010-06 recorded verification output
+
+Baseline: 10a610670f31acafa4a00a259b2a40b7131a5ecc
+Frozen candidate tree: b946c25be8787e2bc648bd15f016bfdb86abdc8c
+Python 3.12.14; Node v24.19.0
+
+Sections labeled full output retain the captured console log content.
+Only trailing whitespace has been trimmed for the repository whitespace check.
+Collection is an excerpt; XML summaries are derived from actual JUnit reports.
+Overlapping commands are not a unique aggregate test count.
+
+
+## Frozen candidate persistence — full output
+
+............................F...........................                 [100%]
+=================================== FAILURES ===================================
+_________ test_persistent_retained_fight_replays_exact_gate2_mechanics _________
+tests/test_combat_gate3_persistence.py:159: in test_persistent_retained_fight_replays_exact_gate2_mechanics
+    assert canonical_sha256(historical_events) == "eebe661c635a721c59e617f3db9c2fef5d1d82f485b7f66453ea09a53de4f6f4"
+E   AssertionError: assert '9573fe8d6189...b87f9d1990392' == 'eebe661c635a...a09a53de4f6f4'
+E
+E     - eebe661c635a721c59e617f3db9c2fef5d1d82f485b7f66453ea09a53de4f6f4
+E     + 9573fe8d61899cac0457ded477900dae839f21320d687ee36a8b87f9d1990392
+=============================== warnings summary ===============================
+../../../.venv/lib/python3.12/site-packages/starlette/testclient.py:45
+  /workspace/scratch/dc9185def22e/CultivationFactory/.venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+projector/service.py:12
+projector/service.py:12
+  /workspace/scratch/dc9185def22e/CultivationFactory/.job-tools/candidate/APP/projector/service.py:12: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import Draft202012Validator, RefResolver
+
+tests/test_saved_fight_format.py::test_http_old_save_message_and_explicit_delete_without_approval_routes
+  /workspace/scratch/dc9185def22e/CultivationFactory/.job-tools/candidate/APP/app/api.py:2557: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    @app.on_event("startup")
+
+tests/test_saved_fight_format.py::test_http_old_save_message_and_explicit_delete_without_approval_routes
+tests/test_saved_fight_format.py::test_http_old_save_message_and_explicit_delete_without_approval_routes
+  /workspace/scratch/dc9185def22e/CultivationFactory/.venv/lib/python3.12/site-packages/fastapi/applications.py:4579: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    return self.router.on_event(event_type)
+
+tests/test_saved_fight_format.py::test_http_old_save_message_and_explicit_delete_without_approval_routes
+  /workspace/scratch/dc9185def22e/CultivationFactory/.job-tools/candidate/APP/app/api.py:2564: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_combat_gate3_persistence.py::test_persistent_retained_fight_replays_exact_gate2_mechanics
+1 failed, 55 passed, 7 warnings in 133.06s (0:02:13)
+
+
+## Same unchanged Gate 3 golden on exact main — full output
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_persistent_retained_fight_replays_exact_gate2_mechanics _________
+tests/test_combat_gate3_persistence.py:158: in test_persistent_retained_fight_replays_exact_gate2_mechanics
+    assert canonical_sha256(historical_events) == "eebe661c635a721c59e617f3db9c2fef5d1d82f485b7f66453ea09a53de4f6f4"
+E   AssertionError: assert '9573fe8d6189...b87f9d1990392' == 'eebe661c635a...a09a53de4f6f4'
+E
+E     - eebe661c635a721c59e617f3db9c2fef5d1d82f485b7f66453ea09a53de4f6f4
+E     + 9573fe8d61899cac0457ded477900dae839f21320d687ee36a8b87f9d1990392
+=============================== warnings summary ===============================
+tests/test_combat_gate3_persistence.py::test_persistent_retained_fight_replays_exact_gate2_mechanics
+tests/test_combat_gate3_persistence.py::test_persistent_retained_fight_replays_exact_gate2_mechanics
+  /workspace/scratch/dc9185def22e/CultivationFactory/.job-tools/stock-base/APP/projector/service.py:12: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import Draft202012Validator, RefResolver
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_combat_gate3_persistence.py::test_persistent_retained_fight_replays_exact_gate2_mechanics
+1 failed, 2 warnings in 15.06s
+
+
+## Broader service/path/cache/architecture batch — full output
+
+........................................................................ [ 46%]
+........................................................................ [ 92%]
+............                                                             [100%]
+=============================== warnings summary ===============================
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:45
+  /workspace/scratch/dc9185def22e/CultivationFactory/.venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+projector/service.py:12
+projector/service.py:12
+  /workspace/scratch/dc9185def22e/CultivationFactory/APP/projector/service.py:12: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import Draft202012Validator, RefResolver
+
+tests/test_saved_fight_format.py::test_http_old_save_message_and_explicit_delete_without_approval_routes
+tests/test_combat_gate5_integration.py::test_gate5_vertical_slice_api
+  /workspace/scratch/dc9185def22e/CultivationFactory/APP/app/api.py:2557: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    @app.on_event("startup")
+
+tests/test_saved_fight_format.py::test_http_old_save_message_and_explicit_delete_without_approval_routes
+tests/test_saved_fight_format.py::test_http_old_save_message_and_explicit_delete_without_approval_routes
+tests/test_combat_gate5_integration.py::test_gate5_vertical_slice_api
+tests/test_combat_gate5_integration.py::test_gate5_vertical_slice_api
+  /workspace/scratch/dc9185def22e/CultivationFactory/.venv/lib/python3.12/site-packages/fastapi/applications.py:4579: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    return self.router.on_event(event_type)
+
+tests/test_saved_fight_format.py::test_http_old_save_message_and_explicit_delete_without_approval_routes
+tests/test_combat_gate5_integration.py::test_gate5_vertical_slice_api
+  /workspace/scratch/dc9185def22e/CultivationFactory/APP/app/api.py:2564: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+156 passed, 11 warnings in 662.32s (0:11:02)
+
+
+## Controller/policy/settings batch — full output
+
+..................................                                       [100%]
+=============================== warnings summary ===============================
+projector/service.py:12
+projector/service.py:12
+  /workspace/scratch/dc9185def22e/CultivationFactory/APP/projector/service.py:12: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import Draft202012Validator, RefResolver
+
+tests/test_sol157_presets.py::test_settings_api_requires_token_and_returns_compact_rows
+  /workspace/scratch/dc9185def22e/CultivationFactory/.venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+tests/test_sol157_presets.py::test_settings_api_requires_token_and_returns_compact_rows
+  /workspace/scratch/dc9185def22e/CultivationFactory/APP/app/api.py:2557: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    @app.on_event("startup")
+
+tests/test_sol157_presets.py::test_settings_api_requires_token_and_returns_compact_rows
+tests/test_sol157_presets.py::test_settings_api_requires_token_and_returns_compact_rows
+  /workspace/scratch/dc9185def22e/CultivationFactory/.venv/lib/python3.12/site-packages/fastapi/applications.py:4579: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    return self.router.on_event(event_type)
+
+tests/test_sol157_presets.py::test_settings_api_requires_token_and_returns_compact_rows
+  /workspace/scratch/dc9185def22e/CultivationFactory/APP/app/api.py:2564: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+34 passed, 7 warnings in 325.51s (0:05:25)
+
+
+## Final controller malformed-journal batch — full output
+
+...........                                                              [100%]
+=============================== warnings summary ===============================
+projector/service.py:12
+projector/service.py:12
+  /workspace/scratch/dc9185def22e/CultivationFactory/APP/projector/service.py:12: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import Draft202012Validator, RefResolver
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 2 warnings in 28.66s
+
+
+## Exact-main stock capture — full output
+
+START stock LOCK5-A
+PASS stock LOCK5-A comparison_sha256=ae70fc8817350bf616f4b5e7252190f2a5b38e259d95537a53ee886c494778d5
+START stock LOCK5-B
+PASS stock LOCK5-B comparison_sha256=83f7c07b645aa03d055c6c51b4875c63041d6f8d77d795ecd9a3a9a2af24f673
+START stock LOCK5-C
+PASS stock LOCK5-C comparison_sha256=8701620a623fc0a09d1f15e385cea8ade5127a70450c11c3bfd0a4987897dbd1
+START stock GATE4-TEST
+PASS stock GATE4-TEST comparison_sha256=d760a15963d25f72b15f1ddf37a71aec556df53639d8fa73c5fb25238c7bba9d
+START stock GATE4-AN-1
+PASS stock GATE4-AN-1 comparison_sha256=406a6db679c6044326e5e1f5f6e1c9815ccf3ce64ab657426969d8c496d91250
+START stock GATE4-LEE
+PASS stock GATE4-LEE comparison_sha256=8f5e13a33b218fe8392a5532895193e021286796e18de0d764574d94ca28625e
+
+
+## Frozen-candidate stock capture — full output
+
+START stock LOCK5-A
+PASS stock LOCK5-A comparison_sha256=ae70fc8817350bf616f4b5e7252190f2a5b38e259d95537a53ee886c494778d5
+START stock LOCK5-B
+PASS stock LOCK5-B comparison_sha256=83f7c07b645aa03d055c6c51b4875c63041d6f8d77d795ecd9a3a9a2af24f673
+START stock LOCK5-C
+PASS stock LOCK5-C comparison_sha256=8701620a623fc0a09d1f15e385cea8ade5127a70450c11c3bfd0a4987897dbd1
+START stock GATE4-TEST
+PASS stock GATE4-TEST comparison_sha256=d760a15963d25f72b15f1ddf37a71aec556df53639d8fa73c5fb25238c7bba9d
+START stock GATE4-AN-1
+PASS stock GATE4-AN-1 comparison_sha256=406a6db679c6044326e5e1f5f6e1c9815ccf3ce64ab657426969d8c496d91250
+START stock GATE4-LEE
+PASS stock GATE4-LEE comparison_sha256=8f5e13a33b218fe8392a5532895193e021286796e18de0d764574d94ca28625e
+
+
+## Unmodified baseline comparator — full output
+
+{"differences":{},"equal_cases":["GATE4-AN-1","GATE4-LEE","GATE4-TEST","LOCK5-A","LOCK5-B","LOCK5-C"],"left_comparison_sha256":"6d04e3b500f8184b0398e19163be1cee519baf20aebe66c44fb050a075a2825d","right_comparison_sha256":"6d04e3b500f8184b0398e19163be1cee519baf20aebe66c44fb050a075a2825d","status":"PASS"}
+
+
+## Frozen-candidate CI JavaScript syntax check — full output
+
+{"checked_at_utc": "2026-10-10T18:43:41.429023Z", "files": [{"exit_code": 0, "path": "static/app.js", "stderr": "", "stdout": ""}, {"exit_code": 0, "path": "static/aspect_talent_logic.js", "stderr": "", "stdout": ""}, {"exit_code": 0, "path": "tests/w1_gm_core_stats_check.js", "stderr": "", "stdout": ""}], "node": "node", "schema": "Tianxia.CI1P1.JavaScriptSyntax.v1", "status": "PASS"}
+
+
+## Frozen-candidate CI JSON/schema check — full output
+
+{"checked_schema_files": 113, "excluded_intentionally_invalid_fixture_root": "fixtures/content_pack_validator/invalid", "parse_errors": [], "parsed_json_files": 747, "schema": "Tianxia.CI1P1.JsonSchemaValidation.v1", "schema_errors": [], "status": "PASS", "validated_at_utc": "2026-10-10T18:43:54.502389Z"}
+
+
+## Frozen-candidate full pytest collection — final output excerpt
+
+=============================== warnings summary ===============================
+projector/service.py:12
+projector/service.py:12
+  /workspace/scratch/dc9185def22e/CultivationFactory/.job-tools/candidate/APP/projector/service.py:12: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import Draft202012Validator, RefResolver
+
+../../../.venv/lib/python3.12/site-packages/starlette/testclient.py:45
+  /workspace/scratch/dc9185def22e/CultivationFactory/.venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25724 tests collected in 225.43s (0:03:45)
+
+
+## Additional pytest runs — actual JUnit attributes
+
+.job-p20261010-06/inventory-history.xml
+{"errors": "0", "failures": "0", "hostname": "b90778f0df35", "name": "pytest", "skipped": "1", "tests": "51", "time": "354.764", "timestamp": "2026-10-10T11:29:24.717255-07:00"}
+skip tests.test_n3_battle_log::test_owner_roster_log_name_coverage: owner read-only portable roster is not available
+.job-p20261010-06/inventory-cold.xml
+{"errors": "0", "failures": "0", "hostname": "b90778f0df35", "name": "pytest", "skipped": "0", "tests": "4", "time": "95.486", "timestamp": "2026-10-10T11:34:24.444405-07:00"}
+.job-p20261010-06/inventory-targeting.xml
+{"errors": "0", "failures": "0", "hostname": "b90778f0df35", "name": "pytest", "skipped": "0", "tests": "14", "time": "395.847", "timestamp": "2026-10-10T11:38:56.507102-07:00"}
+
+
+## Exact-main source verification — compact actual-output extraction
+
+{
+  "schema": "P20261010-06.source-verification-main-summary.v1",
+  "summary_of_actual_tool_output": true,
+  "baseline_commit": "10a610670f31acafa4a00a259b2a40b7131a5ecc",
+  "checkout_clean": true,
+  "exit_code": 1,
+  "status": "PRODUCT_FAILURE",
+  "verified_at_utc": "2026-10-10T18:38:02.575755Z",
+  "application_directory": "APP",
+  "file_count": 4195,
+  "total_bytes": 365420644,
+  "checks": {
+    "all_file_hashes": false,
+    "checksum_inventory_commitment": true,
+    "file_count": false,
+    "no_extra_files": false,
+    "no_missing_files": false,
+    "total_bytes": false
+  },
+  "source_tree_commitment_sha256": "db94a9d469f8b2418eb996184d8ca904d51856c6aeed61c6f00f78876e2633eb",
+  "catalog_registry_commitment_sha256": "914baaef5bd2bc646f25fd85bf32cc1f2a1f37c442836569bd2cdf02f593317b",
+  "accepted_inventory": {
+    "file_count": 914,
+    "total_bytes": 181795302
+  },
+  "missing": [
+    "factory_authoring/immortal_art_controller.py",
+    "tests/test_immortal_art_controller.py"
+  ],
+  "extra_count": 3283,
+  "hash_mismatch_count": 172,
+  "full_report_bytes": 187027,
+  "full_report_sha256": "6adfdc716e1b6eb8f6f0b569b53d4bc3147e2d44b5a6641727f40d1f0cb5bb25",
+  "note": "Compact extraction from the observed exact-main report. The unchanged source verifier and accepted inventory are already inconsistent on main; no inventory approval was changed in this job.",
+  "equivalent_rerun_from_clean_baseline_root": [
+    "python",
+    "ci/verify_source.py",
+    "--output",
+    "/path/to/disposable/source-verification-main.json"
+  ],
+  "resolved_equivalent_observed_invocation": {
+    "cwd": "/workspace/scratch/dc9185def22e/CultivationFactory/.job-tools/ci-base",
+    "argv": [
+      "/workspace/scratch/dc9185def22e/CultivationFactory/.venv/bin/python",
+      "ci/verify_source.py",
+      "--output",
+      "/workspace/scratch/dc9185def22e/CultivationFactory/.job-p20261010-06/source-verification-base.json"
+    ],
+    "stdout_retained_at": ".job-p20261010-06/source-verification-base.stdout.json",
+    "note": "Resolved equivalent invocation; original shell relative-path spelling is not retained."
+  }
+}

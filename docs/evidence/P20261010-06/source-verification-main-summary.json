@@ -1,0 +1,52 @@
+{
+  "schema": "P20261010-06.source-verification-main-summary.v1",
+  "summary_of_actual_tool_output": true,
+  "baseline_commit": "10a610670f31acafa4a00a259b2a40b7131a5ecc",
+  "checkout_clean": true,
+  "exit_code": 1,
+  "status": "PRODUCT_FAILURE",
+  "verified_at_utc": "2026-10-10T18:38:02.575755Z",
+  "application_directory": "APP",
+  "file_count": 4195,
+  "total_bytes": 365420644,
+  "checks": {
+    "all_file_hashes": false,
+    "checksum_inventory_commitment": true,
+    "file_count": false,
+    "no_extra_files": false,
+    "no_missing_files": false,
+    "total_bytes": false
+  },
+  "source_tree_commitment_sha256": "db94a9d469f8b2418eb996184d8ca904d51856c6aeed61c6f00f78876e2633eb",
+  "catalog_registry_commitment_sha256": "914baaef5bd2bc646f25fd85bf32cc1f2a1f37c442836569bd2cdf02f593317b",
+  "accepted_inventory": {
+    "file_count": 914,
+    "total_bytes": 181795302
+  },
+  "missing": [
+    "factory_authoring/immortal_art_controller.py",
+    "tests/test_immortal_art_controller.py"
+  ],
+  "extra_count": 3283,
+  "hash_mismatch_count": 172,
+  "full_report_bytes": 187027,
+  "full_report_sha256": "6adfdc716e1b6eb8f6f0b569b53d4bc3147e2d44b5a6641727f40d1f0cb5bb25",
+  "note": "Compact extraction from the observed exact-main report. The unchanged source verifier and accepted inventory are already inconsistent on main; no inventory approval was changed in this job.",
+  "equivalent_rerun_from_clean_baseline_root": [
+    "python",
+    "ci/verify_source.py",
+    "--output",
+    "/path/to/disposable/source-verification-main.json"
+  ],
+  "resolved_equivalent_observed_invocation": {
+    "cwd": "/workspace/scratch/dc9185def22e/CultivationFactory/.job-tools/ci-base",
+    "argv": [
+      "/workspace/scratch/dc9185def22e/CultivationFactory/.venv/bin/python",
+      "ci/verify_source.py",
+      "--output",
+      "/workspace/scratch/dc9185def22e/CultivationFactory/.job-p20261010-06/source-verification-base.json"
+    ],
+    "stdout_retained_at": ".job-p20261010-06/source-verification-base.stdout.json",
+    "note": "Resolved equivalent invocation; original shell relative-path spelling is not retained."
+  }
+}

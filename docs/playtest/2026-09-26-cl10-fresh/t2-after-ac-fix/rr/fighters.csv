@@ -1,0 +1,9 @@
+name,builder,seed,path,cl,hp,ac,actions,skipped,wins,losses,draws,errors,win_pct,avg_damage,avg_rounds,gm_riders,top_actions,project_id,compile_error
+He Zhenbo,seeded,QB-N26-60C4DC,Qi Cultivation,10,81,13,26,4,13,1,0,0,92.9,95.5,6.4,392,Piercing Shot x45; Domain Armament x39; Wind Lash x27; Demon Mark + Daemonic Augment x18,faaf70e1-d831-4e51-81f8-cf965f0b60b4,
+He Ruohong,seeded,QB-N26-ED6E99,Spirit Awakening,10,67,12,39,4,10,4,0,0,71.4,83.6,4.6,371,"Lightning Lash + Crackling Arrow x56; Gather Charge x44; Lightning-God Body + True Lightning-God Mantle x15; Conductive Field at 1,7 x3",d9ca6cc6-5d9b-4e31-8fd2-5caa9f235194,
+Liu Ling,seeded,QB-N26-F9768B,Body Refining,10,115,19,16,4,10,3,1,0,71.4,76.7,11.6,840,Iron Voice x130; Wind Lash x84; Wind Lash + Invisible Blade Current x72; Stomping Step x22,96d51dc3-a04c-424c-8c41-a52dcdcebff8,
+Hua Muruo,seeded,QB-N26-A4F016,Body Refining,10,119,19,30,4,7,4,3,0,50.0,73.1,12.6,466,Iron Voice x128; Iron Fist attack x76; Dodge x24; Bi Shou (Dagger) attack x15,29218ee0-ee23-44b2-8390-3653ec8aa7da,
+Wen Ying,seeded,QB-N26-BA09C8,Qi Cultivation,10,91,14,27,4,4,8,2,0,28.6,57.6,8.9,226,Domain Armament x104; Dragon-Patterned Abyssal Gold Dao +1 attack x47; Golden Core Form x7; Adorn the Moment x6,5a19ea30-ac1e-4e96-a69f-3594061c783e,
+Du Daoyuan,seeded,QB-N26-646B61,Body Refining,10,113,18,30,4,4,5,5,0,28.6,56.1,13.9,433,Dodge x68; Deliver the Dose + Corrosive Dose x61; Coagulate x58; Stomping Step x54,e46b2c64-b337-4df6-8d8b-e09fc60fe697,
+Mo Ruo,seeded,QB-N26-898655,Qi Cultivation,10,63,15,38,4,1,12,1,0,7.1,36.9,8,164,Domain Armament x49; Dodge x49; Talisman Recall x31; Dragon-Spear Charge x28,3fd809e6-dcc8-48cf-894a-df1fd4c85d73,
+Lu Bo,seeded,QB-N26-F94E9A,Spirit Awakening,10,73,12,25,4,1,13,0,0,7.1,33.1,5.9,264,Yokai’s Bargain x39; Dodge x27; Unmasking x21; Yokai Mask x19,a911a1d4-d261-4fd3-9199-97f468ad10dc,

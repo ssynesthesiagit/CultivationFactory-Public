@@ -1,0 +1,9 @@
+name,builder,seed,path,cl,hp,ac,actions,skipped,wins,losses,draws,errors,win_pct,avg_damage,avg_rounds,gm_riders,top_actions,project_id,compile_error
+He Zhenbo,seeded,QB-N26-60C4DC,Qi Cultivation,10,81,13,39,4,11,3,0,0,78.6,85.5,6.6,350,Piercing Shot x46; Domain Armament x44; Demon Mark + Daemonic Augment x15; Demon-Shadow Step + Daemonic Augment x15,faaf70e1-d831-4e51-81f8-cf965f0b60b4,
+Hua Muruo,seeded,QB-N26-A4F016,Body Refining,10,119,19,36,4,11,1,2,0,78.6,83.9,12.1,272,Iron Voice x121; Iron Fist attack x76; Bi Shou (Dagger) attack x22; Grave Chill x12,29218ee0-ee23-44b2-8390-3653ec8aa7da,
+Liu Ling,seeded,QB-N26-F9768B,Body Refining,10,115,19,26,4,10,4,0,0,71.4,79.6,12.2,304,Iron Voice x142; Iron Fist attack x89; Stomping Step x19; Wind Lash: Push + Invisible Blade Current x11,96d51dc3-a04c-424c-8c41-a52dcdcebff8,
+Wen Ying,seeded,QB-N26-BA09C8,Qi Cultivation,10,91,14,32,4,8,5,1,0,57.1,62.4,8.6,206,Domain Armament x98; Dragon-Patterned Abyssal Gold Dao +1 attack x39; Golden Core Form: Stable Golden Core x10; Bi Shou (Dagger) attack x10,5a19ea30-ac1e-4e96-a69f-3594061c783e,
+He Ruohong,seeded,QB-N26-ED6E99,Spirit Awakening,10,67,12,53,4,6,8,0,0,42.9,65.3,6.4,514,Lightning Lash: Arc + Crackling Arrow x64; Gather Charge x60; Lightning-God Body + True Lightning-God Mantle x25; Dodge x11,d9ca6cc6-5d9b-4e31-8fd2-5caa9f235194,
+Du Daoyuan,seeded,QB-N26-646B61,Body Refining,10,113,18,31,4,4,6,4,0,28.6,53.4,14.6,362,Stomping Step x102; Deliver the Dose + Corrosive Dose x75; Dodge x66; Coated Weapon x49,e46b2c64-b337-4df6-8d8b-e09fc60fe697,
+Mo Ruo,seeded,QB-N26-898655,Qi Cultivation,10,63,15,47,4,2,11,1,0,14.3,36.3,8,168,Dodge x47; Domain Armament x44; Dragon-Spear Charge x34; Talisman Recall x31,3fd809e6-dcc8-48cf-894a-df1fd4c85d73,
+Lu Bo,seeded,QB-N26-F94E9A,Spirit Awakening,10,73,12,29,4,0,14,0,0,0.0,15.7,6.8,182,Dodge x49; Mind Spike x26; Yokai Mask x25; Unmasking x19,a911a1d4-d261-4fd3-9199-97f468ad10dc,
