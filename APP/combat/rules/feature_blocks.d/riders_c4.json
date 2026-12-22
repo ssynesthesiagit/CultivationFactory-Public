@@ -39,10 +39,6 @@
     "TAL_BRUTE_DOMINOES": {
       "block": "brute_dominoes"
     },
-    "tianxia.talent.protection.luck_succor": {
-      "block": "d20_rewrite",
-      "kind": "protection_luck"
-    },
     "tianxia.talent.protection.counter_magic_exclusion_wards#community": {
       "block": "protection_community"
     },

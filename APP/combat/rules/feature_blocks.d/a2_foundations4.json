@@ -82,18 +82,6 @@
           "ft": 5
         }
       ]
-    },
-    "foundation.sword_bones_v0_2B.severing_clarity": {
-      "block": "d20_rewrite",
-      "kind": "foundations4_severing_clarity"
-    },
-    "foundation.true_blackblood_physique_v0_2C.blackblood_refusal": {
-      "block": "d20_rewrite",
-      "kind": "foundations4_blackblood_refusal"
-    },
-    "foundation.weak_reed_tendons_v0_2B.reed_recovery": {
-      "block": "d20_rewrite",
-      "kind": "foundations4_reed_recovery"
     }
   }
 }

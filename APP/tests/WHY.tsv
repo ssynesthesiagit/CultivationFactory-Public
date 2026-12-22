@@ -58,12 +58,10 @@ APP/tests/test_auto62_destruction.py	Returning Calamity damage trigger, cost and
 APP/tests/test_auto86_flowers.py	flowers pollen drowsy, fragrance costs, petal damage	APP/combat/tabletop_service.py:act
 APP/tests/test_auto_docket.py	senses, walls, cover, terrain and counter reactions	APP/combat/senses.py:assess
 APP/tests/test_auto_elements.py	element marks, air replacement, faultline caps in engine	APP/combat/typed_executor.py:bears_mark
-APP/tests/test_auto_H1_more.py	fortune flip, bell-shell reroll, counter-evolution scope	APP/combat/gate2_engine.py:execute_intent
-APP/tests/test_auto_H1_rerolls.py	painless martyr and laughing rerolls in real duels	APP/combat/gate2_engine.py:execute_intent
 APP/tests/test_auto_martial.py	axe bite mark and spear weapon delivery damage	APP/combat/typed_executor.py:bears_mark
 APP/tests/test_auto_support.py	space reach, meridian choice, marks and companion save	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_auto_wenxue.py	saber forward cut dao damage and guard pressured	APP/combat/typed_executor.py:bears_mark
-APP/tests/test_barrage_hits.py	scorching ray second-ray burn and returning weapon misses	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_barrage_hits.py	scorching ray burns on its second ray	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_bible_entries.py	every mechanic source path resolves in repo	APP/tools/build_typed_mechanics_authority.py:main
 APP/tests/test_bible_source.py	typed rows carry pinned Bible lines and costs	APP/tools/build_typed_mechanics_authority.py:build
 APP/tests/test_builtin_arenas.py	shipped arenas validate, start fighters, replay AI fights	APP/combat/tabletop.py:normalize_map
@@ -94,6 +92,7 @@ APP/tests/test_constructed_forged_techniques.py	seeded forged technique construc
 APP/tests/test_constructed_immortal_art_integration.py	stage two immortal art compiles into sheet and fight	APP/character_creation/constructed_arts/immortal_art.py:construct_immortal_art
 APP/tests/test_cost_alternatives.py	printed or-cost paid one way only in fights	APP/factory_authoring/typed_structure.py:modifier_cost_alternatives
 APP/tests/test_creation_training_r4.py	creation training slots capped and prerequisites enforced	APP/character_creation/creative_controller/linear_menus.py:build_creation_training_menu
+APP/tests/test_d20_rewrites.py	Every kind of change to a rolled d20 is offered, paid once and changes the result	APP/combat/d20_rewrite.py
 APP/tests/test_damage_roll_replacements.py	damage replacement keeps original roll and flat bonuses	APP/combat/damage_roll_replacements.py:apply
 APP/tests/test_damage_type_choice_rows.py	printed damage type choice made by damage chooser	APP/combat/typed_executor.py:choose_damage_type
 APP/tests/test_dcc_linear_s3.py	point buy and ability menus respect budgets and caps	APP/character_creation/creative_controller/linear_menus.py:build_point_buy_preset_menu
@@ -202,7 +201,6 @@ APP/tests/test_method_foundation_descriptor.py	Foundation rows match printed gat
 APP/tests/test_method_mechanics_authority.py	Every Method uses one causal resource calculation	APP/non_aspect_authority/method_mechanics.py:compile_method_mechanics
 APP/tests/test_mgr_t14_garden_sum.py	Garden activation grants signed temp HP once	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_mgr_t14_heartfire_mandala_sum.py	Mandala activation grants signed temp HP once	APP/combat/factory_compiler.py:compile_character
-APP/tests/test_mgr_t14_heavenly_forced_outcome.py	Forced save outcome applies only to its recorded roll	APP/combat/save_adjustments.py:declared_outcome
 APP/tests/test_mgr_t14_ling_crane_crossing_sum.py	Crane Crossing activation grants signed temp HP once	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_mgr_t14_ling_sword_court_sum.py	Sword Court activation grants signed temp HP once	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_mgr_t14_lunar_palace_sum.py	Moon Palace activation grants signed temp HP once	APP/combat/factory_compiler.py:compile_character

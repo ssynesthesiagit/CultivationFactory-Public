@@ -47,11 +47,6 @@
     "insight.returning-tide-body": {
       "block": "returning_tide",
       "text_sha256": "ea47369e8c76327e5b2c31f9a641babed1a4f9b321876b4e3035c74e0a557680"
-    },
-    "insight.qi-tempered-concentration": {
-      "block": "d20_rewrite",
-      "kind": "qi_tempered_concentration",
-      "text_sha256": "26b7399259b02e3361c703bc65f4749fdaaf37ff310e2ceedeae3eed654f8a67"
     }
   }
 }

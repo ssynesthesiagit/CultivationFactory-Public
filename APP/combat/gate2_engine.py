@@ -3992,10 +3992,8 @@ class Gate2Engine:
             yield
         finally:
             self._d20_scopes = previous
-            # Release the roll's transient save adjustments and native attack declaration, even on a pause.
+            # Release the roll's native attack declaration, even on a pause.
             from .attack_provenance import end_native_declaration
-            from .d20_rewrite import clear_save_scratch
-            clear_save_scratch(self, frame)
             end_native_declaration(self, frame)
 
     def d20_context(self, roll=None):
@@ -4030,7 +4028,7 @@ class Gate2Engine:
         # enclosing active action when a reaction interrupted it.
         keys = ("kind", "actor_id", "target_id", "ability", "skill", "dc", "ac", "source_id",
                 "source_actor_id", "damage_source_id", "attack_index", "triggering_action_id",
-                "triggering_actor_id", "include_stored_save_bonuses", "save_damage_at_stake")
+                "triggering_actor_id", "include_stored_save_bonuses", "save_damage_at_stake", "auto_fail")
         result = {key: frame.get(key) for key in keys}
         if frame.get("check_kind") is not None:
             result["check_kind"] = frame["check_kind"]
@@ -4319,6 +4317,7 @@ class Gate2Engine:
             if type(additional_bonus) is not int:
                 raise ValueError('Save additional_bonus must be an integer')
             modifier = target.saving_throws.get(ability, 0) + status_bonus + detailed_bonus + source_bonus + additional_bonus
+            self._d20_scopes[-1]["auto_fail"] = auto_fail  # no die can change it
             roll=self.roller.d20(modifier=modifier,actor_id=target.entity_id,reason=f"SAVE:{source_id}:{ability}",mode=mode)
             if auto_fail:
                 roll=roll.model_copy(update={"total":-1})
@@ -4327,28 +4326,13 @@ class Gate2Engine:
             if target.entity_id in getattr(self, "typed_actor_ids", set()):
                 from .typed_reactions import on_save
                 roll = on_save(self, target, ability, dc, roll, source_id)
-            outcome_details = {}
-            # A forced outcome staged for exactly this d20 (combat/ext/d20_rewrite.py).
-            from .d20_rewrite import native_forced_save
-            outcome = native_forced_save(self, target, ability, dc, roll, source_id, self._active_intent)
-            if outcome is not None:
-                if (not isinstance(outcome, dict) or outcome.get("outcome") not in {"success", "failure"}
-                        or not isinstance(outcome.get("source_id"), str) or not outcome["source_id"]):
-                    raise ValueError("save_result_outcome requires outcome and source_id")
-                effective = max(dc, roll.total) if outcome["outcome"] == "success" else min(dc - 1, roll.total)
-                delta = effective - roll.total
-                outcome_details = {"forced_outcome": outcome["outcome"], "outcome_source_id": outcome["source_id"],
-                                   "total_before_outcome": roll.total}
-                # Numeric legacy consumers receive the declared outcome too;
-                # the original draw remains in the recorded roll/rewrite receipt.
-                roll = roll.model_copy(update={"total": effective, "modifier": roll.modifier + delta})
             settled = self._typed_roll_outcome.get(target.entity_id)
             failed = settled == "failure" if settled in ("success", "failure") else roll.total < dc
             if outcome_receipt is not None:
-                outcome_receipt.update({"total_before_outcome": roll.total, **outcome_details})
+                outcome_receipt["total_before_outcome"] = roll.total
             self._append_event("SAVE_ROLLED",receipt_source_id or source_id,actor_id=target.entity_id,payload={**roll.model_dump(mode="json"),"dc":dc,"success":(self._typed_roll_outcome.get(target.entity_id) == "success"
                 if self._typed_roll_outcome.get(target.entity_id) in ("success", "failure") else roll.total>=dc),
-                **({'save_bonus_contributions': contributions} if contributions else {}), **outcome_details,
+                **({'save_bonus_contributions': contributions} if contributions else {}),
                 **({'original_save_source_id': source_id} if receipt_source_id else {})})
             return roll
 

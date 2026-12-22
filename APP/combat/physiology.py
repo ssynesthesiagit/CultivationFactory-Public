@@ -86,9 +86,9 @@ def _gate_note(ctx: Any, row: dict[str, Any], subject: Any) -> None:
     text = row.get("physiology_note")
     if not text or subject is None:
         return
-    from .d20_rewrite import _while_listing
+    from .control_flow import while_listing
 
-    if _while_listing():
+    if while_listing():
         return  # save_subjects also feeds area-risk previews: never log while the menu is being built
     note(ctx.engine, ctx.source, ctx.actor, str(text).replace("{name}", subject.display_name), (subject,))
 

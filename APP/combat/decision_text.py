@@ -321,7 +321,7 @@ def _rolled_event(recent: list[dict], kind: str, roller_id: Any, source_id: Any 
 def _roll_of_prompt(trigger: dict, recent: list[dict], kind: str, roller_id: Any) -> dict:
     """What is known about the roll this reroll/retry prompt is about.
 
-    The consent transport carries the active roll (combat/ext/d20_rewrite.roll_scope) and that is
+    The consent transport carries the active roll (combat/d20_rewrite.py) and that is
     the only record that can be right: the current roll is written to the journal after the prompt
     opens, so a search of the history can return a previous roll instead. The history is read only
     when the scope carries no roll at all, and then only for the roller's own roll from this source.
@@ -667,9 +667,6 @@ def trigger_text(context: dict, prompt: dict, actors: dict, definitions: dict) -
         moved = event_type in ("ACTOR_MOVED", "MOVEMENT_COMMITTED") or (event.get("payload") or {}).get("kind") == "MOVE"
         activity = "moves" if moved else f"uses {action or 'an action'}"
         return f"{actor or target} {activity}{f' on {target}' if target != actor and not moved else ''}; this matches {prepared['label']}."
-    if moment == "D20_ROLL_BONUS":
-        kind = {"save": "saving throw", "attack": "attack roll", "check": "ability check"}.get(trigger.get("roll_kind"), "roll")
-        return f"{target} rolled a {kind}; you may add a bonus to the result."
     read = _checkpoint_sentence(moment, target, actor, action, reactor)
     if read is not None:
         return read

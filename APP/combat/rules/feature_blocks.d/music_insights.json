@@ -7,10 +7,6 @@
     "insight.legacy-musical-resonance": {
       "block": "music_insights",
       "text_sha256": "8ff834fb9a161a45086a758e33f2bcbf3f741d80e29646fbb0b1af741ebb1a34"
-    },
-    "insight.unshaken-rhythm": {
-      "block": "music_insights",
-      "text_sha256": "be3fa171379d0749139d4e33de66e77f8db7cd569937823e20017579f545aa8a"
     }
   }
 }

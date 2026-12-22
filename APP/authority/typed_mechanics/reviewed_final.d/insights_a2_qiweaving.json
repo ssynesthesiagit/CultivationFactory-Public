@@ -3,12 +3,7 @@
  "mechanics": {
   "insight.calm-hands-clear-current": {
    "text_sha256": "172be17bd890812d4ea9f80e24041056ff012d9f7f508ff2a3e7893439b2016c",
-   "effects": [
-    {
-     "type": "qiweaving_concentration_reroll",
-     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:2459"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {

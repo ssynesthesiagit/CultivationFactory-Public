@@ -160,6 +160,30 @@
      "resource": "resonance",
      "amount": 5
     }
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "rules": [
+      {
+       "name": "Carry the Failure",
+       "who": "ally",
+       "range_ft": 30,
+       "abilities": [
+        "INT",
+        "WIS",
+        "CHA"
+       ],
+       "costs": [
+        {
+         "resonance": 5
+        }
+       ],
+       "reaction": true
+      }
+     ],
+     "keeps_compiling": true
+    }
    ]
   },
   "tianxia.tradition.spirit.grief_eater.feature.shared_burden": {
@@ -181,6 +205,43 @@
     {
      "resource": "sorrow burden",
      "amount": 2
+    }
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "rules": [
+      {
+       "name": "Carry the Echo",
+       "who": "ally",
+       "range_ft": 30,
+       "abilities": [
+        "INT",
+        "WIS",
+        "CHA"
+       ],
+       "costs": [
+        {
+         "resonance": 4
+        },
+        {
+         "sorrow_burden": 2
+        }
+       ],
+       "reaction": true,
+       "then": {
+        "always": [
+         {
+          "type": "speed",
+          "applies_to": "self",
+          "flat": -10,
+          "duration": "until_end_of_next_turn"
+         }
+        ]
+       }
+      }
+     ],
+     "keeps_compiling": true
     }
    ]
   },

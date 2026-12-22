@@ -6,11 +6,6 @@
     "foundation.origin_spirit_body_v0_2B.refined_shared_circuit_memory": {
       "block": "foundations3_shared_memory"
     },
-    "foundation.origin_spirit_body_v0_2B.feed_the_living_circuit": {
-      "block": "d20_rewrite",
-      "kind": "foundations3_feed",
-      "player_outcome": "After an ally within 30 feet fails a Concentration save, spend a Reaction and 1 Spirit-Source Dew from an earlier event to add your Proficiency Bonus plus Path key modifier. If this bonus makes that save succeed, they gain temporary Hit Points equal to your Proficiency Bonus. Other maintenance or resistance checks require the person running the game."
-    },
     "foundation.moon_mirror_still_water_v0_2B.generate_mirror_stillness": {
       "block": "generate",
       "resource": "foundation",
@@ -65,17 +60,21 @@
       "block": "foundations3_open_channels",
       "range_ft": 60
     },
-    "foundation.mud_lotus_dantian_v0_2A.humble_medicine_witness": {
-      "block": "d20_rewrite",
-      "kind": "foundations4_humble_medicine_witness"
-    },
     "foundation.mud_lotus_dantian_v0_2A.refined_lotus_recovery": {
       "block": "foundation_conversion_bonus",
       "resource": "foundation",
       "resource_id": "resource:foundation.lotus_dew",
-      "conversions": ["lotus_recovery", "humble_medicine_witness"],
-      "names": {"lotus_recovery": "Lotus-Root Recovery", "humble_medicine_witness": "Humble Medicine Witness"},
-      "needs_system": ["mud_lotus_guard"],
+      "conversions": [
+        "lotus_recovery",
+        "humble_medicine_witness"
+      ],
+      "names": {
+        "lotus_recovery": "Lotus-Root Recovery",
+        "humble_medicine_witness": "Humble Medicine Witness"
+      },
+      "needs_system": [
+        "mud_lotus_guard"
+      ],
       "not_automated": "Mud-Lotus Guard's +Proficiency Bonus is not automated: it is not added to a Guard spend, so apply it by hand only if the GM rules it.",
       "pool_label": "Lotus Dew",
       "bonus_phrase": "Refined Lotus Recovery bonuses",

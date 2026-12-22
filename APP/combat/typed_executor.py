@@ -774,9 +774,9 @@ def _movement_requirement(ctx: Context, effect: dict[str, Any], subject: ActorSt
     moved = moved_ft(ctx.engine, subject)
     if moved >= int(needed):
         return None
-    from .d20_rewrite import _while_listing
+    from .control_flow import while_listing
 
-    if not _while_listing():
+    if not while_listing():
         note(ctx.engine, ctx.source, ctx.actor,
              f"{subject.display_name} moved {moved} feet; {needed} feet are required.", (subject,))
     return False
@@ -2139,7 +2139,6 @@ def settle_typed_save(ctx: Context, subject: ActorState, choice: str, roll: Roll
     from .paid_relocation import preserve_pending
     preserve_pending(ctx.engine, "_typed_roll_outcome")
     from . import typed_reactions, pressure
-    from .d20_rewrite import opposed_save_rider
     from .save_adjustments import free_pressure_on_a_failed_save
 
     override = (getattr(ctx.engine, "_typed_roll_outcome", None) or {}).pop(subject.entity_id, None)
@@ -2163,8 +2162,7 @@ def settle_typed_save(ctx: Context, subject: ActorState, choice: str, roll: Roll
             # independent rescue cannot inherit their support attribution.
             ctx.save_support_sources = []
         failed = override == "failure"  # R6: Unbroken Brace, Steal the Decisive Moment, Rewrite Fate
-    # The final outcome, forced ones included: an owned d20 rewrite's rider, then a failed save's free Spiritual Pressure.
-    opposed_save_rider(ctx, subject, choice, plug_in_named, failed)
+    # The final outcome, forced ones included: a failed save's free Spiritual Pressure.
     free_pressure_on_a_failed_save(ctx, subject, choice, plug_in_named, failed)
     return failed, roll
 
@@ -5558,23 +5556,20 @@ def resolve_opposed_check(ctx: Context, target: ActorState, actor_check: dict[st
             modes.discard("ADVANTAGE")
         token = _ACTIVE_SAVES.set((*_ACTIVE_SAVES.get(), (id(ctx.engine), ctx.source, target.entity_id)))
         try:
-            from .d20_rewrite import opposed_save_totals
-
-            with opposed_save_totals(ctx.engine, target, ctx.source):
-                # The whole mode set travels, not the collapsed single mode. An opposed save is the
-                # same wrapper as block_save: the typed `save` hook (save_against's next-save grants,
-                # a pressure advantage, a no-advantage strip) has already settled this creature's modes
-                # and consumed its one-use grants before _roll_save is called. Passing only `extra_mode`
-                # loses that settlement, and the native save_mode bridge then re-reads the persistent
-                # half on its own and hands back one surviving mode -- turning an intended NORMAL
-                # cancellation into ADVANTAGE/DISADVANTAGE on contested saves for unrelated creatures.
-                # save_modes seeds _roll_save's contributed set exactly as block_save's does, so the
-                # bridge's re-read is a no-op union and Advantage/Disadvantage still cancel here.
-                theirs = ctx.engine._roll_save(target, choice, mine.total - int(shaped["bonus"]), ctx.source,
-                                              extra_mode=next(iter(modes)) if len(modes) == 1 else None,
-                                              roll_context={"source_actor_id": ctx.actor.entity_id, "named": sorted(plug_in_named),
-                                                            "save_modes": sorted(modes)},
-                                              defer_save_settlement=True)
+            # The whole mode set travels, not the collapsed single mode. An opposed save is the
+            # same wrapper as block_save: the typed `save` hook (save_against's next-save grants,
+            # a pressure advantage, a no-advantage strip) has already settled this creature's modes
+            # and consumed its one-use grants before _roll_save is called. Passing only `extra_mode`
+            # loses that settlement, and the native save_mode bridge then re-reads the persistent
+            # half on its own and hands back one surviving mode -- turning an intended NORMAL
+            # cancellation into ADVANTAGE/DISADVANTAGE on contested saves for unrelated creatures.
+            # save_modes seeds _roll_save's contributed set exactly as block_save's does, so the
+            # bridge's re-read is a no-op union and Advantage/Disadvantage still cancel here.
+            theirs = ctx.engine._roll_save(target, choice, mine.total - int(shaped["bonus"]), ctx.source,
+                                          extra_mode=next(iter(modes)) if len(modes) == 1 else None,
+                                          roll_context={"source_actor_id": ctx.actor.entity_id, "named": sorted(plug_in_named),
+                                                        "save_modes": sorted(modes)},
+                                          defer_save_settlement=True)
         finally:
             _ACTIVE_SAVES.reset(token)
         # Pending typed bonuses normally shift the DC. Opposed totals need the

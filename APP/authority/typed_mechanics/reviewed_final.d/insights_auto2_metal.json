@@ -3,12 +3,7 @@
  "mechanics": {
   "insight.hard-meridian-breathing": {
    "text_sha256": "9a3f254c4836aaeed77868a02546812093aec06bf1a912c034ad22c416076e78",
-   "effects": [
-    {
-     "type": "d20_rewrite",
-     "kind": "metal_hard_meridian_breathing"
-    }
-   ],
+   "effects": [],
    "options": [],
    "modifier": null,
    "activation": {

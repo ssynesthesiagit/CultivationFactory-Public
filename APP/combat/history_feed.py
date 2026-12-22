@@ -791,16 +791,18 @@ def format_history_feed(
             before, after = payload["original"], payload["result"]
             reason = str(after.get("reason") or before.get("reason") or "")
             kind = "saving throw" if reason.startswith("SAVE:") else "attack roll" if reason.startswith("ATTACK:") else "ability check" if reason.startswith("CHECK:") else "d20 roll"
-            operation = {"reroll": "rerolled", "replace": "replaced", "bonus": "added a bonus to"}.get(payload.get("operation"), "changed")
+            operation = payload.get("operation")
+            change = "turned {} into a success" if operation == "succeed" else {
+                "reroll": "rerolled", "replace": "replaced", "set": "replaced the die of", "bonus": "added a bonus to"}.get(operation, "changed") + " {}"
             # The ability belongs to the creature that used it, which is not the one
             # whose roll was rewritten when an ally rerolls another's save. The
             # recorded user is the owner; without it the roll's own creature is named.
             user = _actor_name(payload.get("user_id"), actor_names) if payload.get("user_id") else None
             if user and user != actor:
-                summary = (f"{user}'s {source} {operation} {actor}'s {kind}: {_roll_text(before)} → "
+                summary = (f"{user}'s {source} {change.format(f"{actor}'s {kind}")}: {_roll_text(before)} → "
                            f"{_roll_text(after)}. The new result is used.")
             else:
-                summary = f"{actor}'s {source} {operation} the {kind}: {_roll_text(before)} → {_roll_text(after)}. The new result is used."
+                summary = f"{actor}'s {source} {change.format(f'the {kind}')}: {_roll_text(before)} → {_roll_text(after)}. The new result is used."
         elif event_type == "COMPANION_DEFAULT_APPLIED":
             # An uncommanded creature Dodges automatically; the companion also holds its ground.
             summary = _COMPANION_DEFAULTS.get(str(payload.get("behavior") or ""),

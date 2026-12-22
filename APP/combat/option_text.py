@@ -10,8 +10,9 @@ from factory_authoring.record_display import record_display
 CHOICE_LINE = "Choosing this option takes no action and costs nothing; it stays selected until you change it."
 
 
-@lru_cache(maxsize=1)
-def _names():
+@lru_cache(maxsize=2)
+def _names(path):
+    """Every printed heading in that rules text, and the records it stands in."""
     from .status_text import printed_rules
     names = {}
     for key, text in printed_rules().items():
@@ -36,6 +37,7 @@ def setting_display(row, record=None):
     No ownership, selection, execution or AI candidate is changed. A missing
     source leaves the control's own handling instructions intact.
     """
+    from . import status_text
     from .status_text import printed_rules
     params = row.get("parameters") or {}
     typed = params.get("typed") or {}
@@ -55,7 +57,7 @@ def setting_display(row, record=None):
         if display:
             return display
     for name in (option, feature.strip()):
-        matches = list(dict.fromkeys(_names().get(_name(name), [])))
+        matches = list(dict.fromkeys(_names(status_text.RULES_TEXT_PATH).get(_name(name), [])))
         if len(matches) == 1:
             return record_display(matches[0], section, feature_section=feature_section)
     return None

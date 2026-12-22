@@ -359,12 +359,7 @@
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [
-    {
-     "type": "qi_tempered_save_bonus",
-     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:1365"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "range": null,
