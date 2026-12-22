@@ -15,7 +15,6 @@ from contextvars import ContextVar
 
 from . import carry
 from .read_queries import shared_query
-from .space import point
 from .speed_contributions import composing
 
 MODES = ('walk', 'fly', 'climb', 'swim', 'burrow')
@@ -82,7 +81,7 @@ def _mapped_rows(engine, actor):
             rows = [condition.data for condition in actor.conditions.values()]
         return actor, rows
 
-    return memo(engine, ('mapped_speed_rows', id(actor), point(actor.position)), collect)[1]
+    return memo(engine, ('mapped_speed_rows', id(actor)), collect)[1]
 
 
 def has_swim_speed(engine, actor):
@@ -125,7 +124,8 @@ def speed(engine, actor, mode, *, native=None, rows=None, route_speed=0,
         return _compose(engine, actor, mode, native=native, rows=rows, route_speed=route_speed,
                         apply_keyed=apply_keyed)
     reentry = (id(engine), actor.entity_id) in composing()
-    key = ('mode_speed', id(actor), point(actor.position), mode, include_all_movement_bonus,
+    # No Speed rule reads the square the creature is on.
+    key = ('mode_speed', id(actor), mode, include_all_movement_bonus,
            reentry, prior_overloaded, apply_keyed)
     return shared_query(engine, key, lambda: _compose(
         engine, actor, mode, include_all_movement_bonus=include_all_movement_bonus,
