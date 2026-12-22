@@ -29,6 +29,7 @@ jobs:
           sparse-checkout: |
             ci
             APP/tests
+            APP/static
       - id: plan
         run: python3 ci/public_test_plan.py
       - uses: actions/upload-artifact@v4
