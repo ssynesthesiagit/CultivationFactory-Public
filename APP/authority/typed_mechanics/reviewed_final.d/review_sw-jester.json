@@ -807,9 +807,6 @@
      {
       "kind": "ally_drop_to_zero",
       "range_ft": 60
-     },
-     {
-      "kind": "drop_to_zero"
      }
     ]
    },
@@ -1041,21 +1038,7 @@
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Record the Deed"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "add_range_ft": 300,
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,

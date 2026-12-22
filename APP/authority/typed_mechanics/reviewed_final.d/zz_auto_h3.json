@@ -469,16 +469,10 @@
     {
      "type": "soul_return",
      "applies_to": "target",
-     "hp": 1,
      "exhaustion": 0,
      "within_rounds": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:118"
-    },
-    {
-     "type": "healing",
-     "applies_to": "target",
-     "formula": "5*pb",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:118"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:118",
+     "hp_formula": "5*pb"
     }
    ],
    "activation": {
@@ -611,8 +605,8 @@
      "origin": "reviewed",
      "shout": true,
      "area_ft": 15,
-     "hp_formula": "cl_key",
-     "hp_unending_formula": "two_cl_key",
+     "hp_formula": "cl+key",
+     "hp_unending_formula": "2*cl+key",
      "exhaustion": 2,
      "exhaustion_cap": 5,
      "since_last_turn": true,

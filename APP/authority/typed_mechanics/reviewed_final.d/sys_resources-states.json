@@ -2701,9 +2701,18 @@
        "count": 1
       },
       {
-       "type": "set_outcome",
-       "outcome": "failure",
-       "applies_to": "target"
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "set_outcome",
+         "outcome": "failure",
+         "applies_to": "target"
+        }
+       ],
+       "on_success": []
       }
      ]
     }

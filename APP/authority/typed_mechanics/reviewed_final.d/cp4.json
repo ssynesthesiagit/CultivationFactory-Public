@@ -515,7 +515,7 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:107"
     }
    ],
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "range": {
     "kind": "feet",
     "feet": 30

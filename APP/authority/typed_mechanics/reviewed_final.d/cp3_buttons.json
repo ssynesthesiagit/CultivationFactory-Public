@@ -345,7 +345,7 @@
       "kind": "attacked"
      },
      {
-      "kind": "ally_condition_gained",
+      "kind": "condition_gained",
       "conditions": [
        "grappled",
        "restrained"
@@ -377,6 +377,9 @@
     "concentration": false
    },
    "effects": [
+    {
+     "type": "prevent_condition"
+    },
     {
      "type": "remove_condition",
      "applies_to": "self",
@@ -802,7 +805,27 @@
         "fire",
         "necrotic"
        ],
-       "multiplier": 2
+       "multiplier": 2,
+       "ignore_threshold": true,
+       "multiplier_for": [
+        [
+         "wood"
+        ],
+        [
+         "cloth"
+        ],
+        [
+         "paper"
+        ],
+        [
+         "stone",
+         "fragile"
+        ],
+        [
+         "structure",
+         "burned"
+        ]
+       ]
       }
      ]
     }
@@ -1162,20 +1185,26 @@
        "on_success": "end"
       },
       {
-       "type": "disadvantage",
+       "type": "ongoing",
        "applies_to": "target",
-       "roll_target": {
-        "kind": "attack"
+       "condition": "name_severed",
+       "condition_label": "Name Severed",
+       "duration": "one_minute",
+       "repeat_save": {
+        "ability": "WIS",
+        "when": "end"
        },
-       "duration": "one_minute"
-      },
-      {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "save"
-       },
-       "duration": "one_minute"
+       "rule": {
+        "attacks_have": "DISADVANTAGE",
+        "save_mode": {
+         "STR": "DISADVANTAGE",
+         "DEX": "DISADVANTAGE",
+         "CON": "DISADVANTAGE",
+         "INT": "DISADVANTAGE",
+         "WIS": "DISADVANTAGE",
+         "CHA": "DISADVANTAGE"
+        }
+       }
       }
      ],
      "on_success": [

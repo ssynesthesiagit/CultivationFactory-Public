@@ -3889,17 +3889,7 @@
     {
      "type": "teleport",
      "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 20,
-     "choose_subject_destination": true,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:70",
-     "origin": "model_v2"
+     "distance_ft": 20
     }
    ],
    "options": null,
@@ -3928,7 +3918,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_mantle": {
    "text_sha256": "63ca452387923ae0f2c5bdc58b0068072be675b0b08187a8368baa8fc60a524f",

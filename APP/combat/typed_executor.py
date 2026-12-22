@@ -1916,6 +1916,19 @@ def block_half_damage(ctx: Context, effect: dict[str, Any]) -> None:
     """Handled by block_save: a successful save halves the failed branch's damage."""
 
 
+def _gated_damage(row: dict[str, Any]) -> dict[str, Any] | None:
+    """A gate (an "if_..." row) with only the damage it holds; None when it holds none."""
+    kept = []
+    for inner in row.get("effects") or []:
+        if str(inner.get("type")).startswith("if_"):
+            inner = _gated_damage(inner)
+        elif inner.get("type") not in ("damage", "extra_damage"):
+            continue
+        if inner:
+            kept.append(inner)
+    return {**row, "effects": kept} if kept else None
+
+
 def _half_save_damage(ctx: Context, effects: list[dict[str, Any]], *, success_effects: list[dict[str, Any]] = ()) -> None:
     """Save-for-half and failed Evasion preserve normal dispatch for relocated bonuses.
 
@@ -1930,13 +1943,12 @@ def _half_save_damage(ctx: Context, effects: list[dict[str, Any]], *, success_ef
         # half-damage marker must not deliver the same grouped roll a second time.
         if row.get("damage_bonus_group") in explicit_groups:
             continue
-        # Damage gated by a target-state check is part of the same save packet:
-        # deliver it at divisor 2 through its own gate handler, in fail-branch
-        # order, so a gate placed before the base damage row reads the target's
-        # pre-damage state (Battlefield Beheading Line's +4d10 if Bloodied or
-        # Guard Pressured, halved on a successful save like the base 15d10).
-        if row.get("type") == "if_target_state":
-            run_effects(replace(ctx, damage_divisor=2), [row])
+        # Damage behind a gate ("+4d10 vs Unclean") is part of the same save packet: its damage runs through the gate at
+        # half, in fail-branch order, so a gate placed before the base damage reads the target's state before the damage.
+        if str(row.get("type")).startswith("if_"):
+            gated = _gated_damage(row)
+            if gated:
+                run_effects(replace(ctx, damage_divisor=2), [gated])
             continue
         # extra_damage is dispatched by the same block_damage as damage, so a
         # successful save owes it half too (forge-design converted saves carry
@@ -4006,6 +4018,11 @@ def block_movement(ctx: Context, effect: dict[str, Any]) -> None:
                 return
             _teleport(ctx, ctx.destination)
             return
+        if effect.get("applies_to") == "ally" and ctx.engine.state.current_actor_id != ctx.actor.entity_id:  # the one this Reaction answers for
+            from .paid_relocation import reaction_teleport
+
+            reaction_teleport(ctx, {**effect, "distance_ft": distance or 0})
+            return
         if effect.get("applies_to") in (None, "self"):
             # No square is bound to this action: the printed rule is "Teleport to an unoccupied space you can see
             # within range", so the user picks it. A human is asked through the bounded choice transport
@@ -4015,11 +4032,16 @@ def block_movement(ctx: Context, effect: dict[str, Any]) -> None:
             # a row that teleports someone else has no owner of that square here, so it keeps the GM instruction
             # below. Nothing answering (an AI combatant, no transport) and a decline both stay put, and the line
             # says which of the two happened.
-            from .paid_relocation import ask_destination, hop_key, hop_reach, payment_text
+            from .paid_relocation import ask_destination, hop_key, hop_reach, payment_text, player_controls, reaction_teleport
 
             represented_reach = hop_reach(ctx, effect, distance)
             key = hop_key(ctx, represented_reach)
             if key in ctx.hop_completed:
+                return
+            if ctx.engine.state.current_actor_id != ctx.actor.entity_id and not player_controls(ctx.engine, ctx.actor):
+                # On its own turn the computer picks the square with the action; in a Reaction it picks here.
+                reaction_teleport(ctx, {**effect, "distance_ft": represented_reach})
+                ctx.hop_completed.add(key)
                 return
             answer = ask_destination(ctx, represented_reach, name=str(ctx.action.display_name))
             if answer.square is not None:
@@ -5655,8 +5677,8 @@ def _contest(ctx: Context, against: int, reason: str, description: str) -> bool:
 
 def block_negate_attack(ctx: Context, effect: dict[str, Any]) -> None:
     """Negate the triggering attack (Ten-Thousand Arrow Reversal, Misdirected Attack, False Double, Peach-Thief Escape,
-    Intercepting Strike): outright, on a d20 of ``chance_d20`` or better, on winning a contest against the attack roll, or
-    when the reactor ended out of the attacker's reach. block_attack skips a negated attack."""
+    Intercepting Strike): outright, on a d20 of ``chance_d20`` or better, or on winning a contest against the attack roll.
+    block_attack skips a negated attack, and one whose target left its reach."""
     from .paid_relocation import preserve_pending
     preserve_pending(ctx.engine, "_typed_negated")
     pending = getattr(ctx.engine, "_typed_pending_attack", None)
@@ -5668,9 +5690,7 @@ def block_negate_attack(ctx: Context, effect: dict[str, Any]) -> None:
     if attacker is None or protected is None:
         return
     success = True
-    if effect.get("if_out_of_reach"):
-        success = engine._distance_actor_to_actor(attacker, protected) > int(pending.get("reach") or 5)
-    elif effect.get("chance_d20"):
+    if effect.get("chance_d20"):
         roll = engine.roller.d20(modifier=0, actor_id=ctx.actor.entity_id, reason="REACTION_CHANCE", mode="NORMAL")
         engine._record_roll(roll)
         success = roll.total >= int(effect["chance_d20"])

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 from contextlib import contextmanager
+from dataclasses import replace
 from typing import Any
 
 
@@ -309,7 +310,7 @@ def hp_before_attack(ctx: Any, target: Any) -> int:
 
 def if_bloodied(ctx: Any, eff: dict[str, Any]) -> None:
     """Generic gate: run the nested ``effects`` only against those of this activation's subjects that are Bloodied."""
-    from .typed_executor import Context, run_effects
+    from .typed_executor import run_effects
 
     nested = eff.get("effects") or []
     if not nested:
@@ -321,8 +322,7 @@ def if_bloodied(ctx: Any, eff: dict[str, Any]) -> None:
         subjects = [subject for subject in pool if is_bloodied(subject)]
     if not subjects:
         return
-    inner = Context(ctx.engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, subjects, subjects[0] if len(subjects) == 1 else None, ctx.damage_cache)
-    run_effects(inner, nested)
+    run_effects(replace(ctx, targets=subjects, target=subjects[0] if len(subjects) == 1 else None), nested)
 
 
 def if_condition(ctx: Any, eff: dict[str, Any]) -> None:
@@ -331,7 +331,7 @@ def if_condition(ctx: Any, eff: dict[str, Any]) -> None:
     Mirrors typed_executor.block_if_marked's shape for a plain condition instead of a placed mark; added here because
     Heaven-Crushing Exertion's own "if the target was already Battered, add 6d10 Force damage" was compiling as an
     unconditional bonus (no gate existed for a plain named condition, only for the mark system)."""
-    from .typed_executor import Context, run_effects
+    from .typed_executor import run_effects
 
     name = str(eff.get("condition") or "").strip()
     nested = eff.get("effects") or []
@@ -342,8 +342,7 @@ def if_condition(ctx: Any, eff: dict[str, Any]) -> None:
     subjects = [subject for subject in pool if subject is not None and any(c.condition_id == condition_id for c in subject.conditions.values())]
     if not subjects:
         return
-    inner = Context(ctx.engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, subjects, subjects[0] if len(subjects) == 1 else None, ctx.damage_cache)
-    run_effects(inner, nested)
+    run_effects(replace(ctx, targets=subjects, target=subjects[0] if len(subjects) == 1 else None), nested)
 
 
 # Moved from combat/ext/menus.py (engine-in fold): choose-N menu helpers.

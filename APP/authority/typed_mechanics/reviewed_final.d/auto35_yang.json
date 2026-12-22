@@ -69,7 +69,7 @@
         "type": "condition",
         "condition": "reaction_denied",
         "applies_to": "attacker",
-        "duration": "until_start_of_your_next_turn"
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
        }
       ],
       "on_success": []

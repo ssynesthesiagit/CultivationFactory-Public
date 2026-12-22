@@ -40,12 +40,6 @@
      "distance_ft": 20,
      "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:3077",
      "origin": "reviewed"
-    },
-    {
-     "type": "negate_attack",
-     "if_out_of_reach": true,
-     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:3077",
-     "origin": "reviewed"
     }
    ],
    "automation_coverage": "FULL"

@@ -1298,7 +1298,8 @@
       "bonus_formula": null
      },
      "damage_types": [
-      "slashing"
+      "slashing",
+      "bludgeoning"
      ],
      "ignore_resistance": true
     },
