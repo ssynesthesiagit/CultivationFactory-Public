@@ -75,7 +75,7 @@ def test_a_line_whose_printed_range_exceeds_its_length_is_aimed_at_that_range():
     # Bible: Cultivator's Handbook Areas, Targeting & Friendly Fire
     area = _placed_area(action)
     assert area["harmful_recipients"] == "all"
-    assert set(area["harmful_payload_scopes"].values()) == {"all", "hostile"}
+    assert set(area["harmful_payload_scopes"].values()) == {"all"}
     assert area["exclude_self"] is False and area["include_self"] is True
     assert area["shape"] == "line" and area["size_ft"] == 30
     assert area["placed"] is True and area["centered_on_self"] is False
@@ -472,7 +472,6 @@ TERRAIN_CREATES = {
     "FIRE_BASE_CONFLAGRATION": ["fire terrain"],
     "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#world_adorning_gesture": ["adorned terrain"],
     "tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river": ["molten terrain"],
-    "tianxia.talent.magma.cinderglass_shards_bonus_action_1_cp": ["obsidian terrain"],
     "tianxia.talent.magma.lava_burst_magma_armor#lava_burst": ["molten terrain"],
     "tianxia.talent.magma.volcanic_control_siege_arts#lava_flow": ["molten terrain"],
     "tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain": ["obsidian terrain"],

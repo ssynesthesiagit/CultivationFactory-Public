@@ -16,96 +16,35 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "reaction_denied",
+       "type": "damage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:205",
-       "origin": "model_v2"
-      },
-      {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
+       "dice": {
+        "count": 10,
+        "sides": 10
        },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "attack rolls",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:205",
-       "origin": "model_v2"
+       "damage_types": [
+        "force"
+       ],
+       "duration": "instant"
       },
       {
        "type": "condition",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
+       "condition": "incapacitated",
+       "duration": "until_end_of_next_turn"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
        "condition": "silenced",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:205",
-       "origin": "model_v2"
+       "duration": "until_end_of_next_turn"
       }
      ],
      "on_success": [
       {
-       "type": "reaction_denied",
+       "type": "half_damage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:205",
-       "origin": "model_v2"
-      },
-      {
-       "roll_target": {
-        "kind": "concentration",
-        "next": false,
-        "preview": {
-         "kind": "save",
-         "group": "constitution saving throws to maintain concentration"
-        },
-        "inside": {
-         "saves": [
-          "CON"
-         ]
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "Constitution saving throws to maintain Concentration",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:205",
-       "origin": "model_v2"
+       "duration": "instant"
       },
       {
        "type": "condition",
@@ -187,28 +126,6 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:124"
       },
       {
-       "roll_target": {
-        "kind": "concentration",
-        "next": false,
-        "preview": {
-         "kind": "save",
-         "group": "concentration saving throws"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "Concentration saving throws",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:124",
-       "origin": "model_v2"
-      },
-      {
        "type": "condition",
        "condition": "no_cp_regain",
        "applies_to": "target",
@@ -262,7 +179,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "80972f1fad044d24cbbbc5e846dd2621d6e2ad2735d217090f88c1dd07667d30"
+   "text_sha256": "dc57eed86972662069de4482faf7bb6bd6246ee229d397757073057ee757df6d"
   },
   "tianxia.talent.metal.sovereign_metal_techniques#bell_of_shattered_weapons": {
    "text_sha256": "9c793ba1a7386276c7bb8569f39433a1d2b554cb7192b6266c183060b2e6c687",
@@ -293,27 +210,6 @@
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:103",
        "origin": "parser"
-      },
-      {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "its next attack roll or check using that object",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:103",
-       "origin": "model_v2"
       }
      ],
      "on_success": [
@@ -333,19 +229,6 @@
       }
      ],
      "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "kind": "attack",
-       "group": "attack"
-      }
-     },
-     "type": "disadvantage",
-     "on": "its next attack roll or check using that object",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:103",
-     "origin": "parser"
     }
    ],
    "activation": {
@@ -360,24 +243,8 @@
    },
    "area": {
     "centered_on_self": false,
-    "printed_recipient_seal": {
-     "chosen": true,
-     "cues": {
-      "allies": false,
-      "choice": true,
-      "enemy": false,
-      "in_area": true,
-      "self": false
-     },
-     "inclusive": false,
-     "other_creatures": false,
-     "payload_scopes": {
-      "82ac512a70b0f3b935746507026d2a16cadf37a73ed5afaaa92c52f104af0fe3": "hostile",
-      "f631b2de02f6833ceb6fe0735e1a33514a19a8c9a8cea3b7276d234e8d66638f": "all"
-     }
-    },
     "shape": "sphere",
-    "size_ft": 30
+    "size_ft": 60
    },
    "cost": [
     [
@@ -398,41 +265,11 @@
    "text_sha256": "43ad5981215ba5d601c21b4a79812c999ef799862cb1aee2ef328041d3141362",
    "effects": [
     {
-     "type": "menu",
-     "id": "heaven_piercing_nail_fail",
-     "name": "Heaven-Piercing Nail",
-     "label": "Failed Save: choose one (the Pinned option lasts until freed)",
-     "count": 1,
-     "cast_only": true,
-     "options": [
-      "Speed becomes 0",
-      "Cannot teleport",
-      "Cannot take Reactions"
-     ],
-     "default": [
-      "Speed becomes 0"
-     ]
-    },
-    {
-     "type": "menu",
-     "id": "heaven_piercing_nail_ok",
-     "name": "Heaven-Piercing Nail",
-     "label": "Successful Save: choose one lesser effect",
-     "count": 1,
-     "cast_only": true,
-     "options": [
-      "Speed reduced by 10 feet",
-      "Cannot take Opportunity Attacks"
-     ],
-     "default": [
-      "Speed reduced by 10 feet"
-     ]
-    },
-    {
-     "type": "attack",
-     "attack_kind": "cultivation_ranged",
-     "count": 1,
-     "on_hit": [
+     "type": "save",
+     "applies_to": "target",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
       {
        "type": "damage",
        "applies_to": "target",
@@ -443,144 +280,48 @@
        "damage_types": [
         "piercing"
        ],
-       "duration": "instant"
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
       },
       {
-       "type": "save",
+       "type": "condition",
        "applies_to": "target",
-       "ability": "str",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104",
-       "on_fail": [
-        {
-         "type": "choose_effects",
-         "name": "Heaven-Piercing Nail",
-         "result": "failed Constitution save",
-         "count": 1,
-         "preference_menu": "heaven_piercing_nail_fail",
-         "options": [
-          {
-           "label": "Speed becomes 0",
-           "effects": [
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "becomes": 0,
-             "duration": "until_end_of_your_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
-            }
-           ]
-          },
-          {
-           "label": "Cannot teleport",
-           "effects": [
-            {
-             "type": "condition",
-             "applies_to": "target",
-             "condition": "cannot_teleport",
-             "duration": "until_end_of_your_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
-            }
-           ]
-          },
-          {
-           "label": "Cannot benefit from unsupported flight (GM)",
-           "effects": [
-            {
-             "type": "gm",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
-            }
-           ]
-          },
-          {
-           "label": "Cannot take Reactions",
-           "effects": [
-            {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "duration": "until_end_of_your_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
-            }
-           ]
-          },
-          {
-           "label": "Pinned to the ground (Restrained, Fly Speed 0, teleportation blocked until freed by a Strength save)",
-           "effects": [
-            {
-             "type": "condition",
-             "applies_to": "target",
-             "condition": "restrained",
-             "duration": {
-              "kind": "until_removed"
-             },
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
-            },
-            {
-             "type": "condition",
-             "applies_to": "target",
-             "condition": "cannot_teleport",
-             "duration": {
-              "kind": "until_removed"
-             },
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
-            },
-            {
-             "type": "escape_option",
-             "guards": [
-              "restrained",
-              "cannot_teleport"
-             ],
-             "kind": "save",
-             "abilities": [
-              "STR"
-             ],
-             "name": "Heaven-Piercing Nail",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
-            }
-           ]
-          }
-         ]
-        }
+       "condition": "restrained",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "cannot_teleport",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
+      },
+      {
+       "type": "escape_option",
+       "guards": [
+        "restrained",
+        "cannot_teleport"
        ],
-       "on_success": [
-        {
-         "type": "choose_effects",
-         "name": "Heaven-Piercing Nail",
-         "result": "successful Constitution save",
-         "count": 1,
-         "preference_menu": "heaven_piercing_nail_ok",
-         "options": [
-          {
-           "label": "Speed reduced by 10 feet",
-           "effects": [
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -10,
-             "duration": "until_end_of_your_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
-            }
-           ]
-          },
-          {
-           "label": "Cannot take Opportunity Attacks",
-           "effects": [
-            {
-             "type": "condition",
-             "applies_to": "target",
-             "condition": "no_opportunity_attacks",
-             "duration": "until_start_of_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
-            }
-           ]
-          }
-         ]
-        }
-       ]
+       "kind": "save",
+       "abilities": [
+        "STR"
+       ],
+       "name": "Heaven-Piercing Nail",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
       }
      ],
-     "on_miss": [],
-     "origin": "model_v2"
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:104"
+      }
+     ]
     }
    ],
    "options": null,
@@ -593,7 +334,7 @@
    },
    "range": {
     "kind": "feet",
-    "feet": 120
+    "feet": 150
    },
    "area": null,
    "cost": [
@@ -612,7 +353,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One creature, formation node, flying construct, teleportation trace, or active movement technique you can see"
+    "text": "One creature"
    }
   },
   "tianxia.talent.water.sovereign_oceanic_cataclysms#abyssal_pressure_seal": {
@@ -773,22 +514,7 @@
        }
       }
      ],
-     "on_success": [
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:110",
-       "origin": "model_v2"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2"
     },
     {
@@ -870,28 +596,6 @@
      "ability": "cha",
      "dc": "technique_save_dc",
      "on_fail": [
-      {
-       "roll_target": {
-        "kind": "incoming_attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "advantage",
-       "applies_to": "attacker",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "roll": "triggering_attack",
-       "on": "attack rolls against it",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:113",
-       "origin": "model_v2"
-      },
       {
        "type": "condition",
        "condition": "flustered",
@@ -1048,7 +752,8 @@
      "speed_ft": 120,
      "hover": true,
      "duration": {
-      "kind": "until_end_of_your_next_turn"
+      "kind": "rounds",
+      "amount": 1
      },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:129",
      "origin": "reviewed"
@@ -1136,81 +841,14 @@
     }
    ]
   },
-  "tianxia.talent.metal.ten_thousand_metal_sovereign_edict": {
-   "text_sha256": "48334de43e7d05d795eacac78e714595d5ddfee4ce5cb4fddd14ef569b4b70fa",
-   "options": null,
-   "effects": [],
-   "activation": {
-    "economy": "action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "1-mile-radius region centered on you"
-   },
-   "cost": [
-    [
-     {
-      "amount": 5,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
-   "use_limit": "text:once per week",
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   }
-  },
   "tianxia.talent.music.sovereign_compositions#heartstring_severing_prelude": {
    "effects": [
     {
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:114",
-       "origin": "model_v2",
-       "deferred": true
-      }
-     ],
-     "on_success": [
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:114",
-       "origin": "model_v2",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
-      }
-     ],
+     "on_fail": [],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -1700,21 +1338,6 @@
    "text_sha256": "bba425645e51c573fb5cd966a9a391c85ba5cd52fef5d772fe113f7bbfa2e1a1",
    "effects": [
     {
-     "type": "speed",
-     "applies_to": "self",
-     "flat": 10,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:50",
-     "origin": "model_v2",
-     "expires_on": "END_OF_CURRENT_TURN"
-    },
-    {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "flat": 0,
@@ -1751,7 +1374,7 @@
      "damage_types": [],
      "ability": "none",
      "condition": "none",
-     "distance_ft": 10,
+     "distance_ft": 15,
      "on": "",
      "duration": "until_end_of_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:50",

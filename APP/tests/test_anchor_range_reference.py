@@ -18,7 +18,7 @@ PRINTED_REFERENCES = [
     ("CHAINS_BASE_ANCHOR_THE_LINK", "subject"),
     ("BEAUTY_BASE_TURN_THE_BLADE_ASIDE", "source"),
     (GRACE, "source"),
-    ("tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates", "subject"),
+    ("tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#chain_the_falling_star", "subject"),
     ("tianxia.talent.chains.iron_link_guard_hooked_step#iron_link_guard", "subject"),
     ("tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#rescue_line", "subject"),
     ("tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#restraining_hook", "subject"),

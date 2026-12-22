@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#blitz_focus": {
-   "text_sha256": "e50ef72f9cf1e30193cf071c2100642574dbfb42d60fdc9384d68a6b6377200d",
+   "text_sha256": "6dde990dc76f6a6f1bb0bbaa566e00e57808bb9c4d00016c2235a6e9b2b6c35e",
    "effects": [
     {
      "type": "barrage_hit_rule",
@@ -128,7 +128,7 @@
    }
   },
   "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#hammering_shots": {
-   "text_sha256": "e50ef72f9cf1e30193cf071c2100642574dbfb42d60fdc9384d68a6b6377200d",
+   "text_sha256": "32b535c73636ec6514b5c12e7fa94064f09c4f5972822cfcbe7802bee28f9353",
    "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -168,7 +168,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#distracting_shot": {
-   "text_sha256": "a70ab4c14a9c97f960c0eaf413e32fd37dd8f391f357f51bb83839049bb4c75c",
+   "text_sha256": "0c05e9821af0400695f0a8bc03cf37f72d99001ff1cb6944cd0e9174dd9ffff3",
    "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",

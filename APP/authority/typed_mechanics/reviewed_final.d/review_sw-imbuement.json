@@ -817,80 +817,43 @@
   "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#heaven_sealing_writ": {
    "effects": [
     {
-     "type": "menu",
-     "id": "ink_edict_function",
-     "name": "Heaven-Sealing Writ function",
-     "label": "Choose one function to suppress",
-     "count": 1,
-     "cast_only": true,
-     "options": [
-      "Teleportation",
-      "Possession",
-      "Invisibility",
-      "Shapechanging",
-      "Summoning link",
-      "Opening a portal",
-      "Marked item function",
-      "Ongoing inscription effect"
-     ],
-     "default": [
-      "Teleportation"
-     ],
-     "gm": {
-      "Possession": "GM: the table cannot stop a possession by itself; the GM rules whether the function is suppressed.",
-      "Shapechanging": "GM: the table cannot stop a shapechange by itself; the GM rules whether the function is suppressed.",
-      "Summoning link": "GM: the table cannot sever a summoning link by itself; the GM rules whether the function is suppressed.",
-      "Opening a portal": "GM: the table cannot stop a portal opening by itself; the GM rules whether the function is suppressed.",
-      "Marked item function": "GM: which item is marked is the GM's call; the table cannot stop its magical function by itself.",
-      "Ongoing inscription effect": "GM: the table cannot end an ongoing inscription effect by itself; the GM rules whether the function is suppressed."
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:117"
-    },
-    {
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
      "on_fail": [
       {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 11,
+        "sides": 10
+       },
+       "damage_types": [
+        "force",
+        "psychic"
+       ]
+      },
+      {
        "type": "condition",
        "applies_to": "target",
-       "condition": "heaven_sealing_writ",
-       "condition_label": "Heaven-Sealing Writ",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:117"
-      },
-      {
-       "type": "deny_teleport",
-       "applies_to": "target",
-       "expires_on": "CONCENTRATION_END",
-       "parent_condition": "heaven_sealing_writ",
-       "menu": "ink_edict_function",
-       "option": "Teleportation",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:117"
-      },
-      {
-       "type": "deny_invisible",
-       "applies_to": "target",
-       "expires_on": "CONCENTRATION_END",
-       "parent_condition": "heaven_sealing_writ",
-       "menu": "ink_edict_function",
-       "option": "Invisibility",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:117"
+       "condition": "incapacitated",
+       "duration": "until_end_of_next_turn",
+       "repeat_save": {
+        "ability": "CHA",
+        "when": "end"
+       }
       }
      ],
      "on_success": [
       {
-       "type": "condition",
+       "type": "half_damage"
+      },
+      {
+       "type": "reaction_denied",
        "applies_to": "target",
-       "condition": "heaven_sealing_writ",
-       "condition_label": "Heaven-Sealing Writ",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:117"
+       "duration": "until_end_of_next_turn"
       }
-     ],
-     "origin": "reviewed"
+     ]
     }
    ],
    "options": null,
@@ -960,30 +923,15 @@
       {
        "type": "speed",
        "applies_to": "target",
-       "flat": -10,
        "formula": "none",
        "damage_types": [],
        "ability": "none",
        "condition": "none",
-       "distance_ft": 10,
        "on": "",
        "expires_on": "START_OF_TARGET_NEXT_TURN",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:93",
-       "origin": "model_v2"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:93",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "halved": true
       }
      ],
      "origin": "model_v2",
@@ -1027,20 +975,6 @@
   },
   "TAL_IRON_FIST_BREATH_EXTENDED_STRIKE": {
    "effects": [
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 5,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:85",
-     "origin": "model"
-    },
     {
      "type": "movement",
      "applies_to": "self",
@@ -1162,36 +1096,6 @@
       ],
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:119",
       "origin": "structure"
-     },
-     {
-      "type": "if_marked",
-      "mark": "Opened",
-      "effects": [
-       {
-        "roll_target": {
-         "kind": "attack",
-         "preview": {
-          "kind": "attack",
-          "group": "attack"
-         }
-        },
-        "type": "disadvantage",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "its next attack roll",
-        "duration": "until_end_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:119",
-        "origin": "model_v2",
-        "deferred": true
-       }
-      ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:119",
-      "origin": "structure"
      }
     ]
    },
@@ -1216,100 +1120,82 @@
   "tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp": {
    "effects": [
     {
-     "attack_kind": "unarmed",
-     "count": 1,
-     "object_on_hit_effects": [
-      "object_damage"
+     "type": "ignore_resistance",
+     "applies_to": "target",
+     "damage_types": [
+      "bludgeoning",
+      "force"
      ],
-     "object_target": "unattended",
-     "on_hit": [
+     "if_marked": "Opened"
+    },
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
       {
-       "damage_types": [
-        "bludgeoning",
-        "force"
-       ],
-       "if_marked": "Opened",
-       "origin": "riders_lane2",
-       "type": "ignore_resistance"
-      },
-      {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92",
        "type": "damage",
-       "weapon_damage": true
-      },
-      {
-       "damage_types": [
-        "force"
-       ],
-       "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 4,
-        "count_formula": null,
-        "sides": 8
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92",
-       "origin": "OBJRET1 object half: aimed at an object, this row deals the 4d8 Force at the object (combat/ext/objects.py object_damage); aimed at a creature it does nothing.",
-       "type": "object_damage"
-      },
-      {
-       "ability": "none",
        "applies_to": "target",
-       "condition": "none",
        "damage_types": [
-        "force"
+        "force",
+        "bludgeoning"
+       ],
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         5,
+         8
+        ],
+        [
+         10,
+         14,
+         7,
+         8
+        ],
+        [
+         15,
+         20,
+         9,
+         8
+        ]
        ],
        "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 4,
-        "count_formula": null,
+        "count": 5,
         "sides": 8
        },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_hit_bonus": null,
-       "origin": "model_v2",
-       "type": "extra_damage"
+       "formula": "key_ability_modifier",
+       "duration": "instant"
       },
       {
-       "ability": "con",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "stunned",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "condition"
-        }
-       ],
-       "on_success": [
-        {
-         "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92",
-         "type": "reaction_denied"
-        }
-       ],
-       "type": "save"
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 20,
+       "distance_ft": 20,
+       "direction": "away"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone",
+       "duration": "instant"
       }
      ],
-     "on_miss": [],
-     "origin": "model_v2",
-     "strike_with": "unarmed",
-     "type": "attack"
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "duration": "instant"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 5,
+       "distance_ft": 5,
+       "direction": "away"
+      }
+     ],
+     "applies_to": "target"
     }
    ],
    "options": null,
@@ -1320,7 +1206,10 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
    "area": null,
    "cost": [
     [
@@ -1358,12 +1247,12 @@
        "dice": {
         "count": 8,
         "count_formula": null,
-        "sides": 8,
+        "sides": 10,
         "bonus": null,
         "bonus_formula": null
        },
        "flat": 0,
-       "formula": "none",
+       "formula": "key_ability_modifier",
        "damage_types": [
         "force"
        ],
@@ -1388,35 +1277,14 @@
          "damage_types": [],
          "ability": "none",
          "condition": "none",
-         "distance_ft": 20,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:141",
-         "origin": "model"
-        },
-        {
-         "type": "condition",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "prone",
-         "distance_ft": 0,
+         "distance_ft": 30,
          "on": "",
          "duration": "instant",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:141",
          "origin": "model"
         }
        ],
-       "on_success": [
-        {
-         "type": "directed_forced_movement",
-         "applies_to": "target",
-         "distance_ft": 5,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:141"
-        }
-       ]
+       "on_success": []
       }
      ],
      "on_miss": [],
@@ -1609,15 +1477,7 @@
          "type": "mark"
         }
        ],
-       "on_success": [
-        {
-         "amount": -15,
-         "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:115",
-         "type": "speed"
-        }
-       ],
+       "on_success": [],
        "type": "save"
       }
      ],
@@ -1655,15 +1515,9 @@
   "TAL_IRON_FIST_THOUSAND_HAND_WAR_BODY": {
    "effects": [
     {
-     "type": "rider_choose_area_recipients",
-     "summary": "Selected creatures make Dexterity saving throws. Failure: 8d8 Bludgeoning or Force damage, Opened until the end of your next turn, and no Reactions until the start of your next turn. Success: half damage and Opened until the start of your next turn. Then you may move up to half your Speed without provoking Opportunity Attacks. Expend Martial Focus; once per long rest.",
-     "glossary": [
-      "Opened is your martial opening on that creature, usable by your Iron Fist talents."
-     ]
-    },
-    {
      "type": "save",
      "applies_to": "creatures_in_area",
+     "exclude_self": true,
      "ability": "dex",
      "dc": "technique_save_dc",
      "on_fail": [
@@ -1672,38 +1526,37 @@
        "applies_to": "target",
        "dice": {
         "count": 8,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
+        "sides": 8
        },
-       "flat": 0,
-       "formula": "none",
+       "dice_by_cl": [
+        [
+         1,
+         14,
+         8,
+         8
+        ],
+        [
+         15,
+         20,
+         10,
+         10
+        ]
+       ],
+       "formula": "key_ability_modifier",
        "damage_types": [
         "bludgeoning",
         "force"
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105",
-       "origin": "model_v2"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105"
       },
       {
-       "type": "reaction_denied",
+       "type": "forced_movement",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105",
-       "origin": "model_v2"
+       "direction": "away",
+       "distance_ft": 10,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105"
       },
       {
        "type": "mark",
@@ -1719,45 +1572,9 @@
       {
        "type": "half_damage",
        "applies_to": "target",
-       "dice": {
-        "count": 8,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "bludgeoning",
-        "force"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105",
-       "origin": "model_v2"
-      },
-      {
-       "type": "mark",
-       "mark": "Opened",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_next_turn"
-       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105"
       }
-     ],
-     "origin": "model_v2"
-    },
-    {
-     "type": "speed_based_step",
-     "distance_ft": "half_speed",
-     "applies_to": "self",
-     "no_oa": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105"
+     ]
     }
    ],
    "options": null,

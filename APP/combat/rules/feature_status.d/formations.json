@@ -19,13 +19,13 @@
   "tianxia.talent.formations.flow_line_strike_pulse": {"status": "table"},
   "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal#nine_palaces_killing_array": {"status": "unsupported"},
   "tianxia.talent.formations.heaven_and_earth_become_the_diagram": {"status": "table"},
-  "tianxia.talent.formations.formation_spirit": {"status": "outside"},
-  "tianxia.talent.formations.heavenly_grand_formation": {"status": "outside"},
+  "tianxia.talent.formations.grand_infrastructure_nascent_soul#formation_spirit": {"status": "outside"},
+  "tianxia.talent.formations.grand_infrastructure_nascent_soul#heavenly_grand_formation": {"status": "outside"},
   "tianxia.talent.formations.sect_formation_design": {"status": "outside"},
   "tianxia.talent.formations.hidden_world_gate": {"status": "outside"},
   "tianxia.talent.formations.triggered_array": {"status": "outside"},
   "tianxia.talent.formations.self_sustaining_circuit": {"status": "outside"},
-  "tianxia.talent.formations.star_vein_astrolabe": {"status": "outside"},
+  "tianxia.talent.formations.grand_infrastructure_nascent_soul#star_vein_astrolabe": {"status": "outside"},
   "tianxia.talent.formations.vein_tapping_anchors": {"status": "outside"},
   "tianxia.talent.formations.hidden_nodes": {"status": "outside"}
  }

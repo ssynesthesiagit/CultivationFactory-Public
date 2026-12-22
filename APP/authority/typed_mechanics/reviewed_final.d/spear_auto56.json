@@ -336,19 +336,6 @@
        "attacker_scope": "chooser",
        "duration": "until_start_of_your_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:83"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:83"
-      },
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -10,
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:83"
       }
      ]
     }
@@ -538,7 +525,7 @@
      "dice": {
       "bonus": null,
       "bonus_formula": null,
-      "count": 3,
+      "count": 4,
       "count_formula": null,
       "sides": 10
      },
@@ -591,7 +578,7 @@
       "dice": {
        "bonus": null,
        "bonus_formula": null,
-       "count": 3,
+       "count": 4,
        "count_formula": null,
        "sides": 10
       },

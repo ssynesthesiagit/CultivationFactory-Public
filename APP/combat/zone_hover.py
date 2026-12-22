@@ -3,6 +3,7 @@
 status_text projects the geometry and source; zones.js adds the saved triggers'
 recipient, save and damage readings before the original technique background.
 """
+import re
 from typing import Any
 
 
@@ -30,7 +31,7 @@ def forged_area_hover(engine: Any, zone: dict[str, Any]) -> dict[str, Any]:
     from .status_text import printed_rules, plain, area_wording
 
     printed = printed_rules().get(typed["forged_from"], "")
-    name = plain(printed.splitlines()[0]).split(" - ")[0] if printed else "primary technique"
+    name = re.split(r" - | \(", plain(printed.splitlines()[0]).removeprefix("- "))[0] if printed else "primary technique"
     # Resolve the saved paying pool before plain() consumes CP into generic
     # wording. This appended channel is displayed after the normal presenter,
     # so it must use the same public resource helper itself.
@@ -40,7 +41,7 @@ def forged_area_hover(engine: Any, zone: dict[str, Any]) -> dict[str, Any]:
     original = "\n".join(area_wording(plain(line), (profile.get("numbers") or {}).get("cl"))
                          for line in printed.splitlines())
     # The printed payment belongs to the primary, not the forged area.
-    original = original.replace("\nCost:", "\nOriginal technique cost:")
+    original = re.sub(r"\bCost:", "Original technique cost:", original)
     background = (f"Based on: {name}. Original technique rules (its range and shape do not describe this {form.lower()}):\n"
                   + original) if printed else ""
     # Keep the structured hover channel consistent with the flat body the board

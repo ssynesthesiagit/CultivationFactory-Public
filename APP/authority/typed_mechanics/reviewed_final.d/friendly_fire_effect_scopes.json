@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinal.v1",
  "mechanics": {
   "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#heaven_trips_over_you": {
-   "text_sha256": "9e230ba03097623011e320a441eac496e92b7571d4cf3deffa64e46396a9c09c",
+   "text_sha256": "974c491c4a1658a6f9d3c4f715886764791f64b47f7b908423f57f17fb900a6a",
    "effects": [
     {
      "type": "save",
@@ -57,20 +57,6 @@
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
        "origin": "model_v2"
-      },
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 15,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-       "origin": "model_v2"
       }
      ],
      "on_success": [
@@ -101,20 +87,6 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 60,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-     "origin": "model_v2"
-    },
-    {
-     "type": "movement",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 15,
      "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
@@ -1898,7 +1870,7 @@
      "hostile_only": true,
      "perceived_only_for_automatic": true,
      "count": "pb",
-     "summary": "Spend your Action and Martial Focus, once per short or long rest. Choose up to your Proficiency Bonus hostile creatures within 30 feet. Each makes a Dexterity save. On failure, choose one: steal a held object, drop a carried object, move it up to 15 feet, knock it Prone, prevent Reactions until your next turn ends, or apply Exploited Opening. On success, choose Exploited Opening or move it 5 feet. Choose each object landing square within the area.",
+     "summary": "Spend your Action and Martial Focus, once per short or long rest. Choose up to your Proficiency Bonus hostile creatures within 30 feet. Each makes a Dexterity save. On a failure, choose one: it loses one held item, slides 15 feet, falls Prone, or suffers an Exploited Opening and 4d8 Bludgeoning or Slashing damage.",
      "glossary": [
       "Proficiency Bonus is your level-based proficiency number.",
       "Exploited Opening: the target cannot make Opportunity Attacks against you, and either the next attack roll or next Scoundrel Check against it has Advantage."
@@ -1917,20 +1889,17 @@
        "count": 1,
        "options": [
         {
-         "id": "prone",
-         "label": "Give it the Prone condition",
+         "id": "held",
+         "label": "It loses one held item; choose where it lands",
          "effects": [
           {
-           "type": "condition",
-           "applies_to": "target",
-           "condition": "prone",
-           "duration": "instant"
+           "type": "scoundrel_area_object"
           }
          ]
         },
         {
          "id": "move",
-         "label": "Move it up to 15 feet along the ground",
+         "label": "Slide it 15 feet",
          "effects": [
           {
            "type": "movement",
@@ -1943,20 +1912,20 @@
          ]
         },
         {
-         "id": "reactions",
-         "label": "Prevent Reactions until the end of your next turn",
+         "id": "prone",
+         "label": "Give it the Prone condition",
          "effects": [
           {
-           "type": "reaction_denied",
+           "type": "condition",
            "applies_to": "target",
-           "duration": "until_end_of_your_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:102"
+           "condition": "prone",
+           "duration": "instant"
           }
          ]
         },
         {
          "id": "opening",
-         "label": "Apply Exploited Opening",
+         "label": "Exploited Opening and 4d8 Bludgeoning or Slashing damage",
          "effects": [
           {
            "type": "mark",
@@ -1966,69 +1935,25 @@
             "kind": "until_start_of_your_next_turn"
            },
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:102"
-          }
-         ]
-        },
-        {
-         "id": "held",
-         "label": "Steal one accessible held item; choose where it lands",
-         "effects": [
+          },
           {
-           "type": "scoundrel_area_object"
-          }
-         ]
-        },
-        {
-         "id": "drop",
-         "label": "Drop one ordinary accessible carried item; choose where it lands",
-         "effects": [
-          {
-           "type": "scoundrel_area_object"
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "bludgeoning",
+            "slashing"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 8
+           }
           }
          ]
         }
        ]
       }
      ],
-     "on_success": [
-      {
-       "type": "rider_menu",
-       "id": "wrong_place_success",
-       "label": "Successful save: choose one result",
-       "count": 1,
-       "options": [
-        {
-         "id": "opening",
-         "label": "Apply Exploited Opening",
-         "effects": [
-          {
-           "type": "mark",
-           "mark": "Exploited Opening",
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_start_of_your_next_turn"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:102"
-          }
-         ]
-        },
-        {
-         "id": "move",
-         "label": "Move it up to 5 feet along the ground",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "target",
-           "distance_ft": 5,
-           "choose_subject_destination": true,
-           "no_opportunity_attacks": true,
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:102"
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "on_success": []
     }
    ],
    "options": null,

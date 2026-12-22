@@ -41,7 +41,7 @@
        "dice": {
         "count": 1,
         "count_formula": null,
-        "sides": 6,
+        "sides": 8,
         "bonus": null,
         "bonus_formula": null
        },
@@ -63,25 +63,25 @@
          1,
          4,
          1,
-         6
+         8
         ],
         [
          5,
-         10,
+         9,
          2,
-         6
+         8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
-         6
+         8
         ],
         [
-         17,
+         15,
          20,
          4,
-         6
+         8
         ]
        ]
       },
@@ -540,22 +540,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:106",
        "origin": "model_v2",
        "on_fail": [],
-       "on_success": [
-        {
-         "roll_target": {
-          "kind": "attack",
-          "preview": {
-           "kind": "attack",
-           "group": "attack"
-          }
-         },
-         "type": "disadvantage",
-         "applies_to": "target",
-         "on": "the next attack roll",
-         "duration": "until_end_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:106"
-        }
-       ]
+       "on_success": []
       }
      ],
      "on_miss": [],
@@ -770,12 +755,12 @@
      "dice_by_cl": [
       [
        1,
-       10,
+       9,
        1,
        8
       ],
       [
-       11,
+       10,
        20,
        2,
        8
@@ -972,104 +957,6 @@
    },
    "text_sha256": "1c93137745841756c0523e63d889a3a593be842cb72fd4a2cc3efee1a03dc3c2"
   },
-  "TAL_SOUND_HARMONIC_HEALING_TONE": {
-   "effects": [
-    {
-     "type": "choose_willing",
-     "applies_to": "ally",
-     "range_ft": 30,
-     "target_only": true,
-     "allow_hostile_target": true,
-     "effects": [
-      {
-       "type": "healing",
-       "applies_to": "target",
-       "dice": {
-        "count": 2,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "key_ability_modifier",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 30,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:73",
-       "origin": "model_v2",
-       "dice_by_cl": [
-        [
-         1,
-         10,
-         2,
-         8
-        ],
-        [
-         11,
-         16,
-         4,
-         8
-        ],
-        [
-         17,
-         20,
-         6,
-         8
-        ]
-       ]
-      },
-      {
-       "type": "optional_recipient",
-       "condition_id": "condition:typed.deafened",
-       "label": "End Deafened",
-       "effects": [
-        {
-         "type": "remove_condition",
-         "applies_to": "target",
-         "condition": "deafened",
-         "duration": "instant"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:73"
-      }
-     ]
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 30
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 3,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "text_sha256": "4a162b187ebc41380405653766430e5352ea2de39957a559dec6b2282d48e1c1"
-  },
   "TAL_SOUND_RESONANT_NOTE": {
    "effects": [
     {
@@ -1107,18 +994,18 @@
         ],
         [
          5,
-         10,
+         9,
          2,
          8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
          8
         ],
         [
-         17,
+         15,
          20,
          4,
          8
@@ -1184,18 +1071,18 @@
           ],
           [
            5,
-           10,
+           9,
            2,
            8
           ],
           [
-           11,
-           16,
+           10,
+           14,
            3,
            8
           ],
           [
-           17,
+           15,
            20,
            4,
            8
@@ -1283,18 +1170,18 @@
           ],
           [
            5,
-           10,
+           9,
            2,
            8
           ],
           [
-           11,
-           16,
+           10,
+           14,
            3,
            8
           ],
           [
-           17,
+           15,
            20,
            4,
            8
@@ -1390,18 +1277,18 @@
           ],
           [
            5,
-           10,
+           9,
            2,
            8
           ],
           [
-           11,
-           16,
+           10,
+           14,
            3,
            8
           ],
           [
-           17,
+           15,
            20,
            4,
            8
@@ -1489,18 +1376,18 @@
        "dice_by_cl": [
         [
          1,
-         10,
+         9,
          5,
          8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          7,
          8
         ],
         [
-         17,
+         15,
          20,
          9,
          8
@@ -1525,28 +1412,6 @@
      ],
      "origin": "model_v2",
      "all_creatures": true
-    },
-    {
-     "roll_target": {
-      "kind": "concentration",
-      "next": true,
-      "preview": {
-       "kind": "save",
-       "group": "next concentration saving throw"
-      }
-     },
-     "type": "disadvantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "next Concentration saving throw",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:66",
-     "origin": "model_v2"
     }
    ],
    "options": null,
@@ -1582,7 +1447,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "dd312fc3654835d3b3ff3fc47bbcd984c8342a775fb993c79c4c487c95c6febd",
+   "text_sha256": "fc8089a813d48ef027fbeb74dfb84e1c1e93af17d54b157b2548a6fb25e3aa3c",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.sound.thundering_voice_action_15_ft_cone_1_cp": {
@@ -1930,145 +1795,6 @@
    "text_sha256": "6178daa73ac8a9a765eac9008731ec91462d1b863fbf525fc2047d81abd7ce71",
    "name": "Sound-Sovereign Incarnation *(Resonance Apex — Grounded Bell)*"
   },
-  "TAL_SOUND_STEAL_VOICE": {
-   "effects": [
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "condition": "silenced",
-       "applies_to": "target",
-       "duration": "until_end_of_your_next_turn"
-      }
-     ],
-     "on_success": [
-      {
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "CHA"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "next charisma check, verbal command, or voice-based ability"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "cha",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "next Charisma check, verbal command, or voice-based ability",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:71",
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "model_v2"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 60
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 3,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "text_sha256": "a638af432d9a92b8ffd66d875148c20a7faa8bca4ade990a37360d06e93dfaa6"
-  },
-  "TAL_SOUND_SOUNDWALK_STEP": {
-   "effects": [
-    {
-     "type": "teleport",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:68",
-     "origin": "model_v2"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 30,
-    "feet_by_cl": [
-     [
-      1,
-      10,
-      30
-     ],
-     [
-      11,
-      16,
-      60
-     ],
-     [
-      17,
-      20,
-      90
-     ]
-    ]
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 2,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "text_sha256": "73e7836367248950571263bba460f8d48ca4ecbe446f64801bee08cf8d183456"
-  },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note": {
    "effects": [
     {
@@ -2082,7 +1808,7 @@
        "type": "damage",
        "applies_to": "target",
        "dice": {
-        "count": 8,
+        "count": 9,
         "count_formula": null,
         "sides": 8,
         "bonus": null,
@@ -2130,7 +1856,7 @@
        "type": "half_damage",
        "applies_to": "target",
        "dice": {
-        "count": 8,
+        "count": 9,
         "count_formula": null,
         "sides": 8,
         "bonus": null,
@@ -2211,7 +1937,7 @@
        "type": "damage",
        "applies_to": "target",
        "dice": {
-        "count": 12,
+        "count": 13,
         "count_formula": null,
         "sides": 10,
         "bonus": null,
@@ -2268,7 +1994,7 @@
        "type": "half_damage",
        "applies_to": "target",
        "dice": {
-        "count": 12,
+        "count": 13,
         "count_formula": null,
         "sides": 10,
         "bonus": null,

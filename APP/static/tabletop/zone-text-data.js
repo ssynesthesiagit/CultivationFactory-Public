@@ -288,9 +288,6 @@ export const CONDITION_READINGS = {
     "It can't take Reactions.",
     "Its Speed is 0."
   ],
-  "heaven_sealing_writ": [
-    "The Game Master resolves what this does"
-  ],
   "held": [
     "The Game Master resolves what this does"
   ],

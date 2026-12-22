@@ -14,16 +14,13 @@
   "TAL_WEAPONS_PROFILE_LESSON": {
    "status": "build"
   },
-  "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit": {
-   "status": "build"
-  },
   "TAL_GUARDIAN_EXPANDED_GUARDIAN": {
    "status": "build"
   },
   "tianxia.talent.weapons.qi_conduit_method": {
    "status": "build"
   },
-  "tianxia.talent.weapons.body_armament_method": {
+  "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#body_armament_method": {
    "status": "definition"
   },
   "tianxia.talent.equipment.proficiencies_mobility#shield_training": {
@@ -58,9 +55,6 @@
   },
   "TAL_SPIRIT_COMPANIONS_MANIFESTATION_LIMITS": {
    "status": "definition"
-  },
-  "tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer": {
-   "status": "outside"
   },
   "BEASTMASTERY_BASE_TAMER_PACKAGE": {
    "status": "outside"

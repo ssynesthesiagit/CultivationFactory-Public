@@ -38,7 +38,7 @@ MANUAL_TIME_RULE_ID = "TIANXIA.RECORDED_ART.STUDY_TIME.FACTORY_PRINTED_DAYS.v1"
 MANUAL_COLLECTION_POLICY_ID = "TIANXIA.FACTORY.MARTIAL_MANUAL_COLLECTION.D6_BANDS.v1"
 MANUAL_COLLECTION_SCHEMA = "TianxiaFoundry.LineageManualCollection.v1"
 
-_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")
+_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:#-]*$")
 _HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 _ABILITY_CODES = frozenset({"STR", "DEX", "CON", "INT", "WIS", "CHA"})
 _ACCESS_TO_DIFFICULTY = {

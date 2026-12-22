@@ -244,7 +244,7 @@
          "force"
         ],
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 8
         },
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:101",
@@ -291,7 +291,7 @@
    }
   },
   "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#layered_bouquet": {
-   "text_sha256": "225ccd0215c0957ca92b36ee97b340b6b4f7d64889dd719b2f787d5158121b15",
+   "text_sha256": "2f8e674a3542478b7ad7c02b85d32d5f59d029778f29aba3966df41189d5af49",
    "modifier": null,
    "effects": [],
    "cost": [
@@ -425,14 +425,7 @@
         "distance_ft": 5
        }
       ],
-      "on_success": [
-       {
-        "type": "reaction_denied",
-        "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:44"
-       }
-      ]
+      "on_success": []
      }
     ]
    },
@@ -642,12 +635,6 @@
       "label": "No Healing",
       "effects": [
        {
-        "type": "healing_reduction",
-        "applies_to": "target",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:69",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
-       },
-       {
         "type": "deny_temp_hp",
         "applies_to": "target",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:69"
@@ -771,37 +758,12 @@
       ]
      },
      {
-      "label": "Cannot Benefit From Invisibility",
+      "label": "No Reactions",
       "effects": [
        {
-        "type": "rider",
+        "type": "reaction_denied",
         "applies_to": "target",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:65"
-       }
-      ]
-     },
-     {
-      "label": "Concentration Disadvantage",
-      "effects": [
-       {
-        "roll_target": {
-         "kind": "concentration",
-         "next": true,
-         "preview": {
-          "kind": "save",
-          "group": "the target’s next Concentration saving throw before the start of your next turn"
-         },
-         "inside": {
-          "saves": [
-           "CON"
-          ]
-         }
-        },
-        "type": "disadvantage",
-        "applies_to": "target",
-        "on": "the target’s next Concentration saving throw before the start of your next turn",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:65"
+        "duration": "until_end_of_your_next_turn"
        }
       ]
      }

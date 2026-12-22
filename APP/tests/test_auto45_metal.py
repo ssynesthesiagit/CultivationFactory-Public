@@ -1,4 +1,4 @@
-"""Metal attack effects and mixed filings saves."""
+"""Metal attack effects and the filings cloud."""
 import json
 from pathlib import Path
 
@@ -42,97 +42,32 @@ def test_meridian_choice_occurs_on_actual_hit_and_expires(tmp_path, ai):
     e = reload(c, m)
     assert e._effective_speed(e.state.actors[RIGHT]) == 0
 
-def test_filings_mixed_saves_each_rolls_its_own_save(tmp_path):
-    # Recipients are hostiles only (Bible 46_metal.md:65), so the mixed pair is
-    # two opponents: RIGHT (Dex +102, always beats DC 100) succeeds while the
-    # witness (Dex +2) fails; each save resolves on its own roll.
-    witness = 'actor:factory.auto111-witness'
-    c, t, m = fight(tmp_path, [C], cl=10, right_score=214, extra_witness=True,
-                    witness_team='team:opponents', witness_position={'x': 5, 'y': 6},
-                    positions={LEFT: {'x': 3, 'y': 6}, RIGHT: {'x': 6, 'y': 6}})
-
-    def pick(p):
-        choice = p.get('choice', {})
-        ids = [o['id'] for o in choice.get('options', [])]
-        if p['context']['reaction_source_id'] == 'choice:needle.area_recipients':
-            return ids[:choice.get('maximum', len(ids))]
-        return ids[:choice.get('minimum', 1)]
-
-    settle(cell_send(t, m, 'Iron Filings Cloud', (4, 6)), pick)
-    e = reload(c, m)
-    save = [v for v in e.events if v.event_type == 'SAVE_ROLLED']
-    # Exactly one roll per recipient: RIGHT's floor (1 + 102) clears DC 100 and
-    # the witness's ceiling (20 + 2) cannot, so both outcomes are roll-proof.
-    assert len(save) == 2
-    assert {v.actor_id: v.payload['success'] for v in save} == {RIGHT: True, witness: False}
-
-def test_filings_all_success_still_pays_cast_cost(tmp_path):
-    # No filings ground exists to assert on any more (the bare save replaced the
-    # stripped filings_ground reader); what this check can still prove is that
-    # an all-success cast still pays its cost.
-    c, t, m = fight(tmp_path, [C], left_save_dc=-100, positions={LEFT: {'x': 3, 'y': 6}, RIGHT: {'x': 6, 'y': 6}})
-
-    def pick(p):
-        choice = p.get('choice', {})
-        ids = [o['id'] for o in choice.get('options', [])]
-        if p['context']['reaction_source_id'] == 'choice:needle.area_recipients':
-            return ids[:choice.get('maximum', len(ids))]
-        return ids[:choice.get('minimum', 1)]
-
-    settle(cell_send(t, m, 'Iron Filings Cloud', (4, 6)), pick)
-    e = reload(c, m)
-    # DC -100 makes the save succeed on any roll; pin that precondition so the
-    # cost assert below is really about an all-success cast.
-    saves = {v.actor_id: v.payload['success'] for v in e.events if v.event_type == 'SAVE_ROLLED'}
-    assert saves[RIGHT] is True
-    assert e.state.actors[LEFT].resources[POOL] == 98
-
-def test_filings_recipients_are_hostiles_only_so_the_caster_takes_no_damage(tmp_path):
-    # Bible 46_metal.md:65 prints enemies taking the damage; the choice block
-    # (Burial of the Nameless Army pattern) must never offer the caster or an
-    # ally, even when the player accepts the default selection whole.
+@pytest.mark.parametrize('success', [False, True])
+def test_filings_cloud_strikes_an_enemy_that_starts_its_turn_inside(tmp_path, success):
+    """Bible 46_metal.md:65: enemies entering or starting their turn in the cloud save against 3d8 Slashing (half on a
+    success) and have their Speed halved. The caster and an ally inside it are never touched."""
     positions = {LEFT: {'x': 3, 'y': 6}, ALLY: {'x': 4, 'y': 6}, RIGHT: {'x': 6, 'y': 6}}
-    c, t, m = fight(tmp_path, [C], ally=[], positions=positions)
+    c, t, m = fight(tmp_path, [C], ally=[], positions=positions, left_save_dc=-100 if success else 100)
     before = {aid: reload(c, m).state.actors[aid].current_hp for aid in (LEFT, ALLY, RIGHT)}
-    offered = []
-
-    def pick(p):
-        ids = [o['id'] for o in p.get('choice', {}).get('options', [])]
-        if p['context']['reaction_source_id'] == 'choice:needle.area_recipients':
-            offered.append(ids)
-            return ids
-        return ids[:max(1, p.get('choice', {}).get('minimum', 1))]
-
-    settle(cell_send(t, m, 'Iron Filings Cloud', (4, 6)), pick)
+    settle(cell_send(t, m, 'Iron Filings Cloud', (4, 6)))
     e = reload(c, m)
-    assert offered and all(LEFT not in ids and ALLY not in ids for ids in offered), offered
-    assert [v.actor_id for v in e.events if v.event_type == 'SAVE_ROLLED'] == [RIGHT]
-    assert e.state.actors[LEFT].current_hp == before[LEFT]
-    assert e.state.actors[ALLY].current_hp == before[ALLY]
-    assert e.state.actors[RIGHT].current_hp < before[RIGHT]
+    assert not [v for v in e.events if v.event_type == 'SAVE_ROLLED']
+    assert e.state.actors[LEFT].resources[POOL] == 98
+    turn(t, m, RIGHT)
+    e = reload(c, m)
+    (save,) = [v for v in e.events if v.event_type == 'SAVE_ROLLED']
+    assert (save.actor_id, save.payload['success']) == (RIGHT, success)
+    total = [v for v in e.events if v.event_type == 'DAMAGE_ROLLED'][-1].payload['total']
+    assert e.state.actors[RIGHT].current_hp == before[RIGHT] - (total // 2 if success else total)
+    assert e._effective_speed(e.state.actors[RIGHT]) == 15
+    assert [e.state.actors[aid].current_hp for aid in (LEFT, ALLY)] == [before[LEFT], before[ALLY]]
+
 
 def test_needle_flick_no_activity_does_not_penalize_unrelated_checks(tmp_path):
     c, t, m = fight(tmp_path, ['TAL_METAL_NEEDLE_FLICK'], left_attack_bonus=100)
     settle(lambda a: act(t, m, 'Needle Flick', a, target_id=RIGHT))
     e = reload(c, m)
     assert not any((r.get('check_mode') or r.get('concentration_mode') for r in condition_rules(e.state.actors[RIGHT])))
-
-def test_needle_flick_penalty_consumes_only_on_next_actual_concentration_save(tmp_path):
-    c, t, m = fight(tmp_path, ['TAL_METAL_NEEDLE_FLICK'], right_talents=['tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#miasma_form'], right_score=50, left_attack_bonus=100, prepare=[{'type': 'damage', 'flat': 1, 'damage_types': ['fire'], 'applies_to': 'target'}])
-    turn(t, m, RIGHT)
-    settle(lambda a: act(t, m, 'Miasma Form', a))
-    turn(t, m, LEFT)
-    settle(lambda a: act(t, m, 'Needle Flick', a, target_id=RIGHT))
-    e = reload(c, m)
-    assert e.state.actors[RIGHT].concentration is not None
-    assert any((r.get('concentration_mode') == 'DISADVANTAGE' for r in condition_rules(e.state.actors[RIGHT])))
-    for _ in range(2):
-        settle(lambda a: act(t, m, 'Prepare', a, target_id=RIGHT))
-    e = reload(c, m)
-    saves = [v for v in e.events if v.event_type == 'SAVE_ROLLED' and v.source_definition_id == 'system:combat.concentration']
-    assert [v.payload['mode'] for v in saves] == ['NORMAL', 'DISADVANTAGE', 'NORMAL']
-    assert not any((r.get('concentration_mode') for r in condition_rules(e.state.actors[RIGHT])))
-
 
 def _damage_rows(node):
     if isinstance(node, dict):

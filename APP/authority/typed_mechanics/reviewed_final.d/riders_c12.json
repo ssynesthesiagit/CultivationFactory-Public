@@ -2,13 +2,24 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.ice.shatter_bloom_ice_coffin#ice_coffin": {
-   "text_sha256": "0e415713a652b2ce74fe31a11a44382997b4559a7573b21d551432c7b96bb664",
+   "text_sha256": "470db08cc83602f79e0bdf0abe14e1ca9dc8639b43062a4173bb5bc24d48f346",
    "effects": [
     {
      "type": "save",
      "ability": "str",
      "dc": "technique_save_dc",
      "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "cold"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       }
+      },
       {
        "type": "condition",
        "applies_to": "target",
@@ -20,22 +31,20 @@
        },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:67",
        "origin": "duetrt-ice"
-      },
-      {
-       "type": "bound_object",
-       "kind": "shell",
-       "name": "Ice Coffin shell",
-       "material": "ice",
-       "ac": "12+pb",
-       "hp": "10+2*cl",
-       "guards": [
-        "restrained"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:67"
       }
      ],
-     "on_success": [],
-     "origin": "model_v2"
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "halved": true,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
     }
    ],
    "activation": {
@@ -76,6 +85,17 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "cold"
+       ],
+       "dice": {
+        "count": 6,
+        "sides": 8
+       }
+      },
+      {
        "type": "condition",
        "applies_to": "target",
        "condition": "restrained",
@@ -88,28 +108,24 @@
        "origin": "duetrt-ice"
       },
       {
-       "type": "bound_object",
-       "kind": "prison",
-       "name": "Thousand-Facet Prison",
-       "material": "ice",
-       "ac": "15+pb",
-       "hp": "20+3*cl",
-       "guards": [
-        "restrained"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:90"
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "cannot_teleport",
+       "duration": "one_minute"
       }
      ],
-     "on_success": [],
-     "origin": "model_v2"
-    },
-    {
-     "type": "mark",
-     "mark": "Fracture Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:90",
-     "origin": "model",
-     "deferred": true
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "halved": true,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
     }
    ],
    "options": null,
@@ -143,7 +159,7 @@
    "target": {
     "text": "One creature with a Fracture Mark"
    },
-   "text_sha256": "84af5f80f97ad438b4af84203634540bacc2800e5491111db793678ec832a467"
+   "text_sha256": "b1a6bdd2f29bf389a86ea73da104be3abf274a12906fd51fbf901ccd2c195e37"
   },
   "tianxia.talent.sand.core_dune_glass_arts#glass_prison": {
    "effects": [
@@ -188,8 +204,8 @@
        "kind": "prison",
        "name": "Glass Prison",
        "material": "glass",
-       "ac": "save_dc",
-       "hp": "10+cl",
+       "ac": "15",
+       "hp": "8*cl",
        "guards": [
         "restrained"
        ],
@@ -208,22 +224,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:89"
       }
      ],
-     "on_success": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -10,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 10,
-       "on": "",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:89",
-       "origin": "model_v2"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -259,68 +260,6 @@
     "text": "One Buried creature or one creature standing in Deep Sand Terrain you control"
    },
    "text_sha256": "4260be51897e5c732c47cfd3a2fe1d500a4578ea4ba71d9ef43d5fbda3c794ed"
-  },
-  "TAL_GLASS_GLASS_COFFIN_WITHOUT_DEATH": {
-   "effects": [
-    {
-     "type": "condition",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "incapacitated",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:127",
-     "origin": "model_v2"
-    },
-    {
-     "type": "bound_object",
-     "kind": "shell",
-     "name": "Glass Coffin shell",
-     "material": "glass",
-     "ac": "15+pb",
-     "hp": "10*cl",
-     "guards": [
-      "incapacitated"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:127"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "touch",
-    "feet": 5
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 5,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "hours",
-    "amount": 24,
-    "concentration": false
-   },
-   "target": {
-    "text": "One willing, unconscious, Petrified, dying, cursed, poisoned, diseased, or spiritually unstable creature"
-   },
-   "text_sha256": "20650025b820519a84acd08bc4c848ff5007c71a644713ad50035aaf5e6216df"
   },
   "LIFE_BASE_MEND_THE_PULSE": {
    "text_sha256": "eeb047261b776d6ccccf6cb33a696f2b4a194eaeb5e96583d141e11ed55bc836",
@@ -577,13 +516,7 @@
      "kinds": [
       "unclean"
      ],
-     "effects": [
-      {
-       "type": "healing_reduction",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:52"
-      }
-     ],
+     "effects": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:52"
     }
    ],
@@ -663,21 +596,7 @@
          "ability": "con",
          "dc": "technique_save_dc",
          "applies_to": "target",
-         "on_fail": [
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "condition": "blinded",
-           "duration": "until_start_of_your_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:95"
-          },
-          {
-           "type": "healing_reduction",
-           "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:95"
-          }
-         ],
+         "on_fail": [],
          "on_success": [
           {
            "type": "condition",
@@ -729,7 +648,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "5a1b9f08e5a94ff5a48d2739ae312daa4b380efa764a97851eefada6a0766be0"
+   "text_sha256": "025b831c92cf1da68ed1dbbb6d60c1dabb43c2f38d981a15961be14194985b1f"
   },
   "tianxia.talent.radiance.first_dawn_before_falsehood": {
    "text_sha256": "f61519c6e05a60946f771403234f20c197044d5cc1dee838f8285c8119a6b6d9",
@@ -1037,7 +956,7 @@
    "text_sha256": "19328da6b4a5745b1c464dfdab2a35cfe12fa1085e05adec1cd54c49b67aade0"
   },
   "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#frozen_meridian_bind": {
-   "text_sha256": "ce83e3f3b5508fe6cdf161ab0f89f61715c88b6104aad714b00a8574eaea0cb9",
+   "text_sha256": "77b6f7f17fe25ea368d4736aa7e97f9400dde5b582b43f8964a705e2fd6e94e1",
    "effects": [
     {
      "type": "save",
@@ -1181,21 +1100,7 @@
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:116",
-       "origin": "model_v2",
-       "dice_by_cl": [
-        [
-         15,
-         16,
-         8,
-         8
-        ],
-        [
-         17,
-         20,
-         10,
-         8
-        ]
-       ]
+       "origin": "model_v2"
       },
       {
        "type": "condition",
@@ -1290,84 +1195,6 @@
     "concentration": false
    },
    "target": null
-  },
-  "tianxia.talent.stars.constellation_prison": {
-   "effects": [
-    {
-     "type": "save",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "ongoing",
-       "condition": "constellation_prison",
-       "applies_to": "target",
-       "rule": {
-        "no_reactions": true,
-        "no_teleport": true
-       },
-       "turn_start_effects": [],
-       "duration": "concentration",
-       "repeat_save": {
-        "ability": "CHA",
-        "when": "end"
-       },
-       "base_condition": "restrained"
-      },
-      {
-       "type": "escape_option",
-       "guards": [
-        "constellation_prison"
-       ],
-       "kind": "check",
-       "abilities": [
-        "STR",
-        "CHA"
-       ],
-       "name": "Constellation Prison",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:95"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "condition",
-       "condition": "cannot_teleport",
-       "applies_to": "target",
-       "duration": "until_start_of_your_next_turn"
-      }
-     ]
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 90
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 6
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": true
-   },
-   "target": null,
-   "text_sha256": "89addb389cc95156553abd7cb7ef878ebe05f81e51412e005bf063ac01038880",
-   "automation_coverage": "FULL"
   },
   "tianxia.talent.illusion.high_tier_glamers_control#substantial_phantasm": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

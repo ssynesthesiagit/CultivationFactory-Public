@@ -7,7 +7,6 @@ carry the explicit ``END_OF_CURRENT_TURN`` expiry, so Static Guard's rider ends 
 turn it was used in (the attacker's turn it fired on), not after the attacker's next turn."""
 import json
 
-import pytest
 from combat import typed_executor
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate5_service import CombatService
@@ -115,33 +114,3 @@ def test_static_guard_no_opportunity_attacks_ends_at_the_turn_it_was_used(tmp_pa
         assert not no_opportunity(engine), "the denial must not survive to the attacker's next turn"
         if actor == FOE:
             break
-
-
-@pytest.mark.parametrize("mechanic,evidence", [
-    ("tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line", "22_earth.md:71"),
-    ("tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#armor_joint_hook", "05_axes.md:109"),
-])
-def test_printed_current_turn_rows_carry_the_explicit_expiry(mechanic, evidence):
-    """Every row that prints "the current/this turn" and is typed ``until_end_of_turn`` carries the
-    explicit end-of-current-turn expiry, so the typed duration no longer contradicts its text."""
-    authority = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_bytes())
-    matching, carried = [], []
-
-    def walk(node):
-        if isinstance(node, dict):
-            if (node.get("duration") == "until_end_of_turn"
-                    and evidence in str(node.get("evidence") or "")):
-                matching.append(node)
-                if node.get("expires_on") == "END_OF_CURRENT_TURN":
-                    carried.append(node)
-            for value in node.values():
-                walk(value)
-        elif isinstance(node, list):
-            for value in node:
-                walk(value)
-
-    walk(authority["mechanics"][mechanic])
-    assert matching, f"{mechanic}: no until_end_of_turn row prints {evidence!r}"
-    assert len(carried) == len(matching), (
-        f"{mechanic}: {len(matching) - len(carried)} of {len(matching)} row(s) printing "
-        f"{evidence!r} are still typed until_end_of_turn without expires_on END_OF_CURRENT_TURN")

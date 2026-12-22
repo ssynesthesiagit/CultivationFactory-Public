@@ -20,22 +20,7 @@
        }
       }
      ],
-     "on_success": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -5,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:40",
-       "origin": "model_v2"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -595,22 +580,7 @@
       "duration": "instant",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:107",
       "origin": "model_v2",
-      "on_fail": [
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "prone",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:107",
-        "origin": "model_v2"
-       }
-      ],
+      "on_fail": [],
       "on_success": []
      }
     ]
@@ -905,7 +875,7 @@
     "line": 21,
     "end_line": 26,
     "file_sha256": "1f761a8d023a6815cff22fb9cd2eded2152b9196215f40d3f3e6dbabeea6269a",
-    "text_sha256": "e404ebb8d13a8a46a857e8309788765689a9e58023d11bbf81475d2e99e515f7"
+    "text_sha256": "bb4d0f2c618e94353df7bb765641d5b7f59230466ad937be8f8a0f4c5f9441f7"
    },
    "split_of": "TAL_YIN_SPENDING_A_WANING_MARK",
    "coverage": "CORE_WITH_RIDERS",
@@ -914,7 +884,7 @@
    "free": true,
    "once": "round",
    "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
-   "text_sha256": "e404ebb8d13a8a46a857e8309788765689a9e58023d11bbf81475d2e99e515f7"
+   "text_sha256": "bb4d0f2c618e94353df7bb765641d5b7f59230466ad937be8f8a0f4c5f9441f7"
   },
   "TAL_YIN_SPENDING_A_WANING_MARK": {
    "text_sha256": "e404ebb8d13a8a46a857e8309788765689a9e58023d11bbf81475d2e99e515f7",
@@ -938,7 +908,33 @@
      "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:21",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       6
+      ],
+      [
+       5,
+       10,
+       2,
+       6
+      ],
+      [
+       11,
+       16,
+       3,
+       6
+      ],
+      [
+       17,
+       20,
+       4,
+       6
+      ]
+     ]
     },
     {
      "type": "roll_modifier",
@@ -979,47 +975,11 @@
      "origin": "model_v2"
     },
     {
-     "type": "reaction_denied",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:21",
-     "origin": "model_v2"
-    },
-    {
      "type": "temp_hp",
      "dice": null,
      "formula": null,
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:21",
      "origin": "parser"
-    },
-    {
-     "type": "advantage",
-     "on": "a roll",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:21",
-     "origin": "parser",
-     "roll_target": null
-    },
-    {
-     "type": "advantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "a roll",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:21",
-     "origin": "model",
-     "roll_target": null
     }
    ],
    "activation": {

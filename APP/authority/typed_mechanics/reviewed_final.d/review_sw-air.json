@@ -17,11 +17,11 @@
        ],
        [
         5,
-        10,
+        9,
         15
        ],
        [
-        11,
+        10,
         20,
         20
        ]
@@ -58,11 +58,11 @@
        ],
        [
         5,
-        10,
+        9,
         15
        ],
        [
-        11,
+        10,
         20,
         20
        ]
@@ -99,11 +99,11 @@
        ],
        [
         5,
-        10,
+        9,
         15
        ],
        [
-        11,
+        10,
         20,
         20
        ]
@@ -160,11 +160,11 @@
        ],
        [
         5,
-        10,
+        9,
         15
        ],
        [
-        11,
+        10,
         20,
         20
        ]
@@ -223,11 +223,11 @@
        ],
        [
         5,
-        10,
+        9,
         15
        ],
        [
-        11,
+        10,
         20,
         20
        ]
@@ -1039,21 +1039,6 @@
      },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:186",
      "origin": "model_v2"
-    },
-    {
-     "roll_target": null,
-     "type": "disadvantage",
-     "applies_to": "enemies_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "checks requiring speech, breath control, or verbal command",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:186",
-     "origin": "model_v2"
     }
    ],
    "modifier": {
@@ -1153,7 +1138,8 @@
         "formula": "none",
         "on": "",
         "origin": "model_v2",
-        "type": "healing_reduction"
+        "type": "healing_reduction",
+        "amount": "none"
        }
       ],
       "on_success": [],
@@ -1675,22 +1661,7 @@
          "type": "save",
          "ability": "str",
          "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -10,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:108",
-           "origin": "model_v2"
-          }
-         ],
+         "on_fail": [],
          "on_success": [],
          "origin": "model_v2",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:108"
@@ -1811,7 +1782,7 @@
    }
   },
   "tianxia.talent.air.sky_road_wind_gate_geometry_current_sky_step#sky_road": {
-   "text_sha256": "638771fcd42e8cc0a5cd1343eda25bc02f15ff929736672a53d0e4371da75136",
+   "text_sha256": "a8d912f85597ef6e4d032b885a3287a027defac11d493061efe8fd41f2ea5706",
    "effects": [
     {
      "type": "zone",
@@ -2633,7 +2604,7 @@
     "line": 116,
     "end_line": 116,
     "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
-    "text_sha256": "2f2771a680baad074a73e623b0f6275df230a82a6177c1339712ecbd36da7d72"
+    "text_sha256": "e2ddfa062e1a5921047808b4631a40f04990aee9a581567669433d9b27131c5f"
    },
    "activation": {
     "economy": "reaction",
@@ -2683,27 +2654,7 @@
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:116",
-       "origin": "model_v2",
-       "dice_by_cl": [
-        [
-         1,
-         10,
-         2,
-         6
-        ],
-        [
-         11,
-         16,
-         3,
-         6
-        ],
-        [
-         17,
-         20,
-         4,
-         6
-        ]
-       ]
+       "origin": "model_v2"
       },
       {
        "roll_target": {
@@ -2753,7 +2704,7 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "text_sha256": "09ff2dd1e35ec2a0a48a40e300ca2cce1a086456626d97e34a2fa8d2c965a828",
+   "text_sha256": "e2ddfa062e1a5921047808b4631a40f04990aee9a581567669433d9b27131c5f",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#stamina_boiling_pill": {
@@ -2983,9 +2934,9 @@
            "type": "damage",
            "applies_to": "target",
            "dice": {
-            "count": 3,
+            "count": 5,
             "count_formula": null,
-            "sides": 6,
+            "sides": 8,
             "bonus": null,
             "bonus_formula": null
            },
@@ -2999,41 +2950,6 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:133",
-           "origin": "model_v2",
-           "dice_by_cl": [
-            [
-             1,
-             16,
-             3,
-             6
-            ],
-            [
-             17,
-             20,
-             5,
-             6
-            ]
-           ]
-          },
-          {
-           "roll_target": {
-            "kind": "attack",
-            "preview": {
-             "kind": "attack",
-             "group": "attack"
-            }
-           },
-           "type": "disadvantage",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "next attack roll it makes",
-           "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:133",
            "origin": "model_v2"
           }
@@ -3199,6 +3115,7 @@
           },
           {
            "type": "healing_reduction",
+           "amount": "none",
            "applies_to": "target",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:171",
@@ -3998,6 +3915,8 @@
           },
           {
            "type": "healing_reduction",
+           "amount": "none",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
            "applies_to": "target",
            "flat": 0,
            "formula": "none",
@@ -4042,6 +3961,8 @@
           },
           {
            "type": "healing_reduction",
+           "amount": "half",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
            "applies_to": "target",
            "flat": 0,
            "formula": "none",
@@ -4142,21 +4063,8 @@
          }
         },
         {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "concentration",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:213",
-         "origin": "model_v2"
-        },
-        {
          "type": "healing_reduction",
+         "amount": "none",
          "applies_to": "target",
          "flat": 0,
          "formula": "none",

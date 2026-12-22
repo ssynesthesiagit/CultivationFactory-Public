@@ -11,7 +11,7 @@
    "concentration": true,
    "range_ft": 30
   },
-  "tianxia.talent.stars.star_shadow": {
+  "tianxia.talent.stars.core_stellar_arts#star_shadow": {
    "creature": "star_shadow",
    "choose_visible_space": true,
    "arrives": "action",
@@ -90,7 +90,7 @@
    "command": "none",
    "range_ft": 15
   },
-  "TAL_SOUND_ECHO_DECOY": {
+  "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#echo_decoy": {
    "creature": "echo_decoy",
    "arrives": "action",
    "count": 1,

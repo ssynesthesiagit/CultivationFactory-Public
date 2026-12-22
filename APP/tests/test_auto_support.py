@@ -117,49 +117,23 @@ def test_dimensional_seal_blocks_the_targets_own_next_teleport():
     assert me.position == start  # sealed: the teleport did not move it
 
 
-def test_meridian_snare_choose_one_compiles_as_four_separate_actions_not_all_at_once():
+def test_meridian_snare_locks_exactly_the_chosen_channel():
     bundle = _bundle(["tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_snare"], "tianxia.aspect.thread")
-    names = {row["display_name"] for row in bundle["action_catalog"]}
-    assert {"Meridian Snare: Arm Line", "Meridian Snare: Leg Line", "Meridian Snare: Breath Line", "Meridian Snare: Focus Line"} <= names
-    assert "Meridian Snare" not in names  # the un-split "everything at once" action is gone
-    # Repeat Use is bookkeeping, not a second snare option. Roll targets are structured data;
-    # the public export may scramble long printed prose, but must preserve the selector.
-    # The live drive below checks that Focus Line actually applies the concentration penalty.
-    expected = {
-        "Arm Line": {"roll_target": {'kind': 'attack', 'preview': {'kind': 'attack', 'group': 'attack'}}, "type": "disadvantage", "on": "the next attack roll it makes"},
-        "Leg Line": {"type": "speed", "flat": -15, "provenance": "meridian_constriction"},
-        "Breath Line": {"type": "condition", "condition": "cannot_advantage_con_saves"},
-        "Focus Line": {"type": "disadvantage"},
-    }
-    for name, chosen in expected.items():
-        row = next(row for row in bundle["action_catalog"] if row["display_name"] == f"Meridian Snare: {name}")
-        save = row["parameters"]["typed"]["effects"][0]["on_hit"][0]
-        assert save["type"] == "save" and save["ability"] == "con" and save["on_success"] == []
-        snare, repeat = save["on_fail"]  # exactly one chosen effect and one Repeat Use mark
-        assert {key: snare[key] for key in chosen} == chosen
-        if name == "Focus Line":
-            target = snare["roll_target"]
-            assert target["kind"] == "concentration" and target["next"] is True
-            assert target["inside"] == {"saves": ["CON"]}
-        assert snare["applies_to"] == "target" and snare["duration"] == "until_end_of_your_next_turn"
-        assert repeat["type"] == "mark" and repeat["applies_to"] == "target"
-        assert repeat["mark"] == "Meridian Snare" and repeat["duration"] == {"kind": "until_end_of_your_next_turn"}
-        assert repeat["evidence"].startswith("Repeat Use:")  # the mark's own printed lead-in
-    # The struck target that fails Focus Line's save carries the concentration_mode condition
-    # for its next Constitution save, even when the display text is scrambled.
-    engine = _engine(bundle)
-    foe = engine.state.actors[FOE]
-    foe.armor_class = -50  # the shot has to land before the printed save is rolled
-    foe.maximum_hp = foe.current_hp = 2000
-    _do(engine, "Meridian Snare: Focus Line")
-    assert [e for e in engine.events if e.event_type == "SAVE_ROLLED" and not e.payload["success"]], \
-        [e.event_type for e in engine.events]
-    held = {condition.condition_id for condition in engine.state.actors[FOE].conditions.values()}
-    assert CONDITION_PREFIX + "concentration_mode" in held, sorted(held)
-    penalty = next(c for c in engine.state.actors[FOE].conditions.values()
-                   if c.condition_id == CONDITION_PREFIX + "concentration_mode")
-    assert penalty.data["rule"] == {"concentration_mode": "DISADVANTAGE", "next": True}, penalty.data
-    assert penalty.data["origin_save"]["ability"] == "CON", penalty.data
+    expected = {"Arm Line": "attack_mode", "Foot Line": "speed_ft", "Breath Line": "concentration_mode", "Reflex Line": "reaction_denied"}
+    names = {row["display_name"] for row in bundle["action_catalog"] if row["display_name"].startswith("Meridian Snare")}
+    assert names == {f"Meridian Snare: {line}" for line in expected}
+    for line, held in expected.items():
+        engine = _engine(bundle)
+        foe = engine.state.actors[FOE]
+        foe.armor_class = -50  # the shot has to land before the printed save is rolled
+        foe.maximum_hp = foe.current_hp = 2000
+        _do(engine, f"Meridian Snare: {line}")
+        assert [e for e in engine.events if e.event_type == "SAVE_ROLLED" and not e.payload["success"]]
+        landed = {c.condition_id.removeprefix(CONDITION_PREFIX) for c in foe.conditions.values()}
+        landed |= {e.payload["target_field"] for e in engine.events
+                   if e.event_type == "MODIFIER_APPLIED" and f":{FOE}:" in e.payload["modifier_id"]}
+        assert landed & set(expected.values()) == {held}, (line, sorted(landed))
+        assert ("silenced" in landed) == (line == "Breath Line"), (line, sorted(landed))
 
 
 def test_qi_bond_marks_its_target_on_a_hit():
@@ -259,7 +233,7 @@ def test_demon_subduing_tag_is_one_action_with_outcomes_on_the_right_branch():
     assert held["condition"] == "restrained"
     assert held["duration"] == "until_end_of_your_next_turn"
     assert save["on_fail"][1]["condition"] == "cannot_teleport"
-    assert save["on_success"][0]["type"] == "reaction_denied"
+    assert not save.get("on_success")
 
 
 def test_ruin_binding_tether_hit_tethers_the_target_at_thirty_feet():

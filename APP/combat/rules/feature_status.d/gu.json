@@ -82,7 +82,13 @@
     "tianxia.talent.gravity.weight_arts#light_body_flurry": {
       "status": "build"
     },
-    "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism": {
+    "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#ruinous_tread": {
+      "status": "table"
+    },
+    "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#alter_terrain": {
+      "status": "table"
+    },
+    "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#atavism": {
       "status": "table"
     },
     "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance#battlefield_bowling": {

@@ -1,7 +1,7 @@
 {
  "mechanics": {
   "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come#stand_against_the_calamity": {
-   "text_sha256": "3c4f34e464922e813fe1aa0461ed7d4a76c644898217508edf88554f48cd4722",
+   "text_sha256": "da4e273d697ff38e8631bd1da80cab151b459230c481d04fb1d2ee19a0b74dbe",
    "effects": [
     {
      "type": "state",

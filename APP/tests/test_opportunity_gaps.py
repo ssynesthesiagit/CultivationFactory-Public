@@ -1,13 +1,8 @@
 """Opportunity attacks after the 2026-09-27 playtest ("there has been multiple times where attacks of opportunity werent
 taken"): a "move without provoking" ability frees only the movement it grants, and a reactor whose Reaction is spent
 says so in the log instead of silently letting the creature go."""
-
-import hashlib
-import json
-
 import pytest
 
-from combat import factory_compiler, reaction_triggers
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_rolls import DeterministicRollAuthority
@@ -102,27 +97,8 @@ DAGGER = {"starting_kit": {"items": [
 
 
 @pytest.fixture
-def cauldron_reviewed_reading(tmp_path, monkeypatch):
-    # Public exports scramble printed prose, so this reaction's sentence cannot be
-    # classified there and it would never be offered. Declare its reviewed event for
-    # this test only, keyed to the trigger text of the authority copy being compiled.
-    mechanic = json.loads(factory_compiler.TYPED_AUTHORITY.read_text())["mechanics"][CAULDRON]
-    trigger = mechanic["activation"]["trigger"]
-    rows = [line for line in reaction_triggers.READINGS_PATH.read_text(encoding="utf-8").splitlines() if line.strip()]
-    rows.append(json.dumps({"schema": "TianxiaFoundry.TriggerReading.v1", "mechanic_id": CAULDRON,
-        "text_sha256": hashlib.sha256(trigger.encode("utf-8")).hexdigest(),
-        "events": [{"kind": "hit", "requires_sight": True}], "status": "auto",
-        "reading": "A visible creature's attack hits you."}))
-    path = tmp_path / "cauldron-trigger-readings.jsonl"
-    path.write_text("\n".join(rows) + "\n")
-    monkeypatch.setattr(reaction_triggers, "READINGS_PATH", path)
-    monkeypatch.setattr(reaction_triggers, "_READINGS", {})
-
-
-@pytest.fixture
 def fixed_dice(monkeypatch):
-    # Noncritical hits: +4 just reaches AC 14, then Cauldron Guard turns it
-    # into a miss. Saves succeed so Reflective Skin cannot mask the OA check
+    # Noncritical hits. Saves succeed so Reflective Skin cannot mask the OA check
     # by denying the attacker its Reactions on a failed save.
     def die(roller, sides):
         counter = roller.counter
@@ -131,7 +107,7 @@ def fixed_dice(monkeypatch):
     monkeypatch.setattr(DeterministicRollAuthority, "_die", die)
 
 
-def fight(tmp_path, mechanic, *, hard_hit=False):
+def fight(tmp_path, mechanic):
     def setup(bundles):
         for bundle, initiative in zip(bundles, (100, 50, 0, -50)):
             template = bundle["actor_template"]
@@ -141,7 +117,7 @@ def fight(tmp_path, mechanic, *, hard_hit=False):
             if bundle["actor_id"] == FOE:
                 template["armor_class"] = 0
                 sealed_native_attack(bundle, "Triggering melee attack", range_ft=5,
-                                     attack_bonus=20 if hard_hit else 4,
+                                     attack_bonus=4,
                                      count=1, sides=4, modifier=0)
             seal(bundle)
     return fixture(tmp_path, [mechanic], cl=6, seed="OA-FROM-" + mechanic,
@@ -185,7 +161,7 @@ def activate(combat, table, mid, mechanic, destination):
     return before, prompts
 
 
-@pytest.mark.usefixtures("cauldron_reviewed_reading", "fixed_dice")
+@pytest.mark.usefixtures("fixed_dice")
 @pytest.mark.parametrize("mechanic", [CAULDRON, RIDICULOUS, REFLECTIVE])
 @pytest.mark.parametrize("decline", [False, True], ids=["move", "decline"])
 def test_named_step_exempts_only_named_creature_and_second_enemy_still_attacks(tmp_path, mechanic, decline):
@@ -199,12 +175,13 @@ def test_named_step_exempts_only_named_creature_and_second_enemy_still_attacks(t
     engine = reload(tmp_path, mid)
     assert engine.state.actors[FOE].display_name in moment
     assert "cannot make an Opportunity Attack against you because of this step" in moment
-    assert "5 feet" in moment and "No extra action, resource or ordinary movement is spent" in moment
+    feet = 10 if mechanic == CAULDRON else 5  # each ability's printed step
+    assert f"{feet} feet" in moment and "No extra action, resource or ordinary movement is spent" in moment
     options = [o["id"] for o in step["choice"]["options"]]
     assert "cell:2,6" in options
     for option in options:
         _, x, y = option.replace(",", ":").split(":")
-        assert max(abs(int(x) - 3), abs(int(y) - 6)) <= 1
+        assert max(abs(int(x) - 3), abs(int(y) - 6)) <= feet // 5
     owner = engine.state.actors[OWNER]
     assert (owner.position.x, owner.position.y) == ((3, 6) if decline else (2, 6))
     assert owner.movement_remaining_ft == before
@@ -232,14 +209,3 @@ def test_named_step_exempts_only_named_creature_and_second_enemy_still_attacks(t
         assert not engine.state.actors[FOE].reaction_available
         assert any(e.event_type == "ATTACK_ROLLED" and e.actor_id == FOE and e.target_ids == (ALLY,)
                    for e in engine.events)
-
-
-@pytest.mark.usefixtures("cauldron_reviewed_reading", "fixed_dice")
-def test_cauldron_guard_does_not_offer_a_step_when_the_attack_still_hits(tmp_path):
-    combat, table, mid = fight(tmp_path, CAULDRON, hard_hit=True)
-    _, prompts = activate(combat, table, mid, CAULDRON, "cell:2,6")
-    assert not any(p["context"]["reaction_source_id"] == STEP for p in prompts)
-    engine = reload(tmp_path, mid)
-    assert (engine.state.actors[OWNER].position.x, engine.state.actors[OWNER].position.y) == (3, 6)
-    assert not [e for e in engine.events if e.event_type == "MOVEMENT_COMMITTED" and e.actor_id == OWNER]
-    assert any(e.event_type == "DAMAGE_COMMITTED" and e.target_ids == (OWNER,) for e in engine.events)

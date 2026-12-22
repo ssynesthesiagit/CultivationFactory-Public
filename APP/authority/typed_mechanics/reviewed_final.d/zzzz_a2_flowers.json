@@ -87,18 +87,6 @@
              "display_label": "Poisoned until the start of its next turn"
             },
             {
-             "label": "Reduce Speed",
-             "effects": [
-              {
-               "type": "speed",
-               "applies_to": "target",
-               "flat": -20,
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ],
-             "display_label": "Reduce Speed by 20 feet until the start of its next turn"
-            },
-            {
              "label": "No Reactions",
              "effects": [
               {
@@ -188,7 +176,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances#beguiling_perfume": {
-   "text_sha256": "35f6885f9727417bca93a6dfe0a6df65db117956c809e5eeb2abdb88f9604f30",
+   "text_sha256": "8b62a024615aecdf07f2e908faebe10d2e94fe99b277d5fb5d9eab719381a601",
    "effects": [
     {
      "type": "save",
@@ -262,6 +250,7 @@
     {
      "type": "zone",
      "shape_spec": {
+      "zone": "FLOWERS_BASE_FRAGRANCE",
       "triggers": [
        {
         "id": "calming:repeat",
@@ -484,7 +473,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances#poison_blossom": {
-   "text_sha256": "35f6885f9727417bca93a6dfe0a6df65db117956c809e5eeb2abdb88f9604f30",
+   "text_sha256": "0b8e098303ddc7c029928f585d2cb14391c015f84fc3baf2f6f220871c169887",
    "effects": [
     {
      "type": "save",

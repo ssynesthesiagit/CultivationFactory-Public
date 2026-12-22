@@ -123,7 +123,8 @@
           "kind": "until_start_of_next_turn"
          },
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:72",
-         "origin": "reviewed"
+         "origin": "reviewed",
+         "on": "Opportunity Attacks"
         }
        ]
       },
@@ -493,6 +494,7 @@
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63",
          "on_fail": [
           {
+           "type": "disadvantage",
            "roll_target": {
             "kind": "attack",
             "preview": {
@@ -500,20 +502,9 @@
              "group": "attack"
             }
            },
-           "type": "disadvantage",
+           "on": "attack rolls",
            "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63",
-           "duration": "until_end_of_your_next_turn",
-           "on": "the next attack roll it makes"
-          },
-          {
-           "type": "mark",
-           "applies_to": "target",
-           "mark": "Meridian Snare",
-           "duration": {
-            "kind": "until_end_of_your_next_turn"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63"
+           "duration": "until_end_of_your_next_turn"
           }
          ],
          "on_success": []
@@ -524,7 +515,7 @@
      ]
     },
     {
-     "label": "Leg Line",
+     "label": "Foot Line",
      "effects": [
       {
        "type": "attack",
@@ -541,19 +532,10 @@
           {
            "type": "speed",
            "applies_to": "target",
-           "flat": -15,
            "provenance": "meridian_constriction",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63",
-           "duration": "until_end_of_your_next_turn"
-          },
-          {
-           "type": "mark",
-           "applies_to": "target",
-           "mark": "Meridian Snare",
-           "duration": {
-            "kind": "until_end_of_your_next_turn"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63"
+           "duration": "until_end_of_your_next_turn",
+           "becomes": 0
           }
          ],
          "on_success": []
@@ -580,19 +562,27 @@
          "on_fail": [
           {
            "type": "condition",
-           "condition": "cannot_advantage_con_saves",
+           "condition": "silenced",
            "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63",
            "duration": "until_end_of_your_next_turn"
           },
           {
-           "type": "mark",
-           "applies_to": "target",
-           "mark": "Meridian Snare",
-           "duration": {
-            "kind": "until_end_of_your_next_turn"
+           "type": "disadvantage",
+           "roll_target": {
+            "kind": "concentration",
+            "preview": {
+             "kind": "save",
+             "group": "constitution saving throws to maintain concentration"
+            },
+            "inside": {
+             "saves": [
+              "CON"
+             ]
+            }
            },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63"
+           "on": "Constitution saving throws to maintain Concentration",
+           "applies_to": "target",
+           "duration": "until_end_of_your_next_turn"
           }
          ],
          "on_success": []
@@ -618,33 +608,9 @@
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63",
          "on_fail": [
           {
-           "roll_target": {
-            "kind": "concentration",
-            "next": true,
-            "preview": {
-             "kind": "save",
-             "group": "the next constitution saving throw to maintain concentration"
-            },
-            "inside": {
-             "saves": [
-              "CON"
-             ]
-            }
-           },
-           "type": "disadvantage",
+           "type": "reaction_denied",
            "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63",
-           "duration": "until_end_of_your_next_turn",
-           "on": "the next Constitution saving throw to maintain Concentration"
-          },
-          {
-           "type": "mark",
-           "applies_to": "target",
-           "mark": "Meridian Snare",
-           "duration": {
-            "kind": "until_end_of_your_next_turn"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63"
+           "duration": "until_end_of_your_next_turn"
           }
          ],
          "on_success": []
@@ -989,30 +955,7 @@
   },
   "tianxia.talent.ink.marks_corrections#concealing_script": {
    "text_sha256": "3a39cede7c2844268bd97787a18d96139958d3385bf6f3952a8e42c1f95db6e7",
-   "effects": [
-    {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Investigation",
-       "Perception"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "wisdom (perception) or intelligence (investigation) checks made to find the marked subject"
-      },
-      "inside": {
-       "exclude": true
-      }
-     },
-     "type": "disadvantage",
-     "applies_to": "enemies_in_area",
-     "on": "Wisdom (Perception) or Intelligence (Investigation) checks made to find the marked subject",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:54",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1199,14 +1142,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:97"
       }
      ],
-     "on_success": [
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:97"
-      }
-     ]
+     "on_success": []
     }
    ],
    "activation": {

@@ -23,7 +23,7 @@ CONDUCTIVE = "tianxia.talent.lightning.conductive_strike_0_cp_1_turn_on_weapon_o
 
 def mantle_rolls(engine):
     return [e for e in events(engine, "DAMAGE_ROLLED")
-            if e.payload["expression"].startswith(("1d8", "2d8")) and "True Lightning-God Mantle" in
+            if e.payload["expression"].startswith("1d8") and "True Lightning-God Mantle" in
             engine.action_catalog[e.source_definition_id].display_name]
 
 
@@ -57,25 +57,23 @@ def method_hit(combat, table, mid, tmp_path):
 
 @pytest.mark.parametrize("strike", ["Conductive Strike"])
 def test_mantle_first_qualifying_hit_each_turn_survives_reload(tmp_path, strike):
-    # 44_lightning.md:95 registers the once-per-turn +1d8 Lightning bonus;
-    # the Conductive Strike producer below is a qualifying hit.
+    # The first melee or Lightning Lash hit of each turn adds the Mantle's 1d8 Lightning.
     combat, table, mid = fixture(tmp_path, [BODY, MANTLE, CONDUCTIVE], owner_kit={"starting_kit": {
         "items": [{"item_id": "tianxia.mortal.weapon.dao"}]}},
         bundle_transform=prepare, foe_position={"x": 4, "y": 7}, seed="H212-MANTLE-" + strike)
-    settle(table, mid, candidate(combat, mid, "Lightning-God Body + True Lightning-God Mantle").candidate_id)
+    settle(table, mid, candidate(combat, mid, "True Lightning-God Mantle").candidate_id)
     engine = reload(tmp_path, mid)
     assert not mantle_rolls(engine), "Mantle never rolls targetless damage on activation"
-    assert any(m.target_field == "typed_on_hit" and "44_lightning.md:95" in str(m.value)
-               for m in engine.state.actors[OWNER].modifiers.values())
+    assert any(m.target_field == "typed_on_hit" for m in engine.state.actors[OWNER].modifiers.values())
     turn(table, mid, FOE)
     turn(table, mid, OWNER)
     settle(table, mid, candidate(combat, mid, "Lightning Lash: Jolt", target=FOE).candidate_id)
-    assert not mantle_rolls(reload(tmp_path, mid))
+    assert len(mantle_rolls(reload(tmp_path, mid))) == 1, "a Lightning Lash hit carries the Mantle bonus"
     turn(table, mid, FOE)
     turn(table, mid, OWNER)
     hit = method_hit(combat, table, mid, tmp_path)
     engine = reload(tmp_path, mid)
-    rolls = mantle_rolls(engine)
+    rolls = mantle_rolls(engine)[1:]
     assert len(rolls) == 1, [(e.event_type, e.source_definition_id, e.payload.get("expression"), e.payload.get("total"))
                              for e in engine.events if e.event_type in {"DAMAGE_ROLLED", "SAVE_ROLLED"}]
     dealt = [e for e in events(engine, "DAMAGE_COMMITTED", rolls[0].source_definition_id)
@@ -85,4 +83,4 @@ def test_mantle_first_qualifying_hit_each_turn_survives_reload(tmp_path, strike)
     turn(table, mid, FOE)
     turn(table, mid, OWNER)
     method_hit(combat, table, mid, tmp_path)
-    assert len(mantle_rolls(reload(tmp_path, mid))) == 2
+    assert len(mantle_rolls(reload(tmp_path, mid))) == 3

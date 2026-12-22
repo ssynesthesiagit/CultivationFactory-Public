@@ -15,8 +15,8 @@
     "text_sha256": "31a870fdd3d2c29fb51202bd9f8921cd0382871ab15079aace721d5f19a5d2cb"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "When you apply this Bond talent to a bonded creature",
+    "economy": "bonus_action",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },

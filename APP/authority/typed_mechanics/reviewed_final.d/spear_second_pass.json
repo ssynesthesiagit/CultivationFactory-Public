@@ -42,15 +42,6 @@
       }
      ],
      "range_from_weapon": true
-    },
-    {
-     "type": "move_without_provoking",
-     "applies_to": "self",
-     "distance_ft": 5,
-     "exempt_from": "creatures_hit",
-     "optional": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:63",
-     "resolved_notices_as_log": true
     }
    ],
    "weapon_delivery": {

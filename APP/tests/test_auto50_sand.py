@@ -37,15 +37,13 @@ def test_sand_coffin_applies_only_the_printed_save_outcome_and_expiry(tmp_path, 
     names = {c.condition_id for c in e.state.actors[FOE].conditions.values()}
     assert ('condition:typed.restrained' in names) != success
     assert ('condition:typed.silenced' in names) != success
-    assert ('condition:typed.reaction_denied' in names) == success
+    assert 'condition:typed.reaction_denied' not in names
     turn(table, mid, FOE)
     names = {c.condition_id for c in reload(tmp_path, mid).state.actors[FOE].conditions.values()}
-    assert ('condition:typed.reaction_denied' in names) == success
+    assert 'condition:typed.reaction_denied' not in names
     turn(table, mid, OWNER)
-    e = reload(tmp_path, mid)
-    assert not any(c.condition_id == 'condition:typed.reaction_denied' for c in e.state.actors[FOE].conditions.values())
     if not success:
-        assert any(c.condition_id == 'condition:typed.silenced' for c in e.state.actors[FOE].conditions.values())
+        assert any(c.condition_id == 'condition:typed.silenced' for c in reload(tmp_path, mid).state.actors[FOE].conditions.values())
         settle(table, mid, table.state(mid)['menu']['end_turn'])
         assert not any(c.condition_id == 'condition:typed.silenced' for c in reload(tmp_path, mid).state.actors[FOE].conditions.values())
 

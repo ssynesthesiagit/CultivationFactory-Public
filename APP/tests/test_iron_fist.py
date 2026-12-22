@@ -43,6 +43,7 @@ def test_the_iron_fist_die_and_its_talents_on_the_unarmed_strike():
 def test_a_damaging_unarmed_strike_opens_the_target_and_opens_the_gate_once_a_turn():
     engine = _engine(_bundle(IRON_FIST))
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    foe.maximum_hp = foe.current_hp = 500  # a defeated foe drops its marks
     hits = 0
     for attempt in range(6):  # until a hit lands (the dice decide)
         strike = next((c for c in engine.legal_candidates() if c.display_name == "Unarmed Strike (Iron Fist)"), None)

@@ -4,8 +4,8 @@
   "tianxia.talent.lightning.spark_step_bonus_action_0_cp_or_1_charge": {
    "text_sha256": "0c00c42c303ec06e072f2e6a21979fe5568d5b4da17c73a2f536a7f31002d61f",
    "activation": {
-    "economy": "passive",
-    "trigger": "When you use Gather Charge on yourself",
+    "economy": "bonus_action",
+    "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
@@ -13,33 +13,12 @@
     {
      "type": "movement",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 15,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:49",
-     "origin": "model"
+     "no_opportunity_attacks": true,
+     "duration": "instant"
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Lightning Lash"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "If you move at least 10 feet on your turn before using Lightning Lash.",
-    "add_range_ft": 10,
-    "effects": []
-   },
+   "modifier": null,
    "cost": [],
    "duration": {
     "amount": null,

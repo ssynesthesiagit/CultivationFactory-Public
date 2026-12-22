@@ -2957,7 +2957,7 @@ class TabletopService:
         realm = realm_for_cl(have["cl"])
         forge_rules = __import__("combat.forged", fromlist=["rules"]).rules()
         forged_module = __import__("combat.forged", fromlist=["fit_table"])
-        known_source_ids = set(have["talents"])
+        known_source_ids = {part for talent in have["talents"] for part in (mechanics.get(talent) or {}).get("split_into") or [talent]}
         for aspect_id in have["aspects"]:
             known_source_ids.update(table_advance.base_abilities(aspect_id, mechanics))
         sources = [{"id": source_id,

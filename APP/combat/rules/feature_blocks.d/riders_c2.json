@@ -101,11 +101,11 @@
    "block": "stars",
    "kind": "guiding_star"
   },
-  "tianxia.talent.stars.constellation_guard": {
+  "tianxia.talent.stars.comets_anchors_seven_star_steps#constellation_guard": {
    "block": "stars",
    "kind": "constellation_guard"
   },
-  "tianxia.talent.stars.seven_star_step": {
+  "tianxia.talent.stars.comets_anchors_seven_star_steps#seven_star_step": {
    "block": "stars",
    "kind": "seven_star_step"
   },

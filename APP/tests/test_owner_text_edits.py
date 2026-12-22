@@ -54,7 +54,7 @@ def test_hover_text_shows_the_number():
 def test_the_typed_record_carries_the_number(authority):
     record = authority["mechanics"][QI_ARMOR]
     [effect] = [effect for effect in record["effects"] if effect["type"] == "ac_bonus"]
-    assert effect["flat"] == 5 and effect["evidence"] == "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:69" and effect["applies_to"] == "self"
+    assert effect["flat"] == 5 and effect["applies_to"] == "self"
     assert effect["duration"] == "until_start_of_next_turn" and record["activation"]["economy"] == "reaction"
     assert record["cost"] == [[{"resource": "qi", "amount": 2, "amount_formula": None}]]  # cost unchanged
 

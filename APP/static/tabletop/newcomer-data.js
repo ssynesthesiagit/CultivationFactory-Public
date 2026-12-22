@@ -63,17 +63,16 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL3 - Four-Hand Sequence\nOnce per turn when you take the Attack action, spend 1 Battle Hand to choose one:\n- Draw or stow two weapons.\n- Move 5 feet without provoking.\n- Gain +1 AC until your next turn.\n- After one attack misses, add Proficiency Bonus to the attack roll, potentially turning it into a hit.\n- After one attack hits, deal additional damage equal to Proficiency Bonus.\nOnly one Battle Hand can modify the same attack roll."
     }
   ],
-  "Bearing": [],
   "Beauty Mark": [
     {
-      "source": "tianxia.talent.beauty.captive_audience",
-      "name": "Captive Audience",
-      "text": "Captive Audience\nRequires: CL 5+\nAction\nArea: 30-ft cone\nCost: 2 CP\nSeize the eyes of an entire line. Enemies in the cone make a Wisdom save:\n- Fail: Take 5d6 Psychic damage (7d6 CL 10, 9d6 CL 15), become Captivated until the end of your next turn, and gain your Beauty Mark (1 minute).\n- Success: Half damage only."
+      "source": "tianxia.talent.beauty.social_perception_craft#gentle_smile_method",
+      "name": "Gentle Smile Method",
+      "text": "Social & Perception Craft\n- Gentle Smile Method: Placing a Beauty Mark outside combat reveals one truth about what the target respects, wants, or fears losing face over."
     },
     {
-      "source": "BEAUTY_BASE_TURN_THE_BLADE_ASIDE",
-      "name": "Turn the Blade Aside",
-      "text": "Turn the Blade Aside\nReaction\nRange: 60 ft\nTrigger: A creature bearing your Beauty Mark targets you or an ally within 30 ft with an attack\nCost: 1 CP\nThe attacker makes a Wisdom save:\n- Fail: The attack has Disadvantage, and if it misses, the attacker takes 1d8 + key mod Psychic damage (2d8 CL 5, 3d8 CL 10, 4d8 CL 15) from spiritual dissonance."
+      "source": "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#beautiful_warning",
+      "name": "Beautiful Warning",
+      "text": "Courtly Grace, Shared Spotlight & Beautiful Warning\n- Beautiful Warning: Trigger Adorn the Moment freely when rolling Initiative, and place a Beauty Mark on one visible enemy until the end of your next turn."
     }
   ],
   "Binding Seal": [
@@ -85,13 +84,13 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Bite": [
     {
-      "source": "tianxia.talent.axes.rending_hew_hew_bite",
-      "name": "Rending Hew (Hew, Bite)",
-      "text": "Rending Hew (Hew, Bite)\nRequires: CL 5+\nCost: 1 CP or expend Martial Focus (on hitting a Bitten target with Hewing Strike)\nConsume Bite to tear open the wound: deal +3d8 Slashing damage (+5d8 CL 10, +7d8 CL 15) and force a Constitution save or the target cannot regain HP and loses 15 feet of Speed until the start of your next turn."
+      "source": "tianxia.talent.axes.deep_bite_execution_mark_bite_execution#deep_bite",
+      "name": "Deep Bite",
+      "text": "Deep Bite & Execution Mark (Bite / Execution)\n- Deep Bite: Spend 1 CP or Focus to make Bite last 1 minute (target must spend an Action and beat your Save DC to clear it)."
     },
     {
       "source": "tianxia.talent.axes.deep_bite_execution_mark_bite_execution",
-      "name": "Deep Bite & Execution Mark (Bite / Execution)",
+      "name": "Deep Bite & Execution Mark",
       "text": "Deep Bite & Execution Mark (Bite / Execution)\nRequires: CL 5+\n- Deep Bite: Spend 1 CP or Focus to make Bite last 1 minute (target must spend an Action and beat your Save DC to clear it).\n- Execution Mark: Hitting a Bloodied foe places an Execution Mark (counts as Bite). If the marked foe heals, teleports, turns Invisible, or Disengages before your next turn, make an immediate Reaction axe attack against it with Advantage."
     }
   ],
@@ -167,9 +166,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Binding Seal (Restricted/Forbidden): Coercive containment of a defeated, trapped, or hostile spirit (starts at Bond Strain 1)."
     },
     {
-      "source": "tianxia.talent.spirit_companions.painful_binding_seal_restricted",
-      "name": "Painful Binding Seal",
-      "text": "- Painful Binding Seal (Restricted): Bind a defeated, trapped, or restrained unwilling spirit (starts at Bond Strain 1, unwilling commands raise Strain by +1)."
+      "source": "tianxia.talent.spirit_companions.gentle_offering_method",
+      "name": "Gentle Offering Method",
+      "text": "- Gentle Offering Method: Giving a genuine Offering during a Short Rest reduces Bond Strain by 1 (-2 once per Long Rest for a deeply meaningful Offering)."
     }
   ],
   "Breach Mark": [
@@ -203,9 +202,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "Combat, Stance & Response Talents\n- Load-Bearing Back (Body): Double carrying capacity; Reaction to reduce an adjacent ally's forced movement by 15 feet (and place a Burden Mark on the source if rooted)."
     },
     {
-      "source": "tianxia.talent.earth.deep_root_stance_body_bonus_action",
-      "name": "Deep Root Stance",
-      "text": "Combat, Stance & Response Talents\n- Deep Root Stance (Body, Bonus Action): Treat your space as a Foundation Space until your next turn: Advantage vs forced movement/Prone, reduce forced movement by 5 feet, and any melee attacker that misses you gains 1 Burden Mark."
+      "source": "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line",
+      "name": "Earthbind Line",
+      "text": "Earthbind Line & Sink the Wheel-Rut (Foundation)\n- Earthbind Line (20-ft line, 1 CP): Enemy difficult terrain; enemies crossing gain a Burden Mark (already marked = Strength save or take 4d8 Bludgeoning and Restrained until your next turn)."
     }
   ],
   "CP": [
@@ -243,14 +242,9 @@ Object.assign(RESOURCE_RULES, {
   "Celestial Mark": [],
   "Chain-Script Seal": [
     {
-      "source": "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal",
-      "name": "Chain Armor, Rescue Line, Chain the Door & Chain-Script Seal",
-      "text": "Chain Armor, Rescue Line, Chain the Door & Chain-Script Seal\nRequires: CL 5+\n- Chain Armor (Bonus Action, Conc 1 min, 3 CP): +2 AC, Advantage vs forced movement/Prone, reduce forced movement by 10 feet, and grapplers take 1d8 + PB Bludgeoning/Slashing at the start of their turn.\n- Rescue Line (Reaction, 60 ft, 2 CP): When an ally falls, is shoved, or enters a hazard: pull them 20 feet toward you, reduce forced movement by 25 feet, halt their fall, shift them 10 feet to safety, or stand them from Prone freely.\n- Chain the Door (Action, 60 ft, 10 min, 2 CP): Lock a door, gate, chest, or passage: forcing it requires Strength vs Save DC, teleporting past requires a Charisma save.\n- Chain-Script Seal (Action, 30 ft, 1 min, 3 CP): Brand a creature, spirit, or object (Charisma save): links to Link-Sense/Anchor the Link and forces Disadvantage on its first attempt to turn Invisible, phase, or teleport."
-    },
-    {
-      "source": "insight.soul-shackles",
-      "name": "Soul Shackles",
-      "text": "Soul Shackles\nRequires: Spirit Awakening, Way of Chains, CL4+ · Ability Bonus (+1): Strength, Dexterity, Wisdom\nAbility Increase (Level Selection): Increase your Strength, Dexterity, or Wisdom score by 1, to the maximum allowed by your current Realm.\nYou may use Wisdom as your Chains key ability.\nIf you can perceive the target through Spiritual Sense, Soul Gaze, or another legal sense, your Chains talents can target and restrain:\n- manifested or unbodied spirits;\n- ghosts and Incorporeal creatures;\n- astral bodies and projections;\n- possessing Intruders and visible possession links;\n- spiritual manifestations that are valid creatures or Assets.\nThis permission does not make an untargetable Complete Soul destructible and does not let a mundane chain cross planes or enter a sealed vessel unless the Chains talent or another Source Rule permits it.\nWhen you apply Chain-Script Seal to a possessing Intruder or its possession link, the Host has Advantage on the next saving throw it makes against that possession before the end of its next turn."
+      "source": "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_script_seal",
+      "name": "Chain-Script Seal",
+      "text": "Chain Armor, Rescue Line, Chain the Door & Chain-Script Seal\nRequires: CL 5+\n- Chain-Script Seal (Action, 30 ft, 1 min, 3 CP): Brand a creature, spirit, or object (Charisma save): links to Link-Sense/Anchor the Link and forces Disadvantage on its first attempt to turn Invisible, phase, or teleport."
     }
   ],
   "Charge": [
@@ -291,9 +285,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "Sow Living Claim & Feed the Root\n- Sow Living Claim (Bonus Action, Touch or 30 ft, 0 CP): Sprout 1 Living Claim in any legal Living Medium (1 min)."
     },
     {
-      "source": "tianxia.talent.verdant_growth.seed_pouch_method_graft",
-      "name": "Seed Pouch Method",
-      "text": "- Seed Pouch Method (Graft): Always count as carrying a legal Living Medium and can Sow Living Claim in your space even on sterile stone."
+      "source": "tianxia.talent.harvesting_gathering.vaults_catalogues_sect_supply#pill_hall_supply_chain_medicine_mountain_claim",
+      "name": "Pill-Hall Supply Chain & Medicine Mountain Claim",
+      "text": "Vaults, Catalogues & Sect Supply\n- Pill-Hall Supply Chain & Medicine Mountain Claim (Medicine Mountain Map): Automate steady Common/Uncommon sect supply (Supply Chain) and register formal harvesting territories with poaching alerts (Mountain Claim)."
     }
   ],
   "Contagion Token": [
@@ -310,33 +304,33 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Corruption": [
     {
-      "source": "tianxia.talent.equipment.forbidden_armaments_branches_carry_corruption_sect_consequences",
-      "name": "Forbidden Armaments Branches (Carry Corruption / Sect Consequences)",
-      "text": "Forbidden Armaments Branches (Carry Corruption / Sect Consequences)\n- Corpse-Lamellar Shell (CL 5+, Lamellar Flow): Add +PB to Lamellar Flow reduction (leaves visible corpse-stain until cleansed).\n- Parasite Harness (CL 10+, Circuit Armor): Gain 3d8 + PB Temp HP on activating Circuit Armor, taking PB unpreventable Necrotic when it ends.\n- Oath-Cage Plates (CL 10+, Circuit Armor): 1/Long Rest turn a failed death save into a success via a bound spirit (grows louder/more haunted each use).\n- Injury-Transfer Armor (CL 15+, Lamellar Flow, Reaction, 4 CP): Force a cursed/oath-bound creature within 60 feet (Constitution save) to take half the damage you just suffered.\n- Heaven-Defying War Shell (CL 15+, Walking Fortress, +2 CP): Gain Resistance to an extra damage type (except Force/Psychic) during Walking Fortress, straining the armor until Long Rest."
+      "source": "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer#profane_breakthrough_pressure",
+      "name": "Profane Breakthrough Pressure",
+      "text": "- Profane Breakthrough Pressure: Add +PB to a Breakthrough or cultivation meditation check, then gain 1 Corruption (2 if it still fails)."
     },
     {
-      "source": "tianxia.talent.daemonic_cultivation.heaven_spiting_recovery_hunger",
-      "name": "Heaven-Spiting Recovery",
-      "text": "Heaven-Spiting Recovery (Hunger)\nRequires: CL 5+\nReaction\nTrigger: Drop to 0 HP while Demon Seed is active\nCost: 3 CP / Stamina / Essence\nUse Limit: Once per Long Rest\nDrop to 1 HP instead, gain 2 × PB Temp HP, stand freely, and gain 1 Corruption."
+      "source": "tianxia.talent.radiance.foundation_exorcism_dawn_arts#unhidden_stain_sight",
+      "name": "Unhidden Stain Sight",
+      "text": "Foundation Exorcism & Dawn Arts\n- Unhidden Stain Sight (Revelation, Passive): Permanent 60-ft Darkvision (piercing ordinary magical Darkness up to 30 ft) and automatic awareness of demonic corruption, curses, and necrotic stains in sight."
     }
   ],
   "Course": [
     {
-      "source": "tianxia.talent.hunger.hundred_flavour_mantle_three_course_battle_body_mantle#three_course_battle_body",
-      "name": "Three-Course Battle Body",
-      "text": "- Hundred-Flavour Mantle & Three-Course Battle Body (Mantle): Spend +1 Satiety on activation to run a primary + 2-round secondary Mantle benefit (Hundred-Flavour); Bonus Action + 1 Satiety mid-fight to swap Mantle benefits and gain PB Temp HP (PB/LR, Three-Course)."
+      "source": "tianxia.talent.hunger.beast_bone_broth_predator_s_course",
+      "name": "Beast-Bone Broth & Predator's Course",
+      "text": "- Beast-Bone Broth & Predator's Course: Store bone/shell meals as Bone Satiety (unlocks Thick Hide at 2 × PB at CL 5); Predator Step adds +10 ft jump and Advantage tracking Bloodied foes."
     },
     {
-      "source": "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles",
-      "name": "Maw of Ten Thousand Courses & Nine-Beast Sovereign Course (Sovereign Mantles)",
-      "text": "Maw of Ten Thousand Courses & Nine-Beast Sovereign Course (Sovereign Mantles)\nRequires: CL 15+\n- Maw of Ten Thousand Courses: Spend up to 3 Satiety on one Digestive Mantle to run three Mantle benefits at once (clears 1 Impurity on end if all 3 were clean/non-corrupted).\n- Nine-Beast Sovereign Course: Spending 2+ beast Satiety grants a sovereign adaptation: Winged Hunger (Fly Speed 60 ft), Burrowing Hunger (Burrow 30 ft), Abyssal Hunger (Swim 60 ft + water breathing), or Colossus Hide (Resistance to B/P/S).\n- Demon-King Roast Method (Demon-Beast Digestion): Mighty demon-beast meals create Demon-King Satiety: 2 Mantle benefits + elemental Resistance or +4d8 burst damage (+1 Impurity)."
+      "source": "tianxia.talent.hunger.hundred_flavour_mantle_three_course_battle_body_mantle",
+      "name": "Hundred-Flavour Mantle & Three-Course Battle Body",
+      "text": "- Hundred-Flavour Mantle & Three-Course Battle Body (Mantle): Spend +1 Satiety on activation to run a primary + 2-round secondary Mantle benefit (Hundred-Flavour); Bonus Action + 1 Satiety mid-fight to swap Mantle benefits and gain PB Temp HP (PB/LR, Three-Course)."
     }
   ],
   "Crack": [
     {
-      "source": "tianxia.talent.ice.tactical_reactions_lattice_manipulation#tactical_reactions",
+      "source": "tianxia.talent.ice.tactical_reactions_lattice_manipulation#ninefold_crack_calculation",
       "name": "Ninefold Crack Calculation",
-      "text": "Tactical Reactions & Lattice Manipulation\nRequires: CL 10+\n- Ninefold Crack Calculation (+1 CP): Apply two different Fracture Responses to the same trigger."
+      "text": "Tactical Reactions & Lattice Manipulation\n- Ninefold Crack Calculation (+1 CP): Apply two different Fracture Responses to the same trigger."
     },
     {
       "source": "BLACKSMITH_BASE_CLOSE_THE_CRACK",
@@ -372,50 +366,33 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Dawnmark": [
     {
+      "source": "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#dawnmark_scripture",
+      "name": "Dawnmark Scripture",
+      "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks last until the end of your next turn, shed Bright Light (5 ft), once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage, and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean)."
+    },
+    {
       "source": "printed_option:Burning Purification",
       "name": "Dawnmark Scripture & Purifying Radiance",
       "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks last until the end of your next turn, shed Bright Light (5 ft), once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage, and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean).\n- Purifying Radiance (Purification, Action, 30 ft, 2 CP): Either cleanse an ally of 1 curse, Poisoned, Blinded, Frightened, or possession pressure (Cultivation Check vs magical effects, Burning Purification [+1 CP]: also blast Unclean foes within 10 feet of the cleansed ally for 8d8 Radiant, Con save for half), or fire a purifying ray (ranged Cultivation Attack) dealing 4d8 Radiant (6d8 CL 11, 8d8 CL 17) and imposing Disadvantage on the target's attacks until the start of your next turn."
-    },
-    {
-      "source": "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance",
-      "name": "Dawnmark Scripture & Purifying Radiance",
-      "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks last until the end of your next turn, shed Bright Light (5 ft), once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage, and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean).\n- Purifying Radiance (Purification, Action, 30 ft, 2 CP): Either cleanse an ally of 1 curse, Poisoned, Blinded, Frightened, or possession pressure (Cultivation Check vs magical effects, Burning Purification [+1 CP]: also blast Unclean foes within 10 feet of the cleansed ally for 8d8 Radiant, Con save for half), or fire a purifying ray (ranged Cultivation Attack) dealing 4d8 Radiant (6d8 CL 11, 8d8 CL 17) and imposing Disadvantage on the target's attacks until the start of your next turn."
-    }
-  ],
-  "Debt": [
-    {
-      "source": "foundation.karma_knot_root_v0_2B.refined_debt_answer_judgment",
-      "name": "Refined: Debt-Answer Judgment",
-      "text": "Features\n - Refined: Debt-Answer Judgment: If chosen as the Refined expression, Knot Judgment adds another PB damage. This stacks with the base Knot Judgment damage."
-    },
-    {
-      "source": "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#debt_written_on_bone",
-      "name": "Debt Written on Bone",
-      "text": "Harm Returned, Karmic Mirror & Burden of Deeds\nRequires: CL 5+\nRange: 60 ft\n- Debt Written on Bone (Bonus Action, 1 min, 3 CP + 1 Debt): Next time the foe deals damage, it takes 2d8 + key mod Psychic, loses Reactions, or loses Advantage on the attack."
     }
   ],
   "Debt Imprint": [
     {
+      "source": "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#burden_of_deeds",
+      "name": "Burden of Deeds",
+      "text": "Harm Returned, Karmic Mirror & Burden of Deeds\nRequires: CL 5+\nRange: 60 ft\n- Burden of Deeds (Action, Conc 1 min, 3 CP, 1+ Debt): Charisma save: Fail = 3d8 Psychic plus stack 1 burden per Debt Imprint (−5 ft Speed, −1 attacks, −1 saves, no Reactions, Disadvantage on checks, repeats save end of turn)."
+    },
+    {
       "source": "TAL_KARMA_RECORD_THE_DEED",
       "name": "Record the Deed",
       "text": "Record the Deed\nReaction\nRange: 60 ft (120 ft in Court, 300 ft Incarnation)\nTrigger: Witness a meaningful Cause within range\nUse Limit: Once per round\nPlace 1 Debt Imprint (harm, betrayal, oath-breaking, theft, cruelty) or 1 Grace Imprint (healing, protection, rescue, loyalty, mercy) on the responsible creature."
-    },
-    {
-      "source": "insight.merciless-accountant",
-      "name": "Merciless Accountant",
-      "text": "Merciless Accountant\nRequires: Way of Karma, CL 10+ · Ability Bonus (+1): Wisdom, Charisma, Intelligence\nAbility Increase (Level Selection): Increase your Wisdom, Charisma, or Intelligence score by 1, to the maximum allowed by your current Realm.\nWhen a creature carrying one of your Debt Imprints creates another Debt Cause, you may move one Debt Imprint from another creature within 60 feet onto it. The receiving creature cannot exceed your normal Imprint maximum.\nOnce you use this Insight, you cannot use it again until the start of your next turn."
     }
   ],
   "Demon Mark": [
     {
-      "source": "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark",
-      "name": "Black-Claw Manifestation, Dread Appetite & Demon Mark",
-      "text": "Black-Claw Manifestation, Dread Appetite & Demon Mark\n- Black-Claw Manifestation (Bonus Action, while Demon Seed active, 1 CP): Unarmed Strikes deal Slashing, Piercing, Necrotic, or Force; once per turn on a hit, gain PB Temp HP or shift 5 feet freely.\n- Dread Appetite (Bonus Action, 60 ft, 1 CP or 1 Essence): Wisdom save: Fail = Frightened until end of your next turn (already Frightened = −10 ft Speed); Success = immune until Short Rest.\n- Demon Mark (Bonus Action, 60 ft, 1 min, 1 CP or 1 Essence): Charisma save: Fail = once per turn add +PB damage to hits against it, Disadvantage to Hide within 60 ft, and gain 1 Devoured Essence when it drops to 0 HP."
-    },
-    {
-      "source": "insight.name-sealing-demon-chain",
-      "name": "Name-Sealing Demon Chain",
-      "text": "Name-Sealing Demon Chain\nRequires: Demon Mark, Way of Fate or Way of Ink, CL 10+ · Ability Bonus (+1): Constitution, Wisdom, Charisma\nAbility Increase (Level Selection): Increase your Constitution, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.\nWhen a creature fails its saving throw against Demon Mark, you may write, speak, brand, or stitch a partial name-chain.\nUntil the mark ends:\nthe creature has Disadvantage on checks to magically disguise itself from you;\nif it teleports within 60 feet, you know the direction of its destination but not exact distance;\nthe first time it damages you, it takes Psychic damage equal to Proficiency Bonus.\nThis is not full Fate name control."
+      "source": "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#demon_mark",
+      "name": "Demon Mark",
+      "text": "Black-Claw Manifestation, Dread Appetite & Demon Mark\n- Demon Mark (Bonus Action, 60 ft, 1 min, 1 CP or 1 Essence): Charisma save: Fail = once per turn add +PB damage to hits against it, Disadvantage to Hide within 60 ft, and gain 1 Devoured Essence when it drops to 0 HP."
     }
   ],
   "Demon Spine": [
@@ -525,14 +502,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Dread": [
     {
+      "source": "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#dread_appetite",
+      "name": "Dread Appetite",
+      "text": "Black-Claw Manifestation, Dread Appetite & Demon Mark\n- Dread Appetite (Bonus Action, 60 ft, 1 CP or 1 Essence): Wisdom save: Fail = Frightened until end of your next turn (already Frightened = −10 ft Speed); Success = immune until Short Rest."
+    },
+    {
       "source": "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark",
       "name": "Black-Claw Manifestation, Dread Appetite & Demon Mark",
       "text": "Black-Claw Manifestation, Dread Appetite & Demon Mark\n- Black-Claw Manifestation (Bonus Action, while Demon Seed active, 1 CP): Unarmed Strikes deal Slashing, Piercing, Necrotic, or Force; once per turn on a hit, gain PB Temp HP or shift 5 feet freely.\n- Dread Appetite (Bonus Action, 60 ft, 1 CP or 1 Essence): Wisdom save: Fail = Frightened until end of your next turn (already Frightened = −10 ft Speed); Success = immune until Short Rest.\n- Demon Mark (Bonus Action, 60 ft, 1 min, 1 CP or 1 Essence): Charisma save: Fail = once per turn add +PB damage to hits against it, Disadvantage to Hide within 60 ft, and gain 1 Devoured Essence when it drops to 0 HP."
-    },
-    {
-      "source": "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture",
-      "name": "Lovely Monster Bearing & Perfect Posture",
-      "text": "Lovely Monster Bearing & Perfect Posture\n- Lovely Monster Bearing: Express Beauty through terrible symmetry, ghost-bride dread, scarred nobility, or inhuman awe; choose the emotional tone of every Beauty Mark.\n- Perfect Posture (PB/LR): Add +1d6 (+1d8 at CL 10) after rolling a save against being knocked Prone, moved unwillingly, humiliated, or forced to kneel."
     }
   ],
   "Dream Morsel": [
@@ -578,18 +555,6 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL3 — Mycelial Dream\nYou can join minds through a hidden root-dream.\nShared Root-Dream\nDuring a rest, 10-minute meditation, or prepared sleep rite, choose willing sleeping, meditating, or trance-capable creatures within 30 feet of you or one of your Mycelial Nodes. You may include a number of creatures equal to twice your Proficiency Bonus.\nFor the duration of the rest or rite:\n- participants communicate through images, sensations, remembered places, and spoken dream-language;\n- each participant may share one memory, omen, route, emotional impression, or symbolic question;\n- each participant gains Advantage on one check made before the next long rest to remember, interpret, navigate by, or emotionally understand something genuinely shared in the Root-Dream;\n- a participant may refuse any memory or image and may leave the dream at any time by waking or ending meditation.\nYou may attempt to touch one sleeping unwilling creature within 30 feet of you or a Node by spending 1 Resonance. It makes a Wisdom saving throw.\nFailed Save: It enters the edge of the shared dream until it wakes or the rite ends. You can communicate and place one Dream-Spore Mark on it, but cannot force it to reveal memories.\nSuccessful Save: It wakes, knows that a dream presence touched it, and cannot be targeted by your Shared Root-Dream again during the same rest.\nSpore Touch\nBonus Action\nRange: 30 feet from you or a Mycelial Node\nCost: 1 Resonance\nChoose one creature you can perceive. It makes a Constitution saving throw. A willing creature may fail automatically.\nFailed Save: Place one Dream-Spore Mark on it and learn whether it is sleeping, poisoned, frightened, charmed, dream-haunted, grief-strained, possessed, or spiritually contaminated.\nSuccessful Save: It is not marked, but you learn whether it is immune or resistant to Poison or Psychic damage and whether it is protected by higher spiritual authority."
     }
   ],
-  "Echo Position": [
-    {
-      "source": "TAL_SOUND_ECHO_DECOY",
-      "name": "Echo Decoy",
-      "text": "Resonant Shatter, True Silence & Sonic Mobility\nRequires: CL 5+\n- Echo Decoy (Prereq: Echo Position, Action, 60 ft, Conc 1 min, 3 CP): Create a moving phantom audio-double (footsteps, breathing, speech fragments, Investigation/Perception vs Save DC to disbelieve)."
-    },
-    {
-      "source": "tianxia.tradition.spirit.echo_step_disciple.feature.afterimage_edge",
-      "name": "Afterimage Edge",
-      "text": "CL3 — Afterimage Edge\nRecord the Killing Step\nOnce on each of your turns when you move at least 10 feet, record one space you occupied during that movement as an Echo Position.\nStrike From the Echo\nOnce on each of your turns when you use Mind Spike, make an unarmed strike, or make a weapon attack with a weapon you are proficient with, you may treat one Echo Position within 20 feet as the attack’s origin for range, reach, cover, and line of effect.\n- You still occupy your actual space.\n- The target must be legal from the Echo Position.\n- The attack cannot originate from both spaces.\n- A melee attack can use an Echo Position adjacent to the target even if you are not adjacent.\n- Using an Echo Position this way consumes it after the attack resolves.\nIf the target is Resonance Marked by you, add your Wisdom modifier to one damage roll of the attack or Mind Spike. This bonus applies once per turn and does not stack with another feature adding the same ability modifier to that damage roll.\nStep Through the Opening\nAfter Strike From the Echo resolves, you may spend 1 Resonance to move to the consumed Echo Position by spiritual step. This movement does not provoke opportunity attacks."
-    }
-  ],
   "Edge Momentum": [
     {
       "source": "SABERS_BASE_BATTLEFIELD_DAO_METHOD",
@@ -619,38 +584,33 @@ Object.assign(RESOURCE_RULES, {
   "Erosion Mark": [],
   "Essence": [
     {
+      "source": "tianxia.talent.harvesting_gathering.vaults_catalogues_sect_supply#essence_thread_packing",
+      "name": "Essence-Thread Packing",
+      "text": "Vaults, Catalogues & Sect Supply\n- Essence-Thread Packing: Bind matching Lots into a recipe packet: halves Alchemy prep time, grants +1 Alchemy Check, and curbs backlash."
+    },
+    {
       "source": "HARVESTING_GATHERING_BASE_SEAL_THE_ESSENCE",
       "name": "Seal the Essence",
       "text": "Seal the Essence\nProcedure (10 minutes or Short Rest)\nPreserve up to PB + key mod Lots against spoilage: 7 days (Mortal), 30 days (Foundation), 1 year (Core Formation), indefinite (Nascent Soul)."
-    },
-    {
-      "source": "TAL_DAEMONIC_CULTIVATION_DEVOUR_ESSENCE",
-      "name": "Devour Essence",
-      "text": "Devour Essence\nBonus Action or Reaction\nRange: 30 ft\nTrigger: Within range, a hostile creature drops to 0 HP, fails a save against your Daemonic talent, or suffers Frightened/exhaustion from your act.\nGain 1 Devoured Essence (max PB, once per trigger)."
     }
   ],
   "Execution Mark": [
     {
-      "source": "tianxia.talent.axes.deep_bite_execution_mark_bite_execution",
-      "name": "Deep Bite & Execution Mark (Bite / Execution)",
-      "text": "Deep Bite & Execution Mark (Bite / Execution)\nRequires: CL 5+\n- Deep Bite: Spend 1 CP or Focus to make Bite last 1 minute (target must spend an Action and beat your Save DC to clear it).\n- Execution Mark: Hitting a Bloodied foe places an Execution Mark (counts as Bite). If the marked foe heals, teleports, turns Invisible, or Disengages before your next turn, make an immediate Reaction axe attack against it with Advantage."
-    },
-    {
-      "source": "tianxia.talent.axes.headsman_s_mandate_execution",
-      "name": "Headsman's Mandate",
-      "text": "Headsman's Mandate (Execution)\nRequires: CL 15+, Execution Mark\nAction (Replaces 1 Attack)\nCost: 3 CP (or Focus + 2 CP)\nDeliver a sovereign execution blow to a Bloodied or Bitten enemy in reach (or 30 ft via Qi/Spirit). Make an axe attack with Advantage:\n- Hit: Normal weapon damage + 14d10 Slashing, Force, or Psychic damage (ignores Resistance, target cannot regain HP for 1 minute, Con save at end of turns). If this drops the target to 0 HP, immediately regain Martial Focus and make 1 free Hewing Strike against another enemy."
+      "source": "tianxia.talent.axes.deep_bite_execution_mark_bite_execution#execution_mark",
+      "name": "Execution Mark",
+      "text": "Deep Bite & Execution Mark (Bite / Execution)\n- Execution Mark: Hitting a Bloodied foe places an Execution Mark (counts as Bite). If the marked foe heals, teleports, turns Invisible, or Disengages before your next turn, make an immediate Reaction axe attack against it with Advantage."
     }
   ],
   "False Premise": [
     {
-      "source": "tianxia.talent.illusion.illusion_domain_court_of_false_premises_domain",
-      "name": "Illusion Domain: Court of False Premises (Domain)",
-      "text": "Illusion Domain: Court of False Premises (Domain)\nRequires: CL 10+\nAction\nArea: 30-ft aura\nDuration: Concentration, up to 1 minute\nCost: 5 CP\n- Reshape the 30-ft court's appearance (mirrors, phantom army, false hall); allies gain +2 AC from shifting afterimages and Advantage on Stealth/Deception.\n- Enemies starting their turn inside save (Wisdom) or take 3d8 Psychic damage, gain a False Premise, and suffer Disadvantage on Investigation/Perception inside (half damage on success)."
+      "source": "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#world_of_false_premises",
+      "name": "World of False Premises",
+      "text": "Impossible Premise, World of False Premises & Grand Illusions\nRequires: CL 15+\n- World of False Premises (Illusion Domain, Action, 60-ft aura, Conc 1 min, 8 CP): Enemies inside have Disadvantage Studying your illusions and take 7d8 Psychic + False Premise at the start of each turn (Wisdom save for half)."
     },
     {
-      "source": "ILLUSION_BASE_PLANT_FALSE_PREMISE",
-      "name": "Plant False Premise",
-      "text": "Plant False Premise & Misdirection Responses\nAction\nRange: 60 ft\nDuration: Until start of your next turn\nWisdom save: Fail = target bears a False Premise. Once per round (no Action or Reaction as listed), spend the target's False Premise when it acts to trigger 1 Misdirection Response:\n- False Opening: Next attack roll against the target before your next turn has Advantage.\n- Wrong Angle: Target has Disadvantage on its triggering attack or ability check.\n- Lost Timing: Target cannot take Reactions until your next turn (cancels a triggering Reaction).\n- Wasted Step: Cut target's Speed by 15 feet this turn."
+      "source": "tianxia.talent.illusion.illusion_domain_court_of_false_premises_domain",
+      "name": "Illusion Domain: Court of False Premises",
+      "text": "Illusion Domain: Court of False Premises (Domain)\nRequires: CL 10+\nAction\nArea: 30-ft aura\nDuration: Concentration, up to 1 minute\nCost: 5 CP\n- Reshape the 30-ft court's appearance (mirrors, phantom army, false hall); allies gain +2 AC from shifting afterimages and Advantage on Stealth/Deception.\n- Enemies starting their turn inside save (Wisdom) or take 3d8 Psychic damage, gain a False Premise, and suffer Disadvantage on Investigation/Perception inside (half damage on success)."
     }
   ],
   "Fate Tension": [
@@ -703,9 +663,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "Core Forge Responses (Spend 1 Forge Mark)\n- Temper the Tool (Bonus Action): Next tool check with the workpiece has Advantage."
     },
     {
-      "source": "BLACKSMITH_BASE_CLOSE_THE_CRACK",
-      "name": "Close the Crack",
-      "text": "Core Forge Responses (Spend 1 Forge Mark)\n- Close the Crack (Action or 1 Minute): Restore 2d8 + key mod + PB HP to a damaged object or Construct (4d8 at CL 10)."
+      "source": "tianxia.talent.blacksmith.spirit_listening_tap_weapon_birth_preparation_sect_armorer_s_ledger#sect_armorer_s_ledger",
+      "name": "Sect Armorer's Ledger",
+      "text": "- Sect Armorer's Ledger: After a Long Rest, maintain PB + key mod items: they ignore mundane wear and begin the first fight with 1 free Forge Mark."
     }
   ],
   "Fracture Mark": [
@@ -829,14 +789,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Grave Mark": [
     {
-      "source": "tianxia.talent.death.court_of_the_ninth_grave_death_domain",
-      "name": "Court of the Ninth Grave",
-      "text": "Court of the Ninth Grave (Death Domain)\nRequires: CL 10+\nAction\nArea: 30-ft aura\nDuration: Concentration, up to 1 minute\nCost: 7 CP\n- You & Servants: Automatic Grave Sense; your undead gain +2 AC and +1d8 Necrotic on hits; allies gain Resistance to Necrotic and Advantage on death saves.\n- Enemies: Healing received inside is halved; enemies starting turn inside save (Constitution) or take 3d8 Necrotic and gain a Grave Mark (half damage on success)."
+      "source": "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#harvest_the_fallen",
+      "name": "Harvest the Fallen",
+      "text": "Harvest the Fallen, Grave Tax & Ghostly Retinue\n- Harvest the Fallen (Reaction, 60 ft, Trigger: Creature drops to 0 HP or dies, 2 CP): Regain PB CP, heal a servant 2 × CL HP, move a servant its Speed, or place a Grave Mark."
     },
     {
-      "source": "tianxia.talent.death.court_of_the_ninth_grave_death_domain",
-      "name": "Court of the Ninth Grave (Death Domain)",
-      "text": "Court of the Ninth Grave (Death Domain)\nRequires: CL 10+\nAction\nArea: 30-ft aura\nDuration: Concentration, up to 1 minute\nCost: 7 CP\n- You & Servants: Automatic Grave Sense; your undead gain +2 AC and +1d8 Necrotic on hits; allies gain Resistance to Necrotic and Advantage on death saves.\n- Enemies: Healing received inside is halved; enemies starting turn inside save (Constitution) or take 3d8 Necrotic and gain a Grave Mark (half damage on success)."
+      "source": "tianxia.talent.death.grave_chill_mark_for_the_grave_withering#mark_for_the_grave",
+      "name": "Mark for the Grave",
+      "text": "Grave Chill & Mark for the Grave (Withering)\n- Mark for the Grave (Bonus Action, 60 ft, Conc 1 min, 2 CP): Place a Grave Mark: add +PB to the first Necrotic damage roll from you or your servants each turn, and Disadvantage on death saves."
     }
   ],
   "Gravebeat": [
@@ -918,9 +878,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "Combat Strokes & Mobility\n- Ink Step (Bonus Action, 30 ft, 1 CP): Teleport from your space to a visible Ink Mark, between two Ink Marks, or from shadow to an Ink Mark."
     },
     {
-      "source": "INK_BASE_READ_THE_TRACE",
-      "name": "Read the Trace",
-      "text": "Living Ink, Press Mark & Read the Trace\n- Read the Trace (Action, Touch): Analyze any text, seal, rune, talisman, or Ink Mark to determine its origin, age, authenticity, and active curses/wards."
+      "source": "tianxia.talent.ink.ink_domain#enemies",
+      "name": "Enemies",
+      "text": "Ink Domain — Painted Battlefield (Domain)\n- Enemies: Starting turn inside save (Dexterity) or take 3d8 Slashing/Psychic, gain an Ink Mark, and suffer difficult terrain (half damage on success)."
     }
   ],
   "Inner-Sea Depth": [
@@ -1013,17 +973,16 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Mandate": [
     {
-      "source": "tianxia.talent.imbuement.layered_mandate",
-      "name": "Layered Mandate",
-      "text": "Layered & Combat Delivery Talents\nRequires: CL 5+\n- Layered Mandate: Mandate Load +1; spend 1 CP to place two different Imbue options on one willing target in one Action."
+      "source": "tianxia.talent.fate.edicts#reveal_mandate_edict",
+      "name": "Reveal Mandate Edict",
+      "text": "Edicts\n- Reveal Mandate Edict (Action, 15-ft aura, Conc 1 min, 3 CP): Read oaths, curses, possession, Fate effects, or karmic weight of creatures inside."
     },
     {
-      "source": "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#quiet_mandate_edict",
-      "name": "Quiet Mandate Edict",
-      "text": "Edicts (Action, Conc 1 min, 10-ft aura -> 15 ft CL 5, 20 ft CL 11, 25 ft CL 17, 2 CP)\n- Quiet Mandate Edict: Area is silenced (Deafened inside, blocks audible verbal incantations)."
+      "source": "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field#mass_mandate",
+      "name": "Mass Mandate",
+      "text": "Mass Mandate, True Tempering & Heavy-Light Field\n- Mass Mandate (+2 CP): Apply one Imbue or Fray to up to PB targets at once (uses half Load, rounded up)."
     }
   ],
-  "Mark": [],
   "Martial Focus": [
     {
       "source": "RETRIBUTION_BASE_MARTIAL_FOCUS",
@@ -1050,18 +1009,6 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.subpath.qi.culinary_cultivator.feature.body_tempering_meal",
       "name": "Body-Tempering Meal",
       "text": "CL3 — Body-Tempering Meal\nLearn three Meal Courses from the list below. Learn one additional Course at CL6 and all Courses at CL14.\nPrepare Body-Tempering Meal\nRitual Time: 1 hour\nCost: 1 Qi\nIngredients: One day of ordinary food per target\nTargets: Yourself and up to 2 × PB willing creatures\nDuration: Until the end of the target’s next long rest\nEach target consumes one Meal Portion and gains one Course. A creature may benefit from one Culinary Course at a time; another replaces it.\nIron-Bone Stew\nHit Point maximum increases by 2 × PB, and current Hit Points increase by the same amount. Both decrease when the Course ends, never reducing current Hit Points below 1.\nLong-March Rice\nSpeed increases by 5 feet. The creature has Advantage against Exhaustion caused by travel, forced marching, hunger, thirst, ordinary exposure, or carrying loads.\nBitter-Herb Broth\nAdvantage on saving throws against poison, disease, contaminated food or water, parasites, and ordinary environmental sickness.\nFurnace-Spice Skewers\nWhen Initiative is rolled, gain Temporary Hit Points equal to 2 × PB. Once before the Course ends, add PB to a Strength or Constitution check after rolling.\nClear-Fish Soup\nGain +2 to Perception, Survival, and Medicine checks involving food, water, tracks, bodily condition, or environmental hazards. Passive scores increase equally where relevant.\nFestival Dumplings\nAdvantage on the first saving throw during each scene against Charmed or Frightened. After succeeding, gain Temporary Hit Points equal to PB.\nPreserve Provisions\nDuring the same ritual, you may spend ingredients to create a number of Supply Units equal to your Proficiency Bonus. They remain fresh for 7 days, are protected from ordinary vermin and spoilage, and weigh half as much as equivalent untreated provisions."
-    }
-  ],
-  "Measure": [
-    {
-      "source": "tianxia.talent.weapons.long_weapon_measure",
-      "name": "Long Weapon Measure",
-      "text": "- Long Weapon Measure: Reach weapons provoke Opportunity Attacks when enemies ENTER your reach (1/round)."
-    },
-    {
-      "source": "tianxia.talent.music.choruses_echoes_counter_harmonies#shared_measure",
-      "name": "Shared Measure",
-      "text": "Choruses, Echoes & Counter-Harmonies\nRequires: CL 5+\n- Shared Measure & Lullaby of Settled Breath (2 CP): Link two allies so they can swap positions (up to 30 ft) once on a Bonus Action, or lull enemies in a 15-ft radius (Wis save or Speed halved, no Reactions, and Disadvantage on attacks for 1 round)."
     }
   ],
   "Meld": [
@@ -1097,14 +1044,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Merit Die": [
     {
-      "source": "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#medicine_hall_queue",
-      "name": "Medicine Hall Queue",
-      "text": "- Medicine Hall Queue (Steward, Household): Roll twice on Medicine Hall petitions and spend 1 Merit Die to halve wait times for ordinary treatment or antidotes."
+      "source": "tianxia.talent.sect_stewardship.senior_brother_s_errand_mission",
+      "name": "Senior Brother's Errand",
+      "text": "- Senior Brother's Errand (Mission): Accepting a courier/escort Duty grants +1 temporary Merit Die usable strictly on that Duty."
     },
     {
-      "source": "tianxia.talent.sect_stewardship.communal_rice_bowl_household",
-      "name": "Communal Rice Bowl",
-      "text": "- Communal Rice Bowl (Household): When Petitioning for food, lodging, clothes, baths, or storage, treat a 1 on your Merit Die as a 3 and cover accompanying allies under your responsibility."
+      "source": "tianxia.talent.sect_stewardship.quiet_apology_method_etiquette",
+      "name": "Quiet Apology Method",
+      "text": "- Quiet Apology Method (Etiquette): Spend 1 Merit Die + Sect Check when a minor social faux pas occurs to de-escalate the immediate backlash by one step."
     }
   ],
   "Merit Mark": [
@@ -1149,14 +1096,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Momentum": [
     {
-      "source": "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum",
-      "name": "Borrowed Momentum",
+      "source": "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum",
+      "name": "Staggering Shove & Borrowed Momentum",
       "text": "Rhythm Talents\n- Staggering Shove & Borrowed Momentum: Off-Rhythm foes have Disadvantage vs your Shove (Staggering Shove); hitting an Off-Rhythm foe shifts it (or yourself) 5 feet freely (Borrowed Momentum)."
     },
     {
-      "source": "tianxia.talent.berserker.reaper_s_momentum_exertion",
-      "name": "Reaper's Momentum",
-      "text": "Reaper's Momentum (Exertion)\nRequires: CL 5+\nTake −5 to hit on Batter. On a hit, immediately make another melee attack (−5 to hit) against a different enemy in reach, chaining as long as each attack hits a new target."
+      "source": "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum",
+      "name": "Borrowed Momentum",
+      "text": "Rhythm Talents\n- Staggering Shove & Borrowed Momentum: Off-Rhythm foes have Disadvantage vs your Shove (Staggering Shove); hitting an Off-Rhythm foe shifts it (or yourself) 5 feet freely (Borrowed Momentum)."
     }
   ],
   "Momentum Mark": [
@@ -1166,9 +1113,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Momentum Marks: Hold up to PB Momentum Marks. Earn 1 Momentum Mark (1/turn) when a Commanded ally benefits from your Standard, strikes your called objective, uses Help, or rallies. Spend Momentum (No Action, 1/round) on Command Responses:\n - Step on My Count (1 Mark): When an ally starts/ends turn or is missed, they shift 5 feet (10 ft at Nascent) with no Opportunity Attacks.\n - Brace the Line (1 Mark): When an ally is hit or fails a damage Dex/Con save, reduce damage by PB + key mod (or turn the hit into a miss if +2 AC would miss).\n - Strike on My Count (1 Mark): When an ally hits, add +PB (+2×PB at Nascent) to their damage roll."
     },
     {
-      "source": "tianxia.talent.warleader.coordinated_aid",
-      "name": "Coordinated Aid",
-      "text": "Command, Shout & Focus Talents\n- Coordinated Aid: Ally using Help grants a bonus Momentum Mark; spend 1 Mark so an ally can Help as a Reaction."
+      "source": "WARLEADER_BASE_MOMENTUM_MARKS#momentum_marks",
+      "name": "Momentum Marks",
+      "text": "- Momentum Marks: Hold up to PB Momentum Marks. Earn 1 Momentum Mark (1/turn) when a Commanded ally benefits from your Standard, strikes your called objective, uses Help, or rallies. Spend Momentum (No Action, 1/round) on Command Responses:\n- Momentum Marks: Hold up to PB Momentum Marks. Earn 1 Momentum Mark (1/turn) when a Commanded ally benefits from your Standard, strikes your called objective, uses Help, or rallies. Spend Momentum (No Action, 1/round) on Command Responses:\n - Step on My Count (1 Mark): When an ally starts/ends turn or is missed, they shift 5 feet (10 ft at Nascent) with no Opportunity Attacks.\n - Brace the Line (1 Mark): When an ally is hit or fails a damage Dex/Con save, reduce damage by PB + key mod (or turn the hit into a miss if +2 AC would miss).\n - Strike on My Count (1 Mark): When an ally hits, add +PB (+2×PB at Nascent) to their damage roll."
     }
   ],
   "Monkey Link": [
@@ -1188,18 +1135,6 @@ Object.assign(RESOURCE_RULES, {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Moon-Sea Radiance",
       "text": "- Name: Moon-Sea Radiance\n- Maximum: 1\n- Starting: 0\n- Gain: After one of these events resolves while you are conscious: you spend CP on an eligible visible manifestation, aura, barrier, pressure, Radiance, Water, Protection, Force, Stars, Qiweaving, or Spirit Companions effect; a hostile creature fails a saving throw or ability check against your eligible visible manifestation or pressure effect; or you reduce damage to yourself or an ally with an eligible visible protection, barrier, sea-moon, or court-presence effect.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it. Harmless display, self-only hidden sustain, and fake manifestation loops do not generate Moon-Sea Radiance.\n- Anti Farming: Deny visibility, break the manifestation, avoid contesting the field, force self-only play, or make the effect harmless/rehearsed rather than hostile or meaningful.\n- Spends:\n - Sea-Moon Interposition\n - Moon-Disc Descent\n - Sea-Risen Bearing\n - Refined: Court Moon Witness\n - Perfected: Sea-Risen Moon Court"
-    }
-  ],
-  "Nightmare Essence": [
-    {
-      "source": "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.feast_of_sleeping_minds",
-      "name": "Feast of Sleeping Minds",
-      "text": "CL14 — Feast of Sleeping Minds\nDream Harvest Field\nAction\nRange: 90 feet\nArea: 30-foot-radius, 30-foot-high cylinder\nDuration: 1 minute\nConcentration: Required\nCost: 7 Qi\nHostile creatures treat the area as difficult terrain.\nA hostile creature makes a Wisdom saving throw when it:\n- Enters for the first time during a turn.\n- Starts its turn inside.\nFailed Save\n- 4d8 Psychic damage.\n- Gain a Nightmare Seed.\n- If already bearing a Seed, it becomes Drowsing until the start of its next turn: it may take an Action or Bonus Action, not both, and cannot take Reactions.\nSuccessful Save\n- Half damage.\n- No Seed.\nFeed the Field\nOnce per round when a creature inside fails a Dream, Illusion, Charmed, Frightened, sleep, or Nightmare saving throw, choose one:\n- Gain one Nightmare Essence.\n- Regain 2 Qi.\n- Grant yourself or one ally Temporary Hit Points equal to twice your Proficiency Bonus.\n- Move your Domain Armament 20 feet.\nDream Through the Weapon\nA bound weapon, bow, mirror, incense vessel, bell, pillow charm, or other legal Dream focus used as your Domain Armament may originate:\n- Nightmare Seed.\n- Devour Dream.\n- Sleepwalker Command.\n- Shared Nightmare Prison.\nA weapon-delivered Dream technique applies only to the first qualifying attack unless it explicitly states otherwise."
-    },
-    {
-      "source": "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.nightmare_infection",
-      "name": "Nightmare Infection",
-      "text": "CL6 — Nightmare Infection\nWhen you damage a creature with a Dream- or Psychic-tagged Qi feature, spend one Nightmare Essence to place a Nightmare Seed for 1 minute.\nA target can bear one Seed from you.\nNightmare Seed\nAt the start of each of the target’s turns, it makes a Wisdom saving throw.\nOn a failed save, choose one Nightmare Manifestation:\n- Pursuit: It cannot willingly move closer to a creature or point you choose until the start of its next turn.\n- Falling: Its Speed is halved and it cannot Fly until the start of its next turn.\n- Voicelessness: It cannot activate audible techniques until the start of its next turn.\n- Helpless Witness: It cannot take Reactions and has Disadvantage on its next saving throw before the start of its next turn.\n- False Awakening: The first Action or Bonus Action it attempts during the turn is delayed until the end of the turn. If it is no longer legal then, the action is lost but ordinary renewable costs are not spent.\n- Teeth in the Dark: It takes 2d8 Psychic damage.\nOn a successful save:\n- The Seed remains.\n- No Manifestation occurs that turn.\nAfter three successful saves, the Seed ends.\nA creature at least 6 CL lower than you needs four successes and has Disadvantage on its first save.\nSleepwalker Command\nBonus Action\nRange: 60 feet\nCost: 2 Qi\nTarget: One creature bearing your Nightmare Seed\nIt makes a Wisdom saving throw.\nOn failure, choose one:\n- Move up to half its Speed along a legal route you choose.\n- Drop one nonartifact held object.\n- Fall Prone.\n- Use its Reaction to make one ordinary weapon or unarmed attack against a legal target you choose.\n- Speak one short sentence.\n- Reveal one visible route, object, or creature it presently considers important or dangerous.\nThe command cannot force direct self-destruction or expenditure of Cultivation Points at this level.\nOn success, it cannot take Reactions until the start of its next turn."
     }
   ],
   "Nightmare Scar": [
@@ -1228,14 +1163,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Offering": [
     {
-      "source": "insight.courteous-medium",
-      "name": "Courteous Medium",
-      "text": "Courteous Medium\nRequires: Way of Spirit Companions · Ability Bonus (+1): Wisdom, Charisma, Constitution\nAbility Increase (Level Selection): Increase your Wisdom, Charisma, or Constitution score by 1, to the maximum allowed by your current Realm.\nOnce per spirit per scene, when you first address it respectfully after successfully reading its Spirit Nature, reduce the DC of your next social check made toward that spirit during the scene by 2.\nIf, before making the check, you provide one Offering that matches the spirit's recorded appetite, Minor Offering, custom, office, or acknowledged need, reduce the DC by 5 instead.\nAn Offering qualifies only if it is actually delivered or made available on the terms stated. The same object, promise, service, or sacrifice cannot qualify simultaneously for multiple spirits unless each spirit's record permits shared use.\nThis Insight improves the opening position; it does not force cooperation, waive a Taboo, erase Bond Strain, or make an insulting or impossible request acceptable."
+      "source": "tianxia.talent.spirit_companions.gentle_offering_method",
+      "name": "Gentle Offering Method",
+      "text": "- Gentle Offering Method: Giving a genuine Offering during a Short Rest reduces Bond Strain by 1 (-2 once per Long Rest for a deeply meaningful Offering)."
     },
     {
-      "source": "tianxia.tradition.spirit.miko.feature.purification_dance",
-      "name": "Purification Dance",
-      "text": "CL3 — Purification Dance\nYou learn two forms of Purification Dance.\nBrief Purification\nAction\nRange: Touch\nCost: 1 Offering or 2 Resonance\nTouch one willing creature, object, corpse, threshold, or 5-foot space. Choose one result:\n- End the Poisoned condition if caused by an ordinary poison.\n- Grant Advantage on the target’s next save against an ordinary disease, curse, possession, Frightened effect, dream intrusion, or spiritual contamination before the end of the scene.\n- Remove one ordinary Resonance Mark, tracking mark, minor curse-sign, spiritual scent, or contamination with Source CL lower than yours.\n- Suppress one ordinary possession, curse, or spiritual contamination until the start of your next turn.\n- Make one invisible ordinary spirit, curse residue, or possession trace visible to Spiritual Sense until the end of your next turn.\nBrief Purification cannot end severe disease, a permanent curse, a Heart Demon, willing possession, divine punishment, Secret-Law effect, or equal/higher-Source-CL contamination without a check and its proper recovery condition.\nFull Purification Dance\nRitual: 1 minute\nRange: Touch\nCost: 1 Offering and 1 Resonance\nEnd one ordinary poison, disease, curse, minor possession, nightmare residue, or spiritual contamination affecting the target. Against an equal- or higher-Source-CL effect, make a Cultivation Check against its save DC. On success, choose one:\n- End it if its Source Rule permits ordinary removal.\n- Suppress it until the target completes its next Full Cultivation Session.\n- Reveal its Source, Anchor, taboo, offering, restitution, or recovery condition.\n- Prevent it from worsening until the end of the next scene.\nShrine Etiquette\nYou may use Wisdom instead of Intelligence for Religion checks concerning kami, shrines, local spirits, offerings, purification, funerary boundaries, and sacred customs."
+      "source": "tianxia.talent.spirit_companions.covenant_spirit",
+      "name": "Covenant Spirit",
+      "text": "- Covenant Spirit: Establish your first willing Major Spirit Bond (gains 1 Nature, Offering, Taboo, 1 Simple Expression, and 1 role such as scout, guide, singer, guardian, or omen-bearer)."
     }
   ],
   "Old Light": [
@@ -1256,7 +1191,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#radiant_overpressure",
       "name": "Radiant Overpressure",
-      "text": "Twofold Rising, Seal-Breaking Warmth & Flame Mantle\nRequires: CL 5+\n- Radiant Overpressure (2 CP on spending Overkindled Mark): Target glows with 10-ft Bright Light—cannot benefit from Invisibility until your next turn."
+      "text": "- Radiant Overpressure (2 CP on spending Overkindled Mark): Target glows with 10-ft Bright Light—cannot benefit from Invisibility until your next turn."
     },
     {
       "source": "YANG_BASE_FORCE_THE_RISING",
@@ -1278,21 +1213,16 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Additional Pattern (Repeatable): Learn 1 additional Basic Pattern."
     },
     {
-      "source": "tianxia.talent.formations.new_pattern_layers_layering#layered_pattern",
-      "name": "Layered Pattern",
-      "text": "New Pattern Layers & Layering\nRequires: CL 5+\n- Layered Pattern (+2 CP): Install two Pattern Layers into one array (choose which one to Pulse each turn)."
+      "source": "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#no_pattern_to_counter",
+      "name": "No Pattern to Counter",
+      "text": "- No Pattern to Counter: While Focused, Advantage on saves/checks against divination, movement-locking, or pattern-reading counters."
     }
   ],
   "Pressure Anchor": [
     {
-      "source": "TAL_FORCE_SET_ANCHOR",
-      "name": "Set Anchor",
-      "text": "Set Anchor\nAction\nRange: 30 ft (60 ft with Anchored Passage)\nDuration: 1 hour\nPlace 1 external Pressure Anchor (2 with Anchored Passage) on a willing creature, unattended object, or 5-ft surface."
-    },
-    {
-      "source": "TAL_FORCE_IMPACT",
-      "name": "Impact",
-      "text": "Impact\nAction\nOrigin: Yourself or any Pressure Anchor within 60 ft\nRange: 30 ft from origin\nUnleash invisible kinetic pressure. Make a melee or ranged Cultivation Attack:\n- Hit: Deal Force or Bludgeoning damage and optionally push the target 5 feet away from the origin (within Force Limit):\n - Mortal (CL 1–4): 1d10 + key mod\n - Foundation (CL 5–9): 2d10 + key mod\n - Core Formation (CL 10–14): 3d10 + key mod\n - Nascent Soul (CL 15–19): 4d10 + key mod"
+      "source": "TAL_FORCE_DISMISS_ANCHOR#pressure_anchor",
+      "name": "Pressure Anchor",
+      "text": "- Pressure Anchor: You always count as your own Pressure Anchor. Maintain up to PB external Pressure Anchors on willing creatures, unattended objects, or 5-ft surfaces (last 1 hour, dismiss freely)."
     }
   ],
   "Pulse Seal": [
@@ -1411,6 +1341,11 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Rivalry Mark": [
     {
+      "source": "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#radiant_rivalry",
+      "name": "Radiant Rivalry",
+      "text": "World-Adorning Gesture, Radiant Rivalry & Name Written in Silk\nRequires: CL 10+\n- Radiant Rivalry: Whenever a chosen marked foe succeeds on a save against your Beauty talent, gain a Rivalry Mark; spend it to add +PB to a roll against it or impose −1d6 on its next save against you."
+    },
+    {
       "source": "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk",
       "name": "World-Adorning Gesture, Radiant Rivalry & Name Written in Silk",
       "text": "World-Adorning Gesture, Radiant Rivalry & Name Written in Silk\nRequires: CL 10+\n- World-Adorning Gesture (Action, 60 ft, 20-ft sphere, 1 min, 3 CP): Create Adorned Terrain: allies gain Advantage on Performance, Acrobatics, and saves vs Frightened; enemies have Disadvantage on Stealth and saves vs your Beauty talents.\n- Radiant Rivalry: Whenever a chosen marked foe succeeds on a save against your Beauty talent, gain a Rivalry Mark; spend it to add +PB to a roll against it or impose −1d6 on its next save against you.\n- Name Written in Silk (2 CP): Extend a 1-minute social Charm into a 24-hour lingering Beauty Mark (Advantage on peaceful social checks until betrayed)."
@@ -1423,14 +1358,12 @@ Object.assign(RESOURCE_RULES, {
       "text": "Sow Living Claim & Feed the Root\n- Feed the Root (Passive, 1/turn): Placing a Growth Mark near a Living Claim grants that Claim 1 Root Feed (spendable like a Growth Mark)."
     }
   ],
-  "Round Image": [
-    {
-      "source": "tianxia.tradition.spirit.well_of_hours.feature.the_well_has_no_bottom",
-      "name": "The Well Has No Bottom",
-      "text": "CL18 — The Well Has No Bottom\nYou reveal the local truth that every present moment rests above an immeasurable depth of moments that might have been.\nAction\nRange: 90 feet\nArea: 30-foot-radius sphere\nCost: 10 Resonance\nDuration: Concentration, up to 1 minute\nThe area becomes a Well of Hours, a spiritual-temporal field and Source Rule.\nWhen the field appears, record the following for every creature of your choice currently in the area:\n- its space;\n- its current Hit Points;\n- its ordinary conditions.\nThis record is its Round Image.\nAt the start of each of your turns, replace the Round Image of each chosen creature currently in the field with its current state. When a creature enters the field after it appears, you may choose it for the field. If chosen and still in the field, it gains a Round Image at the start of your next turn.\nFriendly Current\nEach willing creature you choose that starts its turn in the field chooses one benefit:\n- move up to 10 feet without provoking opportunity attacks;\n- stand from Prone without spending movement;\n- draw or stow one item and use Spiritual Sense;\n- gain Temporary Hit Points equal to 2 × your Proficiency Bonus;\n- suppress one ordinary Spiritual Pressure effect on itself until the end of the turn.\nHostile Undertow\nThe first time each round a hostile creature in the field voluntarily moves, makes an attack, activates a technique, or takes a Reaction, it makes a Wisdom saving throw.\nFailed Save: Apply Delayed Movement, Delayed Strike, Delayed Technique, or Delayed Reaction without spending Resonance or gaining Time Debt. The creature also becomes Resonance Marked until the end of its next turn.\nSuccessful Save: Choose one:\n- reduce its Speed by 10 feet until the start of its next turn;\n- it cannot take Reactions until the start of its next turn.\nA creature that succeeds against Hostile Undertow twice during the same activation becomes immune to it for the remainder of that activation unless your Source CL increases.\nReturn to the Bell\nOnce during the activation, when a creature of your choice in the field takes damage, fails a saving throw, is moved, gains a condition, or is reduced to 0 Hit Points, you may use your Reaction to return it to its Round Image.\n- Place it in its recorded space or the nearest legal space within 15 feet.\n- If the recorded Hit Point value is higher, set its Hit Points to that value.\n- Remove ordinary conditions gained after the image was recorded.\n- Restore no Resonance, Stamina, Qi, Hit Dice, item charges, consumed materials, actions, Bonus Actions, Reactions, movement, Concentration, Aspect resources, Insight uses, Domain activations, or other spent resources.\n- Do not restore a destroyed Cultivation Asset, severed limb, broken Foundation, consumed soul, permanent Hidden Injury, completed death, or higher-authority consequence unless a successful Cultivation Check and the originating Source Rule both permit temporal restoration.\nAfter using Return to the Bell:\n- set your Time Debt to its maximum;\n- take 3d10 Psychic damage.\nThis damage ignores Resistance and Immunity and cannot be redirected, deferred, transferred, or reduced by a Well of Hours feature.\nDrink the Unlived Hour\nOnce on each of your turns, you may gain 1 Time Debt to use Borrowed Second without spending Resonance.\nYou can choose Borrowed Second’s weapon-attack or Mind Spike option only once during the entire activation of The Well Has No Bottom.\nCollapse of the Well\nWhen the field ends:\n- every Deferred Consequence whose subject is inside it resolves immediately unless already answered;\n- your remaining Time Debt is converted into Temporal Arrears normally.\nYou cannot activate The Well Has No Bottom again until:\n1. you have no Time Debt;\n2. you have no Temporal Arrears;\n3. after the previous field ends, you complete the Temporal Arrears clearing procedure, even if you had no Arrears remaining.\nThis is a defined cultivation-recharge procedure, not a short-rest or long-rest limit.\nA higher-Source-CL Time, Fate, Void, Samsara, Boundary, Seal, Formation, divine, artifact, or conceptual authority can contest individual operations of the field. Ordinary anti-magic does not automatically erase it unless that effect also suppresses cultivation Source Rules."
-    }
-  ],
   "Ruin Trace": [
+    {
+      "source": "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#ruin_that_remembers",
+      "name": "Ruin That Remembers",
+      "text": "Catastrophe Engine, Ruin That Remembers & Tactical Ruin\n- Ruin That Remembers (+2 CP): Leave a 1-minute Ruin Trace on a damaged foe; your next Destructive Blast consumes it for +3 Destruction Dice."
+    },
     {
       "source": "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin",
       "name": "Catastrophe Engine, Ruin That Remembers & Tactical Ruin",
@@ -1456,9 +1389,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Marrow-Furnace Pulse (Mantle): Once per turn when spending CP during Mantle, gain PB Temp HP (or +PB damage with Demon-Beast Satiety for +1 Impurity at end)."
     },
     {
-      "source": "tianxia.talent.hunger.beast_bone_broth_predator_s_course",
-      "name": "Beast-Bone Broth",
-      "text": "- Beast-Bone Broth & Predator's Course: Store bone/shell meals as Bone Satiety (unlocks Thick Hide at 2 × PB at CL 5); Predator Step adds +10 ft jump and Advantage tracking Bloodied foes."
+      "source": "tianxia.talent.hunger.devour_the_venom_keep_the_fang_mantle",
+      "name": "Devour the Venom, Keep the Fang",
+      "text": "- Devour the Venom, Keep the Fang (Mantle): Venom/acid/corrupted Satiety grants Resistance to Acid, Poison, or Necrotic (Reaction + 1 CP extends it and grants PB Temp HP)."
     }
   ],
   "Scripture Ash": [
@@ -1508,8 +1441,8 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Shroud": [
     {
-      "source": "TAL_WEATHER_PERSISTENT_SHROUD",
-      "name": "Persistent Shroud",
+      "source": "tianxia.talent.weather.lingering_mantle_persistent_shroud_2_cp",
+      "name": "Lingering Mantle & Persistent Shroud",
       "text": "- Lingering Mantle & Persistent Shroud (+2 CP): Maintain 1 Sky Mantle or 1 Cloud Shroud without Concentration (Shroud ends after target passes 3 saves)."
     },
     {
@@ -1575,9 +1508,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Pursuit Spear (1/turn after moving 10+ ft toward a foe and hitting): Choose: +PB damage, push 5 ft, step 5 ft closer, or apply Spear Intent."
     },
     {
-      "source": "tianxia.talent.spear.pinning_strike_1_turn_on_spear_hit_1_resource_or_focus",
-      "name": "Pinning Strike",
-      "text": "- Pinning Strike (1/turn on Spear hit, 1 Resource or Focus): Dex save or choose: -10 ft Speed, no Reactions, cannot move closer to you, or extend Spear Intent through end of next turn."
+      "source": "tianxia.talent.spear.heart_of_the_spear_stance_evolution#pierce_the_line",
+      "name": "Pierce the Line",
+      "text": "- Pierce the Line: Moving 10+ ft toward a foe adds +PB damage (1/turn), first 5 ft approaching ignores Opportunity Attacks, and applying Spear Intent lets you step 5 ft closer freely."
     }
   ],
   "Spirit Regard": [
@@ -1629,26 +1562,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Stellar Mark": [
     {
-      "source": "tianxia.talent.stars.stable_stellar_mark",
+      "source": "tianxia.talent.stars.comets_anchors_seven_star_steps#stable_stellar_mark",
       "name": "Stable Stellar Mark",
-      "text": "Comets, Anchors & Seven-Star Steps\nRequires: CL 5+\n- Stable Stellar Mark (Bonus Action, 120 ft, 2 CP): Long-range 1-minute Stellar Mark (Cha save, even on save lasts 1 round) granting +1d6 bonus starlight damage on your first hit each turn."
+      "text": "- Stable Stellar Mark (Bonus Action, 120 ft, 2 CP): Long-range 1-minute Stellar Mark (Cha save, even on save lasts 1 round) granting +1d6 bonus starlight damage on your first hit each turn."
     },
     {
       "source": "tianxia.talent.stars.guiding_star_bonus_action_90_ft_1_cp",
       "name": "Guiding Star",
       "text": "- Guiding Star (Bonus Action, 90 ft, 1 CP): Mark a creature/ally/point with a shining star—allies gain +1d4 (+2 hit) on their next attack or navigation check toward it (unwilling: Cha save for Stellar Mark)."
-    }
-  ],
-  "Stolen Dream": [
-    {
-      "source": "tianxia.tradition.spirit.dream_eater.feature.stolen_dreams",
-      "name": "Stolen Dreams",
-      "text": "CL10 — Stolen Dreams\nYou can take usable fragments of fear, longing, and recent dream-memory.\nTrigger: A creature bearing your Nightmare Scar fails its save against Mind Spike, Nightmare Touch, Domain Pressure, or another Dream Eater feature.\nCost: 2 Resonance or 1 Dream Morsel\nLimit: Once per turn\nChoose one Dream Fragment to steal:\n- A recent dream image.\n- A surface fear relevant to the current scene.\n- A person, place, or object presently associated with safety or danger.\n- One ordinary emotional vulnerability.\n- One language fragment, face, route, or sensory memory encountered during the last 24 hours.\nProtected memories, sealed secrets, Soul Anchor material, training secrets, plot-critical knowledge, and memories hidden by equal or higher authority require a Cultivation Check. On failure, you learn the category of protection rather than the memory.\nYou can retain a number of Stolen Dreams equal to your Wisdom modifier, minimum 1. A Stolen Dream lasts until your next Full Cultivation Session unless preserved through a legal item, Aspect, ritual, or Insight. When you exceed the limit, release one existing fragment.\nSpend a Stolen Dream\nAs a Bonus Action, release one retained fragment for one benefit:\n- Gain Advantage on one Insight, Investigation, Perception, Persuasion, Deception, or Survival check directly related to the fragment.\n- Give the original creature Disadvantage on one attack roll or saving throw it makes against you before the end of your next turn by confronting it with the fragment.\n- Reproduce one harmless sensory image, voice, scent, or dream-symbol for up to 1 minute.\n- Find the direction of a person, place, or object shown in the fragment if it is within 1 mile and not hidden by stronger authority.\nReleasing the fragment removes it from you but does not erase it from the original creature.\nMemory Theft Boundary\nStolen Dreams reads or copies a fragment; it does not remove a proficiency, delete an entire relationship, replace identity, or grant the full knowledge required to use another creature’s feature, Aspect, manual, password system, or Secret."
-    },
-    {
-      "source": "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.nightmare_sovereign",
-      "name": "Nightmare Sovereign",
-      "text": "CL18 — Nightmare Sovereign\nBonus Action\nDuration: 1 minute\nCost: 10 Qi\nLimit: Once per scene\nYou become a sovereign dream predator existing partly inside every nearby sleeping and frightened mind.\nFor the duration:\n- Gain Resistance to all damage except Force, Psychic, and Void.\n- Gain Truesight 60 feet against Dream, Illusion, and emotional concealment.\n- Devour Dream costs 0 Qi once per turn.\n- Gain one Nightmare Essence at the start of each turn.\n- Nightmare Seeds require four successful saves to end.\n- Sleepwalker Command costs 0 Qi once per turn.\n- Dream Harvest Field functions in a 40-foot-radius aura around you without separate Concentration.\n- You may maintain one Shared Nightmare Prison without Concentration.\nNightmare Body\nWhen targeted by an attack or hostile effect, use your Reaction and spend one Nightmare Essence to become unreal until the end of the triggering resolution.\nChoose one:\n- Gain Resistance to the triggering damage.\n- Move 15 feet through open space without provoking Opportunity Attacks before the attack resolves.\n- Force the source to make a Wisdom saving throw; on failure, it targets one of your dream images and the attack or single-target effect misses you.\nNightmare Body cannot negate an area effect that already contains your new space.\nDream-Eating Eclipse\nOnce during the activation, choose any number of creatures in your aura bearing Nightmare Seeds.\nEach makes a Wisdom saving throw.\nFailed Save\n- 8d8 Psychic damage.\n- Fall Unconscious until the end of your next turn.\n- Enter a separate Shared Nightmare Prison for up to 1 minute.\n- Lose current Cultivation Points equal to your Proficiency Bonus, which you regain as Qi up to your maximum.\nA creature without Cultivation Points instead suffers maximum-Hit-Point reduction equal to 3d8.\nSuccessful Save\n- Half damage.\n- Drowsing until the start of its next turn.\n- No Cultivation Point loss.\nHarvest the Defining Dream\nWhile a creature remains in the Eclipse Prison, once per turn choose one:\n- Steal one defining dream, ambition, fear, cherished memory, or recurring nightmare.\n- Suppress one Dream-, Mind-, Illusion-, emotional-, or sleep-powered Path, Subpath, Method, Foundation active feature, or Aspect for the Prison’s duration.\n- Convert one stolen dream into two Nightmare Essence.\nAt the end of the Prison, you may attempt to keep one stolen dream indefinitely.\nMake a Cultivation Check against the target’s Cultivation Save DC.\nOn success:\n- The dream remains stolen until restored by equal or higher Dream, Mind, Spirit, soul, or identity authority.\n- A talent or technique dependent on that exact dream, ambition, memory, or fear remains suppressed.\nOn failure:\n- The dream returns.\n- You take 6d10 Psychic damage that cannot be reduced by this variant.\nThis feature can inflict permanent psychological and cultivation consequences. It does not automatically steal an entire soul or true identity."
     }
   ],
   "Stolen Radiance": [
@@ -1726,32 +1647,32 @@ Object.assign(RESOURCE_RULES, {
   "Temporary CP": [
     {
       "source": "tianxia.talent.void.cost_denying_needle_barrier_gnaw",
-      "name": "Barrier Gnaw",
+      "name": "Cost-Denying Needle & Barrier Gnaw",
       "text": "- Cost-Denying Needle & Barrier Gnaw: Cost Lock also blocks temporary CP/Stamina recovery; Void Needle adds +PB vs Barriers, constructs, Force objects, and Formation Anchors (stacks with Fray Barrier)."
     },
     {
-      "source": "TAL_VOID_COST_DENYING_NEEDLE",
-      "name": "Cost-Denying Needle",
-      "text": "- Cost-Denying Needle & Barrier Gnaw: Cost Lock also blocks temporary CP/Stamina recovery; Void Needle adds +PB vs Barriers, constructs, Force objects, and Formation Anchors (stacks with Fray Barrier)."
+      "source": "tianxia.talent.qiweaving.feed_current_action_or_bonus_action",
+      "name": "Feed Current",
+      "text": "Qi Bond Talents\n- Feed Current (Action or Bonus Action): Spend up to PB CP to grant a willing bonded ally equal Temporary CP (lasts 1 min, usable on Aspect/Path techniques, cannot convert to healing or AP)."
     }
   ],
   "Tension Mark": [
     {
-      "source": "tianxia.talent.puppetry.joint_catching_needle_tension",
-      "name": "Joint-Catching Needle",
-      "text": "- Joint-Catching Needle (Tension): On a Puppet Strike hit, name a movement mode—spend the Tension Mark to reduce that movement by 10 ft (20 ft CL 5+) when used."
+      "source": "tianxia.talent.puppetry.puppet_hand_feint_tension",
+      "name": "Puppet-Hand Feint",
+      "text": "- Puppet-Hand Feint (Tension): False Hand (Help) also places a Tension Mark on the target if the helped roll succeeds."
     },
     {
-      "source": "tianxia.talent.puppetry.sleeve_pulling_rebuke_tension_reaction",
-      "name": "Sleeve-Pulling Rebuke",
-      "text": "- Sleeve-Pulling Rebuke (Tension, Reaction): Spend a Tension Mark when the marked foe makes an Opportunity Attack: Dex save or it misses automatically (Disadvantage on save)."
+      "source": "tianxia.talent.puppetry.false_body_on_the_stage_substitute",
+      "name": "False Body on the Stage",
+      "text": "- False Body on the Stage (Substitute): When you take the Dodge action, your active vessel also Dodges; enemies missing the vessel gain a Tension Mark."
     }
   ],
   "Thousand-Mile Prisoner Line": [
     {
-      "source": "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates",
-      "name": "Chain the Falling Star, Seal the Crossing Gate & Prison of Nine Gates",
-      "text": "Chain the Falling Star, Seal the Crossing Gate & Prison of Nine Gates\nRequires: CL 15+\n- Chain the Falling Star (Reaction, 120 ft, 6 CP): Catch up to 5 willing allies or 1 Huge vehicle/object falling or being displaced—halt all fall/displacement damage and pull them up to 30 feet to safety.\n- Seal the Crossing Gate (Action, 120 ft, 20-ft sphere, Conc 1 min, 10 CP): Enemies inside cannot teleport, turn Incorporeal, enter the Ethereal Plane, or use portals without passing a Charisma save; failures take 5d8 Force.\n- Prison of Nine Gates (Project, 30 days, 15 CP + 2, 500 GT / 25 LSS): Construct a permanent sect dungeon, containment vault, or oath-bound prison compound.\n- Thousand-Mile Prisoner Line (Ritual, Touch, 7 days, 10 CP): Brand a restrained/condemned captive (Charisma save) to track their exact direction and distance across the plane."
+      "source": "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#thousand_mile_prisoner_line",
+      "name": "Thousand-Mile Prisoner Line",
+      "text": "Chain the Falling Star, Seal the Crossing Gate & Prison of Nine Gates\nRequires: CL 15+\n- Thousand-Mile Prisoner Line (Ritual, Touch, 7 days, 10 CP): Brand a restrained/condemned captive (Charisma save) to track their exact direction and distance across the plane."
     }
   ],
   "Threshold Mark": [
@@ -1816,14 +1737,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Toxin Burden": [
     {
+      "source": "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#deliver_the_dose",
+      "name": "Deliver the Dose",
+      "text": "Venom-Sovereign Incarnation (Apex Attrition — Grounded)\n- Deliver the Dose deals 6d10 + key mod Poison or Acid, ignores ordinary Poison/Acid Resistance, and applies 1 Dose Mark plus 1 Toxin Burden."
+    },
+    {
       "source": "tianxia.talent.poison.delayed_lingering_venom_body_arts#deepen_the_burden",
       "name": "Deepen the Burden",
       "text": "Delayed, Lingering & Venom-Body Arts\nRequires: CL 5+\n- Deepen the Burden (Bonus Action or on hit, 1 CP): Convert 2 Dose Marks on a target into 1 Toxin Burden (Con save, lasts until Long Rest on fail, or end of scene on success)."
-    },
-    {
-      "source": "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#venom_in_the_wound",
-      "name": "Venom in the Wound",
-      "text": "Core Venom Formulas & Cultivation-Severing Toxin\nRequires: CL 10+\n- Venom in the Wound (2 CP when damaging a Bloodied/bleeding foe): Con save or gain 1 Toxin Burden (1 Dose Mark even on save, bleeding targets save with Disadvantage)."
     }
   ],
   "Trace": [],
@@ -1894,13 +1815,6 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL3 — Step No Record Keeps\nTrace-Eating Passage\nYour ordinary movement leaves no mundane footprints, scent trail, displaced dust, bent grass, blood droplets from superficial wounds, loose fibers, or ordinary audible footfalls unless you choose otherwise.\nThis does not hide major destruction, opened locks, moved bodies, active techniques, obvious blood loss, displaced water, broken wards, or evidence you intentionally leave. Trained spiritual tracking can contest your concealment with a Cultivation Check.\nSlip the Conclusion\nBonus Action\nRange: 60 feet\nCost: 1 Resonance\nChoose one creature that can perceive you but that you have not directly damaged, touched, or addressed since the start of your current turn. It makes a Wisdom saving throw.\nFailed Save: Place an Unwritten Trace on it. Until the start of your next turn, you are unnoticed by that creature unless you directly interact with it. It can perceive changes in the environment but does not identify you as their source.\nSuccessful Save: It knows that something attempted to blur its attribution and learns your direction, but not necessarily your exact space if you are otherwise hidden.\nAfter resolving Slip the Conclusion, you may move 10 feet without provoking opportunity attacks from the target.\nAmbush Without Hatred\nOnce on each of your turns when you deal damage to a creature that had not noticed you immediately before the attack or technique, add 1d6 Psychic damage and remove its Reactions until the start of its next turn.\nAt CL10 the extra damage becomes 2d6; at CL18 it becomes 3d6.\nA creature cannot be made repeatedly “unaware” through harmless staged concealment in the same moment. It must have genuinely lost attribution through movement, cover, a feature, or a meaningful tactical change."
     }
   ],
-  "Vacant Halo": [
-    {
-      "source": "tianxia.tradition.spirit.halo_eater.feature.empty_heaven_maw",
-      "name": "Empty Heaven Maw",
-      "text": "CL18 — Empty Heaven Maw\nYou can open a spiritual absence shaped specifically to consume invested sanctity.\nAction\nRange: 90 feet\nCost: 10 Resonance and all remaining Stolen Radiance, minimum 1\nRequirement: The target is Resonance Marked or savored by you and carries qualifying radiance\nChoose one creature, shrine, sacred Formation, blessing Anchor, divine projection, or protective spiritual Asset. A creature makes a Charisma saving throw. An unattended Asset or Anchor is resolved against its Source CL and printed defenses.\nFailed Save or Successful Authority Contest:\n- The target takes 10d10 + Wisdom modifier Psychic or Radiant damage, your choice.\n- Choose one qualifying radiance expression for each Stolen Radiance spent, maximum three.\n- An ordinary or Restricted expression with lower Source CL ends.\n- An equal-Source-CL expression is suppressed for the scene. At the end of each of the target’s turns, it may repeat the save; three successes restore one suppressed expression.\n- A higher-Source-CL, Rare, Forbidden, Secret, divine, artifact, tribulation, or office-defining expression is not erased automatically. Choose one printed benefit to suppress until the end of your next turn. A successful Cultivation Check extends that suppression until the end of the target’s next turn instead.\n- You regain Hit Points equal to half the damage actually dealt, to a maximum of half your Hit Point maximum.\nSuccessful Save or Failed Authority Contest: The target takes half damage. Suppress one ordinary qualifying expression until the start of your next turn, or cause a higher-authority expression to visibly reveal its Anchor, source direction, or restoration condition.\nVacant Halo\nIf Empty Heaven Maw ends at least one qualifying effect, leave a Vacant Halo on the target for the scene.\n- The Vacant Halo is visible to Spiritual Sense.\n- The first time each round the target would receive qualifying radiance, resolve the Vacant-Halo Tax. If the incoming Source Rule has a printed expendable activation cost, its user must pay 1 additional unit of one such resource; that user chooses among multiple eligible resources. If the additional unit is not paid, the new radiance remains suppressed until the start of the target's next turn.\n- If the incoming Source Rule has no printed expendable activation cost, or its user has no eligible unit remaining, its user makes a Cultivation Check against your Cultivation Save DC. On success, the new radiance functions normally; on failure, it is suppressed until the start of the target's next turn.\n- A meaningful purification, reconsecration, source-specific restoration, or an equal- or higher-Source-CL cleansing effect removes the Vacant Halo.\nEmpty Heaven Maw cannot consume a deity, moral worth, an entire oath relationship, a complete Foundation, a complete Method, or an artifact’s existence without a dedicated Source Rule or campaign-scale rite.\nSoul Splitting Expression — Hungry Reflection\nWhile Soul Splitting is active, use Hungry Reflection as your Subpath Expression. Move your Soul Fragment up to 20 feet. Until the start of your next turn, it may serve as the origin of Taste the Radiance or Bite the Halo. You still activate the chosen feature once, pay one cost, and select one target. The first qualifying radiance you perceive within 15 feet of the fragment before then is visibly outlined to Spiritual Sense, revealing its source direction and broad category; this does not grant additional Stolen Radiance beyond the normal once-per-turn limit."
-    }
-  ],
   "Vein Anchor": [
     {
       "source": "tianxia.subpath.qi.dragon_vein_geomancer.feature.dragon_road_passage",
@@ -1963,9 +1877,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Spending a Waning Mark (No Action, 1/round, 2/round in Sovereign Form): When a marked creature acts, spend its mark for one Diminishing Response:\n - Diminish Force: Reduce 1 damage roll by 1d6 + key mod (2d6 CL 5, 3d6 CL 11, 4d6 CL 17).\n - Diminish Aim: Subtract 1d4 (1d6 CL 11) from an attack roll, OR add +1d4 (+1d6 CL 11) to 1 ally's save against it.\n - Diminish Step: Cut the marked creature's movement this turn by 10 feet (15 ft CL 11).\n - Diminish Power: Reduce 1 temporary buff's duration/bonus (or cut Temp HP gained by PB + key mod).\n - Diminish Recovery: Cut 1 healing instance the marked foe receives by 1d6 + key mod (2d6 CL 5, 3d6 CL 11, 4d6 CL 17)."
     },
     {
-      "source": "tianxia.talent.yin.patient_moon_method_1_round",
-      "name": "Patient Moon Method",
-      "text": "- Patient Moon Method (1/round): If a Waning Mark goes unspent, transfer it to another target within 30 ft OR extend it +1 round."
+      "source": "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#stillness_has_teeth",
+      "name": "Stillness Has Teeth",
+      "text": "- Stillness Has Teeth (1 CP when spending Waning Mark): Deal PB + key mod Cold or Necrotic chill-snap (+1d8 at CL 11)."
     }
   ],
   "Wax Seal": [

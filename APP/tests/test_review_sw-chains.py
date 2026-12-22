@@ -120,7 +120,7 @@ def test_sustained_restraint_can_end_on_the_printed_turn_end_save(talent, name):
 
 
 @pytest.mark.parametrize('aspect,talent,name,speed,flight', [
-    ('chains', CHAIN_SOVEREIGN, 'Chain-Sovereign Incarnation', 40, None),
+    ('chains', CHAIN_SOVEREIGN, 'Chain-Warden Incarnation', None, None),
     # AUTO103: the printed text is "gain Fly Speed 60 feet and Hover" -- it grants flight and leaves the
     # walking Speed alone, so the flying numbers are checked through the flight profile, not _effective_speed.
     ('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.demon_emperor_incarnation_sovereign_form', 'Demon Emperor Incarnation', 30, (60, True)),
@@ -135,7 +135,7 @@ def test_transformation_sets_its_printed_speed_without_damage_or_enemy_saves_at_
     if aspect == 'chains':
         from combat.flight import profile
         assert engine._effective_speed(me) == me.speed_ft
-        assert profile(engine, me).speed_ft == speed and profile(engine, me).hover
+        assert not profile(engine, me).speed_ft  # printed: no flight
     else:
         assert engine._effective_speed(me) == speed
     if flight is not None:
@@ -193,14 +193,16 @@ def test_chain_web_also_triggers_on_entry_once_per_turn():
 
 
 def test_chain_sovereign_presence_saves_only_when_an_enemy_starts_inside():
-    _, engine = _fight('chains', CHAIN_SOVEREIGN, dc=PASSES)
-    _cast(engine, 'Chain-Sovereign Incarnation')
+    _, engine = _fight('chains', CHAIN_SOVEREIGN)
+    foe = engine.state.actors[FOE]
+    _cast(engine, 'Chain-Warden Incarnation')
+    assert foe.current_hp == foe.maximum_hp and not _events(engine, 'SAVE_ROLLED')
     _foe_turn(engine)
-    assert engine._effective_speed(engine.state.actors[FOE]) == 25
+    assert foe.current_hp < foe.maximum_hp and 'bound' in _conditions(foe)
     assert len(_events(engine, 'SAVE_ROLLED')) == 1
 
 
-@pytest.mark.parametrize('cl,dice', [(11, '3d6'), (17, '4d6')])
+@pytest.mark.parametrize('cl,dice', [(9, '2d8'), (10, '3d8'), (15, '4d8')])
 def test_grappling_chain_additional_dice_follow_realm(cl, dice):
     _, engine = _fight('chains', LASH, 'tianxia.talent.chains.grappling_chain_chain_counter_lash#grappling_chain', cl=cl)
     _cast(engine, 'Chain Lash', 'Grappling Chain')
@@ -287,7 +289,7 @@ def test_inner_incarnation_activates_demon_seed_without_its_extra_cost():
     before = me.resources['resource:core.qi']
     _cast(engine, 'Inner Demon Incarnation')
     assert 'stance.demon_seed' in _conditions(me)
-    assert me.temporary_hp == 6
+    assert me.temporary_hp == 0
     assert me.resources['resource:core.qi'] == before - 8
 
 

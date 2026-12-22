@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.athletics.tumbling_recovery_capoeira_spin_technique#capoeira_spin": {
-   "text_sha256": "46d7311b091a0d3fb1d620fa31f3c8349a90338ba5301b572016d58eaedaabc1",
+   "text_sha256": "9a15522e0a755a25ce8e3968b8a592e7f77578f4344b96474cc76d2e6b66b5a9",
    "effects": [
     {
      "type": "capoeira_spin",
@@ -44,7 +44,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.multiple_motions_whirlwind_flip_focus#multiple_motions": {
-   "text_sha256": "36429ecb66c58c95e9605a099537431df8101e9365ce57c6a33fd26985b53226",
+   "text_sha256": "7097e428fe6b9baec4e311ee73653ec01fe1890b86f2d8e15d8e49163644f44e",
    "effects": [],
    "activation": {
     "economy": "passive",
@@ -148,13 +148,6 @@
      "applies_to": "self",
      "distance_ft": "2*speed",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:160"
-    },
-    {
-     "type": "speed",
-     "applies_to": "self",
-     "flat": 30,
-     "expires_on": "END_OF_HOLDER_NEXT_TURN",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:160"
     }
    ],
    "options": [
@@ -183,25 +176,6 @@
        "applies_to": "self",
        "roll": "triggering_save",
        "on": "the triggering Dexterity saving throw",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:160"
-      }
-     ]
-    },
-    {
-     "label": "Disadvantage on the Attack",
-     "effects": [
-      {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "attacker",
-       "roll": "triggering_attack",
-       "on": "the triggering attack roll",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:160"
       }
      ]
@@ -259,7 +233,7 @@
    "min_cl": 10
   },
   "tianxia.talent.athletics.polearm_vaulter_rope_swing_adept_unwilling_boost_technique#unwilling_boost": {
-   "text_sha256": "3557bf5d73ee8e32c376b820d57ad00a0395d328830365296350fe46884b55ea",
+   "text_sha256": "2764c348784f2333a62e6407abb0f563b21670be59d00995722ce693ba30d50e",
    "effects": [
     {
      "type": "movement",
@@ -281,7 +255,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.multiple_motions_whirlwind_flip_focus#whirlwind_flip": {
-   "text_sha256": "36429ecb66c58c95e9605a099537431df8101e9365ce57c6a33fd26985b53226",
+   "text_sha256": "bc138ac5dc7383ad19bf4506f89b5d0ec78522d90103eee1032a98d93f1ec807",
    "modifier": null,
    "effects": [
     {
@@ -307,7 +281,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion#sudden_flank": {
-   "text_sha256": "9f396d940716a49636c69088b988d240adb18444a34455c4f4942d22e6b89ad5",
+   "text_sha256": "0fdb4ce47b60ded7f31a7a65a7b4abb5e4f5b92ee058bdc0b55594e8f97f2aea",
    "modifier": null,
    "effects": [
     {
@@ -334,7 +308,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#circular_throw": {
-   "text_sha256": "37eb2d6c4e936a83689af0b01ad4337873dcb999f45aff62cf962a32fe72ffd0",
+   "text_sha256": "82aa858415f3f980068519114d8593067b8c5b71afa8c53d4f5d6851edd1a847",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "bodyb 2026-09-29",
@@ -357,7 +331,7 @@
        {
         "type": "forced_movement",
         "applies_to": "target",
-        "distance_ft": 10,
+        "distance_ft": 15,
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:68"
        },
        {
@@ -548,7 +522,7 @@
    }
   },
   "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response#wave_breaker": {
-   "text_sha256": "3cb030bbb160eb96d5947b39077b166985dc2fe177473d3658d4567dac1415f2",
+   "text_sha256": "981d0c7c55fc327eff3f5c4539ea424397b58a8559aa81c5537f6b77ec92da5b",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "bodyb 2026-09-29",
@@ -611,7 +585,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#return_the_grip": {
-   "text_sha256": "37eb2d6c4e936a83689af0b01ad4337873dcb999f45aff62cf962a32fe72ffd0",
+   "text_sha256": "c4703bdde872987e3e9712da689b0a8b08f7fe820008890ff8f6fda34d6ee212",
    "modifier": {
     "effects": [
      {
@@ -882,7 +856,7 @@
      {
       "applies_to": "self",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:46",
-      "flat": 5,
+      "flat": 10,
       "type": "speed"
      },
      {
@@ -905,7 +879,7 @@
       "applies_to": "ally",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:46",
       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "flat": 5,
+      "flat": 10,
       "type": "speed"
      }
     ],
@@ -990,7 +964,7 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "distance_ft": 30,
+     "distance_ft": 60,
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:94"
     },
@@ -1011,7 +985,7 @@
    "area": {
     "centered_on_self": true,
     "shape": "emanation",
-    "size_ft": 30
+    "size_ft": 60
    }
   },
   "tianxia.talent.music.captivating_melody_action_30_ft_conc_1_min_1_cp": {
@@ -1096,25 +1070,15 @@
         {
          "type": "damage",
          "applies_to": "target",
-         "dice_by_cl": [
-          [
-           10,
-           16,
-           6,
-           8
-          ],
-          [
-           17,
-           20,
-           8,
-           8
-          ]
-         ],
          "damage_types": [
           "thunder",
           "psychic"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         }
         },
         {
          "type": "condition",
@@ -1128,25 +1092,15 @@
         {
          "type": "half_damage",
          "applies_to": "target",
-         "dice_by_cl": [
-          [
-           10,
-           16,
-           6,
-           8
-          ],
-          [
-           17,
-           20,
-           8,
-           8
-          ]
-         ],
          "damage_types": [
           "thunder",
           "psychic"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         }
         }
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
@@ -1164,25 +1118,15 @@
         {
          "type": "damage",
          "applies_to": "target",
-         "dice_by_cl": [
-          [
-           10,
-           16,
-           6,
-           8
-          ],
-          [
-           17,
-           20,
-           8,
-           8
-          ]
-         ],
          "damage_types": [
           "thunder",
           "psychic"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         }
         },
         {
          "type": "speed",
@@ -1196,25 +1140,15 @@
         {
          "type": "half_damage",
          "applies_to": "target",
-         "dice_by_cl": [
-          [
-           10,
-           16,
-           6,
-           8
-          ],
-          [
-           17,
-           20,
-           8,
-           8
-          ]
-         ],
          "damage_types": [
           "thunder",
           "psychic"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         }
         }
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
@@ -1232,65 +1166,30 @@
         {
          "type": "damage",
          "applies_to": "target",
-         "dice_by_cl": [
-          [
-           10,
-           16,
-           6,
-           8
-          ],
-          [
-           17,
-           20,
-           8,
-           8
-          ]
-         ],
          "damage_types": [
           "thunder",
           "psychic"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
-        },
-        {
-         "roll_target": {
-          "kind": "concentration",
-          "next": true,
-          "preview": {
-           "kind": "save",
-           "group": "the next concentration saving throw before the end of its next turn"
-          }
-         },
-         "type": "disadvantage",
-         "applies_to": "target",
-         "on": "the next Concentration saving throw before the end of its next turn",
-         "expires_on": "END_OF_HOLDER_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         }
         }
        ],
        "on_success": [
         {
          "type": "half_damage",
          "applies_to": "target",
-         "dice_by_cl": [
-          [
-           10,
-           16,
-           6,
-           8
-          ],
-          [
-           17,
-           20,
-           8,
-           8
-          ]
-         ],
          "damage_types": [
           "thunder",
           "psychic"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         }
         }
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
@@ -1369,7 +1268,6 @@
             "frightened"
            ]
           },
-          "music_ac": 1,
           "music_speed": 10
          }
         }
@@ -1508,15 +1406,7 @@
        "type": "save",
        "ability": "con",
        "applies_to": "target",
-       "on_fail": [
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -10,
-         "expires_on": "START_OF_SELF_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
-        }
-       ],
+       "on_fail": [],
        "on_success": [],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
       }
@@ -1562,41 +1452,37 @@
        "dice_by_cl": [
         [
          1,
-         10,
+         4,
          2,
-         6
+         8
+        ],
+        [
+         5,
+         10,
+         4,
+         8
         ],
         [
          11,
-         16,
-         4,
-         6
+         14,
+         5,
+         8
         ],
         [
-         17,
+         15,
          20,
          6,
-         6
+         8
         ]
        ],
        "damage_types": [
         "psychic"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48"
-      },
-      {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "on": "the next attack roll",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       }
       }
      ],
      "on_success": [
@@ -1606,27 +1492,37 @@
        "dice_by_cl": [
         [
          1,
-         10,
+         4,
          2,
-         6
+         8
+        ],
+        [
+         5,
+         10,
+         4,
+         8
         ],
         [
          11,
-         16,
-         4,
-         6
+         14,
+         5,
+         8
         ],
         [
-         17,
+         15,
          20,
          6,
-         6
+         8
         ]
        ],
        "damage_types": [
         "psychic"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       }
       }
      ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48"
@@ -1696,46 +1592,8 @@
    ],
    "effects": [
     {
-     "type": "temp_hp",
-     "applies_to": "ally",
-     "formula": "pb",
-     "flat": 0,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:52"
-    }
-   ],
-   "options": [
-    {
-     "label": "End Frightened",
-     "effects": [
-      {
-       "type": "remove_condition",
-       "applies_to": "ally",
-       "condition": "frightened",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:52"
-      }
-     ]
-    },
-    {
-     "label": "End Charmed",
-     "effects": [
-      {
-       "type": "remove_condition",
-       "applies_to": "ally",
-       "condition": "charmed",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:52"
-      }
-     ]
-    },
-    {
-     "label": "Temporary HP",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "ally",
-       "formula": "double_pb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:52"
-      }
-     ]
+     "type": "stabilize",
+     "applies_to": "ally"
     }
    ],
    "activation": {
@@ -1873,18 +1731,18 @@
         ],
         [
          5,
-         10,
+         9,
          2,
          8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
          8
         ],
         [
-         17,
+         15,
          20,
          4,
          8
@@ -2043,7 +1901,7 @@
     },
     {
      "type": "zone",
-     "distance_ft": 60,
+     "distance_ft": 90,
      "follows_owner": true,
      "inside": [],
      "menu_parts": [

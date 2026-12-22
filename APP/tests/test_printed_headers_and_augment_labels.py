@@ -204,10 +204,7 @@ def test_the_augment_toggle_tooltip_reads_as_two_lines(tmp_path):
         # Obfuscation costs 1 CP when used; selecting its setting is free.
         assert "Choosing this option takes no action and costs nothing" in description, description
         if label.endswith("Obfuscation"):
-            # The reviewed player card states the augment's price as its Cost
-            # fact, spelled out in plain words, instead of the printed
-            # "Augment - 1 CP:" prefix the pre-card tooltip carried.
-            assert "Cost: 1 cultivation points (your Path resource)" in description, description
+            assert "Obfuscation (+1 CP)" in description, description
         assert "NoneConcentration" not in description, f"{label} runs two header lines together: {description[:200]!r}"
         assert "no action or resource" not in description.casefold(), description[:200]
 
@@ -309,7 +306,7 @@ def test_renaming_the_clear_augment_button_does_not_move_candidate_identity():
 # Moved from tests/test_printed_fly_speed_service.py (SDMERGE24): the engine-level cast
 # (test_printed_fly_speed_typed.py) drives a single self-flight candidate straight through
 # the engine. These rows print a delivery the engine cannot cast as one self candidate: an
-# area whose flight reads "allies" (Festival, Garden of Infinite Blossoms), and a storm that
+# area whose flight reads "allies" (Festival), and a storm that
 # also reads a saving throw and needs a saber-family weapon (Saber Tempest Sovereign). They
 # are cast through the real CombatService and TabletopService and checked after a cold reload
 # of the saved fight. Primordial Dust is the plain self-flight subpath feature cast the same
@@ -329,8 +326,7 @@ def _team_flight(engine, fly, hover):
     # (typed key, cl, cast name, printed Fly Speed, printed Hover, weapon kit)
     ("tianxia.subpath.qi.dust_cultivator.feature.primordial_dust", 18, "Primordial Dust", 40, True, None),
     ("tianxia.subpath.qi.kite_cultivator.feature.festival_of_the_heavenly_sky", 18, "Festival of the Heavenly Sky", 30, True, None),
-    ("tianxia.talent.flowers.garden_of_infinite_blossoms_immortal_lotus_seed", 15, "Garden of Infinite Blossoms & Immortal Lotus Seed", 30, False, None),
-], ids=["Primordial Dust", "Festival of the Heavenly Sky", "Garden of Infinite Blossoms"])
+], ids=["Primordial Dust", "Festival of the Heavenly Sky"])
 def test_printed_fly_speed_survives_a_table_cast_and_reload(tmp_path, key, cl, name, fly, hover, kit):
     combat, table, mid = fixture(tmp_path, [key], cl=cl, owner_speed=30, owner_kit=kit)
     settle(table, mid, candidate(combat, mid, name).candidate_id)

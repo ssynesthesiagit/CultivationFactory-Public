@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#ghost_lantern": {
-   "text_sha256": "72a67d04c563c95caae1da94e9238490e2bd6d333772825d9299700cc09c50fa",
+   "text_sha256": "dbb97f085836c13bf40c2b5eec7f46fa2b9db2fa8fdebb9354a6e23168b8bc0c",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -77,7 +77,7 @@
    "modifier": null
   },
   "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#bone_bastion": {
-   "text_sha256": "72a67d04c563c95caae1da94e9238490e2bd6d333772825d9299700cc09c50fa",
+   "text_sha256": "7df3f418fd0d111b2e5b4865252344dec62d4700af95049b6a2c39b8eeb1d379",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -125,7 +125,7 @@
    "modifier": null
   },
   "tianxia.talent.death.withering_field_corpse_explosion#corpse_explosion": {
-   "text_sha256": "e766eeb76002015fff01eac398725dcbd266caec7d5450278bf8a0c90705095b",
+   "text_sha256": "39687d8d7432745be6291f9c8b0e1e701c348c24b965500ff7ffba2015a37420",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -375,13 +375,22 @@
      ],
      "follows_owner": true,
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:104",
-     "origin": "reviewed"
+     "origin": "reviewed",
+     "inside": [
+      {
+       "id": "grave_healing",
+       "who": "hostile",
+       "rule": {
+        "healing_halved": true
+       }
+      }
+     ]
     }
    ],
    "modifier": null
   },
   "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#deathly_passage": {
-   "text_sha256": "72a67d04c563c95caae1da94e9238490e2bd6d333772825d9299700cc09c50fa",
+   "text_sha256": "05e7804acfd5b9a4ba765785ccf80d44b9db36bf307bf3cec0886e61d4c42c56",
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -462,7 +471,7 @@
     {
      "type": "general_flight",
      "applies_to": "self",
-     "speed_ft": 40,
+     "speed_ft": 60,
      "hover": true,
      "duration": {
       "kind": "minutes",
@@ -529,6 +538,7 @@
           },
           {
            "type": "healing_reduction",
+           "amount": "none",
            "applies_to": "target",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:130",
            "duration": "until_start_of_your_next_turn",
@@ -624,7 +634,7 @@
    "effects": []
   },
   "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#grave_tax": {
-   "text_sha256": "55baeedcd2ac50459e994f9e51f9fa0ae49f9e01ee396620115756ef123fb9a0",
+   "text_sha256": "1abd216fe081b5428595459a99a9c20aca883027f74eb9d6fa000254c6201647",
    "activation": {
     "economy": "reaction",
     "trigger": "A creature within 60 feet regains HP or gains Temporary HP",
@@ -685,7 +695,7 @@
    "modifier": null
   },
   "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#mortality_seal": {
-   "text_sha256": "4b0145924e00f01f414a1391c53288e7a6aeda4ff456e7ee341070219b2788a6",
+   "text_sha256": "f0d558961db03699edc7cb931677a951f54fda87f32dae00a51ff9370c5ab49c",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -749,7 +759,12 @@
      ],
      "on_success": [
       {
+       "type": "half_damage",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:116"
+      },
+      {
        "type": "healing_reduction",
+       "amount": "none",
        "applies_to": "target",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:116",
        "duration": "until_start_of_your_next_turn"
@@ -819,25 +834,17 @@
        "origin": "model_v2"
       },
       {
-       "type": "healing_reduction",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:138",
-       "duration": "until_end_of_your_next_turn"
-      },
-      {
-       "type": "deny_temp_hp",
-       "applies_to": "target",
-       "duration": "until_end_of_your_next_turn"
-      },
-      {
        "type": "ongoing",
-       "condition": "no_death_prevention",
+       "condition": "no_temp_hp",
        "applies_to": "target",
-       "duration": "until_end_of_your_next_turn",
+       "duration": "one_minute",
        "rule": {
+        "healing_denied": true,
         "death_prevention_denied": true
        },
-       "repeat_save": null,
+       "repeat_save": {
+        "ability": "CON"
+       },
        "turn_start_effects": [],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:138"
       }
@@ -849,6 +856,7 @@
       },
       {
        "type": "healing_reduction",
+       "amount": "none",
        "applies_to": "target",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:138",
        "duration": "until_start_of_your_next_turn"
@@ -861,7 +869,7 @@
    "modifier": null
   },
   "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#soul_funeral": {
-   "text_sha256": "4b0145924e00f01f414a1391c53288e7a6aeda4ff456e7ee341070219b2788a6",
+   "text_sha256": "3d6e6526e88c34dc1114223b6ded0130dcc55b6e43e458fa0f0c2ff59c1e596e",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1005,25 +1013,7 @@
     "concentration": false
    },
    "target": null,
-   "effects": [
-    {
-     "type": "damage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "cl",
-     "damage_types": [
-      "psychic"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:146",
-     "origin": "model",
-     "deferred": true
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1042,7 +1032,7 @@
    }
   },
   "tianxia.talent.death.withering_field_corpse_explosion#withering_field": {
-   "text_sha256": "e766eeb76002015fff01eac398725dcbd266caec7d5450278bf8a0c90705095b",
+   "text_sha256": "e179752ee97b642ec21f9c79c7682fc2b20a441ef0b0fd358ae93cf0b2f6d291",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1124,6 +1114,7 @@
           },
           {
            "type": "healing_reduction",
+           "amount": "half",
            "applies_to": "target",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:90",
            "duration": "until_start_of_your_next_turn",

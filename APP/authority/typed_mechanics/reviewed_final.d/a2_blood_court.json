@@ -40,7 +40,7 @@
              "type": "damage",
              "applies_to": "target",
              "dice": {
-              "count": 2,
+              "count": 3,
               "count_formula": null,
               "sides": 8,
               "bonus": null,
@@ -61,6 +61,7 @@
             },
             {
              "type": "healing_reduction",
+             "amount": "none",
              "applies_to": "target",
              "duration": "until_start_of_next_turn",
              "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105"

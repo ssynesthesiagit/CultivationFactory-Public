@@ -125,6 +125,26 @@ def split_branch_menu_record(mechanic: dict, row: dict, text: str) -> None:
     mechanic["coverage"] = _coverage(mechanic, typed=True)
 
 
+_OWN_TAGS = re.compile(r"\*\(([^()]*)\)\*")
+_TAG = re.compile(r"[A-Z][A-Za-z'’-]*(?: [A-Z][A-Za-z'’-]*){0,2}")
+_FAMILY_HEADING = re.compile(r"#+\s+([A-Z][\w-]*) Talents\b")
+_NOT_A_TAG = re.compile(r"^(?:Prereq|Requires|Expend|Cost|Passive|Action|Bonus Action|Reaction|Upgrades?|Free)\b")
+
+
+def heading_tags(text: str, parent_text: str = "") -> list[str]:
+    """The talent families an entry's printed title names: "### Bend the Blade *(Response, Redirection)*", "- **Spell
+    Breaker *(Counter)*:** ...", and for a part, its group's heading ("### Counter Talents")."""
+    title = text.split("\n", 1)[0]
+    if title.startswith("- "):
+        title = re.split(r":\*\*|\*\*:", title, maxsplit=1)[0]
+    printed = _OWN_TAGS.search(title) if title.startswith(("#", "- ")) else None
+    tags = [tag for part in re.split(r",|/|\bor\b", printed.group(1)) if _TAG.fullmatch(tag := part.strip()) and not _NOT_A_TAG.match(tag)] if printed else []
+    family = _FAMILY_HEADING.match(parent_text)
+    if family and family.group(1) not in tags:
+        tags.append(family.group(1))
+    return tags or (heading_tags(parent_text) if parent_text else [])
+
+
 def _gather_sources() -> list[dict]:
     """Every typed mechanic's original text and identity, gathered one way for the builder,
     the MiMo tool and the review tool: Aspect talents and base abilities (canonical

@@ -121,6 +121,46 @@
     "kind": "instant"
    },
    "automation_coverage": "FULL"
+  },
+  "TAL_FLOWERS_FRAGRANT_VEIL": {
+   "text_sha256": "8a5dc898e7e8d388c8e2bcf5734f229fb083c8f54acffee44f406dc6e831cdd0",
+   "effects": [
+    {
+     "type": "zone",
+     "shape_spec": {
+      "zone": "FLOWERS_BASE_FRAGRANCE",
+      "triggers": [],
+      "inside": [
+       {
+        "id": "TAL_FLOWERS_FRAGRANT_VEIL",
+        "name": "Fragrant Veil",
+        "who": "any",
+        "rule": {
+         "check_mode": {
+          "Perception": "DISADVANTAGE"
+         }
+        },
+        "reading": "Disadvantage on sight/smell Perception checks inside."
+       }
+      ],
+      "obscured": "light"
+     }
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

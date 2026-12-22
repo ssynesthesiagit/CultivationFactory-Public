@@ -83,7 +83,7 @@
        "on": "",
        "duration": "instant",
        "dice": {
-        "count": 10,
+        "count": 15,
         "count_formula": null,
         "sides": 10,
         "bonus": null,
@@ -367,7 +367,7 @@
        "dice": {
         "bonus": null,
         "bonus_formula": null,
-        "count": 8,
+        "count": 12,
         "count_formula": null,
         "sides": 10
        },
@@ -1162,7 +1162,7 @@
    }
   },
   "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#twofold_rising": {
-   "text_sha256": "2a90747df0b9a358fa2b62ad2b292cddb720dd451df14bafdab4759d743b9b31",
+   "text_sha256": "5ff90f558e27a2122cc321fdd85f211a48fa7f43ac6ac2ea0d3f4e28b2146450",
    "effects": [],
    "modifier": null,
    "range": {
@@ -1198,32 +1198,32 @@
          "applies_to": "target",
          "dice": {
           "count": 1,
-          "sides": 6
+          "sides": 8
          },
          "dice_by_cl": [
           [
            1,
            4,
            1,
-           6
+           8
           ],
           [
            5,
-           10,
+           9,
            2,
-           6
+           8
           ],
           [
-           11,
-           16,
+           10,
+           14,
            3,
-           6
+           8
           ],
           [
-           17,
+           15,
            20,
            4,
-           6
+           8
           ]
          ],
          "damage_types": [

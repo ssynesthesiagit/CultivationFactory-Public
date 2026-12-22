@@ -21,7 +21,7 @@
        "type": "damage",
        "applies_to": "target",
        "dice": {
-        "count": 12,
+        "count": 13,
         "sides": 10
        },
        "damage_types": [
@@ -45,20 +45,13 @@
        "type": "half_damage",
        "applies_to": "target",
        "dice": {
-        "count": 12,
+        "count": 13,
         "sides": 10
        },
        "damage_types": [
         "psychic",
         "thunder"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:112",
-       "origin": "model_v2"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:112",
        "origin": "model_v2"
       }

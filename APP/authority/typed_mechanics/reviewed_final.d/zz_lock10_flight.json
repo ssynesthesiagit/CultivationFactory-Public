@@ -60,7 +60,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#launching_uppercut": {
-   "text_sha256": "f291ca213f99f9a8c989fd8a055bf5d7907b1f21d1f5483bf166818a604c41e7",
+   "text_sha256": "e59088ca41230e99201bd376b94229e2b5f9298f96a4b6c02960b6ae7b7a12a1",
    "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",

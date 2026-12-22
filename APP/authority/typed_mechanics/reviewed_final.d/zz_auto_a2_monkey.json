@@ -222,18 +222,6 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
       },
       {
-       "type": "ac_bonus",
-       "applies_to": "self",
-       "flat": 3,
-       "formula": "none",
-       "ability": "none",
-       "on": "",
-       "distance_ft": 0,
-       "duration": "one_hour",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
-       "origin": "reviewed_final"
-      },
-      {
        "type": "speed",
        "applies_to": "self",
        "flat": -10,
@@ -304,26 +292,32 @@
    "weapon_delivery": null,
    "effects": [
     {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Sleight of Hand"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "dexterity (sleight of hand) checks"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
+     "type": "save",
      "ability": "dex",
-     "on": "Dexterity (Sleight of Hand) checks",
-     "distance_ft": 0,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:84",
-     "origin": "reviewed_final"
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "dice": {
+        "count": 7,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "duration": "instant"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "duration": "instant"
+      }
+     ],
+     "applies_to": "enemies_in_area"
     }
    ],
    "options": []

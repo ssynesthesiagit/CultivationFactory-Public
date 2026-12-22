@@ -502,7 +502,7 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "text_sha256": "c3f78bcfe1618540e9bc0f3095a5f84c00fd8a24a201e7e4f71d136d904bc461",
+   "text_sha256": "a7bbce54a1cac0768958f6de2a855fc0fdac5589f6d98d61855a6bf47ef74107",
    "effects": [
     {
      "type": "damage_modifier",
@@ -576,7 +576,7 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "text_sha256": "8f29ed552fb1090b140ed3af0618ef824929a91c05be82917d6f680fecc91aee",
+   "text_sha256": "843622f14fa537bb83c21a97816422daa5dfb99d71060497567be7360d2f4aab",
    "effects": [
     {
      "type": "save",
@@ -625,6 +625,7 @@
       },
       {
        "type": "healing_reduction",
+       "amount": "none",
        "applies_to": "target",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:57"
@@ -669,7 +670,7 @@
    "cost": [],
    "activation": {
     "economy": "action",
-    "trigger": "when you hit a creature with Withering Hand",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
@@ -719,18 +720,6 @@
         "necrotic"
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:31"
-      },
-      {
-       "type": "healing_reduction",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "pb",
-       "on": "healing the target receives",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:31",
-       "once_per_turn": true,
-       "modifier_once": "TAL_DEATH_WITHERING_HAND:healing",
-       "modifier_once_period": "turn"
       }
      ],
      "on_miss": [],
@@ -810,38 +799,6 @@
      "flat": 0,
      "formula": "pb",
      "type": "temp_hp"
-    },
-    {
-     "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:36",
-     "on": "saving throws against Frightened",
-     "roll_target": {
-      "abilities": [],
-      "against": [
-       "frightened"
-      ],
-      "kind": "save",
-      "next": false,
-      "preview": {
-       "group": "saving throws against frightened",
-       "kind": "save"
-      }
-     },
-     "type": "advantage"
-    },
-    {
-     "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:36",
-     "on": "checks made to appear spiritually pure unless you suppress all visible signs",
-     "roll_target": {
-      "inside": {
-       "exclude": true
-      },
-      "kind": null
-     },
-     "type": "disadvantage"
     }
    ],
    "activation": {
@@ -1086,7 +1043,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#borrow_the_monster_s_shape": {
-   "text_sha256": "0d0ab2dfe3f388fc6a876f29e6f53a000f4835ae3e4558c8ead0db084f2d8b25",
+   "text_sha256": "86970e8098d52602e8c0c6f7424bd4a6a7691079a64a02f47aba79ee0776423f",
    "effects": [],
    "activation": {
     "economy": "passive",

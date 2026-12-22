@@ -1137,7 +1137,7 @@
    "target": null
   },
   "tianxia.talent.force.force_mantle_anchored_passage_rising_step#anchored_passage": {
-   "text_sha256": "f975134eef2759ca445040adba8d67b60c7108e7b9aea5a7c668519be0787662",
+   "text_sha256": "e3e716298f53b12c3efbef9b71a05cd8e660abfdb6fc05d6ddcc3be862656c52",
    "effects": [],
    "options": null,
    "modifier": null,
@@ -1421,7 +1421,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.force.compression_field_pressure_pin_force_wall#force_wall": {
-   "text_sha256": "69ec07aa5a89d6c53720b40ef3bfa61fb1646c61bcde7eb0a23beded64cd9fc5",
+   "text_sha256": "769542e7d9384d29818124b902fba0f59cb40c22e2387a6e34d09fa6305c5fbf",
    "effects": [
     {
      "type": "force_geometry",
@@ -1472,7 +1472,7 @@
    "target": null
   },
   "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#heaven_crushing_palm": {
-   "text_sha256": "2de18bb30f031e08820988e2bb217e8ee8e443da44fc5ac12ccbf14d24241fa9",
+   "text_sha256": "fd19814321df7311b670eaadf6607c12d009d993571d8586cccdd4cb034e0270",
    "effects": [
     {
      "type": "save",
@@ -1648,7 +1648,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#kinetic_reservoir": {
-   "text_sha256": "f0c3ae5708d683ee2e33572e14ed922e228fbf3627208f182646a5dd5782acbb",
+   "text_sha256": "09a59ff6b9f11cda1cc5d6868b4c7f527c7fa0f5823052ca26b2305e5bdc293e",
    "effects": [],
    "options": null,
    "modifier": null,
@@ -1671,7 +1671,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.force.compression_field_pressure_pin_force_wall#pressure_pin": {
-   "text_sha256": "69ec07aa5a89d6c53720b40ef3bfa61fb1646c61bcde7eb0a23beded64cd9fc5",
+   "text_sha256": "e8c2c77f613e1add26c16d06e87138c90124d1852b9c1281add46e3b0514a3b8",
    "effects": [
     {
      "type": "save",
@@ -1748,7 +1748,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#rebounding_passage": {
-   "text_sha256": "f0c3ae5708d683ee2e33572e14ed922e228fbf3627208f182646a5dd5782acbb",
+   "text_sha256": "64873ea7d8405cd2d2d140eda5d3b2eb5b0c3769b83ae38fd534920676d761f9",
    "effects": [
     {
      "type": "movement",
@@ -1819,35 +1819,12 @@
       {
        "type": "forced_movement",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 5,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:61",
-       "origin": "model"
-      },
-      {
-       "type": "forced_movement",
-       "applies_to": "attacker",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 5,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:61",
-       "origin": "model_v2"
+       "flat": 10,
+       "distance_ft": 10,
+       "direction": "away"
       }
      ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:61",
-     "origin": "parser"
+     "on_success": []
     }
    ],
    "options": null,
@@ -1894,16 +1871,16 @@
       ],
       [
        5,
-       10,
+       9,
        15
       ],
       [
-       11,
-       16,
+       10,
+       14,
        20
       ],
       [
-       17,
+       15,
        20,
        30
       ]
@@ -2048,7 +2025,7 @@
    "name": "Returning Impact *(Counter Augment — Rides Counterpressure)*"
   },
   "tianxia.talent.force.force_mantle_anchored_passage_rising_step#rising_step": {
-   "text_sha256": "f975134eef2759ca445040adba8d67b60c7108e7b9aea5a7c668519be0787662",
+   "text_sha256": "e383cafa8cad4b4f955e57344cf182d1e737ac1f4a6b86667c6f1b3649bd2cef",
    "effects": [
     {
      "type": "movement",
@@ -2328,7 +2305,7 @@
    "target": null
   },
   "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#ten_thousand_rebounds": {
-   "text_sha256": "2de18bb30f031e08820988e2bb217e8ee8e443da44fc5ac12ccbf14d24241fa9",
+   "text_sha256": "b686260e844d6f04624404da5602e7420fa6728be29c7841d07cf282060bd77b",
    "effects": [
     {
      "type": "force_arm_rebounds",
@@ -2430,22 +2407,7 @@
   },
   "tianxia.talent.monkey_style.trickster_reversals_stances#borrowed_treasure": {
    "text_sha256": "842658b0026abdb5748b406448596914094688c195ac3b7e4ef51b52b5e95b94",
-   "effects": [
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:68",
-     "origin": "model"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -2476,7 +2438,7 @@
    "target": null
   },
   "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#cloud_skipping_step": {
-   "text_sha256": "93769c1f3f118712cc4b9bc35042c92d8d27d39ab018d843c8a189d1a440d050",
+   "text_sha256": "df65a026e0ed8fb570f83181297961c77ec4f169c5b955eef67755d537537769",
    "effects": [],
    "options": null,
    "modifier": {
@@ -3003,7 +2965,7 @@
    "target": null
   },
   "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage": {
-   "text_sha256": "93769c1f3f118712cc4b9bc35042c92d8d27d39ab018d843c8a189d1a440d050",
+   "text_sha256": "84206c8ccd9f6b8298fe144fa8f99d7dacb4d6da3f43ee44b00b35ade042aef4",
    "effects": [
     {
      "type": "state",
@@ -3377,41 +3339,6 @@
     "concentration": true
    },
    "target": null
-  },
-  "tianxia.talent.shadow.core_shadow_arts#core_shadow_arts": {
-   "text_sha256": "202363b71c82837fd6433c5c6cbdfb8b6ca671b4326822ff049a8382b3f29e2e",
-   "effects": [],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "special",
-    "feet": null,
-    "text": "1 mile"
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 5,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.shadow.core_shadow_arts#seize_the_second_body": {
    "text_sha256": "6167b4f90bc500dc6ccedf9c70eca98ea7eb7afa1a27873abd3ea7c29edacb14",
@@ -4496,36 +4423,7 @@
     "group": "Domain",
     "precondition": "",
     "add_range_ft": 60,
-    "effects": [
-     {
-      "type": "condition",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "prone",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:127",
-      "origin": "model_v2"
-     },
-     {
-      "type": "reaction_denied",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:127",
-      "origin": "model_v2"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "action",
@@ -4570,7 +4468,7 @@
      "damage_types": [],
      "ability": "none",
      "condition": "none",
-     "distance_ft": 20,
+     "distance_ft": 30,
      "on": "",
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:92",
@@ -5148,14 +5046,6 @@
        "duration": "until_start_of_your_next_turn",
        "menu": "thousand_symptoms",
        "option": "Poisoned"
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "frightened",
-       "duration": "until_start_of_your_next_turn",
-       "menu": "thousand_symptoms",
-       "option": "Frightened"
       }
      ],
      "on_success": [
@@ -5241,15 +5131,6 @@
        "duration": "until_start_of_your_next_turn",
        "menu": "thousand_symptoms",
        "option": "Poisoned",
-       "menu_success": true
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "frightened",
-       "duration": "until_start_of_your_next_turn",
-       "menu": "thousand_symptoms",
-       "option": "Frightened",
        "menu_success": true
       }
      ],
@@ -5780,19 +5661,6 @@
          }
         },
         {
-         "type": "ac_bonus",
-         "applies_to": "target",
-         "flat": 1,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "concentration",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91"
-        },
-        {
          "type": "remove_condition",
          "applies_to": "target",
          "condition": "frightened"
@@ -5994,6 +5862,12 @@
        },
        "dice_by_cl": [
         [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
          5,
          10,
          1,
@@ -6034,6 +5908,12 @@
        },
        "dice_by_cl": [
         [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
          5,
          10,
          1,
@@ -6069,8 +5949,8 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "touch",
-    "feet": 5
+    "kind": "feet",
+    "feet": 30
    },
    "area": null,
    "cost": [
@@ -6086,7 +5966,7 @@
    "duration": {
     "kind": "minutes",
     "amount": 1,
-    "concentration": true
+    "concentration": false
    },
    "target": null
   },
@@ -6210,93 +6090,6 @@
     "concentration": false
    },
    "target": null
-  },
-  "tianxia.talent.radiance.halo_of_the_merciful_sovereign": {
-   "text_sha256": "9d8756c14ae0a1d01f2aea729ad4ff8665f0b1f3200e63291c3600e89d749ee5",
-   "effects": [
-    {
-     "type": "condition",
-     "condition": "merciful_halo",
-     "applies_to": "target",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:91"
-    },
-    {
-     "type": "resistance",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "necrotic"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:91",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "charmed",
-       "frightened"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saving throws against charmed, frightened, possession, and corruption"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throws against Charmed, Frightened, possession, and corruption",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:91",
-     "origin": "model_v2"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 30
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 4,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": true
-   },
-   "target": {
-    "text": "One willing creature"
-   },
-   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.heavenly_radiance": {
    "text_sha256": "c3451878c5faf35d4dc136531571fee72d2850eace644d5a3d4c78b409909b13",
@@ -6924,7 +6717,43 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.shadow.core_shadow_arts#long_road_between_lanterns": {
+   "text_sha256": "53d01725289f5a1a934442bd6063e048c3ddfec645573b7c895f59ea255ffa0e",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "special",
+    "feet": null,
+    "text": "1 mile"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "coverage": "CORE_WITH_RIDERS"
   }
  }
 }

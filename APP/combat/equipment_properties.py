@@ -35,7 +35,7 @@ _PIECES_PER_UNIT = {
 _SPENT_PREFIX = "_round_ammunition_spent:"
 _THROWN_SPENT_PREFIX = "_round_thrown_spent:"
 _ZERO_STACK_SEPARATOR = "\x1f"
-_CEASELESS = "TAL_BARRAGE_CEASELESS_AMMUNITION"
+_CEASELESS = "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal#ceaseless_ammunition"
 _PROJECTILES = "spend_projectiles"
 _THROWN = re.compile(r"\bThrown\b")
 

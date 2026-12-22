@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # One kind of area with two talents that change it (so Shape has more than one option), an augment on that same
 # technique, and a second kind of area with its own shape -- three independent stored choices in one draft.
 TALENTS = ['DARK_BASE_DARKNESS', 'TAL_DARK_NUMBING_DARKNESS', 'tianxia.talent.dark.pure_darkness_pitch_black', 'TAL_DARK_THICK_DARKNESS',
-           'TAL_DARK_PERSISTENT_DARKNESS', 'FLOWERS_BASE_FRAGRANCE']
+           'TAL_DARK_PERSISTENT_DARKNESS', 'FLOWERS_BASE_FRAGRANCE', 'TAL_FLOWERS_FRAGRANT_VEIL']
 NUMBING = 'Shape Darkness: Numbing Darkness'
 PERSISTENT = 'Augment Darkness: Persistent Darkness'
 FRAGRANT = 'Shape Fragrance: Fragrant Veil'

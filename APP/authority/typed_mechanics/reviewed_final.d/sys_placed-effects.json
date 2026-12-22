@@ -170,25 +170,6 @@
    },
    "automation_coverage": "FULL"
   },
-  "tianxia.talent.trap.core_rigging_arts#core_rigging_arts": {
-   "text_sha256": "bfe1b4fae54a4925bc93d795a22f204533613b75817014837dbc91fc05457168",
-   "modifier": null,
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "modifies": null,
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When one of your traps is disarmed or destroyed"
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "FULL"
-  },
   "tianxia.talent.trap.noose_snare": {
    "text_sha256": "e348bfe8453e7514bd24d006fef7d2cfa7bd2ebd5e7ec7e24071f1141e95b6a5",
    "modifier": null,
@@ -563,7 +544,7 @@
    }
   },
   "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#traveling_garden": {
-   "text_sha256": "225ccd0215c0957ca92b36ee97b340b6b4f7d64889dd719b2f787d5158121b15",
+   "text_sha256": "a0a5e125c9362c3bc0e321904d789481e4e0f1d779a682f526923b69f7a31768",
    "modifier": null,
    "effects": [],
    "activation": {
@@ -881,44 +862,6 @@
     "concentration": false
    },
    "target": null
-  },
-  "tianxia.talent.puppetry.sovereign_marionette_arts#sovereign_marionette_arts": {
-   "text_sha256": "5647814e9b1aa7c783853eddf7706d88a3f0aed6ad592561176688ad0fd40551",
-   "modifier": null,
-   "effects": [
-    {
-     "type": "hold_at_1hp",
-     "applies_to": "self",
-     "keep": 1
-    },
-    {
-     "type": "vessel_spare"
-    }
-   ],
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 8,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": "once_per_long_rest",
-   "activation": {
-    "economy": "passive",
-    "trigger": "When you would be reduced to 0 Hit Points while you have an active puppet vessel within control range",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger_reading": {
-     "kind": "drop_to_zero"
-    }
-   },
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
   },
   "TAL_ILLUSION_CREATE_FIGMENT": {
    "text_sha256": "082bcb0a2ff367cdad69bebce323e5a36f2d42cc92c00c308e0c35c76595cca3",
@@ -1334,6 +1277,63 @@
     "concentration": false,
     "kind": "minutes"
    }
+  },
+  "tianxia.talent.puppetry.sovereign_marionette_arts#heaven_s_spare_body": {
+   "text_sha256": "fc030ec5099eecd22faf60a2c979479847e9702381f4819e084e71473abcf7b0",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "hold_at_1hp",
+     "applies_to": "self",
+     "keep": 1
+    },
+    {
+     "type": "vessel_spare"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 8,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you would be reduced to 0 Hit Points while you have an active puppet vessel within control range",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "drop_to_zero"
+    }
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.trap.core_rigging_arts#interlocking_lattice": {
+   "text_sha256": "e427ab4a8a7433bd00c7a6c82fb302fbcbc4f3a6abe3a27618c569b310a1f67e",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When one of your traps is disarmed or destroyed"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

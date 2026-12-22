@@ -57,14 +57,10 @@ def _either(*ways):
 HOOK_WAYS = [[_part("cp", 2)], [_part("stamina", 2)], [_part("martial_focus", 1), _part("cp", 1)], [_part("martial_focus", 1), _part("stamina", 1)]]
 EITHER = [[_part("cp", 1)], [_part("martial_focus", 1)]]
 OR_BETWEEN_POOLS = {  # the modifiers with only one flag (extra_cp, or Martial Focus) whose text prints an "or" between the ways to pay
-    "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage": _either(("stamina", 1), ("cp", 1)),
-    "tianxia.talent.monkey_style.core_monkey_mastery#heaven_bridge_swing": _either(("stamina", 2), ("cp", 2)),
     "tianxia.talent.sound.body_resonance_strike_body_refining_or_gm_approval_1_stamina_cp_on_melee_unarmed_hit": _either(("stamina", 1), ("cp", 1)),
-    "TAL_SOUND_THUNDER_MERIDIAN_STRIKE": _either(("stamina", 2), ("cp", 2)),
     "tianxia.talent.spear.charges_nets_spear_light#army_breaking_thrust": _either(("cp", 2), ("martial_focus", 1)),
     "tianxia.talent.spear.pinning_strike_1_turn_on_spear_hit_1_resource_or_focus": _either(("cp", 1), ("martial_focus", 1)),
     "tianxia.talent.sword.severing_flying_formations_sword_step#life_severing_sword": _either(("cp", 2), ("stamina", 2)),
-    "TAL_VOID_HOLLOW_REBUKE": _either(("cp", 1), ("stamina", 1)),
     "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike": _either(("cp", 2), ("stamina", 2)),
     "tianxia.talent.gravity.weight_arts_counters#shared_weight": _either(("cp", 1), ("stamina", 1)),
     "tianxia.talent.gravity.weight_arts#weight_borrowing_throw": _either(("cp", 1), ("stamina", 1)),
@@ -213,7 +209,7 @@ def test_the_parser_attaches_the_alternatives_only_when_the_text_prints_an_or():
 
 
 def test_the_modifiers_that_print_an_or_between_pools_carry_it_in_the_authority():
-    """Twelve modifiers with a single flag print "N Stamina or N CP" / "N Spear Resource or expend Martial Focus".
+    """Eight modifiers with a single flag print "N Stamina or N CP" / "N Spear Resource or expend Martial Focus".
     The authority is built from the typing texts (tools/build_typed_mechanics_authority.py), which still carry the
     printed cost shapes this reader understands, so each of these typed rows carries its alternatives in ``cost``.
     Display text is Bible prose now and is no longer the parser's input, so no sweep runs over it."""
@@ -287,7 +283,7 @@ def test_each_way_to_pay_hook_the_giants_knee_spends_that_way_only(name, spent):
 def test_a_successful_save_takes_the_same_payment():
     engine = _engine(_hook_bundle(dc=PASS), foe_large=True)
     lost, _, foe_modifiers = _pay(engine, HOOK + " (2 Stamina)")
-    assert lost == {"stamina": 2} and ("speed_ft", -10) in foe_modifiers and ("speed_halved", 1) not in foe_modifiers
+    assert lost == {"stamina": 2} and not foe_modifiers
 
 
 @pytest.mark.parametrize("held,legal", [

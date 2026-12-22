@@ -16,7 +16,8 @@
      "applies_to": "creatures_in_area",
      "distance_ft": 10,
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:32"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:32",
+     "obscured": "light"
     }
    ],
    "activation": {
@@ -230,7 +231,7 @@
      "dice": {
       "count": 1,
       "count_formula": null,
-      "sides": 6,
+      "sides": 8,
       "bonus": null,
       "bonus_formula": null
      },
@@ -239,25 +240,25 @@
        1,
        4,
        1,
-       6
+       8
       ],
       [
        5,
        10,
        2,
-       6
+       8
       ],
       [
        11,
        16,
        3,
-       6
+       8
       ],
       [
        17,
        20,
        4,
-       6
+       8
       ]
      ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:57"

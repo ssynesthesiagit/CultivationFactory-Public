@@ -18,6 +18,7 @@ import pytest
 
 APP = Path(__file__).resolve().parents[1]
 
+from combat.status_text import printed_excerpt  # noqa: E402
 from tests.auto_support import ME, fight  # noqa: E402
 
 BITTER_TRACE = "tianxia.talent.poison.bitter_trace"
@@ -49,7 +50,8 @@ def test_a_paid_replacement_button_prints_its_real_resource_cost():
     row, text = _variant_row(engine, "Mend the Pulse")
     assert row["costs"] == [["resource:core.qi", 2]]
     cost_line = next(line for line in text.splitlines() if line.startswith("Cost:"))
-    assert cost_line == "Cost: one Action and 2 Qi. Greater Mend rides on Mend the Pulse: together they spend your Action."
+    assert cost_line == "Cost: one Action and 2 Qi."
+    assert "Greater Mend rides on Mend the Pulse: together they spend your Action." in text
 
 
 def test_a_free_replacement_still_reads_as_free_rather_than_inventing_a_price():
@@ -116,13 +118,12 @@ def test_a_healing_replacement_is_not_explained_as_a_lost_failed_save(talent):
     given it", which wrapped four real healing abilities in a false explanation (finding 3).
     """
     _, engine, _, _ = fight(talent)
-    _, text = _variant_row(engine, "Mend the Pulse")
+    row, text = _variant_row(engine, "Mend the Pulse")
     assert "failed save" not in text.lower()
-    # It must still say what is given up and what the choice does instead.
-    assert "You give up the effect it normally has:" in text
-    assert "Instead," in text or "What this choice does instead:" in text
-    # And the printed rules for the augment still travel with the button.
-    assert "Mend" in text
+    assert "This is Mend the Pulse with part of what it normally does replaced." in text
+    # The talent's own printed rules say what the choice does instead.
+    modifier = row["parameters"]["typed"]["modifier"]
+    assert printed_excerpt(modifier["id"], modifier["name"]) in text
 
 
 # ------------------------------------- an already-saved fight keeps the wording it was saved with

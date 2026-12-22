@@ -233,7 +233,7 @@ def preserve_transformed_payload_scopes(area, original_effects, transformed_effe
     return {**area, "printed_recipient_seal": {**seal, "payload_scopes": scopes}}
 
 
-def printed_recipient_seal(effects, text, area, source_id=None):
+def printed_recipient_seal(effects, text, area, source_id=None, *, reviewed=False):
     """Build-time seal of a harmful area's printed recipient permission.
 
     The authority builder reads the printed text once and stores this dict on
@@ -246,14 +246,16 @@ def printed_recipient_seal(effects, text, area, source_id=None):
     does not describe is not sealed from a sibling's clause, and an area whose
     harm the print does not describe at all carries no seal (there is no printed
     permission to freeze, and a seal taken from other rows would be stale).
+    The rows of a ``reviewed`` mechanic were typed from the print, so the print describes them.
     """
     if not area or not area.get("size_ft"):
         return None
     policies, _roots = _payload_scopes(effects, text or "", {}, source_id=source_id)
     if not policies:
         return None  # no harmful payload: nothing to seal
-    if not any(_payload_described(row, text or "") for row in effects or ()
-               if isinstance(row, dict) and _harmful(row, source_id=source_id)):
+    if not reviewed and not any(
+            _payload_described(row, text or "") for row in effects or ()
+            if isinstance(row, dict) and _harmful(row, source_id=source_id)):
         return None  # the print describes no harm here: no printed permission to seal
     phrase = _harmful_recipient_phrase(effects, text or "", source_id)
     other = bool(re.search(
@@ -281,7 +283,8 @@ def seal_mechanic_areas(mechanic, text):
         if not isinstance(area, dict):
             continue
         area = {key: value for key, value in area.items() if key != "printed_recipient_seal"}
-        seal = printed_recipient_seal(tree.get("effects") or [], text or "", area, mechanic.get("mechanic_id"))
+        seal = printed_recipient_seal(tree.get("effects") or [], text or "", area, mechanic.get("mechanic_id"),
+                                      reviewed=mechanic.get("typing_status") == "reviewed_final")
         tree["area"] = {**area, "printed_recipient_seal": seal} if seal is not None else area
 
 

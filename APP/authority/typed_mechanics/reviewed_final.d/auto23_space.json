@@ -9,13 +9,6 @@
      "type": "teleport",
      "applies_to": "self",
      "distance_ft": 15,
-     "distance_ft_by_cl": [
-      [
-       15,
-       20,
-       15
-      ]
-     ],
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:67",
      "origin": "reviewed"
@@ -63,13 +56,6 @@
        "unsafe_on_failure_margin": 5,
        "unsafe_destination_requires_gm": true,
        "distance_ft": 20,
-       "distance_ft_by_cl": [
-        [
-         15,
-         20,
-         30
-        ]
-       ],
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:70",
        "origin": "reviewed"

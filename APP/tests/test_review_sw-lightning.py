@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from combat import typed_executor as te, typed_reactions as tr, zones
+from combat import flight, typed_executor as te, typed_reactions as tr, zones
 from combat.factory_compiler import compile_character
 from tests.generic_reactions_support import FOE
 from combat.gate2_runtime_models import ActionIntent, ZoneState
@@ -75,15 +75,6 @@ def _damage(engine):
     return [r.expression.removesuffix('+0') for r in _rolls(engine,'DAMAGE:')]
 
 
-def _metal_hit_this_turn(engine, me, foe, amount=5):
-    """Record the DAMAGE_COMMITTED event the engine emits for a real Metal hit on the foe."""
-    engine._append_event('DAMAGE_COMMITTED', T+'NEEDLE_FLICK', actor_id=me.entity_id,
-                         target_ids=(foe.entity_id,),
-                         payload={'rolled_or_pending_damage':amount,'reduced_to':amount,
-                                  'temporary_hp_absorbed':0,'hp_damage':amount,
-                                  'damage_type':'Piercing','remaining_hp':foe.current_hp})
-
-
 def _conditions(actor,name):
     return [c for c in actor.conditions.values() if c.condition_id == 'condition:typed.'+name]
 
@@ -100,13 +91,9 @@ def _conditions(actor,name):
     (M+'MAGMA_GLOB','Magma Glob',5,'2d10+2'),
     (M+'MAGMA_GLOB','Magma Glob',11,'3d10+2'),
     (M+'MAGMA_GLOB','Magma Glob',17,'4d10+2'),
-    ('tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain','Obsidian Rain',10,'8d8'),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain','Obsidian Rain',10,'10d8'),
     ('tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain','Obsidian Rain',17,'10d8'),
     ('tianxia.talent.metal.sovereign_metal_techniques#heaven_piercing_nail','Heaven-Piercing Nail',15,'12d10'),
-    # Bible 46_metal.md:65 prints one flat 3d8 Slashing at every CL (no CL table on this
-    # technique), so both rows pin the same dice rather than a 2d8 -> 3d8 bracket.
-    ('tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud','Iron Filings Cloud',5,'3d8'),
-    ('tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud','Iron Filings Cloud',10,'3d8'),
     (T+'NEEDLE_FLICK','Needle Flick',1,'1d8+2'),
     (T+'NEEDLE_FLICK','Needle Flick',5,'2d8+2'),
     (T+'NEEDLE_FLICK','Needle Flick',15,'4d8+2'),
@@ -132,6 +119,7 @@ ZONES=[
     ('tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption','World-Breaking Eruption',['8d8','5d8']),
     ('tianxia.talent.magma.sea_of_molten_heaven','Sea of Molten Heaven',['8d10','8d10']),
     ('tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades','Domain of Ten Thousand Blades',['5d8']),
+    ('tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud','Iron Filings Cloud',['3d8']),
 ]
 
 
@@ -202,7 +190,7 @@ def test_prison_damage_waits_and_stops_after_its_shared_repeat_save(slug,prefix,
     assert _conditions(foe,'restrained') and foe.current_hp==2000
     engine.end_turn()
     assert _damage(engine)==dice
-    foe.saving_throws['DEX']=100
+    foe.saving_throws.update(STR=100,DEX=100)
     engine.end_turn();engine.end_turn()
     assert not _conditions(foe,'restrained') and _damage(engine)==dice
 
@@ -230,23 +218,19 @@ def test_slag_grasp_uses_the_targets_better_save():
 
 
 @pytest.mark.parametrize('slug,prefix',[
-    ('tianxia.talent.magma.core_volcanic_cataclysms#lava_beast','Lava Beast'),('MANTLE_DRAGON_EMERGES','Mantle Dragon Emerges'),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#lava_beast','Lava Beast'),('tianxia.talent.magma.sovereign_mantle_techniques#mantle_dragon_emerges','Mantle Dragon Emerges'),
 ])
 def test_summoning_does_not_attack_or_buff_a_combatant(slug,prefix):
-    _,engine,me,foe=_fight(slug if slug.startswith('tianxia.') else M+slug)
+    _,engine,me,foe=_fight(slug)
     ally=_ally(engine,me)
     _cast(engine,prefix)
     assert foe.current_hp==2000 and not _damage(engine)
     assert not any(m.target_field in ('armor_class','damage_immunity','damage_resistance') for a in (me,foe,ally) for m in a.modifiers.values())
 
 
-@pytest.mark.parametrize('key,prefix',[
-    ('tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart','Blackglass Rampart'),
-    ('tianxia.talent.magma.volcanic_control_siege_arts#furnace_mantle','Furnace Mantle'),
-])
-def test_conditional_damage_does_not_fire_at_cast(key,prefix):
-    _,engine,me,foe=_fight(key)
-    _cast(engine,prefix)
+def test_blackglass_rampart_does_not_damage_at_cast():
+    _,engine,me,foe=_fight('tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart')
+    _cast(engine,'Blackglass Rampart')
     assert foe.current_hp==2000 and not _damage(engine)
 
 
@@ -257,7 +241,7 @@ def test_formation_extinguishing_edict_suppresses_the_area_on_a_lightning_check(
     # general suppress_area row (combat/area_safety.py, Lattice Unraveling's form): aimed
     # at a square, offered only where a suppressible area stands there, checked against
     # that area's save DC. This replaces its old row in
-    # test_conditional_damage_does_not_fire_at_cast above, whose premise was a
+    # test_blackglass_rampart_does_not_damage_at_cast above, whose premise was a
     # creature-aimed cast; the success-by-5 connected damage stays a GM rider and must
     # still not fire at cast.
     # ENGPUSH240F1: the planted area is named a Domain on purpose -- the printed Target
@@ -309,19 +293,10 @@ def test_flash_step_sets_thirty_feet_of_opportunity_free_movement():
     assert te.teleport_reach(engine,me,action)==40
 
 
-def test_lightning_chains_does_not_damage_the_first_target_twice():
+def test_lightning_chains_damages_and_restrains_its_target():
     _,engine,me,foe=_fight('tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_chains')
-    second=foe.model_copy(deep=True,update={'entity_id':'actor:review.second','modifiers':{},'conditions':{},
-        'position':foe.position.model_copy(update={'x':6})})
-    engine.state.actors[second.entity_id]=second
-    engine.typed_actor_ids.add(second.entity_id)
-    engine.typed_reaction_rows[second.entity_id]=[]
-    _mark(engine,foe,'Charged')
-    _cast(engine,'Lightning Lash','Lightning Chains',target_id=foe.entity_id)
-    assert _damage(engine)==['4d8+2','1d8+2']
-    hits=[e.target_ids for e in engine.events if e.event_type=='DAMAGE_COMMITTED']
-    assert hits==[(foe.entity_id,),(second.entity_id,)]
-    assert len(_rolls(engine,'SAVE:'))==1
+    _cast(engine,'Lightning Chains',target_id=foe.entity_id)
+    assert _damage(engine)==['2d8+2'] and _conditions(foe,'restrained')
 
 
 def test_spirit_circuit_success_places_charge():
@@ -358,11 +333,12 @@ def test_thunderclap_deafens_only_from_foundation(cl,deafened):
     assert bool(_conditions(foe,'deafened'))==deafened
 
 
-def test_true_mantle_adds_twenty_speed_without_instant_movement():
-    _,engine,me,foe=_fight('tianxia.talent.lightning.core_circuit_storm_techniques#true_lightning_god_mantle',extra=('tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body',))
+def test_true_mantle_grants_flight_without_land_speed_or_instant_movement():
+    _,engine,me,foe=_fight('tianxia.talent.lightning.core_circuit_storm_techniques#true_lightning_god_mantle')
     movement=me.movement_remaining_ft
-    _cast(engine,'Lightning-God Body','True Lightning-God Mantle')
-    assert engine._effective_speed(me)==me.speed_ft+15
+    _cast(engine,'True Lightning-God Mantle')
+    assert flight.profile(engine,me).speed_ft==45
+    assert engine._effective_speed(me)==me.speed_ft
     assert me.movement_remaining_ft==movement
 
 
@@ -383,7 +359,7 @@ def test_body_becomes_thunder_does_not_damage_its_user():
 
 
 @pytest.mark.parametrize('slug,cl,expected',[
-    ('BELL_METAL_COUNTER',5,'2d8+2'),('IRON_SKIN_MOMENT',1,2),('IRON_SKIN_MOMENT',10,4),
+    ('BELL_METAL_COUNTER',5,'2d8+2'),('IRON_SKIN_MOMENT',1,4),('IRON_SKIN_MOMENT',10,4),
 ])
 def test_metal_reactions_reduce_incoming_damage(slug,cl,expected):
     key={'BELL_METAL_COUNTER':'tianxia.talent.metal.control_magnetism_resonance_arts#bell_metal_counter',
@@ -402,24 +378,17 @@ def test_metal_reactions_reduce_incoming_damage(slug,cl,expected):
 
 
 @pytest.mark.parametrize('bloodied',[False,True])
-def test_white_tiger_glance_disadvantage_requires_bloodied(bloodied):
+def test_white_tiger_glance_advantage_requires_bloodied(bloodied):
     _,engine,me,foe=_fight('tianxia.talent.metal.white_tiger_glance_bonus_action_30_ft_1_cp')
     if bloodied:foe.current_hp=800
-    # Glance's printed prerequisite: the target must be one the owner damaged with a Metal
-    # attack or technique this turn (AUTO122 gate). Record that Metal hit before casting.
-    _metal_hit_this_turn(engine,me,foe)
-    _cast(engine,'White Tiger Glance')
-    penalties=[m for m in foe.modifiers.values() if 'attack' in m.target_field and str(m.value)=='DISADVANTAGE']
-    assert bool(penalties)==bloodied
+    _cast(engine,'White Tiger Glance',target_id=foe.entity_id)
+    gains=[m for m in me.modifiers.values() if 'attack' in m.target_field and str(m.value)=='ADVANTAGE']
+    assert bool(gains)==bloodied
 
 
-@pytest.mark.parametrize('hp,dc,fear,no_heal',[(2000,50,False,False),(800,50,True,True),(800,-50,False,True)])
-def test_killing_star_saves_only_when_bloodied_after_damage(hp,dc,fear,no_heal):
-    _,engine,me,foe=_fight('tianxia.talent.metal.sovereign_metal_techniques#white_tiger_killing_star',dc=dc)
+@pytest.mark.parametrize('hp,extra',[(2000,[]),(800,['4d10'])])
+def test_killing_star_extra_damage_requires_bloodied(hp,extra):
+    _,engine,me,foe=_fight('tianxia.talent.metal.sovereign_metal_techniques#white_tiger_killing_star')
     foe.current_hp=hp
     _cast(engine,'White Tiger Killing Star')
-    assert bool(_conditions(foe,'frightened'))==fear
-    before=foe.current_hp
-    action=next(iter(engine.action_catalog.values()))
-    te.block_healing(te.Context(engine,me,action,None,{'numbers':{}},[foe],foe,{}),{'type':'healing','applies_to':'target','flat':20})
-    assert foe.current_hp-before==(0 if no_heal else 20)
+    assert _damage(engine)==['13d10']+extra

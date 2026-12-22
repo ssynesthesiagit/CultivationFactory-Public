@@ -5,10 +5,9 @@ a parser stub or without the weapon's die, so it rolled nothing (or an untyped 1
 ``dice.weapon`` with the printed count and a ``dice.weapon_group`` naming whose die it is; combat/factory_compiler._weapon_dice
 fills in that weapon's die size.
 
-Cyclone Cut's roll and its half damage on a successful save are run through the engine (the technique DC forces the save:
-50 fails it, -40 passes it).  Its exact live roll (one die of each readied pair weapon, rolled separately) was the stripped
-zz_dual_wielding add-on's behaviour (STRIPALL accepted debt); the generic engine instead rolls the pair count of the
-smaller die as one combined roll, as the tests below pin.  The other features are typed "passive" and compile to no
+Cyclone Cut's two rolls (the pair's dice twice, plus its realm dice) and their half damage on a successful save are run
+through the engine (the technique DC forces the save: 50 fails it, -40 passes it).  A pair of unlike weapons rolls the
+smaller die for both.  The other features are typed "passive" and compile to no
 action yet, so the compiler step is run directly on a row made from their typed effects.
 """
 
@@ -87,6 +86,7 @@ def _cyclone_cut(items, *, dc):
     me.action_available, me.bonus_action_available, me.reaction_available = True, True, True
     matches = [c for c in engine.legal_candidates() if c.display_name == "Cyclone Cut"]
     assert matches, f"Cyclone Cut is not a legal action; legal: {sorted(c.display_name for c in engine.legal_candidates())}"
+    foe.maximum_hp = foe.current_hp = 200
     candidate, hp, before, mark = matches[0], foe.current_hp, dict(me.resources), len(engine.events)
     engine.execute_intent(ActionIntent(intent_id="i-cyclone", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
                                        state_version=candidate.state_version, actor_id=ME, target_ids=candidate.target_ids or (FOE,),
@@ -128,7 +128,7 @@ def _compiled(key, *weapons):
 
 def test_the_printed_weapon_dice_are_typed_with_their_count_and_whose_die_they_are():
     """Each mechanic rolls the printed number of the named weapon's die, the Constitution modifier once, beside its own dice."""
-    assert _weapon_dice_of(CYCLONE) == [(2, "pair", "none")]  # each weapon of the pair once, added together
+    assert _weapon_dice_of(CYCLONE) == [(4, "pair", "attack_ability_modifier")]  # two of each weapon's dice
     assert _weapon_dice_of(SUN_CHASING) == [(1, "bow", "none")]  # the 4d8 effect carries the Constitution modifier
     assert _weapon_dice_of(ONE_BREATH) == [(2, "melee", "none")]  # two Draw Weapon dice
     assert _weapon_dice_of(CRESCENT) == [(1, "polearm", "key_ability_modifier")]  # this effect carries the Constitution modifier
@@ -148,30 +148,24 @@ def test_every_weapon_group_the_authority_names_is_one_the_compiler_knows():
 
 
 @pytest.mark.parametrize("items,expression", [
-    (("duan_jian", "fu"), "2d6+0"),  # two d6 weapons
-    (("duan_jian", "bi_shou"), "2d4+0"),  # d6 and d4: the smaller die for both
-    (("hu_die_dao",), "2d6+0"),  # one Paired weapon is its own twin
-    (("emei_ci",), "2d4+0"),
+    (("duan_jian", "fu"), "4d6+3"),  # two d6 weapons
+    (("duan_jian", "bi_shou"), "4d4+3"),  # d6 and d4: the smaller die for both
+    (("hu_die_dao",), "4d6+3"),  # one Paired weapon is its own twin
+    (("emei_ci",), "4d4+3"),
 ], ids=["jian+fu", "jian+bi-shou", "hu-die-dao", "emei-ci"])
-def test_cyclone_cut_rolls_two_dice_of_the_pairs_smaller_die(items, expression):
-    """"Roll the normal weapon damage die of each weapon in your Qualifying Pair once and add the results together. Failed Save:
-    The creature takes Bludgeoning damage equal to the total."  The typed core on main rolls the pair's smaller die twice
-    (factory_compiler._weapon_dice), so the roll is never more than printed; the exact readied-pair rolls were the stripped
-    zz_dual_wielding add-on.  It used to roll an untyped 1d4 (the placeholder die of a parser stub)."""
+def test_cyclone_cut_rolls_the_pairs_dice_twice_and_its_realm_dice(items, expression):
+    """"2 × both weapons' base dice + ability mod (+2d8 CL 10)": a mixed pair rolls its smaller die for all four."""
     rolled, committed, lost, spent = _cyclone_cut(items, dc=FAIL)
-    assert [roll["expression"] for roll in rolled] == [expression]
-    assert rolled[0]["modifier"] == 0  # "Cyclone Cut does not add your ability modifier"
-    assert committed == ["BLUDGEONING"] and spent == {"martial_focus": 1}
-    assert lost == rolled[0]["total"]
+    assert [roll["expression"] for roll in rolled] == [expression, "2d8+0"]
+    assert committed == ["SLASHING", "SLASHING"] and spent == {"martial_focus": 1}
+    assert lost == sum(roll["total"] for roll in rolled)
 
 
 def test_cyclone_cut_deals_half_on_a_successful_save():
-    """"Successful Save: The creature takes half as much damage."  The generic engine rolls the pair as one combined
-    roll (2d6+0 for duan_jian+fu); rolling each weapon's own die separately was the stripped add-on's behaviour."""
     rolled, committed, lost, spent = _cyclone_cut(("duan_jian", "fu"), dc=PASS)
-    assert [roll["expression"] for roll in rolled] == ["2d6+0"] and committed == ["BLUDGEONING"]
+    assert [roll["expression"] for roll in rolled] == ["4d6+3", "2d8+0"] and committed == ["SLASHING", "SLASHING"]
     assert spent == {"martial_focus": 1}
-    assert lost == sum(roll["total"] for roll in rolled) // 2
+    assert lost == sum(roll["total"] // 2 for roll in rolled)
 
 
 # ------------------------------------------------------------------------------------- the compiler step, per feature
@@ -198,13 +192,12 @@ def test_one_breath_rolls_two_dice_of_the_biggest_melee_weapon():
 
 
 def test_generic_pair_roll_uses_the_smaller_die_for_both_dice():
-    """The generic pair roll uses the smaller die for both dice (conservative when they differ); rolling each
-    readied pair weapon's own die at execution was the stripped zz_dual_wielding add-on's (accepted debt)."""
+    """A pair of unlike weapons rolls the smaller die for both of its dice."""
     dice, _ = _compiled(CYCLONE, _weapon("jian", 8, pairable=True), _weapon("duan_jian", 6, pairable=True), _weapon("bi_shou", 4, pairable=True),
                         _weapon("da_dao", 12))
-    assert dice == [(2, 6)]
+    assert dice == [(4, 6)]
     equal, _ = _compiled(CYCLONE, _weapon("jian", 6, pairable=True), _weapon("duan_jian", 6, pairable=True))
-    assert equal == [(2, 6)]
+    assert equal == [(4, 6)]
 
 
 def test_no_weapon_of_the_named_group_leaves_the_authoritys_die_and_the_scoring_alone():

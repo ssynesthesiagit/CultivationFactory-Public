@@ -9,7 +9,7 @@
      "condition": "bloodied",
      "damage_types": [],
      "dice": {
-      "count": 1,
+      "count": 3,
       "sides": 8
      },
      "distance_ft": 0,
@@ -298,18 +298,18 @@
         ],
         [
          5,
-         10,
+         9,
          2,
          8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
          8
         ],
         [
-         17,
+         15,
          20,
          4,
          8
@@ -491,7 +491,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "ce83e3f3b5508fe6cdf161ab0f89f61715c88b6104aad714b00a8574eaea0cb9",
+   "text_sha256": "9a0caf88b99e58161f88ea36f71e607df529f1c2be0a3ba1abff675b43c1a651",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body#crystal_weather_script": {
@@ -588,7 +588,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "84af5f80f97ad438b4af84203634540bacc2800e5491111db793678ec832a467"
+   "text_sha256": "c685baff019c558f508dad48feaea3958bf0e4e5675ab0e8743f78d131382ac9"
   },
   "tianxia.talent.ice.frost_sheathed_guard_bonus_action_30_ft_1_min_1_cp": {
    "effects": [
@@ -797,71 +797,6 @@
    "target": null,
    "text_sha256": "a72768df8a25f349cb82597c11dae4f1bb560b88fea8d571a6de816b01a9133f"
   },
-  "TAL_ICE_RIME_MIRROR_SURFACE": {
-   "effects": [
-    {
-     "type": "zone",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 60,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:76",
-     "origin": "model_v2"
-    },
-    {
-     "type": "condition",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "deafened",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:76",
-     "origin": "model_v2",
-     "deferred": true
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 60
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": false
-   },
-   "target": {
-    "text": "One of your Lattice Spaces"
-   },
-   "text_sha256": "dddcbe4c66525cc00f78ad0733b1880452c27ea7128b74676161164a490330ce"
-  },
   "tianxia.talent.ice.shatter_bloom_ice_coffin#shatter_bloom": {
    "effects": [
     {
@@ -902,7 +837,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "0e415713a652b2ce74fe31a11a44382997b4559a7573b21d551432c7b96bb664",
+   "text_sha256": "1413c30fd3581a4d321a89f63266e92597aeb3019792d9e29ac5c4504f498575",
    "automation_coverage": "FULL"
   },
   "TAL_ICE_THE_WORLD_BECOMES_A_SINGLE_CRYSTAL": {
@@ -920,13 +855,6 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:126",
      "origin": "model_v2"
-    },
-    {
-     "type": "condition",
-     "condition": "prone",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:126",
-     "origin": "parser",
-     "deferred": true
     },
     {
      "type": "mark",
@@ -996,198 +924,6 @@
    "target": null,
    "text_sha256": "8e0a8c3debbecefea6c80706b2893b89925627345aa5a6015b1ba003a36f7a4a"
   },
-  "tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory": {
-   "effects": [
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
-     "duration": "until_end_of_your_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
-     "origin": "model_v2",
-     "difficult": "hostile",
-     "move_through": {
-      "min_ft": 10,
-      "inclusive": true,
-      "who": "hostile",
-      "effects": [
-       {
-        "type": "state",
-        "name": "icefall_free_shatter",
-        "applies_to": "self",
-        "duration": {
-         "kind": "until_end_of_your_next_turn"
-        },
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
-        "origin": "ICE1"
-       }
-      ]
-     }
-    },
-    {
-     "type": "state",
-     "name": "icefall_free_shatter",
-     "declares_only": true,
-     "duration": {
-      "kind": "until_end_of_your_next_turn"
-     },
-     "free_use": [
-      {
-       "of": [
-        "Shatter Space"
-       ],
-       "once": "round",
-       "costless": true,
-       "keep_economy": true
-      }
-     ],
-     "label": "World-Fang Icefall: Shatter Space against a creature that moved 10 feet in the area costs no Fracture Mark; still once per round.",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
-     "origin": "ICE1"
-    },
-    {
-     "type": "save",
-     "applies_to": "creatures_in_area",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "cold",
-        "piercing"
-       ],
-       "formula": "text:twice your key ability modifier",
-       "dice": {
-        "count": 2,
-        "sides": 8
-       },
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         2,
-         8
-        ],
-        [
-         5,
-         10,
-         4,
-         8
-        ],
-        [
-         11,
-         16,
-         6,
-         8
-        ],
-        [
-         17,
-         20,
-         8,
-         8
-        ]
-       ]
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "prone",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
-       "origin": "model_v2"
-      },
-      {
-       "type": "mark",
-       "mark": "Fracture Mark",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_removed"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
-       "origin": "structure"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "cold",
-        "piercing"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "model_v2"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 150
-   },
-   "area": {
-    "shape": "cylinder",
-    "size_ft": 30,
-    "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
-    "source": "text",
-    "height_ft": 60,
-    "affects": "all",
-    "includes_self": true,
-    "exclude_self": false,
-    "choose_targets": false
-   },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 6,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "until_end_of_your_next_turn",
-    "concentration": false
-   },
-   "target": null,
-   "text_sha256": "3bc2f3b0088d498757b5c98379a7f55ec4d235f7877842e65cf1dbd9b5fdbb11",
-   "automation_coverage": "FULL",
-   "notes": [
-    "Not typed in this row: Frozen Trajectory Seal (Reaction, 4 CP) (authority/bible/02_aspects_of_the_dao/36_ice.md:119).",
-    "Not typed in this row: Winter Palace Remembers the Intruder (authority/bible/02_aspects_of_the_dao/36_ice.md:120)."
-   ]
-  },
   "tianxia.talent.ice.tactical_reactions_lattice_manipulation#heaven_sealing_ice_script": {
    "effects": [
     {
@@ -1247,13 +983,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:62",
      "origin": "parser",
      "deferred": true
-    },
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "on": "the check unless you have heard that voice for at least 1 minute or the creature is currently within 60 feet and speaking",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:62",
-     "origin": "parser"
     }
    ],
    "options": null,
@@ -1385,177 +1114,34 @@
    "text_sha256": "a7e197cf4d3c945181f8e2b8317314ccc050f36ccff1bcff2f3532e93c5e54bf"
   },
   "tianxia.talent.illusion.false_obstruction_action_60_ft_10_ft_cube_conc_1_min_1_cp": {
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Lightly Obscured",
-     "effects": [
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61",
+     "origin": "model_v2",
+     "obscured": "light",
+     "inside": [
       {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 10,
-       "on": "",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61",
-       "origin": "model_v2",
-       "obscured": "light",
-       "inside": [
-        {
-         "id": "false_obstruction",
-         "who": "any",
-         "name": "False Obstruction",
-         "rule": {
-          "attacked_with_if_sight": "DISADVANTAGE"
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Heavily Obscured (1 extra CP, 2 CP in total)",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 10,
-       "on": "",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61",
-       "origin": "model_v2",
-       "obscured": "heavy",
-       "inside": [
-        {
-         "id": "false_obstruction",
-         "who": "any",
-         "name": "False Obstruction",
-         "rule": {
-          "attacked_with_if_sight": "DISADVANTAGE"
-         }
-        }
-       ]
-      },
-      {
-       "type": "spend_resource",
-       "applies_to": "self",
-       "flat": 1,
-       "formula": "none",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61"
-      }
-     ]
-    },
-    {
-     "label": "Muffled (1 extra CP, 2 CP in total)",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 10,
-       "on": "",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61",
-       "origin": "model_v2",
-       "obscured": "light",
-       "inside": [
-        {
-         "id": "false_obstruction",
-         "who": "any",
-         "name": "False Obstruction",
-         "rule": {
-          "attacked_with_if_sight": "DISADVANTAGE"
-         }
-        },
-        {
-         "id": "false_obstruction_muffle",
-         "who": "any",
-         "name": "Muffled obstruction",
-         "rule": {
-          "cant_hear": true
-         },
-         "reading": "Creatures entirely inside the area are Deafened to sounds outside the area."
-        }
-       ]
-      },
-      {
-       "type": "spend_resource",
-       "applies_to": "self",
-       "flat": 1,
-       "formula": "none",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61"
-      }
-     ]
-    },
-    {
-     "label": "Muffled and speech prevented (2 extra CP, 3 CP in total)",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 10,
-       "on": "",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61",
-       "origin": "model_v2",
-       "obscured": "light",
-       "inside": [
-        {
-         "id": "false_obstruction",
-         "who": "any",
-         "name": "False Obstruction",
-         "rule": {
-          "attacked_with_if_sight": "DISADVANTAGE"
-         }
-        },
-        {
-         "id": "false_obstruction_muffle",
-         "who": "any",
-         "name": "Muffled obstruction",
-         "rule": {
-          "cant_hear": true
-         },
-         "reading": "Creatures entirely inside the area are Deafened to sounds outside the area."
-        },
-        {
-         "id": "false_obstruction_speech",
-         "who": "any",
-         "name": "Speech prevented",
-         "rule": {
-          "silenced": true
-         },
-         "reading": "Spells with verbal components and aspect talents requiring speech cannot be used while entirely inside the area."
-        }
-       ]
-      },
-      {
-       "type": "spend_resource",
-       "applies_to": "self",
-       "flat": 2,
-       "formula": "none",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61"
+       "id": "false_obstruction",
+       "who": "any",
+       "name": "False Obstruction",
+       "rule": {
+        "attacked_with_if_sight": "DISADVANTAGE"
+       }
       }
      ]
     }
    ],
+   "options": [],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -1892,21 +1478,6 @@
   "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#illusory_army": {
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:97",
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
      "type": "zone",
      "triggers": [
       {
@@ -1953,22 +1524,7 @@
     "limit": "once_per_round",
     "group": "",
     "precondition": "",
-    "effects": [
-     {
-      "type": "movement",
-      "applies_to": "ally",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 10,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:97",
-      "origin": "model_v2"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "action",
@@ -2201,21 +1757,6 @@
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:121",
      "origin": "model_v2"
-    },
-    {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:121",
-     "origin": "model_v2",
-     "deferred": true
     }
    ],
    "options": null,

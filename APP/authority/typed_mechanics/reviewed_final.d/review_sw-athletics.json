@@ -6,8 +6,8 @@
    "effects": [
     {
      "type": "save",
-     "recipient_text": "Creatures inside make Dexterity saving throws.",
-     "applies_to": "creatures_in_area",
+     "recipient_text": "Enemies inside make Dexterity saving throws.",
+     "applies_to": "enemies_in_area",
      "ability": "dex",
      "dc": "technique_save_dc",
      "on_fail": [
@@ -15,7 +15,6 @@
        "type": "damage",
        "applies_to": "creatures_in_area",
        "flat": 0,
-       "formula": "key_ability_modifier",
        "damage_types": [],
        "ability": "none",
        "condition": "none",
@@ -25,11 +24,11 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:148",
        "origin": "model",
        "dice": {
-        "count": 10,
+        "count": 15,
         "sides": 4,
-        "weapon": true,
-        "bonus_formula": "key_ability_modifier"
-       }
+        "weapon": true
+       },
+       "formula": "2*key"
       },
       {
        "type": "condition",
@@ -62,20 +61,6 @@
        "origin": "model_v2"
       }
      ],
-     "origin": "model_v2"
-    },
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 300,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:148",
      "origin": "model_v2"
     }
    ],
@@ -110,7 +95,7 @@
     "shape": "line",
     "size_ft": 300,
     "source": "text",
-    "width_ft": 10
+    "width_ft": 15
    },
    "cost": [
     [
@@ -136,86 +121,77 @@
      "count": 1,
      "on_hit": [
       {
-       "ability": "none",
+       "type": "ignore_resistance",
        "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
+       "damage_types": [
+        "piercing",
+        "force"
+       ]
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "piercing",
+        "force"
+       ],
        "dice": {
-        "bonus_formula": "key_ability_modifier",
-        "count": 12,
-        "sides": 4,
-        "weapon": true
+        "count": 19,
+        "sides": 10
        },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:158",
-       "flat": 0,
-       "formula": "key_ability_modifier",
-       "on": "",
-       "origin": "model_v2",
-       "type": "damage"
+       "formula": "2*key",
+       "duration": "instant"
       },
       {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "direction": "away",
-       "distance_ft": 20,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:158",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model",
-       "type": "forced_movement"
-      },
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "prone",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "special",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:158",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model",
-       "type": "condition"
-      },
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "special",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:158",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model",
-       "type": "reaction_denied"
+       "type": "extra_targets",
+       "count": "any",
+       "who": "hostile",
+       "range_ft": 20,
+       "range_from_user": false,
+       "within_ft_of_first": 20,
+       "exclude_self": true,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing",
+            "force"
+           ],
+           "dice": {
+            "count": 8,
+            "sides": 10
+           },
+           "duration": "instant"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "duration": "instant"
+          }
+         ],
+         "applies_to": "target"
+        }
+       ]
       }
      ],
-     "on_miss": [],
+     "on_miss": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "duration": "instant"
+      }
+     ],
      "origin": "model_v2",
-     "type": "attack"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 20,
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:158",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "zone"
+     "type": "attack",
+     "advantage": true
     }
    ],
    "use_limit": "text:once per week",
@@ -257,7 +233,7 @@
      "hits": 2,
      "scope": "same_creature_one_barrage",
      "save": "str",
-     "push_ft": 5,
+     "push_ft": 10,
      "collision": "prone",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:57"
     }
@@ -302,7 +278,7 @@
    ]
   },
   "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#dragon_felling_chop": {
-   "text_sha256": "ad7a9389d859f5b94d07b222afcbd7cf4cec520bafd9bc8e10bfef46f762b337",
+   "text_sha256": "624eb15b92ea843766eacc5ef031429d757f491cc9504f1a5282281c71b9c4fb",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -385,7 +361,7 @@
    }
   },
   "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard#hook_the_giant_s_knee": {
-   "text_sha256": "1d3fb20df587ef1f2e305c2b23c78b5ba071193858a8d25def52927fb7ba29f1",
+   "text_sha256": "74f03ba19264b5ca1f1e3c30161d62fc81cd1fbe37c6fb0114b85003dd9b4daf",
    "modifier": {
     "cost": [
      [
@@ -451,21 +427,7 @@
           "type": "speed"
          }
         ],
-        "on_success": [
-         {
-          "applies_to": "target",
-          "choice_prompt": "A failed save halves that mode’s Speed; a successful save reduces it by 10 feet. This lasts until the end of the target’s next turn. This is part of the paid attack; no extra cost.",
-          "duration": "until_end_of_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:143",
-          "flat": -10,
-          "movement_mode": "choose",
-          "pre_save_choice": {
-           "chooser": "actor",
-           "key": "movement_mode"
-          },
-          "type": "speed"
-         }
-        ],
+        "on_success": [],
         "type": "save"
        }
       ],
@@ -516,21 +478,7 @@
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:143"
         }
        ],
-       "on_success": [
-        {
-         "type": "speed",
-         "movement_mode": "choose",
-         "pre_save_choice": {
-          "key": "movement_mode",
-          "chooser": "actor"
-         },
-         "choice_prompt": "A failed save halves that mode’s Speed; a successful save reduces it by 10 feet. This lasts until the end of the target’s next turn. This is part of the paid attack; no extra cost.",
-         "applies_to": "target",
-         "flat": -10,
-         "duration": "until_end_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:143"
-        }
-       ],
+       "on_success": [],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:143"
       }
      ],
@@ -552,7 +500,7 @@
    }
   },
   "tianxia.talent.axes.splitting_step_low_chop_movement_hew#low_chop": {
-   "text_sha256": "bf648b23051278fb6d60d784df61ff18e2656f1a0dcd2d1fd93dd6ec5045cc2b",
+   "text_sha256": "293b39f35aee76abb0e8ed4085d43685fdf9d79a94072f62b78491c6a4f3a86c",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -645,7 +593,7 @@
    }
   },
   "tianxia.talent.axes.axe_and_shield_press_bearded_hook_method#bearded_hook_method": {
-   "text_sha256": "0b5b82d871a02c4c4b56d0b58a4fb7d83e0c340af11488b06a2fd1f1c0d3766e",
+   "text_sha256": "fe38bf6c3d21d715f14c57160562de07ccf855b44e54f05e66eb2f53859407c5",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "martial",
@@ -772,7 +720,8 @@
          "applies_to": "target",
          "duration": "until_end_of_next_turn",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:165",
-         "type": "healing_reduction"
+         "type": "healing_reduction",
+         "amount": "none"
         },
         {
          "applies_to": "target",
@@ -798,7 +747,8 @@
          "applies_to": "target",
          "duration": "until_start_of_next_turn",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:165",
-         "type": "healing_reduction"
+         "type": "healing_reduction",
+         "amount": "none"
         }
        ],
        "type": "save"
@@ -816,15 +766,7 @@
          "ability": "wis",
          "dc": "technique_save_dc",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:165",
-         "on_fail": [
-          {
-           "applies_to": "target",
-           "condition": "frightened",
-           "duration": "until_end_of_your_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:165",
-           "type": "condition"
-          }
-         ],
+         "on_fail": [],
          "type": "save"
         }
        ],
@@ -976,7 +918,7 @@
    }
   },
   "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility#sever_the_standard": {
-   "text_sha256": "3f5cd74fcd77706325a996505ae0899b39bdd20f4e5ec5a88824c5bd287b5021",
+   "text_sha256": "bb82d78a6f3259a14ea1d5c18ea5204cae1f739c72bb46f1a1c7015db65d5274",
    "cost": [
     [
      {
@@ -1005,15 +947,7 @@
        "type": "save",
        "ability": "wis",
        "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "on": "activate command reactions",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:148"
-        }
-       ],
+       "on_fail": [],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:148"
       }
      ],
@@ -1448,20 +1382,6 @@
          "duration": "instant",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:178",
          "origin": "model_v2"
-        },
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:178",
-         "origin": "model_v2"
         }
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:178"
@@ -1583,7 +1503,8 @@
         "applies_to": "target",
         "duration": "until_start_of_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:84",
-        "type": "healing_reduction"
+        "type": "healing_reduction",
+        "amount": "none"
        }
       ],
       "type": "save"
@@ -1655,7 +1576,8 @@
        "applies_to": "target",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:84",
-       "type": "healing_reduction"
+       "type": "healing_reduction",
+       "amount": "none"
       }
      ],
      "type": "save"
@@ -1766,7 +1688,7 @@
    ]
   },
   "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#gate_splitting_blow": {
-   "text_sha256": "93eb07196ca0e15f8936b3849eaf99c749510d91d2507b41169cd87ca542092e",
+   "text_sha256": "12a5c72756bb55e118977656a9778546f9a31e12fcc1c92960533592907d3d0c",
    "modifier": null,
    "effects": [
     {
@@ -1931,7 +1853,7 @@
    ]
   },
   "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility#root_hewing_passage": {
-   "text_sha256": "3f5cd74fcd77706325a996505ae0899b39bdd20f4e5ec5a88824c5bd287b5021",
+   "text_sha256": "65c644f3ba791bc1dfdba3f8a1d9fcfab3ae93d98b77e67d408fe47738da204b",
    "cost": [
     [
      {
@@ -1957,7 +1879,7 @@
    }
   },
   "tianxia.talent.athletics.tumbling_recovery_capoeira_spin_technique#tumbling_recovery": {
-   "text_sha256": "46d7311b091a0d3fb1d620fa31f3c8349a90338ba5301b572016d58eaedaabc1",
+   "text_sha256": "92a0f91a75ecdea4d9942dbd3b76bdcb959aa5a04bc4e87fa566407c4b1379d8",
    "activation": {
     "economy": "reaction",
     "trigger": "You are targeted by an attack",

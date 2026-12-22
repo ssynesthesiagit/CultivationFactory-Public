@@ -60,8 +60,8 @@
    },
    "automation_coverage": "FULL"
   },
-  "tianxia.talent.space.sovereign_dimensional_arts#sovereign_dimensional_arts": {
-   "text_sha256": "a2f9a6d33a26e5f4974a46b56ad0fa8af8a7538038c430262d9e739997f61e68",
+  "tianxia.talent.space.sovereign_dimensional_arts#exile_beyond_the_horizon": {
+   "text_sha256": "4ce4a89107e9bf817a659502331025b5d9a09513eaa10266c443f14f92bdcc3e",
    "effects": [
     {
      "type": "save",
@@ -83,11 +83,22 @@
      ],
      "on_success": [
       {
-       "type": "spatial_absence",
+       "type": "damage",
        "applies_to": "target",
-       "incapacitated": false,
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "end_concentration_on_return": true
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ],
+       "duration": "instant"
+      },
+      {
+       "type": "condition",
+       "condition": "cannot_teleport",
+       "applies_to": "target",
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ]
     }

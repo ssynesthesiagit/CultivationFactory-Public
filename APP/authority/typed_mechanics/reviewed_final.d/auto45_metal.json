@@ -141,11 +141,11 @@
    },
    "range": {
     "kind": "feet",
-    "feet": 90
+    "feet": 120
    },
    "area": {
     "shape": "sphere",
-    "size_ft": 20,
+    "size_ft": 25,
     "centered_on_self": false
    },
    "cost": [

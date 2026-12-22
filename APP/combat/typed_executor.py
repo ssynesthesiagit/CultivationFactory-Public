@@ -4583,47 +4583,21 @@ def _next_temp_hp_reduction(engine: Any, subject: ActorState, amount: int) -> in
 
 
 def block_healing_reduction(ctx: Context, effect: dict[str, Any]) -> None:
-    """"Reduce healing received by your Proficiency Bonus", "healing received is halved", "cannot regain Hit Points"
-    (owner 2026-09-26): a modifier checked when healing lands. A misread (e.g. "reduced to 0 HP") stays rules text."""
-    from factory_authoring.typed_structure import healing_reduction_amount
-
-    evidence = str(effect.get("evidence") or "")
-    kind = healing_reduction_amount(evidence)
-    typed_formula = str(effect.get("formula") or "").strip().lower()
-    if typed_formula == "pb+key":
-        # A typed "pb+key" formula (PB + key ability modifier) wins over the evidence read,
-        # whose plain-PB pattern would otherwise drop the key modifier.
-        kind = "pb+key"
-    elif kind is None and typed_formula == "pb":
-        # The row's typed data still says what the reduction is when the printed wording
-        # cannot be read (the public test export rewrites free prose in the authority).
-        kind = "pb"
-    if kind is None:
-        ctx.rider(evidence)
-        return
-    value = f"minus:{published_total(ctx.numbers.get('pb'), default=2)}" if kind == "pb" else kind
-    lowered = evidence.lower()
-    # A printed scope reaching Temp HP ("next healing or Temp HP ...", Weak Pulse Point) is stored
-    # as a :temp_hp suffix so a Temp HP grant can spend this row without spending healing-only rows.
-    includes_temp_hp = "temp hp" in lowered or "temporary hp" in lowered
-    if "next healing" in lowered or lowered.rstrip(". ").endswith(" once"):
-        value, expires = f"next:{value}", effect_expiry(ctx, effect, ctx.target, fallback="UNTIL_REMOVED")
-    elif "start of its next turn" in lowered or "start of their next turn" in lowered:
-        expires = "START_OF_SELF_NEXT_TURN"
-    else:
-        expires = None  # the effect's own words or duration, else the start of the user's next turn (_modifier)
+    """A modifier checked when healing lands. ``amount`` is "none" (no Hit Points regained) or "half"; without one the
+    healing drops by ``formula``. ``next`` limits it to the next healing, and ``includes_temp_hp`` lets a Temporary Hit
+    Point grant meet (and spend) it as well."""
+    expires = effect_expiry(ctx, effect, ctx.target, fallback="UNTIL_REMOVED") if effect.get("next") else None
     applied = {**effect, **({"expires_on": expires} if expires else {}), "applies_to": effect.get("applies_to") or "target"}
     for subject in _default_subject(ctx, applied, harmful=True):
-        actual = value
-        if kind in ("pb", "pb+key"):
-            amount = published_total(ctx.numbers.get('pb'), default=2) if kind == "pb" else ctx.formula("pb+key")
-            if not amount:
+        value = effect.get("amount")
+        if not value:
+            reduction = ctx.formula(effect.get("formula"))
+            if not reduction:
                 continue
-            actual = ('next:' if value.startswith('next:') else '') + f'minus:{amount}'
-        if includes_temp_hp:
-            actual = f"{actual}:temp_hp"
-        _modifier(replace(ctx, targets=[subject], target=subject), {**applied, 'applies_to': 'target'},
-                  "healing_reduction", actual, harmful=True, fallback="START_OF_SOURCE_NEXT_TURN")
+            value = f"minus:{reduction}"
+        value = f"{'next:' if effect.get('next') else ''}{value}{':temp_hp' if effect.get('includes_temp_hp') else ''}"
+        _modifier(replace(ctx, targets=[subject], target=subject), {**applied, "applies_to": "target"},
+                  "healing_reduction", value, harmful=True, fallback="START_OF_SOURCE_NEXT_TURN")
 
 
 def application_identity(ctx: Context) -> str:
@@ -5972,6 +5946,13 @@ def block_wall_breach(ctx: Context, effect: dict[str, Any]) -> None:
         ctx.rider("The Puzzle Wall rearranges; its creator may move the creature 5 feet (GM).")
 
 
+def _hold_above_current(ctx, effect):
+    """"Drop to 50 Hit Points instead of 0" leaves the creature at 50 even when it stood below that before the blow.
+    The reaction engine has already held the blow itself (typed_reactions._generic_damage_reduction)."""
+    who = ctx.actor
+    who.current_hp = max(who.current_hp, min(who.maximum_hp, int(effect.get("keep", 1))))
+
+
 BLOCKS: dict[str, Callable[[Context, dict[str, Any]], None]] = {
     "save": block_save,
     "attack": block_attack,
@@ -6050,7 +6031,7 @@ BLOCKS: dict[str, Callable[[Context, dict[str, Any]], None]] = {
     "pickup_item": block_pickup_item,
     "command_summons": block_command_summons,
     "counter_technique": block_counter_technique,
-    "hold_at_1hp": lambda ctx, effect: None,
+    "hold_at_1hp": _hold_above_current,
     "redirect_damage_to_self": lambda ctx, effect: None,
     "roll_die": lambda ctx, effect: None,
 }

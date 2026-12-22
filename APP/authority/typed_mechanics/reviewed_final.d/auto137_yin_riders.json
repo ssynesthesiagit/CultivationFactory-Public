@@ -78,21 +78,6 @@
      "on_success": [],
      "origin": "model_v2",
      "type": "save"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:104",
-     "flat": 0,
-     "formula": "none",
-     "on": "benefiting from Advantage",
-     "origin": "model",
-     "roll_target": null,
-     "type": "disadvantage"
     }
    ],
    "activation": {
@@ -116,7 +101,7 @@
    }
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#seal_the_repetition": {
-   "text_sha256": "3a922e620ce9c95c99099b32d83c52515be56b06d650714aa41bfd43d8152e08",
+   "text_sha256": "a31475d2f88a08dd08c3effaf9e2c61e1d869e29df43773430f7cd2a12d14954",
    "effects": [
     {
      "ability": "wis",

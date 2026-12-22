@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.berserker.extended_exertion_executioner_beat_down#beat_down": {
-   "text_sha256": "1729c374bbf6f6ba057cfdeb57fe44ba638dbd94f3d9e762479e0d919cf1fe69",
+   "text_sha256": "fe971bb306a22520e3174be034d91264ad4264754ed35c5f249371e25a30d399",
    "effects": [],
    "modifier": {
     "effects": [],

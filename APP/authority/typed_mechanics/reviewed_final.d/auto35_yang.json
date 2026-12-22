@@ -67,6 +67,93 @@
     "kind": "instant"
    },
    "automation_coverage": "FULL"
+  },
+  "tianxia.talent.yang.the_completed_action_beneath_heaven": {
+   "text_sha256": "66a2073b5b16027fda805aa16d8bb2ea0ddbdccb6a551d1f7984b7138164daf1",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:122",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 18,
+        "sides": 10
+       },
+       "damage_types": [
+        "fire",
+        "radiant",
+        "force"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:122",
+       "origin": "reviewed"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "stunned",
+       "duration": "until_end_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:122",
+       "origin": "reviewed"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 18,
+        "sides": 10
+       },
+       "damage_types": [
+        "fire",
+        "radiant",
+        "force"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:122",
+       "origin": "reviewed"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Any creature, Barrier, Domain, spell, or technique acts within 120 feet.",
+    "classification": {
+     "kinds": [
+      "technique_used"
+     ]
+    }
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 15,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "text:once per week",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

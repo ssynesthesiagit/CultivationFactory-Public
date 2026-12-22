@@ -260,16 +260,16 @@ def _grants(engine):
 
 
 def test_coagulate_on_itself_grants_pb_plus_the_key_modifier():
-    bundle = _bundle(COAGULATE)
+    bundle = _bundle(COAGULATE, cl=4)
     numbers = _row(bundle, "Coagulate: Temporary HP")["parameters"]["typed"]["numbers"]
     pb, key = int(numbers["pb"]), int(numbers["key_mod"])
     assert pb > 0 and key > 0
-    engine, events = _cast(COAGULATE, "Coagulate: Temporary HP")
+    engine, events = _cast(COAGULATE, "Coagulate: Temporary HP", cl=4)
     assert [e.payload["offered"] for e in events if e.event_type == "TEMP_HP_GRANTED"] == [pb + key]
-    assert engine.state.actors[ME].temporary_hp == pb + key  # printed 4 + 4, the largest single term gave 4
+    assert engine.state.actors[ME].temporary_hp == pb + key
 
 
-@pytest.mark.parametrize("cl, dice", [(11, "1d8+0"), (17, "2d8+0")])
+@pytest.mark.parametrize("cl, dice", [(5, "1d8+0"), (11, "2d8+0"), (17, "3d8+0")])
 def test_coagulate_adds_its_printed_dice_at_high_realms(cl, dice):
     bundle = _bundle(COAGULATE, cl=cl)
     numbers = _row(bundle, "Coagulate: Temporary HP")["parameters"]["typed"]["numbers"]

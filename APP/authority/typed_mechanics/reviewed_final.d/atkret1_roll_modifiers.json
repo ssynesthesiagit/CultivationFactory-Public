@@ -3,7 +3,7 @@
  "note": "ATKRET1 (attack_modifier census lane 1): Palace Lens Array and Frozen Trajectory Seal had no reviewed_final row (NOTFOUND in reviewed/rules); their unchecked model rows are retyped here to the general roll_modifier record, effects only, so the rest of each printed record keeps its parser/model typing. Row 2 (Mixed Defense) and row 8 (Shield Companion) stay parked in the lane report: neither fits the existing record fields.",
  "mechanics": {
   "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#palace_lens_array": {
-   "text_sha256": "8378762ad10cd0319f12aed497fc5970e7b52d0eb8e4c5859d981fd8ccc88fba",
+   "text_sha256": "2ac6ed9504419bf3a39338811e80331b2c82d611dfffea82ce7dfb150088c6fb",
    "effects": [
     {
      "type": "roll_modifier",

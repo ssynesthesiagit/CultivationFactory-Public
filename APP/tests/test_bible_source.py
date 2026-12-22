@@ -586,10 +586,6 @@ def test_olddata_landed_fate_glass_clauses():
     twist = next(node for node in nodes("TAL_FATE_TWIST_OF_FATE") if node.get("type") == "roll_die")
     assert twist["die_by_cl"] == [[1, 4, 4], [5, 9, 6], [10, 14, 8], [15, 20, 10]]
 
-    # Rewrite the Disaster: +1 Heaven's Notice (shared CL 15 heading), not 2.
-    gains = [node for node in nodes("tianxia.talent.fate.calamity_finds_a_path_rewrite_the_disaster#rewrite_the_disaster") if node.get("type") == "gain_resource"]
-    assert [node.get("flat") for node in gains] == [1]
-
     # Purity Edict: aura grows 10/15/20/25 at CL 1/5/11/17 and the Wisdom/death-save
     # advantage is the zone inside rule (a standalone death_save advantage granted
     # no Wisdom saves).

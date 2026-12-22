@@ -12,7 +12,7 @@ PLAYER, FOE = "actor:factory.p4-player", "actor:factory.p4-foe"
 HIDDEN = "tianxia.subpath.qi.ninpo_adept.feature.hidden_strike"
 
 
-def cast(tmp_path, monkeypatch, pressure, null, *, failed=True, hidden=False, cl=10, critical=False, payment="Stamina", ruin=False, extra=()):
+def cast(tmp_path, monkeypatch, pressure, *, failed=True, hidden=False, cl=10, critical=False, payment="Stamina", ruin=False, extra=()):
     original = Gate4ControllerEngine._resolve_attack_spec
 
     def hit(engine, *args, **kwargs):
@@ -57,7 +57,7 @@ def cast(tmp_path, monkeypatch, pressure, null, *, failed=True, hidden=False, cl
         return next(spec["source"] for spec in menu["composition"].values()
                     if len(spec["key"]) > 1 and spec["key"][1] == base and spec["key"][-1] == slot
                     and spec["label"].startswith(f"Nullifying Strike: {label}"))
-    sources = [setting("on", "Nullifying Strike"), setting("option", null), setting("damage", "Psychic"),
+    sources = [setting("on", "Nullifying Strike"), setting("damage", "Psychic"),
                setting("payment", "2 Stamina" if payment == "Stamina" else "2 CP")]
     payload = dict(actor_id=PLAYER, decision_id=menu["decision_id"], state_version=menu["state_version"],
                    source_definition_id=base, sources=sources, request_id="p4-draft")
@@ -81,6 +81,8 @@ def cast(tmp_path, monkeypatch, pressure, null, *, failed=True, hidden=False, cl
         # the original Sever Awareness outcome; an Exploit may be asked first.
         if hidden and source == "choice:needle.hidden_strike_rider":
             picked = "sever"
+        elif source == "choice:needle.attack_modifier":
+            picked = "use"
         else:
             assert extra and source == "choice:needle.exploit", prompt
             picked = "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike"
@@ -101,20 +103,14 @@ def cast(tmp_path, monkeypatch, pressure, null, *, failed=True, hidden=False, cl
             expected = ("END_OF_MARKER_NEXT_TURN" if condition.condition_id.startswith("condition:typed.mark.") else
                         "START_OF_SOURCE_NEXT_TURN")
             assert condition.expires_on == expected
-    slows = [m for m in loaded.engine.state.actors[FOE].modifiers.values() if m.target_field == "speed_ft"]
-    assert len(slows) == int(failed and null == "Speed -10")
-    if slows:
-        assert slows[0].value == -10
-        assert slows[0].expires_on == "START_OF_SOURCE_NEXT_TURN"
     return boundary, conditions
 
 
 @pytest.mark.parametrize("pressure", ["Empty Vitality", "Cost Lock", "Unsettle Invisibility"])
-@pytest.mark.parametrize("null", ["Hollowed", "No Reactions", "Speed -10"])
 @pytest.mark.parametrize("failed", [True, False])
 @pytest.mark.parametrize("payment", ["CP", "Stamina"])
-def test_option_isolation_save_order_and_reload(tmp_path, monkeypatch, pressure, null, failed, payment):
-    boundary, conditions = cast(tmp_path, monkeypatch, pressure, null, failed=failed, payment=payment)
+def test_option_isolation_save_order_and_reload(tmp_path, monkeypatch, pressure, failed, payment):
+    boundary, conditions = cast(tmp_path, monkeypatch, pressure, failed=failed, payment=payment)
     events = boundary["events"]
     assert [e["event_type"] for e in events if e["event_type"] in
             {"ATTACK_ROLLED", "DAMAGE_ROLLED", "DAMAGE_COMMITTED", "SAVE_ROLLED"}] == [
@@ -123,13 +119,11 @@ def test_option_isolation_save_order_and_reload(tmp_path, monkeypatch, pressure,
     assert [e["payload"]["expression"] for e in events if e["event_type"] == "DAMAGE_ROLLED"] == ["3d8+2", "2d6+0"]
     save_index = next(i for i, e in enumerate(events) if e["event_type"] == "SAVE_ROLLED")
     applied = [(i, e["payload"]["condition_id"]) for i, e in enumerate(events) if e["event_type"] == "CONDITION_APPLIED"]
-    for condition, expected in [("hollowed", failed and null == "Hollowed"),
-                                ("reaction_denied", failed and null == "No Reactions")]:
-        assert (f"condition:typed.{condition}" in conditions) == expected
-        assert all(i > save_index for i, cid in applied if cid == f"condition:typed.{condition}")
+    assert ("condition:typed.hollowed" in conditions) == failed
+    assert all(i > save_index for i, cid in applied if cid == "condition:typed.hollowed")
     assert sum(cid == "condition:typed.no_temp_hp" for _, cid in applied) == (
-        int(pressure == "Empty Vitality") + int(not failed or null == "Hollowed"))
-    assert ("condition:typed.no_invisible" in conditions) == (pressure == "Unsettle Invisibility" or failed and null == "Hollowed")
+        int(pressure == "Empty Vitality") + int(failed))
+    assert ("condition:typed.no_invisible" in conditions) == (pressure == "Unsettle Invisibility" or failed)
     assert all(i < save_index for i, cid in applied[:1] if pressure == "Empty Vitality" and cid == "condition:typed.no_temp_hp")
 
 
@@ -141,7 +135,7 @@ def test_option_isolation_save_order_and_reload(tmp_path, monkeypatch, pressure,
 # Nullifying Strike's modifier, plus the Centerline/Breaking Knuckle flats.
 @pytest.mark.parametrize("critical", [False, True])
 def test_critical_hit_bonus_dice_and_flat_damage_survive_table_reload(tmp_path, monkeypatch, critical):
-    boundary, _ = cast(tmp_path, monkeypatch, "Empty Vitality", "Hollowed",
+    boundary, _ = cast(tmp_path, monkeypatch, "Empty Vitality",
                        critical=critical, ruin=True)
     rolls = [e["payload"] for e in boundary["events"] if e["event_type"] == "DAMAGE_ROLLED"]
     expected = ["2d10+2", "4d10+0", "4d6+0"] if critical else ["1d10+2", "2d10+0", "2d6+0"]

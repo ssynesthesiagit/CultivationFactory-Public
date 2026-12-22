@@ -130,7 +130,7 @@
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
    "activation": {
-    "economy": "action",
+    "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
     "trigger": null

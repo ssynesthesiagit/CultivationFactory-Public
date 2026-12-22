@@ -19,18 +19,6 @@
      "origin": "model_v2"
     },
     {
-     "type": "condition",
-     "condition": "garden_infinite_blossoms_flight",
-     "applies_to": "ally",
-     "duration": "concentration",
-     "condition_data": {
-      "fly_speed_ft": 30,
-      "label": "Garden of Infinite Blossoms: allies gain Fly Speed 30 feet while Concentrating, up to 1 minute"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:124",
-     "origin": "model_v2"
-    },
-    {
      "type": "healing",
      "applies_to": "ally",
      "flat": 0,
@@ -49,20 +37,6 @@
      "applies_to": "ally",
      "flat": 0,
      "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:124",
-     "origin": "model_v2"
-    },
-    {
-     "type": "reaction_denied",
-     "applies_to": "enemies_in_area",
-     "flat": 0,
-     "formula": "none",
      "damage_types": [],
      "ability": "none",
      "condition": "none",

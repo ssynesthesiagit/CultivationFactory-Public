@@ -1,8 +1,6 @@
 """Printed Magma through table/session execution and fresh service reload."""
 import pytest
 from combat import zones
-from combat.needle import cell_id
-from combat.gate2_runtime_models import Position
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.auto_worker1_support import LEFT, RIGHT, fight, act, settle, cell_send, turn
@@ -33,20 +31,6 @@ def choice(ability):
     return lambda p: [ability] if p['context']['reaction_source_id']=='choice:needle.save_choice' else [p['choice']['options'][0]['id']]
 
 
-def move_line(c, t, m, name, xy, area=None):
-    def pick(p):
-        source=p['context']['reaction_source_id']
-        if source=='choice:needle.surface_destination':
-            wanted=cell_id(Position(x=xy[0],y=xy[1]))
-            assert wanted in [v['id'] for v in p['choice']['options']]
-            return [wanted]
-        if source=='choice:needle.surface_area' and area is not None:
-            assert p['context']['reactor_id']==LEFT
-            return [area]
-        return [p['choice']['options'][0]['id']]
-    return settle(lambda a:act(t,m,name+': move the line',a),pick)
-
-
 @pytest.mark.parametrize('ability',['STR','DEX'])
 @pytest.mark.parametrize('success',[False,True])
 def test_slag_target_choice_outcomes_and_printed_expiry(tmp_path,ability,success):
@@ -56,18 +40,16 @@ def test_slag_target_choice_outcomes_and_printed_expiry(tmp_path,ability,success
     c,t,e=cold(c,m)
     assert events(e,'SAVE_ROLLED')[-1].payload['reason'].endswith(':'+ability)
     owner,target=e.state.actors[LEFT],e.state.actors[RIGHT]
-    assert owner.resources['resource:core.qi']==98 and not owner.action_available
+    assert owner.resources['resource:core.qi']==99 and not owner.action_available
     if success:
-        assert target.current_hp==1000 and e._effective_speed(target)==20
+        assert target.current_hp==1000 and e._effective_speed(target)==30
     else:
         assert target.current_hp<1000
         assert events(e,'DAMAGE_ROLLED')[-1].payload['expression']=='1d8+2'
         assert any(x.condition_id=='condition:typed.restrained' for x in target.conditions.values())
     turn(t,m,RIGHT)
     c,t,e=cold(c,m)
-    if success:
-        assert e._effective_speed(e.state.actors[RIGHT])==20
-    else:
+    if not success:
         assert any(x.condition_id=='condition:typed.restrained' for x in e.state.actors[RIGHT].conditions.values())
         assert any(g['label']=='Break free' for g in t.state(m)['menu']['actions'])
     turn(t,m,LEFT)
@@ -76,14 +58,14 @@ def test_slag_target_choice_outcomes_and_printed_expiry(tmp_path,ability,success
     assert e._effective_speed(e.state.actors[RIGHT])==30
 
 
-@pytest.mark.parametrize('cl,count',[(1,2),(5,3),(11,5),(17,7)])
+@pytest.mark.parametrize('cl,count',[(1,2),(5,4),(10,6),(15,7)])
 @pytest.mark.parametrize('success',[False,True])
 def test_ground_scaling_save_and_one_trigger_per_actual_turn(tmp_path,cl,count,success):
     c,t,m=fight(tmp_path,[GROUND],aspects=[MAGMA],cl=cl,left_save_dc=-100 if success else 100)
     settle(cell_send(t,m,'Molten Ground',(4,6)))
     c,t,e=cold(c,m)
     assert not events(e,'DAMAGE_ROLLED')
-    assert e.state.actors[LEFT].resources['resource:core.qi']==97
+    assert e.state.actors[LEFT].resources['resource:core.qi']==99
     z,=zones.typed_zones(e)
     assert z.concentration_link and (4,6) in zones.difficult_cells(e,e.state.actors[RIGHT])
     turn(t,m,RIGHT)

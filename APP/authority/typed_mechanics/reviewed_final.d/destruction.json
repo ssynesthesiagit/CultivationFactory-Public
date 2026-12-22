@@ -37,18 +37,18 @@
         ],
         [
          5,
-         10,
+         9,
          2,
          8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
          8
         ],
         [
-         17,
+         15,
          20,
          4,
          8
@@ -511,18 +511,18 @@
         ],
         [
          5,
-         10,
+         9,
          2,
          8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
          8
         ],
         [
-         17,
+         15,
          20,
          4,
          8
@@ -574,18 +574,18 @@
         ],
         [
          5,
-         10,
+         9,
          2,
          8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
          8
         ],
         [
-         17,
+         15,
          20,
          4,
          8
@@ -646,18 +646,18 @@
         ],
         [
          5,
-         10,
+         9,
          2,
          8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
          8
         ],
         [
-         17,
+         15,
          20,
          4,
          8
@@ -814,42 +814,7 @@
      "applies_to": "creatures_in_area",
      "ability": "dex",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         8
-        ],
-        [
-         5,
-         10,
-         2,
-         8
-        ],
-        [
-         11,
-         16,
-         3,
-         8
-        ],
-        [
-         17,
-         20,
-         4,
-         8
-        ]
-       ],
-       "formula": "key_ability_modifier",
-       "damage_types": [
-        "force"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:61"
-      }
-     ],
+     "on_fail": [],
      "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:61"
     }
@@ -911,18 +876,18 @@
             ],
             [
              5,
-             10,
+             9,
              2,
              8
             ],
             [
-             11,
-             16,
+             10,
+             14,
              3,
              8
             ],
             [
-             17,
+             15,
              20,
              4,
              8
@@ -949,12 +914,20 @@
    "options": null,
    "target": null,
    "duration": {
-    "kind": "rounds",
+    "kind": "minutes",
     "amount": 1,
-    "concentration": false
+    "concentration": true
    },
    "use_limit": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
    "text_sha256": "cab00b09f9459ce9841c586ee63383ddeb380e0a1683c1dc562adcd0d3ad3496",
    "modifier": null,
    "activation": {
@@ -965,7 +938,7 @@
     "feet": 30
    },
    "area": {
-    "shape": "cube",
+    "shape": "sphere",
     "size_ft": 5
    },
    "effects": [
@@ -995,18 +968,18 @@
             ],
             [
              5,
-             10,
+             9,
              2,
              8
             ],
             [
-             11,
-             16,
+             10,
+             14,
              3,
              8
             ],
             [
-             17,
+             15,
              20,
              4,
              8
@@ -1089,18 +1062,18 @@
         ],
         [
          5,
-         10,
+         9,
          2,
          8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
          8
         ],
         [
-         17,
+         15,
          20,
          4,
          8
@@ -1182,66 +1155,58 @@
    "text_sha256": "075e7d1027f4d6ac36619ff72d898a82c9a25174277195c86f2633a66495ab32",
    "effects": [
     {
-     "ability": "none",
+     "type": "extra_damage",
      "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
      "dice": {
-      "bonus": null,
-      "bonus_formula": null,
       "count": 1,
-      "count_formula": null,
-      "sides": 6
+      "sides": 8
      },
      "dice_by_cl": [
       [
        1,
-       4,
+       9,
        1,
-       6
+       8
       ],
       [
-       5,
        10,
-       2,
-       6
-      ],
-      [
-       11,
-       16,
-       3,
-       6
-      ],
-      [
-       17,
        20,
-       4,
-       6
+       2,
+       8
       ]
      ],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:62",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model_v2",
-     "type": "extra_damage"
+     "deferred": true,
+     "duration": "concentration",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": " with a weapon or unarmed strike",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     }
     }
    ],
    "activation": {
-    "economy": "special",
+    "economy": "bonus_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
    "duration": {
+    "kind": "minutes",
     "amount": 1,
-    "concentration": true,
-    "kind": "minutes"
+    "concentration": true
    }
   },
   "tianxia.talent.destruction.blast_shapes#returning_calamity": {
@@ -1266,18 +1231,18 @@
         ],
         [
          5,
-         10,
+         9,
          2,
          8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
          8
         ],
         [
-         17,
+         15,
          20,
          4,
          8

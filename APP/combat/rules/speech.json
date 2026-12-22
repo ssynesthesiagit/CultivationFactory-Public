@@ -1,9 +1,9 @@
 {
  "note": "Abilities that need their user's own voice (a roar, kiai, shout, chant, song, spoken command or Verbal component): a Silenced creature cannot use them (combat/speech.py). record id -> {name, why (the printed words), options (only these options need it)}. Owner-editable. (Sound and Music abilities can be performed without a voice, so they are not listed).",
  "needs_voice": {
-  "tianxia.talent.air.breath_of_no_distance_world_wind_road_utility": {
+  "tianxia.talent.air.breath_of_no_distance_world_wind_road_utility#breath_of_no_distance": {
    "name": "Breath of No Distance",
-   "why": "\"You may send a spoken message of up to one hundred words to that creature.\" No non-vocal delivery is offered."
+   "why": "\"Send and receive a 100-word whisper on the wind\" (01_air.md)."
   },
   "tianxia.talent.berserker.unyielding_advance_rift_strike": {
    "name": "Rift Strike",

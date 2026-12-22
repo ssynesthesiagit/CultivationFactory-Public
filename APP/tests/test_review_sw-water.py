@@ -113,24 +113,26 @@ def _kinds(engine, since: int, *kinds: str) -> list:
 # ---- water: an area's cast-time effect is not what the next creature to arrive meets -------------------------------------------
 
 
-def test_tidal_wave_costs_two_more_and_soaks():
-    # "you may spend 2 additional CP to create a wave ... On a failed save, a creature takes 4d8 bludgeoning damage, is pushed 20 feet,
-    # falls Prone, and becomes Soaked": the wave was free and its Soaked a line of text.
-    _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#tidal_wave"], foe_at=(9, 6))
-    foe, qi = engine.state.actors[FOE], _qi(engine)
-    _cast(engine, "Shape Current: Flowing Current + Tidal Wave")
-    assert qi - _qi(engine) == 3  # Shape Current's 1 CP and the 2 additional CP
-    assert foe.current_hp < foe.maximum_hp and _has(foe, "prone") and _soaked(foe)
-    _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#tidal_wave"], foe_at=(9, 6), dc=PASSES)
-    _cast(engine, "Shape Current: Flowing Current + Tidal Wave")
-    assert _soaked(engine.state.actors[FOE]) and not _has(engine.state.actors[FOE], "prone")  # "On a successful save ... becomes Soaked"
+def test_tidal_wave_is_its_own_two_point_action():
+    # 79_water.md:84: Action, 2 CP; a failed Strength save takes the damage, is hurled, falls Prone and is Soaked; a success halves.
+    lost = {}
+    for dc in (FAILS, PASSES):
+        _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#tidal_wave"], foe_at=(9, 6), dc=dc)
+        foe, qi = engine.state.actors[FOE], _qi(engine)
+        foe.maximum_hp = foe.current_hp = 200
+        _cast(engine, "Tidal Wave: 60-Foot Cone")
+        assert qi - _qi(engine) == 2
+        lost[dc] = foe.maximum_hp - foe.current_hp
+        assert _has(foe, "prone") == _soaked(foe) == (dc == FAILS)
+    assert lost[FAILS] > lost[PASSES] > 0
 
 
 def test_tidal_wave_breaks_once_not_again_at_the_foes_turn():
     # The wave is the moment it is made; the Current that stays is not a wave that strikes each creature that starts its turn in it.
     _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#tidal_wave"], foe_at=(9, 6))
     foe = engine.state.actors[FOE]
-    _cast(engine, "Shape Current: Flowing Current + Tidal Wave")
+    foe.maximum_hp = foe.current_hp = 200
+    _cast(engine, "Tidal Wave: Surging Wall")
     after_cast = foe.current_hp
     assert after_cast < foe.maximum_hp
     _foes_turn(engine)
@@ -159,35 +161,31 @@ def test_wave_burst_bursts_when_it_is_made_not_again_at_the_foes_turn():
     assert not _kinds(engine, since, "SAVE_ROLLED", "MOVEMENT_COMMITTED")
 
 
-def test_whirlpool_prison_costs_two_more():
-    # "When you drag enemies 15 feet inward, you may spend 2 additional CP to make it a whirlpool."
+def test_whirlpool_prison_costs_two():
     _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#whirlpool_prison"], foe_at=(7, 6))
     qi = _qi(engine)
-    _cast(engine, "Shape Current: Pressure Basin + Whirlpool Prison")
-    assert qi - _qi(engine) == 3
+    _cast(engine, "Whirlpool Prison")
+    assert qi - _qi(engine) == 2
 
 
-def test_whirlpool_prison_slows_only_on_a_success():
-    # "On a failure, it is Restrained until the start of its next turn and suffers Drowning Pressure. On a success, its Speed is
-    # reduced by 10 feet": the Speed reduction was a separate effect that hit both branches.
-    _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#whirlpool_prison"], foe_at=(7, 6))
-    _cast(engine, "Shape Current: Pressure Basin + Whirlpool Prison")
-    _foes_turn(engine)  # the foe starts its turn in the whirlpool and fails
-    foe = engine.state.actors[FOE]
-    assert _has(foe, "restrained")
-    assert not _speed_modifiers(foe)  # Whirlpool replaces the ordinary Basin save; its slowdown is success-only.
-    _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#whirlpool_prison"], foe_at=(7, 6), dc=PASSES)
-    _cast(engine, "Shape Current: Pressure Basin + Whirlpool Prison")
-    _foes_turn(engine)
-    foe = engine.state.actors[FOE]
-    assert not _has(foe, "restrained") and [value for value, _ in _speed_modifiers(foe)] == [-10]
+def test_whirlpool_prison_drags_and_restrains_only_on_a_failed_save():
+    # 79_water.md:85: at the start of its turn, a failed Strength save drags, Restrains and damages; nothing is printed for a success.
+    for dc in (FAILS, PASSES):
+        _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#whirlpool_prison"], foe_at=(7, 6), dc=dc)
+        foe = engine.state.actors[FOE]
+        _cast(engine, "Whirlpool Prison")
+        assert foe.current_hp == foe.maximum_hp
+        _foes_turn(engine)
+        assert _has(foe, "restrained") == (foe.current_hp < foe.maximum_hp) == (dc == FAILS)
+        assert not _speed_modifiers(foe)
 
 
-def test_heaven_falling_tsunami_costs_five_once_per_long_rest_and_soaks():
+def test_heaven_falling_tsunami_costs_five_once_per_long_rest_and_sweeps_forty_feet():
     # "Cost: 5 CP  Uses: Once per long rest ... 13d10 Bludgeoning and Cold damage ... swept up to 40 feet ... falls Prone"
     _, engine = _fight("water", ["tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami"], foe_at=(11, 6), cl=15)
     foe, qi = engine.state.actors[FOE], _qi(engine)
     start_x = foe.position.x
+    foe.maximum_hp = foe.current_hp = 200
     _cast(engine, "Heaven-Falling Tsunami")
     assert qi - _qi(engine) == 5
     assert foe.current_hp < foe.maximum_hp and _has(foe, "prone")
@@ -243,15 +241,15 @@ def test_water_shield_scales_with_cultivation_level_and_moves_nobody(tmp_path):
 
 
 def test_restorative_waters_heals_more_at_higher_levels():
-    # "regains Hit Points equal to 1d8 + your key ability modifier. At CL 11 ... 2d8 ... At CL 17 ... 3d8 ..." (a flat 1d8 before).
-    for cl, dice in ((10, "1d8"), (11, "2d8"), (17, "3d8")):
+    # 79_water.md:64: 3d8 + key modifier, 5d8 at CL 11, 7d8 at CL 17.
+    for cl, dice in ((10, "3d8"), (11, "5d8"), (17, "7d8")):
         _, engine = _fight("water", ["tianxia.talent.water.living_current_water_pressure#restorative_waters"], foe_at=(5, 6), cl=cl, ally=True)
-        engine.state.actors[FOE].current_hp = 15
+        engine.state.actors[FOE].current_hp = 1
         since = len(engine.events)
-        _do(engine, "Return the Flow: Move an Ally + Restorative Waters", target=FOE)
+        _do(engine, "Restorative Waters", target=FOE)
         rolls = [payload["expression"] for payload in _rolls(engine, since, "HEALING")]
         assert rolls and rolls[0].startswith(dice), (cl, rolls)
-        assert engine.state.actors[FOE].current_hp > 15
+        assert engine.state.actors[FOE].current_hp > 1
 
 
 def test_living_current_grants_no_free_movement():
@@ -288,11 +286,11 @@ def test_wax_tomb_reaches_sixty_feet_costs_three_and_needs_concentration():
 
 def test_press_seal_reaches_thirty_feet_costs_one_and_slows_only_on_a_failed_save():
     # "Range 30 feet. Cost 1 CP. ... An unwilling creature ... makes a Dexterity saving throw. On a failure, the seal attaches. On a
-    # success, the seal fails.  Clinging Seal. The sealed creature's Speed is reduced by 10 feet while the seal remains."
+    # success, the seal fails.  Clinging Seal. The sealed creature's Speed is reduced by 15 feet while the seal remains."
     _, engine = _fight("wax", foe_at=(9, 6))  # 30 feet
     foe, qi = engine.state.actors[FOE], _qi(engine)
     _do(engine, "Press Seal", target=FOE)
-    assert qi - _qi(engine) == 1 and [value for value, _ in _speed_modifiers(foe)] == [-10]
+    assert qi - _qi(engine) == 1 and [value for value, _ in _speed_modifiers(foe)] == [-15]
     _, engine = _fight("wax", foe_at=(10, 6))  # 35 feet
     assert not _offered(engine, "Press Seal")
     _, engine = _fight("wax", foe_at=(9, 6), dc=PASSES)
@@ -356,13 +354,11 @@ def test_white_wax_edict_costs_five_and_does_not_make_anyone_invisible():
 # ---- wax: whom it is for, and how much ----------------------------------------------------------------------------------------
 
 
-def test_seal_wound_is_a_touch_that_gives_an_ally_one_d_six_plus_proficiency_temporary_hit_points():
-    # "Action. Touch. Cost 1 CP. ... The target gains temporary hit points equal to 1d6 + your Proficiency Bonus."  A SELF action
-    # before: it was free, and nobody else could be its target.
+def test_seal_wound_is_a_touch_that_gives_an_ally_its_printed_temporary_hit_points():
     _, engine = _fight("wax", ["TAL_WAX_SEAL_WOUND"], foe_at=(4, 6), ally=True)
     ally, qi = engine.state.actors[FOE], _qi(engine)
     _do(engine, "Seal Wound", target=FOE)
-    assert qi - _qi(engine) == 1 and 5 <= ally.temporary_hp <= 10  # 1d6 + 4
+    assert qi - _qi(engine) == 1 and 9 <= ally.temporary_hp <= 30  # CL 10: 3d8 + 4 + 2
 
 
 def test_waxen_shell_is_a_touch_that_gives_an_ally_proficiency_plus_key_modifier_temporary_hit_points():
@@ -465,9 +461,11 @@ def test_weapon_breaking_retort_needs_martial_focus_to_expend():
 def test_every_override_of_this_review_is_bound_to_its_text_and_reviewed_final_in_the_built_authority():
     review = json.loads(REVIEW.read_text())["mechanics"]
     authority = _authority()
+    splits = json.loads((REVIEW.parent.parent / "splits.json").read_text())
+    parts = {f"{parent}#{part['key']}": part["text_sha256"] for parent, row in splits.items() for part in row["abilities"] if "text_sha256" in part}
     for key, entry in review.items():
         assert authority[key]["typing_status"] == "reviewed_final", key
-        assert authority[key]["source"]["text_sha256"] == entry["text_sha256"], key
+        assert parts.get(key, authority[key]["source"]["text_sha256"]) == entry["text_sha256"], key
     # The builder skips its parser-duplicate cleanup on a reviewed_final mechanic, so these overrides carry the cleaned rows: no
     # Speed -10 beside Press Seal's save, and no temporary hit points without a recipient in the Court.
     assert [effect["type"] for effect in authority["TAL_WAX_PRESS_SEAL"]["effects"]] == ["save"]

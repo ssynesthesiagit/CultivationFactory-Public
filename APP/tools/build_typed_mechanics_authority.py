@@ -31,7 +31,7 @@ from combat.origin_acquisition import ORIGIN_RECORDS, origin_id
 from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section, bible_section_at_line, bible_sections, resolve_bible
 from tools.typed_mechanics_helpers import (
     BASE_ABILITY_SOURCES, REVIEWED_FINAL, _DELIVERY_TYPES, _FINAL_FIELDS,
-    _OPTIONAL_SEAMS, _coverage, _source, _typed_for_text, load_finals,
+    _OPTIONAL_SEAMS, _coverage, _source, _typed_for_text, heading_tags, load_finals,
     sources,
 )
 
@@ -225,7 +225,7 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
                 "range": {"kind": "feet", "feet": ability["range_ft"]} if ability.get("range_ft") else {"kind": "self"},
                 "duration": parent.get("duration") or {"kind": "instant"}, "source": parent["source"], "split_of": parent_id,
                 "coverage": ability.get("automation_coverage") or _coverage({"effects": effects, "riders": riders}), "typing_status": "checked", "structure_source": "reviewed",
-                **{key: copy.deepcopy(ability[key]) for key in ("modifier", "free", "once", "once_group", "requires_self_mark", "after") if key in ability},
+                **{key: copy.deepcopy(ability[key]) for key in ("modifier", "free", "once", "once_group", "requires_self_mark", "after", "zone_pair") if key in ability},
             }
             children.append(child_id)
         parent["split_into"] = children
@@ -609,6 +609,22 @@ def promote_enforced_cl_prerequisites(mechanics: dict, texts: dict, talents: lis
             mechanic["coverage"] = _coverage(mechanic, typed=True)
 
 
+def drop_source_pointers(node) -> None:
+    """Leave ``evidence`` in the built file only where it holds words.
+
+    A reviewed row cites its Bible line there ("APP/authority/bible/<file>.md:<line>"). That citation is for whoever
+    reviews the row; the game reads ``evidence`` as wording, so a citation must not reach it.
+    """
+    if isinstance(node, dict):
+        if str(node.get("evidence") or "").startswith("APP/authority/bible/"):
+            del node["evidence"]
+        for child in node.values():
+            drop_source_pointers(child)
+    elif isinstance(node, list):
+        for child in node:
+            drop_source_pointers(child)
+
+
 def build(*, source_rows: list[dict] | None = None) -> dict:
     """Build current authority.
 
@@ -828,6 +844,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
         seal_roll_targets(mechanics_by_key)
         seal_built_areas(mechanics_by_key, texts)
 
+    drop_source_pointers(mechanics)
     seal_areas(mechanics)
     promote_enforced_cl_prerequisites(mechanics, texts, catalog["talents"])
     result = {
@@ -856,10 +873,8 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     seal_on_hit(result["mechanics"])
     seal_on_hit(result["mechanics"])
     seal_areas(result["mechanics"])
-    tags_by_id = {row["canonical_talent_id"]: list(row.get("tags") or []) for row in catalog["talents"]}
     for key, mechanic in result["mechanics"].items():
-        tags = tags_by_id.get(key) or tags_by_id.get(key.split("#")[0]) or []
-        if tags:
+        if tags := heading_tags(texts.get(key) or "", texts.get(mechanic.get("split_of")) or ""):
             mechanic["tags"] = tags
     # Rider prose is not stored authority text (OLDDATATEXT3D): a GM clause
     # reads its Bible entry at compile time through status_text.printed_rules

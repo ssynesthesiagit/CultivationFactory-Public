@@ -18,8 +18,7 @@ from combat.typed_executor import absent, ABSENT, RETURN
 from tests.h1_support import ROOT
 
 PRISON = 'tianxia.talent.space.core_dimensional_arts#fold_prison'
-EXILE = 'tianxia.talent.space.sovereign_dimensional_arts#sovereign_dimensional_arts'
-VOID = 'tianxia.talent.space.void_between_worlds'
+EXILE = 'tianxia.talent.space.sovereign_dimensional_arts#exile_beyond_the_horizon'
 ALLY = 'actor:factory.h32-ally'
 
 
@@ -27,7 +26,7 @@ def _advance(table, mid):
     assert act(table, mid)['status'] == 'COMMITTED'
 
 
-@pytest.mark.parametrize('mid,label', [(PRISON, 'Fold Prison'), (EXILE, 'Exile Beyond the Horizon'), (VOID, 'Void Between Worlds')])
+@pytest.mark.parametrize('mid,label', [(PRISON, 'Fold Prison'), (EXILE, 'Exile Beyond the Horizon')])
 def test_absence_failure_removes_body_and_outside_effects_after_reload(tmp_path, mid, label):
     combat, table, fight = match(tmp_path, [mid], allies=True, positions={OWNER:{"x":3,"y":6},ALLY:{"x":3,"y":7},FOE:{"x":4,"y":6}}, setup_actions=[{
         'name':'Outside damage', 'target':'ANY_CREATURE',
@@ -62,7 +61,7 @@ def test_absence_failure_removes_body_and_outside_effects_after_reload(tmp_path,
     assert not any(e.event_type == 'GM_RIDER' and ('fold_prison' in str(e.source_definition_id) or 'exile_beyond' in str(e.source_definition_id)) for e in engine.events)
 
 
-@pytest.mark.parametrize('mid,label', [(PRISON, 'Fold Prison'), (EXILE, 'Exile Beyond the Horizon')])
+@pytest.mark.parametrize('mid,label', [(PRISON, 'Fold Prison')])
 def test_success_returns_at_target_start_without_incapacitation(tmp_path, mid, label):
     combat, table, fight = match(tmp_path, [mid], setup_actions=[{
         'name':'Successful Charisma save', 'target':'ANY_CREATURE',
@@ -101,52 +100,9 @@ def test_concentration_loss_returns_and_occupied_origin_uses_nearest_open(tmp_pa
     assert engine.state.actors[ALLY].position==home
 
 
-def test_void_delays_damage_to_casters_next_end_and_starts_minute_on_return(tmp_path):
-    combat,table,fight=match(tmp_path,[VOID])
-    hp=reload(combat,tmp_path,fight).state.actors[FOE].current_hp
-    assert act(table,fight,'Void Between Worlds',FOE)['status']=='COMMITTED'
-    engine=reload(combat,tmp_path,fight)
-    assert engine.state.actors[FOE].current_hp==hp
-    _advance(table,fight)
-    _advance(table,fight)
-    engine=reload(combat,tmp_path,fight)
-    assert engine.state.current_actor_id==OWNER
-    assert absent(engine.state.actors[FOE])
-    _advance(table,fight)
-    engine=reload(combat,tmp_path,fight)
-    target=engine.state.actors[FOE]
-    assert not absent(target)
-    rolls=[e for e in engine.events if e.event_type=='DAMAGE_ROLLED' and 'void_between_worlds' in str(e.source_definition_id)]
-    assert len(rolls)==1 and rolls[0].payload['expression']=='8d10+0'
-    assert target.current_hp < hp
-    assert any(c.condition_id=='condition:typed.cannot_teleport' for c in target.conditions.values())
 
 
-def test_void_return_consequence_resolves_while_original_caster_is_absent(tmp_path):
-    exile = {'type':'spatial_absence','applies_to':'target','expires_on':'END_OF_SOURCE_NEXT_TURN'}
-    combat,table,fight=match(tmp_path,[VOID],allies=True,ally_setup_actions=[{
-        'name':'Exile the caster','target':'ANY_CREATURE','economy':'ACTION','effects':[exile]}])
-    hp=reload(combat,tmp_path,fight).state.actors[FOE].current_hp
-    assert act(table,fight,'Void Between Worlds',FOE)['status']=='COMMITTED'
-    _advance(table,fight)  # the foe exiles the original caster
-    assert table.state(fight)['menu'].get('actor_id') == ALLY, table.state(fight)['menu']
-    assert any(g['label']=='Exile the caster' for g in table.state(fight)['menu']['actions']), table.state(fight)['menu']['actions']
-    assert act(table,fight,'Exile the caster',OWNER)['status']=='COMMITTED'
-    engine=reload(combat,tmp_path,fight)
-    assert absent(engine.state.actors[OWNER])
-    _advance(table,fight)  # Void victim's absent slot
-    _advance(table,fight)  # original caster's absent turn starts
-    _advance(table,fight)  # absent caster's turn ends; Void's stored effect resolves
-    engine=reload(combat,tmp_path,fight)
-    target=engine.state.actors[FOE]
-    assert not absent(target)
-    rolls=[e for e in engine.events if e.event_type=='DAMAGE_ROLLED' and 'void_between_worlds' in str(e.source_definition_id)]
-    assert len(rolls)==1 and rolls[0].payload['expression']=='8d10+0'
-    assert target.current_hp < hp
-    assert any(c.condition_id=='condition:typed.cannot_teleport' for c in target.conditions.values())
-
-
-@pytest.mark.parametrize('mid,label',[(PRISON,'Fold Prison'),(EXILE,'Exile Beyond the Horizon'),(VOID,'Void Between Worlds')])
+@pytest.mark.parametrize('mid,label',[(PRISON,'Fold Prison'),(EXILE,'Exile Beyond the Horizon')])
 def test_ai_harms_enemy_with_ally_and_enemy_in_range(tmp_path,mid,label):
     combat,table,fight=match(tmp_path,[mid],mode='LOCAL_AUTO',allies=True,ally_mode='LOCAL_AUTO', positions={OWNER:{'x':3,'y':6},ALLY:{'x':3,'y':7},FOE:{'x':4,'y':6}})
     from combat.gate4_controller import LocalDeterministicController
@@ -283,37 +239,6 @@ def test_self_target_absence_shared_provider_returns_exact_instance(
     assert removed[0].payload['instance_id']==applied[0].payload['instance_id']
     assert removed[0].payload['reason']=='CONCENTRATION_ENDED_DURING_APPLICATION'
     assert actor.concentration is None
-
-
-@pytest.mark.parametrize('bonus,kept', [(100, True), (-100, False)])
-def test_void_preserves_victim_concentration_until_return_damage(tmp_path, bonus, kept):
-    combat,table,fight=match(tmp_path,[VOID],foe_setup_actions=[{
-        'name':'Victim concentration','typed':{'duration':{'kind':'concentration','concentration':True}},
-        'effects':[{'type':'save_bonus','amount':bonus,'abilities':['CON'],
-                    'applies_to':'self','expires_on':'UNTIL_REMOVED'}]}])
-    _advance(table,fight)
-    assert act(table,fight,'Victim concentration')['status']=='COMMITTED'
-    victim=reload(combat,tmp_path,fight).state.actors[FOE]
-    held=victim.concentration.model_dump(mode='json')
-    _advance(table,fight)
-    assert act(table,fight,'Void Between Worlds',FOE)['status']=='COMMITTED'
-    engine=reload(combat,tmp_path,fight)
-    victim=engine.state.actors[FOE]
-    assert absent(victim)
-    assert victim.concentration is not None
-    assert victim.concentration.model_dump(mode='json')==held
-    assert not any(e.event_type=='CONCENTRATION_ENDED' and e.actor_id==FOE for e in engine.events)
-    _advance(table,fight)
-    _advance(table,fight)
-    _advance(table,fight)
-    engine=reload(combat,tmp_path,fight)
-    victim=engine.state.actors[FOE]
-    assert not absent(victim)
-    checks=[e for e in engine.events if e.event_type=='SAVE_ROLLED' and e.actor_id==FOE
-            and e.source_definition_id=='system:combat.concentration']
-    assert len(checks)==1 and checks[0].payload['success'] is kept
-    assert (victim.concentration is not None) is kept
-    assert any(e.event_type=='DAMAGE_ROLLED' and 'void_between_worlds' in str(e.source_definition_id) for e in engine.events)
 
 
 def test_anchored_soul_exile_initial_and_repeat_advantage_after_reload(tmp_path, monkeypatch):

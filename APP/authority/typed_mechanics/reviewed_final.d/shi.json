@@ -651,45 +651,6 @@
      "origin": "model_v2"
     },
     {
-     "roll_target": null,
-     "type": "disadvantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "opportunity attacks against you",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:35",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Acrobatics"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "the next dexterity (acrobatics) check you make"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "dex",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "the next Dexterity (Acrobatics) check you make",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:35",
-     "origin": "model_v2"
-    },
-    {
      "type": "monkey_caper",
      "applies_to": "self",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:35"
@@ -1177,63 +1138,45 @@
   },
   "tianxia.talent.lightning.flash_reveal_bonus_action_0_cp": {
    "text_sha256": "3575bb9ca010d79770290152bb2dbc6fbb153af54e17014209f859a845b3db51",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "shi-review",
-    "targets": [
-     "Lightning Lash",
-     "Conductive Strike"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "arc",
-      "talent": "flash_reveal",
-      "range_ft": 10,
-      "needs_mark": [
-       "Charged"
-      ],
-      "min_cl": 5,
-      "effects": [
-       {
-        "roll_target": {
-         "kind": "incoming_attack",
-         "preview": {
-          "kind": "attack",
-          "group": "attack"
-         }
-        },
-        "type": "advantage",
-        "applies_to": "attacker",
-        "on": "attacks against the target",
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:52",
-        "origin": "shi-review"
-       }
-      ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:52",
-      "origin": "riders-lane1"
-     }
-    ]
-   },
-   "effects": [],
+   "modifier": null,
+   "effects": [
+    {
+     "type": "deny_invisible",
+     "applies_to": "enemies_in_area",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "on_success": [],
+     "applies_to": "enemies_in_area"
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit a creature with Lightning Lash or Conductive Strike"
+    "trigger": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
+   },
+   "area": {
+    "size_ft": 20,
+    "shape": "sphere",
+    "centered_on_self": true
    }
   },
   "foundation.karma_knot_root_v0_2B.red_cord_guard": {

@@ -871,7 +871,33 @@
      "on": "one damage roll",
      "on_hit_bonus": null,
      "origin": "model",
-     "type": "extra_damage"
+     "type": "extra_damage",
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       6
+      ],
+      [
+       5,
+       10,
+       2,
+       6
+      ],
+      [
+       11,
+       16,
+       3,
+       6
+      ],
+      [
+       17,
+       20,
+       4,
+       6
+      ]
+     ]
     },
     {
      "amount": "1d4",
@@ -895,27 +921,6 @@
      "on": "",
      "origin": "model",
      "type": "speed"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
-     "flat": 0,
-     "formula": "none",
-     "on": "attack roll, Wisdom (Perception) check, or Intelligence (Investigation) check against a creature or effect that is Hidden, Invisible, heavily obscured, disguised by illusion, or concealed by a Yin-like technique",
-     "origin": "model",
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "group": "attack",
-       "kind": "attack"
-      }
-     },
-     "type": "advantage"
     },
     {
      "applies_to": "target",
@@ -967,7 +972,33 @@
      "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       6
+      ],
+      [
+       5,
+       10,
+       2,
+       6
+      ],
+      [
+       11,
+       16,
+       3,
+       6
+      ],
+      [
+       17,
+       20,
+       4,
+       6
+      ]
+     ]
     },
     {
      "type": "reaction_denied",
@@ -996,19 +1027,6 @@
      "duration": "until_start_of_next_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
      "origin": "model_v2"
-    },
-    {
-     "type": "condition",
-     "condition": "invisible",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
-     "origin": "parser"
-    },
-    {
-     "type": "temp_hp",
-     "dice": null,
-     "formula": null,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
-     "origin": "parser"
     },
     {
      "type": "mark",

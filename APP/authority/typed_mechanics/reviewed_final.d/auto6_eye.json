@@ -293,20 +293,6 @@
    "effects": [
     {
      "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:67",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "origin": "model",
-     "type": "gain_resource"
-    },
-    {
-     "ability": "none",
      "applies_to": "ally",
      "condition": "none",
      "damage_types": [],

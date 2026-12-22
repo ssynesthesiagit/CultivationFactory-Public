@@ -119,24 +119,6 @@
           "kind": "minutes",
           "amount": 1
          }
-        },
-        {
-         "type": "disadvantage",
-         "applies_to": "target",
-         "roll_target": {
-          "kind": "check",
-          "checks": [
-           "ALL"
-          ],
-          "next": true,
-          "preview": {
-           "kind": "check",
-           "group": "its next ability check"
-          }
-         },
-         "on": "its next ability check",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:34"
         }
        ],
        "on_success": []
@@ -207,18 +189,18 @@
      "dice_by_cl": [
       [
        1,
-       10,
+       9,
        1,
        6
       ],
       [
-       11,
-       16,
+       10,
+       14,
        2,
        6
       ],
       [
-       17,
+       15,
        20,
        3,
        6
@@ -256,18 +238,18 @@
       "dice_by_cl": [
        [
         1,
-        10,
+        9,
         1,
         6
        ],
        [
-        11,
-        16,
+        10,
+        14,
         2,
         6
        ],
        [
-        17,
+        15,
         20,
         3,
         6
@@ -462,21 +444,21 @@
            "dice_by_cl": [
             [
              1,
-             10,
+             9,
              3,
-             6
+             8
             ],
             [
-             11,
-             16,
+             10,
+             14,
              5,
-             6
+             8
             ],
             [
-             17,
+             15,
              20,
              7,
-             6
+             8
             ]
            ]
           }
@@ -592,10 +574,10 @@
      ],
      "on_success": [
       {
-       "amount": -1,
        "applies_to": "target",
        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "type": "next_attack_ac"
+       "type": "ac_bonus",
+       "flat": -1
       }
      ],
      "type": "save"
@@ -622,18 +604,18 @@
       "dice_by_cl": [
        [
         1,
-        10,
+        9,
         2,
         6
        ],
        [
-        11,
-        16,
+        10,
+        14,
         3,
         6
        ],
        [
-        17,
+        15,
         20,
         4,
         6
@@ -656,7 +638,7 @@
        {
         "applies_to": "target",
         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "flat": -1,
+        "flat": -2,
         "type": "ac_bonus"
        },
        {
@@ -672,10 +654,10 @@
       ],
       "on_success": [
        {
-        "amount": -1,
         "applies_to": "target",
         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "type": "next_attack_ac"
+        "type": "ac_bonus",
+        "flat": -1
        }
       ],
       "type": "save"
@@ -725,20 +707,6 @@
      "origin": "claude"
     },
     {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:73",
-     "origin": "model_v2"
-    },
-    {
      "type": "save",
      "ability": "con",
      "dc": "technique_save_dc",
@@ -773,13 +741,21 @@
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a creature has at least 2 Dose Marks from you"
+    "trigger": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
@@ -990,7 +966,7 @@
      "dice": {
       "count": 1,
       "count_formula": null,
-      "sides": 8,
+      "sides": 10,
       "bonus": null,
       "bonus_formula": null
      },
@@ -1009,25 +985,25 @@
        1,
        4,
        1,
-       8
+       10
       ],
       [
        5,
-       10,
+       9,
        2,
-       8
+       10
       ],
       [
-       11,
-       16,
+       10,
+       14,
        3,
-       8
+       10
       ],
       [
-       17,
+       15,
        20,
        4,
-       8
+       10
       ]
      ]
     }
@@ -1038,10 +1014,11 @@
     "source": "printed_action_type",
     "trigger": "A visible creature is hit by an attack.",
     "classification": {
-     "kinds": ["ally_hit"],
+     "kinds": [
+      "ally_hit"
+     ],
      "includes_self": true,
-     "requires_sight": true,
-     "range_ft": 30
+     "requires_sight": true
     }
    },
    "range": {
@@ -1090,41 +1067,7 @@
          "type": "attack_modifier"
         }
        ],
-       "on_success": [
-        {
-         "count": 1,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-         "name": "Chain Counter",
-         "options": [
-          {
-           "effects": [
-            {
-             "applies_to": "target",
-             "direction": "toward",
-             "distance_ft": 5,
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-             "type": "forced_movement"
-            }
-           ],
-           "label": "Pull it 5 feet toward you"
-          },
-          {
-           "effects": [
-            {
-             "applies_to": "target",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-             "flat": -5,
-             "type": "remaining_movement"
-            }
-           ],
-           "label": "Reduce its remaining movement by 5 feet"
-          }
-         ],
-         "origin": "claude",
-         "result": "made its Strength save",
-         "type": "choose_effects"
-        }
-       ],
+       "on_success": [],
        "origin": "model_v2",
        "type": "save"
       }
@@ -1154,41 +1097,7 @@
          "type": "forced_movement"
         }
        ],
-       "on_success": [
-        {
-         "count": 1,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-         "name": "Chain Counter",
-         "options": [
-          {
-           "effects": [
-            {
-             "applies_to": "target",
-             "direction": "toward",
-             "distance_ft": 5,
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-             "type": "forced_movement"
-            }
-           ],
-           "label": "Pull it 5 feet toward you"
-          },
-          {
-           "effects": [
-            {
-             "applies_to": "target",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-             "flat": -5,
-             "type": "remaining_movement"
-            }
-           ],
-           "label": "Reduce its remaining movement by 5 feet"
-          }
-         ],
-         "origin": "claude",
-         "result": "made its Strength save",
-         "type": "choose_effects"
-        }
-       ],
+       "on_success": [],
        "origin": "model_v2",
        "type": "save"
       }
@@ -1217,41 +1126,7 @@
          "type": "condition"
         }
        ],
-       "on_success": [
-        {
-         "count": 1,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-         "name": "Chain Counter",
-         "options": [
-          {
-           "effects": [
-            {
-             "applies_to": "target",
-             "direction": "toward",
-             "distance_ft": 5,
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-             "type": "forced_movement"
-            }
-           ],
-           "label": "Pull it 5 feet toward you"
-          },
-          {
-           "effects": [
-            {
-             "applies_to": "target",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-             "flat": -5,
-             "type": "remaining_movement"
-            }
-           ],
-           "label": "Reduce its remaining movement by 5 feet"
-          }
-         ],
-         "origin": "claude",
-         "result": "made its Strength save",
-         "type": "choose_effects"
-        }
-       ],
+       "on_success": [],
        "origin": "model_v2",
        "type": "save"
       }
@@ -1274,116 +1149,19 @@
          "duration": "until_end_of_turn",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
          "expires_on": "END_OF_CURRENT_TURN",
-         "flat": -999,
+         "flat": -15,
          "formula": "none",
          "on": "",
          "origin": "claude",
          "type": "speed"
         }
        ],
-       "on_success": [
-        {
-         "count": 1,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-         "name": "Chain Counter",
-         "options": [
-          {
-           "effects": [
-            {
-             "applies_to": "target",
-             "direction": "toward",
-             "distance_ft": 5,
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-             "type": "forced_movement"
-            }
-           ],
-           "label": "Pull it 5 feet toward you"
-          },
-          {
-           "effects": [
-            {
-             "applies_to": "target",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-             "flat": -5,
-             "type": "remaining_movement"
-            }
-           ],
-           "label": "Reduce its remaining movement by 5 feet"
-          }
-         ],
-         "origin": "claude",
-         "result": "made its Strength save",
-         "type": "choose_effects"
-        }
-       ],
+       "on_success": [],
        "origin": "model_v2",
        "type": "save"
       }
      ],
-     "label": "Speed to 0"
-    },
-    {
-     "effects": [
-      {
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-       "on_fail": [
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "claude",
-         "type": "reaction_denied"
-        }
-       ],
-       "on_success": [
-        {
-         "count": 1,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-         "name": "Chain Counter",
-         "options": [
-          {
-           "effects": [
-            {
-             "applies_to": "target",
-             "direction": "toward",
-             "distance_ft": 5,
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-             "type": "forced_movement"
-            }
-           ],
-           "label": "Pull it 5 feet toward you"
-          },
-          {
-           "effects": [
-            {
-             "applies_to": "target",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:82",
-             "flat": -5,
-             "type": "remaining_movement"
-            }
-           ],
-           "label": "Reduce its remaining movement by 5 feet"
-          }
-         ],
-         "origin": "claude",
-         "result": "made its Strength save",
-         "type": "choose_effects"
-        }
-       ],
-       "origin": "model_v2",
-       "type": "save"
-      }
-     ],
-     "label": "Deny Reactions"
+     "label": "Reduce Speed by 15 Feet"
     }
    ],
    "activation": {
@@ -1966,32 +1744,7 @@
        "type": "save",
        "ability": "con",
        "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "roll_target": {
-          "kind": "check",
-          "checks": [
-           "Perception"
-          ],
-          "preview": {
-           "kind": "check",
-           "group": "its next wisdom (perception) check"
-          }
-         },
-         "type": "disadvantage",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "wis",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "its next Wisdom (Perception) check",
-         "duration": "special",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:43",
-         "origin": "claude"
-        }
-       ],
+       "on_fail": [],
        "on_success": [],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:43",
        "origin": "model_v2"
@@ -2329,7 +2082,7 @@
          ]
         },
         {
-         "type": "healing_reduction",
+         "type": "healing_reduction", "amount": "none",
          "applies_to": "target",
          "duration": "one_minute",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:96"
@@ -2389,27 +2142,7 @@
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115",
-       "origin": "model_v2",
-       "dice_by_cl": [
-        [
-         1,
-         10,
-         2,
-         6
-        ],
-        [
-         11,
-         16,
-         3,
-         6
-        ],
-        [
-         17,
-         20,
-         4,
-         6
-        ]
-       ]
+       "origin": "model_v2"
       },
       {
        "type": "condition",
@@ -2445,7 +2178,7 @@
      "damage_types": [],
      "ability": "none",
      "condition": "none",
-     "distance_ft": 10,
+     "distance_ft": 15,
      "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115",
@@ -2476,7 +2209,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "09ff2dd1e35ec2a0a48a40e300ca2cce1a086456626d97e34a2fa8d2c965a828"
+   "text_sha256": "c41a28a34ca3da7ca59c366b92782abb73516e37d8e448b3be1d966d3f729080"
   },
   "tianxia.talent.alchemy.furnace_vent_volatile": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2686,12 +2419,12 @@
        "dice": {
         "count": 1,
         "count_formula": null,
-        "sides": 6,
+        "sides": 8,
         "bonus": null,
         "bonus_formula": null
        },
        "flat": 0,
-       "formula": "none",
+       "formula": "key_ability_modifier",
        "damage_types": [
         "poison"
        ],
@@ -2707,25 +2440,25 @@
          1,
          4,
          1,
-         6
+         8
         ],
         [
          5,
-         10,
+         9,
          2,
-         6
+         8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
-         6
+         8
         ],
         [
-         17,
+         15,
          20,
          4,
-         6
+         8
         ]
        ]
       },
@@ -3490,7 +3223,7 @@
    }
   },
   "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#fragrant_mirage": {
-   "text_sha256": "225ccd0215c0957ca92b36ee97b340b6b4f7d64889dd719b2f787d5158121b15",
+   "text_sha256": "23cb7c4b3eaa2d599a6e8b2fba33a6480589d3a1b53349fdfd503ea34f3ee453",
    "effects": [
     {
      "roll_target": {
@@ -3595,7 +3328,7 @@
         "Serpent": {
          "periodic": {
           "dice": {
-           "count": 2,
+           "count": 3,
            "sides": 8
           },
           "types": [
@@ -3655,7 +3388,7 @@
         "Serpent": {
          "periodic": {
           "dice": {
-           "count": 2,
+           "count": 3,
            "sides": 8
           },
           "types": [
@@ -3745,20 +3478,6 @@
      "origin": "model_v2"
     },
     {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 4,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:74",
-     "origin": "model_v2"
-    },
-    {
      "type": "healing_reduction",
      "applies_to": "target",
      "flat": 0,
@@ -3811,9 +3530,9 @@
    "cost": [
     [
      {
-      "amount": 4,
-      "amount_formula": null,
-      "resource": "cp"
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
      }
     ]
    ],

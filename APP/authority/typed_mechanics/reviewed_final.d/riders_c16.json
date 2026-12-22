@@ -250,7 +250,7 @@
     "line": 87,
     "end_line": 87,
     "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
-    "text_sha256": "fd92c800cfe0ad20cc322d638abe716872368a49b2c47379de08d6d0b1025cf8"
+    "text_sha256": "df129a76eda9f76888beb30bb82e48c8870622ce829c56d7c81859da88ff68ef"
    },
    "activation": {
     "economy": "passive",
@@ -275,7 +275,7 @@
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "10c27a349632ae2e7c505407bfa755a72093dadf6e668d59dd417391f6f7a025"
+   "text_sha256": "df129a76eda9f76888beb30bb82e48c8870622ce829c56d7c81859da88ff68ef"
   },
   "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance#rooted_stance": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -288,7 +288,7 @@
     "line": 89,
     "end_line": 89,
     "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
-    "text_sha256": "665031cfbb17cfd9f15846d18ada872b6745daf1d79d1054b3eb8b87305f1bad"
+    "text_sha256": "521bbaf3f5124194b74fee8d8b7fd1e801e6a5f1b7298c8a9adcdc25dd2b5b42"
    },
    "activation": {
     "economy": "passive",
@@ -312,7 +312,7 @@
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "10c27a349632ae2e7c505407bfa755a72093dadf6e668d59dd417391f6f7a025",
+   "text_sha256": "521bbaf3f5124194b74fee8d8b7fd1e801e6a5f1b7298c8a9adcdc25dd2b5b42",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.brute.throw_focus": {
@@ -691,7 +691,7 @@
     "line": 99,
     "end_line": 99,
     "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
-    "text_sha256": "005f7444c5441d615abde6e081f28964d5bb65374d626a14665d7bc37102215b"
+    "text_sha256": "0d3c069f8b16c7f3b603e0e4e4b8053efa3d02053459a11b713181fd63290568"
    },
    "activation": {
     "economy": "passive",
@@ -722,7 +722,7 @@
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "54d921294abe52eda0936613082dd6ba398f370b27cfa2d47e3355dfd782c46d"
+   "text_sha256": "0d3c069f8b16c7f3b603e0e4e4b8053efa3d02053459a11b713181fd63290568"
   },
   "tianxia.talent.guardian.singularity_patrol_cl_7": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

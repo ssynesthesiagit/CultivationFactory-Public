@@ -1,4 +1,5 @@
 """Forged table hovers describe the placed form before its primary's print."""
+import re
 from pathlib import Path
 
 import pytest
@@ -6,7 +7,6 @@ import pytest
 from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
-from combat.status_text import printed_rules
 from tests.rider_sheet_support import sheet
 
 LEFT, RIGHT = "actor:factory.zonehover-left", "actor:factory.zonehover-right"
@@ -43,11 +43,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.mark.parametrize("form,size", [("zone", 20), ("aura", 10)])
 @pytest.mark.parametrize("expanded", [False, True])
-@pytest.mark.parametrize("primary,name,cl", [
-    (PRIMARY, "Spear-Light Seed", 10),
-    ("tianxia.talent.air.heaven_splitting_gale_cutting_storm", "Heaven-Splitting Gale", 17),
+@pytest.mark.parametrize("primary,name,cl,line_ft", [
+    (PRIMARY, "Spear-Light Seed", 10, 60),
+    ("tianxia.talent.air.heaven_splitting_gale_cutting_storm", "Heaven-Splitting Gale", 17, 300),
 ], ids=["spear", "gale"])
-def test_forged_area_hover_after_table_commit_and_reload(tmp_path, form, size, expanded, primary, name, cl):
+def test_forged_area_hover_after_table_commit_and_reload(tmp_path, form, size, expanded, primary, name, cl, line_ft):
     document = sheet([primary], cl=cl, dc=15)
     document["forged_techniques"] = [{
         "technique_id": "test.zonehover", "name": "Spear-Lightning Zone",
@@ -78,10 +78,8 @@ def test_forged_area_hover_after_table_commit_and_reload(tmp_path, form, size, e
         assert row["hover"]["fields"] == []
         assert f"Based on: {name}" in row["source_detail"]
         assert "Original technique rules" in row["source_detail"]
-        # The primary's own range line, read from the shipped print rather than quoted here: an exported copy
-        # carries the same line with its prose reworded, and the number and unit are what the hover must keep.
-        printed = printed_rules()[primary]
-        assert next(line for line in printed.splitlines() if line.startswith("Range:")) in row["source_detail"]
+        # The primary's own printed area stays in the background text only.
+        assert re.search(rf"\b{line_ft}-f(?:oo)?t line", row["source_detail"])
         if primary != PRIMARY:
             assert "Original technique cost: 3 Qi (points from the paying Path resource pool)" in row["source_detail"]
             assert "CP" not in row["source_detail"]

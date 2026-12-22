@@ -8,18 +8,15 @@ import copy
 
 
 def seal_trigger_events(mechanics: dict[str, dict], readings: dict[tuple[str, str], dict]) -> None:
-    """Copy only the current source trigger's reviewed event grammar and limits.
+    """Copy the current source trigger's reviewed event grammar and limits from its reading row.
 
-    Yang completion/Overkindled responses and all other reviewed reactions use
-    the same contract. Stale/absent readings leave the legacy classifier intact.
-    Rebuilding after a source edit removes the old sealed grammar.
+    A record without a reading row keeps the events typed in its own reviewed record; one with neither
+    leaves the phrase classifier in charge.
     """
     from combat.reaction_triggers import trigger_qualifiers
 
     for key, mechanic in mechanics.items():
         activation = mechanic.get("activation") or {}
-        activation.pop("trigger_events", None)
-        activation.pop("trigger_qualifiers", None)
         trigger_hash = (mechanic.get("source") or {}).get("text_sha256")
         row = readings.get((key, trigger_hash))
         if row is not None:

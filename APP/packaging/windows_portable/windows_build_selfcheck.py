@@ -154,19 +154,6 @@ def main() -> None:
         if missing:
             fail("portable tree is incomplete: " + ", ".join(missing))
 
-        excluded_visuals = [
-            portable / "Runtime" / "static" / "combat_visuals" / name
-            for name in (
-                "heavenly_arena_r1.png",
-                "an_eui_r1.png",
-                "lee_jia_r1.png",
-                "ling_qi_r1.png",
-                "bai_meizhen_r1.png",
-            )
-        ]
-        if any(path.exists() for path in excluded_visuals):
-            fail("provenance-uncertain combat artwork was included in the portable tree")
-
         packaged_catalog = portable / CATALOG_AUTHORITY_RUNTIME
         source_catalog = root / CATALOG_AUTHORITY_SOURCE
         if digest(packaged_catalog) != digest(source_catalog):

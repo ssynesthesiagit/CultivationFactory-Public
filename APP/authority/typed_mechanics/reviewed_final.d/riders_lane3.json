@@ -208,7 +208,7 @@
    "text_sha256": "bb26eb43635053bfd7249c1179fbbce2a337ffba0838749cdc90b411aac003a4"
   },
   "tianxia.talent.axes.deep_bite_execution_mark_bite_execution#execution_mark": {
-   "text_sha256": "561539540e697a70d00680997a75d479703fdee02b38c5f4b33823235a9f33c8",
+   "text_sha256": "19456571885b72a1be7881fc4ee8df59259f88c6e926d8d524fd56719d2ab21f",
    "effects": [
     {
      "type": "mark",
@@ -619,7 +619,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard#poleaxe_armor_court": {
-   "text_sha256": "1d3fb20df587ef1f2e305c2b23c78b5ba071193858a8d25def52927fb7ba29f1",
+   "text_sha256": "2756497f578f9d1f330c03c23a5352f03b6f2da959a112d01643bd1e09cf4a62",
    "effects": [
     {
      "type": "mark",
@@ -673,7 +673,7 @@
    "target": null
   },
   "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#poleaxe_gate": {
-   "text_sha256": "ad7a9389d859f5b94d07b222afcbd7cf4cec520bafd9bc8e10bfef46f762b337",
+   "text_sha256": "86eb3ee6b1e0036494e5c1f332ee7325c0fa7aa056d096dc848364e9ae692f19",
    "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -712,15 +712,7 @@
         "ability": "str",
         "dc": "technique_save_dc",
         "advantage_if_larger": 1,
-        "on_fail": [
-         {
-          "type": "condition",
-          "applies_to": "target",
-          "condition": "prone",
-          "duration": "instant",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:111"
-         }
-        ],
+        "on_fail": [],
         "on_success": [],
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:111"
        }
@@ -761,22 +753,7 @@
   },
   "tianxia.talent.axes.hewing_intent_realm_evolution": {
    "text_sha256": "8da28099cb0d95e3bec8e2c235bc6b89b73b4ae8660a4f0815b0ef30ebee0817",
-   "effects": [
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:120",
-     "origin": "model"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -790,22 +767,7 @@
     "limit": "once_per_turn",
     "group": "",
     "precondition": "",
-    "effects": [
-     {
-      "type": "movement",
-      "applies_to": "self",
-      "flat": 5,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 5,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:120",
-      "origin": "model_v2"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -981,7 +943,7 @@
      "damage_types": [],
      "ability": "none",
      "condition": "none",
-     "distance_ft": 5,
+     "distance_ft": 10,
      "on": "",
      "duration": "one_minute",
      "follows_owner": true,
@@ -1317,8 +1279,7 @@
         "bar": {
          "attack": "any",
          "damaging_saves": true,
-         "fragile": "any",
-         "immune_on_save": true
+         "fragile": "any"
         }
        },
        "duration": "one_minute",
@@ -1328,19 +1289,7 @@
        }
       }
      ],
-     "on_success": [
-      {
-       "type": "resist_ability",
-       "applies_to": "target",
-       "mode": "immune",
-       "duration": {
-        "kind": "hours",
-        "amount": 24
-       },
-       "name": "Beauty That Ends War",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:179"
-      }
-     ],
+     "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:179",
      "skip_if_immune": "charmed"
     }
@@ -2504,18 +2453,6 @@
      "applies_to": "self",
      "distance_ft": 15,
      "label": "Unapproachable Poise",
-     "distance_by_cl": [
-      [
-       1,
-       4,
-       10
-      ],
-      [
-       5,
-       20,
-       15
-      ]
-     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:86"
     }
    ],
@@ -2547,18 +2484,6 @@
       "applies_to": "self",
       "distance_ft": 15,
       "label": "Unapproachable Poise",
-      "distance_by_cl": [
-       [
-        1,
-        4,
-        10
-       ],
-       [
-        5,
-        20,
-        15
-       ]
-      ],
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:86"
      }
     ]
@@ -2618,7 +2543,7 @@
    "area": null,
    "use_limit": null,
    "target": null,
-   "text_sha256": "bf648b23051278fb6d60d784df61ff18e2656f1a0dcd2d1fd93dd6ec5045cc2b"
+   "text_sha256": "fcc272ec1a13784576641a2200e714809b49dff964402b2e404ef66dc624d6bd"
   }
  }
 }

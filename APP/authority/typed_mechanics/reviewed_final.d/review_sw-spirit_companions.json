@@ -459,7 +459,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "ab35a8638ef5fb641a368313582b891b8d036ad011ec0bbf40cd96798764bfd9",
+   "text_sha256": "bce0f26766e809bb44fa928a6592afeee125f382f1d8c54fcb8d1f258507c040",
    "min_cl": 5,
    "automation_coverage": "FULL"
   },
@@ -584,7 +584,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "bd1a5924699aff00d72c9e1b0e166635eb2c05e9b973a88b9e985a9653beb507",
+   "text_sha256": "c721112884750db1edec00289db6dcd69b9aca07a6564cb04b1f5653b2f14c02",
    "min_cl": 10
   },
   "tianxia.talent.stars.comets_anchors_seven_star_steps#meteor_shower": {
@@ -711,7 +711,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "ab35a8638ef5fb641a368313582b891b8d036ad011ec0bbf40cd96798764bfd9",
+   "text_sha256": "be50c2e4aa36f25cec153bbd11eb371405c7f60548abdeb848fcf912492464ea",
    "min_cl": 5
   },
   "tianxia.talent.stars.cold_star_mantle_bonus_action_30_ft_conc_1_min_2_cp": {
@@ -778,75 +778,6 @@
    "target": null,
    "text_sha256": "9e5a0dc5e9a92c1ae45ec7d1fb977e54db699c7eaa41a41fd6b124d2981d4f77",
    "automation_coverage": "FULL"
-  },
-  "tianxia.talent.stars.constellation_guard": {
-   "effects": [
-    {
-     "type": "resistance",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "radiant",
-      "force"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:73",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throws against being lost, teleported involuntarily, displaced between planes, or moved by a spatial effect",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:73",
-     "origin": "model_v2"
-    },
-    {
-     "type": "state",
-     "name": "constellation_guard",
-     "label": "Constellation Guard (seven stars)",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:73"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": null,
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 3
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": true
-   },
-   "target": null,
-   "text_sha256": "4033485487d325ae025fdbc5f49b5f65266adb9118eabe635d1a8443ba591532"
   },
   "tianxia.talent.stars.sovereign_celestial_arts#star_name_seal": {
    "effects": [
@@ -1116,159 +1047,6 @@
    "target": null,
    "text_sha256": "31009410d92eca6209a91717e99381c72b2911c739340b5cdd8959eb8dacdb1a"
   },
-  "tianxia.talent.stars.seven_star_step": {
-   "effects": [
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:77",
-     "origin": "model_v2",
-     "no_opportunity_attacks": true
-    },
-    {
-     "type": "state",
-     "name": "seven_star_step",
-     "label": "Seven-Star Step",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:77"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 30
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 3,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "text_sha256": "3b735a5d6e3a571cd4844756fcbdfdba1f5d7f013eb367ec68cea51085be6501"
-  },
-  "tianxia.talent.stars.stable_stellar_mark": {
-   "effects": [
-    {
-     "type": "save",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "ongoing",
-       "condition": "stable_stellar_mark",
-       "applies_to": "target",
-       "rule": {},
-       "turn_start_effects": [],
-       "duration": "one_minute",
-       "repeat_save": {
-        "ability": "CHA",
-        "when": "end"
-       },
-       "mark": "Stellar Mark"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "mark",
-       "mark": "Stellar Mark",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
-      }
-     ]
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 120
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 2,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": false
-   },
-   "target": null,
-   "text_sha256": "18cc9c32d5f5604a0a99faaae3273987682cfcc08d6894e3378984a1d8b3d2cd"
-  },
-  "tianxia.talent.stars.star_shadow": {
-   "effects": [],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 30
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 5
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": true
-   },
-   "target": null,
-   "text_sha256": "76b59716c23c7b119972f379e86eb72d4bce98e98ff553d360f56164c5b4cdc4",
-   "automation_coverage": "FULL"
-  },
   "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp": {
    "effects": [],
    "options": null,
@@ -1433,30 +1211,6 @@
                "type": "condition",
                "condition": "reaction_denied",
                "applies_to": "target",
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ]
-            },
-            {
-             "id": "pull",
-             "label": "Pull it 10 feet",
-             "effects": [
-              {
-               "type": "forced_movement",
-               "applies_to": "target",
-               "distance_ft": 10,
-               "direction": "toward"
-              }
-             ]
-            },
-            {
-             "id": "stop",
-             "label": "Its Speed becomes 0 until the start of its next turn",
-             "effects": [
-              {
-               "type": "speed",
-               "applies_to": "target",
-               "becomes": 0,
                "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ]
@@ -1633,30 +1387,6 @@
      "origin": "model_v2"
     },
     {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Stealth"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "dexterity (stealth) checks"
-      }
-     },
-     "type": "disadvantage",
-     "applies_to": "enemies_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Dexterity (Stealth) checks",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88",
-     "origin": "model_v2"
-    },
-    {
      "type": "ac_bonus",
      "amount": 1,
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88",
@@ -1758,18 +1488,6 @@
                "direction": "toward"
               }
              ]
-            },
-            {
-             "id": "slow",
-             "label": "Its Speed is 10 feet lower until the start of its next turn",
-             "effects": [
-              {
-               "type": "speed",
-               "applies_to": "target",
-               "flat": -10,
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ]
             }
            ]
           }
@@ -1866,30 +1584,6 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "Wisdom (Perception) checks",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:115",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Stealth"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "dexterity (stealth) checks"
-      }
-     },
-     "type": "disadvantage",
-     "applies_to": "enemies_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Dexterity (Stealth) checks",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:115",
      "origin": "model_v2"
@@ -2474,51 +2168,18 @@
       {
        "type": "speed",
        "applies_to": "target",
-       "flat": -10,
        "formula": "none",
        "damage_types": [],
        "ability": "none",
        "condition": "none",
-       "distance_ft": 0,
        "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:91",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "halved": true
       }
      ],
      "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [],
-      "abilities": [
-       "DEX"
-      ],
-      "preview": {
-       "kind": "save",
-       "group": "the repeated dexterity saving throw"
-      },
-      "inside": {
-       "saves": [
-        "DEX"
-       ]
-      }
-     },
-     "type": "advantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "the repeated Dexterity saving throw",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:91",
-     "origin": "model",
-     "deferred": true
     }
    ],
    "options": null,
@@ -2704,14 +2365,7 @@
     [
      {
       "resource": "cp",
-      "amount": 15,
-      "amount_formula": null
-     }
-    ],
-    [
-     {
-      "resource": "stamina",
-      "amount": 15,
+      "amount": 12,
       "amount_formula": null
      }
     ]
@@ -2773,7 +2427,8 @@
       "duration": "until_start_of_your_next_turn",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72",
       "refresh_scope": "applier",
-      "type": "healing_reduction"
+      "type": "healing_reduction",
+      "amount": "half"
      },
      {
       "applies_to": "target",
@@ -2854,7 +2509,8 @@
           "kind": "until_end_of_your_next_turn"
          },
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:109",
-         "type": "healing_reduction"
+         "type": "healing_reduction",
+         "amount": "none"
         },
         {
          "applies_to": "target",
@@ -2879,7 +2535,8 @@
           "kind": "until_end_of_your_next_turn"
          },
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:109",
-         "type": "healing_reduction"
+         "type": "healing_reduction",
+         "amount": "none"
         },
         {
          "applies_to": "target",

@@ -33,7 +33,13 @@
   "tianxia.talent.weapons.long_weapon_measure": {
    "status": "table"
   },
-  "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit": {
+  "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#qi_conduit_method_armament_conduit_initiate_casting_hand_weapon_method": {
+   "status": "build"
+  },
+  "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#spirit_heirloom_method": {
+   "status": "build"
+  },
+  "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#profile_specialist": {
    "status": "build"
   },
   "tianxia.talent.weapons.weapon_thrower_s_sleeve": {

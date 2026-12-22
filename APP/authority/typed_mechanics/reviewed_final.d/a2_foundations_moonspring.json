@@ -39,6 +39,55 @@
    "target": {
     "text": "Self"
    }
+  },
+  "foundation.verdant_returning_spring_v0_2B.returning_spring_guard": {
+   "text_sha256": "7e850527adb08cdfe4511854571734c88792425c06ff8052323f46fe4ea48c2f",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You or an ally within 30 feet takes damage.",
+    "classification": {
+     "kinds": [
+      "ally_damaged"
+     ],
+     "includes_self": true
+    }
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Spring Dew"
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb+key"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb",
+     "damage_types": [
+      "poison",
+      "necrotic"
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

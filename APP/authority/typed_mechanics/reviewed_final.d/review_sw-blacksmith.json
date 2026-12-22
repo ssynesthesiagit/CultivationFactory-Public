@@ -103,26 +103,6 @@
      "applies_to": "ally",
      "condition": "none",
      "damage_types": [],
-     "distance_ft": 0,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:125",
-     "flat": 0,
-     "formula": "none",
-     "on": "checks made to repair, maintain, draw, stow, fit, or use prepared equipment",
-     "origin": "model_v2",
-     "roll_target": {
-      "inside": {
-       "exclude": true
-      },
-      "kind": null
-     },
-     "type": "advantage"
-    },
-    {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
      "deferred": true,
      "distance_ft": 0,
      "duration": "one_round",
@@ -236,32 +216,6 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:155",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "exhaustion"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saving throws against exhaustion caused by heat, labor, smoke, or forced work"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throws against Exhaustion caused by heat, labor, smoke, or forced work",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:155",
      "origin": "model_v2"
@@ -665,13 +619,6 @@
      "duration": "until_start_of_next_turn"
     },
     {
-     "type": "ac_becomes",
-     "amount": 15,
-     "applies_to": "self",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:146"
-    },
-    {
      "type": "resistance",
      "applies_to": "self",
      "damage_types": [
@@ -691,28 +638,10 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:146"
     },
     {
-     "type": "speed",
-     "applies_to": "self",
-     "becomes": 0,
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:146"
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "dice": {
-      "count": 2,
-      "sides": 10
-     },
-     "flat": 0,
-     "formula": "none",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:146"
-    },
-    {
      "type": "gain_resource",
      "applies_to": "self",
      "flat": 0,
-     "formula": "pb",
+     "formula": "double_pb",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:146"
     }
    ],
@@ -826,7 +755,7 @@
            "type": "half_damage",
            "applies_to": "target",
            "dice": {
-            "count": 8,
+            "count": 10,
             "count_formula": null,
             "sides": 8,
             "bonus": null,
@@ -1226,22 +1155,7 @@
     }
    ],
    "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 5,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:95",
-      "flat": 5,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "forced_movement"
-     }
-    ],
+    "effects": [],
     "group": "Martial Domain",
     "limit": "none",
     "optional": false,

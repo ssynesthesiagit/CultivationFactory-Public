@@ -378,7 +378,6 @@ APP/tests/test_sol56_reactions.py	Reaction chains spend one reaction and ask in 
 APP/tests/test_sol69_objects.py	Map editor object defaults match table object rules	APP/combat/object_rules.py:editor_defaults
 APP/tests/test_sol84_support_service.py	Ally healing commits cleanly, hostile responses ask the player	APP/combat/tabletop_service.py:auto_step
 APP/tests/test_sol88_nested_damage.py	Periodic damage applies dying, death and concentration consequences	APP/combat/gate2_engine.py:periodic_damage
-APP/tests/test_solauto_metal1.py	Metal typed clauses grant saves and checks as printed	APP/combat/typed_executor.py:check_mode
 APP/tests/test_solfmmx97r3_bonus_packets.py	modifier bonus damage charged once, not promoted	APP/combat/factory_compiler.py:_attach
 APP/tests/test_solfmmx97r4_counted_bonus.py	counted bonus spends on first hit only	APP/combat/typed_executor.py:block_attack
 APP/tests/test_solsys_save_proficiency_migration.py	save proficiency read for Grounding saving throws	APP/combat/save_proficiencies.py:is_proficient

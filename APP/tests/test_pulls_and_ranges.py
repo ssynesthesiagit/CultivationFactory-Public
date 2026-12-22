@@ -490,13 +490,9 @@ def _bible_range_rows() -> list[tuple[str, str, tuple[str, int], dict]]:
 _KNOWN_BIBLE_RANGE_MISMATCHES = {
     "TAL_ALCHEMY_NUMBING_POWDER",
     "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
-    "TAL_SPACE_FOLD_STEP",
-    "tianxia.talent.wax.hundred_seal_conflagration_wick_talent",
     "tianxia.talent.alchemy.ten_thousand_dregs_field_volatile",
     "tianxia.talent.alchemy.world_within_the_furnace_sovereign_furnace",
     "tianxia.talent.ash.ashen_step",
-    "tianxia.talent.magma.sea_of_molten_heaven",
-    "tianxia.talent.music.song_of",
     "tianxia.tradition.spirit.mirror_speaker.feature.borrowed_reflection",
     "tianxia.tradition.spirit.sovereign_will.feature.edict_of_heaven",
     "tianxia.tradition.spirit.thrum_of_the_grave.feature.call_the_unquiet",

@@ -115,7 +115,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "0826ec2087a94fee2ca4e3c150c9af0dd208e343c1da104b214502e5c5c55e3c",
+   "text_sha256": "45202ae9d8341001db023ee8c7b03d9e14121ef16b7c22f5b44081ffb231c0ab",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.force.compression_field_pressure_pin_force_wall#compression_field": {
@@ -210,7 +210,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "69ec07aa5a89d6c53720b40ef3bfa61fb1646c61bcde7eb0a23beded64cd9fc5",
+   "text_sha256": "e74025bde4f4d236fb976efc6171cdb0fa7ee65678ef49a882930f5e58d4c7dd",
    "automation_coverage": "FULL"
   },
   "TAL_FORCE_COUNTERPRESSURE": {
@@ -292,16 +292,16 @@
         ],
         [
          5,
-         10,
+         9,
          15
         ],
         [
-         11,
-         16,
+         10,
+         14,
          20
         ],
         [
-         17,
+         15,
          20,
          30
         ]
@@ -615,7 +615,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "f975134eef2759ca445040adba8d67b60c7108e7b9aea5a7c668519be0787662",
+   "text_sha256": "243d847a17963b38d9093c3c6c2913547b009787611e44aa03f5db01309e1d0c",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.force.ground_answering_palm_cascading_collision_impact#ground_answering_palm": {
@@ -747,7 +747,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "0826ec2087a94fee2ca4e3c150c9af0dd208e343c1da104b214502e5c5c55e3c"
+   "text_sha256": "487d10dbf63c7c573501443b0de66d76f98f6da249d60c66cf5555ce49ab0b5f"
   },
   "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#meridian_of_impact": {
    "effects": [
@@ -799,20 +799,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:105",
-       "origin": "model_v2"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "creatures_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:105",
        "origin": "model_v2"
       }
@@ -878,7 +864,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "c6e6a841d095b2a559b8a163c147a501a5f35936b0aa17056266deabd82cbeb3"
+   "text_sha256": "74606cccb4692213c7ed8ac3fa61eccb14a2c0359e2f9a6f305bb5be0947ab50"
   },
   "tianxia.talent.force.hammerfall_impact_augment_1_cp": {
    "effects": [
@@ -1214,39 +1200,9 @@
              8
             ]
            ]
-          },
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "restrained",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:103",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": [
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -10,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:103",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
-          },
           {
            "type": "half_damage",
            "origin": "model_v2"
@@ -1292,7 +1248,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "c6e6a841d095b2a559b8a163c147a501a5f35936b0aa17056266deabd82cbeb3",
+   "text_sha256": "b44f9414a69376fe2ce2454872105d98bc869860f834a1820da455f6d63c0fae",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.force.barriers_counters_movement#momentary_rampart": {
@@ -1386,7 +1342,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "c6e6a841d095b2a559b8a163c147a501a5f35936b0aa17056266deabd82cbeb3"
+   "text_sha256": "d8b003cd515e32a640a84420045afeebca7ad37cc9f6c47a3d1baec68e3a3eec"
   },
   "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#unanswerable_rampart": {
    "effects": [
@@ -1431,7 +1387,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "2de18bb30f031e08820988e2bb217e8ee8e443da44fc5ac12ccbf14d24241fa9"
+   "text_sha256": "63635d4ea868aa879d0c220c593058474b892fc17681fc12f7e479c1df80de21"
   },
   "tianxia.talent.force.one_finger_holds_back_heaven": {
    "effects": [
@@ -1955,7 +1911,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "8378762ad10cd0319f12aed497fc5970e7b52d0eb8e4c5859d981fd8ccc88fba"
+   "text_sha256": "e4fb4b1952fc6c4852920eef7c624fb75ae6d138058d63a7b7308e4b95ccd37e"
   },
   "tianxia.talent.glass.contact_pane_action_touch_conc_1_min_1_cp": {
    "effects": [
@@ -2427,7 +2383,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "253b00de0fe9a046dbec0a8ebd8c78e48dcc13ae948a4039f88aaba8962ad262"
+   "text_sha256": "0d4e206902de918b8ec317f30344e53863c1dffaefb7ab722bcec11f90a4244c"
   },
   "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#lens_of_stored_pressure": {
    "effects": [
@@ -2520,7 +2476,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "a880546b6b0bc452da74cd8a811b87b5b17c7845631ffce43397235e263f421d",
+   "text_sha256": "4dc1063274af8ed973220645968feef1349c2e6f84b674fb3da72221e4bcd5ec",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.glass.mirror_bright_witness_reaction": {
@@ -2574,35 +2530,13 @@
      "type": "glass_pane",
      "applies_to": "cell",
      "ac": "12+pb",
-     "hp": "5*cl",
+     "hp": "4*cl",
      "immune": [
       "poison",
       "psychic"
      ],
      "vulnerable": [
       "thunder"
-     ],
-     "count_by_cl": [
-      [
-       1,
-       4,
-       1
-      ],
-      [
-       5,
-       10,
-       2
-      ],
-      [
-       11,
-       16,
-       3
-      ],
-      [
-       17,
-       20,
-       4
-      ]
      ],
      "origin": "reviewed",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:56"
