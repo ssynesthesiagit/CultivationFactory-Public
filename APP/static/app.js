@@ -2068,18 +2068,6 @@ async function startNewCharacter(mode = "quick") {
   startOverKeptNotice = "";
 }
 
-function guidedPromptForChatGPT(prompt) {
-  return [
-    "FACTORY RESPONSE BINDING",
-    "Use this exact value for prompt_sha256 in your JSON response:",
-    prompt.prompt_sha256,
-    "The fingerprint identifies the original PROMPT_TEXT below; do not recalculate it from this wrapper.",
-    "",
-    "PROMPT_TEXT",
-    prompt.prompt_text
-  ].join("\n");
-}
-
 function plainAPIError(error, fallback) {
   const diagnostic = parseAPIError(error);
   recordGuidedDiagnostic(error);
@@ -4696,19 +4684,6 @@ function findNestedObject(root, key, depth = 0) {
   return null;
 }
 
-function recordName(value) {
-  if (value === null || value === undefined) return "Unspecified";
-  if (typeof value === "string") return value;
-  return value.display_name || value.name || value.canonical_name || value.talent_name || value.aspect_name || value.record_id || value.id || pretty(value);
-}
-
-function candidateList(value) {
-  if (!value) return [];
-  if (Array.isArray(value)) return value.map(recordName);
-  if (typeof value === "object") return Object.values(value).flatMap(item => Array.isArray(item) ? item.map(recordName) : [recordName(item)]);
-  return [String(value)];
-}
-
 function hasSubstantiveCommit(commit) {
   const substantive = value => {
     if (value === null || value === undefined) return false;
@@ -5028,10 +5003,6 @@ function renderGuidedCandidate(run) {
   renderCompiledOwnerStages(run);
   renderOwnerPrimaryActions(run);
   setGuidedStep(owner.display_state?.step || 4);
-}
-
-function ownerChoiceNames(slotId, ids) {
-  return (ids || []).map(id => choiceFor(slotId, id)?.name || choiceFor(slotId, id)?.canonical_name || id).filter(Boolean);
 }
 
 function appendOwnerSheetCard(host, title, body, fullWidth = false) {
@@ -7285,8 +7256,8 @@ async function loadPacks() {
       selector.setAttribute("aria-label", `Use ${key} for a new project`); selector.addEventListener("click", event => event.stopPropagation());
       selector.addEventListener("change", () => { if (selector.checked) selectedPackLocks.add(key); else selectedPackLocks.delete(key); });
       selectCell.appendChild(selector); tr.appendChild(selectCell);
-      appendTextCell(tr, row.pack_id, true); appendTextCell(tr, row.version); appendTextCell(tr, row.lifecycle_state); appendTextCell(tr, row.authority);
-      appendTextCell(tr, row.trust_state || "none"); appendTextCell(tr, row.selectable === true ? "yes" : "no"); appendTextCell(tr, row.record_count); appendTextCell(tr, row.dependent_projects);
+      appendTextCell(tr, row.pack_id, true); appendTextCell(tr, row.version); appendTextCell(tr, friendlyLabel(row.lifecycle_state)); appendTextCell(tr, row.authority === "canonical" ? "Main rules" : friendlyLabel(row.authority));
+      appendTextCell(tr, row.trust_state === "trusted_core" ? "Built in" : friendlyLabel(row.trust_state || "none")); appendTextCell(tr, row.selectable === true ? "yes" : "no"); appendTextCell(tr, row.record_count); appendTextCell(tr, row.dependent_projects);
       tr.onclick = async () => {
         try { document.getElementById("packResult").textContent = pretty(await api(`/api/content-packs/${encodeURIComponent(row.pack_id)}/${encodeURIComponent(row.version)}`)); }
         catch (error) { document.getElementById("packResult").textContent = plainAPIError(error, "That content pack could not be opened."); }
@@ -7569,35 +7540,6 @@ const ADVANCEMENT_DISPLAY_FIELDS = Object.freeze([
   "event_count", "event_head_hash", "levels", "canonical_allocations", "typed_choice_snapshot"
 ]);
 
-function compactOwnerLockMetadata(lock) {
-  if (!lock || typeof lock !== "object" || Array.isArray(lock)) return {};
-  const metadata = {};
-  for (const key of ["lock_id", "field", "created_revision"]) {
-    if (Object.prototype.hasOwnProperty.call(lock, key)) metadata[key] = lock[key];
-  }
-  return metadata;
-}
-
-function compactOwnerLockList(locks) {
-  const rows = Array.isArray(locks) ? locks : [];
-  return {count: rows.length, locks: rows.map(compactOwnerLockMetadata)};
-}
-
-function buildDisplaySafeAdvancementSummary(advancement) {
-  if (!advancement || typeof advancement !== "object" || Array.isArray(advancement)) return advancement;
-  const summary = {};
-  for (const key of ADVANCEMENT_DISPLAY_FIELDS) {
-    if (Object.prototype.hasOwnProperty.call(advancement, key)) summary[key] = advancement[key];
-  }
-  if (Object.prototype.hasOwnProperty.call(advancement, "owner_choice_locks")) {
-    summary.owner_choice_locks = compactOwnerLockList(advancement.owner_choice_locks);
-  }
-  if (Object.prototype.hasOwnProperty.call(advancement, "all_owner_locks")) {
-    summary.all_owner_locks = compactOwnerLockList(advancement.all_owner_locks);
-  }
-  return summary;
-}
-
 function pickTechnicalFields(source, fields) {
   if (!source || typeof source !== "object" || Array.isArray(source)) return {};
   const result = {};
@@ -7639,21 +7581,6 @@ function buildOwnerSheetTechnicalSummary(sheet) {
     },
     provenance: buildProvenanceStatusSummary(sheet?.provenance)
   };
-}
-
-function ownerNextLegalAction(sheet) {
-  const status = String(sheet?.build_status || "").toUpperCase();
-  if (status === "TEMPORARY") return "Save Draft when you want to keep this character after closing the builder.";
-  if (status === "SAVED_DRAFT") return "Open this draft in the builder and build the character.";
-  if (status === "BLUEPRINT") return "The plan is saved. Build the character from it.";
-  if (status === "ADVANCEMENT_READY") return "Build the character sheet from the finished levels.";
-  if (status === "CHARACTER_SHEET_READY") {
-    return sheet?.gm_export?.available
-      ? "The character is ready. Advanced exports has the ZIP files if you need them."
-      : "Prepare the GM notes. The GM export opens after they are checked.";
-  }
-  if (status === "GM_READY") return "The character is ready. Advanced exports has the ZIP for the GM Screen.";
-  return "Select one action above to continue this character.";
 }
 
 
@@ -7991,35 +7918,6 @@ function gmBadge(text) {
   return gmEl("span", "gm-badge", text);
 }
 
-function gmAbilityCard(card) {
-  const article = gmEl("article", "gm-ability-card");
-  const head = gmEl("header", "gm-ability-head");
-  const titleWrap = gmEl("div");
-  titleWrap.append(gmEl("h5", null, card.name));
-  if (card.summary) titleWrap.appendChild(gmEl("p", "gm-card-summary", card.summary));
-  head.appendChild(titleWrap);
-  const badges = gmEl("div", "gm-badges");
-  if (card.source) badges.appendChild(gmBadge(card.source));
-  if (card.timing) badges.appendChild(gmBadge(card.timing));
-  if (card.acquiredAtCL !== null) badges.appendChild(gmBadge(`CL ${card.acquiredAtCL}`));
-  if (badges.childElementCount) head.appendChild(badges);
-  article.appendChild(head);
-  if (card.fullText && card.fullText !== card.summary) {
-    const details = document.createElement("details");
-    details.className = "gm-ability-more";
-    const summary = document.createElement("summary");
-    summary.textContent = "Full description";
-    const body = gmEl("div", "gm-ability-fulltext");
-    body.appendChild(gmEl("p", null, card.fullText));
-    if (card.combatNote) body.appendChild(gmEl("small", "gm-muted", card.combatNote));
-    details.append(summary, body);
-    article.appendChild(details);
-  } else if (card.combatNote) {
-    article.appendChild(gmEl("small", "gm-muted gm-card-combat-note", card.combatNote));
-  }
-  return article;
-}
-
 const GM_COMPLETE_VALUE_KEYS = Object.freeze([
   // Human-facing scalar and mechanics fields.  This is deliberately an
   // allowlist: complete-character records can carry receipts, requests, and
@@ -8291,19 +8189,6 @@ function gmCompleteListCard(title, values, {className = ""} = {}) {
   return card;
 }
 
-function gmCompleteSurfaceSection(surface, content, {className = ""} = {}) {
-  const section = gmEl("section", `gm-complete-surface${className ? ` ${className}` : ""}`);
-  section.dataset.completeSurface = surface.id;
-  section.appendChild(gmEl("h3", "gm-complete-surface-heading", surface.label));
-  if (surface.available) {
-    if (content && content.childElementCount) section.appendChild(content);
-    else section.appendChild(gmEl("p", "gm-muted", "Nothing recorded here."));
-  } else {
-    section.appendChild(gmEl("p", "gm-complete-unavailable", "This part is not filled in yet."));
-  }
-  return section;
-}
-
 function gmCompleteNoneState(documents, keys = []) {
   return documents.some(document => {
     if (!document || typeof document !== "object") return false;
@@ -8382,60 +8267,6 @@ function gmCompleteActionContent(documents) {
   }
   content.appendChild(cards);
   return content;
-}
-
-function gmCompleteActionReference(value) {
-  if (typeof value !== "string" || !value.trim() || /^gm[._-]?training(?:[._-]|$)/i.test(value.trim())) return "";
-  return value.trim();
-}
-
-function gmCompleteActionId(row) {
-  if (!row || typeof row !== "object") return "";
-  return gmCompleteActionReference(row.action_id || row.record_id || row.stable_id);
-}
-
-function gmCompleteActionLookup(actionDocuments, composite) {
-  const lookup = new Map();
-  const add = row => {
-    const id = gmCompleteActionId(row);
-    if (!id) return;
-    const previous = lookup.get(id);
-    lookup.set(id, previous ? {...row, ...previous} : row);
-  };
-  for (const row of gmCompleteRows(actionDocuments, ["actions", "procedures"], {nested: false, objects: false})) add(row);
-  for (const row of Array.isArray(composite?.linked_action_details) ? composite.linked_action_details : []) add(row);
-  return lookup;
-}
-
-function gmCompleteActionNameFromId(value, lookup) {
-  const id = gmCompleteActionReference(value);
-  if (!id) return "";
-  return gmCompleteRecordName(lookup.get(id), "Unnamed action");
-}
-
-function gmCompleteActionMechanicsCard(action, {className = "gm-complete-action-card"} = {}) {
-  const card = gmEl("article", className);
-  card.appendChild(gmEl("h4", null, gmCompleteRecordName(action, "Unnamed action")));
-  const badges = gmEl("div", "gm-badges");
-  for (const [key, label] of [["action_type_label", "Type"], ["action_type", "Type"], ["type", "Type"], ["timing", "Timing"], ["category", "Category"], ["combat_execution_status", "Readiness"], ["capability_status", "Classification"]]) {
-    const rendered = gmCompleteDisplayValue(action?.[key]);
-    if (rendered && !Array.from(badges.children).some(node => node.textContent === `${label}: ${rendered}`)) badges.appendChild(gmBadge(`${label}: ${rendered}`));
-  }
-  if (badges.childElementCount) card.appendChild(badges);
-  const mechanics = [
-    ["Cost", action?.cost], ["Range", action?.range], ["Target", action?.target], ["Roll / save / check", action?.roll_save_check],
-    ["Effect", action?.effect], ["Failure", action?.failure], ["Duration", action?.duration], ["Limit", action?.limit],
-    ["Counterplay", action?.counterplay], ["Resource costs", action?.resource_costs], ["Cost options", action?.resource_cost_options], ["Resource gains", action?.resource_gains],
-    ["Requirements", action?.resource_requirements], ["States", action?.state_arrays], ["Description", action?.full_description || action?.one_line_description],
-  ];
-  const facts = gmEl("dl", "gm-complete-mechanics");
-  for (const [label, value] of mechanics) {
-    const rendered = gmCompleteDisplayValue(value);
-    if (!rendered) continue;
-    facts.append(gmEl("dt", null, label), gmEl("dd", null, rendered));
-  }
-  if (facts.childElementCount) card.appendChild(facts);
-  return card;
 }
 
 function gmCompleteFactsCard(title, facts) {
@@ -8824,38 +8655,6 @@ function gmCompleteSurfaceContent(surface, {actionDocuments = [], pathDocuments 
     case "diagnostics": return gmCompleteDiagnosticsContent(surface);
     default: return gmEl("div", "gm-complete-surface-content");
   }
-}
-
-function gmBuildCompleteCharacterPanel(model) {
-  const panel = gmPanelShell("complete_character", "Complete Character");
-  panel.classList.add("gm-complete-character-panel");
-  const complete = model.completeCharacter;
-  if (!complete) {
-    panel.appendChild(gmInfoCard("Complete character", "This character is not finished yet."));
-    return panel;
-  }
-  const status = gmEl("section", "gm-complete-status");
-  const coverage = complete.coverage || {};
-  const coverageLabel = `${coverage.availableCount}/${coverage.requiredCount} parts filled in`;
-  status.appendChild(gmEl("h3", null, complete.available && coverage.complete ? "Character complete" : "Character not finished"));
-  status.appendChild(gmEl("p", null, `${complete.sourceLabel} · ${coverageLabel}.`));
-  if (!complete.available) status.appendChild(gmEl("p", "gm-complete-unavailable", "The full rules for this character are not there yet."));
-  else if (!coverage.complete) status.appendChild(gmEl("p", "gm-complete-unavailable", "Some parts are not filled in yet."));
-  if (complete.reason) status.appendChild(gmEl("p", "gm-muted", complete.reason));
-  panel.appendChild(status);
-  const surfaces = gmEl("div", "gm-complete-surface-grid");
-  const actionSurface = complete.surfaces.actions;
-  const actionDocuments = actionSurface ? gmCompleteDocuments(actionSurface.data) : [];
-  const pathSurface = complete.surfaces.paths_subpaths;
-  const pathDocuments = pathSurface ? gmCompleteDocuments(pathSurface.data) : [];
-  for (const id of TianxiaSheetViewModel.COMPLETE_CHARACTER_SURFACE_IDS) {
-    const surface = complete.surfaces[id];
-    if (!surface) continue;
-    surfaces.appendChild(gmCompleteSurfaceSection(surface, gmCompleteSurfaceContent(surface, {actionDocuments, pathDocuments}), {
-    }));
-  }
-  panel.appendChild(surfaces);
-  return panel;
 }
 
 /* =====================================================================
@@ -10107,7 +9906,7 @@ const OWNER_BASE_COMBAT_ACTIONS = Object.freeze([
   {name: "Opportunity Attack", actionType: "Reaction"},
 ]);
 
-const OWNER_BASE_ACTION_SOURCE = "5.5e baseline (Tianxia combat bootstrap section 3)";
+const OWNER_BASE_ACTION_SOURCE = "Standard 5.5e rules";
 
 function ownerBaseActionRows() {
   return OWNER_BASE_COMBAT_ACTIONS.map(action => ({
@@ -10274,16 +10073,10 @@ function ownerActionsContent(context) {
   if (base.length) {
     content.appendChild(ownerSheetSection(
       "Standard actions",
-      gmEl("p", "owner-sheet-empty", `${base.map(row => `${row.name} (${row.actionType})`).join(" · ")} — ${OWNER_BASE_ACTION_SOURCE}. A Tianxia Source Rule replaces the baseline where it names the same action.`),
+      gmEl("p", "owner-sheet-empty", `${base.map(row => `${row.name} (${row.actionType})`).join(" · ")} — ${OWNER_BASE_ACTION_SOURCE}. A Tianxia rule for the same action is used instead.`),
     ));
   }
   return content;
-}
-
-function actionSurfaceStatusLine(surface) {
-  const status = ownerSheetRunnableName(surface.status) || "ACTION_SURFACE_PARTIAL";
-  if (status === "ACTION_SURFACE_COMPLETE") return "Every repertoire entry has an authored execution record.";
-  return "The cards above show the printed rules.";
 }
 
 // ------------------------------------------------------- Immortal Arts
@@ -10860,11 +10653,6 @@ function ownerFoundationDaoPrinciple(context) {
   return "";
 }
 
-function ownerPlaybookLabel(id) {
-  const tail = String(id || "").split(".").pop();
-  return tail ? ownerKeyLabel(tail) : "";
-}
-
 function ownerDaoContent(context) {
   const content = gmEl("div", "gm-complete-surface-content owner-sheet-content");
   const surface = context.surfaceData("dao_i_ching") || {};
@@ -11329,55 +11117,6 @@ function gmPanelShell(id, label) {
   return panel;
 }
 
-function gmBuildOverviewPanel(model, sheet) {
-  const panel = gmPanelShell("overview", "Overview");
-  const summaryLines = [
-    model.backgroundLabel ? `Background: ${model.backgroundLabel}` : null,
-    model.originLabel ? `Origin Insight: ${model.originLabel}` : null,
-    model.pathLabel ? `Path: ${model.pathLabel}${model.subpathLabel ? ` · ${model.subpathLabel}` : ""}` : null,
-    model.methodLabel ? `Primary Method: ${model.methodLabel}` : null,
-    model.foundationLabel ? `Foundation: ${model.foundationLabel}` : null,
-    model.counts.aspects || model.counts.talents || model.counts.insights || model.counts.automaticComponents
-      ? `${model.counts.aspects} acquired Aspect${model.counts.aspects === 1 ? "" : "s"} · ${model.counts.talents} learned Talent${model.counts.talents === 1 ? "" : "s"}${model.counts.insights ? ` · ${model.counts.insights} Insight${model.counts.insights === 1 ? "" : "s"}` : ""}${model.counts.automaticComponents ? ` · ${model.counts.automaticComponents} automatic component${model.counts.automaticComponents === 1 ? "" : "s"}` : ""}`
-      : null,
-  ];
-  panel.appendChild(gmInfoCard("Build summary", summaryLines));
-  if (model.abilityChips.length) {
-    const scores = gmEl("article", "gm-info-card");
-    scores.appendChild(gmEl("h5", null, "Ability scores"));
-    scores.appendChild(gmAbilityChipsGrid(model.abilityChips));
-    panel.appendChild(scores);
-  }
-  panel.appendChild(gmInfoCard("Readiness", [model.plainSummary || "Saved character."]));
-  const next = gmEl("section", "next-legal-action owner-sheet-next-action gm-next-action");
-  next.append(gmEl("h4", null, "What happens next"), gmEl("p", null, ownerNextLegalAction(sheet)));
-  panel.appendChild(next);
-  if (model.advancementLevels.length) {
-    const adv = gmEl("article", "gm-info-card");
-    adv.appendChild(gmEl("h5", null, "Advancement"));
-    const list = gmEl("ul", "gm-advancement-list");
-    for (const level of model.advancementLevels) {
-      const hpMax = level.hp && level.hp.max_after_level !== undefined && level.hp.max_after_level !== null ? ` · HP ${level.hp.max_after_level}` : "";
-      list.appendChild(gmEl("li", null, `CL ${level.cl}${level.realm ? ` · ${level.realm}` : ""}${hpMax}`));
-    }
-    adv.appendChild(list);
-    panel.appendChild(adv);
-  }
-  const workflow = sheet.workflow;
-  const workflowRun = workflow?.active_run || workflow?.latest_run;
-  if (workflowRun) {
-    const workflowSection = gmEl("section", workflow.active_run ? "workflow-recovery-section owner-sheet-section" : "workflow-recovery-section owner-sheet-section gm-latest-run");
-    workflowSection.appendChild(gmEl("h4", null, workflow.active_run ? "Unfinished build" : "Latest build"));
-    workflowSection.appendChild(gmEl("p", null, `${friendlyLabel(workflowRun.status)}. ${workflowRun.next_legal_action || "Review the saved build status."}`));
-    const workflowActions = gmEl("div", "recovery-actions");
-    if (workflow.active_run) workflowActions.appendChild(recoveryActionButton("Return to the build", async () => { showScreen("builder"); await restoreGuidedActiveBuild(sheet.project_id, workflowRun.run_id); }, true));
-    workflowActions.appendChild(recoveryActionButton("Look at the build", async () => { showScreen("builder"); await restoreGuidedActiveBuild(sheet.project_id, workflowRun.run_id, true); }));
-    workflowSection.appendChild(workflowActions);
-    panel.appendChild(workflowSection);
-  }
-  return panel;
-}
-
 function gmBuildCombatPanel(model, sheet) {
   const panel = gmPanelShell("combat", "Combat");
   const adjustedNote = (ownerSnapshotForDisplay(sheet).ability_scores_and_statistics || {}).table_adjustment_note;
@@ -11417,67 +11156,6 @@ function gmBuildCombatPanel(model, sheet) {
     for (const [timing, names] of timings) {
       panel.appendChild(gmInfoCard(timing, names));
     }
-  }
-  return panel;
-}
-
-function gmBuildCultivationPanel(model, sheet) {
-  const panel = gmPanelShell("cultivation", "Cultivation");
-  const pathRows = (model.pathsSummary.paths || []).map(row => {
-    const name = row && typeof row === "object" ? row.name || row.display_name || row.path_id : row;
-    const attainment = row && typeof row === "object" && row.attainment !== undefined && row.attainment !== null ? ` · attainment ${row.attainment}` : "";
-    return `${name || "Path"}${attainment}`;
-  });
-  if (pathRows.length) panel.appendChild(gmInfoCard("Paths", pathRows));
-  const subpathRows = (model.pathsSummary.subpaths || []).map(row => (row && typeof row === "object" ? row.name || row.subpath_id : row)).filter(Boolean);
-  if (subpathRows.length) panel.appendChild(gmInfoCard("Subpaths / Traditions", subpathRows));
-  if (model.methodLabel) panel.appendChild(gmInfoCard("Primary Method", [model.methodLabel]));
-  if (model.foundationLabel) panel.appendChild(gmInfoCard("Foundation", [model.foundationLabel]));
-  const aspectLines = [
-    `${model.counts.aspects} acquired Aspect${model.counts.aspects === 1 ? "" : "s"}`,
-    `${model.counts.talents} learned Talent${model.counts.talents === 1 ? "" : "s"}`,
-    `${model.counts.insights} Cultivation Insight${model.counts.insights === 1 ? "" : "s"}`,
-    `${model.counts.automaticComponents} automatic Aspect component${model.counts.automaticComponents === 1 ? "" : "s"}`,
-  ];
-  panel.appendChild(gmInfoCard("Aspects, Talents, and Insights", aspectLines));
-  if (model.advancementLevels.length) {
-    const adv = gmEl("article", "gm-info-card");
-    adv.appendChild(gmEl("h5", null, "Advancement history"));
-    const list = gmEl("ul", "gm-advancement-list");
-    for (const level of model.advancementLevels) {
-      const hpMax = level.hp && level.hp.max_after_level !== undefined && level.hp.max_after_level !== null ? ` · HP ${level.hp.max_after_level}` : "";
-      list.appendChild(gmEl("li", null, `CL ${level.cl}${level.realm ? ` · ${level.realm}` : ""}${hpMax}${level.pb !== undefined && level.pb !== null ? ` · PB +${level.pb}` : ""}`));
-    }
-    adv.appendChild(list);
-    panel.appendChild(adv);
-  }
-  return panel;
-}
-
-function gmBuildAbilitiesPanel(model) {
-  const panel = gmPanelShell("abilities", "Abilities");
-  for (const group of model.abilityGroups) {
-    const section = gmEl("section", "gm-ability-group");
-    section.appendChild(gmEl("h4", "gm-group-heading", group.label));
-    const wrap = gmEl("div", "gm-ability-cards");
-    for (const card of group.cards) wrap.appendChild(gmAbilityCard(card));
-    section.appendChild(wrap);
-    panel.appendChild(section);
-  }
-  return panel;
-}
-
-function gmBuildNotesGearPanel(model) {
-  const panel = gmPanelShell("notes_gear", "Notes & Gear");
-  const surface = model.notesGear || {notes: [], items: []};
-  if (surface.notes.length) {
-    panel.appendChild(gmInfoCard("Notes", surface.notes.map(row => row.name === "Note" ? row.summary : `${row.name}${row.summary ? ` — ${row.summary}` : ""}`)));
-  }
-  if (surface.items.length) {
-    panel.appendChild(gmInfoCard("Equipment & Gear", surface.items.map(row => {
-      const meta = [row.quantity ? `×${row.quantity}` : null, row.category].filter(Boolean).join(" · ");
-      return `${row.name}${meta ? ` (${meta})` : ""}${row.summary ? ` — ${row.summary}` : ""}`;
-    })));
   }
   return panel;
 }
@@ -12203,12 +11881,6 @@ async function finalCharacterReviewValidatePreview(preview, projectId) {
   const binding = await finalCharacterReviewValidatedBinding(preview.binding, projectId);
   const receipts = binding ? finalCharacterReviewReceipts(preview, binding) : null;
   return binding && receipts ? {binding, receipts} : null;
-}
-
-function finalCharacterReviewReady() {
-  return Boolean(finalCharacterReviewState.preview
-    && finalCharacterReviewState.previewValidation?.receipts
-    && finalCharacterReviewState.preview.project_id === finalCharacterReviewState.projectId);
 }
 
 function finalCharacterReviewContextMatchesPreview(context, preview) {
@@ -13027,6 +12699,7 @@ function gmRestoreCharacterLibraryInteraction(host, state) {
 async function gmOpenCharacterLibraryCard(character) {
   if (!character || character.deletion_status) return;
   selectedProject = character.project_id;
+  document.querySelectorAll(".character-library-card").forEach(card => card.classList.toggle("selected", card.dataset.characterProjectId === selectedProject));
   stage1PromptData = null;
   stage1Attempt = null;
   document.getElementById("approveCommitStage1").disabled = true;
@@ -14839,7 +14512,7 @@ async function loadCombatMatches() {
     const title = document.createElement("strong"); title.textContent = row.display_name || row.match_id;
     const detail = document.createElement("div"); detail.className = "field-help";
     detail.textContent = row.unavailable_message || (row.state_version == null ? "Saved fight"
-      : `${row.status ? friendlyLabel(row.status) : "Saved fight"} · ${row.paused ? "paused" : "ready"}`);
+      : row.paused ? "Paused" : row.status === "ACTIVE" ? "In progress" : row.status ? friendlyLabel(row.status.toLowerCase()) : "Saved fight");
     copy.append(title, detail);
     const button = document.createElement("button"); button.type = "button"; button.textContent = "Open Fight";
     button.addEventListener("click", () => openCombatMatch(row.match_id));
@@ -15227,13 +14900,6 @@ function combatTerrainLookup() {
     for (const cell of region.cells || []) map.set(combatCellKey(cell), region);
   }
   return map;
-}
-
-function combatTokenAsset(actorId) {
-  return combatProjectionActor(actorId)?.visual
-    || combatMatch?.metadata?.visual_assets?.tokens?.[actorId]
-    || combatVisualAssets?.tokens?.find(row => (row.stable_actor_ids || []).includes(actorId))
-    || null;
 }
 
 function combatMapAsset() {

@@ -587,7 +587,7 @@ class CanonicalCatalogAuthorityService:
         result["source_pack"] = row["source_provenance"]["source_pack"]
         result["stable_id"] = row["canonical_aspect_id"]
         result["creator_disposition"] = "selectable_with_prerequisites"
-        result["prerequisite_summary"] = "Available when the character satisfies exact canonical build prerequisites."
+        result["prerequisite_summary"] = "Available once the character meets its requirements."
         if not include_full:
             result.pop("full_description", None)
             result.pop("full_exact_source_text", None)

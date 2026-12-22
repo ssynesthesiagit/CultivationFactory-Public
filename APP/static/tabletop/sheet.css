@@ -67,7 +67,7 @@ input:is([type="checkbox"], [type="radio"]) { flex: none; width: 16px; height: 1
 .col-mid, .tabs-panel { display: flex; flex-direction: column; overflow: hidden; }
 
 /* The lacquer band: the same surface as the Factory's side column. */
-.hdr { display: flex; align-items: center; gap: var(--space-4); margin: 0 calc(-1 * var(--space-4)); padding: var(--space-3) var(--space-4); background: var(--cf-rail); color: var(--cf-rail-text); }
+.hdr { display: flex; align-items: center; gap: var(--space-4); margin: 0 calc(-1 * var(--space-4)); padding: var(--space-3) var(--space-4); background: var(--cf-rail-shell) bottom / 100% 3px no-repeat, var(--cf-lacquer) var(--cf-rail); color: var(--cf-rail-text); }
 .hdr :focus-visible { outline-color: var(--cf-rail-text); }
 .hdr .btn { border-color: color-mix(in srgb, var(--cf-rail-text) 55%, transparent); color: var(--cf-rail-text); }
 .hdr .btn:hover:not(:disabled) { border-color: var(--cf-rail-text); background: var(--cf-rail-deep); }

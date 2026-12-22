@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mortal Opening · Tianxia</title>
-  <link rel="stylesheet" href="/static/themes.css?v=ui3">
-  <script src="/static/appearance-boot.js?v=ui3"></script>
-  <link rel="stylesheet" href="/opening/static/styles.css?v=ui3">
+  <link rel="stylesheet" href="/static/themes.css?v=ui4">
+  <script src="/static/appearance-boot.js?v=ui4"></script>
+  <link rel="stylesheet" href="/opening/static/styles.css?v=ui4">
 </head>
 <body>
   <header class="rail">
@@ -15,10 +15,13 @@
   </header>
   <main class="shell" id="app">
     <section class="entry-screen" id="entry-screen" aria-labelledby="entry-title">
+      <div class="entry-text">
       <h1 id="entry-title">The porcelain gate waits.</h1>
       <p class="entry-copy">Play a mortal's first scene. Every action is saved, so you can leave and come back.</p>
       <button class="primary" id="launch-button" type="button">Enter the campaign</button>
       <p class="entry-note" id="entry-note"></p>
+      </div>
+      <div class="entry-gate" aria-hidden="true"></div>
     </section>
 
     <section class="player-screen hidden" id="player-screen" aria-live="polite">
@@ -96,6 +99,6 @@
       <div class="error-box hidden" id="error-box" role="alert"><strong id="error-message"></strong><span id="error-guidance"></span><small id="error-code"></small></div>
     </section>
   </main>
-  <script src="/opening/static/app.js?v=ui3" defer></script>
+  <script src="/opening/static/app.js?v=ui4" defer></script>
 </body>
 </html>

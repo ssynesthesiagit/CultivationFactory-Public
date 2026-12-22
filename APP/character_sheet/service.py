@@ -3810,22 +3810,19 @@ class CharacterSheetService:
             build_status = "SAVED_DRAFT"
 
         status_copy = {
-            "TEMPORARY": "Temporary character intake. Save Draft to retain it.",
-            "SAVED_DRAFT": "Saved draft. The character has not completed Stage 1 yet.",
-            "BLUEPRINT": "Character plan accepted and saved. Advancement compilation is still required.",
-            "ADVANCEMENT_READY": "Advancement is deterministic and ready. The owner-facing Character Sheet is not complete yet.",
+            "TEMPORARY": "Not saved yet. Save a draft to keep this character.",
+            "SAVED_DRAFT": "Saved draft. The character's plan is not written yet.",
+            "BLUEPRINT": "The character's plan is saved. The levels still have to be built.",
+            "ADVANCEMENT_READY": "The levels are built. The Character Sheet is not finished yet.",
             "CHARACTER_SHEET_READY": (
-                "Character Sheet Ready. Project-derived GM guidance is provisional; actual model authorship, source binding, "
-                "and owner ratification remain required before Command 5. GM export remains unavailable."
+                "The Character Sheet is ready. The GM notes are a first draft made from the character's own choices."
                 if factory_workspace.get("gm_authoring") == "PROVISIONAL_GM_GUIDANCE_ONLY"
-                else "Character Sheet Ready. Actual GM authoring is bound, but the separately authorized Command 5 checkpoint remains pending."
+                else "The Character Sheet and the GM notes are ready."
                 if factory_workspace.get("gm_authoring") == "ACTUAL_GM_AUTHORING"
-                else "Character Sheet Ready. GM tactical authoring and the Factory Command 1–4 input workspace are complete; "
-                "GM Screen verification remains unattempted."
-                if factory_workspace.get("status") == "FACTORY_COMMAND_1_TO_4_WORKSPACE_COMPLETE"
-                else "Character Sheet Ready. GM tactical authoring is the next step; GM export remains unavailable."
+                or factory_workspace.get("status") == "FACTORY_COMMAND_1_TO_4_WORKSPACE_COMPLETE"
+                else "The Character Sheet is ready. The GM notes come next."
             ),
-            "GM_READY": "Historical completed character is GM-ready under its validated legacy contract.",
+            "GM_READY": "This older character is finished and ready for the GM.",
         }[build_status]
 
         if snapshot:
@@ -3923,7 +3920,7 @@ class CharacterSheetService:
         if source_consumer_verified:
             readiness["gm_screen"] = "GM_READY_SOURCE_VERIFIED"
             readiness["combat"] = "NOT_ATTEMPTED"
-            status_copy = "Character Sheet Ready. GM model built, exact bundled GM Screen source consumer verified, and Character ZIP ready. Native owner acceptance and combat execution remain pending."
+            status_copy = "The Character Sheet, the GM notes and the character file are ready."
         if gm_available:
             gm_blockers = []
         elif not ledger:

@@ -973,7 +973,7 @@ class NonAspectAuthorityService:
                     "reason": (
                         "Available as a trusted initial-creation Method choice; later switching still requires exact acquisition evidence."
                         if initial_legal
-                        else f"{method.get('acquisition', {}).get('access_tier')}; exact acquisition authority is required before this Method can be selected."
+                        else self._access_needed(method)
                     ),
                 }
             rows.append({
@@ -1007,6 +1007,11 @@ class NonAspectAuthorityService:
             return True
         return self.has_exact_access_record(records, "method_access", method_id=method["method_id"])
 
+    @staticmethod
+    def _access_needed(method: dict[str, Any]) -> str:
+        tier = str(method.get("acquisition", {}).get("access_tier") or "not stated").replace("_", " ").lower()
+        return f"The character must first gain access to this Method. Access: {tier}."
+
     def _method_disposition(self, method: dict[str, Any], known: set[str], primary: str | None, access_records: list[dict[str, Any]]) -> dict[str, Any]:
         method_id = method["method_id"]
         acquired = self.method_acquisition_satisfied(method, access_records)
@@ -1016,7 +1021,7 @@ class NonAspectAuthorityService:
             return {"state": "KNOWN_NOT_PRIMARY" if acquired else "KNOWN_BLOCKED_MISSING_ACQUISITION", "selectable_as_primary": acquired, "reason": "Known Method; exact acquisition evidence remains required."}
         if acquired:
             return {"state": "AVAILABLE_NOW", "selectable_as_primary": True, "reason": "Exact Method acquisition authority is satisfied."}
-        return {"state": "ACCESS_EVIDENCE_REQUIRED", "selectable_as_primary": False, "reason": f"{method.get('acquisition', {}).get('access_tier')}; exact character-specific evidence is required."}
+        return {"state": "ACCESS_EVIDENCE_REQUIRED", "selectable_as_primary": False, "reason": self._access_needed(method)}
 
     def foundation_catalog(self) -> dict[str, Any]:
         from non_aspect_authority.foundation_mechanics import foundation_summary
