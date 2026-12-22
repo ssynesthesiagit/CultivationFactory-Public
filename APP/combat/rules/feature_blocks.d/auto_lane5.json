@@ -3,23 +3,26 @@
     "TAL_BERSERKER_JUGGERNAUT": {
       "block": "motion",
       "rules": [
-        {"kind": "ignore_difficult", "magical": true, "while": "condition:typed.body_adrenaline_juggernaut"},
-        {"kind": "speed_floor", "while": "condition:typed.body_adrenaline_juggernaut"}
+        {
+          "kind": "ignore_difficult",
+          "magical": true,
+          "while": "condition:typed.body_adrenaline_juggernaut"
+        },
+        {
+          "kind": "speed_floor",
+          "while": "condition:typed.body_adrenaline_juggernaut"
+        }
       ]
     },
-  "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis": {
-   "block": "hidden_eye",
-   "kind": "rapid_analysis"
-  },
-  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#part_breaker": {
-   "block": "hidden_eye",
-   "kind": "part_breaker"
-  },
-  "tianxia.talent.the_piercing_needle.guard_thrust_arts#needle_catching_reversal": {
-   "block": "needle_catching"
-  },
-  "tianxia.talent.lightning.grounding_breath_reaction_0_cp": {
-   "block": "grounding_breath"
+    "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis": {
+      "block": "hidden_eye",
+      "kind": "rapid_analysis"
+    },
+    "tianxia.talent.the_piercing_needle.guard_thrust_arts#needle_catching_reversal": {
+      "block": "needle_catching"
+    },
+    "tianxia.talent.lightning.grounding_breath_reaction_0_cp": {
+      "block": "grounding_breath"
+    }
   }
- }
 }

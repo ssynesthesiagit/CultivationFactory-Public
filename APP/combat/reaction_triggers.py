@@ -65,6 +65,8 @@ RUNNABLE_KINDS = frozenset({
     "spend_mark",
     # EVENTSEAM2 (Karpal 2026-12-11): a turn ends, a mark is placed, an effect ends. on_event rows only.
     "turn_end", "mark_applied", "effect_ended",
+    # A Foundation's or Aspect's pool gains its point (pressure.generate). on_event rows only.
+    "pool_gained",
 })
 
 _SIGHT_RE = re.compile(r"\b(?:that )?you can (?:see|perceive|hear)\b|\byou are aware of\b|\bthat can (?:see|hear)\b")
@@ -240,6 +242,7 @@ class TriggerMatch:
     source_name: str | None = None          # own_ability: after the reactor's own named ability fires
     min_cost: int = 0                       # technique_used: the technique costs at least this much
     grappling: bool = False                 # own_turn_start: only while grappling a creature
+    where: dict[str, Any] | None = None     # further limits on the event (combat/event_filters.py)
     reading: str | None = None
 
     @property
@@ -361,7 +364,7 @@ _UNCHECKED_STATE = re.compile(r"\b(?:that|who) (?:is|are|you (?:damaged|hit|stru
 READINGS_PATH = Path(__file__).resolve().parents[1] / "authority" / "typed_mechanics" / "trigger_readings.jsonl"
 _READING_FIELDS = {"range_ft", "natural_reach", "melee_only", "ranged_only", "includes_self", "any_subject", "self_only", "mark_on", "opportunity_only",
                    "teleport_only", "min_move_ft", "source_within_reach", "requires_hearing_technique", "requires_sight", "outcome",
-                   "toward", "needs", "requires_mark", "requires_resource", "action", "source_name", "min_cost", "grappling", "at_step"}
+                   "toward", "needs", "requires_mark", "requires_resource", "action", "source_name", "min_cost", "grappling", "at_step", "where"}
 
 
 def _match_from_event(event: dict[str, Any], reading: str) -> TriggerMatch:
@@ -384,7 +387,7 @@ _CLASSIFICATION_FIELDS = frozenset({
     "requires_resource", "requires_mark", "requires_zone_los", "includes_self", "any_subject", "allies_only",
     "self_only", "mark_on", "opportunity_only", "teleport_only", "min_move_ft", "source_within_reach",
     "requires_hearing_technique", "rolls", "outcome", "toward", "needs", "economies", "natural", "action",
-    "source_name", "min_cost", "grappling", "subject_summon_groups"})
+    "source_name", "min_cost", "grappling", "subject_summon_groups", "where"})
 _CLASSIFICATION_SETS = frozenset({"save_abilities", "damage_types", "conditions", "rolls", "economies", "natural",
                                   "subject_summon_groups"})
 

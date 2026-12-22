@@ -1,0 +1,369 @@
+{
+ "mechanics": {
+  "foundation.iron_oath_skin_v0_2B.generate_guarding_iron": {
+   "text_sha256": "4106e91c6aacdf22dc10c66c92c18c27bbc00fd0255fadbde57e9a3070547218",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Once per round, after a hostile attack or technique damages you while you are defending a declared protected subject and you remain conscious."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.iron_oath_skin_v0_2B.iron_oath_guard": {
+   "text_sha256": "0fb36afdddbfb30681dad6783ae0dcf14e4d5f1f01c8f928c44e04261ae9bdc3",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You or an ally within 5 feet of you takes damage while defending a declared protected subject.",
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 5
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Guarding Iron"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "declared protected subject"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.iron_oath_skin_v0_2B.stand_fast_witness": {
+   "text_sha256": "a81f3ebdfba7d40cf65ade7237dfdaa79367142f9f1537bf5791c1e6b4b2fc8b",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Guarding Iron"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.iron_oath_skin_v0_2B.oath_skin_mantle": {
+   "text_sha256": "c1109d49acf94381bc6d6c539c52061407c85fc12ef9d021239b746532ead4f9",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "self": "beside_ally",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you generate Guarding Iron while defending a declared protected subject."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.iron_oath_skin_v0_2B.declare_protected_subject": {
+   "text_sha256": "f76e58e37463716a24066624e1c9f1fe6b1b16b6616f8a46ac90ed9a455b3bb4",
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": "When your protected duty appears."
+   },
+   "cost": [],
+   "use_limit": null,
+   "effects": [
+    {
+     "type": "foundation_protected_subject",
+     "applies_to": "self"
+    }
+   ],
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "target": {
+    "text": "Self"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "foundation.iron_oath_skin_v0_2B.iron_interposition": {
+   "text_sha256": "051f28709b5c952aef354893e57f2a5aebb0c07dabe3663f7b5a5fc5f7cfd60d",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "Self"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.iron_oath_skin_v0_2B.iron_oath_guard"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.iron_oath_skin_v0_2B.scar_ledger_defense": {
+   "text_sha256": "1ad1edd9ba20bcff21e2b490b86c81ff956a6cf33057f60bcb08ac2abee5bdfd",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "Self"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.iron_oath_skin_v0_2B.stand_fast_witness"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.iron_oath_skin_v0_2B.oath_mark_strike": {
+   "text_sha256": "66527b7b18480df8e4bf361b463d24d71bb7eba40b36fe70466a5c573a8f0043",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "inherit_damage_type": true
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "subject": "hurt_team"
+     }
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Guarding Iron"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.iron_oath_skin_v0_2B.iron_oath_boundary": {
+   "text_sha256": "9c1a530165a2a35e8bb38e2486a7017b21c17210f90fb065d6fde87e2cee6dd1",
+   "effects": [
+    {
+     "type": "state",
+     "name": "Iron Oath Boundary",
+     "label": "Iron Oath Boundary",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": []
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "ally",
+     "formula": "pb",
+     "distance_ft": 15
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 15,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Guarding Iron + 2 CP"
+     }
+    ]
+   ],
+   "use_limit": "once_per_combat",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.iron_oath_skin_v0_2B.iron_oath_guard"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "Iron Oath Boundary"
+       ],
+       "effects": [
+        {
+         "type": "damage_modifier",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -6,28 +6,40 @@
    "modifier": null,
    "effects": [
     {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "fire",
-      "cold",
-      "lightning",
-      "acid"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "the next Fire, Cold, Lightning, or Acid damage you",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:67"
-    },
-    {
-     "type": "spend_mark",
+     "type": "on_event",
+     "event": "spend_mark",
+     "watcher": "self",
      "mark": "Forge Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:67"
+     "effects": [
+      {
+       "type": "damage_reduction",
+       "applies_to": "self",
+       "damage_types": [
+        "fire",
+        "cold",
+        "lightning",
+        "acid"
+       ],
+       "once_per_round": true,
+       "duration": "until_start_of_next_turn",
+       "formula": "pb",
+       "max_cl": 9
+      },
+      {
+       "type": "damage_reduction",
+       "applies_to": "self",
+       "damage_types": [
+        "fire",
+        "cold",
+        "lightning",
+        "acid"
+       ],
+       "once_per_round": true,
+       "duration": "until_start_of_next_turn",
+       "formula": "pb*2",
+       "min_cl": 10
+      }
+     ]
     }
    ],
    "activation": {

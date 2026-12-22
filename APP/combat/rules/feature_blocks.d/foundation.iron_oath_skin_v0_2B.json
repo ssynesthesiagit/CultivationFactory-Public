@@ -1,0 +1,43 @@
+{
+ "features": {
+  "foundation.iron_oath_skin_v0_2B.generate_guarding_iron": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "on": [
+    {
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "self": "beside_ally"
+    }
+   ]
+  },
+  "foundation.iron_oath_skin_v0_2B.stand_fast_witness": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Stand-Fast Witness",
+     "rolls": [
+      "save",
+      "check",
+      "attack"
+     ],
+     "who": "self",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "guarding_iron": 1
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.iron_oath_skin_v0_2B.oath_skin_frame": {
+   "block": "already_applied"
+  }
+ }
+}

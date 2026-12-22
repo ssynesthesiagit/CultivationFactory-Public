@@ -1,0 +1,134 @@
+{
+ "features": {
+  "foundation.ancient_desolate_sacred_body_v0_2C.generate_golden_sea_pulse": {
+   "block": "generate",
+   "resource": "foundation",
+   "on": [
+    {
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy"
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "self",
+     "by": "enemy",
+     "abilities": [
+      "STR",
+      "CON"
+     ],
+     "against": [
+      "forced_movement",
+      "prone",
+      "grappled",
+      "restrained",
+      "poisoned",
+      "exhaustion",
+      "paralyzed",
+      "stunned",
+      "incapacitated",
+      "possessed",
+      "cursed"
+     ]
+    },
+    {
+     "event": "creature_save_failed",
+     "on": "self",
+     "by": "enemy",
+     "abilities": [
+      "STR",
+      "CON"
+     ],
+     "against": [
+      "forced_movement",
+      "prone",
+      "grappled",
+      "restrained",
+      "poisoned",
+      "exhaustion",
+      "paralyzed",
+      "stunned",
+      "incapacitated",
+      "possessed",
+      "cursed"
+     ]
+    },
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "within_ft": 5,
+     "subject": "pressed_us",
+     "scoped": true
+    }
+   ],
+   "scope": {
+    "weapon": true
+   }
+  },
+  "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_frame": {
+   "block": "save_bonus",
+   "abilities": [
+    "STR",
+    "CON"
+   ],
+   "against": [
+    "forced_movement",
+    "prone",
+    "grappled",
+    "restrained",
+    "poisoned",
+    "exhaustion",
+    "paralyzed",
+    "stunned",
+    "incapacitated"
+   ],
+   "bonus": "pb"
+  },
+  "foundation.ancient_desolate_sacred_body_v0_2C.refined_golden_blood_root": {
+   "block": "foundation_hp_tier",
+   "identity": "ancient_desolate_sacred_body_v0_2C",
+   "multiple": 3
+  },
+  "foundation.ancient_desolate_sacred_body_v0_2C.refuse_heaven_lock": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Refuse Heaven-Lock",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "abilities": [
+      "STR",
+      "CON"
+     ],
+     "against": [
+      "forced_movement",
+      "prone",
+      "grappled",
+      "restrained",
+      "poisoned",
+      "exhaustion",
+      "paralyzed",
+      "stunned",
+      "incapacitated",
+      "possessed",
+      "cursed"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb",
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "golden_sea_pulse": 1
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  }
+ }
+}

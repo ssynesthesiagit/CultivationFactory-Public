@@ -1,0 +1,416 @@
+{
+ "mechanics": {
+  "foundation.origin_spirit_body_v0_2B.refined_shared_circuit_memory": {
+   "text_sha256": "f7130b8afd3f571778ac11c60cdd69d5f19386f9dc751504e414ca9b49f35d66",
+   "activation": {
+    "economy": "no_action",
+    "trigger": "When Returning Source Guard or Feed the Living Circuit changes damage/failure for an ally.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "special",
+    "feet": null,
+    "text": "30 or 60 feet if Open Source Channels applies"
+   },
+   "target": {
+    "text": "The protected ally"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.origin_spirit_body_v0_2B.returning_source_guard"
+     ],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "ally",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.origin_spirit_body_v0_2B.generate_spirit_source_dew": {
+   "text_sha256": "465accde47143b3566247b1c6969655fccd49a41aa44f386cb6a1bb81ad1d644",
+   "effects": [],
+   "coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After an outward support event resolves while you remain conscious: you restore Hit Points to another creature; grant temporary Hit Points to another creature; reduce damage to another creature; help another creature maintain Concentration or technique rhythm; reduce or diagnose hostile drain/backlash on another creature; or a hostile drain, curse, fear, spirit-pressure, or exhaustion-pressure effect targeting you or an ally within 30 feet fails against an eligible support/protection effect you created."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self resource"
+   }
+  },
+  "foundation.origin_spirit_body_v0_2B.returning_source_guard": {
+   "text_sha256": "e366b308504251d479777b96acfbec18da9c46eee63d2352ebdc8b2fa0b4b770",
+   "allow_self_source": true,
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb+key",
+     "hostile_source_only": true
+    },
+    {
+     "type": "advantage",
+     "applies_to": "ally",
+     "roll_target": {
+      "kind": "concentration",
+      "next": true
+     },
+     "duration": "until_start_of_your_next_turn",
+     "on": "the next Concentration save"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You or an ally within 30 feet takes hostile damage, hostile drain damage, or hostile backlash damage.",
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "range_ft": 30,
+     "includes_self": true
+    }
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Spirit-Source Dew"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self or one ally within 30 feet"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.origin_spirit_body_v0_2B.perfected_origin_spirit_returning_field": {
+   "text_sha256": "1dc32847d67d4c0f405e4fdb3ce32680b5366f6f4b92e1e8f8ce7bdfebdb5527",
+   "effects": [
+    {
+     "type": "state",
+     "name": "Origin-Spirit Returning Field",
+     "label": "Origin-Spirit Returning Field",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": []
+    },
+    {
+     "type": "on_event",
+     "event": "pool_gained",
+     "while": "Origin-Spirit Returning Field",
+     "by": "self",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "ally",
+       "formula": "pb",
+       "distance_ft": 30,
+       "target_select": {
+        "who": "ally",
+        "count": 1
+       }
+      }
+     ]
+    }
+   ],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "On your turn after the Foundation is Perfected."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Once per long rest"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.origin_spirit_body_v0_2B.returning_source_guard",
+      "foundation.origin_spirit_body_v0_2B.gentle_source_pulse"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "Origin-Spirit Returning Field"
+       ],
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "ally",
+         "formula": "pb",
+         "distance_ft": 30,
+         "target_select": {
+          "who": "ally",
+          "count": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.origin_spirit_body_v0_2B.feed_the_living_circuit": {
+   "text_sha256": "4cfd14b4dea30bf1b2e26b43151d3e6e94923c1ce8792276492bd7a8aab5408c",
+   "effects": [
+    {
+     "type": "attack_modifier",
+     "applies_to": "ally",
+     "formula": "pb+key",
+     "roll_target": {
+      "kind": "save"
+     },
+     "on": "the ally’s triggering saving throw or cultivation check",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:177",
+     "origin": "reviewed"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "ally",
+     "formula": "pb",
+     "on": "if this changes the failure into a success",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:177",
+     "origin": "reviewed"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "An ally within 30 feet fails a qualifying saving throw or cultivation check.",
+    "trigger_events": [
+     {
+      "kind": "creature_save_failed",
+      "allies": true
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Spirit-Source Dew"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "The ally whose saving throw or cultivation check failed"
+   }
+  },
+  "foundation.origin_spirit_body_v0_2B.origin_spirit_vessel": {
+   "text_sha256": "a3fc86b305e76099716f6b70fe409d52d93ec4f3a5821b4baf53b6b9daf1b8f7",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Always active while the Foundation is available."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.origin_spirit_body_v0_2B.gentle_source_pulse": {
+   "text_sha256": "446e5962d4d85c65d768f6299166b518bfae624ff5a2e53ca36b6aed4299afb2",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Spirit-Source Dew"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "Self or one ally within 30 feet"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.origin_spirit_body_v0_2B.refined_open_source_channels": {
+   "text_sha256": "5c9bccf4233a4f6a25c5a105b533adedd3198b046bcaa7559949b6a5d28180e7",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.origin_spirit_body_v0_2B.returning_source_guard"
+     ],
+     "set": {
+      "activation": {
+       "economy": "reaction",
+       "trigger_reading": {
+        "kind": "ally_damaged",
+        "range_ft": 60,
+        "includes_self": true
+       }
+      },
+      "range": {
+       "feet": 60,
+       "kind": "feet"
+      }
+     }
+    },
+    {
+     "of": [
+      "foundation.origin_spirit_body_v0_2B.gentle_source_pulse"
+     ],
+     "set": {
+      "range": {
+       "feet": 60,
+       "kind": "feet"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

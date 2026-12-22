@@ -26,11 +26,6 @@
    "kind": "unbroken_rim",
    "keeps_compiling": true
   },
-  "tianxia.talent.shield.sovereign_bastion_techniques#shield_soul_never_falls": {
-   "block": "auto55_shield",
-   "kind": "never_falls",
-   "keeps_compiling": true
-  },
   "tianxia.talent.shield.sovereign_shield_soul_bastion_absolute_defense_apex": {
    "block": "auto55_shield",
    "kind": "incarnation",

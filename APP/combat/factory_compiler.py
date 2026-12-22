@@ -1462,6 +1462,33 @@ def _foundation_feature_ids(owner_sheet: dict[str, Any]) -> list[str]:
     return [row["id"] for row in features_for_stage(foundation.get("foundation_id"), foundation.get("stage"))]
 
 
+_AMOUNTS = ("damage", "extra_damage", "damage_modifier", "temp_hp", "healing")
+
+
+def upgraded(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
+    """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
+    ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
+    distance it moves or the Speed it gives, "effects" adds effects, and "set" replaces parts of the record (its range, cost, use limit ...)."""
+    changed: dict[str, Any] = {}
+    for key in ids:
+        for upgrade in (mechanics.get(key) or {}).get("upgrades") or []:
+            for target in upgrade["of"]:
+                if target not in ids:
+                    continue
+                record = changed.setdefault(target, copy.deepcopy(mechanics[target]))
+                record.update(copy.deepcopy(upgrade.get("set") or {}))
+                if upgrade.get("plus"):
+                    record["plus"] = [*record.get("plus", []), upgrade["plus"]]
+                    amount = next((effect for effect in record["effects"] if effect["type"] in _AMOUNTS), None)
+                    if amount is not None:
+                        amount["formula"] = f"{amount['formula']}+{upgrade['plus']}" if amount.get("formula") not in (None, "none") else upgrade["plus"]
+                if upgrade.get("plus_ft"):
+                    moves = next(effect for effect in record["effects"] if effect["type"] in ("movement", "speed"))
+                    moves["distance_ft" if moves["type"] == "movement" else "flat"] += upgrade["plus_ft"]
+                record["effects"] = [*record["effects"], *copy.deepcopy(upgrade.get("effects") or [])]
+    return {**mechanics, **changed} if changed else mechanics
+
+
 def _insight_record_ids(owner_sheet: dict[str, Any]) -> list[str]:
     """The Cultivation Insight records this character took, in the order they were gained.
 
@@ -1813,11 +1840,9 @@ def _reaction_range_reference(kind: str, requires_mark: str | None, mark_on: str
     return "subject"
 
 
-# Trigger kinds whose handlers in combat/typed_reactions.py supply the triggering attack
-# spec (on_attacked / _offer_ally_attacked pass attack_spec=... to _run_generic_effects).
-# An ac_bonus typed duration="triggering_attack" can only run at those moments: block_ac_bonus
-# in combat/typed_executor.py raises when no spec is present, by design.
-_TRIGGERING_ATTACK_KINDS = {"attacked", "ally_attacked"}
+# Trigger kinds that answer one attack before its hit or miss is final: only there can an
+# ac_bonus typed duration="triggering_attack" count.
+_TRIGGERING_ATTACK_KINDS = {"attacked", "ally_attacked", "hit", "ally_hit"}
 
 
 def _effects_need_triggering_attack(effects: Any) -> bool:
@@ -1951,6 +1976,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
         "range_ft": _reaction_range_ft(mechanic_id, mechanic, match.range_ft, int(numbers.get("cl") or 1)),
         "natural_reach": match.natural_reach,
         **({"requires_sight": True} if match.requires_sight or activation.get("requires_sight") is True else {}),
+        **({"requires_sight_of_subject": True} if activation.get("requires_sight_of_subject") else {}),  # "an ally you can see"
         **({"requires_shield": True} if activation.get("requires_shield") is True else {}),
         # "Moves at least 30 feet" (step 8, owner 2026-09-26): typed_reactions.on_creature_event checks the move's length.
         "min_move_ft": match.min_move_ft or int(qualifiers.get("min_move_ft") or 0),
@@ -1963,6 +1989,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
         **({"at_step": True} if match.at_step else {}), "opportunity_only": match.opportunity_only, "teleport_only": match.teleport_only, "source_within_reach": match.source_within_reach,
         "requires_hearing_technique": match.requires_hearing_technique, "rolls": sorted(match.rolls), "outcome": match.outcome,
         "toward": match.toward, "reading": match.reading, "economies": sorted(match.economies), "natural": sorted(match.natural),
+        **({"where": match.where} if match.where else {}),
         "action": match.action, "source_name": match.source_name, "min_cost": match.min_cost, "grappling": match.grappling,
         "costs": [{"resource_id": resource, "amount": amount} for resource, amount in costs],
         # Owner 2026-09-26: limits combat can now check (combat/reaction_triggers.py); empty/None means
@@ -2376,6 +2403,7 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
     # earned occurrence and its sheet projection). Ownership is an ordered set;
     # occurrence-sensitive providers still read the original owner sheet.
     ids = list(dict.fromkeys(ids))
+    mechanics = upgraded(ids, mechanics)
     owner_sheet, skill_features = compiled_skill_sheet(owner_sheet, ids, mechanics, mods, pb, diagnostics)
     stats = owner_sheet["ability_scores_and_statistics"]
     # Every other named pool the character's abilities use (owner 2026-09-26); from here on the Foundation's pool
@@ -2712,13 +2740,14 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
             continue
         # ``compiled_by_plugin`` keeps a record's real printed economy in R1 for Command 4 while letting
         # its combat plug-in own compilation without emitting a duplicate generic action or reaction.
-        if mechanic_id in blocks["automated"] or mechanic.get("compiled_by_plugin"):
+        button = mechanic["activation"].get("button")  # a button that costs no Action
+        if (mechanic_id in blocks["automated"] and not button) or mechanic.get("compiled_by_plugin"):
             continue
         # A native source can belong to a lower-attainment or suppressed Path.
         # Use its level for ranges, areas, reaction rows and execution alike.
         source_numbers = subpath_numbers.get(mechanic_id, numbers)
         economy = mechanic["activation"]["economy"]
-        if economy not in {"action", "bonus_action"}:
+        if economy not in {"action", "bonus_action"} and not button:
             if economy == "reaction":
                 compiled = _generic_reaction(mechanic_id, mechanic, pb=pb, numbers=source_numbers, primary=primary, pools=pools,
                                              diagnostics=diagnostics, powering=powering, foundation_resource=foundation_resource,
@@ -5932,10 +5961,7 @@ def _attach_reaction_modifiers(generic_reactions: dict[str, dict[str, Any]], own
             continue
         targets = list(dict.fromkeys(fid for name in modifier.get("targets") or [] for fid in by_name.get(_norm_name(name), [])))
         added = name_damage_effects(modifier.get("effects") or [], mechanic["name"])
-        # A qualifier-only rider (Refined Moonspring Root carries requires_sight_of_subject but no effects of its
-        # own) still attaches to its named reaction: the geometry/qualifier below is the whole correction.
-        qualifier_only = bool(modifier.get("requires_sight_of_subject"))
-        if not targets or not (added or qualifier_only):
+        if not targets or not added:
             continue
         ways = [[{"resource_id": resource, "amount": amount} for resource, amount in costs]
                 for _number, costs, _words in _modifier_payments(modifier, [], primary, pools) if costs] if primary and _pays(modifier) else []
@@ -5948,10 +5974,6 @@ def _attach_reaction_modifiers(generic_reactions: dict[str, dict[str, Any]], own
             # reach as well as the typed context it later resolves.
             if modifier.get("add_range_ft") and not modifier.get("optional") and row.get("range_ft") is not None:
                 row["range_ft"] = max(0, int(row["range_ft"]) + int(modifier["add_range_ft"]))
-            # A named rider that names the protected creature ("an ally you can see") marks its reaction row so the
-            # shared sight provider (combat/ext/reaction_sight.py) tests perception of that creature, not the attacker.
-            if modifier.get("requires_sight_of_subject") and not modifier.get("optional"):
-                row["requires_sight_of_subject"] = True
 
             def modified(effects):
                 # Every retained mode owns its own attack/save tree. Apply the same
@@ -6741,6 +6763,9 @@ def _action_definition(row: dict[str, Any], actor_id: str, numbers: dict[str, An
         # What the guaranteed rider is worth choosing for, kept out of ``expected_damage`` so the AI's
         # enemy-HP finishing test still sees this ability's damage alone (review LUNA74r2 finding 2).
         parameters["rider_utility"] = RELIABLE_RIDER_VALUE
+    if row["economy"] == "no_action":
+        # Pressed on its user's turn, costing no Action, once a turn.
+        parameters.update(free_primary=True, once_a_turn=True, blocked_by_turn_flag=f"typed_once_turn:{row['action_id']}")
     if row.get("loadout"):
         parameters["augment_loadout"] = row["loadout"]  # the ability's augments and the action for each combination
     if row["typed"].get("augments"):
@@ -6757,7 +6782,7 @@ def _action_definition(row: dict[str, Any], actor_id: str, numbers: dict[str, An
     return ActionDefinition(
         source_definition_id=row["action_id"], display_name=row["name"], owner_id=actor_id,
         variant=row.get("variant"),
-        economy=EconomyKind.ACTION if row["economy"] == "action" else EconomyKind.BONUS_ACTION,
+        economy={"action": EconomyKind.ACTION, "bonus_action": EconomyKind.BONUS_ACTION}.get(row["economy"], EconomyKind.NONE),
         resolution_kind="TYPED", target_kind=row["target_kind"], range_ft=row["range_ft"],
         radius_ft=area.get("size_ft"), costs=tuple(row["costs"]),
         concentration=bool((duration or {}).get("concentration")),

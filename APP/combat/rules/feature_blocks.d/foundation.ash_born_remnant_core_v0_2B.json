@@ -1,0 +1,58 @@
+{
+ "features": {
+  "foundation.ash_born_remnant_core_v0_2B.remnant_core_reserve": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [
+      "WIS"
+     ],
+     "against": [
+      "remnant_possession",
+      "possession",
+      "ruin_terror",
+      "grief_control",
+      "despair",
+      "battlefield_horror",
+      "ash_contamination",
+      "death_pressure",
+      "fire_aftermath_backlash"
+     ]
+    }
+   ]
+  },
+  "foundation.ash_born_remnant_core_v0_2B.generate_remnant_cinder": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "on": [
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    },
+    {
+     "event": "any_drop_to_zero",
+     "on": "enemy",
+     "within_ft": 60
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "self",
+     "against": [
+      "remnant_possession",
+      "possession",
+      "ruin_terror",
+      "grief_control",
+      "despair",
+      "battlefield_horror",
+      "ash_contamination",
+      "death_pressure",
+      "fire_aftermath_backlash"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,8 +1,0 @@
-{
-  "features": {
-    "foundation.ash_born_remnant_core_v0_2B.remnant_core_reserve": {
-      "block": "foundation_combat",
-      "kind": "ash:remnant_core_reserve"
-    }
-  }
-}

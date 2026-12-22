@@ -1794,7 +1794,8 @@ def _after_own_blow_in_chain(ctx: Context, subject: ActorState, *, was_active: b
             run_kill_watches(ctx.engine, subject)
             from . import typed_reactions
 
-            typed_reactions.on_creature_event(ctx.engine, subject, "any_drop_to_zero")  # "a creature within 60 feet drops to 0"
+            typed_reactions.on_creature_event(ctx.engine, subject, "any_drop_to_zero", by=ctx.actor,
+                                              source_id=ctx.source)  # "a creature within 60 feet drops to 0"
     if subject.team_id == ctx.actor.team_id:
         return
     from . import typed_reactions
@@ -1807,9 +1808,6 @@ def _after_own_blow_in_chain(ctx: Context, subject: ActorState, *, was_active: b
     if hit:
         typed_reactions.on_own_event(ctx.engine, ctx.actor, subject, "own_hit", ranged=ranged,
                                     source_id=ctx.source, action_name=ctx.action.display_name)
-        from . import pressure
-
-        pressure.after_hit(ctx.engine, ctx.actor, subject, ranged=bool(ranged))  # Golden Sea Pulse from a close hit
     if fresh_zero and subject.entity_id not in ctx.defeat_notification_scope["own_kill"]:
         ctx.defeat_notification_scope["own_kill"].add(subject.entity_id)
         typed_reactions.on_own_event(ctx.engine, ctx.actor, subject, "own_kill", source_id=ctx.source,
@@ -2052,8 +2050,10 @@ def typed_save_modifiers(ctx: Context, subject: ActorState, choice: str,
     from . import pressure
 
     # Saint-Body Frame: +PB once a round against what tries to seize the body (forced movement, Prone, Grappled ...).
-    pressed, pressed_by = pressure.save_bonus(ctx.engine, subject, choice, named | ({"forced_movement"} if any(
-        row.get("type") == "forced_movement" for row in _walk_rows(fail_effects)) else set()))
+    failing = list(_walk_rows(fail_effects))
+    against = named | {"forced_movement" for row in failing if row.get("type") == "forced_movement"} \
+        | {str(kind).lower() for row in failing if row.get("type") == "damage" for kind in row.get("damage_types") or []}
+    pressed, _pressed_by = pressure.save_bonus(ctx.engine, subject, choice, against)
     if pressed:
         shaped = {**shaped, "bonus": int(shaped["bonus"]) + pressed}
     if pressure.save_advantage(ctx.engine, subject, choice, named):
@@ -2122,11 +2122,11 @@ def typed_save_modifiers(ctx: Context, subject: ActorState, choice: str,
     # Freeze only this save's real reader contributions. Nested/subsequent saves
     # receive their own list, and final outcome subscribers receive no guesses.
     ctx.save_support_sources = support_sources
-    return shaped, named, plug_in_named, pressed
+    return shaped, named, plug_in_named, against
 
 
 def settle_typed_save(ctx: Context, subject: ActorState, choice: str, roll: RollRecord | None, failed: bool,
-                      named: set[str], plug_in_named: set[str], pressed: int) -> tuple[bool, RollRecord | None]:
+                      named: set[str], plug_in_named: set[str], against: set[str]) -> tuple[bool, RollRecord | None]:
     """Notify the staged save outcome, then settle any later reaction override.
 
     Return both the settled outcome and effective roll so downstream consequences
@@ -2149,9 +2149,7 @@ def settle_typed_save(ctx: Context, subject: ActorState, choice: str, roll: Roll
                               other=ctx.actor, ability=choice, conditions=named)
     # The save's own source names the cause ("against your Beauty talent"): the on_event seam reads it.
     typed_reactions.on_creature_event(ctx.engine, subject, "creature_save_failed" if failed else "creature_save_succeeded",
-                                      source_id=ctx.source)
-    if pressed:
-        pressure.after_pressure_save(ctx.engine, subject)  # an eligible Saint-Body Frame roll generates a Pulse
+                                      source_id=ctx.source, by=ctx.actor, ability=choice, against=against)
     if failed and ctx.typed.get("unarmed_option") and subject.active:
         open_guard(ctx, subject, damaged=False)  # Iron Fist: a failed save against the Grapple or Shove option Opens it
     override = (getattr(ctx.engine, "_typed_roll_outcome", None) or {}).pop(subject.entity_id, None)
@@ -2286,7 +2284,7 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState])
             from . import creature_types
 
             marked_disadvantage = marked_disadvantage or creature_types.matches(subject, effect["disadvantage_if_kind"])
-        shaped, named, plug_in_named, pressed = typed_save_modifiers(ctx, subject, choice, fail_effects, success_effects, categories=effect.get("save_categories"))
+        shaped, named, plug_in_named, against = typed_save_modifiers(ctx, subject, choice, fail_effects, success_effects, categories=effect.get("save_categories"))
         # Next-roll records (combat/roll_modifiers.roll_modifiers): a numeric save bonus or penalty
         # and a d20 mode, read at the save's own checkpoint so a menu preview never spends one. A record
         # scoped against another source (or another save category) is left for the save it names.
@@ -2337,7 +2335,7 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState])
         # just as for later typed overrides and Concentration settlement.
         if not failed and outcome_receipt.get("total_before_outcome", roll.total) < dc - int(shaped["bonus"]):
             ctx.save_support_sources = []
-        failed, roll = settle_typed_save(replace(ctx, save_effect=effect, save_dc=dc - int(shaped["bonus"])), subject, choice, roll, failed, named, plug_in_named, pressed)
+        failed, roll = settle_typed_save(replace(ctx, save_effect=effect, save_dc=dc - int(shaped["bonus"])), subject, choice, roll, failed, named, plug_in_named, against)
         if "grappled" in named:
             typed_reactions.on_grapple_outcome(ctx.engine, ctx.actor, subject, grabbed=failed)
 
@@ -2382,7 +2380,7 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState])
                     success_effects = _without_save_damage(success_effects)
         if failed:
             if subject.team_id != ctx.actor.team_id:
-                typed_reactions.on_own_event(ctx.engine, ctx.actor, subject, "own_save_failed")  # owner 2026-09-26
+                typed_reactions.on_own_event(ctx.engine, ctx.actor, subject, "own_save_failed", source_id=ctx.source)  # owner 2026-09-26
             run_effects(inner, fail_effects)
             continue
         if subject_halves:
@@ -5549,7 +5547,7 @@ def resolve_opposed_check(ctx: Context, target: ActorState, actor_check: dict[st
     elif target_check.get("kind") == "save":
         mine = check(ctx.actor, target, actor_check)
         choice = str(target_check["ability"]).upper()
-        shaped, named, plug_in_named, pressed = typed_save_modifiers(
+        shaped, named, plug_in_named, against = typed_save_modifiers(
             ctx, target, choice, save_fail_effects or [], save_success_effects or [])
         modes = set(shaped["modes"])
         if any(choice in (row.get("no_save_advantage") or []) for row in condition_rules(target)):
@@ -5600,7 +5598,7 @@ def resolve_opposed_check(ctx: Context, target: ActorState, actor_check: dict[st
     for subject, opponent, spec, roll, succeeded in sides:
         if spec.get("kind") == "save":
             forced = (getattr(ctx.engine, "_typed_roll_outcome", None) or {}).get(subject.entity_id)
-            failed, roll = settle_typed_save(ctx, subject, choice, roll, not succeeded, named, plug_in_named, pressed)
+            failed, roll = settle_typed_save(ctx, subject, choice, roll, not succeeded, named, plug_in_named, against)
             if failed != (not succeeded) or forced in ("success", "failure"):
                 result = replace(result, outcome_override=failed)
         else:
@@ -6588,6 +6586,11 @@ def resolve_typed(engine: Any, actor: ActorState, target: ActorState | None, act
         # for characters compiled since (their "gm_text"), so fights saved before replay unchanged.
         ctx.rider(f"{action.display_name} is not automated; the GM resolves it. {typed.get('gm_text') or ''}".strip()[:1200])
     _mark_lasting_gm_ability(ctx, first_event, riders)
+    if typed.get("weapon") is None:
+        from .typed_reactions import on_event
+
+        on_event(engine, {"kind": "technique_paid" if typed["numbers"].get("_cp_cost") else "technique_free", "actor": actor,
+                          "subject": ctx.target or actor, "source_id": action.source_definition_id})
     from .paid_relocation import technique_completed
     technique_completed(ctx)
 

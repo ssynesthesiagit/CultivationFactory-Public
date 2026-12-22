@@ -1,0 +1,25 @@
+{
+ "features": {
+  "foundation.dragon_wind_vessel_v0_2E.generate_dragon_wind_momentum": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "on": [
+    {
+     "event": "own_hit",
+     "by": "self",
+     "walked_ft": 20
+    }
+   ]
+  },
+  "foundation.dragon_wind_vessel_v0_2E.wind_opened_body": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 10
+    }
+   ]
+  }
+ }
+}

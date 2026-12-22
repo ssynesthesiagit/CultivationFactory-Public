@@ -1,8 +1,0 @@
-{
-  "features": {
-    "tianxia.talent.disease.contaminated_wound_trigger_hit_with_weapon_or_fever_seed_1_turn_1_cp": {
-      "block": "disease_wound",
-      "policy": 1
-    }
-  }
-}

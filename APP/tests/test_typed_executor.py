@@ -8108,20 +8108,6 @@ def _probe_body_as_center_without_insight(tmp_path):
                 if 'centered on you' in a['display_name']]
 
 
-def _probe_foundation_generation_data_packaged(tmp_path):
-    data = json.loads((ROOT / 'combat/rules/feature_blocks.d/foundations3.json').read_text())
-    assert data['features']['foundation.red_lotus_ash_returning_v0_2B.generate_funeral_ash']['block'] == 'generate'
-
-
-def _probe_foundation_generation_registration_kept(tmp_path):
-    from tests.foundation_table_support import owner_bundle
-
-    for kind in ['ash', 'mirror', 'lotus', 'bitter', 'spirit']:
-        bundle = owner_bundle(kind, initial=0)
-        assert any(row.get('block') == 'generate' and 'foundations3_' + kind in row.get('on', [])
-                   for row in bundle['typed_passives'])
-
-
 def _sd36_turn(table, match_id, commit, actor_id):
     for _ in range(30):
         if table.state(match_id)["menu"]["actor_id"] == actor_id:
@@ -8168,8 +8154,6 @@ def _probe_ash_terrain_asks_one_save_a_turn(tmp_path):
 
 SDMERGE36_ROWS = (
     ("body as center off without insight", _probe_body_as_center_without_insight),
-    ("foundation generation data packaged", _probe_foundation_generation_data_packaged),
-    ("foundation generation registration kept", _probe_foundation_generation_registration_kept),
     ("ash terrain asks one save a turn", _probe_ash_terrain_asks_one_save_a_turn),
 )
 

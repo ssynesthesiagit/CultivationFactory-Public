@@ -1,0 +1,98 @@
+"""A small fight to try a Foundation's powers, or any abilities: me, an ally and a foe beside me.
+
+  f = Fight("sword_bones_v0_2B", "Awakened", held=1)      # held = points in the pool; loud=True prints what happens
+  f = Fight(["<ability id>", ...], qi=5, focus=1)          # these abilities instead, with points in the pools they use
+  f.rows()                                                 # what the character compiled to: passives, reactions, buttons
+  f.pool() / f.pool("qi")                                 # points held now
+  f.me_hits() / f.me_misses()                              # my Unarmed Strike (or f.me_hits("a button")) at the foe
+  f.me_uses("Button name", target=FOE)                     # press one of my buttons
+  f.foe_hits(24, "SLASHING", who=ME) / f.foe_misses(ME)    # the foe attacks (24 before reductions)
+  f.save(ME, "CON", success=True, condition="prone")       # the foe forces a save; or on_fail=[effects]; the pool may answer it
+  f.i_force_save(FOE, "WIS", success=False, condition="frightened")
+  f.heal(ALLY, 5) / f.temp(ALLY, 5)                        # I heal or shield somebody
+  f.my_turn_ends(); f.next_round()
+With loud=True each call prints the events that followed. ME, ALLY, FOE are the fighters' ids; f.me, f.ally, f.foe the fighters."""
+from combat import typed_executor, typed_reactions
+from combat.gate2_runtime_models import ActionIntent, DiceSpec
+from non_aspect_authority.foundation_features import features_for_stage
+from non_aspect_authority.foundation_mechanics import verified_foundation_records
+from tests.h1_support import ALLY, FOE, ME, amount, duel, force_save, give, mechanics, ready, script, use
+
+DUEL = {"primary", "seed", "dc", "key", "body_key", "score", "kit", "name", "foundation"}
+
+
+class Fight:
+    def __init__(self, fid, stage="Awakened", held=0, cl=10, loud=False, **kw):
+        self.loud = loud
+        if isinstance(fid, list):
+            pools = {name: kw.pop(name) for name in list(kw) if name not in DUEL}
+            self.name = None
+            self.e = duel(fid, ally_mids=[], cl=cl, **kw)
+            give(self.e, ME, **pools)
+        else:
+            self._foundation(fid, stage, held, cl, kw)
+        a = self.e.state.actors
+        self.me, self.ally, self.foe = a[ME], a[ALLY], a[FOE]
+        for who in (self.me, self.ally): who.current_hp = who.maximum_hp
+        if held: self.me.resources[self._pool()] = held
+        self.mark = len(self.e.events)
+    def _foundation(self, fid, stage, held, cl, kw):
+        ids = [r["id"] for r in features_for_stage(fid, stage)]
+        auth = [r for r in ids if r in mechanics()]
+        self.name = pool_name(fid)
+        self.e = duel(auth[:1], ally_mids=[], cl=cl, foundation={"foundation_id": fid, "stage": stage, "resource": {"name": self.name, "resource_id": "foundation.resource." + fid, "maximum": 1, "current": held, "initial_current": held}}, **kw)
+    def _pool(self): return "resource:foundation." + self.name.lower().replace("-", "_").replace(" ", "_").replace("'", "").replace("’", "")
+    def pool(self, name=None): return amount(self.e, ME, name) if name else self.name and self.me.resources.get(self._pool())
+    def rows(self):
+        for r in self.e.typed_passive_rows[ME]: print("passive ", {k: v for k, v in r.items() if v not in (None, [], {}, 0, False, "")})
+        for r in self.e.typed_reaction_rows[ME]: print("reaction", {k: v for k, v in r.items() if v not in (None, [], {}, 0, False, "")})
+        print("buttons ", sorted({c.display_name for c in self.e.legal_candidates() if not c.display_name.startswith(("Move", "Jump"))}))
+    def show(self, title):
+        new, self.mark = self.e.events[self.mark:], len(self.e.events)
+        if not self.loud: return
+        print(f"== {title}: pool {self.pool()}, hp me {self.me.current_hp}+{self.me.temporary_hp} ally {self.ally.current_hp}+{self.ally.temporary_hp} foe {self.foe.current_hp}")
+        for x in new:
+            keep = {k: v for k, v in (x.payload or {}).items() if k in ("hp_damage", "damage_type", "total", "success", "resource_id", "amount", "condition_id", "text", "reason", "error", "name", "distance_ft", "healing", "bonus")}
+            print("   ", x.event_type, (x.actor_id or "").split(".")[-1], "->", [t.split(".")[-1] for t in x.target_ids or ()], keep)
+    def _strike(self, die, button="Unarmed Strike"):
+        self.e.state.current_actor_id = ME; ready(self.e); script(self.e, [die]); use(self.e, button, FOE)
+    def me_hits(self, button="Unarmed Strike"): self._strike(15, button); self.show("I hit")
+    def me_misses(self): self.foe.armor_class = 40; self._strike(2); self.foe.armor_class = 10; self.show("I miss")
+    def me_uses(self, name, target=None): self.e.state.current_actor_id = ME; ready(self.e); use(self.e, name, target); self.show("I use " + name)
+    def foe_hits(self, damage=24, kind="SLASHING", who=ME, die=19, reach=5):
+        self.me.reaction_available = True; self.e.state.current_actor_id = FOE; script(self.e, [die, 4])
+        spec = {"attack_bonus": 40 if die > 2 else -40, "damage": DiceSpec(count=1, sides=4, modifier=damage - 4), "damage_type": kind, "reach_ft": reach}
+        i = ActionIntent(intent_id="x", decision_id="d", candidate_id="c", state_version=self.e.state.state_version, actor_id=FOE, target_ids=(who,))
+        self.e._active_intent = i
+        hit = self.e._resolve_attack_spec(self.foe, self.e.state.actors[who], spec, i, source_definition_id="test:attack", attack_index=1)
+        if not hit: typed_reactions.on_attack_missed(self.e, self.foe, self.e.state.actors[who], spec, i)
+        self.e._active_intent = None; self.show(f"foe attacks {who.split('.')[-1]} for {damage} {kind}" if die > 2 else "foe misses")
+    def foe_misses(self, who=ME): self.foe_hits(who=who, die=2)
+    def _save(self, by, who, ability, success, condition, on_fail, source=None):
+        self.me.reaction_available = True; self.e.state.current_actor_id = by
+        script(self.e, [20 if success else 1] * 2); force_save(self.e, who, ability, dc=15, typed=True, condition=condition, forcer=by, on_fail=on_fail)
+        self.show(f"{who.split('.')[-1]} {'makes' if success else 'fails'} a {ability} save vs {condition or on_fail}")
+    def save(self, who, ability, success=True, condition=None, on_fail=None): self._save(FOE, who, ability, success, condition, on_fail)
+    def i_force_save(self, who, ability, success=False, condition=None, on_fail=None): self._save(ME, who, ability, success, condition, on_fail)
+    def _give(self, who, effect):
+        action = next(a for a in self.e.action_catalog.values() if a.owner_id == ME)
+        t = self.e.state.actors[who]
+        ctx = typed_executor.Context(self.e, self.me, action, None, {"numbers": {"pb": 4, "save_dc": 15}}, [t], t, {})
+        typed_executor.BLOCKS[effect["type"]](ctx, effect)
+    def heal(self, who, amount): self.e.state.actors[who].current_hp -= amount; self._give(who, {"type": "healing", "flat": amount, "applies_to": "target"}); self.show("I heal")
+    def temp(self, who, amount): self._give(who, {"type": "temp_hp", "flat": amount, "applies_to": "target"}); self.show("I give temporary HP")
+    def my_turn_ends(self): self.e._append_event("TURN_ENDED", "test", actor_id=ME, payload={}); self.show("my turn ends")
+    def next_round(self): self.e.state.round_number += 1
+
+def foundation_fight_with(technique, *args, **kw):
+    """A Fight whose user also knows one technique (None: just the Fight)."""
+    global duel
+    plain = duel
+    duel = lambda mids, **more: plain([*mids, *([technique] if technique else [])], **more)
+    try:
+        return Fight(*args, **kw)
+    finally:
+        duel = plain
+
+def pool_name(fid):
+    return verified_foundation_records()[fid]["foundation_resource"].rsplit(" ", 1)[0]

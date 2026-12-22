@@ -2564,7 +2564,10 @@
    "activation": {
     "economy": "passive",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_kill"
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -2579,27 +2582,28 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "extra_targets",
+     "count": 1,
+     "range_ft": 30,
+     "prefer": "hostile_or_decline",
+     "choice_name": "Saber Scare",
+     "who": "hostile",
+     "effects": [
       {
-       "type": "reaction_denied",
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:54",
-       "origin": "model_v2"
+       "on_fail": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn"
+        }
+       ],
+       "on_success": []
       }
-     ],
-     "on_success": [],
-     "origin": "model_v2"
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -2609,7 +2613,9 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "4adef8f9a66ef6b355fb3bf9620da195f4ca50803f12bfa59b0f834e056f322c",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true,
+   "modifier": null
   },
   "tianxia.talent.sabers.battleline_arcs_execution_presence#ten_step_pursuit_doctrine": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2628,10 +2634,33 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "of": [
+       "tianxia.talent.sabers.red_trail_pursuit_pursuit_reaction_when_a_foe_you_hit_this_round_moves_away_0_cp"
+      ]
+     }
+    }
    },
    "header_economy": false,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
    "use_limit": null,
    "range": null,
    "area": null,
@@ -2641,7 +2670,14 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "flat": -15,
+     "duration": "until_end_of_next_turn"
+    }
+   ],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -2649,7 +2685,9 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "8f0c26dba1723e55bf5ec4f2f04074e022a48ecacedc58e323c9124ff1718ad2"
+   "text_sha256": "8f0c26dba1723e55bf5ec4f2f04074e022a48ecacedc58e323c9124ff1718ad2",
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.blood.bloodletting_strike_thread_augment": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2665,10 +2703,26 @@
     "text_sha256": "40a3017cd9a66832b68b5c6c29b840ff95027707a2d8ab5e3b7c7702a55e2956"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": "You hit with a melee attack or Blood Thread",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "melee": true
+      }
+     },
+     {
+      "kind": "own_hit",
+      "where": {
+       "of": [
+        "BLOOD_BASE_BLOOD_THREAD"
+       ]
+      }
+     }
+    ]
    },
    "header_economy": false,
    "cost": [
@@ -2691,6 +2745,7 @@
    },
    "effects": [
     {
+     "type": "extra_damage",
      "applies_to": "target",
      "damage_types": [
       "necrotic"
@@ -2699,27 +2754,37 @@
       "count": 1,
       "sides": 8
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:49",
-     "on_hit_bonus": null,
-     "type": "extra_damage"
+     "dice_by_cl": [
+      [
+       1,
+       9,
+       1,
+       8
+      ],
+      [
+       10,
+       20,
+       2,
+       8
+      ]
+     ]
     },
     {
-     "ability": "con",
+     "type": "save",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:49",
+     "ability": "con",
+     "dc": "technique_save_dc",
      "on_fail": [
       {
+       "type": "rolled_burn",
        "applies_to": "target",
        "damage_type": "necrotic",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:49",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
        "formula": "pb",
        "name": "Bloodletting",
-       "type": "rolled_burn"
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ],
-     "on_success": [],
-     "type": "save"
+     "on_success": []
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -2730,7 +2795,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "40a3017cd9a66832b68b5c6c29b840ff95027707a2d8ab5e3b7c7702a55e2956",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.blood.blood_puppet_forbidden_thread": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2899,10 +2965,17 @@
     "text_sha256": "275bb1843c6f4ec97b23454ba1c2f08a1ffecd85739b2d9aca418366f69a3b6b"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": "You damage a Bloodied creature bearing your Blood Thread",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "requires_mark": "Blood Thread",
+     "where": {
+      "subject": "bloodied"
+     }
+    }
    },
    "header_economy": false,
    "cost": [
@@ -2925,28 +2998,15 @@
    },
    "effects": [
     {
-     "ability": "none",
+     "type": "extra_damage",
      "applies_to": "target",
-     "condition": "none",
      "damage_types": [
       "necrotic"
      ],
      "dice": {
       "count": 3,
-      "count_formula": null,
-      "sides": 6,
-      "bonus": null,
-      "bonus_formula": null
+      "sides": 6
      },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:80",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model_v2",
-     "type": "extra_damage",
      "dice_by_cl": [
       [
        5,
@@ -2976,7 +3036,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "275bb1843c6f4ec97b23454ba1c2f08a1ffecd85739b2d9aca418366f69a3b6b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

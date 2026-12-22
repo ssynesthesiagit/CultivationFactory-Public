@@ -505,7 +505,7 @@ def heal_to(engine: Any, target: Any, amount: int, source_id: str, actor_id: str
     if target.current_hp > before:
         from . import typed_reactions
 
-        typed_reactions.on_creature_event(engine, target, "healed")
+        typed_reactions.on_creature_event(engine, target, "healed", by=engine.state.actors.get(actor_id), source_id=source_id)
     restored = _healing_event(engine, target, amount, source_id, actor_id, before)
     if restored == 0:
         note(engine, source_id, target, f"{target.display_name} regains no Hit Points.")

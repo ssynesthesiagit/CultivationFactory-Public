@@ -206,14 +206,12 @@ def test_when_the_sea_forgets_the_shore_costs_eight():
 # ---- water: numbers and subjects ----------------------------------------------------------------------------------------------
 
 
-def test_water_shield_scales_with_cultivation_level_and_moves_nobody(tmp_path):
-    # "Reduce the damage by 2d8 + your key ability modifier. At CL 11, 3d8 ... At CL 17, 4d8 ..."; "also move it 10 feet" is
-    # the protected creature's move, not a push of the attacker and not free movement for the reactor.
+def test_water_shield_scales_with_cultivation_level_and_pushes_the_attacker(tmp_path):
+    # "Reduce triggering damage by 2d8 + key mod (3d8 CL 11, 4d8 CL 17) ... and push an adjacent melee attacker 10 feet."
     # Fresh Shield rows are generic ally_damaged reactions: consent rides
     # reaction:typed.<feature> and _generic_amount rolls GENERIC_AMOUNT:<feature>.
     # The stripped water_defenses add-on's needle prompt and WATER_SHIELD_REDUCTION
-    # roll are gone (STRIPALL). Preserve all three CL boundaries and the dry
-    # recipient's no-movement rule through real table commits.
+    # roll are gone (STRIPALL). Preserve all three CL boundaries through real table commits.
     from tests.worker2_support import OWNER, FOE, fixture, candidate, settle, turn, reload, sheet
     from combat.typed_amounts import effect_dice
     from tests.test_auto38_water import prepare
@@ -233,7 +231,7 @@ def test_water_shield_scales_with_cultivation_level_and_moves_nobody(tmp_path):
         engine = reload(data, mid)
         expressions = [roll.expression for roll in engine.rolls if roll.reason == "GENERIC_AMOUNT:tianxia.talent.water.living_current_water_pressure#water_shield"]
         assert len(expressions) == 1 and expressions[0].startswith(dice), (cl, expressions)
-        assert not _kinds(engine, since, "MOVEMENT_GRANTED", "MOVEMENT_COMMITTED")
+        assert [e.payload["path"][-1]["y"] - e.payload["path"][0]["y"] for e in _kinds(engine, since, "MOVEMENT_COMMITTED")] == [-2], engine.state.actors[FOE].position
         assert engine.state.actors[OWNER].resources['resource:core.qi'] == 99
         assert not engine.state.actors[OWNER].reaction_available
 

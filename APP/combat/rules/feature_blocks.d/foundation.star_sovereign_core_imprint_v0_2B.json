@@ -1,0 +1,39 @@
+{
+ "features": {
+  "foundation.star_sovereign_core_imprint_v0_2B.generate_old_light": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "on": [
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    }
+   ]
+  },
+  "foundation.star_sovereign_core_imprint_v0_2B.omen_witness": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Omen Witness",
+     "rolls": [
+      "save",
+      "check",
+      "attack"
+     ],
+     "who": "self",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "old_light": 1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

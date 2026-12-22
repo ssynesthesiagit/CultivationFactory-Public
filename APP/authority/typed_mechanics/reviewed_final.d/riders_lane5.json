@@ -335,14 +335,134 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sound.dissonant_pulse_1_turn_when_dealing_sound_damage_1_cp": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "rider_menu",
+       "id": "dissonant_pulse",
+       "count": 1,
+       "label": "Dissonant Pulse",
+       "options": [
+        {
+         "id": "concentration",
+         "label": "Disadvantage on its next Concentration save",
+         "effects": [
+          {
+           "type": "ongoing",
+           "condition": "dissonant_pulse",
+           "applies_to": "target",
+           "rule": {
+            "concentration_mode": "DISADVANTAGE",
+            "next": true
+           },
+           "turn_start_effects": [],
+           "duration": "instant",
+           "expires_on": "UNTIL_REMOVED"
+          }
+         ]
+        },
+        {
+         "id": "reactions",
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "id": "speed",
+         "label": "-10 ft Speed",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "duration": "until_end_of_next_turn"
+          }
+         ]
+        },
+        {
+         "id": "resonance",
+         "label": "Resonance lasts to the end of your next turn",
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Resonance",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Resonance",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": []
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": "You damage a creature with Resonant Note or another Sound talent.",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "of": [
+        "TAL_SOUND_RESONANT_NOTE",
+        "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#name_striking_tone",
+        "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#sonic_cage",
+        "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note",
+        "tianxia.talent.sound.court_of_the_world_ringing_bell_domain",
+        "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonance_field",
+        "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonant_shatter",
+        "tianxia.talent.sound.shatter_vessel_action_60_ft_1_cp",
+        "tianxia.talent.sound.sovereign_sound_cataclysms#mountain_cracking_bell",
+        "tianxia.talent.sound.sovereign_sound_cataclysms#world_splitting_scream",
+        "tianxia.talent.sound.the_first_sound_before_heaven",
+        "tianxia.talent.sound.thundering_voice_action_15_ft_cone_1_cp"
+       ]
+      }
+     },
+     {
+      "kind": "own_save_failed",
+      "where": {
+       "of": [
+        "TAL_SOUND_RESONANT_NOTE",
+        "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#name_striking_tone",
+        "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#sonic_cage",
+        "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note",
+        "tianxia.talent.sound.court_of_the_world_ringing_bell_domain",
+        "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonance_field",
+        "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonant_shatter",
+        "tianxia.talent.sound.shatter_vessel_action_60_ft_1_cp",
+        "tianxia.talent.sound.sovereign_sound_cataclysms#mountain_cracking_bell",
+        "tianxia.talent.sound.sovereign_sound_cataclysms#world_splitting_scream",
+        "tianxia.talent.sound.the_first_sound_before_heaven",
+        "tianxia.talent.sound.thundering_voice_action_15_ft_cone_1_cp"
+       ]
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -363,7 +483,8 @@
    },
    "target": null,
    "text_sha256": "6300d40be6e52cd73a8f2c8d747758a7ef840f7e13cba9a41c5a859376be6391",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.smoke.core_incense_smothering_arts#cinder_without_flame": {
    "effects": [],

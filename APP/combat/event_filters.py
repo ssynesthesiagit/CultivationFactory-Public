@@ -1,0 +1,149 @@
+"""Which events an ability answers, as data.
+
+The engine publishes every event through typed_reactions.on_event as {kind, actor (who did it), subject (whom it happened
+to), source_id, ...}. A line in an ability's data names the kind and any of these limits; all of them must hold:
+
+  by, on          who did it, and to whom, seen from the owner: self, ally, team (self or ally), enemy, other, any
+  within_ft       how close the subject is to the owner; by_within_ft: how close whoever did it is
+  weapon          true: only a weapon or unarmed attack
+  of              only these abilities (mechanic ids; a base ability stands for its options too)
+  aspects         only techniques of these Aspects ("tianxia.aspect.sabers")
+  scoped          true: only the kinds of technique the owner's Foundation names (its pool row's "scope")
+  melee           true: not a ranged attack
+  types           damage types
+  against         what the save was against (condition names, "forced_movement"); abilities: STR, DEX, ...
+  walked_ft       the owner walked at least this far since its latest turn began
+  own_turn        true: only on the owner's turn
+  self, subject   a state each must be in: bloodied, below_half, wounded (below its maximum HP), pressed_us (it harmed,
+                  moved or hampered the owner since the start of the owner's previous turn), hurt_team (it damaged the
+                  owner or an ally since the owner's last turn ended), beside_ally (an ally of the owner is within 30 feet),
+                  marked (it bears a mark the owner placed)
+  kinds           creature kinds of the subject
+  while           only while the owner is in this named state (a "state" effect started it)
+"""
+from __future__ import annotations
+
+from typing import Any
+
+WEAPON_ATTACKS = {"weapon", "unarmed"}
+
+
+def scope(engine: Any, owner: Any) -> dict[str, Any]:
+    """The kinds of technique the owner's Foundation names: {"aspects": [...], "weapon": bool}."""
+    return next((row["scope"] for row in engine.typed_passive_rows.get(owner.entity_id, ()) if row.get("scope")), {})
+
+
+def walked_ft(engine: Any, actor: Any) -> int:
+    """How far it has walked since its latest turn began; being moved and teleporting are not walking."""
+    from .movement_history import willing_route
+
+    steps = 0
+    for event in reversed(engine.events):
+        if event.event_type == "TURN_STARTED" and event.actor_id == actor.entity_id:
+            break
+        payload = event.payload or {}
+        if event.event_type == "MOVEMENT_COMMITTED" and event.actor_id == actor.entity_id and not payload.get("forced") and not payload.get("teleport"):
+            steps += max(0, len(willing_route(payload)) - 1)
+    return steps * engine.grid.square_size_ft
+
+
+def _related(owner: Any, who: Any, relation: str) -> bool:
+    if who is None:
+        return False
+    own, friend = who is owner, who.team_id == owner.team_id
+    return {"self": own, "ally": friend and not own, "team": friend, "enemy": not friend, "other": not own, "any": True}[relation]
+
+
+def _pressed(engine: Any, owner: Any, other: Any) -> bool:
+    starts = 0
+    for event in reversed(engine.events):
+        if event.event_type == "TURN_STARTED" and event.actor_id == owner.entity_id:
+            starts += 1
+            if starts == 2:
+                return False
+        if event.actor_id == other.entity_id and owner.entity_id in (event.target_ids or ()) \
+                and event.event_type in ("DAMAGE_COMMITTED", "CONDITION_APPLIED", "MOVEMENT_COMMITTED"):
+            return True
+        if event.event_type == "CONDITION_APPLIED" and event.actor_id == owner.entity_id \
+                and (event.payload or {}).get("source_actor_id") == other.entity_id:
+            return True
+    return False
+
+
+def _hurt_team(engine: Any, owner: Any, other: Any) -> bool:
+    team = {actor.entity_id for actor in engine.state.actors.values() if actor.team_id == owner.team_id}
+    for event in reversed(engine.events):
+        if event.event_type == "TURN_ENDED" and event.actor_id == owner.entity_id:
+            return False
+        if event.event_type == "DAMAGE_COMMITTED" and event.actor_id == other.entity_id and team & set(event.target_ids or ()):
+            return True
+    return False
+
+
+def _in_state(engine: Any, owner: Any, who: Any, state: str) -> bool:
+    from .effect_eligibility import holds
+
+    if state == "wounded":
+        return who.current_hp < who.maximum_hp
+    if state == "marked":
+        from .typed_executor import bears_mark
+
+        return bears_mark(who, owner.entity_id)
+    if state == "pressed_us":
+        return _pressed(engine, owner, who)
+    if state == "hurt_team":
+        return _hurt_team(engine, owner, who)
+    if state == "beside_ally":
+        return any(ally.active and ally is not owner and ally.team_id == owner.team_id and min(
+            engine._distance_actor_to_actor(ally, who), engine._distance_actor_to_actor(ally, owner)) <= 30
+            for ally in engine.state.actors.values())
+    return holds(who, state)
+
+
+def _holds_state(engine: Any, owner: Any, name: str) -> bool:
+    from .typed_executor import active
+
+    return active(engine, owner, name) is not None
+
+
+def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -> bool:
+    """Whether the event is one the line names."""
+    actor, subject = event.get("actor"), event.get("subject") or event.get("actor")
+    if line.get("by") and not _related(owner, actor, line["by"]) or line.get("on") and not _related(owner, subject, line["on"]):
+        return False
+    for limit, who in (("within_ft", subject), ("by_within_ft", actor)):
+        if line.get(limit) and engine._distance_actor_to_actor(owner, who) > line[limit]:
+            return False
+    if any(line.get(limit) for limit in ("weapon", "scoped", "of", "aspects")):
+        from .typed_reactions import _source_attack_kinds, _typed
+
+        typed = _typed(engine, event.get("source_id"))
+        attack = WEAPON_ATTACKS & _source_attack_kinds(typed)
+        wanted = scope(engine, owner)
+        if line.get("weapon") and not attack or line.get("aspects") and typed.get("aspect") not in line["aspects"] \
+                or line.get("of") and typed.get("source") not in line["of"] \
+                or line.get("scoped") and not (wanted.get("weapon") and attack or typed.get("aspect") in wanted["aspects"]):
+            return False
+    if line.get("while") and not _holds_state(engine, owner, line["while"]):
+        return False
+    if line.get("melee") and event.get("ranged"):
+        return False
+    if line.get("types") and str(event.get("damage_type") or "").lower() not in line["types"]:
+        return False
+    if line.get("against") and not set(line["against"]) & {str(name).lower() for name in event.get("against") or ()}:
+        return False
+    if line.get("abilities") and str(event.get("ability") or "").upper()[:3] not in line["abilities"]:
+        return False
+    if line.get("own_turn") and engine.state.current_actor_id != owner.entity_id:
+        return False
+    if line.get("walked_ft") and walked_ft(engine, owner) < line["walked_ft"]:
+        return False
+    if line.get("self") and not _in_state(engine, owner, owner, line["self"]):
+        return False
+    if line.get("subject") and not _in_state(engine, owner, subject, line["subject"]):
+        return False
+    if line.get("kinds"):
+        from .creature_types import matches
+
+        return matches(subject, line["kinds"])
+    return True

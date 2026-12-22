@@ -1,8 +1,0 @@
-{
-  "features": {
-    "foundation.beast_echo_marrow_v0_2A.generate_pack_echo": {
-      "block": "beast_echo_generation",
-      "resource": "foundation"
-    }
-  }
-}

@@ -7,6 +7,8 @@
  {"id": "TAL_FORCE_DISMISS_ANCHOR#pressure_anchor", "numbers": [60], "reason": "no printed range: a mark effect reaches the marked creature within 60 feet, 00_how_aspects_work.md:38"},
  {"id": "TAL_IRON_FIST_BREATH_EXTENDED_STRIKE", "numbers": [25, 55], "reason": "30 and 60 feet less the 5-foot reach it is added to, 40_iron_fist.md:88"},
  {"id": "TAL_SHIELD_COVER_ALLY", "numbers": [11], "reason": "Active Defense gives +3 AC at CL 11, 62_shield.md:31"},
+ {"id": "foundation.beast_echo_marrow_v0_2A.marrow_pack_guard", "numbers": [30], "reason": "no range printed; 30 feet like the other Foundations' guards"},
+ {"id": "foundation.seven_star_sword_heart_v0_2B.generate_star_intent", "numbers": [60], "reason": "no range printed for choosing the Marked Star; 60 feet"},
  {"id": "insight.folded-reflexes", "numbers": [20], "reason": "distance of the base ability it uses, Fold Step, 67_space.md:33"},
  {"id": "insight.plague-physician", "numbers": [25], "reason": "30 feet less the 5-foot touch of Purging Breath, 18_disease.md:60"},
  {"id": "tianxia.path.spirit_awakening.feature.domain_manifestation", "numbers": [10], "reason": "Heavy Soul: Speed reduced by 10 feet, 06_spirit_awakening.md:21"},

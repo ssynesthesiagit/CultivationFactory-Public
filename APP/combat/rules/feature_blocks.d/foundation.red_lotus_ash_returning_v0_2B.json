@@ -1,0 +1,34 @@
+{
+ "features": {
+  "foundation.red_lotus_ash_returning_v0_2B.ash_returning_meridian": {
+   "block": "already_applied"
+  },
+  "foundation.red_lotus_ash_returning_v0_2B.generate_funeral_ash": {
+   "block": "generate",
+   "resource": "foundation",
+   "on": [
+    {
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "subject": "wounded",
+     "scoped": true
+    },
+    {
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "types": [
+      "fire",
+      "poison",
+      "necrotic"
+     ]
+    },
+    {
+     "event": "any_drop_to_zero",
+     "on": "enemy"
+    }
+   ]
+  }
+ }
+}

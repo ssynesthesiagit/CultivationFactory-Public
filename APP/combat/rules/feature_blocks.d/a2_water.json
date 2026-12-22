@@ -15,10 +15,6 @@
       "kind": "tide_footwork",
       "text_sha256": "169fe79adf493737447fc27bf8a49aaae3d9a37a76bf3dca02a5933b75d9f3e5",
       "player_outcome": "chosen allies may cross hostile creatures inside your Court and stop in a free space; one hostile creature crossed this way becomes Soaked each round"
-    },
-    "tianxia.talent.water.cutting_current_pressure_0_cp_on_water_hit": {
-      "block": "water_second_pass",
-      "kind": "cutting_current"
     }
   }
 }

@@ -983,6 +983,18 @@ Object.assign(RESOURCE_RULES, {
       "text": "Mass Mandate, True Tempering & Heavy-Light Field\n- Mass Mandate (+2 CP): Apply one Imbue or Fray to up to PB targets at once (uses half Load, rounded up)."
     }
   ],
+  "Marked Star": [
+    {
+      "source": "foundation.seven_star_sword_heart_v0_2B.sword_heart_line",
+      "name": "Sword-Heart Line",
+      "text": "Features\n - Sword-Heart Line: Spend 1 Star Intent after hitting your Marked Star. Add your Proficiency Bonus + your Path key ability modifier to the damage. Until the start of your next turn, the target cannot take Reactions against you unless a higher-authority feature overrides this Foundation."
+    },
+    {
+      "source": "foundation.seven_star_sword_heart_v0_2B.seven_star_correction",
+      "name": "Seven-Star Correction",
+      "text": "Features\n - Seven-Star Correction: Spend 1 Star Intent after you miss your Marked Star with a qualifying attack roll. Add your Proficiency Bonus + your Path key ability modifier to the attack roll. If this changes the miss into a hit, the hit deals additional damage equal to your Proficiency Bonus."
+    }
+  ],
   "Martial Focus": [
     {
       "source": "authority/bible/02_aspects_of_the_dao/00_how_aspects_work.md",

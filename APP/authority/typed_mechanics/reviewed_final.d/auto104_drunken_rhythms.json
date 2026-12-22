@@ -300,74 +300,78 @@
    "text_sha256": "8f8f0ac65ca3b22006d44a96f9e8e6acbdbc6833254cd78d7b445d942652a2c4",
    "effects": [
     {
-     "type": "choose_effects",
-     "name": "Laughing Feint",
-     "count": 1,
-     "result": "became Off-Rhythm",
-     "options": [
+     "type": "on_event",
+     "event": "mark_applied",
+     "mark": "Off-Rhythm",
+     "watcher": "target",
+     "effects": [
       {
-       "label": "No Opportunity Attacks against you",
-       "effects": [
+       "type": "choose_effects",
+       "name": "Laughing Feint",
+       "count": 1,
+       "result": "became Off-Rhythm",
+       "options": [
         {
-         "type": "ignore_oa_from_target",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:53"
-        }
-       ]
-      },
-      {
-       "label": "Advantage on the next ally's attack against it",
-       "effects": [
-        {
-         "type": "advantage",
-         "applies_to": "target",
-         "roll_target": {
-          "kind": "incoming_attack",
-          "preview": {
-           "group": "attack",
-           "kind": "attack"
+         "label": "No Opportunity Attacks against you",
+         "effects": [
+          {
+           "type": "ignore_oa_from_target",
+           "applies_to": "target"
           }
-         },
-         "shared_next_attack": true,
-         "on": "the next ally attack against it",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:53"
-        }
-       ]
-      },
-      {
-       "label": "Disadvantage on its next Perception or Insight check",
-       "effects": [
+         ]
+        },
         {
-         "ability": "wis",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:53",
-         "flat": 0,
-         "formula": "none",
-         "on": "its next Perception/Insight check",
-         "origin": "model_v2",
-         "roll_target": {
-          "checks": [
-           "Insight",
-           "Perception"
-          ],
-          "kind": "check",
-          "preview": {
-           "group": "its next perception/insight check",
-           "kind": "check"
-          },
-          "next": true
-         },
-         "type": "disadvantage"
+         "label": "Advantage on the next ally's attack against it",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "incoming_attack",
+            "preview": {
+             "group": "attack",
+             "kind": "attack"
+            }
+           },
+           "shared_next_attack": true,
+           "on": "the next ally attack against it",
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Disadvantage on its next Perception or Insight check",
+         "effects": [
+          {
+           "ability": "wis",
+           "applies_to": "target",
+           "condition": "none",
+           "damage_types": [],
+           "distance_ft": 0,
+           "duration": "until_start_of_next_turn",
+           "flat": 0,
+           "formula": "none",
+           "on": "its next Perception/Insight check",
+           "origin": "model_v2",
+           "roll_target": {
+            "checks": [
+             "Insight",
+             "Perception"
+            ],
+            "kind": "check",
+            "preview": {
+             "group": "its next perception/insight check",
+             "kind": "check"
+            },
+            "next": true
+           },
+           "type": "disadvantage"
+          }
+         ]
         }
        ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:53"
+     ]
     }
    ],
    "activation": {
@@ -383,7 +387,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

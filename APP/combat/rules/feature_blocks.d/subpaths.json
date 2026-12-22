@@ -3,14 +3,6 @@
   "tianxia.subpath.body.bojutsu.feature.sweeping_strike": {
    "block": "already_applied"
   },
-  "tianxia.subpath.body.black_thorn_demon_body.feature.thorn_flesh_armory": {
-   "block": "black_thorn_demon_body",
-   "kind": "thorn_flesh_armory"
-  },
-  "tianxia.subpath.body.kensei.feature.blade_fist": {
-   "block": "kensei",
-   "kind": "blade_fist"
-  },
   "tianxia.subpath.body.kensei.feature.severing_palm": {
    "block": "kensei",
    "kind": "severing_palm"

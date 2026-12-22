@@ -1,81 +1,6 @@
 {
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
-  "foundation.karma_knot_root_v0_2B.ledger_witness": {
-   "text_sha256": "aa03833561a74f544e30f793b912211a366e0299b357980ee3503e003bc1744e",
-   "effects": [],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "self",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1613",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "origin": "model_v2",
-      "roll_target": {
-       "kind": "save"
-      },
-      "type": "attack_modifier"
-     },
-     {
-      "ability": "none",
-      "applies_to": "self",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1613",
-      "flat": 1,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "spend_resource"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "roll must be inside Fixed Karma Knot Scope",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_save",
-    "source": "model_v2",
-    "targets": [],
-    "when": "use"
-   },
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Spend 1 Karmic Due after rolling but before the outcome"
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Karmic Due"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   }
-  },
   "tianxia.talent.yang.core_noon_supremacy#meridian_overcompletion": {
    "activation": {
     "economy": "no_action",
@@ -1163,50 +1088,6 @@
     "size_ft": 20,
     "shape": "sphere",
     "centered_on_self": true
-   }
-  },
-  "foundation.karma_knot_root_v0_2B.red_cord_guard": {
-   "text_sha256": "a8c8e43f0e157a0b94c98211faa607d5be39e0f57f52be85c0c43a2cee9f53ea",
-   "effects": [
-    {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1612",
-     "origin": "shi-review"
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "formula": "pb+key",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1612",
-     "origin": "shi-review"
-    }
-   ],
-   "activation": {
-    "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "When you take damage"
-   },
-   "range": null,
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Karmic Due"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
    }
   },
   "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#grip_seal": {

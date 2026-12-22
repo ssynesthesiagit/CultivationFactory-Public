@@ -2305,20 +2305,67 @@
   },
   "GLASS_BASE_CORE_REFRACTION_RESPONSES": {
    "text_sha256": "cd01e1c925870078e3708c4a527cda28bcdb3f802af358fe320c6f8dea3709ec",
-   "effects": [],
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 1,
+      "sides": 10
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       10
+      ],
+      [
+       5,
+       9,
+       2,
+       10
+      ],
+      [
+       10,
+       14,
+       3,
+       10
+      ],
+      [
+       15,
+       20,
+       4,
+       10
+      ]
+     ],
+     "formula": "key_ability_modifier"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Faultline Mark",
+     "applies_to": "attacker"
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a creature, object, attack line, or Glass Surface with a Faultline Mark is involved in a triggering event"
+    "trigger": "When a creature bearing your Faultline Mark hits you",
+    "trigger_reading": {
+     "kind": "damaged",
+     "requires_mark": "Faultline Mark"
+    }
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "free": true
   },
   "TAL_GLASS_GLASS_BONE_GUARD": {
    "effects": [],

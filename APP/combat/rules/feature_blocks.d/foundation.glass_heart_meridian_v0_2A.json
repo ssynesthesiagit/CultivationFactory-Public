@@ -1,0 +1,54 @@
+{
+ "features": {
+  "foundation.glass_heart_meridian_v0_2A.glass_heart_reserve": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [
+      "WIS",
+      "CHA"
+     ],
+     "against": [
+      "illusion",
+      "charmed",
+      "fear",
+      "frightened",
+      "deception",
+      "gaze",
+      "beauty_pressure",
+      "emotional_manipulation",
+      "falsehood"
+     ]
+    }
+   ]
+  },
+  "foundation.glass_heart_meridian_v0_2A.generate_glass_reflection": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "on": [
+    {
+     "event": "creature_save_succeeded",
+     "on": "self",
+     "against": [
+      "illusion",
+      "charmed",
+      "fear",
+      "frightened",
+      "deception",
+      "gaze",
+      "beauty_pressure",
+      "emotional_manipulation",
+      "falsehood"
+     ]
+    },
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    }
+   ]
+  }
+ }
+}

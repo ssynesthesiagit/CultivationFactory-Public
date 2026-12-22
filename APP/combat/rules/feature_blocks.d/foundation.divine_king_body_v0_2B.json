@@ -1,0 +1,26 @@
+{
+ "features": {
+  "foundation.divine_king_body_v0_2B.generate_moon_sea_radiance": {
+   "block": "generate",
+   "resource": "foundation",
+   "on": [
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    },
+    {
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "damage_reduced",
+     "by": "self",
+     "on": "team"
+    }
+   ]
+  }
+ }
+}

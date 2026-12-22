@@ -1,11 +1,6 @@
 {
  "schema": "TianxiaFoundry.FeatureBlocks.v1",
  "features": {
-  "FIRE_TAL_BURNING_WEAPON": {
-   "block": "auto77_fire",
-   "kind": "burning_weapon",
-   "keeps_compiling": true
-  },
   "tianxia.talent.fire.white_hot_focus_overheat_talent": {
    "block": "auto77_fire",
    "kind": "focus",

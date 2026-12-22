@@ -595,3 +595,8 @@ APP/tests/zonehover.test.mjs	zone hover leads with area and effects, keeps origi
 APP/tests/zone_mask_board.test.mjs	zone mask fills adjacent squares and preserves empty space	board.js:createBoard (optional BOARD_MASK_TEST_SOURCE counterfactual data-URL); objects_dom_stub installDOM; canvas 2d mock
 APP/tests/zone_visibility_board.test.mjs	cloud, darkness and fog layer order and masks render	board.js:createBoard; zones.js:zoneLook; zone_visibility_fixture; optional SOL144_BOARD_SOURCE counterfactual
 APP/tests/test_old_data.py	every sentence in the shipped data and every number typed in an ability is printed in the Bible or listed with a reason	APP/tests/printed_prose_allowlist.json
+APP/tests/test_foundation_powers.py	each Foundation's pool fills the printed ways and each power that spends it gives the printed numbers in a real fight	APP/combat/pressure.py; typed_reactions.py; reviewed_final.d/foundation.*.json
+APP/tests/test_foundation_states.py	Each one-minute Perfected Foundation state adds its printed amounts while it lasts	APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:183
+APP/tests/test_hit_rider_powers.py	powers that add damage, a condition or a choice to a hit do so in a real fight	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d/powers.json
+APP/tests/test_guard_powers.py	powers that answer an attack or an ally in danger change the damage or outcome by the printed amount	APP/combat/typed_reactions.py; reviewed_final.d
+APP/tests/test_hit_rider_powers_2.py	the second table of powers that ride on a hit, a kill, a save or a spent mark does what the Bible prints in a real fight	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d

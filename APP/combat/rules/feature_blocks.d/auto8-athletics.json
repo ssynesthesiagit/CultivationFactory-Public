@@ -113,16 +113,6 @@
         }
       ]
     },
-    "tianxia.talent.athletics.speed_boost_focus": {
-      "block": "athletics",
-      "rules": [
-        {
-          "kind": "speed_boost",
-          "action_extra_ft": 10,
-          "boost_ft": 50
-        }
-      ]
-    },
     "tianxia.talent.athletics.flowing_pursuit_motion": {
       "block": "athletics",
       "rules": [

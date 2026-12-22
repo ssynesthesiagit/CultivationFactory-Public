@@ -1,0 +1,61 @@
+{
+ "features": {
+  "foundation.nine_bitter_heartfire_v0_2B.generate_bitter_heartfire": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": false,
+   "on": [
+    {
+     "event": "missed",
+     "by": "self",
+     "on": "enemy"
+    },
+    {
+     "event": "creature_save_succeeded",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "own_d20_fail",
+     "on": "enemy"
+    }
+   ]
+  },
+  "foundation.nine_bitter_heartfire_v0_2B.bitter_heartfire_vessel": {
+   "block": "foundations3_vessel",
+   "abilities": [],
+   "against": [
+    "frightened",
+    "despair",
+    "shame_pressure",
+    "heart_demon_temptation",
+    "recent_failure_pressure"
+   ]
+  },
+  "foundation.nine_bitter_heartfire_v0_2B.refuse_the_bitter_lesson": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Refuse the Bitter Lesson",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb",
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "bitter_heartfire": 1
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  }
+ }
+}

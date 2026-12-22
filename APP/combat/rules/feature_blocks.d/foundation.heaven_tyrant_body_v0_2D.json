@@ -1,0 +1,101 @@
+{
+ "features": {
+  "foundation.heaven_tyrant_body_v0_2D.generate_tyrant_form_pulse": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true,
+     "melee": true
+    },
+    {
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "by_within_ft": 10
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "self",
+     "by": "enemy",
+     "abilities": [
+      "STR",
+      "CON"
+     ],
+     "against": [
+      "forced_movement",
+      "prone",
+      "grappled",
+      "restrained"
+     ]
+    }
+   ]
+  },
+  "foundation.heaven_tyrant_body_v0_2D.imperial_shoulder_gate": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Imperial Shoulder-Gate",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "abilities": [
+      "STR",
+      "CON"
+     ],
+     "against": [
+      "forced_movement",
+      "prone",
+      "grappled",
+      "restrained"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb",
+      "pb",
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "tyrant_form_pulse": 1
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "foundation.heaven_tyrant_body_v0_2D.tyrant_blood_frame": {
+   "block": "foundations3_vessel",
+   "checks": true,
+   "abilities": [
+    "STR",
+    "CON"
+   ],
+   "against": [
+    "forced_movement",
+    "prone",
+    "grappled",
+    "restrained"
+   ]
+  },
+  "foundation.heaven_tyrant_body_v0_2D.refined_nine_form_blood": {
+   "block": "foundations3_vessel",
+   "checks": true,
+   "abilities": [
+    "STR",
+    "CON"
+   ],
+   "against": [
+    "pinned"
+   ]
+  }
+ }
+}

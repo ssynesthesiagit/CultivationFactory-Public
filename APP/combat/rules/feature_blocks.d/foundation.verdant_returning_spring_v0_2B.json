@@ -1,0 +1,21 @@
+{
+ "features": {
+  "foundation.verdant_returning_spring_v0_2B.generate_spring_dew": {
+   "block": "generate",
+   "resource": "foundation",
+   "exclude_own_spend": true,
+   "on": [
+    {
+     "event": "healed",
+     "by": "self",
+     "on": "other"
+    },
+    {
+     "event": "temp_hp_gained",
+     "by": "self",
+     "on": "other"
+    }
+   ]
+  }
+ }
+}

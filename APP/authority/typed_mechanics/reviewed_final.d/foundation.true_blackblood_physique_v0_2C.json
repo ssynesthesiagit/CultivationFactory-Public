@@ -1,0 +1,275 @@
+{
+ "mechanics": {
+  "foundation.true_blackblood_physique_v0_2C.generate_blackblood_pressure": {
+   "text_sha256": "a5850e77188949ac6d0719fd7446cb53648da4f001d34055f7a65c3258043638",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After you take damage from a hostile attack or technique while Bloodied and remain conscious, once per round."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.true_blackblood_physique_v0_2C.blackblood_return": {
+   "text_sha256": "57e97ff58915edc3cb01d48be3f5b745597daa7363afa0a05e26a45f3da7d385",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "inherit_damage_type": true
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you hit with an attack or compatible Blood, Yin, Dark, Poison, Life-root, Hunger, or body technique while holding Blackblood Pressure.",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Blackblood Pressure"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.true_blackblood_physique_v0_2C.blackblood_guard": {
+   "text_sha256": "a9f889c81fe5fb2a36a30a1c977a92b7c0b5224c38b8ed6984026d275e500a94",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You take damage.",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Blackblood Pressure"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.true_blackblood_physique_v0_2C.blackblood_refusal": {
+   "text_sha256": "863fd4f1ca04465a082bad19deb79def87f1967044bd17fbd0cf46edfaafc1be",
+   "effects": [],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_save",
+    "source": "model_v2",
+    "targets": [],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "after rolling but before the outcome"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Blackblood Pressure"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.true_blackblood_physique_v0_2C.refined_clotted_iron_blood": {
+   "text_sha256": "fef8fc3bf11d6e0a0446edc67a1bcd05c23aa61c00a0c9f064e57d53d207d4f5",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.true_blackblood_physique_v0_2C.blackblood_guard"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.true_blackblood_physique_v0_2C.refined_venom_dark_marrow": {
+   "text_sha256": "a1b14746b7e77127183ce8e4b3dbe99a8b168e190603596e04c154e069aa3dae",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.true_blackblood_physique_v0_2C.blackblood_refusal"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.true_blackblood_physique_v0_2C.refined_hidden_vitality_return": {
+   "text_sha256": "9f8f0a12f24bf40f459518170c72ce89047b8d6ee8faf2595bb38a3bfaced467",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.true_blackblood_physique_v0_2C.blackblood_return"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.true_blackblood_physique_v0_2C.perfected_self_owned_impurity": {
+   "text_sha256": "13efb8b025a326f60f43e02a99ce121184183113f55efcdac31e6dee85d13539",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.true_blackblood_physique_v0_2C.blackblood_guard",
+      "foundation.true_blackblood_physique_v0_2C.blackblood_refusal",
+      "foundation.true_blackblood_physique_v0_2C.blackblood_return"
+     ],
+     "plus": "pb"
+    }
+   ]
+  }
+ }
+}

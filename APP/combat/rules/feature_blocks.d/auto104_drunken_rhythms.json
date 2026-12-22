@@ -1,9 +1,5 @@
 {
   "features": {
-    "tianxia.talent.drunken_style.laughing_feint": {
-      "block": "drunken_laughing_feint",
-      "kind": "laughing_feint"
-    },
     "tianxia.talent.drunken_style.slapstick_escape_sway": {
       "block": "drunken_slapstick_escape",
       "kind": "slapstick_escape"

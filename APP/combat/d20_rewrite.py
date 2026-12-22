@@ -9,6 +9,7 @@ each printed option). Nothing here knows an ability by name. An entry says:
   when             bad (default: a friend's roll failed or a foe's succeeded), hit (an attack roll that hits the owner),
                    natural (a friend's 1, a foe's 20)
   abilities, skills, against, concentration, own_talent      which rolls qualify
+  while            only while the owner is in this named state
   op               reroll (default), advantage, disadvantage, better (roll again, the owner keeps the die they like),
                    set (a friend's die becomes a 20, a foe's a 1), succeed, bonus
   bonus            what is added, a list of "pb", "key_mod" and numbers; taken off a foe's roll. A reroll may carry one too
@@ -32,12 +33,12 @@ _POOLS = {"qi": "resource:core.qi", "stamina": "resource:core.stamina", "resonan
           "focus": "resource:core.martial_focus"}
 
 
-def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any]) -> list[dict[str, Any]]:
-    """One passive row for each printed option, with the owner's numbers filled in."""
+def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any], plus: list[str] = ()) -> list[dict[str, Any]]:
+    """One passive row for each printed option, with the owner's numbers filled in; ``plus`` is what its upgrades add."""
     return [{**row, "op": "reroll", "rolls": ["save"], "who": "self", "when": "bad",
              **{name: value for name, value in rule.items() if name != "costs"}, "ways": rule.get("costs") or [{}],
              "key": f"{row['feature_id']}/{index}", "numbers": numbers,
-             "bonus": sum(numbers[part] if part in numbers else int(part) for part in rule.get("bonus") or [])}
+             "bonus": sum(numbers[part] if part in numbers else int(part) for part in [*(rule.get("bonus") or []), *plus])}
             for index, rule in enumerate(spec["rules"])]
 
 
@@ -95,6 +96,7 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
     """Whether the printed text lets this creature change this roll now."""
     from . import concentration, stealth
     from .gate2_engine import SYSTEM_CONCENTRATION
+    from .typed_executor import active
     from .typed_reactions import _can_react
 
     own, friend = roller is actor, roller.team_id == actor.team_id
@@ -107,6 +109,8 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
     if row.get("skills") and str(context["skill"] or "").lower() not in row["skills"]:
         return False
     if row.get("against") and not set(row["against"]) & set(context["named"]):
+        return False
+    if row.get("while") and active(engine, actor, row["while"]) is None:
         return False
     if row.get("concentration") and not (context["source_id"] == SYSTEM_CONCENTRATION and (
             row["concentration"] is True or any(row["concentration"] in source for source in concentration.sources(actor)))):

@@ -1,0 +1,316 @@
+{
+ "mechanics": {
+  "foundation.divine_king_body_v0_2B.generate_moon_sea_radiance": {
+   "text_sha256": "b9b596a350dbe43d1b41c6c8fd21c95ec2093a0d2088ea4c660f450f5d62c064",
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "resource_expires": "end_of_next_turn",
+     "evidence": "Gain 1 Moon-Sea Radiance.",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "After one of these events resolves while you are conscious: you spend CP on an eligible visible manifestation, aura, barrier, pressure, Radiance, Water, Protection, Force, Stars, Qiweaving, or Spirit Companions effect; a hostile creature fails a saving throw or ability check against your eligible visible manifestation or pressure effect; or you reduce damage to yourself or an ally with an eligible visible protection, barrier, sea-moon, or court-presence effect.",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.divine_king_body_v0_2B.divine_king_sea_moon_vessel": {
+   "text_sha256": "21e399453fcd23904ffe3231a6f1040b124c1eb879df01032af20d686b243b23",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Always active while the Foundation is available."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.divine_king_body_v0_2B.sea_moon_interposition": {
+   "text_sha256": "cff44ca7db2b32221de8bf458c4edd32af0da67d1bbd9ce9096910f71ebcdc11",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "range_ft": 30,
+     "includes_self": true
+    }
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Moon-Sea Radiance"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.divine_king_body_v0_2B.moon_disc_descent": {
+   "text_sha256": "89d28358e49d66460bda8cf76f8adcbe3510afdec59984a85a9f432c3eb0667c",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb+key",
+     "damage_types": [
+      "radiant",
+      "force",
+      "bludgeoning"
+     ]
+    },
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "amount": -10,
+     "duration": "until_start_of_your_next_turn"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self"
+      }
+     }
+    ]
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Moon-Sea Radiance"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.divine_king_body_v0_2B.refined_court_moon_witness": {
+   "text_sha256": "b7c53512d47b43c7196f7d051fdb6f4f3250a24874b1aebc38156901024ffa29",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.divine_king_body_v0_2B.sea_moon_interposition"
+     ],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "ally",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.divine_king_body_v0_2B.sea_risen_bearing": {
+   "text_sha256": "77ca673e9da1ca82c3e2a0dd604e099530fcae8be3e5ce777136fa1df1d60c92",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 10,
+    "evidence": "10-foot Emanation",
+    "source": "text",
+    "printed_recipient_seal": {
+     "inclusive": false,
+     "other_creatures": false,
+     "chosen": false,
+     "payload_scopes": {
+      "28e4460665e95fbfc0ff9745daeba386b88a93eed45fcd29e81aed6b5a172c80": "hostile"
+     },
+     "cues": {
+      "enemy": true,
+      "allies": false,
+      "choice": false,
+      "in_area": false,
+      "self": false
+     }
+    }
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Moon-Sea Radiance"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.divine_king_body_v0_2B.perfected_sea_risen_moon_court": {
+   "text_sha256": "01e6156ac9cdd7bae27f073788d4cb43bc64c1ded9f617e800b2d0ad9ca5cb8a",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "Sea-Risen Moon Court",
+     "label": "Sea-Risen Moon Court",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": []
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "while": "Sea-Risen Moon Court",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true,
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "features": {
+  "foundation.taiyin_lunar_body_v0_2B.generate_lunar_yin_dew": {
+   "block": "generate",
+   "resource": "foundation",
+   "on": [
+    {
+     "event": "damage_reduced",
+     "by": "self",
+     "scoped": true
+    },
+    {
+     "event": "healed",
+     "by": "self",
+     "on": "other",
+     "scoped": true
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "self",
+     "by": "enemy",
+     "against": [
+      "damage:cold",
+      "damage:necrotic"
+     ]
+    },
+    {
+     "event": "own_hit",
+     "by": "self",
+     "scoped": true
+    }
+   ]
+  },
+  "foundation.taiyin_lunar_body_v0_2B.taiyin_meridian_vessel": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [
+      "CON",
+      "WIS"
+     ],
+     "against": [
+      "damage:cold",
+      "damage:necrotic"
+     ]
+    }
+   ]
+  }
+ }
+}

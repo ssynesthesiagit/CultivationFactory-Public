@@ -145,7 +145,7 @@ def notify(engine, target, attacker_id, source):
     if target.entity_id not in scope["drop"]:
         scope["drop"].add(target.entity_id)
         te.run_kill_watches(engine, target)
-        tr.on_creature_event(engine, target, "any_drop_to_zero")
+        tr.on_creature_event(engine, target, "any_drop_to_zero", by=engine.state.actors.get(attacker_id), source_id=source)
     attacker = engine.state.actors.get(attacker_id)
     if attacker is not None and attacker.team_id != target.team_id and target.entity_id not in scope["own_kill"]:
         scope["own_kill"].add(target.entity_id)

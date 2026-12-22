@@ -1,0 +1,230 @@
+{
+ "mechanics": {
+  "foundation.star_sovereign_core_imprint_v0_2B.star_sovereign_core_state": {
+   "text_sha256": "0137c18b46f5116d34755cd9bb00ff1c445344bea8828ea99bd012d549356a18",
+   "effects": [
+    {
+     "type": "state",
+     "name": "Star-Sovereign Core State",
+     "label": "Star-Sovereign Core State",
+     "applies_to": "self",
+     "duration": "one_minute"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Old Light + 2 CP"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.star_sovereign_core_imprint_v0_2B.sovereign_ray"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "Star-Sovereign Core State"
+       ],
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "inherit_damage_type": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "foundation.star_sovereign_core_imprint_v0_2B.distant_core_guard"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "Star-Sovereign Core State"
+       ],
+       "effects": [
+        {
+         "type": "damage_modifier",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.star_sovereign_core_imprint_v0_2B.sovereign_ray": {
+   "text_sha256": "c73b04ac6bf62fff2242fa2cbb45956081d0bcbae920331a7baca31fd1c7a33b",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "damage_types": [
+      "radiant",
+      "cold",
+      "force",
+      "psychic"
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Old Light"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.star_sovereign_core_imprint_v0_2B.distant_core_guard": {
+   "text_sha256": "6f98c4e8dd61800b0ef5e0019e79952f266926940875108950679076866e93c7",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Old Light"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.star_sovereign_core_imprint_v0_2B.delayed_starlight": {
+   "text_sha256": "732b2498cc57871c5a0be6c19e87ff257a37a443e31c8093aa8385198bde1f18",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "foundation.star_sovereign_core_imprint_v0_2B.distant_core_guard"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.star_sovereign_core_imprint_v0_2B.omen_core": {
+   "text_sha256": "c564b1f910f1cb108b98baa7ee361b95a293b7ae19d56b1a55accf375663b9eb",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "foundation.star_sovereign_core_imprint_v0_2B.omen_witness"
+     ],
+     "plus": "pb"
+    }
+   ]
+  }
+ }
+}

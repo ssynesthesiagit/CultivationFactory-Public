@@ -5183,7 +5183,7 @@
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#stillness_has_teeth": {
    "text_sha256": "5fac8e9f036fb93a83496998cc5f8774ef3457ecb4a7b83e054f0890ba0ad684",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": "You spend a Waning Mark",
     "requirement": null,
     "source": "printed_action_type"
@@ -5209,48 +5209,105 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Stillness Has Teeth: spend 1 CP",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "rider_menu",
+         "id": "stillness_chill",
+         "count": 1,
+         "label": "Stillness Has Teeth",
+         "options": [
+          {
+           "id": "cold",
+           "label": "Cold chill-snap",
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "cold"
+             ],
+             "formula": "pb+key"
+            },
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "cold"
+             ],
+             "dice": {
+              "count": 1,
+              "sides": 8
+             },
+             "min_cl": 11
+            }
+           ]
+          },
+          {
+           "id": "necrotic",
+           "label": "Necrotic chill-snap",
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "necrotic"
+             ],
+             "formula": "pb+key"
+            },
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "necrotic"
+             ],
+             "dice": {
+              "count": 1,
+              "sides": 8
+             },
+             "min_cl": 11
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "mark": "Waning Mark"
+    }
+   ],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:68",
    "origin": "reviewed",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Diminish Force"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 1,
-    "effects": [
-     {
-      "type": "damage",
-      "applies_to": "attacker",
-      "damage_types": [
-       "cold",
-       "necrotic"
-      ],
-      "formula": "pb+key"
-     },
-     {
-      "type": "damage",
-      "applies_to": "attacker",
-      "damage_types": [
-       "cold",
-       "necrotic"
-      ],
-      "dice": {
-       "count": 1,
-       "sides": 8
-      },
-      "min_cl": 11
-     }
-    ]
-   }
+   "modifier": null
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#grave_quiet_archivist": {
    "text_sha256": "2557a736c37612f04851e831f9a0fc0f66fc47843d511d85abbb696c83294567",

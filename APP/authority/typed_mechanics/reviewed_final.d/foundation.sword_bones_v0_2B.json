@@ -1,0 +1,266 @@
+{
+ "mechanics": {
+  "foundation.sword_bones_v0_2B.generate_severance_edge": {
+   "text_sha256": "ae50b7030c1f30b141986893d098d4820fceb562aee63b4404bcbb386ff48d7c",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After you hit with a weapon attack or cutting technique, once per round."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.sword_bones_v0_2B.sheath_bone_guard": {
+   "text_sha256": "081901804851d0feac6c3466292bbdf2ee8ea683c955e5420af742c721d2e999",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You take damage.",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Severance Edge"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.sword_bones_v0_2B.severing_clarity": {
+   "text_sha256": "6e432087cd8936b33fa02b83abc8b31cd593ac84c8232042264c46aa7b025998",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Severance Edge"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.sword_bones_v0_2B.perfected_bone_deep_severance": {
+   "text_sha256": "2f20b6e4d4cb2c8fac879df467f55552075b8a996c59500e0935a2c8b7e9eb38",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you spend Severance Edge on a legal conversion."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.sword_bones_v0_2B.sword_bone_cut",
+      "foundation.sword_bones_v0_2B.sheath_bone_guard",
+      "foundation.sword_bones_v0_2B.severing_clarity"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.sword_bones_v0_2B.sword_bone_cut": {
+   "text_sha256": "6fec96a3551e887ca6cba322c246825afda185da36ddafb4ecb595aea58a035b",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "inherit_damage_type": true
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After you hit with an attack or technique and already have Severance Edge.",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Severance Edge"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.sword_bones_v0_2B.refined_tempered_severance": {
+   "text_sha256": "dd6ab18c14584e99d41c51694c6679dc1d6c81aae594573df9cc913fb1bcd463",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.sword_bones_v0_2B.sword_bone_cut"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.sword_bones_v0_2B.refined_bone_sheath_guard": {
+   "text_sha256": "0b9cc0c8c58fa587d10f20cd515428763b2309cade797aa02156125be010dded",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.sword_bones_v0_2B.sheath_bone_guard"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.sword_bones_v0_2B.refined_marrow_decision": {
+   "text_sha256": "7089586c60f32ab5a3def4a1e5c9604cccd47c7f87ced260c381524cd7990565",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.sword_bones_v0_2B.severing_clarity"
+     ],
+     "plus": "pb"
+    }
+   ]
+  }
+ }
+}

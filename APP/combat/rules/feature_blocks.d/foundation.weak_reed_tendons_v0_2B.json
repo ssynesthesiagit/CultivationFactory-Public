@@ -1,0 +1,53 @@
+{
+ "features": {
+  "foundation.weak_reed_tendons_v0_2B.generate_reed_flex": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "on": [
+    {
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "walked_ft": 10
+    }
+   ]
+  },
+  "foundation.weak_reed_tendons_v0_2B.reed_sway_frame": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 5
+    }
+   ]
+  },
+  "foundation.weak_reed_tendons_v0_2B.reed_recovery": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Reed Recovery",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "against": [
+      "grappled",
+      "restrained",
+      "forced_movement",
+      "prone"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "reed_flex": 1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

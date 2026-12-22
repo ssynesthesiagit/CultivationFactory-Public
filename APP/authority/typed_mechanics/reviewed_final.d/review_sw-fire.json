@@ -611,99 +611,67 @@
    "text_sha256": "88015cdc60430aa5253b5abb73be6b7016066e6ca34ec1d081975ca1bc9de19f",
    "effects": [
     {
-     "type": "condition",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "burning",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:65",
-     "origin": "model_v2",
-     "deferred": true
+     "type": "stance",
+     "name": "Burning Weapon",
+     "hit_riders": [
+      {
+       "attack_kinds": [
+        "unarmed",
+        "weapon"
+       ],
+       "once_per_turn": true,
+       "label": "its flame",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "damage_types": [
+          "fire"
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 6
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           6
+          ],
+          [
+           5,
+           9,
+           2,
+           6
+          ],
+          [
+           10,
+           14,
+           3,
+           6
+          ],
+          [
+           15,
+           20,
+           4,
+           6
+          ]
+         ],
+         "on_hit_bonus": null
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "burning"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [
-       "fire"
-      ],
-      "dice": {
-       "bonus": null,
-       "bonus_formula": null,
-       "count": 1,
-       "count_formula": null,
-       "sides": 6
-      },
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:65",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "on_hit_bonus": null,
-      "origin": "model_v2",
-      "type": "extra_damage",
-      "dice_by_cl": [
-       [
-        1,
-        4,
-        1,
-        6
-       ],
-       [
-        5,
-        9,
-        2,
-        6
-       ],
-       [
-        10,
-        14,
-        3,
-        6
-       ],
-       [
-        15,
-        20,
-        4,
-        6
-       ]
-      ]
-     },
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "burning",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:65",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "condition"
-     }
-    ],
-    "group": "",
-    "limit": "once_per_turn",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_attack",
-    "source": "model_v2",
-    "targets": [],
-    "when": "hit"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,

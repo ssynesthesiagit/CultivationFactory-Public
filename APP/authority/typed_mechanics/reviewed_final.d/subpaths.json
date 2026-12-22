@@ -3496,7 +3496,57 @@
     "source": "model_v2"
    },
    "text_sha256": "162a982edb477e2e2b32f6b5a8a8f5ec0af82a7002e737aebb1ffb8276e88b74",
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "scope": "named",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "when": "hit",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "You hit with an unarmed strike",
+    "effects": [],
+    "options": [
+     {
+      "label": "Slashing damage",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "damage_types": [
+         "slashing"
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Speed -5 ft",
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "No Reactions",
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "reaction_denied",
+        "duration": "until_start_of_next_turn"
+       }
+      ]
+     }
+    ]
+   },
    "effects": [
     {
      "type": "path_passive",

@@ -1,0 +1,294 @@
+{
+ "mechanics": {
+  "foundation.taiyin_lunar_body_v0_2B.preserving_moon_breath": {
+   "text_sha256": "bb49dfb0a0f4676aaf78dbb195993b9f5cbdfd86a257e9096a433b4a72348f9b",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "formula": "pb+key"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "target",
+     "on": "the next saving throw against cold, necrotic drain, poison, fear, corpse-qi or stilling pressure",
+     "roll_target": {
+      "kind": "save",
+      "next": true,
+      "against": [
+       "damage:cold",
+       "damage:necrotic",
+       "damage:poison",
+       "poisoned",
+       "frightened"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "the next saving throw against cold, necrotic drain, poison, fear, corpse-qi or stilling pressure"
+      }
+     },
+     "duration": "until_start_of_next_turn",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "On your turn while you have Lunar Yin Dew."
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Lunar Yin Dew"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self or one willing creature"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.taiyin_lunar_body_v0_2B.perfected_true_moon_yin_palace": {
+   "text_sha256": "a8ad85ab769267999b9f06eba634f355d37b6ba5a5b8f79040dd10d78e8965c4",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "True Moon Yin Palace",
+     "label": "True Moon Yin Palace",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [],
+     "inside": [
+      {
+       "id": "true_moon_yin_palace",
+       "who": "ally",
+       "name": "True Moon Yin Palace",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "damage:cold",
+          "damage:necrotic",
+          "necrotic_drain",
+          "corpse_qi",
+          "stilling_pressure",
+          "anti_healing"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       },
+       "reading": "Advantage on saving throws against cold, necrotic drain, corpse-qi, stilling pressure and anti-healing"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "while": "True Moon Yin Palace",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true,
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You are conscious and this Foundation is Perfected."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Once per long rest"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.taiyin_lunar_body_v0_2B.moon_cold_guard": {
+   "text_sha256": "f4020031c963b4026b7daec92aaa08fd275b1c04c5de38f363e166e350c73d1a",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb+key"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb",
+     "only_damage_types": [
+      "cold",
+      "necrotic",
+      "poison"
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You or an ally within 30 feet takes hostile damage.",
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "range_ft": 30,
+     "includes_self": true
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Lunar Yin Dew"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.taiyin_lunar_body_v0_2B.taiyin_stilling_touch": {
+   "text_sha256": "2697dd1635ce8ba0e2023818905496bc907efe28a8411ecee2d8e3d9ba0d081c",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb+key",
+     "damage_types": [
+      "cold",
+      "necrotic"
+     ]
+    },
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "amount": -10,
+     "duration": "until_start_of_your_next_turn"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "After the qualifying hit resolves.",
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "scoped": true
+     }
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Lunar Yin Dew"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.taiyin_lunar_body_v0_2B.refined_dew_returns_to_source": {
+   "text_sha256": "6c892d87b115b8c330829ab9151650fad793aa7e3fc6ced21da9527a5dd75429",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.taiyin_lunar_body_v0_2B.moon_cold_guard",
+      "foundation.taiyin_lunar_body_v0_2B.taiyin_stilling_touch",
+      "foundation.taiyin_lunar_body_v0_2B.preserving_moon_breath"
+     ],
+     "plus": "pb"
+    }
+   ]
+  }
+ }
+}

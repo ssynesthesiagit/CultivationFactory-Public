@@ -2,20 +2,6 @@
  "features": {
   "SABERS_BASE_SABER_LINE_PRESSURE": {
    "block": "saber_line_pressure"
-  },
-  "tianxia.talent.sabers.saber_scare_execution": {
-   "block": "saber_scare"
-  },
-  "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.gather_empty_bowl_mark": {
-   "block": "generate",
-   "resource": "foundation",
-   "on": ["wenxue_empty_bowl_support"],
-   "max": 1,
-   "per_round": 1,
-   "expires": "end_of_next_turn"
-  },
-  "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#dawnmark_scripture": {
-   "block": "radiance_dawnmark_scripture"
   }
  }
 }

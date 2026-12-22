@@ -5749,15 +5749,52 @@
   },
   "tianxia.talent.fate.borrowed_lifespan_talisman_sever_the_red_thread_golden_road_of_fortune": {
    "text_sha256": "ef090b2710cf524ba91178e43118a50e5aef466d3c2906aa74c18fa1944240df",
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "hold_at_1hp",
-     "applies_to": "ally",
-     "keep": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:143"
+     "label": "Hold at 1 HP: the ally gains 1 Exhaustion",
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "ally",
+       "keep": 1
+      },
+      {
+       "type": "exhaustion",
+       "applies_to": "ally",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "label": "Hold at 1 HP: you take 2 x CL Necrotic",
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "ally",
+       "keep": 1
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "formula": "2*cl",
+       "damage_types": [
+        "necrotic"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Hold at 1 HP: +2 Heaven's Notice",
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "ally",
+       "keep": 1
+      }
+     ]
     }
    ],
-   "options": [],
    "activation": {
     "economy": "reaction",
     "trigger": "Ally drops to 1 HP instead of 0 HP",
@@ -5790,7 +5827,8 @@
    "target": null,
    "notes": [
     "Not typed in this row: Sever the Red Thread (Action, 60 ft, 10 CP) (authority/bible/02_aspects_of_the_dao/24_fate.md:144)."
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.calamity_finds_a_path_rewrite_the_disaster#calamity_finds_a_path": {
    "text_sha256": "812d96d5fcad7021e98e58ae9d1e0e41c59c6357770e0573e6d519385ff8709f",
@@ -6838,12 +6876,61 @@
   },
   "ICE_BASE_CORE_FRACTURE_RESPONSES": {
    "text_sha256": "e6d6b8f98ec80ebb2ecbc5210b8f0de95f484c9ec6bb9b7a17c2114800ed5b13",
-   "effects": [],
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 1,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       6
+      ],
+      [
+       5,
+       9,
+       2,
+       6
+      ],
+      [
+       10,
+       14,
+       3,
+       6
+      ],
+      [
+       15,
+       20,
+       4,
+       6
+      ]
+     ],
+     "formula": "pb",
+     "damage_types": [
+      "cold",
+      "piercing"
+     ]
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Fracture Mark",
+     "applies_to": "target"
+    }
+   ],
    "activation": {
     "economy": "no_action",
-    "trigger": "when a marked creature or object you can perceive performs a triggering act",
+    "trigger": "When you damage a creature bearing your Fracture Mark",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "requires_mark": "Fracture Mark"
+    }
    },
    "range": null,
    "area": null,
@@ -6854,7 +6941,9 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body#diamond_rime_body": {
    "text_sha256": "4dde030c45f3bfe77bb3e572416993c50a53478526d23f9461048cf988b4738c",
@@ -7244,58 +7333,44 @@
    "text_sha256": "e92cefd1b60951eeb5aca511a8184245a37760412207d9a7046f99f5be70e0ca",
    "effects": [
     {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "poisoned"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saving throws against poisoned"
+     "type": "if_state",
+     "names": [
+      "digestive_mantle"
+     ],
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Bitter Medicine Belly: spend 1 CP for Temporary HP",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
       }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throws against Poisoned",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:62",
-     "origin": "model_v2"
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:62",
-     "origin": "model_v2"
-    },
-    {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:62",
-     "origin": "model"
+     ],
+     "applies_to": "self"
     }
    ],
    "modifier": {
@@ -7340,10 +7415,16 @@
     ]
    },
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Digestive Mantle"
+    "modifies": "Digestive Mantle",
+    "trigger_reading": {
+     "kind": "own_save_succeeded",
+     "conditions": [
+      "poisoned"
+     ]
+    }
    },
    "range": null,
    "area": null,
@@ -7355,24 +7436,32 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.hunger.marrow_furnace_pulse_mantle": {
    "text_sha256": "380a3fcf3752d0a2e92971fba929043f36a94cb5ae3814b9bc58e67f654fb920",
    "effects": [
     {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:71",
-     "origin": "model_v2"
+     "type": "on_event",
+     "event": "technique_paid",
+     "effects": [
+      {
+       "type": "if_state",
+       "names": [
+        "digestive_mantle"
+       ],
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ],
+       "applies_to": "self"
+      }
+     ],
+     "once": "turn"
     }
    ],
    "activation": {
@@ -7390,7 +7479,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "modifier": null
   },
   "tianxia.talent.hunger.imperial_banquets_soul_appetite#the_empty_bowl_watches": {
    "text_sha256": "ec879dd35f26cbe2c37b4686131dfe129c70e63257a4f3b7ab0bcf18776881fb",

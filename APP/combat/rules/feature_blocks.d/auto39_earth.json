@@ -1,11 +1,6 @@
 {
   "schema": "TianxiaFoundry.FeatureBlocks.v1",
   "features": {
-    "TAL_EARTH_WEIGHT_SEAL_STRIKE": {
-      "block": "lane9_earth",
-      "kind": "weight_seal",
-      "keeps_compiling": false
-    },
     "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#mule_shoulder_method": {
       "block": "lane9_earth",
       "kind": "mule",
