@@ -105,7 +105,7 @@ def walled_yard(tmp_path_factory):
         "display_name": "OCF6 walled yard", "width_squares": 16, "height_squares": 8,
         # A filled rect covers the square centres between its points, so x 8..9 is one column.
         "walls": [{"shape": "rect", "points": [[8, 0], [9, 7]], "filled": True}], "starts": {}})
-    arena = combat.factory_arenas()["battlefield:map." + saved["map_id"]]
+    arena = combat.factory_arena("battlefield:map." + saved["map_id"])
     mid = combat._finish_factory_match(
         bundles, ids, {MINE: "team:a", ALLY: "team:a", FOE: "team:b"},
         {MINE: {"x": 2, "y": 4}, ALLY: {"x": 12, "y": 4}, FOE: {"x": 13, "y": 4}},

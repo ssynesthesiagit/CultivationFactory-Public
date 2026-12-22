@@ -6,6 +6,7 @@ same query without changing Speed or storing a second movement allowance.
 
 from contextvars import ContextVar
 from dataclasses import replace
+from .swimming import surcharge as swimming_surcharge
 
 
 def surcharge(engine, actor, mode="walk"):
@@ -39,7 +40,6 @@ def walk_edge_surcharge(engine, actor):
     loop needs no callable: it prices each committed edge with flight.step_cost, which already includes the same
     swimming term. Forced displacements charge no movement and do not pass it."""
     def price(previous, destination):
-        from .swimming import surcharge as swimming_surcharge
         return swimming_surcharge(engine, actor, previous, destination, 'walk')
     return price
 

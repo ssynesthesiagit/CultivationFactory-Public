@@ -271,15 +271,17 @@ def build_compact_choice_model(request: dict[str, Any]) -> dict[str, Any]:
     if type(target_cl) is not int:
         target_cl = None
     ordinary_rows = (choices_by_slot.get(ORDINARY_TALENT_SLOT) or {})
+    authorities: dict[str, dict[str, Any]] = {}
+    for choice_id in ordinary_records:
+        source_row = ordinary_rows.get(choice_id) if isinstance(ordinary_rows, dict) else {}
+        source_row = source_row if isinstance(source_row, dict) else {}
+        authorities[choice_id] = choice_authority(envelope, ORDINARY_TALENT_SLOT, choice_id, source_row)
     ordinary_slots: list[dict[str, Any]] = []
     for cl in range(1, MAX_SUPPORTED_CL + 1):
-        eligible: list[str] = []
-        for choice_id, record in ordinary_records.items():
-            source_row = ordinary_rows.get(choice_id) if isinstance(ordinary_rows, dict) else {}
-            source_row = source_row if isinstance(source_row, dict) else {}
-            authority = choice_authority(envelope, ORDINARY_TALENT_SLOT, choice_id, source_row)
-            if _ordinary_source_eligible(record, cl, authority):
-                eligible.append(choice_id)
+        eligible = [
+            choice_id for choice_id, record in ordinary_records.items()
+            if _ordinary_source_eligible(record, cl, authorities[choice_id])
+        ]
         ordinary_slots.append({
             "cl": cl,
             "array_index": cl - 1,

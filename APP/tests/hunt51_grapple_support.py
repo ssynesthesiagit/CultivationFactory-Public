@@ -80,7 +80,7 @@ def fight(tmp_path, name, *, six=False, heavenquake=False, dragon_clinch=False,
     midpoint = len(ids) // 2
     teams = dict.fromkeys(ids[:midpoint], "team:factory") | dict.fromkeys(ids[midpoint:], "team:opponents")
     match = service._finish_factory_match(
-        bundles, ids, teams, positions, service.factory_arenas()["battlefield:map." + arena["map_id"]],
+        bundles, ids, teams, positions, service.factory_arena("battlefield:map." + arena["map_id"]),
         ids[:midpoint], ids[midpoint:], control_modes=dict.fromkeys(ids, "MANUAL"), match_seed="LUNA38-" + name,
         display_name=name, maximum_rounds=10,
     )["match_id"]

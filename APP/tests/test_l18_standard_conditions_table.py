@@ -76,7 +76,7 @@ def test_poisoned_grapple_escape_check_is_disadvantaged_after_reload(tmp_path):
     positions = dict(zip(ids, [{"x": 3, "y": 6}, {"x": 3, "y": 5},
                                {"x": 4, "y": 6}, {"x": 4, "y": 5}]))
     mid = combat._finish_factory_match(
-        bundles, ids, teams, positions, combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"],
+        bundles, ids, teams, positions, combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True),
         ids[:2], ids[2:], control_modes={actor: "MANUAL" for actor in ids},
         match_seed="H43-POISON-CHECK-3", display_name="Poisoned grapple escape", maximum_rounds=6,
     )["match_id"]

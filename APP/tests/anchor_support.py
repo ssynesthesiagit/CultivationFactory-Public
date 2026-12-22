@@ -53,7 +53,7 @@ def fight(tmp_path, *, ally=False, feet=5, ai=False, auto_owner=False, legacy_ra
                      FOE: {"x": 6 + feet // 5 if ally else 6, "y": 4}}
         mid = service._finish_factory_match(bundles, [ME, FRIEND, FOE],
             {ME: "team:factory", FRIEND: "team:factory", FOE: "team:opponents"},
-            positions, service.factory_arenas()[arena_id], [ME, FRIEND], [FOE],
+            positions, service.factory_arena(arena_id), [ME, FRIEND], [FOE],
             control_modes=modes, match_seed="ANCHOR-TABLE-2", display_name=None,
             maximum_rounds=8)["match_id"]
     else:

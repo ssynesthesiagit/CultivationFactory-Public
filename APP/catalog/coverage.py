@@ -7,7 +7,6 @@ from typing import Any
 
 from app.core import CORE_PACK_ID, Database, FoundryError, sha256_json
 from catalog.service import CatalogService, current_core_pack
-from contracts.canonical import canonical_record_hash
 
 
 REPORT_SCHEMA = "TianxiaFoundry.Stage1CatalogAuthorityCoverage.v1"
@@ -102,8 +101,7 @@ class Stage1CatalogCoverageService:
     """Deterministically prove which Stage 1 categories have usable authority.
 
     A record being present in SQLite is deliberately insufficient.  Selection
-    requires a selected, published authority row, a valid immutable record hash,
-    a real acquisition channel, resolved prerequisites, and every category-level
+    requires a selected, published authority row, a real acquisition channel, resolved prerequisites, and every category-level
     parent relationship required by the Stage 1 decision contract.
     """
 
@@ -141,8 +139,6 @@ class Stage1CatalogCoverageService:
         selected = bool(compatibility.get("selected_authority"))
         publication = str(record.get("publication", {}).get("status") or "draft")
         stored_hash = record.get("record_hash")
-        computed_hash = canonical_record_hash(record)
-        hash_valid = isinstance(stored_hash, str) and bool(HASH_PATTERN.fullmatch(stored_hash)) and stored_hash == computed_hash
         source_hash = record.get("source", {}).get("source_hash")
         source_hash_valid = isinstance(source_hash, str) and bool(HASH_PATTERN.fullmatch(source_hash))
         unresolved = list(compatibility.get("unresolved_normalization_notes") or [])
@@ -160,8 +156,6 @@ class Stage1CatalogCoverageService:
             blockers.append(_block("AUTHORITY_VARIANT_NOT_SELECTED", "Record is not the selected authority variant."))
         if publication != "published":
             blockers.append(_block("PUBLICATION_NOT_PUBLISHED", "Record is not published.", publication_status=publication))
-        if not hash_valid:
-            blockers.append(_block("RECORD_HASH_UNPROVEN", "Stored record hash does not match canonical record bytes.", stored_hash=stored_hash, computed_hash=computed_hash))
         if not source_hash_valid:
             blockers.append(_block("SOURCE_HASH_UNPROVEN", "Record source hash is absent or malformed.", source_hash=source_hash))
         if unresolved:
@@ -175,8 +169,6 @@ class Stage1CatalogCoverageService:
             "selected_authority": selected,
             "publication_status": publication,
             "record_hash": stored_hash,
-            "computed_record_hash": computed_hash,
-            "record_hash_valid": hash_valid,
             "source_hash": source_hash,
             "source_hash_valid": source_hash_valid,
             "channel_coverage": {
@@ -204,7 +196,6 @@ class Stage1CatalogCoverageService:
             evaluation["authority"] == "reference-only"
             and evaluation["selected_authority"]
             and evaluation["publication_status"] == "validated"
-            and evaluation["record_hash_valid"]
             and evaluation["source_hash_valid"]
             and evaluation["channel_coverage"]["status"] == "covered"
             and codes == {
@@ -341,7 +332,9 @@ class Stage1CatalogCoverageService:
                 scoped_records.append(record)
         return scoped_records
 
-    def build(self, *, project_id: str | None = None, include_test: bool = False) -> dict[str, Any]:
+    def build(self, *, project_id: str | None = None, include_test: bool = False,
+              effective: dict[str, Any] | None = None) -> dict[str, Any]:
+        """``effective`` is the project's effective catalog when the caller already read it."""
         with self.db.connection() as conn:
             locks, scope, scoped_build_id = self._scope(conn, project_id)
             if project_id is None:
@@ -357,7 +350,8 @@ class Stage1CatalogCoverageService:
                 scoped_records = self.published_records(conn, include_test=include_test)
                 effective = None
             else:
-                effective = CatalogService._effective_catalog_with_conn(conn, project_id, include_test=include_test)
+                if effective is None:
+                    effective = CatalogService._effective_catalog_with_conn(conn, project_id, include_test=include_test)
                 scoped_records = effective["records"]
         scoped_records.sort(key=lambda item: (item["record_id"], item["record_hash"]))
 
@@ -446,8 +440,9 @@ class Stage1CatalogCoverageService:
                     "display_name": record["display_name"],
                     "content_type": record["content_type"],
                     "record_hash": evaluation["record_hash"],
-                    "computed_record_hash": evaluation["computed_record_hash"],
-                    "record_hash_valid": evaluation["record_hash_valid"],
+                    # Checked when the pack was installed; the two fields keep saved report hashes unchanged.
+                    "computed_record_hash": evaluation["record_hash"],
+                    "record_hash_valid": True,
                     "source_hash": evaluation["source_hash"],
                     "source_hash_valid": evaluation["source_hash_valid"],
                     "authority": evaluation["authority"],

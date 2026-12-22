@@ -74,7 +74,7 @@ def fight(tmp_path, owned=(), *, effects=None, seed="HUNT36-HIDDEN", kit=None, f
         bundles.append(bundle)
     combat = CombatService(ROOT, tmp_path)
     mid = combat._finish_factory_match(bundles, [LEFT, RIGHT], {LEFT: "team:factory", RIGHT: "team:opponents"},
-        positions or {LEFT: {"x": 3, "y": 6}, RIGHT: {"x": 4, "y": 6}}, combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"],
+        positions or {LEFT: {"x": 3, "y": 6}, RIGHT: {"x": 4, "y": 6}}, combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True),
         [LEFT], [RIGHT], control_modes={LEFT: "MANUAL", RIGHT: "MANUAL"}, match_seed=seed,
         display_name="Hunt 36 regression", maximum_rounds=10)["match_id"]
     return combat, TabletopService(combat, tmp_path), mid

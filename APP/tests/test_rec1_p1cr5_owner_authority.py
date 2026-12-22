@@ -75,7 +75,7 @@ def catalog_environment(tmp_path_factory, _rec1_p1cr5_test_integrity):
             "report": None,
         }
     configured = adapter.configure()
-    catalog = CatalogService(db, integrity=_rec1_p1cr5_test_integrity)
+    catalog = CatalogService(db)
     report = catalog.rebuild_core(Path(configured["factory_root"]))
     return {
         "settings": settings,

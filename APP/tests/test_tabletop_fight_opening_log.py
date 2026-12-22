@@ -45,7 +45,7 @@ def opening_fight(tmp_path):
         bundles, ids,
         {ME: "team:factory", ALLY: "team:factory", FOE: "team:opponents", EAST: "team:opponents"},
         {ME: {"x": 3, "y": 6}, ALLY: {"x": 3, "y": 7}, FOE: {"x": 4, "y": 6}, EAST: {"x": 5, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ME, ALLY], [FOE, EAST],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ME, ALLY], [FOE, EAST],
         control_modes={aid: "MANUAL" for aid in ids}, match_seed="MMX24-OPENING",
         display_name="MMX24 opening log regression", maximum_rounds=6)["match_id"]
     return combat, TabletopService(combat, tmp_path), mid
@@ -148,7 +148,7 @@ def prefight_fight(data_dir, preflight):
     mid = combat._finish_factory_match(
         bundles, [ME, FOE], {ME: "team:factory", FOE: "team:opponents"},
         {ME: {"x": 3, "y": 6}, FOE: {"x": 6, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ME], [FOE],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ME], [FOE],
         control_modes={ME: "MANUAL", FOE: "SUGGESTED"}, match_seed="MMX24-PREFLIGHT",
         display_name="MMX24 pre-fight opening regression", maximum_rounds=6)["match_id"]
     return combat, TabletopService(combat, data_dir), mid

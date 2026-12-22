@@ -42,7 +42,7 @@ def game(tmp_path, monkeypatch, *, talents=(), aspects=(), automatic=False, wisd
     monkeypatch.setattr('combat.journey.secrets.token_hex', lambda n: '190000000000000000000001')
     arena = {'stable_id': 'rolls:hall', 'display_name': 'Hall', 'width_squares': 10, 'height_squares': 8,
              'square_size_ft': 5, 'starting_positions': {}, 'terrain_regions': []}
-    monkeypatch.setattr(CombatService, 'factory_arenas', lambda self: {'field': deepcopy(arena)})
+    monkeypatch.setattr(CombatService, 'factory_arena', lambda self, arena_id: deepcopy(arena))
     state = service.create_journey(project_ids=[PID, QID], arena_id='field',
         positions={A: {'x': 1, 'y': 1}, B: {'x': 8, 'y': 1}}, base_paces={A: 1800, B: 1800},
         control_modes={A: 'LOCAL_AUTO' if automatic else 'MANUAL', B: 'MANUAL'})

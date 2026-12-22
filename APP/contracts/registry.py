@@ -11,13 +11,10 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 
 
-# Compiling the contract schemas costs about 0.35 s, effectively all of it in
-# ``Draft202012Validator.check_schema``, which validates each schema against
-# the 2020-12 metaschema.  The schema files are static installation data, so
-# that work is identical for every registry built over the same directory, and
-# the app builds one transitively for each service it constructs.  Cache the
-# compiled result per schema directory, keyed by the identity of the files
-# themselves so an edited or replaced schema still recompiles.
+# The schema files are static installation data (ci/validate_json_schemas.py
+# checks them against the metaschema), and the app builds a registry for each
+# service it constructs, so every registry over one directory shares one loaded
+# set, keyed by the identity of the files themselves.
 # Successful validations: (id(compiled validator), version, sha256(canonical JSON)).
 # Compiled validators are shared and never freed while a schema set is cached,
 # so their identity is stable.
@@ -159,7 +156,6 @@ class SchemaRegistry:
         for version, filename in cls.VERSION_TO_FILE.items():
             path = schema_dir / filename
             schema = json.loads(path.read_text(encoding="utf-8"))
-            Draft202012Validator.check_schema(schema)
             schemas[version] = schema
             validators[version] = Draft202012Validator(schema, format_checker=FormatChecker())
 

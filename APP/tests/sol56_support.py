@@ -41,7 +41,7 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
         table = TabletopService(svc, scratch)
         arena = svc.tabletop_maps.save({'display_name': 'Focused open yard', 'width_squares': 12, 'height_squares': 10, 'walls': [], 'starts': {'team1': [[4, 3], [4, 4]], 'team2': [[3, 3], [10, 7]]}})
         positions = [{'x': 4, 'y': 3}, {'x': 4, 'y': 4}, {'x': 3, 'y': 3}, {'x': 10, 'y': 7}]
-        mid = svc._finish_factory_match(bundles, IDS, dict(zip(IDS, ['team:factory'] * 2 + ['team:opponents'] * 2)), dict(zip(IDS, positions)), svc.factory_arenas()['battlefield:map.' + arena['map_id']], IDS[:2], IDS[2:], control_modes={aid: 'LOCAL_AUTO' if kind == 'guard_player' and n != 0 or (auto and n == 2) else 'MANUAL' for n, aid in enumerate(IDS)}, match_seed=os.environ.get('H56_FOCUSED_SEED', label), maximum_rounds=3, display_name=label)['match_id']
+        mid = svc._finish_factory_match(bundles, IDS, dict(zip(IDS, ['team:factory'] * 2 + ['team:opponents'] * 2)), dict(zip(IDS, positions)), svc.factory_arena('battlefield:map.' + arena['map_id']), IDS[:2], IDS[2:], control_modes={aid: 'LOCAL_AUTO' if kind == 'guard_player' and n != 0 or (auto and n == 2) else 'MANUAL' for n, aid in enumerate(IDS)}, match_seed=os.environ.get('H56_FOCUSED_SEED', label), maximum_rounds=3, display_name=label)['match_id']
         result['seed'] = os.environ.get('H56_FOCUSED_SEED', label)
         if (auto and os.environ.get('H56_FOCUSED_FORCE_TRIGGER') == '1') or kind == 'guard_player':
             from combat.gate4_adapters import ManualControllerAdapter

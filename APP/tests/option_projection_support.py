@@ -133,7 +133,7 @@ def check_printed_options_reach_table(tmp_path, locked_expression):
                 assert "permanent until a later Realm breakthrough" in action["parameters"]["setting_description"]
     mid = combat._finish_factory_match([owner_bundle, compile_character(sheet(), actor_id=foe)], [OWNER, foe],
         {OWNER: "team:a", foe: "team:b"}, {OWNER: {"x": 3, "y": 6}, foe: {"x": 5, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [OWNER], [foe],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [OWNER], [foe],
         control_modes={OWNER: "MANUAL", foe: "MANUAL"}, match_seed="SOL155", display_name="SOL155", maximum_rounds=5)["match_id"]
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)

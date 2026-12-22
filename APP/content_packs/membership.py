@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import sqlite3
 from dataclasses import dataclass
@@ -35,30 +34,8 @@ class PackSeal:
         }
 
 
-
-# SHA-256 of (identity fields + exact record bytes) of membership rows that
-# passed every per-record check in this process.
-_VERIFIED_MEMBER_ROWS: set[bytes] = set()
-_VERIFIED_MEMBER_ROWS_MAX = 400_000
-
-# SHA-256(canonical record bytes) -> semantic digest.  The digest is a pure
-# function of those bytes; every catalog rebuild and seal check recomputed it
-# for the same ~6.3k records (several JSON passes each).
-_SEMANTIC_HASH_MEMO: dict[bytes, str] = {}
-_SEMANTIC_HASH_MEMO_MAX = 200_000
-
-
 def semantic_hash(record: dict[str, Any]) -> str:
-    raw = canonical_json(record).encode("utf-8")
-    key = hashlib.sha256(raw).digest()
-    cached = _SEMANTIC_HASH_MEMO.get(key)
-    if cached is not None:
-        return cached
-    _normalized, _record_id, digest = normalized_record_bytes(raw)
-    if len(_SEMANTIC_HASH_MEMO) >= _SEMANTIC_HASH_MEMO_MAX:
-        _SEMANTIC_HASH_MEMO.clear()
-    _SEMANTIC_HASH_MEMO[key] = digest
-    return digest
+    return normalized_record_bytes(canonical_json(record).encode("utf-8"))[2]
 
 
 def canonical_membership_rows(
@@ -66,7 +43,7 @@ def canonical_membership_rows(
 ) -> tuple[list[dict[str, Any]], str, str]:
     """Return immutable membership rows and deterministic record/payload hashes.
 
-    This helper is used for canonical core and explicitly isolated TEST-only
+    This helper is used for explicitly isolated TEST-only
     authorities that are installed directly by test/catalog tooling rather than
     through a portable Content Pack archive.  Portable Content Packs retain the
     exact hashes computed by ``compute_payload_identity``.
@@ -112,26 +89,57 @@ def canonical_membership_rows(
     return rows, sha256_json(entries), sha256_json(record_set)
 
 
-def create_direct_install_receipt(
-    conn: sqlite3.Connection,
-    *,
-    pack_id: str,
-    version: str,
-    pack_hash: str,
-    authority: str,
-    trust_state: str,
-    records: Iterable[tuple[str, dict[str, Any]]],
-    installed_at: str | None = None,
-    integrity: IntegrityService,
-) -> PackSeal:
-    """Seal a canonical-core or TEST-only direct installation.
+SHIPPED_TRUST_STATE = "trusted_core"
 
-    This is not a compatibility bypass: it creates the same immutable receipt
-    and member relation required of archive-installed packs before any project
-    may lock the authority.
-    """
-    created_at = installed_at or utcnow()
-    rows, payload_files_hash, record_set_hash = canonical_membership_rows(records)
+
+def record_shipped_pack(
+    conn: sqlite3.Connection, *, pack_id: str, version: str, pack_hash: str, members: list[dict[str, Any]], installed_at: str,
+) -> None:
+    """Write the receipt and membership rows that project locks bind for a pack this code ships."""
+    members = sorted(members, key=lambda row: row["record_id"])
+    payload_files_hash = sha256_json([
+        {"path": row["record_path"], "kind": "rules_catalog_record",
+         "semantic_bytes": row["semantic_bytes"], "semantic_sha256": row["semantic_hash"]}
+        for row in members
+    ])
+    record_set_hash = sha256_json([
+        {"record_id": row["record_id"], "path": row["record_path"], "semantic_sha256": row["semantic_hash"]} for row in members
+    ])
+    receipt = _direct_receipt(
+        pack_id=pack_id, version=version, pack_hash=pack_hash, payload_files_hash=payload_files_hash,
+        record_set_hash=record_set_hash, package_bytes=sum(row["record_bytes"] for row in members),
+        trust_state=SHIPPED_TRUST_STATE, authority="canonical", installed_at=installed_at,
+    )
+    conn.execute(
+        """INSERT INTO content_pack_install_receipts(
+           pack_id,version,canonical_content_hash,payload_files_hash,record_set_hash,package_identity_sha256,
+           package_bytes,trust_state,receipt_json,receipt_hash,installed_at,authority_disposition)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+        (pack_id, version, pack_hash, payload_files_hash, record_set_hash, receipt["package_identity_sha256"],
+         receipt["package_bytes"], SHIPPED_TRUST_STATE, canonical_json(receipt), receipt["receipt_hash"], installed_at,
+         receipt["authority_disposition"]),
+    )
+    _insert_membership(conn, members, pack_id=pack_id, version=version, pack_hash=pack_hash, receipt=receipt)
+
+
+def _insert_membership(conn, rows, *, pack_id: str, version: str, pack_hash: str, receipt: dict[str, Any]) -> None:
+    conn.executemany(
+        """INSERT INTO content_pack_record_membership(
+           pack_hash,pack_id,pack_version,record_set_hash,payload_files_hash,install_receipt_hash,
+           record_id,record_hash,record_path,semantic_hash,created_at)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+        [
+            (pack_hash, pack_id, version, receipt["record_set_hash"], receipt["payload_files_hash"], receipt["receipt_hash"],
+             row["record_id"], row["record_hash"], row["record_path"], row["semantic_hash"], receipt["installed_at"])
+            for row in rows
+        ],
+    )
+
+
+def _direct_receipt(
+    *, pack_id: str, version: str, pack_hash: str, payload_files_hash: str, record_set_hash: str,
+    package_bytes: int, trust_state: str, authority: str, installed_at: str,
+) -> dict[str, Any]:
     receipt_core = {
         "schema_version": "TianxiaFoundry.ContentPackInstallReceipt.v1",
         "pack_id": pack_id,
@@ -148,7 +156,7 @@ def create_direct_install_receipt(
             "payload_files_hash": payload_files_hash,
             "record_set_hash": record_set_hash,
         }),
-        "package_bytes": sum(len(row["record_json"].encode("utf-8")) for row in rows),
+        "package_bytes": package_bytes,
         "trust_state": trust_state,
         "authority": authority,
         "signer_key_id": None,
@@ -160,13 +168,39 @@ def create_direct_install_receipt(
         "human_challenge_id": None,
         "human_evidence_id": None,
         "authority_disposition": "canonical_direct" if authority == "canonical" else "test_only",
-        "installed_at": created_at,
+        "installed_at": installed_at,
     }
-    receipt = {**receipt_core, "receipt_hash": sha256_json(receipt_core)}
+    return {**receipt_core, "receipt_hash": sha256_json(receipt_core)}
+
+
+def create_direct_install_receipt(
+    conn: sqlite3.Connection,
+    *,
+    pack_id: str,
+    version: str,
+    pack_hash: str,
+    authority: str,
+    trust_state: str,
+    records: Iterable[tuple[str, dict[str, Any]]],
+    installed_at: str | None = None,
+    integrity: IntegrityService,
+) -> PackSeal:
+    """Seal a TEST-only direct installation.
+
+    It creates the same immutable receipt and member relation required of
+    archive-installed packs before any project may lock the authority.
+    """
+    created_at = installed_at or utcnow()
+    rows, payload_files_hash, record_set_hash = canonical_membership_rows(records)
+    receipt = _direct_receipt(
+        pack_id=pack_id, version=version, pack_hash=pack_hash, payload_files_hash=payload_files_hash,
+        record_set_hash=record_set_hash, package_bytes=sum(len(row["record_json"].encode("utf-8")) for row in rows),
+        trust_state=trust_state, authority=authority, installed_at=created_at,
+    )
     install_projection = {
         "schema_version": "TianxiaFoundry.ContentPackInstallIntegrity.v1",
         "receipt": receipt,
-        "authority_disposition": receipt_core["authority_disposition"],
+        "authority_disposition": receipt["authority_disposition"],
         "approval_projection_hash": None,
         "record_membership": [
             {"record_id": row["record_id"], "path": row["record_path"], "semantic_sha256": row["semantic_hash"]}
@@ -186,25 +220,45 @@ def create_direct_install_receipt(
            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
         (
             pack_id, version, pack_hash, payload_files_hash, record_set_hash,
-            None, receipt_core["package_identity_sha256"], receipt_core["package_bytes"],
+            None, receipt["package_identity_sha256"], receipt["package_bytes"],
             trust_state, None, None, None, None, canonical_json(receipt), receipt["receipt_hash"], created_at,
-            receipt_core["authority_disposition"],install_projection_json,install_projection_hash,
+            receipt["authority_disposition"],install_projection_json,install_projection_hash,
             envelope.integrity_version,envelope.key_id,envelope.domain,envelope.mac,
         ),
     )
-    for row in rows:
-        conn.execute(
-            """INSERT INTO content_pack_record_membership(
-               pack_hash,pack_id,pack_version,record_set_hash,payload_files_hash,install_receipt_hash,
-               record_id,record_hash,record_path,semantic_hash,created_at)
-               VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
-            (
-                pack_hash, pack_id, version, record_set_hash, payload_files_hash, receipt["receipt_hash"],
-                row["record_id"], row["record_hash"], row["record_path"], row["semantic_hash"],
-                created_at,
-            ),
-        )
+    _insert_membership(conn, rows, pack_id=pack_id, version=version, pack_hash=pack_hash, receipt=receipt)
     return verify_pack_seal(conn, pack_id=pack_id, version=version, expected_pack_hash=pack_hash, integrity=integrity)
+
+
+def _installed_members(conn: sqlite3.Connection, pack_hash: str) -> list[dict[str, Any]]:
+    return [
+        dict(row)
+        for row in conn.execute(
+            """SELECT m.record_id,m.record_hash,m.record_path,m.semantic_hash,
+                      (SELECT c.data_json FROM catalog_records c
+                        WHERE c.record_hash=m.record_hash AND c.pack_id=m.pack_id
+                          AND c.pack_version=m.pack_version AND c.record_id=m.record_id
+                        ORDER BY c.selected_authority DESC,c.row_id LIMIT 1) AS record_json,
+                      m.record_set_hash,m.payload_files_hash,m.install_receipt_hash,m.pack_id,m.pack_version,m.pack_hash
+               FROM content_pack_record_membership m WHERE m.pack_hash=? ORDER BY m.record_id,m.record_path""",
+            (pack_hash,),
+        )
+    ]
+
+
+def _pack_seal(pack_id: str, version: str, pack_hash: str, receipt_row, members: list[dict[str, Any]]) -> PackSeal:
+    return PackSeal(
+        pack_id=pack_id,
+        version=version,
+        pack_hash=pack_hash,
+        record_set_hash=receipt_row["record_set_hash"],
+        payload_files_hash=receipt_row["payload_files_hash"],
+        install_receipt_hash=receipt_row["receipt_hash"],
+        membership_snapshot_hash=sha256_json([
+            {key: member[key] for key in ("record_id", "record_hash", "record_path", "semantic_hash")} for member in members
+        ]),
+        records=tuple(members),
+    )
 
 
 def _receipt_core(receipt: dict[str, Any]) -> dict[str, Any]:
@@ -247,6 +301,9 @@ def verify_pack_seal(
             details={"pack_id": pack_id, "version": version, "pack_hash": pack_hash},
             status_code=409,
         )
+    if receipt_row["trust_state"] == SHIPPED_TRUST_STATE:
+        members = _installed_members(conn, pack_hash)
+        return _pack_seal(pack_id, version, pack_hash, receipt_row, members)
     if receipt_row["canonical_content_hash"] != pack_hash:
         raise FoundryError(
             "PACK_INSTALL_RECEIPT_HASH_MISMATCH",
@@ -341,19 +398,7 @@ def verify_pack_seal(
         if install_projection.get("approval_projection_hash") != evidence["approval_projection_hash"]:
             raise FoundryError("PACK_HUMAN_TRUST_EVIDENCE_INVALID", "The install receipt is not bound to the exact keyed human approval.", status_code=409)
 
-    members = [
-        dict(row)
-        for row in conn.execute(
-            """SELECT m.record_id,m.record_hash,m.record_path,m.semantic_hash,
-                      (SELECT c.data_json FROM catalog_records c
-                        WHERE c.record_hash=m.record_hash AND c.pack_id=m.pack_id
-                          AND c.pack_version=m.pack_version AND c.record_id=m.record_id
-                        ORDER BY c.selected_authority DESC,c.row_id LIMIT 1) AS record_json,
-                      m.record_set_hash,m.payload_files_hash,m.install_receipt_hash,m.pack_id,m.pack_version,m.pack_hash
-               FROM content_pack_record_membership m WHERE m.pack_hash=? ORDER BY m.record_id,m.record_path""",
-            (pack_hash,),
-        )
-    ]
+    members = _installed_members(conn, pack_hash)
     if not members:
         raise FoundryError(
             "LEGACY_PROJECT_LOCK_MEMBERSHIP_UNPROVEN",
@@ -362,7 +407,6 @@ def verify_pack_seal(
             status_code=409,
         )
     record_set: list[dict[str, str]] = []
-    snapshot: list[dict[str, str]] = []
     for member in members:
         if (
             member["pack_id"] != pack_id
@@ -377,29 +421,6 @@ def verify_pack_seal(
                 "An immutable membership row is not bound to the exact pack receipt.",
                 details={"pack_id": pack_id, "version": version, "record_id": member["record_id"]},
             )
-        # Every check below is a pure function of this row's stored bytes; a
-        # row whose exact bytes already passed them in this process is not
-        # re-canonicalized (46 seal verifications per finalize, ~1.3 s each).
-        # Any changed byte changes the key and is verified in full.
-        member_key = hashlib.sha256(
-            "\x1f".join((
-                str(member["record_id"]), str(member["record_hash"]), str(member["semantic_hash"]),
-                str(pack_id), str(version), str(pack_hash), str(member["record_json"]),
-            )).encode("utf-8")
-        ).digest()
-        if member_key in _VERIFIED_MEMBER_ROWS:
-            record_set.append({
-                "record_id": member["record_id"],
-                "path": member["record_path"],
-                "semantic_sha256": member["semantic_hash"],
-            })
-            snapshot.append({
-                "record_id": member["record_id"],
-                "record_hash": member["record_hash"],
-                "record_path": member["record_path"],
-                "semantic_hash": member["semantic_hash"],
-            })
-            continue
         if member["record_json"] is None:
             raise FoundryError(
                 "PACK_MEMBERSHIP_RECORD_INVALID",
@@ -439,19 +460,10 @@ def verify_pack_seal(
                 "An immutable membership semantic hash does not match the record bytes.",
                 details={"record_id": member["record_id"]},
             )
-        if len(_VERIFIED_MEMBER_ROWS) >= _VERIFIED_MEMBER_ROWS_MAX:
-            _VERIFIED_MEMBER_ROWS.clear()
-        _VERIFIED_MEMBER_ROWS.add(member_key)
         record_set.append({
             "record_id": member["record_id"],
             "path": member["record_path"],
             "semantic_sha256": member["semantic_hash"],
-        })
-        snapshot.append({
-            "record_id": member["record_id"],
-            "record_hash": member["record_hash"],
-            "record_path": member["record_path"],
-            "semantic_hash": member["semantic_hash"],
         })
     derived_record_set_hash = sha256_json(record_set)
     if derived_record_set_hash != receipt_row["record_set_hash"]:
@@ -468,13 +480,4 @@ def verify_pack_seal(
     projected_members = install_projection.get("record_membership") or []
     if projected_members != record_set:
         raise FoundryError("PACK_INSTALL_INTEGRITY_MEMBERSHIP_MISMATCH", "The immutable membership differs from the external keyed install projection.", status_code=409)
-    return PackSeal(
-        pack_id=pack_id,
-        version=version,
-        pack_hash=pack_hash,
-        record_set_hash=receipt_row["record_set_hash"],
-        payload_files_hash=receipt_row["payload_files_hash"],
-        install_receipt_hash=expected_receipt_hash,
-        membership_snapshot_hash=sha256_json(snapshot),
-        records=tuple(members),
-    )
+    return _pack_seal(pack_id, version, pack_hash, receipt_row, members)

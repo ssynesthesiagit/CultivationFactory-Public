@@ -999,7 +999,7 @@ class CharacterSheetService:
             with self.db.connection() as conn:
                 self.projects.project_lock_proof(conn, project_id)
                 for record_id, card in cards.items():
-                    record = self.projects._resolve_locked_record(conn, project_id, record_id, lock_proof_verified=True)
+                    record = self.projects._resolve_locked_record(conn, project_id, record_id)
                     if not record or record.get("record_hash") != card.get("record_hash"):
                         raise FoundryError(
                             "CHARACTER_SHEET_DISPLAY_MAPPING_INVALID",

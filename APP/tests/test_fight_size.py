@@ -133,7 +133,7 @@ def test_factory_request_schema_accepts_ten_each_rejects_eleven_and_runs_10v10_a
 
 def test_overflow_placement_respects_large_footprint_hazards_and_front_line(tmp_path: Path):
     service = CombatService(ROOT, tmp_path)
-    arena = service.factory_arenas(include_retired=True)["battlefield:factory_mist_courtyard"]
+    arena = service.factory_arena("battlefield:factory_mist_courtyard", include_retired=True)
     grid = SquareGrid(arena)
     spots = [(1, 8), (1, 10), (2, 6), (2, 12)]
     taken = {(x + dx, y + dy) for x, y in spots for dx in range(1) for dy in range(1)}
@@ -285,7 +285,7 @@ def test_ten_per_side_on_shipped_editor_maps_http_commit_reload(tmp_path, map_pa
 @pytest.mark.parametrize("editor", [False, True], ids=["classic", "editor"])
 def test_no_room_refuses_http_before_match_persistence(tmp_path, monkeypatch, team, editor):
     service = CombatService(ROOT, tmp_path)
-    arena = json.loads(json.dumps(service.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"]))
+    arena = json.loads(json.dumps(service.factory_arena("battlefield:factory_pillar_arena", include_retired=True)))
     arena["display_name"] = "Crowded Court"
     # One legal printed spot on the crowded side; the second fighter must fail.
     arena["width_squares"], arena["height_squares"] = 14, 14
@@ -308,7 +308,7 @@ def test_no_room_refuses_http_before_match_persistence(tmp_path, monkeypatch, te
 @pytest.mark.parametrize("reverse", [False, True])
 def test_unequal_start_counts_keep_overflow_behind_own_front(tmp_path, monkeypatch, reverse):
     service = CombatService(ROOT, tmp_path)
-    arena = json.loads(json.dumps(service.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"]))
+    arena = json.loads(json.dumps(service.factory_arena("battlefield:factory_pillar_arena", include_retired=True)))
     arena["width_squares"], arena["height_squares"] = 16, 16
     arena["terrain_regions"] = []
     x1, x2 = (10, 4) if reverse else (4, 10)
@@ -338,7 +338,7 @@ def test_classic_fixture_opponent_keeps_original_far_side_start(tmp_path, arena_
     _install(tmp_path, "hero")
     _install(tmp_path, "foe")  # the foe id H1_FOE is the installed character 'foe'
     service = HistoricalArenaWriter(ROOT, tmp_path)
-    arena = service.factory_arenas()[arena_id]
+    arena = service.factory_arena(arena_id)
     grid = SquareGrid(arena)
     printed = arena.get("team_starts")
     if printed:

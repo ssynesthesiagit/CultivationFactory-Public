@@ -177,7 +177,7 @@ def _fight(tmp_path, foundation, resource_name, *, stage='Awakened', held=0,
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     places = places or {OWNER: {'x': 3, 'y': 6}, ALLY: {'x': 2, 'y': 6}, FOE: {'x': 4, 'y': 6}}
-    arena = combat.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena']
+    arena = combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
     teams = {aid: ('team:opponents' if aid == FOE else 'team:factory') for aid in ids}
     mid = combat._finish_factory_match(
         bundles, ids, teams, places, arena, [OWNER, ALLY], [FOE],

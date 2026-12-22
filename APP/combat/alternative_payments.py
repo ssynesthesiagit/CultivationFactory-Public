@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from typing import Any
 
 from .diagnostics import error, RecoveryDisposition
+from .rule_help import printed_rule_text
+from .source_expressions import mechanic_of
 
 
 @dataclass(frozen=True)
@@ -121,8 +123,6 @@ def unresolved_fixed_alternative(action):
     """
     if action is None:
         return False  # movement/end-turn candidates have no typed action
-    from .source_expressions import mechanic_of
-    from .rule_help import printed_rule_text
     if any(pool in {'resource:core.qi', 'resource:core.stamina', 'resource:core.resonance'}
            and amount > 0 for pool, amount in action.costs):
         return False
@@ -180,8 +180,6 @@ def target_mark_prices(action):
     separate bearer to support an ally; those are not target admission prices.
     Nested spends remain contingent and keep their existing resolution contract.
     """
-    from .source_expressions import mechanic_of
-    from .rule_help import printed_rule_text
     cost = re.search(r'^Cost:([^\n]+)', printed_rule_text(mechanic_of(action)), re.MULTILINE)
     if not cost or not re.search(r"\btarget(?:['’]s|\b)", cost.group(1), re.I):
         return []

@@ -146,7 +146,7 @@ def fight(tmp_path, talents=(), *, prepare=(), cause=(), right_talents=(),
         roster.append(witness)
         teams[witness] = witness_team
         spots[witness] = dict(witness_position or {"x": 3, "y": 5})
-    arena = combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"]
+    arena = combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True)
     if map_terrain is not None:
         import copy
         arena = copy.deepcopy(arena)
@@ -305,7 +305,7 @@ def triple_fight(tmp_path, talents=(), *, aspects=(), third_ally=False, left_sco
         {LEFT: "team:factory", RIGHT: "team:opponents", OTHER: "team:factory" if ally else "team:opponents"},
         positions if positions is not None else {
             LEFT: {"x": 3, "y": 6}, RIGHT: {"x": 4, "y": 6}, OTHER: {"x": 3 if ally else 4, "y": 5}},
-        (arena_edit or (lambda a: a))(combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"]),
+        (arena_edit or (lambda a: a))(combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True)),
         [LEFT, OTHER] if ally else [LEFT], [RIGHT] if ally else [RIGHT, OTHER],
         control_modes={a: "MANUAL" for a in (LEFT, RIGHT, OTHER)}, match_seed="worker1",
         display_name=display_name, maximum_rounds=10,

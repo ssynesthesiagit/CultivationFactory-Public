@@ -424,12 +424,12 @@ def _words(text: Any) -> str:
 
 def _condition_name(key: Any) -> str:
     """A condition's own catalog name when the owner gave it one ("Prone"), else readable words."""
-    from .condition_text import all_conditions
+    from .condition_text import condition_table
 
     name = str(key or "").strip()
     if not name:
         return ""
-    entry = all_conditions().get(name) or {}
+    entry = condition_table().get(name) or {}
     return str(entry.get("name") or _words(name)).replace("_", " ").strip()
 
 

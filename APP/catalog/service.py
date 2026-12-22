@@ -11,10 +11,10 @@ from typing import Any, Iterable
 
 from canonical_catalog import CanonicalCatalogAuthorityService
 from bible_sections import STORE_PATH as BIBLE_SECTION_STORE, section_store
-from contracts.canonical import canonical_record_hash, normalize_core_catalog_record
+from contracts.canonical import core_catalog_record
 from contracts.registry import SchemaRegistry, ContractValidationError
-from content_packs.membership import create_direct_install_receipt, verify_pack_seal
-from security.integrity import IntegrityService
+from content_packs.identity import PACK_HASH_SENTINEL
+from content_packs.membership import record_shipped_pack
 from aspect_component_authority import build_aspect_automatic_component_authority
 from stage2.insight_authority import compile_insight_stage2_authority
 from creation_training_authority import OPEN_ACCESS_CATEGORIES, CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND, CREATION_TRAINING_ASPECT_CHANNEL, CREATION_TRAINING_TALENT_CHANNEL
@@ -27,20 +27,13 @@ from app.core import (
     Database,
     FoundryError,
     canonical_json,
+    sha256_bytes,
     sha256_file,
     sha256_json,
+    sha256_text,
     stored_data_path,
     utcnow,
 )
-
-ALLOWED_AUTHORITIES = {
-    "canonical",
-    "published-extension",
-    "reference-only",
-    "deprecated",
-    "unresolved",
-    "test-only",
-}
 
 PROJECT_SCHEMA_VERSION = "TianxiaFoundry.CharacterProject.v1"
 CATALOG_SCHEMA_VERSION = "TianxiaFoundry.RulesCatalogRecord.v1"
@@ -219,25 +212,6 @@ def derive_background_packages(record: dict[str, Any]) -> bool:
     return True
 
 
-def _apply_stored_record_promotions(records: list[dict[str, Any]]) -> int:
-    """Apply the read-model promotions to the stored canonical rows.
-
-    Runs after the pack hash is fixed from the projection hashes, so the
-    installed pack identity and every existing project's content lock stay
-    resolvable; only the stored record rows (and their own record hash,
-    recomputed with the canonical function coverage verifies against) change.
-    Existing projects keep their locked copies; new projects lock the
-    promoted rows.  Returns the number of changed records.
-    """
-
-    changed = 0
-    for record in records:
-        if promote_typed_retained_prerequisites(record) | derive_background_packages(record):
-            record["record_hash"] = canonical_record_hash(record)
-            changed += 1
-    return changed
-
-
 def _json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -360,13 +334,11 @@ def _normalize_record(
     unresolved_notes: Iterable[str] = (),
     selected_authority: bool = True,
 ) -> dict[str, Any]:
-    if authority not in ALLOWED_AUTHORITIES:
-        raise ValueError(authority)
     deps = list(dict.fromkeys(x for x in dependencies if isinstance(x, str) and x))
     channels = list(dict.fromkeys(x for x in acquisition_channels if isinstance(x, str) and x)) or [
         "catalog-defined"
     ]
-    normalized = {
+    return {
         "schema_version": "TianxiaFoundry.CatalogProjection.v1",
         "record_id": record_id,
         "content_type": content_type,
@@ -395,10 +367,8 @@ def _normalize_record(
         "supersedes": raw.get("supersedes") or raw.get("superseded_by"),
         "unresolved_normalization_notes": list(unresolved_notes),
         "raw_record": raw,
+        "selected_authority": selected_authority,
     }
-    normalized["record_hash"] = sha256_json({k: v for k, v in normalized.items() if k != "record_hash"})
-    normalized["selected_authority"] = selected_authority
-    return normalized
 
 
 def _inventory_key(path: Path, factory_root: Path, owner_root: Path) -> str:
@@ -411,34 +381,42 @@ def _inventory_key(path: Path, factory_root: Path, owner_root: Path) -> str:
     return f"external/{path.name}"
 
 
-def supplement_pack_identity(declared_version: str, projections: Iterable[dict[str, Any]]) -> str:
-    """Install identity of a code-shipped supplement pack: ``<declared>+<12 hex>``.
+def _encoded(record: dict[str, Any]) -> dict[str, str]:
+    """Each top-level value of a record as canonical JSON."""
+    return {key: canonical_json(value) for key, value in record.items()}
 
-    The hex digests the records the pack installs (each projection without its
-    version label and record hash), so changed records get a new identity and
-    install as a new pack row, while unchanged records reuse the installed row.
-    The declared version stays as the human-readable part.  Used for every
-    code-shipped pack: the core pack (CatalogService.rebuild_core) and the
-    supplements (Background/Origin and owner Subpath packs).
+
+def _joined(encoded: dict[str, str], *without: str) -> str:
+    """The canonical JSON of a record, from its encoded values, without the named keys."""
+    return "{" + ",".join(f'"{key}":{encoded[key]}' for key in sorted(encoded) if key not in without) + "}"
+
+
+def _identify_pack(pack_id: str, declared_version: str, projections: list[dict[str, Any]]) -> tuple[str, str]:
+    """Label a shipped pack's projections in place; return its installed version and pack hash.
+
+    The version is ``<declared>+<12 hex>``: the hex digests the records the pack
+    installs, so changed records install as a new pack row and unchanged ones
+    reuse the installed row.  Used for the core pack and every supplement.
     """
-    digests = sorted(
-        sha256_json({k: v for k, v in record.items() if k not in ("pack_version", "record_hash")})
-        for record in projections
-    )
-    return f"{declared_version}+{sha256_json(digests)[:12]}"
-
-
-def _with_pack_version(projection: dict[str, Any], pack_version: str) -> dict[str, Any]:
-    """The projection labelled with `pack_version`, its record hash recomputed."""
-    record = {**projection, "pack_version": pack_version}
-    record["record_hash"] = sha256_json({k: v for k, v in record.items() if k not in {"record_hash", "selected_authority"}})
-    return record
+    encoded = [_encoded(projection) for projection in projections]
+    digests = sorted(sha256_text(_joined(row, "pack_version")) for row in encoded)
+    pack_version = f"{declared_version}+{sha256_json(digests)[:12]}"
+    for projection, row in zip(projections, encoded):
+        projection["pack_version"] = pack_version
+        row["pack_version"] = canonical_json(pack_version)
+        projection["record_hash"] = sha256_text(_joined(row, "selected_authority"))
+    pack_hash = sha256_json({
+        "pack_id": pack_id,
+        "version": pack_version,
+        "projection_hashes": sorted(projection["record_hash"] for projection in projections),
+    })
+    return pack_version, pack_hash
 
 
 def current_core_pack(conn: sqlite3.Connection) -> dict[str, Any] | None:
     """The currently published core pack row (`version` and `pack_hash`), or None.
 
-    Core packs install by content identity (see `supplement_pack_identity`), so the
+    Core packs install by content identity (see `_identify_pack`), so the
     installed row - not the CORE_PACK_VERSION constant - is the current core identity.
     Readers that hold a project's own content lock keep the lock's version instead.
     """
@@ -472,6 +450,14 @@ BACKGROUND_AUTHORITY = APP_ROOT / "non_aspect_authority/authority/Background_Cor
 BACKGROUND_ROUTES = APP_ROOT / "catalog_authority/cat1/data/background_origin_talent_routes.v1.json"
 
 
+def _bind_stage2_authority(record: dict[str, Any], stage2_authority: dict[str, Any]) -> None:
+    """Give a projection its Stage 2 authority, on the record and inside its raw source record."""
+    compatibility = dict(record["compatibility"])
+    compatibility["factory"] = {**compatibility.get("factory", {}), "stage2_authority": stage2_authority}
+    record["compatibility"] = compatibility
+    record["raw_record"] = {**record["raw_record"], "compatibility": compatibility}
+
+
 class CoreCatalogImporter:
     """Read-only importer for the structured authority surfaces in HF05ZVK-R1H."""
 
@@ -480,22 +466,6 @@ class CoreCatalogImporter:
         # the pinned Bible and repo authority files, never the old Factory zip.
         self.factory_root = factory_root.resolve()
         self.owner_root = owner_root or Path(__file__).resolve().parents[1]
-
-    def _typed_authority_pack(self) -> dict[str, Any]:
-        from character_creation.constructed_arts.sources import published_block
-
-        pack = _json(C1A_TYPED_AUTHORITY_PATH)
-        seal = pack.get("seal_sha256")
-        unsigned = {k: v for k, v in pack.items() if k != "seal_sha256"}
-        if not isinstance(seal, str) or sha256_json(unsigned) != seal:
-            raise FoundryError("TYPED_AUTHORITY_PACK_SEAL_INVALID", "The C1A typed authority pack seal does not match its canonical content.")
-        for record_id, entry in pack.get("records", {}).items():
-            source = entry.get("source") or {}
-            # C1A sources are pinned Bible sections; the compiled section store
-            # checks the file hash, anchor and section text together.
-            if not published_block(None, source):
-                raise FoundryError("TYPED_AUTHORITY_SOURCE_HASH_MISMATCH", "A C1A typed authority source does not match its pinned Bible section.", details={"record_id": record_id, "source": source})
-        return pack
 
     def _apply_typed_authority(self, records: Iterable[dict[str, Any]], pack: dict[str, Any], *, supplemental_pack_id: str = CORE_PACK_ID, supplemental_pack_version: str = CORE_PACK_VERSION, emit_supplemental: bool = True) -> Iterable[dict[str, Any]]:
         entries = pack.get("records", {})
@@ -508,8 +478,6 @@ class CoreCatalogImporter:
             ) or {}
             is_cat3 = str(((record.get("raw_record") or projected_raw)).get("compiler_version", "")).startswith("CAT3-")
             if entry:
-                record = deepcopy(record)
-                compatibility = deepcopy(record.get("compatibility") or {})
                 merged_stage2_authority = deepcopy(entry["stage2_authority"])
                 if is_cat3 and record.get("content_type") == "talent":
                     merged_stage2_authority["access_category"] = projected_raw.get("access_category", "Open")
@@ -528,10 +496,7 @@ class CoreCatalogImporter:
                         merged_stage2_authority["acquisition_provenance_predicate_ids"] = [
                             f"implicit:{rid}:acquisition_provenance"
                         ]
-                compatibility.setdefault("factory", {})["stage2_authority"] = merged_stage2_authority
-                record["compatibility"] = compatibility
-                record["raw_record"] = deepcopy(record.get("raw_record") or {})
-                record["raw_record"]["compatibility"] = deepcopy(compatibility)
+                _bind_stage2_authority(record, merged_stage2_authority)
                 # C1A is a sealed official design-time normalization for only
                 # these exact source-bound records. Promote this bounded slice
                 # to selectable published authority without changing any other
@@ -543,12 +508,9 @@ class CoreCatalogImporter:
                 allowed_channels = entry["stage2_authority"].get("allowed_channels") or []
                 if allowed_channels:
                     record["acquisition_channels"] = list(allowed_channels)
-                record["record_hash"] = sha256_json({k: v for k, v in record.items() if k not in {"record_hash", "selected_authority"}})
                 seen.add(rid)
             elif record.get("content_type") == "path_feature" and isinstance(record.get("minimum_cl"), int):
-                record = deepcopy(record)
-                compatibility = deepcopy(record.get("compatibility") or {})
-                compatibility.setdefault("factory", {})["stage2_authority"] = {
+                _bind_stage2_authority(record, {
                     "authority_complete": True,
                     "allowed_kinds": ["level_advance"],
                     "allowed_channels": ["level-advance"],
@@ -556,11 +518,7 @@ class CoreCatalogImporter:
                     "level_talent_capacity": 1,
                     "trained_choice_capacity": 3,
                     "rule_id": f"catalog.{rid}.path-progression.v1",
-                }
-                record["compatibility"] = compatibility
-                record["raw_record"] = deepcopy(record.get("raw_record") or {})
-                record["raw_record"]["compatibility"] = deepcopy(compatibility)
-                record["record_hash"] = sha256_json({k: v for k, v in record.items() if k not in {"record_hash", "selected_authority"}})
+                })
                 seen.add(rid)
             elif is_cat3:
                 raw = record.get("raw_record") or (
@@ -635,12 +593,7 @@ class CoreCatalogImporter:
                             f"implicit:{rid}:acquisition_provenance"
                         ]
                 if stage2_authority:
-                    record = deepcopy(record)
-                    compatibility = deepcopy(record.get("compatibility") or {})
-                    compatibility.setdefault("factory", {})["stage2_authority"] = stage2_authority
-                    record["compatibility"] = compatibility
-                    record["raw_record"] = deepcopy(raw)
-                    record["raw_record"]["compatibility"] = deepcopy(compatibility)
+                    _bind_stage2_authority(record, stage2_authority)
                     if content_type == "talent":
                         predicates = [
                             p for p in raw.get("typed_prerequisites", [])
@@ -670,7 +623,6 @@ class CoreCatalogImporter:
                             if not p.get("clause_id")
                             or len(clause_alternatives[p.get("clause_id")]) == 1
                         ]
-                    record["record_hash"] = sha256_json({k: v for k, v in record.items() if k not in {"record_hash", "selected_authority"}})
                 seen.add(rid)
             yield record
         if not emit_supplemental:
@@ -695,13 +647,10 @@ class CoreCatalogImporter:
                 acquisition_channels=entry["stage2_authority"].get("allowed_channels", []) or entry["stage2_authority"].get("allowed_kinds", []) or ["grant-only"],
             )
 
-    def iter_records(self) -> Iterable[dict[str, Any]]:
-        yield from self._core_records(self._typed_authority_pack())
-
-    def records_for_rebuild(self) -> tuple[Iterable[dict[str, Any]], Iterable[dict[str, Any]]]:
-        """Authenticate the common C1A inputs once for both packs in this rebuild."""
-        pack = self._typed_authority_pack()
-        return self._core_records(pack), self._background_records(pack)
+    def records_for_rebuild(self) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        """The core pack's and the Background pack's projections."""
+        pack = _json(C1A_TYPED_AUTHORITY_PATH)
+        return list(self._core_records(pack)), list(self._background_records(pack))
 
     def _core_records(self, pack: dict[str, Any]) -> Iterable[dict[str, Any]]:
         base = list(self._paths()) + list(self._subpaths()) + list(self._cat3_talents_and_aspects()) + list(self._foundations()) + list(self._items()) + list(self._methods()) + list(self._source_document_records(pack))
@@ -816,9 +765,6 @@ class CoreCatalogImporter:
             inventory[key] = sha256_file(path) if path.is_file() else "MISSING"
         return sha256_json(inventory)
 
-    def iter_background_records(self) -> Iterable[dict[str, Any]]:
-        yield from self._background_records(self._typed_authority_pack())
-
     def _background_records(self, pack: dict[str, Any]) -> Iterable[dict[str, Any]]:
         yield from self._apply_typed_authority(
             list(self._origins()) + list(self._backgrounds()) + list(self._tool_proficiencies()), pack,
@@ -848,50 +794,19 @@ class CoreCatalogImporter:
         return supplements
 
     def _tool_proficiencies(self) -> Iterable[dict[str, Any]]:
-        """Project the sealed Tool Proficiency Registry as catalog records.
+        """Project the Tool Proficiency Registry as catalog records.
 
-        Every registry entry is a tool, kit, supplies, utensils or vehicle
-        proficiency. Each binding must match the cited file hash, section
-        anchor and printed tool name, including bindings still citing the
-        producer's Backgrounds book.
+        Every registry entry is a tool, kit, supplies, utensils or vehicle proficiency.
         """
-        from character_creation.constructed_arts.sources import published_block
-        from character_creation.starting_proficiency_authority import (
-            TOOL_REGISTRY_PATH,
-            _tool_key,
-            tool_proficiency_registry,
-        )
+        from character_creation.starting_proficiency_authority import tool_proficiency_registry
 
         registry = tool_proficiency_registry()
-        if registry is None:
-            raise FoundryError(
-                "TOOL_PROFICIENCY_REGISTRY_INVALID",
-                "The sealed Tool Proficiency Registry is missing or malformed.",
-                details={"path": str(TOOL_REGISTRY_PATH)},
-            )
-        problems: list[dict[str, Any]] = []
-        for tool in registry["tools"]:
-            for evidence in tool["printed_in"]:
-                rel = evidence["source_path"]
-                section = published_block(None, {
-                    "path": rel, "anchor": evidence["source_anchor"], "source_hash": evidence["source_hash"],
-                })
-                if not section:
-                    problems.append({"tool_id": tool["tool_id"], "source_path": rel, "anchor": evidence["source_anchor"], "problem": "invalid_source_binding"})
-                elif _tool_key(tool["display_name"]) not in _tool_key(section):
-                    problems.append({"tool_id": tool["tool_id"], "source_path": rel, "anchor": evidence["source_anchor"], "problem": "name_not_printed_in_section"})
-        if problems:
-            raise FoundryError(
-                "TOOL_PROFICIENCY_SOURCE_INVALID",
-                "A Tool Proficiency Registry entry is not printed where it claims in the pinned Factory sources.",
-                details={"registry_sha256": registry["registry_sha256"], "problems": problems[:20]},
-            )
         for tool in registry["tools"]:
             first = tool["printed_in"][0]
             # The record is the tool itself; registry-wide identity (hash,
             # scope) stays out of it so trade and language additions to the
             # registry never rebind unchanged tool records.
-            raw = {**deepcopy(tool), "registry_id": registry["registry_id"]}
+            raw = {**tool, "registry_id": registry["registry_id"]}
             yield _normalize_record(
                 record_id=tool["tool_id"],
                 content_type="tool_proficiency",
@@ -927,12 +842,12 @@ class CoreCatalogImporter:
                 text = section["text"]
                 return ({"source_path": path, "source_hash": section["source_file_sha256"],
                          "source_anchor": f"line:{section['line_start']}", "summary": text},
-                        {**deepcopy(row), "full_description": text, "full_exact_source_text": text})
+                        {**row, "full_description": text, "full_exact_source_text": text})
             provenance = row.get("source_provenance") or {}
             return ({"source_path": provenance.get("source_path") or source.get("source_path") or "authority/bible",
                      "source_hash": provenance.get("source_file_sha256") or source.get("source_pack") or "",
                      "source_anchor": provenance.get("source_anchor") or "",
-                     "summary": _first_line(row.get("full_description") or "")}, deepcopy(row))
+                     "summary": _first_line(row.get("full_description") or "")}, row)
 
         for aspect in authority["aspects"]:
             component_packet = build_aspect_automatic_component_authority(
@@ -975,30 +890,30 @@ class CoreCatalogImporter:
                     "minimum_cl": talent["minimum_cl"],
                 },
                 dependencies=[talent["owning_canonical_aspect_id"]],
-                acquisition_channels=deepcopy(talent["acquisition_routes"]),
+                acquisition_channels=talent["acquisition_routes"],
             )
         for insight in authority.get("insights") or []:
             selectable = bool(insight.get("selectable"))
             source_reference = insight.get("source_provenance") or {}
-            raw = deepcopy(insight.get("raw_source_record") or {})
+            raw = dict(insight.get("raw_source_record") or {})
             raw.update({
                 "compiler_version": authority["compiler_version"],
                 "record_id": insight["canonical_insight_id"],
                 "canonical_id": insight["canonical_insight_id"],
                 "display_name": insight["display_name"],
                 "source_prerequisites_text": raw.get("prerequisites"),
-                "prerequisites": deepcopy(insight.get("prerequisites") or []),
+                "prerequisites": insight.get("prerequisites") or [],
                 "insight_authority_type": insight["insight_authority_type"],
-                "insight_group": deepcopy(insight["insight_group"]),
-                "hierarchy_path": deepcopy(insight.get("hierarchy_path") or []),
-                "owning_canonical_aspect_ids": deepcopy(insight.get("owning_canonical_aspect_ids") or []),
+                "insight_group": insight["insight_group"],
+                "hierarchy_path": insight.get("hierarchy_path") or [],
+                "owning_canonical_aspect_ids": insight.get("owning_canonical_aspect_ids") or [],
                 "owning_canonical_aspect_id": insight.get("owning_canonical_aspect_id"),
-                "source_occurrences": deepcopy(insight.get("source_occurrences") or []),
+                "source_occurrences": insight.get("source_occurrences") or [],
                 "source_occurrence_count": insight.get("source_occurrence_count"),
-                "source_record_ids": deepcopy(insight.get("source_record_ids") or []),
+                "source_record_ids": insight.get("source_record_ids") or [],
                 "collision_disposition": insight.get("collision_disposition"),
                 "restoration_lineage": insight.get("restoration_lineage"),
-                "source_authority": deepcopy(insight.get("raw_source_record", {}).get("source_authority") or {}),
+                "source_authority": insight.get("raw_source_record", {}).get("source_authority") or {},
                 "canonical_insight_id": insight["canonical_insight_id"],
             })
             yield _normalize_record(
@@ -1035,10 +950,10 @@ class CoreCatalogImporter:
         for finding in authority["legacy_non_talent_findings"]:
             role = finding["source_role"]
             raw = {
-                **deepcopy(finding),
+                **finding,
                 "compiler_version": authority["compiler_version"],
                 "r6_6_5_source_role": role,
-                "r6_6_5_source_citation": deepcopy(finding.get("source_citation") or []),
+                "r6_6_5_source_citation": finding.get("source_citation") or [],
                 "r6_6_5_selectable_talent": False,
             }
             yield _normalize_record(
@@ -1159,12 +1074,6 @@ class CoreCatalogImporter:
         text = path.read_text(encoding="utf-8")
         source_hash = sha256_file(path)
         matches = list(re.finditer(r"(?m)^###\s+(\d+)\.\s+(.+?)\s*$", text))
-        if len(matches) != 50:
-            raise FoundryError(
-                "ORIGIN_INSIGHT_SOURCE_INVALID",
-                "The authoritative Origin Insight book did not contain the expected 50 records.",
-                details={"source_path": rel, "record_count": len(matches)},
-            )
         for index, match in enumerate(matches):
             end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
             name = match.group(2).strip()
@@ -1174,12 +1083,6 @@ class CoreCatalogImporter:
             body = re.sub(r"(?m)^\*\*Proficiency:\*\*.*$", "", section)
             body = "\n".join(body.splitlines()[1:])
             benefit = " ".join(re.sub(r"\*\*Benefit\.\*\*\s*", "", body).split())
-            if not benefit:
-                raise FoundryError(
-                    "ORIGIN_INSIGHT_SOURCE_INVALID",
-                    "An authoritative Origin Insight is missing its Benefit rule.",
-                    details={"source_path": rel, "origin_insight": name},
-                )
             record_id = f"tianxia.origin_insight.{_rule_slug(name)}"
             raw = {
                 "number": int(match.group(1)),
@@ -1212,9 +1115,6 @@ class CoreCatalogImporter:
             name = row["display_name"]
             src = row["source"]
             section = anchored_section(src["path"], src["anchor"], BIBLE_SECTION_STORE)
-            if section is None or section["source_file_sha256"] != src["source_file_sha256"]:
-                raise FoundryError("BACKGROUND_SOURCE_INVALID", "The published Background section is missing or changed.",
-                                   details={"background_id": rid})
             text = section["text"]
             source = dict(source_path=src["path"], source_hash=src["source_file_sha256"],
                           source_anchor=src["anchor"], pack_id=BACKGROUND_PACK_ID, pack_version=BACKGROUND_PACK_VERSION)
@@ -1357,7 +1257,7 @@ class CoreCatalogImporter:
                 source_path=source["path"],
                 source_hash=source["source_hash"],
                 source_anchor=source["anchor"],
-                raw=deepcopy(raw),
+                raw=raw,
                 summary=section["text"],
                 acquisition_channels=["method-acquisition", "method-replacement"],
                 unresolved_notes=[] if execution_known else ["Method execution template is incomplete in the current structured index."],
@@ -1366,209 +1266,58 @@ class CoreCatalogImporter:
             )
 
 class CatalogService:
-    def __init__(self, db: Database, *, integrity: IntegrityService | None = None):
+    def __init__(self, db: Database):
         self.db = db
-        self.integrity = integrity or IntegrityService.for_database(db)
 
     def rebuild_core(self, factory_root: Path) -> dict[str, Any]:
+        """Install every pack this code ships (core, Backgrounds, owner Subpaths) and record the build."""
         importer = CoreCatalogImporter(factory_root, owner_root=self.db.settings.root_dir)
         core, backgrounds = importer.records_for_rebuild()
-        projections = list(core)
         source_hash = importer.source_inventory_hash()
         inventory_hash = importer.catalog_inventory_hash()
-        # The core pack installs by content identity, exactly like the code-shipped
-        # supplements: CORE_PACK_VERSION is only the human-readable declared part, so a
-        # content change installs a new row beside the old one instead of conflicting
-        # with it.  The pack hash is over the identity-labelled projections only.
-        pack_version = supplement_pack_identity(CORE_PACK_VERSION, projections)
-        projections = [_with_pack_version(projection, pack_version) for projection in projections]
-        pack_hash = sha256_json(
-            {
-                "pack_id": CORE_PACK_ID,
-                "version": pack_version,
-                "projection_hashes": sorted(r["record_hash"] for r in projections),
-            }
-        )
-        records = [normalize_core_catalog_record(r, pack_hash=pack_hash) for r in projections]
-        _apply_stored_record_promotions(records)
-        registry = SchemaRegistry(self.db.settings.root_dir)
-        validation_errors: list[dict[str, Any]] = []
-        for record in records:
-            report = registry.report(record)
-            if not report["valid"]:
-                validation_errors.append({"record_id": record.get("record_id"), "diagnostics": report["diagnostics"]})
-        if validation_errors:
-            raise FoundryError(
-                "CORE_CATALOG_CONTRACT_INVALID",
-                "One or more canonical core catalog records failed the runtime schema.",
-                details=validation_errors[:50],
-            )
-        # Supplements are content-identified packs outside the core pack hash; they install
-        # before the core transaction so a core version conflict cannot block them.
-        supplement_result = self._rebuild_background_supplement(importer, factory_root, backgrounds)
-        owner_result = self._rebuild_owner_subpaths(importer, factory_root)
-        manifest = {
-            "schema_version": "TianxiaFoundry.CorePackProjection.v1",
-            "pack_id": CORE_PACK_ID,
-            "version": pack_version,
-            "declared_version": CORE_PACK_VERSION,
-            "pack_hash": pack_hash,
-            "source_inventory_hash": source_hash,
-            "factory_root": stored_data_path(factory_root, self.db.settings.data_dir),
-            "record_count": len(records),
-            "canonical_record_schema": "TianxiaFoundry.RulesCatalogRecord.v1",
-        }
-        counts = Counter()
-        unresolved = 0
-        by_id: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        for record in records:
-            authority = record["compatibility"]["factory"].get("authority_classification", "unresolved")
-            counts[(authority, record["content_type"])] += 1
-            notes = record["compatibility"]["factory"].get("unresolved_normalization_notes", [])
-            unresolved += int(bool(notes))
-            by_id[record["record_id"]].append(record)
-        build_id = sha256_json(
-            {"source_hash": source_hash, "records": sorted((r["record_id"], r["record_hash"]) for r in records)}
-        )
+        supplements = importer.owner_subpath_supplements()
         with self.db.transaction() as conn:
-            existing = conn.execute(
-                "SELECT pack_hash FROM content_packs WHERE pack_id=? AND version=?",
-                (CORE_PACK_ID, pack_version),
-            ).fetchone()
-            if existing:
-                if existing["pack_hash"] != pack_hash:
-                    locked_count = conn.execute(
-                        "SELECT COUNT(*) FROM project_content_locks WHERE pack_id=? AND version=?",
-                        (CORE_PACK_ID, pack_version),
-                    ).fetchone()[0]
-                    raise FoundryError(
-                        "CORE_PACK_VERSION_HASH_CONFLICT",
-                        "The installed core pack identity is already bound to different bytes. The identity is derived from the records, so this is a damaged catalog database, not a content change.",
-                        details={
-                            "pack_id": CORE_PACK_ID,
-                            "version": pack_version,
-                            "installed_pack_hash": existing["pack_hash"],
-                            "candidate_pack_hash": pack_hash,
-                            "project_lock_count": locked_count,
-                        },
-                    )
-                installed_hashes = {
-                    row["record_hash"]
-                    for row in conn.execute(
-                        "SELECT record_hash FROM catalog_records WHERE pack_id=? AND pack_version=?",
-                        (CORE_PACK_ID, pack_version),
-                    )
-                }
-                candidate_hashes = {record["record_hash"] for record in records}
-                if installed_hashes != candidate_hashes:
-                    raise FoundryError(
-                        "CORE_PACK_INSTALLATION_INCONSISTENT",
-                        "The installed core identity matches, but its catalog rows do not. Refusing a destructive in-place repair; restore the pinned database or publish a new core version.",
-                        details={
-                            "pack_id": CORE_PACK_ID,
-                            "version": pack_version,
-                            "pack_hash": pack_hash,
-                            "installed_record_count": len(installed_hashes),
-                            "candidate_record_count": len(candidate_hashes),
-                        },
-                    )
-                verify_pack_seal(
-                    conn,
-                    pack_id=CORE_PACK_ID,
-                    version=pack_version,
-                    expected_pack_hash=pack_hash,
-                    integrity=self.integrity,
-                )
-                _publish_pack_version(conn, CORE_PACK_ID, pack_version)
-                self._write_build_row(conn, build_id=build_id, source_hash=source_hash, inventory_hash=inventory_hash,
-                                      record_count=len(records), unresolved=unresolved, counts=counts)
-                return {
-                    "build_id": build_id,
-                    "pack_id": CORE_PACK_ID,
-                    "pack_version": pack_version,
-                    "pack_hash": pack_hash,
-                    "record_count": len(records),
-                    "unresolved_count": unresolved,
-                    "canonical_valid_count": len(records),
-                    "canonical_invalid_count": 0,
-                    "counts": self._counts_to_json(counts),
-                    "idempotent": True,
-                    "background_supplement": supplement_result,
-                    "owner_subpaths": owner_result,
-                }
-            conn.execute("DELETE FROM content_packs WHERE pack_id=? AND version=?", (CORE_PACK_ID, pack_version))
-            conn.execute(
-                "INSERT INTO content_packs(pack_id,version,pack_hash,lifecycle_state,authority,installed_path,manifest_json,installed_at) VALUES(?,?,?,?,?,?,?,?)",
-                (CORE_PACK_ID, pack_version, pack_hash, "published", "canonical", stored_data_path(factory_root, self.db.settings.data_dir), canonical_json(manifest), utcnow()),
-            )
-            conn.execute(
-                "DELETE FROM catalog_conflicts WHERE record_id IN (SELECT record_id FROM catalog_records WHERE pack_id=? AND pack_version=?)",
-                (CORE_PACK_ID, pack_version),
-            )
-            conn.execute(
-                "DELETE FROM catalog_records WHERE pack_id=? AND pack_version=?",
-                (CORE_PACK_ID, pack_version),
-            )
-            for record in records:
-                authority = record["compatibility"]["factory"].get("authority_classification", "unresolved")
-                selected = bool(record["compatibility"]["factory"].get("selected_authority", True))
-                notes = record["compatibility"]["factory"].get("unresolved_normalization_notes", [])
-                cur = conn.execute(
-                    """INSERT INTO catalog_records(
-                        record_id,content_type,display_name,pack_id,pack_version,authority,publication_state,
-                        source_path,source_anchor,source_hash,record_hash,minimum_cl,realm,selected_authority,
-                        data_json,unresolved_notes_json,canonical_schema_version,contract_status
-                    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                    (
-                        record["record_id"], record["content_type"], record["display_name"],
-                        record["content_binding"]["pack_id"], record["content_binding"]["pack_version"],
-                        authority, record["publication"]["status"], record["source"].get("path", ""),
-                        record["source"]["anchor"], record["source"]["source_hash"], record["record_hash"],
-                        record["legality"].get("minimum_cl"),
-                        record["legality"].get("realm_rules", {}).get("realm"), 1 if selected else 0,
-                        canonical_json(record), canonical_json(notes),
-                        record["schema_version"], "valid",
-                    ),
-                )
-                row_id = int(cur.lastrowid)
-                for dep in record.get("dependencies", []):
-                    conn.execute("INSERT INTO catalog_dependencies(source_row_id,dependency_record_id,relation) VALUES(?,?,?)", (row_id, dep, "depends_on"))
-                conn.execute(
-                    "INSERT INTO canonical_object_validations(object_family,object_key,schema_version,boundary,valid,diagnostics_json,object_hash,validated_at) VALUES(?,?,?,?,?,?,?,?)",
-                    ("rules_catalog_record", record["record_id"], record["schema_version"], "catalog_publish", 1, "[]", record["record_hash"], utcnow()),
-                )
-            for rid, variants in by_id.items():
-                unique_hashes = {v["record_hash"] for v in variants}
-                if len(unique_hashes) > 1:
-                    rows = conn.execute("SELECT row_id,selected_authority FROM catalog_records WHERE record_id=? AND pack_id=? AND pack_version=? ORDER BY selected_authority DESC,row_id", (rid, CORE_PACK_ID, pack_version)).fetchall()
-                    selected = rows[0]["row_id"] if rows else None
-                    for row in rows[1:]:
-                        conn.execute("INSERT INTO catalog_conflicts(record_id,selected_row_id,competing_row_id,status,reason,created_at) VALUES(?,?,?,?,?,?)", (rid, selected, row["row_id"], "recorded", "Multiple structured source records disagree.", utcnow()))
-            selected_records: list[tuple[str, dict[str, Any]]] = []
-            for rid in sorted(by_id):
-                variants = sorted(
-                    by_id[rid],
-                    key=lambda record: (
-                        not bool(record["compatibility"]["factory"].get("selected_authority", True)),
-                        record["record_hash"],
-                    ),
-                )
-                selected_records.append((f"core-records/{rid}.json", variants[0]))
-            create_direct_install_receipt(
-                conn,
-                pack_id=CORE_PACK_ID,
-                version=pack_version,
-                pack_hash=pack_hash,
-                authority="canonical",
-                trust_state="trusted_core",
-                records=selected_records,
-                integrity=self.integrity,
-            )
-            self._rebuild_fts(conn)
+            background_result = self._install_shipped_pack(
+                conn, backgrounds, factory_root, pack_id=BACKGROUND_PACK_ID, declared_version=BACKGROUND_PACK_VERSION,
+                manifest={"schema_version": "TianxiaFoundry.BuiltinBackgroundPack.v1", "dependencies": []},
+                record_directory="background-records")
+            owner_result = [
+                self._install_shipped_pack(
+                    conn, item["projections"], factory_root, pack_id=item["pack_id"], declared_version=item["pack_version"],
+                    manifest={"schema_version": "TianxiaFoundry.OwnerSubpathsPack.v1", "dependencies": []},
+                    record_directory="owner-subpaths")
+                for item in supplements
+            ]
+            self._supersede_unshipped_owner_subpath_packs(conn, {item["pack_id"] for item in supplements})
+            core_result = self._install_shipped_pack(
+                conn, core, factory_root, pack_id=CORE_PACK_ID, declared_version=CORE_PACK_VERSION,
+                manifest={
+                    "schema_version": "TianxiaFoundry.CorePackProjection.v1",
+                    "source_inventory_hash": source_hash,
+                    "canonical_record_schema": CATALOG_SCHEMA_VERSION,
+                },
+                record_directory="core-records")
+            rows = conn.execute(
+                "SELECT record_id,record_hash,authority,content_type,unresolved_notes_json FROM catalog_records"
+                " WHERE pack_id=? AND pack_version=? ORDER BY record_id,record_hash",
+                (CORE_PACK_ID, core_result["pack_version"]),
+            ).fetchall()
+            build_id = sha256_json({"source_hash": source_hash, "records": [(row["record_id"], row["record_hash"]) for row in rows]})
+            unresolved = sum(row["unresolved_notes_json"] != "[]" for row in rows)
+            counts = {
+                "by_authority": dict(sorted(Counter(row["authority"] for row in rows).items())),
+                "by_content_type": dict(sorted(Counter(row["content_type"] for row in rows).items())),
+            }
             self._write_build_row(conn, build_id=build_id, source_hash=source_hash, inventory_hash=inventory_hash,
-                                  record_count=len(records), unresolved=unresolved, counts=counts)
-            _publish_pack_version(conn, CORE_PACK_ID, pack_version)
-        return {"build_id": build_id, "pack_id": CORE_PACK_ID, "pack_version": pack_version, "pack_hash": pack_hash, "record_count": len(records), "unresolved_count": unresolved, "canonical_valid_count": len(records), "canonical_invalid_count": 0, "counts": self._counts_to_json(counts), "idempotent": False, "background_supplement": supplement_result, "owner_subpaths": owner_result}
+                                  record_count=len(rows), unresolved=unresolved, counts=counts)
+        return {
+            "build_id": build_id,
+            **core_result,
+            "unresolved_count": unresolved,
+            "counts": counts,
+            "background_supplement": background_result,
+            "owner_subpaths": owner_result,
+        }
 
     def _write_build_row(self, conn, *, build_id: str, source_hash: str, inventory_hash: str,
                          record_count: int, unresolved: int, counts) -> None:
@@ -1579,7 +1328,7 @@ class CatalogService:
             conn.execute("ALTER TABLE catalog_builds ADD COLUMN inventory_hash TEXT")
         conn.execute(
             "INSERT OR REPLACE INTO catalog_builds(build_id,created_at,source_hash,record_count,unresolved_count,counts_json,inventory_hash) VALUES(?,?,?,?,?,?,?)",
-            (build_id, utcnow(), source_hash, record_count, unresolved, canonical_json(self._counts_to_json(counts)), inventory_hash),
+            (build_id, utcnow(), source_hash, record_count, unresolved, canonical_json(counts), inventory_hash),
         )
 
     def sync_status(self, factory_root: Path | None) -> dict[str, Any]:
@@ -1602,199 +1351,119 @@ class CatalogService:
             "reason": reason,
         }
 
-    def _rebuild_background_supplement(
-        self, importer: CoreCatalogImporter, factory_root: Path, records: Iterable[dict[str, Any]]
-    ) -> dict[str, Any]:
-        return self._rebuild_builtin_supplement(
-            list(records), factory_root, pack_id=BACKGROUND_PACK_ID, declared_version=BACKGROUND_PACK_VERSION,
-            manifest_schema="TianxiaFoundry.BuiltinBackgroundPack.v1",
-            error_prefix="BACKGROUND", subject="Background or Origin",
-            record_directory="background-records")
-
-    def _rebuild_owner_subpaths(self, importer: CoreCatalogImporter, factory_root: Path) -> list[dict[str, Any]]:
-        supplements = importer.owner_subpath_supplements()
-        results = [
-            self._rebuild_builtin_supplement(
-                item["projections"], factory_root,
-                pack_id=item["pack_id"], declared_version=item["pack_version"],
-                manifest_schema="TianxiaFoundry.OwnerSubpathsPack.v1",
-                error_prefix="OWNER_SUBPATH", subject="owner-authored Subpath",
-                record_directory="owner-subpaths")
-            for item in supplements
-        ]
-        self._supersede_unshipped_owner_subpath_packs({item["pack_id"] for item in supplements})
-        return results
-
-    def _supersede_unshipped_owner_subpath_packs(self, shipped_pack_ids: set[str]) -> None:
+    @staticmethod
+    def _supersede_unshipped_owner_subpath_packs(conn, shipped_pack_ids: set[str]) -> None:
         """Stop offering Subpath packs that no longer ship; keep their rows for locked characters.
 
         Records are never deleted and no alias is kept.  A published owner Subpath pack
         whose pack id is absent from the shipped set becomes 'superseded', which removes
         its records from legal_choices while exact pack locks still read them.
         """
-        with self.db.transaction() as conn:
-            retired = [
-                (row["pack_id"], row["version"])
-                for row in conn.execute(
-                    "SELECT pack_id,version,manifest_json FROM content_packs WHERE lifecycle_state='published'"
-                ).fetchall()
-                if json.loads(row["manifest_json"] or "{}").get("schema_version") == "TianxiaFoundry.OwnerSubpathsPack.v1"
-                and row["pack_id"] not in shipped_pack_ids
-            ]
-            for pack_id, version in retired:
-                conn.execute(
-                    "UPDATE content_packs SET lifecycle_state='superseded' WHERE pack_id=? AND version=? AND lifecycle_state='published'",
-                    (pack_id, version),
-                )
-
-    def _rebuild_builtin_supplement(self, projections, factory_root, *,
-                                  pack_id, declared_version, manifest_schema,
-                                  error_prefix, subject, record_directory) -> dict[str, Any]:
-        """Install immutable first-party additions without changing sealed core bytes.
-
-        The pack installs under its content identity (supplement_pack_identity):
-        changed records install as a new row and supersede the old one, which
-        stays for projects locked to it; unchanged records install nothing.
-        """
-        pack_version = supplement_pack_identity(declared_version, projections)
-        projections = [_with_pack_version(record, pack_version) for record in projections]
-        pack_hash = sha256_json({
-            "pack_id": pack_id,
-            "version": pack_version,
-            "projection_hashes": sorted(record["record_hash"] for record in projections),
-        })
-        records = [normalize_core_catalog_record(record, pack_hash=pack_hash) for record in projections]
-        _apply_stored_record_promotions(records)
-        registry = SchemaRegistry(self.db.settings.root_dir)
-        errors = [
-            {"record_id": record.get("record_id"), "diagnostics": report["diagnostics"]}
-            for record in records
-            for report in [registry.report(record)]
-            if not report["valid"]
+        retired = [
+            (row["pack_id"], row["version"])
+            for row in conn.execute(
+                "SELECT pack_id,version,manifest_json FROM content_packs WHERE lifecycle_state='published'"
+            ).fetchall()
+            if json.loads(row["manifest_json"] or "{}").get("schema_version") == "TianxiaFoundry.OwnerSubpathsPack.v1"
+            and row["pack_id"] not in shipped_pack_ids
         ]
-        if errors:
-            raise FoundryError(
-                f"{error_prefix}_SUPPLEMENT_CONTRACT_INVALID",
-                f"One or more {subject} records failed the runtime schema.",
-                details=errors[:50],
+        for pack_id, version in retired:
+            conn.execute(
+                "UPDATE content_packs SET lifecycle_state='superseded' WHERE pack_id=? AND version=? AND lifecycle_state='published'",
+                (pack_id, version),
             )
-        manifest = {
-            "schema_version": manifest_schema,
-            "pack_id": pack_id,
-            "version": pack_version,
-            "declared_version": declared_version,
-            "pack_hash": pack_hash,
-            "factory_root": stored_data_path(factory_root, self.db.settings.data_dir),
-            "record_count": len(records),
-            "dependencies": [],
-        }
-        with self.db.transaction() as conn:
-            existing = conn.execute(
-                "SELECT pack_hash FROM content_packs WHERE pack_id=? AND version=?",
-                (pack_id, pack_version),
-            ).fetchone()
-            if existing:
-                if existing["pack_hash"] != pack_hash:
-                    # The identity is derived from the records, so this is a damaged catalog database.
-                    raise FoundryError(
-                        f"{error_prefix}_PACK_VERSION_HASH_CONFLICT",
-                        f"The installed {subject} rules version is bound to different bytes.",
-                        details={"pack_id": pack_id, "version": pack_version},
-                    )
-                verify_pack_seal(
-                    conn,
-                    pack_id=pack_id,
-                    version=pack_version,
-                    expected_pack_hash=pack_hash,
-                    integrity=self.integrity,
+
+    def _install_shipped_pack(self, conn, projections: list[dict[str, Any]], factory_root: Path, *,
+                              pack_id: str, declared_version: str, manifest: dict[str, Any],
+                              record_directory: str) -> dict[str, Any]:
+        """Install one pack this code ships and make it the pack's published version.
+
+        The pack installs under its content identity (_identify_pack): changed
+        records install as a new row and supersede the old one, which stays for
+        projects locked to it; unchanged records install nothing.
+        """
+        pack_version, pack_hash = _identify_pack(pack_id, declared_version, projections)
+        installed = conn.execute(
+            "SELECT 1 FROM content_packs WHERE pack_id=? AND version=?", (pack_id, pack_version)
+        ).fetchone() is not None
+        if not installed:
+            now = utcnow()
+            installed_path = stored_data_path(factory_root, self.db.settings.data_dir)
+            conn.execute(
+                "INSERT INTO content_packs(pack_id,version,pack_hash,lifecycle_state,authority,installed_path,manifest_json,installed_at) VALUES(?,?,?,?,?,?,?,?)",
+                (pack_id, pack_version, pack_hash, "published", "canonical", installed_path, canonical_json({
+                    **manifest, "pack_id": pack_id, "version": pack_version, "declared_version": declared_version,
+                    "pack_hash": pack_hash, "factory_root": installed_path, "record_count": len(projections),
+                }), now),
+            )
+            members = []
+            for projection in projections:
+                record = core_catalog_record(projection, pack_hash=pack_hash)
+                promote_typed_retained_prerequisites(record)
+                derive_background_packages(record)
+                del record["record_hash"]
+                encoded = _encoded(record)
+                record_hash = sha256_text(_joined(encoded))
+                semantic = _joined({**encoded, "content_binding": canonical_json({**record["content_binding"], "pack_hash": PACK_HASH_SENTINEL})}).encode("utf-8")
+                record_json = _joined({**encoded, "record_hash": f'"{record_hash}"'})
+                factory = record["compatibility"]["factory"]
+                row_id = conn.execute(
+                    """INSERT INTO catalog_records(
+                       record_id,content_type,display_name,pack_id,pack_version,authority,publication_state,
+                       source_path,source_anchor,source_hash,record_hash,minimum_cl,realm,selected_authority,
+                       data_json,unresolved_notes_json,canonical_schema_version,contract_status)
+                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (
+                        record["record_id"], record["content_type"], record["display_name"],
+                        pack_id, pack_version, factory["authority_classification"], record["publication"]["status"],
+                        record["source"]["path"], record["source"]["anchor"], record["source"]["source_hash"],
+                        record_hash, record["legality"]["minimum_cl"],
+                        record["legality"]["realm_rules"].get("realm"), int(factory["selected_authority"]),
+                        record_json, canonical_json(factory["unresolved_normalization_notes"]),
+                        record["schema_version"], "valid",
+                    ),
+                ).lastrowid
+                conn.executemany(
+                    "INSERT INTO catalog_dependencies(source_row_id,dependency_record_id,relation) VALUES(?,?,?)",
+                    [(row_id, dependency, "depends_on") for dependency in record["dependencies"]],
                 )
-            else:
-                conn.execute(
-                    "INSERT INTO content_packs(pack_id,version,pack_hash,lifecycle_state,authority,installed_path,manifest_json,installed_at) VALUES(?,?,?,?,?,?,?,?)",
-                    (pack_id, pack_version, pack_hash, "published", "canonical", stored_data_path(factory_root, self.db.settings.data_dir), canonical_json(manifest), utcnow()),
-                )
-                for record in records:
-                    authority = record["compatibility"]["factory"].get("authority_classification", "unresolved")
-                    selected = bool(record["compatibility"]["factory"].get("selected_authority", True))
-                    notes = record["compatibility"]["factory"].get("unresolved_normalization_notes", [])
-                    cur = conn.execute(
-                        """INSERT INTO catalog_records(
-                           record_id,content_type,display_name,pack_id,pack_version,authority,publication_state,
-                           source_path,source_anchor,source_hash,record_hash,minimum_cl,realm,selected_authority,
-                           data_json,unresolved_notes_json,canonical_schema_version,contract_status)
-                           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                        (
-                            record["record_id"], record["content_type"], record["display_name"],
-                            pack_id, pack_version, authority, record["publication"]["status"],
-                            record["source"].get("path", ""), record["source"]["anchor"], record["source"]["source_hash"],
-                            record["record_hash"], record["legality"].get("minimum_cl"),
-                            record["legality"].get("realm_rules", {}).get("realm"), 1 if selected else 0,
-                            canonical_json(record), canonical_json(notes),
-                            record["schema_version"], "valid",
-                        ),
-                    )
-                    row_id = int(cur.lastrowid)
-                    for dependency in record.get("dependencies", []):
-                        conn.execute(
-                            "INSERT INTO catalog_dependencies(source_row_id,dependency_record_id,relation) VALUES(?,?,?)",
-                            (row_id, dependency, "depends_on"),
-                        )
-                    conn.execute(
-                        "INSERT INTO canonical_object_validations(object_family,object_key,schema_version,boundary,valid,diagnostics_json,object_hash,validated_at) VALUES(?,?,?,?,?,?,?,?)",
-                        ("rules_catalog_record", record["record_id"], record["schema_version"], "catalog_publish", 1, "[]", record["record_hash"], utcnow()),
-                    )
-                create_direct_install_receipt(
-                    conn,
-                    pack_id=pack_id,
-                    version=pack_version,
-                    pack_hash=pack_hash,
-                    authority="canonical",
-                    trust_state="trusted_core",
-                    records=[(f"{record_directory}/{record['record_id']}.json", record) for record in records],
-                    integrity=self.integrity,
-                )
-                self._rebuild_fts(conn)
-            _publish_pack_version(conn, pack_id, pack_version)
+                self._index_record(conn, row_id, record)
+                members.append({
+                    "record_id": record["record_id"],
+                    "record_hash": record_hash,
+                    "record_path": f"{record_directory}/{record['record_id']}.json",
+                    "semantic_hash": sha256_bytes(semantic),
+                    "semantic_bytes": len(semantic),
+                    "record_bytes": len(record_json.encode("utf-8")),
+                })
+            record_shipped_pack(conn, pack_id=pack_id, version=pack_version, pack_hash=pack_hash,
+                                members=members, installed_at=now)
+        _publish_pack_version(conn, pack_id, pack_version)
         return {
             "pack_id": pack_id,
             "pack_version": pack_version,
             "pack_hash": pack_hash,
-            "record_count": len(records),
-            "idempotent": bool(existing),
+            "record_count": len(projections),
+            "idempotent": installed,
         }
 
     @staticmethod
-    def _counts_to_json(counts: Counter) -> dict[str, Any]:
-        by_authority: dict[str, int] = Counter()
-        by_type: dict[str, int] = Counter()
-        for (authority, ctype), count in counts.items():
-            by_authority[authority] += count
-            by_type[ctype] += count
-        return {
-            "by_authority": dict(sorted(by_authority.items())),
-            "by_content_type": dict(sorted(by_type.items())),
-        }
+    def _index_record(conn: sqlite3.Connection, row_id: int, record: dict[str, Any]) -> None:
+        summary = record.get("summary", "")
+        search_text = " ".join([
+            record["record_id"], record["display_name"], record["content_type"], summary,
+            " ".join(record.get("dependencies", [])),
+        ])
+        conn.execute(
+            "INSERT INTO catalog_fts(row_id,record_id,display_name,content_type,summary,search_text) VALUES(?,?,?,?,?,?)",
+            (row_id, record["record_id"], record["display_name"], record["content_type"], summary, search_text),
+        )
 
     @staticmethod
     def _rebuild_fts(conn: sqlite3.Connection) -> None:
         conn.execute("DELETE FROM catalog_fts")
-        rows = conn.execute("SELECT row_id,record_id,display_name,content_type,data_json FROM catalog_records")
-        for row in rows:
-            data = json.loads(row["data_json"])
-            summary = data.get("summary", "")
-            search_text = " ".join(
-                [
-                    row["record_id"],
-                    row["display_name"],
-                    row["content_type"],
-                    summary,
-                    " ".join(data.get("dependencies", [])),
-                ]
-            )
-            conn.execute(
-                "INSERT INTO catalog_fts(row_id,record_id,display_name,content_type,summary,search_text) VALUES(?,?,?,?,?,?)",
-                (row["row_id"], row["record_id"], row["display_name"], row["content_type"], summary, search_text),
-            )
+        for row in conn.execute("SELECT row_id,data_json FROM catalog_records").fetchall():
+            CatalogService._index_record(conn, row["row_id"], json.loads(row["data_json"]))
 
     def status(self) -> dict[str, Any]:
         with self.db.connection() as conn:

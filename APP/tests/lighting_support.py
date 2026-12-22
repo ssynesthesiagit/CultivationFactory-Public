@@ -53,7 +53,7 @@ def map_arena(tmp_path, document):
     """Save the map the way the editor does and take the arena the table would start a fight on."""
     service = CombatService(ROOT, tmp_path)
     saved = service.tabletop_maps.save(document)
-    return service.factory_arenas()["battlefield:map." + saved["map_id"]]
+    return service.factory_arena("battlefield:map." + saved["map_id"])
 
 
 def fight(tmp_path, document=None, *, talents=(), ally_talents=(), senses=None, ally_senses=None, positions=None,

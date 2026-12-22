@@ -150,7 +150,7 @@ def garden_match(tmp_path, *, maximum_rounds=10, seed="MGR-T14-GARDEN-CLOCK"):
     saved = combat.tabletop_maps.save({"display_name": "MGR-T14 Garden Wide", "width_squares": 40,
         "height_squares": 20, "walls": [], "terrain": [],
         "starts": {"team1": [[10, 6]], "team2": [[13, 6], [3, 6]]}})
-    arena = combat.factory_arenas()["battlefield:map." + saved["map_id"]]
+    arena = combat.factory_arena("battlefield:map." + saved["map_id"])
     mid = combat._finish_factory_match(
         bundles, ids, {aid: "team:a" if aid == G_OWNER else "team:b" for aid in ids},
         {G_OWNER: {"x": 10, "y": 6}, G_FOE: {"x": 13, "y": 6}, G_SECOND: {"x": 3, "y": 6}},

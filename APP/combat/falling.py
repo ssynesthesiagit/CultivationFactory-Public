@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from . import damage_context
 from .flight import profile
 from .gate2_runtime_models import DiceSpec, Position
+from .read_queries import shared_query
+from .space import point
 
 SOURCE = "system:combat.falling"
 
@@ -28,8 +30,6 @@ def supported(engine, actor, position=None):
     read-only frame shares it between the route check and every later quote that
     asks about the same square; outside a frame every call computes afresh.
     """
-    from .read_queries import shared_query
-    from .space import point
 
     target = position or actor.position
     key = ('falling.supported', id(actor), point(target))
@@ -96,7 +96,6 @@ def remains_aloft(engine, actor):
     capability = profile(engine, actor)
     if capability.hover or capability.suspended:
         return True
-    from .read_queries import shared_query
     blocking = shared_query(engine, ('falling.ground_condition', id(actor)),
                             lambda: _blocks_flight(actor), refs=(actor,))
     return (bool(capability.speed_ft) and actor.active and actor.current_hp > 0

@@ -60,7 +60,7 @@ def test_forged_area_hover_after_table_commit_and_reload(tmp_path, form, size, e
     mid = service._finish_factory_match(
         bundles, [LEFT, RIGHT], {LEFT: "team:left", RIGHT: "team:right"},
         {LEFT: {"x": 3, "y": 6}, RIGHT: {"x": 4, "y": 6}},
-        service.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"],
+        service.factory_arena("battlefield:factory_pillar_arena", include_retired=True),
         [LEFT], [RIGHT], control_modes={LEFT: "MANUAL", RIGHT: "MANUAL"},
         match_seed="ZONEHOVER", display_name="Hover regression", maximum_rounds=4)["match_id"]
     table = TabletopService(service, tmp_path)

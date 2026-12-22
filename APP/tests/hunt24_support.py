@@ -51,7 +51,7 @@ def table_fight(tmp_path, talents=(), *, primary='Qi', prepare=None, foes=1, all
     ids = [b['actor_id'] for b in bundles]
     mid = svc._finish_factory_match(bundles, ids, {aid:'d' if aid == D or (ally and aid == F) else 'a' for aid in ids},
         {A:{'x':18 if enemy_out_of_range else 3,'y':6}, D:{'x':4,'y':6}, **({F:{'x':4,'y':5}} if foes == 2 else {})},
-        svc.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena'], [D], [A],
+        svc.factory_arena('battlefield:factory_pillar_arena', include_retired=True), [D], [A],
         control_modes={aid:'MANUAL' for aid in ids}, match_seed='HUNT24',
         display_name='Hunt 24 regression', maximum_rounds=4)['match_id']
     return svc, TabletopService(svc, tmp_path), mid

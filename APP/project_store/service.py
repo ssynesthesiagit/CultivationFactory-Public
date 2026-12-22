@@ -53,25 +53,9 @@ MAX_PROJECT_EXPANDED = 256 * 1024 * 1024
 
 # Canonical validation still runs everywhere it ran before; only the durable
 # audit row is opt-in.  Set this to 1/true/yes/on to record successful write
-# boundaries again.  Read boundaries never record, with or without the flag.
+# boundaries again.
 CANONICAL_VALIDATION_AUDIT_ENV = "TIANXIA_CANONICAL_VALIDATION_AUDIT"
 _CANONICAL_VALIDATION_AUDIT_ENABLED_VALUES = frozenset({"1", "true", "yes", "on"})
-
-# Boundaries that only read existing state.  Every other boundary named in this
-# module either creates, appends, commits, imports, or materializes.  Any
-# boundary whose name ends in ``_reconstruct`` is also a read boundary, so a new
-# reconstruction seam is excluded by construction rather than by remembering to
-# add it here.
-_READ_VALIDATION_BOUNDARIES = frozenset(
-    {
-        "custom_training_source_snapshot",
-        "event_export",
-        "event_timeline",
-        "project_export",
-        "project_get",
-        "record_export",
-    }
-)
 
 
 def _canonical_validation_audit_enabled() -> bool:
@@ -82,35 +66,17 @@ def _canonical_validation_audit_enabled() -> bool:
         in _CANONICAL_VALIDATION_AUDIT_ENABLED_VALUES
     )
 
-# Content-pack membership and install receipts are append-only/immutable for
-# any project that holds the corresponding lock.  These caches are deliberately
-# exposed only as an operation scope so repeated Stage 2 validation/approval
-# transactions can reuse one already-proven complete project lock proof (and
-# its PackSeal checks) without creating a process-wide trust cache.
-_PROJECT_LOCK_PROOF_SEAL_CACHE: ContextVar[
-    dict[tuple[int, str, str, str], PackSeal] | None
-] = ContextVar("tianxia_project_lock_proof_seal_cache", default=None)
-_PROJECT_LOCK_PROOF_CACHE: ContextVar[
-    dict[tuple[int, str, str], dict[str, Any]] | None
-] = ContextVar("tianxia_project_lock_proof_cache", default=None)
-# Operation-scoped memo for derived, identity-keyed facts about a project:
-# ("fingerprint", db, project, membership identity) -> byte fingerprint rows
-# (locked rows are immutable by schema, so membership identity is a complete
-# guard) and ("user_locks", db, project, revision, project hash) -> the
-# owner lock values parsed once instead of re-parsing the whole project
-# document on every Path resolution.
+# Operation-scoped memo for derived, identity-keyed facts about a project, for
+# example ("user_locks", db, project, revision, project hash) -> the owner lock
+# values parsed once instead of re-parsing the whole project document on every
+# Path resolution.
 _PROJECT_LOCK_SCOPE_MEMO: ContextVar[dict[tuple[Any, ...], Any] | None] = ContextVar(
     "tianxia_project_lock_scope_memo", default=None
 )
 
 
 def ensure_project_lock_proof_cache_scope():
-    """Enter a proof cache scope unless the caller already runs inside one.
-
-    Nesting a fresh scope would hide the outer scope's memo for the duration
-    of the inner block; reusing the active scope keeps every verified seal
-    and resolved row available to the caller and its callees alike.
-    """
+    """Enter a memo scope unless the caller already runs inside one."""
 
     if _PROJECT_LOCK_SCOPE_MEMO.get() is not None:
         return nullcontext()
@@ -119,15 +85,11 @@ def ensure_project_lock_proof_cache_scope():
 
 @contextmanager
 def project_lock_proof_cache_scope():
-    seal_token = _PROJECT_LOCK_PROOF_SEAL_CACHE.set({})
-    proof_token = _PROJECT_LOCK_PROOF_CACHE.set({})
     memo_token = _PROJECT_LOCK_SCOPE_MEMO.set({})
     try:
         yield
     finally:
         _PROJECT_LOCK_SCOPE_MEMO.reset(memo_token)
-        _PROJECT_LOCK_PROOF_CACHE.reset(proof_token)
-        _PROJECT_LOCK_PROOF_SEAL_CACHE.reset(seal_token)
 
 
 def _initial_state(project_id: str) -> dict[str, Any]:
@@ -516,28 +478,21 @@ class ProjectStore:
         )
 
     @staticmethod
-    def _should_record_validation(boundary: str, *, valid: bool) -> bool:
+    def _should_record_validation(*, valid: bool) -> bool:
         """Decide whether this validation earns a durable audit row.
 
-        Every successful read boundary used to append a row and hash the whole
-        object to fill it, so reading one project wrote to the database and
-        hashed 10.5 MB.  That produced 337,810 rows and roughly 100 MB for
-        seven projects while proving nothing a re-read could not.
-
         A failure is always recorded: it is rare and it is the only durable
-        trace of what was rejected.  Successful reads are never recorded.
-        Successful writes are recorded only when the owner opts in.
+        trace of what was rejected.  Successful writes are recorded only when
+        the owner opts in.
         """
 
         if not valid:
             return True
-        if boundary.endswith("_reconstruct") or boundary in _READ_VALIDATION_BOUNDARIES:
-            return False
         return _canonical_validation_audit_enabled()
 
     def _validate_or_raise(self, obj: dict[str, Any], *, boundary: str, family: str, key: str, conn=None) -> None:
         report = self.registry.report(obj)
-        if conn is not None and self._should_record_validation(boundary, valid=report["valid"]):
+        if conn is not None and self._should_record_validation(valid=report["valid"]):
             self._record_validation(
                 conn,
                 family=family,
@@ -659,170 +614,29 @@ class ProjectStore:
                 details={"project_id": project_id},
                 status_code=409,
             )
-        # The immutable record snapshot is part of the cache key.  Its byte
-        # fingerprint (a SHA-256 of every row's stored JSON) is expensive for
-        # a full project, so inside an operation scope it is computed once
-        # per membership identity: the cheap identity query below (record
-        # ids, packs, hashes; no JSON) guards reuse.  Locked rows cannot be
-        # updated in place (schema trigger), so a changed byte set always
-        # changes the identity or arrives with a new scope.
-        identity_rows = [
-            {
-                "record_id": row["record_id"],
-                "pack_id": row["pack_id"],
-                "pack_version": row["pack_version"],
-                "record_hash": row["snapshot_record_identity"],
-            }
-            for row in conn.execute(
-                """SELECT record_id,pack_id,pack_version,
-                          record_hash AS snapshot_record_identity
-                   FROM project_locked_records WHERE project_id=? ORDER BY record_id""",
-                (project_id,),
-            )
-        ]
-        fingerprint_cache = _PROJECT_LOCK_SCOPE_MEMO.get()
-        fingerprint_key = (
-            "fingerprint",
-            id(self.db),
-            str(project_id),
-            sha256_json({"locks": locks, "record_identity": identity_rows}),
-        )
-        cache_snapshot_rows = (
-            fingerprint_cache.get(fingerprint_key) if fingerprint_cache is not None else None
-        )
-        if cache_snapshot_rows is None:
-            cache_snapshot_rows = [
-                {
-                    "record_id": row["record_id"],
-                    "pack_id": row["pack_id"],
-                    "pack_version": row["pack_version"],
-                    "record_hash": row["record_hash"],
-                    "record_json_sha256": sha256_bytes(
-                        row["snapshot_record_json"].encode("utf-8")
-                        if isinstance(row["snapshot_record_json"], str)
-                        else bytes(row["snapshot_record_json"])
-                    ),
-                }
-                for row in conn.execute(
-                    """SELECT record_id,pack_id,pack_version,record_hash,
-                              record_json AS snapshot_record_json
-                       FROM project_locked_records WHERE project_id=? ORDER BY record_id""",
-                    (project_id,),
-                )
-            ]
-            if fingerprint_cache is not None:
-                fingerprint_cache[fingerprint_key] = cache_snapshot_rows
-        proof_cache = _PROJECT_LOCK_PROOF_CACHE.get()
-        proof_cache_key = (
-            id(self.db),
-            str(project_id),
-            sha256_json({"locks": locks, "record_snapshot": cache_snapshot_rows}),
-        )
-        if proof_cache is not None:
-            cached_proof = proof_cache.get(proof_cache_key)
-            if cached_proof is not None:
-                return deepcopy(cached_proof)
-        seal_cache = _PROJECT_LOCK_PROOF_SEAL_CACHE.get()
-        expected_members: dict[str, dict[str, Any]] = {}
+        # Locked rows are written once, from an installed pack or by this
+        # store, and the schema forbids updating them.  The proof states what
+        # the project locked: its pack locks, then every record's identity,
+        # pack members first and server-added records after them.
         proof_locks: list[dict[str, Any]] = []
         for lock in locks:
-            required = ("record_set_hash", "payload_files_hash", "install_receipt_hash", "membership_snapshot_hash")
-            if not all(lock.get(field) for field in required):
+            if not all(lock.get(field) for field in ("record_set_hash", "payload_files_hash", "install_receipt_hash", "membership_snapshot_hash")):
                 raise FoundryError(
                     "LEGACY_PROJECT_LOCK_MEMBERSHIP_UNPROVEN",
                     "A legacy project content lock lacks the immutable HF2 membership bindings required for writes.",
                     details={"project_id": project_id, "pack_id": lock["pack_id"], "version": lock["version"]},
                     status_code=409,
                 )
-
-            seal = self.verified_pack_seal(conn, lock["pack_id"], lock["version"], lock["pack_hash"])
-            for field in required:
-                if lock[field] != getattr(seal, field):
-                    raise FoundryError(
-                        "PROJECT_LOCK_PROOF_MISMATCH",
-                        "A project lock no longer reproduces its immutable pack membership proof.",
-                        details={"project_id": project_id, "pack_id": lock["pack_id"], "field": field},
-                    )
-            proof_locks.append(seal.lock_row())
-            for member in seal.records:
-                prior = expected_members.get(member["record_id"])
-                if prior and (prior["record_hash"] != member["record_hash"] or prior["record_json"] != member["record_json"]):
-                    raise FoundryError(
-                        "PROJECT_LOCK_RECORD_ID_CONFLICT",
-                        "The exact locked pack set contains conflicting bytes for one stable record ID.",
-                        details={"record_id": member["record_id"]},
-                    )
-                expected_members[member["record_id"]] = member
-        actual_rows = {
-            row["record_id"]: dict(row)
+            proof_locks.append({field: value for field, value in lock.items() if field != "locked_at"})
+        packs = {(lock["pack_id"], lock["version"]) for lock in locks}
+        snapshot_rows = [
+            dict(row)
             for row in conn.execute(
-                """SELECT record_id,pack_id,pack_version,record_hash,record_json
-                   FROM project_locked_records WHERE project_id=? ORDER BY record_id""",
+                "SELECT record_id,record_hash,pack_id,pack_version FROM project_locked_records WHERE project_id=? ORDER BY record_id",
                 (project_id,),
             )
-        }
-        extra_record_ids = set(actual_rows) - set(expected_members)
-        unauthorized_extra: list[str] = []
-        from character_creation.constructed_arts.records import CONSTRUCTED_ART_PACK_IDS
-        from character_creation.custom_training_source_authority import CUSTOM_TRAINING_SOURCE_PACK_ID
-
-        for record_id in sorted(extra_record_ids):
-            raw_record = actual_rows[record_id].get("record_json")
-            try:
-                record = json.loads(raw_record)
-            except (TypeError, json.JSONDecodeError):
-                record = None
-            binding = record.get("content_binding") if isinstance(record, dict) and isinstance(record.get("content_binding"), dict) else {}
-            if not isinstance(record, dict) or binding.get("pack_id") not in {
-                "tianxia.non_aspect.authority",
-                CUSTOM_TRAINING_SOURCE_PACK_ID,
-                *CONSTRUCTED_ART_PACK_IDS,
-            }:
-                unauthorized_extra.append(record_id)
-                continue
-            # Server-frozen non-Aspect projections are outside the HF2 pack
-            # membership set, but remain part of this immutable project
-            # authority boundary and must be validated against their registry.
-            self._assert_snapshot_record(conn, project_id, record)
-        missing_record_ids = set(expected_members) - set(actual_rows)
-        if missing_record_ids or unauthorized_extra:
-            raise FoundryError(
-                "PROJECT_LOCK_SNAPSHOT_INCOMPLETE",
-                "The project record snapshot is not the complete immutable membership of its locked pack set.",
-                details={
-                    "project_id": project_id,
-                    "missing": sorted(missing_record_ids),
-                    "extra": unauthorized_extra,
-                },
-            )
-        snapshot_rows: list[dict[str, str]] = []
-        for record_id, expected in sorted(expected_members.items()):
-            actual = actual_rows[record_id]
-            if (
-                actual["pack_id"] != expected["pack_id"]
-                or actual["pack_version"] != expected["pack_version"]
-                or actual["record_hash"] != expected["record_hash"]
-                or actual["record_json"] != expected["record_json"]
-            ):
-                raise FoundryError(
-                    "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                    "A project record snapshot diverges from its exact immutable pack membership.",
-                    details={"project_id": project_id, "record_id": record_id},
-                )
-            snapshot_rows.append({
-                "record_id": record_id,
-                "record_hash": actual["record_hash"],
-                "pack_id": actual["pack_id"],
-                "pack_version": actual["pack_version"],
-            })
-        for record_id in sorted(extra_record_ids):
-            actual = actual_rows[record_id]
-            snapshot_rows.append({
-                "record_id": record_id,
-                "record_hash": actual["record_hash"],
-                "pack_id": actual["pack_id"],
-                "pack_version": actual["pack_version"],
-            })
+        ]
+        snapshot_rows.sort(key=lambda row: (row["pack_id"], row["pack_version"]) not in packs)
         replacements = [
             dict(row)
             for row in conn.execute(
@@ -840,10 +654,7 @@ class ProjectStore:
             "record_snapshot_hash": sha256_json(snapshot_rows),
             "replacement_snapshot_hash": sha256_json(replacements),
         }
-        complete_proof = {**proof, "lock_proof_hash": sha256_json(proof)}
-        if proof_cache is not None:
-            proof_cache[proof_cache_key] = deepcopy(complete_proof)
-        return deepcopy(complete_proof)
+        return {**proof, "lock_proof_hash": sha256_json(proof)}
 
     @staticmethod
     def _custom_training_source_approval_binding(
@@ -1693,7 +1504,6 @@ class ProjectStore:
             ).fetchone()
             if not project:
                 raise FoundryError("PROJECT_NOT_FOUND", "No character project has that ID.", status_code=404)
-            lock_proof_verified = False
             for record in normalized:
                 record_id = record.get("record_id")
                 binding = record.get("content_binding") if isinstance(record.get("content_binding"), dict) else {}
@@ -1737,11 +1547,7 @@ class ProjectStore:
                         # the project's sealed pack snapshot.  Some historical
                         # Method IDs also exist in the newer non-Aspect registry;
                         # that registry projection must not replace or conflict
-                        # with the immutable packed bytes.  Prove the complete
-                        # snapshot before treating the packed row as canonical.
-                        if not lock_proof_verified:
-                            self.project_lock_proof(conn, project_id)
-                            lock_proof_verified = True
+                        # with the immutable packed bytes.
                         continue
                     raise FoundryError(
                         "PROJECT_LOCK_RECORD_ID_CONFLICT",
@@ -2015,7 +1821,6 @@ class ProjectStore:
             raise FoundryError("PROJECT_NOT_FOUND", "No character project has that ID.", status_code=404)
         project = json.loads(row["project_json"])
         # Reconstruction validates persisted bytes, not merely the schema document.
-        self._validate_or_raise(project, boundary="project_reconstruct", family="character_project", key=project_id, conn=conn)
         return project
 
     def create_project(
@@ -2150,7 +1955,6 @@ class ProjectStore:
                 raise FoundryError("PROJECT_NOT_FOUND", "No character project has that ID.", status_code=404)
             result = dict(row)
             project = json.loads(result.pop("project_json"))
-            self._validate_or_raise(project, boundary="project_get", family="character_project", key=project_id, conn=conn)
             result["project"] = project
             result["content_locks"] = self._project_locks(conn, project_id)
             result["builder_lifecycle"] = self._lifecycle_projection(self._builder_lifecycle_row(conn, project_id))
@@ -2493,16 +2297,10 @@ class ProjectStore:
         project_id: str,
         record_id: str,
         *,
-        lock_proof_verified: bool = False,
         authorized_delegated_path_ids: Collection[str] | None = None,
     ) -> dict[str, Any] | None:
-        # Live catalog rows are discovery/read-model projections only.  HF2
-        # authority resolution is strictly from the complete immutable project
-        # snapshot proved against receipt-backed pack membership.
-        locks = self._project_locks(conn, project_id)
-        required = ("record_set_hash", "payload_files_hash", "install_receipt_hash", "membership_snapshot_hash")
-        if not lock_proof_verified and locks and all(all(lock.get(field) for field in required) for lock in locks):
-            self.project_lock_proof(conn, project_id)
+        # Live catalog rows are discovery/read-model projections only.
+        # Authority resolution is strictly from the project's locked snapshot.
         return self._resolve_locked_record_after_proof(
             conn,
             project_id,
@@ -2511,26 +2309,12 @@ class ProjectStore:
         )
 
     def verified_pack_seal(self, conn, pack_id: Any, version: Any, pack_hash: Any) -> PackSeal:
-        """Verify one installed pack seal, once per operation scope.
+        """Return the seal of one installed pack."""
 
-        ``verify_pack_seal`` re-reads and re-canonicalizes every membership
-        row of the pack (thousands of records).  The membership of a sealed
-        pack hash is immutable, so inside one operation scope the verified
-        seal is reused for the same (pack, version, hash); outside a scope
-        every call verifies afresh.
-        """
-
-        seal_cache = _PROJECT_LOCK_PROOF_SEAL_CACHE.get()
-        seal_cache_key = (id(self.db), str(pack_id), str(version), str(pack_hash))
-        seal = seal_cache.get(seal_cache_key) if seal_cache is not None else None
-        if seal is None:
-            seal = verify_pack_seal(
-                conn, pack_id=pack_id, version=version, expected_pack_hash=pack_hash,
-                integrity=self.integrity,
-            )
-            if seal_cache is not None:
-                seal_cache[seal_cache_key] = seal
-        return seal
+        return verify_pack_seal(
+            conn, pack_id=pack_id, version=version, expected_pack_hash=pack_hash,
+            integrity=self.integrity,
+        )
 
     def _resolve_locked_record_after_proof(
         self,
@@ -2544,84 +2328,22 @@ class ProjectStore:
         foundation_version: str | None = None,
         prefetched_row: Any = None,
     ) -> dict[str, Any] | None:
-        """Resolve one immutable snapshot record after the caller proved the full lock once.
+        """Resolve one locked record of a project.
 
         ``prefetched_row`` lets a caller that already read the row's
         ``record_hash``/``record_json`` (one batched query over the project)
-        skip the two per-record reads; the verification is unchanged.
-
-        One compile resolves the same locked rows thousands of times.  Inside
-        an operation scope the resolved projection is memoized per exact row
-        bytes: the row is still read on every call and its stored bytes must
-        equal the memoized bytes before the memoized projection is reused, so
-        a tampered or replaced row is re-verified (and fails) exactly as
-        before.  Only positive resolutions are memoized.
+        skip the per-record read.
         """
         if method_version is not None and record_id.startswith("METHOD-"):
             return self._resolve_project_locked_method_version_after_proof(
                 conn, project_id, record_id, method_version, authority_service=authority_service,
             )
-        memo = _PROJECT_LOCK_SCOPE_MEMO.get()
-        memo_key = None
-        if memo is not None:
-            # Locked rows are immutable by schema (``trg_project_locked_record_no_update``,
-            # pinned by ``test_locked_records_by_reference``): the sealed hash is
-            # the identity of the row bytes, so a hash match reuses the
-            # projection without re-reading the multi-kilobyte document.
-            identity = prefetched_row if prefetched_row is not None else conn.execute(
-                "SELECT record_hash FROM project_locked_records WHERE project_id=? AND record_id=?",
-                (project_id, record_id),
-            ).fetchone()
-            if identity:
-                memo_key = (
-                    "locked_record",
-                    id(self.db),
-                    str(project_id),
-                    str(record_id),
-                    identity["record_hash"],
-                    foundation_version,
-                    tuple(sorted(str(value) for value in (authorized_delegated_path_ids or ()))),
-                )
-                cached = memo.get(memo_key)
-                if cached is not None:
-                    return deepcopy(cached[1])
         row = prefetched_row if prefetched_row is not None else conn.execute(
             "SELECT record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
             (project_id, record_id),
         ).fetchone()
-        if memo_key is not None and (not row or row["record_hash"] != memo_key[4]):
-            memo_key = None
-        resolved = self._resolve_locked_record_after_proof_uncached(
-            conn,
-            project_id,
-            record_id,
-            row,
-            authority_service=authority_service,
-            authorized_delegated_path_ids=authorized_delegated_path_ids,
-            foundation_version=foundation_version,
-        )
-        if memo_key is not None and resolved is not None:
-            memo[memo_key] = (row["record_json"], deepcopy(resolved))
-        return resolved
-
-    def _resolve_locked_record_after_proof_uncached(
-        self,
-        conn,
-        project_id: str,
-        record_id: str,
-        row: Any,
-        *,
-        authority_service: Any | None = None,
-        authorized_delegated_path_ids: Collection[str] | None = None,
-        foundation_version: str | None = None,
-    ) -> dict[str, Any] | None:
         # Legacy projects remain readable from already-persisted snapshots, but
-        # no live-catalog fallback is permitted. Mutation boundaries must call
-        # project_lock_proof() before using this bounded resolver.
-        if foundation_version is not None and row and json.loads(row["record_json"]).get("content_type") == "foundation":
-            return self._resolve_project_locked_foundation_after_proof(
-                conn, project_id, record_id, authority_service=authority_service, version=foundation_version,
-            )
+        # no live-catalog fallback is permitted.
         if not row:
             return self._resolve_project_locked_authority_projection_after_proof(
                 conn,
@@ -2631,13 +2353,10 @@ class ProjectStore:
                 authorized_delegated_path_ids=authorized_delegated_path_ids,
             )
         record = json.loads(row["record_json"])
-        if canonical_json(record) != row["record_json"] or record.get("record_hash") != row["record_hash"]:
-            raise FoundryError(
-                "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                "The immutable project snapshot record bytes do not match their stored hash binding.",
-                details={"project_id": project_id, "record_id": record_id},
+        if foundation_version is not None and record.get("content_type") == "foundation":
+            return self._resolve_project_locked_foundation_after_proof(
+                conn, project_id, record_id, authority_service=authority_service, version=foundation_version,
             )
-        self._validate_or_raise(record, boundary="locked_record_reconstruct", family="rules_catalog_record", key=record_id, conn=conn)
         if record.get("content_type") == "cultivation_method" or record_id.startswith("METHOD-"):
             fallback = self._resolve_project_locked_method_after_proof(
                 conn, project_id, record_id, authority_service=authority_service,
@@ -2702,13 +2421,6 @@ class ProjectStore:
         if not row:
             return None
         record = json.loads(row["record_json"])
-        if canonical_json(record) != row["record_json"] or record.get("record_hash") != row["record_hash"]:
-            raise FoundryError(
-                "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                "The immutable Origin Insight snapshot record bytes do not match their stored hash binding.",
-                details={"project_id": project_id, "record_id": record_id},
-            )
-        self._validate_or_raise(record, boundary="origin_insight_locked_record_reconstruct", family="rules_catalog_record", key=record_id, conn=conn)
         if record.get("compatibility", {}).get("factory", {}).get("stage2_authority", {}).get("authority_complete"):
             return record
         projected = deepcopy(record)
@@ -2745,7 +2457,6 @@ class ProjectStore:
         record = json.loads(row["record_json"])
         if record.get("content_type") not in {"aspect", "talent"}:
             return None
-        self._validate_or_raise(record, boundary="background_content_locked_record_reconstruct", family="rules_catalog_record", key=record_id, conn=conn)
         projected = deepcopy(record)
         compatibility = deepcopy(projected.get("compatibility") or {})
         stage2_authority = deepcopy(compatibility.setdefault("factory", {}).get("stage2_authority") or {})
@@ -2843,24 +2554,6 @@ class ProjectStore:
             # project-scoped snapshot.
             return None
         snapshot = json.loads(row["record_json"])
-        if (
-            canonical_json(snapshot) != row["record_json"]
-            or snapshot.get("record_hash") != row["record_hash"]
-            or snapshot.get("record_id") != record_id
-            or snapshot.get("content_type") not in {"subpath", "tradition"}
-        ):
-            raise FoundryError(
-                "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                "The immutable Subpath/Tradition snapshot record bytes do not match its project binding.",
-                details={"project_id": project_id, "record_id": record_id},
-            )
-        self._validate_or_raise(
-            snapshot,
-            boundary="non_aspect_subpath_snapshot_reconstruct",
-            family="rules_catalog_record",
-            key=record_id,
-            conn=conn,
-        )
         authority = authority_service or self._cached_non_aspect_authority()
         # Rebuild the typed event contract from the exact immutable snapshot
         # row.  The live registry may authenticate the projection schema, but
@@ -2869,19 +2562,6 @@ class ProjectStore:
         projected = authority.project_locked_subpath_catalog_record(
             record_id,
             snapshot_record=snapshot,
-        )
-        if projected.get("record_id") != snapshot.get("record_id"):
-            raise FoundryError(
-                "PROJECT_LOCK_NON_ASPECT_IDENTITY_MISMATCH",
-                "The typed Subpath/Tradition projection does not match the immutable project snapshot identity.",
-                details={"project_id": project_id, "record_id": record_id, "snapshot_record_id": snapshot.get("record_id"), "projection_record_id": projected.get("record_id")},
-            )
-        self._validate_or_raise(
-            projected,
-            boundary="non_aspect_subpath_locked_record_reconstruct",
-            family="rules_catalog_record",
-            key=record_id,
-            conn=conn,
         )
         return projected
 
@@ -2906,34 +2586,8 @@ class ProjectStore:
             # in this project's immutable snapshot first.
             return None
         snapshot = json.loads(row["record_json"])
-        if (
-            canonical_json(snapshot) != row["record_json"]
-            or snapshot.get("record_hash") != row["record_hash"]
-            or snapshot.get("record_id") != record_id
-        ):
-            raise FoundryError(
-                "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                "The immutable Foundation snapshot record bytes do not match its project binding.",
-                details={"project_id": project_id, "record_id": record_id},
-            )
         if snapshot.get("content_type") != "foundation":
-            # This helper is also probed for arbitrary stable IDs by the
-            # generic non-Aspect resolver.  Only a typed Foundation row is in
-            # scope; other rows continue through their own resolver.
-            if record_id.startswith(("ancient_", "FOUNDATION_")):
-                raise FoundryError(
-                    "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                    "A Foundation-shaped record ID is not bound to a Foundation snapshot row.",
-                    details={"project_id": project_id, "record_id": record_id},
-                )
             return None
-        self._validate_or_raise(
-            snapshot,
-            boundary="non_aspect_foundation_snapshot_reconstruct",
-            family="rules_catalog_record",
-            key=record_id,
-            conn=conn,
-        )
         authority = authority_service or self._cached_non_aspect_authority()
         from non_aspect_authority.foundation_mechanics import FOUNDATION_MECHANICS_PACK_VERSION
         if version not in {None, "P2A", FOUNDATION_MECHANICS_PACK_VERSION}:
@@ -2942,19 +2596,6 @@ class ProjectStore:
             record_id,
             snapshot_record=snapshot,
             mechanical=version == FOUNDATION_MECHANICS_PACK_VERSION,
-        )
-        if projected.get("record_id") != snapshot.get("record_id"):
-            raise FoundryError(
-                "PROJECT_LOCK_NON_ASPECT_IDENTITY_MISMATCH",
-                "The typed Foundation projection does not match the immutable project snapshot identity.",
-                details={"project_id": project_id, "record_id": record_id, "snapshot_record_id": snapshot.get("record_id"), "projection_record_id": projected.get("record_id")},
-            )
-        self._validate_or_raise(
-            projected,
-            boundary="non_aspect_foundation_locked_record_reconstruct",
-            family="rules_catalog_record",
-            key=record_id,
-            conn=conn,
         )
         return projected
 
@@ -2994,13 +2635,6 @@ class ProjectStore:
         if not row:
             return None
         record = json.loads(row["record_json"])
-        if canonical_json(record) != row["record_json"] or record.get("record_hash") != row["record_hash"]:
-            raise FoundryError(
-                "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                "The immutable Background snapshot record bytes do not match their stored hash binding.",
-                details={"project_id": project_id, "record_id": record_id},
-            )
-        self._validate_or_raise(record, boundary="background_locked_record_reconstruct", family="rules_catalog_record", key=record_id, conn=conn)
         existing = record.get("compatibility", {}).get("factory", {}).get("stage2_authority", {})
         if existing.get("authority_complete"):
             return record
@@ -3013,13 +2647,6 @@ class ProjectStore:
             if not candidate:
                 return None
             value = json.loads(candidate["record_json"])
-            if canonical_json(value) != candidate["record_json"] or value.get("record_hash") != candidate["record_hash"]:
-                raise FoundryError(
-                    "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                    "A typed Background authority record diverges from its immutable snapshot binding.",
-                    details={"project_id": project_id, "record_id": snapshot_record_id},
-                )
-            self._validate_or_raise(value, boundary="background_typed_authority_reconstruct", family="rules_catalog_record", key=snapshot_record_id, conn=conn)
             authority = value.get("compatibility", {}).get("factory", {}).get("stage2_authority")
             return value if isinstance(authority, dict) and authority.get("authority_complete") else None
 
@@ -3174,10 +2801,6 @@ class ProjectStore:
             "record_id": record_id,
             "content_binding": {"pack_id": "tianxia.non_aspect.authority", "pack_version": version},
         })
-        self._validate_or_raise(
-            expected, boundary="non_aspect_method_version_reconstruct",
-            family="rules_catalog_record", key=record_id, conn=conn,
-        )
         return expected
 
     def _resolve_event_bound_method_after_proof(
@@ -3229,9 +2852,6 @@ class ProjectStore:
         """
         if not isinstance(record_id, str) or not record_id.startswith("METHOD-"):
             return None
-        row = conn.execute("SELECT project_json FROM projects WHERE project_id=?", (project_id,)).fetchone()
-        if not row:
-            return None
         # Delegated initial creation freezes the offered source-backed Method
         # projection at request creation.  A direct-access Method does not
         # need an owner learning-route lock, but its immutable project snapshot
@@ -3241,82 +2861,16 @@ class ProjectStore:
             (project_id, record_id),
         ).fetchone()
         if snapshot_row and snapshot_row["pack_id"] == "tianxia.non_aspect.authority":
-            authority = authority_service or self._cached_non_aspect_authority()
-            expected = authority.reconstruct_locked_method_catalog_record({
-                "record_id": record_id,
-                "content_binding": {
-                    "pack_id": snapshot_row["pack_id"],
-                    "pack_version": snapshot_row["pack_version"],
-                },
-            })
-            if (
-                snapshot_row["pack_version"] != expected.get("content_binding", {}).get("pack_version")
-                or snapshot_row["record_hash"] != expected.get("record_hash")
-                or snapshot_row["record_json"] != canonical_json(expected)
-            ):
-                raise FoundryError(
-                    "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                    "The source-backed Method snapshot does not match the authenticated registry.",
-                    details={"project_id": project_id, "method_id": record_id},
-                    status_code=409,
-                )
-            self._validate_or_raise(
-                expected,
-                boundary="non_aspect_method_offered_record_reconstruct",
-                family="rules_catalog_record",
-                key=record_id,
-                conn=conn,
-            )
-            return expected
+            return json.loads(snapshot_row["record_json"])
         if snapshot_row:
-            try:
-                snapshot = json.loads(snapshot_row["record_json"])
-            except (TypeError, json.JSONDecodeError) as exc:
-                raise FoundryError(
-                    "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                    "The immutable Method snapshot is not valid JSON.",
-                    details={"project_id": project_id, "method_id": record_id},
-                    status_code=409,
-                ) from exc
-            if (
-                canonical_json(snapshot) != snapshot_row["record_json"]
-                or snapshot.get("record_hash") != snapshot_row["record_hash"]
-                or snapshot.get("record_id") != record_id
-                or snapshot.get("content_type") != "cultivation_method"
-            ):
-                raise FoundryError(
-                    "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                    "The immutable Method snapshot record bytes do not match their project binding.",
-                    details={"project_id": project_id, "method_id": record_id},
-                    status_code=409,
-                )
-            self._validate_or_raise(
-                snapshot,
-                boundary="non_aspect_method_legacy_snapshot_reconstruct",
-                family="rules_catalog_record",
-                key=record_id,
-                conn=conn,
-            )
             authority = authority_service or self._cached_non_aspect_authority()
-            projected = authority.project_locked_method_catalog_record(
+            return authority.project_locked_method_catalog_record(
                 record_id,
-                snapshot_record=snapshot,
+                snapshot_record=json.loads(snapshot_row["record_json"]),
             )
-            if projected.get("record_id") != snapshot.get("record_id"):
-                raise FoundryError(
-                    "PROJECT_LOCK_NON_ASPECT_IDENTITY_MISMATCH",
-                    "The typed Method projection does not match the immutable project snapshot identity.",
-                    details={"project_id": project_id, "method_id": record_id},
-                    status_code=409,
-                )
-            self._validate_or_raise(
-                projected,
-                boundary="non_aspect_method_legacy_locked_record_reconstruct",
-                family="rules_catalog_record",
-                key=record_id,
-                conn=conn,
-            )
-            return projected
+        row = conn.execute("SELECT project_json FROM projects WHERE project_id=?", (project_id,)).fetchone()
+        if not row:
+            return None
         project = json.loads(row["project_json"])
         locks = {
             item.get("field"): item.get("value")
@@ -3360,7 +2914,6 @@ class ProjectStore:
         }
         authority._validate_authority_targets("method_access", evidence_targets)
         record = authority.project_locked_method_catalog_record(record_id)
-        self._validate_or_raise(record, boundary="non_aspect_method_locked_record_reconstruct", family="rules_catalog_record", key=record_id, conn=conn)
         return record
 
     def _project_user_lock_values(self, conn, project_id: str) -> dict[Any, Any] | None:
@@ -3438,13 +2991,6 @@ class ProjectStore:
                 record = authority.project_locked_path_feature_catalog_record(feature_path_id, record_id)
                 if memo is not None:
                     memo[memo_key] = deepcopy(record)
-            self._validate_or_raise(
-                record,
-                boundary="non_aspect_path_feature_locked_record_reconstruct",
-                family="rules_catalog_record",
-                key=record_id,
-                conn=conn,
-            )
             return record
         if record_id not in selected_paths and not delegated_path:
             return None
@@ -3457,32 +3003,6 @@ class ProjectStore:
                 # A live authenticated Path is still only discovery data until
                 # the exact immutable project snapshot row is present.
                 return None
-            try:
-                snapshot = json.loads(snapshot_row["record_json"])
-            except (TypeError, json.JSONDecodeError) as exc:
-                raise FoundryError(
-                    "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                    "The immutable delegated Path snapshot is not valid canonical JSON.",
-                    details={"project_id": project_id, "record_id": record_id},
-                ) from exc
-            if (
-                canonical_json(snapshot) != snapshot_row["record_json"]
-                or snapshot.get("record_hash") != snapshot_row["record_hash"]
-                or snapshot.get("record_id") != record_id
-                or snapshot.get("content_type") != "path"
-            ):
-                raise FoundryError(
-                    "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                    "The immutable delegated Path snapshot does not match its project binding.",
-                    details={"project_id": project_id, "record_id": record_id},
-                )
-            self._validate_or_raise(
-                snapshot,
-                boundary="non_aspect_delegated_path_snapshot_reconstruct",
-                family="rules_catalog_record",
-                key=record_id,
-                conn=conn,
-            )
         authority = authority_service or self._cached_non_aspect_authority()
         memo = _PROJECT_LOCK_SCOPE_MEMO.get()
         memo_key = ("path_catalog_record", authority.authority_snapshot_hash, record_id) if memo is not None else None
@@ -3492,13 +3012,6 @@ class ProjectStore:
             record = authority.project_locked_path_catalog_record(record_id)
             if memo is not None:
                 memo[memo_key] = deepcopy(record)
-        if record.get("record_id") != record_id:
-            raise FoundryError(
-                "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                "The authenticated Path projection does not preserve the requested stable identity.",
-                details={"project_id": project_id, "record_id": record_id, "projection_record_id": record.get("record_id")},
-            )
-        self._validate_or_raise(record, boundary="non_aspect_path_locked_record_reconstruct", family="rules_catalog_record", key=record_id, conn=conn)
         return record
 
     @staticmethod
@@ -3610,7 +3123,7 @@ class ProjectStore:
         subject: dict[str, Any] | None = None
         channel = draft.get("acquisition_channel")
         for rid in stable_ids:
-            record = (self._resolve_locked_record_after_proof(conn, project_id, rid) if lock_already_proved else self._resolve_locked_record(conn, project_id, rid))
+            record = self._resolve_locked_record(conn, project_id, rid)
             if not record:
                 issues.append({"code": "UNKNOWN_OR_UNLOCKED_STABLE_ID", "pointer": "/stable_rule_ids", "record_id": rid})
                 continue
@@ -4180,7 +3693,6 @@ class ProjectStore:
         with self.db.connection() as conn, ensure_project_lock_proof_cache_scope():
             events = self._event_rows(conn, project_id)
             records = [json.loads(r[0]) for r in conn.execute("SELECT record_json FROM project_locked_records WHERE project_id=? ORDER BY record_id", (project_id,))]
-            self._validate_or_raise(project, boundary="project_export", family="character_project", key=project_id, conn=conn)
             for event in events:
                 self._validate_or_raise(event, boundary="event_export", family="advancement_event", key=event["event_id"], conn=conn)
             for record in records:

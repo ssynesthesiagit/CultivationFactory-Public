@@ -41,7 +41,7 @@ def fight(tmp_path, talents, *, auto=False, foe_talents=(), skilled=False, foe_a
     mid = combat._finish_factory_match(
         bundles, [ME, FOE], {ME: "team:factory", FOE: "team:opponents"},
         {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ME], [FOE],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ME], [FOE],
         control_modes={ME: "LOCAL_AUTO" if auto else "MANUAL", FOE: "LOCAL_AUTO"},
         match_seed="FIX26", display_name="Hunt 26 regression", maximum_rounds=10)["match_id"]
     if table.state(mid)["menu"]["actor_id"] == FOE:

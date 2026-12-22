@@ -6,6 +6,7 @@ is visible, as before; dynamic obscurement remains the caller's separate rule.
 Crosses include their tips: adjacent crosses join without diagonal pinholes.
 All geometry uses integer cross products, including altitude at intersection.
 """
+from .sight_lines import clear
 CELL_POLICY = 'cell-v1'
 CROSS_POLICY = 'cross-v1'
 
@@ -100,7 +101,6 @@ def terrain_visible(grid, start, end, ray, *, near_endpoint=True):
     targeted, or the square a creature stands in). Light rays pass False: an endpoint that is a wall is geometry like
     any other, so light stops at the wall instead of reaching through it.
     """
-    from .sight_lines import clear
     if not clear(grid, start, end, near_endpoint=near_endpoint):
         return False
     if not roofs_visible(grid, start, end):
@@ -132,6 +132,8 @@ def terrain_visible(grid, start, end, ray, *, near_endpoint=True):
             if cached is None and mode == 'centerline' and cross_hit(start, end, (x,y), bottom, top):
                 return remember(False)
     for cell in crossed_cells(start, end):
+        if cell not in grid.blocked and cell not in grid.opaque:
+            continue
         for bottom, top in cell_spans(grid, cell):
             if top is None:
                 continue
@@ -239,7 +241,7 @@ def segment_clear(grid, start, end, *, physical=False, obscured_cells=(), screen
 
 def _segment_clear(grid, start, end, *, physical, obscured_cells, screens=False):
     """Uncached kernel for segment_clear; all exact slab policies stay here."""
-    from .sight_lines import clear, remaining_spans
+    from .sight_lines import remaining_spans
     if not clear(grid, start, end, physical=physical, screens=screens):
         return False
     if grid.roof_ray_blocked(start,end,sight=not physical):

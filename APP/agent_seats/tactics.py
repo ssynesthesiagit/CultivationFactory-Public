@@ -93,20 +93,23 @@ def tactical_moves(view, legal):
         return grid.distance_ft(a, b)
     def shelter(p):
         return sum(not grid.line_of_sight(a, p) or bool(grid.cover_bonus(a, p)) for a in anchors)
+    # Each square is judged once: every suggestion below ranks the same moves.
+    sheltered = {key: shelter(p) for key, p in moves}
     if anchors:
-        covered = [m for m in moves if shelter(m[1]) > shelter(start)]
+        exposed = shelter(start)
+        covered = [m for m in moves if sheltered[m[0]] > exposed]
         if covered:
-            best = min(covered, key=lambda m: (distance(start, m[1]), m[1].z != start.z, -shelter(m[1]), m[0]))
+            best = min(covered, key=lambda m: (distance(start, m[1]), m[1].z != start.z, -sheltered[m[0]], m[0]))
             add(best, "seek cover from visible threats" if threats else "seek cover near the last seen enemy position")
     for actor in sorted(threats, key=lambda a: (distance(start, Position.model_validate(a["position"])), a["entity_id"])):
         target = Position.model_validate(actor["position"])
         name = actor.get("display_name") or "the visible enemy"
         closer = [m for m in moves if distance(m[1], target) < distance(start, target)]
         if closer:
-            add(min(closer, key=lambda m: (distance(m[1], target), m[1].z != start.z, -shelter(m[1]), distance(start, m[1]), m[0])), "close in on " + name)
+            add(min(closer, key=lambda m: (distance(m[1], target), m[1].z != start.z, -sheltered[m[0]], distance(start, m[1]), m[0])), "close in on " + name)
         farther = [m for m in moves if distance(m[1], target) > distance(start, target)]
         if farther:
-            add(min(farther, key=lambda m: (-shelter(m[1]), m[1].z != start.z, -distance(m[1], target), distance(start, m[1]), m[0])), "put distance between you and " + name + "; leaving reach may provoke an attack")
+            add(min(farther, key=lambda m: (-sheltered[m[0]], m[1].z != start.z, -distance(m[1], target), distance(start, m[1]), m[0])), "put distance between you and " + name + "; leaving reach may provoke an attack")
         watching = [m for m in moves if grid.line_of_sight(m[1], target)]
         if watching:
             add(min(watching, key=lambda m: (distance(start, m[1]), m[1].z != start.z, -grid.cover_bonus(target, m[1]), m[0])),
@@ -116,9 +119,9 @@ def tactical_moves(view, legal):
             "reposition carefully around the visible threats")
     if not threats:
         if memory:
-            best = min(moves, key=lambda m: (min(distance(m[1], a) for a in memory), m[1].z != start.z, -shelter(m[1]), m[0]))
+            best = min(moves, key=lambda m: (min(distance(m[1], a) for a in memory), m[1].z != start.z, -sheltered[m[0]], m[0]))
             add(best, "advance toward the last seen enemy position; watch the approach")
-            covered = [m for m in moves if shelter(m[1])]
+            covered = [m for m in moves if sheltered[m[0]]]
             if covered:
                 add(min(covered, key=lambda m: (min(distance(m[1], a) for a in memory), m[1].z != start.z, distance(start, m[1]), m[0])),
                     "take a covered spot and watch the approach to the last seen enemy position")

@@ -13,6 +13,7 @@ modes), live below in this module.
 from collections.abc import Mapping
 from copy import deepcopy
 from typing import Any, Iterator
+from .typed_executor import is_active_typed_condition
 
 
 def compile_passives(rows, info, numbers_by_source):
@@ -220,7 +221,6 @@ def _trait_rows(engine: Any, actor: Any) -> Iterator[tuple[str, Any]]:
     for row in engine.typed_passive_rows.get(actor.entity_id, ()):
         if row.get("block") == BLOCK:
             yield row["feature_id"], row
-    from .typed_executor import is_active_typed_condition
 
     for condition in actor.conditions.values():
         if is_active_typed_condition(condition):

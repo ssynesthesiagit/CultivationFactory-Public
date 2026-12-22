@@ -259,7 +259,7 @@ def test_a_newly_published_hint_drives_a_saved_fight_through_a_commit_and_a_reop
     match = combat._finish_factory_match(
         bundles, [left, right], {left: "team:a", right: "team:b"},
         {left: {"x": 3, "y": 6}, right: {"x": 4, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [left], [right],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [left], [right],
         control_modes={left: "LOCAL_AUTO", right: "LOCAL_AUTO"},
         match_seed="PRO16F2-CONTINUATION", display_name="PRO16f2 continuation",
         maximum_rounds=20)["match_id"]

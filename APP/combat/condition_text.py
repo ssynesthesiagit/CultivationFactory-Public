@@ -186,7 +186,7 @@ def all_conditions() -> dict[str, dict[str, Any]]:
     lines and the extensions' cached readings, so it is cached per rules/reading snapshot and handed out as a deep copy."""
     import copy
 
-    return copy.deepcopy(_condition_table())
+    return copy.deepcopy(condition_table())
 
 
 def condition_reading(key: str) -> tuple[str, str] | None:
@@ -197,12 +197,12 @@ def condition_reading(key: str) -> tuple[str, str] | None:
     all_conditions() API. Rules and handwritten-reading edits use the same cache
     invalidation as the full catalog, including cached missing entries.
     """
-    row = _condition_table().get(key)
+    row = condition_table().get(key)
     return (row["name"], row["reading"]) if row else None
 
 
-def _condition_table() -> dict[str, dict[str, Any]]:
-    """Private snapshot; consumers must copy it or expose only immutable values."""
+def condition_table() -> dict[str, dict[str, Any]]:
+    """The shared table: read it, never change it (all_conditions() hands out a copy)."""
     source = rules()
     readings = dict(READING)
     from factory_authoring.record_display import display_version
@@ -500,7 +500,7 @@ def zone_readings() -> dict[str, str]:
     neither a printed entry nor an engine rule has no line here: the area shows its name."""
     aliases = rules().get("condition_aliases") or {}
     out: dict[str, str] = {}
-    for key, row in all_conditions().items():
+    for key, row in condition_table().items():
         printed = aliases.get(key, key) in READING
         text = row["reading"] if printed else _together(plain_reading(row["reading"]), row["mechanics"])
         if text:

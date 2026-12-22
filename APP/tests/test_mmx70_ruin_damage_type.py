@@ -199,7 +199,7 @@ def test_ruin_damage_type_survives_a_table_commit_and_reload(tmp_path):
     combat = CombatService(ROOT, tmp_path)
     match_id = combat._finish_factory_match(bundles, [ME, OPP], {ME: "team:factory", OPP: "team:opponents"},
                                             {ME: {"x": 3, "y": 6}, OPP: {"x": 4, "y": 6}},
-                                            combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"],
+                                            combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True),
                                             [ME], [OPP], control_modes={ME: "MANUAL", OPP: "LOCAL_AUTO"},
                                             match_seed="MMX70", display_name="MMX70 Ruin damage type",
                                             maximum_rounds=3)["match_id"]

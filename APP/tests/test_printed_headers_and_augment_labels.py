@@ -62,7 +62,7 @@ def _menu(tmp_path, *talents: str, tag: str = "text") -> dict:
         [compile_character(_sheet(*talents), actor_id=ME, reaction_plan={"ask": False}),
          compile_character(_sheet(), actor_id=FOE)], [ME, FOE], {ME: "team:a", FOE: "team:b"},
         {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ME], [FOE],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ME], [FOE],
         control_modes={ME: "MANUAL", FOE: "MANUAL"}, match_seed=MENU_SEED,
         display_name=f"MMX69 {tag}", maximum_rounds=5)["match_id"]
     menu = TabletopService(combat, tmp_path).state(mid)["menu"]

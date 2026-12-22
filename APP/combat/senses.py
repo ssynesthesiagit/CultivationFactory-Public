@@ -34,7 +34,10 @@ from typing import Any
 from dataclasses import dataclass
 
 from .concentration import concentrating_on
-from .read_queries import pure
+from .read_queries import pure, shared_query
+from .gate2_runtime_models import Position
+from .shot_geometry import sight
+from .terrain_occlusion import segment_clear
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "senses.json"
 SENSE = "condition:typed.sense"      # a sense for a while (data: sense, range_ft, until_round, source, concentration)
@@ -538,7 +541,6 @@ def physical_sight(engine: Any, viewer: Any, seen: Any) -> bool:
     their requested z; finite terrain and
     object spans are resolved by the grid's common line-of-sight geometry.
     """
-    from .shot_geometry import sight
     alternate = sight(engine, viewer, seen)
     if alternate is not None:
         return alternate
@@ -552,8 +554,6 @@ def physical_sight(engine: Any, viewer: Any, seen: Any) -> bool:
         # grid.line_of_sight gives the ground fog. Creature rays retain their
         # endpoint/volume policy. Use physical base-altitude origins, not a
         # rounded voxel or a scoped projectile origin.
-        from .terrain_occlusion import segment_clear
-        from .gate2_runtime_models import Position
         origins = engine._actor_cells(viewer)
         endpoint = getattr(seen, 'surface_position', seen.position)
         return any(segment_clear(engine.grid, Position(x=x, y=y, z=viewer.position.z),
@@ -568,7 +568,6 @@ def physical_sight(engine: Any, viewer: Any, seen: Any) -> bool:
     # nonvisual-sense re-ask cast it again (over half the raycasts in a table read
     # were repeats). The grid call is pure for fixed cell sets
     # inside a pass, so shared_query can hand the one answer to all of them.
-    from .read_queries import shared_query
     key = ('senses.physical_sight', _cells_key(viewer_cells), _cells_key(target))
     return shared_query(engine, key, lambda: engine.grid.line_of_sight_between_cell_sets(
         viewer_cells, target))
@@ -635,7 +634,6 @@ def surface_probe(x, y, feet):
     """
     from fractions import Fraction
     from .space import SurfacePoint
-    from .gate2_runtime_models import Position
     probe = cell_probe(Position(x=x,y=y,z=feet//5))
     probe.surface_position = SurfacePoint(x,y,Fraction(feet,5))
     return probe
@@ -674,7 +672,6 @@ def perception(engine: Any, viewer: Any) -> dict[str, Any]:
     never grants perception. The result is derived coordinates/string ids and
     reason names, never saved state.
     """
-    from .gate2_runtime_models import Position
 
     if not viewer.active or viewer.position is None:
         return {"cells": [], "creatures": [], "sensed_creatures": {}}
@@ -715,7 +712,7 @@ def perception(engine: Any, viewer: Any) -> dict[str, Any]:
         # projects the latter continuously; only rule-limited surfaces need a
         # cell mask. Roof tops are queried at exact authored feet, never rounded
         # to a five-foot voxel and never substituted for the floor beneath them.
-        from .terrain_occlusion import segment_clear, sight_geometry
+        from .terrain_occlusion import sight_geometry
         origins = [Position(x=x, y=y, z=viewer.position.z) for x,y in engine._actor_cells(viewer)]
         seen = {tuple(c) for c in result['cells']}
         limits = []

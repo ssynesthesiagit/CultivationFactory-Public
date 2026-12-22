@@ -118,7 +118,7 @@ def fixture(tmp_path: Path, talents: list[str], *, seed: str, kit: dict[str, Any
     spots = {actor_id: dict(spot) for actor_id, spot in (places or DEFAULT_PLACES).items()}
     roster = list(IDS)
     match_id = combat._finish_factory_match(
-        bundles, roster, teams, spots, combat.factory_arenas(include_retired=True)[ARENA], [OWNER], [FOE, SECOND],
+        bundles, roster, teams, spots, combat.factory_arena(ARENA, include_retired=True), [OWNER], [FOE, SECOND],
         control_modes={actor_id: "MANUAL" for actor_id in roster}, match_seed=seed,
         display_name="AUTO8f1 regression", maximum_rounds=20,
     )["match_id"]

@@ -28,7 +28,7 @@ def fight(tmp_path, *, dc=30, cl=16, nonbreather=False, automatic=False, foe_pos
     bundles = [compile_character(docs[who],actor_id=who,reaction_plan={'ask':True}) for who in ids]
     svc = CombatService(ROOT,tmp_path)
     table = TabletopService(svc,tmp_path)
-    arena = svc.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena']
+    arena = svc.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
     modes = {who:'MANUAL' for who in ids}
     if automatic:
         modes[ME] = 'LOCAL_AUTO'
