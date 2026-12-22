@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan#hundred_needles_fan": {
-   "text_sha256": "f1bc824322d7baa031366f4f0699d4de3e428d1050cbe4cecd4a20401941f03d",
+   "text_sha256": "ffdaf3c99617c280f857d455925f778002692b00b4533d44c07d020a24643ca2",
    "effects": [
     {
      "type": "save",
@@ -17,20 +17,27 @@
        },
        "damage_types": [
         "piercing"
+       ],
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         4,
+         8
+        ],
+        [
+         10,
+         14,
+         6,
+         8
+        ],
+        [
+         15,
+         20,
+         8,
+         8
+        ]
        ]
-      },
-      {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "on": "the next weapon attack roll",
-       "duration": "until_start_of_next_turn"
       }
      ],
      "on_success": [
@@ -69,7 +76,7 @@
      }
     },
     "shape": "cone",
-    "size_ft": 15
+    "size_ft": 30
    },
    "cost": [
     [

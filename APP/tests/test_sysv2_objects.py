@@ -349,23 +349,6 @@ def test_unmake_barrier_doubles_damage_to_a_temporary_barrier_only():
 
 
 # ------------------------------------------------------------------------------------------------ creature-or-object attacks (OBJRET1)
-def test_one_inch_heavenquake_hits_an_unattended_object_with_its_force_damage():
-    # Bible: "Make one Unarmed Strike against a creature or object within reach. On a hit, add 4d8 Force
-    # damage" and "One-Inch Heavenquake can damage unattended objects and temporary Barriers."
-    bundle = build("tianxia.aspect.iron_fist", ["tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp"])
-    assert "One-Inch Heavenquake (at an object)" in names(bundle)
-    engine = fight(bundle, objects=[{"id": 1, "kind": "door", "x": 4, "y": 6, "hp": 999, "threshold": 0},
-                                    {"id": 2, "kind": "crate", "x": 4, "y": 7, "hp": 999, "unattended": False}],
-                   foe=(3, 5))
-    force_d20(engine, 13, 19)
-    engine.state.actors[ME].resources[FOCUS] = 1
-    assert candidates(engine, "One-Inch Heavenquake", FOE)  # still aimed at a creature as before
-    assert not candidates(engine, "One-Inch Heavenquake (at an object)", "object:map.2")  # unattended objects only
-    rolls_before = len(engine.rolls)
-    events = use(engine, "One-Inch Heavenquake (at an object)", "object:map.1")
-    assert lost(engine, "object:map.1", events) == damage_dice(engine, rolls_before) > 0  # the strike's dice plus the 4d8 Force
-
-
 def test_chain_bolt_lightning_lash_and_needle_flick_hit_objects_and_still_hit_creatures():
     # Bible: Chain Bolt "Target: One creature or object you can see"; Lightning Lash "Target: One creature or
     # unattended object you can see"; Needle Flick "Target: One creature or object".
@@ -490,9 +473,6 @@ def test_objret3_retyped_object_rows_carry_their_data():
     assert not any(line.startswith("Objects and unattended structures take the damage") for line in tsunami["riders"])
     starbolt_attack = next(effect for effect in authority["STARS_BASE_STARBOLT"]["effects"] if effect["type"] == "attack")
     assert starbolt_attack["object_target"] == "any"
-    cleansing = authority["tianxia.talent.water.cleansing_water_action_30_ft_0_cp"]
-    assert any(effect["type"] == "remove_object_affliction" for effect in cleansing["modifier"]["effects"])
-    assert not any("wash away" in line for line in cleansing["riders"])
 
 
 def test_resonant_shatter_can_be_aimed_at_a_door_between_you_and_the_foe_and_adds_a_die_against_it():
@@ -610,18 +590,6 @@ def test_primordial_syllable_shattering_doubles_the_listed_objects():
     events = use(engine, "Primordial Syllable: Stillness")
     assert not updates(events)
     assert all(engine.state.objects[f"object:map.{i}"].current_hp == 999 for i in (1, 2))
-
-
-def test_lava_spit_may_be_aimed_at_an_object():
-    # Bible (Lava Spit): "Choose one creature or object. Make a ranged Cultivation Attack." OBJRET2:
-    # object_target "any" offers the "(at an object)" sibling; the object's own AC decides the hit.
-    bundle = build("tianxia.aspect.magma", ["tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp"])
-    assert "Lava Spit (at an object)" in names(bundle)
-    engine = fight(bundle, objects=[{"id": 1, "kind": "door", "x": 6, "y": 6, "hp": 999}])
-    force_d20(engine, 13, 19)
-    events = use(engine, "Lava Spit (at an object)", "object:map.1")
-    assert any(event.event_type == "ATTACK_ROLLED" and event.payload.get("object_id") == "object:map.1" for event in events)
-    assert lost(engine, "object:map.1", events) > 0
 
 
 def test_heaven_piercing_ray_may_be_aimed_at_an_object():

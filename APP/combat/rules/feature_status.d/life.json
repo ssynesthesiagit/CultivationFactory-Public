@@ -79,7 +79,10 @@
   "ALCHEMY_BASE_ALCHEMY_TRAINING": {
    "status": "outside"
   },
-  "tianxia.talent.alchemy.batch_enhanced_refinement_refinement": {
+  "tianxia.talent.alchemy.batch_enhanced_refinement_refinement#batch_refinement": {
+   "status": "outside"
+  },
+  "tianxia.talent.alchemy.batch_enhanced_refinement_refinement#enhanced_pill_effect": {
    "status": "outside"
   },
   "tianxia.talent.alchemy.refinement_foundations_refinement": {
@@ -97,7 +100,7 @@
   "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying": {
    "status": "outside"
   },
-  "tianxia.talent.alchemy.living_pill_spirit": {
+  "tianxia.talent.alchemy.living_pill_spirit_grand_pill_hall_craft_engine_apex#living_pill_spirit": {
    "status": "outside"
   },
   "tianxia.talent.alchemy.nine_revolution_refinement": {
@@ -124,7 +127,7 @@
   "tianxia.talent.blood.blood_hound": {
    "status": "outside"
   },
-  "tianxia.talent.blood.bloodline_reading": {
+  "tianxia.talent.blood.shared_veins_bloodline_reading_rites#bloodline_reading": {
    "status": "outside"
   },
   "tianxia.talent.karma.break_the_crooked_oath": {

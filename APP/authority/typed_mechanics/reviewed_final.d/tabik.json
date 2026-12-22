@@ -182,7 +182,7 @@
     "target_kind": "ANY_CREATURE",
     "object_recipient": true,
     "excludes": [
-     "tianxia.talent.dark.eternal_darkness_shadow_walker"
+     "tianxia.talent.dark.eternal_darkness_shadow_walker#eternal_darkness"
     ],
     "exclude_reason": "Eternal Darkness is stationary: it can't be centered on a creature.",
     "effects": [
@@ -308,6 +308,7 @@
     {
      "type": "zone",
      "shape_spec": {
+      "zone": "DARK_BASE_DARKNESS",
       "triggers": [
        {
         "id": "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness",
@@ -1033,7 +1034,7 @@
      "notes": "Typed: Expertise in Performance. Not typed: the floor of 10 on humorous Influence (Words Without Offense) and the 1-minute observation for Advantage on Borrowed Expression."
   },
   "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response#river_takes_the_spear": {
-   "text_sha256": "3cb030bbb160eb96d5947b39077b166985dc2fe177473d3658d4567dac1415f2",
+   "text_sha256": "fbd847b99a80a3782041ebe79abc557e1bec505edb7b9ee338812900135da6e4",
    "modifier": null,
    "effects": [],
    "activation": {
@@ -1165,7 +1166,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.flowing_river.ten_thousand_edges_find_no_center_empty_bank_evasion#empty_bank_evasion": {
-   "text_sha256": "52da47ca0ee1194997e18510b9cb6dda34e33879966ad920465bb0af1e5fa000",
+   "text_sha256": "c5e0bc47403127a577d0f2765e9fb4318a6f97b41ec115757acb4829a6c933f4",
    "modifier": null,
    "cost": [
     [

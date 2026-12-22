@@ -32,6 +32,3 @@ own rules text, using the text-to-image tool available in the agent runtime, and
 original to this project and carry no third-party rights. They are **new art for kinds that previously had
 none**: 15 of the 30 kinds in `summons.json` — including the Lesser Corpse Servant the owner reported
 ("Lesser Corpse Servant doesnt have an image for its token") — had no picture at all.
-
-The five pre-existing battle-map images excluded in the repository's `ARTWORK_PROVENANCE.md` are unrelated
-to this folder and remain excluded.

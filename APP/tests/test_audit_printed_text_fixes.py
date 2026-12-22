@@ -65,6 +65,7 @@ COMPILES_TO_AN_ACTION = {
     f"{VENOM}.venomous_incarnation",
     "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas",
     f"{SWORDS}.sword_array_field",
+    "tianxia.talent.destruction.blast_shapes#ruin_tempered_armament",
 }
 
 # Why a row is only checkable as data: what the compiler does with it, observed
@@ -80,9 +81,6 @@ NOT_COMPILED_TO_AN_ACTION = {
     "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying": "out of scope for a bare character sheet; the refinement "
                                                   "CP is cost text, shown and not enforced",
     "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#resurrection_pill": "same as Heaven-Defying Pill",
-    "tianxia.talent.destruction.blast_shapes#ruin_tempered_armament": "skipped as a passive, so there is no attack the "
-                                                         "printed bonus damage would be added to; the CL "
-                                                         "table is stored and asserted as data",
 }
 
 # AUDIT3 rows this lane deliberately does not hold to the printed text, because
@@ -301,18 +299,14 @@ def test_venomous_incarnation_is_aimed_at_the_printed_thirty_feet():
 
 
 def test_world_as_canvas_area_is_the_printed_sixty_foot_aspect():
-    """"Area: 60-foot-radius sphere." -- not the 20-foot Binding zone, which is its own effect.
-
-    The compiled action's radius is what the table measures the area with, and
-    the Binding Script zone keeps its own printed 20 feet.
-    """
+    """"60-ft sphere": the area the table measures and the cutting ground are the same."""
     action = _compiled("tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas")
     assert action["radius_ft"] == 60
     area = _typed(action)["area"]
     assert area["shape"] == "sphere" and area["size_ft"] == 60
     zone = next(row for row in _walk_rows(_typed(action)["effects"])
-                if row.get("type") == "zone" and row.get("distance_ft") == 20)
-    assert zone["distance_ft"] == 20
+                if row.get("type") == "zone")
+    assert zone["distance_ft"] == 60
 
 
 def test_grandmaster_infusion_keeps_its_printed_conditional_range_as_text():
@@ -331,13 +325,12 @@ def test_grandmaster_infusion_keeps_its_printed_conditional_range_as_text():
 
 
 def test_ruin_tempered_armament_bonus_damage_grows_with_cl():
-    """"CL 1-4: +1d6 ... CL 5-10: +2d6, CL 11-16: +3d6, CL 17+: +4d6 damage"."""
-    effect = _record("tianxia.talent.destruction.blast_shapes#ruin_tempered_armament")["effects"][0]
-    assert [(low, high, count) for low, high, count, _sides in effect["dice_by_cl"]] == [
-        (1, 4, 1), (5, 10, 2), (11, 16, 3), (17, 20, 4)]
-    assert all(sides == 6 for *_row, sides in effect["dice_by_cl"])
-    for cl, expected in ((2, 1), (7, 2), (14, 3), (19, 4)):
-        assert dice_for_cl(effect["dice_by_cl"], cl)["count"] == expected
+    """"deal +1 Destruction Die (+2 at CL 10)"; the die is a d8."""
+    action = _compiled("tianxia.talent.destruction.blast_shapes#ruin_tempered_armament", cl=17)
+    effect = next(row for row in _walk_rows(_typed(action)["effects"]) if row.get("type") == "extra_damage")
+    for cl, expected in ((2, 1), (9, 1), (10, 2), (19, 2)):
+        dice = dice_for_cl(effect["dice_by_cl"], cl)
+        assert (dice["count"], dice["sides"]) == (expected, 8)
 
 
 def test_sword_array_field_damage_becomes_four_d8_at_cl17():

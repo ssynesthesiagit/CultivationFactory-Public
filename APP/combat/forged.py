@@ -237,11 +237,16 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         saved_hits = harmful_hits if harmful_hits else hits
         effects = [*([{"type": "save", "applies_to": recipient_scope, "ability": save_ability, "dc": "technique_save_dc", "on_fail": saved_hits,
                       "on_success": on_success}] if hits or on_success else []), *hostile]
+        repeated = copy.deepcopy(effects)
         effects += benefits
         if delivery == "zone":
             duration = copy.deepcopy(form["duration"])
-        if "persistent_zone" in augments and delivery == "area":
+        elif "persistent_zone" in augments:
             duration = copy.deepcopy(rule["persistent_zone"]["duration"])
+        if delivery == "zone" or "persistent_zone" in augments:
+            # The Forge prints the zone's own moments: "hostile entry/turn-start save".
+            effects.append({"type": "zone", "applies_to": recipient_scope,
+                            **({"triggers": [{"on": ["enter", "start"], "who": "hostile", "effects": repeated}]} if repeated else {})})
     elif delivery == "ward":
         damage = _damage(hits)
         effects = [{"type": "temp_hp", "applies_to": "target", "formula": form.get("temp_hp_formula") or "pb"},
@@ -252,7 +257,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     elif delivery == "movement":
         reach = {"kind": "self"}
         effects = [{"type": "movement", "applies_to": "self", "distance_ft": int(form["distance_ft"]) + grow, "no_opportunity_attacks": True}]
-        riders.append(f"{primary.get('name')}: {', '.join(str(row.get('evidence') or row.get('type')) for row in hits[:3])} (GM)")
+        riders.append(f"{primary.get('name')}: {', '.join(str(row.get('type')).replace('_', ' ') for row in hits[:3])} (GM)")
     else:  # counter: the GM resolves the trigger
         effects = [*([{"type": "save", "ability": save_ability, "dc": "technique_save_dc", "on_fail": hits,
                       "on_success": []}] if hits else []), *hostile]

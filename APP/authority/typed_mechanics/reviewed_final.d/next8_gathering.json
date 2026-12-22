@@ -471,15 +471,7 @@
   },
   "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#spirit_sealing_wax": {
    "text_sha256": "373d5f42ba73d70752eb725e9e0ec1e2d684811d1204d0f4077a3788d44781d9",
-   "effects": [
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "on": "the first Pill Appraisal or ingredient-identification check made with it",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:74",
-     "origin": "parser"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -493,23 +485,7 @@
     "limit": "none",
     "group": "",
     "precondition": "when you Seal the Essence of a Common or Uncommon Lot",
-    "effects": [
-     {
-      "roll_target": null,
-      "type": "advantage",
-      "applies_to": "ally",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "the first Pill Appraisal or ingredient-identification check made with it",
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:74",
-      "origin": "model_v2"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",

@@ -3,404 +3,216 @@
  "mechanics": {
   "tianxia.talent.water.core_oceanic_arts#tidal_wave": {
    "text_sha256": "54cf2f4c51dbea10fd2095b40b284f343f9d64f5de2570b0164f591d9d1fdf73",
-   "modifier": {
-    "area_shape": "line",
-    "area_size_ft": 90,
-    "area_width_ft": 15,
-    "effects": [
-     {
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-      "origin": "reviewed",
-      "type": "rider_choose_area_recipients"
-     },
-     {
-      "ability": "str",
-      "applies_to": "creatures_in_area",
-      "cast_only": true,
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "on_fail": [
-       {
-        "ability": "none",
-        "applies_to": "creatures_in_area",
-        "condition": "none",
-        "damage_types": [
-         "bludgeoning"
-        ],
-        "dice": {
-         "bonus": null,
-         "bonus_formula": null,
-         "count": 4,
-         "count_formula": null,
-         "sides": 8
-        },
-        "distance_ft": 0,
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-        "flat": 0,
-        "formula": "none",
-        "on": "",
-        "origin": "model_v2",
-        "type": "damage"
-       },
-       {
-        "ability": "none",
-        "applies_to": "creatures_in_area",
-        "condition": "none",
-        "damage_types": [],
-        "direction": "away",
-        "distance_ft": 20,
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-        "flat": 0,
-        "formula": "none",
-        "on": "",
-        "origin": "model_v2",
-        "type": "forced_movement"
-       },
-       {
-        "ability": "none",
-        "applies_to": "creatures_in_area",
-        "condition": "prone",
-        "damage_types": [],
-        "distance_ft": 0,
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-        "flat": 0,
-        "formula": "none",
-        "on": "",
-        "origin": "model_v2",
-        "type": "condition"
-       },
-       {
-        "applies_to": "creatures_in_area",
-        "duration": {
-         "kind": "until_end_of_your_next_turn"
-        },
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-        "mark": "Soaked",
-        "origin": "reviewed",
-        "type": "mark"
-       }
-      ],
-      "on_success": [
-       {
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-        "origin": "structure",
-        "type": "half_damage"
-       },
-       {
-        "applies_to": "creatures_in_area",
-        "duration": {
-         "kind": "until_end_of_your_next_turn"
-        },
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-        "mark": "Soaked",
-        "origin": "reviewed",
-        "type": "mark"
-       }
-      ],
-      "origin": "model_v2",
-      "type": "save"
-     }
-    ],
-    "extra_cp": 2,
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Shape Current"
-    ],
-    "when": "use"
-   },
-   "effects": [
-    {
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-     "on_fail": [
-      {
-       "damage_types": [
-        "bludgeoning"
-       ],
-       "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 4,
-        "count_formula": null,
-        "sides": 8
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-       "type": "damage"
-      },
-      {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-       "type": "half_damage"
-      },
-      {
-       "condition": "prone",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-       "type": "condition"
-      }
-     ],
-     "on_success": [
-      {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-       "origin": "structure",
-       "type": "half_damage"
-      }
-     ],
-     "origin": "parser",
-     "type": "save"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-     "flat": 2,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "spend_resource"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "direction": "away",
-     "distance_ft": 20,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "forced_movement"
-    },
-    {
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-     "on_fail": [
-      {
-       "damage_types": [
-        "bludgeoning"
-       ],
-       "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 4,
-        "count_formula": null,
-        "sides": 8
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-       "type": "damage"
-      },
-      {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-       "type": "half_damage"
-      },
-      {
-       "condition": "prone",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-       "type": "condition"
-      }
-     ],
-     "on_success": [
-      {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84",
-       "origin": "structure",
-       "type": "half_damage"
-      }
-     ],
-     "origin": "parser",
-     "type": "save"
-    }
-   ],
+   "effects": [],
    "activation": {
-    "economy": "passive",
-    "modifies": "Shape Current",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you use Shape Current"
+    "economy": "action"
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
-   }
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "cone",
+    "size_ft": 60,
+    "centered_on_self": true
+   },
+   "options": [
+    {
+     "label": "60-Foot Cone",
+     "area": {
+      "shape": "cone",
+      "size_ft": 60,
+      "centered_on_self": true
+     },
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 7,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "direction": "away",
+         "distance_ft": 20
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        },
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Soaked",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84"
+      }
+     ]
+    },
+    {
+     "label": "Surging Wall",
+     "area": {
+      "shape": "line",
+      "size_ft": 40,
+      "width_ft": 20,
+      "centered_on_self": true
+     },
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 7,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "direction": "away",
+         "distance_ft": 20
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        },
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Soaked",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:84"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.water.core_oceanic_arts#whirlpool_prison": {
    "text_sha256": "6e086dc9afc45e712449a68a68e55d5dcc48a1f49b46beef630b9d45b7544844",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Pressure Basin"
-    ],
-    "scope": "named",
-    "when": "replace_save",
-    "optional": true,
-    "limit": "none",
-    "group": "Pressure",
-    "precondition": "",
-    "area_size_ft": 20,
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "enemies_in_area",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "str",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:85",
-      "origin": "model_v2",
-      "on_fail": [
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "restrained",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:85",
-        "origin": "model_v2"
-       },
-       {
-        "type": "escape_option",
-        "guards": [
-         "restrained"
-        ],
-        "kind": "save",
-        "abilities": [
-         "STR"
-        ],
-        "name": "Whirlpool Prison",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:85"
-       }
-      ],
-      "on_success": [
-       {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": -10,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:85",
-        "origin": "model_v2"
-       }
-      ]
-     }
-    ],
-    "extra_cp": 2
-   },
    "effects": [
     {
-     "ability": "str",
-     "dc": "technique_save_dc",
+     "type": "zone",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:85",
-     "on_fail": [
+     "triggers": [
       {
-       "condition": "restrained",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:85",
-       "repeat_save": {
-        "ability": "STR",
-        "when": "end"
-       },
-       "type": "condition"
-      },
-      {
-       "amount": -10,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:85",
-       "halved": false,
-       "type": "speed"
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "toward",
+           "distance_ft": 15
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "restrained",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          },
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 8
+           },
+           "damage_types": [
+            "bludgeoning"
+           ]
+          }
+         ]
+        }
+       ]
       }
-     ],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:85",
-     "flat": 2,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "spend_resource"
-    },
-    {
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:85",
-     "on_fail": [
-      {
-       "condition": "restrained",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:85",
-       "repeat_save": {
-        "ability": "STR",
-        "when": "end"
-       },
-       "type": "condition"
-      },
-      {
-       "amount": -10,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:85",
-       "halved": false,
-       "type": "speed"
-      }
-     ],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
+     ]
     }
    ],
    "activation": {
-    "economy": "passive",
-    "modifies": "Pressure Basin",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you drag enemies 15 feet inward"
+    "economy": "action"
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15
    }
   },
   "tianxia.talent.water.living_current_water_pressure#water_shield": {
@@ -408,7 +220,7 @@
    "effects": [
     {
      "type": "damage_modifier",
-     "applies_to": "target",
+     "applies_to": "ally",
      "dice": {
       "count": 2,
       "count_formula": null,
@@ -454,10 +266,15 @@
     "source": "printed_action_type",
     "trigger": "Reaction when you/ally within 30 ft is hit",
     "classification": {
-     "kinds": ["ally_hit"],
-     "includes_self": true,
-     "range_ft": 30
+     "kinds": [
+      "ally_hit"
+     ],
+     "includes_self": true
     }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
    },
    "cost": [
     [
@@ -477,140 +294,72 @@
   },
   "tianxia.talent.water.living_current_water_pressure#restorative_waters": {
    "text_sha256": "0eb46e6f690550daf4661a79689a156466567a710581831c52e415bbf7233a11",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Return the Flow"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "Cleansing / Return",
-    "precondition": "",
-    "extra_cp": 1,
-    "effects": [
-     {
-      "type": "healing",
-      "applies_to": "ally",
-      "dice": {
-       "count": 1,
-       "count_formula": null,
-       "sides": 8,
-       "bonus": null,
-       "bonus_formula": null
-      },
-      "flat": 0,
-      "formula": "key_ability_modifier",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:64",
-      "origin": "model_v2",
-      "dice_by_cl": [
-       [
-        1,
-        10,
-        1,
-        8
-       ],
-       [
-        11,
-        16,
-        2,
-        8
-       ],
-       [
-        17,
-        20,
-        3,
-        8
-       ]
-      ]
-     }
-    ]
-   },
+   "modifier": null,
    "effects": [
     {
-     "ability": "none",
+     "type": "healing",
      "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
      "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 1,
-      "count_formula": null,
-      "sides": 8
-     },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:64",
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "on": "",
-     "origin": "model",
-     "type": "healing"
-    },
-    {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 2,
-      "count_formula": null,
-      "sides": 8
-     },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:64",
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "on": "",
-     "origin": "model",
-     "type": "healing"
-    },
-    {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
       "count": 3,
-      "count_formula": null,
       "sides": 8
      },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:64",
-     "flat": 0,
+     "dice_by_cl": [
+      [
+       1,
+       10,
+       3,
+       8
+      ],
+      [
+       11,
+       16,
+       5,
+       8
+      ],
+      [
+       17,
+       20,
+       7,
+       8
+      ]
+     ],
      "formula": "key_ability_modifier",
-     "on": "",
-     "origin": "model",
-     "type": "healing"
+     "duration": "instant"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "ally",
+     "condition": "poisoned"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "ally",
+     "condition": "blinded"
     }
    ],
    "activation": {
-    "economy": "passive",
-    "modifies": "Return the Flow",
+    "economy": "action",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Return the Flow"
+    "trigger": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
    }
   },
   "tianxia.talent.water.core_oceanic_arts#ten_thousand_returning_streams": {
@@ -655,7 +404,7 @@
      "applies_to": "self",
      "condition": "none",
      "damage_types": [],
-     "distance_ft": 20,
+     "distance_ft": 15,
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:87",
      "flat": 0,
@@ -692,20 +441,6 @@
        "ability": "str",
        "dc": "technique_save_dc",
        "on_fail": [
-        {
-         "type": "condition",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "prone",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:104",
-         "origin": "model_v2"
-        },
         {
          "type": "forced_movement",
          "applies_to": "target",
@@ -761,34 +496,6 @@
        "applies_to": "enemies_in_area"
       }
      ]
-    },
-    {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "STR",
-       "DEX"
-      ],
-      "preview": {
-       "kind": "save",
-       "group": "strength and dexterity checks made to resist your water effects"
-      },
-      "inside": {
-       "exclude": true
-      }
-     },
-     "type": "disadvantage",
-     "applies_to": "enemies_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Strength and Dexterity checks made to resist your Water effects",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:104",
-     "origin": "model_v2"
     }
    ],
    "activation": {
@@ -836,323 +543,49 @@
    "use_limit": "once_per_long_rest",
    "area": {
     "shape": "line",
-    "size_ft": 120,
-    "centered_on_self": false,
-    "width_ft": 30
+    "size_ft": 60,
+    "width_ft": 60
    },
-   "effects": [],
-   "min_cl": 15,
-   "options": [
+   "effects": [
     {
-     "area": {
-      "centered_on_self": false,
-      "printed_recipient_seal": {
-       "chosen": true,
-       "cues": {
-        "allies": false,
-        "choice": true,
-        "enemy": false,
-        "in_area": true,
-        "self": false
+     "type": "save",
+     "applies_to": "creatures_in_area",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 13,
+        "sides": 10
        },
-       "inclusive": true,
-       "other_creatures": false,
-       "payload_scopes": {
-        "72184c27b1329889467004490da1037680dcd4389afe55248d23ae505543b8f7": "all"
-       }
-      },
-      "shape": "line",
-      "size_ft": 120,
-      "width_ft": 30
-     },
-     "effects": [
-      {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-       "origin": "reviewed",
-       "type": "rider_choose_area_recipients"
+       "damage_types": [
+        "bludgeoning",
+        "cold"
+       ]
       },
       {
-       "ability": "str",
-       "applies_to": "creatures_in_area",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [
-          "bludgeoning"
-         ],
-         "dice": {
-          "bonus": null,
-          "bonus_formula": null,
-          "count": 13,
-          "count_formula": null,
-          "sides": 10
-         },
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "damage"
-        },
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [],
-         "direction": "away",
-         "distance_ft": 60,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "optional_distance_ft": true,
-         "origin": "model_v2",
-         "type": "forced_movement"
-        },
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "prone",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "condition"
-        },
-        {
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "mark": "Soaked",
-         "origin": "reviewed",
-         "type": "mark"
-        },
-        {
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "mark": "Drowning Pressure",
-         "origin": "reviewed",
-         "type": "mark"
-        }
-       ],
-       "on_success": [
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "half_damage"
-        },
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [],
-         "direction": "away",
-         "distance_ft": 15,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "forced_movement"
-        },
-        {
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "mark": "Soaked",
-         "origin": "reviewed",
-         "type": "mark"
-        }
-       ],
-       "origin": "model_v2",
-       "recipient_text": "Each creature of your choice in the area makes a Strength saving throw.",
-       "type": "save"
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "away",
+       "distance_ft": 40
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone"
       }
      ],
-     "label": "120-foot line, 30 feet wide"
-    },
-    {
-     "area": {
-      "centered_on_self": false,
-      "printed_recipient_seal": {
-       "chosen": true,
-       "cues": {
-        "allies": false,
-        "choice": true,
-        "enemy": false,
-        "in_area": true,
-        "self": false
-       },
-       "inclusive": true,
-       "other_creatures": false,
-       "payload_scopes": {
-        "72184c27b1329889467004490da1037680dcd4389afe55248d23ae505543b8f7": "all"
-       }
-      },
-      "shape": "cone",
-      "size_ft": 60
-     },
-     "effects": [
+     "on_success": [
       {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-       "origin": "reviewed",
-       "type": "rider_choose_area_recipients"
-      },
-      {
-       "ability": "str",
-       "applies_to": "creatures_in_area",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [
-          "bludgeoning"
-         ],
-         "dice": {
-          "bonus": null,
-          "bonus_formula": null,
-          "count": 13,
-          "count_formula": null,
-          "sides": 10
-         },
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "damage"
-        },
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [],
-         "direction": "away",
-         "distance_ft": 60,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "optional_distance_ft": true,
-         "origin": "model_v2",
-         "type": "forced_movement"
-        },
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "prone",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "condition"
-        },
-        {
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "mark": "Soaked",
-         "origin": "reviewed",
-         "type": "mark"
-        },
-        {
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "mark": "Drowning Pressure",
-         "origin": "reviewed",
-         "type": "mark"
-        }
-       ],
-       "on_success": [
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "half_damage"
-        },
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [],
-         "direction": "away",
-         "distance_ft": 15,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "forced_movement"
-        },
-        {
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105",
-         "mark": "Soaked",
-         "origin": "reviewed",
-         "type": "mark"
-        }
-       ],
-       "origin": "model_v2",
-       "recipient_text": "Each creature of your choice in the area makes a Strength saving throw.",
-       "type": "save"
+       "type": "half_damage"
       }
      ],
-     "label": "60-foot cone"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:105"
     }
    ],
+   "min_cl": 15,
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1163,6 +596,10 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 240
    }
   },
   "tianxia.talent.water.ocean_sovereign_incarnation_tidal_architect_apex": {
@@ -1176,21 +613,6 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 10,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:95",
-     "origin": "model",
-     "deferred": true
-    },
-    {
-     "type": "movement",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
      "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:95",
@@ -1371,20 +793,15 @@
      "origin": "reviewed"
     },
     {
-     "type": "speed",
+     "type": "condition",
+     "condition": "sea_forgets_the_shore_swim",
      "applies_to": "self_and_allies",
-     "ability": "none",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
      "duration": "one_minute",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:117",
-     "origin": "reviewed",
-     "becomes": 80,
-     "movement_mode": "swim"
+     "condition_data": {
+      "swim_speed_ft": 80,
+      "label": "Swim Speed 80 feet"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:118"
     },
     {
      "type": "resistance",
@@ -1598,7 +1015,7 @@
       {
        "type": "speed",
        "applies_to": "target",
-       "flat": -10,
+       "flat": -15,
        "formula": "none",
        "damage_types": [],
        "ability": "none",
@@ -2235,16 +1652,42 @@
       "bonus_formula": null,
       "count": 1,
       "count_formula": null,
-      "sides": 6
+      "sides": 8
      },
      "distance_ft": 0,
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:88",
      "flat": 0,
-     "formula": "pb",
+     "formula": "pb+key",
      "on": "",
      "origin": "model_v2",
-     "type": "temp_hp"
+     "type": "temp_hp",
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       8
+      ],
+      [
+       5,
+       9,
+       2,
+       8
+      ],
+      [
+       10,
+       14,
+       3,
+       8
+      ],
+      [
+       15,
+       20,
+       4,
+       8
+      ]
+     ]
     }
    ],
    "duration": {
@@ -2370,36 +1813,6 @@
        "ability": "none",
        "applies_to": "self",
        "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-       "flat": 0,
-       "formula": "none",
-       "on": "ability checks and saving throws made to escape Grappled or Restrained",
-       "origin": "model_options",
-       "roll_target": {
-        "abilities": [],
-        "against": [
-         "grappled",
-         "restrained"
-        ],
-        "inside": {
-         "exclude": true
-        },
-        "kind": "save",
-        "next": false,
-        "preview": {
-         "group": "ability checks and saving throws made to escape grappled or restrained",
-         "kind": "save"
-        }
-       },
-       "type": "advantage"
-      },
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
        "damage_types": [
         "bludgeoning",
         "piercing"
@@ -2458,32 +1871,6 @@
        "on": "",
        "origin": "model_options",
        "type": "temp_hp"
-      },
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-       "flat": 0,
-       "formula": "none",
-       "on": "saving throws against being knocked Prone",
-       "origin": "model_options",
-       "roll_target": {
-        "abilities": [],
-        "against": [
-         "prone"
-        ],
-        "kind": "save",
-        "next": false,
-        "preview": {
-         "group": "saving throws against being knocked prone",
-         "kind": "save"
-        }
-       },
-       "type": "advantage"
       },
       {
        "ability": "none",
@@ -2557,21 +1944,6 @@
        "on": "",
        "origin": "model_options",
        "type": "damage"
-      },
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "deferred": true,
-       "distance_ft": 10,
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_options",
-       "type": "zone"
       },
       {
        "duration": "one_minute",
@@ -2845,12 +2217,6 @@
    },
    "effects": [
     {
-     "condition": "prone",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:76",
-     "origin": "parser",
-     "type": "condition"
-    },
-    {
      "ability": "str",
      "applies_to": "creatures_in_area",
      "condition": "none",
@@ -2861,14 +2227,7 @@
      "flat": 0,
      "formula": "none",
      "on": "",
-     "on_fail": [
-      {
-       "condition": "prone",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:76",
-       "origin": "parser",
-       "type": "condition"
-      }
-     ],
+     "on_fail": [],
      "on_success": [],
      "origin": "model",
      "type": "save"

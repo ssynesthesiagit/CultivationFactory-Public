@@ -213,21 +213,7 @@
        "when": "before",
        "duration": "until_start_of_your_next_turn",
        "reuse_text": "it has Disadvantage on the first attack roll of that use",
-       "on_reuse": [
-        {
-         "roll_target": {
-          "kind": "attack",
-          "preview": {
-           "kind": "attack",
-           "group": "attack"
-          }
-         },
-         "type": "disadvantage",
-         "applies_to": "target",
-         "on": "the next attack roll",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:101"
-        }
-       ],
+       "on_reuse": [],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:101"
       }
      ],
@@ -471,7 +457,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "253b00de0fe9a046dbec0a8ebd8c78e48dcc13ae948a4039f88aaba8962ad262"
+   "text_sha256": "0c6867ec4d997f41af978d75d577f9d8c53b0d0ff3aef5c27960bcec0df24176"
   },
   "tianxia.talent.dark.eclipse_of_the_black_sun_midnight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -540,34 +526,6 @@
     "source": "printed_action_type"
    },
    "effects": [
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "forced_movement",
-       "frightened",
-       "prone"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saving throws against being pushed, pulled, knocked prone, disarmed, or frightened by non-secret effects"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throws against being pushed, pulled, knocked Prone, disarmed, or frightened by non-Secret effects",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:158",
-     "origin": "model_v2"
-    },
     {
      "type": "damage_modifier",
      "applies_to": "self",

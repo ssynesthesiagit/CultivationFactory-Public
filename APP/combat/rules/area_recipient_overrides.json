@@ -11,7 +11,7 @@
     },
     "TAL_IRON_FIST_THOUSAND_HAND_WAR_BODY": {
       "recipients": "everyone",
-      "reason": "The printed technique directs strikes to any number of creatures chosen by its user, including deliberately chosen allies. Automatic selection remains limited to perceived enemies."
+      "reason": "The printed emanation affects every creature other than its user, allies included."
     },
     "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#forbidden_silence_field": {
       "recipients": "everyone",

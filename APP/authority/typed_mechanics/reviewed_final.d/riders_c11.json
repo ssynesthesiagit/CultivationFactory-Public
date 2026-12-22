@@ -453,58 +453,6 @@
    },
    "text_sha256": "0833849d5cd9c2088058d53aee993cc1161b7ef446bc68e9ec49178231ff3cda"
   },
-  "TAL_SOUND_STONE_BELL_PROPAGATION": {
-   "schema": "TianxiaFoundry.TypedMechanic.v1",
-   "mechanic_id": "TAL_SOUND_STONE_BELL_PROPAGATION",
-   "kind": "talent",
-   "name": "Stone-Bell Propagation",
-   "aspect_id": "tianxia.aspect.sound",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
-    "line": 74,
-    "end_line": 74,
-    "file_sha256": "68109358651972f99eaf4a656be69aeb61adc09bcd0220a13a833b98775e596c",
-    "text_sha256": "dac14320943502cc0cc8fd8665a8b0a4a6876e47d547c94c8dec5143f021e6b5"
-   },
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "header_economy": false,
-   "cost": [],
-   "use_limit": null,
-   "range": null,
-   "area": null,
-   "target": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "effects": [],
-   "coverage": "RIDERS_ONLY",
-   "provenance": {
-    "method": "typed-mechanics-parser.v1"
-   },
-   "typing_status": "model_v2_unchecked",
-   "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_aspect_technique",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "Sound",
-    "precondition": "against a target touching the same continuous surface, structure, bridge, wall, floor, pillar, chain, or bell network as you",
-    "add_range_ft": 30,
-    "effects": []
-   },
-   "text_sha256": "dac14320943502cc0cc8fd8665a8b0a4a6876e47d547c94c8dec5143f021e6b5"
-  },
   "tianxia.talent.space.folded_reach_bonus_action_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.space.folded_reach_bonus_action_1_cp",
@@ -965,15 +913,6 @@
            "menu": "spear_pinned_heaven",
            "option": "Spear Intent",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
-          },
-          {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "distance_ft": 30,
-           "direction": "away",
-           "menu": "spear_pinned_heaven",
-           "option": "Pushed 30 Feet",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
           }
          ],
          "on_success": [
@@ -1046,16 +985,6 @@
            },
            "menu": "spear_pinned_heaven",
            "option": "Spear Intent",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
-           "menu_success": true
-          },
-          {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "distance_ft": 30,
-           "direction": "away",
-           "menu": "spear_pinned_heaven",
-           "option": "Pushed 30 Feet",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
            "menu_success": true
           }
@@ -1206,15 +1135,6 @@
            "menu": "spear_pinned_heaven",
            "option": "Spear Intent",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
-          },
-          {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "distance_ft": 30,
-           "direction": "away",
-           "menu": "spear_pinned_heaven",
-           "option": "Pushed 30 Feet",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
           }
          ],
          "on_success": [
@@ -1287,16 +1207,6 @@
            },
            "menu": "spear_pinned_heaven",
            "option": "Spear Intent",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
-           "menu_success": true
-          },
-          {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "distance_ft": 30,
-           "direction": "away",
-           "menu": "spear_pinned_heaven",
-           "option": "Pushed 30 Feet",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
            "menu_success": true
           }

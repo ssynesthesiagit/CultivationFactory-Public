@@ -20,7 +20,6 @@ FLOOD = 'tianxia.talent.water.sovereign_oceanic_cataclysms#flood_the_battlefield
 COURT = 'tianxia.talent.water.court_of_the_endless_tide_domain'
 FOE_START = {'x': 4, 'y': 3}
 
-SOAKED = 'condition:typed.mark.soaked.'
 PRESSURE = 'condition:typed.mark.drowning_pressure.'
 RECIPIENTS = 'choice:needle.area_recipients'
 
@@ -62,24 +61,20 @@ def area_candidate(combat, mid, name):
 
 
 @pytest.mark.parametrize('fails', [True, False], ids=['failure', 'success'])
-def test_tsunami_failure_suffers_drowning_pressure(tmp_path, fails):
-    """Heaven-Falling Tsunami: only a failed save inflicts Drowning Pressure.
-
-    Printed: "On a failed save ... suffers Drowning Pressure until the end of its
-    next turn. On a successful save, it takes half damage, is pushed 15 feet, and
-    becomes Soaked." Both branches leave the creature Soaked; only the failure adds
-    the pressure that used to be rider text.
-    """
+def test_tsunami_sweeps_and_fells_only_on_a_failed_save(tmp_path, fails):
+    """Heaven-Falling Tsunami (Bible 79_water.md): 13d10 Bludgeoning and Cold, half on a success; a failure also sweeps the
+    creature 40 feet and knocks it Prone."""
     combat, table, mid = fixture(tmp_path, [TSUNAMI], foe_position=FOE_START,
                                  bundle_transform=forced_save(fails))
-    settle(table, mid, area_candidate(combat, mid, 'Heaven-Falling Tsunami: 120-foot line, 30 feet wide').candidate_id,
-           {RECIPIENTS: [FOE]})
+    before = reload(tmp_path, mid).state.actors[FOE]
+    settle(table, mid, area_candidate(combat, mid, 'Heaven-Falling Tsunami').candidate_id)
     engine = reload(tmp_path, mid)
+    foe = engine.state.actors[FOE]
 
-    assert rolled(engine, FOE), 'the chosen recipient must make a Strength save'
-    assert has(engine, FOE, SOAKED), 'both printed branches make the victim Soaked'
-    assert has(engine, FOE, PRESSURE) is fails, \
-        'Drowning Pressure belongs to the failed save only'
+    assert len(rolled(engine, FOE)) == 1
+    assert foe.current_hp < before.current_hp
+    assert has(engine, FOE, 'condition:typed.prone') is fails
+    assert (foe.position != before.position) is fails
 
 
 @pytest.mark.parametrize('fails', [True, False], ids=['failure', 'success'])

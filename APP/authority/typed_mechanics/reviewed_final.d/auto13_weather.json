@@ -177,13 +177,6 @@
      "type": "resistance"
     },
     {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
-     "on": "saves against cold weather hazards",
-     "origin": "parser",
-     "roll_target": null,
-     "type": "advantage"
-    },
-    {
      "damage_types": [
       "necrotic"
      ],
@@ -266,21 +259,6 @@
         "on": "",
         "origin": "model_options",
         "type": "resistance"
-       },
-       {
-        "ability": "none",
-        "applies_to": "self",
-        "condition": "none",
-        "damage_types": [],
-        "distance_ft": 0,
-        "duration": "special",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
-        "flat": 0,
-        "formula": "none",
-        "on": "saves against cold weather hazards",
-        "origin": "model_options",
-        "roll_target": null,
-        "type": "advantage"
        }
       ],
       "label": "Heat"
@@ -302,21 +280,6 @@
         "on": "",
         "origin": "model_options",
         "type": "resistance"
-       },
-       {
-        "ability": "none",
-        "applies_to": "self",
-        "condition": "none",
-        "damage_types": [],
-        "distance_ft": 0,
-        "duration": "special",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
-        "flat": 0,
-        "formula": "none",
-        "on": "saves against dehydration",
-        "origin": "model_options",
-        "roll_target": null,
-        "type": "advantage"
        }
       ],
       "label": "Dry"

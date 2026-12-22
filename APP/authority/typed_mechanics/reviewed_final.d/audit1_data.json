@@ -15,30 +15,19 @@
      "damage_types": [
       "bludgeoning",
       "piercing",
-      "slashing"
+      "slashing",
+      "poison",
+      "lightning"
      ],
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:90"
     },
     {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [],
-      "abilities": [
-       "STR",
-       "CON"
-      ],
-      "preview": {
-       "kind": "save",
-       "group": "strength and constitution saving throws"
-      }
-     },
-     "type": "advantage",
+     "type": "ac_bonus",
      "applies_to": "self",
-     "on": "strength and constitution saving throws",
+     "flat": 4,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:90"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:93"
     }
    ],
    "modifier": null,
@@ -75,63 +64,7 @@
     "size_ft": null,
     "text": "a number of 5-foot spaces equal to your Proficiency Bonus + your Earth key ability modifier"
    },
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "creatures_in_area",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:63",
-     "flat": 0,
-     "formula": "none",
-     "on": "Wisdom (Survival) checks made to follow those tracks",
-     "origin": "model_v2",
-     "roll_target": {
-      "checks": [
-       "Survival"
-      ],
-      "inside": {
-       "exclude": true
-      },
-      "kind": "check",
-      "preview": {
-       "group": "wisdom (survival) checks made to follow those tracks",
-       "kind": "check"
-      }
-     },
-     "type": "disadvantage"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:63",
-     "flat": 0,
-     "formula": "none",
-     "on": "Wisdom (Survival) or Intelligence (Investigation) checks made to study those signs",
-     "origin": "model_v2",
-     "roll_target": {
-      "checks": [
-       "Investigation",
-       "Survival"
-      ],
-      "inside": {
-       "exclude": true
-      },
-      "kind": "check",
-      "preview": {
-       "group": "wisdom (survival) or intelligence (investigation) checks made to study those signs",
-       "kind": "check"
-      }
-     },
-     "type": "advantage"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,

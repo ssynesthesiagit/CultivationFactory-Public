@@ -311,14 +311,7 @@
      ],
      "melee_ruin": true,
      "name": "Fourth Ruin Form",
-     "on_end": [
-      {
-       "applies_to": "self",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:91",
-       "type": "healing_reduction"
-      }
-     ],
+     "on_end": [],
      "rounds": 10,
      "type": "stance"
     },
@@ -338,34 +331,6 @@
       }
      ],
      "type": "rider_damage_state"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:91",
-     "flat": 0,
-     "formula": "none",
-     "on": "saving throws against being Grappled, Restrained, or Paralyzed",
-     "origin": "model_v2",
-     "roll_target": {
-      "abilities": [],
-      "against": [
-       "grappled",
-       "paralyzed",
-       "restrained"
-      ],
-      "kind": "save",
-      "next": false,
-      "preview": {
-       "group": "saving throws against being grappled, restrained, or paralyzed",
-       "kind": "save"
-      }
-     },
-     "type": "advantage"
     }
    ],
    "modifier": null,

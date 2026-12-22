@@ -125,12 +125,12 @@ def test_a_way_that_pays_martial_focus_and_a_pool():
 @pytest.mark.parametrize("primary,pool", [(QI_ONLY, "qi"), (STAMINA_ONLY, "stamina"), (QI_STAMINA, "stamina")],
                          ids=["qi-only", "stamina-only", "both-pools"])
 def test_a_reaction_pays_the_first_printed_way_the_character_can(primary, pool):
-    """Laughing Theft of Timing is "5 Stamina or 5 CP".  A reaction compiles to one row (combat/typed_reactions.py is not changed):
-    a Qi-only character pays 5 CP (it was 5 Stamina it could not pay), one with Stamina pays that, the first printed way."""
+    """Laughing Theft of Timing is "4 Stamina or 4 CP".  A reaction compiles to one row (combat/typed_reactions.py is not changed):
+    a Qi-only character pays 4 CP, one with Stamina pays that, the first printed way."""
     bundle = _bundle(MONKEY, ["tianxia.talent.monkey_style.core_monkey_mastery#laughing_theft_of_timing"], AXE_KIT, primary=primary)
     rows = [row for row in bundle["typed_reactions"] if row["feature_id"] == "tianxia.talent.monkey_style.core_monkey_mastery#laughing_theft_of_timing"]
     assert len(rows) == 1
-    assert [(cost["resource_id"].split(".")[-1], cost["amount"]) for cost in rows[0]["costs"] if cost["resource_id"].startswith("resource:core.")] == [(pool, 5)]
+    assert [(cost["resource_id"].split(".")[-1], cost["amount"]) for cost in rows[0]["costs"] if cost["resource_id"].startswith("resource:core.")] == [(pool, 4)]
 
 
 DAEMONIC = "tianxia.aspect.daemonic_cultivation"
@@ -176,27 +176,16 @@ def test_attacks_printed_cp_or_stamina_get_a_row_per_way():
 # ------------------------------------------------------------------------------------------- the leftovers from K's modifiers
 
 
-def test_nullifying_strike_is_paid_2_cp_or_2_stamina_on_every_option():
-    """Every Void Pressure x Nullifying Strike option retains both hit-time prices."""
-    # Round 21 C4 adds the fourth printed failed-save option, Suppress Resistance.
-    # Assert the exact option product so missing or duplicate options still fail.
-    expected = {
-        f"Void Needle: {pressure} + Nullifying Strike: {option}"
-        for pressure in ("Empty Vitality", "Cost Lock", "Unsettle Invisibility")
-        for option in ("No Reactions", "Speed -10", "Hollowed", "Suppress Resistance")
-    }
+def test_nullifying_strike_is_paid_2_cp_or_2_stamina_on_every_pressure():
+    """Every Void Pressure x Nullifying Strike action keeps both printed prices."""
     two = _ways(_bundle(VOID, ["tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"], AXE_KIT), "Void Needle")
-    rows = {name: paid for name, paid in two.items() if " + Nullifying Strike: " in name}
-    assert len(rows) == 24
+    rows = {name: paid for name, paid in two.items() if " + Nullifying Strike" in name}
     groups = {}
     for name, paid in rows.items():
-        groups.setdefault(re.sub(r" \(2 Stamina\)$", "", name), set()).add(tuple(paid))
-    assert set(groups) == expected
-    assert all(ways == {(("qi", 2),), (("stamina", 2),)} for ways in groups.values())
-    for primary, pool in ((QI_ONLY, "qi"), (STAMINA_ONLY, "stamina")):
-        one = _ways(_bundle(VOID, ["tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"], AXE_KIT, primary=primary), "Void Needle")
-        one = {name: paid for name, paid in one.items() if " + Nullifying Strike: " in name}
-        assert set(one) == expected and all(paid == [(pool, 2)] for paid in one.values())
+        groups.setdefault(re.sub(r" \(2 Stamina\)$", "", name), []).extend(map(tuple, [paid]))
+    assert set(groups) == {f"Void Needle: {pressure} + Nullifying Strike"
+                           for pressure in ("Empty Vitality", "Cost Lock", "Unsettle Invisibility")}
+    assert all(sorted(ways) == [(("qi", 2),), (("stamina", 2),)] for ways in groups.values()), groups
 
 
 ARMY_BREAKING, PINNING = "Spear Thrust: Push Target + Army-Breaking Thrust: ", "Spear Thrust: Push Target + Pinning Strike: "

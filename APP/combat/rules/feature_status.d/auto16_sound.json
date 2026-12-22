@@ -25,7 +25,7 @@
   "TAL_SOUND_CARRYING_BELL": {
    "status": "build"
   },
-  "TAL_SOUND_BELL_OF_CLARITY": {
+  "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#bell_of_clarity": {
    "status": "table"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#bell_that_breaks_the_formation": {
@@ -43,16 +43,16 @@
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence": {
    "status": "table"
   },
-  "TAL_SOUND_ECHO_DECOY": {
+  "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#echo_decoy": {
    "status": "table"
   },
-  "TAL_SOUND_STEAL_VOICE": {
+  "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#steal_voice": {
    "status": "table"
   },
   "tianxia.talent.sound.tremor_listening_silent_step_between_notes#silent_step_between_notes": {
    "status": "table"
   },
-  "TAL_SOUND_STONE_BELL_PROPAGATION": {
+  "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#stone_bell_propagation": {
    "status": "table"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note": {

@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#afterimage_sway": {
-   "text_sha256": "eec36854d88a3deacc7b49624edb9ea5e415dd849507485c8844826f27ce500e",
+   "text_sha256": "c7ad56ca0cd317b2fa178a9e0df15d7ea090895443aacb3bc58711147c2815d2",
    "modifier": null,
    "effects": [],
    "activation": {

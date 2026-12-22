@@ -339,14 +339,7 @@
      "ability": "str",
      "dc": "technique_save_dc",
      "on_fail": [],
-     "on_success": [
-      {
-       "type": "speed",
-       "amount": -10,
-       "halved": false,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:80"
-      }
-     ],
+     "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:80",
      "origin": "parser"
     },
@@ -355,14 +348,7 @@
      "ability": "str",
      "dc": "technique_save_dc",
      "on_fail": [],
-     "on_success": [
-      {
-       "type": "speed",
-       "amount": -10,
-       "halved": false,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:80"
-      }
-     ],
+     "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:80",
      "origin": "parser"
     }
@@ -1067,7 +1053,7 @@
     "line": 72,
     "end_line": 72,
     "file_sha256": "6f911d0bd12d47749bf87205e516d478dcabc0b0fe1422339a7232b6794018c5",
-    "text_sha256": "df67893a83d558084a4d43ac4bd53be32fc6413361c12727e366ad89888bc9df"
+    "text_sha256": "9f53eb30890688f2c8dc1791e4ed9fc2136174e62ed3ff3b2e7c145ba8884a21"
    },
    "activation": {
     "economy": "action",
@@ -1167,7 +1153,7 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:72"
     }
    ],
-   "text_sha256": "0f90f558b458ffd4dae94af11795e8a298d6d4d7e56868b5ac4ed9a26824c988",
+   "text_sha256": "9f53eb30890688f2c8dc1791e4ed9fc2136174e62ed3ff3b2e7c145ba8884a21",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#singularity_seed": {
@@ -1772,90 +1758,6 @@
    ],
    "text_sha256": "a2ca965399841834fc5f4bfc1cf65fc1cdd88403590e376cdb91f43371edc8b3"
   },
-  "tianxia.talent.stars.star_soul_guidance": {
-   "schema": "TianxiaFoundry.TypedMechanic.v1",
-   "mechanic_id": "tianxia.talent.stars.star_soul_guidance",
-   "kind": "talent",
-   "name": "Star-Soul Guidance",
-   "aspect_id": "tianxia.aspect.stars",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
-    "line": 80,
-    "file_sha256": "4230de20c982adeff16f4510268501bfb98b8029704e1e4bf34b1e3d7e5a6e47",
-    "text_sha256": "aa584cea18cff460b7ddd33cfb614a9fa07f7484a03d39f027aceeafa2ecc694"
-   },
-   "activation": {
-    "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "header_economy": true,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 3,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "range": null,
-   "area": null,
-   "target": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "effects": [
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throw",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:80",
-     "origin": "model_v2"
-    }
-   ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_save",
-    "when": "failed_save",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 3,
-    "effects": [
-     {
-      "roll_target": null,
-      "type": "advantage",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "the failed saving throw",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:80",
-      "origin": "model_v2"
-     }
-    ]
-   },
-   "text_sha256": "aa584cea18cff460b7ddd33cfb614a9fa07f7484a03d39f027aceeafa2ecc694"
-  },
   "tianxia.talent.stars.star_needle_aim_bonus_action_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.stars.star_needle_aim_bonus_action_1_cp",
@@ -2139,6 +2041,8 @@
    "effects": [
     {
      "type": "healing_reduction",
+     "next": true,
+     "includes_temp_hp": true,
      "applies_to": "target",
      "duration": "until_start_of_your_next_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:53",
@@ -3098,6 +3002,7 @@
      "distance_ft": 20,
      "on": "",
      "duration": "concentration",
+     "obscured": "light",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:92",
      "origin": "model_v2"
     }
@@ -3699,7 +3604,7 @@
     "line": 80,
     "end_line": 80,
     "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e",
-    "text_sha256": "ba05bfd45f9d08237eeea070a3a9d153b82c111d76e6a362c44a2e606c99b3eb"
+    "text_sha256": "24cc7177cdcc98cc18bae51a321e9c9c51ae8df1425e921706540386aec44a78"
    },
    "activation": {
     "economy": "passive",
@@ -3718,23 +3623,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "the rerolled missed weapon attack",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:80",
-     "origin": "model"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -3748,62 +3637,7 @@
     "martial_focus": true,
     "effects": []
    },
-   "text_sha256": "1729c374bbf6f6ba057cfdeb57fe44ba638dbd94f3d9e762479e0d919cf1fe69",
-   "automation_coverage": "FULL"
-  },
-  "TAL_BERSERKER_ADVANCING_CARNAGE": {
-   "schema": "TianxiaFoundry.TypedMechanic.v1",
-   "mechanic_id": "TAL_BERSERKER_ADVANCING_CARNAGE",
-   "kind": "talent",
-   "name": "Advancing Carnage",
-   "aspect_id": "tianxia.aspect.berserker",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
-    "line": 82,
-    "end_line": 82,
-    "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e",
-    "text_sha256": "647cd5de37df40fe77543a1a8f8c54b8e1636bd3aec9cf32f981db0647db5e16"
-   },
-   "activation": {
-    "economy": "passive",
-    "trigger": "When you score a critical hit with a melee weapon or reduce a creature to 0 HP with a melee weapon",
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "header_economy": false,
-   "cost": [],
-   "use_limit": null,
-   "range": null,
-   "area": null,
-   "target": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "effects": [
-    {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [],
-     "on_miss": [],
-     "origin": "model_v2"
-    }
-   ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "with a melee weapon; score a critical hit or reduce a creature to 0 HP",
-    "effects": []
-   },
-   "text_sha256": "647cd5de37df40fe77543a1a8f8c54b8e1636bd3aec9cf32f981db0647db5e16",
+   "text_sha256": "24cc7177cdcc98cc18bae51a321e9c9c51ae8df1425e921706540386aec44a78",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.berserker.savage_focus_sanguine_invigoration#savage": {

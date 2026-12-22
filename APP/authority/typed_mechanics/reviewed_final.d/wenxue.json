@@ -512,11 +512,6 @@
           "type": "deny_temp_hp",
           "applies_to": "target",
           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:67"
-         },
-         {
-          "type": "healing_reduction",
-          "applies_to": "target",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:67"
          }
         ],
         "on_success": [
@@ -552,7 +547,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.core_solar_exorcism_arts#dawn_cleansing_wave": {
-   "text_sha256": "5a1b9f08e5a94ff5a48d2739ae312daa4b380efa764a97851eefada6a0766be0",
+   "text_sha256": "f18baaa0ab7e704ab05114785324b72f1d316fe1754c206b873c2abd5b1cb93c",
    "effects": [
     {
      "type": "healing",
@@ -621,11 +616,6 @@
        "damage_types": [
         "radiant"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
-      },
-      {
-       "type": "healing_reduction",
-       "applies_to": "target",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
       },
       {
@@ -821,7 +811,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.core_solar_exorcism_arts#scour_the_unclean": {
-   "text_sha256": "5a1b9f08e5a94ff5a48d2739ae312daa4b380efa764a97851eefada6a0766be0",
+   "text_sha256": "58f8df175c5c02be6e5c5cc29b0775417148bfb325cdc639a458bf25cab6ff90",
    "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -840,16 +830,7 @@
       "applies_to": "target",
       "ability": "con",
       "dc": "technique_save_dc",
-      "on_fail": [
-       {
-        "type": "healing_reduction",
-        "applies_to": "target",
-        "duration": {
-         "kind": "until_end_of_your_next_turn"
-        },
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:92"
-       }
-      ],
+      "on_fail": [],
       "on_success": [],
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:92"
      }
@@ -891,63 +872,6 @@
     [
      {
       "amount": 4,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
-  },
-  "tianxia.talent.radiance.heaven_reading_dawnbeam": {
-   "text_sha256": "6718748fbb6decdbd19fbfc402edbf5fa1c92b422b27ff6238d21c283fa99b00",
-   "effects": [
-    {
-     "type": "aspect_check",
-     "harmful": true,
-     "applies_to": "target",
-     "name": "Cultivation Check",
-     "dc_of": "target_save_dc",
-     "on_success": [
-      {
-       "type": "gm",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:94"
-      }
-     ],
-     "on_failure": [
-      {
-       "type": "gm",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:94"
-      },
-      {
-       "type": "mark",
-       "mark": "Dawnmark",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:94"
-      }
-     ]
-    }
-   ],
-   "activation": {
-    "economy": "action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
-   },
-   "range": {
-    "feet": 120,
-    "kind": "feet"
-   },
-   "cost": [
-    [
-     {
-      "amount": 5,
       "amount_formula": null,
       "resource": "cp"
      }
@@ -1094,47 +1018,6 @@
     "kind": "instant"
    }
   },
-  "tianxia.talent.radiance.consecrated_recovery": {
-   "text_sha256": "be914f68b1b25e0f9719f5d8b1c1cd3aecb77e5ed1e8874c352d5d85e3aed812",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "Radiance",
-    "precondition": "a Radiance talent to end, suppress, or grant a saving throw",
-    "targets": [
-     "Mercy of Morning: End Fear Response",
-     "Mercy of Morning: Advantage vs Charm",
-     "Consecrated Boundary",
-     "Dawn-Cleansing Wave"
-    ],
-    "effects": [
-     {
-      "type": "temp_hp",
-      "applies_to": "ally",
-      "formula": "double_pb",
-      "flat": 0,
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:96"
-     }
-    ]
-   },
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "modifies": null,
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
-  },
   "tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp": {
    "text_sha256": "bcab50cbcd09fe2b4798883d61bab11709876f3f0fd29e2e9446be9e5333c3cb",
    "effects": [
@@ -1262,20 +1145,9 @@
            "damage_types": [
             "radiant"
            ]
-          },
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
-         "on_success": [
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
-          }
-         ]
+         "on_success": []
         }
        ]
       }

@@ -1,52 +1,6 @@
 {
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
-  "TAL_SOUND_BELL_OF_CLARITY": {
-   "text_sha256": "7ba41f35552b40ac505a7a9aae7fa7006233833d5d989dd7e52a8eddba766888",
-   "activation": {
-    "economy": "action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 3,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "range": {
-    "kind": "feet",
-    "feet": 30
-   },
-   "area": null,
-   "target": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "options": null,
-   "effects": [
-    {
-     "type": "repeat_save",
-     "applies_to": "target",
-     "conditions": [
-      "charmed",
-      "frightened",
-      "deafened"
-     ],
-     "count": "pb",
-     "choose_targets": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:70"
-    }
-   ],
-   "modifier": null
-  },
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze": {
    "text_sha256": "50f90eea524318e04935301e2be077a8faaae296cd17a3cdd5c882f0b47697a4",
    "effects": [

@@ -8,7 +8,7 @@ from factory_authoring.path_access import blocked, can_learn
 
 BODY, QI = "tianxia.path.body_refining", "tianxia.path.qi_cultivation"
 MECHANICS = json.loads((Path(__file__).resolve().parents[1] / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text())["mechanics"]
-LAVA_SPIT = next(key for key, row in MECHANICS.items() if row["name"] == "Lava Spit")
+ERUPTION = next(key for key, row in MECHANICS.items() if row["name"] == "Volcanic Eruption")
 
 
 def test_a_aspect_its_path_is_not_listed_for_is_closed():
@@ -19,15 +19,15 @@ def test_a_aspect_its_path_is_not_listed_for_is_closed():
 
 
 def test_body_refining_does_not_project_qi_without_an_exception():
-    assert "projects Qi" in blocked(LAVA_SPIT, [BODY])
-    assert blocked(LAVA_SPIT, [QI]) is None and blocked(LAVA_SPIT, [BODY, QI]) is None
+    assert "projects Qi" in blocked(ERUPTION, [BODY])
+    assert blocked(ERUPTION, [QI]) is None and blocked(ERUPTION, [BODY, QI]) is None
     assert blocked("TAL_AXES_HEWING_STRIKE", [BODY]) is None  # a weapon attack
 
 
 def test_the_builder_drops_what_the_path_cannot_take_but_never_strands_a_menu():
     committed = {"by_slot": {"path_choice": [BODY]}}
-    options = [_Candidate((LAVA_SPIT,), "Lava Spit"), _Candidate(("TAL_AXES_HEWING_STRIKE",), "Hewing Strike")]
+    options = [_Candidate((ERUPTION,), "Volcanic Eruption"), _Candidate(("TAL_AXES_HEWING_STRIKE",), "Hewing Strike")]
     assert [c.cue for c in _path_legal({}, {}, committed, "ordinary_talent", options, 1)] == ["Hewing Strike"]
-    only = [_Candidate((LAVA_SPIT,), "Lava Spit")]
+    only = [_Candidate((ERUPTION,), "Volcanic Eruption")]
     assert _path_legal({}, {}, committed, "ordinary_talent", only, 1) == only  # nothing else to take: left as it was
     assert _path_legal({}, {}, {"by_slot": {}}, "ordinary_talent", options, 1) == options  # no Path chosen yet

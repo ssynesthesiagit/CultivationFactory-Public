@@ -4,22 +4,7 @@
  "mechanics": {
   "tianxia.talent.air.feather_fall_breath_sky_step": {
    "text_sha256": "d048c3f68da43e17145ebf024277a7dd26957a8eeffc56ce84447cc6066d2ecc",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 30,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:71",
-     "flat": -30,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "movement"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,

@@ -17,9 +17,10 @@ def _commit(table, match_id, source, target=None):
                if target is None or target in o["target_ids"]]
     assert options, f"no table action for {source} against {target}; actions={menu['actions']}"
     options.sort(key=lambda o: -(o.get("expected_damage") or 0))
+    candidate = options[0]["candidate_id"]
     answers = []
     for _ in range(20):
-        result = table.act(match_id, options[0]["candidate_id"], menu["decision_id"],
+        result = table.act(match_id, candidate, menu["decision_id"],
                            menu["state_version"], state["last_sequence"], answers)
         if result["status"] == "COMMITTED":
             return result
@@ -44,8 +45,8 @@ def _end_turn(table, match_id):
 def test_stunned_keeps_speed_and_movement_in_a_saved_table(tmp_path):
     condition = all_conditions()["stunned"]
     assert "Its Speed is 0" not in condition["mechanics"]
-    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp"])
-    _commit(table, mid, "tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp", RIGHT)
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.metal.core_metal_supremacy#dissonant_bell_break"])
+    _commit(table, mid, "tianxia.talent.metal.core_metal_supremacy#dissonant_bell_break")
     for _ in range(12):
         if table.state(mid)["menu"]["actor_id"] == RIGHT:
             break

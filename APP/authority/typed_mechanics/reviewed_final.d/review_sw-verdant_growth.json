@@ -125,19 +125,6 @@
      "duration": {
       "kind": "until_end_of_your_next_turn"
      }
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "cl",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120"
     }
    ],
    "activation": {
@@ -900,22 +887,6 @@
        "condition": "void_prison",
        "duration": "concentration",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:86"
-      },
-      {
-       "type": "bound_object",
-       "kind": "prison",
-       "name": "Void Prison",
-       "material": "void",
-       "ac": "15",
-       "hp": "10*pb",
-       "resist": [
-        "FORCE",
-        "NECROTIC"
-       ],
-       "guards": [
-        "void_prison"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:86"
       }
      ],
      "on_success": [
@@ -1347,7 +1318,7 @@
          "type": "damage",
          "applies_to": "target",
          "dice": {
-          "count": 2,
+          "count": 1,
           "sides": 8
          },
          "dice_by_cl": [
@@ -1359,18 +1330,18 @@
           ],
           [
            5,
-           10,
+           9,
            2,
            8
           ],
           [
-           11,
-           16,
+           10,
+           14,
            3,
            8
           ],
           [
-           17,
+           15,
            20,
            4,
            8

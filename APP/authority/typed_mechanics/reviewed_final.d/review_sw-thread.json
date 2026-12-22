@@ -310,7 +310,7 @@
      "damage_types": [],
      "ability": "none",
      "condition": "none",
-     "distance_ft": 60,
+     "distance_ft": 120,
      "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:113",
@@ -554,32 +554,32 @@
        "bonus_formula": null,
        "count": 1,
        "count_formula": null,
-       "sides": 6
+       "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         4,
         1,
-        6
+        8
        ],
        [
         5,
         10,
         2,
-        6
+        8
        ],
        [
         11,
         16,
         3,
-        6
+        8
        ],
        [
         17,
         20,
         4,
-        6
+        8
        ]
       ],
       "distance_ft": 0,
@@ -1577,6 +1577,7 @@
           },
           {
            "type": "healing_reduction",
+           "amount": "none",
            "applies_to": "target",
            "duration": "until_start_of_your_next_turn",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:96"
@@ -1753,27 +1754,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:76",
-       "dice_by_cl": [
-        [
-         1,
-         10,
-         6,
-         8
-        ],
-        [
-         11,
-         16,
-         8,
-         8
-        ],
-        [
-         17,
-         20,
-         10,
-         8
-        ]
-       ]
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:76"
       },
       {
        "type": "reaction_denied",
@@ -1794,7 +1775,7 @@
        "type": "half_damage",
        "applies_to": "target",
        "dice": {
-        "count": 6,
+        "count": 10,
         "count_formula": null,
         "sides": 8,
         "bonus": null,
@@ -1808,27 +1789,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:76",
-       "dice_by_cl": [
-        [
-         1,
-         10,
-         6,
-         8
-        ],
-        [
-         11,
-         16,
-         8,
-         8
-        ],
-        [
-         17,
-         20,
-         10,
-         8
-        ]
-       ]
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:76"
       }
      ]
     },
@@ -1983,6 +1944,7 @@
       },
       {
        "type": "healing_reduction",
+       "amount": "none",
        "applies_to": "target",
        "duration": "until_end_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:108"
@@ -2118,6 +2080,7 @@
       },
       {
        "type": "healing_reduction",
+       "amount": "none",
        "applies_to": "target",
        "duration": "until_end_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:90"
@@ -2135,7 +2098,7 @@
        "type": "half_damage",
        "applies_to": "target",
        "dice": {
-        "count": 10,
+        "count": 12,
         "count_formula": null,
         "sides": 8,
         "bonus": null,
@@ -2153,6 +2116,7 @@
       },
       {
        "type": "healing_reduction",
+       "amount": "none",
        "applies_to": "target",
        "duration": "until_start_of_your_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:90"
@@ -2376,14 +2340,8 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
     },
     {
-     "type": "unmaking_max_hp_loss",
-     "amount": 20,
-     "applies_to": "self",
-     "until": "long_rest",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
-    },
-    {
      "type": "healing_reduction",
+     "amount": "none",
      "applies_to": "self",
      "duration": "until_end_of_your_next_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"

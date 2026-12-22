@@ -21,7 +21,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#refraction_of_the_obvious_blow": {
-   "text_sha256": "a880546b6b0bc452da74cd8a811b87b5b17c7845631ffce43397235e263f421d",
+   "text_sha256": "2357fcd41fc8fa9d16f0f2bf47f99b71b8d39ba04d7dbfef983feb40e475ce08",
    "effects": [],
    "modifier": {
     "effects": [],
@@ -84,7 +84,7 @@
    }
   },
   "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#ten_angle_refraction": {
-   "text_sha256": "8378762ad10cd0319f12aed497fc5970e7b52d0eb8e4c5859d981fd8ccc88fba",
+   "text_sha256": "b89180fe7ccf88aaea07a44d298c05b39e3bfad0816e12e841e934a711f9fcc7",
    "effects": [],
    "activation": {
     "economy": "passive",

@@ -109,8 +109,7 @@ _ON_HIT_DAMAGE = re.compile(
     r"^(?:Whenever|When) (?:you hit (?:(?:a creature|a target|an enemy) )?with (?:the|this) weapon|the weapon hits(?: a creature)?), "
     r"(?:it|the target|that creature|the attack) (?:takes|deals) an additional (\d+)d(\d+) (\w+) damage", re.I)
 # "... and cannot regain Hit Points until the start of your next turn" (Moonless-Yin Inscription, forged-worker
-# 2026-09-29): the same no-healing rider Unmaking's Execution already types (combat/unmaking.py); block_healing_reduction
-# (combat/typed_executor.py) reads the evidence text itself, so the clause is passed through verbatim.
+# 2026-09-29): the same no-healing rider Unmaking's Execution already types (combat/unmaking.py).
 _NO_HEAL_CLAUSE = re.compile(r"\b(?:and )?(?:it |the target )?(?:can'?t|cannot) regain hit points[^.]*\.?", re.I)
 # "... and its Speed is reduced by N feet until the start of your next turn" (Frost-Meridian Inscription): a real,
 # refreshed-per-hit Speed penalty (combat/typed_executor.py block_speed); the printed stacking cap beyond one hit's
@@ -158,7 +157,7 @@ def _enchantment_effects(enchantments: list[dict[str, Any]]) -> list[dict[str, A
             rest = re.sub(r"^(?:and|then)\s+", "", text[match.end():].lstrip(",. "), flags=re.I)
             heal_clause = _NO_HEAL_CLAUSE.search(rest)
             if heal_clause:
-                effects.append({"type": "healing_reduction", "applies_to": "target", "evidence": heal_clause.group(0).lstrip("and ")})
+                effects.append({"type": "healing_reduction", "applies_to": "target", "amount": "none", "evidence": heal_clause.group(0).lstrip("and ")})
                 rest = (rest[:heal_clause.start()] + rest[heal_clause.end():]).strip()
             speed_clause = _SPEED_CLAUSE.search(rest)
             if speed_clause:
@@ -803,6 +802,17 @@ def _printed_choices(mechanic: dict[str, Any]) -> set[str]:
     return choices
 
 
+def _headed_section(text: str, label: str | None) -> str | None:
+    """The printed lines under the heading that names this option ("##### Great Character of River"), if it has one."""
+    lines = text.splitlines()
+    for start, raw in enumerate(lines):
+        head = re.match(r"(#+)\s+(.*)", raw)
+        if label and head and head.group(2).strip().lower() == label.strip().lower():
+            end = next((at for at in range(start + 1, len(lines)) if re.match(r"#{1,%d}\s" % len(head.group(1)), lines[at])), len(lines))
+            return "\n".join(lines[start + 1:end])
+    return None
+
+
 def _gm_lines(riders: list[Any], mechanic: dict[str, Any], effects: list[Any], option_label: str | None = None) -> list[str]:
     """The GM-only lines worth showing (playtest 2026-09-29: the owner sees every one in the fight log, and the table marks
     an action "partial" when it has any). Leftover printed lines the typing already carries are dropped: stat lines
@@ -826,8 +836,9 @@ def _gm_lines(riders: list[Any], mechanic: dict[str, Any], effects: list[Any], o
         # FULL rows had no riders to lose, so they stay without GM lines.
         if mechanic.get("coverage") in ("CORE_WITH_RIDERS", "RIDERS_ONLY"):
             text = str(_rules_text().get(str(mechanic.get("mechanic_id") or "")) or "")
+            section = _headed_section(text, option_label)
             cleaned = []
-            for raw in text.splitlines():
+            for raw in (section or text).splitlines():
                 line = raw.strip()
                 if not line or line.startswith("#"):
                     continue
@@ -837,7 +848,8 @@ def _gm_lines(riders: list[Any], mechanic: dict[str, Any], effects: list[Any], o
                 if re.match(r"^(Action|Bonus Action|Reaction|Passive|Free Action|No Action)\b.*\|", line):
                     continue
                 cleaned.append(line)
-            riders = cleaned
+            # An option printed under its own heading is one instruction: its lines only make sense together.
+            riders = [" ".join(cleaned)] if section else cleaned
     kept = []
     for rider in riders or []:
         line = " ".join(str(rider).split())
@@ -2813,12 +2825,14 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
                 # unchanged (w4-roster 2026-09-28, Dust to Dust/Weight Shift: per-option riders stop every option of
                 # a "choose one" from repeating every other option's caveat).
                 option_riders = option.get("riders") if option.get("riders") is not None else mechanic.get("riders")
-                typed = {"effects": option_effects, "riders": _gm_lines(option_riders, mechanic, option_effects, str(option.get("label") or "")),
+                # An option with nothing typed is the GM's to resolve, however much of the other options the table does.
+                option_mechanic["coverage"] = mechanic.get("coverage") if option_effects else "RIDERS_ONLY"
+                typed = {"effects": option_effects, "riders": _gm_lines(option_riders, option_mechanic, option_effects, str(option.get("label") or "")),
                          "numbers": action_numbers,
                          "weapon": None, "duration": mechanic.get("duration") or {"kind": "instant"},
                          "area": _aimed_area(option_mechanic, source_numbers.get("cl")),
                          "range_ft": range_ft, "source": mechanic_id, "typing_status": mechanic.get("typing_status"),
-                         "coverage": mechanic.get("coverage"), "option_of": mechanic_id, "option_label": str(option.get("label") or ""),
+                         "coverage": option_mechanic["coverage"], "option_of": mechanic_id, "option_label": str(option.get("label") or ""),
                          "aspect": mechanic.get("aspect_id"),
                          # A printed "Prerequisite: CL N+" gate, enforced at admission by activation_requirements.
                          **({"min_cl": int(mechanic["min_cl"])} if mechanic.get("min_cl") else {}),
@@ -4471,8 +4485,11 @@ def _zone_abilities(actions: list[ActionDefinition], mechanics: dict[str, Any], 
             for linked_id, (linked, linked_text, ground) in ground_by_id.items():
                 if linked_id == (typed.get("source") or ""):
                     continue
-                if ground and re.search(rf"\b{re.escape(name)}\b", linked_text, re.I) and re.search(r"difficult terrain|rubble|crater", ground["sentence"], re.I):
-                    spec = {**spec, "difficult": spec.get("difficult") or ("hostile" if ground["hostile"] else "all"),
+                change = linked.get("modifier") or {}
+                stated = None if change.get("optional") or name not in (change.get("targets") or []) else next(
+                    (effect["difficult"] for effect in change.get("effects") or [] if effect.get("type") == "zone" and effect.get("difficult")), None)
+                if stated or ground and re.search(rf"\b{re.escape(name)}\b", linked_text, re.I) and re.search(r"difficult terrain|rubble|crater", ground["sentence"], re.I):
+                    spec = {**spec, "difficult": spec.get("difficult") or stated or ("hostile" if ground["hostile"] else "all"),
                             "modified_by": [*spec.get("modified_by", []), linked.get("name")]}
                     barred = _barred_actions(_rules_text().get(linked_id) or linked_text)  # the printed text: a reviewed typing may drop the rider
                     if barred:  # Thick Darkness: "Creatures inside ... cannot take the Dash or Disengage actions"
@@ -4962,6 +4979,11 @@ def _zone_shapes(name: str, family: str, mechanics: dict[str, Any], owned: list[
         # Darkness have Disadvantage": creatures_in_area), so a talent named for this area with such an effect is one too.
         if named and any(isinstance(effect, dict) and effect.get("applies_to") == "creatures_in_area" for effect in linked.get("effects") or []):
             tagged = True
+        # A reviewed shape may state distinct recipient scopes and moments, and names the area it belongs to.
+        explicit = [effect["shape_spec"] for effect in linked.get("effects") or []
+                    if effect.get("type") == "zone" and isinstance(effect.get("shape_spec"), dict)]
+        if any(spec.get("zone") == family for spec in explicit):
+            tagged = True
         if not tagged and not named and not pattern.search(trigger_text):
             continue
         if "Augment" in tags:
@@ -4995,11 +5017,8 @@ def _zone_shapes(name: str, family: str, mechanics: dict[str, Any], owned: list[
                              "costs": [list(cost) for cost in _talent_costs(linked_id, linked, row, cost_of, pool)],
                              **({"inside_text": clauses} if clauses else {}),
                              **({"obscured": veil} if veil else {}), **({"move_through": through} if through else {})}
-        # A reviewed shape may state distinct recipient scopes and moments. Keep
-        # the talent's compiled name/cost; snapshot its explicit runtime contract
+        # Keep the talent's compiled name/cost; snapshot its explicit runtime contract
         # instead of inferring one trigger from several unrelated prose clauses.
-        explicit = [effect["shape_spec"] for effect in linked.get("effects") or []
-                    if effect.get("type") == "zone" and isinstance(effect.get("shape_spec"), dict)]
         if len(explicit) == 1:
             for key in ("triggers", "inside", "obscured"):
                 if key in explicit[0]:
@@ -5685,7 +5704,8 @@ def _fold_zone_record_fields(effects: list[dict[str, Any]], added: list[dict[str
     Returns ``(tree, rows)``: ``tree`` is a copy of ``effects`` carrying the folded fields, and ``rows``
     is what is still to add. The ability's own effects are never written, so owning a modifier cannot
     change the plain ability (review ZONEFIELD1F1R fix 1). Other keys on the folded row (triggers,
-    inside, terrain, difficult...) go onto that zone where it does not already state them.
+    inside, terrain, difficult...) go onto that zone where it does not already state them; how thickly it
+    obscures is replaced (Dense Veil thickens the light Smoke Veil).
     """
     tree = copy.deepcopy(effects)
     existing = next((row for row in _walk(tree) if isinstance(row, dict) and row.get("type") == "zone"), None)
@@ -5701,7 +5721,7 @@ def _fold_zone_record_fields(effects: list[dict[str, Any]], added: list[dict[str
                 continue
             if key == "visual" and isinstance(existing.get("visual"), dict):
                 existing["visual"] = {**existing["visual"], **copy.deepcopy(value)}
-            elif key in _ZONE_RECORD_KEYS:
+            elif key in _ZONE_RECORD_KEYS or key == "obscured":
                 existing[key] = copy.deepcopy(value)
             else:
                 existing.setdefault(key, copy.deepcopy(value))

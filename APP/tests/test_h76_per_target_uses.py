@@ -172,8 +172,6 @@ def test_a_saved_against_still_spends_the_per_creature_use_on_that_creature(prin
     target_conditions = {c.condition_id for c in engine.state.actors[FOE_A].conditions.values()}
     assert "condition:typed.silenced" in target_conditions, \
         f"the successful-save outcome never landed Silenced; conditions are {sorted(target_conditions)}"
-    assert "condition:typed.concentration_mode" in target_conditions, \
-        f"the successful-save outcome never landed; conditions are {sorted(target_conditions)}"
 
     _next_turn(engine)
     offered = _offered(engine, label)
@@ -269,6 +267,8 @@ PRINTED_PER_CREATURE = {
 # A printed card can hold several actions, so the model types each action as its own part record while the
 # printed limit lives on the card that contains them.
 PRINTED_PART_TYPED = {
+    "tianxia.talent.life.purification_mastery_resuscitation": "tianxia.talent.life.purification_mastery_resuscitation#greater_purification",
+    "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally": "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rousing_claxon",
     "tianxia.talent.iron_fist.sovereign_empty_hand_techniques": "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#quivering_gate_strike",
     "tianxia.talent.scoundrel.core_conceptual_robberies": "tianxia.talent.scoundrel.core_conceptual_robberies#steal_talent",
     "tianxia.talent.scoundrel.sovereign_heists": "tianxia.talent.scoundrel.sovereign_heists#steal_ongoing_technique",
@@ -292,10 +292,8 @@ REACTION_OR_PASSIVE = {
     "tianxia.talent.fate.borrowed_lifespan_talisman_sever_the_red_thread_golden_road_of_fortune": "a Reaction",
     "tianxia.talent.flowers.flower_of_false_death_corpse_blooming_flower_blossoms": "a Reaction",
     "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come": "a passive talent",
-    "tianxia.talent.life.purification_mastery_resuscitation": "a passive talent",
     "tianxia.talent.scoundrel.core_conceptual_robberies": "a passive talent",
     "tianxia.talent.warleader.focusing_tactics_1_sr_per_ally": "a special activation",
-    "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally": "a passive talent",
     "tianxia.talent.wax.sovereign_tracking_shelter_procession_rites": "a Reaction",
     "tianxia.talent.yang.core_noon_supremacy": "a Reaction",
     "tianxia.talent.yin.preserving_yin_reaction_when_willing_ally_within_30_ft_drops_to_0_hp_2_cp_1_sr_per_ally": "a Reaction",

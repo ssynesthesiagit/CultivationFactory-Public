@@ -114,7 +114,7 @@
        "type": "damage",
        "applies_to": "target",
        "dice": {
-        "count": 6,
+        "count": 8,
         "count_formula": null,
         "sides": 10,
         "bonus": null,
@@ -188,7 +188,7 @@
     {
      "type": "object_damage",
      "dice": {
-      "count": 6,
+      "count": 8,
       "sides": 10
      },
      "damage_types": [
@@ -239,7 +239,7 @@
        "type": "damage",
        "applies_to": "target",
        "dice": {
-        "count": 10,
+        "count": 13,
         "count_formula": null,
         "sides": 10,
         "bonus": null,
@@ -276,16 +276,14 @@
       {
        "type": "condition",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "prone",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:144",
-       "origin": "model_v2"
+       "condition": "restrained",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "cannot_teleport",
+       "duration": "until_start_of_your_next_turn"
       }
      ],
      "on_success": [
@@ -297,7 +295,7 @@
        "damage_types": [],
        "ability": "none",
        "condition": "none",
-       "distance_ft": 15,
+       "distance_ft": 20,
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:144",
@@ -313,7 +311,7 @@
     {
      "type": "object_damage",
      "dice": {
-      "count": 10,
+      "count": 13,
       "sides": 10
      },
      "damage_types": [

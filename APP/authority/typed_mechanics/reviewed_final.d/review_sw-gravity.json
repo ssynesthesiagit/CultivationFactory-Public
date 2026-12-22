@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#crushing_field": {
-   "text_sha256": "0f90f558b458ffd4dae94af11795e8a298d6d4d7e56868b5ac4ed9a26824c988",
+   "text_sha256": "a0bda193ee26c8ac494ce9d4998e05179e116a6950d74285db7f96737ed30b05",
    "effects": [
     {
      "type": "zone",
@@ -24,7 +24,7 @@
            "type": "damage",
            "applies_to": "target",
            "dice": {
-            "count": 3,
+            "count": 4,
             "count_formula": null,
             "sides": 6,
             "bonus": null,
@@ -45,20 +45,20 @@
            "dice_by_cl": [
             [
              1,
+             9,
+             4,
+             6
+            ],
+            [
              10,
-             3,
+             14,
+             6,
              6
             ],
             [
-             11,
-             16,
-             5,
-             6
-            ],
-            [
-             17,
+             15,
              20,
-             7,
+             8,
              6
             ]
            ]
@@ -142,7 +142,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#gravity_well": {
-   "text_sha256": "0f90f558b458ffd4dae94af11795e8a298d6d4d7e56868b5ac4ed9a26824c988",
+   "text_sha256": "73006fc2c7cb9d24ca98e2c277ca44ca62ad45d9846ad8a125736f418e72549d",
    "effects": [
     {
      "type": "rider_choose_area_recipients"
@@ -291,22 +291,7 @@
        "deferred": true
       }
      ],
-     "on_success": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -10,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:97",
-       "origin": "model_v2"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -484,18 +469,18 @@
         ],
         [
          5,
-         10,
+         9,
          2,
          8
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
          8
         ],
         [
-         17,
+         15,
          20,
          4,
          8
@@ -760,20 +745,6 @@
        "origin": "reviewed"
       },
       {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127",
-       "origin": "model_v2"
-      },
-      {
        "type": "speed",
        "applies_to": "target",
        "becomes": 0,
@@ -895,7 +866,7 @@
            "type": "damage",
            "applies_to": "target",
            "dice": {
-            "count": 8,
+            "count": 9,
             "count_formula": null,
             "sides": 8,
             "bonus": null,
@@ -929,18 +900,10 @@
            "origin": "model_v2"
           },
           {
-           "type": "condition",
+           "type": "speed",
            "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "restrained",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:118",
-           "origin": "model_v2"
+           "becomes": 0,
+           "duration": "until_start_of_your_next_turn"
           }
          ],
          "on_success": [
@@ -1201,7 +1164,7 @@
    "target": null
   },
   "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come#heaven_defying_bulwark": {
-   "text_sha256": "3c4f34e464922e813fe1aa0461ed7d4a76c644898217508edf88554f48cd4722",
+   "text_sha256": "fb1effb21d6e09d424936de371bf461aa37f2a3ac3ac763fa0011f9ea7956742",
    "effects": [
     {
      "type": "damage_modifier",
@@ -1252,11 +1215,13 @@
      "kinds": [
       "ally_damaged"
      ],
-     "includes_self": true,
-     "range_ft": 30
+     "includes_self": true
     }
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
    "area": null,
    "cost": [],
    "use_limit": "once_per_long_rest",

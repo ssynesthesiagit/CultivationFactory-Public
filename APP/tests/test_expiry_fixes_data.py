@@ -22,6 +22,7 @@ from combat.on_hit_data import seal_on_hit
 from non_aspect_authority import subpath_excerpts as sx
 from tests.auto_support import ME, _engine
 from tests.test_zones import SHEET
+from tools.build_typed_mechanics_authority import drop_source_pointers
 
 APP = Path(__file__).resolve().parents[1]
 OVERRIDES = APP / "authority/typed_mechanics/reviewed_final.d"
@@ -32,16 +33,9 @@ THIS = "END_OF_CURRENT_TURN"
 
 # (mechanic, field, path to the row inside it, what the row must say): a duration kind, or the explicit expires_on THIS.
 ROWS = [
-    ("tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal", "effects", (0, "on_fail", 0), SRC),
-    ("tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal", "effects", (0, "on_fail", 1), SRC),
-    ("tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal", "effects", (0, "on_fail", 2), SRC),  # Silenced: was typed "its next turn"
+    ("tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal", "effects", (0, "on_fail", 1), HOLDER),
+    ("tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal", "effects", (0, "on_fail", 2), HOLDER),
     ("tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#black_sun_over_the_dantian", "effects", (0, "on_fail", 1), SRC),
-    # Approved creature selection now precedes Bell's save; its failed-save
-    # misalignment still ends with the caster's next turn.
-    ("tianxia.talent.metal.sovereign_metal_techniques#bell_of_shattered_weapons", "effects", (1, "on_fail", 1), SRC),
-    # on_hit[0] is the 8d8 Piercing damage the sw-lightning review added ("Hit: the target takes 8d8 Piercing damage and must make a
-    # Constitution saving throw"); the save whose Failure runs "until the end of your next turn" is the row after it
-    ("tianxia.talent.metal.sovereign_metal_techniques#heaven_piercing_nail", "effects", (2, "on_hit", 1, "on_fail", 0, "options", 3, "effects", 0), SRC),
     ("TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "effects", (0, "on_fail", 0), SRC),
     ("TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "effects", (0, "on_fail", 1), SRC),
     ("TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "effects", (0, "on_fail", 2), SRC),
@@ -52,7 +46,6 @@ ROWS = [
     ("tianxia.subpath.qi.sound_cultivator.feature.shattering_note", "effects", (0, "on_fail", 3), SRC),  # qi5_clear_concentration sits at 2
     ("tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#the_whole_court_laughs", "effects", (0, "on_fail", 0), SRC),
     ("tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#the_whole_court_laughs", "effects", (0, "on_fail", 1), SRC),  # Flustered: was typed "its next turn"
-    ("tianxia.talent.music.sovereign_compositions#heartstring_severing_prelude", "effects", (0, "on_fail", 0), SRC),
     ("tianxia.talent.puppetry.joint_catching_needle_tension", "modifier", ("effects", 0), SRC),
     ("tianxia.talent.imbuement.the_edict_that_names_the_world_again_world_law_artifice_miracle", "options", (3, "effects", 0), "one_minute"),
     ("tianxia.tradition.spirit.heartbinder.feature.heart_s_rebuke", "modifier", ("effects", 0), HOLDER),
@@ -61,8 +54,6 @@ ROWS = [
     ("tianxia.tradition.spirit.echo_step_disciple.feature.three_step_soul_execution", "effects", (0, "final_save", "on_fail", 2), SRC),  # C8: the save rides the plug-in row
     ("tianxia.talent.sword.sword_drawing_stance_hand_bonus_action", "modifier", ("effects", 0), START),
     # "until the end of the turn" / "for the remainder of the turn": bounded to the turn, whoever holds it
-    ("tianxia.talent.magma.furnace_step_bonus_action_1_cp", "effects", (2,), THIS),
-    ("tianxia.talent.magma.furnace_step_bonus_action_1_cp", "effects", (0,), THIS),  # "Speed increases by 10 feet": once (the parser's second copy of it is gone)
     ("foundation.dragon_wind_vessel_v0_2E.dragon_marrow_drive", "modifier", ("effects", 1), THIS),
     # Tread the Empty Sky's row was a misread attack (the feature makes none; its "no Opportunity Attacks from creatures 10 feet
     # below you" needs altitude); rider lane C7 removed it and left the feature to the GM until the table has flight.
@@ -134,6 +125,7 @@ def test_every_expiry_override_reached_the_built_authority():
             # The builder seals even nested extra_damage after applying the override.
             expected = copy.deepcopy(value)
             seal_on_hit({"reviewed": expected})
+            drop_source_pointers(expected)
             assert _without_derived(_mechanics()[key][field], expected) == _without_derived(expected, expected), f"{key}.{field} was not built in (rebuild, or the printed text changed)"
         assert _mechanics()[key]["typing_status"] == "reviewed_final"
 

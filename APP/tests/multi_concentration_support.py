@@ -16,7 +16,7 @@ def capped_capacity(monkeypatch):
     monkeypatch.setitem(concentration.rules(), "capacity", "cultivation_level")
 
 def _engine(cl: int, talents=(), *, capacity=None):
-    sheet = _sheet([*DARK, "TAL_DARK_DARKVISION", "TAL_DARK_CLEARSIGHT", *talents])
+    sheet = _sheet([*DARK, "TAL_DARK_DARKVISION", *talents])
     sheet = {**sheet, "identity": {**sheet["identity"], "cultivation_level": cl}}
     bundle = compile_character(sheet, actor_id=ME)
     if capacity is not None:

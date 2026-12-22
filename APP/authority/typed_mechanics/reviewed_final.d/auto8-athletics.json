@@ -239,7 +239,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.polearm_vaulter_rope_swing_adept_unwilling_boost_technique#polearm_vaulter_rope_swing_adept": {
-   "text_sha256": "3557bf5d73ee8e32c376b820d57ad00a0395d328830365296350fe46884b55ea",
+   "text_sha256": "a2561f0388df8d07afafbf6a0fafee98a5695a5f643264783c36c1cfa8b0c3af",
    "effects": [
     {
      "type": "movement",
@@ -493,7 +493,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion#dizzying_tumble": {
-   "text_sha256": "9f396d940716a49636c69088b988d240adb18444a34455c4f4942d22e6b89ad5",
+   "text_sha256": "902f9e76a068b6168efd64eecd033f1c2bfed3c7e52fac74b48bd2cda17032aa",
    "effects": [
     {
      "type": "save",
@@ -557,36 +557,10 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:134"
     },
     {
-     "type": "condition",
-     "applies_to": "self",
-     "condition": "prone",
-     "cost": 0,
-     "on": "Coordinated Movement restores Martial Focus",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:134"
-    },
-    {
      "type": "remove_condition",
      "applies_to": "self",
      "condition": "condition:typed.grappled",
      "on": "Coordinated Movement restores Martial Focus",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:134"
-    },
-    {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Acrobatics",
-       "Athletics"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "your next strength (athletics) or dexterity (acrobatics) check"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "on": "your next Strength (Athletics) or Dexterity (Acrobatics) check",
-     "expires_on": "END_OF_HOLDER_NEXT_TURN",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:134"
     }
    ],

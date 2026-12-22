@@ -1976,7 +1976,27 @@
         "psychic"
        ],
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9270",
-       "origin": "paths-review"
+       "origin": "paths-review",
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ]
       },
       {
        "type": "reaction_denied",
@@ -2013,7 +2033,14 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature within 10 feet deals melee attack damage to you."
+    "trigger": "A creature within 10 feet deals melee attack damage to you.",
+    "trigger_events": [
+     {
+      "kind": "damaged",
+      "melee_only": true,
+      "range_ft": 10
+     }
+    ]
    },
    "cost": [
     [
@@ -2330,6 +2357,7 @@
       "applies_to": "target",
       "duration": "until_start_of_next_turn",
       "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1350",
+      "on": "against you",
       "origin": "paths-review",
       "type": "reaction_denied"
      }

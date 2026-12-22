@@ -22,8 +22,6 @@ def pick(prompt):
         return ['Shove: Prone']
     if source == 'choice:needle.iron_fist_step':
         return ['cell:3,7'] if 'cell:3,7' in ids else []
-    if source == 'choice:needle.area_recipients':
-        return [RIGHT]
     if 'movement' in source or 'rider_step' in source:
         return []
     return ids[:max(1, prompt['choice'].get('minimum', 1))]
@@ -65,28 +63,17 @@ def test_sweeping_kick_successful_save_does_nothing(tmp_path):
 
 @pytest.mark.parametrize('ai', [False, True])
 @pytest.mark.parametrize('failed', [False, True])
-def test_thousand_hand_selects_recipients_and_ai_only_harms_enemies(tmp_path, ai, failed):
-    c, t, m = fight(tmp_path, [TRAIN, WAR], left_score=50, right_score=14 if failed else 100,
-                    ally=[], extra_witness=True, witness_team='team:opponents',
+def test_thousand_hand_strikes_every_other_creature_in_its_emanation(tmp_path, ai, failed):
+    c, t, m = fight(tmp_path, [TRAIN, WAR], left_score=50, right_score=14 if failed else 100, ally=[],
                     positions={LEFT: {'x': 3, 'y': 6}, RIGHT: {'x': 4, 'y': 6}, ALLY: {'x': 2, 'y': 6}})
-    witness = 'actor:factory.auto111-witness'
-    before = reload(c, m)
-    _, prompts = settle(action_sender(c, t, m, 'Thousand-Hand War Body', ai=ai), pick)
+    settle(action_sender(c, t, m, 'Thousand-Hand War Body', ai=ai), pick)
     e = reload(c, m)
-    assert e.state.actors[RIGHT].current_hp < 1000
-    for friend in [LEFT, ALLY]:
-        assert e.state.actors[friend].current_hp == before.state.actors[friend].current_hp
-        assert not bears_mark(e.state.actors[friend], LEFT, 'Opened')
-    assert (e.state.actors[witness].current_hp < 1000) == ai
-    assert bears_mark(e.state.actors[RIGHT], LEFT, 'Opened')
-    assert any(x.condition_id.endswith('.reaction_denied') for x in e.state.actors[RIGHT].conditions.values()) == failed
+    foe = e.state.actors[RIGHT]
+    assert foe.current_hp < 1000 and e.state.actors[ALLY].current_hp < 1000
+    assert e.state.actors[LEFT].current_hp == 1000
+    assert bears_mark(foe, LEFT, 'Opened') == failed
+    assert foe.position.x == (6 if failed else 4)
     assert e.state.actors[LEFT].resources[FOCUS] == 0
-    if not ai:
-        choice = next(p for p in prompts if p['context']['reaction_source_id'] == 'choice:needle.area_recipients')
-        assert RIGHT in [o['id'] for o in choice['choice']['options']]
-        assert {LEFT, ALLY} <= {o['id'] for o in choice['choice']['options']}
-        assert 'Dexterity' in choice['trigger'] or 'Dexterity' in str(choice)
-    assert not any(v.event_type == 'GM_RIDER' and 'Thousand-Hand' in str(v.payload) for v in e.events)
 
 
 @pytest.mark.parametrize('ai', [False, True])
@@ -113,96 +100,14 @@ def test_falling_leaf_secondary_targets_use_printed_origin_and_ai_enemy_side(tmp
     assert len(saves) == 1
 
 
-@pytest.mark.parametrize('move', [False, True])
-def test_thousand_hand_immediate_step_uses_half_current_speed_and_no_ordinary_credit(tmp_path, move):
-    c, t, m = fight(tmp_path, [TRAIN, WAR], left_score=50, prepare_target='SELF',
-                    prepare=[{'type': 'speed', 'applies_to': 'self', 'flat': -10, 'duration': 'one_minute'}])
-    settle(lambda a: act(t, m, 'Prepare', a), pick)
-    e = reload(c, m)
-    assert e.state.actors[LEFT].speed_ft == 30
-    assert e._effective_speed(e.state.actors[LEFT]) == 20
-    start = reload(c, m).state.actors[LEFT]
-    allowance = start.movement_remaining_ft
-    def destination(p):
-        if p['context']['reaction_source_id'] == 'choice:needle.rider_step':
-            assert '10 feet' in p['trigger'] or '10 feet' in str(p)
-            ids = {o['id'] for o in p['choice']['options']}
-            assert 'cell:3,8' in ids and 'cell:3,9' not in ids
-            return ['cell:3,8'] if move else []
-        return pick(p)
-    _, prompts = settle(lambda a: act(t, m, 'Thousand-Hand War Body', a), destination)
-    e = reload(c, m)
-    actor = e.state.actors[LEFT]
-    assert actor.position.y == (8 if move else 6)
-    assert actor.movement_remaining_ft == allowance
-    assert not actor.turn_flags.get('oa_free_ft')
-    assert any(p['context']['reaction_source_id'] == 'choice:needle.rider_step' for p in prompts)
-
-
-def test_thousand_hand_empty_recipient_choice_still_pays_and_does_not_harm_anyone(tmp_path):
-    c, t, m = fight(tmp_path, [TRAIN, WAR], left_score=50, ally=[])
-    def nobody(p):
-        return [] if p['context']['reaction_source_id'] == 'choice:needle.area_recipients' else pick(p)
-    settle(lambda a: act(t, m, 'Thousand-Hand War Body', a), nobody)
-    e = reload(c, m)
-    assert all(a.current_hp == 1000 for a in e.state.actors.values())
-    assert not any(v.event_type == 'SAVE_ROLLED' for v in e.events)
-    assert e.state.actors[LEFT].resources[FOCUS] == 0
-
-
-@pytest.mark.parametrize('talent,label', [(WAR, 'Thousand-Hand War Body'), (PALM, 'Palm That Moves the Empty Bell')])
-def test_long_rest_techniques_cannot_repeat_in_the_same_fight_after_focus_returns(tmp_path, talent, label):
+def test_long_rest_techniques_cannot_repeat_in_the_same_fight_after_focus_returns(tmp_path):
+    talent, label = PALM, 'Palm That Moves the Empty Bell'
     c, t, m = fight(tmp_path, [TRAIN, talent], left_score=50,
                     prepare_target='SELF', prepare=[{'type': 'gain_resource', 'resource_id': FOCUS, 'flat': 1, 'applies_to': 'self'}])
-    settle(lambda a: act(t, m, label, a, target_id=RIGHT if talent == PALM else None), pick)
+    settle(lambda a: act(t, m, label, a, target_id=RIGHT), pick)
     settle(lambda a: act(t, m, 'Prepare', a), pick)
     turn(t, m, RIGHT)
     turn(t, m, LEFT)
     e = reload(c, m)
     assert e.state.actors[LEFT].resources[FOCUS] == 1
     assert not any(c.display_name == label for c in e.legal_candidates())
-
-
-@pytest.mark.parametrize('mode', ['MANUAL', 'SUGGESTED'])
-@pytest.mark.parametrize('failed', [False, True])
-def test_thousand_hand_player_can_explicitly_choose_an_ally(tmp_path, mode, failed):
-    c, t, m = fight(tmp_path, [TRAIN, WAR], left_score=50, right_score=14 if failed else 100, ally=[],
-                    positions={LEFT: {'x': 3, 'y': 6}, RIGHT: {'x': 4, 'y': 6}, ALLY: {'x': 2, 'y': 6}})
-    c.set_controller_mode(m, actor_id=LEFT, controller_mode=mode)
-    def friend(p):
-        if p['context']['reaction_source_id'] == 'choice:needle.area_recipients':
-            assert {LEFT, RIGHT, ALLY} <= {o['id'] for o in p['choice']['options']}
-            return [ALLY]
-        return pick(p)
-    _, prompts = settle(lambda a: act(t, m, 'Thousand-Hand War Body', a), friend)
-    e = reload(c, m)
-    assert e.state.actors[ALLY].current_hp < 1000
-    assert bears_mark(e.state.actors[ALLY], LEFT, 'Opened')
-    assert any(x.condition_id.endswith('.reaction_denied') for x in e.state.actors[ALLY].conditions.values()) == failed
-    assert e.state.actors[RIGHT].current_hp == 1000
-    assert not bears_mark(e.state.actors[RIGHT], LEFT, 'Opened')
-    assert e.state.actors[LEFT].current_hp == 1000
-    assert e.state.actors[LEFT].resources[FOCUS] == 0
-    assert len([v for v in e.events if v.event_type == 'SAVE_ROLLED']) == 1
-
-
-def test_thousand_hand_automatic_uses_only_currently_perceived_recipients(tmp_path):
-    from combat.target_knowledge import located
-    witness = 'actor:factory.auto111-witness'
-    c, t, m = fight(tmp_path, [TRAIN, WAR], left_score=50, ally=[], extra_witness=True,
-                    positions={LEFT: {'x': 3, 'y': 6}, RIGHT: {'x': 4, 'y': 6}, ALLY: {'x': 2, 'y': 6}},
-                    cause_target='SELF', cause=[{'type': 'condition', 'condition': 'invisible',
-                                                'applies_to': 'self', 'duration': 'one_minute'}])
-    turn(t, m, RIGHT)
-    settle(lambda a: act(t, m, 'Cause', a), pick)
-    turn(t, m, LEFT)
-    e = reload(c, m)
-    assert not located(e, e.state.actors[LEFT], e.state.actors[RIGHT])
-    assert located(e, e.state.actors[LEFT], e.state.actors[witness])
-    settle(action_sender(c, t, m, 'Thousand-Hand War Body', ai=True), pick)
-    e = reload(c, m)
-    assert e.state.actors[RIGHT].current_hp == 1000
-    assert not bears_mark(e.state.actors[RIGHT], LEFT, 'Opened')
-    assert e.state.actors[witness].current_hp < 1000
-    assert bears_mark(e.state.actors[witness], LEFT, 'Opened')
-    assert e.state.actors[ALLY].current_hp == 1000

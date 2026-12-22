@@ -240,6 +240,7 @@ def test_the_ai_offers_the_self_buff_again_after_manual_effect_removal():
         engine._remove_condition(me, condition_id, "system:typed.dispel")  # what a dispel does
     for modifier_id in list(me.modifiers):
         del me.modifiers[modifier_id]
+    engine._end_concentration(me, "DISPELLED")
     assert _offered_to_ai(engine, PolicyLibrary(ROOT).for_actor(ME)[0], body), \
         "a dispelled buff is no buff: the AI must be free to cast it again"
 
@@ -259,6 +260,7 @@ def test_the_ai_still_offers_the_self_buff_again_after_model_serialization_and_r
         reloaded._remove_condition(me, condition_id, "system:typed.dispel")
     for modifier_id in list(me.modifiers):
         del me.modifiers[modifier_id]
+    reloaded._end_concentration(me, "DISPELLED")
     reloaded.state.round_number, reloaded.state.current_slot_index = 1, reloaded.state.current_slot_index
     reloaded.state.current_actor_id = ME
     reloaded._system_start_turn()

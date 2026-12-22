@@ -1,50 +1,6 @@
 {
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
-  "TAL_FATE_COMPLETE_MANDALA_AUSPICE": {
-   "text_sha256": "b25676845e8c2d2f70da062462232422cad7548c9f302049b2842c7a2181cf46",
-   "activation": {
-    "economy": "action",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed"
-   },
-   "effects": [
-    {
-     "type": "d20_floor",
-     "applies_to": "target",
-     "floor": 10,
-     "release": {
-      "range_ft": 30
-     },
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:122",
-     "origin": "reviewed"
-    }
-   ],
-   "range": {
-    "feet": 5,
-    "kind": "touch"
-   },
-   "cost": [
-    [
-     {
-      "amount": 4,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
-   "duration": {
-    "amount": 1,
-    "concentration": true,
-    "kind": "hours"
-   },
-   "target": {
-    "text": "One willing creature"
-   },
-   "automation_coverage": "FULL"
-  },
   "foundation.star_sovereign_core_imprint_v0_2B.star_sovereign_core_state": {
    "text_sha256": "5fff391dddfc226e547774a44d0bc2cc1d9079e30a6c08c960205f9f9c87a985",
    "effects": [
@@ -647,7 +603,8 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:54"
     }
-   ]
+   ],
+   "use_limit": "text:once per creature per short rest"
   },
   "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rousing_claxon": {
    "text_sha256": "ac7dc7ccb8e9ca5c726469972eba5aeddc836d869d9a2078b32b20ad480d476d",
@@ -683,7 +640,8 @@
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:54"
     }
-   ]
+   ],
+   "use_limit": "text:once per creature per short rest"
   },
   "tianxia.talent.warleader.focusing_cry_shout_expend_focus": {
    "text_sha256": "371ee3605e29ee259ef63646249b3d62f805e8ee0e428d2ce34810b5b9945ff1",
@@ -770,7 +728,8 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:54"
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "use_limit": "text:once per creature per short rest"
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#roaring_reservoir": {
    "text_sha256": "3a31de0b59d6ebf92924ecb33d13a720c379496b23ee1f72e094cd434a5b6212",
@@ -1041,7 +1000,7 @@
    }
   },
   "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned#take_the_blow": {
-   "text_sha256": "54d921294abe52eda0936613082dd6ba398f370b27cfa2d47e3355dfd782c46d",
+   "text_sha256": "59bb22b0b4436cf5a381c8be1d51958b7eff9b87013390fb75766c6e824d7358",
    "effects": [],
    "modifier": null,
    "activation": {
@@ -2024,25 +1983,35 @@
      "dice_by_cl": [
       [
        1,
-       10,
+       4,
        0,
        8
       ],
       [
-       11,
-       16,
+       5,
+       9,
        1,
        8
       ],
       [
-       17,
-       20,
+       10,
+       14,
        2,
+       8
+      ],
+      [
+       15,
+       20,
+       3,
        8
       ]
      ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:46",
-     "origin": "reviewed"
+     "origin": "reviewed",
+     "dice": {
+      "count": 1,
+      "sides": 8
+     }
     }
    ],
    "options": null,
@@ -2618,18 +2587,22 @@
      "dice_by_cl": [
       [
        1,
-       16,
+       14,
        1,
        6
       ],
       [
-       17,
+       15,
        20,
        1,
        8
       ]
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:72"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:72",
+     "dice": {
+      "count": 1,
+      "sides": 6
+     }
     },
     {
      "type": "karma_exchange",

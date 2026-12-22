@@ -51,11 +51,6 @@
           "force"
          ],
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
-        },
-        {
-         "type": "healing_reduction",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
         }
        ],
        "on_miss": [],
@@ -228,11 +223,6 @@
          "damage_types": [
           "force"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
-        },
-        {
-         "type": "healing_reduction",
-         "applies_to": "target",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
         }
        ],

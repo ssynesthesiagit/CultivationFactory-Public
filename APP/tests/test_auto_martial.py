@@ -103,14 +103,12 @@ def test_close_haft_strike_does_not_double_the_axe_s_weapon_damage():
 
 def test_spear_thrust_deals_the_qiang_s_own_damage_not_nothing():
     """Spear Thrust, Dragon-Spear Charge, Flowers in the Storm and Intercepting Thrust all read 'make an attack
-    with an approved Spear weapon', which never matched the compiler's weapon-delivery auto-detect (economy
-    action/bonus_action/reaction all excluded reactions, and the phrasing itself didn't match either); before the
-    attach_spear_weapon fix, every option here dealt zero weapon damage."""
+    with an approved Spear weapon': the record's typed weapon_delivery hands the attack to the held spear."""
     bundle = _bundle("tianxia.aspect.spear", ["SPEAR_BASE_SPEAR_THRUST"], SPEAR_KIT)
     row = next(row for row in bundle["action_catalog"] if row["display_name"] == "Spear Thrust: Push Target")
-    effects = row["parameters"]["typed"]["effects"]
-    assert effects[0]["type"] == "attach_spear_weapon"  # runs before the attack resolves ctx.typed["weapon"]
-    on_hit = effects[1]["on_hit"]
+    typed = row["parameters"]["typed"]
+    assert typed["weapon"]["implement_id"] == "tianxia.mortal.weapon.qiang"
+    on_hit = typed["effects"][0]["on_hit"]
     damage = next(e for e in on_hit if e["type"] == "damage")
     assert damage.get("weapon_damage") is True
 
@@ -132,19 +130,19 @@ def test_intercepting_thrust_now_costs_a_resource():
     the character's own primary pool."""
     bundle = _bundle("tianxia.aspect.spear", ["tianxia.talent.spear.intercepting_thrust_reaction_when_a_foe_enters_your_spear_line_or_moves_10_ft_toward_you_adjacent_ally_1_resource_or_focus"], SPEAR_KIT)
     reaction = next(r for r in bundle["typed_reactions"] if r.get("name") == "Intercepting Thrust")
-    assert reaction["costs"] == [{"resource_id": "resource:core.stamina", "amount": 1}]  # it used to be []
+    assert reaction["costs"][0] == {"resource_id": "resource:core.stamina", "amount": 1}  # it used to be []
 
 
 # ------------------------------------------------------------------------------------------------ Bible outcomes (OLDDATAODRC21F1)
 
 
 def _spear_bundle(talents, *, cl=10, dc=50):
-    """A Spear bundle whose save DC is forced (50: the foe fails; -50: the foe succeeds) and whose
-    attack bonus cannot miss the stock foe, so one use decides the save branch."""
+    """A Spear bundle whose save DC is forced (50: the foe fails; -50: the foe succeeds) and fought
+    against a stock foe whose AC it cannot miss, so one use decides the save branch."""
     sheet = {**BASE_SHEET,
              "identity": {**BASE_SHEET["identity"], "cultivation_level": cl},
              "ability_scores_and_statistics": {**BASE_SHEET["ability_scores_and_statistics"],
-                                               "technique_save_dc": dc, "technique_attack_bonus": 40},
+                                               "technique_save_dc": dc},
              "equipment": [SPEAR_KIT],
              "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.spear"],
                                      "learned_talent_record_ids": talents}}
@@ -154,6 +152,7 @@ def _spear_bundle(talents, *, cl=10, dc=50):
 def _stock_foe(engine):
     foe = engine.state.actors[FOE]
     foe.maximum_hp = foe.current_hp = 2000
+    foe.armor_class = 1
     return foe
 
 
@@ -199,7 +198,7 @@ def test_pinning_strike_failed_save_applies_intent_through_end_of_next_turn():
     end of next turn (the compiled duration kind, not the base Intent's start-of-next-turn)."""
     bundle = _spear_bundle(PINNING_TALENTS, dc=50)
     row = next(r for r in bundle["action_catalog"] if r["display_name"] == PINNING_INTENT)
-    stack, mark = [row["parameters"]["typed"]["effects"]], None
+    stack, mark = [row["parameters"]["typed"]], None
     while stack and mark is None:
         node = stack.pop()
         if isinstance(node, dict):

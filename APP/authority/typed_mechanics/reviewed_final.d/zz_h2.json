@@ -12,21 +12,6 @@
        "applies_to": "target",
        "type": "damage",
        "weapon_damage": true
-      },
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:21",
-       "flat": 0,
-       "formula": "pb",
-       "on": "",
-       "on_hit_bonus": null,
-       "origin": "model_v2",
-       "type": "extra_damage"
       }
      ],
      "on_miss": [],

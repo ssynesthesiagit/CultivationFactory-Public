@@ -149,55 +149,55 @@ def test_the_domain_never_speeds_a_foe_up_and_turn_after_turn_does_not_stack():
         assert all(value <= 0 for value, _ in _speed_modifiers(foe))  # never faster than its own 30
 
 
-# ---- World as Canvas's Binding Script -------------------------------------------------------------------------------------
+# ---- World as Canvas's cutting ground (39_ink.md) --------------------------------------------------------------------------
 
 
-def test_binding_script_is_a_20_foot_zone_that_saves_a_creature_entering_or_starting_its_turn_in_it():
+def test_the_cutting_ground_covers_the_whole_canvas_and_saves_an_enemy_entering_or_starting_its_turn_in_it():
     bundle, _ = _canvas()
     row = _row(bundle, "World as Canvas")
     typed = row["parameters"]["typed"]
-    assert row["radius_ft"] == 60  # World as Canvas's printed outer targeting area.
-    assert typed["zone_spec"]["size_ft"] == 20  # "one 20-foot-radius zone of Binding Script"
-    assert [e["type"] for e in typed["effects"]] == ["zone", "menu"]  # the save and the Speed are not top-level effects any more; the menu is the printed choose-three (RETYPE135)
+    assert row["radius_ft"] == 60 and typed["zone_spec"]["size_ft"] == 60
+    assert [e["type"] for e in typed["effects"]] == ["zone", "menu"]  # no cast-time save; the menu is the printed three strokes
     [trigger] = typed["zone_spec"]["triggers"]
-    assert sorted(trigger["on"]) == ["enter", "start"] and trigger["who"] == "any"  # "A creature entering ... or starting its turn there"
+    assert sorted(trigger["on"]) == ["enter", "start"] and trigger["who"] == "hostile"
     [save] = trigger["effects"]
-    assert save["type"] == "save" and save["ability"] == "str" and save["dc"] == "technique_save_dc"
-    assert [(e["type"], e["condition"]) for e in save["on_fail"]] == [("condition", "restrained")]  # only a failure restrains it
-    assert [(e["type"], e["flat"]) for e in save["on_success"]] == [("speed", -10)]  # only a success is slowed
+    assert save["type"] == "save" and save["ability"] == "dex" and save["dc"] == "technique_save_dc" and save["on_success"] == []
+    [cut] = save["on_fail"]
+    assert cut["type"] == "damage" and cut["damage_types"] == ["slashing", "psychic"]
+    assert (cut["dice"]["count"], cut["dice"]["sides"]) == (7, 8)
 
 
-def test_casting_binding_script_saves_nobody_and_slows_nobody():
+def test_casting_world_as_canvas_saves_nobody():
     _, engine = _canvas(FAILS)
     foe = engine.state.actors[FOE]
     _cast(engine, "World as Canvas")
-    assert zones.typed_zones(engine) and not _events(engine, "SAVE_ROLLED", "MODIFIER_APPLIED")
-    assert engine._effective_speed(foe) == 30 and not foe.conditions  # it was inside the area; nothing happened yet
+    assert zones.typed_zones(engine) and not _events(engine, "SAVE_ROLLED")
+    assert not foe.conditions  # it was inside the area; nothing happened yet
 
 
-def test_a_creature_that_fails_binding_scripts_save_at_the_start_of_its_turn_is_restrained_and_not_slowed():
+def test_an_enemy_that_fails_at_the_start_of_its_turn_is_cut_and_not_held():
     _, engine = _canvas(FAILS)
     foe = engine.state.actors[FOE]
+    foe.maximum_hp = foe.current_hp = 200
     _cast(engine, "World as Canvas")
     _foes_turn(engine)
     [save] = _events(engine, "SAVE_ROLLED")
     assert save.payload["success"] is False
-    assert [c.condition_id for c in foe.conditions.values()] == [CONDITION_PREFIX + "restrained"]
-    assert not _speed_modifiers(foe)  # the -10 is the success branch's; a Restrained creature's Speed is 0 anyway
-    assert engine._effective_speed(foe) == 0
+    assert 7 <= 200 - foe.current_hp <= 56 and not foe.conditions
 
 
 def test_a_creature_entering_the_zone_makes_the_save_once_and_a_creature_outside_it_makes_none():
     _, engine = _canvas(FAILS, foe_at=(19, 12))
     foe = engine.state.actors[FOE]
-    _cast(engine, "World as Canvas", near=(3, 3))  # the far corner of the map: 80 feet from the foe, four squares' radius
+    foe.maximum_hp = foe.current_hp = 200
+    _cast(engine, "World as Canvas", near=(3, 3))  # the far corner of the map
     [zone] = zones.typed_zones(engine)
     start = Position(x=foe.position.x, y=foe.position.y)
     assert start not in zone.affected_cells and not _events(engine, "SAVE_ROLLED")
     inside = min(zone.affected_cells, key=lambda cell: abs(cell.x - start.x) + abs(cell.y - start.y))
     foe.position = Position(x=inside.x, y=inside.y)
     zones.on_moved(engine, foe, start, foe.position)
-    assert len(_events(engine, "SAVE_ROLLED")) == 1 and CONDITION_PREFIX + "restrained" in {c.condition_id for c in foe.conditions.values()}
+    assert len(_events(engine, "SAVE_ROLLED")) == 1 and foe.current_hp < 200
     zones.on_moved(engine, foe, start, foe.position)  # once a turn
     assert len(_events(engine, "SAVE_ROLLED")) == 1
 
@@ -234,4 +234,3 @@ def test_procession_of_ten_thousand_demons_does_not_speed_its_user_up():
     """"The Banner's Fly Speed becomes 40 feet" is the Banner's, not the user's: it was typed as a +40 Speed on the user."""
     record = _authority()[PROCESSION]
     assert not list(_speed_effects(record["effects"]))
-    assert any("Fly Speed becomes 40" in rider for rider in record["riders"])

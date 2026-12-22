@@ -35,20 +35,6 @@
              "applies_to": "target",
              "expires_on": "START_OF_TARGET_NEXT_TURN",
              "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:88"
-            },
-            {
-             "roll_target": {
-              "kind": "attack",
-              "preview": {
-               "kind": "attack",
-               "group": "attack"
-              }
-             },
-             "type": "disadvantage",
-             "applies_to": "target",
-             "on": "the next attack roll",
-             "duration": "until_start_of_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:88"
             }
            ],
            "on_success": []
@@ -903,6 +889,7 @@
         },
         {
          "type": "healing_reduction",
+         "amount": "none",
          "applies_to": "target",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:113",
          "duration": "until_start_of_your_next_turn"
@@ -913,7 +900,7 @@
          "type": "half_damage",
          "applies_to": "target",
          "dice": {
-          "count": 5,
+          "count": 10,
           "count_formula": null,
           "sides": 8,
           "bonus": null,
@@ -934,6 +921,7 @@
         },
         {
          "type": "healing_reduction",
+         "amount": "none",
          "applies_to": "target",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:113",
          "duration": "until_start_of_your_next_turn"
@@ -1154,22 +1142,7 @@
            "type": "condition"
           }
          ],
-         "on_success": [
-          {
-           "ability": "none",
-           "applies_to": "target",
-           "condition": "none",
-           "damage_types": [],
-           "distance_ft": 0,
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:92",
-           "flat": -10,
-           "formula": "none",
-           "on": "",
-           "origin": "model_v2",
-           "type": "speed"
-          }
-         ],
+         "on_success": [],
          "origin": "model_v2",
          "type": "save"
         }
@@ -1243,7 +1216,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "4673ddf39b3ee0dea37bafbb58d065d69322bd5d7d35c1c815df44fb58ada8e1"
+   "text_sha256": "1c20187140912461f6e3e463733e2552604ed5381eb781b5eca71f204802be1d"
   },
   "tianxia.talent.sand.core_dune_glass_arts#dune_sea_advance": {
    "effects": [
@@ -1281,22 +1254,7 @@
        "origin": "model_v2"
       }
      ],
-     "on_success": [
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:88",
-       "origin": "model_v2"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2",
      "deferred": true
     },
@@ -1731,7 +1689,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "4673ddf39b3ee0dea37bafbb58d065d69322bd5d7d35c1c815df44fb58ada8e1",
+   "text_sha256": "91ba2cb57afb340171be8bd5186a305fe6e3c885a03e57b9a6929a1324db9b89",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.core_dune_glass_arts#sand_clone_decoy": {
@@ -1849,22 +1807,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:49"
       }
      ],
-     "on_success": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -10,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:49",
-       "origin": "model_v2"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -2564,23 +2507,10 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "291b81240ed5107eedb1a969b155127f93980855150f5cb2fd547b40639b6bdb"
+   "text_sha256": "45c2ca08e473cdf3598f86457529ee6ce67787c23a7c9b95fde5e390102e764c"
   },
   "tianxia.talent.scoundrel.sovereign_of_ten_thousand_empty_sleeves_sovereign_form": {
    "effects": [
-    {
-     "type": "condition",
-     "condition": "sovereign_empty_sleeves_flight",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "condition_data": {
-      "fly_speed_ft": 40,
-      "flight_hover": 1,
-      "label": "Sovereign of Ten Thousand Empty Sleeves: Fly Speed 40 feet and Hover for 1 minute"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:108",
-     "origin": "model_v2"
-    },
     {
      "type": "state",
      "name": "sovereign_of_ten_thousand_empty_sleeves",
@@ -2629,14 +2559,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:78"
       }
      ],
-     "on_success": [
-      {
-       "roll_target": null,
-       "type": "disadvantage",
-       "on": "its next check requiring speech before the end of its next turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:78"
-      }
-     ],
+     "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:78",
      "origin": "parser"
     },
@@ -2652,14 +2575,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:78"
       }
      ],
-     "on_success": [
-      {
-       "roll_target": null,
-       "type": "disadvantage",
-       "on": "its next check requiring speech before the end of its next turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:78"
-      }
-     ],
+     "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:78",
      "origin": "parser"
     }

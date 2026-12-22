@@ -975,27 +975,29 @@ def forge_request(sheet: dict[str, Any], design: dict[str, Any], talent_rows: It
     limit and lets a talent the character does not know supply an effect."""
     have = known(sheet)
     wanted = {design.get("primary_talent_id"), *(design.get("secondary_talent_ids") or [])}
+    from character_creation.constructed_arts.aspect_effects import base_effect_rows, part_rows
+    from .factory_compiler import TYPED_AUTHORITY
+    from .status_text import printed_rules
+    if mechanics is None:
+        mechanics = json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"]
     rows = []
     aspects: dict[str, str] = {}
     for record in talent_rows:  # canonical catalog talents (/api/catalog/canonical/talents)
         talent_id = record.get("canonical_talent_id")
-        if talent_id not in have["talents"] and not (gm and talent_id in wanted):
+        parts = (mechanics.get(talent_id) or {}).get("split_into") or []
+        if talent_id not in have["talents"] and not (gm and wanted & {talent_id, *parts}):
             continue
         aspect_id = record.get("owning_canonical_aspect_id")
         source = record.get("source_reference") or {}
         if not aspect_id or not source.get("source_file_sha256") or not source.get("source_path"):
             continue
         aspects[aspect_id] = record.get("owning_canonical_aspect_name") or aspect_id.split(".")[-1].replace("_", " ").title()
-        rows.append({"talent_id": talent_id, "aspect_id": aspect_id, "display_name": record.get("display_name") or talent_id,
+        row = {"talent_id": talent_id, "aspect_id": aspect_id, "display_name": record.get("display_name") or talent_id,
                      "record_hash": str(record.get("record_commitment_sha256") or "")[:64],
                      "source": {"source_id": source.get("source_pack"), "path": source["source_path"], "anchor": source.get("source_anchor"),
                                 "source_hash": source["source_file_sha256"]},
-                     "published_text": str(record.get("full_description") or "")[:4000]})
-    from character_creation.constructed_arts.aspect_effects import base_effect_rows
-    from .factory_compiler import TYPED_AUTHORITY
-    from .status_text import printed_rules
-    if mechanics is None:
-        mechanics = json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"]
+                     "published_text": str(record.get("full_description") or "")[:4000]}
+        rows.extend(part_rows(row, mechanics, printed_rules()) if parts else [row])
     bases = base_effect_rows(have["aspects"], mechanics, printed_rules())
     rows.extend(bases)
     for row in bases:

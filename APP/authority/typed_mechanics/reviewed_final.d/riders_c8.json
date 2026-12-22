@@ -7576,6 +7576,7 @@
         },
         {
          "type": "healing_reduction",
+         "amount": "none",
          "applies_to": "target",
          "duration": "until_end_of_next_turn",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2052"
@@ -7630,6 +7631,7 @@
         },
         {
          "type": "healing_reduction",
+         "amount": "none",
          "applies_to": "target",
          "duration": "until_end_of_next_turn",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2052"
@@ -8726,6 +8728,7 @@
         },
         {
          "type": "healing_reduction",
+         "amount": "none",
          "applies_to": "target",
          "expires_on": "END_OF_HOLDER_NEXT_TURN",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5056"
@@ -8738,6 +8741,8 @@
         },
         {
          "type": "healing_reduction",
+         "amount": "half",
+         "next": true,
          "applies_to": "target",
          "expires_on": "END_OF_HOLDER_NEXT_TURN",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5056"
@@ -8801,6 +8806,7 @@
         },
         {
          "type": "healing_reduction",
+         "amount": "none",
          "applies_to": "target",
          "expires_on": "END_OF_HOLDER_NEXT_TURN",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5056"
@@ -8813,6 +8819,8 @@
         },
         {
          "type": "healing_reduction",
+         "amount": "half",
+         "next": true,
          "applies_to": "target",
          "expires_on": "END_OF_HOLDER_NEXT_TURN",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5056"

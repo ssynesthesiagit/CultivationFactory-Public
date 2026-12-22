@@ -83,23 +83,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:80"
       }
      ],
-     "on_success": [
-      {
-       "roll_target": {
-        "kind": "concentration",
-        "next": true,
-        "preview": {
-         "kind": "save",
-         "group": "its next concentration saving throw"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "on": "its next Concentration saving throw",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:80"
-      }
-     ]
+     "on_success": []
     }
    ],
    "modifier": null,

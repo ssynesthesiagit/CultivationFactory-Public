@@ -94,30 +94,6 @@
          ]
         },
         {
-         "label": "Disadvantage on its next save against Frightened",
-         "effects": [
-          {
-           "roll_target": {
-            "kind": "save",
-            "next": true,
-            "against": [
-             "frightened"
-            ],
-            "abilities": [],
-            "preview": {
-             "kind": "save",
-             "group": "its next saving throw against frightened"
-            }
-           },
-           "type": "disadvantage",
-           "applies_to": "target",
-           "on": "its next saving throw against Frightened",
-           "duration": "until_start_of_your_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:34"
-          }
-         ]
-        },
-        {
          "label": "Learn its strongest current emotion",
          "effects": [
           {
@@ -636,7 +612,7 @@
     [
      {
       "resource": "cp",
-      "amount": 15,
+      "amount": 12,
       "amount_formula": null
      }
     ]
@@ -725,18 +701,10 @@
        "origin": "model_v2"
       },
       {
-       "type": "reaction_denied",
+       "type": "condition",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:147",
-       "origin": "model_v2"
+       "condition": "frightened",
+       "duration": "until_end_of_next_turn"
       }
      ],
      "origin": "model_v2"
@@ -978,7 +946,7 @@
    ]
   },
   "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#laughing_qi_misdirection": {
-   "text_sha256": "eec36854d88a3deacc7b49624edb9ea5e415dd849507485c8844826f27ce500e",
+   "text_sha256": "e8086297ebcc892bd5c6d30ead17231777e3fedef54e5c0b6c51f2ba467bb089",
    "effects": [
     {
      "type": "movement",
@@ -1037,7 +1005,7 @@
    "target": null
   },
   "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#strike_from_the_missing_step": {
-   "text_sha256": "9e230ba03097623011e320a441eac496e92b7571d4cf3deffa64e46396a9c09c",
+   "text_sha256": "1ca7b435bf46b3f62c0e3e7de71a11043e8bf4094ece37ce5cb724f30b08af2b",
    "effects": [
     {
      "attack_kind": "cultivation_melee",
@@ -1128,30 +1096,6 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:98",
      "origin": "model_v2"
-    },
-    {
-     "type": "movement",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:98",
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
-     "type": "movement",
-     "mode": "move",
-     "distance_ft": 15,
-     "no_opportunity_attacks": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:98",
-     "origin": "parser",
-     "deferred": true
     }
    ],
    "options": null,
@@ -1168,36 +1112,7 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": [
-     {
-      "type": "reaction_denied",
-      "applies_to": "enemies_in_area",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "one_minute",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:98",
-      "origin": "model_v2"
-     },
-     {
-      "type": "movement",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 15,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:98",
-      "origin": "model_v2"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "bonus_action",

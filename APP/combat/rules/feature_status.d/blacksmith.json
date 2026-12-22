@@ -12,10 +12,10 @@
     "tianxia.talent.blacksmith.seven_hammer_revision_quench": {
       "status": "applied"
     },
-    "tianxia.talent.blacksmith.forge_fitted_weapon": {
+    "tianxia.talent.blacksmith.forge_fitted_weapon_forge_fitted_armor_temper#forge_fitted_weapon": {
       "status": "applied"
     },
-    "tianxia.talent.blacksmith.forge_fitted_armor": {
+    "tianxia.talent.blacksmith.forge_fitted_weapon_forge_fitted_armor_temper#forge_fitted_armor": {
       "status": "applied"
     },
     "tianxia.talent.blacksmith.edge_before_blood_armor_knows_its_owner_temper#armor_knows_its_owner": {
@@ -27,7 +27,7 @@
     "BLACKSMITH_BASE_HAMMER_THE_MARK": {
       "status": "applied"
     },
-    "tianxia.talent.blacksmith.two_beat_temper": {
+    "tianxia.talent.blacksmith.furnace_discipline_two_beat_temper#two_beat_temper": {
       "status": "applied"
     },
     "tianxia.talent.blacksmith.craft_workshop_mastery#steady_hammer_breathing": {

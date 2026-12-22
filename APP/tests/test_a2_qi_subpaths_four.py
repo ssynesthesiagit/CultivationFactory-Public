@@ -95,9 +95,9 @@ def test_manual_mountain_reminder_is_self_contained_in_reloaded_table_feed(tmp_p
     engine = reload(tmp_path, mid)
     reminder = next(e.payload['rider'] for e in engine.events
                     if e.event_type == 'GM_RIDER' and e.source_definition_id == cast.source_definition_id)
-    assert '15-foot-wide, 10-foot-high, 1-foot-thick' in reminder
-    assert 'AC 17' in reminder and '5 × your Qi Cultivation CL' in reminder
-    assert 'Damage Threshold equal to your Proficiency Bonus' in reminder
+    assert '15 feet wide. 10 feet high. 1 foot thick.' in reminder
+    assert 'AC: 17' in reminder and '5 × your Qi Cultivation CL' in reminder
+    assert 'Damage Threshold: Your Proficiency Bonus' in reminder and '1 minute' in reminder
     assert 'moves to the nearest legal side of its choice' in reminder
     # This is the same live presentation projection used by the table after a
     # cold session load, so source lookup and hidden compiled data cannot mask it.
@@ -106,12 +106,12 @@ def test_manual_mountain_reminder_is_self_contained_in_reloaded_table_feed(tmp_p
 
 
 @pytest.mark.parametrize('feature,name,needles', [
-    (GREAT, 'Great Character: Great Character of River', ('30-foot-long, 5-foot-wide', 'technique save DC', '4d8', '15 feet', '5 feet')),
+    (GREAT, 'Great Character: Great Character of River', ('30-foot-long, 5-foot-wide', 'Strength saving throw', '4d8', '15 feet', '5 feet')),
     (GREAT, 'Great Character: Great Character of Gate', ('120 feet', 'start of your next turn', 'once per turn', 'sealed Formation')),
-    (GREAT, 'Great Character: Great Character of Silence', ('15-foot-radius sphere', '1 minute', 'Charisma saving throw against your technique save DC', 'Thunder damage')),
-    (HEAVEN, 'Heaven’s Script: Heaven’s River', ('60-foot-long, 10-foot-wide', 'technique save DC', '8d8', '30 feet', '10 feet')),
+    (GREAT, 'Great Character: Great Character of Silence', ('15-foot-radius sphere', '1 minute', 'Charisma saving throw', 'Thunder damage')),
+    (HEAVEN, 'Heaven’s Script: Heaven’s River', ('60-foot-long, 10-foot-wide', 'Strength saving throw', '8d8', '30 feet', '10 feet')),
     (HEAVEN, 'Heaven’s Script: Heaven’s Gate', ('300 feet', '1 minute', 'Concentration', 'up to 30 feet')),
-    (HEAVEN, 'Heaven’s Script: Heaven’s Seal', ('Charisma saving throw against your technique save DC', 'end of its next turn', 'start of its next turn', 'higher-authority')),
+    (HEAVEN, 'Heaven’s Script: Heaven’s Seal', ('Charisma saving throw', 'end of its next turn', 'start of its next turn', 'higher-authority')),
 ])
 def test_manual_option_resolution_is_self_contained_in_reloaded_table_feed(tmp_path, feature, name, needles):
     combat, table, mid = fixture(tmp_path, [], owner_features=[feature], cl=18,

@@ -1,74 +1,52 @@
 {
  "mechanics": {
-  "tianxia.talent.dark.eternal_darkness_shadow_walker": {
-   "schema": "TianxiaFoundry.TypedMechanic.v1",
-   "mechanic_id": "tianxia.talent.dark.eternal_darkness_shadow_walker",
-   "kind": "talent",
-   "name": "Eternal Darkness & Shadow Walker",
-   "aspect_id": "tianxia.aspect.dark",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
-    "line": 129,
-    "end_line": 129,
-    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e",
-    "text_sha256": "5aa7e026f7811743aebb3e652d72acbf7e43666de216d3dd6ed7f3aa3b1c6c44"
-   },
+  "TAL_DARK_LOOMING_DARKNESS": {
+   "text_sha256": "5f34655d784cfa2d7aa015571e3ed3561be05c066cfae4f8f6dc0e6aeccb19ef",
+   "effects": [
+    {
+     "type": "disadvantage",
+     "applies_to": "creatures_in_area",
+     "on": "INT, WIS, and CHA checks and saves",
+     "duration": "special",
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "INT",
+       "WIS",
+       "CHA"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "intelligence, wisdom, and charisma ability checks and saving throws"
+      },
+      "inside": {
+       "saves": [
+        "INT",
+        "WIS",
+        "CHA"
+       ],
+       "checks": [
+        "INT",
+        "WIS",
+        "CHA"
+       ]
+      }
+     }
+    }
+   ],
    "activation": {
     "economy": "passive",
-    "trigger": null,
+    "modifies": null,
     "requirement": null,
-    "source": "model_v2"
-   },
-   "header_economy": false,
-   "cost": [],
-   "use_limit": null,
-   "range": null,
-   "area": null,
-   "target": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "effects": [],
-   "coverage": "FULL",
-   "provenance": {
-    "method": "typed-mechanics-parser.v1"
-   },
-   "typing_status": "model_v2_unchecked",
-   "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
-    "targets": [
-     "Darkness"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "augment",
-    "precondition": "",
-    "extra_cp": 2,
-    "excludes": [
-     "tianxia.talent.dark.darkness_augments_utility#clinging_darkness"
-    ],
-    "exclude_reason": "Eternal Darkness is stationary: it can't be centered on a creature.",
-    "effects": [
-     {
-      "type": "zone",
-      "mundane": false,
-      "duration": "scene",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:129"
-     }
-    ],
-    "duration": {
-     "kind": "scene",
-     "amount": null,
-     "concentration": false
-    }
+    "trigger": null
    },
-   "text_sha256": "938d0fbac2bd1da1e341b7516b3bbc4971981631c588f4b7f84bba8457d58cce",
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
    "automation_coverage": "FULL"
   }
  }

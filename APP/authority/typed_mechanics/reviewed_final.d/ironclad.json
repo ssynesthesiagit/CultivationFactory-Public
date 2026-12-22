@@ -531,7 +531,7 @@
        "type": "damage",
        "applies_to": "target",
        "dice": {
-        "count": 4,
+        "count": 6,
         "sides": 8
        },
        "damage_types": [
@@ -539,7 +539,21 @@
         "force"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114",
+       "dice_by_cl": [
+        [
+         1,
+         14,
+         6,
+         8
+        ],
+        [
+         15,
+         20,
+         8,
+         8
+        ]
+       ]
       },
       {
        "type": "reaction_denied",
@@ -553,7 +567,7 @@
        "type": "half_damage",
        "applies_to": "target",
        "dice": {
-        "count": 4,
+        "count": 6,
         "sides": 8
        },
        "damage_types": [
@@ -561,7 +575,21 @@
         "force"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114",
+       "dice_by_cl": [
+        [
+         1,
+         14,
+         6,
+         8
+        ],
+        [
+         15,
+         20,
+         8,
+         8
+        ]
+       ]
       }
      ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114"
@@ -645,18 +673,6 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "disadvantage",
-       "on": "the next attack roll it makes with one arm or comparable limb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
-      },
-      {
        "type": "speed",
        "amount": -15,
        "halved": false,
@@ -691,18 +707,6 @@
      "ability": "con",
      "dc": "technique_save_dc",
      "on_fail": [
-      {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "disadvantage",
-       "on": "the next attack roll it makes with one arm or comparable limb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
-      },
       {
        "type": "speed",
        "amount": -15,
@@ -828,31 +832,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [],
-      "abilities": [
-       "DEX"
-      ],
-      "preview": {
-       "kind": "save",
-       "group": "dexterity saving throws"
-      },
-      "inside": {
-       "saves": [
-        "DEX"
-       ]
-      }
-     },
-     "type": "disadvantage",
-     "on": "Dexterity saving throws",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:120",
-     "origin": "parser"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -880,39 +860,8 @@
         "type": "speed",
         "applies_to": "target",
         "becomes": 0,
-        "duration": "until_start_of_next_turn",
+        "duration": "until_start_of_your_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:120"
-       },
-       {
-        "roll_target": {
-         "kind": "save",
-         "next": false,
-         "against": [],
-         "abilities": [
-          "DEX"
-         ],
-         "preview": {
-          "kind": "save",
-          "group": "dexterity saving throws"
-         },
-         "inside": {
-          "saves": [
-           "DEX"
-          ]
-         }
-        },
-        "type": "disadvantage",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "dex",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "Dexterity saving throws",
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:120",
-        "origin": "model_v2"
        }
       ],
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:120"
@@ -1010,51 +959,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "forced_movement",
-       "grappled"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "the saving throw against this grapple or shove"
-      }
-     },
-     "type": "disadvantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "the saving throw against this Grapple or Shove",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:57",
-     "origin": "model"
-    },
-    {
-     "type": "menu",
-     "id": "iron_flowing_combination",
-     "name": "Flowing Combination",
-     "label": "Choose Grapple or Shove",
-     "count": 1,
-     "options": [
-      "Grapple",
-      "Shove: Push 5 ft",
-      "Shove: Prone"
-     ],
-     "default": [
-      "Grapple"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:57"
-    }
-   ],
+   "effects": [],
    "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1062,56 +967,6 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "01c2021f14cc914f3d4f0c81b14076c4297a432faef65edc8267fca3e92ca6d6",
-   "modifier": {
-    "effects": [
-     {
-      "effects": [
-       {
-        "ability": "none",
-        "applies_to": "target",
-        "condition": "none",
-        "damage_types": [],
-        "distance_ft": 0,
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:57",
-        "flat": 0,
-        "formula": "none",
-        "on": "the saving throw against this Grapple or Shove",
-        "origin": "model_v2",
-        "roll_target": {
-         "abilities": [],
-         "against": [
-          "forced_movement",
-          "grappled"
-         ],
-         "kind": "save",
-         "next": false,
-         "preview": {
-          "group": "the saving throw against this grapple or shove",
-          "kind": "save"
-         }
-        },
-        "type": "disadvantage"
-       }
-      ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:57",
-      "mark": "Opened",
-      "origin": "structure",
-      "type": "if_marked"
-     }
-    ],
-    "group": "",
-    "limit": "once_per_turn",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Unarmed Strike"
-    ],
-    "when": "hit"
-   },
    "automation_coverage": "FULL"
   },
   "TAL_IRON_FIST_HAMMER_AND_ANVIL_RHYTHM": {
@@ -1351,27 +1206,7 @@
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#iron_elbow_clinch": {
    "text_sha256": "326a96aac7d6e69f10af77c93cb9309edaf344329ae9dd4d4dec07481f4c6b74",
    "modifier": null,
-   "effects": [
-    {
-     "amount": -10,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:53",
-     "halved": false,
-     "origin": "parser",
-     "type": "speed"
-    },
-    {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:53",
-     "on": "checks made to escape unless it was Opened when the grapple began",
-     "origin": "parser",
-     "roll_target": {
-      "inside": {
-       "exclude": true
-      },
-      "kind": null
-     },
-     "type": "advantage"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,

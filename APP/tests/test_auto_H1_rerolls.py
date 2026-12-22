@@ -15,9 +15,9 @@ MARGINAL = "tianxia.tradition.spirit.echo_scribe.feature.marginal_correction"
 WAKING = "tianxia.tradition.spirit.dreamweaver.feature.waking_dream_revision"
 MARTYR = "tianxia.tradition.spirit.mercy_flayer.feature.painless_martyr"
 BURDEN = "tianxia.tradition.spirit.grief_eater.feature.shared_burden"
-STAR_SOUL = "tianxia.talent.stars.star_soul_guidance"
+STAR_SOUL = "tianxia.talent.stars.comets_anchors_seven_star_steps#star_soul_guidance"
 STITCH = "tianxia.talent.thread.stitch_the_broken_technique"
-LAUGHING = "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward"
+LAUGHING = "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#laughing_at_certain_death"
 EMPTY_CUP = "tianxia.subpath.body.drunken_fist.feature.empty_cup"
 DC = 16  # every saving throw modifier is +2
 

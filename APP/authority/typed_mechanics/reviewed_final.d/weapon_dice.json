@@ -7,50 +7,70 @@
     {
      "type": "save",
      "exclude_self": true,
-     "applies_to": "creatures_in_area",
-     "recipient_text": "Each other creature in the area makes a Dexterity saving throw against your Cultivation Save DC.",
+     "applies_to": "enemies_in_area",
+     "recipient_text": "Enemies in the area make a Dexterity saving throw.",
      "ability": "dex",
      "dc": "technique_save_dc",
      "on_fail": [
       {
        "type": "damage",
-       "applies_to": "creatures_in_area",
-       "flat": 0,
-       "formula": "none",
+       "applies_to": "target",
        "damage_types": [
+        "slashing",
+        "piercing",
         "bludgeoning"
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:65",
-       "origin": "reviewed",
+       "formula": "attack_ability_modifier",
        "dice": {
-        "count": 2,
+        "count": 4,
         "sides": 4,
         "weapon": true,
         "weapon_group": "pair"
        }
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "piercing",
+        "bludgeoning"
+       ],
+       "duration": "instant",
+       "min_cl": 10,
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         10,
+         14,
+         2,
+         8
+        ],
+        [
+         15,
+         20,
+         4,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 5,
+       "distance_ft": 5,
+       "direction": "away"
       }
      ],
      "on_success": [
       {
        "type": "half_damage",
-       "applies_to": "creatures_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "bludgeoning"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:65",
-       "origin": "model_v2"
+       "applies_to": "target",
+       "duration": "instant"
       }
      ],
      "origin": "model_v2"
@@ -60,8 +80,7 @@
    "area": {
     "shape": "emanation",
     "size_ft": 15,
-    "centered_on_self": true,
-    "explicit_harmful_recipients": "other_creatures"
+    "centered_on_self": true
    },
    "activation": {
     "economy": "action",
@@ -72,8 +91,14 @@
    "cost": [
     [
      {
-      "amount": 1,
-      "resource": "martial_focus"
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 3
      }
     ]
    ],

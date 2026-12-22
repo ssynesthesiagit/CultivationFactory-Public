@@ -633,6 +633,7 @@
     "effects": [
      {
       "type": "healing_reduction",
+      "amount": "none",
       "applies_to": "target",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:59"
      }
@@ -3584,6 +3585,18 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:110",
      "on_fail": [
       {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "necrotic"
+       ],
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "duration": "instant"
+      },
+      {
        "type": "rider_repeat_group",
        "name": "Heart-Seizing Grip",
        "duration": "concentration",
@@ -3611,7 +3624,7 @@
          "applies_to": "target",
          "duration": "concentration",
          "dice": {
-          "count": 3,
+          "count": 4,
           "sides": 8
          },
          "damage_type": "necrotic",
@@ -3622,22 +3635,9 @@
      ],
      "on_success": [
       {
-       "type": "damage",
+       "type": "half_damage",
        "applies_to": "target",
-       "dice": {
-        "count": 3,
-        "sides": 8
-       },
-       "damage_types": [
-        "necrotic"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:110"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:110"
+       "duration": "instant"
       }
      ]
     }
@@ -4023,6 +4023,7 @@
     {
      "type": "zone",
      "shape_spec": {
+      "zone": "DREAMS_BASE_DREAMSCAPE",
       "triggers": [
        {
         "id": "tianxia.talent.dreams.lucid_veil_shared_dream_memory_garden",
@@ -4155,6 +4156,7 @@
     {
      "type": "zone",
      "shape_spec": {
+      "zone": "DREAMS_BASE_DREAMSCAPE",
       "triggers": [],
       "inside": [
        {

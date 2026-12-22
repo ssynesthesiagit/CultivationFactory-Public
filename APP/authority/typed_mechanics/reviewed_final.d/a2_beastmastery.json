@@ -33,7 +33,7 @@
     }
    ],
    "activation": {
-    "economy": "action",
+    "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
     "trigger": null
@@ -47,7 +47,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider#shared_saddle_rhythm": {
-   "text_sha256": "b3b160066c5aea44b3b8b346148d1cf9ade0047d1d568443878e124109c53ba8",
+   "text_sha256": "194b30fe8ff238c8f84e08654ccf3f554ea04e659fd2185349cc0e6f913675e3",
    "effects": [
     {
      "ability": "none",
@@ -150,7 +150,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider#trampling_line": {
-   "text_sha256": "b3b160066c5aea44b3b8b346148d1cf9ade0047d1d568443878e124109c53ba8",
+   "text_sha256": "969faa687454145b62563baa52ba70f7bb4392b64876ab4ca47352dc19185e77",
    "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",

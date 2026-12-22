@@ -57,7 +57,7 @@
       "block": "d20_rewrite",
       "kind": "waking_dream_rehearse_success"
     },
-    "tianxia.talent.stars.star_soul_guidance": {
+    "tianxia.talent.stars.comets_anchors_seven_star_steps#star_soul_guidance": {
       "block": "d20_rewrite",
       "kind": "star_soul_guidance"
     },
@@ -69,7 +69,7 @@
       "block": "d20_rewrite",
       "kind": "stitch_the_broken_technique"
     },
-    "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward": {
+    "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#laughing_at_certain_death": {
       "block": "d20_rewrite",
       "kinds": [
         "laughing_at_certain_death_attack",

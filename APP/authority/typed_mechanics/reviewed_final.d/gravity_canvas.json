@@ -164,46 +164,43 @@
    "effects": [
     {
      "type": "zone",
-     "applies_to": "creatures_in_area",
-     "distance_ft": 20,
+     "distance_ft": 60,
      "area": {
       "shape": "sphere",
-      "size_ft": 20
+      "size_ft": 60
      },
-     "duration": "one_minute",
      "menu": "world_as_canvas",
-     "option": "Create one 20-foot-radius zone of Binding Script",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:116",
+     "option": "Cover the ground in difficult terrain for enemies that cuts them",
+     "difficult": {
+      "who": "hostile"
+     },
      "triggers": [
       {
        "on": [
         "enter",
         "start"
        ],
-       "who": "any",
+       "who": "hostile",
        "effects": [
         {
          "type": "save",
-         "applies_to": "creatures_in_area",
-         "ability": "str",
+         "ability": "dex",
          "dc": "technique_save_dc",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:116",
          "on_fail": [
           {
-           "type": "condition",
-           "condition": "restrained",
+           "type": "damage",
            "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:116"
+           "damage_types": [
+            "slashing",
+            "psychic"
+           ],
+           "dice": {
+            "count": 7,
+            "sides": 8
+           }
           }
          ],
-         "on_success": [
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -10,
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:116"
-          }
-         ]
+         "on_success": []
         }
        ]
       }
@@ -212,36 +209,25 @@
     {
      "type": "menu",
      "id": "world_as_canvas",
-     "name": "World as Canvas",
-     "label": "Choose three effects when you create World as Canvas",
+     "label": "Choose three strokes when you create World as Canvas",
      "count": 3,
      "cast_only": true,
      "options": [
-      "Create up to three Scripture Walls",
-      "Cover the ground in difficult terrain for enemies of your choice",
-      "Create obscuring painted mist in up to three 10-foot-radius areas",
-      "Create a bridge, ramp, stair, screen, platform, or curtain of ink",
-      "Open one Ink River Passage between two marked surfaces inside the area",
-      "Summon two Painted Beasts",
-      "Place Revealing Script on any number of creatures of your choice inside the area",
-      "Create one 20-foot-radius zone of Binding Script"
+      "Raise up to three Scripture Walls",
+      "Cover the ground in difficult terrain for enemies that cuts them",
+      "Summon two Living Illustrations",
+      "Put your Ink Mark on every foe inside"
      ],
      "default": [
-      "Create one 20-foot-radius zone of Binding Script",
-      "Cover the ground in difficult terrain for enemies of your choice",
-      "Create obscuring painted mist in up to three 10-foot-radius areas"
+      "Cover the ground in difficult terrain for enemies that cuts them",
+      "Raise up to three Scripture Walls",
+      "Put your Ink Mark on every foe inside"
      ],
      "gm": {
-      "Create up to three Scripture Walls": "Create up to three Scripture Walls inside the area (the table does not place World as Canvas walls; raise them as the Game Master directs, with the Scripture Wall statistics).",
-      "Cover the ground in difficult terrain for enemies of your choice": "Cover the ground in difficult terrain for enemies of your choice inside the area (apply the doubled movement cost to those enemies by hand).",
-      "Create obscuring painted mist in up to three 10-foot-radius areas": "Create obscuring painted mist in up to three 10-foot-radius areas inside the area (place the mist as the Game Master directs).",
-      "Create a bridge, ramp, stair, screen, platform, or curtain of ink": "Create a bridge, ramp, stair, screen, platform, or curtain of ink inside the area (place it as the Game Master directs).",
-      "Open one Ink River Passage between two marked surfaces inside the area": "Open one Ink River Passage between two marked surfaces inside the area without the normal ritual time (the Game Master places the linked painted doorway).",
-      "Summon two Painted Beasts": "Summon two Painted Beasts inside the area (the Game Master brings them onto the map).",
-      "Place Revealing Script on any number of creatures of your choice inside the area": "Place Revealing Script on any number of creatures of your choice inside the area (the Game Master marks those creatures)."
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:116",
-     "origin": "reviewed"
+      "Raise up to three Scripture Walls": "The Game Master raises up to three Scripture Walls inside the area, with the Scripture Wall statistics.",
+      "Summon two Living Illustrations": "The Game Master places two Living Illustrations inside the area.",
+      "Put your Ink Mark on every foe inside": "The Game Master puts your Ink Mark on every foe inside the area."
+     }
     }
    ],
    "activation": {
@@ -257,9 +243,9 @@
    "cost": [
     [
      {
+      "resource": "cp",
       "amount": 12,
-      "amount_formula": null,
-      "resource": "cp"
+      "amount_formula": null
      }
     ]
    ],

@@ -358,7 +358,7 @@ def test_printed_bible_area_headers_match_the_typed_rows():
         resolved = resolve_bible(mechanic_id, texts.get(mechanic_id, ""))
         if resolved is None:
             continue
-        header = _AREA_VALUE_RE.search(resolved[0])
+        header = _AREA_VALUE_RE.search(resolved[0].split("\n##### ")[0])  # a sub-action prints its own header
         if not header:
             continue
         compared += 1

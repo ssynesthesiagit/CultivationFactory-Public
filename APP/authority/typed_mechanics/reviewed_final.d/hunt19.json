@@ -1,7 +1,7 @@
 {
  "mechanics": {
   "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#command_the_unquiet": {
-   "text_sha256": "4b0145924e00f01f414a1391c53288e7a6aeda4ff456e7ee341070219b2788a6",
+   "text_sha256": "76e51ed855c112c8fa97342e77849c0f8626b4139c9e688d13dc961290a46084",
    "target": {
     "text": "One undead creature or ghost within range",
     "creature_types_any": [
@@ -36,29 +36,7 @@
        "type": "condition"
       }
      ],
-     "on_success": [
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:118",
-       "flat": 0,
-       "formula": "none",
-       "on": "the next attack roll it makes against you",
-       "origin": "model_v2",
-       "roll_target": {
-        "kind": "incoming_attack",
-        "preview": {
-         "group": "attack",
-         "kind": "attack"
-        }
-       },
-       "type": "disadvantage"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2",
      "type": "save"
     }
@@ -108,7 +86,7 @@
     }
    ],
    "activation": {
-    "economy": "action",
+    "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
     "trigger": null

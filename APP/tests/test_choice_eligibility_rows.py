@@ -219,6 +219,8 @@ def _notes(engine):
 def test_prone_pick_waits_for_ten_feet_of_movement(tmp_path, feet):
     service, engine, bundle = _fight(tmp_path)
     required = _required_ft(bundle)
+    # Circular Throw comes with Return the Grip and knocks Prone on its own Strength save: that save succeeds here.
+    engine.state.actors[FOE].saving_throws["STR"] = 100
     _walk(engine, feet)
     foe_name = engine.state.actors[FOE].display_name
     intent = _foe_attack(engine)

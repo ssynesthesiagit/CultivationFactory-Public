@@ -67,8 +67,8 @@ def test_eternal_darkness_native_stationary_clock_and_payment_reload(tmp_path, e
         talents.append('tianxia.talent.dark.eternal_darkness_shadow_walker')
     combat, table, mid = fixture(tmp_path, talents, bundle_transform=prepare)
     if eternal:
-        settle(table, mid, candidate(combat, mid, 'Augment Darkness: Eternal Darkness & Shadow Walker').candidate_id)
-    settle(table, mid, candidate(combat, mid, 'Darkness' + (' + Eternal Darkness & Shadow Walker' if eternal else ''), at=(3, 6)).candidate_id)
+        settle(table, mid, candidate(combat, mid, 'Augment Darkness: Eternal Darkness').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Darkness' + (' + Eternal Darkness' if eternal else ''), at=(3, 6)).candidate_id)
     engine = reload(tmp_path, mid)
     zone = next(z for z in engine.state.zones.values() if z.active)
     assert zone.duration_rounds == (None if eternal else 10)

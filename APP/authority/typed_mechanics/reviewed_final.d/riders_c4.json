@@ -1635,6 +1635,7 @@
              "effects": [
               {
                "type": "healing_reduction",
+               "amount": "none",
                "applies_to": "target",
                "expires_on": "START_OF_TARGET_NEXT_TURN",
                "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:78"
@@ -2455,6 +2456,7 @@
     {
      "type": "zone",
      "shape_spec": {
+      "zone": "DARK_BASE_DARKNESS",
       "triggers": [
        {
         "id": "TAL_DARK_HUNGRY_DARKNESS",
@@ -2945,7 +2947,7 @@
     "text_sha256": "52851f4aa67c89ea3f789612145d7e4918c5a6e4dda34eb084c34d30d87c505c"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "model_v2"
@@ -3241,7 +3243,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
     "line": 86,
     "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
-    "text_sha256": "04ec1a371f58e999546d2ef51d7033b2b6d9727db10fa720a4184b9b191c6c9a"
+    "text_sha256": "9609c71fb91d6aea0be31b36b20bde058e2bff377c88e9e033b8d5bae27c2349"
    },
    "activation": {
     "economy": "passive",
@@ -3369,7 +3371,7 @@
      }
     ]
    },
-   "text_sha256": "10c27a349632ae2e7c505407bfa755a72093dadf6e668d59dd417391f6f7a025"
+   "text_sha256": "9609c71fb91d6aea0be31b36b20bde058e2bff377c88e9e033b8d5bae27c2349"
   },
   "TAL_BRUTE_DOMINOES": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3436,7 +3438,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
     "line": 88,
     "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
-    "text_sha256": "64070e2d6e1c5095a7ddd273d83ed7a0551703c3149dd7daf9c2294dd176abf7"
+    "text_sha256": "c47bf33068b948cab131d315817ca21a2c1aa70185dd82351140e37ce16cfcd3"
    },
    "activation": {
     "economy": "passive",
@@ -3487,7 +3489,7 @@
     "precondition": "",
     "effects": []
    },
-   "text_sha256": "10c27a349632ae2e7c505407bfa755a72093dadf6e668d59dd417391f6f7a025",
+   "text_sha256": "c47bf33068b948cab131d315817ca21a2c1aa70185dd82351140e37ce16cfcd3",
    "coverage": "CORE_WITH_RIDERS",
    "automation_coverage": "FULL"
   },
@@ -4367,15 +4369,9 @@
    "effects": [
     {
      "type": "damage",
-     "applies_to": "attacker",
+     "applies_to": "target",
      "formula": "pb",
      "dice_by_cl": [
-      [
-       1,
-       4,
-       0,
-       6
-      ],
       [
        5,
        10,
@@ -4397,17 +4393,7 @@
      ],
      "damage_types": [
       "psychic"
-     ],
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:65",
-     "origin": "reviewed"
-    },
-    {
-     "type": "spend_mark",
-     "mark": "Persistent Aegis",
-     "applies_to": "ally",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:65",
-     "origin": "reviewed"
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",

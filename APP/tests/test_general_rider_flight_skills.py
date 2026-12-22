@@ -133,7 +133,7 @@ def test_flight_shares_movement_refreshes_without_a_fall_and_expires_by_source()
                                        candidate_id=candidate.candidate_id, state_version=candidate.state_version,
                                        actor_id=ME, target_ids=candidate.target_ids, destination=destination))
     assert me.position == destination and me.movement_remaining_ft == 25
-    assert flight.remaining(engine, me, "fly") == 35
+    assert flight.remaining(engine, me, "fly") == 55
     engine.state.round_number += 1
     _my_turn(engine)
     do(engine, "Heavenly Radiance")

@@ -149,7 +149,6 @@
   "incapacitated": {"no_actions": true, "no_reactions": true},
   "ink_true_name": {"companions": ["no_invisible", "cannot_teleport"]},
   "ink_edict": {},
-  "heaven_sealing_writ": {},
   "unwritten": {},
   "cursed_sleep": {"no_actions": true, "no_reactions": true, "speed_zero": true, "attacked_with": "ADVANTAGE", "save_mode": {"STR": "AUTO_FAIL", "DEX": "AUTO_FAIL"}},
   "mourning_weight": {"no_reactions": true},

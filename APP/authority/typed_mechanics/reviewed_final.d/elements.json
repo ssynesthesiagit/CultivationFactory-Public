@@ -106,7 +106,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.stars.core_stellar_arts#star_piercing_line": {
-   "text_sha256": "bd1a5924699aff00d72c9e1b0e166635eb2c05e9b973a88b9e985a9653beb507",
+   "text_sha256": "77745fbc196366b6499f6dcbade9f21825a2a4b39ec35cf2af91847c622bb567",
    "effects": [
     {
      "type": "attack",
@@ -786,20 +786,6 @@
      ]
     },
     {
-     "label": "End It Early",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "target",
-       "distance_ft": 0,
-       "duration": "instant",
-       "remove": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:31",
-       "origin": "elements-review"
-      }
-     ]
-    },
-    {
      "label": "Soak a Creature",
      "effects": [
       {
@@ -820,8 +806,8 @@
       {
        "type": "movement",
        "applies_to": "ally",
-       "flat": 5,
-       "distance_ft": 5,
+       "flat": 10,
+       "distance_ft": 10,
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:31",
        "origin": "elements-review"
@@ -967,16 +953,7 @@
            "dc": "technique_save_dc",
            "applies_to": "target",
            "distance_ft": 0,
-           "on_fail": [
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -10,
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:30",
-             "origin": "elements-review",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
+           "on_fail": [],
            "on_success": [],
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:30",
            "origin": "elements-review"
@@ -1020,80 +997,86 @@
   },
   "tianxia.talent.water.cleansing_water_action_30_ft_0_cp": {
    "text_sha256": "e61a446c919ae69aa2a4a3caca90985a6417f7c7aef8d0380955e6dc1ca9fa4e",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "elements-review",
-    "targets": [
-     "Cleansing Basin"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "Cleansing",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "remove_condition",
-      "applies_to": "ally",
-      "condition": "burning",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:48",
-      "origin": "elements-review"
-     },
-     {
-      "type": "temp_hp",
-      "applies_to": "ally",
-      "formula": "pb",
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:48",
-      "origin": "elements-review"
-     },
-     {
-      "type": "remove_condition",
-      "applies_to": "ally",
-      "condition": "poisoned",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:48",
-      "origin": "elements-review"
-     },
-     {
-      "type": "remove_object_affliction",
-      "kinds": [
-       "poison",
-       "acid_residue",
-       "dust",
-       "ash",
-       "filth",
-       "contamination"
-      ],
-      "grade": "minor",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:48",
-      "origin": "elements-review"
-     }
-    ]
-   },
-   "effects": [
-    {
-     "dice": null,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:48",
-     "formula": "pb",
-     "origin": "parser",
-     "type": "temp_hp"
-    }
-   ],
+   "modifier": null,
+   "effects": [],
    "activation": {
-    "economy": "passive",
-    "modifies": "Cleansing Basin",
+    "economy": "action",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you create a Cleansing Basin"
+    "trigger": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
+   },
+   "options": [
+    {
+     "label": "End Poisoned",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "ally",
+       "condition": "poisoned",
+       "duration": "instant"
+      }
+     ]
+    },
+    {
+     "label": "End Blinded",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "ally",
+       "condition": "blinded",
+       "duration": "instant"
+      }
+     ]
+    },
+    {
+     "label": "Put out fire",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "ally",
+       "condition": "burning",
+       "duration": "instant"
+      }
+     ]
+    },
+    {
+     "label": "Steady the next Constitution save",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "ally",
+       "on": "its next Constitution saving throw",
+       "duration": "until_end_of_your_next_turn",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "abilities": [
+         "CON"
+        ],
+        "against": [],
+        "inside": {
+         "saves": [
+          "CON"
+         ]
+        },
+        "preview": {
+         "kind": "save",
+         "group": "constitution saving throws"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 30
    }
   },
   "tianxia.talent.water.living_current_water_pressure#drown_the_flame": {
@@ -1178,130 +1161,54 @@
   "tianxia.talent.water.living_current_water_pressure#crushing_current": {
    "effects": [
     {
-     "type": "condition",
-     "condition": "reaction_denied",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:63",
-     "origin": "parser"
-    },
-    {
-     "roll_target": {
-      "kind": "concentration",
-      "next": false,
-      "preview": {
-       "kind": "save",
-       "group": "constitution saving throws to maintain concentration"
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "duration": "instant"
       },
-      "inside": {
-       "saves": [
-        "CON"
-       ]
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "restrained",
+       "duration": "one_minute",
+       "repeat_save": {
+        "ability": "STR",
+        "when": "end"
+       }
       }
-     },
-     "type": "disadvantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Constitution saving throws to maintain Concentration",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:63",
-     "origin": "model"
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "duration": "instant"
+      }
+     ],
+     "applies_to": "target"
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "elements-review",
-    "targets": [
-     "Pressure Basin"
-    ],
-    "scope": "named",
-    "when": "failed_save",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "rider_menu",
-      "id": "drowning_pressure",
-      "label": "Drowning Pressure",
-      "count": 1,
-      "count_if_marked": {
-       "mark": "Soaked",
-       "count": 2
-      },
-      "optional": true,
-      "options": [
-       {
-        "id": "speech",
-        "label": "Cannot speak clearly",
-        "effects": [
-         {
-          "type": "condition",
-          "condition": "silenced",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ]
-       },
-       {
-        "id": "reactions",
-        "label": "Cannot take Reactions",
-        "effects": [
-         {
-          "type": "reaction_denied",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ]
-       },
-       {
-        "id": "concentration",
-        "label": "Concentration Disadvantage",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "concentration",
-           "next": false,
-           "preview": {
-            "kind": "save",
-            "group": "concentration saving throws"
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "Concentration saving throws",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ]
-       },
-       {
-        "id": "healing",
-        "label": "Cannot regain Hit Points",
-        "effects": [
-         {
-          "type": "healing_reduction",
-          "applies_to": "target",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:63",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ]
-       }
-      ]
-     }
-    ],
-    "options": []
-   },
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": "When you target 1 Soaked foe or enemy in your Basin",
+    "economy": "action",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -1422,32 +1329,32 @@
        "origin": "elements-review",
        "dice": {
         "count": 1,
-        "sides": 8
+        "sides": 10
        },
        "dice_by_cl": [
         [
          1,
          4,
          1,
-         8
+         10
         ],
         [
          5,
-         10,
+         9,
          2,
-         8
+         10
         ],
         [
-         11,
-         16,
+         10,
+         14,
          3,
-         8
+         10
         ],
         [
-         17,
+         15,
          20,
          4,
-         8
+         10
         ]
        ]
       },
@@ -1647,24 +1554,14 @@
      "type": "save",
      "ability": "dex",
      "dc": "technique_save_dc",
-     "applies_to": "creatures_in_area",
-     "distance_ft": 0,
      "on_fail": [
       {
        "type": "damage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
        "damage_types": [
-        "slashing"
+        "slashing",
+        "fire"
        ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:52",
-       "origin": "elements-review",
-       "dice": {
-        "count": 2,
-        "sides": 6
-       },
        "dice_by_cl": [
         [
          1,
@@ -1674,54 +1571,42 @@
         ],
         [
          5,
+         9,
+         4,
+         6
+        ],
+        [
          10,
-         3,
+         14,
+         6,
          6
         ],
         [
-         11,
-         16,
-         5,
-         6
-        ],
-        [
-         17,
+         15,
          20,
          7,
          6
         ]
-       ]
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:52",
-       "origin": "elements-review"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "duration": "instant"
       }
      ],
      "on_success": [
       {
        "type": "half_damage",
        "applies_to": "target",
-       "duration": "instant",
-       "origin": "elements-review"
+       "duration": "instant"
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:52",
-     "origin": "elements-review"
-    },
-    {
-     "type": "zone",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:52"
+     "applies_to": "enemies_in_area"
     }
    ],
    "activation": {
-    "economy": "action",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
@@ -1742,15 +1627,13 @@
     [
      {
       "resource": "cp",
-      "amount": 2,
+      "amount": 1,
       "amount_formula": null
      }
     ]
    ],
    "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": false
+    "kind": "instant"
    },
    "text_sha256": "d4661ae8f137fad542288fc00c532e89329b8f1698eb6548fbddc1a26e3ee997",
    "automation_coverage": "FULL"
@@ -1858,36 +1741,12 @@
      "type": "resistance",
      "applies_to": "self",
      "damage_types": [
-      "cold"
-     ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:71",
-     "origin": "elements-review"
-    },
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "self",
-     "on": "saving throws against ordinary smoke, ash, extreme heat, and extreme cold",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:71",
-     "origin": "elements-review"
-    },
-    {
-     "roll_target": null,
-     "type": "disadvantage",
-     "applies_to": "enemies_in_area",
-     "distance_ft": 5,
-     "on": "checks relying on scent",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:71",
-     "origin": "elements-review"
+      "fire"
+     ]
     },
     {
      "type": "rider_damage_state",
-     "name": "Furnace Mantle",
      "applies_to": "self",
-     "duration": "one_minute",
      "near_hostile_turn_start": {
       "radius_ft": 5,
       "once_per_round": true,
@@ -1895,44 +1754,32 @@
        {
         "type": "damage",
         "applies_to": "target",
-        "flat": 0,
-        "formula": "pb",
         "damage_types": [
          "fire"
         ],
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:71",
-        "origin": "elements-review"
+        "formula": "pb",
+        "duration": "instant"
        },
        {
         "type": "state",
-        "name": "heat_pressure",
         "applies_to": "target",
-        "expires_on": "START_OF_TARGET_NEXT_TURN"
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
+        "name": "heat_pressure"
        }
       ]
-     }
+     },
+     "name": "Furnace Mantle"
     }
    ],
    "activation": {
-    "economy": "bonus_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 3,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": false
+    "kind": "permanent"
    },
    "text_sha256": "9ecfc002687b2a1d49ca3097a64893ff1e1b48ec166b6b3a30781205a9c270f1",
    "automation_coverage": "FULL"
@@ -1987,9 +1834,10 @@
            ]
           },
           {
-           "type": "magma_heat_pressure",
+           "type": "state",
            "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "name": "heat_pressure"
           },
           {
            "type": "deny_invisible",
@@ -2023,7 +1871,7 @@
     "trigger": null
    },
    "range": {
-    "feet": 120,
+    "feet": 90,
     "kind": "feet"
    },
    "area": {
@@ -2044,14 +1892,14 @@
      }
     },
     "shape": "sphere",
-    "size_ft": 30
+    "size_ft": 40
    },
    "cost": [
     [
      {
-      "amount": 7,
-      "amount_formula": null,
-      "resource": "cp"
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
      }
     ]
    ],
@@ -2062,7 +1910,7 @@
    }
   },
   "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#glacier_wall": {
-   "text_sha256": "ce83e3f3b5508fe6cdf161ab0f89f61715c88b6104aad714b00a8574eaea0cb9",
+   "text_sha256": "b123dc3d6c6106f0cd2c210389b2064780c604a0791b5d21f85558584834214d",
    "effects": [],
    "activation": {
     "economy": "action",
@@ -2119,9 +1967,9 @@
    "cost": [
     [
      {
-      "amount": 4,
-      "amount_formula": null,
-      "resource": "cp"
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
      }
     ]
    ],
@@ -2134,9 +1982,8 @@
   "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp": {
    "text_sha256": "29949c59fd60c7621e010c0c82e5476ade110122cdfd8c82d1acd170208a6bf5",
    "range": {
-    "kind": "touch",
-    "feet": 5,
-    "text": "Touch, or 30 feet if Projected Earth is legal for you",
+    "kind": "feet",
+    "feet": 30,
     "gm_note": "NEEDS-SYSTEM: the 30-foot Projected Earth range needs a legality source that no typed row provides yet; only Touch is offered."
    },
    "effects": [],
@@ -2416,7 +2263,7 @@
    }
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#borrowed_consequence": {
-   "text_sha256": "3a922e620ce9c95c99099b32d83c52515be56b06d650714aa41bfd43d8152e08",
+   "text_sha256": "8620ac28e6cffe88972bf02d38979670f000274d89c2e963d0a41d30600402ee",
    "modifier": null,
    "effects": [],
    "coverage": "FULL",
@@ -2435,60 +2282,6 @@
     "kind": "instant"
    },
    "automation_coverage": "FULL"
-  },
-  "TAL_YIN_YIN_SINKING_STEP": {
-   "text_sha256": "428308d98e74ad3e7e40502ec815759b8c683509fcdce4d63488f0c969b79327",
-   "effects": [
-    {
-     "type": "creature_passage",
-     "applies_to": "self",
-     "requires_mark": "Waning Mark",
-     "no_oa": "all",
-     "duration": "until_end_of_turn",
-     "expires_on": "END_OF_CURRENT_TURN",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:66",
-     "origin": "elements-review"
-    }
-   ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "during this movement",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Waning Mark"
-    ],
-    "when": "use"
-   },
-   "activation": {
-    "economy": "bonus_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [
-    [
-     {
-      "amount": 2,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "special",
-    "text": "Until the end of the current turn"
-   }
   },
   "TAL_WAX_CLINGING_SEAL": {
    "text_sha256": "62a33c0e54768adb9969133d8bda7c7b89383fcc3f1f97ef872a903fece7eaa8",
@@ -2572,7 +2365,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.air.gale_push_drawing_breath_vector#drawing_breath": {
-   "text_sha256": "2bed440b5e1e5b7ba6a0a8d93d26c8d23197e0b761dde00c932101bf75962122",
+   "text_sha256": "89dcf0ab42173df8adea7c5e0e13b1d76e023fd5ddc348154810ccf7e1f73315",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "elements-review",
@@ -2597,8 +2390,8 @@
        {
         "type": "forced_movement",
         "applies_to": "target",
-        "flat": 10,
-        "distance_ft": 10,
+        "flat": 15,
+        "distance_ft": 15,
         "direction": "toward",
         "end_supported": true,
         "duration": "instant",
@@ -2649,20 +2442,6 @@
      "on_success": [],
      "origin": "model",
      "type": "save"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 10,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:63",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "movement"
     },
     {
      "ability": "none",
@@ -2720,7 +2499,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.air.gale_push_drawing_breath_vector#gale_push": {
-   "text_sha256": "2bed440b5e1e5b7ba6a0a8d93d26c8d23197e0b761dde00c932101bf75962122",
+   "text_sha256": "4c563041c75f97edc599614fb8fa7e373e25b4abdf3ccc604b24dac53f0b3378",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "elements-review",
@@ -2898,7 +2677,7 @@
        "condition": "none",
        "damage_types": [],
        "direction": "away_center",
-       "distance_ft": 20,
+       "distance_ft": 25,
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:130",
        "flat": 0,
@@ -2938,7 +2717,7 @@
        "condition": "none",
        "damage_types": [],
        "direction": "away_center",
-       "distance_ft": 20,
+       "distance_ft": 25,
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:130",
        "flat": 0,
@@ -3229,7 +3008,7 @@
    }
   },
   "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt": {
-   "text_sha256": "bf6d6b488200a1bfb20504903626911e9d1df372008d2d36c77a2cf778dc7047",
+   "text_sha256": "764e3ccc2fe31f474615daf0dd93fe8712b6762cf7c7692bfe8cd4b24d9896e4",
    "effects": [
     {
      "type": "attack",
@@ -3429,35 +3208,6 @@
        "duration": {
         "kind": "until_start_of_your_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:31",
-       "origin": "elements-review"
-      },
-      {
-       "roll_target": {
-        "kind": "save",
-        "next": true,
-        "against": [
-         "forced_movement",
-         "paralyzed",
-         "prone"
-        ],
-        "abilities": [
-         "DEX"
-        ],
-        "preview": {
-         "kind": "save",
-         "group": "its next Dexterity saving throw"
-        },
-        "inside": {
-         "saves": [
-          "DEX"
-         ]
-        }
-       },
-       "type": "advantage",
-       "applies_to": "self",
-       "on": "its next Dexterity saving throw",
-       "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:31",
        "origin": "elements-review"
       }

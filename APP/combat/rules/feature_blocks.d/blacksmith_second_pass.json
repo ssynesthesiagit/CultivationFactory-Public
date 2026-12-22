@@ -1,6 +1,6 @@
 {
   "features": {
-    "tianxia.talent.blacksmith.quench_against_the_grain": {
+    "tianxia.talent.blacksmith.break_the_bad_nail_quench_against_the_grain#quench_against_the_grain": {
       "block": "blacksmith_second_pass",
       "kind": "quench"
     },

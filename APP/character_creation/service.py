@@ -14998,7 +14998,9 @@ class CharacterCreationExecutionService:
         typed = json.loads(TYPED_AUTHORITY.read_bytes())
         printed = json.loads((TYPED_AUTHORITY.parent / "typed_mechanics" / "rules_text.json").read_bytes())
         mechanics = typed.get("mechanics") or {}
-        from character_creation.constructed_arts.aspect_effects import base_effect_rows, known_forging_talent_ids
+        from character_creation.constructed_arts.aspect_effects import base_effect_rows, known_forging_talent_ids, part_rows
+        talents = [part for row in talents
+                   for part in (part_rows(row, mechanics, printed) if (mechanics.get(row["talent_id"]) or {}).get("split_into") else [row])]
         talents.extend(base_effect_rows(known_aspect_ids, mechanics, printed))
         known_at_compile = known_forging_talent_ids(known_talent_ids, known_aspect_ids, mechanics, printed)
         talents = [row for row in talents if row.get("talent_id") in known_at_compile]

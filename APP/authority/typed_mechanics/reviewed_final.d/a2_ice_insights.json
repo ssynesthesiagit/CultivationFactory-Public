@@ -125,6 +125,110 @@
    "after": null,
    "min_cp_cost": null,
    "automation_coverage": "FULL"
+  },
+  "tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory#world_fang_icefall": {
+   "text_sha256": "d4acd17f842dde1a2f4ebbda076fee3f583736124a12e6c8bc94013e9efef127",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "one_minute",
+     "move_through": {
+      "min_ft": 10,
+      "inclusive": true,
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Fracture Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "save",
+     "applies_to": "creatures_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 12,
+        "sides": 10
+       },
+       "damage_types": [
+        "cold",
+        "piercing"
+       ]
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone",
+       "duration": "instant"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "halved": true,
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "mark",
+       "mark": "Fracture Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage"
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "range": {
+    "kind": "feet",
+    "feet": 150
+   },
+   "area": {
+    "shape": "cylinder",
+    "size_ft": 30,
+    "height_ft": 60,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

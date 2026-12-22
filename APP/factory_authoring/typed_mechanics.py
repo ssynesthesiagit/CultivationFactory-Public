@@ -345,7 +345,7 @@ def _area(value: str | None) -> dict[str, Any] | None:
     if not value:
         return None
     lowered = _norm(value).lower()
-    match = re.search(r"(\d+)-foot(?:-radius)?\s+(sphere|cone|line|cube|emanation|aura|cylinder|radius|square)", lowered)
+    match = re.search(r"(\d+)[- ](?:foot|ft)(?:[- ]radius)?\s+(sphere|cone|line|cube|emanation|aura|cylinder|radius|square)", lowered)
     if match:
         shape = {"radius": "sphere", "aura": "emanation"}.get(match.group(2), match.group(2))
         return {"shape": shape, "size_ft": int(match.group(1)), "centered_on_self": "centered on you" in lowered or "from you" in lowered or shape == "emanation"}

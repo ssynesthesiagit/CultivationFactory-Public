@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.flowing_river.ten_thousand_edges_find_no_center_empty_bank_evasion#ten_thousand_edges_find_no_center": {
-   "text_sha256": "52da47ca0ee1194997e18510b9cb6dda34e33879966ad920465bb0af1e5fa000",
+   "text_sha256": "a318beaf3746d51433ad0b8dc501d352e26f107b16d01e9d3872ca5c3c022bce",
    "effects": [
     {
      "type": "river_second_pass",

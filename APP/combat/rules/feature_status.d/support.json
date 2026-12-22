@@ -60,7 +60,10 @@
   "tianxia.talent.beastmastery.steady_handler_focus": {
    "status": "outside"
   },
-  "tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer": {
+  "tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer#broad_skills": {
+   "status": "outside"
+  },
+  "tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer#wild_speaker": {
    "status": "outside"
   },
   "TAL_BEASTMASTERY_CALL_BEAST": {
@@ -102,7 +105,7 @@
   "INK_BASE_READ_THE_TRACE": {
    "status": "outside"
   },
-  "tianxia.talent.ink.name_testing_brush": {
+  "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush#name_testing_brush": {
    "status": "outside"
   },
   "tianxia.talent.ink.seal_the_passage": {
@@ -315,7 +318,25 @@
   "SECT_STEWARDSHIP_BASE_PETITIONING_THE_HALL": {
    "status": "outside"
   },
-  "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation": {
+  "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#elder_s_mandate": {
+   "status": "outside"
+  },
+  "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#found_a_branch_hall": {
+   "status": "outside"
+  },
+  "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#ancestral_writ": {
+   "status": "outside"
+  },
+  "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#ten_thousand_disciples_ledger": {
+   "status": "outside"
+  },
+  "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#secret_realm_charter": {
+   "status": "outside"
+  },
+  "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#open_the_grand_archive": {
+   "status": "outside"
+  },
+  "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#preserve_the_lineage": {
    "status": "outside"
   },
   "SECT_STEWARDSHIP_BASE_LEARNING_SECT_STEWARDSHIP": {

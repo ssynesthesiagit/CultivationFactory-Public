@@ -19,27 +19,33 @@
        "dice": {
         "bonus": null,
         "bonus_formula": null,
-        "count": 2,
+        "count": 3,
         "count_formula": null,
         "sides": 6
        },
        "dice_by_cl": [
         [
          1,
-         10,
-         2,
-         6
-        ],
-        [
-         11,
-         16,
          4,
+         3,
          6
         ],
         [
-         17,
+         5,
+         9,
+         5,
+         6
+        ],
+        [
+         10,
+         14,
+         7,
+         6
+        ],
+        [
+         15,
          20,
-         6,
+         9,
          6
         ]
        ],
@@ -51,20 +57,6 @@
        "on": "",
        "origin": "model_v2",
        "type": "damage"
-      },
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:63",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "reaction_denied"
       }
      ],
      "on_success": [

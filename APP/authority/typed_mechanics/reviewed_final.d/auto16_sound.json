@@ -1,133 +1,6 @@
 {
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
-  "TAL_SOUND_RESONANCE_FIELD": {
-   "effects": [
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "triggers": [
-      {
-       "on": [
-        "enter",
-        "start"
-       ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "save",
-         "recipient_text": "Once per turn when a hostile creature enters the aura for the first time on a turn or starts its turn there, it makes a Constitution saving throw.",
-         "applies_to": "enemies_in_area",
-         "ability": "con",
-         "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "pb",
-           "damage_types": [
-            "thunder"
-           ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:72",
-           "origin": "model_v2"
-          },
-          {
-           "type": "mark",
-           "mark": "Resonance",
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_start_of_your_next_turn"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:72"
-          }
-         ],
-         "on_success": [
-          {
-           "type": "mark",
-           "mark": "Resonance",
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_start_of_your_next_turn"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:72"
-          }
-         ],
-         "origin": "model_v2"
-        }
-       ]
-      }
-     ],
-     "recipient_text": "- **Resonance Field *(Bonus Action, 15-ft Emanation, Conc 1 min, 3 CP)*:** Enemies entering/starting turn make a Con save or take **`PB` Thunder** (`2d6` CL 10) and gain **Resonance**"
-    },
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "deafened"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saving throws against deafened and hostile voice-command effects"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throws against Deafened and hostile voice-command effects",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:72",
-     "origin": "model_v2"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
-   "area": {
-    "shape": "emanation",
-    "size_ft": 15,
-    "centered_on_self": true
-   },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 3,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": true
-   },
-   "target": null,
-   "text_sha256": "aec16c2007789c4ae5d71ad643986e1e6ae39cad19cc16768002c759ebe59642",
-   "automation_coverage": "FULL"
-  },
   "TAL_SOUND_DAMPEN_SOUND": {
    "text_sha256": "d96a851549a6697db8f9f19947b0e9dde6c9716a05685044b1e39cf018899ab2",
    "effects": [
@@ -339,21 +212,6 @@
        "reading": "Hostile creatures inside have Disadvantage on Wisdom (Perception) checks relying on hearing."
       }
      ]
-    },
-    {
-     "type": "movement",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:113",
-     "origin": "model_v2",
-     "deferred": true
     }
    ],
    "options": null,
@@ -587,7 +445,7 @@
   "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#true_silence": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility",
-   "text_sha256": "dd312fc3654835d3b3ff3fc47bbcd984c8342a775fb993c79c4c487c95c6febd",
+   "text_sha256": "7582cbd5f2879d127ffe967c61a0d0a3959cef5443547980d8e7d6e550d4f139",
    "effects": [
     {
      "type": "zone",
@@ -640,21 +498,6 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:67",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throws against Voice talents that require hearing",
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:67",
      "origin": "model_v2"

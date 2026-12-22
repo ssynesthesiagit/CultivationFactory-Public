@@ -427,7 +427,8 @@ def test_liver_shots_own_effect_row_sets_the_speed_instead_of_adding_to_it():
     assert rows[0]["becomes"] == 5 and not int(rows[0].get("flat") or 0), rows[0]
     # The reviewed record the builder merges into it agrees.
     reviewed = json.loads((ROOT / f"authority/typed_mechanics/reviewed_final.d/{SOURCE_FILE}").read_text())
-    assert [row for row in reviewed["mechanics"][LIVER]["effects"] if row.get("type") == "speed"] == rows
+    [typed] = [row for row in reviewed["mechanics"][LIVER]["effects"] if row.get("type") == "speed"]
+    assert {key: value for key, value in typed.items() if key != "evidence"} == rows[0]
 
 
 # ================================================================================================================ merged from test_sol217_wall_runs.py (SDMERGE7)

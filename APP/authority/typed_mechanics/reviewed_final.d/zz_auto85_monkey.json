@@ -5,34 +5,30 @@
   "tianxia.talent.monkey_style.sovereign_monkey_techniques#impossible_ape_reversal": {
    "effects": [
     {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "recipient_text": "The triggering creature makes a Wisdom saving throw.",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:106",
-     "on_fail": [
-      {
-       "type": "monkey_choose",
-       "key": "ape_reversal_options",
-       "menu": "monkey_ape_reversal",
-       "name": "Impossible Ape Reversal",
-       "count": 2,
-       "label": "Failed Save: choose two of the six results",
-       "trigger": "the creature that hit, grappled or restrained you failed its Wisdom saving throw",
-       "effects_by_option": {},
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:106"
-      }
+     "type": "negate_attack"
+    },
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 30
+    },
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "bludgeoning"
      ],
-     "on_success": [
-      {
-       "type": "monkey_choose",
-       "share": "ape_reversal_options",
-       "count": 1,
-       "name": "Impossible Ape Reversal: successful save",
-       "label": "Successful Save: choose one of the six results",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:106"
-      }
-     ]
+     "dice": {
+      "count": 6,
+      "sides": 10
+     },
+     "formula": "key_ability_modifier"
+    },
+    {
+     "type": "condition",
+     "applies_to": "target",
+     "condition": "prone",
+     "duration": "instant"
     }
    ],
    "text_sha256": "657527a8ee9d195cf82bf9bfbfcdcbd4d36d6305911887e0f1593c42d87968f1",
@@ -120,16 +116,16 @@
    "cost": [
     [
      {
-      "amount": 5,
-      "amount_formula": null,
-      "resource": "stamina"
+      "resource": "stamina",
+      "amount": 4,
+      "amount_formula": null
      }
     ],
     [
      {
-      "amount": 5,
-      "amount_formula": null,
-      "resource": "cp"
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
      }
     ]
    ],

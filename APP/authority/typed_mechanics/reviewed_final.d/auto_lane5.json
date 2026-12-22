@@ -152,7 +152,12 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": []
+    "effects": [
+     {
+      "type": "zone",
+      "difficult": "all"
+     }
+    ]
    },
    "activation": {
     "economy": "passive",
@@ -328,28 +333,29 @@
    "text_sha256": "fd4e115d89703de02a5fed3b583ceb2ac3d1712650b26e337e178605a3059496",
    "effects": [
     {
-     "type": "roll_modifier",
+     "type": "resistance",
      "applies_to": "self",
-     "roll": "save",
-     "amount": "pb",
-     "consume": "held",
-     "once_per_turn": "grounding_breath",
-     "against": [
-      "damage:lightning",
-      "damage:thunder",
-      "paralyzed",
-      "prone"
+     "damage_types": [
+      "lightning",
+      "thunder"
      ],
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:54"
+     "duration": "triggering_attack"
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "resource_id": "resource:named.thunder_charge",
+     "duration": "instant"
     }
    ],
    "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "reaction",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger": "When you take Lightning or Thunder damage"
    },
    "cost": [],
    "duration": {

@@ -31,6 +31,61 @@
    "text_sha256": "c0154985348b35b3b481b9dbff299e8e51bbaee4b220e85c0c6c3618943c8528",
    "min_cl": 6,
    "automation_coverage": "FULL"
+  },
+  "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#breaking_knuckle": {
+   "text_sha256": "fb5ef58135cc8d7a81fa616a57ffa2356bccac1cc2179ef48fdb6ccd56424fa0",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null
+   },
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": false,
+    "limit": "none",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "if_marked",
+      "mark": "Opened",
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "ability": "con",
+        "duration": "until_end_of_next_turn",
+        "roll_target": {
+         "kind": "concentration",
+         "next": true,
+         "preview": {
+          "kind": "save",
+          "group": "next concentration save"
+         },
+         "inside": {
+          "saves": [
+           "CON"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

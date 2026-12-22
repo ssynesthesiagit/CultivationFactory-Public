@@ -12,7 +12,7 @@
       {
        "type": "speed",
        "applies_to": "target",
-       "flat": -10,
+       "flat": -15,
        "formula": "none",
        "damage_types": [],
        "ability": "none",

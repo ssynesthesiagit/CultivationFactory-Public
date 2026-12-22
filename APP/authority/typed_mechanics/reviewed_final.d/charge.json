@@ -38,18 +38,18 @@
           ],
           [
            5,
-           10,
+           9,
            2,
            8
           ],
           [
-           11,
-           16,
+           10,
+           14,
            3,
            8
           ],
           [
-           17,
+           15,
            20,
            4,
            8
@@ -106,31 +106,23 @@
           ],
           [
            5,
-           10,
+           9,
            2,
            8
           ],
           [
-           11,
-           16,
+           10,
+           14,
            3,
            8
           ],
           [
-           17,
+           15,
            20,
            4,
            8
           ]
          ]
-        },
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "on": "against you",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
-         "origin": "model_options"
         }
        ],
        "on_miss": [],
@@ -172,18 +164,18 @@
           ],
           [
            5,
-           10,
+           9,
            2,
            8
           ],
           [
-           11,
-           16,
+           10,
+           14,
            3,
            8
           ],
           [
-           17,
+           15,
            20,
            4,
            8
@@ -245,18 +237,18 @@
           ],
           [
            5,
-           10,
+           9,
            2,
            8
           ],
           [
-           11,
-           16,
+           10,
+           14,
            3,
            8
           ],
           [
-           17,
+           15,
            20,
            4,
            8
@@ -718,11 +710,6 @@
    "text_sha256": "01fd669c7b6dd2bfb689130ec0b9721a7701b0a5ee0ab804b07bc5c2e01018e5",
    "effects": [
     {
-     "type": "arc_begin",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
-     "origin": "riders-lane1"
-    },
-    {
      "type": "save",
      "ability": "dex",
      "dc": "technique_save_dc",
@@ -740,13 +727,6 @@
         "lightning"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
-       "origin": "model_v2"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
        "origin": "model_v2"
       },
@@ -784,84 +764,6 @@
       }
      ],
      "origin": "model_v2"
-    },
-    {
-     "type": "arc",
-     "talent": "one_circuit_under_heaven",
-     "range_ft": 300,
-     "anchor": "actor",
-     "count": "double_pb",
-     "count_offset": -1,
-     "needs_mark": [
-      "Charged"
-     ],
-     "effects": [
-      {
-       "type": "save",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 10,
-          "sides": 8
-         },
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "lightning"
-         ],
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
-         "origin": "model_v2"
-        },
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
-         "origin": "model_v2"
-        },
-        {
-         "type": "spend_mark",
-         "mark": "Charged",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
-         "origin": "charge-review"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 10,
-          "sides": 8
-         },
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "lightning"
-         ],
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
-         "origin": "model_v2"
-        },
-        {
-         "type": "spend_mark",
-         "mark": "Charged",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
-         "origin": "charge-review"
-        }
-       ],
-       "origin": "model_v2"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
-     "origin": "riders-lane1"
     }
    ],
    "target": {
@@ -875,7 +777,7 @@
     "trigger": null
    },
    "range": {
-    "feet": 300,
+    "feet": 120,
     "kind": "feet"
    },
    "cost": [
@@ -987,16 +889,43 @@
    }
   },
   "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body": {
-   "text_sha256": "66f6e5b4ef1d184f2f868acbea39817aa93fa5cac0309432b7a86b47a6b97adb",
+   "text_sha256": "163bbae15f53808197e2f0baaf28bc50037760664fccb5cad955eca13f2127f6",
    "effects": [
     {
+     "type": "speed",
      "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
      "flat": 15,
-     "formula": "none",
-     "origin": "model_v2",
-     "type": "speed"
+     "duration": "concentration"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "damage_types": [],
+     "duration": "concentration"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "Dexterity saving throws",
+     "duration": "concentration",
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [],
+      "abilities": [
+       "DEX"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "dexterity saving throws"
+      },
+      "inside": {
+       "saves": [
+        "DEX"
+       ]
+      }
+     }
     },
     {
      "applies_to": "target",
@@ -1019,26 +948,6 @@
      },
      "origin": "model_v2",
      "type": "extra_damage"
-    },
-    {
-     "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
-     "on": "saving throws against paralysis and effects that reduce Speed",
-     "origin": "model_v2",
-     "roll_target": {
-      "abilities": [],
-      "against": [
-       "paralyzed"
-      ],
-      "kind": "save",
-      "next": false,
-      "preview": {
-       "group": "saving throws against paralysis and effects that reduce speed",
-       "kind": "save"
-      }
-     },
-     "type": "advantage"
     },
     {
      "duration": "one_minute",
@@ -1096,9 +1005,9 @@
     ]
    ],
    "duration": {
+    "kind": "minutes",
     "amount": 1,
-    "concentration": false,
-    "kind": "minutes"
+    "concentration": true
    },
    "automation_coverage": "FULL"
   },
@@ -1117,15 +1026,6 @@
      "flat": 0,
      "formula": "none",
      "distance_ft": 30,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:84",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "ally",
-     "on": "saving throws against lightning and thunder effects you create",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:84",
      "origin": "model_v2"
@@ -1173,7 +1073,7 @@
    }
   },
   "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#current_beyond_the_skin": {
-   "text_sha256": "bf6d6b488200a1bfb20504903626911e9d1df372008d2d36c77a2cf778dc7047",
+   "text_sha256": "01510f5a19989ae104ecdb129033330100163cc5209c9d6473b743a24116ec74",
    "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1205,55 +1105,6 @@
     "kind": "instant"
    },
    "automation_coverage": "FULL"
-  },
-  "TAL_ICE_AVALANCHE_WRITING": {
-   "text_sha256": "24a26ed13c494f693c4aeeca2814604ee517e846d27e65ec778fc4fa7992df79",
-   "effects": [
-    {
-     "type": "lattice_spaces",
-     "formula": "pb",
-     "cap_exempt": true,
-     "duration": {
-      "kind": "until_end_of_next_turn"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:74",
-     "origin": "charge-review"
-    }
-   ],
-   "activation": {
-    "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "A creature falls Prone, is pushed, pulled, knocked back, or moved by one of your Ice features",
-    "trigger_events": [],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
-    }
-   },
-   "range": {
-    "feet": 60,
-    "kind": "feet"
-   },
-   "cost": [
-    [
-     {
-      "amount": 1,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
   },
   "tianxia.talent.ice.immortal_winter_crucible_glacial_architect_apex": {
    "text_sha256": "15987132a982c7e3893c5d7e3e8551ee43c2262427e00463f53e9ab4da553146",
@@ -1336,7 +1187,7 @@
    },
    "modifier": null,
    "options": null,
-   "text_sha256": "f896e8314816fc4df535479b3ad80b4e75a17193b1dae1d95e7e533a50102f44",
+   "text_sha256": "4dbe8d89107765d9e0129c704b0b5dd5e6c3cac99d37355cbcb563f90adc52fd",
    "effects": [
     {
      "type": "zone",
@@ -1360,24 +1211,23 @@
            "on_fail": [
             {
              "type": "condition",
-             "condition": "prone",
              "applies_to": "target",
-             "duration": "instant",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:71",
-             "origin": "model_v2"
-            }
-           ],
-           "on_success": [
+             "condition": "restrained",
+             "duration": "until_start_of_your_next_turn"
+            },
             {
-             "type": "speed",
+             "type": "damage",
              "applies_to": "target",
-             "flat": -10,
-             "duration": "until_end_of_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:71",
-             "origin": "model",
-             "expires_on": "END_OF_CURRENT_TURN"
+             "damage_types": [
+              "bludgeoning"
+             ],
+             "dice": {
+              "count": 4,
+              "sides": 8
+             }
             }
            ],
+           "on_success": [],
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:71",
            "origin": "charge-review"
           }

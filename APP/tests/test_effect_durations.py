@@ -602,8 +602,8 @@ def test_words_that_name_no_turn_are_left_to_the_duration_kind(text):
 def test_healing_reduction_takes_the_words_then_the_users_next_turn():
     engine, me, foe = _fight("HEALING")
     ctx = _ctx(engine, me, foe)
-    typed_executor.block_healing_reduction(ctx, {"type": "healing_reduction", "evidence": "healing received is halved"})
-    typed_executor.block_healing_reduction(ctx, {"type": "healing_reduction", "duration": "until_end_of_next_turn",
+    typed_executor.block_healing_reduction(ctx, {"type": "healing_reduction", "amount": "half", "evidence": "healing received is halved"})
+    typed_executor.block_healing_reduction(ctx, {"type": "healing_reduction", "amount": "none", "duration": "until_end_of_next_turn",
                                                  "evidence": "cannot regain Hit Points until the end of its next turn"})
     assert sorted(str(m.expires_on) for m in _modifiers(foe, "healing_reduction")) == sorted(
         ["START_OF_SOURCE_NEXT_TURN", effect_endings.token("end", H1_FOE, foe.turns_started + 1)])

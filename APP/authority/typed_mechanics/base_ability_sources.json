@@ -65,6 +65,19 @@
     "TAL_FORCE_IMPACT",
     "TAL_FORCE_REFUSE_THE_MOVEMENT"
    ]
+  },
+  "TAL_FLOWERS_LINGERING_FRAGRANCE": {
+   "name": "Lingering Fragrance",
+   "aspect_id": "tianxia.aspect.flowers",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
+    "line": 41,
+    "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5"
+   },
+   "granted_with": [
+    "FLOWERS_BASE_FRAGRANCE",
+    "TAL_FLOWERS_FRAGRANT_VEIL"
+   ]
   }
  }
 }

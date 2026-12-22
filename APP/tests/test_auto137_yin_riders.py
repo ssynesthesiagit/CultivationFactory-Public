@@ -21,6 +21,7 @@ import json
 from pathlib import Path
 
 import combat.factory_compiler as compiler
+from tools.build_typed_mechanics_authority import drop_source_pointers
 from tests.worker2_support import OWNER, candidate, fixture, settle
 
 # The rows whose redundant header line was dropped, with the cost the printed text demands.
@@ -29,7 +30,7 @@ DROPPED = {
     'tianxia.talent.yin.moonlit_preservation_10_min_ritual_touch_2_cp': 2,
     'tianxia.talent.yin.sovereign_stillness_arts#no_dawn_repeats_itself': 8,
     'tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#seal_the_repetition': 3,
-    'tianxia.talent.yin.sovereign_yin_incarnation_sovereign_form': 15,
+    'tianxia.talent.yin.sovereign_yin_incarnation_sovereign_form': 12,
     'tianxia.talent.yin.the_quiet_after_speech_1_cp_on_spending_mark_from_a_speaking_casting_shouting_foe': 1,
     'tianxia.talent.yin.sovereign_stillness_arts#the_still_corpse_remembers': 10,
 }
@@ -73,13 +74,13 @@ def test_the_printed_cost_duration_and_use_limit_are_still_typed_for_each_droppe
 
 
 def test_the_printed_cp_cost_is_still_paid_by_the_table(tmp_path):
-    """Sovereign Yin Incarnation prints "Cost: 15 CP"; the table charges exactly that with no
+    """Sovereign Yin Incarnation costs 12 CP; the table charges exactly that with no
     reminder line to back it up, so removing the line changed no gameplay."""
     combat, table, mid = fixture(tmp_path, ['tianxia.talent.yin.sovereign_yin_incarnation_sovereign_form'], cl=15, seed='YIN-AUTO137')
     before = combat._load_session(mid).engine.state.actors[OWNER].resources['resource:core.qi']
     settle(table, mid, candidate(combat, mid, 'Sovereign Yin Incarnation', target=None).candidate_id)
     after = combat._load_session(mid).engine.state.actors[OWNER].resources['resource:core.qi']
-    assert (before, before - after) == (100, 15)
+    assert (before, before - after) == (100, 12)
 
 
 def test_a_rider_only_cleanup_never_changed_what_an_ability_does():
@@ -94,6 +95,7 @@ def test_a_rider_only_cleanup_never_changed_what_an_ability_does():
     mechanics, overrides = _authority(), _overrides()
     pinned = {key: final['effects'] for key, final in overrides.items() if 'effects' in final}
     assert 'tianxia.talent.yin.the_quiet_after_speech_1_cp_on_spending_mark_from_a_speaking_casting_shouting_foe' in pinned, 'the one row whose parser duplicate came back must pin its effects'
+    drop_source_pointers(pinned)
     for key, effects in pinned.items():
         assert mechanics[key]['effects'] == effects, key
 

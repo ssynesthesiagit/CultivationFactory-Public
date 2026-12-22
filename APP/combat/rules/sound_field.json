@@ -1,12 +1,12 @@
 {
  "note": "Sound talents whose printed text explicitly runs through silent vibration, contact resonance, soul-sound, or a special feature, and the printed words that say so. A silence area that prints its own-Sound clause (Forbidden Silence Field: \"You may use Sound talents inside the Field only if they explicitly function through silent vibration, contact resonance, soul-sound, or a special feature\") admits these talents and no other. record id -> {name, channel, why}; channel must be one of the area's own printed channels. Owner-editable, like combat/rules/speech.json. A talent is listed only when its own text names the channel: Muffle Footfall and Silent Step Between Notes are silent but name none, so the Field stops them.",
  "silent_channels": {
-  "TAL_SOUND_BELL_OF_CLARITY": {
+  "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#bell_of_clarity": {
    "name": "Bell of Clarity",
    "channel": "soul-sound",
    "why": "Heading: \"Instrument, Soul-Sound\"."
   },
-  "TAL_SOUND_HARMONIC_HEALING_TONE": {
+  "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#harmonic_healing_tone": {
    "name": "Harmonic Healing Tone",
    "channel": "soul-sound",
    "why": "Heading: \"Soul-Sound\"."
@@ -31,10 +31,10 @@
    "channel": "contact resonance",
    "why": "\"you may use Read the Vibration through that surface\", range \"along the connected surface\"."
   },
-  "TAL_SOUND_STONE_BELL_PROPAGATION": {
+  "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#stone_bell_propagation": {
    "name": "Stone-Bell Propagation",
    "channel": "contact resonance",
-   "why": "\"a target touching the same continuous surface, structure, bridge, wall, floor, pillar, chain, or bell network as you\"."
+   "why": "\"Connected stone/metal surfaces add +30 ft Sound range.\""
   },
   "tianxia.talent.sound.body_resonance_strike_body_refining_or_gm_approval_1_stamina_cp_on_melee_unarmed_hit": {
    "name": "Body Resonance Strike",

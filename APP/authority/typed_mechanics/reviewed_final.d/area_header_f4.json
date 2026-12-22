@@ -65,7 +65,8 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:189",
        "formula": "none",
        "origin": "reviewed",
-       "type": "healing_reduction"
+       "type": "healing_reduction",
+       "amount": "none"
       },
       {
        "type": "deny_temp_hp",
@@ -795,13 +796,6 @@
     "centered_on_self": true
    },
    "effects": [
-    {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:89",
-     "on": "a narrow check, or trigger minor damage equal to your Proficiency Bonus",
-     "origin": "parser",
-     "roll_target": null,
-     "type": "disadvantage"
-    },
     {
      "ability": "none",
      "applies_to": "target",

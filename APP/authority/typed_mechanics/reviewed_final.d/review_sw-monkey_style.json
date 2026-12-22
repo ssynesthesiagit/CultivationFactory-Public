@@ -105,21 +105,6 @@
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:76",
      "origin": "model_v2"
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:76",
-     "origin": "model",
-     "deferred": true
     }
    ],
    "options": null,
@@ -354,37 +339,6 @@
      "origin": "model_v2"
     },
     {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [],
-      "abilities": [
-       "DEX"
-      ],
-      "preview": {
-       "kind": "save",
-       "group": "dexterity saving throws"
-      },
-      "inside": {
-       "saves": [
-        "DEX"
-       ]
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "dex",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Dexterity saving throws",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:94",
-     "origin": "model_v2"
-    },
-    {
      "type": "damage_modifier",
      "applies_to": "self",
      "dice": {
@@ -453,114 +407,76 @@
   "tianxia.talent.monkey_style.core_monkey_mastery#heaven_bridge_swing": {
    "effects": [
     {
-     "ability": "none",
+     "type": "movement",
      "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:87",
-     "flat": 0,
-     "formula": "none",
-     "on": "opportunity attacks against this movement",
-     "origin": "model",
-     "roll_target": null,
-     "type": "disadvantage"
+     "distance_ft": 60,
+     "duration": "instant"
     },
     {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "deferred": true,
-     "distance_ft": 0,
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:87",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
+     "type": "extra_targets",
+     "count": 3,
+     "who": "hostile",
+     "range_ft": 60,
+     "exclude_self": true,
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "dice": {
+        "count": 5,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "duration": "instant"
+      },
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 20,
+         "distance_ft": 20,
+         "direction": "away"
+        }
+       ],
+       "on_success": [],
+       "applies_to": "target"
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "cost": [
-     [
-      {
-       "amount": 2,
-       "amount_formula": null,
-       "resource": "stamina"
-      }
-     ],
-     [
-      {
-       "amount": 2,
-       "amount_formula": null,
-       "resource": "cp"
-      }
-     ]
-    ],
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "attacker",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "until_end_of_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:87",
-      "flat": 0,
-      "formula": "none",
-      "on": "opportunity attacks against this movement",
-      "origin": "model_v2",
-      "roll_target": null,
-      "type": "disadvantage"
-     },
-     {
-      "ability": "none",
-      "applies_to": "self",
-      "condition": "none",
-      "damage_types": [],
-      "deferred": true,
-      "distance_ft": 0,
-      "duration": "until_end_of_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:87",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "on_hit_bonus": null,
-      "origin": "model_v2",
-      "type": "extra_damage"
-     }
-    ],
-    "extra_cp": 2,
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Capering Footwork"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
-    "economy": "linked_modifier",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "+2 Stamina or +2 CP when activating Capering Footwork"
+      "resource": "stamina",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
      }
     ]
    ],
@@ -733,23 +649,7 @@
            "origin": "model_v2"
           }
          ],
-         "on_success": [
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -10,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:48",
-           "origin": "model",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          }
-         ]
+         "on_success": []
         }
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:48"
@@ -842,7 +742,7 @@
       "damage_types": [],
       "ability": "none",
       "condition": "none",
-      "distance_ft": 5,
+      "distance_ft": 20,
       "on": "",
       "duration": "instant",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:54",
@@ -923,21 +823,6 @@
        }
       }
      ]
-    },
-    {
-     "type": "reaction_denied",
-     "applies_to": "enemies_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:105",
-     "origin": "model_v2",
-     "deferred": true
     }
    ],
    "options": null,
@@ -1053,13 +938,6 @@
            "type": "forced_movement"
           },
           {
-           "applies_to": "target",
-           "condition": "prone",
-           "menu": "monkey_vaulting_fail",
-           "option": "Knock Prone",
-           "type": "condition"
-          },
-          {
            "applies_to": "self",
            "distance_ft": 10,
            "menu": "monkey_vaulting_fail",
@@ -1138,7 +1016,7 @@
      "type": "healing",
      "applies_to": "ally",
      "dice": {
-      "count": 1,
+      "count": 3,
       "count_formula": null,
       "sides": 8,
       "bonus": null,
@@ -1157,21 +1035,21 @@
      "deferred": true,
      "dice_by_cl": [
       [
-       5,
-       10,
        1,
-       8
-      ],
-      [
-       11,
-       16,
-       2,
-       8
-      ],
-      [
-       17,
-       20,
+       9,
        3,
+       8
+      ],
+      [
+       10,
+       14,
+       5,
+       8
+      ],
+      [
+       15,
+       20,
+       7,
        8
       ]
      ]
@@ -1262,21 +1140,6 @@
      "origin": "model_v2"
     },
     {
-     "type": "movement",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:115",
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
      "roll_target": {
       "kind": "concentration",
       "next": false,
@@ -1302,7 +1165,7 @@
    "range": null,
    "area": {
     "shape": "emanation",
-    "size_ft": 60,
+    "size_ft": 30,
     "centered_on_self": true
    },
    "cost": [
@@ -1329,11 +1192,11 @@
     {
      "type": "music_mark",
      "mark": "music_march",
-     "range_ft": 30,
+     "range_ft": 60,
      "label": "March of the Immortal Host",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:92",
      "rule": {
-      "music_speed": 10,
+      "music_speed": 20,
       "ignore_difficult": true,
       "save_against": {
        "mode": "ADVANTAGE",
@@ -1390,7 +1253,7 @@
      "type": "damage_modifier",
      "applies_to": "ally",
      "dice": {
-      "count": 1,
+      "count": 3,
       "count_formula": null,
       "sides": 8,
       "bonus": null,
@@ -1405,27 +1268,7 @@
      "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:49",
-     "origin": "model_v2",
-     "dice_by_cl": [
-      [
-       1,
-       10,
-       1,
-       8
-      ],
-      [
-       11,
-       16,
-       2,
-       8
-      ],
-      [
-       17,
-       20,
-       3,
-       8
-      ]
-     ]
+     "origin": "model_v2"
     }
    ],
    "options": null,
@@ -1483,7 +1326,7 @@
        "type": "damage",
        "applies_to": "creatures_in_area",
        "dice": {
-        "count": 4,
+        "count": 5,
         "count_formula": null,
         "sides": 6,
         "bonus": null,
@@ -1503,21 +1346,21 @@
        "origin": "model_v2",
        "dice_by_cl": [
         [
+         1,
+         9,
          5,
+         6
+        ],
+        [
          10,
-         4,
+         14,
+         7,
          6
         ],
         [
-         11,
-         16,
-         6,
-         6
-        ],
-        [
-         17,
+         15,
          20,
-         8,
+         9,
          6
         ]
        ]
@@ -1528,7 +1371,7 @@
        "type": "half_damage",
        "applies_to": "creatures_in_area",
        "dice": {
-        "count": 4,
+        "count": 5,
         "count_formula": null,
         "sides": 6,
         "bonus": null,
@@ -1548,21 +1391,21 @@
        "origin": "model_v2",
        "dice_by_cl": [
         [
+         1,
+         9,
          5,
+         6
+        ],
+        [
          10,
-         4,
+         14,
+         7,
          6
         ],
         [
-         11,
-         16,
-         6,
-         6
-        ],
-        [
-         17,
+         15,
          20,
-         8,
+         9,
          6
         ]
        ]
@@ -1585,7 +1428,7 @@
    },
    "area": {
     "shape": "cone",
-    "size_ft": 15,
+    "size_ft": 30,
     "centered_on_self": false
    },
    "cost": [
@@ -2149,7 +1992,7 @@
            "type": "damage",
            "applies_to": "enemies_in_area",
            "dice": {
-            "count": 2,
+            "count": 3,
             "count_formula": null,
             "sides": 8,
             "bonus": null,
@@ -2184,7 +2027,7 @@
            "type": "half_damage",
            "applies_to": "enemies_in_area",
            "dice": {
-            "count": 2,
+            "count": 3,
             "count_formula": null,
             "sides": 8,
             "bonus": null,
@@ -2249,41 +2092,6 @@
   },
   "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind": {
    "effects": [
-    {
-     "roll_target": {
-      "kind": null,
-      "inside": {
-       "exclude": true
-      }
-     },
-     "type": "disadvantage",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "checks made to track by scent",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:120",
-     "origin": "model_v2"
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:120",
-     "origin": "model",
-     "deferred": true
-    },
     {
      "type": "zone",
      "triggers": [

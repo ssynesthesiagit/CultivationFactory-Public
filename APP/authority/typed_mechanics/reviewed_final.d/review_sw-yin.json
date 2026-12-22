@@ -9,80 +9,10 @@
     "centered_on_self": true,
     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:93"
    },
-   "effects": [
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "distance_ft": 20,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:93",
-     "triggers": [
-      {
-       "on": [
-        "start"
-       ],
-       "who": "any",
-       "effects": [
-        {
-         "type": "if_marked",
-         "mark": "Waning Mark",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:93",
-         "effects": [
-          {
-           "type": "save",
-           "applies_to": "creatures_in_area",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:93",
-           "on_fail": [
-            {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "duration": "until_start_of_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:93"
-            },
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -20,
-             "duration": "until_start_of_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:93"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -10,
-             "duration": "until_start_of_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:93"
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "effects": [
-     {
-      "ability": "none",
-      "applies_to": "self",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:93",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "origin": "model_v2",
-      "type": "temp_hp"
-     },
      {
       "ability": "none",
       "applies_to": "self",
@@ -119,9 +49,9 @@
    "cost": [
     [
      {
-      "amount": 15,
-      "amount_formula": null,
-      "resource": "cp"
+      "resource": "cp",
+      "amount": 12,
+      "amount_formula": null
      }
     ]
    ],
@@ -239,99 +169,6 @@
     "kind": "minutes"
    }
   },
-  "TAL_YIN_NO_DAWN_IN_THE_WOUND": {
-   "text_sha256": "f7ba409a298e7655282c46d5366fd2b0a76d20bff9e6b2bc0bef4a170e7f8828",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
-     "on_fail": [
-      {
-       "type": "if_marked",
-       "mark": "Waning Mark",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
-       "effects": [
-        {
-         "type": "healing_reduction",
-         "applies_to": "target",
-         "duration": "concentration",
-         "expires_on": "CONCENTRATION_END",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69"
-        }
-       ]
-      }
-     ],
-     "on_success": []
-    }
-   ],
-   "activation": {
-    "economy": "action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
-   },
-   "range": {
-    "feet": 60,
-    "kind": "feet"
-   },
-   "cost": [
-    [
-     {
-      "amount": 4,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
-   "duration": {
-    "amount": 1,
-    "concentration": true,
-    "kind": "minutes"
-   }
-  },
-  "TAL_YIN_TWOFOLD_WANING": {
-   "text_sha256": "7046c4629e824bfe629ab764ce9679d17d004814ac3d83ec7ecfaf13c7c64cb9",
-   "effects": [
-    {
-     "type": "yin_twofold",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:62"
-    }
-   ],
-   "options": null,
-   "target": {
-    "kind": "self",
-    "text": "Choose two different creatures within 60 feet at resolution"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 60
-   },
-   "modifier": null,
-   "activation": {
-    "economy": "bonus_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
-   },
-   "cost": [
-    [
-     {
-      "amount": 2,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "FULL"
-  },
   "tianxia.talent.yin.veil_of_waning_breath_action_60_ft_15_ft_radius_conc_1_min_2_cp": {
    "text_sha256": "ec6b688be254561aa0b3a7dac29354e883344f3c2966120ee9eef04ba051ea6c",
    "effects": [
@@ -388,22 +225,7 @@
      "ability": "wis",
      "dc": "technique_save_dc",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:84",
-     "on_fail": [
-      {
-       "type": "if_marked",
-       "mark": "Waning Mark",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:84",
-       "effects": [
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -20,
-         "duration": "one_minute",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:84"
-        }
-       ]
-      }
-     ],
+     "on_fail": [],
      "on_success": [],
      "applies_to": "target"
     }
@@ -502,15 +324,48 @@
    }
   },
   "tianxia.talent.yin.the_unfinished_action_beneath_heaven": {
-   "text_sha256": "56f25bd9e1bb347a8ffb9658cfb376d54c237a31eaa9b4ba116a32cc187032d1",
+   "text_sha256": "e48234af727feb6f61077ed815dbb79ef7e11c3b7a72b5fef1c2277dbaed1249",
    "effects": [
     {
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:109",
-     "on_fail": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:114",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 14,
+        "sides": 10
+       },
+       "damage_types": [
+        "cold",
+        "necrotic",
+        "psychic"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:115",
+       "origin": "reviewed"
+      }
+     ],
      "on_success": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 7,
+        "sides": 10
+       },
+       "damage_types": [
+        "cold",
+        "necrotic",
+        "psychic"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:116",
+       "origin": "reviewed"
+      },
       {
        "type": "mark",
        "mark": "Waning Mark",
@@ -518,7 +373,7 @@
        "duration": {
         "kind": "one_minute"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:109"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:116"
       }
      ],
      "applies_to": "target"
@@ -529,19 +384,10 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": [
-     {
-      "kind": "technique_used"
-     }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
+    "classification": {
+     "kinds": [
+      "technique_used"
+     ]
     }
    },
    "range": {
@@ -642,12 +488,6 @@
      "type": "hold_at_1hp",
      "applies_to": "target",
      "keep": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:50"
-    },
-    {
-     "type": "healing_reduction",
-     "applies_to": "target",
-     "duration": "until_start_of_next_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:50"
     },
     {

@@ -3237,8 +3237,11 @@ def _generic_damage_reduction(engine: Any, actor: Any, row: dict[str, Any], pend
         who = protected if protected is not None else actor
         from .damage_allocation import maximum_packet_before_hp_floor
         source_id = source_actor_id or getattr(attacker, "entity_id", None)
-        cap = maximum_packet_before_hp_floor(engine, who, reduced, int(holds[0].get("keep", 1)), source_id)
+        keep = int(holds[0].get("keep", 1))
+        cap = maximum_packet_before_hp_floor(engine, who, reduced, keep, source_id)
         reduced = min(reduced, cap)
+        if who is actor and keep > who.current_hp:
+            rest = [*rest, holds[0]]  # already below the kept amount: the reaction itself lifts it there
     if reduced == 0:
         rest = [*rest, *zero_only]
     return reduced, rest
@@ -4032,11 +4035,10 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
                     spec["attack_bonus"] = int(spec.get("attack_bonus") or 0) - penalty
                 if ac_amount:
                     engine._add_modifier(target, row["feature_id"], "armor_class", "ADD", ac_amount, "SELF", expires_on="START_OF_SELF_NEXT_TURN")
-                attack_ac = [{**e, "amount": _ac_amount(engine, target, row, e)} for e in ac_effects
+                attack_ac = [{**e, "applies_to": "self", "amount": _ac_amount(engine, target, row, e)} for e in ac_effects
                              if e.get("duration") == "triggering_attack"]
                 rest = [e for e in row.get("effects") or [] if not (isinstance(e, dict) and (e in penalty_effects or e in ac_effects))]
-                _run_generic_effects(engine, target, attacker, row, [*attack_ac, *rest], intent,
-                                     recipient=target if attack_ac else None, attack_spec=spec)
+                _run_generic_effects(engine, target, attacker, row, [*attack_ac, *rest], intent, attack_spec=spec)
                 engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=target.entity_id, target_ids=(attacker.entity_id,),
                                      payload={"checkpoint": ("ATTACK_ROLLED_BEFORE_DAMAGE" if after_roll else "ATTACK_DECLARED"), "attack_penalty": penalty, "ac_bonus": ac_amount})
                 return

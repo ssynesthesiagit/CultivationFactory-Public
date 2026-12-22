@@ -1,10 +1,6 @@
 {
   "schema": "TianxiaFoundry.FeatureBlocks.v1",
   "features": {
-    "tianxia.talent.athletics.wall_stunt_sure_grip_technique": {
-      "block": "athletics",
-      "kind": "wall_stunt"
-    },
     "tianxia.talent.athletics.multiple_motions_whirlwind_flip_focus": {
       "choice_owner": true,
       "block": "athletics",

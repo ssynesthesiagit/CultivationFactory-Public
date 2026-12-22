@@ -58,20 +58,6 @@
        "applies_to": "target",
        "condition": "none",
        "damage_types": [],
-       "distance_ft": 30,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:109",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "movement"
-      },
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
        "dice": {
         "bonus": null,
         "bonus_formula": null,
