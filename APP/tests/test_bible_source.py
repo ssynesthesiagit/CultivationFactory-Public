@@ -61,7 +61,6 @@ TYPED_VS_BIBLE = [
     ("dice", "tianxia.subpath.qi.harvest_cultivator.feature.seed_of_restoration", "CL14 — Seed of Restoration", "The Ward regains", "2d8", 2, 8),
     ("dice", "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.broadside_mountain_sweep", "CL6 — Broadside Mountain Sweep", "Deal an additional", "2d8", 2, 8),
     ("dice", "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.break_the_infantry_line", "CL6 — Break the Infantry Line", "Deal an additional", "2d8", 2, 8),
-    ("dice", "tianxia.subpath.qi.ninpo_adept.feature.hidden_strike", "CL10 — Hidden Strike", "deal an additional", "2d6", 2, 6),
 ]
 
 def _typed_costs(record):
@@ -362,13 +361,9 @@ TYPED_ROWS_VS_BIBLE = [
     ("tianxia.talent.alchemy.poison_pill_recipe_volatile", "02_aspects_of_the_dao/02_alchemy.md", "Poison Pill", "Nerve Pill", ("dice_by_cl",)),
     ("tianxia.talent.alchemy.poison_pill_recipe_volatile", "02_aspects_of_the_dao/02_alchemy.md", "Poison Pill", "Rotting Pill", ("dice_by_cl",)),
     ("TAL_FORCE_SET_ANCHOR", "02_aspects_of_the_dao/28_force.md", "Set Anchor", None, ("mark",)),
-    # RETYPE106: Dawn Ward is parked, not retyped. The Bible bullet (55_radiance.md:48) prints
-    # 1d10 + key mod (3d8 at CL 10) and Disadvantage on an Unclean attacker's next attack, while
-    # the bound catalog text prints CL-band 1d8/2d8/3d8 dice and a +PB clause for Necrotic,
-    # Radiant, Psychic-from-fear-or-possession, or Unclean-attacker damage. The reduction path
-    # reads only_damage_types for the PB addend; no existing field gates a damage_modifier on
-    # attacker kind or on a fear/possession damage source, so those clauses stay riders for
-    # Karpal's new form. The park pins the typed reduction exactly as built on main.
+    # Dawn Ward: the Bible bullet (55_radiance.md:48) prints 1d10 + key mod (3d8 at CL 10) and
+    # Disadvantage on an Unclean attacker's next attack. The reduction is typed; no field gates
+    # the Disadvantage on the attacker's kind, so that clause stays a rider.
     ("tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp", "02_aspects_of_the_dao/55_radiance.md", "Dawn Ward", None, ("dawn_ward_parked",)),
     # RETYPE80 parked: the Bible prints a willing bond mode, not a fight effect
     # (69_spirit_companions.md:23, 1-mile telepathy and constant direction sense).
@@ -485,21 +480,16 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         assert cap["kind"] == "mark" and cap["max"] == "pb", cap
 
     if "dawn_ward_parked" in checks:
-        # Parked state (RETYPE106): the Bible line still prints its own dice, which the typed
-        # record does not carry, so this row deliberately uses its own check name instead of
-        # "line". Pinning the divergence here means a future Karpal retype (attacker-kind gate
-        # on the reduction, or a ruling that the Bible bullet governs the dice) must update
-        # this row consciously instead of the typed reduction changing silently.
+        # The typed record holds the printed reduction only; the Unclean attacker's Disadvantage
+        # is not typed, so this row uses its own check name instead of "line".
         printed = _typed_bible_line(bible_path, name)
         assert "1d10" in printed, talent_id
         assert record.get("coverage") == "CORE_WITH_RIDERS", talent_id
         effects = record["effects"]
-        assert [node.get("type") for node in effects] == ["damage_modifier", "damage_modifier"], talent_id
+        assert [node.get("type") for node in effects] == ["damage_modifier"], talent_id
         assert all(node.get("applies_to") == "ally" for node in effects), talent_id
         assert effects[0].get("dice_by_cl") == [[1, 9, 1, 10], [10, 20, 3, 8]], talent_id
         assert effects[0].get("formula") == "key_ability_modifier", talent_id
-        assert effects[1].get("formula") == "pb", talent_id
-        assert effects[1].get("only_damage_types") == ["necrotic", "radiant"], talent_id
         assert not any(node.get("type") == "disadvantage"
                        for node in _typed_walk(effects) if isinstance(node, dict)), talent_id
         # OLDDATATEXT3D: stored rider prose is gone; the parked clause's only

@@ -297,10 +297,10 @@ def test_magma_armor_resists_fire_without_global_immunity():
 # reaction denial, "against you" condition) when generic typed delivery lands.
 
 
-def test_fivefold_charge_does_not_require_three_failures():
+def test_fivefold_places_no_charged_mark():
     _,engine,me,foe=_fight('tianxia.talent.lightning.core_circuit_storm_techniques#fivefold_thunder_circuit')
     _cast(engine,'Fivefold Thunder Circuit')
-    assert te.bears_mark(foe,ME,'Charged')
+    assert not te.bears_mark(foe,ME,'Charged')
     assert not _conditions(foe,'reaction_denied')
 
 

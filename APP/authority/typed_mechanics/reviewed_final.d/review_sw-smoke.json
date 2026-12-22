@@ -339,14 +339,6 @@
        "requires_voice": true
       }
      ],
-     "on_success": [
-      {
-       "type": "pending_technique_result",
-       "attack_mode": "DISADVANTAGE",
-       "save_mode": "ADVANTAGE",
-       "requires_voice": true
-      }
-     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:113"
     }
    ],
@@ -738,7 +730,8 @@
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger": "You or an ally within 30 feet takes Thunder damage"
    },
    "range": null,
    "area": null,
@@ -746,6 +739,13 @@
     [
      {
       "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "martial_focus",
       "amount": 1,
       "amount_formula": null
      }
@@ -764,7 +764,6 @@
    "effects": [
     {
      "type": "object_damage",
-     "attack_roll": true,
      "dice": {
       "count": 8,
       "count_formula": null,
@@ -831,7 +830,6 @@
     },
     {
      "type": "object_damage",
-     "attack_roll": true,
      "dice": {
       "count": 3,
       "count_formula": null,
@@ -915,7 +913,7 @@
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "cultivation_melee",
+     "attack_kind": "cultivation_ranged",
      "count": 1,
      "on_hit": [
       {
@@ -992,7 +990,7 @@
      "effects": [
       {
        "type": "attack",
-       "attack_kind": "cultivation_melee",
+       "attack_kind": "cultivation_ranged",
        "count": 1,
        "on_hit": [
         {
@@ -1091,7 +1089,7 @@
      "effects": [
       {
        "type": "attack",
-       "attack_kind": "cultivation_melee",
+       "attack_kind": "cultivation_ranged",
        "count": 1,
        "on_hit": [
         {
@@ -1198,7 +1196,7 @@
      "effects": [
       {
        "type": "attack",
-       "attack_kind": "cultivation_melee",
+       "attack_kind": "cultivation_ranged",
        "count": 1,
        "on_hit": [
         {
@@ -1825,15 +1823,6 @@
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:90",
        "origin": "model_v2"
-      },
-      {
-       "type": "mark",
-       "mark": "Resonance",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:90"
       }
      ],
      "origin": "model_v2"

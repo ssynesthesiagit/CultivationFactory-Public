@@ -70,7 +70,7 @@ def test_extended_beast_reach_after_spending_reaction_at_table(tmp_path, monkeyp
         assert bonuses and all(e.target_ids == (beast_id,) for e in bonuses)
         rolled = next(e for e in engine.events if e.event_type == "ATTACK_ROLLED"
                       and e.actor_id == RIGHT and beast_id in e.target_ids)
-        assert rolled.payload["target_ac"] == engine.state.actors[beast_id].armor_class + 2
+        assert rolled.payload["target_ac"] == engine.state.actors[beast_id].armor_class + 3
         assert not engine.state.actors[LEFT].reaction_available
     else:
         assert not bonuses
@@ -144,7 +144,7 @@ def test_teamwork_recipient_and_single_attack_lifetime(tmp_path, monkeypatch, au
         assert bonuses and all(e.target_ids == (target,) for e in bonuses)
         assert all(e.payload["expires_on"] == "CONSUMED" for e in bonuses)
         rolled = next(e for e in engine.events if e.event_type == "ATTACK_ROLLED" and target in e.target_ids)
-        assert rolled.payload["target_ac"] == engine.state.actors[target].armor_class + 2
+        assert rolled.payload["target_ac"] == engine.state.actors[target].armor_class + 3
         assert not any(m.source_definition_id == TEAMWORK for a in engine.state.actors.values()
                        for m in a.modifiers.values())
         if not automatic:

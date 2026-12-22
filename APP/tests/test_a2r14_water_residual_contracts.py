@@ -12,16 +12,13 @@ Covered rows (Manager inventory A2R14 / Group: Water residual contracts 1):
 """
 import pytest
 
-from tests.worker2_support import OWNER, FOE, fixture, candidate, settle, reload
+from tests.worker2_support import OWNER, FOE, fixture, candidate, settle, reload, turn
 
 ABYSSAL = 'tianxia.talent.water.sovereign_oceanic_cataclysms#abyssal_pressure_seal'
 TSUNAMI = 'tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami'
 FLOOD = 'tianxia.talent.water.sovereign_oceanic_cataclysms#flood_the_battlefield'
 COURT = 'tianxia.talent.water.court_of_the_endless_tide_domain'
 FOE_START = {'x': 4, 'y': 3}
-
-PRESSURE = 'condition:typed.mark.drowning_pressure.'
-RECIPIENTS = 'choice:needle.area_recipients'
 
 
 def forced_save(fails):
@@ -78,24 +75,24 @@ def test_tsunami_sweeps_and_fells_only_on_a_failed_save(tmp_path, fails):
 
 
 @pytest.mark.parametrize('fails', [True, False], ids=['failure', 'success'])
-def test_flood_failure_suffers_drowning_pressure(tmp_path, fails):
-    """Flood the Battlefield: the selected hostile suffers Drowning Pressure on failure.
-
-    Printed: "On a failure, a creature is knocked Prone, moved 30 feet into a legal
-    space, and suffers Drowning Pressure until the end of its next turn. On a
-    success, it is moved 10 feet and becomes Soaked."
-    """
-    combat, table, mid = fixture(tmp_path, [COURT, FLOOD], foe_position=FOE_START,
-                                 bundle_transform=forced_save(fails))
+def test_flood_sweeps_every_enemy_that_fails_and_leaves_the_rest(tmp_path, fails):
+    """Flood the Battlefield (Bible 79_water.md): enemies make Strength saves on entry or turn start or take 6d8 Bludgeoning,
+    are swept 20 feet and cannot take Reactions; nothing is printed for a success."""
+    def prepare(bundles):
+        forced_save(fails)(bundles)
+        for bundle in bundles:
+            bundle['actor_template']['maximum_hp'] = 500
+    combat, table, mid = fixture(tmp_path, [COURT, FLOOD], foe_position=FOE_START, bundle_transform=prepare)
     settle(table, mid, candidate(combat, mid, 'Court of the Endless Tide').candidate_id)
-    # The flood is a self-centered emanation, so its only candidate covers the Domain.
-    settle(table, mid, candidate(combat, mid, 'Flood the Battlefield').candidate_id,
-           {RECIPIENTS: [FOE]})
+    before = reload(tmp_path, mid).state.actors[FOE]
+    settle(table, mid, area_candidate(combat, mid, 'Flood the Battlefield').candidate_id)
+    turn(table, mid, FOE)
     engine = reload(tmp_path, mid)
+    foe = engine.state.actors[FOE]
 
-    assert rolled(engine, FOE), 'the selected hostile must make a Strength save'
-    assert has(engine, FOE, PRESSURE) is fails, \
-        'Drowning Pressure belongs to the failed save only'
+    assert rolled(engine, FOE), 'a hostile starting its turn inside makes the Strength save'
+    assert (foe.current_hp < before.current_hp) is fails
+    assert (foe.position != before.position) is fails
 
 
 def test_abysseal_failed_save_deals_damage_and_restrains(tmp_path):

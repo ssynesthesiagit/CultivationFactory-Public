@@ -49,7 +49,10 @@
       {
        "type": "monkey_transform",
        "applies_to": "self",
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
       },
       {
@@ -70,7 +73,10 @@
        "ability": "dex",
        "on": "Dexterity (Stealth) checks",
        "distance_ft": 0,
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
        "origin": "reviewed_final"
       }
@@ -82,7 +88,10 @@
       {
        "type": "monkey_transform",
        "applies_to": "self",
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
       },
       {
@@ -103,7 +112,10 @@
        "ability": "dex",
        "on": "Dexterity (Acrobatics) checks",
        "distance_ft": 0,
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
        "origin": "reviewed_final"
       }
@@ -115,7 +127,10 @@
       {
        "type": "monkey_transform",
        "applies_to": "self",
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
       },
       {
@@ -136,7 +151,10 @@
        "ability": "str",
        "on": "Strength (Athletics) checks",
        "distance_ft": 0,
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
        "origin": "reviewed_final"
       }
@@ -148,7 +166,10 @@
       {
        "type": "monkey_transform",
        "applies_to": "self",
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
       },
       {
@@ -161,30 +182,25 @@
      ]
     },
     {
-     "label": "Flying Beast",
-     "effects": [
-      {
-       "type": "monkey_transform",
-       "applies_to": "self",
-       "duration": "one_hour",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
-      }
-     ]
-    },
-    {
      "label": "Powerful Beast",
      "effects": [
       {
        "type": "monkey_transform",
        "applies_to": "self",
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
       },
       {
        "type": "size_change",
        "size": "Large",
        "applies_to": "self",
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
        "origin": "reviewed_final"
       },
@@ -206,7 +222,10 @@
        "ability": "str",
        "on": "Strength checks",
        "distance_ft": 0,
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
        "origin": "reviewed_final"
       }
@@ -218,7 +237,10 @@
       {
        "type": "monkey_transform",
        "applies_to": "self",
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
       },
       {
@@ -228,7 +250,10 @@
        "formula": "none",
        "on": "walk",
        "distance_ft": 0,
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
        "origin": "reviewed_final"
       }
@@ -240,7 +265,10 @@
       {
        "type": "monkey_transform",
        "applies_to": "self",
-       "duration": "one_hour",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
       }
      ]

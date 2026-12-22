@@ -256,20 +256,6 @@
    "modifier": {
     "effects": [
      {
-      "applies_to": "target",
-      "damage_types": [
-       "bludgeoning"
-      ],
-      "dice": {
-       "count": 1,
-       "sides": 6
-      },
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:53",
-      "on_hit_bonus": null,
-      "type": "extra_damage"
-     },
-     {
       "effects": [
        {
         "amount": -10,
@@ -294,32 +280,7 @@
     ],
     "when": "hit"
    },
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [
-      "bludgeoning"
-     ],
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 1,
-      "count_formula": null,
-      "sides": 6
-     },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:53",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -333,7 +294,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#wrist_trapping_hand": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1234,21 +1195,6 @@
      "no_opportunity_attacks": true,
      "origin": "parser",
      "type": "movement"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:59",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
     }
    ],
    "activation": {
@@ -1264,7 +1210,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.iron_fist_breaks_the_weapon_guard_meridian_prereq_empty_palm_stops_the_blade_reaction_expend_focus": {
    "text_sha256": "578c753deb28c1d8f66beb013a15bfb72aae067ff54f3951323e6ef337c8d5c7",
@@ -1334,22 +1280,7 @@
     "precondition": "",
     "effects": []
    },
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:79",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "origin": "model",
-     "type": "damage_modifier"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,

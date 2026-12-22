@@ -472,18 +472,12 @@
          ]
         },
         {
-         "type": "damage_modifier",
+         "type": "rolled_burn",
+         "name": "Ignite: next Burn",
          "applies_to": "target",
-         "flat": 0,
          "formula": "key_ability_modifier",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:29",
-         "origin": "model_options"
+         "damage_type": "fire",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         },
         {
          "type": "condition",
@@ -561,18 +555,21 @@
          ]
         },
         {
-         "type": "damage_modifier",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "pb",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:29",
-         "origin": "model_options"
+         "type": "if_target_state",
+         "conditions": [
+          "burning",
+          "kindled"
+         ],
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "fire"
+           ]
+          }
+         ]
         },
         {
          "type": "condition",
@@ -608,7 +605,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "FIRE_TAL_BURNING_WEAPON": {
    "text_sha256": "88015cdc60430aa5253b5abb73be6b7016066e6ca34ec1d081975ca1bc9de19f",
@@ -654,7 +651,33 @@
       "on": "",
       "on_hit_bonus": null,
       "origin": "model_v2",
-      "type": "extra_damage"
+      "type": "extra_damage",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        20,
+        4,
+        6
+       ]
+      ]
      },
      {
       "ability": "none",
@@ -1250,7 +1273,21 @@
        "distance_ft": 0,
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:127",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         1,
+         8
+        ],
+        [
+         10,
+         20,
+         2,
+         8
+        ]
+       ]
       }
      ]
     },
@@ -1299,7 +1336,8 @@
     "amount": 1,
     "concentration": true
    },
-   "text_sha256": "2c6dece361118355a51cb557c95fc7532a6f5642c3d36fc03c85a965a0054d98"
+   "text_sha256": "2c6dece361118355a51cb557c95fc7532a6f5642c3d36fc03c85a965a0054d98",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.fire.combustive_step": {
    "text_sha256": "aa71e20896a893719eb4723cba160533a7010679a3a203050085c5dfd6f6415a",
@@ -1568,48 +1606,7 @@
   },
   "tianxia.talent.fire.searing_brand_ignite_augment": {
    "text_sha256": "141a858426746d78827c879ea23ef9a6687eddb9030717a366c8e3ebfc3530d3",
-   "effects": [
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "dice": {
-      "count": 1,
-      "count_formula": null,
-      "sides": 6,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "fire"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Burn",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:84",
-     "origin": "model"
-    },
-    {
-     "type": "damage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "fire"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:84",
-     "origin": "model",
-     "deferred": true
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1626,44 +1623,28 @@
     "extra_cp": 1,
     "effects": [
      {
-      "type": "damage_modifier",
+      "type": "rolled_burn",
+      "name": "Searing Brand",
       "applies_to": "target",
       "dice": {
        "count": 1,
-       "count_formula": null,
-       "sides": 6,
-       "bonus": null,
-       "bonus_formula": null
+       "sides": 6
       },
-      "flat": 0,
-      "formula": "pb",
-      "damage_types": [
-       "fire"
-      ],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:84",
-      "origin": "model_v2"
+      "damage_type": "fire",
+      "duration": "until_start_of_your_next_turn",
+      "max_cl": 9
      },
      {
-      "type": "damage",
+      "type": "rolled_burn",
+      "name": "Searing Brand",
       "applies_to": "target",
-      "flat": 0,
-      "formula": "pb",
-      "damage_types": [
-       "fire"
-      ],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:84",
-      "origin": "model_v2",
-      "deferred": true
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "damage_type": "fire",
+      "duration": "until_start_of_your_next_turn",
+      "min_cl": 10
      }
     ]
    },
@@ -1689,7 +1670,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.fire.white_hot_focus_overheat_talent": {
    "text_sha256": "85ebbd713a341d6d0e2b6a7100945d0f9c5d2fc2b42ba1b4e5b9a50e5fd97198",
@@ -1771,10 +1753,6 @@
        "condition": "final_breath_blossom",
        "rule": {},
        "duration": "one_minute",
-       "repeat_save": {
-        "ability": "CON",
-        "when": "end"
-       },
        "turn_start_effects": [
         {
          "type": "damage",
@@ -1875,7 +1853,8 @@
     "concentration": false
    },
    "target": null,
-   "prerequisite": "CL 17+, Garden of Infinite Blossoms, hidden floral scripture"
+   "prerequisite": "CL 17+, Garden of Infinite Blossoms, hidden floral scripture",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_FLOWING_RIVER_SOFT_CAPTURE": {
    "text_sha256": "25e1c9cf0c7403e46ec9000b6089ef2e8b41586b2c406fe934347ce2a957442c",

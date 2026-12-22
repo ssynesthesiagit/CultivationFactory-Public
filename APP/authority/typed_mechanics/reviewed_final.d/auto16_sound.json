@@ -156,12 +156,9 @@
        "rule": {
         "check_mode": {
          "Stealth": "ADVANTAGE"
-        },
-        "hazards": [
-         "sound_reliance"
-        ]
+        }
        },
-       "reading": "Allies inside have Advantage on Dexterity (Stealth) checks relying on sound."
+       "reading": "Allies inside have Advantage on Dexterity (Stealth) checks."
       },
       {
        "id": "echoes_hostile_perception",
@@ -170,12 +167,9 @@
        "rule": {
         "check_mode": {
          "Perception": "DISADVANTAGE"
-        },
-        "hazards": [
-         "sound_reliance"
-        ]
+        }
        },
-       "reading": "Hostile creatures inside have Disadvantage on Wisdom (Perception) checks relying on hearing."
+       "reading": "Hostile creatures inside have Disadvantage on Wisdom (Perception) checks."
       }
      ]
     }
@@ -682,7 +676,7 @@
      "effects": [
       {
        "type": "save",
-       "applies_to": "creatures_in_area",
+       "applies_to": "enemies_in_area",
        "flat": 0,
        "formula": "none",
        "damage_types": [],
@@ -695,7 +689,7 @@
        "on_fail": [
         {
          "type": "damage",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "dice": {
           "count": 20,
           "count_formula": null,
@@ -717,7 +711,7 @@
         },
         {
          "type": "ignore_resistance",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "damage_types": [
           "thunder"
          ],
@@ -726,7 +720,7 @@
         },
         {
          "type": "condition",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "flat": 0,
          "formula": "none",
          "damage_types": [],
@@ -739,7 +733,7 @@
         },
         {
          "type": "condition",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "flat": 0,
          "formula": "none",
          "damage_types": [],
@@ -754,7 +748,7 @@
        "on_success": [
         {
          "type": "half_damage",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "dice": {
           "count": 20,
           "count_formula": null,
@@ -776,7 +770,7 @@
         },
         {
          "type": "condition",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "flat": 0,
          "formula": "none",
          "damage_types": [],

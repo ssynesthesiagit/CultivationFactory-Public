@@ -122,17 +122,12 @@
            "roll_target": {
             "kind": "check",
             "checks": [
-             "Acrobatics",
-             "Athletics"
-            ],
-            "preview": {
-             "kind": "check",
-             "group": "strength (athletics) and dexterity (acrobatics) checks"
-            }
+             "Acrobatics"
+            ]
            },
            "type": "disadvantage",
            "applies_to": "target",
-           "on": "Strength (Athletics) and Dexterity (Acrobatics) checks",
+           "on": "Dexterity (Acrobatics) checks",
            "duration": "concentration",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
           }
@@ -140,16 +135,7 @@
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
         }
        ],
-       "on_success": [
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -10,
-         "formula": "none",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
-        }
-       ]
+       "on_success": []
       }
      ]
     },
@@ -180,7 +166,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.brute.muscular_surge_bonus_action_1_min_not_exhausted": {
    "text_sha256": "59a7f6afec00a5520ed8794c953a42036df1e4caeca91d4db161cbb6ff7a92fe",
@@ -423,7 +410,27 @@
      "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:70",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "dice_by_cl": [
+      [
+       7,
+       10,
+       3,
+       8
+      ],
+      [
+       11,
+       16,
+       5,
+       8
+      ],
+      [
+       17,
+       20,
+       7,
+       8
+      ]
+     ]
     },
     {
      "type": "condition",
@@ -480,7 +487,8 @@
     "text": "One creature Grappled by you",
     "requires_condition": "grappled"
    },
-   "prerequisite": "CL 7+"
+   "prerequisite": "CL 7+",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.brute.mountain_swing_throw_meridian_lever_reversal_terrain_trasher": {
    "text_sha256": "fa9039ae34761ee4ba3f1d7dff8edd0057c70c3826825a31ec7fbcda690c5321",
@@ -650,22 +658,7 @@
   },
   "HUNGER_BASE_REFINE_THE_MEAL": {
    "text_sha256": "e9e38376304aa58ac431b13c92ad5373a9dd2f32ebbffd802f4b34342dd36490",
-   "effects": [
-    {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:36",
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "special",
     "trigger": null,
@@ -693,59 +686,12 @@
    },
    "target": {
     "text": "One Essence Portion, prepared meal, spiritual ingredient, or suitable corpse portion"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "HUNGER_BASE_TASTE_THE_QI": {
    "text_sha256": "6d36a66c4b04193ae7149a45a2ada1ad52eacbd76f9c446b86660b66d9687de6",
    "effects": [],
-   "options": [
-    {
-     "label": "Read an openly shown nature",
-     "effects": []
-    },
-    {
-     "label": "Unwilling, concealed nature: oppose Charisma",
-     "effects": [
-      {
-       "type": "contest_against",
-       "harmful": true,
-       "applies_to": "target",
-       "actor_check": {
-        "kind": "cultivation",
-        "label": "Hunger Check"
-       },
-       "target_check": {
-        "kind": "save",
-        "ability": "CHA",
-        "label": "Charisma saving throw"
-       },
-       "on_success": [],
-       "on_fail": []
-      }
-     ]
-    },
-    {
-     "label": "Unwilling, concealed nature: oppose Constitution",
-     "effects": [
-      {
-       "type": "contest_against",
-       "harmful": true,
-       "applies_to": "target",
-       "actor_check": {
-        "kind": "cultivation",
-        "label": "Hunger Check"
-       },
-       "target_check": {
-        "kind": "save",
-        "ability": "CON",
-        "label": "Constitution saving throw"
-       },
-       "on_success": [],
-       "on_fail": []
-      }
-     ]
-    }
-   ],
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -766,7 +712,8 @@
    },
    "target": {
     "text": "One creature, corpse, meal, ingredient, beast core, spiritual dish, visible residue, or container you can perceive"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "SAND_BASE_GATHER_SAND": {
    "text_sha256": "c79eb785ad254e807bc9b711556431958af080f6aecc850bc6e06488a56140b9",
@@ -951,20 +898,6 @@
          "type": "half_damage"
         }
        ]
-      },
-      {
-       "roll_target": {
-        "kind": "save"
-       },
-       "type": "attack_modifier",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "sides": 4
-       },
-       "on": "its saving throw when the target is inside your Dust Cloud",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1234",
-       "origin": "reviewed"
       }
      ]
     },
@@ -1022,20 +955,6 @@
          "type": "half_damage"
         }
        ]
-      },
-      {
-       "roll_target": {
-        "kind": "save"
-       },
-       "type": "attack_modifier",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "sides": 4
-       },
-       "on": "its saving throw when the target is inside your Dust Cloud",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1234",
-       "origin": "reviewed"
       }
      ]
     }
@@ -1071,7 +990,7 @@
     "kind": "any_creature"
    },
    "min_cl": 6,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.berserker.shatter_earth_ruin": {
    "text_sha256": "e02d048da7b1139b1573dd5cead8bc91756eb16bf1784bdf71a9ccd25e36b66b",

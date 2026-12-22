@@ -27,16 +27,9 @@
       "label": "Stand from Prone",
       "effects": [
        {
-        "type": "condition",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
+        "type": "remove_condition",
         "condition": "prone",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "instant",
+        "applies_to": "target",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:72",
         "origin": "model_options"
        }
@@ -46,16 +39,9 @@
       "label": "End Grappled",
       "effects": [
        {
-        "type": "condition",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
+        "type": "remove_condition",
         "condition": "grappled",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "instant",
+        "applies_to": "target",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:72",
         "origin": "model_options"
        }

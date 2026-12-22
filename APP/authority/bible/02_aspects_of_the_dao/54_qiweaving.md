@@ -29,7 +29,7 @@
 2. **Qi Bond Package — *Qi Bond* (Bonus Action, 30 ft, Conc 1 min, 0 CP):** Attach a sensing/transfer thread to a creature, object, or Active Qi Pattern (unwilling: Con save). Enables **Bond talents** on the target each turn without extra setup.
 3. **Modulation Package — *Minor Qi Arts* + Metamagic:** Perform harmless ambient Qi adjustments within 30 feet (warm/chill/clean/color/spark/ripple) and apply **1 Modulation talent** to any Aspect technique you activate.
 4. **Harmonic Package *(Prereq: 2 other Aspects)*:** Join two Aspects into cohesive dual-current techniques; unlocks **Harmonic talents** and streamlines Forged Technique costs.
-5. **Turbulence Package — *Turbulent Field* (Action, 5-ft Emanation, Conc 1 min, 0 CP):** Churn ambient Qi around you—enemies casting or spending CP inside must pass a Con save or take **`1d8` Force backlash** (`2d8` CL 5, `3d8` CL 11, `4d8` CL 17) and suffer Disadvantage on Concentration saves.
+5. **Turbulence Package — *Turbulent Field* (Action, 5-ft Emanation, Conc 1 min, 0 CP):** Churn ambient Qi around you—any creature (including you and allies) casting or spending CP inside must pass a Con save or take **`1d8` Force backlash** (`2d8` CL 5, `3d8` CL 11, `4d8` CL 17) and suffer Disadvantage on Concentration saves.
 
 ---
 

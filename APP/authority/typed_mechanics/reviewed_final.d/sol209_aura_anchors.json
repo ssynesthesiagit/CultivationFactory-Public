@@ -28,20 +28,6 @@
     },
     {
      "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:530",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "origin": "model_v2",
-     "type": "temp_hp"
-    },
-    {
-     "ability": "none",
      "applies_to": "allies",
      "condition": "none",
      "damage_types": [],

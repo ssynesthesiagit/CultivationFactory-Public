@@ -506,8 +506,6 @@ DICE_LINES = {
     P + "halo_eater.feature.stolen_benediction": [2242],
     P + "seraphic_molter.feature.molt_the_mortal_name": [2929],
     P + "fate_reader.feature.nudge_consequence": [3057],
-    P + "candlemaker.feature.thousand_year_lantern": [3359],
-    P + "grief_eater.feature.vessel_of_ten_thousand_sorrows": [4025],
     P + "mirror_speaker.feature.borrowed_reflection": [4184],
     P + "thrum_of_the_grave.feature.burial_drum": [4998],
     P + "thrum_of_the_grave.feature.call_the_unquiet": [5034, 5044, 5050],

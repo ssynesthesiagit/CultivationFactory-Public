@@ -52,27 +52,6 @@
        "on": "",
        "origin": "model_v2",
        "type": "healing"
-      },
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 4,
-        "count_formula": null,
-        "sides": 10
-       },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:110",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model",
-       "type": "temp_hp"
       }
      ]
     }

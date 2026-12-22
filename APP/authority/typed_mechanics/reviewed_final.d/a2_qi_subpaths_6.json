@@ -26,31 +26,41 @@
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "healing",
-     "applies_to": "target",
-     "dice": {
-      "count": 2,
-      "sides": 8
-     },
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3432",
-     "origin": "reviewed"
+     "label": "Restorative Ration",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3432",
+       "origin": "reviewed"
+      }
+     ]
     },
     {
-     "type": "temp_hp",
-     "applies_to": "target",
-     "dice": {
-      "count": 2,
-      "sides": 8
-     },
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3432",
-     "origin": "reviewed"
+     "label": "Fortifying Ration",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3432",
+       "origin": "reviewed"
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "cost": [],
    "duration": {

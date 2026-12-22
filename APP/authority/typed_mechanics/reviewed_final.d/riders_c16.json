@@ -559,7 +559,6 @@
      "applies_to": "self",
      "name": "court_of_the_unbroken_gate",
      "duration": "one_minute",
-     "ends_if_incapacitated": true,
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:89"
     }
    ],
@@ -947,10 +946,7 @@
         }
        ]
       }
-     ],
-     "profile": {
-      "clear_square_action": 1
-     }
+     ]
     },
     {
      "type": "select_zone_terrain_enemies",

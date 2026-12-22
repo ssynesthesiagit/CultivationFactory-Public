@@ -148,7 +148,7 @@
      "type": "temp_hp",
      "applies_to": "target",
      "flat": 0,
-     "formula": "key_ability_modifier",
+     "formula": "pb+key",
      "damage_types": [],
      "ability": "none",
      "condition": "none",

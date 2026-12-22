@@ -33,21 +33,6 @@
      "origin": "model_v2"
     },
     {
-     "roll_target": null,
-     "type": "disadvantage",
-     "applies_to": "attacker",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "opportunity attacks",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1209",
-     "origin": "model_v2"
-    },
-    {
      "type": "stance",
      "name": "Cloud-Crane Crossing",
      "rounds": 10,
@@ -109,7 +94,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

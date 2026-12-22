@@ -36,9 +36,9 @@ ROWS = [
     ("tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal", "effects", (0, "on_fail", 1), HOLDER),
     ("tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal", "effects", (0, "on_fail", 2), HOLDER),
     ("tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#black_sun_over_the_dantian", "effects", (0, "on_fail", 1), SRC),
-    ("TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "effects", (0, "on_fail", 0), SRC),
-    ("TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "effects", (0, "on_fail", 1), SRC),
-    ("TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "effects", (0, "on_fail", 2), SRC),
+    ("TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "effects", (0, "on_fail", 0), "one_minute"),
+    ("TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "effects", (0, "on_fail", 1), "one_minute"),
+    ("TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "effects", (0, "on_fail", 2), "one_minute"),
     # Three Sovereign Venoms' Nerve/Marrow rows are no longer typed options: rider lane C7 moved the whole feature (all three Venoms,
     # asked, one per creature) into combat/ext/hundred_venom.py, which applies every Venom row until the end of the user's next turn;
     # tests/test_riders_c7.py::test_a_new_sovereign_venom_replaces_the_old_one checks that expiry on the table.
@@ -46,7 +46,7 @@ ROWS = [
     ("tianxia.subpath.qi.sound_cultivator.feature.shattering_note", "effects", (0, "on_fail", 3), SRC),  # qi5_clear_concentration sits at 2
     ("tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#the_whole_court_laughs", "effects", (0, "on_fail", 0), SRC),
     ("tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#the_whole_court_laughs", "effects", (0, "on_fail", 1), SRC),  # Flustered: was typed "its next turn"
-    ("tianxia.talent.puppetry.joint_catching_needle_tension", "modifier", ("effects", 0), SRC),
+    ("tianxia.talent.puppetry.joint_catching_needle_tension", "modifier", ("effects", 0, "options", 0, "effects", 0), SRC),
     ("tianxia.talent.imbuement.the_edict_that_names_the_world_again_world_law_artifice_miracle", "options", (3, "effects", 0), "one_minute"),
     ("tianxia.tradition.spirit.heartbinder.feature.heart_s_rebuke", "modifier", ("effects", 0), HOLDER),
     # Beast King's Technique moved to combat/ext/beast_aspects.py (rider lane C7); Wolf's Advantage still ends with the ally's next
@@ -60,7 +60,6 @@ ROWS = [
     # "Make one Sabers Cultivation Attack ... On hit, it takes 6d8 slashing damage and its movement is reduced by 20 feet until the end
     # of the turn": the sw-sabers review moved the reduction from a top-level row (which also slowed on a miss) into the attack's on_hit
     ("tianxia.talent.sabers.sovereign_saber_arts#kingfisher_beheads_the_retreat", "effects", (0, "on_hit", 1), THIS),
-    ("tianxia.subpath.qi.formation_breaking_halberd_cultivator.feature.break_the_rank", "effects", (0, "on_success", 0), THIS),
     ("tianxia.talent.chains.grappling_chain_chain_counter_lash#chain_counter", "options", (3, "effects", 0, "on_fail", 0), THIS),
 ]
 
@@ -175,13 +174,11 @@ def _held(foe) -> dict:
     return held
 
 
-def test_the_hold_heaven_could_not_escape_grapples_until_the_end_of_the_casters_next_turn():
+def test_the_hold_heaven_could_not_escape_grapples_and_restrains_for_one_minute():
     engine = _cast("tianxia.aspect.wrestling", "TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "The Hold Heaven Could Not Escape",
                    foe_save_bonus=-40)
-    caster, foe = engine.state.actors[ME], engine.state.actors[FOE]
-    goal = f"END_OF_SOURCE_TURN_AT:{caster.turns_started + 1}"
-    held = _held(foe)
-    assert held["grappled"] == goal and held["restrained"] == goal
+    held = _held(engine.state.actors[FOE])
+    assert held["grappled"] == held["restrained"] == "START_OF_SLOT_AT:11:1"  # ten rounds after round 1
 
 
 def test_the_whole_court_laughs_success_imposes_nothing_because_the_printed_line_has_only_a_fail_clause():

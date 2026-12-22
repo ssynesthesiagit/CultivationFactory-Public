@@ -37,7 +37,7 @@
    "text_sha256": "f315c93eace2c05a5dd8363669a415c0d0adc0c3b77292c7c94de772e45074a1",
    "effects": [
     {
-     "type": "damage_modifier",
+     "type": "damage_reduction",
      "applies_to": "self",
      "flat": 0,
      "formula": "pb",
@@ -48,7 +48,25 @@
      "on": "",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:40",
-     "origin": "model"
+     "origin": "model",
+     "before_resistance": true,
+     "max_cl": 14
+    },
+    {
+     "type": "damage_reduction",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "double_pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:40",
+     "origin": "model",
+     "before_resistance": true,
+     "min_cl": 15
     }
    ],
    "activation": {
@@ -64,7 +82,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

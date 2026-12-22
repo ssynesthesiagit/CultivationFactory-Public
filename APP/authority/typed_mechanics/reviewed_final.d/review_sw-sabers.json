@@ -44,11 +44,6 @@
        ]
       }
      ]
-    },
-    {
-     "type": "ends_if_incapacitated",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:88"
     }
    ],
    "options": null,
@@ -109,37 +104,18 @@
        "origin": "model_v2",
        "on_fail": [
         {
-         "type": "choose_effects",
-         "name": "Hewing Entry",
-         "count": 1,
-         "result": "failed its Strength save",
-         "options": [
-          {
-           "label": "Knocked Prone",
-           "effects": [
-            {
-             "type": "condition",
-             "applies_to": "target",
-             "condition": "prone",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:62"
-            }
-           ]
-          },
-          {
-           "label": "Guard Pressured",
-           "effects": [
-            {
-             "type": "mark",
-             "mark": "Guard Pressured",
-             "applies_to": "target",
-             "duration": {
-              "kind": "until_start_of_your_next_turn"
-             },
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:62"
-            }
-           ]
-          }
-         ],
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:62"
+        },
+        {
+         "type": "mark",
+         "mark": "Guard Pressured",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:62"
         }
        ],
@@ -710,7 +686,7 @@
        "effects": [
         {
          "type": "if_condition",
-         "condition": "buried",
+         "condition": "restrained",
          "effects": [
           {
            "type": "damage",
@@ -722,13 +698,6 @@
            "damage_types": [
             "bludgeoning"
            ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:111"
-          },
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "condition": "reaction_denied",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:111"
           }
          ]
@@ -772,7 +741,7 @@
    },
    "target": null,
    "text_sha256": "f41b0901f1bd734e0978f0bf0d67f7b17c2fb6558c120141e94ee94f6ff1cbc3",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sand.court_of_ten_thousand_dunes_domain": {
    "effects": [
@@ -803,23 +772,6 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:80",
      "origin": "model_v2"
-    },
-    {
-     "type": "state",
-     "name": "court_of_ten_thousand_dunes",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "free_use": [
-      {
-       "of": [
-        "Scouring Hand",
-        "Sand Drag",
-        "Dust Veil"
-       ],
-       "once": "turn"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:80"
     }
    ],
    "options": null,
@@ -946,13 +898,6 @@
          "on": "",
          "duration": "instant",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:113"
-        },
-        {
-         "type": "healing_reduction",
-         "amount": "none",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:113",
-         "duration": "until_start_of_your_next_turn"
         }
        ],
        "origin": "model_options"
@@ -1773,22 +1718,6 @@
   "tianxia.talent.sand.core_dune_glass_arts#sand_clone_decoy": {
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 15,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:91",
-     "origin": "model_v2",
-     "no_opportunity_attacks": true,
-     "deferred": true
-    },
-    {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "flat": 0,
@@ -1808,7 +1737,7 @@
      "name": "sand_clone_decoy",
      "applies_to": "self",
      "duration": "until_start_of_next_turn",
-     "label": "Sand Clone Decoy: the first attack that misses it strikes the decoy; a miss by 5 or more lets it step 15 feet",
+     "label": "Sand Clone Decoy: an attack that misses you strikes the decoy instead; you shift 15 feet freely and the decoy bursts into Storming Sand",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:91"
     }
    ],
@@ -2071,22 +2000,22 @@
        "who": "hostile",
        "effects": [
         {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "slashing"
+         ]
+        },
+        {
          "type": "save",
          "applies_to": "enemies_in_area",
          "ability": "str",
          "dc": "technique_save_dc",
          "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 3,
-            "sides": 8
-           },
-           "damage_types": [
-            "slashing"
-           ]
-          },
           {
            "type": "condition",
            "applies_to": "target",
@@ -2299,40 +2228,6 @@
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:74",
      "origin": "model_v2"
-    },
-    {
-     "type": "damage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "slashing"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:74",
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
-     "type": "damage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "damage_types": [
-      "slashing"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:74",
-     "origin": "model_v2",
-     "deferred": true
     }
    ],
    "options": null,
@@ -2595,40 +2490,7 @@
    "text_sha256": "73277a0f2df1baa435507b714686de62052fcc2b1f3a375f41eb4a8df72cea11"
   },
   "tianxia.talent.scoundrel.reliances_reversals#steal_voice": {
-   "effects": [
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "roll_target": null,
-       "type": "disadvantage",
-       "on": "checks requiring speech",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:78"
-      }
-     ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:78",
-     "origin": "parser"
-    },
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "roll_target": null,
-       "type": "disadvantage",
-       "on": "checks requiring speech",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:78"
-      }
-     ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:78",
-     "origin": "parser"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -2665,17 +2527,6 @@
         "condition": "silenced",
         "duration": "until_end_of_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:78"
-       },
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "condition": "silenced",
-        "duration": "one_minute",
-        "min_cl": 10,
-        "repeat_save": {
-         "ability": "CON",
-         "when": "end"
-        }
        }
       ],
       "on_success": []

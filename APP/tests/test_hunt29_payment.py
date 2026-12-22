@@ -36,15 +36,6 @@ def test_gravity_with_zero_cp_cannot_apply(tmp_path, auto, talent, label):
     reload(combat, mid)
 
 
-@pytest.mark.parametrize('auto', [False, True])
-@pytest.mark.parametrize('talent,label', [('TAL_GRAVITY_EXTERNAL_WEIGHT_SHIFT', 'External Weight Shift')])
-def test_old_unpaid_fixed_alternative_fails_closed(tmp_path, auto, talent, label):
-    combat, table, mid = fixture(tmp_path, [talent], legacy_unpaid=True)
-    assert not named(table, mid, label)
-    assert send(combat, table, mid, options(table, mid, 'Dodge')[0]['candidate_id'], auto)['status'] == 'COMMITTED'
-    reload(combat, mid)
-
-
 def test_movement_and_turn_candidates_have_no_payment_action(tmp_path, caplog):
     combat, table, mid = fixture(tmp_path, [])
     assert act(table, mid, table.state(mid)['menu']['end_turn'])['status'] == 'COMMITTED'

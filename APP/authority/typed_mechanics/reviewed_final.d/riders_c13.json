@@ -3,38 +3,7 @@
  "mechanics": {
   "BEASTMASTERY_BASE_RIDER_PACKAGE": {
    "text_sha256": "7b226c65eddf627ea47506b4b27f51951103020e3c49e3f1d2ba26e03f0af7ea",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:29",
-       "origin": "parser"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:29",
-     "origin": "parser"
-    },
-    {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:29",
-       "origin": "parser"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:29",
-     "origin": "parser"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -63,7 +32,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "SMOKE_BASE_SMOKE_TRACE": {
    "text_sha256": "da932110a546385e9ab16d286b1d0e647f9d281c25add5e8de6d18efa9a6331d",
@@ -166,7 +135,7 @@
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "cultivation_melee",
+     "attack_kind": "cultivation_ranged",
      "count": 1,
      "on_hit": [
       {
@@ -491,7 +460,7 @@
        "type": "damage",
        "applies_to": "target",
        "dice": {
-        "count": 2,
+        "count": 1,
         "count_formula": null,
         "sides": 6,
         "bonus": null,
@@ -713,7 +682,19 @@
      "on": "",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:28",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "flat_by_cl": [
+      [
+       1,
+       9,
+       1
+      ],
+      [
+       10,
+       20,
+       2
+      ]
+     ]
     }
    ],
    "activation": {
@@ -889,7 +870,18 @@
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
      "roll": "attack",
-     "type": "roll_modifier"
+     "type": "roll_modifier",
+     "max_cl": 10
+    },
+    {
+     "amount": "1d6",
+     "applies_to": "target",
+     "consume": "next",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
+     "roll": "attack",
+     "type": "roll_modifier",
+     "min_cl": 11
     },
     {
      "ability": "none",
@@ -903,7 +895,23 @@
      "formula": "none",
      "on": "",
      "origin": "model",
-     "type": "speed"
+     "type": "speed",
+     "max_cl": 10
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
+     "flat": 15,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "speed",
+     "min_cl": 11
     },
     {
      "applies_to": "target",
@@ -1012,14 +1020,10 @@
      "origin": "model_v2"
     },
     {
-     "type": "mark",
-     "mark": "Rising Mark",
+     "type": "overstrain_watch",
      "applies_to": "target",
-     "duration": {
-      "kind": "until_removed"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
-     "origin": "structure"
+     "duration": "until_end_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46"
     },
     {
      "type": "spend_mark",

@@ -110,34 +110,8 @@
      "flat": 0,
      "formula": "pb",
      "on": "",
-     "on_hit_bonus": null,
-     "origin": "model_v2",
-     "type": "extra_damage"
-    },
-    {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "deferred": true,
-     "distance_ft": 0,
-     "duration": "one_round",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:125",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
      "origin": "model_v2",
      "type": "damage_modifier"
-    },
-    {
-     "applies_to": "self",
-     "duration": {
-      "kind": "until_removed"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:125",
-     "mark": "Forge Mark",
-     "origin": "structure",
-     "type": "mark"
     }
    ],
    "modifier": {
@@ -204,13 +178,12 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:155"
     },
     {
-     "type": "resistance",
+     "type": "immunity",
      "applies_to": "self",
      "flat": 0,
      "formula": "none",
      "damage_types": [
-      "fire",
-      "lightning"
+      "fire"
      ],
      "ability": "none",
      "condition": "none",
@@ -607,7 +580,7 @@
     {
      "type": "hold_at_1hp",
      "applies_to": "self",
-     "keep": 1,
+     "keep": "5*cl",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:146"
     },
     {
@@ -1316,46 +1289,7 @@
   },
   "tianxia.talent.blood.vital_transfusion": {
    "text_sha256": "e6da57f24cbb3adf15b085442c3cd3788fc88c87b79b04cb6ccf63ab10a35490",
-   "effects": [
-    {
-     "type": "healing",
-     "applies_to": "target",
-     "dice": {
-      "count": 1,
-      "sides": 8
-     },
-     "dice_by_cl": [
-      [
-       1,
-       4,
-       1,
-       8
-      ],
-      [
-       5,
-       9,
-       2,
-       8
-      ],
-      [
-       10,
-       14,
-       3,
-       8
-      ],
-      [
-       15,
-       20,
-       4,
-       8
-      ]
-     ],
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:61",
-     "origin": "sw-blacksmith-review"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,

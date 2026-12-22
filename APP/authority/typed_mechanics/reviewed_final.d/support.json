@@ -22,15 +22,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:56"
       }
      ],
-     "on_success": [
-      {
-       "type": "condition",
-       "condition": "cannot_teleport",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:56"
-      }
-     ],
+     "on_success": [],
      "origin": "reviewed"
     }
    ],
@@ -213,10 +205,17 @@
    "text_sha256": "a4f2e638b0bc4d980bfc91b0ea98738629f0c263ebe69b9d5e46f3f5d629e8a7",
    "effects": [
     {
-     "type": "attack",
-     "attack_kind": "cultivation_ranged",
-     "count": 1,
-     "on_hit": [
+     "type": "choose_willing",
+     "harmful": true,
+     "applies_to": "target",
+     "target_only": true,
+     "range_ft": 30,
+     "consent_text": "A sensing and transfer thread attaches to you while the caster concentrates (up to 1 minute); it carries the Bond talents.",
+     "unwilling_save": {
+      "ability": "con",
+      "dc": "technique_save_dc"
+     },
+     "effects": [
       {
        "type": "mark",
        "mark": "qi_bond",
@@ -227,9 +226,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:29",
        "origin": "reviewed"
       }
-     ],
-     "on_miss": [],
-     "origin": "reviewed"
+     ]
     }
    ],
    "activation": {
@@ -251,10 +248,10 @@
    "target": {
     "text": "One creature, object, or Active Qi Pattern"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_QIWEAVING_TURBULENT_FIELD": {
-   "text_sha256": "affab697ecb42a0788fe63583f26d581e6b5533ada39e94261a8a75e2934702c",
+   "text_sha256": "0c139f643972c025342e53e619d4be9ad4dfb23ebea45171af6926534d46877c",
    "area": {
     "shape": "emanation",
     "centered_on_self": true,
@@ -275,7 +272,7 @@
        "on": [
         "technique"
        ],
-       "who": "hostile",
+       "who": "any",
        "effects": [
         {
          "type": "save",
@@ -670,28 +667,7 @@
   },
   "tianxia.talent.formations.gate_pulse_prepared_mastery#formation_step": {
    "text_sha256": "3c8c580245d220b36c6df2ab3eeb0eadd9182ff43dfead25f83a012d1cac27e0",
-   "effects": [
-    {
-     "type": "teleport",
-     "applies_to": "self",
-     "distance_ft": 30,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:79",
-     "origin": "reviewed",
-     "distance_ft_by_cl": [
-      [
-       1,
-       9,
-       30
-      ],
-      [
-       10,
-       20,
-       40
-      ]
-     ]
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "modifies": null,
@@ -705,7 +681,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#formation_maze": {
    "text_sha256": "7d400646d6b267a9304329c706ca88b11aa95a16a50e2d71fa975dcda06accc7",
@@ -733,15 +709,7 @@
        "origin": "reviewed"
       }
      ],
-     "on_success": [
-      {
-       "type": "condition",
-       "condition": "formation_maze_slowed",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:102",
-       "origin": "reviewed"
-      }
-     ],
+     "on_success": [],
      "origin": "reviewed"
     }
    ],
@@ -820,20 +788,7 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "condition": "charmed",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:89",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "repeat_save": {
-        "ability": "CHA",
-        "when": "start"
-       },
-       "origin": "reviewed"
-      }
-     ],
+     "on_fail": [],
      "on_success": [],
      "origin": "reviewed"
     }
@@ -948,7 +903,10 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
    "area": null,
    "cost": [
     [
@@ -1111,32 +1069,55 @@
    "options": [],
    "effects": [
     {
-     "type": "save",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "condition": "restrained",
-       "applies_to": "target",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:97"
-      },
-      {
-       "type": "condition",
-       "condition": "cannot_teleport",
-       "applies_to": "target",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:97"
-      },
-      {
-       "type": "deny_invisible",
-       "applies_to": "target",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:97"
-      }
+     "type": "if_creature_kind",
+     "applies_to": "target",
+     "kinds": [
+      "fiend",
+      "undead",
+      "demon",
+      "possessing entity"
      ],
-     "on_success": []
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "rider_repeat_group",
+         "name": "Demon-Subduing Tag",
+         "duration": "until_removed",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "restrained",
+           "applies_to": "target",
+           "duration": "until_removed",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:97",
+           "repeat_save": {
+            "ability": "CHA",
+            "when": "end"
+           }
+          },
+          {
+           "type": "condition",
+           "condition": "cannot_teleport",
+           "applies_to": "target",
+           "duration": "until_removed",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:97"
+          },
+          {
+           "type": "deny_invisible",
+           "applies_to": "target",
+           "duration": "until_removed",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:97"
+          }
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
     }
    ],
    "activation": {

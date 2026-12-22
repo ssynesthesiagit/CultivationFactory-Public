@@ -376,7 +376,7 @@
    "effects": [
     {
      "type": "spend_projectiles",
-     "pieces": 10,
+     "pieces": 1,
      "allow_thrown": false,
      "ammunition_ids": [
       "tianxia.mortal.gear.arrows_20",

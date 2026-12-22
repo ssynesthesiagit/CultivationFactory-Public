@@ -78,7 +78,19 @@
      "formula": "none",
      "on": "the triggering attack",
      "duration": "triggering_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:31"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:31",
+     "flat_by_cl": [
+      [
+       1,
+       10,
+       2
+      ],
+      [
+       11,
+       20,
+       3
+      ]
+     ]
     }
    ],
    "cost": [],
@@ -171,33 +183,6 @@
        }
       ],
       "label": "Impose Disadvantage on a Concentration save"
-     },
-     {
-      "effects": [
-       {
-        "ability": "none",
-        "applies_to": "target",
-        "condition": "none",
-        "damage_types": [
-         "necrotic",
-         "psychic",
-         "fire",
-         "poison",
-         "acid",
-         "force",
-         "weapon"
-        ],
-        "distance_ft": 0,
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:47",
-        "flat": 0,
-        "formula": "none",
-        "on": "",
-        "origin": "model_options",
-        "type": "suppress_resistance"
-       }
-      ],
-      "label": "Ignore ordinary Resistance to one damage type"
      },
      {
       "label": "Gain PB Temporary HP",
@@ -485,7 +470,10 @@
     "concentration": false
    },
    "area": null,
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
    "use_limit": null,
    "cost": [
     [
@@ -860,7 +848,33 @@
      "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:64",
-     "origin": "reviewed"
+     "origin": "reviewed",
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       10
+      ],
+      [
+       5,
+       9,
+       2,
+       10
+      ],
+      [
+       10,
+       14,
+       3,
+       10
+      ],
+      [
+       15,
+       20,
+       4,
+       10
+      ]
+     ]
     },
     {
      "type": "gain_resource",
@@ -1117,24 +1131,7 @@
     "requirement": "Wielding a Shield"
    },
    "cost": [],
-   "effects": [
-    {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "disarmed",
-       "duration": "special",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:38"
-      }
-     ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:38"
-    }
-   ],
+   "effects": [],
    "duration": {
     "amount": null,
     "concentration": false,
@@ -1364,7 +1361,8 @@
        "stacking": "PB",
        "applies_to": "target",
        "duration": {
-        "kind": "until_removed"
+        "kind": "minutes",
+        "amount": 1
        },
        "once_per_turn": true,
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:29"

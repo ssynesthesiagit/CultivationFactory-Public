@@ -736,37 +736,7 @@
        "origin": "structure"
       }
      ],
-     "on_success": [
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 5,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:97",
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:97",
+     "on_success": [],
      "origin": "model_v2",
      "deferred": true
     }
@@ -800,7 +770,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "a72768df8a25f349cb82597c11dae4f1bb560b88fea8d571a6de816b01a9133f"
+   "text_sha256": "a72768df8a25f349cb82597c11dae4f1bb560b88fea8d571a6de816b01a9133f",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.ice.shatter_bloom_ice_coffin#shatter_bloom": {
    "effects": [
@@ -864,21 +835,12 @@
     {
      "type": "mark",
      "mark": "Fracture Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:126",
-     "origin": "model",
-     "deferred": true
-    },
-    {
-     "type": "mark",
-     "mark": "Fracture Mark",
-     "applies_to": "target",
+     "applies_to": "enemies_in_area",
      "duration": {
-      "kind": "until_removed"
+      "kind": "one_minute"
      },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:126",
-     "origin": "structure",
-     "deferred": true
+     "origin": "structure"
     }
    ],
    "options": null,
@@ -927,7 +889,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "8e0a8c3debbecefea6c80706b2893b89925627345aa5a6015b1ba003a36f7a4a"
+   "text_sha256": "8e0a8c3debbecefea6c80706b2893b89925627345aa5a6015b1ba003a36f7a4a",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.ice.tactical_reactions_lattice_manipulation#heaven_sealing_ice_script": {
    "effects": [
@@ -979,17 +942,7 @@
    "text_sha256": "af30a247544b00d2c9799f5cf0ed27beecea17da6e23fb0baae60f71e4fca23f"
   },
   "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min": {
-   "effects": [
-    {
-     "type": "movement",
-     "mode": "move",
-     "distance_ft": 30,
-     "no_opportunity_attacks": false,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:62",
-     "origin": "parser",
-     "deferred": true
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1024,7 +977,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "41007b5b6491a5bef5d60d309eea156e53ff882c864ab0aae07b353a04f16114"
+   "text_sha256": "41007b5b6491a5bef5d60d309eea156e53ff882c864ab0aae07b353a04f16114",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.illusion.illusion_domain_court_of_false_premises_domain": {
    "effects": [
@@ -1047,23 +1001,22 @@
       "kind": "check",
       "checks": [
        "Deception",
-       "Performance",
        "Stealth"
       ],
       "preview": {
        "kind": "check",
-       "group": "dexterity (stealth), charisma (deception), and charisma (performance) checks"
+       "group": "stealth and deception checks"
       }
      },
      "type": "advantage",
-     "applies_to": "creatures_in_area",
+     "applies_to": "allies_in_area",
      "flat": 0,
      "formula": "none",
      "damage_types": [],
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "Dexterity (Stealth), Charisma (Deception), and Charisma (Performance) checks",
+     "on": "Stealth and Deception checks",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:89",
      "origin": "model_v2"
@@ -1228,86 +1181,6 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59"
       }
      ]
-    },
-    {
-     "label": "Unending (1 CP)",
-     "effects": [
-      {
-       "roll_target": {
-        "kind": "incoming_attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "attack rolls against the target",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59",
-       "origin": "model_v2"
-      },
-      {
-       "type": "condition",
-       "condition": "glamer_unending",
-       "applies_to": "ally",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59"
-      },
-      {
-       "type": "spend_resource",
-       "applies_to": "self",
-       "flat": 1,
-       "formula": "none",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59"
-      }
-     ]
-    },
-    {
-     "label": "Muffled (1 CP)",
-     "effects": [
-      {
-       "roll_target": {
-        "kind": "incoming_attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "attack rolls against the target",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59",
-       "origin": "model_v2"
-      },
-      {
-       "type": "condition",
-       "condition": "glamer_muffled",
-       "applies_to": "ally",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59"
-      },
-      {
-       "type": "spend_resource",
-       "applies_to": "self",
-       "flat": 1,
-       "formula": "none",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59"
-      }
-     ]
     }
    ],
    "modifier": null,
@@ -1345,7 +1218,7 @@
        "type": "damage",
        "applies_to": "target",
        "flat": 0,
-       "formula": "none",
+       "formula": "key_ability_modifier",
        "damage_types": [
         "psychic"
        ],
@@ -1519,18 +1392,14 @@
            "origin": "reviewed"
           },
           {
-           "type": "disadvantage",
+           "type": "ongoing",
+           "condition": "illusory_army",
            "applies_to": "target",
-           "roll_target": {
-            "kind": "attack",
-            "preview": {
-             "kind": "attack",
-             "group": "attack"
-            }
+           "duration": "concentration",
+           "rule": {
+            "attacks_have": "DISADVANTAGE"
            },
-           "on": "attack rolls",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "turn_start_effects": [],
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:97",
            "origin": "reviewed"
           }
@@ -1542,6 +1411,21 @@
           }
          ],
          "origin": "model_v2"
+        }
+       ]
+      },
+      {
+       "on": [
+        "leave"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "illusory_army",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:97",
+         "origin": "reviewed"
         }
        ]
       }
@@ -1585,40 +1469,7 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#impossible_premise": {
-   "effects": [
-    {
-     "type": "save",
-     "ability": "int",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "if_not_marked",
-       "mark": "Impossible Premise immunity",
-       "effects": [
-        {
-         "type": "mark",
-         "mark": "False Premise",
-         "applies_to": "target",
-         "duration": {
-          "kind": "target_next_turn"
-         }
-        }
-       ]
-      }
-     ],
-     "on_success": [
-      {
-       "type": "mark",
-       "mark": "Impossible Premise immunity",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_removed"
-       }
-      }
-     ],
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1665,25 +1516,10 @@
     "text": "One creature"
    },
    "text_sha256": "21365214462a01e83ab4d1e41ed60f5efee49a31e2e2e92b9012a29e2630b3d7",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.illusion.sovereign_illusion_incarnation_phantom_subterfuge_apex": {
    "effects": [
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:112",
-     "origin": "model_v2",
-     "deferred": true
-    },
     {
      "type": "save",
      "applies_to": "target",
@@ -1751,7 +1587,8 @@
    },
    "target": null,
    "text_sha256": "62f0b960b81297352574b53522299802d037bdae86cfbfae395955be45964f8d",
-   "name": "Sovereign Illusion Incarnation *(Phantom Subterfuge Apex — Grounded)*"
+   "name": "Sovereign Illusion Incarnation *(Phantom Subterfuge Apex — Grounded)*",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#world_of_false_premises": {
    "effects": [
@@ -2040,6 +1877,10 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
    }
   }
  }

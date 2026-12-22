@@ -62,13 +62,13 @@ def test_absence_failure_removes_body_and_outside_effects_after_reload(tmp_path,
 
 
 @pytest.mark.parametrize('mid,label', [(PRISON, 'Fold Prison')])
-def test_success_returns_at_target_start_without_incapacitation(tmp_path, mid, label):
+def test_success_leaves_the_target_in_place(tmp_path, mid, label):
     combat, table, fight = match(tmp_path, [mid], setup_actions=[{
         'name':'Successful Charisma save', 'target':'ANY_CREATURE',
         'effects':[{'type':'save_bonus','amount':100,'abilities':['CHA'], 'applies_to':'target','expires_on':'UNTIL_REMOVED'}]}])
     assert act(table, fight, 'Successful Charisma save', FOE)['status'] == 'COMMITTED'
     assert act(table, fight, label, FOE)['status'] == 'COMMITTED'
-    assert absent(reload(combat, tmp_path, fight).state.actors[FOE])
+    assert not absent(reload(combat, tmp_path, fight).state.actors[FOE])
     _advance(table, fight)
     engine=reload(combat, tmp_path, fight)
     assert not absent(engine.state.actors[FOE])

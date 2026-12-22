@@ -7,16 +7,6 @@
    "effects": [
     {
      "type": "roll_modifier",
-     "applies_to": "enemies_in_area",
-     "roll": "attack",
-     "amount": -2,
-     "consume": "held",
-     "once_per_turn": "palace_lens_array",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:107"
-    },
-    {
-     "type": "roll_modifier",
      "applies_to": "attacker",
      "roll": "attack",
      "amount": -2,
@@ -24,16 +14,6 @@
      "once_per_turn": "palace_lens_array",
      "duration": "one_round",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:107"
-    },
-    {
-     "type": "mark",
-     "mark": "Faultline Mark",
-     "applies_to": "target",
-     "duration": {
-      "kind": "until_removed"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:107",
-     "origin": "structure"
     }
    ],
    "modifier": {

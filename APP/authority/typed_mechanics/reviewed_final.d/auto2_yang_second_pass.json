@@ -135,7 +135,8 @@
         "radiant",
         "force"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:31"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:31",
+       "formula": "key_ability_modifier"
       },
       {
        "type": "mark",

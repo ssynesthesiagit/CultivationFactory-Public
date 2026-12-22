@@ -3,16 +3,7 @@
  "mechanics": {
   "tianxia.talent.daemonic_cultivation.second_furnace_demon_heart_seed": {
    "text_sha256": "7609954f63117a8221f8d2cb3c55a2001dcccbebd3923948fa51dc76cee4757f",
-   "effects": [
-    {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "resource_id": "resource:named.corruption",
-     "flat": 1,
-     "deferred": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:82"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -25,7 +16,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

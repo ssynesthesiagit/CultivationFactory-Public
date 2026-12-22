@@ -302,10 +302,10 @@ _AREA_VALUE_RE = re.compile(r"\*\*Area:\*\*\s*(.*)")
 _PRINTED_LONG_LINE_RE = re.compile(r"(\d+)(?:-foot|-ft)-long\b[^|]*\bline\b", re.I)
 _PRINTED_SHAPE_RE = re.compile(
     r"(\d+)(?:-foot|-ft)(?:-radius)?(?:,\s*\d+(?:-foot|-ft)-high)?(?:\s+[a-z]+)?\s+"
-    r"(sphere|cone|line|cube|square|cylinder|emanation|aura|radius)\b", re.I)
+    r"(sphere|circle|cone|line|cube|square|cylinder|emanation|aura|radius)\b", re.I)
 _PRINTED_SHAPE_FIRST_RE = re.compile(
     r"^\s*(aspect|cone|line|cube|square|cylinder|emanation|aura)\b(?:\s+of)?[\s`\(]*(\d+)\s*(?:ft|feet)\b", re.I)
-_PRINTED_SHAPE_ALIASES = {"radius": "sphere", "aura": "emanation"}
+_PRINTED_SHAPE_ALIASES = {"radius": "sphere", "circle": "sphere", "aura": "emanation"}
 
 
 def _printed_area(segment):

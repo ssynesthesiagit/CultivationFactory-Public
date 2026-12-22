@@ -16,7 +16,7 @@
     "kind": "self"
    },
    "cost": [],
-   "use_limit": "text:requires selecting safe beast digestion as a refined expression; once per major processing scene unless the gm sets stricter limits.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,

@@ -78,79 +78,62 @@
    "text_sha256": "8730ee0c40dc5eb7a7b8bd8e6da42ffdf2459a109b7d966e698cccef2df14a5b",
    "effects": [
     {
-     "type": "rider_after_failed_save",
-     "effects": [
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "applies_to": "creatures_in_area",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:64",
+     "on_fail": [
       {
-       "type": "save",
-       "ability": "dex",
-       "dc": "technique_save_dc",
+       "type": "damage",
        "applies_to": "creatures_in_area",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:64",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "creatures_in_area",
-         "dice": {
-          "count": 5,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           5,
-           10,
-           5,
-           8
-          ],
-          [
-           11,
-           16,
-           7,
-           8
-          ],
-          [
-           17,
-           20,
-           9,
-           8
-          ]
-         ],
-         "damage_types": [
-          "piercing",
-          "force"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:64"
-        },
-        {
-         "type": "mark",
-         "mark": "Spear Intent",
-         "applies_to": "creatures_in_area",
-         "duration": {
-          "kind": "until_start_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:64"
-        }
+       "dice": {
+        "count": 5,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         5,
+         10,
+         5,
+         8
+        ],
+        [
+         11,
+         16,
+         7,
+         8
+        ],
+        [
+         17,
+         20,
+         9,
+         8
+        ]
        ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "creatures_in_area",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:64"
-        }
-       ]
-      }
-     ],
-     "after": [
+       "damage_types": [
+        "piercing",
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:64"
+      },
       {
-       "type": "target_cover_ignored",
-       "applies_to": "target",
-       "by_aspect": "tianxia.aspect.spear",
-       "duration": "until_start_of_your_next_turn",
+       "type": "mark",
+       "mark": "Spear Intent",
+       "applies_to": "creatures_in_area",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:64"
       }
      ],
-     "name": "Penetrating Rainbow",
-     "prompt": "Penetrating Rainbow: choose one creature that failed its save. Until the start of your next turn, you ignore Half Cover and Three-Quarters Cover when using Spear talents against that creature. This choice is part of this casting, with no additional cost.",
-     "recipient_text": "- **Penetrating Rainbow *(Prereq: Spear-Light Seed, Action, 90-ft line × 5 ft wide, 4 Resource)*:** Dex save (`5d8` Piercing/Force, `7d8` CL 11, `9d8` CL 17"
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "creatures_in_area",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:64"
+      }
+     ]
     }
    ],
    "cost": [
@@ -207,8 +190,9 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "5 Resource"
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
      }
     ]
    ],
@@ -270,13 +254,6 @@
          "duration": "until_start_of_your_next_turn",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:81",
          "type": "reaction_denied"
-        },
-        {
-         "applies_to": "creatures_in_area",
-         "duration": "until_start_of_your_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:81",
-         "mode": "closer",
-         "type": "held_at_distance"
         }
        ],
        "on_success": [
@@ -284,15 +261,6 @@
          "applies_to": "creatures_in_area",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:81",
          "type": "half_damage"
-        },
-        {
-         "applies_to": "creatures_in_area",
-         "duration": {
-          "kind": "until_start_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:81",
-         "mark": "Spear Intent",
-         "type": "mark"
         }
        ],
        "type": "save"
@@ -343,13 +311,6 @@
            "duration": "until_start_of_your_next_turn",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:81",
            "type": "reaction_denied"
-          },
-          {
-           "applies_to": "creatures_in_area",
-           "duration": "until_start_of_your_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:81",
-           "mode": "closer",
-           "type": "held_at_distance"
           }
          ],
          "on_success": [
@@ -357,15 +318,6 @@
            "applies_to": "creatures_in_area",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:81",
            "type": "half_damage"
-          },
-          {
-           "applies_to": "creatures_in_area",
-           "duration": {
-            "kind": "until_start_of_your_next_turn"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:81",
-           "mark": "Spear Intent",
-           "type": "mark"
           }
          ],
          "type": "save"

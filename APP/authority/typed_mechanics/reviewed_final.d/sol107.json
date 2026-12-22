@@ -30,7 +30,7 @@
      "effects": [
       {
        "ability": "str_or_dex",
-       "choice_text": "On failure, you take 10d10 Piercing or Force damage, and you are pushed 20 feet away from the line. On success, you take half damage and move 5 feet away from the line.",
+       "choice_text": "On a failed save, you take 14d10 Piercing or Force damage and are pushed 20 feet away. On a success, you take half the damage.",
        "dc": "technique_save_dc",
        "name": "One Spear Pierces the Army",
        "on_fail": [
@@ -57,20 +57,6 @@
          "on": "",
          "origin": "model_v2",
          "type": "damage"
-        },
-        {
-         "ability": "none",
-         "applies_to": "self",
-         "condition": "none",
-         "damage_types": [],
-         "distance_ft": 120,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
-         "flat": 0,
-         "formula": "none",
-         "no_opportunity_attacks": true,
-         "on": "",
-         "type": "movement"
         },
         {
          "ability": "none",
@@ -106,6 +92,20 @@
        "origin": "model_v2",
        "target_choice": true,
        "type": "save"
+      },
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 120,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+       "flat": 0,
+       "formula": "none",
+       "no_opportunity_attacks": true,
+       "on": "",
+       "type": "movement"
       }
      ],
      "label": "pushed 20 ft"
@@ -136,7 +136,7 @@
      "effects": [
       {
        "ability": "str_or_dex",
-       "choice_text": "On failure, you take 10d10 Piercing or Force damage, and you fall prone (lying down until you stand up). On success, you take half damage and move 5 feet away from the line.",
+       "choice_text": "On a failed save, you take 14d10 Piercing or Force damage and fall Prone. On a success, you take half the damage.",
        "dc": "technique_save_dc",
        "name": "One Spear Pierces the Army",
        "on_fail": [
@@ -163,20 +163,6 @@
          "on": "",
          "origin": "model_v2",
          "type": "damage"
-        },
-        {
-         "ability": "none",
-         "applies_to": "self",
-         "condition": "none",
-         "damage_types": [],
-         "distance_ft": 120,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
-         "flat": 0,
-         "formula": "none",
-         "no_opportunity_attacks": true,
-         "on": "",
-         "type": "movement"
         },
         {
          "ability": "none",
@@ -212,6 +198,20 @@
        "origin": "model_v2",
        "target_choice": true,
        "type": "save"
+      },
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 120,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+       "flat": 0,
+       "formula": "none",
+       "no_opportunity_attacks": true,
+       "on": "",
+       "type": "movement"
       }
      ],
      "label": "knocked Prone"
@@ -272,8 +272,9 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "10 Resource"
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
      }
     ]
    ],

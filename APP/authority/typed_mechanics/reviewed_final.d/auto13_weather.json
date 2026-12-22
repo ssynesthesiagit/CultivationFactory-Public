@@ -159,41 +159,7 @@
   },
   "tianxia.talent.weather.weatherproof_mantle_repeatable": {
    "text_sha256": "7bbb5fd0aaf068c405377acbe1897997a0342080bf3a96792262aed151a61cea",
-   "effects": [
-    {
-     "damage_types": [
-      "fire"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
-     "origin": "parser",
-     "type": "resistance"
-    },
-    {
-     "damage_types": [
-      "cold"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
-     "origin": "parser",
-     "type": "resistance"
-    },
-    {
-     "damage_types": [
-      "necrotic"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
-     "origin": "parser",
-     "type": "resistance"
-    },
-    {
-     "damage_types": [
-      "lightning",
-      "thunder"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
-     "origin": "parser",
-     "type": "resistance"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "effects": [],
     "group": "",
@@ -270,6 +236,7 @@
         "applies_to": "self",
         "condition": "none",
         "damage_types": [
+         "poison",
          "necrotic"
         ],
         "distance_ft": 0,
@@ -334,7 +301,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_WEATHER_WEATHER_BACKLASH": {
    "text_sha256": "c5a1a89625f80c599447ed9de6490bb81299aa348919f2e75b92c10ac947e715",
@@ -454,22 +421,7 @@
   },
   "tianxia.talent.weather.foundation_atmospheric_control#lightning_chooses_the_rod": {
    "text_sha256": "e50c1fd7f9c8fc3b5a7954d9f0984204f03384c78b4f9c8f3b108b8742bad1fe",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 30,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:68",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "movement"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "effects": [],
     "group": "",
@@ -497,7 +449,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "WEATHER_BASE_CLOUD_SHROUD": {
    "text_sha256": "7861cf2f21870bab4e358ac7ebedb44236249299745a0cfaeaf898017f8e60be",

@@ -171,7 +171,7 @@
      "applies_to": "self",
      "bonus": 2,
      "distance_ft": 20,
-     "against": "ranged attacks and ranged supernatural effects",
+     "against": "ranged and melee attacks",
      "expires_on": "START_OF_SELF_NEXT_TURN",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:49"
     },
@@ -181,16 +181,7 @@
      "bonus": 5,
      "distance_ft": 40,
      "cost": "martial_focus",
-     "against": "ranged attacks and ranged supernatural effects",
-     "expires_on": "START_OF_SELF_NEXT_TURN",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:49"
-    },
-    {
-     "type": "cover",
-     "applies_to": "self",
-     "bonus": 2,
-     "against": "melee attacks as well",
-     "on_second_purchase": true,
+     "against": "ranged and melee attacks",
      "expires_on": "START_OF_SELF_NEXT_TURN",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:49"
     }
@@ -208,18 +199,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.heaven_treading_body_sovereign_evolution": {
    "text_sha256": "a75ad39a8f573139d7ac714c16b792c9996996f6b54531b53ac09dad427cef2e",
    "effects": [
-    {
-     "type": "speed_kind",
-     "applies_to": "self",
-     "kind": "fly",
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:141"
-    },
     {
      "type": "flight",
      "applies_to": "self",
@@ -252,7 +236,7 @@
     "kind": "instant"
    },
    "min_cl": 15,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.polearm_vaulter_rope_swing_adept_unwilling_boost_technique#polearm_vaulter_rope_swing_adept": {
    "text_sha256": "a2561f0388df8d07afafbf6a0fafee98a5695a5f643264783c36c1cfa8b0c3af",
@@ -297,15 +281,7 @@
   },
   "tianxia.talent.athletics.air_stunt_sparrow_s_path_realm_evolution#sparrow_s_path": {
    "text_sha256": "7257cd7bf05581a80bfdc369e84d7758ccaee601269fc394279e1281ea5f31ea",
-   "effects": [
-    {
-     "type": "speed_kind",
-     "applies_to": "self",
-     "kind": "fly",
-     "formula": "half_base_land_speed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:94"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -319,7 +295,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.athletics.powerful_wings_technique": {
    "text_sha256": "8178f96d42b77f79e433716a3a5be600cedc61272b5faea14c24d73b7a2c992b",
@@ -558,16 +534,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:54"
       }
      ],
-     "on_success": [
-      {
-       "type": "resist_ability",
-       "applies_to": "target",
-       "mode": "immune",
-       "name": "Dizzying Tumble",
-       "expires_on": "UNTIL_SHORT_REST",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:54"
-      }
-     ]
+     "on_success": []
     }
    ],
    "activation": {
@@ -628,38 +595,7 @@
     "trigger": "When you move at least 20 feet toward one creature during your turn",
     "source": "printed"
    },
-   "effects": [
-    {
-     "type": "cover",
-     "applies_to": "self",
-     "against": "Opportunity Attacks from that creature",
-     "expires_on": "END_OF_CURRENT_TURN",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:100"
-    },
-    {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "flat": 2,
-     "against": "that one creature",
-     "expires_on": "START_OF_SELF_NEXT_TURN",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:100"
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 10,
-     "on": "one jump",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:100"
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "through": "one allied creature",
-     "terrain_cost": "normal",
-     "uses": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:100"
-    }
-   ],
+   "effects": [],
    "cost": [],
    "duration": {
     "amount": null,
@@ -667,7 +603,7 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.athletics.one_breath_ten_thousand_steps_sovereign_burst": {
    "text_sha256": "bfae96c5f545f1957019c0aae8403d5a3ce644fd0ea4b41dd339844acc9734ee",
@@ -704,13 +640,6 @@
       }
      ],
      "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:146"
-    },
-    {
-     "type": "regain_focus",
-     "applies_to": "self",
-     "resource": "martial_focus",
-     "on": "each time you move at least 20 feet while this lasts",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:146"
     }
    ],

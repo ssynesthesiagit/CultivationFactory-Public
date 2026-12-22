@@ -143,7 +143,7 @@ def test_saint_body_rebuke_is_not_a_gm_rider_and_has_no_fixed_amount():
 
 def test_storm_marrow_guard_distance_by_cause_holds_only_the_engine_causes():
     # The Bible lists more causes than the engine has ids for; only thunder, lightning and falling exist today.
-    [effect] = _authority_mechanics()[STORM]["modifier"]["effects"]
+    effect = _authority_mechanics()[STORM]["modifier"]["effects"][0]
     assert effect["distance_ft_by_cause"] == {"thunder": 10, "lightning": 10, "system:combat.falling": 10}
 
 

@@ -30,7 +30,7 @@
     "kind": "self"
    },
    "cost": [],
-   "use_limit": "text:does not increase spring dew maximum and does not let the guard protect targets through total cover.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,

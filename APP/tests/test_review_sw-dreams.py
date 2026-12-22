@@ -101,20 +101,14 @@ def test_nightmare_chain_ticks_at_turn_start_and_stops_on_repeat_save():
     assert _expressions(e)==['5d8']
 
 
-def test_nightmare_chains_success_deals_only_the_printed_dice_once():
-    """One tick, once, and no lasting tick on a success.
-
-    The printed success branch is *half* of one tick (19_dreams.md line 80); the engine's
-    branch shape ("half damage" applied to a start-of-turn tick) is not built yet, so this
-    pins the current behaviour -- a full tick, once -- and not the printed number. Fixing the
-    amount is executor work, recorded for the batch rather than asserted here.
-    """
+def test_nightmare_chains_success_only_makes_the_target_drowsy():
+    """No lasting tick on a success. The printed half of one tick is not typed: the engine has no half of a start-of-turn tick."""
     _,e,me,foe=_fight(CHAIN,dc=-40)
     _cast(e,'Nightmare Chain')
-    assert _expressions(e)==['5d8']
+    assert not _expressions(e) and _condition(foe,'drowsy')
     assert not _condition(foe,'nightmare_chain')
     e.end_turn()
-    assert _expressions(e)==['5d8']
+    assert not _expressions(e)
 
 
 def test_nightmare_glimpse_does_not_add_cultivation_level_to_damage():
@@ -139,18 +133,16 @@ def test_dream_sovereign_grants_speed_instead_of_an_immediate_move_or_seed():
     assert not te.bears_mark(foe,ME,'Dream Seed') and not te.bears_mark(me,ME,'Dream Seed')
 
 
-def test_waking_world_caster_damage_repeats_its_save_with_advantage():
+def test_waking_world_incapacitates_until_the_end_of_turn_save():
     _,e,me,foe=_fight(WORLD)
     _cast(e,'Dream That Swallows')
-    assert foe.current_hp==2000 and e._effective_speed(foe)==0
-    assert e._attack_mode(foe,me)=='DISADVANTAGE'
+    assert _expressions(e)==['15d10'] and e._effective_speed(foe)==0
+    assert e._attack_mode(foe,me)=='NORMAL'
+    assert any(r.get('no_actions') for r in te.condition_rules(foe))
     saves=len(_payloads(e,'SAVE_ROLLED'))
     e.end_turn()
-    assert _expressions(e)==['4d10']
-    # The caster is another creature, including for its ongoing damage. Preserve
-    # the repaired round-24 interpretation and the ordinary end-of-turn repeat.
-    assert len(_payloads(e,'SAVE_ROLLED'))==saves+1
-    assert _payloads(e,'SAVE_ROLLED')[-1]['mode']=='ADVANTAGE'
+    assert _expressions(e)==['15d10','4d10']
+    assert len(_payloads(e,'SAVE_ROLLED'))==saves
     foe.saving_throws['WIS']=100
     e.end_turn()
     assert e._effective_speed(foe)==30 and e._attack_mode(foe,me)=='NORMAL'

@@ -371,13 +371,6 @@
       "amount": 4,
       "amount_formula": null
      }
-    ],
-    [
-     {
-      "resource": "stamina",
-      "amount": 4,
-      "amount_formula": null
-     }
     ]
    ],
    "use_limit": null,
@@ -828,13 +821,6 @@
      ],
      [
       {
-       "resource": "stamina",
-       "amount": 1,
-       "amount_formula": null
-      }
-     ],
-     [
-      {
        "resource": "martial_focus",
        "amount": 1
       }
@@ -891,14 +877,7 @@
        "origin": "model_v2"
       }
      ],
-     "on_success": [
-      {
-       "type": "spend_mark",
-       "mark": "Beauty Mark",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:44"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2",
      "skip_if_immune": "charmed"
     }
@@ -1297,15 +1276,10 @@
        "condition_data": {
         "bar": {
          "attack": "any",
-         "damaging_saves": true,
-         "fragile": "any"
+         "damaging_saves": true
         }
        },
-       "duration": "one_minute",
-       "repeat_save": {
-        "ability": "WIS",
-        "when": "end"
-       }
+       "duration": "one_minute"
       }
      ],
      "on_success": [],
@@ -2223,13 +2197,7 @@
      "ability": "wis",
      "dc": "technique_save_dc",
      "on_fail": [],
-     "on_success": [
-      {
-       "type": "spend_mark",
-       "mark": "Beauty Mark",
-       "applies_to": "target"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -2257,7 +2225,8 @@
    "target": {
     "text": "One creature Charmed by you or bearing your Beauty Mark"
    },
-   "text_sha256": "d6f40cfc112934b41d15a11c8e4120849d6f1edff18b90c3dbe20907960edbe0"
+   "text_sha256": "d6f40cfc112934b41d15a11c8e4120849d6f1edff18b90c3dbe20907960edbe0",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#world_adorning_gesture": {
    "activation": {
@@ -2406,8 +2375,8 @@
        "ability": "none",
        "condition": "none",
        "distance_ft": 0,
-       "on": "the next attack roll it makes before the end of its next turn",
-       "duration": "special",
+       "on": "attack rolls",
+       "duration": "until_end_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:98",
        "origin": "model_v2"
       }
@@ -2440,7 +2409,7 @@
    "target": null,
    "text_sha256": "4b9bc638ed117feec61d3ca0af0cd5f46ea65f3aead0aca11a22d0c7ea35a0eb",
    "min_cl": 5,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.beauty.aura_of_unapproachable_elegance_jewel_mind_reflection#jewel_mind_reflection": {
    "activation": {

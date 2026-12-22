@@ -6,8 +6,16 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "3 Resource or Focus"
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1,
+      "amount_formula": null
      }
     ]
    ],
@@ -248,8 +256,9 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "7 Resource"
+      "resource": "cp",
+      "amount": 7,
+      "amount_formula": null
      }
     ]
    ],
@@ -372,8 +381,9 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "11 Resource"
+      "resource": "cp",
+      "amount": 11,
+      "amount_formula": null
      }
     ]
    ],
@@ -493,8 +503,9 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "10 Resource"
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
      }
     ]
    ],
@@ -703,8 +714,9 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "6 Resource"
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
      }
     ]
    ],
@@ -786,21 +798,6 @@
    "effects": [
     {
      "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:48",
-     "flat": 5,
-     "formula": "none",
-     "on": "opportunity attacks",
-     "origin": "model",
-     "roll_target": null,
-     "type": "attack_modifier"
-    },
-    {
-     "ability": "none",
      "applies_to": "target",
      "condition": "none",
      "damage_types": [],
@@ -856,15 +853,16 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.spear.sovereign_army_breaking_arts#ten_thousand_spear_shadows": {
    "text_sha256": "1a46dcda672f46e3588e94cfbfaba357f93444eca16c0d93da80756fd48dd4f4",
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "10 Resource"
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
      }
     ]
    ],

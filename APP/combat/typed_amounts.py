@@ -95,6 +95,12 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
     return (None if unknown is None else int(unknown)), f'Formula not typed: {name}'
 
 
+def kept_hp(effect, numbers):
+    """The Hit Points a "drops to N HP instead of 0" effect leaves: a number, or a formula such as "4*cl"."""
+    keep = effect.get("keep", 1)
+    return formula_value(keep, numbers or {})[0] if isinstance(keep, str) else int(keep)
+
+
 _EXPRESSION = re.compile(r"[0-9a-z_+*\-() ]+")
 
 

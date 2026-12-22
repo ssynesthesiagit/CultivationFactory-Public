@@ -75,7 +75,22 @@
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "reviewed"
+    "source": "printed_action_type",
+    "trigger": "You would drop to 0 HP",
+    "trigger_events": [
+     {
+      "kind": "drop_to_zero"
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
    },
    "header_economy": true,
    "cost": [
@@ -101,8 +116,8 @@
    "effects": [
     {
      "type": "hold_at_1hp",
-     "applies_to": "ally",
-     "keep": 1,
+     "applies_to": "self",
+     "keep": "5*cl",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:155",
      "origin": "reviewed"
     }

@@ -124,6 +124,16 @@ def test_hold_at_1hp_and_taking_an_allys_damage():
     ally = engine.state.actors[ALLY]
     ally.current_hp = 8
     assert typed_reactions._offer_drop_to_zero_or_bloodied(engine, ally, engine.state.actors[FOE], 20, 0, FOE) == 7  # ends at 1 HP
+    # Soul-Sealed Armor keeps its wearer at 4 x CL HP: it stops the blow there, and lifts a wearer already below it.
+    armor = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"][
+        "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#soul_sealed_armor"]
+    hit = ActionIntent(intent_id="r6", decision_id="d", candidate_id="c", state_version=0, actor_id=FOE, target_ids=(REACTOR,))
+    for before in (50, 30):
+        engine = _engine([_row("drop_to_zero", armor["effects"])])
+        me = engine.state.actors[REACTOR]
+        me.current_hp = before
+        engine._commit_damage(me, 60, "FORCE", "test", FOE, hit, reaction_depth=0)
+        assert me.current_hp == 40
     engine = _engine([_row("ally_damaged", [{"type": "redirect_damage_to_self"}], range_ft=60)])
     me = engine.state.actors[REACTOR]
     assert typed_reactions._offer_ally_damaged(engine, engine.state.actors[ALLY], engine.state.actors[FOE], 9, 0, FOE) == 0

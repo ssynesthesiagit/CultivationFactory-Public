@@ -19,20 +19,6 @@
      "origin": "model_v2",
      "roll_target": null,
      "type": "disadvantage"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 30,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:174",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "movement"
     }
    ],
    "activation": {
@@ -68,55 +54,8 @@
   },
   "tianxia.talent.air.sky_cleaving_pressure_invisible_blade_vector_cutting": {
    "text_sha256": "d2b4e1cd85331512fc040f1de2517d43592ad7ec08d1abd564d20e7e8f959d8c",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [
-      "bludgeoning"
-     ],
-     "dice": "d6",
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:171",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
-    }
-   ],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "prone",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:171",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "condition"
-     }
-    ],
-    "group": "Vector",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Pressure Break"
-    ],
-    "when": "use"
-   },
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": "Pressure Break",
@@ -132,7 +71,8 @@
    },
    "notes": [
     "Not typed in this row: Invisible Blade Current (authority/bible/02_aspects_of_the_dao/01_air.md:172)."
-   ]
+   ],
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.air.sky_road_wind_gate_geometry_current_sky_step#wind_gate_geometry": {
    "text_sha256": "d79b92b2eb37c41185b6f36f3e1e8a2a4101faa85f2da218566e9e1c4533ba9b",

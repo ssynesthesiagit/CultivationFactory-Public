@@ -37,11 +37,11 @@ def _sheet(ids):
 def test_the_compiler_reads_reactions_as_the_report_counts_them():
     authority = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_bytes())
     qi_mirror = "tianxia.subpath.qi.mirror_cultivator.feature.qi_mirror"  # runnable only through the rewrites
-    bell = "tianxia.talent.metal.control_magnetism_resonance_arts#bell_metal_counter"  # "you or an ally"
+    bell = "tianxia.talent.metal.control_magnetism_resonance_arts#bell_metal_counter"  # "when attacked in melee"
     bundle = compile_character(_sheet([qi_mirror, bell]), actor_id=ACTOR, typed_authority=authority)
     rows = {row["feature_id"]: row for row in bundle["typed_reactions"]}
     assert qi_mirror in rows and rows[qi_mirror]["kind"] == "attacked"
-    assert rows[bell]["kind"] == "ally_hit" and rows[bell]["includes_self"]
+    assert rows[bell]["kind"] == "hit" and rows[bell]["melee_only"]
 
 
 def test_qi_mirror_carries_its_triggering_ac_into_every_response():

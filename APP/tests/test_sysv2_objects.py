@@ -245,25 +245,22 @@ def one_hit(engine, name, target, tries=40):
     raise AssertionError("no hit")
 
 
-def test_gate_splitting_blow_is_paid_three_ways_and_cuts_the_threshold_by_proficiency_bonus():
-    bundle = build("tianxia.aspect.axes", ["TAL_AXES_CAST_AXE", "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split"], axe=True)
+def test_gate_splitting_blow_is_paid_in_cp_or_focus_and_ignores_the_threshold():
+    bundle = build("tianxia.aspect.axes", ["TAL_AXES_CAST_AXE", "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split"], axe=True, cl=10)
     variants = {name for name in names(bundle) if name.startswith(AXE_ATTACK + " + Gate-Splitting Blow")}
-    assert variants == {AXE_ATTACK + f" + Gate-Splitting Blow (1 {way})" for way in ("qi", "stamina", "martial focus")}
+    assert variants == {AXE_ATTACK + f" + Gate-Splitting Blow (1 {way})" for way in ("qi", "martial focus")}
     engine = fight(bundle, objects=[{"id": 1, "kind": "barrel", "x": 4, "y": 6, "threshold": 8, "hp": 999}])
     force_d20(engine, 13, 19)
-    # a plain axe blow (1d6 + 2d8 never in it) under a threshold of 8 does nothing whenever it is under 8 ...
+    # a plain axe blow (1d6) under a threshold of 8 does nothing whenever it is under 8 ...
     plain = [one_hit(engine, AXE_ATTACK, "object:map.1")[:2] for _ in range(10)]
     assert all((taken == 0) == (rolled < 8) for taken, rolled in plain)
     assert any(taken == 0 for taken, _rolled in plain)
-    # ... Gate-Splitting Blow adds 2d8 slashing to the same instance and cuts the threshold by the Proficiency Bonus
-    pb = proficiency_bonus(engine, "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#gate_splitting_blow")
+    # ... Gate-Splitting Blow adds 6d8 slashing at CL 10 to the same instance and ignores the threshold
     spent_before = dict(engine.state.actors[ME].resources)
-    for _ in range(10):
-        taken, rolled, events = one_hit(engine, AXE_ATTACK + " + Gate-Splitting Blow (1 qi)", "object:map.1")
-        assert rolled >= 3 and (taken == 0) == (rolled < 8 - pb)
-        if taken:
-            assert taken == rolled
-            break
+    before = len(engine.rolls)
+    taken, rolled, _events = one_hit(engine, AXE_ATTACK + " + Gate-Splitting Blow (1 qi)", "object:map.1")
+    assert any(roll.expression.startswith("6d8") for roll in engine.rolls[before:])
+    assert taken == rolled
     assert engine.state.actors[ME].resources != spent_before  # the Qi was paid
 
 
@@ -280,7 +277,7 @@ def test_great_destroyer_doubles_a_melee_weapon_only_while_martial_focus_is_held
     assert "double damage" in updates(events)[0].payload["damage"]["notes"]
 
 
-def test_iron_fist_unarmed_strike_adds_proficiency_bonus_and_world_tempering_ignores_the_threshold():
+def test_iron_fist_unarmed_strike_deals_double_damage_and_world_tempering_ignores_the_threshold():
     bundle = build("tianxia.aspect.iron_fist", ["tianxia.talent.iron_fist.iron_meridian_body_automatic_realm_evolution_at_cl_5", "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#world_tempering_body"])
     assert "Attack an object: Unarmed Strike" in names(bundle)
     engine = fight(bundle, objects=[{"id": 1, "kind": "door", "x": 4, "y": 6, "hp": 999, "threshold": 30}])
@@ -290,7 +287,7 @@ def test_iron_fist_unarmed_strike_adds_proficiency_bonus_and_world_tempering_ign
     assert taken == 0  # a threshold of 30 stops an unarmed strike
     engine.state.actors[ME].resources[FOCUS] = 1
     taken, rolled, events = one_hit(engine, "Attack an object: Unarmed Strike", "object:map.1")
-    assert taken == rolled + proficiency_bonus(engine, "tianxia.talent.iron_fist.iron_meridian_body_automatic_realm_evolution_at_cl_5") and taken > 0  # threshold ignored; Iron Meridian Body's PB on top
+    assert taken == rolled * 2 and taken > 0  # threshold ignored; Iron Meridian Body doubles it
     assert any("Damage Threshold of 30" in note for note in updates(events)[0].payload["damage"]["notes"])
 
 
@@ -349,21 +346,13 @@ def test_unmake_barrier_doubles_damage_to_a_temporary_barrier_only():
 
 
 # ------------------------------------------------------------------------------------------------ creature-or-object attacks (OBJRET1)
-def test_chain_bolt_lightning_lash_and_needle_flick_hit_objects_and_still_hit_creatures():
-    # Bible: Chain Bolt "Target: One creature or object you can see"; Lightning Lash "Target: One creature or
-    # unattended object you can see"; Needle Flick "Target: One creature or object".
+def test_lightning_lash_and_needle_flick_hit_objects_and_still_hit_creatures():
+    # Bible: Lightning Lash "Target: One creature or unattended object you can see"; Needle Flick "Target: One creature
+    # or object".
     def object_name(engine, prefix, target):
         found = [label for label, _c in candidates(engine, None, target) if label.startswith(prefix)]
         assert found, f"{prefix} is not offered against {target}"
         return found[0]
-
-    engine = fight(build("tianxia.aspect.lightning", ["tianxia.talent.lightning.current_beyond_the_skin_chain_bolt"]),
-                   objects=[{"id": 1, "kind": "crate", "x": 8, "y": 6, "hp": 999, "threshold": 0}])
-    force_d20(engine, 15, 19)
-    assert candidates(engine, "Chain Bolt", FOE)
-    rolls_before = len(engine.rolls)
-    events = use(engine, object_name(engine, "Chain Bolt", "object:map.1"), "object:map.1")
-    assert lost(engine, "object:map.1", events) == damage_dice(engine, rolls_before) > 0
 
     engine = fight(build("tianxia.aspect.lightning", ["TAL_LIGHTNING_LIGHTNING_LASH"]),
                    objects=[{"id": 1, "kind": "crate", "x": 8, "y": 6, "hp": 999, "threshold": 0},

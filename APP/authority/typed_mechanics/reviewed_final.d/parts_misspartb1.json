@@ -383,10 +383,7 @@
                   ],
                   "duration": "concentration",
                   "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:77",
-                  "origin": "reviewed",
-                  "dice": {
-                    "bonus_formula": "pb"
-                  }
+                  "origin": "reviewed"
                 }
               ]
             }

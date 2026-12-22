@@ -16,22 +16,7 @@
      "duration": "until_start_of_next_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:59",
      "origin": "model",
-     "max_cl": 10
-    },
-    {
-     "type": "condition",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "deafened",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:59",
-     "origin": "model",
-     "max_cl": 10
+     "max_cl": 9
     }
    ],
    "options": null,
@@ -42,7 +27,10 @@
     "requirement": null,
     "source": "model_v2"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 5280
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -224,7 +212,27 @@
     "requirement": null,
     "source": "model_v2"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60,
+    "feet_by_cl": [
+     [
+      1,
+      4,
+      60
+     ],
+     [
+      5,
+      9,
+      120
+     ],
+     [
+      10,
+      20,
+      300
+     ]
+    ]
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -801,15 +809,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:117"
       }
      ],
-     "on_success": [
-      {
-       "type": "condition",
-       "condition": "cannot_teleport",
-       "applies_to": "target",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:117"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -844,7 +844,8 @@
     "text": "One creature bearing your Stellar Mark",
     "requires_mark": "Stellar Mark"
    },
-   "text_sha256": "7e1a5f248c24e9b2c80538957a07bdf8d14cee3ed1fd4c6a4742c340d7ca5b22"
+   "text_sha256": "7e1a5f248c24e9b2c80538957a07bdf8d14cee3ed1fd4c6a4742c340d7ca5b22",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.stars.constellation_that_names_the_unreachable": {
    "effects": [
@@ -1440,13 +1441,12 @@
             },
             {
              "id": "pull",
-             "label": "Pull it 10 feet toward you",
+             "label": "Pull it 10 feet toward a Star Anchor or a point you choose",
              "effects": [
               {
-               "type": "forced_movement",
+               "type": "directed_forced_movement",
                "applies_to": "target",
-               "distance_ft": 10,
-               "direction": "toward"
+               "distance_ft": 10
               }
              ]
             },
@@ -1811,39 +1811,22 @@
      "origin": "model_v2"
     },
     {
-     "type": "ac_bonus",
-     "applies_to": "ally",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:84",
-     "origin": "model_v2"
-    },
-    {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "duration": "concentration",
      "triggers": [
       {
        "on": [
-        "enter",
         "start"
        ],
        "who": "hostile",
        "effects": [
         {
          "type": "save",
-         "recipient_text": "When an enemy enters for the first time on a turn or starts its turn inside, it makes a Wisdom saving throw.",
          "applies_to": "enemies_in_area",
          "ability": "wis",
          "dc": "technique_save_dc",
-         "on_fail": [],
-         "on_success": [
+         "on_fail": [
           {
            "type": "mark",
            "applies_to": "target",
@@ -1851,10 +1834,54 @@
            "duration": {
             "kind": "until_start_of_your_next_turn"
            },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:84",
-           "origin": "auto54_sword"
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:84"
+          },
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "damage_types": [
+            "slashing",
+            "force"
+           ],
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:84"
+          },
+          {
+           "type": "rider_menu",
+           "id": "sword_pressure",
+           "count": 1,
+           "label": "Sword Pressure: choose one effect",
+           "options": [
+            {
+             "id": "speed",
+             "label": "Speed reduced by 10 feet until the start of its next turn",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -10,
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "id": "reactions",
+             "label": "It cannot take Reactions until the start of its next turn",
+             "effects": [
+              {
+               "type": "reaction_denied",
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            }
+           ]
           }
          ],
+         "on_success": [],
          "origin": "model_v2"
         }
        ]
@@ -1900,7 +1927,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "091093cdf338544533b702c2a3b71af45a6fab83e92bcf2bf230e1421a9b3a6a"
+   "text_sha256": "091093cdf338544533b702c2a3b71af45a6fab83e92bcf2bf230e1421a9b3a6a",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "SWORD_BASE_SWORD_BEYOND_HAND": {
    "effects": [
@@ -2111,14 +2139,7 @@
        "repeat_save": {
         "ability": "DEX",
         "when": "end"
-       },
-       "damage_save": "creature",
-       "damage_save_exclude_source": true,
-       "damage_save_exclude_summons": [
-        "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp",
-        "tianxia.talent.sword.core_sword_souls_crescents#core_sword_souls",
-        "tianxia.talent.sword.severing_flying_formations_sword_step"
-       ]
+       }
       }
      ],
      "on_success": [
@@ -2337,29 +2358,7 @@
    "text_sha256": "c2ff8b86c795c6947c695d17450a642c025088ea922e69d9c216a469561c1a27"
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step#life_severing_sword": {
-   "effects": [
-    {
-     "type": "temp_hp",
-     "dice": null,
-     "formula": null,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72",
-     "origin": "parser"
-    },
-    {
-     "roll_target": {
-      "kind": "concentration",
-      "next": true,
-      "preview": {
-       "kind": "save",
-       "group": "its next concentration saving throw"
-      }
-     },
-     "type": "disadvantage",
-     "on": "its next Concentration saving throw",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72",
-     "origin": "parser"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "cost": [
@@ -2380,17 +2379,75 @@
     ],
     "effects": [
      {
-      "applies_to": "target",
-      "duration": "until_start_of_your_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72",
-      "refresh_scope": "applier",
       "type": "healing_reduction",
-      "amount": "half"
+      "applies_to": "target",
+      "formula": "pb",
+      "duration": "until_start_of_your_next_turn",
+      "refresh_scope": "applier",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72"
      },
      {
       "applies_to": "target",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72",
       "type": "deny_temp_hp"
+     },
+     {
+      "type": "if_marked",
+      "mark": "Sword Intent",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Life-Severing Sword",
+        "count": 1,
+        "result": "bears your Sword Intent",
+        "options": [
+         {
+          "label": "Halve all healing",
+          "effects": [
+           {
+            "type": "healing_reduction",
+            "applies_to": "target",
+            "amount": "half",
+            "duration": "until_start_of_your_next_turn",
+            "refresh_scope": "applier",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72"
+           }
+          ]
+         },
+         {
+          "label": "Disadvantage on Concentration",
+          "effects": [
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "on": "Concentration saving throws",
+            "roll_target": {
+             "kind": "concentration",
+             "next": false
+            },
+            "duration": "until_start_of_your_next_turn",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72"
+           }
+          ]
+         },
+         {
+          "label": "Halt regeneration",
+          "effects": [
+           {
+            "type": "suppress_regeneration",
+            "applies_to": "target",
+            "name": "Life-Severing Sword",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            },
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72"
      }
     ],
     "extra_cp": 2,
@@ -2480,29 +2537,12 @@
         {
          "applies_to": "target",
          "duration": {
-          "kind": "until_start_of_your_next_turn"
-         },
-         "type": "reaction_denied"
-        }
-       ],
-       "on_success": [
-        {
-         "applies_to": "target",
-         "duration": {
           "kind": "until_end_of_your_next_turn"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:109",
-         "type": "healing_reduction",
-         "amount": "none"
-        },
-        {
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_start_of_your_next_turn"
-         },
          "type": "reaction_denied"
         }
        ],
+       "on_success": [],
        "type": "save"
       }
      ],
@@ -2546,7 +2586,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent": {
    "text_sha256": "fa249a57bc0d49ea97a457241c3cf661b9a7736a1f4c7c31769c27dc02295533",
@@ -2866,26 +2906,12 @@
      "origin": "model_v2",
      "type": "general_rider_step",
      "visible_destination": true
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:74",
-     "flat": 0,
-     "formula": "none",
-     "on": "your next Sword attack against it",
-     "origin": "model_v2",
-     "roll_target": null,
-     "type": "advantage"
     }
    ],
    "modifier": null,
    "options": null,
-   "text_sha256": "8056551eae833d0507d7e033ce080fcca732a868e5f25217a6b76486f4e08e33"
+   "text_sha256": "8056551eae833d0507d7e033ce080fcca732a868e5f25217a6b76486f4e08e33",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sword.edge_against_edge_hand_1_round": {
    "activation": {
@@ -3196,50 +3222,9 @@
      "origin": "model_v2"
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "roll_target": null,
-      "type": "attack_modifier",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "key_ability_modifier",
-      "damage_types": [],
-      "ability": "con",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:73",
-      "origin": "model_v2"
-     },
-     {
-      "type": "damage_modifier",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "key_ability_modifier",
-      "damage_types": [],
-      "ability": "con",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:73",
-      "origin": "model_v2"
-     }
-    ]
-   },
    "options": null,
-   "text_sha256": "98877890cb1af8b700466a9ca50a148079842d1025e4fb372dcda8faea9c10ab"
+   "text_sha256": "98877890cb1af8b700466a9ca50a148079842d1025e4fb372dcda8faea9c10ab",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sword.core_sword_souls_crescents#sword_soul": {
    "effects": [],

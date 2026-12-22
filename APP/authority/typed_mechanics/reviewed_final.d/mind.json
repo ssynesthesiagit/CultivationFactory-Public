@@ -334,14 +334,6 @@
      "type": "resistance"
     },
     {
-     "end_of_turn": [
-      {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:91",
-       "flat": 1,
-       "resource_id": "resource:named.black_vein_strain",
-       "type": "gain_resource"
-      }
-     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:91",
      "hit_riders": [
       {
@@ -364,7 +356,7 @@
          "type": "extra_damage"
         }
        ],
-       "label": "+3d10 Ruin damage",
+       "label": "+4d10 Ruin damage",
        "melee_only": true,
        "once_per_turn": true,
        "surge_effects": [

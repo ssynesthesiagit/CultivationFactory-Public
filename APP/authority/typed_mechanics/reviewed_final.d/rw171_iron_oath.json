@@ -47,7 +47,7 @@
    },
    "area": null,
    "cost": [],
-   "use_limit": "text:requires selecting iron interposition as a refined expression.",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -105,7 +105,7 @@
    },
    "area": null,
    "cost": [],
-   "use_limit": "text:requires selecting scar-ledger defense as a refined expression.",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,

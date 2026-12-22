@@ -1,6 +1,6 @@
 """A damage row whose printed text names a damage type commits that type (hunt 84 finding 1, MMX70).
 
-"Last Inch Control" took *Ruin self-damage* and the table committed it as UNTYPED:
+A row whose print names a type was committed as UNTYPED:
 ``typed_executor._damage_roll`` reads an empty ``damage_types`` as "no type", so the committed packet had no type
 for resistances, immunities or type-triggered riders to see. The same rows in "Ruin Wave" and "Severing Wave" left
 *target* damage UNTYPED even though the Unmaking aspect's own rule is that Ruin damage lands as Force.
@@ -42,14 +42,10 @@ PRINTED_TYPES = ("Acid", "Blight", "Bludgeoning", "Cold", "Fire", "Force", "Ice"
 # The guard matches these by equality, never by prefix, so exempting one recorded row cannot quietly exempt a
 # row added beside it later (MMX70r review, finding 1: the old prefix match skipped whole abilities, and its
 # "/options/0" keys never matched the walker's "/options[0]" at all).
-OPEN_ROWS = {
-    "tianxia.subpath.qi.sigil_scribe.feature.sigil_array/effects[0]/on_fail[0]":
-        "lost a choice of six printed types",
-}
+OPEN_ROWS: dict[str, str] = {}
 
-# The Unmaking rows this finding is about: self-damage is the aspect's own "RUIN" type, and Ruin damage dealt to
-# another creature lands as Force (combat/unmaking.py: "Ruin damage is Force here ... Self-damage from Unmaking is
-# its own type (\"RUIN\"), which nothing resists").
+# The Unmaking rows this finding is about: Ruin damage is Force or Necrotic (Bible 75_unmaking.md:20) and lands as
+# Force, Last Inch Control's printed Ruin self-damage (:63) included.
 SELF_DAMAGE_ROWS = ("tianxia.talent.unmaking.last_inch_control_black_vein_1_turn",)
 FORCE_ROWS = ("tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#ruin_wave", "tianxia.talent.unmaking.third_fourth_ruin_forms#third_ruin_form_severing_wave")
 
@@ -118,7 +114,7 @@ def test_every_open_row_is_a_row_that_still_exists():
 @pytest.mark.parametrize("ability_id,sibling,why", [
     ("tianxia.subpath.qi.sigil_scribe.feature.sigil_array",
      lambda mechanic: mechanic["effects"].append(_new_damage("4 Fire damage")),
-     "a new row beside an open row in the same ability"),
+     "a new row in an ability with no open row"),
 ])
 def test_the_guard_exempts_only_the_exact_recorded_rows(ability_id, sibling, why):
     """A new untyped row added next to an exempt one is still caught -- the exemption is per row, not per ability."""
@@ -136,8 +132,8 @@ def _new_damage(evidence):
 
 
 @pytest.mark.parametrize("ability_id", SELF_DAMAGE_ROWS)
-def test_unmaking_self_damage_commits_as_ruin(ability_id):
-    """The reported bug: "you take Ruin self-damage" committed UNTYPED, so nothing could see its type."""
+def test_unmaking_self_damage_commits_as_force(ability_id):
+    """The Bible prints "take PB Ruin self-damage"; Ruin lands as Force."""
     engine, actor, action = _engine_with(ability_id)
     typed = _typed(ability_id)
     # "Last Inch Control" is a save the caster makes about itself, so the caster is the save's subject.
@@ -150,7 +146,7 @@ def test_unmaking_self_damage_commits_as_ruin(ability_id):
                                typed["effects"])
     committed = [e for e in engine.events if e.event_type == "DAMAGE_COMMITTED" and actor.entity_id in (e.target_ids or ())]
     assert committed, f"{ability_id} committed no self-damage"
-    assert [str(e.payload.get("damage_type")) for e in committed] == ["RUIN"] * len(committed)
+    assert [str(e.payload.get("damage_type")) for e in committed] == ["FORCE"] * len(committed)
     assert all(int(e.payload.get("hp_damage") or 0) > 0 for e in committed)
 
 

@@ -11,7 +11,19 @@
      "applies_to": "target",
      "flat": 2,
      "duration": "triggering_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:54"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:54",
+     "flat_by_cl": [
+      [
+       1,
+       9,
+       2
+      ],
+      [
+       10,
+       20,
+       3
+      ]
+     ]
     }
    ],
    "activation": {
@@ -20,7 +32,9 @@
     "source": "printed_action_type",
     "trigger": "While within a Beast Ally's reach, when an attack targets you or that ally",
     "classification": {
-     "kinds": ["ally_attacked"],
+     "kinds": [
+      "ally_attacked"
+     ],
      "includes_self": true
     }
    },

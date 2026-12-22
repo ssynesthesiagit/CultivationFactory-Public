@@ -8,14 +8,14 @@
     "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "Once per round, when you spend Severance Edge on a legal conversion."
+    "trigger": "When you spend Severance Edge on a legal conversion."
    },
    "range": {
     "feet": 0,
     "kind": "self"
    },
    "cost": [],
-   "use_limit": "once_per_round",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,

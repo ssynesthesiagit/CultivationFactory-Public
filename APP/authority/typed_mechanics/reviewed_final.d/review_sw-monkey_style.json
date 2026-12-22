@@ -4,21 +4,6 @@
   "tianxia.talent.monkey_style.court_of_the_laughing_sage_domain": {
    "effects": [
     {
-     "roll_target": null,
-     "type": "disadvantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "opportunity attacks against you",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:76",
-     "origin": "model_v2"
-    },
-    {
      "type": "zone",
      "follows_owner": true,
      "duration": "one_minute",
@@ -77,141 +62,25 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "c0eb47f7cd730fee0798d5e9cff4791eb3c5227aaa199b0296a9c6a4a7e91368"
+   "text_sha256": "c0eb47f7cd730fee0798d5e9cff4791eb3c5227aaa199b0296a9c6a4a7e91368",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.monkey_style.core_monkey_mastery": {
-   "effects": [
-    {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 15,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:85",
-       "origin": "model_v2"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 5,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:85",
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "dice": {
-      "count": 1,
-      "count_formula": null,
-      "sides": 10,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:85",
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "",
-    "effects": [
-     {
-      "type": "monkey_finish",
-      "finish": "golden_hoop",
-      "requires_active": "tianxia.talent.monkey_style.core_monkey_mastery",
-      "effects": [
-       {
-        "type": "save",
-        "applies_to": "target",
-        "ability": "str",
-        "on_fail": [
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "distance_ft": 15,
-          "direction": "away"
-         }
-        ],
-        "on_success": [
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "distance_ft": 5,
-          "direction": "away"
-         }
-        ]
-       }
-      ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:85"
-     }
-    ]
-   },
    "activation": {
-    "economy": "bonus_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },
    "range": null,
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "stamina",
-      "amount": 4,
-      "amount_formula": null
-     }
-    ],
-    [
-     {
-      "resource": "cp",
-      "amount": 4,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "hours",
-    "amount": 1,
+    "kind": "instant",
+    "amount": null,
     "concentration": false
    },
    "target": null,
@@ -221,7 +90,8 @@
     "Not typed in this row: Monkey Catches the Moon (Reaction, 4 Stamina/CP) (authority/bible/02_aspects_of_the_dao/47_monkey_style.md:86).",
     "Not typed in this row: Heaven-Bridge Swing (Action or Capering Footwork add-on, 60 ft, 2 Stamina/CP) (authority/bible/02_aspects_of_the_dao/47_monkey_style.md:87).",
     "Not typed in this row: Laughing Theft of Timing (Reaction, 4 Stamina/CP) (authority/bible/02_aspects_of_the_dao/47_monkey_style.md:88)."
-   ]
+   ],
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.monkey_style.great_sage_equal_to_heaven_sovereign_form": {
    "effects": [
@@ -272,34 +142,28 @@
      "origin": "model_v2"
     },
     {
-     "type": "damage_modifier",
+     "type": "extra_damage",
      "applies_to": "self",
+     "duration": "one_minute",
+     "deferred": true,
      "dice": {
       "count": 2,
-      "count_formula": null,
-      "sides": 10,
-      "bonus": null,
-      "bonus_formula": null
+      "sides": 10
      },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
+     "damage_types": [
+      "force",
+      "bludgeoning"
+     ],
+     "on_hit_bonus": {
+      "trigger": "hit",
+      "limit": null,
+      "bound": false,
+      "named": false,
+      "clause": " with an unarmed strike or staff",
+      "attach_to_attack": true
+     },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:94",
      "origin": "model_v2"
-    },
-    {
-     "type": "movement",
-     "mode": "move",
-     "distance_ft": 15,
-     "no_opportunity_attacks": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:94",
-     "origin": "parser",
-     "deferred": true
     }
    ],
    "options": null,
@@ -335,7 +199,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "28d3cf2996cd41e1daf620d4186fa5d16d36e20008a44eebc9e8e8e8a2c49e54"
+   "text_sha256": "28d3cf2996cd41e1daf620d4186fa5d16d36e20008a44eebc9e8e8e8a2c49e54",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.monkey_style.core_monkey_mastery#heaven_bridge_swing": {
    "effects": [
@@ -628,22 +493,7 @@
     }
    },
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "stamina",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ],
-    [
-     {
-      "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -833,23 +683,6 @@
   "tianxia.talent.monkey_style.vaulting_strike_opener_link": {
    "effects": [
     {
-     "cast_only": true,
-     "count": 1,
-     "default": [
-      "Knock Prone"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:46",
-     "id": "monkey_vaulting_fail",
-     "label": "Failed Save: choose one",
-     "name": "Vaulting Strike",
-     "options": [
-      "Push 10 feet",
-      "Knock Prone",
-      "Move 10 feet"
-     ],
-     "type": "menu"
-    },
-    {
      "attack_kind": "weapon",
      "count": 1,
      "on_hit": [
@@ -880,53 +713,6 @@
        "on_hit_bonus": null,
        "origin": "model_v2",
        "type": "extra_damage"
-      },
-      {
-       "effects": [
-        {
-         "ability": "str",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:46",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "on_fail": [
-          {
-           "applies_to": "target",
-           "direction": "away",
-           "distance_ft": 10,
-           "menu": "monkey_vaulting_fail",
-           "option": "Push 10 feet",
-           "type": "forced_movement"
-          },
-          {
-           "applies_to": "self",
-           "distance_ft": 10,
-           "menu": "monkey_vaulting_fail",
-           "no_opportunity_attacks": true,
-           "option": "Move 10 feet",
-           "type": "movement"
-          }
-         ],
-         "on_success": [
-          {
-           "applies_to": "self",
-           "distance_ft": 5,
-           "no_opportunity_attacks": true,
-           "type": "movement"
-          }
-         ],
-         "origin": "model_v2",
-         "type": "save"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:46",
-       "finish": "vaulting",
-       "type": "monkey_finish"
       }
      ],
      "on_miss": [],
@@ -950,22 +736,7 @@
     }
    },
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "stamina",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ],
-    [
-     {
-      "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -974,31 +745,17 @@
    },
    "target": null,
    "text_sha256": "6943b49be3b769bfef324821f5cdd7259579012aaf04ec44ac7502c3b6888ea0",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#healing_hymn": {
    "effects": [
     {
      "type": "healing",
-     "applies_to": "ally",
+     "applies_to": "allies_in_area",
      "dice": {
       "count": 3,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
+      "sides": 8
      },
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:70",
-     "origin": "model_v2",
-     "deferred": true,
      "dice_by_cl": [
       [
        1,
@@ -1018,7 +775,49 @@
        7,
        8
       ]
-     ]
+     ],
+     "formula": "key_ability_modifier",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:70"
+    },
+    {
+     "type": "menu",
+     "id": "healing_hymn",
+     "name": "Healing Hymn",
+     "label": "End one condition on each ally",
+     "count": 1,
+     "options": [
+      "End Frightened",
+      "End Charmed",
+      "End Deafened"
+     ],
+     "default": [
+      "End Frightened"
+     ],
+     "cast_only": true
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "allies_in_area",
+     "condition": "frightened",
+     "menu": "healing_hymn",
+     "option": "End Frightened",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:70"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "allies_in_area",
+     "condition": "charmed",
+     "menu": "healing_hymn",
+     "option": "End Charmed",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:70"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "allies_in_area",
+     "condition": "deafened",
+     "menu": "healing_hymn",
+     "option": "End Deafened",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:70"
     }
    ],
    "options": null,
@@ -1029,8 +828,14 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
-   "area": null,
+   "range": {
+    "kind": "self"
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
    "cost": [
     [
      {
@@ -1042,82 +847,44 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": true
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
    },
    "target": null,
    "text_sha256": "83890f0d6f33c000e9b922010d6b4cf3b45de9d71445f5cb93f241e24f5b706e",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.sovereign_compositions#immortal_funeral_bell": {
    "effects": [
     {
-     "roll_target": {
-      "kind": "death_save",
-      "first": false
-     },
-     "type": "disadvantage",
-     "applies_to": "enemies_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "death saving throws",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:115",
-     "origin": "model_v2"
-    },
-    {
      "type": "save",
      "applies_to": "enemies_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "cha",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:115",
-     "origin": "model_v2",
-     "on_fail": [],
-     "on_success": [],
-     "deferred": true
-    },
-    {
-     "roll_target": {
-      "kind": "death_save",
-      "first": false
-     },
-     "type": "advantage",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "death saving throws",
-     "duration": "concentration",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 10,
+        "sides": 10
+       },
+       "damage_types": [
+        "thunder",
+        "necrotic",
+        "psychic"
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      }
+     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:115",
      "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "concentration",
-      "next": false,
-      "preview": {
-       "kind": "save",
-       "group": "concentration saving throws"
-      }
-     },
-     "type": "disadvantage",
-     "applies_to": "enemies_in_area",
-     "on": "Concentration saving throws",
-     "duration": "concentration"
     }
    ],
    "options": null,
@@ -1128,11 +895,14 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
    "area": {
-    "shape": "emanation",
+    "shape": "sphere",
     "size_ft": 30,
-    "centered_on_self": true
+    "centered_on_self": false
    },
    "cost": [
     [
@@ -1163,15 +933,7 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:92",
      "rule": {
       "music_speed": 20,
-      "ignore_difficult": true,
-      "save_against": {
-       "mode": "ADVANTAGE",
-       "against": [
-        "grappled",
-        "prone",
-        "forced_movement"
-       ]
-      }
+      "ignore_difficult": true
      }
     }
    ],
@@ -1211,7 +973,7 @@
    },
    "target": null,
    "text_sha256": "b6ad51938472396e7ba08cf99d86242870719d952fe6560b6cea2a52da702cfb",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.rhythmic_guard_reaction_when_ally_within_30_ft_is_hit_1_cp_or_expend_focus": {
    "effects": [
@@ -1241,7 +1003,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "You or one ally within 30 feet that can perceive your Measure takes damage",
+    "trigger": "An ally within 30 feet is hit by an attack",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -1257,15 +1019,9 @@
     ],
     [
      {
-      "resource": "stamina",
+      "resource": "martial_focus",
       "amount": 1,
       "amount_formula": null
-     }
-    ],
-    [
-     {
-      "resource": "martial_focus",
-      "amount": 1
      }
     ]
    ],
@@ -1459,19 +1215,11 @@
      "stacking": "PB",
      "applies_to": "target",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:56",
-     "origin": "model"
-    },
-    {
-     "type": "mark",
-     "mark": "Dose Mark",
-     "stacking": "PB",
-     "applies_to": "target",
+     "origin": "model",
      "duration": {
       "kind": "minutes",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:56",
-     "origin": "structure"
+     }
     }
    ],
    "options": null,
@@ -1519,19 +1267,7 @@
    "text_sha256": "ee7795d5e345a0607590b9e90385ac2a2b4385aafe99ec1c9b49c37ae2c022f8"
   },
   "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method": {
-   "effects": [
-    {
-     "type": "mark",
-     "mark": "Dose Mark",
-     "stacking": "PB",
-     "applies_to": "target",
-     "duration": {
-      "kind": "until_removed"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:75",
-     "origin": "structure"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "effects": [
@@ -1589,95 +1325,57 @@
   "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp": {
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [
-      "poison",
-      "acid"
+     "type": "chosen_weapon",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "ally",
+       "duration": "one_minute",
+       "deferred": true,
+       "formula": "pb",
+       "damage_types": [
+        "poison",
+        "acid"
+       ],
+       "on_hit_bonus": {
+        "trigger": "hit",
+        "limit": "once_per_turn",
+        "bound": false,
+        "named": false,
+        "clause": "",
+        "attach_to_attack": true
+       },
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Dose Mark",
+           "stacking": "PB",
+           "applies_to": "target",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:52"
+          }
+         ],
+         "on_success": [],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:52"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:52"
+      }
      ],
-     "deferred": true,
-     "distance_ft": 0,
-     "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:52",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model_v2",
-     "type": "extra_damage"
-    },
-    {
-     "ability": "con",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "deferred": true,
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:52",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2",
-     "type": "save"
-    },
-    {
-     "applies_to": "target",
-     "deferred": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:52",
-     "mark": "Dose Mark",
-     "origin": "model_v2",
-     "stacking": "PB",
-     "type": "mark"
-    },
-    {
-     "applies_to": "target",
-     "deferred": true,
-     "duration": {
-      "kind": "until_removed"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:52",
-     "mark": "Dose Mark",
-     "origin": "structure",
-     "stacking": "PB",
-     "type": "mark"
+     "origin": "model_v2"
     }
    ],
    "options": null,
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [
-       "poison",
-       "acid"
-      ],
-      "distance_ft": 0,
-      "duration": "one_minute",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:52",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "on_hit_bonus": null,
-      "origin": "model_v2",
-      "type": "extra_damage"
-     }
-    ],
-    "group": "",
-    "limit": "once_per_turn",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_attack",
-    "source": "model_v2",
-    "targets": [],
-    "when": "hit"
-   },
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -1804,7 +1502,7 @@
         }
        },
        "type": "disadvantage",
-       "applies_to": "self",
+       "applies_to": "target",
        "flat": 0,
        "formula": "none",
        "damage_types": [],
@@ -1812,7 +1510,7 @@
        "condition": "none",
        "distance_ft": 0,
        "on": "Dexterity saving throws",
-       "duration": "until_start_of_next_turn",
+       "duration": "until_start_of_your_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:67",
        "origin": "model_v2"
       }
@@ -1978,15 +1676,6 @@
            "duration": "instant",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:101",
            "origin": "model_v2"
-          },
-          {
-           "type": "mark",
-           "mark": "Dose Mark",
-           "stacking": "PB",
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_removed"
-           }
           }
          ],
          "on_success": [
@@ -2055,7 +1744,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "864cfc57979337f8d0e9445a573d052aede9488e8397716695e597296649f288"
+   "text_sha256": "864cfc57979337f8d0e9445a573d052aede9488e8397716695e597296649f288",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind": {
    "effects": [
@@ -2267,7 +1957,8 @@
           "stacking": "PB",
           "applies_to": "target",
           "duration": {
-           "kind": "until_removed"
+           "kind": "minutes",
+           "amount": 1
           }
          }
         ]
@@ -2303,27 +1994,10 @@
    "text_sha256": "812fc924f190d6644d6401c1bceecbb9b73c5672796f36bb7a75ca26d27551f5",
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition": {
    "effects": [
-    {
-     "type": "damage",
-     "dice": {
-      "count": 6,
-      "count_formula": null,
-      "sides": 10,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "damage_types": [
-      "acid",
-      "poison"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:111",
-     "origin": "parser",
-     "deferred": true
-    },
     {
      "type": "immunity",
      "applies_to": "self",
@@ -2356,31 +2030,6 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:111",
      "origin": "model_v2"
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "dice": {
-      "count": 6,
-      "count_formula": null,
-      "sides": 10,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "poison",
-      "acid"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:111",
-     "origin": "model_v2",
-     "deferred": true
     },
     {
      "type": "immunity",
@@ -2418,7 +2067,8 @@
    },
    "target": null,
    "text_sha256": "ea3a74215d97c7057de2bbfe48caacb52a48d8dbbf7d8a0e817f4d99f8c1e561",
-   "name": "Venom-Sovereign Incarnation *(Apex Attrition — Grounded)*"
+   "name": "Venom-Sovereign Incarnation *(Apex Attrition — Grounded)*",
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

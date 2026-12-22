@@ -358,14 +358,6 @@
      ],
      "origin": "model_v2",
      "type": "save"
-    },
-    {
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20034",
-     "mark": "Venom Stage",
-     "origin": "model",
-     "type": "mark",
-     "was": "gain_resource"
     }
    ],
    "activation": {
@@ -388,7 +380,8 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying": {
    "text_sha256": "04d0f1d953c564de30c9d45b362ecd705180c103a3e45a03b7bcd880bbdcd0e0",

@@ -102,21 +102,18 @@
       "kind": "save",
       "next": true,
       "against": [
-       "poisoned"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "next saving throw against poisoned or diseased"
-      }
+       "poisoned",
+       "disease"
+      ]
      },
      "type": "advantage",
      "applies_to": "target",
      "min_cl": 5,
-     "on": "next saving throw against Poisoned or diseased",
-     "duration": "until_end_of_your_next_turn",
+     "on": "next saving throw against Poison or disease",
+     "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:56",
-     "origin": "auto2_talismans"
+     "origin": "auto2_talismans",
+     "expires_on": "UNTIL_REMOVED"
     }
    ],
    "activation": {
@@ -142,22 +139,7 @@
    "text_sha256": "5463febe2f2bd1c2e9337f25d700269c93706b2ec4169d9f5be8283c042cdaeb",
    "effects": [],
    "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:63",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "origin": "model_v2",
-      "type": "damage_modifier"
-     }
-    ],
+    "effects": [],
     "group": "",
     "limit": "none",
     "optional": true,
@@ -183,7 +165,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#remote_activation": {
    "text_sha256": "718a6a90ee39ced4ae9b6d07bfdd428e4d75ce0d2feaa4ce352986903d107f99",

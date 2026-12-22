@@ -276,17 +276,7 @@
      "dc": "technique_save_dc",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:103",
      "on_fail": [],
-     "on_success": [
-      {
-       "type": "mark",
-       "mark": "Waning Mark",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_end_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:103"
-      }
-     ],
+     "on_success": [],
      "applies_to": "target"
     }
    ],
@@ -326,7 +316,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.yin.the_unfinished_action_beneath_heaven": {
    "text_sha256": "e48234af727feb6f61077ed815dbb79ef7e11c3b7a72b5fef1c2277dbaed1249",
@@ -376,7 +367,7 @@
        "mark": "Waning Mark",
        "applies_to": "target",
        "duration": {
-        "kind": "one_minute"
+        "kind": "until_end_of_your_next_turn"
        },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:117"
       }
@@ -553,7 +544,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "use_limit": "text:once per creature per short rest"
   },
   "tianxia.talent.yin.core_receptive_suppression#incomplete_departure": {
    "text_sha256": "ed7696ec40c8b6d74064eec6a2c92a1924edef1b3a9c7665c4c76ef52af93303",
@@ -568,8 +560,7 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [
+     "on_fail": [
       {
        "type": "reaction_denied",
        "applies_to": "target",
@@ -585,6 +576,7 @@
        "origin": "model_v2"
       }
      ],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -624,7 +616,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

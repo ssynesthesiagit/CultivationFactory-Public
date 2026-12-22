@@ -22,7 +22,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires pre-existing reed flex. movement must be legal for your current speed and space.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -157,7 +157,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires pre-existing blackblood pressure and a hit before the pressure expires.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -189,7 +189,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires pre-existing severance edge. cannot reduce the same hit that generated the edge.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -221,7 +221,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires pre-existing blackblood pressure. cannot reduce the same damage event that generated the pressure.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -253,7 +253,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires pre-existing reed flex. cannot reduce the same miss that generated reed flex.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -278,7 +278,7 @@
     "kind": "self"
    },
    "cost": [],
-   "use_limit": "text:passive foundation benefit.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -323,7 +323,7 @@
      }
     ]
    ],
-   "use_limit": "text:cannot stand if speed is 0; does not end grappled or restrained by itself.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -354,7 +354,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires pre-existing severance edge and a roll inside sword bones scope. cannot apply to unrelated social, exploration, or spellcasting rolls.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -397,7 +397,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires pre-existing blackblood pressure and a roll inside the fixed blackblood scope.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -427,7 +427,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires pre-existing reed flex and a roll inside weak reed scope. cannot apply to unrelated social, spellcasting, or brute-force damage rolls.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -496,7 +496,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires lunar yin dew; bonus action; one target.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -508,7 +508,7 @@
    "automation_coverage": "FULL"
   },
   "foundation.verdant_returning_spring_v0_2B.spring_renewal_pulse": {
-   "text_sha256": "128450fdaaa16bcc60318309365c33840688b121725df78b2c3c99ac3d841cf2",
+   "text_sha256": "f3b73f2548ee123f39fca127629a7876e9065bc3f011802aabc508f34071133b",
    "effects": [
     {
      "type": "temp_hp",
@@ -564,7 +564,7 @@
      }
     ]
    ],
-   "use_limit": "text:does not cure the condition by itself and does not stack with itself on the same target.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,

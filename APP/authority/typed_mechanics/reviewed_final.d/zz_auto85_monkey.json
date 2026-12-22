@@ -194,50 +194,7 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_MONKEY_STYLE_IMPROVISED_MASTER": {
-   "effects": [
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "dice": {
-      "count": 1,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:53",
-     "origin": "model_v2"
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "dice": {
-      "count": 1,
-      "count_formula": null,
-      "sides": 10,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:53",
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "text_sha256": "0a3cc3968f9704adf97f4932dbc41627fd5be8fef903f5b697708a3941ca8cc0",
    "modifier": {
     "effects": [
@@ -289,7 +246,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

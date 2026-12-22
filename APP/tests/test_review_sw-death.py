@@ -211,14 +211,12 @@ def test_throne_does_not_hurt_its_caster_when_activated():
 
 @pytest.mark.parametrize('cl,count',[(5,4),(11,6),(17,8)])
 @pytest.mark.parametrize('dc',[-50,50])
-def test_withering_field_waits_for_start_scales_and_uses_target_start_expiry(cl,count,dc):
+def test_withering_field_waits_for_start_and_scales(cl,count,dc):
     _,e,_,foe=_fight('tianxia.talent.death.withering_field_corpse_explosion#withering_field',cl,dc);_cast(e,'Withering Field',at=(4,6))
     assert foe.current_hp==2000
     e.end_turn();assert [r.expression for r in _target_damage_rolls(e)]==[f'{count}d6+0']
-    assert te._reduced_healing(e,foe,20)==(10 if dc>0 else 20)
     foe.position=foe.position.model_copy(update={'x':19,'y':1})
-    e.end_turn();assert te._reduced_healing(e,foe,20)==(10 if dc>0 else 20)
-    e.end_turn();assert te._reduced_healing(e,foe,20)==20
+    e.end_turn();e.end_turn();assert len(_target_damage_rolls(e))==1
 
 
 @pytest.mark.parametrize('key,name,moment',[('tianxia.talent.destruction.persistent_blast_shapes#calamity_curtain','Calamity Curtain','enter'),('tianxia.talent.destruction.persistent_blast_shapes#wandering_calamity','Wandering Calamity','enter')])
@@ -263,11 +261,11 @@ def test_fever_symptom_failed_save_sickens_and_only_core_adds_key_damage(cl):
     assert other.current_hp-foe.current_hp==(2 if cl>=10 else 0)
 
 
-def test_fever_symptom_success_reduces_only_next_healing_and_expires():
+def test_fever_symptom_success_reduces_only_the_next_healing_however_late():
     _,e,_,foe=_fight('tianxia.talent.disease.fever_symptom_1_cp_on_fever_seed_hit',dc=-50);_cast(e,'Sow the Fever Seed + Fever Symptom')
     assert te._reduced_healing(e,foe,20)==16 and te._reduced_healing(e,foe,20)==20
     _,e,_,foe=_fight('tianxia.talent.disease.fever_symptom_1_cp_on_fever_seed_hit',dc=-50);_cast(e,'Sow the Fever Seed + Fever Symptom')
-    e.end_turn();e.end_turn();assert te._reduced_healing(e,foe,20)==20
+    e.end_turn();e.end_turn();assert te._reduced_healing(e,foe,20)==16 and te._reduced_healing(e,foe,20)==20
 
 
 @pytest.mark.parametrize('dc',[-50,50])
@@ -366,14 +364,12 @@ def test_narrow_veil_is_containment_only_and_ends_after_casters_next_turn():
 
 
 @pytest.mark.parametrize('dc',[-50,50])
-def test_world_pestilence_healing_half_while_inside_and_damage_on_start(dc):
+def test_world_pestilence_damage_on_start_and_token_on_a_failed_save(dc):
     _,e,me,foe=_fight('tianxia.talent.disease.thousand_symptom_plague_world_of_pestilence#world_of_pestilence',dc=dc);_cast(e,'World of Pestilence',at=(4,6))
-    assert foe.current_hp==2000 and te._reduced_healing(e,foe,20)==10
+    assert foe.current_hp==2000 and te._reduced_healing(e,foe,20)==20
     assert not any(c.condition_id==te.mark_condition_id('Contagion Token',ME) for c in foe.conditions.values())
     e.end_turn();assert [r.expression for r in _rolls(e)]==['8d8+0']
-    assert not any(c.condition_id==te.mark_condition_id('Contagion Token',ME) for c in foe.conditions.values())
-    e._end_concentration(me,'TEST')
-    assert not any((c.data.get('rule') or {}).get('healing_halved') for c in foe.conditions.values() if c.condition_id==zones.ZONE_EFFECT)
+    assert any(c.condition_id==te.mark_condition_id('Contagion Token',ME) for c in foe.conditions.values())==(dc>0)
 
 
 def test_harvest_the_fallen_servant_heal_is_twice_cultivation_level():

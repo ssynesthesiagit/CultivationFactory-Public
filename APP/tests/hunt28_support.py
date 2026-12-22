@@ -13,7 +13,7 @@ from tests.fixture_actions import declare_free
 OWNER, ALLY, FOE = [FACTORY_ACTOR_PREFIX + 'h28-' + name for name in ('owner', 'ally', 'foe')]
 
 
-def fixture(tmp_path, talents, *, cp=30, borrowed=False, foe_kit=False, legacy_payment=False, ally_talents=(), legacy_targets=False, legacy_shadow=False, primary='Qi', setup_mark=None, legacy_unpaid=False, free_setup_mark=False):
+def fixture(tmp_path, talents, *, cp=30, borrowed=False, foe_kit=False, legacy_payment=False, ally_talents=(), legacy_targets=False, legacy_shadow=False, primary='Qi', setup_mark=None, free_setup_mark=False):
     docs = [sheet(talents, dc=30, primary=primary), sheet(ally_talents, dc=30), sheet([])]
     docs[0]['ability_scores_and_statistics']['primary_resource']['maximum'] = cp
     if foe_kit:
@@ -31,10 +31,6 @@ def fixture(tmp_path, talents, *, cp=30, borrowed=False, foe_kit=False, legacy_p
         with zipfile.ZipFile(folder / 'current.zip', 'w') as archive:
             archive.writestr('Tianxia_Owner_Character_Sheet_v1.json', json.dumps(doc))
         compiled = compile_character(doc, actor_id=actor, reaction_plan={'ask': True})
-        if legacy_unpaid and actor == OWNER:
-            for action in compiled['action_catalog']:
-                if action.get('parameters', {}).get('typed'):
-                    action['costs'] = []
         if setup_mark and actor == setup_mark[0]:
             # A test-only generic mark action supplies the prerequisite through a
             # real table commit, without depending on Glow's GM light modelling.

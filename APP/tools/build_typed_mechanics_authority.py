@@ -24,7 +24,7 @@ APP = Path(__file__).resolve().parents[1]
 CATALOG = APP / "catalog_authority/cat3/generated/catalog_authority.v1.json"
 sys.path.insert(0, str(APP))
 
-from factory_authoring.typed_mechanics import PARSER_VERSION, type_mechanic  # noqa: E402
+from factory_authoring.typed_mechanics import PARSER_VERSION, header_mechanics, part_header, type_mechanic  # noqa: E402
 from factory_authoring.insight_sources import INSIGHT_KIND, catalog_insight_sources  # noqa: E402
 from factory_authoring.trigger_mechanics import seal_trigger_events  # noqa: E402
 from combat.origin_acquisition import ORIGIN_RECORDS, origin_id
@@ -207,6 +207,8 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
         if parent.get("kind") == INSIGHT_KIND:
             continue  # Insight modes must be explicit options in their complete reviewed record.
         children = []
+        lines = (texts.get(parent_id) or "").split("\n")
+        heading = lines[:next((i for i, line in enumerate(lines) if line.lstrip().startswith("- ")), len(lines))]
         for ability in split.get("abilities") or []:
             child_id = f"{parent_id}#{ability['key']}"
             if ability.get("text_sha256"):
@@ -217,13 +219,14 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
                     raise ValueError(f"split {parent_id}: child {ability['key']}: text_lines do not hash to its text_sha256")
             effects = [{**effect, "origin": "reviewed"} for effect in ability.get("effects") or []]
             riders = [r for r in (ability.get("riders") or []) if not isinstance(r, str)]  # rider prose is not stored (OLDDATAALL5); coverage stamp counts it
+            own = [lines[i] for i in ability.get("text_lines", []) if i >= len(heading)]
+            header = header_mechanics(part_header(heading, own), "\n".join(own))
+            if "requirement" in ability:
+                header["activation"]["requirement"] = ability["requirement"]
             mechanics[child_id] = {
                 "mechanic_id": child_id, "name": ability["name"], "kind": parent.get("kind"), "aspect_id": parent.get("aspect_id"),
-                "activation": {"economy": ability["economy"], "trigger": (parent.get("activation") or {}).get("trigger"),
-                               "requirement": ability.get("requirement"), "source": "split"},
-                "effects": effects, "riders": riders, "description": [], "cost": [], "area": None,
-                "range": {"kind": "feet", "feet": ability["range_ft"]} if ability.get("range_ft") else {"kind": "self"},
-                "duration": parent.get("duration") or {"kind": "instant"}, "source": parent["source"], "split_of": parent_id,
+                **header, "range": header["range"] or {"kind": "self"},
+                "effects": effects, "riders": riders, "description": [], "source": parent["source"], "split_of": parent_id,
                 "coverage": ability.get("automation_coverage") or _coverage({"effects": effects, "riders": riders}), "typing_status": "checked", "structure_source": "reviewed",
                 **{key: copy.deepcopy(ability[key]) for key in ("modifier", "free", "once", "once_group", "requires_self_mark", "after", "zone_pair") if key in ability},
             }

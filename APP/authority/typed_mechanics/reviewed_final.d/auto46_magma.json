@@ -66,9 +66,7 @@
      "damage_types": [
       "bludgeoning",
       "piercing",
-      "slashing",
-      "cold",
-      "poison"
+      "slashing"
      ],
      "ability": "none",
      "condition": "none",

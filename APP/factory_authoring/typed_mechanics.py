@@ -17,6 +17,7 @@ Coverage per mechanic:
 from __future__ import annotations
 
 import re
+import textwrap
 from typing import Any
 
 from factory_authoring.rider_coverage import coverage
@@ -117,53 +118,119 @@ def _types(text: str) -> list[str]:
 # the first printed Bible header block wins, exactly as the first header field wins.
 _ECONOMY_PHRASE = re.compile(r"(Bonus Action|Free Action|No Action|Magic Action|Action|Reaction)", re.I)
 _BIBLE_TIME = re.compile(r"^(ritual time|setup time|procedure time)\s*:\s*(.*)$", re.I)
-_TITLE_PARENTHETICAL = re.compile(r"^-\s*\*\*[^*]+?\*+\s*\(([^()]*)\)")
+_BULLET_TITLE = re.compile(r"^-\s*\*\*(.+?)(?::\*\*|\*\*:|\*\*|$)")
+_GROUP = re.compile(r"\(((?:[^()]|\([^()]*\))*)\)")
+_UNIT = r"(min|minute|round|hr|hour|day|year)s?"
+_CASTING_TIME = re.compile(rf"^(\d+)[- ]{_UNIT} (?!No Conc|duration)[A-Z]", re.I)  # "10-min Ritual", "1-min Performance"
+_PRICE = re.compile(r"(?:\d+ (?:CP|Stamina|Qi|Resonance)(?:/(?:CP|Stamina|Qi|Resonance))*|(?:Expend (?:Martial )?)?Focus)(?![/\w]| refinement| for )", re.I)
+_PRICES = re.compile(rf"^(?:{_PRICE.pattern})(?: (?:or|\+) (?:{_PRICE.pattern}))*", re.I)
+_REST = {"lr": "long rest", "long rest": "long rest", "sr": "short rest", "short rest": "short rest"}
 
 
 def _bible_duration(amount: str, unit: str) -> str:
-    unit = {"min": "minute", "mins": "minute", "minute": "minute", "minutes": "minute",
-            "round": "round", "rounds": "round", "hour": "hour", "hours": "hour",
-            "day": "day", "days": "day"}[unit.lower()]
+    unit = {"min": "minute", "hr": "hour"}.get(unit.lower(), unit.lower())
     return f"{amount} {unit}{'s' if int(amount) != 1 else ''}"
 
 
-def _parenthetical_fields(paren: str) -> dict[str, str]:
+def _printed_price(term: str) -> str | None:
+    """"2 CP/Stamina" is "2 CP or 2 Stamina"; "Expend Focus + 8 CP" is both together."""
+    prices = _PRICES.match(term.removeprefix("+"))
+    if not prices or prices.group(0).lower() == "focus":  # a lone "Focus" is a talent tag
+        return None
+    ways = []
+    for way in prices.group(0).split(" or "):
+        choices = [""]
+        for part in way.split(" + "):
+            amount, _, pools = part.partition(" ")
+            each = ["Expend Martial Focus"] if part.lower().endswith("focus") else [f"{amount} {pool}" for pool in pools.split("/")]
+            choices = [f"{paid} and {price}" if paid else price for paid in choices for price in each]
+        ways += choices
+    return " or ".join(ways)
+
+
+def _term_fields(term: str) -> dict[str, str]:
+    """The fields one printed header term states: "Reaction within 60 ft", "Conc 1 min", "20-ft radius", "1/LR", "3 CP"."""
+    term = _norm(re.sub(r"[*`]", "", term)).strip(" .")
+    if re.match(r"(?:Prereq|CL \d|DC \d)", term):
+        return {}
+    if term.startswith("Trigger:"):
+        return {"trigger": term.removeprefix("Trigger:").strip()}
     fields: dict[str, str] = {}
-    economy = _ECONOMY_PHRASE.search(paren)
+    economy = re.match(r"(Bonus Action|Free Action|No Action|Action|Reaction|Passive)\b", term, re.I)
     if economy:
         fields["action_type"] = economy.group(1)
-    cost = re.search(r"(\d+)\s+(CP|Qi|Stamina|Resonance)\b", paren)
-    if cost:
-        fields["cost"] = f"{cost.group(1)} {cost.group(2)}"
-    elif re.search(r"\bexpend\s+(?:Martial\s+)?Focus\b", paren, re.I):
-        fields["cost"] = "Expend Martial Focus"
-    conc = re.search(r"\bConc\.?\s+(\d+)\s*(minutes?|mins?|rounds?|hours?|days?)\b", paren, re.I)
-    if conc:
-        fields["duration"] = _bible_duration(conc.group(1), conc.group(2))
+        term = term[economy.end():].strip()
+        if re.match(r"when\b", term):
+            return {**fields, "trigger": term}
+    elif re.search(r"\b(?:Rite|Ritual|Procedure|Project)\b", term):
+        fields["action_type"] = "Ritual Procedure"
+        term = re.sub(r"^(?:Procedure|Project):? \(?(?=\d)", "", term)
+    casting = _CASTING_TIME.match(term)
+    time = re.match(rf"(Duration |Conc(?:entration)?,? (?:up to )?)?(\d+)[- ]?{_UNIT}\b", term, re.I)
+    price = _printed_price(term)
+    limit = re.match(r"1/(LR|SR|\w+(?: Rest)?)\b", term)
+    if casting:
+        fields["preparation_time"] = _bible_duration(casting.group(1), casting.group(2))
+    elif time:
+        fields["duration" if time.group(1) or "duration" in term else "time"] = _bible_duration(time.group(2), time.group(3))
+    elif price:
+        fields["cost"] = price
+    elif limit:
+        fields["use_limit"] = f"once per {_REST.get(limit.group(1).lower(), limit.group(1).lower())}"
+    elif term.startswith("until "):
+        fields["duration"] = term
+    elif re.match(r"(?:Area )?\d+-ft[- ](?:radius|sphere|cone|line|cube|emanation|aura|cylinder|square)\b", term, re.I):
+        fields["area"] = term
+    elif re.match(r"\d+ ft wide$", term):
+        fields["area_width"] = term
+    elif re.match(r"(?:Range |within )?\d+(?:/\d+)? (?:ft|feet|miles?)\b(?! (?:long|high|wide|thick|movement|CL))|Touch\b|Self\b|Reach\b", term, re.I):
+        fields["range"] = re.sub(r"^(?:Range|within) ", "", term)
+    if re.search(r"\bno Conc", term, re.I):
+        fields["concentration"] = "not required"
+    elif re.match(r"Conc\b", term):
         fields["concentration"] = "Required"
-    else:
-        bare = re.search(r"\b(\d+)\s*(minutes?|mins?|rounds?|hours?|days?)\b", paren, re.I)
-        if bare:
-            fields["duration"] = _bible_duration(bare.group(1), bare.group(2))
-        if re.search(r"\bno\s+Conc\b", paren, re.I):
-            fields["concentration"] = "not required"
-        elif re.search(r"\bConc\b", paren):
-            fields["concentration"] = "Required"
     return fields
+
+
+def _parenthetical_fields(paren: str, known: dict[str, str]) -> dict[str, str]:
+    """A title's parenthesis: "Rite, 10 min, Touch, 7 days, 2 CP". ``known`` is what the heading above it prints.
+    The first of two times, or the time a use without an action prints before its range and cost, is how long the
+    use takes; any other time is how long the result lasts."""
+    fields: dict[str, str] = {}
+    times: list[tuple[str, bool]] = []
+    for term in re.split(r"[,;]", paren):
+        found = _term_fields(term)
+        if "time" in found:
+            times.append((found.pop("time"), set(fields) <= {"action_type"}))
+        if "area_width" in found:
+            width = found.pop("area_width")
+            if "area" in fields:
+                fields["area"] += f", {width}"
+        if not found and "trigger" in fields and not times and not set(fields) - {"action_type", "trigger"}:
+            fields["trigger"] += f", {term.strip()}"  # "when marked foe moves, attacks, or ends turn within 60 ft"
+        for key, value in found.items():
+            fields.setdefault(key, value)
+    slow = _economy(fields.get("action_type") or known.get("action_type")) in (None, "passive", "ritual")
+    if times and "preparation_time" not in {**known, **fields} and (len(times) > 1 or (slow and times[0][1])):
+        fields["preparation_time"] = times.pop(0)[0]
+    if times:
+        fields.setdefault("duration", times[0][0])
+    if "preparation_time" in fields and "action_type" not in known:
+        fields.setdefault("action_type", "Ritual Procedure")
+    return fields
+
+
+def _title_parenthetical(raw: str) -> str:
+    title = _BULLET_TITLE.match(raw)
+    return ", ".join(_GROUP.findall(title.group(1) if title else ""))
 
 
 def _bible_line_fields(raw: str, line: str, prose_economy: bool = False) -> dict[str, str]:
     """Fields one Bible-printed header form on this line states (economy, cost, duration, ...)."""
     fields: dict[str, str] = {}
-    title = _TITLE_PARENTHETICAL.match(raw.strip())
-    if title:
-        fields.update(_parenthetical_fields(title.group(1)))
     if "|" in line:
         for segment in line.split("|"):
             segment = segment.strip()
-            if _norm(segment).lower() in ECONOMY:
-                fields.setdefault("action_type", segment)
-                continue
             seg = re.match(r"^([A-Za-z][A-Za-z ]{1,30}):\s*(.*)$", segment)
             if seg:
                 seg_key = seg.group(1).strip().lower()
@@ -171,6 +238,12 @@ def _bible_line_fields(raw: str, line: str, prose_economy: bool = False) -> dict
                     fields.setdefault("concentration", seg.group(2).strip())
                 elif seg_key in _HEADER_KEYS:
                     fields.setdefault(_HEADER_KEYS[seg_key], seg.group(2).strip())
+                continue
+            for key, value in _term_fields(segment).items():
+                if key == "time":  # "10 Minutes" standing where the action type stands
+                    fields.setdefault("action_type", "Ritual Procedure")
+                    key = "preparation_time"
+                fields.setdefault(key, value)
     bold = re.match(r"^\*\*(.+?)\*\*", raw.strip())
     if bold:
         segments = bold.group(1).split(";")
@@ -198,7 +271,7 @@ def _bible_line_fields(raw: str, line: str, prose_economy: bool = False) -> dict
     return fields
 
 
-def parse_header(lines: list[str], prose_economy: bool = False) -> tuple[dict[str, str], list[str]]:
+def parse_header(lines: list[str], prose_economy: bool = False, shared: dict[str, str] | None = None) -> tuple[dict[str, str], list[str]]:
     header: dict[str, str] = {}
     bible: dict[str, str] = {}  # fields the Bible header forms state; printed header fields above win at the merge
     bible_block = False  # inside the first Bible header block: its Range/Cost/... lines are header lines however far down they print
@@ -268,9 +341,50 @@ def parse_header(lines: list[str], prose_economy: bool = False) -> tuple[dict[st
         bible_block = False
         body.append(line)
         prose += 1
+    printed = [raw for raw in textwrap.dedent("\n".join(lines)).split("\n") if raw.strip()]
+    titles = [raw for raw in printed if _BULLET_TITLE.match(raw)]
+    if printed and printed[0].startswith("#"):  # "### Words *(Action, 30 ft)* & Unique"
+        bible = {**_parenthetical_fields(", ".join(_GROUP.findall(printed[0])), {}), **bible}
+    if titles and (len(titles) == 1 or titles[0] == printed[0]):
+        # The only titled bullet under a heading, or the bullet the record starts on, prints the record's own header;
+        # under a heading that prints another action type it is one use of the record.
+        above = {**bible, **header}
+        title = _parenthetical_fields(_title_parenthetical(titles[0]), {**(shared or {}), **above})
+        if not above.get("action_type") or _economy(title.get("action_type", above["action_type"])) == _economy(above["action_type"]):
+            bible = {**title, **bible}
     for key, value in bible.items():
         header.setdefault(key, value)
     return header, body
+
+
+def part_header(heading: list[str], lines: list[str]) -> dict[str, str]:
+    """The header of one part of a split record: what its own lines print, then what the shared heading prints."""
+    shared = parse_header(heading)[0]
+    own = parse_header(lines, shared=shared)[0]
+    if "duration" in own:
+        shared.pop("concentration", None)
+    return {**shared, **own}
+
+
+def header_mechanics(header: dict[str, str], text: str) -> dict[str, Any]:
+    """The typed header fields of one ability, for a whole record and for a part of a split one."""
+    economy = _economy(header.get("action_type"))
+    if economy == "multi_mode":
+        economy = None  # "Multi-Mode": the modes' own action types are read from the text (model typing), not the header
+    header_economy = economy is not None
+    if economy is None:
+        # No Action Type header: a passive or a modifier of another technique.
+        economy = "reaction" if re.search(r"\buse your Reaction\b", text, re.I) else "passive"
+    return {
+        "activation": {"economy": economy, "trigger": header.get("trigger"), "requirement": header.get("requirement"),
+                       "source": "printed_action_type" if header_economy else "inferred"},
+        "cost": _cost(header.get("cost")),
+        "use_limit": _use_limit(header.get("use_limit")),
+        "range": _range(header.get("range")),
+        "area": _area(header.get("area")),
+        "duration": _duration(header.get("duration"), header.get("concentration")),
+        **({"preparation_time": header["preparation_time"]} if header.get("preparation_time") else {}),
+    }
 
 
 def _economy(value: str | None) -> str | None:
@@ -285,6 +399,11 @@ def _economy(value: str | None) -> str | None:
 
 def _cost(value: str | None) -> list[list[dict[str, Any]]]:
     """'12 CP or 12 Devoured Essence' -> [[{cp 12}], [{devoured_essence 12}]]; 'None' -> []."""
+    # A note behind the price: "Expend Martial Focus *(or 3 CP)*" is another way to pay, "0 CP *(Wind Lash Augment)*" is not.
+    value = re.sub(r"\s*\*?\((or [^()*]*)\)\*?$", r" \1", (value or "").strip())
+    value = re.sub(r"^([^*]+?)\s*\*\([^*]*\)\*$", r"\1", value)
+    if _PRICES.fullmatch(value or ""):
+        value = _printed_price(value) or value
     if not value or _norm(value).lower().rstrip(".") in {"none", "0 cp", "no cost"}:
         return []
     options = []
@@ -348,7 +467,9 @@ def _area(value: str | None) -> dict[str, Any] | None:
     match = re.search(r"(\d+)[- ](?:foot|ft)(?:[- ]radius)?\s+(sphere|cone|line|cube|emanation|aura|cylinder|radius|square)", lowered)
     if match:
         shape = {"radius": "sphere", "aura": "emanation"}.get(match.group(2), match.group(2))
-        return {"shape": shape, "size_ft": int(match.group(1)), "centered_on_self": "centered on you" in lowered or "from you" in lowered or shape == "emanation"}
+        width = re.search(r"(\d+) ft wide", lowered)
+        return {"shape": shape, "size_ft": int(match.group(1)), **({"width_ft": int(width.group(1))} if width else {}),
+                "centered_on_self": "centered on you" in lowered or "from you" in lowered or shape == "emanation"}
     return {"shape": "special", "size_ft": None, "text": _norm(value)}
 
 
@@ -359,7 +480,7 @@ def _duration(value: str | None, concentration_header: str | None = None) -> dic
     if not value:
         return {"kind": "instant", "amount": None, "concentration": printed_concentration}
     lowered = _norm(value).lower()
-    concentration = printed_concentration or ("concentration" in lowered and "not required" not in lowered)
+    concentration = printed_concentration or ("concentration" in lowered.replace("no concentration", "") and "not required" not in lowered)
     for pattern, kind in ((r"until the end of your (?:next )?turn", "until_end_of_turn"),
                           (r"until the start of your next turn", "until_start_of_next_turn"),
                           (r"instant", "instant")):
@@ -680,13 +801,6 @@ def type_mechanic(record_id: str, name: str, text: str, *, kind: str, aspect_id:
                   source: dict[str, Any]) -> dict[str, Any]:
     header, body = parse_header(text.splitlines(), prose_economy=kind in ("subpath_feature", "path_feature"))
     effects, riders, description = parse_body(body)
-    economy = _economy(header.get("action_type"))
-    if economy == "multi_mode":
-        economy = None  # "Multi-Mode": the modes' own action types are read from the text (model typing), not the header
-    header_economy = economy is not None
-    if economy is None:
-        # No Action Type header: a passive or a modifier of another technique.
-        economy = "reaction" if re.search(r"\buse your Reaction\b", text, re.I) else "passive"
     return {
         "schema": SCHEMA,
         "mechanic_id": record_id,
@@ -694,16 +808,8 @@ def type_mechanic(record_id: str, name: str, text: str, *, kind: str, aspect_id:
         "name": name,
         "aspect_id": aspect_id,
         "source": source,
-        "activation": {"economy": economy, "trigger": header.get("trigger"), "requirement": header.get("requirement"),
-                       "source": "printed_action_type" if header_economy else "inferred"},
-        "header_economy": header_economy,
-        "cost": _cost(header.get("cost")),
-        "use_limit": _use_limit(header.get("use_limit")),
-        "range": _range(header.get("range")),
-        "area": _area(header.get("area")),
+        **header_mechanics(header, text),
         "target": {"text": header.get("target")} if header.get("target") else None,
-        "duration": _duration(header.get("duration"), header.get("concentration")),
-        **({"preparation_time": header["preparation_time"]} if header.get("preparation_time") else {}),
         "effects": effects,
         "riders": riders,
         "description": description,

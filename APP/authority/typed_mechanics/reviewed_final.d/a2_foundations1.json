@@ -41,7 +41,7 @@
     "kind": "self"
    },
    "cost": [],
-   "use_limit": "text:always active while dragon-wind vessel is active; improves at awakened.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -74,7 +74,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires 1 pre-existing dragon-wind momentum. does not grant a movement mode you do not possess.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -136,7 +136,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires reaction and 1 pre-existing dragon-wind momentum. cannot guard the same event that generated momentum unless a future feature explicitly says otherwise.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -204,7 +204,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires 1 pre-existing dragon-wind momentum. cannot use on the same hit that generated the momentum. one momentum spend selects one conversion unless perfected sovereign momentum applies.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -243,12 +243,17 @@
        "lightning": 10,
        "system:combat.falling": 10
       },
-      "no_opportunity_attacks": true,
       "on": "",
       "duration": "instant",
       "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:797",
       "origin": "reviewed",
       "source_modifier": "foundation.dragon_wind_vessel_v0_2E.storm_marrow_guard"
+     },
+     {
+      "type": "ignore_oa_from_target",
+      "applies_to": "target",
+      "source_modifier": "foundation.dragon_wind_vessel_v0_2E.storm_marrow_guard",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:797"
      }
     ]
    },
@@ -271,7 +276,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires refined or higher and storm-marrow guard selected. movement must be legal and cannot pass through illegal barriers.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -302,7 +307,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires furnace heat; cannot spend on same event that generated it.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -318,34 +323,6 @@
    "effects": [],
    "modifier": {
     "effects": [
-     {
-      "ability": "none",
-      "applies_to": "self",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2004",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "origin": "model_v2",
-      "type": "temp_hp"
-     },
-     {
-      "ability": "none",
-      "applies_to": "self",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2004",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "origin": "model_v2",
-      "type": "damage_modifier"
-     },
      {
       "ability": "none",
       "applies_to": "target",
@@ -370,8 +347,6 @@
     "scope": "named",
     "source": "model_v2",
     "targets": [
-     "Banked Coals",
-     "Furnace Guard",
      "Venting Strike"
     ],
     "when": "use"
@@ -395,7 +370,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

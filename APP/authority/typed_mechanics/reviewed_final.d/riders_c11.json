@@ -11,7 +11,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 78,
     "end_line": 78,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "79f05bdcfd2e1d07b70d2f4bb7d66a1abe3946f83d5a3526fd10c2226a3d158d"
    },
    "activation": {
@@ -84,7 +84,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 79,
     "end_line": 79,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "59904cceac2336cd046e968618bed23d16dd5ea010d702bc16904bbd3542c0be"
    },
    "activation": {
@@ -508,8 +508,9 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "5 Resource"
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
      }
     ]
    ],
@@ -1507,66 +1508,50 @@
     "text_sha256": "777c88cb47c40aa3c04027436540c5c2e6751e2b3a5ab4e7236d3fd028b13452"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "model_v2"
+    "economy": "action"
    },
    "header_economy": false,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
-   "range": null,
-   "area": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15,
+    "centered_on_self": false
+   },
    "target": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "obscured": "light",
+     "owner_sees": true
+    }
+   ],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Mist Basin"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "area_size_ft": 15,
-    "area_shape": "sphere",
-    "effects": [],
-    "options": [
-     {
-      "label": "Lightly Obscured",
-      "effects": []
-     },
-     {
-      "label": "Heavily Obscured",
-      "modifier": {
-       "extra_cp": 1
-      },
-      "effects": [
-       {
-        "type": "mist_veil_dense",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:49",
-        "origin": "reviewed"
-       }
-      ]
-     }
-    ]
-   },
    "text_sha256": "777c88cb47c40aa3c04027436540c5c2e6751e2b3a5ab4e7236d3fd028b13452",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wax.wax_rampart_mold_talent": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1617,33 +1602,10 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": [],
-    "options": [
-     {
-      "label": "Half Cover",
-      "effects": [
-       {
-        "type": "wax_rampart",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:79",
-        "origin": "reviewed"
-       }
-      ]
-     },
-     {
-      "label": "Three-Quarters Cover",
-      "effects": [
-       {
-        "type": "wax_rampart",
-        "three_quarters": true,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:79",
-        "origin": "reviewed"
-       }
-      ]
-     }
-    ]
+    "effects": []
    },
    "text_sha256": "cc0d7e5ca0e63535a71d98b55aafed9b7c99be75727494f985bc55ff8b140da5",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.wax.sovereign_tracking_shelter_procession_rites#funeral_candle_shelter": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1742,7 +1704,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 28,
     "end_line": 28,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "8919137741fbdc1eaea218c3c2dc31853f0e6c15a4000b01a94e306c9bb44579"
    },
    "activation": {

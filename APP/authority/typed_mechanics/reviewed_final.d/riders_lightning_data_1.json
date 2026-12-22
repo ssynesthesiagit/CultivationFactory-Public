@@ -3,22 +3,7 @@
  "mechanics": {
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#talisman_burnout": {
    "text_sha256": "d8d3b3e56cd177da50fa9567a58b6b541de5579371ec0296b28804eba334b477",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:80",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "origin": "model",
-     "type": "damage_modifier"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,
@@ -79,22 +64,7 @@
        "type": "disadvantage"
       }
      ],
-     "on_success": [
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:80",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "reaction_denied"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2",
      "type": "save"
     }

@@ -94,7 +94,19 @@
      "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:52",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "flat_by_cl": [
+      [
+       1,
+       10,
+       2
+      ],
+      [
+       11,
+       20,
+       3
+      ]
+     ]
     },
     {
      "type": "movement",

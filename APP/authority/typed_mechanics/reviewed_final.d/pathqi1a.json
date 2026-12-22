@@ -16,29 +16,6 @@
      "ability": "none",
      "applies_to": "self",
      "condition": "none",
-     "damage_types": [
-      "force"
-     ],
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 4,
-      "count_formula": null,
-      "sides": 10
-     },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1733",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "damage"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
      "damage_types": [],
      "distance_ft": 0,
      "duration": "special",
@@ -49,34 +26,6 @@
      "origin": "model_v2",
      "roll_target": null,
      "type": "advantage"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 15,
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1733",
-     "flat": -15,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "forced_movement"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1733",
-     "flat": 2,
-     "formula": "none",
-     "on": "Qi",
-     "origin": "model",
-     "type": "spend_resource"
     }
    ],
    "activation": {
@@ -111,54 +60,21 @@
    "options": [
     {
      "label": "Turn the Bitter Current",
-     "effects": [
-      {
-       "type": "advantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "the repeated saving throw",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
-       "origin": "model_options",
-       "roll_target": null
-      }
-     ]
+     "effects": []
     },
     {
      "label": "Settle the Heart",
      "effects": [
       {
-       "type": "condition",
+       "type": "end_effect",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "charmed",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
-       "origin": "model_options"
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "frightened",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
-       "origin": "model_options"
+       "conditions": [
+        "charmed",
+        "frightened"
+       ],
+       "select": "any",
+       "choose_instance": true,
+       "on_success": "end"
       }
      ]
     },
@@ -189,7 +105,7 @@
      ]
     },
     {
-     "label": "Recenter the Step",
+     "label": "Recenter the Step: Reduce Forced Movement",
      "effects": [
       {
        "type": "forced_movement",
@@ -204,6 +120,20 @@
        "duration": "instant",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
        "origin": "model_options"
+      }
+     ]
+    },
+    {
+     "label": "Recenter the Step: Stand and Move",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "prone"
+       ],
+       "select": "any",
+       "count": "all"
       },
       {
        "type": "movement",
@@ -217,7 +147,8 @@
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
-       "origin": "model_options"
+       "origin": "model_options",
+       "no_opportunity_attacks": true
       }
      ]
     },
@@ -225,69 +156,23 @@
      "label": "Clear the Senses",
      "effects": [
       {
-       "type": "remove_condition",
+       "type": "end_effect",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "blinded",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "one_round",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
-       "origin": "model_options",
-       "was": "condition"
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "deafened",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "one_round",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
-       "origin": "model_options"
-      },
-      {
-       "type": "advantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "the next relevant save or check",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
-       "origin": "model_options",
-       "roll_target": null
+       "conditions": [
+        "blinded",
+        "deafened"
+       ],
+       "select": "any",
+       "choose_instance": true,
+       "on_success": "suppress",
+       "success_rounds": 1,
+       "until": "holder"
       }
      ]
     },
     {
      "label": "Open the Constricted Meridian",
-     "effects": [
-      {
-       "type": "spend_resource",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "pb",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
-       "origin": "model_options"
-      }
-     ]
+     "effects": []
     }
    ],
    "effects": [
@@ -385,73 +270,6 @@
      "origin": "model_v2",
      "roll_target": null,
      "type": "advantage"
-    },
-    {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 5,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2969",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "movement"
-    },
-    {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2969",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "origin": "model_v2",
-     "type": "temp_hp"
-    },
-    {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2969",
-     "flat": 0,
-     "formula": "none",
-     "on": "its next Perception check",
-     "origin": "model_v2",
-     "roll_target": {
-      "checks": [
-       "Perception"
-      ],
-      "kind": "check",
-      "preview": {
-       "group": "its next perception check",
-       "kind": "check"
-      }
-     },
-     "type": "advantage",
-     "expires_on": "START_OF_TARGET_NEXT_TURN"
-    },
-    {
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2969",
-     "on": "Initiative, ignore that Disadvantage",
-     "origin": "parser",
-     "roll_target": null,
-     "type": "disadvantage"
-    },
-    {
-     "dice": null,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2969",
-     "formula": "text:pb, draw or stow one weapon/shield/implement, stand from prone, move its domain armament 10 feet, or gain advantage on its next perception check before its next turn",
-     "origin": "parser",
-     "type": "temp_hp"
     }
    ],
    "activation": {
@@ -482,7 +300,78 @@
     "concentration": false,
     "kind": "instant"
    },
-   "requires_hearing": true
+   "requires_hearing": true,
+   "options": [
+    {
+     "label": "Move 5 Feet",
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "ally",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 5,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2969",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "movement",
+       "no_opportunity_attacks": true
+      }
+     ]
+    },
+    {
+     "label": "Temporary Hit Points",
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "ally",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "special",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2969",
+       "flat": 0,
+       "formula": "pb",
+       "on": "",
+       "origin": "model_v2",
+       "type": "temp_hp"
+      }
+     ]
+    },
+    {
+     "label": "Advantage on Perception",
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "ally",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2969",
+       "flat": 0,
+       "formula": "none",
+       "on": "its next Perception check",
+       "origin": "model_v2",
+       "roll_target": {
+        "checks": [
+         "Perception"
+        ],
+        "kind": "check",
+        "preview": {
+         "group": "its next perception check",
+         "kind": "check"
+        }
+       },
+       "type": "advantage",
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.spear_meridian_cultivator.feature.spear_conduction": {
    "text_sha256": "41b2743e874c447e6249d2e8bc898ae27710bcd400b8a713afaa6956cfca1856",
@@ -546,42 +435,58 @@
        "on": "",
        "origin": "model_v2",
        "type": "speed"
-      },
-      {
-       "condition": "reaction_denied",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3821",
-       "origin": "parser",
-       "type": "condition"
       }
      ],
      "on_success": [
       {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3821",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "reaction_denied"
-      },
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": -5,
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3821",
-       "flat": -5,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "speed"
+       "type": "choose_effects",
+       "name": "Piercing the Circulation",
+       "result": "successful Constitution saving throw",
+       "count": 1,
+       "options": [
+        {
+         "label": "It cannot take Reactions until the start of its next turn",
+         "effects": [
+          {
+           "ability": "none",
+           "applies_to": "target",
+           "condition": "none",
+           "damage_types": [],
+           "distance_ft": 0,
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3821",
+           "flat": 0,
+           "formula": "none",
+           "on": "",
+           "origin": "model_v2",
+           "type": "reaction_denied"
+          }
+         ]
+        },
+        {
+         "label": "Reduce its Speed by 5 feet until the start of your next turn",
+         "effects": [
+          {
+           "ability": "none",
+           "applies_to": "target",
+           "condition": "none",
+           "damage_types": [],
+           "distance_ft": -5,
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3821",
+           "flat": -5,
+           "formula": "none",
+           "on": "",
+           "origin": "model_v2",
+           "type": "speed"
+          }
+         ]
+        },
+        {
+         "label": "Reveal its Cultivation Points: above half, at or below half, or 0",
+         "effects": []
+        }
+       ]
       }
      ],
      "origin": "model_v2",
@@ -618,10 +523,30 @@
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3942",
      "on_hit": [
       {
-       "condition": "reaction_denied",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3942",
-       "origin": "parser",
-       "type": "condition"
+       "type": "if_marked",
+       "mark": "Meridian Gate",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "piercing",
+          "force"
+         ],
+         "duration": "instant"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ]
       },
       {
        "ability": "con",
@@ -636,13 +561,6 @@
      "on_miss": [],
      "origin": "structure",
      "type": "attack"
-    },
-    {
-     "amount": null,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3942",
-     "halved": true,
-     "origin": "parser",
-     "type": "speed"
     }
    ],
    "activation": {
@@ -689,22 +607,7 @@
     },
     {
      "label": "Reduce Forced Movement",
-     "effects": [
-      {
-       "type": "forced_movement",
-       "applies_to": "ally",
-       "flat": -10,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 10,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:4349",
-       "origin": "model_options"
-      }
-     ]
+     "effects": []
     },
     {
      "label": "Advantage against being knocked Prone, Grappled, or Restrained",
@@ -1056,20 +959,6 @@
      "type": "movement"
     },
     {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 10,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7847",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "movement"
-    },
-    {
      "applies_to": "target",
      "duration": {
       "kind": "until_removed"
@@ -1123,21 +1012,6 @@
      "origin": "parser",
      "roll_target": null,
      "type": "advantage"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8177",
-     "flat": 0,
-     "formula": "none",
-     "on": "its saving throw",
-     "origin": "model",
-     "roll_target": null,
-     "type": "advantage"
     }
    ],
    "activation": {
@@ -1167,88 +1041,10 @@
     {
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [
-        "force"
-       ],
-       "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 4,
-        "count_formula": null,
-        "sides": 10
-       },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8458",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model",
-       "type": "damage"
-      },
-      {
-       "condition": "restrained",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8458",
-       "origin": "parser",
-       "repeat_save": {
-        "ability": "CHA",
-        "when": "end"
-       },
-       "type": "condition"
-      },
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "incapacitated",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8458",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model",
-       "repeat_save": {
-        "ability": "CHA",
-        "when": "end"
-       },
-       "type": "condition"
-      }
-     ],
+     "on_fail": [],
      "on_success": [],
      "origin": "model_v2",
      "type": "save"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8458",
-     "flat": 0,
-     "formula": "none",
-     "on": "the Charisma save",
-     "origin": "model",
-     "roll_target": {
-      "abilities": [
-       "CHA"
-      ],
-      "against": [],
-      "kind": "save",
-      "next": false,
-      "preview": {
-       "group": "the charisma save",
-       "kind": "save"
-      }
-     },
-     "type": "advantage"
     }
    ],
    "activation": {
@@ -1328,109 +1124,7 @@
      }
     ]
    ],
-   "effects": [
-    {
-     "type": "condition",
-     "condition": "reaction_denied",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
-     "origin": "parser"
-    },
-    {
-     "type": "temp_hp",
-     "dice": {
-      "count": 3,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
-     "origin": "parser"
-    },
-    {
-     "type": "damage",
-     "applies_to": "enemies_in_area",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "fire"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "the first time it enters during a turn",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
-     "origin": "model"
-    },
-    {
-     "type": "ac_bonus",
-     "applies_to": "target",
-     "flat": 2,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
-     "origin": "model"
-    },
-    {
-     "type": "advantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "being Disarmed",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
-     "origin": "model",
-     "roll_target": null
-    },
-    {
-     "type": "forced_movement",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 15,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
-     "origin": "model"
-    },
-    {
-     "type": "damage",
-     "applies_to": "target",
-     "dice": {
-      "count": 3,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "fire"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -1441,64 +1135,154 @@
     "limit": "once_per_turn",
     "group": "",
     "precondition": "",
-    "effects": [
+    "options": [
      {
-      "type": "reaction_denied",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
-      "origin": "model_v2"
-     },
-     {
-      "type": "zone",
-      "applies_to": "creatures_in_area",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [
-       "fire"
+      "label": "Wood Feeds Fire",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "fire"
+        ],
+        "duration": "instant"
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
+        "origin": "model_v2",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       }
       ],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 10,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
-      "origin": "model_v2"
+      "modifier": {
+       "when": "hit"
+      }
      },
      {
-      "type": "ac_bonus",
-      "applies_to": "ally",
-      "flat": 2,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
-      "origin": "model_v2"
+      "label": "Fire Creates Earth",
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "distance_ft": 10,
+        "difficult": "hostile",
+        "duration": "until_start_of_your_next_turn",
+        "triggers": [
+         {
+          "on": [
+           "enter"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "formula": "pb",
+            "damage_types": [
+             "fire"
+            ],
+            "duration": "instant"
+           }
+          ]
+         }
+        ]
+       }
+      ]
      },
      {
-      "type": "movement",
-      "applies_to": "ally",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 15,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
-      "origin": "model_v2"
+      "label": "Earth Bears Metal",
+      "effects": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "ally",
+        "flat": 2,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
+        "origin": "model_v2"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "ally",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "being Disarmed",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
+        "origin": "model",
+        "roll_target": null
+       }
+      ]
+     },
+     {
+      "label": "Metal Gathers Water",
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "ally",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 15,
+        "on": "",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:79",
+        "origin": "model_v2",
+        "no_opportunity_attacks": true
+       }
+      ]
+     },
+     {
+      "label": "Water Nourishes Wood: Heal",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "ally",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "formula": "key_ability_modifier"
+       }
+      ]
+     },
+     {
+      "label": "Water Nourishes Wood: Temporary Hit Points",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "ally",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "formula": "key_ability_modifier"
+       }
+      ]
      }
     ]
    },
@@ -1535,28 +1319,6 @@
      "origin": "parser"
     },
     {
-     "type": "extra_damage",
-     "applies_to": "target",
-     "dice": {
-      "count": 3,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:506",
-     "origin": "model",
-     "on_hit_bonus": null
-    },
-    {
      "type": "zone",
      "applies_to": "self",
      "flat": 0,
@@ -1583,30 +1345,6 @@
      "duration": "instant",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:506",
      "origin": "model"
-    },
-    {
-     "roll_target": {
-      "kind": "save"
-     },
-     "type": "attack_modifier",
-     "applies_to": "target",
-     "dice": {
-      "count": 1,
-      "count_formula": null,
-      "sides": 4,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "the first saving throw made against the technique",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:506",
-     "origin": "reviewed"
     }
    ],
    "modifier": {
@@ -1621,6 +1359,33 @@
     "precondition": "",
     "effects": [],
     "options": [
+     {
+      "label": "Empower",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:506",
+        "origin": "model",
+        "on_hit_bonus": null
+       }
+      ]
+     },
      {
       "label": "Widen",
       "effects": [
@@ -1666,7 +1431,7 @@
         "type": "temp_hp",
         "applies_to": "ally",
         "flat": 0,
-        "formula": "pb",
+        "formula": "double_pb",
         "damage_types": [],
         "ability": "none",
         "condition": "none",
@@ -1708,55 +1473,11 @@
      }
     ]
    ],
-   "effects": [
-    {
-     "type": "condition",
-     "condition": "reaction_denied",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2630",
-     "origin": "parser"
-    }
-   ],
+   "effects": [],
    "options": [
     {
      "label": "Emergency Clarity",
-     "effects": [
-      {
-       "type": "advantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "saving throw against Charmed, Frightened, Poisoned, Prone, or forced movement",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2630",
-       "origin": "model_options",
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [
-         "charmed",
-         "forced_movement",
-         "frightened",
-         "poisoned",
-         "prone"
-        ],
-        "abilities": [],
-        "preview": {
-         "kind": "save",
-         "group": "saving throw against charmed, frightened, poisoned, prone, or forced movement"
-        }
-       }
-      },
-      {
-       "type": "condition",
-       "condition": "reaction_denied",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2630",
-       "origin": "parser"
-      }
-     ]
+     "effects": []
     },
     {
      "label": "Emergency Passage",
@@ -1774,12 +1495,6 @@
        "duration": "instant",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2630",
        "origin": "model_options"
-      },
-      {
-       "type": "condition",
-       "condition": "reaction_denied",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2630",
-       "origin": "parser"
       }
      ]
     },
@@ -1818,12 +1533,6 @@
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2630",
        "origin": "model_options"
-      },
-      {
-       "type": "condition",
-       "condition": "reaction_denied",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2630",
-       "origin": "parser"
       }
      ]
     },
@@ -1965,21 +1674,6 @@
       }
      ],
      "origin": "model_v2"
-    },
-    {
-     "type": "attack_modifier",
-     "applies_to": "self",
-     "flat": 5,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3891",
-     "origin": "model_v2",
-     "roll_target": null
     }
    ],
    "modifier": {
@@ -2067,6 +1761,14 @@
          8
         ]
        ]
+      },
+      {
+       "type": "mark",
+       "mark": "Anvil Fracture",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5470",
+       "origin": "model",
+       "was": "gain_resource"
       }
      ],
      "on_success": [
@@ -2110,38 +1812,6 @@
       }
      ],
      "origin": "model_v2"
-    },
-    {
-     "type": "resistance",
-     "damage_types": [
-      "bludgeoning",
-      "force"
-     ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5470",
-     "origin": "parser"
-    },
-    {
-     "type": "mark",
-     "mark": "Anvil Fracture",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5470",
-     "origin": "model",
-     "was": "gain_resource"
-    },
-    {
-     "type": "attack_modifier",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5470",
-     "origin": "model",
-     "roll_target": null
     }
    ],
    "modifier": {
@@ -2171,75 +1841,7 @@
   },
   "tianxia.subpath.qi.five_elements_cultivator.feature.perfect_cycle": {
    "text_sha256": "dfbfea95d838bc3f7ac4b1aa5da57be8bccc845bace4f71a0a9c26203bee0f91",
-   "effects": [
-    {
-     "type": "temp_hp",
-     "dice": null,
-     "formula": "pb",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:109",
-     "origin": "parser"
-    },
-    {
-     "type": "movement",
-     "mode": "move",
-     "distance_ft": 10,
-     "no_opportunity_attacks": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:109",
-     "origin": "parser"
-    },
-    {
-     "type": "condition",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "prone",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:109",
-     "origin": "model"
-    },
-    {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:109",
-     "origin": "model"
-    },
-    {
-     "type": "extra_damage",
-     "applies_to": "target",
-     "dice": {
-      "count": 1,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "fire"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:109",
-     "origin": "reviewed",
-     "on_hit_bonus": null
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -2252,20 +1854,60 @@
     "limit": "once_per_turn",
     "group": "",
     "precondition": "",
-    "effects": [
+    "options": [
      {
-      "type": "movement",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 10,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:109",
-      "origin": "model_v2"
+      "label": "Arrive at Wood",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "dice": null,
+        "formula": "pb",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:109",
+        "origin": "parser",
+        "applies_to": "self"
+       }
+      ]
+     },
+     {
+      "label": "Arrive at Fire",
+      "effects": []
+     },
+     {
+      "label": "Arrive at Earth",
+      "effects": []
+     },
+     {
+      "label": "Arrive at Metal",
+      "effects": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "self",
+        "flat": 1,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:109",
+        "origin": "model"
+       }
+      ]
+     },
+     {
+      "label": "Arrive at Water",
+      "effects": [
+       {
+        "type": "movement",
+        "mode": "move",
+        "distance_ft": 10,
+        "no_opportunity_attacks": true,
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:109",
+        "origin": "parser",
+        "applies_to": "self"
+       }
+      ]
      }
     ]
    },
@@ -2602,7 +2244,7 @@
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "cultivation_melee",
+     "attack_kind": "cultivation_ranged",
      "count": 1,
      "on_hit": [
       {
@@ -2656,6 +2298,100 @@
          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
          "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
+       ],
+       "on_fail": [
+        {
+         "type": "choose_effects",
+         "name": "Heaven-Sundering Arrow",
+         "result": "failed Constitution saving throw",
+         "count": 1,
+         "options": [
+          {
+           "label": "Knock it Prone and push it 30 feet",
+           "effects": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "prone",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
+             "origin": "model_options"
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 30,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
+             "origin": "model_options",
+             "direction": "away"
+            }
+           ]
+          },
+          {
+           "label": "Speed 0 until the end of your next turn",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "becomes": 0,
+             "duration": "until_end_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "No Reactions until the end of your next turn",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_end_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "No healing or Temporary Hit Points until the end of your next turn",
+           "effects": [
+            {
+             "type": "ongoing",
+             "condition": "no_temp_hp",
+             "applies_to": "target",
+             "duration": "until_end_of_your_next_turn",
+             "rule": {
+              "healing_denied": true
+             }
+            }
+           ]
+          },
+          {
+           "label": "Disadvantage on its next saving throw before the end of your next turn",
+           "effects": [
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "its next saving throw",
+             "duration": "until_end_of_your_next_turn",
+             "roll_target": {
+              "kind": "save",
+              "next": true
+             }
+            }
+           ]
+          }
+         ]
+        }
        ]
       }
      ],
@@ -2664,270 +2400,7 @@
      "origin": "structure"
     }
    ],
-   "options": [
-    {
-     "label": "Knock Prone and Push",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 10,
-          "count_formula": null,
-          "sides": 10,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "force"
-         ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-         "origin": "reviewed",
-         "on_hit_bonus": null
-        },
-        {
-         "type": "save",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "con",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-         "on_success": [
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
-          }
-         ]
-        },
-        {
-         "type": "condition",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "prone",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-         "origin": "model_options"
-        },
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 30,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-         "origin": "model_options",
-         "direction": "away"
-        }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-       "origin": "structure"
-      }
-     ]
-    },
-    {
-     "label": "No Reactions",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 10,
-          "count_formula": null,
-          "sides": 10,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "force"
-         ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-         "origin": "reviewed",
-         "on_hit_bonus": null
-        },
-        {
-         "type": "save",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "con",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-         "on_success": [
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
-          }
-         ]
-        },
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "one_round",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-         "origin": "model_options"
-        }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-       "origin": "structure"
-      }
-     ]
-    },
-    {
-     "label": "Disadvantage on Save",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 10,
-          "count_formula": null,
-          "sides": 10,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "force"
-         ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-         "origin": "reviewed",
-         "on_hit_bonus": null
-        },
-        {
-         "type": "save",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "con",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-         "on_success": [
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
-          }
-         ]
-        },
-        {
-         "type": "disadvantage",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "its next saving throw",
-         "duration": "one_round",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-         "origin": "model_options",
-         "roll_target": null
-        }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-       "origin": "structure"
-      }
-     ]
-    }
-   ],
+   "options": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -3107,39 +2580,56 @@
        "group": "saving throws against charmed, frightened, possession, dream effects, altered memory, poison, disease, and supernatural emotional manipulation"
       }
      }
-    },
-    {
-     "type": "healing",
-     "applies_to": "target",
-     "dice": {
-      "count": 4,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2163",
-     "origin": "reviewed"
-    },
-    {
-     "type": "healing",
-     "applies_to": "target",
-     "dice": {
-      "count": 2,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "none",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2163",
-     "origin": "reviewed"
     }
    ],
    "options": [
+    {
+     "label": "Restore Hit Points",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "ally",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "saving throws against Charmed, Frightened, possession, Dream effects, altered memory, poison, disease, and supernatural emotional manipulation",
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2163",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "against": [
+         "charmed",
+         "frightened",
+         "poisoned"
+        ],
+        "abilities": [],
+        "preview": {
+         "kind": "save",
+         "group": "saving throws against charmed, frightened, possession, dream effects, altered memory, poison, disease, and supernatural emotional manipulation"
+        }
+       }
+      },
+      {
+       "type": "healing",
+       "applies_to": "ally",
+       "dice": {
+        "count": 4,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2163",
+       "origin": "reviewed"
+      }
+     ]
+    },
     {
      "label": "Regain Cultivation Points",
      "effects": [
@@ -3309,52 +2799,6 @@
        "origin": "model_options"
       }
      ]
-    },
-    {
-     "label": "Regain 2 Cultivation Points",
-     "effects": [
-      {
-       "type": "advantage",
-       "applies_to": "ally",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "saving throws against Charmed, Frightened, possession, Dream effects, altered memory, poison, disease, and supernatural emotional manipulation",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2163",
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [
-         "charmed",
-         "frightened",
-         "poisoned"
-        ],
-        "abilities": [],
-        "preview": {
-         "kind": "save",
-         "group": "saving throws against charmed, frightened, possession, dream effects, altered memory, poison, disease, and supernatural emotional manipulation"
-        }
-       }
-      },
-      {
-       "type": "gain_resource",
-       "applies_to": "ally",
-       "flat": 2,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2163",
-       "origin": "model_options"
-      }
-     ]
     }
    ],
    "activation": {
@@ -3386,104 +2830,7 @@
   },
   "tianxia.subpath.qi.harvest_cultivator.feature.three_foundational_seeds": {
    "text_sha256": "aef619559003fb72fca91c2049021ec4157aa1d5584f4cc008eb8915eef15b25",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "count_formula": null,
-        "sides": 6,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "piercing"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2384",
-       "origin": "reviewed",
-       "dice_by_cl": [
-        [
-         1,
-         10,
-         1,
-         6
-        ],
-        [
-         11,
-         16,
-         2,
-         6
-        ],
-        [
-         17,
-         20,
-         3,
-         6
-        ]
-       ]
-      },
-      {
-       "type": "mark",
-       "mark": "Spirit Seed",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_removed"
-       },
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2384",
-       "origin": "structure"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "model_v2"
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2384",
-     "origin": "model_v2"
-    },
-    {
-     "type": "movement",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2384",
-     "origin": "model_v2",
-     "deferred": true
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "modifies": null,
@@ -3507,41 +2854,153 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 10,
+    "centered_on_self": false
+   },
+   "options": [
+    {
+     "label": "Blossom Seed",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 10,
+       "duration": "one_minute",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "ally",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb"
+          }
+         ],
+         "per_round": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Thorn Seed",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 10,
+       "duration": "one_minute",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "count_formula": null,
+              "sides": 6,
+              "bonus": null,
+              "bonus_formula": null
+             },
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [
+              "piercing"
+             ],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2384",
+             "origin": "reviewed",
+             "dice_by_cl": [
+              [
+               1,
+               10,
+               1,
+               6
+              ],
+              [
+               11,
+               16,
+               2,
+               6
+              ],
+              [
+               17,
+               20,
+               3,
+               6
+              ]
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "origin": "model_v2"
+            }
+           ],
+           "origin": "model_v2",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Water-Reed Seed",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 10,
+       "duration": "one_minute",
+       "triggers": [
+        {
+         "on": [
+          "enter"
+         ],
+         "who": "ally",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "duration": "instant",
+           "no_opportunity_attacks": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.harvest_cultivator.feature.accelerated_growth": {
    "text_sha256": "c927f694982c5819a49af99d450e7609cdfdad2bdb347954e1b6e15c6676ce5e",
-   "effects": [
-    {
-     "type": "advantage",
-     "on": "its next saving throw before the start of your next turn",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2431",
-     "origin": "parser",
-     "roll_target": null
-    },
-    {
-     "type": "extra_damage",
-     "applies_to": "target",
-     "dice": {
-      "count": 1,
-      "count_formula": null,
-      "sides": 6,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2431",
-     "origin": "reviewed",
-     "on_hit_bonus": null
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -3554,8 +3013,37 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "add_range_ft": 30,
-    "effects": []
+    "effects": [],
+    "options": [
+     {
+      "label": "Violent Germination",
+      "effects": []
+     },
+     {
+      "label": "Protective Bloom",
+      "effects": [
+       {
+        "type": "advantage",
+        "on": "its next saving throw before the start of your next turn",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2431",
+        "origin": "parser",
+        "roll_target": {
+         "kind": "save",
+         "next": true
+        },
+        "applies_to": "ally",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "Swift Germination",
+      "effects": [],
+      "modifier": {
+       "add_range_ft": 30
+      }
+     }
+    ]
    },
    "activation": {
     "economy": "passive",
@@ -3657,20 +3145,6 @@
      "roll_target": null
     },
     {
-     "type": "movement",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3162",
-     "origin": "model"
-    },
-    {
      "type": "damage_modifier",
      "applies_to": "target",
      "dice": {
@@ -3769,26 +3243,6 @@
          8
         ]
        ]
-      },
-      {
-       "type": "condition",
-       "condition": "prone",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:4298",
-       "origin": "parser"
-      },
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 5,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:4298",
-       "origin": "model"
       }
      ],
      "on_miss": [],
@@ -4094,50 +3548,144 @@
       "origin": "model_v2",
       "on_fail": [
        {
-        "type": "condition",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "prone",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5062",
-        "origin": "model_v2"
-       },
-       {
-        "type": "forced_movement",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 15,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5062",
-        "origin": "model_v2",
-        "direction": "away_center"
-       },
-       {
-        "type": "reaction_denied",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5062",
-        "origin": "model_v2"
+        "type": "choose_effects",
+        "name": "Break the Guard",
+        "result": "failed Strength saving throw",
+        "count": 1,
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5096",
+        "origin": "reviewed",
+        "options": [
+         {
+          "label": "Knock it Prone",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "prone",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant",
+            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5096",
+            "origin": "reviewed"
+           }
+          ]
+         },
+         {
+          "label": "Push it 15 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 15,
+            "on": "",
+            "duration": "instant",
+            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5096",
+            "origin": "reviewed",
+            "direction": "away_center"
+           }
+          ]
+         },
+         {
+          "label": "It cannot take Reactions until the start of its next turn",
+          "effects": [
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "until_start_of_next_turn",
+            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5096",
+            "origin": "reviewed"
+           }
+          ]
+         },
+         {
+          "label": "Reduce the AC bonus of its shield by 2 until the start of your next turn",
+          "effects": [
+           {
+            "type": "ac_bonus",
+            "applies_to": "target",
+            "flat": -2,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "until_start_of_your_next_turn",
+            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5096",
+            "origin": "reviewed"
+           }
+          ]
+         }
+        ]
        }
       ],
-      "on_success": []
+      "on_success": [
+       {
+        "type": "choose_effects",
+        "name": "Break the Guard",
+        "result": "successful Strength saving throw",
+        "count": 1,
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5096",
+        "origin": "reviewed",
+        "options": [
+         {
+          "label": "Push it 5 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 5,
+            "on": "",
+            "duration": "instant",
+            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5096",
+            "origin": "reviewed",
+            "direction": "away_center"
+           }
+          ]
+         },
+         {
+          "label": "It cannot take Reactions until the start of its next turn",
+          "effects": [
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "until_start_of_next_turn",
+            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5096",
+            "origin": "reviewed"
+           }
+          ]
+         }
+        ]
+       }
+      ]
      }
     ]
    },
@@ -4393,58 +3941,68 @@
      "origin": "model_v2"
     },
     {
-     "type": "save",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "dex",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5217",
-     "origin": "model_v2",
-     "on_fail": [
+     "type": "extra_targets",
+     "count": "any",
+     "who": "hostile",
+     "sight": false,
+     "range_ft": 60,
+     "within_ft_of_first": 10,
+     "effects": [
       {
-       "type": "damage",
+       "type": "save",
        "applies_to": "target",
-       "dice": {
-        "count": 3,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
        "flat": 0,
        "formula": "none",
-       "damage_types": [
-        "force"
-       ],
-       "ability": "none",
+       "damage_types": [],
+       "ability": "dex",
        "condition": "none",
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5217",
-       "origin": "reviewed"
-      },
-      {
-       "type": "condition",
-       "applies_to": "creatures_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "prone",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5217",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "force"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5217",
+         "origin": "reviewed"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "prone",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5217",
+         "origin": "model_v2"
+        }
+       ],
+       "on_success": []
       }
-     ],
-     "on_success": []
+     ]
     }
    ],
    "activation": {
@@ -4528,7 +4086,7 @@
       },
       {
        "type": "reaction_denied",
-       "applies_to": "creatures_in_area",
+       "applies_to": "target",
        "flat": 0,
        "formula": "none",
        "damage_types": [],
@@ -4536,23 +4094,10 @@
        "condition": "none",
        "distance_ft": 0,
        "on": "",
-       "duration": "until_end_of_turn",
+       "duration": "until_end_of_next_turn",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5287",
-       "origin": "model_v2"
-      },
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 5,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5287",
-       "origin": "model"
+       "origin": "model_v2",
+       "expires_on": "END_OF_TARGET_NEXT_TURN"
       }
      ],
      "on_success": [
@@ -4705,6 +4250,31 @@
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5537",
        "origin": "model_v2",
        "direction": "away_center"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Hammer the Opening",
+       "result": "failed Dexterity saving throw",
+       "count": 1,
+       "options": [
+        {
+         "label": "Spend 1 Qi: one Anvil Fracture",
+         "effects": [
+          {
+           "type": "spend_resource",
+           "applies_to": "self",
+           "flat": 1,
+           "duration": "instant"
+          },
+          {
+           "type": "mark",
+           "mark": "Anvil Fracture",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ],
+       "allow_decline": true
       }
      ],
      "on_success": [
@@ -4744,13 +4314,6 @@
      "origin": "model_v2"
     },
     {
-     "type": "disadvantage",
-     "on": "its first saving throw against each Earthshaking Blow activation",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5537",
-     "origin": "parser",
-     "roll_target": null
-    },
-    {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "flat": 0,
@@ -4763,14 +4326,6 @@
      "duration": "special",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5537",
      "origin": "model"
-    },
-    {
-     "type": "spend_mark",
-     "mark": "Anvil Fracture",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5537",
-     "origin": "model",
-     "was": "spend_resource"
     }
    ],
    "activation": {
@@ -4883,20 +4438,6 @@
       }
      ],
      "origin": "model_v2"
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5677",
-     "origin": "model"
     }
    ],
    "activation": {
@@ -5066,47 +4607,6 @@
      "on_hit": [],
      "on_miss": [],
      "origin": "model_v2"
-    },
-    {
-     "type": "disadvantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "checks and saving throws made to Disarm either saber or forcibly move one away from it",
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6187",
-     "origin": "model_v2",
-     "roll_target": {
-      "kind": null,
-      "inside": {
-       "exclude": true
-      }
-     }
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "target",
-     "dice": {
-      "count": 2,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "the triggering damage",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6187",
-     "origin": "reviewed"
     }
    ],
    "modifier": {
@@ -5155,65 +4655,59 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "count_formula": null,
-        "sides": 6,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "poison"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6638",
-       "origin": "reviewed",
-       "dice_by_cl": [
-        [
-         1,
-         10,
-         1,
-         6
-        ],
-        [
-         11,
-         16,
-         2,
-         6
-        ],
-        [
-         17,
-         20,
-         3,
-         6
-        ]
-       ]
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
+       "type": "ongoing",
        "condition": "poisoned",
-       "distance_ft": 0,
-       "on": "",
+       "applies_to": "target",
        "duration": "one_minute",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6638",
-       "origin": "model_v2",
        "repeat_save": {
         "ability": "CON",
         "when": "end"
-       }
+       },
+       "turn_start_effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 6,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "poison"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6638",
+         "origin": "reviewed",
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           1,
+           6
+          ],
+          [
+           11,
+           16,
+           2,
+           6
+          ],
+          [
+           17,
+           20,
+           3,
+           6
+          ]
+         ]
+        }
+       ]
       }
      ],
      "on_success": [
@@ -5276,18 +4770,113 @@
     "precondition": "",
     "effects": [
      {
-      "type": "condition",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "poisoned",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "one_minute",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6638",
-      "origin": "model_v2"
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "ongoing",
+        "condition": "poisoned",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        },
+        "turn_start_effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "count_formula": null,
+           "sides": 6,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "poison"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6638",
+          "origin": "reviewed",
+          "dice_by_cl": [
+           [
+            1,
+            10,
+            1,
+            6
+           ],
+           [
+            11,
+            16,
+            2,
+            6
+           ],
+           [
+            17,
+            20,
+            3,
+            6
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 6,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "poison"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6638",
+        "origin": "reviewed",
+        "dice_by_cl": [
+         [
+          1,
+          10,
+          1,
+          6
+         ],
+         [
+          11,
+          16,
+          2,
+          6
+         ],
+         [
+          17,
+          20,
+          3,
+          6
+         ]
+        ]
+       }
+      ],
+      "origin": "model_v2",
+      "applies_to": "target"
      }
     ]
    },
@@ -5338,23 +4927,7 @@
        "origin": "reviewed"
       }
      ],
-     "on_success": [
-      {
-       "type": "unmaking_max_hp_loss",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6686",
-       "origin": "reviewed"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -5397,84 +4970,7 @@
   },
   "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.art_rotation": {
    "text_sha256": "a4ab71eadb0d577c6e7393aa2edba99703e69143e307b4ea26391cbc87794064",
-   "effects": [
-    {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 5,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7309",
-       "origin": "model_v2"
-      }
-     ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7309",
-     "origin": "structure"
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7309",
-     "origin": "model_v2"
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7309",
-     "origin": "model_v2"
-    },
-    {
-     "type": "roll_modifier",
-     "applies_to": "self",
-     "roll": "attack",
-     "amount": 1,
-     "consume": "next",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7309",
-     "origin": "model_v2"
-    },
-    {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": -1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7309",
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "effects": [],
     "group": "Rotation Benefit",
@@ -5485,7 +4981,71 @@
     "scope": "any_aspect_technique",
     "source": "model_v2",
     "targets": [],
-    "when": "use"
+    "when": "use",
+    "options": [
+     {
+      "label": "Adaptive Guard",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "flat": 0,
+        "formula": "pb",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "special",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7309",
+        "origin": "model_v2"
+       }
+      ]
+     },
+     {
+      "label": "Shifting Step",
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 5,
+        "on": "",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7309",
+        "origin": "model_v2",
+        "no_opportunity_attacks": true
+       }
+      ]
+     },
+     {
+      "label": "Focused Meridian",
+      "effects": [
+       {
+        "type": "roll_modifier",
+        "applies_to": "self",
+        "roll": "attack",
+        "amount": 1,
+        "consume": "next",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7309",
+        "origin": "model_v2"
+       }
+      ]
+     },
+     {
+      "label": "Redirected Force",
+      "effects": []
+     },
+     {
+      "label": "Recovered Pattern",
+      "effects": []
+     }
+    ]
    },
    "activation": {
     "economy": "passive",

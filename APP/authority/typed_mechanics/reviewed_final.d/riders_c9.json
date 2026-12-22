@@ -137,14 +137,6 @@
      "name": "court_of_the_four_winds",
      "duration": "one_minute",
      "ends_if_incapacitated": true,
-     "free_use": [
-      {
-       "of": [
-        "Gather Current"
-       ],
-       "once": "turn"
-      }
-     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:145",
      "applies_to": "self"
     },
@@ -401,11 +393,10 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "an attack that served the spirit's Nature",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:94",
      "choice": "strain",
-     "label": "Reduce Bond Strain by 1, if this attack served {spirit}'s Nature -- choosing this declares it",
+     "label": "Reduce Bond Strain by 1",
      "origin": "reviewed"
     }
    ],

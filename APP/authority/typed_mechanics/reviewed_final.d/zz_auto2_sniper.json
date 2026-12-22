@@ -123,22 +123,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#breath_held_shot": {
-   "effects": [
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:66",
-     "origin": "model"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "cost": [
@@ -170,7 +155,24 @@
       "on": "",
       "on_hit_bonus": null,
       "origin": "model_v2",
-      "type": "extra_damage"
+      "type": "extra_damage",
+      "max_cl": 9
+     },
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:66",
+      "flat": 0,
+      "formula": "double_pb",
+      "on": "",
+      "on_hit_bonus": null,
+      "origin": "model_v2",
+      "type": "extra_damage",
+      "min_cl": 10
      }
     ],
     "extra_cp": 1,
