@@ -113,7 +113,8 @@ def test_manual_answer_reuses_its_engine_without_changing_the_feed(tmp_path, mon
     result = table.act(match_id, candidate, menu["decision_id"], menu["state_version"], after)
     assert result["status"] == "COMMITTED"
     assert counter.loads == 0  # The warmed turn supplies the act, and its committed engine supplies the feed.
-    assert counter.generated == 1
+    # Only the player's own next choices are worked out; ending the turn hands over to a computer.
+    assert counter.generated == (1 if kind == "move" else 0)
 
     fresh = CombatService(ROOT, tmp_path)
     fresh_table = TabletopService(counter.watch(fresh), tmp_path)

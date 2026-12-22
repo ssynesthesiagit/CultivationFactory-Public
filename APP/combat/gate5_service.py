@@ -3631,7 +3631,7 @@ class CombatService:
                                           prepared_candidates=candidates, own_profile=False)
 
     def ai_decision_context(self, session: Gate4PersistentSession, *, progress_guard: bool = False):
-        """Detached complete AI context, shared by ranking, suggestions and Auto.
+        """Complete AI context, shared by ranking, suggestions and Auto: read it, never edit it.
 
         The saved-state fingerprint binds geometry, catalog and journal; control
         modes, viewer and policy bind this projection. Player and observed
@@ -3648,7 +3648,7 @@ class CombatService:
         key = self._state_key(session)
         hit = self._derived_get(key, name) if key is not None else None
         if hit is not None:
-            return hit.model_copy(deep=True)
+            return hit
         from .read_queries import candidate_pass
         with candidate_pass(session.engine):  # one read-only decision pass (re-entrant)
             candidates = self._legal_candidates(session, knowledge_only=True, progress_guard=progress_guard)
@@ -3656,7 +3656,7 @@ class CombatService:
             context = build_decision_context(session.engine, policy, for_ai=True,
                                              prepared_candidates=candidates, known_actors=known)
         if key is not None:
-            self._derived_put(key, name, context.model_copy(deep=True))
+            self._derived_put(key, name, context)
         return context
 
     def menu_ranking_context(self, session: Gate4PersistentSession):

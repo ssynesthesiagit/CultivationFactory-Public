@@ -188,9 +188,7 @@ def test_flier_uses_lowest_safe_attacking_height_then_fires_and_reloads(monkeypa
 def test_unconstrained_flier_prefers_the_lowest_useful_attacking_height(monkeypatch, tmp_path):
     # The ordinary-reach case above spends the entire allowance on the minimal
     # escape, so it cannot tell "lowest useful height" from "highest affordable
-    # height". Here the flier keeps its whole Fly-30 allowance: every altitude
-    # from the minimum escape up to +30 ft is an equally safe attacking
-    # position, and only a real preference keeps it at the lowest one.
+    # height". Here the flier keeps its whole Fly-30 allowance and still stops at the lowest one.
     foes = {f"{FOE}_{dx}_{dy}": {"x": 5 + dx, "y": 4 + dy}
             for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx, dy) != (0, 0)}
     service, session = _fight(tmp_path, foes=foes, foe_kit=AXE_KIT)
@@ -209,9 +207,12 @@ def test_unconstrained_flier_prefers_the_lowest_useful_attacking_height(monkeypa
     safe_heights = sorted({c.destination.z for c in context.legal_candidates
                            if c.kind == "MOVE"
                            and c.metadata.get("flight_tactics", {}).get("destination", {}).get("safe_attack")})
-    # Several safe attacking heights are offered: the minimum and higher ones.
-    assert lowest in safe_heights, "The minimal escape height must still allow a safe attack."
-    assert max(safe_heights) > lowest, "Higher safe attacking heights must be offered too."
+    # The computer's search stops at the lowest height out of reach; a person is offered the whole Fly 30.
+    assert max(safe_heights) == lowest, "The minimal escape height must still allow a safe attack."
+    assert max(c.destination.z for c in context.legal_candidates if c.kind == "MOVE") == lowest
+    policy, _ = service.policies.for_actor(ME)
+    assert max(c.destination.z for c in build_decision_context(session.engine, policy).legal_candidates
+               if c.kind == "MOVE") == 30 // engine.grid.square_size_ft
     assert candidate.destination.z == lowest, (
         f"An unconstrained flier climbed to {candidate.destination.z} instead of the lowest useful height {lowest}.")
     service, session = _commit(service, session, choice, tmp_path)
