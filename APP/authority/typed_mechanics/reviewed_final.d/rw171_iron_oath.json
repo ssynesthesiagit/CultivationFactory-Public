@@ -17,7 +17,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "If the protected subject is the ally named by your declared oath",
+    "precondition": "",
     "effects": [
      {
       "type": "damage_modifier",
@@ -37,7 +37,7 @@
    },
    "activation": {
     "economy": "no_action",
-    "trigger": "When you spend Guarding Iron on Iron Oath Guard for an adjacent ally.",
+    "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -74,7 +74,7 @@
     "optional": false,
     "limit": "none",
     "group": "",
-    "precondition": "If the roll succeeds",
+    "precondition": "",
     "effects": [
      {
       "roll_target": null,
@@ -95,7 +95,7 @@
    },
    "activation": {
     "economy": "no_action",
-    "trigger": "When you spend Guarding Iron on Stand-Fast Witness against fear, charm, domination, forced movement, disarm, or bypass pressure.",
+    "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },

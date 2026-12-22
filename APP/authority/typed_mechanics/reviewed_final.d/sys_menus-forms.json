@@ -260,7 +260,7 @@
      "roll_target": null,
      "type": "advantage",
      "applies_to": "self",
-     "on": "one Sword attack or ranged Cultivation Attack",
+     "on": "1 Sword or Cultivation Attack",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:115"
     },
@@ -339,7 +339,7 @@
    "range": {
     "feet": null,
     "kind": "special",
-    "text": "Sword reach or 120 feet through Sword Qi"
+    "text": "Reach or 120-ft Sword Qi"
    },
    "cost": [
     [
@@ -432,20 +432,13 @@
        "option": "No HP recovery until your next turn"
       },
       {
-       "type": "disadvantage",
+       "type": "condition",
        "applies_to": "target",
        "option": "Disadvantage on attacks until your next turn",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:107",
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "on": "its next attack roll",
-       "menu": "ten_thousand_cuts"
+       "menu": "ten_thousand_cuts",
+       "condition": "hindered"
       }
      ],
      "on_miss": [
@@ -482,21 +475,14 @@
        "menu_success": true
       },
       {
-       "type": "disadvantage",
+       "type": "condition",
        "applies_to": "target",
        "option": "Disadvantage on attacks until your next turn",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:107",
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "on": "its next attack roll",
        "menu": "ten_thousand_cuts",
-       "menu_success": true
+       "menu_success": true,
+       "condition": "hindered"
       }
      ]
     }
@@ -510,7 +496,7 @@
    "range": {
     "feet": null,
     "kind": "special",
-    "text": "Sword reach or 90 feet through Sword Qi"
+    "text": "Reach or 90-ft Sword Qi"
    },
    "cost": [
     [
@@ -1590,7 +1576,7 @@
     "kind": "until_start_of_next_turn"
    },
    "target": {
-    "text": "One creature that can see or hear you"
+    "text": "one visible/audible creature"
    }
   },
   "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#excellent_idea": {

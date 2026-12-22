@@ -10,7 +10,7 @@
    "activation": {
     "economy": "ritual",
     "trigger": null,
-    "requirement": "appropriate tools or a justified improvised method",
+    "requirement": "Proper tools",
     "source": "printed_action_type"
    },
    "range": null,
@@ -269,7 +269,7 @@
     {
      "roll_target": null,
      "type": "advantage",
-     "on": "the first Read the Sign or Clean Harvest check you make there, provided the site has not dramatically changed",
+     "on": "returning",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:57",
      "origin": "parser"
     }
@@ -287,7 +287,7 @@
     "optional": false,
     "limit": "none",
     "group": "",
-    "precondition": "When you return to a recorded site",
+    "precondition": "on returning",
     "effects": [
      {
       "roll_target": null,
@@ -299,7 +299,7 @@
       "ability": "none",
       "condition": "none",
       "distance_ft": 0,
-      "on": "Read the Sign or Clean Harvest check",
+      "on": "returning",
       "duration": "special",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:57",
       "origin": "model_v2"
@@ -308,7 +308,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you return to a recorded site",
+    "trigger": "on returning",
     "requirement": null,
     "source": "model_v2",
     "modifies": "Read the Sign or Clean Harvest"
@@ -382,7 +382,6 @@
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When you seal a liquid Lot",
     "requirement": null,
     "source": "model_v2"
    },

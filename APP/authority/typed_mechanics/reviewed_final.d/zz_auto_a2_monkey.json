@@ -354,8 +354,8 @@
    "text_sha256": "2ec65cac22b241105b3d9dc3abdfe5b0cf6a469b643101b397d6318186820c8f",
    "automation_coverage": "CORE_WITH_RIDERS",
    "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
+    "economy": "linked_modifier",
+    "trigger": "as part of your movement or attack",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -366,27 +366,65 @@
     "amount": null,
     "concentration": false
    },
-   "range": {
-    "feet": 10,
-    "kind": "feet"
-   },
+   "range": null,
    "area": null,
    "target": null,
    "after": null,
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed_final",
+    "targets": [
+     "Unarmed Strike",
+     "melee weapon attack"
+    ],
+    "scope": "attack_or_aspect_technique",
+    "scope_filter": {
+     "attack_flags": [
+      "weapon",
+      "unarmed",
+      "melee"
+     ],
+     "aspect_ids": [
+      "tianxia.aspect.monkey_style"
+     ],
+     "attacks_only": true
+    },
+    "when": "use",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "as part of your movement or attack",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 10,
+        "distance_ft": 10,
+        "direction": "toward"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "damage_types": [],
+        "duration": "until_end_of_turn"
+       }
+      ],
+      "on_success": [],
+      "applies_to": "target"
+     }
+    ]
+   },
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "effects": [
-    {
-     "type": "monkey_choose",
-     "menu": "monkey_tail_qi_hook",
-     "name": "Tail-Qi Hook",
-     "optional": false,
-     "effects_by_option": {}
-    }
-   ],
-   "options": []
+   "effects": [],
+   "options": null
   }
  }
 }

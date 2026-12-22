@@ -9,7 +9,9 @@
           "abilities": [],
           "against": [
             "charmed",
-            "frightened"
+            "frightened",
+            "dream",
+            "illusion"
           ]
         }
       ],

@@ -5,7 +5,7 @@ import vm from "node:vm";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {layoutText} from "../static/tabletop/presentation.js";
-import {actionCardModel, cleanRules, renderRules, renderTipCard, ruleSummary} from "../static/tabletop/rules.js";
+import {actionCardModel, cleanRules, renderRules, renderTipCard, ruleSummary, stripMarks} from "../static/tabletop/rules.js";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../static/tabletop");
 const sheet = fs.readFileSync(path.join(root, "sheet.js"), "utf8");
 function section(text, start, end) {
@@ -25,7 +25,7 @@ class Node {
 const h = (tag, attrs, ...children) => new Node(tag, attrs, children);
 const document = {createElement: tag => h(tag), createTextNode: String};
 const context = vm.createContext({h, document, layoutText, actionCardModel, cleanRules, renderRules, renderTipCard,
-  ruleSummary, state: {libOpen: new Set(), libPick: new Map(), byId: new Map()},
+  ruleSummary, stripMarks, state: {libOpen: new Set(), libPick: new Map(), byId: new Map()},
   norm: text => String(text || "").toLowerCase(), Node});
 vm.runInContext(section(sheet, "function plainRules(text)", "function describe(b)") + "\n" +
   section(sheet, "const LIB_STATUS =", "function renderLibrary()"), context);

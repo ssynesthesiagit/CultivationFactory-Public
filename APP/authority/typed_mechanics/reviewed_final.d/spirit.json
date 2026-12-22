@@ -397,7 +397,7 @@
       ],
       "preview": {
        "kind": "save",
-       "group": "intelligence, wisdom, and charisma saving throws against charmed and frightened; possession and coercive hosting; dream intrusion; memory tampering; soul displacement"
+       "group": "Advantage on INT, WIS, and CHA saves against Charmed, Frightened, possession, dream intrusion, memory tampering, and soul displacement"
       },
       "inside": {
        "saves": [
@@ -411,7 +411,7 @@
      "applies_to": "ally",
      "distance_ft": 0,
      "duration": "special",
-     "on": "Intelligence, Wisdom, and Charisma saving throws against Charmed and Frightened; possession and coercive Hosting; dream intrusion; memory tampering; soul displacement",
+     "on": "Advantage on INT, WIS, and CHA saves against Charmed, Frightened, possession, dream intrusion, memory tampering, and soul displacement",
      "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:120"
     }
    ],
@@ -542,7 +542,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "One Tiny nonliving object you touch"
+    "text": "One Tiny nonliving object"
    },
    "preparation_time": "10 minutes"
   },

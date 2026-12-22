@@ -804,9 +804,20 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature misses you with an attack roll.",
+    "trigger": "When an attack misses you or you pass a Dexterity save",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "missed"
+     },
+     {
+      "kind": "own_save_succeeded",
+      "save_abilities": [
+       "DEX"
+      ]
+     }
+    ]
    },
    "header_economy": true,
    "cost": [

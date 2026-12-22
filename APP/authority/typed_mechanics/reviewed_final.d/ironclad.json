@@ -4,7 +4,7 @@
   "BLACKSMITH_BASE_QUENCH_THE_MARK": {
    "activation": {
     "economy": "no_action",
-    "trigger": "A Blacksmith talent lets you spend a Forge Mark",
+    "trigger": "A Blacksmith talent lets you spend 1 or more Forge Marks on a marked workpiece or foe",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -32,7 +32,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "The marked workpiece"
+    "text": "a marked workpiece or foe"
    }
   },
   "BLACKSMITH_BASE_READ_THE_FLAW": {
@@ -1070,9 +1070,14 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "Once per turn after you hit a creature with an Unarmed Strike",
+    "trigger": "Hitting the same target with 2+ Unarmed Strikes in one turn",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     }
+    ]
    },
    "header_economy": false,
    "cost": [],
@@ -1216,9 +1221,13 @@
    "text_sha256": "578c753deb28c1d8f66beb013a15bfb72aae067ff54f3951323e6ef337c8d5c7",
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature misses you with a melee weapon attack",
+    "trigger": "When a creature misses you in melee",
     "requirement": null,
-    "source": "ironclad_inferred_reaction"
+    "source": "ironclad_inferred_reaction",
+    "trigger_reading": {
+     "kind": "missed",
+     "melee_only": true
+    }
    },
    "cost": [
     [
@@ -1251,7 +1260,7 @@
     "limit": "none",
     "martial_focus": true,
     "optional": false,
-    "precondition": "When a creature misses you with a melee weapon attack",
+    "precondition": "When a creature misses you in melee",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
@@ -1402,7 +1411,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature within your reach misses you with a melee attack using a weapon or natural weapon"
+    "trigger": "A creature within reach misses you with a melee attack"
    },
    "cost": [
     [

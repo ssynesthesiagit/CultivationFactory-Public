@@ -76,7 +76,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You would drop to 0 HP",
+    "trigger": "You, a Beast Ally, or a Bonded Companion would drop to 0 HP, fail a save against control/banishment, or be forcibly separated",
     "trigger_events": [
      {
       "kind": "drop_to_zero"

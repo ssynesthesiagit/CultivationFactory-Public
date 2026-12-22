@@ -88,7 +88,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you Petition the Hall for food, lodging, work clothes, common tools, a bath, or safe storage for ordinary possessions"
+    "trigger": "When Petitioning for food, lodging, clothes, baths, or storage"
    },
    "cost": [],
    "duration": {
@@ -126,7 +126,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you Petition the Hall for ordinary medical treatment, antidotes, bandages, supervised recovery, or a Medicine Hall appointment"
+    "trigger": "Medicine Hall petitions"
    },
    "cost": [],
    "duration": {

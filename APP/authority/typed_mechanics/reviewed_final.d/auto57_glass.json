@@ -10,7 +10,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you reduce a Glass Surface, fragile object, mirror, window, crystal, or mundane glass item to 0 HP"
+    "trigger": "Shattering any Glass Surface/mirror/crystal"
    },
    "cost": [],
    "duration": {

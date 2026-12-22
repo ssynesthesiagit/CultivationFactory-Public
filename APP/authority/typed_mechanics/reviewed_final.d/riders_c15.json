@@ -468,10 +468,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a creature escapes one of your Chains talents, destroys one of your Chain Objects, teleports away from one of your Tethers, or crosses a boundary protected by Chain the Door",
+    "trigger": "whenever any foe breaks a Chains talent, Chain Object, or bound doorway",
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Restraining Hook"
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -492,20 +492,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "c538a26e2f80adca03f12bb5b1051d9567a9bd9a71f511a281dc22cf427fda8e",
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Restraining Hook"
-    ],
-    "when": "use"
-   }
+   "modifier": null
   },
   "tianxia.talent.flowing_river.no_center_under_heaven_absolute_deflection_apex": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -597,7 +584,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you make an attack roll against a target within range",
+    "trigger": "While Focused",
     "requirement": null,
     "source": "model_v2"
    },
@@ -622,18 +609,6 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
    "text_sha256": "4e792d9cf568b711429b54be50b248fc2734997d5d8756f4a8cef931b7262384"
   },
   "TAL_DUAL_WIELDING_CRITICAL_FOLLOW_UP": {
@@ -805,9 +780,13 @@
    "aspect_id": "tianxia.aspect.yin",
    "activation": {
     "economy": "no_action",
-    "trigger": "When you take damage from a creature bearing your Waning Mark",
+    "trigger": "When a marked creature acts",
     "requirement": null,
-    "source": "split"
+    "source": "split",
+    "trigger_reading": {
+     "kind": "damaged",
+     "requires_mark": "Waning Mark"
+    }
    },
    "effects": [
     {
@@ -996,7 +975,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "when a marked creature you can perceive performs a triggering act"
+    "trigger": "When a marked creature acts"
    },
    "cost": [],
    "duration": {

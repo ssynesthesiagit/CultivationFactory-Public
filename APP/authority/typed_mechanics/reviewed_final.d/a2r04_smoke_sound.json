@@ -8,8 +8,7 @@
     "feet": 120
    },
    "target": {
-    "text": "One creature with your Smoke Trace within 120 feet",
-    "requires_mark": "Smoke Trace"
+    "text": "the target"
    },
    "effects": [
     {
@@ -60,7 +59,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When one creature inside your Smoke Veil becomes Invisible, successfully Hides, teleports, or leaves the veil without using normal movement"
+    "trigger": "any enemy in your veil that turns Invisible, Hides, or teleports"
    },
    "cost": [],
    "duration": {
@@ -100,7 +99,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "While touching the ground, a wall, a weapon haft, a string, a bell, a door, or another resonant object",
+    "precondition": "Touching floors/walls",
     "range_ft": 120,
     "effects": []
    },

@@ -16,7 +16,7 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "You or a creature within 5 feet of Sand Terrain you control is targeted by an attack roll",
+    "trigger": "when you/ally within 5 ft of Sand Terrain is attacked",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -71,9 +71,12 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature you can perceive targets you with an attack roll or single-target visible technique while you are within 5 feet of Sand Terrain or glass you created",
+    "trigger": "targeted by an attack/single-target technique near Sand Terrain",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "attacked"
+    }
    },
    "header_economy": true,
    "cost": [
@@ -289,7 +292,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "Opportunity Attacks against you",
+     "on": "Opportunity Attacks on your Sand Terrain",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:52",
      "origin": "model_v2"
@@ -321,7 +324,7 @@
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
-    "requirement": "You are standing on Sand Terrain or loose earth",
+    "requirement": "Sink into Sand Terrain",
     "source": "printed_action_type"
    },
    "header_economy": true,
@@ -404,7 +407,7 @@
    "area": {
     "shape": "special",
     "size_ft": null,
-    "text": "A straight line up to 30 feet long, 5 feet thick, and 10 feet high"
+    "text": "30 ft long × 10 ft high"
    },
    "target": null,
    "duration": {
@@ -492,7 +495,7 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature you can perceive teleports, burrows, turns invisible, or leaves your Sand Terrain by magical movement",
+    "trigger": "When a foe teleports, burrows, or turns invisible from your Sand Terrain",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -890,7 +893,7 @@
       ],
       "preview": {
        "kind": "check",
-       "group": "wisdom (perception) checks relying on hearing or sight"
+       "group": "Perception"
       },
       "inside": {
        "muffles": true
@@ -904,7 +907,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "Wisdom (Perception) checks relying on hearing or sight",
+     "on": "Perception",
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:110",
      "origin": "model_v2"
@@ -1030,7 +1033,7 @@
    "modifier": {
     "effects": [],
     "group": "",
-    "limit": "once_per_turn",
+    "limit": "none",
     "optional": true,
     "precondition": "While Void Shell is active",
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1273,9 +1276,13 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature within 60 feet gains or activates an ordinary temporary benefit",
+    "trigger": "Reaction within 60 ft, a newly activated temporary buff",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "technique_used",
+     "range_ft": 60
+    }
    },
    "header_economy": true,
    "cost": [
@@ -1336,9 +1343,13 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature within 90 feet activates an ordinary temporary effect that would grant a benefit, teleport it, or reduce a cost",
+    "trigger": "Reaction within 90 ft, a temporary buff, teleport, or cost-reduction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "technique_used",
+     "range_ft": 90
+    }
    },
    "header_economy": true,
    "cost": [
@@ -2315,7 +2326,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "A creature that enters the area for the first time on a turn or starts its turn inside",
+    "trigger": "Foes entering or starting turn inside",
     "requirement": null,
     "source": "model_v2"
    },
@@ -3832,7 +3843,7 @@
    "effects": [
     {
      "type": "save",
-     "recipient_text": "Creatures inside make Constitution saving throws.",
+     "recipient_text": "Enemies in the sphere make a Constitution save",
      "applies_to": "enemies_in_area",
      "ability": "con",
      "dc": "technique_save_dc",
@@ -4251,12 +4262,13 @@
       "kind": "save",
       "next": false,
       "against": [
-       "poisoned"
+       "poisoned",
+       "sickened"
       ],
       "abilities": [],
       "preview": {
        "kind": "save",
-       "group": "saving throws against poison"
+       "group": "saves against Poison and Disease"
       }
      },
      "type": "advantage",
@@ -4267,7 +4279,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "saving throws against poison",
+     "on": "saves against Poison and Disease",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:56",
      "origin": "model_v2"
@@ -4337,7 +4349,7 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "A protected ally takes damage from an attack",
+    "trigger": "Protected ally takes attack damage",
     "requirement": null,
     "source": "reviewed"
    },
@@ -4354,32 +4366,56 @@
    },
    "effects": [
     {
-     "type": "damage",
-     "applies_to": "target",
-     "formula": "pb",
-     "dice_by_cl": [
-      [
-       5,
-       10,
-       1,
-       6
-      ],
-      [
-       11,
-       16,
-       2,
-       6
-      ],
-      [
-       17,
-       20,
-       3,
-       6
-      ]
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "attacker",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         2,
+         8
+        ],
+        [
+         5,
+         10,
+         4,
+         8
+        ],
+        [
+         11,
+         16,
+         6,
+         8
+        ],
+        [
+         17,
+         20,
+         8,
+         8
+        ]
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier"
+      }
      ],
-     "damage_types": [
-      "psychic"
-     ]
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "attacker"
+      }
+     ],
+     "applies_to": "attacker"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -4389,7 +4425,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "7da677c8ac664782defd57375825ffb8ab569335d1a264e733c866e67796d0fa",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.protection.luck_succor": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4590,12 +4626,14 @@
       "kind": "save",
       "next": false,
       "against": [
-       "restrained"
+       "restrained",
+       "forced_movement",
+       "grappled"
       ],
       "abilities": [],
       "preview": {
        "kind": "save",
-       "group": "saving throws against being restrained"
+       "group": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds"
       }
      },
      "type": "advantage",
@@ -4606,7 +4644,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "saving throws against being Restrained",
+     "on": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:54",
      "origin": "model_v2"
@@ -4616,12 +4654,14 @@
       "kind": "save",
       "next": false,
       "against": [
-       "restrained"
+       "restrained",
+       "forced_movement",
+       "grappled"
       ],
       "abilities": [],
       "preview": {
        "kind": "save",
-       "group": "saving throws against being restrained"
+       "group": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds"
       }
      },
      "type": "advantage",
@@ -4632,7 +4672,7 @@
      "ability": "none",
      "condition": "restrained",
      "distance_ft": 0,
-     "on": "saving throws against being Restrained",
+     "on": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:54",
      "origin": "model"
@@ -4702,7 +4742,7 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "Initiative is rolled, or one hostile creature enters a space within 60 feet that you can perceive",
+    "trigger": "Initiative is rolled, OR an enemy enters within 60 ft",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -5117,7 +5157,7 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "When a trap you set triggers within 30 feet of you",
+    "trigger": "Whenever any trap triggers within 30 feet",
     "requirement": null,
     "source": "model_v2"
    },
@@ -5166,7 +5206,7 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "when one creature comes within 30 feet of the trap",
+    "trigger": "when any foe approaches within 30 feet",
     "requirement": null,
     "source": "model_v2"
    },

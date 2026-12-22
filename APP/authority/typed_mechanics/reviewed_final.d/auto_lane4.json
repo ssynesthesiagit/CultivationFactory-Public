@@ -65,7 +65,7 @@
     "optional": true,
     "limit": "none",
     "group": "Guard",
-    "precondition": "the attacker is within the legal reach or range of the attack form you use for the riposte",
+    "precondition": "if in range",
     "effects": [
      {
       "type": "lane4_parry_ranged",
@@ -85,9 +85,13 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "a ranged weapon attack or ranged spell attack hits you",
+    "trigger": "ranged weapon attacks and targeted spell/Qi attacks",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "hit",
+     "ranged_only": true
+    }
    },
    "range": null,
    "area": null,

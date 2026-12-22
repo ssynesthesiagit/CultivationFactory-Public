@@ -5,6 +5,8 @@ authority/typed_mechanics/reviewed_final.d/wenxue.json."""
 
 from pathlib import Path
 
+import pytest
+
 from combat.factory_compiler import compile_character
 from combat.motion import ignores_difficult
 from combat.gate2_runtime_models import ActionIntent
@@ -183,28 +185,22 @@ def test_beheading_line_extra_damage_reads_pre_damage_state_on_both_save_outcome
     assert len(use(400, 210, 1000)) == 1    # boundary, successful save: gate stays shut
 
 
-def test_shield_hacking_rhythm_is_only_offered_when_one_edge_momentum_can_be_paid():
-    # Bible 57_sabers.md:52: "1 Momentum on hit". At 0 Edge Momentum the variant is not a
-    # legal choice at all; at 1 it is offered, and using it on a hit spends that Momentum.
+@pytest.mark.parametrize("momentum", [0, 1])
+def test_shield_hacking_rhythm_is_paid_when_it_hits(momentum):
+    # Bible 57_sabers.md:52: "1 Momentum on hit". The hit pays it and forces the save; without Momentum the hit
+    # is only a hit.
     engine = _engine(_bundle(talents=[*SABERS_TALENTS, "tianxia.talent.sabers.shield_hacking_rhythm_entry_1_momentum_on_hit"]))
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
-    assert EDGE_MOMENTUM in me.resources
-    me.resources[EDGE_MOMENTUM] = 0
-    assert not any(" + Shield-Hacking Rhythm" in c.display_name for c in engine.legal_candidates())
-    me.resources[EDGE_MOMENTUM] = 1
-    variant = next(c.display_name for c in engine.legal_candidates()
-                   if " + Shield-Hacking Rhythm" in c.display_name)
     for _ in range(8):
-        _ready(engine); _refill(me); me.resources[EDGE_MOMENTUM] = 1
+        _ready(engine); _refill(me); me.resources[EDGE_MOMENTUM] = momentum
         foe.maximum_hp = foe.current_hp = 2000
         before = len(engine.events)
-        _use(engine, variant)
+        _use(engine, "Forward Cut + Shield-Hacking Rhythm")
         if foe.current_hp < 2000:
             assert me.resources[EDGE_MOMENTUM] == 0
-            assert any(e.event_type == "SAVE_ROLLED" for e in engine.events[before:])
-            break
-    else:
-        raise AssertionError("the Shield-Hacking variant never landed a hit in 8 attempts")
+            assert any(e.event_type == "SAVE_ROLLED" for e in engine.events[before:]) == bool(momentum)
+            return
+    raise AssertionError("the Shield-Hacking variant never landed a hit in 8 attempts")
 
 
 def test_battleline_shove_cut_needs_the_move_and_then_pushes_or_prones():

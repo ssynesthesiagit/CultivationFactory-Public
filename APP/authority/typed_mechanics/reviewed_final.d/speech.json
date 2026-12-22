@@ -158,19 +158,6 @@
        "duration": "until_end_of_next_turn"
       },
       {
-       "roll_target": {
-        "kind": "incoming_attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "advantage",
-       "applies_to": "target",
-       "on": "the next attack roll made against it",
-       "duration": "until_end_of_next_turn"
-      },
-      {
        "type": "pp_heartbeat_opening",
        "applies_to": "target",
        "damage": true,
@@ -213,7 +200,7 @@
        },
        "type": "advantage",
        "applies_to": "target",
-       "on": "the next attack roll made against it",
+       "on": "the next attack against it",
        "duration": "until_start_of_your_next_turn"
       }
      ]

@@ -25,7 +25,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "Two or more ordinary ranged weapon attacks are made against creatures inside one of your Air Currents",
+    "trigger": "Ranged attacks target creatures inside your Air Current or within 30 ft",
     "trigger_events": [],
     "trigger_qualifiers": {
      "includes_self": false,
@@ -97,7 +97,7 @@
     "modifies": "none",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you have two active Air Currents"
+    "trigger": "Link two of your active Air Currents within 120 feet"
    },
    "cost": [],
    "duration": {

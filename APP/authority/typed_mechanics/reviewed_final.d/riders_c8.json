@@ -2596,7 +2596,7 @@
         {
          "roll_target": {
           "kind": "save",
-          "next": false,
+          "next": true,
           "against": [],
           "abilities": [
            "CHA"
@@ -2619,7 +2619,7 @@
          "ability": "none",
          "condition": "none",
          "distance_ft": 0,
-         "on": "Charisma saving throw against you",
+         "on": "first Charisma saving throw it makes against you when that Entry is relevant",
          "duration": "special",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4556",
          "origin": "model_options"
@@ -3918,7 +3918,7 @@
         ],
         "next": true
        },
-       "on": "its next saving throw against that effect during the suppression",
+       "on": "next save or Cultivation Check it makes against that effect during the suppression",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3901"
       }
      ]
@@ -4059,7 +4059,13 @@
          "mode": "ADVANTAGE",
          "against": [
           "charmed",
-          "frightened"
+          "frightened",
+          "category:possession",
+          "category:nightmare",
+          "category:despair",
+          "category:grief",
+          "category:emotional_corruption",
+          "category:memory_emotion"
          ],
          "abilities": []
         }
@@ -4070,7 +4076,7 @@
          "value": "PSYCHIC"
         }
        ],
-       "reading": "Resistance to Psychic damage and Advantage on saves against Charmed and Frightened."
+       "reading": "Allies of your choice in the field have Resistance to Psychic damage. They have Advantage on saves against Charmed, Frightened, possession, nightmare, despair, grief, ordinary emotional corruption, and forced memory-emotion effects."
       }
      ]
     }
@@ -5478,17 +5484,22 @@
         "kind": "save",
         "next": true,
         "against": [
-         "frightened"
+         "frightened",
+         "category:curse",
+         "category:possession",
+         "category:dream_intrusion",
+         "category:spiritual_contamination",
+         "sickened"
         ],
         "abilities": [],
         "preview": {
          "kind": "save",
-         "group": "its next saving throw against being frightened"
+         "group": "next save against an ordinary disease, curse, possession, Frightened effect, dream intrusion, or spiritual contamination"
         }
        },
        "type": "advantage",
        "applies_to": "target",
-       "on": "its next saving throw against being Frightened",
+       "on": "next save against an ordinary disease, curse, possession, Frightened effect, dream intrusion, or spiritual contamination",
        "duration": {
         "kind": "scene"
        },
@@ -5741,17 +5752,20 @@
         "next": false,
         "against": [
          "charmed",
-         "frightened"
+         "frightened",
+         "category:possession",
+         "category:curse",
+         "category:spiritual_contamination"
         ],
         "abilities": [],
         "preview": {
          "kind": "save",
-         "group": "saving throws against charmed and frightened"
+         "group": "saving throws against possession, curses, Frightened, Charmed, and spiritual contamination"
         }
        },
        "type": "advantage",
        "applies_to": "self",
-       "on": "saving throws against Charmed and Frightened",
+       "on": "saving throws against possession, curses, Frightened, Charmed, and spiritual contamination",
        "duration": {
         "kind": "scene"
        },
@@ -5785,17 +5799,20 @@
         "next": false,
         "against": [
          "charmed",
-         "frightened"
+         "frightened",
+         "category:possession",
+         "category:curse",
+         "category:spiritual_contamination"
         ],
         "abilities": [],
         "preview": {
          "kind": "save",
-         "group": "saving throws against charmed and frightened"
+         "group": "saving throws against possession, curses, Frightened, Charmed, and spiritual contamination"
         }
        },
        "type": "advantage",
        "applies_to": "self",
-       "on": "saving throws against Charmed and Frightened",
+       "on": "saving throws against possession, curses, Frightened, Charmed, and spiritual contamination",
        "duration": {
         "kind": "scene"
        },
@@ -5829,17 +5846,20 @@
         "next": false,
         "against": [
          "charmed",
-         "frightened"
+         "frightened",
+         "category:possession",
+         "category:curse",
+         "category:spiritual_contamination"
         ],
         "abilities": [],
         "preview": {
          "kind": "save",
-         "group": "saving throws against charmed and frightened"
+         "group": "saving throws against possession, curses, Frightened, Charmed, and spiritual contamination"
         }
        },
        "type": "advantage",
        "applies_to": "self",
-       "on": "saving throws against Charmed and Frightened",
+       "on": "saving throws against possession, curses, Frightened, Charmed, and spiritual contamination",
        "duration": {
         "kind": "scene"
        },
@@ -5873,17 +5893,20 @@
         "next": false,
         "against": [
          "charmed",
-         "frightened"
+         "frightened",
+         "category:possession",
+         "category:curse",
+         "category:spiritual_contamination"
         ],
         "abilities": [],
         "preview": {
          "kind": "save",
-         "group": "saving throws against charmed and frightened"
+         "group": "saving throws against possession, curses, Frightened, Charmed, and spiritual contamination"
         }
        },
        "type": "advantage",
        "applies_to": "self",
-       "on": "saving throws against Charmed and Frightened",
+       "on": "saving throws against possession, curses, Frightened, Charmed, and spiritual contamination",
        "duration": {
         "kind": "scene"
        },

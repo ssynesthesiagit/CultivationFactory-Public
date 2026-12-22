@@ -8,7 +8,7 @@ import {attackGroupView, groupAttackRows, readAttack, groupVariantRows, renderVa
 import { liveStats } from "./live-stats.mjs?v=r24";
 import {heightFeet} from "./flight-ui.js?v=rel6-2";
 import {unavailableRowsHidden} from "./sheet-polish.js?v=rel6-2";
-import { cleanRules, rulesTextFor, ruleSummary, renderRules, actionSummary, actionHoverText, actionTipCard, actionCardModel, renderTipCard, uniqueRuleBlocks, additionalRuleText } from "./rules.js?v=sol192";
+import { cleanRules, stripMarks, rulesTextFor, ruleSummary, renderRules, actionSummary, actionHoverText, actionTipCard, actionCardModel, renderTipCard, uniqueRuleBlocks, additionalRuleText } from "./rules.js?v=sol192";
 import {glossaryDefinitions, installGlossary, resourceText} from "./newcomer.js?v=olddata1";
 import {playerError, sheetLoadMessage} from "./error-text.js?v=olddata1";
 import {bindTipTargets, createHoverCard} from "./hovercard.js?v=barheight-3";
@@ -928,7 +928,7 @@ function indexLibraryText(lib) {
 function plainRules(text) {
   const lines = cleanRules(text).split("\n")
     .filter((line) => !/^\s*#{1,6}\s/.test(line))
-    .map((line) => line.replace(/\*\*|`|^\s*[-*•]\s+/g, "").trim());
+    .map((line) => stripMarks(line.replace(/^\s*[-*•]\s+/, "")).trim());
   const plain = lines.join("\n").replace(/\n{2,}/g, "\n").trim();
   return plain;
 }
@@ -1374,12 +1374,13 @@ function libStatusOk(item) {
 // nodes so no rules text is ever parsed as HTML.
 function inlineMd(text, query) {
   const out = [];
-  const pattern = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*)/g;
+  // A printed name may hold its details in italics: "**Unbound Trace *(declare before rolling)*:**".
+  const pattern = /(\*\*(?:[^*]|\*[^*]+\*)+\*\*|`[^`]+`|\*[^*\s][^*]*\*)/g;
   let last = 0;
   for (const match of text.matchAll(pattern)) {
     if (match.index > last) out.push(...highlight(text.slice(last, match.index), query));
     const token = match[0];
-    if (token.startsWith("**")) out.push(h("strong", null, ...highlight(token.slice(2, -2), query)));
+    if (token.startsWith("**")) out.push(h("strong", null, ...inlineMd(token.slice(2, -2), query)));
     else if (token.startsWith("`")) out.push(h("code", null, token.slice(1, -1)));
     else out.push(h("em", null, ...highlight(token.slice(1, -1), query)));
     last = match.index + token.length;

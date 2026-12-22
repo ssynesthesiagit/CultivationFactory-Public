@@ -5,9 +5,9 @@ from tests.hunt19_support import fight, send, reload, LEFT, RIGHT
 from tests.lock2_support import act
 
 
-@pytest.mark.parametrize('types,allowed', [((), False), (('beast',), False), (('undead',), False),
+@pytest.mark.parametrize('types,allowed', [((), False), (('beast',), False), (('undead',), True),
     (('ghost',), True), (('possessing spirit',), True), (('incorporeal undead',), True),
-    (('undead', 'incorporeal'), True), (('soul-bound creature',), True)])
+    (('undead', 'incorporeal'), True), (('soul-bound creature',), False)])
 def test_soul_hook_only_offers_printed_types_and_reloads(tmp_path, types, allowed):
     combat, table, mid = fight(tmp_path, ['tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#soul_hook'], right_types=types)
     targets = [o['target_ids'] for g in table.state(mid)['menu']['actions'] if g['label'] == 'Soul Hook' for o in g['options']]

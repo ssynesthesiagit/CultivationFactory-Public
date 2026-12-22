@@ -281,7 +281,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "the attack is made with a melee weapon wielded in two hands or with an Unarmed Strike made while both feet are grounded",
+    "precondition": "with two-handed weapons or grounded Unarmed Strikes",
     "effects": [
      {
       "type": "damage_modifier",
@@ -457,7 +457,7 @@
    },
    "header_economy": false,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_short_rest",
    "range": null,
    "area": null,
    "target": null,
@@ -476,7 +476,7 @@
     "scope": "named",
     "when": "use",
     "optional": true,
-    "limit": "once_per_round",
+    "limit": "none",
     "group": "",
     "precondition": "Body Lightening is active and you move at least 10 feet on your turn",
     "effects": []
@@ -498,15 +498,26 @@
     "text_sha256": "1ce420891cbb879a2b054eed61ca4a752b876f4eb8079c062cfe5e9af6459f36"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed_action_type"
    },
    "header_economy": false,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
    "area": null,
    "target": null,
    "duration": {
@@ -515,28 +526,33 @@
     "concentration": false
    },
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "If you hit with a melee attack after moving at least 20 feet on the same turn",
-    "effects": [],
-    "cost": [
-     [
+   "modifier": null,
+   "text_sha256": "1ce420891cbb879a2b054eed61ca4a752b876f4eb8079c062cfe5e9af6459f36",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Dash",
+     "effects": [
       {
-       "resource": "cp",
-       "amount": 1
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": "speed"
       }
      ]
-    ]
-   },
-   "text_sha256": "1ce420891cbb879a2b054eed61ca4a752b876f4eb8079c062cfe5e9af6459f36",
-   "automation_coverage": "FULL"
+    },
+    {
+     "label": "Disengage",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 0,
+       "mode": "move",
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.gravity.weight_arts_counters#moon_falling_counter": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3062,9 +3078,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a creature Challenged by you is reduced to 0 HP",
+    "trigger": "Dropping a Challenged meaningful threat to 0 HP",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "any_drop_to_zero"
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -3110,7 +3129,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a creature Challenged by you willingly attempts to move farther away from you",
+    "trigger": "A Challenged foe trying to willingly move or teleport farther away from you",
     "requirement": null,
     "source": "model_v2"
    },
@@ -3360,7 +3379,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "You score a critical hit with a melee weapon",
+    "trigger": "Score a critical hit in melee (or expend Focus + 4 CP on a Batter hit against a Battered foe)",
     "requirement": null,
     "source": "model_v2"
    },
@@ -3410,7 +3429,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you reduce an eligible creature to 0 HP with a melee or thrown weapon attack",
+    "trigger": "Dropping a meaningful enemy (CR ≥ ½ CL, or any real combatant) to 0 HP",
     "requirement": null,
     "source": "model_v2"
    },
@@ -3573,7 +3592,7 @@
    },
    "activation": {
     "economy": "bonus_action",
-    "trigger": "When you reduce an eligible creature to 0 HP with a melee or thrown weapon attack",
+    "trigger": "Dropping a meaningful enemy (CR ≥ ½ CL, or any real combatant) to 0 HP",
     "requirement": null,
     "source": "model_v2"
    },
@@ -3638,7 +3657,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "checks made to break objects",
+     "on": "checks to break objects and Barriers",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:54",
      "origin": "model_v2"
@@ -3671,7 +3690,7 @@
       "ability": "none",
       "condition": "none",
       "distance_ft": 0,
-      "on": "checks made to break objects",
+      "on": "checks to break objects and Barriers",
       "duration": "special",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:54",
       "origin": "model_v2"

@@ -474,7 +474,7 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         marks = [node for node in record["effects"] if node.get("type") == "mark"]
         assert marks and marks[0].get("mark") == "Pressure Anchor", talent_id
         assert marks[0].get("applies_to") in ("ally", "allies"), talent_id
-        assert (marks[0].get("duration") or {}).get("kind") == "until_removed", talent_id
+        assert marks[0].get("duration") == {"kind": "hours", "amount": 1}, talent_id
         authority = json.loads(TYPED_AUTHORITY.read_text(encoding="utf-8"))
         cap = authority["resources"]["pressure anchor"]
         assert cap["kind"] == "mark" and cap["max"] == "pb", cap

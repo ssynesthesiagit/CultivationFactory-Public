@@ -6,7 +6,7 @@
    "effects": [
     {
      "type": "save",
-     "recipient_text": "Enemies inside make Dexterity saving throws.",
+     "recipient_text": "Enemies in the line make a Dexterity save",
      "applies_to": "enemies_in_area",
      "ability": "dex",
      "dc": "technique_save_dc",
@@ -73,7 +73,7 @@
    "range": {
     "feet": null,
     "kind": "special",
-    "text": "300-foot line, 10 feet wide"
+    "text": "300-ft line, 15 ft wide (enemies only)"
    },
    "area": {
     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:148",
@@ -681,7 +681,8 @@
      ],
      "on_miss": [],
      "origin": "model_v2",
-     "type": "attack"
+     "type": "attack",
+     "advantage": true
     }
    ],
    "activation": {
@@ -696,7 +697,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "One Bloodied creature within axe reach, or one creature bearing Execution Mark from you"
+    "text": "a Bloodied or Bitten enemy in reach (or 30 ft via Qi/Spirit)"
    },
    "weapon_delivery": {
     "family": "axe",
@@ -858,7 +859,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "One banner, command focus, visible talisman standard, formation pennant, officer's signal weapon, war drum frame, or similar command object"
+    "text": "an enemy banner, command focus, or war drum"
    },
    "automation_coverage": "CORE_WITH_RIDERS"
   },
@@ -1481,7 +1482,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "checks to cut or break wooden objects; identify the weakest point of a door, cart, bridge, scaffold, barricade, tree, root mass, or palisade; estimate whether an axe can cut through an object before reinforcements arrive; harvest usable timber, resin, bark, stakes, or splints during travel",
+     "on": "checks to read structural grain, chop timber/doors/barricades",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:77",
      "origin": "model_v2"
@@ -1513,7 +1514,10 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you reduce a hostile creature to 0 HP with an axe attack, break a significant object with an axe attack, or end a hostile summoned minion with an axe attack"
+    "trigger": "Dropping a creature to 0 HP or breaking a major object with an axe",
+    "trigger_reading": {
+     "kind": "own_kill"
+    }
    },
    "cost": [],
    "duration": {
@@ -1545,7 +1549,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you make an axe attack against an unattended object, door, barricade, wagon, bridge support, chain, vine mass, root wall, wooden statue, bone gate, brittle stone panel, or comparable structure"
+    "trigger": "Against objects, doors, constructs, or Barriers"
    },
    "cost": [],
    "duration": {
@@ -1577,7 +1581,7 @@
    "area": {
     "shape": "special",
     "size_ft": null,
-    "text": "Up to six visible standards, banners, command objects, formation pennants, signal drums, siege ropes, or comparable objects"
+    "text": "up to six visible banners, command standards, formation pennants, or signal drums"
    },
    "cost": [
     [
@@ -1608,7 +1612,7 @@
     "feet": 60
    },
    "target": {
-    "text": "A creature that has Bite from you from a Cast Axe",
+    "text": "a lodged axe in a Bitten target",
     "requires_mark": "Bite"
    },
    "effects": [
@@ -1642,48 +1646,25 @@
         }
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:103"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "slashing"
+       ]
       }
      ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:103"
     }
    ],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "str",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:103",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "on_fail": [],
-      "on_success": [],
-      "origin": "model_v2",
-      "type": "save"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "places Bite on a creature or object",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Cast Axe"
-    ],
-    "when": "hit"
-   },
    "activation": {
     "economy": "bonus_action",
-    "modifies": "Cast Axe",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When Cast Axe places Bite on a creature or object"
+    "source": "printed_action_type"
    },
    "cost": [],
    "duration": {
@@ -1725,9 +1706,12 @@
    "text_sha256": "92a0f91a75ecdea4d9942dbd3b76bdcb959aa5a04bc4e87fa566407c4b1379d8",
    "activation": {
     "economy": "reaction",
-    "trigger": "You are targeted by an attack",
+    "trigger": "whenever knocked or dropping Prone",
     "requirement": null,
-    "source": "review sw-athletics"
+    "source": "review sw-athletics",
+    "trigger_reading": {
+     "kind": "attacked"
+    }
    },
    "effects": [
     {
@@ -1757,7 +1741,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

@@ -146,14 +146,14 @@
     "text_sha256": "79ce120b7c670b4e61c1945add64f16c2a32cbc1317d538d61fac3162ff7e179"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed_action_type"
    },
    "header_economy": false,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "text:once per long rest per creature",
    "range": null,
    "area": null,
    "target": null,
@@ -169,22 +169,9 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Qi Bond"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "When you maintain Qi Bond on a willing creature",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "79ce120b7c670b4e61c1945add64f16c2a32cbc1317d538d61fac3162ff7e179",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.qiweaving.vicious_unweave_1_cp_on_successful_unweave_counter_1_turn": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

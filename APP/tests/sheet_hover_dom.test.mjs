@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fixture from './sheet_hover_render_source.cjs';
-import {actionHoverText, actionTipCard, additionalRuleText, cleanRules, uniqueRuleBlocks} from '../static/tabletop/rules.js';
+import {actionHoverText, actionTipCard, additionalRuleText, cleanRules, stripMarks, uniqueRuleBlocks} from '../static/tabletop/rules.js';
 import {layoutText} from '../static/tabletop/presentation.js';
 import {glossaryDefinitions, installGlossary, resourceText} from '../static/tabletop/newcomer.js';
 import {bindTipTargets, createHoverCard} from '../static/tabletop/hovercard.js';
@@ -56,7 +56,7 @@ function setup(overrides = {}) {
   doc.createElement = tag => new Element(tag); doc.createTextNode = text => String(text);
   doc.body = new Element(); doc.documentElement = new Element(); doc.append(doc.body);
   doc.getElementById = () => null;
-  const ctx = vm.createContext({document: doc, Node: Element, actionHoverText, actionTipCard, additionalRuleText, cleanRules, uniqueRuleBlocks, layoutText, overrides});
+  const ctx = vm.createContext({document: doc, Node: Element, actionHoverText, actionTipCard, additionalRuleText, cleanRules, stripMarks, uniqueRuleBlocks, layoutText, overrides});
   vm.runInContext(fixture.source, ctx);
   const row = vm.runInContext('actionRow({...row, ...overrides})', ctx); doc.body.append(row);
   installGlossary(doc);
@@ -186,7 +186,7 @@ for (const renders of [1, 3]) {
     mapCard.open({trigger: token, build: node => { node.textContent = 'Map creature'; }});
     let current = row;
     for (let i = 1; i < renders; i++) {
-      const ctx = vm.createContext({document: doc, Node: Element, actionHoverText, actionTipCard, cleanRules, uniqueRuleBlocks, layoutText});
+      const ctx = vm.createContext({document: doc, Node: Element, actionHoverText, actionTipCard, cleanRules, stripMarks, uniqueRuleBlocks, layoutText});
       vm.runInContext(fixture.source, ctx);
       current = vm.runInContext('actionRow(row)', ctx);
       parent.replaceChildren(current);

@@ -11,6 +11,9 @@ export function riderNotice(events, noise) {
   return note && events.every(row => noise.has(row.event_type)) ? String(note.summary) : "";
 }
 
+// The rules text marks **bold**, *italic* and `figures`; a card shows the words alone.
+export const stripMarks = text => String(text || "").replace(/\*\*|`/g, "").replace(/\*([^*\s][^*\n]*)\*/g, "$1");
+
 export function cleanRules(text) {
   return String(text || "").replace(/<[^>]+>/g, "")
     .split("\n").filter(line => !/^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:Factory [\w -]+|Recommended Factory Realization|Split Review Decision|Split Candidate Buckets|Typing Status|Structure Source)\s*(?:\*\*)?\s*:/i.test(line))
@@ -82,7 +85,7 @@ export function ruleSummary(text) {
   const lines = cleanRules(text).split("\n").map(line => line.trim());
   // A complete printed effect line, not a character-count cut through a rule.
   const line = lines.find(line => line && !/^(?:#|\||---|(?:\*\*)?(?:Action Type|Activation|Range|Area|Target|Duration|Cost|Prerequisite|Talent Type|Timing Detail|Time|Required Components)\s*:)/i.test(line));
-  return (line || lines.find(line => line && !line.startsWith("#")) || "").replace(/\*\*|`/g, "");
+  return stripMarks(line || lines.find(line => line && !line.startsWith("#")));
 }
 
 export function renderRules(text, h, inline) {
@@ -143,14 +146,14 @@ const FIELD_ALIASES = {
 };
 export function factWords(value) {
   // A trailing explanation in brackets ("3 Resonance (your Path resource)") is not part of the value.
-  return String(value || "").toLowerCase().replace(/\*\*|`/g, "").replace(/\s*\([^()]*\)\s*\.?$/, "")
+  return stripMarks(value).toLowerCase().replace(/\s*\([^()]*\)\s*\.?$/, "")
     .replace(/\b(?:feet|foot|ft)\b\.?/g, "ft").replace(/[^\p{L}\p{N}+]+/gu, " ").trim();
 }
 // The printed "Label: value" fields of a rule text, by canonical field name.
 export function printedFields(rules) {
   const out = {};
   for (const raw of String(rules || "").split("\n")) {
-    const line = raw.replace(/\*\*|`/g, "").trim();
+    const line = stripMarks(raw).trim();
     const match = line.match(/^([A-Za-z][A-Za-z ]{0,20}?)\s*:\s*(.+)$/);
     if (!match) continue;
     const label = match[1].trim().toLowerCase();
@@ -242,7 +245,7 @@ export function renderTipCard(doc, model, {terms = []} = {}) {
     for (const [key, value] of Object.entries(attrs || {})) if (key !== "class" && value != null) node.setAttribute(key, String(value));
     return node;
   };
-  const inline = text => [String(text).replace(/\*\*|`/g, "")];
+  const inline = text => [stripMarks(text)];
   const root = el("div", "tc");
   if (model.title) root.append(el("div", "tc-title", model.title));
   if (model.printedName) root.append(el("div", "tc-printed", model.printedName));
@@ -369,11 +372,10 @@ export function renderReadableRules(doc, text) {
     for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== "") node.append(typeof kid === "object" ? kid : doc.createTextNode(String(kid)));
     return node;
   };
-  const strip = line => line.replace(/\*\*|`/g, "");
   const lines = cleanRules(text).split("\n");
   const root = el("div", "lib-text tc-readable");
   let list = null;
-  const cells = line => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => strip(cell.trim()));
+  const cells = line => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => stripMarks(cell.trim()));
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i].trimEnd();
     if (!raw.trim() || /^\s*-{3,}\s*$/.test(raw)) { list = null; continue; }
@@ -386,15 +388,15 @@ export function renderReadableRules(doc, text) {
       root.append(el("table", "rule-table", el("thead", "", el("tr", "", ...head.map(c => el("th", "", c)))), el("tbody", "", ...body)));
       continue;
     }
-    const line = strip(raw.trim());
+    const line = stripMarks(raw.trim());
     const heading = raw.match(/^\s*#{1,6}\s+(.*)$/);
     // "-", "*" and "\u2022" are bullet markup; a printed number ("1.", "5.") is kept, since text may refer to it.
     const bullet = raw.match(/^\s*[-*\u2022]\s+(.*)$/) || raw.match(/^\s*(\d+\.\s+.*)$/);
-    if (heading) { list = null; root.append(el("p", "lib-h", strip(heading[1]))); continue; }
+    if (heading) { list = null; root.append(el("p", "lib-h", stripMarks(heading[1]))); continue; }
     if (bullet) {
       if (!list) { list = el("ul", "lib-ul"); root.append(list); }
-      list.append(el("li", "", ...emphasise(doc, strip(bullet[1]))));
-      list.lastItem = strip(bullet[1]);
+      list.append(el("li", "", ...emphasise(doc, stripMarks(bullet[1]))));
+      list.lastItem = stripMarks(bullet[1]);
       continue;
     }
     // A printed "...;" run after a "...:" lead line is a list too (Chain Armor's benefits, Challenge's effects).
@@ -408,7 +410,7 @@ export function renderReadableRules(doc, text) {
       continue;
     }
     for (const clause of clauseLines(line)) root.append(el("p", "tc-clause", ...emphasise(doc, clause)));
-    if (/:$/.test(line) && /;$|^[a-z]/.test(strip((lines[i + 1] || "").trim()))) {
+    if (/:$/.test(line) && /;$|^[a-z]/.test(stripMarks((lines[i + 1] || "").trim()))) {
       list = el("ul", "lib-ul"); list.semicolons = true; list.lastItem = line; root.append(list);
     }
   }

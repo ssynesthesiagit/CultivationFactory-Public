@@ -637,7 +637,7 @@
    "text_sha256": "1abd216fe081b5428595459a99a9c20aca883027f74eb9d6fa000254c6201647",
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature within 60 feet regains HP or gains Temporary HP",
+    "trigger": "Foe heals/gains Temp HP",
     "requirement": null,
     "source": "printed_action_type",
     "classification": {
@@ -900,7 +900,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One ghost, undead creature, possessing entity, or soul-bound creature",
+    "text": "undead, ghost, or possessing entity",
     "creature_types_any": [
      [
       "ghost"
@@ -913,12 +913,6 @@
      ],
      [
       "possessing entity"
-     ],
-     [
-      "soul-bound creature"
-     ],
-     [
-      "soul-bound"
      ]
     ]
    },
@@ -1076,13 +1070,13 @@
         "enter",
         "start"
        ],
-       "who": "any",
+       "who": "hostile",
        "effects": [
         {
          "type": "save",
-         "recipient_text": "When a creature enters the area for the first time on a turn or starts its turn there, it makes a Constitution saving throw.",
+         "recipient_text": "Enemies entering or starting turn inside save (Constitution)",
          "ability": "con",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "damage",
@@ -1606,7 +1600,7 @@
        "ability": "none",
        "condition": "none",
        "distance_ft": 0,
-       "on": "next saving throw against Disease",
+       "on": "the next Disease save before Short Rest",
        "duration": "special",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:60",
        "origin": "model_options"

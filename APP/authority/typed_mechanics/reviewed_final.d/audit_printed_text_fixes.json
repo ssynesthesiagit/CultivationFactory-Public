@@ -242,21 +242,6 @@
      "applies_to": "self",
      "condition": "none",
      "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1402",
-     "flat": 0,
-     "formula": "none",
-     "on": "Initiative rolls",
-     "origin": "model_v2",
-     "roll_target": null,
-     "type": "advantage"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
      "distance_ft": 10,
      "duration": "instant",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1402",
@@ -268,25 +253,27 @@
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "reaction",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
+    "source": "printed_action_type",
     "trigger": "A creature you can perceive targets you with an attack roll."
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "use_limit": "once_per_round",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.yin_yang_cultivator.feature.balanced_flow": {
    "text_sha256": "fa37c8039d256de408f954dd66e8afdb461c3d386129024d99846eaa6642bd71",
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed_action_type"
    },
    "cost": [
     [
@@ -316,7 +303,14 @@
    ],
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
+   "target": {
+    "text": "One creature"
+   }
   },
   "tianxia.subpath.qi.venomous_poison_cultivator.feature.venomous_incarnation": {
    "text_sha256": "9bed2baae2de969244700419c72f15c96571bc034747ddbd65904e6ea4f6694d",

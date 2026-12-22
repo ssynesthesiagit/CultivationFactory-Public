@@ -151,15 +151,21 @@
   "tianxia.talent.monkey_style.core_monkey_mastery#monkey_catches_the_moon": {
    "effects": [
     {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 5,
+      "sides": 10
+     },
+     "formula": "key+cl",
+     "on": "reducing damage"
+    },
+    {
      "type": "monkey_moon",
      "menu": "monkey_catches_the_moon",
      "name": "Monkey Catches the Moon",
      "optional": true,
-     "trigger": "a ranged attack you can see missed you or an ally",
      "effects_by_option": {},
-     "gm": {
-      "catch or deflect a mundane projectile that could fit in one hand": "The player catches or deflects the projectile; the table does not track loose objects in flight."
-     },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:86"
     }
    ],
@@ -168,7 +174,13 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature you can see within 30 feet misses you or an ally with a ranged attack"
+    "trigger": "Catch any ranged attack, boulder, or spell projectile aimed within 15 feet of you",
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "ranged_only": true,
+     "range_ft": 15,
+     "includes_self": true
+    }
    },
    "cost": [
     [

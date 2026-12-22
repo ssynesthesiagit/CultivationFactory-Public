@@ -31,7 +31,7 @@
     "concentration": true
    },
    "target": {
-    "text": "One creature, object, held item, worn item, construct, or legal Vessel"
+    "text": "a hostile creature, construct, or worn item"
    },
    "text_sha256": "6c3c5f72e6462c3858166f94011223698112d19123c7827f358c1d55e8bbc305",
    "automation_coverage": "FULL"
@@ -415,9 +415,14 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "You or an ally within 30 feet is hit by an attack or takes damage from a visible effect.",
+    "trigger": "You or an ally takes damage",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 30
+    }
    },
    "range": {
     "kind": "feet",
@@ -721,8 +726,8 @@
    "effects": [
     {
      "type": "save",
-     "recipient_text": "Effect: Creatures in the area make Dexterity saving throws as cutting characters fill the air.",
-     "applies_to": "creatures_in_area",
+     "recipient_text": "enemies only",
+     "applies_to": "enemies_in_area",
      "ability": "dex",
      "dc": "technique_save_dc",
      "on_fail": [
@@ -914,7 +919,8 @@
     "concentration": true
    },
    "target": {
-    "text": "One creature, portal, summoned creature, magic item, possessed body, or active aspect effect bearing one of your Ink Marks."
+    "text": "a creature, portal, summoned entity, or active technique",
+    "requires_mark": "Ink Mark"
    },
    "text_sha256": "f9d4a2bdb7f986c410a2f774e3798ac2a50bb9001e466827c02cd26cd117dc20"
   },
@@ -1917,8 +1923,7 @@
         ]
        }
       ]
-     },
-     "summary": "Once per turn, attacks with the chosen weapon deal an extra 1d6 of the chosen element (2d6 at CL 5, 3d6 at CL 11, 4d6 at CL 17)."
+     }
     }
    ],
    "options": null,
@@ -1991,12 +1996,12 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "If the target is not an artifact, Domain, Secret Inheritance, or Realm-defining structure",
+    "precondition": "",
     "effects": []
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When One-Inch Heavenquake hits a temporary Barrier, Formation Anchor, sealed door, artifact shell, or other defensive structure",
+    "trigger": "strikes a temporary Barrier, Formation Anchor, sealed door, or defensive shell",
     "requirement": null,
     "source": "model_v2",
     "modifies": "One-Inch Heavenquake"

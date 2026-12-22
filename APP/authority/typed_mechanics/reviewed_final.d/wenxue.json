@@ -69,7 +69,7 @@
     {
      "type": "extra_targets",
      "count": "pb",
-     "who": "any",
+     "who": "hostile",
      "sight": false,
      "prefer": "all_hostile",
      "effects": [
@@ -113,7 +113,7 @@
    ],
    "target": {
     "kind": "creature",
-    "text": "one creature within saber reach"
+    "text": "up to PB enemies within reach"
    },
    "weapon_delivery": {
     "kind": "melee",
@@ -481,7 +481,7 @@
     "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You draw a saber or begin your turn with a sheathed saber"
+    "trigger": "Bonus Action when drawing a sheathed saber"
    },
    "cost": [],
    "duration": {
@@ -501,7 +501,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "a creature bearing your Dawnmark",
+    "precondition": "on Dawnmark",
     "extra_cp": 2,
     "effects": [
      {
@@ -540,7 +540,7 @@
     "modifies": "Dawnmark",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you damage a creature bearing your Dawnmark"
+    "trigger": "2 CP on Dawnmark"
    },
    "cost": [],
    "duration": {
@@ -799,44 +799,103 @@
   },
   "tianxia.talent.radiance.core_solar_exorcism_arts#scour_the_unclean": {
    "text_sha256": "58f8df175c5c02be6e5c5cc29b0775417148bfb325cdc639a458bf25cab6ff90",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed_final",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "an Unclean creature bearing your Dawnmark",
-    "extra_cp": 3,
-    "effects": [
+   "effects": [
+    {
+     "type": "if_marked",
+     "mark": "Dawnmark",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "radiant"
+         ],
+         "dice": {
+          "count": 6,
+          "sides": 8
+         }
+        },
+        {
+         "type": "if_creature_kind",
+         "kinds": [
+          "unclean"
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "radiant"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           }
+          }
+         ]
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "blinded",
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ],
+       "applies_to": "target"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Dawnmark",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
      {
-      "type": "save",
-      "applies_to": "target",
-      "ability": "con",
-      "dc": "technique_save_dc",
-      "on_fail": [],
-      "on_success": [],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:92"
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
      }
     ]
-   },
-   "activation": {
-    "economy": "passive",
-    "modifies": null,
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you damage an Unclean creature bearing your Dawnmark"
-   },
-   "cost": [],
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 60,
+    "centered_on_self": true
+   }
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#radiant_exorcism_palm": {
    "text_sha256": "35f540de69d78ff21ac19804bffcfa7642004476defd435a831746c5eceed092",
@@ -1038,11 +1097,14 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You or one ally within 30 feet takes damage",
+    "trigger": "when you or ally within 30 ft is hit",
     "trigger_events": [
      {
-      "includes_self": true,
-      "kind": "ally_damaged",
+      "kind": "hit",
+      "includes_self": true
+     },
+     {
+      "kind": "ally_hit",
       "range_ft": 30
      }
     ],

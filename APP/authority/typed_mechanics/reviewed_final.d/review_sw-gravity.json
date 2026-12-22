@@ -923,8 +923,8 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "Choose creatures to exclude. When another creature enters the area for the first time on a turn or starts its turn inside, it makes a Strength saving throw.",
-         "applies_to": "creatures_in_area",
+         "recipient_text": "Enemies entering or starting turn inside save (Strength)",
+         "applies_to": "enemies_in_area",
          "ability": "str",
          "dc": "technique_save_dc",
          "on_fail": [
@@ -1216,9 +1216,14 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "One hostile creature within 30 feet moves, teleports, or is forcibly moved",
+    "trigger": "When a visible foe moves, teleports, or is displaced",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "moved",
+     "range_ft": 30,
+     "requires_sight": true
+    }
    },
    "range": null,
    "area": null,
@@ -1305,7 +1310,10 @@
    "effects": [
     {
      "roll_target": {
-      "kind": "save"
+      "kind": "save",
+      "abilities": [
+       "DEX"
+      ]
      },
      "type": "attack_modifier",
      "applies_to": "ally",
@@ -1315,7 +1323,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "Dexterity saving throw result",
+     "on": "Dexterity save for half damage",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:48",
      "origin": "model"
@@ -1335,7 +1343,10 @@
     "effects": [
      {
       "roll_target": {
-       "kind": "save"
+       "kind": "save",
+       "abilities": [
+        "DEX"
+       ]
       },
       "type": "attack_modifier",
       "applies_to": "ally",
@@ -1345,7 +1356,7 @@
       "ability": "none",
       "condition": "none",
       "distance_ft": 0,
-      "on": "the saving throw result",
+      "on": "Dexterity save for half damage",
       "duration": "instant",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:48",
       "origin": "model_v2"

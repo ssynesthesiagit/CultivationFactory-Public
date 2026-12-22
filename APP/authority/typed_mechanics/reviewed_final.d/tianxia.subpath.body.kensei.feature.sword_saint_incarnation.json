@@ -48,11 +48,11 @@
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1045",
      "flat": 0,
      "formula": "none",
-     "on": "unarmed strike or melee weapon attack",
+     "on": "when you hit",
      "on_hit_bonus": {
       "attach_to_attack": true,
       "bound": false,
-      "clause": " with an unarmed strike or melee weapon attack",
+      "clause": "",
       "limit": "once_per_turn",
       "named": false,
       "trigger": "hit"

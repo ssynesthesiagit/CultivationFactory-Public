@@ -61,13 +61,16 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a grounded ally within 30 feet would drop to 0 Hit Points",
+    "trigger": "When a grounded ally (or you) would drop to 0 HP",
     "requirement": null,
     "source": "model_v2",
     "trigger_events": [
      {
       "kind": "ally_drop_to_zero",
       "range_ft": 30
+     },
+     {
+      "kind": "drop_to_zero"
      }
     ],
     "trigger_qualifiers": {
@@ -329,7 +332,7 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "A hostile creature that enters the area for the first time on a turn or starts its turn there makes a Strength saving throw.",
+         "recipient_text": "enemies entering or starting turn inside save (Strength)",
          "applies_to": "enemies_in_area",
          "ability": "str",
          "dc": "technique_save_dc",
@@ -604,7 +607,7 @@
    "area": {
     "shape": "special",
     "size_ft": null,
-    "text": "1-mile-radius region centered on a point on the ground you can perceive or have ritually marked"
+    "text": "1-mile region (or 120-ft combat shockwave)"
    },
    "cost": [
     [
@@ -1228,7 +1231,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One creature or object affected by possession, domination, body theft, or a comparable controlling effect"
+    "text": "a possessed/dominated target"
    },
    "text_sha256": "cf192a40066a2144cc87bc528cc40e30a9750cf87ce3d21c57dfc3daeed333bd",
    "automation_coverage": "RIDERS_ONLY"

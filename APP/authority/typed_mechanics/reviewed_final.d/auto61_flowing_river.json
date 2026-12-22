@@ -6,7 +6,7 @@
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "Once per turn when a creature is moved by one of your Flowing River talents",
+    "trigger": "1/turn when moving a foe via Way of the Flowing River",
     "requirement": null,
     "source": "model_v2",
     "modifies": "Flowing Response"

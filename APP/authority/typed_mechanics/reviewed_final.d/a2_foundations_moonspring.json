@@ -41,12 +41,12 @@
    }
   },
   "foundation.verdant_returning_spring_v0_2B.returning_spring_guard": {
-   "text_sha256": "7e850527adb08cdfe4511854571734c88792425c06ff8052323f46fe4ea48c2f",
+   "text_sha256": "6ee567076028220f7e7bc56f42d8cc32785ffd476cc88e97d54fca3ff681892c",
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You or an ally within 30 feet takes damage.",
+    "trigger": "You or an ally within 30 feet takes hostile damage.",
     "classification": {
      "kinds": [
       "ally_damaged"

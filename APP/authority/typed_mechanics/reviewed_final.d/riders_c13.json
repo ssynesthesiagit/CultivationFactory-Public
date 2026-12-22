@@ -127,7 +127,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One unattended mineral object no larger than a 5-foot cube, one closed mineral container, one closed stone or metal door, one visible seal on a mineral object, or one 5-foot section of mineral surface"
+    "text": "mineral objects, stone/metal doors, coffin-stones, or 5-foot mineral squares"
    }
   },
   "SOURCE_BASE_SOURCE_PULSE": {

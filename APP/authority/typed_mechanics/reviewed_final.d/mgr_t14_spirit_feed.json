@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.origin_spirit_body_v0_2B.feed_the_living_circuit": {
-   "text_sha256": "6f31b2f56242375fc6b80b6d72a85561e2e3ab1e27d439fc10befd4db99b3a9b",
+   "text_sha256": "4cfd14b4dea30bf1b2e26b43151d3e6e94923c1ce8792276492bd7a8aab5408c",
    "effects": [
     {
      "type": "attack_modifier",
@@ -29,7 +29,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "After seeing the ally’s failed saving throw or cultivation check.",
+    "trigger": "An ally within 30 feet fails a qualifying saving throw or cultivation check.",
     "trigger_events": [
      {
       "kind": "creature_save_failed",
@@ -46,7 +46,10 @@
      "requires_zone_los": null
     }
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
    "cost": [
     [
      {
@@ -55,7 +58,7 @@
      }
     ]
    ],
-   "use_limit": "text:1 Spirit-Source Dew from an earlier event, spent after seeing the failed roll; only the ally’s triggering saving throw or cultivation check, not ordinary attack rolls, ordinary damage rolls, or unrelated skill checks.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,

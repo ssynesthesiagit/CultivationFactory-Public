@@ -365,11 +365,11 @@
       ],
       "preview": {
        "kind": "check",
-       "group": "one charisma (deception) or charisma (performance) check consistent with the role"
+       "group": "deception/performance"
       }
      },
      "type": "advantage",
-     "on": "one Charisma (Deception) or Charisma (Performance) check consistent with the role",
+     "on": "Deception/Performance",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:95",
      "origin": "parser"
     }
@@ -397,7 +397,7 @@
        ],
        "preview": {
         "kind": "check",
-        "group": "one charisma (deception) or charisma (performance) check consistent with the role"
+        "group": "deception/performance"
        }
       },
       "type": "advantage",
@@ -408,7 +408,7 @@
       "ability": "none",
       "condition": "none",
       "distance_ft": 0,
-      "on": "one Charisma (Deception) or Charisma (Performance) check consistent with the role",
+      "on": "Deception/Performance",
       "duration": "special",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:95",
       "origin": "model_v2"
@@ -417,7 +417,6 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Set the Scene",
     "requirement": null,
     "source": "model_v2"
    },
@@ -1037,7 +1036,7 @@
       ],
       "preview": {
        "kind": "check",
-       "group": "wisdom or intelligence checks made to identify oaths, contracts, curses, possession bonds, supernatural guilt, or consequence-bearing locations"
+       "group": "identifying oaths, curses, and guilt"
       },
       "inside": {
        "exclude": true
@@ -1051,7 +1050,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "Wisdom or Intelligence checks made to identify oaths, contracts, curses, possession bonds, supernatural guilt, or consequence-bearing locations",
+     "on": "identifying oaths, curses, and guilt",
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:49",
      "origin": "model_v2"

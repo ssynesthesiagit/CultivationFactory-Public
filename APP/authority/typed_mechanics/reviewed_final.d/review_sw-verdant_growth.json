@@ -5,11 +5,20 @@
    "text_sha256": "45a1b259c49de5774c6b66290cbb9b5ebeeefdc56a847a872f2f989483c95840",
    "effects": [],
    "activation": {
-    "economy": "passive",
+    "economy": "reaction",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When a creature with one of your Growth Marks makes a melee attack against you or an ally adjacent to one of your Living Claims"
+    "source": "printed_action_type",
+    "trigger": "When a marked foe attacks you or an ally near a Living Claim",
+    "trigger_reading": [
+     {
+      "kind": "attacked"
+     },
+     {
+      "kind": "ally_attacked",
+      "includes_self": true
+     }
+    ]
    },
    "cost": [],
    "duration": {
@@ -27,7 +36,11 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a creature with one of your Growth Marks willingly moves 10 feet or more on its turn"
+    "trigger": "When a marked foe moves 10+ ft",
+    "trigger_reading": {
+     "kind": "moved",
+     "min_move_ft": 10
+    }
    },
    "cost": [],
    "duration": {
@@ -541,7 +554,7 @@
     "group": "Command",
     "limit": "none",
     "optional": true,
-    "precondition": "a Commanded ally fails a Dexterity saving throw; spend 1 Momentum Mark",
+    "precondition": "spend 1 Momentum to let a failing ally reroll",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "any_save",
     "source": "model_v2",
@@ -1486,7 +1499,7 @@
     "modifies": "Void Needle",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When Void Needle damages a temporary Barrier"
+    "trigger": "when breaking one"
    },
    "cost": [],
    "duration": {
@@ -1504,7 +1517,7 @@
     "modifies": "Void Needle",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When Void Needle damages a temporary Barrier, object, summoned object, Force object, or Formation Anchor"
+    "trigger": "vs Barriers, constructs, Force objects, and Formation Anchors"
    },
    "cost": [],
    "duration": {
@@ -1517,7 +1530,7 @@
    "text_sha256": "d46062032555a606ce6d771b7a6e2bec8de409bf7204041a8905cf2907f9585d",
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature within 60 feet gains Temporary HP, damage reduction, an AC bonus, a Speed bonus, Resistance, Invisible, or a cost reduction from an ordinary temporary effect",
+    "trigger": "within 60 ft when foe gains Temp HP, DR, AC bonus, Speed bonus, Resistance, Invisibility, or cost reduction",
     "requirement": null,
     "source": "printed_action_type",
     "classification": {

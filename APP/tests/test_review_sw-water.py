@@ -151,10 +151,10 @@ def test_flowing_current_pushes_when_it_is_made_not_again_at_the_foes_turn():
 
 
 def test_wave_burst_bursts_when_it_is_made_not_again_at_the_foes_turn():
-    # "Each creature of your choice in the area must succeed on a Strength saving throw or be pushed 10 feet away from the center
-    # and become Soaked": one burst, made with the Current.
+    # "Wave Burst (Action, 15-ft cone or 10-ft radius around a Basin, 0 CP): Str save ... + pushed 10 feet + Soaked"
+    # (79_water.md:47): one burst, made with its own Action.
     _, engine = _fight("water", ["tianxia.talent.water.wave_burst_action_15_ft_cone_or_10_ft_radius_around_a_basin_0_cp"], foe_at=(7, 6), dc=FAILS)
-    _cast(engine, "Shape Current: Flowing Current + Wave Burst")
+    _cast(engine, "Wave Burst: Around a Basin")
     assert _soaked(engine.state.actors[FOE])
     since = len(engine.events)
     _foes_turn(engine)

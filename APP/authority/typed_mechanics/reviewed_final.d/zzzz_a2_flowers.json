@@ -534,7 +534,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "A creature that enters the area for the first time on a turn or starts its turn inside"
+    "trigger": "Enemies entering or starting turn inside"
    },
    "cost": [
     [

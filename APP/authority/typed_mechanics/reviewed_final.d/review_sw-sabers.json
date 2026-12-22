@@ -212,7 +212,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "you move at least 20 feet on your turn",
+    "precondition": "after moving 20+ ft and hitting",
     "extra_cp": 1,
     "effects": [
      {
@@ -238,7 +238,7 @@
       "ability": "none",
       "condition": "none",
       "distance_ft": 0,
-      "on": "Opportunity Attacks against you",
+      "on": "no Opportunity Attacks from it against you",
       "duration": "until_end_of_turn",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:69",
       "origin": "model_v2"
@@ -247,7 +247,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you move at least 20 feet on your turn and hit with a saber",
+    "trigger": "after moving 20+ ft and hitting",
     "requirement": null,
     "source": "model_v2"
    },
@@ -1012,7 +1012,7 @@
       "abilities": [],
       "preview": {
        "kind": "save",
-       "group": "saving throws against exhaustion caused by heat, thirst, forced marches through desert, or dry environments"
+       "group": "vs heat/thirst exhaustion"
       }
      },
      "type": "advantage",
@@ -1023,7 +1023,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "saving throws against Exhaustion caused by heat, thirst, forced marches through desert, or dry environments",
+     "on": "vs heat/thirst Exhaustion",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:71",
      "origin": "model_v2"
@@ -1380,7 +1380,7 @@
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
-    "requirement": "You are standing on Sand Terrain or loose dry ground",
+    "requirement": "across sand",
     "source": "printed_action_type"
    },
    "range": null,
@@ -1749,7 +1749,7 @@
     "scope": "any_attack",
     "when": "miss",
     "optional": false,
-    "limit": "once_per_round",
+    "limit": "none",
     "group": "",
     "precondition": "the first attack roll against you that misses",
     "effects": []
@@ -1851,7 +1851,7 @@
      "type": "sand_nearby_targets",
      "count": 3,
      "range_ft": 90,
-     "hostile_only": false,
+     "hostile_only": true,
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:68",
      "applies_to": "target",
      "harmful": true,
@@ -1954,7 +1954,7 @@
     "concentration": false
    },
    "target": {
-    "text": "Up to three creatures within range, each within 10 feet of Sand Terrain or a Sand Source"
+    "text": "up to 3 enemies within 10 feet of Sand Terrain"
    },
    "text_sha256": "be791b737105a76e53c98141bddc15fcf175ef65ce8613bdfa7b56371aa3cff0"
   },
@@ -2224,7 +2224,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "escape check or relevant saving throw",
+     "on": "its check/save",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:74",
      "origin": "model_v2"
@@ -2234,7 +2234,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature Buried by your Sand talent attempts to escape or move 5 feet or more",
+    "trigger": "When a Buried foe tries to escape or move 5+ feet",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -2425,7 +2425,7 @@
     "optional": true,
     "limit": "none",
     "group": "Realm Evolution",
-    "precondition": "While holding Martial Focus",
+    "precondition": "While holding Focus (or spending 1 Stamina/CP)",
     "effects": [],
     "range_ft_by_cl": [
      [
@@ -2437,7 +2437,6 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "whenever you use Dirty Trick or Steal",
     "requirement": null,
     "source": "model_v2"
    },
@@ -2554,11 +2553,7 @@
   "tianxia.talent.sabers.sovereign_saber_arts#thousand_saber_infantry_road": {
    "effects": [
     {
-     "type": "rider_choose_area_recipients"
-    },
-    {
      "type": "save",
-     "recipient_text": "Creatures of your choice in the line make a Dexterity saving throw.",
      "applies_to": "creatures_in_area",
      "ability": "dex",
      "dc": "technique_save_dc",

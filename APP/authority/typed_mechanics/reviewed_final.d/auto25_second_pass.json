@@ -207,22 +207,39 @@
     ],
     "group": "Rhythm",
     "limit": "none",
-    "optional": false,
+    "optional": true,
     "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
+    "scope": "attack_or_aspect_technique",
     "source": "reviewed",
     "targets": [
-     "Broken-Rhythm Strike"
+     "Unarmed Strike",
+     "melee weapon attack"
     ],
-    "when": "hit"
+    "when": "hit",
+    "scope_filter": {
+     "attack_flags": [
+      "weapon",
+      "unarmed",
+      "melee"
+     ],
+     "aspect_ids": [
+      "tianxia.aspect.drunken_style"
+     ],
+     "attacks_only": true
+    },
+    "martial_focus": true
    },
    "activation": {
     "economy": "passive",
-    "modifies": "Broken-Rhythm Strike",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit an Off-Rhythm creature with Broken-Rhythm Strike"
+    "trigger": "Hitting an Off-Rhythm foe",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     }
+    ]
    },
    "cost": [],
    "duration": {
@@ -243,9 +260,10 @@
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
     "targets": [
-     "Broken-Rhythm Strike"
+     "Unarmed Strike",
+     "melee weapon attack"
     ],
-    "scope": "named",
+    "scope": "attack_or_aspect_technique",
     "when": "hit",
     "optional": false,
     "limit": "none",
@@ -325,14 +343,25 @@
        }
       ]
      }
-    ]
+    ],
+    "scope_filter": {
+     "attack_flags": [
+      "weapon",
+      "unarmed",
+      "melee"
+     ]
+    }
    },
    "activation": {
     "economy": "passive",
-    "modifies": "Broken-Rhythm Strike",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit an Off-Rhythm creature with Broken-Rhythm Strike"
+    "trigger": "Hitting an Off-Rhythm foe",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     }
+    ]
    },
    "cost": [],
    "duration": {

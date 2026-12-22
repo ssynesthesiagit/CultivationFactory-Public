@@ -324,7 +324,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "One of the following:",
+    "trigger": "You or an Aegis-bearing ally would drop to 0 HP, OR your Barrier Ward would shatter, OR an area attack would hit your protected allies",
     "requirement": null,
     "source": "reviewed"
    },
@@ -599,9 +599,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you hit a creature with Puppet Strike or Needle Rain Marionette",
+    "trigger": "2 CP on hit",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
    },
    "range": null,
    "area": null,
@@ -800,9 +803,12 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature with your Tension Mark willingly moves at least 10 feet",
+    "trigger": "a marked foe moves 10+ feet",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "moved"
+    }
    },
    "range": null,
    "area": null,
@@ -1044,7 +1050,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature within your control range is about to take an Action that would directly harm you or one of your active puppet vessels",
+    "trigger": "before an enemy acts",
     "requirement": null,
     "source": "model_v2"
    },
@@ -1132,7 +1138,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature with your Tension Mark makes a melee weapon attack",
+    "trigger": "When a marked foe makes a melee attack",
     "requirement": null,
     "source": "model_v2"
    },

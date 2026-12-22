@@ -182,7 +182,6 @@ APP/tests/test_hunt29_targets.py	Mark-gated actions offered only for own marks	A
 APP/tests/test_hunt31_mantle_preservation.py	Digestive Mantle benefit and Merit Grace persist	APP/combat/typed_executor.py:bears_mark
 APP/tests/test_hunt32_edge.py	Spatial Edge dice follow printed level table	APP/combat/typed_executor.py:_effect_dice
 APP/tests/test_hunt36_nullifying_weapons.py	Nullifying Strike augments melee hits only	APP/combat/factory_compiler.py:_core_modifier_pass
-APP/tests/test_hunt46_blinding_flash.py	Blinding Flash recipients chosen before saves apply	APP/combat/recipient_choices.py:choose_area_recipients
 APP/tests/test_hunt5_player_choices.py	AI-owned off-turn choices stay automatic not prompted	APP/combat/tabletop_service.py:auto_step
 APP/tests/test_hunt74_support.py	Self casts and ally heals never prompt reflection	APP/combat/typed_reactions.py:on_technique_start
 APP/tests/test_immortal_arts.py	Immortal Arts compile at own economy and cost	APP/combat/factory_compiler.py:compile_character

@@ -9,7 +9,10 @@
     "economy": "reaction",
     "requirement": null,
     "source": "reviewed",
-    "trigger": "when you would take damage or suffer a condition from a weather, elemental, climate, cloud, smoke, mist, storm, or environmental effect"
+    "trigger": "the triggering elemental/weather hit",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
    },
    "cost": [],
    "duration": {
@@ -124,13 +127,13 @@
    "text_sha256": "45ca3ea4ccfcee5e3502d0fef9e0952b9573edd1df4814f09da18f6605863503",
    "activation": {
     "economy": "bonus_action",
-    "trigger": "When you begin your turn grappling one creature",
+    "trigger": "on turn start",
     "requirement": null,
     "source": "reviewed",
     "modifies": "Hold"
    },
    "target": {
-    "text": "One creature Grappled by you",
+    "text": "your Grappled foe (or a creature that just Grappled you)",
     "requires_condition": "grappled"
    },
    "effects": [
@@ -554,7 +557,11 @@
     "modifies": "Hold",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you deal damage to one creature with a melee weapon wielded in two hands"
+    "trigger": "after hitting with a two-handed weapon",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "melee_only": true
+    }
    },
    "cost": [],
    "duration": {
@@ -939,7 +946,7 @@
       "abilities": [],
       "preview": {
        "kind": "save",
-       "group": "saving throws against frightened and effects that would reduce its speed"
+       "group": "saving throws against frightened"
       }
      },
      "type": "advantage",
@@ -950,10 +957,30 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "saving throws against Frightened and effects that would reduce its Speed",
+     "on": "Advantage vs Frightened",
      "duration": "until_end_of_next_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:93",
      "origin": "model_v2"
+    },
+    {
+     "type": "extra_damage",
+     "applies_to": "ally",
+     "dice": {
+      "count": 2,
+      "sides": 8
+     },
+     "damage_types": [
+      "radiant"
+     ],
+     "deferred": true,
+     "on_hit_bonus": {
+      "trigger": "hit",
+      "limit": "next",
+      "bound": false,
+      "named": false,
+      "clause": "",
+      "attach_to_attack": true
+     }
     },
     {
      "type": "mark",
@@ -966,25 +993,12 @@
      "origin": "structure"
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "once_per_round",
-    "optional": true,
-    "precondition": "the first time it deals damage",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Complete Force"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A willing creature within 60 feet would be reduced to 0 Hit Points but not killed outright",
+    "trigger": "when willing ally drops to 0 HP",
     "trigger_events": [
      {
       "kind": "ally_drop_to_zero",
@@ -1011,9 +1025,9 @@
     ]
    ],
    "duration": {
+    "kind": "until_removed",
     "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "concentration": false
    },
    "automation_coverage": "CORE_WITH_RIDERS",
    "range": {
@@ -1075,7 +1089,7 @@
    "modifier": {
     "effects": [],
     "group": "",
-    "limit": "once_per_round",
+    "limit": "none",
     "optional": true,
     "precondition": "on its next strike",
     "schema": "TianxiaFoundry.TypedModifier.v1",

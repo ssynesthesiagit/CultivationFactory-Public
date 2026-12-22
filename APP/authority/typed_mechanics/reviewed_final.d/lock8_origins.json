@@ -9,7 +9,8 @@
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
     "targets": [
-     "Ink Lash"
+     "Ink Lash",
+     "Thousand Brushstrokes"
     ],
     "scope": "named",
     "when": "use",
@@ -30,7 +31,7 @@
     "modifies": "Ink Lash",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Ink Lash"
+    "trigger": "Originate Ink Lash (and Thousand Brushstrokes) from any visible Ink Mark within 60 feet"
    },
    "duration": {
     "amount": null,

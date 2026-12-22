@@ -373,12 +373,7 @@ def test_blinded_viewer_has_no_ordinary_fog_vision(tmp_path):
         positions={OWNER: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}, SECOND: {"x": 5, "y": 6}},
     )
     cid = candidate(table, mid, "10-Foot Emanation")
-    pending = send(cid)
-    assert pending["status"] == "REACTION_REQUIRED"
-    context = pending["reaction"]["context"]
-    assert context["reaction_source_id"] == "choice:needle.area_recipients"
-    assert FOE in [row["id"] for row in pending["reaction"]["choice"]["options"]]
-    assert send(cid, [{**context, "selection": "USE", "option_ids": [FOE]}])["status"] == "COMMITTED"
+    assert send(cid)["status"] == "COMMITTED"
     state = table.state(mid, fog=True)
     foe = next(actor for actor in state["presentation"]["actors"] if actor["entity_id"] == FOE)
     assert any(row["condition_id"] == "condition:typed.blinded" for row in foe["conditions"])

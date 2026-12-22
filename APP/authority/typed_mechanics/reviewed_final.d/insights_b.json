@@ -17,17 +17,19 @@
       "next": false,
       "against": [
        "charmed",
-       "frightened"
+       "frightened",
+       "dream",
+       "illusion"
       ],
       "abilities": [],
       "preview": {
        "kind": "save",
-       "group": "saving throws against charmed or frightened"
+       "group": "saving throws against: charmed, frightened, dreams, illusions, emotional manipulation, forced identity alteration"
       }
      },
      "type": "advantage",
      "applies_to": "self",
-     "on": "saving throws against Charmed or Frightened",
+     "on": "saving throws against: Charmed, Frightened, Dreams, Illusions, Emotional manipulation, Forced identity alteration",
      "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:2503"
     }
    ],
@@ -46,7 +48,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.iron-blood-circulation": {
    "text_sha256": "4c60fcca895278ef3d91c1ab1e78769b41df5c0cf6394d376ed5d6169e9870a2",

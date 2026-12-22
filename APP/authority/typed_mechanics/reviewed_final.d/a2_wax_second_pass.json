@@ -5,8 +5,71 @@
    "text_sha256": "fab3233801a7cd9113481c1bcb8aa956de5af62c8323be5197d9d80ffd854e32",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:82"
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "formula": "key_ability_modifier",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         2,
+         8
+        ],
+        [
+         5,
+         9,
+         3,
+         8
+        ],
+        [
+         10,
+         14,
+         5,
+         8
+        ],
+        [
+         15,
+         20,
+         7,
+         8
+        ]
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "duration": "instant"
+      },
+      {
+       "type": "mark",
+       "mark": "Impressed",
+       "applies_to": "target",
+       "duration": {
+        "kind": "one_minute"
+       }
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "duration": "instant"
+      }
+     ],
+     "applies_to": "target"
     }
    ],
    "activation": {
@@ -14,7 +77,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "A creature within 5 feet of one of your Wax forms damages it with a melee attack or starts to tear away one of your Wax Seals",
+    "trigger": "A creature within 10 ft of your Wax damages it, touches a Witness Seal, or attempts to remove a Wax Seal",
     "trigger_events": [],
     "trigger_qualifiers": {
      "includes_self": false,
@@ -36,18 +99,12 @@
   },
   "tianxia.talent.wax.quiet_seal_waxen_trail_seal_talents": {
    "text_sha256": "1be6f965e24526a3795dc43bdf454e3d02dd772fd33188c889ad9d61ed67e424",
-   "effects": [
-    {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:106"
-    }
-   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a sealed creature moves"
+    "trigger": "if they teleport or turn Invisible"
    },
    "cost": [],
    "duration": {
@@ -55,7 +112,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "notes": [
     "Not typed in this row: Quiet Seal (authority/bible/02_aspects_of_the_dao/80_wax.md:105)."
    ]

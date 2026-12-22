@@ -132,7 +132,7 @@
     ],
     "extra_cp": 1,
     "group": "",
-    "limit": "once_per_round",
+    "limit": "none",
     "optional": true,
     "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",

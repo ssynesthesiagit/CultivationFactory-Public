@@ -19,7 +19,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "the next Fire, Cold, Lightning, or Acid damage you take",
+     "on": "the next Fire, Cold, Lightning, or Acid damage you",
      "duration": "until_start_of_next_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:67"
     },
@@ -35,7 +35,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you spend a Forge Mark on a workpiece you hold, wear, or touch"
+    "trigger": "When you spend a Forge Mark"
    },
    "cost": [],
    "duration": {
@@ -108,7 +108,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you or an ally within 30 feet rolls damage with a weapon, tool, object, or construct attack involving a workpiece bearing your Forge Mark"
+    "trigger": "When you or an ally rolls damage with a marked weapon"
    },
    "cost": [],
    "duration": {
@@ -116,7 +116,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   }
   }
  }
 }

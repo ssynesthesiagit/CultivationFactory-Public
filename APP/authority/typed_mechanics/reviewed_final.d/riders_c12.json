@@ -1385,7 +1385,7 @@
          },
          "type": "advantage",
          "applies_to": "self",
-         "on": "Dexterity (Acrobatics) checks made to escape a Grapple or move across narrow, fragile, or unstable footing",
+         "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
          "duration": "until_start_of_next_turn",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:25"
         },
@@ -1441,7 +1441,7 @@
          },
          "type": "advantage",
          "applies_to": "self",
-         "on": "Strength saving throws against forced movement and effects that would knock you Prone",
+         "on": "Strength checks/saves vs forced movement and Prone",
          "duration": "until_start_of_next_turn",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:25"
         },

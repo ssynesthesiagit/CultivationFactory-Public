@@ -580,7 +580,7 @@
         },
         "type": "disadvantage",
         "applies_to": "target",
-        "on": "the next attack roll made with that object",
+        "on": "next roll with it",
         "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:46"
        }
