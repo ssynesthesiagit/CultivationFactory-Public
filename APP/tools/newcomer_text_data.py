@@ -121,6 +121,14 @@ def build_data():
     if len(notice_lines) == 1:
         result["Heaven's Notice"] = [{"source": "authority/bible/02_aspects_of_the_dao/24_fate.md",
                                       "name": "Heaven's Notice", "text": plain(notice_lines[0])}]
+    # Martial Focus definition: the general rule bullet in the Aspects of the Dao
+    # (00_how_aspects_work.md, Shared World Terms), not one Aspect's printed ability.
+    mf_lines = [bible_line_span("02_aspects_of_the_dao/00_how_aspects_work.md", no, no).text
+                for no, line in enumerate((APP / "authority/bible/02_aspects_of_the_dao/00_how_aspects_work.md").read_text().splitlines(), 1)
+                if line.startswith("- **Martial Focus:**")]
+    if len(mf_lines) == 1:
+        result["Martial Focus"] = [{"source": "authority/bible/02_aspects_of_the_dao/00_how_aspects_work.md",
+                                    "name": "Martial Focus", "text": plain(mf_lines[0])}]
     # CL definition: the Core Cultivation Vocabulary row that defines the term
     # (01_welcome_and_core_rules.md), through bible_line_span.
     cl_lines = [bible_line_span("01_cultivators_handbook/01_welcome_and_core_rules.md", no, no).text

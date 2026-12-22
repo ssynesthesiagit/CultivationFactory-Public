@@ -985,9 +985,9 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Martial Focus": [
     {
-      "source": "RETRIBUTION_BASE_MARTIAL_FOCUS",
+      "source": "authority/bible/02_aspects_of_the_dao/00_how_aspects_work.md",
       "name": "Martial Focus",
-      "text": "- Martial Focus: Way of Retribution uses Martial Focus (hold 1 at a time, expend without an Action for high-impact counters, regain via Counter Focus, Patient Breath, or Short Rest)."
+      "text": "- Martial Focus: A state of peak physical readiness used by Martial Aspects. You can hold at most 1 Martial Focus at a time. You start every combat holding Martial Focus unless surprised or Incapacitated. Expending Martial Focus requires no action; regaining it restores it only if currently absent. You can always spend an Action (or a Short Rest / 1 minute of breath centering outside combat) to regain Martial Focus, and each Martial Aspect provides its own combat triggers to recover it faster."
     }
   ],
   "Masterpiece Scroll": [
