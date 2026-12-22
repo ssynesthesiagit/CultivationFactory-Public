@@ -2677,29 +2677,58 @@
      }
     ]
    ],
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "karma_reverse",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:95"
+     "label": "Grace: flip a natural 1 to a success",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Grace Imprint",
+       "applies_to": "target",
+       "count": 1
+      },
+      {
+       "type": "set_outcome",
+       "outcome": "success",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "label": "Debt: flip a natural 20 to a failure",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Debt Imprint",
+       "applies_to": "target",
+       "count": 1
+      },
+      {
+       "type": "set_outcome",
+       "outcome": "failure",
+       "applies_to": "target"
+      }
+     ]
     }
    ],
-   "options": [],
    "use_limit": "once_per_short_rest",
    "modifier": null,
    "activation": {
     "economy": "reaction",
     "trigger": "A creature within 60 feet rolls a natural 1 or natural 20",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "creature_nat",
+      "natural": [
+       1,
+       20
+      ],
+      "range_ft": 60
+     }
+    ]
    },
    "range": {
     "kind": "feet",
@@ -2711,7 +2740,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

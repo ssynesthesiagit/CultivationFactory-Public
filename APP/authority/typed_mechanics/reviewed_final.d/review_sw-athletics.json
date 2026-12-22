@@ -1687,7 +1687,20 @@
      }
     ]
    ],
-   "effects": [],
+   "effects": [
+    {
+     "type": "end_effect",
+     "applies_to": "ally",
+     "conditions": [
+      "restrained",
+      "grappled"
+     ],
+     "select": "any",
+     "count": "all",
+     "on_success": "end",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:149"
+    }
+   ],
    "options": [],
    "activation": {
     "economy": "action",
@@ -1700,6 +1713,11 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 5
    }
   },
   "tianxia.talent.athletics.tumbling_recovery_capoeira_spin_technique#tumbling_recovery": {

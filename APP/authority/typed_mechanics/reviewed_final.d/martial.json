@@ -2805,7 +2805,29 @@
   },
   "tianxia.talent.daemonic_cultivation.demonic_technique_theft_parasite": {
    "text_sha256": "e7642a7c21dca27c690f492204b9f01ea7aa96ac0cf8802debf24d58c1f606b3",
-   "effects": [],
+   "effects": [
+    {
+     "type": "contest_against",
+     "applies_to": "target",
+     "actor_check": {
+      "kind": "cultivation",
+      "label": "Cultivation Check"
+     },
+     "target_check": {
+      "kind": "dc",
+      "basis": "save_dc",
+      "label": "the caster's Save DC"
+     },
+     "on_success": [
+      {
+       "type": "reaction_move",
+       "applies_to": "self",
+       "direction": "away",
+       "distance_ft": 15
+      }
+     ]
+    }
+   ],
    "options": null,
    "activation": {
     "economy": "reaction",
@@ -2847,7 +2869,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#corrupt_the_righteous_law": {
    "text_sha256": "a6a6a7812e8fa28e0712ee3823b7b6417acadff310e6e2105654095835d77342",
@@ -5277,7 +5300,7 @@
      }
     ]
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.sabers.battleline_arcs_execution_presence#execution_platform_presence": {
    "text_sha256": "474333ad6ef6f3924f47477a66441d3ce02ef3fc485472d9adfbb2285088c3f3",

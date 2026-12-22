@@ -1286,7 +1286,37 @@
   "tianxia.talent.water.core_oceanic_arts#river_cuts_the_gate": {
    "text_sha256": "531494a0afe293e5d0dea47e74d36123ebfdbf10f0b68e176563bbb1f3a635ce",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "object_damage",
+     "attack_roll": false,
+     "dice": {
+      "count": 8,
+      "count_formula": null,
+      "sides": 10,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "damage_types": [
+      "slashing"
+     ],
+     "ignore_resistance": true
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "amount": -2,
+       "duration": "until_end_of_your_next_turn"
+      }
+     ],
+     "on_success": []
+    }
+   ],
    "activation": {
     "economy": "action",
     "modifies": null,
@@ -1308,7 +1338,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "range": {
     "kind": "feet",
     "feet": 90
@@ -1923,7 +1953,18 @@
   },
   "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#glacier_wall": {
    "text_sha256": "c1b12f6d6a6e0ff34e95f54a002962fcc760713e70d6249a16db4ca664eff43d",
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "self",
+     "distance_ft": 30,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:69"
+    }
+   ],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1947,7 +1988,8 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart": {
    "text_sha256": "1be093e8ed733cb56ad6439c1a46b4a2f9eb3e5d30308cf0f808b0219fad8925",
@@ -1982,10 +2024,15 @@
    "text_sha256": "31afe93187f056159f29ae023a6ad55bb95bd863e90605e2fcc3e3fd620c5699",
    "range": {
     "kind": "feet",
-    "feet": 30,
-    "gm_note": "NEEDS-SYSTEM: the 30-foot Projected Earth range needs a legality source that no typed row provides yet; only Touch is offered."
+    "feet": 30
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "difficult": "all",
+     "triggers": []
+    }
+   ],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -2005,7 +2052,13 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "area": {
+    "shape": "wall",
+    "size_ft": 10,
+    "thick_ft": 5
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#stone_lung_shelter": {
    "text_sha256": "2676dda6f2ada005399e385072b2468453aeb7af1e0a02cc2bb6bfb26f43bb30",

@@ -1,16 +1,21 @@
-"""Run one warm table and its seats as a child of the HTTP service."""
-import argparse
+"""Run one warm table and its seats in a copy of the fork server (see ``app/fight_preload.py``)."""
 import asyncio
 from contextvars import ContextVar
-import json
-import os
-from pathlib import Path
-import socket
-import stat
 import threading
 import time
 
+from fastapi import FastAPI, Response
+import httpx
+
+from agent_seats.providers import complete
+from app.api import build_seats, match_routes, register_error_handlers
+from app.core import Database
 from app.fight_channel import Disconnected, FightChannel
+from canonical_catalog import CanonicalCatalogAuthorityService
+from combat import fight_stream
+from combat.fight_host import IDLE_S
+from combat.gate5_service import CombatService
+from non_aspect_authority import NonAspectAuthorityService
 
 
 _request_id = ContextVar('fight_request_id', default=None)
@@ -28,29 +33,8 @@ class FrontProvider:
                                  system_message=system_message, purpose=purpose)
 
 
-def serve(match_id, path):
-    directory = path.parent.stat()
-    if directory.st_uid != os.getuid() or stat.S_IMODE(directory.st_mode) != 0o700:
-        raise ValueError('The fight socket requires a private service directory.')
-    sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    sock.connect(str(path))
-    # The first frame names filesystem settings and withheld variables. No web-app
-    # startup, schema migrations, deletion processing or model service in a child.
-    with sock.makefile('rb', buffering=0) as stream:
-        config = json.loads(stream.readline())
-    import httpx
-    from fastapi import FastAPI, Response
-
-    from agent_seats.providers import complete
-    from app.api import build_seats, match_routes, register_error_handlers
-    from app.core import Database, Settings
-    from canonical_catalog import CanonicalCatalogAuthorityService
-    from combat import fight_stream
-    from combat.fight_host import IDLE_S
-    from combat.gate5_service import CombatService
-    from non_aspect_authority import NonAspectAuthorityService
-
-    settings = Settings(**{k: Path(v) if v is not None else None for k, v in config['paths'].items()})
+def serve(match_id, settings, withheld, sock):
+    """Serve one fight over ``sock``. No web-app startup, schema migrations, deletion processing or model service here."""
     db = Database(settings)
     authority = NonAspectAuthorityService(db)
     catalog = CanonicalCatalogAuthorityService(settings.root_dir, evidence_resolver=authority.resolve_evidence)
@@ -101,8 +85,8 @@ def serve(match_id, path):
     combat = CombatService(settings.root_dir, settings.data_dir, ai_provider=FrontProvider(channel), authority=authority)
 
     def seat_completion(profile, prompt, png):
-        if (profile.get('key_env') in config['withheld']
-                or (profile['kind'] == 'cli' and config['withheld'])):
+        if (profile.get('key_env') in withheld
+                or (profile['kind'] == 'cli' and withheld)):
             return channel.call('provider-completion', seat_id=profile['id'], prompt=prompt,
                                 options=profile.get('request_options', {}), timeout_s=profile['timeout_s'],
                                 body=png)
@@ -132,10 +116,3 @@ def serve(match_id, path):
     finally:
         channel.close()
 
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--match', required=True)
-    parser.add_argument('--socket', required=True, type=Path)
-    args = parser.parse_args()
-    serve(args.match, args.socket)

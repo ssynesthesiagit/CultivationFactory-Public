@@ -967,8 +967,20 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "object_damage",
+     "dice": {
+      "count": 7,
+      "sides": 8
+     },
+     "damage_types": [
+      "force"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:144"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:146",
    "origin": "reviewed"
   },
@@ -2692,7 +2704,12 @@
     "kind": "feet",
     "feet": 60
    },
-   "area": null,
+   "area": {
+    "shape": "line",
+    "size_ft": 20,
+    "centered_on_self": false,
+    "width_ft": 5
+   },
    "use_limit": null,
    "duration": {
     "kind": "minutes",
@@ -2700,8 +2717,46 @@
     "concentration": true
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "flat": 15
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "hostile",
+         "choose_instance": true,
+         "on_success": "end",
+         "conditions": [
+          "blinded",
+          "charmed",
+          "deafened",
+          "frightened",
+          "poisoned",
+          "restrained",
+          "stunned",
+          "prone"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:93",
    "origin": "reviewed"
   },
@@ -2739,8 +2794,34 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant"
+       ],
+       "dice": {
+        "count": 7,
+        "sides": 8
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      }
+     ],
+     "applies_to": "creatures_in_area"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:94",
    "origin": "reviewed"
   },
@@ -3683,8 +3764,57 @@
     "concentration": true
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 60,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "amount": 3,
+     "duration": "one_minute"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "extra_damage",
+     "applies_to": "self",
+     "damage_types": [
+      "force",
+      "psychic"
+     ],
+     "dice": {
+      "count": 3,
+      "sides": 10
+     },
+     "deferred": true,
+     "duration": "one_minute",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": "",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     }
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:106",
    "origin": "reviewed"
   },
@@ -4648,8 +4778,8 @@
     ]
    ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "feet",
+    "feet": 5
    },
    "area": null,
    "use_limit": null,
@@ -4659,8 +4789,17 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "repeat_save",
+     "applies_to": "ally",
+     "conditions": [
+      "poisoned"
+     ],
+     "count": "1"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:171",
    "origin": "reviewed"
   },
@@ -4786,8 +4925,42 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "amount": 3,
+     "duration": "one_minute"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 20,
+     "duration": "one_minute"
+    },
+    {
+     "type": "extra_damage",
+     "applies_to": "self",
+     "damage_types": [
+      "force"
+     ],
+     "dice": {
+      "count": 3,
+      "sides": 10
+     },
+     "deferred": true,
+     "duration": "one_minute",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": "",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     }
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:88",
    "origin": "reviewed"
   },
@@ -4887,8 +5060,8 @@
     ]
    ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "feet",
+    "feet": 60
    },
    "area": null,
    "use_limit": null,
@@ -4898,8 +5071,33 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Waning Mark",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     }
+    },
+    {
+     "type": "extra_targets",
+     "count": 1,
+     "who": "hostile",
+     "range_ft": 60,
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Waning Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:63",
    "origin": "reviewed"
   },
@@ -5000,8 +5198,8 @@
     ]
    ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "feet",
+    "feet": 60
    },
    "area": null,
    "use_limit": null,
@@ -5012,9 +5210,47 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:68",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Diminish Force"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "attacker",
+      "damage_types": [
+       "cold",
+       "necrotic"
+      ],
+      "formula": "pb+key"
+     },
+     {
+      "type": "damage",
+      "applies_to": "attacker",
+      "damage_types": [
+       "cold",
+       "necrotic"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "min_cl": 11
+     }
+    ]
+   }
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#grave_quiet_archivist": {
    "text_sha256": "2557a736c37612f04851e831f9a0fc0f66fc47843d511d85abbb696c83294567",
@@ -5241,7 +5477,8 @@
    "area": {
     "shape": "emanation",
     "size_ft": 60,
-    "centered_on_self": true
+    "centered_on_self": true,
+    "follows_owner": true
    },
    "use_limit": null,
    "duration": {
@@ -5250,8 +5487,46 @@
     "concentration": true
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "area": {
+      "shape": "emanation",
+      "size_ft": 60,
+      "centered_on_self": true,
+      "follows_owner": true
+     },
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "psychic",
+          "radiant"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 8
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:109",
    "origin": "reviewed"
   },

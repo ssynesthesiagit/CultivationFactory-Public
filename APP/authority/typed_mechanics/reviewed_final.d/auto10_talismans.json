@@ -67,7 +67,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman": {
    "text_sha256": "8a0b50095bcaee7870b7a7d35dc13631ea1a6c6747286807e95a01afce2f0b81",

@@ -1,9 +1,6 @@
 """Worker admission, shutdown and credential forwarding with offline peers."""
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict
-import json
-from pathlib import Path
 import socket
 from types import SimpleNamespace
 
@@ -40,7 +37,7 @@ def test_clean_idle_exit_leaves_open_stream_subscribed(router):
         sub = fight_stream.subscribe('first')
         try:
             worker = warm(router, 'first', None)
-            worker.process = SimpleNamespace(returncode=0)
+            worker.process = SimpleNamespace(exitcode=0)
             router._exited('first', worker)
             assert not sub.closed
             assert not router.workers
@@ -65,7 +62,6 @@ def test_missing_manifest_preserves_warm_fights_and_successful_delete_releases_s
 
 
 def test_ready_worker_forwards_withheld_seat_completion_and_tolerates_stream_shutdown(tmp_path, monkeypatch):
-    from app import api
     from combat.gate5_service import CombatService
     from tools.table_speed_probe import ROOT, fixture
 
@@ -82,28 +78,19 @@ def test_ready_worker_forwards_withheld_seat_completion_and_tolerates_stream_shu
     seats = SimpleNamespace(registry=SimpleNamespace(load=lambda: {'seat': profile}), provider=provider)
     router = fight_router.FightRouter(settings, None, seats, None)
     built = []
-    build = api.build_seats
+    build = fight_worker.build_seats
 
     def build_seats(*args, **kwargs):
         built.append(build(*args, **kwargs))
         return built[-1]
 
-    monkeypatch.setattr(api, 'build_seats', build_seats)
+    monkeypatch.setattr(fight_worker, 'build_seats', build_seats)
     monkeypatch.setattr(fight_stream._stream, '_relay', None)
-    # Keep the Unix socket address short, even under a long pytest base directory.
-    monkeypatch.chdir(tmp_path)
-    path = Path('socket/front')
-    path.parent.mkdir(mode=0o700)
-    with socket.socket(socket.AF_UNIX) as listener, ThreadPoolExecutor(2) as threads:
-        listener.bind(str(path))
-        listener.listen()
-        listener.settimeout(10)
-        serving = threads.submit(fight_worker.serve, mid, path)
-        sock, _ = listener.accept()
+    sock, child = socket.socketpair()
+    with ThreadPoolExecutor(2) as threads:
+        serving = threads.submit(fight_worker.serve, mid, settings, ['OPENAI_API_KEY'], child)
         front = FightChannel(sock, router._callback)
         try:
-            config = {'paths': asdict(settings), 'withheld': ['OPENAI_API_KEY'], 'started': 0}
-            sock.sendall(json.dumps(config, default=str).encode() + b'\n')
             threads.submit(front.listen)
             assert front.call('ready', timeout=60) is True
             answer = built[0].provider(dict(profile, timeout_s=3), 'seat prompt', b'image')

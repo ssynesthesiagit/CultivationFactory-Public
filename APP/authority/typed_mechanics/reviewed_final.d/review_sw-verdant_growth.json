@@ -125,11 +125,96 @@
   "TAL_VERDANT_GROWTH_THE_SEED_THAT_REMEMBERS_THE_FOREST": {
    "area": {
     "shape": "sphere",
-    "size_ft": 120,
-    "centered_on_self": false
+    "size_ft": 120
    },
    "text_sha256": "5e0c3783dd1cb1932eaf395140c4bd42912775da2d60abb1e60e667adc57e846",
-   "effects": [],
+   "effects": [
+    {
+     "type": "healing",
+     "applies_to": "allies_in_area",
+     "flat": 40,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "allies_in_area",
+     "condition": "poisoned",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "allies_in_area",
+     "condition": "grappled",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "allies_in_area",
+     "condition": "restrained",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "allies_in_area",
+     "condition": "prone",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120"
+    },
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "enemies_in_area",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 14,
+        "sides": 10
+       },
+       "damage_types": [
+        "bludgeoning",
+        "piercing"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120"
+      },
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "restrained",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "repeat_save": {
+        "ability": "STR",
+        "when": "end"
+       },
+       "turn_start_effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "damage_types": [
+          "piercing"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120"
+    }
+   ],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -137,8 +222,8 @@
     "trigger": null
    },
    "range": {
-    "feet": 300,
-    "kind": "feet"
+    "kind": "feet",
+    "feet": 300
    },
    "cost": [
     [
@@ -155,7 +240,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.verdant_growth.verdant_incarnation_body_becomes_the_ancient_tree_sovereign_form": {
    "text_sha256": "a08fe2d3b7d09cb9c0c4f9c62d5ef2adeff982c6b53e41181161811046012a7a",

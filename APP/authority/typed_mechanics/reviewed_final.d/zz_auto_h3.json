@@ -461,7 +461,22 @@
   },
   "tianxia.talent.pressure_points.sovereign_meridian_techniques#return_the_broken_pulse": {
    "text_sha256": "45939b7c6a0ab7bb145cc5cc33071ae004e63599f22405a08651b81b77c3f719",
-   "effects": [],
+   "effects": [
+    {
+     "type": "soul_return",
+     "applies_to": "target",
+     "hp": 1,
+     "exhaustion": 0,
+     "within_rounds": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:118"
+    },
+    {
+     "type": "healing",
+     "applies_to": "target",
+     "formula": "5*pb",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:118"
+    }
+   ],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -469,8 +484,8 @@
     "trigger": null
    },
    "range": {
-    "feet": 5,
-    "kind": "touch"
+    "kind": "touch",
+    "feet": 5
    },
    "cost": [
     [
@@ -489,7 +504,8 @@
    },
    "target": {
     "text": "One creature that died within the last round"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.death.orthodox_rites_utility#quiet_burial": {
    "text_sha256": "969f14f184d8239290fdc4cb8686dfa64ff45b1eee202e9490a0b79ace695678",

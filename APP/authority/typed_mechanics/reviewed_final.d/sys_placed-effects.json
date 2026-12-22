@@ -1302,7 +1302,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.space.safe_return_mark_bonus_action_1_min_1_cp": {
    "text_sha256": "2c480ecf05f0a954fd285dddc4c02f7dff3ec5f2a9a96587f505e48e01a57ce9",
@@ -1332,7 +1333,8 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.puppetry.sovereign_marionette_arts#heaven_s_spare_body": {
    "text_sha256": "fc030ec5099eecd22faf60a2c979479847e9702381f4819e084e71473abcf7b0",

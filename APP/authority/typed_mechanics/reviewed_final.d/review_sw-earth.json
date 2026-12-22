@@ -977,8 +977,13 @@
   "tianxia.talent.equipment.circuit_armor_guard": {
    "effects": [
     {
-     "type": "equipment_circuit",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:73"
+     "type": "damage_reduction",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb+key",
+     "damage_types": [],
+     "once_per_round": true,
+     "duration": "one_minute"
     }
    ],
    "options": null,
@@ -986,7 +991,10 @@
    "activation": {
     "economy": "bonus_action"
    },
-   "range": null,
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
    "area": null,
    "cost": [
     [

@@ -1083,35 +1083,6 @@
    "target": null,
    "text_sha256": "2a7eda9010f279115dadc254b5c89eae1349cbad0a5c3551179aae33a440682b"
   },
-  "tianxia.talent.sword.core_sword_souls_crescents#core_sword_souls": {
-   "effects": [],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": null,
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 6
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "minutes",
-    "amount": 10,
-    "concentration": true
-   },
-   "target": null,
-   "text_sha256": "1ec6dcd4f658c3d9f5e123e7b12cee7bfc602421befe0fdc695602cb2aba37a8"
-  },
   "tianxia.talent.stars.heavenly_star_soul_realm_feature_star_sovereign_incarnation_sovereign_form#star_sovereign_incarnation": {
    "effects": [
     {

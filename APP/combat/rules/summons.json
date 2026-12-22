@@ -348,6 +348,35 @@
    "command": "free",
    "range_ft": 30,
    "duration_rounds": 100
+  },
+  "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation": {
+   "creature": "formation_flying_sword",
+   "arrives": "action",
+   "count": 2,
+   "command": "bonus_action",
+   "command_range_ft": 1000,
+   "concentration": true,
+   "range_ft": 30
+  },
+  "tianxia.talent.imbuement.animate_minor_vessel_action_30_ft_conc_10_min_2_cp": {
+   "creature": "minor_vessel",
+   "arrives": "action",
+   "count": 1,
+   "command": "bonus_action",
+   "command_range_ft": 1000,
+   "concentration": true,
+   "range_ft": 30,
+   "choose_visible_space": true
+  },
+  "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp": {
+   "creature": "raised_pane",
+   "choose_visible_space": true,
+   "arrives": "action",
+   "count": 1,
+   "command": "bonus_action",
+   "command_range_ft": 60,
+   "concentration": true,
+   "range_ft": 60
   }
  },
  "control_limits": {
@@ -605,7 +634,17 @@
       "FORCE",
       "COLD"
      ],
-     "reach_ft": 5
+     "reach_ft": 5,
+     "on_hit_effects": [
+      {
+       "type": "mark",
+       "mark": "Stellar Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
     }
    ]
   },
@@ -1552,7 +1591,17 @@
       "FORCE",
       "PSYCHIC"
      ],
-     "reach_ft": 5
+     "reach_ft": 5,
+     "on_hit_effects": [
+      {
+       "type": "mark",
+       "mark": "Sword Intent",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
     }
    ]
   },
@@ -1573,7 +1622,17 @@
       "SLASHING",
       "FORCE"
      ],
-     "reach_ft": 5
+     "reach_ft": 5,
+     "on_hit_effects": [
+      {
+       "type": "mark",
+       "mark": "Sword Intent",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
     }
    ]
   },
@@ -1610,6 +1669,69 @@
    "vulnerable_damage": [
     "FIRE"
    ],
+   "immune_damage": [
+    "POISON",
+    "PSYCHIC"
+   ],
+   "attacks": []
+  },
+  "formation_flying_sword": {
+   "name": "Flying Sword",
+   "ac": 15,
+   "hp": "2*cl",
+   "speed": 0,
+   "fly_speed_ft": 40,
+   "attacks": [
+    {
+     "name": "Flying Sword Slash",
+     "attack_bonus": "atk",
+     "dice": "2d8",
+     "bonus": "key",
+     "damage_type": "SLASHING",
+     "damage_types": [
+      "SLASHING",
+      "FORCE"
+     ],
+     "reach_ft": 5,
+     "on_hit_effects": [
+      {
+       "type": "mark",
+       "mark": "Sword Intent",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "minor_vessel": {
+   "name": "Animated Vessel",
+   "creature_type": "Construct",
+   "ac": "14+pb",
+   "hp": "4*cl",
+   "speed": 30,
+   "size": "small",
+   "attacks": [
+    {
+     "name": "Vessel Strike",
+     "attack_bonus": "atk",
+     "dice": "2d6",
+     "bonus": "key",
+     "damage_type": "BLUDGEONING",
+     "damage_types": [
+      "BLUDGEONING"
+     ],
+     "reach_ft": 5
+    }
+   ]
+  },
+  "raised_pane": {
+   "name": "Raised Pane",
+   "ac": "12+pb",
+   "hp": "4*cl",
+   "speed": 0,
    "immune_damage": [
     "POISON",
     "PSYCHIC"

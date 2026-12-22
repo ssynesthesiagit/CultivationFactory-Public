@@ -678,12 +678,88 @@
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#puppet_line_correction": {
    "effects": [],
-   "options": null,
+   "options": [
+    {
+     "label": "Add your Proficiency Bonus to an ally's roll",
+     "effects": [
+      {
+       "type": "attack_modifier",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "attack"
+       },
+       "formula": "pb",
+       "on": "triggering attack"
+      },
+      {
+       "type": "attack_modifier",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save"
+       },
+       "formula": "pb",
+       "on": "triggering save"
+      }
+     ]
+    },
+    {
+     "label": "Foe: Wisdom save or subtract your Proficiency Bonus",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "attack_modifier",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "attack"
+         },
+         "formula": "-pb",
+         "on": "triggering attack"
+        },
+        {
+         "type": "attack_modifier",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save"
+         },
+         "formula": "-pb",
+         "on": "triggering save"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "creature_d20",
+      "requires_mark": "Thread Line",
+      "allies": true,
+      "rolls": [
+       "attack",
+       "check",
+       "save"
+      ]
+     },
+     {
+      "kind": "creature_d20",
+      "requires_mark": "Thread Line",
+      "rolls": [
+       "attack",
+       "check",
+       "save"
+      ]
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -704,7 +780,7 @@
    },
    "target": null,
    "text_sha256": "42b156a8873bbf11742bfe0303d4e0cc43b28873d898eadb877a001e8be22ddf",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.sovereign_thread_arts#sever_the_battle_line": {
    "effects": [

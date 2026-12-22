@@ -23,7 +23,39 @@
   "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#seal_breaking_warmth": {
    "text_sha256": "9c9df0a7d70aa3d85089cfaa1e5ad478df26dde67efc1e45ffd289e482002ead",
    "effects": [],
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Complete Resolve",
+     "Complete Step"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 2,
+    "effects": [
+     {
+      "type": "repeat_save",
+      "applies_to": "target",
+      "conditions": [
+       "restrained",
+       "paralyzed",
+       "stunned",
+       "reaction_denied"
+      ],
+      "count": "1"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ]
+   },
    "options": [],
    "activation": {
     "economy": "no_action",
@@ -44,6 +76,11 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 60
    }
   },
   "TAL_YANG_SURPLUS_STEP": {

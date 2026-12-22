@@ -2058,7 +2058,17 @@ def engine_button_description(row: dict[str, Any]) -> str:
     typed = (row.get('parameters') or {}).get('typed') or {}
     names = _AuthorityNames(_authority_index())
     usage = usage_explanations(typed, names, row.get('display_name') or 'This action')
-    return ' '.join(part for part in (text, _variant_cost_sentence(row, typed), usage) if part)
+    return ' '.join(part for part in (_text_only_sentence(row), text, _variant_cost_sentence(row, typed), usage) if part)
+
+
+def text_only(row: dict[str, Any]) -> bool:
+    """The compiler's mark for an ability the fight has no effect for: using it pays its cost and shows its text."""
+    from .settings_service import is_setting_action
+    return 'gm_text' in ((row.get('parameters') or {}).get('typed') or {}) and not is_setting_action(row)
+
+
+def _text_only_sentence(row: dict[str, Any]) -> str:
+    return "The fight shows this ability's text only: using it pays the cost and nothing else happens." if text_only(row) else ''
 
 
 def _variant_cost_sentence(row: dict[str, Any], typed: dict[str, Any]) -> str:
@@ -2129,7 +2139,7 @@ def engine_button_layout(row: dict[str, Any], *, fallback_text: str = "") -> dic
     names = _AuthorityNames(_authority_index())
     usage = usage_explanations(typed, names, row.get('display_name') or 'This action')
     return layout_action(row, fallback=lambda item: _compiled_description(item) or fallback_text,
-                         extra=[part for part in (_variant_cost_sentence(row, typed), usage) if part])
+                         extra=[part for part in (_text_only_sentence(row), _variant_cost_sentence(row, typed), usage) if part])
 
 
 def _toggle_description(name: str, bundle: dict[str, Any], *, owned_ids: frozenset[str] | None = None) -> str:

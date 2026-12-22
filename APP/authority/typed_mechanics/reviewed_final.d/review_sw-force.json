@@ -2392,20 +2392,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp": {
-   "effects": [
-    {
-     "type": "glass_pane",
-     "applies_to": "cell",
-     "ac": "12+pb",
-     "hp": "4*cl",
-     "immune": [
-      "poison",
-      "psychic"
-     ],
-     "origin": "reviewed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:56"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -2441,7 +2428,7 @@
    },
    "target": null,
    "text_sha256": "ac25f760c0201d8993c326ecbdd72ccead2d53f43e0c953b2c5ccc4c21bdf24f",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.force.sundering_pressure_impact_augment_1_cp": {
    "effects": [

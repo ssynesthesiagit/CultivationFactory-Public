@@ -1350,7 +1350,7 @@
     "feet": 60,
     "kind": "feet"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.harmonizing_breath_action_or_short_rest": {
    "text_sha256": "ec7ed59e9ab4bfdceff9129478b082c5f18e0deb321a147466109596da75a26d",

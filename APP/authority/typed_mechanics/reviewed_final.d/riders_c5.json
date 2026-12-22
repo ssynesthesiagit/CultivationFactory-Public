@@ -2398,8 +2398,22 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
-   "coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "end_effect",
+     "applies_to": "target",
+     "harmful": true,
+     "select": "beneficial",
+     "count": 1,
+     "choose_instance": true,
+     "check": {
+      "name": "Imbuement Check"
+     },
+     "on_success": "suppress",
+     "on_failure": "none"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

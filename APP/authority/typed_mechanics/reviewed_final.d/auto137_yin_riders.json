@@ -88,7 +88,8 @@
    "activation": {
     "economy": "no_action",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger": "You spend a Waning Mark on a foe that used a named spell, talent, or technique"
    },
    "cost": [
     [
@@ -104,7 +105,43 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Diminish Force"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 3,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "attacker",
+      "on_fail": [
+       {
+        "type": "ability_lockout",
+        "applies_to": "attacker",
+        "pick": "last_used",
+        "mode": "barred",
+        "duration": "until_end_of_next_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
   },
   "tianxia.talent.yin.the_quiet_after_speech_1_cp_on_spending_mark_from_a_speaking_casting_shouting_foe": {
    "text_sha256": "ac8546bffc9f85c16fbea6273fd25b193d126ee4d0eaea90e110c1f5de85e59a",

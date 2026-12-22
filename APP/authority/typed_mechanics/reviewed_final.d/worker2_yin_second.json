@@ -47,7 +47,7 @@
    "structure_source": "reviewed",
    "modifier": null,
    "text_sha256": "3496c18d41b549f7e408e45f055188903bbd01b624e16328def977f4273a10b5",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_YIN_STILL_THE_BRIGHT_STRIKE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
