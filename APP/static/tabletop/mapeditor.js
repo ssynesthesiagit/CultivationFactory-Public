@@ -5,7 +5,7 @@
 
 import {api, enc} from "./api.js?v=sol124-r25x2";
 import {paintAmbientCell, withTimeOfDay, indoorSelectValue, derivedIndoorName} from "./ambient_edit.js";
-import {installGlossary} from "./newcomer.js?v=sol192-barheight3";
+import {installGlossary} from "./newcomer.js?v=mfocustip1";
 installGlossary();
 import {createBoard, OBJECT_FACE, treeCells} from "./board.js?v=routernl1-route-newlines-ruler4-attacklist1-3-aimslow1-barheight3-setupgate1-walllookf5-variantpick1-auralayer1-feedsummary1";
 import {opacityGrid, rasterizeWalls, visibleCells, bambooStands, mapCenterlines} from "./vision.js?v=rel6-2";

@@ -95,7 +95,7 @@ test('resources explain live amounts and distinct recovery, never infer an unkno
   assert.match(resourceText({name: 'Black Vein Strain', current: 2, maximum: 3}), /Printed examples.*only if you have/s);
   assert.match(resourceText({name: 'Unknown resource'}), /no matching spending or recovery summary.*Ask the GM/s);
   assert.match(resourceText({name: 'Unknown resource'}), /outside this fight/);
-  assert.match(resourceText({name: 'Martial Focus'}), /hold 1 at a time/);
+  assert.match(resourceText({name: 'Martial Focus'}), /at most 1 Martial Focus at a time/);
   const abilities = [{label: 'Technique', detail: {cost: '2 Qi, 1 use'}}, {label: 'Other', detail: {cost: '2 Devil Qi'}}];
   const help = resourceText({name: 'Qi'}, abilities);
   assert.match(help, /Your sheet's listed costs:\nTechnique: 2 Qi, 1 use/);
@@ -195,7 +195,7 @@ test('glossary enriches the one native tooltip instead of opening its own popup'
   // Plain text with a term gets a title; text without one is left alone.
   const pill = element('Martial Focus');
   events.get('pointerover')({target: pill});
-  assert.match(pill.getAttribute('title'), /hold 1 at a time/);
+  assert.match(pill.getAttribute('title'), /at most 1 Martial Focus at a time/);
   const plain = element('Longsword');
   events.get('pointerover')({target: plain});
   assert.equal(plain.getAttribute('title'), null);

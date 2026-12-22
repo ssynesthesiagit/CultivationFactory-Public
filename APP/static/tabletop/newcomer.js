@@ -1,5 +1,5 @@
 // Presentation only. Shared by table, sheet and map editor; no fight state writes.
-import {RESOURCE_RULES} from "./newcomer-data.js?v=r25x2";
+import {RESOURCE_RULES} from "./newcomer-data.js?v=mfocustip1";
 import {suppressNativeTooltip} from "./hovercard.js?v=barheight-3";
 
 // Summaries of owner rules_text.json: source ids below are documentation, not
@@ -10,6 +10,7 @@ export const GLOSSARY = [
   {terms: ["Qi"], text: bibleText("Qi")},
   {terms: ["Stamina"], text: bibleText("Stamina")},
   {terms: ["Resonance"], text: bibleText("Resonance")},
+  {terms: ["Martial Focus"], text: bibleText("Martial Focus")},
   // TAL_DARK_MELD; TAL_DARK_RAPID_MELD; TAL_DARK_PERSISTENT_MELD
   {terms: ["Meld", "Melds"], text: bibleText("Meld")},
   // SMOKE_BASE_SMOKE_TRACE

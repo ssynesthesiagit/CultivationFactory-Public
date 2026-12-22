@@ -163,7 +163,7 @@ test('SOL187 fix: glossary help for named terms appears once in the one app card
   fire('pointerover', target);
   const text = card.node.textContent;
   assert.equal(text.split('Cultivation Points: Qi (Qi CL × Key Mod').length - 1, 1, text);
-  assert.equal(text.split('Martial Focus is one available use').length - 1, 1, text);
+  assert.equal(text.split('peak physical readiness').length - 1, 1, text);
   assert.equal(target.hasAttribute('title'), false);
 });
 test('SOL187 fix: keyboard focus alone opens a fresh, closed card', () => {
