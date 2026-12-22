@@ -94,7 +94,7 @@ def test_nightmare_chain_ticks_at_turn_start_and_stops_on_repeat_save():
     assert foe.current_hp==2000 and not _expressions(e)
     e.end_turn()
     assert _expressions(e)==['5d8']
-    assert _condition(foe,'concentration_mode')
+    assert _condition(foe,'drowsy')
     foe.saving_throws['WIS']=100
     e.end_turn()
     e.end_turn()

@@ -23,7 +23,7 @@
     "modifies": "Sky Mantle",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you place Sky Mantle as an Action by spending CP"
+    "trigger": "Cast combat Sky Mantle"
    },
    "cost": [],
    "duration": {
@@ -55,7 +55,8 @@
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
     "targets": [
-     "Sky Mantle"
+     "Sky Mantle",
+     "Cloud Shroud"
     ],
     "scope": "named",
     "when": "use",
@@ -75,10 +76,9 @@
    },
    "activation": {
     "economy": "passive",
-    "modifies": "Sky Mantle",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you place Sky Mantle"
+    "trigger": "Maintain 1 Sky Mantle or 1 Cloud Shroud"
    },
    "cost": [],
    "duration": {
@@ -339,7 +339,7 @@
      }
     ],
     "group": "",
-    "limit": "once_per_round",
+    "limit": "none",
     "optional": false,
     "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",

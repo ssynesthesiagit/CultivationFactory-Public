@@ -15,7 +15,7 @@
     "optional": true,
     "limit": "none",
     "group": "Current",
-    "precondition": "Target yourself instead of an ally.",
+    "precondition": "Target yourself with Return the Flow",
     "effects": [
      {
       "type": "movement",
@@ -30,7 +30,7 @@
     "modifies": "Return the Flow",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Return the Flow"
+    "trigger": "Target yourself with Return the Flow"
    },
    "cost": [],
    "duration": {

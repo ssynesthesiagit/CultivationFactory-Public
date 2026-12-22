@@ -7,8 +7,7 @@
    "activation": {
     "economy": "no_action",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "During your movement while you already have Reed Flex."
+    "source": "printed_action_type"
    },
    "range": {
     "feet": 0,
@@ -169,13 +168,13 @@
    "automation_coverage": "FULL"
   },
   "foundation.sword_bones_v0_2B.sheath_bone_guard": {
-   "text_sha256": "7c131e1a58a27c65b06cf179b339add0aa558603af2b09fe290d865d618020a5",
+   "text_sha256": "081901804851d0feac6c3466292bbdf2ee8ea683c955e5420af742c721d2e999",
    "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "When you take damage and already have Severance Edge."
+    "trigger": "You take damage."
    },
    "range": {
     "feet": 0,
@@ -201,13 +200,13 @@
    "automation_coverage": "FULL"
   },
   "foundation.true_blackblood_physique_v0_2C.blackblood_guard": {
-   "text_sha256": "a8b30af90e3c89e533a34aecb381ea1412653eb7549b2bf94977f112d39b0e26",
+   "text_sha256": "a9f889c81fe5fb2a36a30a1c977a92b7c0b5224c38b8ed6984026d275e500a94",
    "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "When you take damage and already have Blackblood Pressure."
+    "trigger": "You take damage."
    },
    "range": {
     "feet": 0,
@@ -233,13 +232,13 @@
    "automation_coverage": "FULL"
   },
   "foundation.weak_reed_tendons_v0_2B.bend_without_breaking_guard": {
-   "text_sha256": "f55a7873f0edfe18113fda775171d5285081f72582848baaff4933687f2bf117",
+   "text_sha256": "8575d9dd2f56d2882b4405580768c7dbbd25fed7553e64d987eb4b03da2e1e3b",
    "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "When you take damage and already have Reed Flex."
+    "trigger": "You take damage."
    },
    "range": {
     "feet": 0,
@@ -372,7 +371,7 @@
     "group": "",
     "limit": "none",
     "optional": true,
-    "precondition": "holding Blackblood Pressure",
+    "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "any_save",
     "source": "model_v2",
@@ -383,7 +382,7 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "After you roll a Constitution save or a save/check against blood loss, poison, disease, corruption, forced body alteration, or internal-body disruption while holding Blackblood Pressure."
+    "trigger": "after rolling but before the outcome"
    },
    "range": {
     "feet": 0,

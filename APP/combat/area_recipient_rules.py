@@ -68,11 +68,9 @@ def is_martial(typed):
     aspects, aliases, features, _ = martial_catalogue()
     sid = typed.get("aspect", typed.get("aspect_id"))
     sid = aliases.get(str(sid).casefold(), sid)
-    source = ability_source(typed)
     # Derived actions inherit the classification of their indexed parent.
-    parent = source.partition("#")[0] if isinstance(source, str) else source
     return bool(aspects.get(sid, {}).get("martial") or
-                parent in features or typed.get("forged_from") in features)
+                any(str(source).partition("#")[0] in features for source in (ability_source(typed), typed.get("forged_from"))))
 
 
 def ability_source(typed):

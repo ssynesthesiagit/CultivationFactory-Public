@@ -5,7 +5,7 @@
     "economy": "passive",
     "requirement": null,
     "source": "auto99_reviewed",
-    "trigger": "When a Natural 1 on Clean Harvest would trigger a poison or spore hazard"
+    "trigger": null
    },
    "area": null,
    "cost": [],
@@ -29,7 +29,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "When a Natural 1 on Clean Harvest would trigger a poison or spore hazard",
+    "precondition": "",
     "extra_cp": 1,
     "effects": [],
     "cost": [
@@ -74,7 +74,7 @@
     "economy": "passive",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you succeed on Clean Harvest for a Common plant or fungus by 5 or more"
+    "trigger": null
    },
    "area": null,
    "cost": [],
@@ -96,7 +96,7 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:51",
      "flat": 0,
      "formula": "none",
-     "on": "Gathering Checks to identify and harvest Common medicinal herbs, edible plants, fungi, roots, berries, and ordinary field materials",
+     "on": "identifying and harvesting Common herbs/fungi",
      "origin": "model_v2",
      "type": "advantage"
     }
@@ -109,7 +109,7 @@
     "group": "",
     "limit": "none",
     "optional": true,
-    "precondition": "When you succeed on Clean Harvest for a Common plant or fungus by 5 or more",
+    "precondition": "on beat-by-5",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
@@ -182,7 +182,7 @@
     "economy": "passive",
     "requirement": null,
     "source": "auto99_reviewed",
-    "trigger": "When you spend 1 CP or 1 Stamina before a harvest attempt"
+    "trigger": "1 CP/Stamina"
    },
    "area": null,
    "cost": [],

@@ -1455,7 +1455,7 @@
     "modifies": "Wind Lash",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When Wind Lash deals slashing damage"
+    "trigger": "Choose one when Wind Lash hits"
    },
    "cost": [],
    "duration": {
@@ -1620,7 +1620,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "when an attack roll is made against you"
+    "trigger": "You are targeted by an attack while maintaining an Air Current"
    },
    "cost": [],
    "duration": {
@@ -1628,7 +1628,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.air.sky_cleaving_pressure_invisible_blade_vector_cutting#invisible_blade_current": {
    "text_sha256": "aa13e81da8b7165c64663142b376a0c5f66a313663f9adc2b585c8ee7f3b9c5b",
@@ -2249,7 +2249,6 @@
    "activation": {
     "economy": "action",
     "trigger": null,
-    "requirement": "Alchemist’s supplies and a cauldron, portable furnace, crucible, medicine gourd, smoke tube, formula satchel, or Body as Cauldron access",
     "source": "printed_action_type"
    },
    "header_economy": true,
@@ -2849,9 +2848,13 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature within 10 feet of you hits you with a melee attack",
+    "trigger": "when hit in melee",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "hit",
+     "melee_only": true
+    }
    },
    "header_economy": false,
    "cost": [

@@ -354,7 +354,7 @@
       "feet": 60
      },
      "target": {
-      "text": "One hostile creature"
+      "text": "one hostile creature and one willing creature"
      },
      "effects": [
       {
@@ -2165,7 +2165,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "use_limit": "text:once per scene"
   },
   "tianxia.subpath.qi.meridian_physician.feature.extract_and_redirect_affliction": {
    "text_sha256": "f03a9ff90c4b8a65ec1f7e903f96f98f4c2f508e1b656f6c6566f160bb40483e",
@@ -2388,6 +2389,15 @@
        "on": "",
        "origin": "model_options",
        "type": "gain_resource"
+      },
+      {
+       "type": "mark",
+       "mark": "Restored Spark",
+       "applies_to": "ally",
+       "once_per_caster": true,
+       "duration": {
+        "kind": "until_removed"
+       }
       }
      ],
      "label": "Restore a Spark"

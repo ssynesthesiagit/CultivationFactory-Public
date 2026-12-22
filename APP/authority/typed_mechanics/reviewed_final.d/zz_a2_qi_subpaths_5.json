@@ -362,10 +362,10 @@
           "next": false,
           "preview": {
            "kind": "save",
-           "group": "concentration saving throws caused by this damage"
+           "group": "concentration saving throws until then"
           }
          },
-         "on": "Concentration saving throws caused by this damage",
+         "on": "Concentration saving throws until then",
          "duration": "until_end_of_your_next_turn",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:674"
         },
@@ -426,10 +426,10 @@
           "next": false,
           "preview": {
            "kind": "save",
-           "group": "concentration saving throws caused by this damage"
+           "group": "concentration saving throws until then"
           }
          },
-         "on": "Concentration saving throws caused by this damage",
+         "on": "Concentration saving throws until then",
          "duration": "until_end_of_your_next_turn",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:674"
         },

@@ -197,3 +197,32 @@ def test_wall_object_stats_no_longer_leak_a_free_immunity_onto_the_caster():
         assert not any(e.get("type") == "immunity" for e in effects), f"{name} should not grant the caster immunity"
 
 
+
+
+@pytest.mark.parametrize("aspect,talent,name", [
+    ("tianxia.aspect.shadow", "TAL_SHADOW_UNWILLING_CREATURE", "Unwilling Creature"),
+    ("tianxia.aspect.thread", "tianxia.talent.thread.garrote_thread_action_5_ft_or_10_ft_on_tethered_foe_1_cp_or_focus", "Garrote Thread"),
+    ("tianxia.aspect.talismans", "tianxia.talent.talismans.secret_formula_cl_17", "Secret Formula"),
+])
+def test_a_strike_that_prints_damage_deals_it(aspect, talent, name):
+    """Justified: these attacks hit and changed no hit points, because their data carried no damage row."""
+    engine = _engine(_bundle(aspect, [talent]))
+    button = next(c.display_name for c in engine.legal_candidates() if c.display_name.startswith(name))
+    _hit_reliably(engine, button)
+    assert engine.state.actors[FOE].current_hp < 2000
+
+
+def test_faultline_strike_works_unarmed_and_breaks_the_mark_it_left():
+    """Justified: it hit for nothing, and with no weapon in hand it had no button. The Bible allows an unarmed strike
+    and adds dice against a foe that already bears the user's Faultline Mark."""
+    engine = _engine(_bundle("tianxia.aspect.glass", ["GLASS_BASE_FAULTLINE_MARKS", "GLASS_BASE_FAULTLINE_STRIKE"]))
+    fixed_d20(engine, 10)
+    foe = engine.state.actors[FOE]
+    dealt = []
+    for _ in range(2):
+        before = foe.current_hp
+        _hit_reliably(engine, "Faultline Strike")
+        dealt.append(before - foe.current_hp)
+        engine.state.current_actor_id = ME
+        engine._system_start_turn()
+    assert 0 < dealt[0] < dealt[1]

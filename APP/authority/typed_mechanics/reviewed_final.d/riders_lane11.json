@@ -5076,94 +5076,51 @@
   },
   "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.shared_nightmare_prison": {
    "text_sha256": "6acc3ca91db3af158ca42125877af036042fa8b597042c0f2038276fcc6dd043",
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Deal Psychic Damage",
-     "effects": [
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "ongoing",
+       "condition": "dream_prison",
+       "applies_to": "target",
+       "base_condition": "incapacitated",
+       "rule": {
+        "speed_zero": true
+       },
+       "turn_start_effects": [],
+       "duration": "concentration",
+       "repeat_save": {
+        "ability": "WIS",
+        "when": "end"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn",
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
+      },
       {
        "type": "damage",
        "applies_to": "target",
-       "dice": {
-        "count": 3,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
        "damage_types": [
         "psychic"
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20780",
-       "origin": "model_options"
+       "dice": {
+        "count": 3,
+        "sides": 8
+       }
       }
-     ]
-    },
-    {
-     "label": "Gain Nightmare Essence",
-     "effects": [
-      {
-       "type": "gain_resource",
-       "applies_to": "self",
-       "flat": 1,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "special",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20780",
-       "origin": "model_options"
-      }
-     ]
-    },
-    {
-     "label": "Regain Qi",
-     "effects": [
-      {
-       "type": "gain_resource",
-       "applies_to": "self",
-       "flat": 2,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20780",
-       "origin": "model_options"
-      }
-     ]
-    },
-    {
-     "label": "Implant Seed",
-     "effects": [
-      {
-       "type": "gain_resource",
-       "applies_to": "target",
-       "flat": 1,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "special",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20780",
-       "origin": "model_options"
-      }
-     ]
+     ],
+     "applies_to": "target"
     }
    ],
+   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -5191,7 +5148,8 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.ninpo_adept.feature.vanishing_technique": {
    "text_sha256": "10b29852f8037e9561bb60a6cc958df6f5e8a0bc6111773abcfa919e709f3a27",
@@ -7607,7 +7565,7 @@
        "ability": "none",
        "condition": "none",
        "distance_ft": 0,
-       "on": "saving throw against a cultivation feature",
+       "on": "makes a saving throw against a technique used by you or an ally",
        "duration": "special",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:260",
        "origin": "model"

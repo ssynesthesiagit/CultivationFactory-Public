@@ -23,7 +23,7 @@
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": "once_per_long_rest",
+   "use_limit": "text:once per long rest, until you complete a Full Cultivation Session",
    "duration": {
     "kind": "minutes",
     "amount": 1,

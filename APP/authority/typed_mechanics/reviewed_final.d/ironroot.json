@@ -30,7 +30,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "One corpse, skull, grave marker, funerary tablet, or lingering death echo"
+    "text": "a corpse, skull, or death echo"
    },
    "preparation_time": "10 minutes",
    "automation_coverage": "RIDERS_ONLY"
@@ -38,10 +38,9 @@
   "DISEASE_BASE_DIAGNOSE_THE_SICKNESS": {
    "text_sha256": "2bcfc1a7fb33b5d147224bf186bd710c4fc4972689a77ad62a76f2dac6a724d9",
    "range": {
-    "kind": "touch",
-    "feet": 5,
-    "text": "Touch, or 30 feet if you can clearly perceive the target",
-    "gm_note": "The table currently offers touch only. The GM may resolve the longer range after checking the printed condition."
+    "kind": "feet",
+    "feet": 30,
+    "text": "Touch or 30 ft"
    },
    "effects": [],
    "activation": {
@@ -57,16 +56,15 @@
     "kind": "instant"
    },
    "target": {
-    "text": "One creature, corpse, object, patch of terrain, sample, wound, room, or obvious contamination source"
+    "text": "a creature, corpse, wound, room, or sample"
    }
   },
   "SHIELD_BASE_ACTIVE_DEFENSE": {
    "text_sha256": "c39093dfc4512f2b7ff335675fba9768e000426935ad72c2e759bacd01374ac5",
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature you are aware of makes an attack roll against you",
+    "trigger": "when an attack roll targets you while wielding a Shield",
     "requirement": "Wielding a Shield",
-    "requires_sight": true,
     "requires_shield": true,
     "source": "printed_action_type"
    },
@@ -958,8 +956,13 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "You would be reduced to 0 HP.",
-    "requirement": null
+    "trigger": "Drop to 0 HP while Demon Seed is active",
+    "requirement": null,
+    "trigger_reading": [
+     {
+      "kind": "drop_to_zero"
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -1000,11 +1003,17 @@
    "text_sha256": "7cdec657209b4616e6c75a8d63e0acdf6cbf71fb5e8142034f3e796edae0a62f",
    "activation": {
     "economy": "reaction",
-    "trigger": "A hostile creature within 30 feet is reduced to 0 HP.",
-    "requirement": null
+    "trigger": "Within range, a hostile creature drops to 0 HP, fails a save against your Daemonic talent, or suffers Frightened/exhaustion from your act.",
+    "requirement": null,
+    "trigger_reading": [
+     {
+      "kind": "any_drop_to_zero",
+      "range_ft": 30
+     }
+    ]
    },
    "cost": [],
-   "use_limit": "once_per_round",
+   "use_limit": null,
    "effects": [],
    "range": {
     "feet": 30,
@@ -1064,7 +1073,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you gain Devoured Essence from a beast, monstrosity, fiend, demon, aberration, or demonic beast"
+    "trigger": "after devouring a beast/monstrosity/fiend"
    },
    "cost": [],
    "duration": {

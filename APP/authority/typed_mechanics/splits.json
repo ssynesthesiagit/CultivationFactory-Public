@@ -51,7 +51,8 @@
           }
         ],
         "riders": [],
-        "range_ft": 60
+        "range_ft": 60,
+        "automation_coverage": "CORE_WITH_RIDERS"
       }
     ]
   },
@@ -969,7 +970,7 @@
             "applies_to": "target",
             "ability": "wis",
             "dc": "technique_save_dc",
-            "on": "you exit a space adjacent to that creature",
+            "on": "Spending 10 ft of movement as you leave an enemy's reach",
             "cost": "10 feet of movement",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:54",
             "on_fail": [
@@ -1123,7 +1124,8 @@
         "text_lines": [
           0,
           1
-        ]
+        ],
+        "automation_coverage": "CORE_WITH_RIDERS"
       },
       {
         "key": "capoeira_spin",
@@ -1680,7 +1682,7 @@
                 "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
                 "flat": 0,
                 "formula": "none",
-                "on": "if it keeps Bite",
+                "on": "",
                 "origin": "model_v2",
                 "type": "reaction_denied"
               }
@@ -2252,7 +2254,7 @@
                 "distance_ft": 60,
                 "duration": "one_minute",
                 "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:71",
-                "on": "checks made to hide from you",
+                "on": "Hide within 60 ft",
                 "roll_target": {
                   "inside": {
                     "exclude": true
@@ -2637,9 +2639,6 @@
         "name": "World-Devouring Maw",
         "effects": [
           {
-            "type": "rider_choose_area_recipients"
-          },
-          {
             "type": "rider_defeats",
             "effects": [
               {
@@ -2648,14 +2647,14 @@
                 "effects": [
                   {
                     "type": "save",
-                    "recipient_text": "Creatures you choose inside make Constitution saving throws.",
-                    "applies_to": "creatures_in_area",
+                    "recipient_text": "Enemies save",
+                    "applies_to": "enemies_in_area",
                     "ability": "con",
                     "dc": "technique_save_dc",
                     "on_fail": [
                       {
                         "type": "damage",
-                        "applies_to": "creatures_in_area",
+                        "applies_to": "enemies_in_area",
                         "dice": {
                           "count": 12,
                           "count_formula": null,
@@ -2680,7 +2679,7 @@
                       },
                       {
                         "type": "forced_movement",
-                        "applies_to": "creatures_in_area",
+                        "applies_to": "enemies_in_area",
                         "flat": 0,
                         "formula": "none",
                         "damage_types": [],
@@ -3614,13 +3613,13 @@
                   "enter",
                   "start"
                 ],
-                "who": "any",
+                "who": "hostile",
                 "effects": [
                   {
                     "type": "save",
-                    "recipient_text": "When a creature enters the area for the first time on a turn or starts its turn there, it makes a Constitution saving throw.",
+                    "recipient_text": "Enemies entering or starting turn inside save (Constitution)",
                     "ability": "con",
-                    "applies_to": "creatures_in_area",
+                    "applies_to": "enemies_in_area",
                     "on_fail": [
                       {
                         "type": "damage",
@@ -4160,7 +4159,7 @@
                 "effects": [
                   {
                     "type": "save",
-                    "recipient_text": "A hostile creature that enters the area for the first time on a turn or starts its turn there makes a Strength saving throw.",
+                    "recipient_text": "enemies entering or starting turn inside save (Strength)",
                     "applies_to": "enemies_in_area",
                     "ability": "str",
                     "dc": "technique_save_dc",
@@ -5147,7 +5146,6 @@
           },
           {
             "type": "save",
-            "recipient_text": "Creatures standing on the affected surface make Dexterity saving throws.",
             "applies_to": "creatures_in_area",
             "ability": "dex",
             "dc": "technique_save_dc",
@@ -5297,8 +5295,8 @@
         "effects": [
           {
             "type": "save",
-            "recipient_text": "Creatures and objects inside make Strength saving throws.",
-            "applies_to": "creatures_in_area",
+            "recipient_text": "Enemies, objects, structures, and Barriers make Strength saves",
+            "applies_to": "enemies_in_area",
             "ability": "str",
             "dc": "technique_save_dc",
             "on_fail": [
@@ -5367,7 +5365,7 @@
           },
           {
             "type": "zone",
-            "applies_to": "creatures_in_area",
+            "applies_to": "enemies_in_area",
             "flat": 0,
             "formula": "none",
             "damage_types": [],
@@ -5528,7 +5526,7 @@
                 "effects": [
                   {
                     "type": "save",
-                    "recipient_text": "A hostile creature entering the area for the first time on a turn or starting its turn inside makes a Strength saving throw.",
+                    "recipient_text": "enemies entering or starting turn inside save (Strength)",
                     "applies_to": "enemies_in_area",
                     "ability": "str",
                     "dc": "technique_save_dc",
@@ -5630,7 +5628,6 @@
         "effects": [
           {
             "type": "save",
-            "recipient_text": "Creatures standing on the affected route make Dexterity saving throws.",
             "applies_to": "creatures_in_area",
             "ability": "dex",
             "dc": "technique_save_dc",
@@ -5841,7 +5838,7 @@
                     "ability": "none",
                     "condition": "none",
                     "distance_ft": 0,
-                    "on": "the next attack roll it makes with the same weapon or limb",
+                    "on": "its next attack",
                     "duration": "until_start_of_next_turn",
                     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:108",
                     "origin": "model_v2"
@@ -7245,32 +7242,6 @@
             "origin": "model_v2"
           },
           {
-            "type": "check_against",
-            "applies_to": "self",
-            "flat": 0,
-            "formula": "none",
-            "damage_types": [],
-            "ability": "none",
-            "condition": "none",
-            "distance_ft": 0,
-            "on": "checks against forced movement and Prone",
-            "abilities": [
-              "STR",
-              "DEX",
-              "CON",
-              "INT",
-              "WIS",
-              "CHA"
-            ],
-            "against": [
-              "forced_movement",
-              "prone"
-            ],
-            "mode": "ADVANTAGE",
-            "duration": "concentration",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64"
-          },
-          {
             "type": "rider_damage_state",
             "name": "Magma Armor",
             "applies_to": "self",
@@ -7656,7 +7627,72 @@
       {
         "key": "scour_the_unclean",
         "name": "Scour the Unclean",
-        "effects": [],
+        "effects": [
+          {
+            "type": "if_marked",
+            "mark": "Dawnmark",
+            "effects": [
+              {
+                "type": "save",
+                "ability": "con",
+                "dc": "technique_save_dc",
+                "on_fail": [
+                  {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "damage_types": [
+                      "radiant"
+                    ],
+                    "dice": {
+                      "count": 6,
+                      "sides": 8
+                    }
+                  },
+                  {
+                    "type": "if_creature_kind",
+                    "kinds": [
+                      "unclean"
+                    ],
+                    "effects": [
+                      {
+                        "type": "damage",
+                        "applies_to": "target",
+                        "damage_types": [
+                          "radiant"
+                        ],
+                        "dice": {
+                          "count": 2,
+                          "sides": 8
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "condition",
+                    "applies_to": "target",
+                    "condition": "blinded",
+                    "duration": {
+                      "kind": "rounds",
+                      "amount": 1
+                    }
+                  }
+                ],
+                "on_success": [
+                  {
+                    "type": "half_damage",
+                    "applies_to": "target"
+                  }
+                ],
+                "applies_to": "target"
+              },
+              {
+                "type": "spend_mark",
+                "mark": "Dawnmark",
+                "applies_to": "target"
+              }
+            ]
+          }
+        ],
         "text_sha256": "58f8df175c5c02be6e5c5cc29b0775417148bfb325cdc639a458bf25cab6ff90",
         "text_lines": [
           0,
@@ -8052,7 +8088,7 @@
                 "rule": {
                   "silenced": true
                 },
-                "reading": "A creature entirely inside the field cannot use an ability that needs its own voice: a shout, chant, song, spoken command or Verbal component."
+                "reading": "audible sound and Verbal components fail"
               },
               {
                 "id": "true_silence_deafened",
@@ -8061,7 +8097,7 @@
                 "rule": {
                   "cant_hear": true
                 },
-                "reading": "Creatures inside are Deafened: they cannot hear, and anything that needs hearing fails."
+                "reading": "everyone inside is Deafened"
               },
               {
                 "id": "true_silence_thunder",
@@ -8074,7 +8110,7 @@
                     "value": "THUNDER"
                   }
                 ],
-                "reading": "Thunder damage dealt to creatures inside is halved."
+                "reading": "Thunder damage inside is halved"
               }
             ]
           }

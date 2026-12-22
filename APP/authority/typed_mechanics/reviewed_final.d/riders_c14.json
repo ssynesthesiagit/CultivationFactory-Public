@@ -132,7 +132,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One visible formation node, ward, talisman effect, barrier, summoned construct, or ongoing non-Secret technique-state"
+    "text": "a Formation node, ward, Barrier, or non-Secret ongoing effect, or a Construct/creature"
    },
    "text_sha256": "e39db74bb5b09065924a527551dafa8a835a289fc4b935586ee31657ceaff9e5",
    "coverage": "CORE_WITH_RIDERS",
@@ -777,8 +777,7 @@
    "use_limit": "text:once per week",
    "range": {
     "kind": "special",
-    "feet": null,
-    "text": "Battlefield, graveyard, ossuary, tomb complex, or mass-death site"
+    "feet": null
    },
    "area": null,
    "target": null,

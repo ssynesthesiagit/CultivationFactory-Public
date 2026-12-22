@@ -76,36 +76,20 @@ def test_water_whip_knocks_prone_and_never_grapples(tmp_path):
 
 
 @pytest.mark.parametrize('success',[False,True])
-def test_wave_burst_chooses_recipients_and_pushes_once_from_center(tmp_path,success):
+def test_wave_burst_is_its_own_action_and_pushes_once_from_the_center(tmp_path,success):
+    # "Wave Burst (Action, 15-ft cone or 10-ft radius around a Basin, 0 CP): Str save (... half on save) + pushed 10 feet
+    # + Soaked" (79_water.md:47): its own Action, and no recipient choice is printed, so an ally in the area saves too.
     combat,table,mid=fixture(tmp_path,[WAVE],bundle_transform=lambda b:prepare(b,save=100 if success else -100))
-    e=reload(tmp_path,mid)
-    assert not any('Wave Burst' in a.display_name and 'Flowing Current' not in a.display_name for a in e.action_catalog.values())
-    c=candidate(combat,mid,'Shape Current: Flowing Current + Wave Burst',at=(5,5))
-    assert act(table,mid,c.candidate_id)['status']=='REACTION_REQUIRED'
-    prompts=settle(table,mid,c.candidate_id,{'choice:needle.area_recipients':[FOE]})
-    assert any(p['context']['reaction_source_id']=='choice:needle.area_recipients' for p in prompts)
-    e=reload(tmp_path,mid)
-    assert soaked(e.state.actors[FOE])==(not success) and not soaked(e.state.actors[ALLY])
-    assert (e.state.actors[FOE].position.x,e.state.actors[FOE].position.y)==((6,6) if success else (8,8))
-    assert (e.state.actors[ALLY].position.x,e.state.actors[ALLY].position.y)==(4,6)
-    assert len([v for v in e.events if v.event_type=='SAVE_ROLLED' and v.actor_id==FOE])==1
-    zones=[z for z in e.state.zones.values() if z.active and z.owner_id==OWNER]
-    area=e.action_catalog[zones[0].source_definition_id].parameters['typed']['area']
-    # 244b8d237 binds the printed recipient choice to each harmful payload: the scopes are keyed by payload content hash.
-    # Assert only the printed policy keys, not the whole dict. Shape Current
-    # affects enemies (79_water.md:30) and Wave Burst is a 10-ft radius
-    # (79_water.md:47); the compiled typed area restates those printed terms.
-    # This forged area is unsealed (a modifier's area is never sealed and the
-    # base Shape Current area carries no seal), so its bookkeeping keys
-    # (harmful_recipient_override, chosen_harmful_recipients, payload scopes)
-    # are read from printed prose at compile time and only restate
-    # harmful_recipients; the behaviour asserts above (foe soaked, ally not,
-    # push positions, one save) guard the same ground.
-    scopes=area.get('harmful_payload_scopes') or {}
-    policy={'shape':'sphere','size_ft':10,'recipients':'all','harmful_recipients':'hostile',
-            'include_self':True,'exclude_self':False}
-    assert len(zones)==1 and all(area.get(key)==value for key,value in policy.items())
-    assert set(scopes.values())<={'all','hostile'}
+    before=reload(tmp_path,mid)
+    assert not any('Flowing Current + Wave Burst' in a.display_name for a in before.action_catalog.values())
+    qi=before.state.actors[OWNER].resources['resource:core.qi']
+    prompts=settle(table,mid,candidate(combat,mid,'Wave Burst: Around a Basin',at=(5,5)).candidate_id)
+    assert not any(p['context']['reaction_source_id']=='choice:needle.area_recipients' for p in prompts)
+    e=reload(tmp_path,mid); foe,owner=e.state.actors[FOE],e.state.actors[OWNER]
+    assert soaked(foe)==(not success) and foe.current_hp<foe.maximum_hp
+    assert (foe.position.x,foe.position.y)==((6,6) if success else (8,8))
+    assert not owner.action_available and owner.resources['resource:core.qi']==qi
+    assert [len([v for v in e.events if v.event_type=='SAVE_ROLLED' and v.actor_id==who]) for who in (FOE,ALLY)]==[1,1]
     turn(table,mid,FOE)
     assert len([v for v in reload(tmp_path,mid).events if v.event_type=='SAVE_ROLLED' and v.actor_id==FOE])==1
 

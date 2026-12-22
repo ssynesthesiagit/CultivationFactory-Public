@@ -366,13 +366,14 @@
    }
   },
   "foundation.innate_sacred_body_dao_embryo_v0_2B.no_beginning_guard": {
-   "text_sha256": "8a03dc616d7f8963f9b741b3d99314c8c37bdbb2817c4ea9e5edf270636c1c15",
+   "text_sha256": "c70cd4919d2c6d4954a2e4da56e97cb3516ed596a8d82528f2856dad550f4094",
    "modifier": null,
    "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger": "You take hostile damage or fail an eligible Strength or Constitution check or saving throw."
    },
    "range": {
     "feet": 0,
@@ -481,12 +482,17 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You hit a meaningful hostile creature with a Foundation-aligned attack or technique that damages, drains, corrodes, devours, withers, unravels, or rebuilds through stolen hostile pressure."
+    "trigger": "after the hit resolves",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     }
+    ]
    },
    "range": {
     "feet": null,
     "kind": "special",
-    "text": "Attack or technique range"
+    "text": "the hit"
    },
    "cost": [
     [
@@ -514,7 +520,12 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You take hostile damage, or you are subjected to hostile drain, origin theft, possession pressure, anti-healing corruption, or source-corruption pressure."
+    "trigger": "the triggering hostile damage, drain value, origin-theft pressure, or anti-healing/source-corruption pressure",
+    "trigger_reading": [
+     {
+      "kind": "damaged"
+     }
+    ]
    },
    "range": {
     "feet": 0,
@@ -698,7 +709,12 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "When you take hostile fire, poison, acid, miasma, contaminated qi, furnace backlash, or technique-residue damage, or when such pressure would force a Constitution save."
+    "trigger": "the triggering damage, or an eligible Constitution save",
+    "trigger_reading": [
+     {
+      "kind": "damaged"
+     }
+    ]
    },
    "range": {
     "feet": 0,
@@ -721,7 +737,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.jade_furnace_meridian_v0_2B.jade_furnace_meridian_frame": {
    "text_sha256": "5a67264014b82a966fd18c58177bbe4fdb4b9aa60ec729b8ad902f20164fd770",
@@ -867,18 +883,24 @@
    }
   },
   "foundation.iron_oath_skin_v0_2B.iron_oath_guard": {
-   "text_sha256": "00c3e4082c45de340c1914e4de050c94d0efe995fb7b5a77c352f7f9662568f6",
+   "text_sha256": "0fb36afdddbfb30681dad6783ae0dcf14e4d5f1f01c8f928c44e04261ae9bdc3",
    "modifier": null,
    "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "When you or an ally within 5 feet of you takes damage while you are defending a declared protected subject."
+    "trigger": "You or an ally within 5 feet of you takes damage while defending a declared protected subject.",
+    "trigger_reading": [
+     {
+      "kind": "ally_damaged",
+      "includes_self": true
+     }
+    ]
    },
    "range": {
-    "feet": 0,
-    "kind": "self"
+    "kind": "feet",
+    "feet": 5
    },
    "cost": [
     [
@@ -895,7 +917,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "Self or ally within 5 ft"
+    "text": "declared protected subject"
    }
   },
   "foundation.iron_oath_skin_v0_2B.stand_fast_witness": {
@@ -905,8 +927,7 @@
    "activation": {
     "economy": "no_action",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "After you roll a Fixed Iron Oath Scope check or saving throw."
+    "source": "printed_action_type"
    },
    "range": {
     "feet": 0,
@@ -1148,7 +1169,7 @@
    "automation_coverage": "FULL"
   },
   "foundation.golden_mandate_seal_v0_2B.golden_seal_bearing": {
-   "text_sha256": "a4320e229254752a735a0f7c968d0d34c135f260d2b08b8f4307d5d62b5ad0cd",
+   "text_sha256": "81a1684598e647bba38c64474e05e5597b2d752ce6835e7259924522d7ca81c5",
    "modifier": null,
    "effects": [
     {
@@ -1182,7 +1203,7 @@
    ],
    "activation": {
     "economy": "bonus_action",
-    "trigger": "On your turn while your authority can be made perceptible.",
+    "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -1264,7 +1285,7 @@
          ]
         }
        },
-       "reading": "Advantage on Strength and Constitution saves against forced movement, Prone, Grappled and Restrained."
+       "reading": "You and allies of your choice in the 30-foot emanation have Advantage on Strength and Constitution checks and saving throws against forced movement, being knocked Prone, Grappled, Restrained, body-suppression pressure, formation pressure, gravity pressure, fate pressure, spatial displacement, and comparable authority suppression."
       }
      ],
      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1118",
@@ -1296,7 +1317,6 @@
    ],
    "activation": {
     "economy": "bonus_action",
-    "trigger": "You open the No-Beginning Origin Court as a Bonus Action",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -1345,7 +1365,7 @@
    "use_limit": "once_per_long_rest"
   },
   "foundation.golden_mandate_seal_v0_2B.perfected_golden_mandate_court": {
-   "text_sha256": "3272fce4d9f47f1b90fc1cd08c6efad93f8b10e292908ce856596d845507eb77",
+   "text_sha256": "107d0e8686aa2cc775945682306a22a5f8ff72f3702667f90fbd78f7d9941756",
    "modifier": null,
    "effects": [
     {
@@ -1377,11 +1397,11 @@
    "cost": [],
    "activation": {
     "economy": "bonus_action",
-    "trigger": "On your turn while your authority is perceptible.",
+    "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },
-   "use_limit": null
+   "use_limit": "once_per_long_rest"
   },
   "foundation.jade_furnace_meridian_v0_2B.perfected_jade_furnace_meridian_cycle": {
    "text_sha256": "c50a2a696d55b0dfc2de5109aa831e68cf4391665d3581d1b9124d121a3cde68",

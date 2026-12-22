@@ -339,6 +339,47 @@
      "count": 1,
      "on_hit": [
       {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "bludgeoning",
+        "slashing"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:50"
+      },
+      {
        "type": "condition",
        "applies_to": "target",
        "condition": "silenced",
@@ -428,9 +469,12 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature within Thread range is reduced to 0 hit points but not killed outright.",
+    "trigger": "Reaction when creature in Thread range drops to 0 HP",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "any_drop_to_zero"
+    }
    },
    "range": null,
    "area": null,
@@ -917,7 +961,7 @@
     "limit": "none",
     "martial_focus": true,
     "optional": true,
-    "precondition": "against a creature at least 60 feet away",
+    "precondition": "at 60+ ft",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
@@ -931,7 +975,7 @@
     "modifies": "Head Shot",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Head Shot against a creature at least 60 feet away"
+    "trigger": "expend Focus + 2 CP/Stamina at 60+ ft"
    },
    "cost": [],
    "duration": {
@@ -967,34 +1011,95 @@
    "text_sha256": "1b9dde65ef7ac456a79192034a353bce0c77124e3dc2a55fa6968dc29cf3eb04",
    "effects": [
     {
-     "type": "menu",
-     "id": "metal_base_expression",
-     "name": "Metal expression",
-     "label": "Choose Sharpen or Weight for qualifying Metal hits",
-     "count": 1,
-     "cast_only": true,
-     "options": [
-      "Sharpen",
-      "Weight: Push 5 feet",
-      "Weight: Pull 5 feet"
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 5,
+       "distance_ft": 5,
+       "direction": "away"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -5,
+       "damage_types": [],
+       "duration": "until_end_of_turn"
+      }
      ],
-     "default": [
-      "Sharpen"
+     "on_success": []
+    }
+   ],
+   "options": [
+    {
+     "label": "Push 5 feet",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 5,
+         "distance_ft": 5,
+         "direction": "away"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -5,
+         "damage_types": [],
+         "duration": "until_end_of_turn"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "Pull 5 feet",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 5,
+         "distance_ft": 5,
+         "direction": "toward"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -5,
+         "damage_types": [],
+         "duration": "until_end_of_turn"
+        }
+       ],
+       "on_success": []
+      }
      ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
-    "economy": "no_action",
-    "trigger": "Once on each of your turns when you hit with a qualifying Metal Qi attack or technique and choose not to use Sharpen on that hit",
-    "requirement": null,
+    "economy": "bonus_action",
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "special",
-    "feet": null,
-    "text": "The range of the triggering attack or technique"
+    "kind": "feet",
+    "feet": 30
    },
    "area": null,
    "cost": [],
@@ -1005,7 +1110,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One Large or smaller creature hit by the triggering attack or technique"
+    "text": "a metal-armored enemy"
    }
   },
   "METAL_BASE_SHARPEN": {
@@ -1013,7 +1118,7 @@
    "effects": [
     {
      "type": "extra_damage",
-     "applies_to": "target",
+     "applies_to": "self",
      "damage_types": [
       "slashing",
       "piercing"
@@ -1040,9 +1145,7 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "special",
-    "feet": null,
-    "text": "The range of the triggering attack or technique"
+    "kind": "self"
    },
    "area": null,
    "cost": [],
@@ -1051,9 +1154,6 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": false
-   },
-   "target": {
-    "text": "One target hit by the triggering attack or technique"
    }
   },
   "tianxia.talent.metal.control_magnetism_resonance_arts#armor_splitting_cut": {
@@ -1114,7 +1214,7 @@
         "ability": "none",
         "condition": "none",
         "distance_ft": 0,
-        "on": "non-artifact armor or shield, until repaired",
+        "on": "permanently crack non-artifact armor/shields (-2 AC until repaired)",
         "duration": "special",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
         "origin": "reviewed"
@@ -1133,7 +1233,7 @@
         "ability": "none",
         "condition": "none",
         "distance_ft": 0,
-        "on": "natural armor or Barriers",
+        "on": "strip -2 AC from natural armor/Barriers until the end of your next turn",
         "duration": "until_end_of_your_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
         "origin": "reviewed"
@@ -1152,9 +1252,12 @@
    },
    "activation": {
     "economy": "no_action",
-    "trigger": "When you hit a creature or object with a qualifying Metal Qi attack and use Sharpen",
+    "trigger": "On hit",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
    },
    "range": null,
    "area": null,
@@ -1193,9 +1296,12 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a metal projectile or a melee metal weapon attack is made against you",
+    "trigger": "Redirect a melee metal weapon attack that misses you into another enemy within 5 feet, or catch a metal projectile",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "unsupported"
+    }
    },
    "range": {
     "kind": "self",
@@ -1216,9 +1322,6 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "target": {
-    "text": "One creature, object, weapon, armor, shield, chain, gate, or wet metal surface"
    }
   },
   "tianxia.talent.metal.core_metal_supremacy#dissonant_bell_break": {
@@ -1453,7 +1556,7 @@
     "concentration": true
    },
    "target": {
-    "text": "One Large or smaller creature wearing, holding, standing on, or carrying significant metal"
+    "text": "a Huge or smaller creature"
    }
   },
   "tianxia.talent.metal.control_magnetism_resonance_arts#magnet_step": {
@@ -1607,7 +1710,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One Large or smaller creature wearing, holding or carrying metal"
+    "text": "One enemy carrying metal or wearing metal armor"
    }
   },
   "tianxia.talent.metal.control_magnetism_resonance_arts#ore_root_snare": {
@@ -1910,7 +2013,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One creature wearing armor, one weapon, shield, restraint, gate, lock, construct part, metal object, or metal-bearing formation node"
+    "text": "An enemy's armor, weapon, or construct shell"
    }
   }
  }

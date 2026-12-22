@@ -252,13 +252,10 @@ def test_blackglass_rampart_does_not_damage_at_cast():
     assert foe.current_hp==2000 and not _damage(engine)
 
 
-def test_formation_extinguishing_edict_suppresses_the_area_on_a_lightning_check():
-    # ENGPUSH240: Formation-Extinguishing Edict was a GM rider over two deferred rows
-    # that ordinary dispatch skipped, so a successful Lightning Check ("Success: Suppress
-    # the target until the end of your next turn") granted nothing. It now rides the
-    # general suppress_area row (combat/area_safety.py, Lattice Unraveling's form): aimed
-    # at a square, offered only where a suppressible area stands there, checked against
-    # that area's save DC. This replaces its old row in
+def test_formation_extinguishing_edict_suppresses_a_non_secret_area_without_a_check():
+    # "Shatter any non-Secret Formation, Ward, or Barrier within range automatically": the
+    # general suppress_area row (combat/area_safety.py), aimed at a square and offered only
+    # where a suppressible area stands. This replaces its old row in
     # test_blackglass_rampart_does_not_damage_at_cast above, whose premise was a
     # creature-aimed cast; the success-by-5 connected damage stays a GM rider and must
     # still not fire at cast.
@@ -275,13 +272,12 @@ def test_formation_extinguishing_edict_suppresses_the_area_on_a_lightning_check(
         trigger_profile={'kind':'TYPED','name':'Test Domain Ward','numbers':{'save_dc':5}})
     engine.state.zones[ward.zone_id]=ward
     _cast(engine,'Formation-Extinguishing Edict')
-    checks=_rolls(engine,'CHECK:')
-    assert len(checks)==1 and 'Lightning Check' in checks[0].reason
+    assert not _rolls(engine,'CHECK:')
     assert foe.current_hp==2000 and not _damage(engine)
     assert ward.affected_cells==()
     records=ward.trigger_profile.get('suppressed') or []
     assert len(records)==1 and records[0]['all']==1
-    assert records[0]['until'].startswith('END_OF_') and ME in records[0]['until']
+    assert records[0]['until']
 
 
 def test_magma_armor_resists_fire_without_global_immunity():

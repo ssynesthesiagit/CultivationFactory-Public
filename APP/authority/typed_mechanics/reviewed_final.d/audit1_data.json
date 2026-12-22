@@ -62,7 +62,7 @@
    "area": {
     "shape": "special",
     "size_ft": null,
-    "text": "a number of 5-foot spaces equal to your Proficiency Bonus + your Earth key ability modifier"
+    "text": "Stabilize 5 × CL muddy/rubble spaces for 1 hour (Patient Roadmaker); erase or preserve tracks across PB + key mod squares (Buried Trace)"
    },
    "effects": [],
    "activation": {
@@ -70,7 +70,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you spend 1 minute touching ground"
+    "trigger": "1 min out of combat"
    },
    "cost": [],
    "duration": {

@@ -38,7 +38,7 @@
         ],
         "preview": {
          "kind": "check",
-         "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
+         "group": "acrobatics to escape grapple or cross narrow footing"
         },
         "inside": {
          "exclude": true
@@ -46,7 +46,7 @@
        },
        "type": "advantage",
        "applies_to": "target",
-       "on": "Dexterity (Acrobatics) checks made to escape a Grapple or move across narrow, fragile, or unstable footing",
+       "on": "Acrobatics to escape Grapple or cross narrow footing",
        "duration": "concentration",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
       }
@@ -69,18 +69,19 @@
         "next": false,
         "against": [
          "forced_movement",
-         "grappled",
          "prone"
         ],
-        "abilities": [],
+        "abilities": [
+         "STR"
+        ],
         "preview": {
          "kind": "save",
-         "group": "resisting shove, grapple, forced movement, and effects that would knock you prone"
+         "group": "strength checks/saves vs forced movement and prone"
         }
        },
        "type": "advantage",
        "applies_to": "target",
-       "on": "resisting Shove, Grapple, forced movement, and effects that would knock you Prone",
+       "on": "Strength checks/saves vs forced movement and Prone",
        "duration": "concentration",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
       }
@@ -127,7 +128,7 @@
            },
            "type": "disadvantage",
            "applies_to": "target",
-           "on": "Dexterity (Acrobatics) checks",
+           "on": "Acrobatics/jump checks",
            "duration": "concentration",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
           }
@@ -146,7 +147,37 @@
        "type": "save",
        "ability": "str",
        "dc": "technique_save_dc",
-       "on_fail": [],
+       "on_fail": [
+        {
+         "type": "rider_repeat_group",
+         "name": "Uplift",
+         "duration": "concentration",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "uplifted",
+           "applies_to": "target",
+           "duration": "concentration",
+           "repeat_save": {
+            "ability": "STR",
+            "when": "end"
+           }
+          },
+          {
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "STR"
+            ]
+           },
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "STR checks/melee leverage",
+           "duration": "concentration"
+          }
+         ]
+        }
+       ],
        "on_success": []
       }
      ]
@@ -377,7 +408,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One Buried creature in Sand Terrain you control"
+    "text": "1 Buried foe"
    },
    "automation_coverage": "CORE_WITH_RIDERS"
   },

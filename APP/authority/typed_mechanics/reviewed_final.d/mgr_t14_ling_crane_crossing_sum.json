@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.white_crane_cloud_step_v0_2B.perfected_cloud_crane_crossing": {
-   "text_sha256": "4d82fb9ba38b61f39eaaafc26a73e5ee6d91bf36c01c58d2b3b6223116ac868c",
+   "text_sha256": "7584efe36b6d7d720f49f6e18f76194e837252c1afb57a3c9f877812c45fbf04",
    "effects": [
     {
      "type": "temp_hp",
@@ -72,7 +72,7 @@
     "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "On your turn while conscious."
+    "trigger": null
    },
    "range": {
     "feet": 0,
@@ -88,9 +88,9 @@
    ],
    "use_limit": "once_per_long_rest",
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
    },
    "target": {
     "text": "Self"

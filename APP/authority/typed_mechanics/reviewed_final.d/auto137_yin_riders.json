@@ -19,7 +19,7 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You apply a Waning Mark to a creature that dealt Fire, Radiant, Lightning, Thunder, or Yang-aspected damage during the current turn"
+    "trigger": "Marking an enemy that dealt Fire, Radiant, Lightning, Thunder, or Yang damage"
    },
    "cost": [],
    "duration": {
@@ -117,7 +117,7 @@
       ],
       "preview": {
        "kind": "check",
-       "group": "charisma checks relying on speech"
+       "group": "vocal Charisma checks"
       }
      },
      "type": "disadvantage",
@@ -128,7 +128,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "Charisma checks relying on speech",
+     "on": "vocal Charisma checks",
      "duration": "until_start_of_next_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:54",
      "origin": "model_v2"
@@ -145,7 +145,7 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You spend a Waning Mark from a creature that spoke, shouted, used a verbal spell component, issued a command, or activated a sound-based technique during the current turn"
+    "trigger": "on spending Mark from a speaking/casting/shouting foe"
    },
    "cost": [
     [
@@ -185,10 +185,8 @@
     ]
    ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "special",
-    "text": "Until your next Long Rest"
+    "kind": "instant",
+    "concentration": false
    },
    "preparation_time": "10 minutes"
   }

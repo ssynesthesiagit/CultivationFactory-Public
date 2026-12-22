@@ -293,28 +293,6 @@
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:76"
         },
         {
-         "roll_target": {
-          "kind": "concentration",
-          "next": true,
-          "preview": {
-           "kind": "save",
-           "group": "its next concentration saving throw before the end of that turn"
-          }
-         },
-         "type": "disadvantage",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "its next Concentration saving throw before the end of that turn",
-         "duration": "until_end_of_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:76",
-         "origin": "model_v2"
-        },
-        {
          "type": "condition",
          "condition": "drowsy",
          "applies_to": "target",

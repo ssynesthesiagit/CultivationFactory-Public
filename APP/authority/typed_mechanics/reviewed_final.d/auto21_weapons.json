@@ -56,7 +56,7 @@
     "limit": "none",
     "martial_focus": true,
     "optional": true,
-    "precondition": "you hit a creature benefiting from a shield, parry, guard stance, weapon ward, or similar defensive state",
+    "precondition": "against Shields/Parries/Guard stances",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
@@ -70,7 +70,12 @@
     "modifies": "Breaking Method",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit a creature benefiting from a shield, parry, guard stance, weapon ward, or similar defensive state"
+    "trigger": "against Shields/Parries/Guard stances",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     }
+    ]
    },
    "cost": [],
    "duration": {
@@ -93,7 +98,7 @@
     "optional": false,
     "limit": "none",
     "group": "",
-    "precondition": "against a weapon, shield, or object held by a creature",
+    "precondition": "against a held weapon/shield",
     "effects": [
      {
       "type": "save",
@@ -139,7 +144,7 @@
     "modifies": "Breaking Method",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Breaking Method against a weapon, shield, or object held by a creature"
+    "trigger": "Breaking Method against a held weapon/shield"
    },
    "cost": [],
    "duration": {
@@ -294,7 +299,11 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a creature misses you with a melee weapon attack"
+    "trigger": "when missed in melee",
+    "trigger_reading": {
+     "kind": "missed",
+     "melee_only": true
+    }
    },
    "duration": {
     "amount": null,

@@ -156,7 +156,7 @@
     }
    ],
    "target": {
-    "text": "A creature bearing your Stellar Mark",
+    "text": "Marked foe or enemy within 30 ft of your Star Anchor",
     "requires_mark": "Stellar Mark"
    },
    "activation": {
@@ -485,66 +485,13 @@
   },
   "tianxia.talent.water.wave_burst_action_15_ft_cone_or_10_ft_radius_around_a_basin_0_cp": {
    "text_sha256": "fe62f426eced45a375c1d7cbf17f1979f2f7b4d92aa3dacf3ad465199bfd1245",
-   "modifier": {
-    "area_size_ft": 10,
-    "effects": [
-     {
-      "cast_only": true,
-      "type": "rider_choose_area_recipients"
-     },
-     {
-      "ability": "str",
-      "applies_to": "creatures_in_area",
-      "cast_only": true,
-      "dc": "technique_save_dc",
-      "distance_ft": 0,
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:47",
-      "on_fail": [
-       {
-        "applies_to": "creatures_in_area",
-        "direction": "away_center",
-        "distance_ft": 10,
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:47",
-        "flat": 10,
-        "origin": "elements-review",
-        "type": "forced_movement"
-       },
-       {
-        "applies_to": "creatures_in_area",
-        "duration": {
-         "kind": "until_end_of_your_next_turn"
-        },
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:47",
-        "mark": "Soaked",
-        "origin": "elements-review",
-        "type": "mark"
-       }
-      ],
-      "on_success": [],
-      "origin": "elements-review",
-      "type": "save"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "elements-review",
-    "targets": [
-     "Flowing Current"
-    ],
-    "when": "replace_save"
-   },
+   "modifier": null,
    "effects": [],
    "activation": {
-    "economy": "passive",
-    "modifies": "Shape Current",
+    "economy": "action",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you Wave Burst a 15-ft cone or 10-ft radius around a Basin"
+    "source": "printed_action_type"
    },
    "cost": [],
    "duration": {
@@ -552,7 +499,157 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "15-Foot Cone",
+     "range": {
+      "kind": "self",
+      "feet": 0
+     },
+     "area": {
+      "shape": "cone",
+      "size_ft": 15,
+      "centered_on_self": true
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           2,
+           6
+          ],
+          [
+           5,
+           10,
+           3,
+           6
+          ],
+          [
+           11,
+           20,
+           5,
+           6
+          ]
+         ],
+         "dice": {
+          "count": 2,
+          "sides": 6
+         }
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 10,
+         "distance_ft": 10,
+         "direction": "away"
+        },
+        {
+         "type": "mark",
+         "mark": "Soaked",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ],
+       "applies_to": "creatures_in_area"
+      }
+     ]
+    },
+    {
+     "label": "Around a Basin",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "area": {
+      "shape": "sphere",
+      "size_ft": 10,
+      "centered_on_self": false
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           2,
+           6
+          ],
+          [
+           5,
+           10,
+           3,
+           6
+          ],
+          [
+           11,
+           20,
+           5,
+           6
+          ]
+         ],
+         "dice": {
+          "count": 2,
+          "sides": 6
+         }
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 10,
+         "distance_ft": 10,
+         "direction": "away_center"
+        },
+        {
+         "type": "mark",
+         "mark": "Soaked",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ],
+       "applies_to": "creatures_in_area"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.water.pull_of_the_river_current": {
    "text_sha256": "f3f32de67bb7e3ea090953dd42a97ba330efeb015a1c09a1925b5137ab8a72e1",
@@ -724,7 +821,7 @@
        },
        "type": "advantage",
        "applies_to": "attacker",
-       "on": "the next attack roll against it",
+       "on": "Advantage on the next hit",
        "duration": {
         "kind": "until_start_of_your_next_turn"
        },
@@ -738,7 +835,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you reflect a ranged spell/projectile off a water mirror",
+    "trigger": "Reflect a ranged spell/projectile off a water mirror (opposed Cultivation Check), push/shift a missed foe or protected ally 10 feet, or Soak the attacker for Advantage on the next hit",
     "trigger_events": [
      {
       "includes_self": true,
@@ -1081,7 +1178,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you create or move a Basin or Current"
+    "trigger": "on Basin/Current create or move, or Reaction"
    },
    "cost": [],
    "duration": {
@@ -1340,9 +1437,7 @@
    "text_sha256": "037e717dc56f04dd698e274ef3721524aef655c4150914e78052093bd6f690cb",
    "range": {
     "kind": "touch",
-    "feet": 5,
-    "text": "Touch, or 30 feet if Projected Earth is legal for you",
-    "gm_note": "The table currently offers touch only. The GM may resolve the longer range after checking the printed condition."
+    "feet": 5
    },
    "effects": [
     {
@@ -1353,7 +1448,7 @@
       ],
       "preview": {
        "kind": "check",
-       "group": "strength (athletics) checks made to climb"
+       "group": "to climb"
       },
       "inside": {
        "exclude": true
@@ -1362,7 +1457,7 @@
      "type": "advantage",
      "applies_to": "creatures_in_area",
      "ability": "str",
-     "on": "Strength (Athletics) checks made to climb",
+     "on": "to climb",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:62",
      "origin": "elements-review"
@@ -1916,9 +2011,7 @@
    "text_sha256": "2676dda6f2ada005399e385072b2468453aeb7af1e0a02cc2bb6bfb26f43bb30",
    "range": {
     "kind": "touch",
-    "feet": 5,
-    "text": "Touch, or 30 feet if Projected Earth is legal for you",
-    "gm_note": "The table currently offers touch only. The GM may resolve the longer range after checking the printed condition."
+    "feet": 5
    },
    "effects": [
     {
@@ -1977,6 +2070,52 @@
      "count": 1,
      "on_hit": [
       {
+       "type": "if_marked",
+       "mark": "Faultline Mark",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 6
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           6
+          ],
+          [
+           5,
+           9,
+           2,
+           6
+          ],
+          [
+           10,
+           14,
+           3,
+           6
+          ],
+          [
+           15,
+           20,
+           4,
+           6
+          ]
+         ],
+         "damage_types": [
+          "slashing"
+         ],
+         "duration": "instant"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:40"
+      },
+      {
        "type": "mark",
        "mark": "Faultline Mark",
        "applies_to": "target",
@@ -1999,9 +2138,12 @@
     "trigger": null
    },
    "range": {
-    "kind": "feet",
+    "kind": "reach",
     "feet": 5,
-    "text": "Natural reach"
+    "weapon_delivery": {
+     "kind": "melee",
+     "unarmed": true
+    }
    },
    "cost": [],
    "duration": {
@@ -2178,7 +2320,7 @@
      "Press Seal"
     ],
     "scope": "named",
-    "when": "failed_save",
+    "when": "use",
     "optional": true,
     "limit": "none",
     "group": "",
@@ -2190,8 +2332,7 @@
     "economy": "passive",
     "modifies": "Press Seal",
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When a creature fails its saving throw against Press Seal"
+    "source": "model_v2"
    },
    "cost": [],
    "duration": {
@@ -2551,16 +2692,11 @@
     "optional": true,
     "limit": "none",
     "group": "Vector",
-    "precondition": "When Wind Lash hits, choose Breath-Stealing",
+    "precondition": "Choose one when Wind Lash hits",
     "replaces_effect_slot": "basic_vector",
     "effects": [
      {
       "type": "save",
-      "requires_physiology": {
-       "any": [
-        "breath_dependent"
-       ]
-      },
       "ability": "con",
       "dc": "technique_save_dc",
       "applies_to": "target",
@@ -2619,11 +2755,6 @@
    "effects": [
     {
      "type": "save",
-     "requires_physiology": {
-      "any": [
-       "breath_dependent"
-      ]
-     },
      "ability": "con",
      "dc": "technique_save_dc",
      "applies_to": "target",
@@ -2683,7 +2814,7 @@
     "modifies": "Wind Lash",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When Wind Lash hits a breath-dependent creature"
+    "trigger": "when Wind Lash hits"
    },
    "cost": [],
    "duration": {
@@ -2838,7 +2969,12 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit a creature with Electric Fist Method, Charged Needle, or a melee Conductive Strike"
+    "trigger": "on Lightning hit",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     }
+    ]
    },
    "cost": [],
    "duration": {

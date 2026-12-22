@@ -118,9 +118,13 @@
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When you hit a creature with an unarmed strike or melee attack within your reach",
+    "trigger": "Your Unarmed Strikes",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "melee_only": true
+    }
    },
    "range": null,
    "area": null,
@@ -350,11 +354,10 @@
    "effects": [
     {
      "type": "suppress_area",
-     "check": {
-      "name": "Lightning Check"
-     },
      "section": "all",
-     "until": "end_of_your_next_turn",
+     "until": {
+      "rounds": 100
+     },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:124"
     }
    ],
@@ -392,7 +395,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One visible formation node, domain anchor, ward engine, talisman array, qi construct, or summoned asset anchor"
+    "text": "any non-Secret Formation, Ward, or Barrier"
    },
    "text_sha256": "342fb7e229da8c1f1de320764316ce9f5cd0237fbb7b73f5d90963332d4bc625",
    "automation_coverage": "CORE_WITH_RIDERS"
@@ -878,7 +881,7 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "When a creature enters for the first time on a turn or starts its turn inside, it makes a Dexterity saving throw.",
+         "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
          "applies_to": "creatures_in_area",
          "ability": "dex",
          "dc": "technique_save_dc",
@@ -1175,7 +1178,7 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "When a creature enters for the first time on a turn or starts its turn inside, it makes a Dexterity saving throw.",
+         "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
          "applies_to": "creatures_in_area",
          "ability": "dex",
          "dc": "technique_save_dc",
@@ -1302,7 +1305,7 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "When a creature enters for the first time on a turn or starts its turn inside, it makes a Dexterity saving throw.",
+         "recipient_text": "a creature that enters the wall for the first time on a turn, starts its turn inside, or ends its turn within 5 feet of it makes a Dexterity save",
          "applies_to": "creatures_in_area",
          "ability": "dex",
          "dc": "technique_save_dc",
@@ -1416,7 +1419,7 @@
        "effects": [
         {
          "ability": "dex",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "dc": "technique_save_dc",
          "on_fail": [
           {
@@ -1486,7 +1489,7 @@
           }
          ],
          "origin": "model_v2",
-         "recipient_text": "When a creature enters for the first time on a turn or starts its turn inside, it makes a Dexterity saving throw.",
+         "recipient_text": "enemies entering/starting turn make a Dex save",
          "type": "save"
         }
        ],
@@ -1885,7 +1888,7 @@
           }
          ],
          "origin": "model_v2",
-         "recipient_text": "When a creature enters for the first time on a turn or starts its turn inside, it makes a Dexterity saving throw.",
+         "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
          "type": "save"
         }
        ],
@@ -1947,12 +1950,12 @@
         "enter",
         "start"
        ],
-       "who": "any",
+       "who": "hostile",
        "effects": [
         {
          "type": "save",
          "applies_to": "creatures_in_area",
-         "recipient_text": "When a creature enters for the first time on a turn or starts its turn inside, it makes a Dexterity saving throw.",
+         "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
          "ability": "dex",
          "dc": "technique_save_dc",
          "on_fail": [
@@ -2524,32 +2527,6 @@
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64",
      "origin": "model_v2"
-    },
-    {
-     "type": "check_against",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "checks against forced movement and Prone",
-     "abilities": [
-      "STR",
-      "DEX",
-      "CON",
-      "INT",
-      "WIS",
-      "CHA"
-     ],
-     "against": [
-      "forced_movement",
-      "prone"
-     ],
-     "mode": "ADVANTAGE",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64"
     },
     {
      "type": "rider_damage_state",

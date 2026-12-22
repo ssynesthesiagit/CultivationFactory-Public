@@ -64,15 +64,15 @@ def test_hostile_area_prompts_only_for_enemy_and_spares_ally_after_reload(tmp_pa
 
 
 def test_creatures_you_choose_area_asks_and_shows_allies_before_reload(tmp_path):
-    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate"])
-    result, option = _commit_area_action(table, mid, "World-Devouring Maw", {"x": 4, "y": 2})
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.void.core_void_nullification#collapsing_gap"])
+    result, option = _commit_area_action(table, mid, "Collapsing Gap", {"x": 4, "y": 2})
     answers = []
     prompts = []
     while result["status"] == "REACTION_REQUIRED" and len(answers) < 8:
         prompt = result["reaction"]
         if not prompts:
             assert any(option["id"] == ALLY for option in prompt["choice"]["options"])
-            for consequence in ("12 CP/Essence", "12d10", "pulled 30 feet", "Demon Marked (1 min)", "half damage",
+            for consequence in ("5 CP/Stamina", "4d8 Force/Necrotic", "20 feet", "half on save",
                                 "CP means Cultivation Points, your technique resource"):
                 assert consequence in prompt["moment"]
         prompts.append(prompt["moment"])
@@ -92,8 +92,8 @@ def test_creatures_you_choose_area_asks_and_shows_allies_before_reload(tmp_path)
 
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events
-             if event.event_type == "SAVE_ROLLED" and "world_devouring_maw" in (event.source_definition_id or "")]
-    assert saves == [RIGHT]  # Printed text: “Creatures you choose inside make Constitution saving throws.”
+             if event.event_type == "SAVE_ROLLED" and "collapsing_gap" in (event.source_definition_id or "")]
+    assert saves == [RIGHT]  # Printed text: “pull chosen creatures 20 feet to center”
     assert loaded.mechanical.replay()["status"] == "PASS"
 
 
@@ -124,7 +124,7 @@ def test_enemies_only_plague_asks_no_recipients_and_spares_the_ally(tmp_path):
 def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, monkeypatch):
     from combat import typed_reactions
 
-    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.radiance.blinding_flash_aura_action_15_ft_cone_or_10_ft_emanation_2_cp"])
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.void.core_void_nullification#collapsing_gap"])
     seen = []
     original = typed_reactions.on_technique_start
 
@@ -133,7 +133,7 @@ def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, mon
         return original(engine, actor, targets, typed, intent)
 
     monkeypatch.setattr(typed_reactions, "on_technique_start", observe)
-    result, option = _commit_area_action(table, mid, "10-Foot Emanation", None)
+    result, option = _commit_area_action(table, mid, "Collapsing Gap", None)
     assert result["status"] == "REACTION_REQUIRED", result
     prompt = result["reaction"]
     assert any(row["id"] == ALLY for row in prompt["choice"]["options"])
@@ -151,7 +151,7 @@ def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, mon
 
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events
-             if event.event_type == "SAVE_ROLLED" and "blinding_flash" in (event.source_definition_id or "")]
+             if event.event_type == "SAVE_ROLLED" and "collapsing_gap" in (event.source_definition_id or "")]
     assert saves == [ALLY]
     assert loaded.mechanical.replay()["status"] == "PASS"
 
@@ -260,10 +260,10 @@ def test_effect_recipient_scope_commits_reloads_and_replays(tmp_path, monkeypatc
 def test_chosen_area_real_ai_turn_and_ask_me_commit_reload_replay(tmp_path, ask, automatic):
     from combat.gate4_adapters import ManualControllerAdapter
 
-    ability = "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate"
+    ability = "tianxia.talent.void.core_void_nullification#collapsing_gap"
     combat, table, mid = table_fight(tmp_path, [ability], ask=ask, ally_talents=[])
     state = table.state(mid)
-    group = next(group for group in state["menu"]["actions"] if "World-Devouring Maw" in group["label"])
+    group = next(group for group in state["menu"]["actions"] if "Collapsing Gap" in group["label"])
     option = group["options"][0]
     real = combat.controller
     class AreaController:
@@ -289,7 +289,7 @@ def test_chosen_area_real_ai_turn_and_ask_me_commit_reload_replay(tmp_path, ask,
         assert result["status"] == "REACTION_REQUIRED", result
         prompt = result["reaction"]
         assert any(row["id"] == ALLY for row in prompt["choice"]["options"])
-        assert "World-Devouring Maw" in prompt["moment"] and "Ally" in prompt["moment"]
+        assert "Collapsing Gap" in prompt["moment"] and "Ally" in prompt["moment"]
         answers.append({**prompt["context"], "selection": "USE", "option_ids": [ALLY]})
     for _ in range(16):
         if result["status"] == "COMMITTED":

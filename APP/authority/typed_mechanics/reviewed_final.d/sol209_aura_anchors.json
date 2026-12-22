@@ -2,10 +2,10 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.empty_bowl_domain": {
-   "text_sha256": "b10ded92e05592715f907ee587a67faa7da1d56d7f0fe8fb92809a146eb1727a",
+   "text_sha256": "c4f1c239afaefde5c259f5d1db588a122ba921ee54ce6b59ad5d84d03676490a",
    "area": {
     "shape": "emanation",
-    "size_ft": null,
+    "size_ft": 30,
     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:530",
     "source": "text",
     "centered_on_self": true
@@ -31,7 +31,7 @@
      "applies_to": "allies",
      "condition": "none",
      "damage_types": [],
-     "distance_ft": 0,
+     "distance_ft": 30,
      "duration": "one_minute",
      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:530",
      "flat": 0,
@@ -59,7 +59,7 @@
      }
     ]
    ],
-   "use_limit": "text:perfected only; once per combat or major scene; requires 1 empty bowl mark and 2 cp.",
+   "use_limit": null,
    "duration": {
     "amount": 1,
     "concentration": false,
@@ -70,7 +70,7 @@
    }
   },
   "foundation.dream_mirror_soul_anchor_v0_2B.dream_mirror_domain": {
-   "text_sha256": "a19bccb038afb03fb05c62afe865971ee1b95f350872b0e4550357fb96fe4615",
+   "text_sha256": "f503635065b2fe1779edfaa40c180006bf182349d74b1e4a76e2abf6579b0a06",
    "area": {
     "shape": "emanation",
     "size_ft": 30,
@@ -105,7 +105,7 @@
     "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "On your turn while holding Mirror Trace."
+    "trigger": null
    },
    "range": {
     "feet": 0,
@@ -119,7 +119,7 @@
      }
     ]
    ],
-   "use_limit": "once_per_round",
+   "use_limit": null,
    "duration": {
     "amount": 1,
     "concentration": false,

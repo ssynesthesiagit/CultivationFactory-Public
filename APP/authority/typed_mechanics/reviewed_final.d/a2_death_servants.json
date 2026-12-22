@@ -8,7 +8,7 @@
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "when a creature within 5 feet of the servant is hit by an attack",
+    "trigger": "reducing damage to an adjacent ally",
     "requirement": null,
     "source": "model_v2"
    },

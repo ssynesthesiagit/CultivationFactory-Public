@@ -301,7 +301,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "reviewed",
-    "trigger": "A creature makes an Opportunity Attack against you for your movement",
+    "trigger": "when provoked for an Opportunity Attack",
     "trigger_events": [
      {
       "kind": "attacked",

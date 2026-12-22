@@ -224,7 +224,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When your Shield would break, be disarmed, become suppressed, or be destroyed by an ordinary effect"
+    "trigger": "your Shield from being broken, disarmed, or suppressed"
    },
    "duration": {
     "amount": null,

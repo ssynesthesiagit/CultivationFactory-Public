@@ -165,7 +165,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One damaged Node or Eye you control"
+    "text": "a Node or Eye"
    },
    "automation_coverage": "RIDERS_ONLY"
   },
@@ -341,7 +341,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One Node or Array Eye you can perceive"
+    "text": "an enemy Node/Eye"
    },
    "automation_coverage": "FULL"
   },
@@ -467,7 +467,7 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "If the array's Eye would be disrupted or destroyed",
+    "trigger": "if its Eye breaks",
     "requirement": null,
     "source": "model_v2"
    },
@@ -757,7 +757,7 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "When a Node or Eye you control within 120 feet would be destroyed",
+    "trigger": "a destroyed Node/Eye",
     "requirement": null,
     "source": "model_v2"
    },
@@ -1297,7 +1297,7 @@
    "activation": {
     "economy": "action",
     "trigger": null,
-    "requirement": "free hand, brush, ink, blood, chalk, or another visible writing method",
+    "requirement": "onto paper, sleeve, skin, blade, or air",
     "source": "printed_action_type"
    },
    "range": null,
@@ -1678,7 +1678,16 @@
    "text_sha256": "ddce544650a22de0732226ab50e34732cd6f5a26a6f919d490bff9b2006152ba",
    "effects": [
     {
-     "roll_target": null,
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Perception"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "wisdom (perception) checks to spot hidden talismans, seals, secret ink, and ward tags"
+      }
+     },
      "type": "advantage",
      "applies_to": "self",
      "flat": 0,
@@ -1687,7 +1696,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 30,
-     "on": "checks to notice visible talismans, written seals, hidden ink, obvious spiritual inscriptions, and attached ward tags within 30 feet",
+     "on": "spotting hidden talismans, seals, secret ink, and ward tags within 30 feet",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:55",
      "origin": "model_v2"
@@ -1769,13 +1778,33 @@
        "origin": "model_v2",
        "on_fail": [
         {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 10,
+          "sides": 10
+         },
+         "damage_types": [
+          "force",
+          "radiant"
+         ],
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:119"
+        },
+        {
          "type": "talisman_dao_seal",
          "mode": "path",
          "applies_to": "target",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:114"
         }
        ],
-       "on_success": []
+       "on_success": [
+        {
+         "type": "half_damage",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:121"
+        }
+       ],
+       "dc": "technique_save_dc"
       }
      ],
      "on_miss": [],
@@ -1917,7 +1946,7 @@
     "concentration": false
    },
    "target": {
-    "text": "one prepared talisman you crafted"
+    "text": "a prepared talisman"
    }
   },
   "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#ancestral_battle_dress": {
@@ -2625,7 +2654,7 @@
    ],
    "activation": {
     "economy": "passive",
-    "trigger": "When you fall Prone or deliberately drop Prone",
+    "trigger": "Dropping Prone",
     "requirement": null,
     "source": "model_v2"
    },
@@ -4139,7 +4168,7 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature bearing your Pulse Seal would die from failed death saving throws, poison, disease, or a condition you are capable of treating",
+    "trigger": "a Sealed Ally facing death",
     "requirement": null,
     "source": "model_v2"
    },
@@ -4168,12 +4197,12 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "on a creature at 0 Hit Points",
+    "precondition": "a 0-HP ally",
     "effects": []
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Mend the Pulse on a creature at 0 Hit Points",
+    "trigger": "Bringing a 0-HP ally above 0 HP",
     "requirement": null,
     "source": "model_v2",
     "modifies": "Mend the Pulse"
@@ -4256,7 +4285,7 @@
        "ability": "none",
        "condition": "none",
        "distance_ft": 0,
-       "on": "Study checks against that specific premise",
+       "on": "Disadvantage Studying or saving against it",
        "duration": "concentration",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:98",
        "origin": "model_v2"
@@ -4307,52 +4336,49 @@
    "text_sha256": "36893c77483d824f179c77b797730c4c6e648d613541f796c36dfd7e192601bf",
    "effects": [
     {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "rider_targets",
+     "count": "pb",
+     "range_ft": 120,
+     "hostile_only": true,
+     "applies_to": "target",
+     "harmful": true,
+     "effects": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 15,
-        "sides": 10
-       },
-       "damage_types": [
-        "psychic"
-       ]
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 15,
+          "sides": 10
+         },
+         "damage_types": [
+          "psychic"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "damage_types": [
+          "psychic"
+         ]
+        }
+       ],
+       "origin": "model_v2"
       }
-     ],
-     "on_success": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 4,
-        "sides": 10
-       },
-       "damage_types": [
-        "psychic"
-       ]
-      }
-     ],
-     "origin": "model_v2"
+     ]
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Misdirection Response"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -4380,7 +4406,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One creature, object, area, or event the target can perceive"
+    "text": "up to PB enemies (or one boss)"
    }
   },
   "TAL_ILLUSION_PREMISE_CHAIN": {
@@ -4410,7 +4436,7 @@
    "effects": [],
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature’s False Premise from you ends without you triggering a Misdirection Response",
+    "trigger": "Bounce an unspent False Premise",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -4956,14 +4982,19 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "an attack targets one ally within your natural reach",
+    "precondition": "any ally within your melee reach",
     "effects": []
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "An attack targets one ally within your natural reach",
+    "trigger": "any ally within your melee reach",
     "requirement": "Wielding a Shield",
-    "source": "riders_lane9"
+    "source": "riders_lane9",
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "range_ft": 5,
+     "natural_reach": true
+    }
    },
    "range": null,
    "area": null,
@@ -5727,9 +5758,15 @@
    "options": [],
    "activation": {
     "economy": "reaction",
-    "trigger": "A willing creature within 30 feet would drop to 0 HP",
+    "trigger": "Ally drops to 1 HP instead of 0 HP",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 30
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -5742,7 +5779,7 @@
      }
     ]
    ],
-   "use_limit": null,
+   "use_limit": "text:once per creature per long rest",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -6211,9 +6248,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": {
-    "text": "One creature whose name, title, face, or spiritual signature you know"
-   },
+   "target": null,
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#moving_star_auspice": {
@@ -6554,7 +6589,7 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "One creature within 60 feet would deal damage to another creature or object",
+    "trigger": "Single-target damage",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -7208,7 +7243,7 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature you can perceive moves out of a space within 10 feet of one of your Lattice Spaces",
+    "trigger": "When a foe leaves a space within 10 ft of your Lattice",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -7454,7 +7489,7 @@
     "optional": true,
     "limit": "once_per_turn",
     "group": "",
-    "precondition": "If Taste the Qi reveals that the target is Bloodied, poisoned, starving, spiritually empty, Impure, or carrying Appetite Stain",
+    "precondition": "spotting Bloodied/Impure/Stained foes",
     "effects": [
      {
       "type": "temp_hp",
@@ -8251,7 +8286,6 @@
     "optional": false,
     "limit": "none",
     "group": "",
-    "precondition": "While you are touching a solid surface",
     "effects": []
    },
    "activation": {
@@ -8287,7 +8321,7 @@
       ],
       "preview": {
        "kind": "save",
-       "group": "the next dexterity saving throw it makes before the start of your next turn"
+       "group": "the foe's next dexterity save"
       },
       "inside": {
        "saves": [
@@ -8296,7 +8330,7 @@
       }
      },
      "type": "disadvantage",
-     "on": "the next Dexterity saving throw it makes before the start of your next turn",
+     "on": "the foe's next Dexterity save",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:54",
      "origin": "parser"
     },
@@ -8357,7 +8391,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you spend a Burden Mark with Anchor Step or Drag Down",
+    "trigger": "Anchor Step and Drag Down",
     "requirement": null,
     "source": "model_v2",
     "modifies": "Anchor Step or Drag Down"
@@ -8388,7 +8422,7 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature inside your Foundation Spaces teleports, burrows, phases, becomes incorporeal, or uses a supernatural movement mode to leave the space",
+    "trigger": "When a foe on your Foundation tries to teleport, burrow, or phase out",
     "requirement": null,
     "source": "model_v2"
    },

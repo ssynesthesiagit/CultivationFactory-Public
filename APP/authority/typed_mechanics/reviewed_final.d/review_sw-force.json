@@ -59,7 +59,7 @@
     "scope": "named",
     "when": "hit",
     "optional": false,
-    "limit": "once_per_turn",
+    "limit": "none",
     "group": "",
     "precondition": "Impact pushes a creature into another creature",
     "extra_cp": 2,
@@ -598,7 +598,6 @@
     },
     {
      "type": "save",
-     "recipient_text": "Creatures standing on the affected surface make Dexterity saving throws.",
      "applies_to": "creatures_in_area",
      "ability": "dex",
      "dc": "technique_save_dc",
@@ -709,7 +708,6 @@
    "effects": [
     {
      "type": "save",
-     "recipient_text": "Creatures standing on the affected route make Dexterity saving throws.",
      "applies_to": "creatures_in_area",
      "ability": "dex",
      "dc": "technique_save_dc",
@@ -859,7 +857,7 @@
     "scope": "named",
     "when": "hit",
     "optional": false,
-    "limit": "once_per_turn",
+    "limit": "none",
     "group": "",
     "precondition": "If the target does not exceed your Force Limit",
     "extra_cp": 1,
@@ -1078,7 +1076,7 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "A hostile creature entering the area for the first time on a turn or starting its turn inside makes a Strength saving throw.",
+         "recipient_text": "enemies entering or starting turn inside save (Strength)",
          "applies_to": "enemies_in_area",
          "ability": "str",
          "dc": "technique_save_dc",
@@ -1199,7 +1197,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "An attack, projectile, breath weapon, line effect, or similar physically traveling hostile effect would pass within 5 feet of yourself or one Pressure Anchor you can perceive within 60 feet",
+    "trigger": "intercepting an incoming attack, projectile, or line",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -1491,7 +1489,8 @@
      "mark": "Pressure Anchor",
      "applies_to": "ally",
      "duration": {
-      "kind": "until_removed"
+      "kind": "hours",
+      "amount": 1
      },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:37"
     }
@@ -1512,13 +1511,12 @@
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "special",
-    "amount": null,
-    "concentration": false,
-    "text": "1 hour"
+    "kind": "hours",
+    "amount": 1,
+    "concentration": false
    },
    "target": {
-    "text": "One willing creature"
+    "text": "a willing creature, unattended object, or 5-ft surface"
    },
    "text_sha256": "b7a3d5033025f1d09b55b25b4e8acdf6dcb93b4e53a50795fd2d2f803f0560e3"
   },
@@ -1534,7 +1532,7 @@
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "bonus_action",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
     "source": "reviewed"
@@ -1552,7 +1550,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One creature bearing a Pressure Anchor"
+    "text": "willing creatures, unattended objects, or 5-ft surfaces"
    },
    "text_sha256": "35289ab2b027179f2cd5743ae04a11675430477075056d8eef5b178f69d59098"
   },
@@ -1601,29 +1599,17 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:117",
      "flat": 0,
      "formula": "none",
-     "on": "Strength, Dexterity, and Constitution saving throws against forced movement, falling Prone, collision, and physically traveling area effects",
+     "on": "vs forced movement and Prone",
      "origin": "model_v2",
      "roll_target": {
-      "abilities": [
-       "STR",
-       "DEX",
-       "CON"
-      ],
       "against": [
        "forced_movement",
        "prone"
       ],
-      "inside": {
-       "saves": [
-        "STR",
-        "DEX",
-        "CON"
-       ]
-      },
       "kind": "save",
       "next": false,
       "preview": {
-       "group": "strength, dexterity, and constitution saving throws against forced movement, falling prone, collision, and physically traveling area effects",
+       "group": "vs forced movement and prone",
        "kind": "save"
       }
      },
@@ -1731,7 +1717,7 @@
          "ability": "none",
          "condition": "none",
          "distance_ft": 0,
-         "on": "the next attack roll it makes with the same weapon or limb",
+         "on": "its next attack",
          "duration": "until_start_of_next_turn",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:108",
          "origin": "model_v2"
@@ -1747,7 +1733,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a marked creature hits with a weapon attack",
+    "trigger": "Spend Mark on enemy weapon hit",
     "requirement": null,
     "source": "model_v2"
    },
@@ -2080,7 +2066,7 @@
     "scope": "named",
     "when": "use",
     "optional": true,
-    "limit": "once_per_round",
+    "limit": "none",
     "group": "",
     "precondition": "",
     "effects": []
@@ -2129,13 +2115,17 @@
      "event": "creature_acted",
      "watcher": "marked",
      "mark": "Glass Lens",
-     "limit": "once_per_turn",
      "effects": [
       {
        "type": "mark",
        "mark": "Faultline Mark",
        "applies_to": "target",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:62"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Glass Lens",
+       "applies_to": "target"
       }
      ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:62"
@@ -2322,7 +2312,7 @@
     "group": "",
     "limit": "none",
     "optional": true,
-    "precondition": "after Turn the Angle reduced damage",
+    "precondition": "Damage reduced by Turn the Angle",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
@@ -2334,7 +2324,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you reduce damage with Turn the Angle, store part of the pressure in a legal Glass Surface.",
+    "trigger": "Damage reduced by Turn the Angle",
     "requirement": null,
     "source": "model_v2"
    },
@@ -2380,9 +2370,13 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature with a Faultline Mark hits a creature other than you with an attack",
+    "trigger": "Flare a foe's Faultline Mark when it hits an ally",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "ally_hit",
+     "requires_mark": "Faultline Mark"
+    }
    },
    "range": null,
    "area": null,

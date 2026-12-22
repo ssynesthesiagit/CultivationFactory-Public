@@ -208,7 +208,12 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "when damage would reduce you to 0 HP but not kill you outright"
+    "trigger": "when reduced to 0 HP",
+    "trigger_reading": [
+     {
+      "kind": "drop_to_zero"
+     }
+    ]
    },
    "cost": [],
    "duration": {
@@ -225,14 +230,22 @@
     "source": "reviewed_final",
     "targets": [
      "Deliver the Dose",
-     "Five-Venom Formula"
+     "Coated Weapon",
+     "Five-Venom Formula",
+     "Miasma Form",
+     "Corrosive Dose",
+     "Toxic Cloud",
+     "Venomous Strike",
+     "Ten Thousand Poison Wind",
+     "Poison Domain: Court of the Thousand Toxins",
+     "Venom-Sovereign Incarnation"
     ],
     "scope": "named",
     "when": "use",
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "against spirits, ghosts, incorporeal creatures, possessing entities, or creatures without ordinary biology that have a soul, animating spirit, or spiritual pattern",
+    "precondition": "affecting spirits, ghosts, undead, and constructs",
     "damage_type": [
      "psychic",
      "necrotic"
@@ -245,7 +258,7 @@
     "modifies": "Deliver the Dose",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Deliver the Dose, Ingrain the Toxin, Lingering Meridian Venom, or Five-Venom Formula"
+    "trigger": "Infuse your Poison talents with spiritual venom"
    },
    "cost": [],
    "duration": {
@@ -312,7 +325,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You make a weapon attack or Unarmed Strike against a creature."
+    "trigger": "On a hit against an Analyzed foe"
    },
    "cost": [
     [
@@ -381,7 +394,7 @@
     "modifies": "Parry and Riposte",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When Parry and Riposte reduces the triggering attack’s damage to 0"
+    "trigger": "When Parry and Riposte causes the triggering attack to miss or deal 0 damage"
    },
    "cost": [],
    "duration": {

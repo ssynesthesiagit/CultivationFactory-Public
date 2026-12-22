@@ -351,7 +351,7 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "When an enemy enters the area for the first time on a turn or starts its turn there, it makes a Constitution saving throw.",
+         "recipient_text": "Enemies entering or starting their turn inside make a Con save",
          "applies_to": "enemies_in_area",
          "ability": "con",
          "dc": "technique_save_dc",
@@ -679,7 +679,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you deal Poison or Acid damage with Deliver the Dose or a Poison talent",
+    "trigger": "on Poison/Acid damage",
     "requirement": null,
     "source": "model_v2"
    },
@@ -1234,12 +1234,11 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature within range makes a melee attack, enters your reach, strikes a creature linked by your Tether, or moves into a space adjacent to one of your Chain Objects",
+    "trigger": "An enemy attacks, enters reach, or strikes a linked target",
     "trigger_events": [
      {
       "kind": "creature_d20",
-      "melee_only": true,
-      "range_ft": 10,
+      "range_ft": 30,
       "rolls": [
        "attack"
       ]
@@ -1945,7 +1944,6 @@
    "activation": {
     "economy": "action",
     "trigger": null,
-    "requirement": "Release a prepared, known poison pill as a Field Formula",
     "source": "owner_text"
    },
    "effects": [],

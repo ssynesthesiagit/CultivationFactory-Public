@@ -423,75 +423,57 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.monkey_style.laughing_trip_finish": {
-   "effects": [
-    {
-     "type": "attack",
-     "attack_kind": "weapon",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "damage",
-       "weapon_damage": true
-      },
-      {
-       "type": "monkey_finish",
-       "finish": "laughing_trip",
-       "effects": [
-        {
-         "type": "save",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "str_or_dex",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:48",
-         "origin": "model_v2",
-         "on_fail": [
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "prone",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:48",
-           "origin": "model_v2"
-          }
-         ],
-         "on_success": []
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:48"
-      }
-     ],
-     "on_miss": [],
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "options": null,
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed_final",
+    "targets": [
+     "Unarmed Strike",
+     "melee weapon attack"
+    ],
+    "scope": "attack_or_aspect_technique",
+    "scope_filter": {
+     "attack_flags": [
+      "weapon",
+      "unarmed",
+      "melee"
+     ],
+     "aspect_ids": [
+      "tianxia.aspect.monkey_style"
+     ],
+     "attacks_only": true
+    },
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "End your Chain on a hit",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str_or_dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone",
+        "duration": "instant"
+       }
+      ],
+      "on_success": [],
+      "applies_to": "target"
+     }
+    ]
+   },
    "activation": {
-    "economy": "action",
-    "trigger": null,
+    "economy": "linked_modifier",
+    "trigger": "End your Chain on a hit",
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": {
-    "kind": "reach",
-    "feet": 5,
-    "weapon_delivery": {
-     "kind": "melee",
-     "family": "staff"
-    }
-   },
+   "range": null,
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -502,7 +484,7 @@
    },
    "target": null,
    "text_sha256": "b09815d882f21ab4ad2abc34caf51f4a23c620c1fd8703269fd4f193972fba66",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.monkey_style.staff_swing_step_link": {
    "effects": [
@@ -725,7 +707,7 @@
    "activation": {
     "economy": "action",
     "trigger": null,
-    "requirement": "You moved at least 10 feet this turn before making the attack",
+    "requirement": "Move, jump, or vault at least 10 feet (or off an adjacent creature/pillar) before attacking",
     "source": "printed_action_type"
    },
    "range": {
@@ -1190,7 +1172,7 @@
    "range": {
     "kind": "feet",
     "feet": 30,
-    "text": "Touch, or 30 feet if you can clearly perceive the target"
+    "text": "Touch or 30 ft"
    },
    "area": null,
    "cost": [],
@@ -1761,8 +1743,8 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "When a creature enters the area for the first time on a turn or starts its turn there, it makes a Constitution saving throw.",
-         "applies_to": "creatures_in_area",
+         "recipient_text": "enemies entering or starting their turn inside make a Con save",
+         "applies_to": "enemies_in_area",
          "ability": "con",
          "dc": "technique_save_dc",
          "on_fail": [

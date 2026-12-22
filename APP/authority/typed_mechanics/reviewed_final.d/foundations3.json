@@ -5,7 +5,7 @@
    "text_sha256": "d99208993128a7be8a7f91bce68b29b30e2ac0139613617399e803024830f315",
    "activation": {
     "economy": "no_action",
-    "trigger": "When you spend Funeral Ash and choose not to reduce a helpless or defeated creature to 0 HP.",
+    "trigger": "Funeral Ash spends in scenes where the cultivator uses the Foundation to preserve, cauterize, spare, or end cleanly rather than harvest cruelty",
     "source": "printed_action_type"
    },
    "range": {
@@ -18,7 +18,7 @@
    "cost": [],
    "effects": [],
    "modifier": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "use_limit": null,
    "duration": {
     "amount": null,
@@ -561,7 +561,7 @@
    }
   },
   "foundation.origin_spirit_body_v0_2B.returning_source_guard": {
-   "text_sha256": "d63e95295f51ae3c82bf15e27ad518e57f547f0ea03274099e12bd23b256ab19",
+   "text_sha256": "e366b308504251d479777b96acfbec18da9c46eee63d2352ebdc8b2fa0b4b770",
    "allow_self_source": true,
    "effects": [
     {
@@ -577,7 +577,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You or an ally within 30 feet takes hostile damage, suffers hostile drain/backlash damage, or would lose a maintained technique from damage or backlash."
+    "trigger": "You or an ally within 30 feet takes hostile damage, hostile drain damage, or hostile backlash damage."
    },
    "range": {
     "feet": 30,
@@ -707,7 +707,7 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "After you damage a hostile creature below its Hit Point maximum with a Foundation-aligned method; after you survive fire, poison, disease, necrotic, blood-loss, or attrition damage while below your Hit Point maximum; or after an enemy defeat/mercy/cautery event resolves."
+    "trigger": "After you damage a hostile creature below its Hit Point maximum with a Foundation-aligned method; after you survive hostile fire, poison, disease, necrotic, blood-loss, or attrition damage while below your Hit Point maximum; or after a meaningful enemy defeat/mercy/cautery event resolves under real danger."
    },
    "range": {
     "feet": 0,

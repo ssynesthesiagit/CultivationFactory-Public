@@ -111,7 +111,10 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you reduce a creature to 0 Hit Points with an attack roll while hidden"
+    "trigger": "Reducing a foe to 0 HP while hidden",
+    "trigger_reading": {
+     "kind": "own_kill"
+    }
    },
    "cost": [],
    "duration": {
@@ -282,7 +285,7 @@
     "kind": "minutes"
    },
    "target": {
-    "text": "One creature you can perceive or your current rival"
+    "text": "one creature"
    }
   },
   "tianxia.talent.the_hidden_eye.cooperative_stealth_60_ft": {

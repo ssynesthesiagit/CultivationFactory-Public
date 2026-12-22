@@ -10,7 +10,7 @@
     "modifies": "Cast Axe",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Cast Axe against an unattended object, wooden barrier, rope, vine, net, banner pole, wagon wheel, door latch, or similar target"
+    "trigger": "Cast Axe against a foe that hasn't acted yet or moved 10+ feet"
    },
    "cost": [],
    "duration": {
@@ -711,7 +711,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you make your Paired Strike",
+    "trigger": "requires at least one Lead Weapon hit this turn",
     "requirement": null,
     "source": "model_v2",
     "modifies": "Paired Strike"
@@ -858,7 +858,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "when an attack made with your Lead Weapon as part of the Attack action hits a creature",
+    "trigger": "While Focused, hitting with your Lead Weapon",
     "requirement": null,
     "source": "model_v2"
    },
@@ -1111,7 +1111,6 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Adorn the Moment on yourself",
     "requirement": null,
     "source": "model_v2",
     "modifies": "Adorn the Moment"
@@ -1145,7 +1144,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "on yourself",
+    "precondition": "",
     "effects": []
    },
    "text_sha256": "15b12934bf0da701fe20229977000cd054a77b5ef8b68cd534715eb31c64c202"

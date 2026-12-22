@@ -325,7 +325,7 @@
      "difficult": "all",
      "triggers": [
       {
-       "who": "any",
+       "who": "hostile",
        "on": [
         "enter",
         "start"
@@ -333,8 +333,8 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "When a creature enters the area for the first time on a turn or starts its turn there, it makes a Dexterity saving throw.",
-         "applies_to": "creatures_in_area",
+         "recipient_text": "Enemies entering or starting their turn inside make a Dexterity save",
+         "applies_to": "enemies_in_area",
          "ability": "dex",
          "dc": "technique_save_dc",
          "on_fail": [
@@ -1183,7 +1183,7 @@
           }
          ],
          "origin": "model_v2",
-         "recipient_text": "When an enemy enters the area for the first time on a turn or starts its turn inside, it makes a Strength saving throw.",
+         "recipient_text": "on entry/turn start save (Strength)",
          "type": "save"
         }
        ],
@@ -1491,9 +1491,6 @@
   "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#world_devouring_maw": {
    "effects": [
     {
-     "type": "rider_choose_area_recipients"
-    },
-    {
      "type": "rider_defeats",
      "effects": [
       {
@@ -1502,14 +1499,14 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "Creatures you choose inside make Constitution saving throws.",
-         "applies_to": "creatures_in_area",
+         "recipient_text": "Enemies save",
+         "applies_to": "enemies_in_area",
          "ability": "con",
          "dc": "technique_save_dc",
          "on_fail": [
           {
            "type": "damage",
-           "applies_to": "creatures_in_area",
+           "applies_to": "enemies_in_area",
            "dice": {
             "count": 12,
             "count_formula": null,
@@ -1534,7 +1531,7 @@
           },
           {
            "type": "forced_movement",
-           "applies_to": "creatures_in_area",
+           "applies_to": "enemies_in_area",
            "flat": 0,
            "formula": "none",
            "damage_types": [],
@@ -1576,7 +1573,7 @@
           },
           {
            "type": "forced_movement",
-           "applies_to": "creatures_in_area",
+           "applies_to": "enemies_in_area",
            "flat": 0,
            "formula": "none",
            "damage_types": [],
@@ -1776,7 +1773,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature within 120 feet uses a non-Secret, non-artifact, non-Domain technique with a visible effect.",
+    "trigger": "against a non-Secret technique",
     "requirement": null,
     "source": "printed_action_type"
    },

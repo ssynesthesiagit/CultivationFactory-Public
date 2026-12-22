@@ -54,6 +54,7 @@
  {"id": "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#sweeping_kick", "numbers": [8, 12, 15], "reason": "the Iron Fist Die by Realm, 40_iron_fist.md:21"},
  {"id": "tianxia.talent.iron_fist.meridian_sealing_palm_meridian_expend_focus_on_hit_vs_opened_foe", "numbers": [6, 12], "reason": "the Iron Fist Die by Realm, 40_iron_fist.md:21"},
  {"id": "tianxia.talent.jester.punchlines_prop_counters#thrown_slipper_rebuke", "numbers": [4, 6, 15], "reason": "dice of Ridiculous Weapon, 41_jester.md:52"},
+ {"id": "tianxia.talent.lightning.sovereign_thunder_techniques#formation_extinguishing_edict", "numbers": [100], "reason": "a shattered area does not come back: 100 rounds outlast any fight, 44_lightning.md:124"},
  {"id": "tianxia.talent.qiweaving.meridian_grammar_counterweave", "numbers": [30], "reason": "60 feet less the 30 it is added to, 54_qiweaving.md:28-29"},
  {"id": "tianxia.talent.scoundrel.sovereign_heists#steal_ongoing_technique", "numbers": [30], "reason": "30 ft with Empty-Sleeve Hand, 59_scoundrel.md:22"},
  {"id": "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal", "numbers": [30], "reason": "30 ft of the base ability Forge the Bond, which makes a Binding Seal, 69_spirit_companions.md:39"},

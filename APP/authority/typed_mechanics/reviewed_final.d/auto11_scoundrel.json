@@ -24,7 +24,7 @@
    ],
    "activation": {
     "economy": "bonus_action",
-    "requirement": "One willing adjacent ally or one adjacent object must plausibly cover at least half your body.",
+    "requirement": "Hug an adjacent ally or object",
     "source": "printed_action_type",
     "trigger": null
    },
@@ -83,7 +83,11 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature you perceive within 60 feet willingly moves, teleports, charges, or is carried by one of its own techniques"
+    "trigger": "a moving/charging/teleporting enemy",
+    "trigger_reading": {
+     "kind": "moved",
+     "range_ft": 60
+    }
    },
    "cost": [
     [
@@ -244,7 +248,7 @@
     "group": "Trick",
     "limit": "none",
     "optional": false,
-    "precondition": "against a creature no more than one size larger than you",
+    "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
@@ -259,7 +263,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you succeed on Dirty Trick or Steal against a creature no more than one size larger than you"
+    "trigger": "On a successful Dirty Trick or Steal"
    },
    "cost": [],
    "duration": {

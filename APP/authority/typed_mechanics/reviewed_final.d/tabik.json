@@ -292,7 +292,7 @@
     "modifies": "Darkness",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "The first time on a turn that a creature attempts to enter, leave, or move through the area"
+    "trigger": "Foes entering or starting turn inside; First movement in/through the zone"
    },
    "cost": [],
    "duration": {
@@ -389,7 +389,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "A creature that enters the area for the first time on a turn or starts its turn inside"
+    "trigger": "Foes entering or starting turn inside"
    },
    "cost": [],
    "duration": {
@@ -637,11 +637,11 @@
    "modifier": null,
    "effects": [],
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "Whenever you succeed on Dirty Trick or Steal"
+    "source": "printed_action_type",
+    "trigger": "Succeeding on Dirty Trick or Steal"
    },
    "cost": [],
    "duration": {
@@ -649,7 +649,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_SCOUNDREL_FILTHY_DISTRACTION": {
    "text_sha256": "a002c48e76872a56ede3ed75138bf50b5485a874e7afe975781d931a46e2833b",
@@ -679,7 +679,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "whenever you use your Action to succeed on Dirty Trick or Steal"
+    "trigger": "While holding Focus, succeeding on Dirty Trick or Steal"
    },
    "cost": [],
    "duration": {
@@ -698,7 +698,7 @@
     "modifies": "Ruin Channel",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Ruin Channel on an unarmed strike"
+    "trigger": "Internal Ruin Channel"
    },
    "cost": [],
    "duration": {
@@ -736,7 +736,7 @@
     "modifies": "Black Trace",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When Black Trace hits an object, construct, armor, shield, barrier, or temporary qi structure"
+    "trigger": "against objects, armor, shields, Barriers, and Constructs"
    },
    "cost": [],
    "duration": {
@@ -773,7 +773,7 @@
     "modifies": "Ruin Channel",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit a creature using a shield, armor, parrying weapon, warding bracer, or comparable defensive implement with a Ruin Channel attack"
+    "trigger": "on Ruin Channel hit"
    },
    "cost": [],
    "duration": {
@@ -1417,7 +1417,7 @@
    }
   },
   "foundation.ancient_desolate_sacred_body_v0_2C.golden_sea_guard": {
-   "text_sha256": "0c790ea66dc5ad7bbbdb6a4b8f46c14b46d3a9eeb20c8c8e8280765ab8c5851f",
+   "text_sha256": "18756e511f987b89e414c5e7bfa4d0f03d2b47fecb2b0827cfcc252ea8504d8c",
    "effects": [
     {
      "type": "damage_modifier",
@@ -1430,7 +1430,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You take hostile damage while conscious and have Golden Sea Pulse available from an earlier event."
+    "trigger": "You take hostile damage."
    },
    "range": {
     "feet": 0,
@@ -1455,7 +1455,7 @@
    }
   },
   "foundation.ancient_desolate_sacred_body_v0_2C.refuse_heaven_lock": {
-   "text_sha256": "20233f330f84dda13e6be3e30912a913a724fd293500865260cedb6dfb0bc59d",
+   "text_sha256": "d1a4b3c3f9b81c85abb48c28a1da0cb12868c4d6250305891929ddb9f8604c8e",
    "effects": [
     {
      "roll_target": {
@@ -1472,7 +1472,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You would fail a Strength or Constitution saving throw or ability check against forced movement, being knocked Prone, being Grappled, being Restrained, hostile body suppression, curse-pressure, possession-pressure, poison-pressure, or a similar effect that tries to seize or collapse your body."
+    "trigger": "when you would fail an eligible Strength or Constitution ability check or saving throw against forced movement, being knocked Prone, being Grappled, being Restrained, hostile body suppression, curse-pressure, possession-pressure, poison-pressure, exhaustion-pressure, or a similar effect that tries to seize or collapse your body"
    },
    "range": {
     "feet": 0,
@@ -1504,13 +1504,9 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "After you hit a hostile creature within 5 feet with an unarmed strike, natural weapon, melee weapon, Body Refining technique, Iron Fist method, Brute method, Athletics method, or other body-bound Saint-Body expression."
+    "trigger": "after you hit with a qualifying close-range or body-bound Saint-Body expression"
    },
-   "range": {
-    "feet": null,
-    "kind": "special",
-    "text": "Melee / 5 ft"
-   },
+   "range": null,
    "cost": [
     [
      {
@@ -1525,9 +1521,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "One hostile creature you hit"
-   }
+   "target": null
   },
   "tianxia.talent.disease.court_of_the_crawling_fever_disease_domain": {
    "text_sha256": "6b65fe640d0df863ce928aa38e00f2fc15024ab6bed61dc71c99a574d538b901",

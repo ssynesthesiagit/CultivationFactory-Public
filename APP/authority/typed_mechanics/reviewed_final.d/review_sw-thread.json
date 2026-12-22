@@ -455,7 +455,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "one Wisdom (Insight), Wisdom (Perception), or Dexterity (Sleight of Hand) check involving the line",
+     "on": "Advantage on Perception/Insight/Survival against it",
      "duration": "until_end_of_your_next_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:30",
      "origin": "model_v2"
@@ -472,7 +472,7 @@
    "range": {
     "kind": "special",
     "feet": null,
-    "text": "One active Thread Line you maintain."
+    "text": "any active Thread Line"
    },
    "area": null,
    "cost": [],
@@ -781,7 +781,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature you can see moves across a space containing one of your Thread Lines or moves out of a space adjacent to an anchor you control",
+    "trigger": "When foe crosses a Thread Line",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -1200,7 +1200,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "You or a creature connected to one of your Thread Lines is hit by an attack.",
+    "trigger": "When you or a tethered ally is hit",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -1545,16 +1545,13 @@
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
-    "targets": [
-     "Ruin Channel",
-     "Black Trace"
-    ],
-    "scope": "named",
+    "targets": [],
+    "scope": "any_attack",
     "when": "hit",
     "optional": true,
     "limit": "none",
     "group": "Crack",
-    "precondition": "wearing armor or protected by a natural armored shell",
+    "precondition": "",
     "extra_cp": 1,
     "effects": [
      {
@@ -1583,9 +1580,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you hit a creature wearing armor or protected by a natural armored shell with Ruin Channel or Black Trace",
+    "trigger": "On hit",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
    },
    "range": null,
    "area": null,
@@ -1756,7 +1756,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One structure, wall section, gate, large barrier, formation plate, bridge support, mountain seal, or comparable major object"
+    "text": "One gate, wall section, fortress barrier, bridge support, or mountain seal"
    },
    "text_sha256": "063821a9cec3404ce20c98efe565e78fd52854d50ffe3d21817c95fb84d73428"
   },
@@ -2126,7 +2126,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One summoned creature, puppet body, clone, projection, possession vessel, construct, or temporary body"
+    "text": "One summon, puppet, clone, spirit projection, construct, or temporary body"
    },
    "text_sha256": "39021dec76b6299c0419a2786ba9b2ee0ab4d52fabc019bdd17f9c5967c402e2",
    "automation_coverage": "FULL"
@@ -2308,7 +2308,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One creature, object, barrier, construct, formation node, projected vessel, or temporary body you can see"
+    "text": "One creature, Barrier, Construct, Formation node, or vessel"
    },
    "text_sha256": "f5be9c06ff76e7f1f8bb6980ef2740c07911736804bde5ae62c4c494d455604b"
   }

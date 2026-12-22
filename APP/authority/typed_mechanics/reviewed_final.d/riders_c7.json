@@ -2697,9 +2697,24 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "You take damage.",
+    "trigger": "Qualifying hostile damage includes a valid stored type.",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "damaged",
+     "damage_types": [
+      "acid",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "poison",
+      "psychic",
+      "radiant",
+      "thunder"
+     ]
+    }
    },
    "header_economy": true,
    "cost": [
@@ -2921,9 +2936,24 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "You take damage.",
+    "trigger": "You are affected by a ranged attack, line, cone, burst, other area effect, or hostile technique that forces a save and deals a valid stored type.",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "damaged",
+     "damage_types": [
+      "acid",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "poison",
+      "psychic",
+      "radiant",
+      "thunder"
+     ]
+    }
    },
    "header_economy": true,
    "cost": [
@@ -2968,7 +2998,7 @@
    "subpath_id": "tianxia.subpath.body.heaven_devouring_maw_body",
    "structure_source": "model_v2",
    "text_sha256": "a1456b5537d8dba2605903114c9ef44d22ce052bd7eda7a5bfa25ff62330f0c7",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.heaven_devouring_maw_body.feature.devour_heaven_and_earth": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -7628,7 +7658,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "the effect itself imposed one of those named conditions and its Source Rule permits a save reroll",
+    "precondition": "may also respond to Paralyzed, Petrified, or Stunned",
     "effects": []
    },
    "text_sha256": "7a6a67942416f2193b0edc9e0aea91b317c3ab679434d3fca5611640e7f73602",
@@ -8406,7 +8436,7 @@
      "on_hit_bonus": {
       "attach_to_attack": true,
       "bound": false,
-      "clause": " on a hit",
+      "clause": "when you hit with an unarmed strike",
       "limit": "once_per_turn",
       "named": false,
       "trigger": "hit"

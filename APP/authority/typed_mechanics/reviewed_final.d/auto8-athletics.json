@@ -9,7 +9,7 @@
      "type": "regain_focus",
      "applies_to": "self",
      "resource": "martial_focus",
-     "on": "Dash or Disengage taken as your Action",
+     "on": "Dash or Disengage action",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:34"
     }
    ],
@@ -18,7 +18,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Whenever you take the Dash or Disengage Action as your Action"
+    "trigger": "Whenever you take the Dash or Disengage action"
    },
    "cost": [],
    "duration": {
@@ -26,13 +26,13 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.afterimage_motion": {
    "text_sha256": "ede4fc922ed51cb1f302a3691ed443b0cf01fbff924d11c9e0322f7f7f9726f2",
    "activation": {
     "economy": "passive",
-    "trigger": "When you move more than 20 feet during your turn",
+    "trigger": "Moving 20+ feet",
     "source": "printed"
    },
    "effects": [
@@ -191,7 +191,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you move more than 20 feet during your turn"
+    "trigger": "Moving 20+ feet on your turn"
    },
    "cost": [],
    "duration": {
@@ -333,7 +333,7 @@
      "fall_damage_immune": 1,
      "fall_lands_upright": 1,
      "rounds": "pb",
-     "on": "you end your turn in the air while wielding an appropriate polearm, rope, chain, whip or tether item",
+     "on": "Spin a polearm, chain, or whip to descend gently",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:109"
     }
    ],
@@ -341,20 +341,18 @@
     "economy": "reaction",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you end your turn in the air while wielding an appropriate polearm, rope, chain, whip, or tether item",
-    "trigger_events": [],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
-    }
+    "source": "printed_action_type",
+    "trigger_events": []
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
@@ -371,7 +369,6 @@
      "applies_to": "self",
      "distance_ft": "dash_reach",
      "on": "Dash",
-     "cost": "martial_focus",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:124"
     }
    ],
@@ -379,7 +376,6 @@
     "effects": [],
     "group": "",
     "limit": "none",
-    "martial_focus": true,
     "optional": false,
     "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -388,14 +384,28 @@
     "targets": [
      "Dash"
     ],
-    "when": "use"
+    "when": "use",
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ],
+     [
+      {
+       "resource": "cp",
+       "amount": 3
+      }
+     ]
+    ]
    },
    "activation": {
     "economy": "passive",
     "modifies": "Dash",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you take the Dash Action, expend Martial Focus"
+    "trigger": "When you Dash (Action or Bonus Action)"
    },
    "cost": [],
    "duration": {
@@ -522,7 +532,7 @@
      "applies_to": "target",
      "ability": "wis",
      "dc": "technique_save_dc",
-     "on": "you exit a space adjacent to that creature",
+     "on": "Spending 10 ft of movement as you leave an enemy's reach",
      "cost": "10 feet of movement",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:54",
      "on_fail": [
@@ -542,7 +552,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you exit a space adjacent to a hostile creature"
+    "trigger": "Spending 10 ft of movement as you leave an enemy's reach"
    },
    "cost": [],
    "duration": {
@@ -592,7 +602,7 @@
    "text_sha256": "fe0d3f3e03f9e649797328f49f2936057fb4bb66a2676714a9f3f33af7b1a206",
    "activation": {
     "economy": "passive",
-    "trigger": "When you move at least 20 feet toward one creature during your turn",
+    "trigger": "When you move 20+ feet toward an enemy on your turn",
     "source": "printed"
    },
    "effects": [],

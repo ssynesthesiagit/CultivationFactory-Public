@@ -9,7 +9,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You or a creature within 30 feet falls 10 feet or more",
+    "trigger": "You or up to PB creatures within 60 ft fall",
     "trigger_events": [],
     "trigger_qualifiers": {
      "includes_self": true,

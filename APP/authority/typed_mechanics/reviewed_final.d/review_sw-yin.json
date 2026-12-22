@@ -444,7 +444,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature within 120 feet deals damage to two or more creatures with the same effect",
+    "trigger": "within 120 ft when a foe damages 2+ creatures with one effect",
     "trigger_events": [
      {
       "kind": "multi_damage",
@@ -584,7 +584,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A marked creature within 90 feet teleports, enters another plane, becomes incorporeal, or uses a feature that would move it without crossing the intervening distance",
+    "trigger": "within 90 ft when Marked foe teleports or phases",
     "trigger_events": [
      {
       "kind": "moved",

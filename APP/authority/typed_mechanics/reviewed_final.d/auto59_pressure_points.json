@@ -4,11 +4,14 @@
    "effects": [
     {
      "roll_target": {
-      "kind": "concentration",
+      "kind": "save",
       "next": true,
+      "abilities": [
+       "CON"
+      ],
       "preview": {
        "kind": "save",
-       "group": "the next constitution saving throw to maintain concentration"
+       "group": "its next Constitution save"
       },
       "inside": {
        "saves": [
@@ -18,7 +21,7 @@
      },
      "type": "disadvantage",
      "applies_to": "target",
-     "on": "the next Constitution saving throw to maintain Concentration",
+     "on": "its next Constitution save",
      "duration": "until_start_of_your_next_turn"
     }
    ],
@@ -38,8 +41,11 @@
     "effects": [
      {
       "roll_target": {
-       "kind": "concentration",
+       "kind": "save",
        "next": true,
+       "abilities": [
+        "CON"
+       ],
        "preview": {
         "kind": "save",
         "group": "its next Constitution save"
@@ -58,15 +64,15 @@
       "ability": "con",
       "condition": "none",
       "distance_ft": 0,
-      "duration": "until_start_of_next_turn",
+      "duration": "until_start_of_your_next_turn",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:48",
-      "origin": "model_v2"
+      "origin": "model_v2",
+      "on": "its next Constitution save"
      }
     ]
    },
    "activation": {
     "economy": "passive",
-    "trigger": "You apply a Pressure Point through Touch the Point",
     "requirement": null,
     "source": "model_v2"
    },
@@ -93,7 +99,7 @@
       ],
       "preview": {
        "kind": "check",
-       "group": "the next wisdom (medicine), dexterity (sleight of hand), or cultivation check you make to read or touch that creature's pressure points"
+       "group": "your next Pressure Points check"
       }
      },
      "type": "advantage",
@@ -104,7 +110,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "the next Wisdom (Medicine), Dexterity (Sleight of Hand), or Cultivation Check you make to read or touch that creature's pressure points",
+     "on": "your next Pressure Points check/attack",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:64",
      "origin": "model_v2"
@@ -114,7 +120,7 @@
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When you take the Dodge, Search, or Study action and can perceive a hostile creature within 30 feet",
+    "trigger": "Taking Dodge, Search, or Study while perceiving an enemy within 30 feet",
     "requirement": null,
     "source": "model_v2"
    },
@@ -177,7 +183,7 @@
         "ability": "none",
         "condition": "none",
         "distance_ft": 0,
-        "on": "the next weapon/unarmed attack",
+        "on": "next weapon/unarmed attack",
         "duration": "until_start_of_your_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41",
         "origin": "model_options"
@@ -242,10 +248,10 @@
          ],
          "preview": {
           "kind": "save",
-          "group": "its next strength saving throw"
+          "group": "the next strength save, strength [athletics] check, or d20 test to resist disarm, maintain a grapple, or keep hold of an object"
          }
         },
-        "on": "its next Strength saving throw",
+        "on": "the next Strength save, Strength [Athletics] check, or D20 Test to resist Disarm, maintain a Grapple, or keep hold of an object",
         "duration": "until_start_of_your_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41"
        }
@@ -266,10 +272,10 @@
          ],
          "preview": {
           "kind": "save",
-          "group": "its next dexterity saving throw"
+          "group": "the next dexterity save or dexterity [acrobatics] check"
          }
         },
-        "on": "its next Dexterity saving throw",
+        "on": "the next Dexterity save or Dexterity [Acrobatics] check",
         "duration": "until_start_of_your_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41"
        }

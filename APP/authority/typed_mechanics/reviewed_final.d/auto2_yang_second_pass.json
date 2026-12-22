@@ -75,7 +75,7 @@
     "economy": "no_action",
     "requirement": null,
     "source": "split",
-    "trigger": "When the marked subject begins movement during its turn"
+    "trigger": "When a marked subject acts"
    },
    "range": {
     "kind": "self"

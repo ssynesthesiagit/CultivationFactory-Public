@@ -418,7 +418,7 @@
     "optional": true,
     "limit": "once_per_turn",
     "group": "",
-    "precondition": "if you Fold Step into a space adjacent to a creature that could not see your destination before the teleport",
+    "precondition": "blinking adjacent to a foe that couldn't see your landing spot",
     "effects": [
      {
       "roll_target": {
@@ -430,8 +430,8 @@
       },
       "type": "advantage",
       "applies_to": "self",
-      "on": "the next melee attack roll you make against that creature",
-      "duration": "until_end_of_turn",
+      "on": "your next melee attack against it",
+      "duration": "until_removed",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:52",
       "origin": "reviewed"
      }
@@ -440,7 +440,7 @@
    "effects": [
     {
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:52",
-     "on": "the next melee attack roll you make against that creature before the end of the turn",
+     "on": "your next melee attack against it",
      "origin": "parser",
      "roll_target": {
       "kind": "attack",

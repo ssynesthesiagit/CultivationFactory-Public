@@ -4,7 +4,7 @@
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_wings_burst": {
    "text_sha256": "8c8d3782655d0a22fbb7b7d829c2a41c66e76d6da55a0d015470f8ee77fc35c1",
    "activation": {
-    "economy": "bonus_action",
+    "economy": "no_action",
     "source": "reviewed_final"
    },
    "range": {
@@ -23,12 +23,8 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [
-    {
-     "type": "lightning_wings_burst"
-    }
-   ],
-   "automation_coverage": "FULL"
+   "effects": [],
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

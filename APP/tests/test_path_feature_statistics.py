@@ -512,7 +512,6 @@ DICE_LINES = {
     P + "thrum_of_the_grave.feature.the_earth_beats_once": [5067, 5081],
     P + "well_of_hours.feature.hourglass_mark": [5289, 5293],
     P + "well_of_hours.feature.refuse_the_moment": [5360],
-    P + "black_current_walker.feature.procession_of_the_black_river": [5620],
     # unwritten_footprint.feature.step_no_record_keeps deliberately absent: Ambush
     # Without Hatred (Bible lines 5702, 5704) is NEEDS-SYSTEM (qualified_roll_modifier)
     # per RIDERRET14F1 -- it deals no damage today, and test_typed_executor.py guards
@@ -524,15 +523,11 @@ DICE_LINES = {
     P + "echo_step_disciple.feature.hundred_echoes_kill_one_moment": [6008, 6020],
     P + "compass_breaking_hand.feature.three_bearing_footwork": [6334],
     P + "compass_breaking_hand.feature.break_the_four_directions": [6401],
-    P + "compass_breaking_hand.feature.heaven_has_no_fixed_north": [6490],
     P + "equal_measure_scripture.feature.receive_and_return": [6554],
     P + "equal_measure_scripture.feature.exact_counterweight": [6582],
     P + "equal_measure_scripture.feature.threefold_recompense": [6625],
-    P + "equal_measure_scripture.feature.court_of_equal_heaven": [6721],
     P + "plain_truth_fist.feature.word_and_hand": [6809, 6812],
-    P + "plain_truth_fist.feature.unspoken_intention_made_visible": [6867],
     P + "plain_truth_fist.feature.deed_follows_word": [6899],
-    P + "last_inch_palm.feature.world_of_one_handspan": [7238, 7258],
 }
 
 

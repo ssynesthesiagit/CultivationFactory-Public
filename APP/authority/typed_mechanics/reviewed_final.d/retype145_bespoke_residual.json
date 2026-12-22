@@ -5,7 +5,7 @@
    "text_sha256": "aaaf0f60d0a725aa894129ddf6ac8e3fa07afef2f328b8c6340bd9916409d07d",
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Appraise the Venom on a creature, poison, food, drink, wound, or object",
+    "trigger": "on Appraise the Venom",
     "requirement": null,
     "source": "reviewed_final"
    },
@@ -100,7 +100,7 @@
          "abilities": [],
          "preview": {
           "kind": "save",
-          "group": "next saving throw against poison"
+          "group": "next poison save for 1 hour"
          }
         },
         "type": "advantage",
@@ -111,8 +111,8 @@
         "ability": "none",
         "condition": "none",
         "distance_ft": 0,
-        "on": "next saving throw against poison",
-        "duration": "special",
+        "on": "next poison save for 1 hour",
+        "duration": "one_hour",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:51",
         "origin": "retype145"
        }

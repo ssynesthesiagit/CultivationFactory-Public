@@ -577,12 +577,12 @@ def _off_rhythm_foe(engine):
     return foe
 
 
-def _broken_rhythm(engine):
+def _broken_rhythm(engine, rider=""):
     # Ready the delivering weapon by its catalog name first: a sheathed weapon's
     # attack is not offered yet, and use() (which readies by candidate name) runs
-    # only after this pick. Then select the foe-aimed candidate. Palm and Slipping
-    # Palm are mandatory hit modifiers, so both attach in place to this one
-    # candidate (no "+ Slipping Palm" variant exists to pick).
+    # only after this pick. Then select the foe-aimed candidate. Slipping Palm
+    # attaches in place; Palm of the Missing Beat costs Focus, so it is its own
+    # "+ Palm" variant, picked with ``rider``.
     from tests.equipment_readiness import ready_weapon
 
     catalog = [a for a in engine.action_catalog.values()
@@ -591,7 +591,7 @@ def _broken_rhythm(engine):
     for action in catalog:
         ready_weapon(engine, action.display_name, _DRUNKEN_ME)
     found = [c for c in engine.legal_candidates()
-             if "Broken-Rhythm" in c.display_name and FOE in c.target_ids]
+             if "Broken-Rhythm" in c.display_name and FOE in c.target_ids and rider in c.display_name]
     assert found, sorted({c.display_name for c in engine.legal_candidates()})
     return found[0].display_name
 
@@ -604,7 +604,7 @@ def test_palm_of_the_missing_beat_adds_damage_and_strips_reactions_on_a_failed_w
     foe = _off_rhythm_foe(engine)
     _rig_d20(engine, "ATTACK:", 10)
     _rig_d20(engine, "SAVE:", 1)
-    events = _drunken_use(engine, _broken_rhythm(engine), target=FOE)
+    events = _drunken_use(engine, _broken_rhythm(engine, "Palm of the Missing Beat"), target=FOE)
     assert any(e.event_type == "SAVE_ROLLED" and e.actor_id == FOE for e in events)
     assert any("3d8" in str(e.payload.get("expression") or "") for e in events if e.event_type == "DAMAGE_ROLLED")
     assert any(c.condition_id == "condition:typed.reaction_denied" for c in foe.conditions.values())

@@ -180,7 +180,7 @@
     "limit": "none",
     "martial_focus": true,
     "optional": true,
-    "precondition": "If you take no movement on your turn before making a Snipe Shot",
+    "precondition": "0 movement this turn",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",

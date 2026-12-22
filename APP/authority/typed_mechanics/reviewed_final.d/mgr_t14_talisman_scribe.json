@@ -4,53 +4,6 @@
  "mechanics": {
   "TALISMANS_BASE_TALISMAN_SCRIBE": {
    "text_sha256": "2993a44bd91c64e98a245de35ac35587cc02fdc41f9afb9838ccf76557a530ac",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "mgr_t14_talisman_scribe",
-    "targets": [
-     "Read the Script"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "roll_target": null,
-      "type": "advantage",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "checks to identify a talisman formula you personally know",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:34",
-      "origin": "mgr_t14_talisman_scribe"
-     }
-    ]
-   },
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:34",
-     "flat": 0,
-     "formula": "none",
-     "on": "checks to identify a talisman formula you personally know",
-     "origin": "model_v2",
-     "roll_target": null,
-     "type": "advantage"
-    }
-   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -63,7 +16,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

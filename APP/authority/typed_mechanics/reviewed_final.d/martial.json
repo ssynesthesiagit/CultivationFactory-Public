@@ -531,7 +531,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
        "flat": 0,
        "formula": "none",
-       "on": "if it keeps Bite",
+       "on": "",
        "origin": "model_v2",
        "type": "reaction_denied"
       }
@@ -542,7 +542,7 @@
     }
    ],
    "target": {
-    "text": "A creature within your reach that has Bite from you",
+    "text": "a Bitten enemy in reach",
     "requires_mark": "Bite"
    },
    "activation": {
@@ -550,7 +550,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a creature within your reach has Bite from you"
+    "trigger": "Against a Bitten enemy in reach"
    },
    "cost": [],
    "duration": {
@@ -724,7 +724,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "a creature wielding a shield",
+    "precondition": "against a shielded foe",
     "effects": [
      {
       "type": "save",
@@ -779,7 +779,7 @@
     "modifies": "Hewing Strike",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When Hewing Strike hits a creature wielding a shield"
+    "trigger": "against a shielded foe"
    },
    "cost": [],
    "duration": {
@@ -833,14 +833,14 @@
       ]
      }
     ],
-    "precondition": "a creature benefiting from a shield, Half Cover, or Three-Quarters Cover",
+    "precondition": "against shielded/covered foes",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "martial",
     "targets": [
      "Hewing Strike"
     ],
-    "when": "hit",
+    "when": "use",
     "effects": [
      {
       "type": "break_guard",
@@ -859,7 +859,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit a creature benefiting from a shield, Half Cover, or Three-Quarters Cover with Hewing Strike"
+    "trigger": "against shielded/covered foes"
    },
    "cost": [],
    "duration": {
@@ -933,8 +933,7 @@
     "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you place Bite on a creature or object with Hewing Strike or Cast Axe"
+    "source": "model_v2"
    },
    "cost": [],
    "duration": {
@@ -957,7 +956,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "wielding an axe in two hands and you are not wielding a shield or second weapon",
+    "precondition": "Wielding an axe two-handed",
     "effects": [
      {
       "type": "rider",
@@ -971,7 +970,10 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit with Hewing Strike"
+    "trigger": "Wielding an axe two-handed",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
    },
    "cost": [],
    "duration": {
@@ -2149,7 +2151,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Hooking Method or Pinning Method with a Flexible, Returning Line, Hooking, or Pinning weapon"
+    "trigger": "Hooking or Pinning Method holds the foe tethered"
    },
    "cost": [],
    "duration": {
@@ -2304,9 +2306,12 @@
    "text_sha256": "5ad8a5fd8ccb7f21273f5dc928780a28725735f65189006fe827436040f3d2b6",
    "activation": {
     "economy": "passive",
-    "trigger": "When you deal damage to a creature below half its maximum HP",
+    "trigger": "when damaging a Bloodied foe",
     "requirement": null,
-    "source": "printed_trigger"
+    "source": "printed_trigger",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
    },
    "cost": [
     [
@@ -2464,7 +2469,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "use_limit": "once_per_turn"
   },
   "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer#demon_court_retainer": {
    "text_sha256": "ebfd160317ea8d3f9d1f728e2fe4ae90e1e276b458b2e59383ec48eab674665d",
@@ -2487,7 +2493,10 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you reduce a hostile creature to 0 HP with a Daemonic talent"
+    "trigger": "on 0-HP kill",
+    "trigger_reading": {
+     "kind": "own_kill"
+    }
    },
    "duration": {
     "amount": null,
@@ -3125,7 +3134,7 @@
        "distance_ft": 60,
        "duration": "one_minute",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:71",
-       "on": "checks made to hide from you",
+       "on": "Hide within 60 ft",
        "roll_target": {
         "inside": {
          "exclude": true
@@ -3789,7 +3798,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a Commanded ally takes the Help action to aid another Commanded ally"
+    "trigger": "Ally using Help"
    },
    "cost": [],
    "duration": {
@@ -3833,15 +3842,39 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:93",
      "on_fail": [
       {
-       "type": "exhaustion",
-       "amount": 1,
+       "type": "if_not_marked",
+       "mark": "Darklands Cry",
+       "effects": [
+        {
+         "type": "exhaustion",
+         "amount": 1,
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:93"
+        }
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Darklands Cry",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:93"
+       "duration": {
+        "kind": "until_removed"
+       }
       }
      ],
-     "on_success": []
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "Darklands Cry",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
+     ]
     }
-   ]
+   ],
+   "use_limit": "text:once per creature per long rest"
   },
   "tianxia.talent.warleader.standards#fortifying_phalanx": {
    "text_sha256": "8d277f7dd8efe0d936e23f3a9b80b9519b92ec7ca6e3221c6767ba28a2cfc322",
@@ -3870,26 +3903,19 @@
    "modifier": null,
    "options": null,
    "target": {
-    "text": "One ghost, possessing spirit, incorporeal undead, or soul-bound creature",
+    "text": "Ghost, undead, or possessing spirit",
     "creature_types_any": [
      [
       "ghost"
      ],
      [
-      "possessing spirit"
+      "undead"
      ],
      [
       "incorporeal undead"
      ],
      [
-      "incorporeal",
-      "undead"
-     ],
-     [
-      "soul-bound creature"
-     ],
-     [
-      "soul-bound"
+      "possessing spirit"
      ]
     ]
    },
@@ -4476,8 +4502,19 @@
        "applies_to": "ally",
        "duration": "concentration",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:38",
-       "on": "saving throws against Disease",
-       "roll_target": null,
+       "on": "saves against Disease/Poison",
+       "roll_target": {
+        "kind": "save",
+        "against": [
+         "disease",
+         "poisoned",
+         "damage:poison"
+        ],
+        "preview": {
+         "kind": "save",
+         "group": "saves against disease/poison"
+        }
+       },
        "type": "advantage"
       }
      ],
@@ -5480,8 +5517,7 @@
     "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "While holding Martial Focus"
+    "source": "model_v2"
    },
    "cost": [],
    "duration": {
@@ -5797,7 +5833,11 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature you can see hits you with a melee attack while you are wielding an axe in two hands or wielding a Poleaxe-profile weapon"
+    "trigger": "Hit by a melee attack while wielding a two-handed axe or poleaxe",
+    "trigger_reading": {
+     "kind": "hit",
+     "melee_only": true
+    }
    },
    "cost": [],
    "duration": {

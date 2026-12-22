@@ -29,7 +29,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a creature enters one of those spaces for the first time on a turn"
+    "trigger": "creature entering"
    },
    "cost": [],
    "duration": {
@@ -66,7 +66,7 @@
     "modifies": "Dart Mechanism",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When this trap reduces a conscious and stable creature to 0 HP"
+    "trigger": "knock foes safely Unconscious at 0 HP"
    },
    "cost": [],
    "duration": {
@@ -179,7 +179,7 @@
     "modifies": "Tripwire",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you set Tripwire"
+    "trigger": "to Tripwire failures"
    },
    "cost": [],
    "duration": {
@@ -327,7 +327,7 @@
     "kind": "hours"
    },
    "target": {
-    "text": "One creature, object, or unoccupied 5-foot space"
+    "text": "a willing creature, object, or space"
    },
    "automation_coverage": "FULL"
   },
@@ -336,10 +336,10 @@
    "modifier": null,
    "effects": [],
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed_action_type"
    },
    "cost": [],
    "duration": {
@@ -347,7 +347,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   }
   },
   "TAL_FLOWERS_IMMEDIATE_BLOOM": {
    "text_sha256": "650849682a19fd9117ed30c2b6ab2749b6d9fd11f15a8f927cc12f216bccb016",
@@ -687,15 +691,20 @@
    "options": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "You or an ally within 30 feet would drop to 0 HP",
+    "trigger": "You or a bud-bearing ally within 30 ft drops to 0 HP",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_reading": {
-     "kind": "ally_drop_to_zero",
-     "range_ft": 30,
-     "includes_self": true,
-     "reading": "You or an ally within 30 feet would drop to 0 HP"
-    }
+    "trigger_reading": [
+     {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 30,
+      "reading": "You or a bud-bearing ally within 30 ft drops to 0 HP"
+     },
+     {
+      "kind": "drop_to_zero",
+      "reading": "You or a bud-bearing ally within 30 ft drops to 0 HP"
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -1372,7 +1381,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When one of your traps is disarmed or destroyed"
+    "trigger": "disarming one trap"
    },
    "cost": [],
    "duration": {

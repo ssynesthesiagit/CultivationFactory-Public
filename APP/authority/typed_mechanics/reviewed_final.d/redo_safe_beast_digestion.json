@@ -9,7 +9,7 @@
     "economy": "special",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "When using a legal Hunger, Alchemy, Beastmastery, or Blood method to process a beast core, spirit beast portion, demon-beast portion, marrow medicine, or companion-safe beast inheritance."
+    "trigger": "if the method is legal"
    },
    "range": {
     "feet": 0,

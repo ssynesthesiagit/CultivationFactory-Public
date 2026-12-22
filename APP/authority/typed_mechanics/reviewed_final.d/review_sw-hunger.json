@@ -224,7 +224,6 @@
   "tianxia.talent.hunger.devour_the_venom_keep_the_fang_mantle": {
    "activation": {
     "economy": "reaction",
-    "trigger": "When you take that damage type",
     "requirement": null,
     "source": "model_v2"
    },
@@ -257,7 +256,7 @@
    "options": null,
    "modifier": null,
    "text_sha256": "538c9102423cfcf32209828ee868b6a68c58c7debe420e3fbac256a1fffd24a5",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "ICE_BASE_SHARD_NEEDLE": {
    "effects": [
@@ -795,7 +794,7 @@
    "area": {
     "shape": "special",
     "size_ft": null,
-    "text": "One or more of your Lattice Spaces"
+    "text": "up to PB Lattice Spaces"
    },
    "cost": [
     [
@@ -844,20 +843,7 @@
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Shatter Space"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "if that space is part of the Secret Inheritance's area rather than a separate Lattice Space you created",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -955,7 +941,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "a creature acts on the sound as if it were real",
+    "precondition": "",
     "effects": []
    },
    "activation": {
@@ -1469,22 +1455,49 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#impossible_premise": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "int",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice": {
+        "count": 12,
+        "sides": 10
+       }
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "stunned",
+       "duration": "until_end_of_next_turn"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "attack"
+       },
+       "on": "attack rolls",
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
+      }
+     ]
+    }
+   ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Misdirection Response"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1507,36 +1520,18 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "special",
+    "kind": "instant",
     "amount": null,
-    "concentration": false,
-    "text": "Until the end of the target's next turn"
+    "concentration": false
    },
    "target": {
-    "text": "One creature"
+    "text": "one foe"
    },
    "text_sha256": "21365214462a01e83ab4d1e41ed60f5efee49a31e2e2e92b9012a29e2630b3d7",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.illusion.sovereign_illusion_incarnation_phantom_subterfuge_apex": {
    "effects": [
-    {
-     "type": "save",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "wis",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:112",
-     "origin": "model_v2",
-     "on_fail": [],
-     "on_success": [],
-     "deferred": true
-    },
     {
      "type": "condition",
      "condition": "illusion_sovereign",
@@ -1852,7 +1847,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature within 60 feet succeeds on a Wisdom (Perception), Wisdom (Insight), or Intelligence (Investigation) check",
+    "trigger": "a foe that just succeeded on Perception, Insight, or Investigation",
     "trigger_events": [],
     "trigger_qualifiers": {
      "includes_self": false,
