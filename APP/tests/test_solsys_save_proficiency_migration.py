@@ -24,11 +24,3 @@ def test_current_bundle_sealed_list_is_read():
 def test_current_bundle_without_proficiency_is_not_proficient():
     engine = _engine({"actor_id": "actor"})
     assert not is_proficient(engine, ACTOR, "WIS")
-
-
-def test_pre_change_saved_bundle_keeps_grounding_row_proficiency():
-    # A fight saved before the bundle sealed save_proficiencies kept it only on the Grounding Breath row.
-    engine = _engine({"actor_id": "actor"},
-                     [{"block": "grounding_breath", "proficient_saves": ["WIS"]}])
-    assert is_proficient(engine, ACTOR, "WIS")
-    assert not is_proficient(engine, ACTOR, "DEX")

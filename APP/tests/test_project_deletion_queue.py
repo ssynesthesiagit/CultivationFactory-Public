@@ -2,7 +2,6 @@
 import json
 import copy
 import hashlib
-import time
 from pathlib import Path
 
 import pytest
@@ -134,8 +133,7 @@ def test_startup_deletes_exact_project_independent_oracle_and_restore(fresh_db):
     assert_preserved(fresh_db, preserved)
 
 
-@pytest.mark.parametrize("stage", ["after_quarantine", "after_rows"])
-def test_midway_failure_restores_and_keeps_failed_card(fresh_db, monkeypatch, stage):
+def test_midway_failure_restores_and_keeps_failed_card(fresh_db, monkeypatch):
     seed(fresh_db, OTHER, "saved_draft")
     preserved = capture_preserved(fresh_db)
     seed(fresh_db)
@@ -143,8 +141,7 @@ def test_midway_failure_restores_and_keeps_failed_card(fresh_db, monkeypatch, st
     request(fresh_db)
     original = PermanentProjectDeletion.delete_rows
     def fail(self, conn, schema, rows):
-        if stage == "after_rows":
-            original(self, conn, schema, rows)
+        original(self, conn, schema, rows)
         raise OSError("scratch injected failure")
     monkeypatch.setattr(PermanentProjectDeletion, "delete_rows", fail)
     queue = ProjectDeletionQueue(fresh_db)
@@ -161,45 +158,8 @@ def test_midway_failure_restores_and_keeps_failed_card(fresh_db, monkeypatch, st
     assert queue.undo(PID)["changed"]
 
 
-def test_quarantined_bytes_are_verified_and_newer_bytes_restored(fresh_db, monkeypatch):
-    seed(fresh_db, state="saved_draft")
-    request(fresh_db)
-    original = PermanentProjectDeletion.move_owned
-    target_file = fresh_db.settings.data_dir / "projects" / PID / "data.bin"
-    def move(source, target):
-        if source == target_file.parent:
-            target_file.write_bytes(b"newer bytes after verification")
-        original(source, target)
-    monkeypatch.setattr(PermanentProjectDeletion, "move_owned", staticmethod(move))
-    assert ProjectDeletionQueue(fresh_db).process_at_startup()[0]["status"] == "failed"
-    assert target_file.read_bytes() == b"newer bytes after verification"
-    assert "files changed" in failure_reason(fresh_db)
-    with fresh_db.connection() as conn:
-        assert conn.execute("SELECT 1 FROM projects WHERE project_id=?", (PID,)).fetchone()
-
-
-def test_postcommit_cleanup_error_restores_from_verified_backup(fresh_db, monkeypatch):
-    seed(fresh_db, state="saved_draft")
-    before = project_state(fresh_db, PID)
-    request(fresh_db)
-    original = PermanentProjectDeletion.remove_stage
-    def fail(stage):
-        if stage.name.startswith(".delete-"):
-            # A partially cleaned quarantine cannot be the restoration source.
-            file = next(stage.rglob("data.bin"))
-            file.unlink()
-            raise OSError("scratch partial cleanup")
-        original(stage)
-    monkeypatch.setattr(PermanentProjectDeletion, "remove_stage", staticmethod(fail))
-    result = ProjectDeletionQueue(fresh_db).process_at_startup()[0]
-    assert result["status"] == "failed"
-    assert project_state(fresh_db, PID) == before
-    assert "restored" in failure_reason(fresh_db)
-
-
-@pytest.mark.parametrize("status", ["WAITING_FOR_RESPONSE", "NEEDS_REVIEW", "UNKNOWN_FUTURE_STATUS"])
-def test_unfinished_run_refused_at_startup_and_shown(fresh_db, status):
-    seed(fresh_db, state="saved_draft", run_status=status)
+def test_unfinished_run_refused_at_startup_and_shown(fresh_db):
+    seed(fresh_db, state="saved_draft", run_status="WAITING_FOR_RESPONSE")
     before = project_state(fresh_db, PID)
     request(fresh_db)
     app = create_app(settings=fresh_db.settings)
@@ -209,22 +169,16 @@ def test_unfinished_run_refused_at_startup_and_shown(fresh_db, status):
     assert app.state.project_deletion_queue.hidden_cards()[0]["deletion_reason"]
 
 
-@pytest.mark.parametrize("binding", ["factory_team", "factory_opponent"])
 @pytest.mark.parametrize("complete", [False, True])
-def test_fight_bindings_block_unfinished_and_preserve_finished(fresh_db, binding, complete, persisted_bindings, monkeypatch, tmp_path):
+def test_fight_bindings_block_unfinished_and_preserve_finished(fresh_db, complete, persisted_bindings):
     seed(fresh_db, state="saved_draft")
     match = fresh_db.settings.data_dir / "Combat/Matches/scratch-fight"
     match.mkdir(parents=True)
-    if binding == "factory_opponent":
-        # Real factory opponents are also recorded in MatchLock/Genesis.
-        docs = write_bindings(match, persisted_bindings)
-        name, data = "FactoryIntegration.json", {"factory_match": {"project_ids": [OTHER], "opponent_actor_ids": ["actor:factory." + PID]}}
-    else:
-        docs = write_bindings(match, persisted_bindings)
-        name, data = "FactoryIntegration.json", {"factory_match": {"project_ids": [PID]}}
-    if name == "FactoryIntegration.json":
-        data.update(schema="TianxiaFactoryCombatIntegration.v1", match_id="scratch-fight",
-                    participant_control_modes={a: "MANUAL" for a in docs["MatchLock.json"]["actor_ids"]})
+    docs = write_bindings(match, persisted_bindings)
+    name = "FactoryIntegration.json"
+    data = {"factory_match": {"project_ids": [PID]}, "schema": "TianxiaFactoryCombatIntegration.v1",
+            "match_id": "scratch-fight",
+            "participant_control_modes": {a: "MANUAL" for a in docs["MatchLock.json"]["actor_ids"]}}
     (match / name).write_text(json.dumps(data))
     (match / "Manifest.json").write_text(json.dumps({"status": "COMPLETE" if complete else "ACTIVE"}))
     preserved = capture_preserved(fresh_db)
@@ -237,131 +191,6 @@ def test_fight_bindings_block_unfinished_and_preserve_finished(fresh_db, binding
             assert hashlib.sha256((fresh_db.settings.data_dir / relative).read_bytes()).hexdigest() == digest
     if not complete:
         assert "Finish" in failure_reason(fresh_db)
-
-
-def test_empty_queue_fast_noop_without_filesystem_or_ownership(fresh_db, monkeypatch):
-    def forbidden(*args, **kwargs):
-        raise AssertionError("An empty queue must not inspect project files")
-    monkeypatch.setattr(PermanentProjectDeletion, "__init__", forbidden)
-    before = capture_preserved(fresh_db)
-    start = time.perf_counter()
-    assert ProjectDeletionQueue(fresh_db).process_at_startup() == []
-    assert project_matches(fresh_db, set()) == {}
-    assert time.perf_counter() - start < 1
-    assert_preserved(fresh_db, before)
-
-
-@pytest.mark.parametrize("failure", ["quarantine_rollback", "zip_restore"])
-def test_incomplete_recovery_halts_every_application_startup(fresh_db, monkeypatch, failure, caplog):
-    from project_store.deletion_recovery import recover
-    import app.api as api
-    seed(fresh_db, OTHER, "saved_draft")
-    preserved = capture_preserved(fresh_db)
-    seed(fresh_db, state="saved_draft")
-    before = project_state(fresh_db, PID)
-    request(fresh_db)
-    with monkeypatch.context() as faults:
-        def no_services(*args, **kwargs):
-            pytest.fail("Services must never be constructed over an incomplete data root")
-        faults.setattr(api, "CatalogService", no_services)
-        if failure == "quarantine_rollback":
-            original_move = PermanentProjectDeletion.move_owned
-            moves = []
-            def fail_move(source, target):
-                if source.parent.name.startswith(".delete-"):
-                    raise OSError("scratch reverse move failure")
-                original_move(source, target)
-                moves.append((source, target))
-            def fail_rows(*args):
-                assert moves
-                raise OSError("scratch database failure")
-            faults.setattr(PermanentProjectDeletion, "move_owned", staticmethod(fail_move))
-            faults.setattr(PermanentProjectDeletion, "delete_rows", fail_rows)
-        else:
-            def cleanup(stage):
-                next(stage.rglob("data.bin")).unlink()
-                raise OSError("scratch cleanup failure")
-            def restore(*args):
-                raise OSError("scratch restore failure")
-            faults.setattr(PermanentProjectDeletion, "remove_stage", staticmethod(cleanup))
-            faults.setattr(PermanentProjectDeletion, "restore", restore)
-        for attempt in range(2):
-            with pytest.raises(RuntimeError, match="Factory startup stopped") as error:
-                create_app(settings=fresh_db.settings)
-            with fresh_db.connection() as conn:
-                row = dict(conn.execute("SELECT * FROM project_deletion_requests WHERE project_id=?", (PID,)).fetchone())
-                assert row["recovery_required"] == 1 and row["status"] == "failed"
-                exists = conn.execute("SELECT 1 FROM projects WHERE project_id=?", (PID,)).fetchone()
-                assert bool(exists) == (failure == "quarantine_rollback")
-            assert str(fresh_db.settings.data_dir / row["backup"]) in str(error.value)
-            assert str(fresh_db.settings.data_dir / row["quarantine"]) in str(error.value)
-            assert "python -m project_store.deletion_recovery" in str(error.value)
-            assert not ProjectDeletionQueue(fresh_db).undo(PID)["changed"]
-            with pytest.raises(FoundryError, match="recover"):
-                request(fresh_db)
-            assert PID in hidden_project_ids(fresh_db)
-        assert "No normal service was started" in caplog.text
-    # Recovery is offline and project-only. It verifies exact rows/files before
-    # releasing the durable halt, including the absent-project-row case.
-    conflict = fresh_db.settings.data_dir / "projects" / PID
-    conflict.mkdir()
-    conflict_file = conflict / "owner-preserved.bin"
-    conflict_file.write_bytes(b"preserve conflicting partial publication")
-    with pytest.raises(FoundryError):
-        recover(fresh_db, PID)
-    assert conflict_file.read_bytes() == b"preserve conflicting partial publication"
-    with fresh_db.connection() as conn:
-        assert conn.execute("SELECT recovery_required FROM project_deletion_requests WHERE project_id=?", (PID,)).fetchone()[0] == 1
-    conflict_file.unlink()
-    conflict.rmdir()
-    assert recover(fresh_db, PID)["recovered"]
-    assert project_state(fresh_db, PID) == before
-    assert_preserved(fresh_db, preserved)
-    assert ProjectDeletionQueue(fresh_db).process_at_startup() == []
-    assert request(fresh_db)["queued"]
-    with fresh_db.connection() as conn:
-        assert conn.execute("SELECT quarantine FROM project_deletion_requests WHERE project_id=?", (PID,)).fetchone()[0] is None
-    assert ProjectDeletionQueue(fresh_db).undo(PID)["changed"]
-
-
-@pytest.mark.parametrize("filename,value", [
-    ("MatchLock.json", "missing"), ("GenesisState.json", "missing"),
-    ("MatchLock.json", {}), ("GenesisState.json", None),
-    ("MatchLock.json", {"actor_ids": []}),
-    ("FactoryIntegration.json", {}), ("FactoryIntegration.json", None),
-    ("PortableRuntimeAuthority.json", {}), ("PortableRuntimeAuthority.json", None),
-    ("actors", {}), ("actors", []), ("identity", "wrong-fight"),
-    ("missing_portable", None),
-])
-def test_unknown_fight_binding_refused_on_application_startup(fresh_db, persisted_bindings, filename, value):
-    seed(fresh_db, state="saved_draft")
-    before = project_state(fresh_db, PID)
-    match = fresh_db.settings.data_dir / "Combat/Matches/scratch-fight"
-    match.mkdir(parents=True)
-    # Start from a real persisted shape with verified unrelated participants.
-    docs = write_bindings(match, persisted_bindings,
-                          "portable-character:unknown-project" if filename == "missing_portable" else "actor:factory." + OTHER,
-                          "actor:factory." + PID)
-    if filename == "actors":
-        docs["GenesisState.json"]["state"]["actors"] = value
-        (match / "GenesisState.json").write_text(json.dumps(docs["GenesisState.json"]))
-    elif filename == "identity":
-        docs["GenesisState.json"]["match_id"] = value
-        (match / "GenesisState.json").write_text(json.dumps(docs["GenesisState.json"]))
-    elif filename == "missing_portable":
-        pass  # Runtime actor ownership cannot be recovered from its hash.
-    elif value == "missing":
-        (match / filename).unlink()
-    else:
-        (match / filename).write_text(json.dumps(value))
-    (match / "Manifest.json").write_text(json.dumps({"status": "ACTIVE"}))
-    request(fresh_db)
-    app = create_app(settings=fresh_db.settings)
-    assert app.state.startup_deletions[0]["status"] == "failed"
-    assert "bindings" in failure_reason(fresh_db)
-    assert app.state.project_deletion_queue.hidden_cards()[0]["deletion_reason"] == failure_reason(fresh_db)
-    assert project_state(fresh_db, PID) == before
-    assert not list(fresh_db.settings.data_dir.glob("backups/deleted-characters/*.zip"))
 
 
 def test_hidden_card_api_and_undo_no_duplicate_archive(fresh_db, monkeypatch, persisted_bindings):

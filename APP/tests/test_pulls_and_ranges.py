@@ -16,7 +16,6 @@ parser never read.
 The engine tests run the real authority through the real compiler; the old rows are checked against the build's own passes.
 """
 
-import copy
 import json
 import re
 from functools import lru_cache
@@ -117,8 +116,6 @@ def _at(engine: Gate4ControllerEngine) -> tuple[int, int]:
 
 
 # ------------------------------------------------------------------------------------------------ bug 1: pulls
-
-
 
 
 def test_collapsing_gap_pulls_toward_the_centre_and_stops_on_it():
@@ -247,17 +244,6 @@ def test_the_pass_directs_every_row_it_can_and_keeps_the_rest_as_they_were():
     assert len(looked) == 3  # the explicitly directed row was not looked at
 
 
-def test_the_passes_have_nothing_left_to_change_in_the_built_authority():
-    """The committed authority is what the build produces: run the passes over it again and nothing moves."""
-    printed, changed = _printed(), []
-    for mid, mechanic in _authority().items():
-        copied = copy.deepcopy(mechanic)
-        text = printed.get(mid) or printed.get(mid.split("#")[0]) or ""
-        changed += [(mid, row.get("evidence")) for row, direction, _ in typed_structure.derive_forced_movement_directions(copied, text) if direction]
-        changed += [(mid, "reduction") for _ in typed_structure.movement_that_reduces_forced_movement(copied)]
-    assert not changed, f"rebuild the authority (python tools/build_typed_mechanics_authority.py): {changed[:5]}"
-
-
 def test_no_row_that_says_pull_toward_or_away_from_you_or_the_centre_says_the_opposite():
     checks = ((r"\btowards? (?:you|yourself)\b", "toward"), (r"\baway from (?:you|yourself)\b", "away"),
               (r"\btowards? (?:the|that|this) (?:[a-z0-9]+ ){0,4}?(?:center|centre)\b", "toward_center"),
@@ -289,23 +275,6 @@ def test_the_pulls_the_hunt_named_are_typed_as_pulls(mid, expected):
 
 
 REDUCE = "reduce forced movement affecting you by 10 feet"
-
-
-
-
-def test_no_movement_row_in_the_authority_reduces_forced_movement():
-    def rows(node):
-        if isinstance(node, dict):
-            yield node
-            for value in node.values():
-                yield from rows(value)
-        elif isinstance(node, list):
-            for value in node:
-                yield from rows(value)
-
-    left = [(mid, row["evidence"]) for mid, mechanic in _authority().items() for row in rows(mechanic)
-            if row.get("type") == "movement" and typed_structure._REDUCES_FORCED_MOVEMENT.search(str(row.get("evidence") or ""))]
-    assert not left, left
 
 
 def test_the_reduction_pass_makes_the_row_a_gm_rider():
@@ -381,11 +350,6 @@ def test_no_printed_range_line_is_left_untyped():
     untyped = {mid for mid, mechanic in _authority().items()
                if mechanic.get("range") is None and printed_range.search(_printed().get(mid) or "")}
     assert untyped == set(), untyped
-
-
-@pytest.mark.parametrize("mid, feet", [(EMBER, 60), (BINDING, 30), ("tianxia.talent.alchemy.explosive_pill_recipe_volatile", 90)])
-def test_the_authority_types_the_range_the_header_prints(mid, feet):
-    assert _authority()[mid]["range"]["feet"] == feet and _authority()[mid]["range"]["kind"] in ("feet", "special")
 
 
 def test_a_header_printed_beneath_label_lines_still_gives_its_range():

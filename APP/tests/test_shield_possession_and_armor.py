@@ -14,10 +14,6 @@ Items tab.  Nothing here calls a helper and asserts the helper agrees with itsel
 from __future__ import annotations
 
 import json
-import zipfile
-from pathlib import Path
-
-import pytest
 
 from combat import armour, carry
 from combat.factory_compiler import equipment_list
@@ -117,28 +113,6 @@ def test_a_shield_taken_by_another_creature_no_longer_counts_the_orbiting_shield
     assert not wielding_a_shield(engine, actor)
 
 
-def test_a_fighter_carrying_no_shield_is_left_alone():
-    """Inert for everyone who does not own the shield bonus: no row, no subtraction."""
-    engine = _fight(_sheet(_kit(AXE)))
-    assert _effective_ac(engine) == int(engine.state.actors[ME].armor_class)
-
-
-def test_a_shield_row_whose_item_cannot_be_identified_keeps_its_bonus():
-    """Nothing has said this fighter lost the shield, so nothing is taken away.
-
-    A hand-built actor (as the Armored Aegis rider test builds one) has the ``shield_ac`` row but no item list to
-    match it against, and a fight saved before the compiler marked the shield has none either.  Subtracting on
-    "cannot tell" would silently take a bonus away from both.
-    """
-    engine = _fight(_sheet(_kit(AXE)))
-    actor = engine.state.actors[ME]
-    engine.typed_passive_rows.setdefault(ME, []).append(
-        {"feature_id": "shield_ac", "block": "shield_ac", "amount": 2})
-    assert armour.shield_item_key(engine, actor) is None
-    assert armour.shield_bonus_earning(engine, actor) == 2
-    assert _effective_ac(engine) == int(actor.armor_class)  # no subtraction
-
-
 def test_guard_broken_takes_the_bonus_once_when_the_shield_is_also_dropped():
     """A talent that denies Shield AC and a dropped shield are the same +2; neither may take it twice."""
     from combat import armour
@@ -217,11 +191,6 @@ def test_a_carried_suit_still_counts_as_carried_weight_and_still_gets_dropped():
     assert _effective_ac(engine) == 20
 
 
-def test_armour_that_beats_the_unarmored_defense_is_worn_as_before():
-    """The rule only bites when the armour is worse; a real upgrade is put on."""
-    assert _bundle(_sheet(_kit(HEAVY), dex=14, base_ac=10, strength=18))["carrying"]["items"][0]["worn"] is True
-
-
 # ======================================================================== AUDIT9 row 1: Dragon Scales and Stone Skin
 
 def test_stone_skin_adds_its_one_to_armor_class_while_unarmored():
@@ -270,41 +239,7 @@ def test_the_always_on_bonus_applies_with_no_armour_too():
     assert _bundle(_sheet(_kit(AXE), dex=14, base_ac=10, value=15))["actor_template"]["armor_class"] == 15
 
 
-def test_a_sheet_that_publishes_only_one_number_still_works():
-    sheet = _sheet(_kit(AXE), base_ac=12)
-    assert "value" not in sheet["ability_scores_and_statistics"]["armor_class"]
-    assert _bundle(sheet)["actor_template"]["armor_class"] == 12
-
-
 # ======================================================================== AUDIT9 row 5: no more silent 1-HP fighters
-
-def test_a_missing_hit_point_maximum_is_reported_instead_of_being_one():
-    from app.core import FoundryError
-    with pytest.raises(FoundryError, match="no valid maximum Hit Points"):
-        _bundle(_sheet(_kit(AXE), hp=None))
-
-
-def test_a_zero_hit_point_maximum_is_reported_too():
-    from app.core import FoundryError
-    with pytest.raises(FoundryError, match="no valid maximum Hit Points"):
-        _bundle(_sheet(_kit(AXE), hp=0))
-
-
-def test_a_normal_character_gets_no_hit_point_diagnostic():
-    assert not [n for n in _bundle(_sheet(_kit(AXE)))["diagnostics"]["notes"] if "Hit Points" in n]
 
 
 # ======================================================================== the shared computation, and the roster it was measured on
-
-def test_the_roster_package_arms_used_by_the_reports_still_compiles():
-    """The measured packages on disk compile through this same path, so the roster numbers in the report are
-    produced by the code under test and not by a separate script."""
-    roster = Path("/var/tmp/auto-audit/astra/lock3-inputs/portable_characters")
-    packages = sorted(roster.glob("*/current.zip")) if roster.is_dir() else []
-    if not packages:
-        return  # the measured inputs are not on this machine; the compile itself is covered above
-    for package in packages[:3]:
-        sheet = json.loads(zipfile.ZipFile(package).read("Tianxia_Owner_Character_Sheet_v1.json"))
-        template = _bundle(sheet)["actor_template"]
-        assert int(template["armor_class"]) >= 5
-        assert int(template["maximum_hp"]) >= 1

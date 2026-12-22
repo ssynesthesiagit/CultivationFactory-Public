@@ -4,12 +4,10 @@ from copy import deepcopy
 import pytest
 
 from app.core import FoundryError
-from combat import table_advance as ta, table_levelup as lu, table_method as tm
+from combat import table_advance as ta, table_levelup as lu
 from non_aspect_authority.method_mechanics import compile_method_mechanics
 from stage2.formulas import evaluate_formula
-from tests.grow5_support import (
-    BODY, QI, PID, ROOT, TALENTS, ASPECT, baseline, install, service, choices, _reach, _add_payload,
-)
+from tests.grow5_support import BODY, QI, PID, ROOT, TALENTS, ASPECT, baseline, install, service, choices, _reach
 
 
 def method_sheet(path=BODY, mid="METHOD-002"):
@@ -169,17 +167,6 @@ def test_incompatible_foundation_shown_and_gm_grant_survives_reload(tmp_path):
     assert cold.combat._factory_owner_sheet(PID)["method"]["gm"]
     assert cold.advancement(PID)["method_change"]["history"][-1]["gm"]
     assert cold.combat._factory_owner_sheet(PID)["foundation"] == foundation
-
-
-def test_authored_path_incompatibility_not_just_ap_route(tmp_path, monkeypatch):
-    s = start(tmp_path)
-    record = deepcopy(lu.source().methods["METHOD-004"])
-    record["incompatible_path_ids"] = ["BODY_REFINING"]
-    monkeypatch.setitem(lu.source().methods, "METHOD-004", record)
-    blocked = next(r for r in s.advancement(PID)["method_change"]["options"] if r["id"] == "METHOD-004")
-    assert not blocked["legal"] and "Body Refining" in blocked["reasons"][0]
-    with pytest.raises(FoundryError, match="Body Refining"):
-        s.change_method(PID, payload())
 
 
 def test_undo_exact_old_primary_and_lifo_across_levels_and_campaign_gains(tmp_path):

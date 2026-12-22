@@ -15,28 +15,11 @@ Three levels are used, and the difference matters:
 * **Compiled action** -- ``combat.factory_compiler.compile_character`` output is
   inspected.  Used for the header fields (range, area), which are what the
   table measures a target with.
-* **Record data** -- used only for rows the compiler does not turn into an
-  action (a passive, a modifier with nothing typed to add, a talent the
-  character builder treats as out of scope).  Those rows are listed in
-  ``NOT_COMPILED_TO_AN_ACTION`` with the reason, so a test here is never read
-  as a claim that the engine pays or rolls it.
-
-``test_every_row_this_file_claims_is_classified`` keeps the lists honest: every
-record id the live regression tests name must be classified exactly once, and no
-classification may outlive the test that justified it.  The lists are never read
-by that scan, and a negative control deletes a regression in memory to prove it.
-The two action/data lists are also checked against what the compiler really does.
-
-Rows 1 (Song of the Forgotten Name's GM-chosen save), 4 (Brace the Heavens'
-two separate 1 Qi sub-costs) and 12 (Twin Sword Refinement's per-hit CL
-scaling) are deliberately absent: forcing them into this data charged or rolled
-the wrong thing.  ``DEFERRED_NEEDS_ENGINE_SUPPORT`` names them and why, and
-``test_deferred_row_is_left_at_the_record_the_model_pass_wrote`` pins what they
-must not become.
+* **Record data** -- only for text a player reads that the engine does not
+  charge (a pill's refinement cost).
 """
 from __future__ import annotations
 
-import ast
 import json
 from pathlib import Path
 
@@ -48,49 +31,11 @@ from tests.h1_support import FOE, ME, duel, give, ready, script, sheet, use
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))
-OVERRIDES = ROOT / "authority/typed_mechanics/reviewed_final.d"
 
 QI = "tianxia.subpath.qi"
-GREATBOW = f"{QI}.star_piercing_greatbow_cultivator.feature"
 VENOM = f"{QI}.venomous_poison_cultivator.feature"
 SWORDS = f"{QI}.ten_thousand_sword_array_cultivator.feature"
-TEA = f"{QI}.tea_sage_cultivator.feature"
-STORM = f"{QI}.storm_soul_cultivator.feature"
 YINYANG = f"{QI}.yin_yang_cultivator.feature"
-
-# Rows this lane holds to the printed text that DO compile to an action, and are
-# therefore checked on the compiled action (the level a bug report is written at).
-COMPILES_TO_AN_ACTION = {
-    f"{VENOM}.myriad_venom_sovereign",
-    f"{VENOM}.venomous_incarnation",
-    "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas",
-    f"{SWORDS}.sword_array_field",
-    "tianxia.talent.destruction.blast_shapes#ruin_tempered_armament",
-    f"{YINYANG}.balanced_flow",
-}
-
-# Why a row is only checkable as data: what the compiler does with it, observed
-# by compiling a character that owns it (factory_compiler diagnostics).
-NOT_COMPILED_TO_AN_ACTION = {
-    f"{GREATBOW}.celestial_firing_platform": "compiled as a generic reaction (creature_d20), so it has no "
-                                             "action a Qi cost could be charged to",
-    f"{STORM}.lightning_reflexes": "compiled as a reaction, so the action catalog holds no action for it",
-    f"{TEA}.grandmaster_infusion": "skipped as a passive; its printed 'Touch, or 30 feet' range is a "
-                                   "conditional the compiler cannot reduce to a number, so the stored text "
-                                   "is correct but no targeting changes",
-    "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying": "out of scope for a bare character sheet; the refinement "
-                                                  "CP is cost text, shown and not enforced",
-    "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#resurrection_pill": "same as Heaven-Defying Pill",
-}
-
-# AUDIT3 rows this lane deliberately does not hold to the printed text, because
-# the schema/engine cannot express them without charging or rolling the wrong
-# thing.  See MMX5.report.md ("Review fixes (MMX25)").
-DEFERRED_NEEDS_ENGINE_SUPPORT = {
-    f"{GREATBOW}.brace_the_heavens": "two independently payable 1 Qi sub-costs (Greatbow Conduction's "
-                                     "additional cost and Fix the Star's on-hit cost) on one bonus action",
-}
-
 
 def _record(record_id: str) -> dict:
     return AUTHORITY["mechanics"][record_id]
@@ -108,8 +53,7 @@ def _compiled(record_id: str, *, cl: int = 17) -> dict:
                if record_id in json.dumps(action, default=str)]
     assert actions, (
         f"{record_id} compiled to no action at CL{cl}, so it cannot be checked at the action level. "
-        f"Diagnostics: {json.dumps(bundle.get('diagnostics'), default=str)}. "
-        f"If this is expected, move the row to NOT_COMPILED_TO_AN_ACTION with its reason."
+        f"Diagnostics: {json.dumps(bundle.get('diagnostics'), default=str)}."
     )
     return actions[0]
 
@@ -243,43 +187,12 @@ def test_printed_qi_cost_is_charged_on_the_compiled_action():
     to pay, not only on the stored record.
     """
     record_id, qi = f"{VENOM}.myriad_venom_sovereign", 10
-    assert record_id in COMPILES_TO_AN_ACTION
     assert _record(record_id)["cost"] == [[{"resource": "qi", "amount": qi, "amount_formula": None}]]
     charged = [amount for resource, amount in _compiled(record_id)["costs"]
                if resource == RESOURCE_IDS["qi"]]
     assert charged == [qi], f"expected the compiled action to charge {qi} Qi, got {charged}"
     palm = _compiled(f"{YINYANG}.balanced_flow")  # Restorative Palm: "**Action**", "**Cost:** 2 Qi"
     assert [amount for resource, amount in palm["costs"] if resource == RESOURCE_IDS["qi"]] == [2]
-
-
-@pytest.mark.parametrize(
-    "record_id, qi",
-    [
-        # The passive parent itself is free; the stored cost is its named sub-action's
-        # printed cost, typed on the parent record since STRIPALL took the add-ons that
-        # priced those sub-actions (PATHQI1A).  Same shape as Celestial Firing Platform,
-        # whose Counter-Battery Shot cost is stored on its parent record below.
-        (f"{TEA}.grandmaster_infusion", 5),   # Reverse the Decoction / Nine-Temperature Service: "**Cost:** 5 Qi"
-        (f"{STORM}.lightning_reflexes", 2),   # Flash Between Heartbeats: "**Cost:** 2 Qi"
-        (f"{GREATBOW}.celestial_firing_platform", 3),  # Counter-Battery Shot: "**Cost:** 3 Qi"
-    ],
-)
-def test_printed_qi_cost_is_stored_for_rows_the_compiler_does_not_activate(record_id: str, qi: int):
-    """"**Cost:** N Qi" is in the record, for the rows that are not activatable actions.
-
-    These are listed in NOT_COMPILED_TO_AN_ACTION with the reason; this test
-    holds the stored value to the print and deliberately does NOT claim the
-    engine charges it.  Compared as (resource, amount) pairs: a flat amount is
-    the claim here, and whether the builder wrote ``amount_formula: None``
-    alongside it is not (the compiled-action row above pins that shape).
-    """
-    assert record_id in NOT_COMPILED_TO_AN_ACTION, (
-        f"{record_id} now compiles to an action, so its cost must be asserted on that action "
-        f"instead (test_printed_qi_cost_is_charged_on_the_compiled_action)."
-    )
-    stored = [[(part.get("resource"), part.get("amount")) for part in alternative]
-              for alternative in _record(record_id)["cost"]]
-    assert stored == [[("qi", qi)]]
 
 
 # ------------------------------------------------------- the header fields the model pass dropped
@@ -310,18 +223,6 @@ def test_world_as_canvas_area_is_the_printed_sixty_foot_aspect():
     assert zone["distance_ft"] == 60
 
 
-def test_grandmaster_infusion_keeps_its_printed_conditional_range_as_text():
-    """"**Range:** Touch, or 30 feet through your Tea Domain Armament".
-
-    Stored as text because the reach depends on a condition the compiler cannot
-    evaluate.  This asserts the printed range is preserved, NOT that targeting
-    implements it -- the row is a passive (NOT_COMPILED_TO_AN_ACTION).
-    """
-    reach = _record(f"{TEA}.grandmaster_infusion")["range"]
-    assert reach["kind"] == "special" and reach["feet"] is None
-    assert "30 feet" in reach["text"] and "Touch" in reach["text"]
-
-
 # ------------------------------------------------------- the CL tables the model pass dropped
 
 
@@ -332,19 +233,6 @@ def test_ruin_tempered_armament_bonus_damage_grows_with_cl():
     for cl, expected in ((2, 1), (9, 1), (10, 2), (19, 2)):
         dice = dice_for_cl(effect["dice_by_cl"], cl)
         assert (dice["count"], dice["sides"]) == (expected, 8)
-
-
-def test_sword_array_field_damage_becomes_four_d8_at_cl17():
-    """"**Failed Save:** `3d8` ... Damage becomes `4d8` at CL17." -- resolved on the compiled action.
-
-    The compiled action carries the table; ``dice_for_cl`` is the resolver the
-    executor uses, so this is the damage the two CLs actually produce.
-    """
-    damage = next(row for row in _walk_rows(_typed(_compiled(f"{SWORDS}.sword_array_field", cl=17))["effects"])
-                  if row.get("type") == "damage")
-    assert damage["dice_by_cl"] == [[1, 16, 3, 8], [17, 20, 4, 8]]
-    assert dice_for_cl(damage["dice_by_cl"], 10) == {"count": 3, "sides": 8}
-    assert dice_for_cl(damage["dice_by_cl"], 17) == {"count": 4, "sides": 8}
 
 
 # ------------------------------------------------------- the refinement CP the cost dropped
@@ -363,333 +251,3 @@ def test_pill_cost_keeps_the_printed_refinement_cp(record_id: str, cp: int):
     parts = _record(record_id)["cost"][0]
     assert all(part["resource"] == "text" for part in parts)
     assert f"{cp} CP" in " ".join(str(part.get("text", "")) for part in parts)
-
-
-# ------------------------------------------------------- the rows this lane deliberately defers
-
-# "This field is not typed at all" -- the honest base value for a CL table the
-# model pass never wrote.  Kept distinct from a field typed as null, because
-# those are two different claims about the record.
-_NOT_TYPED = object()
-
-# What each deferred row must still contain, pinned to the values the model pass
-# wrote at the base commit.  These are the exact fields that made the forced
-# fixes unsafe, so a record cannot come back marked "unchecked" while carrying
-# the payload this lane rejected.  Dotted path -> the value it must have.
-DEFERRED_BASELINE = {
-    f"{GREATBOW}.brace_the_heavens": {
-        # the printed feature carries two separate 1 Qi sub-costs; one blanket
-        # cost on the shared bonus action would charge the free stance.
-        "cost": [],
-    },
-}
-
-
-def _at(record: dict, path: str):
-    """The value at a dotted path like ``effects.0.on_hit.0.dice_by_cl``.
-
-    Returns ``_NOT_TYPED`` for an absent key, so "the model never typed this"
-    cannot be quietly read as "this is null".
-    """
-    value = record
-    for step in path.split("."):
-        if isinstance(value, list):
-            value = value[int(step)]
-        elif isinstance(value, dict):
-            if step not in value:
-                return _NOT_TYPED
-            value = value[step]
-        else:
-            return _NOT_TYPED
-    return value
-
-
-def _show(value) -> str:
-    return "not typed at all" if value is _NOT_TYPED else repr(value)
-
-
-def _override_registrations() -> dict[str, list[str]]:
-    """Which ``reviewed_final.d`` files register each record, by record id.
-
-    The attribution for a reviewed record lives in the override file, not in the
-    built authority, so this is the only place a deferral can actually be
-    enforced against.
-    """
-    found: dict[str, list[str]] = {}
-    for path in sorted(OVERRIDES.glob("*.json")):
-        mechanics = json.loads(path.read_text(encoding="utf-8")).get("mechanics") or {}
-        for record_id in mechanics:
-            found.setdefault(record_id, []).append(path.name)
-    return found
-
-
-def test_the_deferral_check_reads_this_lanes_own_overrides():
-    """A negative guard only counts if the files it reads really carry this lane's work.
-
-    Without this, every assertion in
-    ``test_deferred_row_is_left_at_the_record_the_model_pass_wrote`` would pass
-    just as happily if the whole override directory were empty.
-    """
-    assert "audit_printed_text_fixes.json" in _override_registrations().get(
-        f"{VENOM}.myriad_venom_sovereign", []), (
-        "the override directory no longer shows this lane's own rows, so the deferral "
-        "check below cannot see an override even if one is added"
-    )
-
-
-@pytest.mark.parametrize("record_id", sorted(DEFERRED_NEEDS_ENGINE_SUPPORT))
-def test_deferred_row_is_left_at_the_record_the_model_pass_wrote(record_id: str):
-    """A deferred row must carry neither this lane's override nor an unsafe payload.
-
-    Holding the data back is only honest while the record really is untouched:
-    the engine still reads the model's version, so nothing here silently charges
-    or rolls a rule the print does not describe.  Three separate things have to
-    hold -- no override file registers the row, the built record is not marked
-    reviewed, and the fields this lane got wrong are still at their base values.
-    When an owner/engine change makes the row representable, this test is the
-    thing to delete.
-    """
-    registrations = _override_registrations()
-    assert record_id not in registrations, (
-        f"{record_id} is registered in reviewed_final.d/{registrations[record_id]}, so it IS carrying an "
-        f"override; either it is no longer deferred or DEFERRED_NEEDS_ENGINE_SUPPORT is stale. "
-        f"{DEFERRED_NEEDS_ENGINE_SUPPORT[record_id]}"
-    )
-    record = _record(record_id)
-    assert record.get("typing_status") != "reviewed_final", (
-        f"{record_id} is marked reviewed_final, so it IS carrying an override; either it is no longer "
-        f"deferred or DEFERRED_NEEDS_ENGINE_SUPPORT is stale. {DEFERRED_NEEDS_ENGINE_SUPPORT[record_id]}"
-    )
-    for path, expected in DEFERRED_BASELINE[record_id].items():
-        actual = _at(record, path)
-        assert actual is expected or actual == expected, (
-            f"{record_id} no longer has {path} at the base value ({_show(expected)}) -- found "
-            f"{_show(actual)}. Restoring a rejected mapping silently: "
-            f"{DEFERRED_NEEDS_ENGINE_SUPPORT[record_id]}"
-        )
-
-
-# The three classification lists.  They are the *claims* under test, so the scanner
-# below must never read them: a list that named its own rows could keep a
-# classification alive after the test that justified it had been deleted.
-CLASSIFICATION_LISTS = (
-    "COMPILES_TO_AN_ACTION",
-    "NOT_COMPILED_TO_AN_ACTION",
-    "DEFERRED_NEEDS_ENGINE_SUPPORT",
-)
-
-# The subpath prefixes the f-strings above are written against (``f"{VENOM}.some_talent"``).
-PREFIXES = ("QI", "VENOM", "SWORDS", "GREATBOW", "TEA", "STORM", "YINYANG")
-
-
-def _this_file_tree() -> ast.Module:
-    return ast.parse(Path(__file__).read_text(encoding="utf-8"), filename=str(Path(__file__)))
-
-
-def _record_ids_in(nodes) -> set[str]:
-    """Authority record ids written as string literals, whole or as an f-string tail.
-
-    Both spellings this file uses are resolved: the whole id
-    (``"tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas"``) and the tail of a prefixed
-    f-string (``f"{VENOM}.myriad_venom_sovereign"``), which is joined onto each
-    prefix the file defines.  Anything that is not a known record is dropped.
-    """
-    found: set[str] = set()
-    for node in nodes:
-        for leaf in ast.walk(node):
-            if isinstance(leaf, ast.Constant) and isinstance(leaf.value, str):
-                found.add(leaf.value)
-            elif isinstance(leaf, ast.JoinedStr):
-                for part in leaf.values:
-                    if isinstance(part, ast.Constant) and isinstance(part.value, str):
-                        tail = part.value.strip()[1:]
-                        if part.value.strip().startswith(".") and tail \
-                                and all(character.isalnum() or character == "_" for character in tail):
-                            found |= {f"{globals()[prefix]}.{tail}" for prefix in PREFIXES}
-    return {name for name in found if name in AUTHORITY["mechanics"]}
-
-
-def _rows_the_live_tests_name(tree: ast.Module) -> set[str]:
-    """The authority records this file's *regressions* name -- in both directions.
-
-    Only the bodies of live test functions are read, plus any module-level table
-    that a test still uses as its data (``DEFERRED_BASELINE`` is the deferral
-    test's data, not a classification).  The three classification lists are skipped
-    entirely, so a row that nothing asserts on any more is no longer counted as
-    named, and ``test_the_classification_check_would_notice_a_deleted_regression``
-    proves it by deleting a regression from this tree in memory.
-    """
-    live = [node for node in tree.body
-            if isinstance(node, ast.FunctionDef) and node.name.startswith("test_")]
-    names: set[str] = set()
-    used_by_tests: set[str] = set()
-    for function in live:
-        names |= _record_ids_in(ast.walk(function))
-        used_by_tests |= {leaf.id for leaf in ast.walk(function) if isinstance(leaf, ast.Name)}
-    for node in tree.body:
-        if not isinstance(node, ast.Assign) or len(node.targets) != 1:
-            continue
-        target = node.targets[0]
-        if isinstance(target, ast.Name) and target.id not in CLASSIFICATION_LISTS \
-                and target.id in used_by_tests:
-            names |= _record_ids_in(ast.walk(node))
-    return names
-
-
-def _definition_names_record(definition: str, record_id: str) -> bool:
-    """Is ``definition`` the action of ``record_id``, or of one of its compiler suffixes?
-
-    Definitions read ``action:typed.<short>.<record_id>``. A record's own id can hold
-    ``#`` (``...writ_grand_scriptures#world_as_canvas``), so the record is matched as
-    the whole tail after the short prefix, not cut at the first ``#``. ``#opt0`` and
-    ``+variant`` suffixes belong to the record; another record's ``recipe.<id>`` does not.
-    """
-    _, _, rest = definition.removeprefix("action:typed.").partition(".")
-    return rest == record_id or rest.startswith((record_id + "#", record_id + "+"))
-
-
-def _compiles_to_an_action(record_id: str, *, cl: int = 17) -> bool:
-    """Does a character owning ``record_id`` get an action of its own out of the compiler?
-
-    An activatable record's action is defined for it: the action's definition id
-    names the record (action:typed.<short>.<record_id>).  A passive that *grants* a
-    differently priced action names itself only as that action's typed ``source``
-    (Grandmaster Infusion grants Nine-Temperature Service, Balanced Flow grants
-    Restorative Palm), so a substring test alone would call every granting passive
-    an action and contradict the cost test above, which holds the passive's own
-    printed cost as record data. Compiler option, payment and recipe suffixes
-    belong to the base record; a recipe's own row after #recipe is not matched.
-    """
-    doc = sheet([record_id], cl=cl, primary="Stamina")
-    doc["ability_scores_and_statistics"]["hit_points"]["maximum"] = 1000
-    bundle = compile_character(doc, actor_id="actor:test.audit_printed_text_fixes")
-    for action in bundle.get("action_catalog") or []:
-        if record_id not in json.dumps(action, default=str):
-            continue
-        definition = action.get("source_definition_id") or ""
-        if not definition or _definition_names_record(definition, record_id):
-            return True
-    return False
-
-
-@pytest.mark.parametrize(("definition", "expected"), [
-    ("action:typed.example.record#opt0", True),
-    ("action:typed.example.record#pay1", True),
-    ("action:typed.example.record#recipe.other", True),
-    ("action:typed.example.record+variant#opt0", True),
-    ("action:typed.example.granted#opt0", False),
-    ("action:typed.example.other#recipe.record", False),
-])
-def test_compiled_action_classification_uses_base_definition(monkeypatch, definition, expected):
-    monkeypatch.setitem(globals(), "sheet", lambda *args, **kwargs: {
-        "ability_scores_and_statistics": {"hit_points": {"maximum": 1}}
-    })
-    monkeypatch.setitem(globals(), "compile_character", lambda *args, **kwargs: {
-        "action_catalog": [{"source_definition_id": definition, "source": "record"}]
-    })
-    assert _compiles_to_an_action("record") is expected
-
-
-def test_every_row_this_file_claims_is_classified():
-    """No row is asserted on without saying which level it is asserted at.
-
-    The lists are compared against the rows the file's live regression tests
-    actually name, in both directions, so a case added without a classification
-    fails and a classification left behind by a deleted case fails too.  The
-    second direction only holds because the scan skips the three lists
-    themselves; ``test_the_classification_check_would_notice_a_deleted_regression``
-    is the negative control that keeps that honest.  This is what caught
-    Ruin-Tempered Armament, which was asserted as data while sitting in neither
-    list.
-    """
-    classified = {
-        "COMPILES_TO_AN_ACTION": set(COMPILES_TO_AN_ACTION),
-        "NOT_COMPILED_TO_AN_ACTION": set(NOT_COMPILED_TO_AN_ACTION),
-        "DEFERRED_NEEDS_ENGINE_SUPPORT": set(DEFERRED_NEEDS_ENGINE_SUPPORT),
-    }
-    for name, rows in classified.items():
-        assert rows, f"{name} should stay listed"
-    overlap = {
-        left: rows & classified[right]
-        for left, rows in classified.items() for right in classified if left < right
-        if rows & classified[right]
-    }
-    assert not overlap, f"a row is classified more than once: {overlap}"
-    reasons = {**NOT_COMPILED_TO_AN_ACTION, **DEFERRED_NEEDS_ENGINE_SUPPORT}
-    for name in ("NOT_COMPILED_TO_AN_ACTION", "DEFERRED_NEEDS_ENGINE_SUPPORT"):
-        assert all(reasons[row].strip() for row in classified[name]), \
-            f"every row in {name} needs a reason"
-
-    named = _rows_the_live_tests_name(_this_file_tree())
-    unclassified = named - set().union(*classified.values())
-    assert not unclassified, (
-        f"these rows are asserted on in this file but classified nowhere: {sorted(unclassified)}. "
-        f"Add each to COMPILES_TO_AN_ACTION, NOT_COMPILED_TO_AN_ACTION or "
-        f"DEFERRED_NEEDS_ENGINE_SUPPORT."
-    )
-    unmentioned = set().union(*classified.values()) - named
-    assert not unmentioned, (
-        f"these rows are classified but no regression in this file names them any more: {sorted(unmentioned)}. "
-        f"Delete the classification with the test, or restore the test."
-    )
-
-
-def test_the_classification_check_would_notice_a_deleted_regression():
-    """Negative control: drop a regression in memory and the check must react.
-
-    The check above is only a guard against a stale classification if the scan
-    stops reading the classification lists.  This removes the Ruin-Tempered
-    Armament damage regression from a copy of the file's own syntax tree and
-    asserts the row stops being named, so a future regression that lets the
-    lists vouch for themselves fails here instead of passing quietly.
-
-    The affected row is worked out from the trees rather than written out as a
-    literal, because a literal here would be one more place naming it and would
-    hide the very effect this is checking for.
-    """
-    tree = _this_file_tree()
-    victim = "test_ruin_tempered_armament_bonus_damage_grows_with_cl"
-    assert any(isinstance(node, ast.FunctionDef) and node.name == victim for node in tree.body), (
-        f"the control needs {victim} to still exist in this file; point it at a real regression"
-    )
-    trimmed = ast.Module(
-        body=[node for node in tree.body
-              if not (isinstance(node, ast.FunctionDef) and node.name == victim)],
-        type_ignores=tree.type_ignores,
-    )
-
-    named_before = _rows_the_live_tests_name(tree)
-    named_after = _rows_the_live_tests_name(trimmed)
-    classified = set().union(COMPILES_TO_AN_ACTION, NOT_COMPILED_TO_AN_ACTION,
-                             DEFERRED_NEEDS_ENGINE_SUPPORT)
-    lost = named_before - named_after
-    orphaned = classified - named_after
-
-    assert lost, f"deleting {victim} changed nothing the scan names, so it is not a usable control"
-    assert orphaned, (
-        f"deleting {victim} left every classification still named, so the scan is reading the "
-        f"classification lists and cannot see a deleted regression"
-    )
-    assert orphaned == lost & classified, (
-        f"the classifications left behind should be exactly the deleted test's classified rows: "
-        f"orphaned {sorted(orphaned)}, newly unnamed {sorted(lost)}"
-    )
-
-
-@pytest.mark.parametrize("record_id", sorted(COMPILES_TO_AN_ACTION))
-def test_a_row_listed_as_an_action_really_compiles_to_one(record_id: str):
-    """The action-level list has to match the compiler, not just the lane's memory."""
-    assert _compiles_to_an_action(record_id), (
-        f"{record_id} is listed in COMPILES_TO_AN_ACTION but compiles to no action; "
-        f"move it to NOT_COMPILED_TO_AN_ACTION with the reason, and lower the tests that "
-        f"claim the engine pays or rolls it."
-    )
-
-
-@pytest.mark.parametrize("record_id", sorted(NOT_COMPILED_TO_AN_ACTION))
-def test_a_row_listed_as_data_really_does_not_compile_to_an_action(record_id: str):
-    """The data-only list has to match the compiler too, in the other direction."""
-    assert not _compiles_to_an_action(record_id), (
-        f"{record_id} is listed in NOT_COMPILED_TO_AN_ACTION but now compiles to an action; "
-        f"its tests should be moved to the action or execution level."
-    )

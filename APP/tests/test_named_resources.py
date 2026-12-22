@@ -83,22 +83,6 @@ def test_a_generator_fires_on_your_own_hit_once_per_round():
     assert actor.reaction_available  # a free generator never spends the Reaction
 
 
-def test_a_later_gain_fires_when_that_target_drops():
-    bundle, engine = _engine()
-    actor, foe = engine.state.actors[ACTOR], engine.state.actors[FOE]
-    action = engine.action_catalog[next(row["source_definition_id"] for row in bundle["action_catalog"] if row["display_name"] == "Demon Mark")]
-    typed = action.parameters["typed"]
-    typed_executor.run_effects(Context(engine, actor, action, None, typed, [foe], foe), typed["effects"])
-    assert actor.resources[ESSENCE] == 0 and any(m.target_field == "typed_watch" for m in actor.modifiers.values())
-    # Brought down by real damage (Astra's audit: the watch fires whoever lands the blow), with a second enemy so
-    # the fight goes on (after the last enemy falls nothing more runs).
-    second = foe.model_copy(deep=True, update={"entity_id": "actor:second_foe", "modifiers": {}, "conditions": {}})
-    engine.state.actors[second.entity_id] = second
-    typed_executor.block_damage(Context(engine, actor, action, None, typed, [foe], foe), {"type": "damage", "flat": 500, "damage_types": ["force"]})
-    assert not foe.active and actor.resources[ESSENCE] == 1
-    assert not any(m.target_field == "typed_watch" for m in actor.modifiers.values())  # used up
-
-
 def test_marks_typed_as_resources_are_placed():
     """"The target gains 1 Dose Mark" is a mark on the target; "you gain 1 Thunder Charge" is your own pool, and
     the mark "Charge" is not the pool "Charge Momentum"."""

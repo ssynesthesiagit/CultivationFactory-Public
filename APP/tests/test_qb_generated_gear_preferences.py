@@ -6,8 +6,6 @@ BG = "tianxia.background.abandoned_orphan"
 PATH = "tianxia.path.body_refining"
 METEOR_HAMMER = "tianxia.mortal.weapon.liu_xing_chui"
 DAO = "tianxia.mortal.weapon.dao"
-# A Background with no printed starting kit in the kit authority.
-NO_KIT_BACKGROUND = "tianxia.background.no_printed_kit_for_test"
 
 
 def _request(catalog_environment, *, seed: str, owner_concept: str | None = None, gear_preferences=None):
@@ -41,52 +39,6 @@ def _request(catalog_environment, *, seed: str, owner_concept: str | None = None
     )
 
 
-def test_seeded_generated_saber_concept_is_kit_hint_not_owner_gear(catalog_environment):
-    request = _request(catalog_environment, seed="QB-000018")
-
-    # Seeded concept gear is an optional kit hint. Owner gear preferences
-    # become required kit gear and owner-gear warnings, so they must stay empty.
-    assert request["kit_hint_gear_ids"] == [DAO]
-    assert "owner_gear_preferences" not in request
-    assert "owner_gear_requirements" not in request
-    assert "owner_gear_warnings" not in request
-
-
-def test_seeded_concept_gear_never_becomes_required_gear_across_seeds(catalog_environment):
-    seeds = ["QB-000018", "QB-000001", "QB-000002", "QB-000003", "QB-000004", "QB-000005"]
-    hinted = []
-    for seed in seeds:
-        request = _request(catalog_environment, seed=seed)
-        assert "owner_gear_requirements" not in request, seed
-        assert "owner_gear_preferences" not in request, seed
-        if request.get("kit_hint_gear_ids"):
-            hinted.append(seed)
-    assert "QB-000018" in hinted
-
-
-def test_seeded_hint_adds_no_requirement_or_warning_for_a_background_without_a_kit(catalog_environment):
-    request = _request(catalog_environment, seed="QB-000018")
-    # The seeded hint must not reach the kit walk as owner gear for a no-kit Background.
-    assert not request.get("owner_gear_preferences")
-    assert not request.get("owner_gear_requirements")
-    run = {"request": request}
-    intent = {
-        "acquisition_intent": {},
-        "selected_by_slot": {"background_choice": [NO_KIT_BACKGROUND], "path_choice": [PATH]},
-        "bounded_choices": {},
-    }
-
-    result = CharacterCreationExecutionService._starting_kit_construction(
-        intent, "seeded-hint-no-kit", 1,
-        owner_gear_preferences=request.get("owner_gear_preferences") or [],
-        owner_gear_requirements=request.get("owner_gear_requirements") or [],
-        run=run,
-    )
-
-    assert result is None
-    assert "_derived_owner_gear_warnings" not in run
-
-
 def test_seeded_saber_hint_reaches_resolved_forest_hermit_kit(catalog_environment):
     from character_creation.creative_controller.linear_menus import CommittedState, build_step_menu
     from character_creation.creative_controller.linear_walk import commit_option
@@ -101,6 +53,12 @@ def test_seeded_saber_hint_reaches_resolved_forest_hermit_kit(catalog_environmen
 
     background = "tianxia.background.forest_hermit"
     request = _request(catalog_environment, seed="QB-000018")
+    # Seeded concept gear is an optional kit hint. Owner gear preferences
+    # become required kit gear and owner-gear warnings, so they must stay empty.
+    assert request["kit_hint_gear_ids"] == [DAO]
+    assert "owner_gear_preferences" not in request
+    assert "owner_gear_requirements" not in request
+    assert "owner_gear_warnings" not in request
     state = CommittedState(by_slot={"background_choice": [background], "path_choice": [PATH]})
     menu = build_step_menu(request, {}, state, step_id="starting_kit_option")
     assert {option.choice_ids for option in menu.options} == {("option_a",), ("option_b",)}

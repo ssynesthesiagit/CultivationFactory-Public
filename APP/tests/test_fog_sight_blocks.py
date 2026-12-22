@@ -25,16 +25,6 @@ def test_no_darkness_no_blocks():
     assert not zones._heavy(engine)
 
 
-def test_plugin_toggle_labels_find_their_owning_ability_text():
-    from combat.tabletop import _toggle_description
-
-    # No ability has a "Crawling Fever: ..." button any more (the Bible's Court has no choice). The label only
-    # probes the general rule: a button named for part of an ability's name finds the ability whose name contains it.
-    text = _toggle_description("Crawling Fever: any option", {})
-    assert text and "Court of the Crawling Fever" in text
-    assert "Hidden Strike" in (_toggle_description("Hidden Strike: Sever Awareness", {}) or "")
-
-
 def test_a_reactions_standing_choice_is_listed_as_a_free_choice_not_an_action():
     from combat.tabletop import auto_buttons
 

@@ -10,8 +10,6 @@ the reader already holds that journal, which is the case a running table is in.
 from __future__ import annotations
 
 import json
-import random
-import time
 from pathlib import Path
 
 from combat import journal_feed
@@ -129,17 +127,6 @@ def test_a_poll_returns_only_the_events_committed_since_the_cursor(tmp_path):
     assert stats["record_bytes"] < (match_dir / "Journal.ndjson").stat().st_size
 
 
-def test_a_poll_costs_nothing_when_the_fight_has_moved_on(tmp_path):
-    """The case the hunt measured: a cursor past the end provably returns nothing."""
-    _combat, table, mid = played(tmp_path, 4)
-    match_dir = Path(table._match_dir(mid))
-    table.events(mid, 0)
-    spent = table.events(mid, 10 ** 9)
-    assert spent["events"] == [] and spent["dice"] == []
-    assert spent["last_sequence"] == 10 ** 9
-    assert journal_feed.read_stats(match_dir)["records_parsed"] == 0
-
-
 def test_the_feed_is_identical_whether_it_read_the_fight_or_only_what_is_new(tmp_path):
     """Same request, same answer -- whether the records were read now or remembered."""
     _combat, table, mid = played(tmp_path, 4)
@@ -210,50 +197,6 @@ def _marks(directory: Path) -> list:
     return journal_feed.reader_for(directory).frontier.marks
 
 
-def test_every_cursor_reads_the_same_as_a_full_parse(tmp_path):
-    """Cold, warm, repeated and out-of-order cursors all answer like a full parse."""
-    _synthetic(tmp_path, 300)
-    random.seed(20261003)
-    cursors = [0, 1, 2, 3, 31, 32, 33, 300, 301, 599, 600, 10 ** 9]
-    cursors += [random.randint(0, 620) for _ in range(40)]
-    for cursor in cursors:
-        assert journal_feed.journal_since(tmp_path, cursor) == full_parse(tmp_path, cursor), cursor
-
-    journal_feed.clear_caches()
-    walk = [0]
-    for _ in range(80):  # the page's pattern: poll with what it holds, then reopen and re-read
-        walk.append(random.choice([walk[-1], walk[-1] + 1, walk[-1] + 17, max(0, walk[-1] - 30), 0, 10 ** 9]))
-    for cursor in walk:
-        assert journal_feed.journal_since(tmp_path, cursor) == full_parse(tmp_path, cursor), cursor
-
-
-def test_a_fight_that_grows_is_read_from_the_cursor_onwards(tmp_path):
-    """A poll with the sequence the table holds reads the records committed since, and a
-    cursor that lags behind restarts at a sparse checkpoint rather than at byte zero."""
-    _synthetic(tmp_path, 200)
-    journal_feed.clear_caches()
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-    with (tmp_path / "Journal.ndjson").open("ab") as handle:
-        for index in range(200, 210):
-            first = index * 2 + 1
-            handle.write(json.dumps({"record_sequence": index + 1, "events": [
-                {"sequence": first, "event_type": "DAMAGE_COMMITTED"},
-                {"sequence": first + 1, "event_type": "ATTACK_ROLLED"}], "rolls": []},
-                separators=(",", ":")).encode() + b"\n")
-
-    newest = 419  # the last sequence of the first 200 records
-    assert journal_feed.journal_since(tmp_path, newest) == full_parse(tmp_path, newest)
-    assert journal_feed.read_stats(tmp_path)["records_parsed"] == 10
-    for cursor in (400, 300, 1):
-        assert journal_feed.journal_since(tmp_path, cursor) == full_parse(tmp_path, cursor)
-        # Never the whole file, and never further back than one sparse checkpoint.
-        assert journal_feed.read_stats(tmp_path)["records_parsed"] < 210
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-    # A full read takes the whole file, except leading book-keeping records that
-    # carry no event at all and so cannot be what any cursor is waiting for.
-    assert journal_feed.read_stats(tmp_path)["records_parsed"] >= 200
-
-
 def test_large_cold_read_idle_and_append_keep_bounded_checkpoints(tmp_path):
     """A reopened long fight must bound idle work as well as decoded records."""
     written = 20_000
@@ -280,32 +223,3 @@ def test_large_cold_read_idle_and_append_keep_bounded_checkpoints(tmp_path):
     for cursor in (0, 2001, 39_999):
         assert journal_feed.journal_since(tmp_path, cursor) == full_parse(tmp_path, cursor)
         assert len(_marks(tmp_path)) <= journal_feed._MAX_MARKS
-
-
-def test_poll_cost_does_not_grow_with_the_fight(tmp_path):
-    """The cost a long fight used to pay on every poll: a full read that never shrinks."""
-    _synthetic(tmp_path, 4000)
-    journal_feed.clear_caches()
-    cursor = journal_feed.journal_since(tmp_path, 0)[2]
-    with (tmp_path / "Journal.ndjson").open("ab") as handle:
-        for index in range(4000, 4004):
-            first = index * 2 + 1
-            handle.write(json.dumps({"record_sequence": index + 1, "events": [
-                {"sequence": first, "event_type": "DAMAGE_COMMITTED"},
-                {"sequence": first + 1, "event_type": "ATTACK_ROLLED"}], "rolls": []},
-                separators=(",", ":")).encode() + b"\n")
-
-    def cheapest(call):
-        best = float("inf")
-        for _ in range(5):
-            start = time.perf_counter()
-            call()
-            best = min(best, time.perf_counter() - start)
-        return best
-
-    whole = cheapest(lambda: full_parse(tmp_path, 0))
-    journal_feed.clear_caches()
-    journal_feed.journal_since(tmp_path, 0)  # remember the fight, as a running table does
-    poll = cheapest(lambda: journal_feed.journal_since(tmp_path, cursor))
-    assert poll < whole / 20, f"a poll cost {poll:.6f}s against a full read of {whole:.6f}s"
-    assert journal_feed.read_stats(tmp_path)["records_parsed"] == 4

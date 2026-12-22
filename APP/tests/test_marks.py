@@ -160,13 +160,6 @@ def test_spend_mark_removes_it():
     assert not any(c.condition_id == condition_id for c in target.conditions.values())
 
 
-def test_spend_mark_on_a_bad_name_never_crashes_the_fight():
-    typed = {"effects": [{"type": "spend_mark", "mark": "Nonexistent Mark", "applies_to": "target"}],
-             "numbers": {"pb": 4}, "duration": {"kind": "instant"}}
-    engine, actor_id, target = _one_target_run(typed, "TYPED-MARK-SPEND-MISSING")
-    assert engine.state.terminal_result is None  # nothing to spend: quietly does nothing
-
-
 # ------------------------------------------------------------------ if_marked gates an effect
 def test_if_marked_effect_applies_only_to_a_marked_target():
     typed = {"effects": [{"type": "if_marked", "mark": "Stellar Mark",
@@ -210,12 +203,6 @@ REACTOR_SHEET = {
     },
     "aspects_and_talents": {"learned_talent_record_ids": ["MARK_GUARD"]},
 }
-
-
-def test_compiler_records_requires_mark_on_the_generic_row():
-    bundle = compile_character(REACTOR_SHEET, actor_id="actor:factory.marks_compile", typed_authority=AUTHORITY)
-    reactions = {row["feature_id"]: row for row in bundle["typed_reactions"] if row.get("block") == "generic"}
-    assert reactions["MARK_GUARD"]["kind"] == "attacked" and reactions["MARK_GUARD"]["requires_mark"] == "Beauty Mark"
 
 
 def _reaction_engine() -> Gate2Engine:

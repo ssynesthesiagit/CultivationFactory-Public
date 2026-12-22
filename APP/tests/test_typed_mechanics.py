@@ -1,9 +1,5 @@
 """Typed combat mechanics: the parser's reads and the text-fingerprint rules for model typing."""
 
-import importlib.util
-from pathlib import Path
-
-import pytest
 
 from factory_authoring.typed_mechanics import type_mechanic
 
@@ -24,45 +20,6 @@ take half damage;
 move 10 feet away;
 remain standing.
 Temporary Barriers take double damage."""
-
-
-def _builder():
-    path = Path(__file__).resolve().parents[1] / "tools/build_typed_mechanics_authority.py"
-    spec = importlib.util.spec_from_file_location("typed_builder", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-
-@pytest.mark.parametrize("chapter_title", ["Way of Unmaking"])
-def test_option_sources_scope_shared_headings_to_the_mapped_book(tmp_path, monkeypatch, chapter_title):
-    """Duplicate titles in other books must not override the selector's source."""
-    from hashlib import sha256
-    import json
-    from non_aspect_authority import subpath_excerpts
-
-    builder = _builder()
-    target = tmp_path / "combat/rules/option_text_sources.json"
-    target.parent.mkdir(parents=True)
-    target.write_text(json.dumps({
-        "choice_a": {"record": "ability.a", "rel_path": "a.md", "heading": "Overdraw"},
-        "choice_b": {"record": "printed_option:b", "rel_path": "b.md", "heading": "Overdraw"},
-    }))
-    root = tmp_path / "authority/bible"
-    root.mkdir(parents=True)
-    pins = []
-    for file, chapter, rule in (("a.md", "Disease", "First."), ("b.md", chapter_title, "Second.")):
-        data = f"# {chapter}\n### Overdraw\n{rule}\n".encode()
-        (root / file).write_bytes(data)
-        pins.append(f"{sha256(data).hexdigest()}  {file}")
-    (root / "PIN.txt").write_text("\n".join(["Fixture", *pins]))
-    monkeypatch.setattr(builder, "APP", tmp_path)
-    monkeypatch.setattr(subpath_excerpts, "APP", tmp_path)
-    monkeypatch.setattr(builder, "sources", lambda: [{"id": "ability.a", "text": "Old."}, {"id": "ability.c", "text": "Unrelated."}])
-    assert builder.bible_rules_texts() == {
-        "ability.a": "### Overdraw\nFirst.", "printed_option:b": "### Overdraw\nSecond.", "ability.c": "Unrelated.",
-    }
 
 
 def test_a_bible_title_parenthetical_types_its_action_cost_and_duration():

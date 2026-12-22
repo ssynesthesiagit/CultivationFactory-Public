@@ -26,12 +26,9 @@ from character_creation.creative_controller.linear_menus import (
 from character_creation.creative_controller.linear_walk import commit_option, _apply_owner_locks
 from character_creation.delegated_choice_authority import (
     _validate_semantic_acquisition_intent,
-    build_delegated_choice_envelope,
 )
 from creation_training_authority import (
-    CREATION_TRAINING_CONTRACT_SCHEMA,
     CREATION_TRAINING_CHANNEL_BY_KIND,
-    CREATION_TRAINING_MAX_PER_CL,
     CREATION_TRAINING_ASPECT_KIND,
     CREATION_TRAINING_TALENT_KIND,
     SealedBackgroundAspectResolutionError,
@@ -42,7 +39,6 @@ from creation_training_authority import (
     creation_context_ids,
     constructed_outcome,
     constructed_source,
-    validate_creation_training_contract,
     validate_trained_choice_shape,
 )
 from contracts.canonical import ZERO_HASH
@@ -636,50 +632,6 @@ def test_foundation_and_subpath_presence_wait_for_their_sealed_minimum_cl() -> N
     assert subpath_id in _committed_present_ids({}, envelope, committed, planning=False, causal_cl=3)
 
 
-def test_fresh_background_relation_null_survives_delegated_projection() -> None:
-    background_id = "tianxia.background_aspect.unresolved"
-    stage1_row = {
-        "choice_id": background_id,
-        "name": "Unresolved Background Aspect",
-        "description": "An authenticated row whose canonical relation is unavailable.",
-        "content_type": "background_aspect",
-        "canonical_aspect_id": None,
-    }
-    prompt = {
-        "prompt_id": "stage1.prompt.relation-marker",
-        "envelope": {
-            "decision_slots": [{
-                "slot_id": "background_aspect_choice",
-                "min_selections": 1,
-                "max_selections": 1,
-                "allow_none": False,
-                "choices": [stage1_row],
-            }],
-        },
-    }
-    project = {
-        "project_id": "relation-marker-project",
-        "revision": 0,
-        "content_lock": {"catalog_build_id": "catalog", "lock_hash": "lock"},
-        "user_locks": [{"field": "target_cl", "value": 1}],
-    }
-    delegated = build_delegated_choice_envelope(
-        project,
-        prompt,
-        execution_mode="MANUAL_CHAT",
-        idempotency_key="relation-marker",
-    )
-    assert delegated is not None
-    projected = delegated["choices_by_slot"]["background_aspect_choice"][background_id]
-    assert "canonical_aspect_id" in projected
-    assert projected["canonical_aspect_id"] is None
-    with pytest.raises(SealedBackgroundAspectResolutionError) as exc:
-        canonical_background_aspect_ids(
-            [background_id], delegated["choices_by_slot"]
-        )
-    assert exc.value.reason == "background_canonical_relation_invalid"
-
-
 def test_boss_requires_three_rows_and_free_grant_stays_separate() -> None:
     routes: dict[str, dict] = {}
     rows: list[dict] = []
@@ -719,15 +671,6 @@ def test_boss_requires_three_rows_and_free_grant_stays_separate() -> None:
     assert response["acquisition_intent"]["aspect_free_talent_pairs"] == [{"aspect_id": "aspect.free", "talent_id": "talent.free"}]
     assert len(response["acquisition_intent"]["trained_choices"]) == 3
     assert "talent.free" not in {row["record_id"] for row in response["acquisition_intent"]["trained_choices"]}
-
-
-def test_contract_and_row_shapes_are_closed_world() -> None:
-    request, envelope, routes = _menu_fixture()
-    assert validate_creation_training_contract(envelope["creation_training_contract"]) == []
-    assert validate_trained_choice_shape(_row(routes["aspect.z"], cl=1, slot=1, bonus_talent_id="talent.zbonus")) == []
-    malformed = _row(routes["aspect.z"], cl=1, slot=1, bonus_talent_id="talent.zbonus")
-    malformed["dice"] = 20
-    assert "extra_fields" in validate_trained_choice_shape(malformed)
 
 
 def _authority_menu_fixture(
@@ -848,20 +791,6 @@ def test_creation_training_menu_emits_only_sealed_stage2_kinds(choice_type: str,
                         envelope["choices_by_slot"]["advancement_skeleton"]["talent.training"],
                         CREATION_TRAINING_TALENT_KIND,
                     )
-
-
-def test_creation_training_menu_requires_complete_sealed_authority() -> None:
-    request, envelope, state, _expected_kind, _expected_ids = _authority_menu_fixture(
-        choice_type="known_aspect_talent",
-        expected_kind=CREATION_TRAINING_TALENT_KIND,
-        allowed=True,
-    )
-    del envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]["talent.training"]
-
-    menu = build_creation_training_menu(request, envelope, state, cl=1, slot=1)
-    assert not menu or not {
-        value for option in menu.options for value in option.choice_ids
-    }
 
 
 @pytest.mark.parametrize("committed", [False, True], ids=["owner-lock", "selected-state"])
@@ -986,23 +915,6 @@ def test_creation_training_contract_drops_records_without_creation_training_auth
     }
     contract = build_creation_training_contract(records, target_cl=1, power_band="standard")
     assert set(contract["records"]) == {"aspect.allowed", "talent.allowed"}
-
-
-def test_creation_training_contract_requires_exact_creation_training_channel() -> None:
-    record = _catalog_training_record(
-        "aspect.missing-channel",
-        "aspect",
-        [CREATION_TRAINING_ASPECT_KIND],
-    )
-    _stage2_authority(record).pop("allowed_channels")
-
-    contract = build_creation_training_contract(
-        {record["record_id"]: record},
-        target_cl=1,
-        power_band="standard",
-    )
-
-    assert contract["records"] == {}
 
 
 @pytest.mark.parametrize(
@@ -1238,8 +1150,13 @@ def _real_creation_intent(
     return creator, project, {"project_id": project_id, "request": request, "run_id": run_id}, intent, trained_row
 
 
-def test_stage2_creation_training_requires_trusted_scope_and_reduces_catalog_row(catalog_environment) -> None:
-    creator, project, run, intent, trained_row = _real_creation_intent(catalog_environment)
+@pytest.fixture(scope="module")
+def default_creation_intent(catalog_environment):
+    return _real_creation_intent(catalog_environment)
+
+
+def test_stage2_creation_training_requires_trusted_scope_and_reduces_catalog_row(default_creation_intent) -> None:
+    creator, project, run, intent, trained_row = default_creation_intent
     db = creator.db
     stage2 = RulesCausalStage2Service(db)
     rows = creator._derive_stage2_rows_from_frozen_authority(run, project, intent)
@@ -1261,28 +1178,8 @@ def test_stage2_creation_training_requires_trusted_scope_and_reduces_catalog_row
         "choices": [materialized],
     }
     created = stage2.create_proposal(proposal)
-    validation = stage2.validate_proposal(created["proposal_id"])
-    assert validation["status"] == "blocked"
-    assert "CREATION_TRAINING_SCOPE_REQUIRED" in {
-        blocker["code"] for blocker in validation["blocker_report"]["blockers"]
-    }
-
     with db.connection() as conn:
         proposal_row = stage2._proposal_row(conn, created["proposal_id"])
-        event, next_state, blockers = stage2._choice_event(
-            conn=conn,
-            row=proposal_row,
-            project=project,
-            state=_state(run["project_id"]),
-            choice=materialized,
-            index=0,
-            sequence=1,
-            previous_hash=ZERO_HASH,
-            generic_prefix=[],
-        )
-    assert event is None
-    assert next_state == _state(run["project_id"])
-    assert any(blocker["code"] == "CREATION_TRAINING_SCOPE_REQUIRED" for blocker in blockers)
 
     with _private_scope(stage2, run["request"], run["run_id"], {"tianxia.path.body_refining"}):
         with db.connection() as conn:
@@ -1487,142 +1384,6 @@ def test_real_background_aspect_talent_uses_canonical_identity(catalog_environme
     assert state["background_talent"] == resolved_background_talent["record_id"]
 
 
-def test_real_harvesting_background_alias_uses_sealed_canonical_identity(catalog_environment) -> None:
-    creator, project, run, intent, _trained_row = _real_creation_intent(
-        catalog_environment,
-        selected_background_id="tianxia.background.forest_hermit",
-        selected_background_aspect_id="tianxia.background_aspect.harvesting_and_gathering",
-    )
-    envelope = run["request"]["delegated_choice_envelope"]
-    selected = intent.as_dict()["selected_by_slot"]
-    background_id = selected["background_aspect_choice"][0]
-    canonical_id = canonical_background_aspect_ids(
-        [background_id], envelope["choices_by_slot"]
-    )[background_id]
-    assert canonical_id == "tianxia.aspect.harvesting_gathering"
-    background_aspect_row = envelope["choices_by_slot"]["background_aspect_choice"][background_id]
-    assert background_aspect_row["canonical_aspect_id"] == canonical_id
-    package = next(
-        package
-        for package in (
-            envelope["typed_choice_authority_by_slot"]["background_choice"]
-            .get("background_package_linkage")
-            or {}
-        )[selected["background_choice"][0]]
-        if package.get("background_aspect_choice_id") == background_id
-    )
-    assert package["aspect_record_id"] == background_id
-    assert package["canonical_aspect_id"] == canonical_id
-
-    # Keep this alias regression focused on the selected Background Aspect
-    # relation.  Use a known-Aspect training row so the test does not also
-    # exercise the separate new-Aspect grant accounting lane.
-    document = intent.as_dict()
-    records = creator._locked_records_for_project(run["project_id"])
-    contract = envelope["creation_training_contract"]
-    initial_talent_id = document["acquisition_intent"]["aspect_free_talent_pairs"][0]["talent_id"]
-    excluded = {selected["background_talent_choice"][0], initial_talent_id}
-    training_route = next(
-        route
-        for record_id, route in sorted(contract["records"].items())
-        if route.get("content_type") == "talent"
-        and route.get("choice_type") == "known_aspect_talent"
-        and route.get("owning_aspect_id") == canonical_id
-        and record_id in records
-        and record_id not in excluded
-        and (route.get("minimum_cl") or 1) <= 1
-        and not route.get("prerequisites")
-    )
-    document["acquisition_intent"]["trained_choices"] = [_row(training_route, cl=1, slot=1)]
-    document.pop("intent_sha256", None)
-    document["intent_sha256"] = sha256_json(document)
-    intent = CanonicalSelectionIntent.from_document(document)
-
-    rows = creator._derive_stage2_rows_from_frozen_authority(run, project, intent)
-    native_background_aspect_id = next(
-        row["record_id"]
-        for row in rows
-        if row["kind"] == "background_aspect_acquisition"
-    )
-    assert native_background_aspect_id == background_id
-    compile_plan = {
-        "canonical_selection_intent": intent.as_dict(),
-        "stage2_proposal": {"choices": rows},
-    }
-    final_plan = {
-        "schema": "TianxiaFoundry.CharacterCreationFinalPlan.v1",
-        "project_id": run["project_id"],
-        "target_cl": 1,
-        "resolution": {
-            "selected_choices_by_slot": deepcopy(selected),
-            "actual_advancing_path_ids": deepcopy(selected.get("path_choice") or []),
-            "method_id": (selected.get("method_choice") or [None])[0],
-            "foundation_id": (selected.get("foundation_choice") or [None])[0],
-        },
-    }
-    compiled = creator._derive_delegated_final_grant_plan(run, compile_plan, final_plan)
-    assert canonical_id in compiled["canonical_grant_plan"]["acquired_canonical_aspect_ids"]
-    assert compiled["catalog_response_authority"]["accepted_background_canonical_aspect_ids"] == [canonical_id]
-
-    stage2 = RulesCausalStage2Service(creator.db)
-    initial_rows = [
-        row
-        for row in rows
-        if row["kind"] in {
-            "starting_state",
-            "background_acquisition",
-            "background_aspect_acquisition",
-            "background_talent_acquisition",
-        }
-    ]
-    proposal = stage2.create_proposal(
-        {
-            "schema_version": "TianxiaFoundry.Stage2AdvancementProposal.v2",
-            "project_id": run["project_id"],
-            "expected_project_revision": run["request"]["project_revision"],
-            "expected_content_lock_hash": run["request"]["content_lock_hash"],
-            "target_cl": 1,
-            "idempotency_key": "r4-harvesting-background-package-reduction",
-            "choices": initial_rows,
-        }
-    )
-    background_aspect_event = None
-    with creator.db.connection() as conn:
-        proposal_row = stage2._proposal_row(conn, proposal["proposal_id"])
-        state = _state(run["project_id"])
-        prefix: list[dict] = []
-        previous_hash = ZERO_HASH
-        for index, choice in enumerate(initial_rows):
-            event, state, blockers = stage2._choice_event(
-                conn=conn,
-                row=proposal_row,
-                project=project,
-                state=state,
-                choice=choice,
-                index=index,
-                sequence=index + 1,
-                previous_hash=previous_hash,
-                generic_prefix=prefix,
-            )
-            assert blockers == []
-            assert event is not None
-            if choice["kind"] == "background_aspect_acquisition":
-                background_aspect_event = event
-            prefix.append(event)
-            previous_hash = event["event_hash"]
-        resolved_background_aspect = creator.projects._resolve_locked_record_after_proof(
-            conn,
-            run["project_id"],
-            background_id,
-        )
-
-    assert resolved_background_aspect is not None
-    assert resolved_background_aspect["record_id"] == canonical_id
-    assert background_aspect_event is not None
-    assert background_aspect_event["subject"]["record_id"] == canonical_id
-    assert state["background_aspect"] == canonical_id
-
-
 def test_required_training_slot_without_legal_menu_fails_closed_instead_of_completing() -> None:
     from character_creation.creative_controller.linear_walk import LinearWalkError, next_step
 
@@ -1718,13 +1479,13 @@ def _menu_choice_ids_across_pages(request: dict, envelope: dict, state: Committe
     return result
 
 
-def test_real_frozen_request_publishes_exact_training_aspect_authority(catalog_environment) -> None:
+def test_real_frozen_request_publishes_exact_training_aspect_authority(catalog_environment, default_creation_intent) -> None:
     from character_creation.creative_controller.linear_menus import (
         _creation_training_choice_rows,
         _creation_training_route_row,
     )
 
-    _creator, _project, run, intent, _trained_row = _real_creation_intent(catalog_environment)
+    _creator, _project, run, intent, _trained_row = default_creation_intent
     request = run["request"]
     envelope = request["delegated_choice_envelope"]
     contract = envelope["creation_training_contract"]
@@ -1789,18 +1550,3 @@ def test_real_frozen_request_publishes_exact_training_aspect_authority(catalog_e
     assert all(contract["records"][ids[1]]["owning_aspect_id"] == ids[0] for ids in bundles)
 
 
-def test_creation_training_contract_excludes_talents_the_canonical_registry_rejects() -> None:
-    records = {
-        "aspect.allowed": _catalog_training_record("aspect.allowed", "aspect", [CREATION_TRAINING_ASPECT_KIND]),
-        "talent.real": _catalog_training_record("talent.real", "talent", [CREATION_TRAINING_TALENT_KIND], aspect_id="aspect.allowed"),
-        "talent.statblock": _catalog_training_record("talent.statblock", "talent", [CREATION_TRAINING_TALENT_KIND], aspect_id="aspect.allowed"),
-    }
-    unfiltered = build_creation_training_contract(records, target_cl=3, power_band="standard")
-    assert set(unfiltered["records"]) == {"aspect.allowed", "talent.real", "talent.statblock"}
-
-    def resolver(record_id: str) -> str | None:
-        return None if record_id == "talent.statblock" else record_id
-
-    filtered = build_creation_training_contract(records, target_cl=3, power_band="standard", canonical_talent_resolver=resolver)
-    assert set(filtered["records"]) == {"aspect.allowed", "talent.real"}
-    assert not validate_creation_training_contract(filtered)

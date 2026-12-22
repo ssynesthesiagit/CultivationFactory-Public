@@ -625,7 +625,6 @@ function closeLoadedFight() {
   $("#ttMatchName").textContent = "No fight open";
   $("#ttRound").textContent = "";
   $("#ttFeedJump").hidden = true;
-  $("#ttCommitNotice")?.remove();
   history.replaceState(null, "", `/tabletop${squareFogDebug() ? "?fogSquares=1" : ""}`);
   renderInspector(); renderItemsPanel(); renderShapePanel(); renderActionBar(); renderPip();
   for (const actor of previous?.actors || []) {
@@ -641,21 +640,6 @@ async function handleUnavailableFight(error, matchId = app.matchId) {
   } catch (deleteError) { toast(deleteError.message, true); }
   openLobby();
   return true;
-}
-
-function renderCommitNotice(state) {
-  let panel = document.getElementById("ttCommitNotice");
-  const diagnostic = state.divergence_diagnostic;
-  if (!diagnostic?.notice) { panel?.remove(); return; }
-  if (!panel) {
-    panel = document.createElement("section");
-    panel.id = "ttCommitNotice";
-    panel.className = "tt-card";
-    panel.setAttribute("role", "status");
-    document.querySelector(".tt-left").insertAdjacentElement("afterbegin", panel);
-  }
-  // Only plain player prose is displayed, never structured hashes or ids.
-  panel.textContent = [diagnostic.notice, diagnostic.persistence_notice].filter(Boolean).join(" ");
 }
 
 // A native action may commit before its menu is built. Keep only the local
@@ -697,7 +681,6 @@ function render(state, {fit = false, keepBar = false} = {}) {
   if (!state.pending_action) {
     for (const [id, move] of app.movePositions || []) if (move.pause) app.movePositions.delete(id);
   }
-  renderCommitNotice(state);
   // A model plays this decision on the server; its menu is not this player's to press.
   const menuActor = state.menu && (state.presentation?.actors || []).find(a => a.entity_id === state.menu.actor_id);
   app.menu = state.menu && state.menu.manual && !modelOwner(app.seatStatus, menuActor) ? state.menu : null;

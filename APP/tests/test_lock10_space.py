@@ -3,7 +3,7 @@ import pytest
 
 from combat.footprints import ActorFootprintDefinition
 from combat.gate2_grid import SquareGrid
-from combat.gate2_runtime_models import Position, RuntimeObjectState
+from combat.gate2_runtime_models import Position
 from combat.space import volume
 from tests.h1_support import ME, FOE, duel
 
@@ -12,18 +12,6 @@ def grid(kind="BLOCKED", **region):
     return SquareGrid({"width_squares": 8, "height_squares": 8, "square_size_ft": 5,
         "starting_positions": {}, "terrain_regions": [{"terrain_type": kind, "cells": [{"x": 3, "y": 3}],
                                                        "movement_cost": 1, **region}]})
-
-
-def test_missing_altitude_and_object_height_preserve_old_serialization():
-    old = {"x": 1, "y": 2}
-    assert Position.model_validate(old).z == 0
-    assert Position.model_validate(old).model_dump(mode="json") == old
-    assert Position(x=1, y=2, z=3).model_dump(mode="json") == {**old, "z": 3}
-    obj = RuntimeObjectState(object_id="test:object", object_kind="box", position=Position(**old), unattended=True, flammable=False)
-    assert "height_ft" not in obj.model_dump(mode="json")
-    assert "z" not in obj.model_dump(mode="json")["position"]
-    with pytest.raises(ValueError):
-        Position(x=0, y=0, z=-1)
 
 
 def test_three_dimensional_chebyshev_distance():

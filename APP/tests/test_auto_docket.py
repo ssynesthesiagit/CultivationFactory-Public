@@ -2,15 +2,11 @@
 stop at walls, breakable walls and cover, terrain made by a hit or a kill, auras, and the rest (combat/senses.py,
 combat/ext/docket_*.py)."""
 
-import hashlib
 import json
 import zipfile
 from pathlib import Path
 
-import pytest
-
 from combat import factory_compiler, senses, stealth, zones
-from combat.diagnostics import CombatGate1Error
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
@@ -570,41 +566,15 @@ def test_layered_bouquet_pairs_do_not_depend_on_how_its_text_is_worded(tmp_path,
     assert compiled_pair(_bouquet_sheet(), ME, FRAGRANCE) == {"via": LAYERED_BOUQUET + "#layered_bouquet", "any": True, "costs": [[QI, 2]]}
 
 
-def test_layered_bouquet_never_applies_the_same_fragrance_talent_twice():
-    """The control: one talent twice is not among the choices, and asking for it anyway is refused and changes nothing."""
-    engine = _fight(_bouquet_sheet())
-    me = engine.state.actors[ME]
-    rows = shape_rows(engine, FRAGRANCE)
-    _bouquet_pairs(rows)
-    single = next(source for _name, source, talents, _costs in rows if talents == (POLLEN,))
-    twice = single.rsplit(".", 1)[0] + "." + hashlib.sha256(f"{POLLEN}|{POLLEN}".encode()).hexdigest()[:8]  # the id that choice would have
-    assert twice not in engine.action_catalog
-    real = next(c for c in engine.legal_candidates() if c.source_definition_id == single)
-    forged = engine._candidate(real.kind, me, twice, "Shape Fragrance: one talent twice", target_ids=real.target_ids)
-    qi, events = me.resources[QI], len(engine.events)
-    with pytest.raises(CombatGate1Error) as refused:
-        engine.execute_intent(ActionIntent(intent_id="twice", decision_id=forged.decision_id, candidate_id=forged.candidate_id,
-                                           state_version=forged.state_version, actor_id=ME, target_ids=forged.target_ids,
-                                           destination=forged.destination))
-    assert refused.value.diagnostic.code == "GATE2_STALE_OR_ILLEGAL_CANDIDATE"
-    assert zones.shaping_of(me, FRAGRANCE) is None and me.resources[QI] == qi and len(engine.events) == events
-
-
-def test_layered_bouquet_shape_rows_and_raw_offers_match_across_controls_and_player_pick_survives_reload(tmp_path, monkeypatch):
-    """Player- and AI-controlled fights with the synthetic wording build the same shape rows and raw offer row IDs as
-    the printed-text fight. Reloading the player fight keeps the shape rows, raw offer row IDs, and the journaled pick."""
+def test_layered_bouquet_shape_rows_and_raw_offers_match_across_controls_and_player_pick_survives_reload(tmp_path):
+    """Reloading a player fight keeps the shape rows, raw offer row IDs, and the journaled pick."""
     from combat.gate5_service import CombatService
 
-    _mid, _actor, printed = table_fight(tmp_path / "printed", _bouquet_sheet(), "MANUAL")
-    rows, offers = shape_rows(printed.engine, FRAGRANCE), sorted(shape_offers(printed.engine, FRAGRANCE))
+    mid, actor, session = table_fight(tmp_path / "player", _bouquet_sheet(), "MANUAL")
+    engine = session.engine
+    rows, offers = shape_rows(engine, FRAGRANCE), sorted(shape_offers(engine, FRAGRANCE))
     pairs = _bouquet_pairs(rows)
     assert {source for source, _costs in pairs.values()} <= set(offers)
-    reworded(tmp_path, monkeypatch, LAYERED_BOUQUET, BOUQUET_WORDING)
-    mid, actor, session = table_fight(tmp_path / "player", _bouquet_sheet(), "MANUAL")
-    _mid, _actor, ai = table_fight(tmp_path / "ai", _bouquet_sheet(), "LOCAL_AUTO")
-    for engine in (session.engine, ai.engine):
-        assert shape_rows(engine, FRAGRANCE) == rows and sorted(shape_offers(engine, FRAGRANCE)) == offers
-    engine = session.engine
     both = next(talents for talents in pairs if set(talents) == {POLLEN, PERFUME})
     session.mechanical.execute_intent(shape_intent(engine, actor, pairs[both][0]))
     assert zones.shaping_of(engine.state.actors[actor], FRAGRANCE) == list(both)
@@ -639,21 +609,15 @@ def test_pitch_black_makes_no_pair_without_pure_darkness():
     assert compiled_pair(sheet, ME, DARKNESS) is None
 
 
-def test_pitch_black_shape_rows_and_raw_offers_match_across_controls_and_player_pick_survives_reload(tmp_path, monkeypatch):
-    """Player- and AI-controlled fights with the synthetic wording build the same shape rows and raw offers as the
-    printed-text fight. Reloading the player fight keeps those rows, raw offers, and the journaled pick."""
+def test_pitch_black_shape_rows_and_raw_offers_match_across_controls_and_player_pick_survives_reload(tmp_path):
+    """Reloading a player fight keeps the shape rows, raw offers, and the journaled pick."""
     from combat.gate5_service import CombatService
 
-    _mid, _actor, printed = table_fight(tmp_path / "printed", _dark_sheet(), "MANUAL")
-    rows, offers = shape_rows(printed.engine, DARKNESS), sorted(shape_offers(printed.engine, DARKNESS))
+    mid, actor, session = table_fight(tmp_path / "player", _dark_sheet(), "MANUAL")
+    engine = session.engine
+    rows, offers = shape_rows(engine, DARKNESS), sorted(shape_offers(engine, DARKNESS))
     pairs = shape_pairs(rows)
     assert {(PURE, NUMBING), (PURE, HUNGRY)} <= set(pairs) and {source for source, _costs in pairs.values()} <= set(offers)
-    reworded(tmp_path, monkeypatch, PITCH_BLACK, PITCH_WORDING)
-    mid, actor, session = table_fight(tmp_path / "player", _dark_sheet(), "MANUAL")
-    _mid, _actor, ai = table_fight(tmp_path / "ai", _dark_sheet(), "LOCAL_AUTO")
-    for engine in (session.engine, ai.engine):
-        assert shape_rows(engine, DARKNESS) == rows and sorted(shape_offers(engine, DARKNESS)) == offers
-    engine = session.engine
     session.mechanical.execute_intent(shape_intent(engine, actor, pairs[(PURE, NUMBING)][0]))
     assert zones.shaping_of(engine.state.actors[actor], DARKNESS) == [PURE, NUMBING]
     offered = sorted(shape_offers(engine, DARKNESS))

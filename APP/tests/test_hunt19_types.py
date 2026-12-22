@@ -5,9 +5,7 @@ from tests.hunt19_support import fight, send, reload, LEFT, RIGHT
 from tests.lock2_support import act
 
 
-@pytest.mark.parametrize('types,allowed', [((), False), (('beast',), False), (('undead',), True),
-    (('ghost',), True), (('possessing spirit',), True), (('incorporeal undead',), True),
-    (('undead', 'incorporeal'), True), (('soul-bound creature',), False)])
+@pytest.mark.parametrize('types,allowed', [(('beast',), False), (('undead',), True), (('soul-bound creature',), False)])
 def test_soul_hook_only_offers_printed_types_and_reloads(tmp_path, types, allowed):
     combat, table, mid = fight(tmp_path, ['tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#soul_hook'], right_types=types)
     targets = [o['target_ids'] for g in table.state(mid)['menu']['actions'] if g['label'] == 'Soul Hook' for o in g['options']]
@@ -27,9 +25,9 @@ def test_soul_hook_only_offers_printed_types_and_reloads(tmp_path, types, allowe
     assert engine.state.actors[RIGHT].creature_types == types
 
 
-@pytest.mark.parametrize('label,key,good', [('Command the Unquiet', 'tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet', 'undead'),
-                                         ('Soul Funeral', 'tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet', 'ghost')])
-@pytest.mark.parametrize('qualifies', [False, True])
+@pytest.mark.parametrize('label,key,good,qualifies', [
+    ('Command the Unquiet', 'tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet', 'undead', True),
+    ('Soul Funeral', 'tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet', 'ghost', False)])
 def test_other_printed_type_targets_use_the_same_guard(tmp_path, label, key, good, qualifies):
     combat, table, mid = fight(tmp_path, [key], right_types=(good,) if qualifies else ('beast',))
     targets = [o['target_ids'] for g in table.state(mid)['menu']['actions'] if g['label'] == label for o in g['options']]

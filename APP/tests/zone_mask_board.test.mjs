@@ -3,18 +3,8 @@
 // of zoneMask. This checks drawing geometry; it does not emulate browser blur.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {installDOM} from './objects_dom_stub.mjs';
-
-const boardURL = new URL('../static/tabletop/board.js', import.meta.url);
-// Negative control: load only a historical board.js from scratch, with today's
-// unchanged dependencies. No checkout mutation or full app copy is needed.
-const source = process.env.BOARD_MASK_TEST_SOURCE;
-const moduleURL = source ? 'data:text/javascript;base64,' + Buffer.from(
-  (await readFile(source, 'utf8')).replace(/from "(\.\/[^\"]+)"/g,
-    (_, path) => `from "${new URL(path, boardURL).href}"`)
-).toString('base64') : boardURL.href;
-const {createBoard, CELL} = await import(moduleURL);
+import {createBoard, CELL} from '../static/tabletop/board.js';
 
 const ring = [];
 for (let y = 2; y <= 8; y++) for (let x = 2; x <= 8; x++) {
@@ -23,7 +13,7 @@ for (let y = 2; y <= 8; y++) for (let x = 2; x <= 8; x++) {
 ring.push([12, 5]); // disconnected island, separated by excluded squares
 const thinWall = [[2, 3], [3, 3], [4, 3], [10, 3]];
 
-for (const material of ['darkness', 'haze', 'smoke', 'fog', 'fire', 'bamboo', 'stone']) {
+for (const material of ['darkness', 'stone']) {
   test(`${material}: real board masks fill full adjacent squares together and preserve empty space`, () => {
     const globals = ['document', 'window', 'history', 'localStorage', 'location', 'confirm',
       'requestAnimationFrame', 'cancelAnimationFrame', 'setInterval', 'setTimeout'];

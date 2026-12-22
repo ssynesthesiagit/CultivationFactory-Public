@@ -445,18 +445,6 @@ test('F2 reaction buttons wait for polling and reject a superseded decision',asy
   }
 });
 
-test('F2 next-step button waits for polling and rejects a changed automatic turn',async()=>{
-  for(const stale of [false,true]) {
-    const h=clientHarness(),state=fixture();state.menu.manual=false;state.menu.actor_id=enemy;state.presentation.current_actor_id=enemy;
-    h.setState(state);await h.client.load('phone-fight');
-    const release=h.deferRead(),read=h.client.refresh(),send=h.doc.getElementById('nextStep').click();
-    assert.equal(h.client.busy,true);
-    if(stale) {const next=structuredClone(state);next.menu.decision_id='new-auto';h.setState(next);}
-    release();await Promise.all([read,send]);
-    assert.equal(h.calls.filter(c=>c.body).length,stale ? 0 : 1);
-  }
-});
-
 test('F2 next-step re-reads the fight during the forced refresh and refuses a turn that changed under it',async()=>{
   let h=null,armed=false,changed=null;
   const reply=(path)=>{

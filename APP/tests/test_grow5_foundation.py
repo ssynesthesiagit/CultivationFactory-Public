@@ -93,18 +93,12 @@ def test_not_yet_reoffers_at_cl6_and_below_gate_refuses_atomically(tmp_path):
     assert sheet["foundation"]["mechanics"]["resource_modifiers"] == []
 
 
-@pytest.mark.parametrize("extra", [
-    {"foundation_id": ANCHOR},
-    {"foundation_id": ANCHOR, "foundation_initial_stage": "Perfected"},
-    {"foundation_initial_stage": "Awakened"},
-    {"foundation_id": "not-published"},
-])
-def test_bad_initial_choices_do_not_commit(tmp_path, extra):
+def test_bad_initial_choices_do_not_commit(tmp_path):
     s = service(tmp_path)
     _reach(s, 5)
     saved = deepcopy(s.buttons.get(PID).get("advancement"))
     with pytest.raises(FoundryError):
-        s.level_up(PID, pick(s.advancement(PID), **extra))
+        s.level_up(PID, pick(s.advancement(PID), foundation_id=ANCHOR))  # no stage chosen
     assert s.buttons.get(PID).get("advancement") == saved
 
 

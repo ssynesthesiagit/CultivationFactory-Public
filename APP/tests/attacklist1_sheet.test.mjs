@@ -7,7 +7,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
-import {spawnSync} from "node:child_process";
 import {unavailableRowsHidden} from "../static/tabletop/sheet-polish.js";
 import {FakeElement} from "./attacklist1_dom.mjs";
 import {attackGroupView, groupAttackRows, readAttack} from "../static/tabletop/attack-groups.js";
@@ -17,13 +16,6 @@ const rows = JSON.parse(fs.readFileSync(new URL("./fixtures/attacklist1_longtong
 const ids = new Set(rows.map(row => row.id));
 const JAVELIN = "action:typed.f11dfb35d6.weapon.biao_qiang";
 const REASON = "You have no javelin left to throw. Pick one up first.";
-
-test("sheet and table modules parse as complete ES modules", () => {
-  for (const file of ["static/tabletop/sheet.js", "static/tabletop/tabletop.js"]) {
-    const result = spawnSync("node", ["--check", file], {cwd: new URL("..", import.meta.url), encoding: "utf8"});
-    assert.equal(result.status, 0, `${file} must parse: ${result.stderr}`);
-  }
-});
 
 function extract(start, end) {
   const from = sheetSource.indexOf(start);

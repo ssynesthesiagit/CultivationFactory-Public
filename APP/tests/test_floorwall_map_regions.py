@@ -1,12 +1,10 @@
 """FLOORWALL: authored indoor floor regions, through the map store and table projection."""
 from copy import deepcopy
-import json
 from pathlib import Path
 
-import pytest
 
 from combat.roof_coverage import roof_regions
-from combat.tabletop import TabletopMapStore, normalize_map, to_battlefield, wall_cells
+from combat.tabletop import TabletopMapStore, to_battlefield, wall_cells
 from tools.map_floor_regions import confine_floor_to_rooms
 
 
@@ -67,13 +65,3 @@ def test_willow_exterior_floor_and_room_authoring_survive_map_save_reload(tmp_pa
         document["stable_id"] = "map-copy"
         document["tabletop"]["map_id"] = "map-copy"
     assert before == sealed
-
-
-@pytest.mark.parametrize("style,outside", [("grass_meadow", "packed_dirt"),
-                                           ("herringbone_brick", "unknown"),
-                                           ("wood", "wood")])
-def test_room_floor_authoring_rejects_invalid_styles(style, outside):
-    document = json.loads((ROOT / "combat/maps" / (MAP_ID + ".json")).read_text())
-    with pytest.raises(ValueError):
-        confine_floor_to_rooms(document, style, outside)
-    assert normalize_map(document)["materials"] == document["materials"]

@@ -2,11 +2,10 @@
 
 combat/typed_reactions.py _generic_amount reads a reaction's dice through typed_amounts.effect_dice/dice_terms,
 the same reader typed actions use. Before PR66 it read only dice.count/dice.sides (CL-scaled), so a formula
-count ("PB d6") rolled nothing and a dice bonus was dropped. One accepted damage-reduction reaction, a real
+count ("PB d6") rolled nothing and a dice bonus was dropped. An accepted damage-reduction reaction, a real
 table commit and a cold reload: the committed hit is smaller by exactly the rolled amount plus the kept bonus.
 """
-import pytest
-
+from combat.typed_reactions import _generic_amount
 from tests.h1_support import script
 from tests.tabletop_support import HOLD, on_hold
 from tests.worker2_support import FOE, OWNER, fixture, reload, settle
@@ -30,11 +29,10 @@ def run_hold(monkeypatch, tmp_path, callback, **kwargs):
     return reload(tmp_path, mid)
 
 
-@pytest.mark.parametrize("case", sorted(CASES))
-def test_accepted_reaction_reduces_by_its_full_dice_terms_and_reloads(monkeypatch, tmp_path, case):
+def test_accepted_reaction_reduces_by_its_full_dice_terms_and_reloads(monkeypatch, tmp_path):
     from tests.cw2_service_support import seal
 
-    dice, faces, amount = CASES[case]
+    dice, faces, amount = CASES["formula_count"]
 
     def bundles(packets):
         packets[2]["typed_reactions"].append({"feature_id": "test:dice_guard", "block": "generic",
@@ -55,3 +53,9 @@ def test_accepted_reaction_reduces_by_its_full_dice_terms_and_reloads(monkeypatc
     assert (list(roll.dice), roll.modifier, roll.total) == (faces, 2, amount)
     committed = next(x for x in e.events if x.event_type == "DAMAGE_COMMITTED" and x.source_definition_id == "test:damage")
     assert committed.payload["hp_damage"] == INCOMING - amount
+
+    # The CL-table case needs no second fight: the same amount reader on the reloaded engine.
+    dice, faces, amount = CASES["cl_scaled_keeps_bonus"]
+    script(e, faces)
+    row = {"feature_id": "test:cl_guard", "numbers": {"pb": 3, "cl": 15}}
+    assert _generic_amount(e, e.state.actors[FOE], row, {"type": "damage_modifier", **dice}) == amount

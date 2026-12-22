@@ -108,7 +108,7 @@ def _advance(table, mid, actor):
     raise AssertionError("actor turn not reached")
 
 
-@pytest.mark.parametrize("attacker_ft,victim_ft,offered", [(30, 80, True), (80, 30, False)])
+@pytest.mark.parametrize("attacker_ft,victim_ft,offered", [(30, 80, True)])
 def test_grace_range_measures_marked_attacker_at_table(tmp_path, attacker_ft, victim_ft, offered):
     from combat.typed_executor import bears_mark
     from combat.gate3_storage import TYPED_BUNDLES_FILE

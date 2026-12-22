@@ -100,7 +100,6 @@ def perform(combat, mid, predicate):
     candidate = next(candidate for candidate in session.engine.legal_candidates() if predicate(candidate))
     before = session.engine.state.state_version
     result = combat.submit_intent(mid, _payload(candidate), [], None, session=session)
-    assert "preview_divergence" not in result
     assert session.engine.state.state_version > before
     return session, candidate
 
@@ -151,7 +150,6 @@ def route(combat, table, mid, points, *, mode="walk", answer=None):
         answers.append(answer(result["reaction"]))
     assert result["status"] == "COMMITTED", {
         "status": result.get("status"), "reaction": result.get("reaction")}
-    assert "divergence_diagnostic" not in result
     return candidate
 
 def cold(combat, tmp_path, mid):

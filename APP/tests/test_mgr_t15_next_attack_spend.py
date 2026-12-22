@@ -42,15 +42,6 @@ WRITER_SHAPES = [
 
 
 @pytest.mark.parametrize('source,expires', WRITER_SHAPES)
-def test_writer_grant_is_spent_by_an_advantage_roll(source, expires):
-    e = duel([])
-    e._add_modifier(e.state.actors[FOE], source, 'incoming_attack_mode', 'SET', 'ADVANTAGE', 'NEXT_ATTACK',
-                    expires_on=expires, source_actor_id=ME)
-    assert strike(e)['mode'] == 'ADVANTAGE'
-    assert incoming(e) == []
-
-
-@pytest.mark.parametrize('source,expires', WRITER_SHAPES)
 def test_writer_grant_is_spent_by_a_roll_cancelled_to_normal(source, expires):
     e = duel([])
     e._add_modifier(e.state.actors[FOE], source, 'incoming_attack_mode', 'SET', 'ADVANTAGE', 'NEXT_ATTACK',

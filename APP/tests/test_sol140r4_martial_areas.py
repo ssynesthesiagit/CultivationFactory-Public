@@ -54,7 +54,7 @@ def test_martial_policy_bounds_creature_wide_payload_and_preserves_benefits_and_
     assert _declared_subjects(ctx, effects[2]['on_fail'][0], harmful=True) == [user]
 
 
-@pytest.mark.parametrize('call', [None, 'enemies', 'everyone'])
+@pytest.mark.parametrize('call', [None, 'everyone'])
 def test_army_field_owner_default_and_flip_commit_reload_replay(tmp_path, monkeypatch, call):
     path = tmp_path / 'owner-area-rulings.json'
     path.write_text(json.dumps({'abilities': {} if call is None else {
@@ -81,37 +81,16 @@ def test_army_field_owner_default_and_flip_commit_reload_replay(tmp_path, monkey
     # Owner's everyone ruling includes allies, but an emitted cone can never
     # hit its caster (owner addendum 2026-10-14), regardless of wording/ruling.
     assert saves == ({ALLY, RIGHT} if call == 'everyone' else {RIGHT})
+    if call is None:
+        # Bible 57_sabers.md:78: 20-ft cone, Dex save, 5d8 Slashing half on save.
+        bundle = compile_character(sheet([ARMY]), actor_id='user')
+        typed = next(a['parameters']['typed'] for a in bundle['action_catalog'] if ARMY in a['source_definition_id'])
+        assert typed['area']['shape'] == 'cone' and typed['area']['size_ft'] == 20
+        assert any(r.expression.startswith('5d8') for r in loaded.engine.rolls)
     assert loaded.engine.state.actors[LEFT].current_hp == caster_hp
     assert not any(e.event_type == 'DAMAGE_COMMITTED' and LEFT in e.target_ids
                    and ARMY in (e.source_definition_id or '') for e in loaded.engine.events)
     assert loaded.verify()['status'] == loaded.mechanical.replay()['status'] == 'PASS'
-
-
-def test_army_field_cone_is_twenty_feet_and_rolls_five_d8(tmp_path, monkeypatch):
-    # Bible 57_sabers.md:78: 20-ft cone, Dex save, 5d8 Slashing half on save. The compiled
-    # cone the commit aims with is 20 ft, and the committed field rolls the printed 5d8
-    # against the enemy in it (full on a failed save, the same roll halved on a success).
-    path = tmp_path / 'owner-area-rulings.json'
-    path.write_text(json.dumps({'abilities': {}}))
-    monkeypatch.setattr(area_recipient_rules, 'OVERRIDES', path)
-    bundle = compile_character(sheet([ARMY]), actor_id='user')
-    typed = next(a['parameters']['typed'] for a in bundle['action_catalog'] if ARMY in a['source_definition_id'])
-    assert typed['area']['shape'] == 'cone' and typed['area']['size_ft'] == 20
-    combat, table, mid = table_fight(tmp_path / 'fight', [ARMY], ally_talents=[],
-        starts={'team1': [[3, 4], [5, 4]], 'team2': [[4, 4]]})
-    result, option = _commit_area_action(table, mid, 'Army-Line Chopping Field', {'x': 5, 'y': 4})
-    answers = []
-    for _ in range(16):
-        if result['status'] == 'COMMITTED':
-            break
-        assert result['status'] == 'REACTION_REQUIRED', result
-        answers.append({**result['reaction']['context'], 'selection': 'DECLINE'})
-        state = table.state(mid)
-        result = table.act(mid, option['candidate_id'], state['menu']['decision_id'],
-            state['menu']['state_version'], state['last_sequence'], answers)
-    assert result['status'] == 'COMMITTED', result
-    loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
-    assert any(r.expression.startswith('5d8') for r in loaded.engine.rolls)
 
 
 def test_owner_flip_is_read_after_compile_without_service_restart(tmp_path, monkeypatch):
@@ -155,7 +134,7 @@ def test_everyone_override_replaces_compiled_enemy_payload_scope(tmp_path, monke
     assert _declared_subjects(ctx, effect, harmful=True) == [user, ally, enemy]
 
 
-@pytest.mark.parametrize('call', [None, 'everyone'])
+@pytest.mark.parametrize('call', [None])
 def test_chain_web_delayed_harm_default_and_owner_flip_after_reload(tmp_path, monkeypatch, call):
     from tests.lock2_support import act
     ability = 'tianxia.talent.chains.chain_prison_chain_web_prison#chain_web'

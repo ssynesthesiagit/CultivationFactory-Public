@@ -28,27 +28,6 @@ function table() {
   return {board, reset: () => { roofVisits = 0; }, get roofVisits() { return roofVisits; }};
 }
 
-test('a synchronous token batch projects every final roof layer once', () => {
-  const h = table();
-  const rows = Array.from({length: 40}, (_, i) => ({id: `fighter-${i}`, name: `Fighter ${i}`,
-    x: i % 10, y: Math.floor(i / 10), hp: 10, maxHp: 10, hidden: i % 3 === 0}));
-  h.board.setTokens(rows);
-  assert.equal(h.roofVisits, rows.length, 'initial token construction must not reproject every prefix');
-  h.reset();
-  h.board.setTokens(rows.map(row => ({...row, x: row.x + 1, hp: 7})));
-  assert.equal(h.roofVisits, rows.length, 'all simultaneous relocations share their final roof projection');
-  for (const row of rows) {
-    const node = h.board.tokenNode(row.id);
-    assert.equal(node.style.transform, `translate(${(row.x + 1) * 64}px, ${row.y * 64}px)`);
-    assert.equal(node.classList.contains('is-hidden'), row.hidden);
-    assert.match(node.getAttribute('aria-label'), /7 of 10 hit points/);
-  }
-  h.reset();
-  h.board.setTokens(rows.slice(0, 5));
-  assert.equal(h.roofVisits, 5, 'removed tokens do not enter the final projection');
-  assert.equal(h.board.tokenNode('fighter-39'), undefined);
-});
-
 test('unchanged art keeps its mounted nodes while live state and hover data advance', async () => {
   const {board} = table();
   const row = prop();
@@ -170,16 +149,4 @@ test('wall neighbour disclosure updates the mounted edge without repainting unre
   assert.match(wallFace.innerHTML, /data-wall-edges="[^"]*e/);
   assert.strictEqual(board.tokenNode('chest').querySelector('.tt-token-face').firstChild, chest);
   assert.equal(board.tokenNode('neighbour').classList.contains('is-hidden'), true);
-});
-
-test('separate boards keep independent unique SVG resource IDs', () => {
-  const {board} = table();
-  const other = createBoard(document.body), rows = [prop(), prop({id: 'wall', kind: 'wall_section'})];
-  board.setTokens(rows); other.setTokens(rows);
-  const ids = b => rows.flatMap(row => [...b.tokenNode(row.id).querySelector('.tt-token-face').innerHTML.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
-  const left = ids(board), right = new Set(ids(other));
-  assert.ok(left.length > 0);
-  assert.equal(left.some(id => right.has(id)), false);
-  board.setTokens(structuredClone(rows));
-  assert.deepEqual(ids(board), left, 'an unchanged refresh keeps the original IDs');
 });

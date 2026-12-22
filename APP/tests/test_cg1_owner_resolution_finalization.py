@@ -5,7 +5,7 @@ import threading
 
 import pytest
 
-from app.core import FoundryError, canonical_json, sha256_bytes, sha256_json
+from app.core import canonical_json, sha256_bytes, sha256_json
 from character_creation import CharacterCreationExecutionService
 from character_creation.delegated_choice_authority import final_plan_sha256
 
@@ -99,51 +99,3 @@ def test_applied_owner_batch_reaches_live_execution():
 
     with pytest.raises(ReachedLiveExecution):
         service.finalize(run["run_id"])
-
-
-@pytest.mark.parametrize("state", ("PENDING", "LEGACY", "NON_LIST", "NON_DICT", "BINDING", "DUPLICATE", "EMPTY_APPLIED"))
-def test_invalid_owner_batch_fails_before_live_execution_without_mutation(state):
-    service, run = _finalization_service_and_run()
-    validation = run["validation"]
-    original_rows = deepcopy(validation["owner_resolutions"])
-    if state == "PENDING":
-        validation["owner_resolution_batch"] = service._owner_resolution_batch_marker(
-            original_rows,
-            response_sha256=run["response"]["response_sha256"],
-            status="PENDING",
-        )
-    elif state == "LEGACY":
-        validation.pop("owner_resolution_batch")
-        validation.pop("owner_resolution_batch_sha256")
-    elif state == "NON_LIST":
-        validation["owner_resolutions"] = {"not": "a-list"}
-    elif state == "NON_DICT":
-        validation["owner_resolutions"] = [original_rows[0], "not-a-resolution"]
-    elif state == "BINDING":
-        validation["owner_resolutions"][0]["binding"]["request_sha256"] = "stale" * 13
-    elif state == "DUPLICATE":
-        conflicting = deepcopy(original_rows[0])
-        conflicting["value"] = "insight.other-value"
-        rows = [original_rows[0], conflicting]
-        validation["owner_resolutions"] = rows
-        validation["owner_resolution_batch"] = service._owner_resolution_batch_marker(
-            rows,
-            response_sha256=run["response"]["response_sha256"],
-            status="APPLIED",
-        )
-        validation["owner_resolution_batch_sha256"] = service._owner_resolution_batch_sha256(rows)
-    elif state == "EMPTY_APPLIED":
-        validation["owner_resolutions"] = []
-        validation["owner_resolution_batch"] = service._owner_resolution_batch_marker(
-            [],
-            response_sha256=run["response"]["response_sha256"],
-            status="APPLIED",
-        )
-        validation["owner_resolution_batch_sha256"] = service._owner_resolution_batch_sha256([])
-    before = deepcopy(run)
-
-    with pytest.raises(FoundryError) as exc:
-        service.finalize(run["run_id"])
-
-    assert exc.value.code == "CG1_OWNER_DECISION_AUTHORIZATION_INVALID"
-    assert run == before

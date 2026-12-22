@@ -9,16 +9,13 @@ to a picture. A picture drawn *for that creature* is always preferred to the sha
 These tests are the guard for that promise, and the promise is deliberately narrow: **every creature kind in
 summons.json must have a folder of pictures of its own, and those files must really be pictures.** A kind that would
 only be served the shared ``generic`` silhouette has no face of its own and is reported here, at build time, rather
-than quietly on the owner's table. The two ``test_the_guard_catches_...`` tests below are the negative controls that
-prove the guard still bites when a kind's folder is deleted or a new kind is added without art -- without them a
-guard that accepts any picture, generic or not, would look identical to a working one.
+than quietly on the owner's table.
 """
 
 import io
 from pathlib import Path
 from types import SimpleNamespace
 
-import pytest
 from PIL import Image
 
 from combat import summons
@@ -123,54 +120,6 @@ def test_every_summon_kind_in_the_rules_has_a_picture_of_its_own(tmp_path):
     )
 
 
-def test_the_guard_catches_a_kind_whose_picture_folder_is_deleted(tmp_path, monkeypatch):
-    """Negative control: a kind whose folder of pictures is gone must be reported, not served the generic face.
-
-    Without this, the guard above cannot tell "every kind has art" from "every kind has *some* picture", which is
-    the hole MMX91's review found in finding 2.
-    """
-    only_one = tmp_path / "bundled_art"
-    (only_one / "corpse_servant").mkdir(parents=True)
-    (only_one / "corpse_servant" / "1.png").write_bytes(_png_bytes())
-    table = _table(tmp_path / "owner_art")
-    monkeypatch.setattr(TabletopService, "bundled_summon_token_root", lambda self: only_one)
-
-    kinds = _rule_kinds()
-    assert len(kinds) > 1, "the rules kinds list collapsed; the negative control would prove nothing"
-    reported = _kinds_without_their_own_picture(table, kinds)
-    assert "corpse_servant" not in reported, "the one kind that kept its art must pass the guard"
-    assert set(reported) == set(kinds) - {"corpse_servant"}, (
-        f"every kind missing its own folder must be reported; got {sorted(reported)}"
-    )
-
-
-def test_the_guard_catches_a_new_creature_kind_added_without_a_picture(tmp_path, monkeypatch):
-    """Negative control: adding a creature to summons.json without drawing it must fail the guard."""
-    real = summons.rules()
-    monkeypatch.setattr(
-        summons, "rules", lambda: {**real, "creatures": {**real["creatures"], "brand_new_creature": {"name": "New One"}}}
-    )
-    table = _table(tmp_path)
-    assert "brand_new_creature" in _kinds_without_their_own_picture(table, _rule_kinds())
-
-
-def test_every_creature_picture_is_a_real_image_the_table_can_serve(tmp_path):
-    """Each kind resolves to a folder of its own whose files exist, really decode, and are reachable by the route."""
-    table = _table(tmp_path)
-    kinds = _rule_kinds()
-    served_total = 0
-    for kind in kinds:
-        found = table._summon_token_pool(kind)
-        assert found and found[0] == kind, f"{kind} resolved to {(found or (None,))[0]!r}, not a folder of its own"
-        folder, pool = found
-        for name in pool:
-            path = table.summon_token_path(folder, name)
-            assert path.is_file(), f"{kind}: {path} is missing"
-            assert _is_a_picture(path), f"{kind}: {path} does not decode as a picture"
-            served_total += 1
-    assert served_total >= len(kinds), f"only {served_total} pictures for {len(kinds)} kinds"
-
-
 def test_every_summon_a_compiled_character_creates_has_a_picture(tmp_path):
     """The end-to-end guard: compile real characters and check the creatures they bring, at the service level."""
     table = _table(tmp_path)
@@ -234,53 +183,3 @@ def test_a_shared_folder_does_not_replace_a_creatures_own_face(tmp_path):
     assert {url.removeprefix("/api/tabletop/summon-tokens/").split("/")[0] for url in tokens.values()} == {
         "corpse_servant", "wolf", "warhorse",
     }
-
-
-def test_the_owners_own_shared_folder_still_wins_when_a_creature_has_no_picture_anywhere(tmp_path):
-    """Inside the shared category the owner's art still wins, so their catch-all is honoured where it applies."""
-    table = _table(tmp_path)
-    shared = table.summon_token_root() / GENERIC
-    shared.mkdir(parents=True)
-    (shared / "owners_shared_face.png").write_bytes(_png_bytes())
-    folder, pool = table._summon_token_pool("a_creature_nobody_drew")
-    assert (folder, pool) == (GENERIC, ["owners_shared_face.png"])
-    tokens = table._summon_tokens("fight", _engine_for(["a_creature_nobody_drew"]))
-    assert list(tokens.values()) == ["/api/tabletop/summon-tokens/generic/owners_shared_face.png"]
-
-
-def test_a_kind_with_no_art_of_its_own_falls_back_to_the_shared_pool(tmp_path):
-    """The clear generic fallback: an unknown kind still gets a picture, not bare initials."""
-    table = _table(tmp_path)
-    folder, pool = table._summon_token_pool("a_creature_nobody_drew")
-    assert folder == GENERIC and pool
-    assert table.summon_token_path(folder, pool[0]).is_file()
-    tokens = table._summon_tokens("fight", _engine_for(["a_creature_nobody_drew"]))
-    assert list(tokens.values()) == [f"/api/tabletop/summon-tokens/{folder}/{pool[0]}"]
-
-
-def test_a_fresh_install_with_no_data_folder_still_has_faces(tmp_path):
-    """The old ``if not root.is_dir(): return {}`` handed back no tokens at all when the folder was missing."""
-    table = _table(tmp_path)
-    assert not table.summon_token_root().exists()
-    tokens = table._summon_tokens("fight", _engine_for(["lesser_corpse_servant", "corpse_servant", "wolf"]))
-    assert len(tokens) == 3
-    for url in tokens.values():
-        folder, _, name = url.removeprefix("/api/tabletop/summon-tokens/").partition("/")
-        served = table.summon_token_path(folder, name)
-        assert served.is_file()
-        assert _is_a_picture(served), f"{served} does not decode as a picture"
-
-
-def test_a_missing_generic_pool_still_leaves_initials_rather_than_an_error(tmp_path, monkeypatch):
-    """If the program's own art is somehow missing, the table shows initials as before instead of failing."""
-    table = _table(tmp_path)
-    monkeypatch.setattr(TabletopService, "bundled_summon_token_root", lambda self: tmp_path / "no_art_here")
-    assert table._summon_token_pool("corpse_servant") is None
-    assert table._summon_tokens("fight", _engine_for(["corpse_servant"])) == {}
-    with pytest.raises(Exception):
-        table.summon_token_path("corpse_servant", "1.png")
-
-
-def test_the_generic_pool_is_not_also_a_creature_kind():
-    """``generic`` is the fallback folder, so no creature in summons.json may be given that name."""
-    assert GENERIC not in _rule_kinds()

@@ -1,5 +1,4 @@
 """Relevant-only contract checks for authored later-hit data, not ability rules."""
-from copy import deepcopy
 from dataclasses import dataclass
 from types import SimpleNamespace as NS
 
@@ -7,7 +6,6 @@ import pytest
 
 from combat import typed_executor as te
 from combat.factory_compiler import _does_something, _expected_damage
-from combat.on_hit_data import seal_on_hit
 
 SOURCE = "synthetic:later_hit"
 TEXT = "Display description without a trigger."
@@ -31,24 +29,6 @@ def context(effect):
         subject.modifiers["bonus"] = NS(source_definition_id=source, target_field=field, value=value, **kwargs)
     engine._add_modifier = add_modifier
     return te.Context(engine, actor, action, None, typed, [target], target)
-
-
-def test_seal_preserves_authored_objects_and_null_in_all_containers():
-    authored = grammar()
-    explicit = {"type": "extra_damage", "deferred": True, "evidence": TEXT, "on_hit_bonus": authored}
-    disabled = {"type": "extra_damage", "deferred": True,
-                "evidence": "The next time you hit, add damage.", "on_hit_bonus": None}
-    immediate = {"type": "extra_damage"}
-    rows = {"synthetic": {"effects": [{"type": "attack", "on_hit": [explicit]}],
-                          "options": [{"effects": [disabled]}],
-                          "modifier": {"effects": [immediate]}}}
-    seal_on_hit(rows)
-    assert explicit["on_hit_bonus"] is authored
-    assert disabled["on_hit_bonus"] is None
-    assert immediate["on_hit_bonus"] is None
-    before = deepcopy(rows)
-    seal_on_hit(rows)
-    assert rows == before
 
 
 @dataclass

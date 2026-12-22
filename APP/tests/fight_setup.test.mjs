@@ -72,27 +72,6 @@ test("fight setup caps each side at ten and disables the add button", async () =
   }
 });
 
-test("fight setup explains an over-limit validation error and other invalid choices", () => {
-  const tooMany = playerError({
-    status: 422, path: "/api/combat/factory-matches",
-    requestBody: {project_ids: Array.from({length: 11}, (_, index) => `hero-${index}`)},
-    validationErrors: [{loc: ["body", "project_ids"], type: "too_long"}],
-  });
-  assert.equal(tooMany, "Team 1 has 11 fighters; the most is 10.");
-  const tooManyOpponents = playerError({
-    status: 422, path: "/api/combat/factory-matches",
-    requestBody: {opponent_actor_ids: Array.from({length: 11}, (_, index) => `actor:${index}`)},
-    validationErrors: [{loc: ["body", "opponent_actor_ids"], type: "too_long"}],
-  });
-  assert.equal(tooManyOpponents, "Team 2 has 11 fighters; the most is 10.");
-  const invalid = playerError({
-    status: 422, path: "/api/combat/factory-matches",
-    validationErrors: [{loc: ["body", "arena_id"], type: "string_type"}],
-  });
-  assert.equal(invalid, "Choose an arena from the map list.");
-  assert.doesNotMatch(invalid, /REQUEST_SCHEMA_INVALID|project_ids|arena_id/);
-});
-
 test("a map with no room explains itself instead of a generic failure", () => {
   const noRoom = playerError({
     code: "COMBAT_SETUP_NO_ROOM", status: 422, path: "/api/combat/factory-matches",

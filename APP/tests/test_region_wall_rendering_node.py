@@ -1,7 +1,6 @@
 """Offline wall/fog and tabletop entrypoint checks, runnable by the pytest CI queue."""
 
 from pathlib import Path
-import re
 import subprocess
 
 import pytest
@@ -38,10 +37,9 @@ CACHE_BUSTED_RESOURCES = [
 ]
 
 
-@pytest.mark.parametrize("test_file", NODE_TESTS)
-def test_region_wall_rendering_node(test_file):
+def test_region_wall_rendering_node():
     result = subprocess.run(
-        ["node", "--test", "--test-isolation=none", test_file],
+        ["node", "--test", *NODE_TESTS],
         cwd=APP,
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
@@ -55,18 +53,4 @@ def test_region_wall_rendering_node(test_file):
         error_at = next((i for i, line in enumerate(lines)
                          if "Error [" in line or "Error:" in line or "error:" in line), 0)
         cause = " ".join(line.strip() for line in lines[error_at:error_at + 5])
-        pytest.fail(f"{test_file}: {cause}\n{result.stdout}")
-
-
-def test_cache_busted_node_resources_available():
-    for resource in CACHE_BUSTED_RESOURCES:
-        assert (APP / resource).is_file(), resource
-
-
-def test_tabletop_entrypoint_and_board_cache_versions_match():
-    html = (APP / "static/tabletop/tabletop.html").read_text()
-    script = (APP / "static/tabletop/tabletop.js").read_text()
-    entry = re.findall(r'src="/static/tabletop/tabletop\.js\?v=([^"&]+)"', html)
-    board = re.findall(r'from "\./board\.js\?v=([^"&]+)"', script)
-    assert len(entry) == len(board) == 1
-    assert entry == board, "The page and merged board must refresh together"
+        pytest.fail(f"{cause}\n{result.stdout}")

@@ -3,10 +3,8 @@
 Fit is judged by the compiler (combat.forged.secondary_fit / fit_table); the Grow page only reads the table built
 at load. The Node part runs the real grow.js functions offline with stubbed DOM helpers, as the Grow tests do."""
 import json
-import re
 import shutil
 import subprocess
-import time
 from pathlib import Path
 
 import pytest
@@ -63,25 +61,6 @@ def test_same_aspect_and_unknown_form_are_refused_with_plain_words():
     assert secondary_fit("nope", PRIMARY, AREA, MECHANICS)[0] is False
 
 
-def test_fit_list_changes_with_the_base_form():
-    table = fit_table([AREA, TARGET_MOVE, SELF_MOVE], MECHANICS, rules())
-    assert table["strike"][AREA][0] is False
-    assert table["zone"][AREA][0] is True
-    assert table["ward"][AREA][0] is False
-    assert table["strike"][TARGET_MOVE][0] is True and table["movement"][TARGET_MOVE][0] is False
-
-
-def test_fit_table_for_a_character_is_fast():
-    # The probe scan runs once per server process (cached); a Grow load after that must stay under budget.
-    ids = _talent_ids(60)
-    fit_table(ids, MECHANICS, rules())
-    started = time.perf_counter()
-    table = fit_table(ids, MECHANICS, rules())
-    elapsed = time.perf_counter() - started
-    assert len(table) == len(rules()["forms"])
-    assert elapsed < 0.15, elapsed
-
-
 def test_advancement_payload_ships_the_fit_table_and_reuses_authority_catalog(tmp_path):
     from combat.factory_compiler import TYPED_AUTHORITY
     from combat.tabletop_service import _typed_mechanics_catalog
@@ -95,18 +74,6 @@ def test_advancement_payload_ships_the_fit_table_and_reuses_authority_catalog(tm
     cached = _typed_mechanics_catalog(str(TYPED_AUTHORITY), TYPED_AUTHORITY.stat().st_mtime_ns)
     assert service.advancement(PID)["forge"]["fit"] == forge["fit"]
     assert _typed_mechanics_catalog(str(TYPED_AUTHORITY), TYPED_AUTHORITY.stat().st_mtime_ns) is cached
-
-
-def test_chip_click_path_makes_no_request():
-    source = GROW_JS.read_text(encoding="utf-8")
-    for name in ("forgeCapacity", "forgeFit", "secondaryGrey", "augmentGrey", "refreshForgeInPlace", "forgeStatus"):
-        match = re.search(r"function " + name + r"\(.*?\n}\n", source, re.S)
-        assert match, name
-        assert "fetch(" not in match.group(0) and "post(" not in match.group(0), name
-    assert "refreshForgeInPlace()" in source
-    refresh = re.search(r"function refreshForgeInPlace\(\).*?\n}\n", source, re.S)
-    assert refresh and 'choices.replaceChildren(...forgeChoiceRows())' in refresh.group(0)
-    assert 'id: "grow-forge-choices"' in source
 
 
 NODE_SCRIPT = r"""

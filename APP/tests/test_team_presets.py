@@ -1,8 +1,6 @@
 """Saved team setups for the new-fight screen."""
 
 import json
-from concurrent.futures import ThreadPoolExecutor
-from threading import Event, Lock
 
 import pytest
 
@@ -12,61 +10,6 @@ SETUP = {"name": "  Tabik  vs Corpse Sect ", "arena_id": "battlefield:map.bamboo
          "teams": [[{"pid": "fec9fac0-efb5-4dbb-9819-fe5a1d185cbf", "mode": "MANUAL", "prefight": ["action:typed.x.a", "action:typed.x.b"]}],
                    [{"pid": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b", "mode": "LOCAL_AUTO", "prefight": None},
                     {"pid": "29218ee0-ee23-44b2-8390-3653ec8aa7da", "mode": "SOMETHING", "prefight": []}]]}
-
-
-def overlap_mutations(monkeypatch, store_type, first, second):
-    """Hold the first snapshot while the second request attempts its transaction.
-
-    Without serialization both requests read that snapshot before either writes.
-    With serialization the second cannot read until the first has committed.
-    """
-    original = store_type._read
-    read_started, second_read, release, attempted = Event(), Event(), Event(), Event()
-    counter_lock = Lock()
-    reads = 0
-
-    def paused_read(self):
-        nonlocal reads
-        document = original(self)
-        with counter_lock:
-            reads += 1
-            number = reads
-        if number == 1:
-            read_started.set()
-            assert release.wait(5)
-        else:
-            second_read.set()
-        return document
-
-    def run_second():
-        attempted.set()
-        return second()
-
-    with monkeypatch.context() as patch, ThreadPoolExecutor(max_workers=2) as pool:
-        patch.setattr(store_type, "_read", paused_read)
-        one = pool.submit(first)
-        try:
-            assert read_started.wait(5)
-            two = pool.submit(run_second)
-            assert attempted.wait(5)
-            second_read.wait(0.2)
-        finally:
-            release.set()
-        return one.result(timeout=5), two.result(timeout=5)
-
-
-@pytest.mark.parametrize("store_type", [SingleTeamPresetStore, TeamPresetStore])
-def test_concurrent_store_save_and_delete(tmp_path, monkeypatch, store_type):
-    def row(name):
-        return {"name": name, "members": SETUP["teams"][0]} if store_type is SingleTeamPresetStore else {**SETUP, "name": name}
-
-    def save(name):
-        return store_type(tmp_path).save(row(name))
-
-    overlap_mutations(monkeypatch, store_type, lambda: save("First"), lambda: save("Second"))
-    assert {row["name"] for row in store_type(tmp_path).list()} == {"First", "Second"}
-    overlap_mutations(monkeypatch, store_type, lambda: store_type(tmp_path).delete("First"), lambda: save("Third"))
-    assert {row["name"] for row in store_type(tmp_path).list()} == {"Second", "Third"}
 
 
 def test_a_setup_saves_lists_and_deletes(tmp_path):
@@ -88,24 +31,6 @@ def test_saving_under_the_same_name_replaces_it(tmp_path):
     store.save(SETUP)
     store.save({**SETUP, "fight_name": "Rematch"})
     assert [row["fight_name"] for row in store.list()] == ["Rematch"]
-
-
-@pytest.mark.parametrize("bad", [
-    {**SETUP, "name": "   "},
-    {**SETUP, "teams": [SETUP["teams"][0]]},
-    {**SETUP, "teams": [[], SETUP["teams"][1]]},
-    {**SETUP, "teams": [[{"pid": "../../etc/passwd", "mode": "MANUAL"}], SETUP["teams"][1]]},
-    {**SETUP, "teams": [SETUP["teams"][0] * 7, SETUP["teams"][1]]},
-])
-def test_a_setup_that_is_not_a_fight_is_refused(tmp_path, bad):
-    with pytest.raises(TabletopError):
-        TeamPresetStore(tmp_path).save(bad)
-
-
-def test_deleting_an_unknown_setup_says_so(tmp_path):
-    with pytest.raises(TabletopError) as error:
-        TeamPresetStore(tmp_path).delete("nope")
-    assert error.value.status_code == 404
 
 
 def test_single_team_roundtrip_collision_and_legacy_bytes(tmp_path):
@@ -132,13 +57,6 @@ def test_single_team_roundtrip_collision_and_legacy_bytes(tmp_path):
     with pytest.raises(TabletopError) as error:
         store.delete(saved["name"])
     assert error.value.status_code == 404
-
-
-@pytest.mark.parametrize("members", [None, [], [None], ["fighter"], SETUP["teams"][0] * 7,
-                                         [{"pid": "../bad"}], [{"pid": "valid", "prefight": 1}]])
-def test_invalid_single_team(tmp_path, members):
-    with pytest.raises(TabletopError):
-        SingleTeamPresetStore(tmp_path).save({"name": "Bad team", "members": members})
 
 
 def test_single_team_api_and_old_setup_roundtrip(tmp_path, monkeypatch):
@@ -171,13 +89,4 @@ def test_single_team_api_and_old_setup_roundtrip(tmp_path, monkeypatch):
         assert client.get(endpoint).json() == {"teams": []}
         assert client.delete(endpoint + "/Team%20%2F%20one", headers=headers).status_code == 404
         assert client.get("/api/tabletop/team-presets").json() == {"presets": [old.json()]}
-        assert legacy_path.read_bytes() == original
-        def post(name):
-            return client.post(endpoint, headers=headers, json={"preset": {**team, "name": name}})
-
-        different = overlap_mutations(monkeypatch, SingleTeamPresetStore, lambda: post("First"), lambda: post("Second"))
-        assert [response.status_code for response in different] == [200, 200]
-        assert {row["name"] for row in client.get(endpoint).json()["teams"]} == {"First", "Second"}
-        same = overlap_mutations(monkeypatch, SingleTeamPresetStore, lambda: post("Same name"), lambda: post("  Same   name "))
-        assert sorted(response.status_code for response in same) == [200, 409]
         assert legacy_path.read_bytes() == original

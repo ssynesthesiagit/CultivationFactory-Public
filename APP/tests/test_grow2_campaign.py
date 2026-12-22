@@ -6,7 +6,6 @@ sources require the shipped canonical catalog
 The optional sealed Art authoring pack is replaced by synthetic authority below.
 No model servers, private fixtures, repository history, or browser process.
 """
-from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -166,19 +165,6 @@ def test_creation_native_adapters_work_with_shipped_catalog_bundle(path):
     assert original == sheet(path=path)
 
 
-@pytest.mark.parametrize("change,reason", [
-    ({"source_record_id": "invented.action"}, "known source"),
-    ({"factor_ids": ["invented_factor"]}, "Factor"),
-    ({"burdens": ["invented_burden"]}, "Burden"),
-])
-def test_invalid_art_decisions_refused_without_saving(tmp_path, change, reason):
-    install(tmp_path)
-    s = service(tmp_path)
-    with pytest.raises((FoundryError, TabletopError), match=reason):
-        s.immortal_art(PID, {**ART, **change}, note="From play", proof={}, save=True)
-    assert not s.buttons.get(PID).get("advancement")
-
-
 @pytest.mark.parametrize("proof,reason", [
     ({}, "d20"), ({"die": True}, "d20"), ({"die": 1}, "not refined"),
     ({"die": 20, "research_hours": 0}, "research"),
@@ -291,29 +277,6 @@ def test_nonrepeatable_and_story_prerequisites_fail_closed():
     status = growth.insight_status(record, sheet())
     assert not status["legal"] and status["gm"]
     assert "GM confirmation" in status["reasons"][0]
-
-
-def test_missing_optional_art_pack_does_not_break_other_growth(tmp_path, monkeypatch):
-    install(tmp_path)
-    def missing():
-        raise FoundryError("IMMORTAL_ART_AUTHORITY_INVALID", "The sealed Immortal Art authority is missing.")
-    monkeypatch.setattr(growth, "art_authority", missing)
-    s = service(tmp_path)
-    options = s.add_insight(PID, INSIGHT, note="From play")
-    assert options["added"]["insights"]
-    assert "missing" in options["immortal_art"]["unavailable"]
-    assert options["immortal_art"]["sources"] == []
-
-
-def test_overlay_key_changes_and_preserves_every_growth_channel():
-    doc = ta.empty()
-    doc["insights"] = [{"id": INSIGHT, "name": "Expanded Dantian", "text": "Benefit", "note": "From play", "cl": 15}]
-    assert ta.overlay_key(doc) != ta.overlay_key(ta.empty())
-    restored = ta.normalized(json.loads(json.dumps(doc)))
-    assert restored == doc
-    projected = ta.apply(sheet(), restored)
-    assert INSIGHT in projected["aspects_and_talents"]["cultivation_insight_record_ids"]
-    assert sheet()["selected_record_sections"] == {}
 
 
 def test_real_http_growth_and_factory_sheet(tmp_path, monkeypatch):

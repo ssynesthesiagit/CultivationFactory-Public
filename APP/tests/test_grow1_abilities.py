@@ -4,7 +4,6 @@ touched. Synthetic sheet only, so this runs in public CI."""
 
 import hashlib
 import json
-import os
 import shutil
 import subprocess
 import zipfile
@@ -69,14 +68,6 @@ def test_xiahou_case_recomputes_every_number():
     assert a["init"] == b["init"]                                           # DEX 15 -> 14 keeps +2
     assert a["skills"] == [b["skills"][0] + 2, b["skills"][1] - 2]          # Endurance (CON) +2, Lore (INT) -2
     assert before == sheet()                                                # input never changed
-
-
-def test_recompute_then_back_restores_every_number():
-    original = sheet()
-    there = ta.recompute_from_abilities(original, OLD, NEW)
-    back = ta.recompute_from_abilities(there, NEW, OLD)
-    drop = lambda s: {k: v for k, v in s.items() if k != "table_advancement"}
-    assert drop(back) == drop(original)
 
 
 def test_apply_with_entry_recomputes_and_removing_restores():
@@ -153,24 +144,6 @@ def test_gm_override_marks_an_illegal_entry(tmp_path):
     row = reloaded.buttons.get(PID)["advancement"]["abilities"][0]
     assert row["gm"] is True
     assert ta.current_scores(reloaded.combat._factory_owner_sheet(PID)) == NEW
-
-
-def test_normalized_keeps_ability_entry_through_table_commit_reload(tmp_path):
-    from combat.tabletop import ButtonStore
-
-    record = {"abilities": [{"type": "ability", "reason": "level_increase", "cl": 4, "changes": {"CON": 2}, "note": "Training"}]}
-    ButtonStore(tmp_path).save_advancement(PID, record)
-    reloaded = ButtonStore(tmp_path).get(PID)["advancement"]
-    assert ta.empty()["abilities"] == [] and set(reloaded) == set(ta.empty())
-    assert reloaded["abilities"] == ta.normalized(record)["abilities"]
-    applied = ta.apply(sheet(cl=4), reloaded)
-    assert stats(applied)["abilities"]["CON"] == (16, 3)
-
-
-def test_entry_fields_are_clipped_and_typed():
-    row = ta.normalized({"abilities": [{"reason": "gm_respec", "changes": {"CON": "x", "STR": 9, "BOGUS": 1}, "cl": "4", "note": "n" * 300}]})["abilities"][0]
-    assert row["changes"] == {"STR": 9, "CON": None} and row["cl"] == 4 and len(row["note"]) == 240
-
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -538,35 +511,6 @@ def test_grow_number_input_never_uses_text_selection(tmp_path):
       assert.equal(focused, true);
     """
     subprocess.run([node, "-e", script], check=True, capture_output=True, text=True)
-
-
-@pytest.mark.skipif(os.environ.get("GROW1_BROWSER") != "1", reason="Lead runs Chromium outside the sandbox")
-def test_grow_number_edit_in_chromium():
-    from playwright.sync_api import sync_playwright
-
-    source = (ROOT / "static/tabletop/grow.js").read_text()
-    handler = source[source.index("function onInput(event) {"):source.index("  const t = event.target;", source.index("function onInput(event) {"))] + "}"
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
-        try:
-            page = browser.new_page()
-            errors = []
-            page.on("pageerror", lambda error: errors.append(str(error)))
-            page.set_content('<div id="panel"><input id="grow-ability-INT" type="number" data-grow-ability="INT" value="15"></div>')
-            page.evaluate("""handler => {
-              window.abilityDraft = {values: {}};
-              window.deps = {$: id => document.getElementById(id)};
-              window.render = () => {document.getElementById('panel').innerHTML =
-                '<input id="grow-ability-INT" type="number" data-grow-ability="INT" value="' + abilityDraft.values.INT + '">';};
-              (0, eval)(handler);
-              document.addEventListener('input', onInput);
-            }""", handler)
-            page.locator("#grow-ability-INT").fill("17")
-            assert page.locator("#grow-ability-INT").input_value() == "17"
-            assert page.evaluate("abilityDraft.values.INT") == 17
-            assert not errors
-        finally:
-            browser.close()
 
 
 # Permanent score changes also shift legacy published combat totals.

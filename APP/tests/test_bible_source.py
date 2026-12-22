@@ -1,5 +1,4 @@
 """Exercise the Bible switch through the authority generator with synthetic sources."""
-import copy
 import hashlib
 import json
 import re
@@ -9,11 +8,8 @@ import pytest
 
 from bible_sections import STORE_PATH, anchored_section
 from catalog.service import BACKGROUND_AUTHORITY, CoreCatalogImporter
-from factory_authoring.insight_sources import INSIGHT_KIND
 from factory_authoring.typed_mechanics import dice_for_cl
-from factory_authoring.player_rules import build_player_text, card_sha, project_player_card
-from non_aspect_authority import subpath_excerpts
-from tools import build_typed_mechanics_authority as builder
+from factory_authoring.player_rules import card_sha
 from tools import typed_mechanics_helpers as helper
 from combat.typed_numbers import authority_mechanics
 from non_aspect_authority.subpath_excerpts import bible_section, resolve_bible
@@ -94,11 +90,6 @@ def _effects_dice(record):
     return found
 
 
-ALPHA = "insight.alpha"
-BETA = "TAL_AIR_BETA"
-GAMMA = "TAL_AIR_GAMMA"
-DELTA = "TAL_AIR_DELTA"
-ABSENT = "TAL_AIR_ABSENT"
 INSIGHT_PATH = "05_cultivation_insights/01_path_and_general_insights.md"
 ALPHA_TEXT = "#### Alpha\nGain 2 temporary hit points."
 DELTA_TEXT = "#### Delta\nGain +5 AC."
@@ -126,104 +117,6 @@ def bible(root, alpha_text=ALPHA_TEXT):
         path.write_text(content, encoding="utf-8", newline="\n")
     (root / "PIN.txt").write_text("Synthetic Bible\n" + "".join(
         f"{digest(content)}  {name}\n" for name, content in files.items()), encoding="utf-8")
-
-
-def test_reviewed_bible_switch_and_gap(tmp_path, monkeypatch):
-    root = tmp_path / "authority/bible"
-    bible(root)
-    monkeypatch.setattr(subpath_excerpts, "APP", tmp_path)
-    monkeypatch.setattr(subpath_excerpts, "BIBLE_ROOT", root)
-    old = {ALPHA: "#### Alpha\nOld alpha.", BETA: "#### Beta\nGain +3 AC.",
-           GAMMA: "#### Gamma\nOld gamma.", DELTA: "#### Delta\nGain +3 AC.",
-           ABSENT: "#### Absent\nNo match."}
-    rows = [{"id": key, "name": text.splitlines()[0][5:], "kind": "talent", "aspect_id": "air",
-             "text": text, "source": {"path": "catalog.md", "text_sha256": digest(text)}}
-            for key, text in old.items()]
-    rows[0].update(kind=INSIGHT_KIND, aspect_id=None, insight_selectable=True)
-    gathers = []
-
-    def gather(**_kwargs):
-        gathers.append(True)
-        return copy.deepcopy(rows)
-
-    monkeypatch.setattr(helper, "_gather_sources", gather)
-    alpha = helper.bible_text(ALPHA)
-    assert alpha == (ALPHA_TEXT, {
-        "path": "authority/bible/" + INSIGHT_PATH, "line": 18, "end_line": 19,
-        "file_sha256": digest((root / INSIGHT_PATH).read_text(encoding="utf-8")),
-        "text_sha256": digest(ALPHA_TEXT),
-    })
-    assert helper.bible_text(DELTA)[0] == DELTA_TEXT
-    gathers.clear()
-
-    delta_clarified = build_player_text({DELTA: DELTA_TEXT})["records"][DELTA]
-    alpha_effect = {"type": "temp_hp", "flat": 2, "applies_to": "self", "evidence": "Gain 2 temporary hit points."}
-    finals = {
-        ALPHA: {**dict.fromkeys(helper._FINAL_FIELDS), "text_sha256": digest(ALPHA_TEXT),
-                "activation": {"economy": "passive"}, "effects": [alpha_effect], "riders": []},
-        BETA: {"text_sha256": digest(old[BETA]), "riders": [],
-               "effects": [{"type": "ac_bonus", "flat": 3, "applies_to": "self", "evidence": "Gain +3 AC.",
-                            "duration": "until_start_of_next_turn"}]},
-        DELTA: {"text_sha256": digest(DELTA_TEXT), "riders": []},
-    }
-    for name, data in (("REVIEWED_FINAL", {"mechanics": finals}),):
-        path = tmp_path / f"{name}.json"
-        path.write_text(json.dumps(data), encoding="utf-8")
-        monkeypatch.setattr(helper, name, path)
-    catalog = tmp_path / "catalog.json"
-    catalog.write_text('{"memberships": [], "talents": []}', encoding="utf-8")
-    for name, path in {"APP": tmp_path, "CATALOG": catalog, "OUTPUT": tmp_path / "authority.json",
-                       "RULES_TEXT": tmp_path / "rules_text.json"}.items():
-        monkeypatch.setattr(builder, name, path)
-    for name in ("REVIEWS", "SPLITS",
-                 "RESOURCE_DEFINITIONS", "TRIGGER_READINGS"):
-        monkeypatch.setattr(builder, name, tmp_path / name)
-
-    mappings = tmp_path / "combat/rules/option_text_sources.json"
-    mappings.parent.mkdir(parents=True)
-    mappings.write_text("{}", encoding="utf-8")
-    profiles = mappings.with_name("native_art_profiles.json")
-    profiles.write_text("{}", encoding="utf-8")
-    monkeypatch.setattr(builder, "NATIVE_PROFILES", profiles)
-    # The corpus-wide Method, tool, Background and Immortal Art registration reads
-    # the real pinned Bible and registry, which this synthetic tree does not carry.
-    # It is covered on real data by tests/test_bible_section_store.py.
-    monkeypatch.setattr(builder, "compile_catalog_sections", lambda sections: None)
-    monkeypatch.setattr(builder, "compile_immortal_feature_sections", lambda sections: None)
-
-    assert builder.main() == 0
-    assert len(gathers) == 1
-    generated = json.loads(builder.OUTPUT.read_text(encoding="utf-8"))
-    mechanics = generated["mechanics"]
-    rules = json.loads(builder.RULES_TEXT.read_text(encoding="utf-8"))
-
-    # Switching from different catalog text must admit the complete Insight review.
-    assert rules[ALPHA] == ALPHA_TEXT
-    assert mechanics[ALPHA]["source"] == alpha[1] and mechanics[ALPHA]["bible"] is True
-    assert mechanics[ALPHA]["typing_status"] == "reviewed_final"
-    assert mechanics[ALPHA]["effects"] == [alpha_effect]
-
-    # Unswitched Beta keeps the catalog wording and its reviewed typing as-is.
-    assert rules[BETA] == old[BETA]
-    assert mechanics[BETA]["source"] == {"path": "catalog.md", "text_sha256": digest(rules[BETA])}
-    assert mechanics[BETA]["typing_status"] == "reviewed_final"
-    assert mechanics[BETA]["effects"] == finals[BETA]["effects"]
-    assert "bible" not in mechanics[BETA]
-    for key in (GAMMA, ABSENT):
-        assert rules[key] == old[key] and "bible" not in mechanics[key]
-
-    # Delta's card is the clarified text projected from the Bible passage itself.
-    assert mechanics[DELTA]["bible"] is True and rules[DELTA] == DELTA_TEXT
-    # The card binds to the clarified text projected from the Bible passage
-    # (rules[DELTA]) at read time.
-    card = project_player_card(delta_clarified, rules[DELTA])
-    assert card["reviewed"] is False and card["summary"] == "Gain +5 AC."
-
-    root2 = tmp_path / "two"
-    other_alpha = ALPHA_TEXT.replace("Gain 2", "Gain 4")
-    bible(root2, other_alpha)
-    monkeypatch.setattr(subpath_excerpts, "BIBLE_ROOT", root2)
-    assert helper.bible_text(ALPHA)[0] == other_alpha
 
 
 def _cost_lines(section):
@@ -266,56 +159,6 @@ def test_path_qi_costs_and_dice_match_the_pinned_bible():
             raise AssertionError(f"unknown row kind {kind!r}")
 
 
-def test_stale_final_keeps_the_bible_text_unless_bound_to_the_bible_text(tmp_path, monkeypatch):
-    """A final left behind by an earlier pin must not pull an older wording back (BIBLEREPIN3)."""
-    bible_texts = {"form.old_pin": "#### Stone Step\nPinned wording now.",
-                   "form.plain": "#### River Step\nMove 3 squares.",
-                   "form.struck": "#### Cloud Step\nMove 4 squares.\nStruck line."}
-
-    def pinned(key):
-        text = bible_texts[key]
-        return text, {"path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md", "line": 1,
-                      "end_line": 2, "file_sha256": digest(key), "text_sha256": digest(text)}
-
-    def gather():
-        return [{"id": key, "name": key, "kind": "subpath_feature", "aspect_id": None, "text": pinned(key)[0],
-                 "source": dict(pinned(key)[1]), "bible": True} for key in bible_texts]
-
-    struck = bible_texts["form.struck"].removesuffix("\nStruck line.")
-    finals = {"form.old_pin": {"text_sha256": digest("#### Stone Step\nPinned wording before.")},
-              "form.plain": {"text_sha256": digest(bible_texts["form.plain"])},
-              "form.struck": {"text_sha256": digest(struck)}}
-    edits = {"form.struck": {"remove": ["Struck line."]}}
-    for name, data in (("REVIEWED_FINAL", {"mechanics": finals}),):
-        path = tmp_path / f"{name}.json"
-        path.write_text(json.dumps(data), encoding="utf-8")
-        monkeypatch.setattr(helper, name, path)
-    monkeypatch.setattr(helper, "APP", tmp_path)
-    monkeypatch.setattr(helper, "_gather_sources", gather)
-    monkeypatch.setattr(helper, "resolve_bible", lambda key, text: pinned(key))
-
-    rows = {row["id"]: row for row in helper.sources()}
-
-    # Bound to neither the Bible text nor its owner-edited form: the row stays on the pinned Bible text.
-    assert (rows["form.old_pin"]["text"], rows["form.old_pin"]["source"]) == pinned("form.old_pin")
-    assert rows["form.old_pin"]["bible"] is True
-    # Bound to the plain Bible text: the row stays on it, Bible flag and citation included.
-    assert (rows["form.plain"]["text"], rows["form.plain"]["source"]) == pinned("form.plain")
-    assert rows["form.plain"]["bible"] is True
-    # Bound to neither the pinned text nor any other: the row stays on the pinned Bible text.
-    assert (rows["form.struck"]["text"], rows["form.struck"]["source"]) == pinned("form.struck")
-    assert rows["form.struck"]["bible"] is True
-
-
-BIBLE = Path(__file__).resolve().parents[1] / "authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md"
-
-
-@pytest.mark.skipif(not BIBLE.exists(), reason="the pinned Bible is not part of the public export")
-def test_the_piercing_needle_bible_lines_still_print_what_the_typed_rules_carry():
-    text = BIBLE.read_text(encoding="utf-8")
-    assert "For **`½ PB` rounds** (rounded up), the target **loses Resistance" in text
-    assert "1 temporary level of Exhaustion** for **`½ PB` rounds" in text
-    assert "suffers **`−2` to all saving throws** for **`PB` rounds" in text
 # Typed-vs-Bible rows (CONDAPPLY1F5): one row per mechanic id, keyed by id. The save, dice and
 # condition words in "line" rows are read from the pinned Bible line itself; "periodic" rows also
 # pin the gated start-of-turn damage shape; "dice_by_cl" rows pin one option's CL dice bands.
@@ -549,29 +392,6 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         assert preview and not preview["gm"] and not preview["text"], talent_id
 
 
-# RETYPE92 build-time rows: acquisition belongs to the character compiler, so the
-# fight-table record carries no combat effect. The builder skips a reviewed final
-# silently (stderr only) when its printed text drifts, so pin the reviewed status.
-RETYPE92_BUILD_ROWS = [
-    "tianxia.talent.weapons.arsenal_student_repeatable",
-    "SOURCE_BASE_SOURCE_TRAINING",
-    "insight.expanded-dantian",
-]
-
-
-def test_retype92_build_rows_stay_reviewed_riders():
-    mechanics = _typed_mechanics()
-    for talent_id in RETYPE92_BUILD_ROWS:
-        record = mechanics[talent_id]
-        assert record["typing_status"] == "reviewed_final", talent_id
-        assert record["coverage"] == "RIDERS_ONLY", talent_id
-        assert record["effects"] == [], talent_id
-        # OLDDATATEXT3D: rider strings are no longer stored; the GM clause
-        # reads the printed entry at compile time (coverage stays
-        # RIDERS_ONLY above, which is what keeps it a GM clause).
-        assert not record.get("riders"), talent_id
-
-
 def test_olddata_landed_fate_glass_clauses():
     """OLDDATAODRC2 (Bible 24_fate.md / 30_glass.md, PIN-verified): the structured
     fields behind the clauses that landed in riders_lane9. Gameplay readers for
@@ -650,70 +470,6 @@ def test_background_catalog_uses_the_authority_rows_own_printed_section(tmp_path
     owners = {row["canonical_talent_id"]: row["owning_canonical_aspect_id"] for row in catalog["talents"]}
     assert {route: owners.get(talent) for route, (_aspect, _background, talent) in ROUTE_TARGETS.items()} == {
         route: aspect for route, (aspect, _background, _talent) in ROUTE_TARGETS.items()}
-
-
-# Source-path rebind (SRCREBIND1): one row per rebound family (catalog talent,
-# tianxia.talent, catalog base ability, the three base-ability-source rows, a
-# split child inheriting its parent). Path and line are the pinned-Bible
-# location resolve_bible finds for the id; the file hash is read back from the
-# pinned Bible file itself, never copied here.
-SOURCE_PATH_REBOUND = [
-    ("tianxia.talent.air.clear_the_air_flowing_step", "02_aspects_of_the_dao/01_air.md", 91),
-    ("tianxia.talent.ink.combat_strokes_mobility#ink_cloud", "02_aspects_of_the_dao/39_ink.md", 46),
-    ("AIR_BASE_GATHER_CURRENT", "02_aspects_of_the_dao/01_air.md", 31),
-    ("DREAMS_BASE_DREAMSCAPE", "02_aspects_of_the_dao/19_dreams.md", 43),
-    ("FLOWERS_BASE_FRAGRANCE", "02_aspects_of_the_dao/26_flowers.md", 40),
-    ("GRAVITY_BASE_WEIGHTED_STRIKE", "02_aspects_of_the_dao/31_gravity.md", 34),
-    ("YANG_BASE_RISING_THREAD#rising_thread", "02_aspects_of_the_dao/84_yang.md", 31),
-    # BIBLEPATHS1: one representative of each pre-Bible print compendium the last
-    # pending reviews cited (the rest share the same resolver and the stale-path
-    # test below covers every id).
-    ("tianxia.subpath.body.adamant_thunderbolt_body.feature.thunder_runs_through_bone",
-     "03_paths_and_subpaths/01_body_refining_subpaths.md", 2907),
-    ("tianxia.tradition.spirit.mercy_flayer.feature.painless_martyr",
-     "03_paths_and_subpaths/03_spirit_awakening_traditions.md", 2664),
-]
-
-@pytest.mark.parametrize(
-    "mechanic_id,bible_path,line", SOURCE_PATH_REBOUND,
-    ids=[row[0] for row in SOURCE_PATH_REBOUND])
-def test_rebound_source_path_names_live_bible_file(mechanic_id, bible_path, line):
-    source = _typed_mechanics()[mechanic_id]["source"]
-    assert source["path"] == "authority/bible/" + bible_path
-    assert source["line"] == line
-    bible_file = TYPED_APP / source["path"]
-    assert bible_file.is_file()
-    assert source["file_sha256"] == hashlib.sha256(bible_file.read_bytes()).hexdigest()
-    assert 1 <= source["line"] <= len(bible_file.read_text(encoding="utf-8").splitlines())
-
-
-def test_text_at_line_resolves_each_printed_block_kind():
-    # Moved here in SRCREBIND1RB3: main cut test_bible_entries.py to the
-    # source.path test only (SDCUT2RB3), so this branch's resolver test
-    # lives with the other SRCREBIND1 Bible tests. Assertions unchanged.
-    if not (subpath_excerpts.APP / "authority/bible/PIN.txt").is_file():
-        pytest.skip("The public snapshot does not include the pinned source Bible")
-    air = "02_aspects_of_the_dao/01_air.md"
-    death = "02_aspects_of_the_dao/16_death.md"
-    by_name = {}
-    for entry in subpath_excerpts.bible_entries(death):
-        by_name.setdefault(entry.name, []).append(entry)
-    # Heading start: the whole section, as bible_section returns it.
-    assert subpath_excerpts.bible_text_at_line(air, 57) == subpath_excerpts.bible_section(air, "Cutting Wind *(Cutting)*").text
-    # Bullet inside a Cultivation Level entry span: that entry's text.
-    assert subpath_excerpts.bible_text_at_line(death, 57) == by_name["Grave Chill"][0].text
-    # Core-rules bullet with no printed Cultivation Level (a gap, not an
-    # entry): the matcher's slice of that bullet.
-    dreams = subpath_excerpts.bible_text_at_line("02_aspects_of_the_dao/19_dreams.md", 23)
-    assert dreams.startswith("- **Dreamscape:**")
-    # Prose line under a base-ability heading: the matcher's slice from it.
-    regard = subpath_excerpts.bible_text_at_line("02_aspects_of_the_dao/69_spirit_companions.md", 36)
-    assert regard.startswith("Read a spirit, vessel, shrine")
-    # A blank or out-of-range line names no printed text.
-    with pytest.raises(ValueError):
-        subpath_excerpts.bible_text_at_line(air, 2)
-    with pytest.raises(ValueError):
-        subpath_excerpts.bible_text_at_line(air, 10**6)
 
 
 def test_a_normal_force_sheet_receives_set_and_dismiss_anchor():

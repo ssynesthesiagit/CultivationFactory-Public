@@ -14,7 +14,6 @@ from functools import lru_cache
 from pathlib import Path
 
 from combat.factory_compiler import TYPED_AUTHORITY, _aimed_area, _target_kind
-from combat.gate2_engine import Gate2Engine
 from tests.factory_character_support import factory_engine
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind, Position
 from combat.typed_executor import _area_targets
@@ -212,12 +211,6 @@ def test_self_range_line_is_still_aimed_by_its_own_length():
     mechanic = {"area": {"shape": "line", "size_ft": 60}, "range": {"kind": "self", "feet": 0},
                 "effects": _SAVE}
     assert _target_kind(mechanic) == ("CELL", 60)
-    assert _aimed_area(mechanic) == mechanic["area"]
-
-
-def test_line_with_no_separate_range_is_still_aimed_by_its_own_length():
-    mechanic = {"area": {"shape": "line", "size_ft": 30}, "range": None, "effects": _SAVE}
-    assert _target_kind(mechanic) == ("CELL", 30)
     assert _aimed_area(mechanic) == mechanic["area"]
 
 

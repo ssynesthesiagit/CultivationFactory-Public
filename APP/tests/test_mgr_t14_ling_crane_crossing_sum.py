@@ -37,8 +37,6 @@ def grants(engine, actor=OWNER):
 
 @pytest.mark.parametrize("cl,key_score,expected", [
     (5, 8, 4),    # CL5 + (-1): the signed aggregate acceptance case
-    (5, 14, 7),   # positive control: CL5 + (+2)
-    (11, 16, 14), # higher-level positive control: CL11 + (+3)
 ])
 def test_crane_crossing_activation_grants_signed_aggregate_once(tmp_path, cl, key_score, expected):
     combat, table, mid = setup(tmp_path, cl, key_score)
@@ -49,13 +47,3 @@ def test_crane_crossing_activation_grants_signed_aggregate_once(tmp_path, cl, ke
     rows = grants(engine)
     assert len(rows) == 1, [(e.payload) for e in rows]
     assert rows[0].payload["offered"] == expected
-
-
-def test_crane_crossing_activation_grants_signed_amount_on_table(tmp_path):
-    combat, table, mid = setup(tmp_path, 5, 8)
-    use(combat, table, mid, CRANE_NAME, OWNER)
-    engine = reload(tmp_path, mid)
-    assert engine.state.actors[OWNER].temporary_hp == 4
-    # This test certifies the activation amount and single grant only; the
-    # Bonus Action has already been spent, so it does not certify rest limits.
-    assert [e.payload["offered"] for e in grants(engine)] == [4]

@@ -42,17 +42,6 @@ function edgeName(cell, mount) {
     : (mount.mount_line === cell[0]*100 ? 'left' : mount.mount_line === (cell[0]+1)*100 ? 'right' : 'middle');
 }
 
-// The nearest straight wall to the square's centre (the old behaviour): the mount
-// to use when only the square is known. Returns {mount_axis, mount_line} or null.
-export function wallMount(object, walls) {
-  if (!OPENING_KINDS.has(object.kind)) return null;
-  const candidates = mountLines([object.x, object.y], walls);
-  candidates.sort((a,b) => a.distance-b.distance);
-  if (!candidates.length) return null;
-  const {distance, ...mount} = candidates[0];
-  return mount;
-}
-
 // Where an opening lands when the pointer is at `point` inside square `cell`: the
 // straight wall line nearest the pointer, whether that is the square's middle, one
 // of its four edges, or another line the wall follows. Only a line with a real

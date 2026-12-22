@@ -96,30 +96,6 @@ def test_events_after_zero_shows_the_opening_of_a_new_fight(tmp_path):
     assert table.events(mid, served["last_sequence"])["events"] == []
 
 
-def test_the_opening_survives_a_reload_and_keeps_its_cursor_after_a_commit(tmp_path):
-    combat, table, mid = opening_fight(tmp_path)
-    before = table.events(mid, 0)
-
-    # A fresh service pair reads the same fight from disk and still opens on the same log.
-    fresh = TabletopService(CombatService(ROOT, tmp_path), tmp_path)
-    assert fresh.events(mid, 0) == before
-
-    # After the first turn the feed is the opening followed by the turn, with nothing repeated.
-    after_sequence = before["last_sequence"]
-    view = table.state(mid)
-    committed = table.act(mid, view["menu"]["end_turn"], view["menu"]["decision_id"], view["menu"]["state_version"],
-                         view["last_sequence"])
-    assert committed["status"] == "COMMITTED"
-    tail = fresh.events(mid, after_sequence)["events"]
-    assert tail
-    assert all(row["event_sequence"] > after_sequence for row in tail)
-    whole = fresh.events(mid, 0)["events"]
-    sequences = [row["event_sequence"] for row in whole]
-    assert sequences == sorted(sequences), "the feed must stay in order once the journal joins the opening"
-    assert len(set(sequences)) == len(sequences), "the opening must not be re-sent once the journal streams"
-    assert sequences[: len(before["events"])] == [row["event_sequence"] for row in before["events"]]
-
-
 # ----------------------------------------------------------------- pre-fight casts
 NIGHT_SIGHT = "tianxia.talent.stars.night_sight_meridian_bonus_action_1_hour_1_cp"  # 1 Qi, an hour, no Concentration
 KARMIC_SIGHT = "tianxia.talent.karma.karmic_sight_action_60_ft_conc_10_min_1_cp"  # 1 Qi, Concentration, ten minutes

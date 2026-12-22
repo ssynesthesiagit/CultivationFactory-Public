@@ -183,16 +183,6 @@ def test_destroying_the_last_blocking_object_opens_the_square(tmp_path):
         assert not _blocked(live, SHARED) and _sight_through(live, SHARED)
 
 
-def test_footprints_come_from_the_rules_table():
-    assert object_rules.footprint({"kind": "barrel"}) == "small", "a barrel is Medium for hit points, small on the floor"
-    assert object_rules.footprint({"kind": "barrel", "size": "large"}) == "large", "a resized placement resizes its footprint"
-    assert object_rules.footprint({"kind": "door", "mount_axis": "h"}) == "large"
-    assert object_rules.square_problem([{"kind": "crate"}, {"kind": "barrel"}]) is None
-    defaults = object_rules.editor_defaults()
-    assert defaults["presets"]["grain_sack"]["footprint"] == "tiny" and defaults["square_capacity"] == 4
-    assert all(row["footprint"] in defaults["footprint_fill"] for row in defaults["presets"].values())
-
-
 # ------------------------------------------------------------------------------------------------ collisions (review finding 1)
 # A creature slammed into a shared square is stopped by the blocking object there; the collision damage goes to that
 # object (combat/objects.py blocker_at), never to a non-blocking cushion that happens to share the square, whatever

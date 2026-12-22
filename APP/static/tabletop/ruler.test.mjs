@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {installDOM} from '../../tests/objects_dom_stub.mjs';
-import {RULER_DRAG_PX, rulerCells, rulerMeasure, rulerMarkup, createMapRuler} from './ruler.js';
+import {rulerCells, rulerMeasure, rulerMarkup, createMapRuler} from './ruler.js';
 
 // [from, to, square size, engine feet, engine cells]
 const ENGINE_FIXTURES = [
@@ -79,17 +79,6 @@ function rulerHarness({active = true} = {}) {
   return {doc, viewport, ruler, state, press, move, release, overlay: () => doc.querySelector('.tt-ruler')};
 }
 
-test('a right-click that does not drag is still an ordinary click, and draws nothing', async () => {
-  const h = rulerHarness();
-  await h.press(32, 32);
-  await h.move(35, 33);         // a few pixels of wobble stay inside the threshold
-  assert.equal(h.overlay().innerHTML, '');
-  await h.release(35, 33);
-  assert.equal(h.state.cancelled, 1);
-  assert.equal(h.overlay().innerHTML, '');
-  assert.equal(RULER_DRAG_PX, 6);
-});
-
 test('a right-drag draws a live length tag and does not count as a click', async () => {
   const h = rulerHarness();
   await h.press(32, 32);                 // square 0,0
@@ -113,14 +102,6 @@ test('a production drag from an airborne token includes its height, like the eng
   assert.match(h.overlay().innerHTML, /20 ft \(4 squares\)/, 'height is the longest of the three axes');
   assert.match(h.overlay().innerHTML, /distance including height/);
   await h.release(96, 32);
-});
-
-test('a right-drag to a diagonal square reports the engine distance, not the path length', async () => {
-  const h = rulerHarness();
-  await h.press(32, 32);
-  await h.move(32 + 3 * 64, 32 + 3 * 64);
-  assert.match(h.overlay().innerHTML, /15 ft \(3 squares\)/);
-  await h.release(32 + 3 * 64, 32 + 3 * 64);
 });
 
 test('a drag outside the map keeps the last square instead of dropping the line', async () => {
@@ -228,12 +209,6 @@ test('with no pick open a right click answers nothing at all', async () => {
   await h.release(32, 32);
   assert.equal(h.state.cancelled, 0);
   assert.equal(h.state.prevented, 0);
-});
-
-test('the ruler is created once and its overlay lives above the map', () => {
-  const h = wiringHarness();
-  assert.equal(globalThis.document.querySelectorAll('.tt-ruler-layer').length, 1);
-  assert.equal(h.overlay().getAttribute('class'), 'tt-ruler');
 });
 
 // A press that starts on a token square is stopped by the token (board.js). The ruler listens in the

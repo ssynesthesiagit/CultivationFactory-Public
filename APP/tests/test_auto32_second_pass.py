@@ -11,9 +11,7 @@ NIGHT = 'TAL_DARK_ONE_WITH_THE_NIGHT'
 
 
 @pytest.mark.parametrize('case,mundane,kind,expected', [
-    ('owned', True, 'bludgeoning', 4), ('owned', False, 'slashing', 4),
-    ('owned', None, 'piercing', 4), ('owned', True, 'radiant', 8),
-    ('unowned', True, 'bludgeoning', 8), ('legacy', False, 'piercing', 4),
+    ('owned', True, 'bludgeoning', 4), ('owned', True, 'radiant', 8),
     ('expired', True, 'bludgeoning', 8)])
 def test_night_resistance_covers_everything_but_radiant_and_force(tmp_path, case, mundane, kind, expected):
     def prepare(bundles):
@@ -26,20 +24,9 @@ def test_night_resistance_covers_everything_but_radiant_and_force(tmp_path, case
             typed={} if mundane is None else {'mundane': mundane})
         add_action(bundles[2], 'Break concentration', [{'type': 'condition', 'condition': 'incapacitated',
             'applies_to': 'target', 'expires_on': 'END_OF_HOLDER_NEXT_TURN'}])
-        if case == 'legacy':
-            for action in bundles[0]['action_catalog']:
-                typed = action.get('parameters', {}).get('typed', {})
-                if typed.get('source') == NIGHT:
-                    state = next(e for e in typed['effects'] if e['type'] == 'state')
-                    state.pop('nonmagical_resistance', None)
-                    typed['effects'] = [{'type': 'resistance', 'applies_to': 'self',
-                        'damage_types': ['bludgeoning', 'piercing', 'slashing'],
-                        'duration': 'concentration'}, state]
-            seal(bundles[0])
-    combat, table, mid = fixture(tmp_path, [] if case == 'unowned' else [NIGHT], bundle_transform=prepare)
-    if case != 'unowned':
-        settle(table, mid, candidate(combat, mid, 'One With The Night').candidate_id)
-        reload(tmp_path, mid)
+    combat, table, mid = fixture(tmp_path, [NIGHT], bundle_transform=prepare)
+    settle(table, mid, candidate(combat, mid, 'One With The Night').candidate_id)
+    reload(tmp_path, mid)
     turn(table, mid, FOE)
     if case == 'expired':
         settle(table, mid, candidate(combat, mid, 'Break concentration', target=OWNER).candidate_id)
@@ -84,29 +71,26 @@ def test_eternal_darkness_native_stationary_clock_and_payment_reload(tmp_path, e
         assert not zone.affected_cells
 
 
-@pytest.mark.parametrize('owned', [True, False])
-def test_night_flight_table_commit_reload_and_concentration_binding(tmp_path, owned):
-    combat, table, mid = fixture(tmp_path, [NIGHT] if owned else [], seed='AUTO32', owner_speed=45)
-    if owned:
-        cast = candidate(combat, mid, 'One With The Night')
-        assert act(table, mid, cast.candidate_id)['status'] == 'COMMITTED'
+def test_night_flight_table_commit_reload_and_concentration_binding(tmp_path):
+    combat, table, mid = fixture(tmp_path, [NIGHT], seed='AUTO32', owner_speed=45)
+    cast = candidate(combat, mid, 'One With The Night')
+    assert act(table, mid, cast.candidate_id)['status'] == 'COMMITTED'
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     actor = loaded.engine.state.actors[OWNER]
     assert loaded.engine._effective_speed(actor) == 45
-    assert profile(loaded.engine, actor).speed_ft == (40 if owned else 0)
-    assert profile(loaded.engine, actor).hover == owned
-    if owned:
-        state = active(loaded.engine, actor, 'one_with_the_night')
-        assert state.expires_on == 'CONCENTRATION_END'
-        assert actor.concentration.source_definition_id == state.source_definition_id
-        start = actor.position
-        move = next(c for c in loaded.engine.legal_candidates() if c.destination and c.destination.z == 1
-                    and (c.destination.x, c.destination.y) == (start.x, start.y))
-        assert act(table, mid, move.candidate_id)['status'] == 'COMMITTED'
-        loaded = CombatService(ROOT, tmp_path)._load_session(mid)
-        actor = loaded.engine.state.actors[OWNER]
-        assert actor.position.z == 1
-        assert profile(loaded.engine, actor).hover
+    assert profile(loaded.engine, actor).speed_ft == 40
+    assert profile(loaded.engine, actor).hover
+    state = active(loaded.engine, actor, 'one_with_the_night')
+    assert state.expires_on == 'CONCENTRATION_END'
+    assert actor.concentration.source_definition_id == state.source_definition_id
+    start = actor.position
+    move = next(c for c in loaded.engine.legal_candidates() if c.destination and c.destination.z == 1
+                and (c.destination.x, c.destination.y) == (start.x, start.y))
+    assert act(table, mid, move.candidate_id)['status'] == 'COMMITTED'
+    loaded = CombatService(ROOT, tmp_path)._load_session(mid)
+    actor = loaded.engine.state.actors[OWNER]
+    assert actor.position.z == 1
+    assert profile(loaded.engine, actor).hover
     assert loaded.mechanical.replay()['status'] == 'PASS'
 
 

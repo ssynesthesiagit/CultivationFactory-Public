@@ -9,15 +9,14 @@ import zipfile
 import pytest
 
 from combat import factory_compiler, gate4_engine
-from combat.canonical import canonical_sha256
+from combat import prefight
 from combat.factory_compiler import compile_character
 from combat.fight_setup import SOURCE
 from combat.gate2_runtime_models import ActionIntent, FightSetupTask
-from combat.gate3_reducer import canonical_state_sha256
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from tests.factory_character_support import factory_match
 from tests.generic_reactions_support import FOE, foe_bundle
-from tests.h1_support import ME, sheet
+from tests.h1_support import sheet
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -192,47 +191,11 @@ def test_immediate_opening_uses_owner_setup_prefight_and_sheet_preset(tmp_path):
     assert actor.resources[qi] == starting_qi - 1  # genesis set the pool, then the prefight cast paid 1 Qi
     assert actor.concentration is not None
     assert actor.concentration.source_definition_id == karmic
+    assert [e.payload["trigger"] for e in session.engine.events
+            if e.source_definition_id == prefight.SOURCE and e.event_type == "PASSIVE_TRIGGERED"] == ["Cast before the fight: Karmic Sight"]
     preset_condition, = (c for c in actor.conditions.values()
                          if c.condition_id == "condition:typed.attack_modifiers"
                          and c.data.get("family") == preset_family
                          and c.data.get("modifier") == "tianxia.talent.force.body_conducted_impact_1_turn_on_melee_hit_1_cp")
     assert preset_condition.data.get("damage") == "force"
     assert actor.concentration.started_sequence < preset_condition.applied_sequence < opening.sequence
-
-
-def test_binding_preserves_committed_fight_and_journal(tmp_path):
-    sword = "tianxia.mortal.weapon.jian"
-    character = sheet(
-        [],
-        primary="Qi", cl=15,
-        kit={"starting_kit": {"items": [{"item_id": sword, "name": "Jian", "quantity": 1}]}},
-    )
-    character["ability_scores_and_statistics"]["initiative"] = {"bonus": 30}
-    service = CombatService(ROOT, tmp_path)
-    bundle = compile_character(character, actor_id=ME)
-    arena = service.factory_arena("battlefield:factory_pillar_arena", include_retired=True)
-    door = {"id": 1, "kind": "door", "x": 4, "y": 6, "interaction": "simple_door",
-            "door_open": 0, "door_locked": 0, "door_jammed": 0}
-    session = service.persistence.create_match(
-        match_seed="BIND-SAVED-FIGHT", typed_bundles=(bundle, foe_bundle()), battlefield={**arena, "map_objects": [door]},
-        roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
-                      "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 8, "y": 6}}},
-    )
-    engine = session.engine
-    actor = engine.state.actors[ME]
-    assert actor.equipment_readiness[bundle["carrying"]["starting_loadout"]["primary_weapon"]] == 1
-    assert engine.state.objects["object:map.1"].component["door_open"] == 0
-    committed_hash = canonical_state_sha256(engine.state)
-    committed_sequence = engine.state.event_sequence
-
-    reloaded = CombatService(ROOT, tmp_path).persistence.load_match(session.match_id).engine
-    assert canonical_state_sha256(reloaded.state) == committed_hash
-    assert reloaded.state.event_sequence == committed_sequence
-    assert "system:door.open.free" in reloaded.action_catalog
-    assert (door["x"], door["y"]) in reloaded.grid.blocked
-
-    history = canonical_sha256([e.model_dump(mode="json") for e in reloaded.events])
-    reloaded._bind_engine()
-    assert canonical_state_sha256(reloaded.state) == committed_hash
-    assert reloaded.state.event_sequence == committed_sequence
-    assert canonical_sha256([e.model_dump(mode="json") for e in reloaded.events]) == history

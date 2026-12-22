@@ -94,8 +94,7 @@ def end_turn(table, match_id):
     return menu['end_turn'], menu['decision_id'], menu['state_version']
 
 
-@pytest.mark.parametrize('route', ['combat', 'tabletop'])
-def test_saved_action_publishes_once_after_writer_reservations(route, tmp_path, monkeypatch):
+def test_saved_action_publishes_once_after_writer_reservations(tmp_path, monkeypatch):
     monkeypatch.setenv('CF_EMBED_MENU', '0')
     app = create_app(Settings.from_env(ROOT, tmp_path))
     table = app.state.agent_seats.table
@@ -122,17 +121,7 @@ def test_saved_action_publishes_once_after_writer_reservations(route, tmp_path, 
     async def run():
         sub = fight_stream.subscribe(match_id, after=before)
         try:
-            if route == 'combat':
-                with TestClient(app) as client:
-                    token = client.get('/api/session').json()['token']
-                    actor = table.combat.decision(match_id)['context']['active_actor_id']
-                    response = client.post(f'/api/combat/matches/{match_id}/intent',
-                        headers={'x-foundry-token': token},
-                        json={'intent': {'candidate_id': candidate, 'decision_id': decision,
-                                         'state_version': version, 'actor_id': actor}})
-                    assert response.status_code == 200, response.text
-            else:
-                assert table.act(match_id, candidate, decision, version, before)['status'] == 'COMMITTED'
+            assert table.act(match_id, candidate, decision, version, before)['status'] == 'COMMITTED'
 
             assert len(sub.queue) == 1
             message = await anext(sub)

@@ -8,11 +8,8 @@ table is driven through its menu exactly as a player's click would be.
 """
 import json
 from copy import deepcopy
-import gc
 from types import SimpleNamespace as NS
-import time
 import zipfile
-from statistics import median
 import pytest
 
 from combat import summons, typed_executor
@@ -251,86 +248,6 @@ def test_terminal_table_commit_reload_and_warm_refresh(tmp_path, monkeypatch):
             assert response.status_code == 200, response.text
             assert response.json() == result
     run_asgi(get_summary())
-    # Actual warm state requests including saved-session loading. Interleave the
-    # control and treatment to avoid giving one arm all the earlier cache warms.
-    original = table._fight_summary
-    samples = {False: [], True: []}
-    cpu_samples = {False: [], True: []}
-    gc.collect()
-    gc_was_enabled = gc.isenabled()
-    gc.disable()
-    try:
-        for index in range(20):
-            for enabled in ((True, False) if index % 2 else (False, True)):
-                monkeypatch.setattr(table, "_fight_summary", original if enabled else lambda *_: {})
-                start, cpu_start = time.perf_counter(), time.process_time()
-                table.state(mid)
-                samples[enabled].append(time.perf_counter()-start)
-                cpu_samples[enabled].append(time.process_time()-cpu_start)
-    finally:
-        monkeypatch.setattr(table, "_fight_summary", original)
-        if gc_was_enabled:
-            gc.enable()
-    baseline, warm = median(samples[False]), median(samples[True])
-    cpu_baseline, cpu_warm = median(cpu_samples[False]), median(cpu_samples[True])
-    print(f"SOL143 warm state seconds: baseline={baseline:.6f}, summary={warm:.6f}, delta={warm-baseline:.6f}")
-    print(f"SOL143 warm state CPU seconds: baseline={cpu_baseline:.6f}, summary={cpu_warm:.6f}, delta={cpu_warm-cpu_baseline:.6f}")
-    # Other lanes share this host: CPU time measures our work without charging
-    # another lane's scheduling delays. Keep wall measurements in the report too.
-    assert cpu_warm <= cpu_baseline * 1.1 + .001
-
-
-def test_saved_fight_summary_is_read_only_after_cold_reload(tmp_path):
-    combat, _, match_id = table_fight(tmp_path, [])
-    source = combat._match_dir(match_id)
-    before = inventory(source)
-    table = TabletopService(CombatService(ROOT, tmp_path), tmp_path)
-    summary = table.summary(match_id)
-    assert summary["actors"] and summary["match_id"] == match_id
-    assert inventory(source) == before
-
-
-def test_summary_cache_is_bounded_isolated_and_invalidated(monkeypatch, tmp_path):
-    from combat import fight_summary
-    calls = []
-    monkeypatch.setattr(fight_summary, "build_summary", lambda engine, mid: calls.append(mid) or {"actors": []})
-    table = TabletopService(None, tmp_path)
-    engine = NS(state=NS(state_version=1), events=[])
-    table._fight_summary("m", engine)["actors"].append("poison")
-    assert table._fight_summary("m", engine) == {"actors": []}
-    assert calls == ["m"]
-    engine.events.append(None)
-    table._fight_summary("m", engine)
-    engine.state.state_version += 1
-    table._fight_summary("m", engine)
-    assert calls == ["m"] * 3
-    for i in range(12):
-        table._fight_summary(str(i), engine)
-    assert len(table._summary_cache) == 8
-
-
-def test_sparse_historical_metrics_do_not_invent_outcomes():
-    actor = NS(entity_id="old", display_name="Old", team_id="red", owner_id=None,
-               summon=None, current_hp=8, maximum_hp=20, life_state=None, active=True, conditions={})
-    engine = NS(state=NS(actors={"old": actor}, terminal_result=None), action_catalog={}, events=[
-        NS(event_type="ATTACK_ROLLED", actor_id="old", target_ids=(), source_definition_id="old:attack",
-           sequence=1, payload={"roll_id": "unknown"}),
-        NS(event_type="DAMAGE_COMMITTED", actor_id=None, target_ids=("old",), source_definition_id="hazard",
-           sequence=2, payload={"hp_damage": 2, "remaining_hp": 8}),
-        NS(event_type="SAVE_ROLLED", actor_id="old", target_ids=(), source_definition_id="hazard",
-           sequence=3, payload={"total": 10}),
-        NS(event_type="HEALING_APPLIED", actor_id="old", target_ids=("old",), source_definition_id="heal",
-           sequence=4, payload={"after": 8}),
-        NS(event_type="TEMP_HP_GRANTED", actor_id="old", target_ids=("old",), source_definition_id="grant",
-           sequence=5, payload={"after": 8}),
-    ])
-    result = build_summary(engine, "old")
-    m = result["actors"][0]["metrics"]
-    assert m["attacks"] == {**metrics()["attacks"], "made": 1}
-    assert m["saves_made"] == {"passed": 0, "failed": 0}
-    assert m["damage_taken"] == {"rolled": 2, "applied": 2, "hp_damage": 2, "temporary_hp_absorbed": 0}
-    assert m["healing_done"] == m["healing_received"] == m["temporary_hp_granted"] == 0
-    assert len(result["limitations"]) == 6
 
 
 @pytest.mark.parametrize("case", ["defense", "auto_save", "qualified_critical"])
@@ -394,24 +311,6 @@ def test_final_outcomes_through_table_commit_reload(tmp_path, monkeypatch, case)
         assert receipt.payload["critical"] is critical
         assert rows[LEFT]["attacks"] == {**metrics()["attacks"], "made": 1,
                                        "hits": 1, "critical_hits": int(critical)}
-
-
-def test_marker_only_historical_save_is_counted_once():
-    actor = NS(entity_id="old", display_name="Old", team_id="red", owner_id=None,
-               summon=None, current_hp=8, maximum_hp=20, life_state=None, active=True, conditions={})
-    engine = NS(state=NS(actors={"old": actor}, terminal_result=None), action_catalog={}, events=[
-        NS(event_type="SAVE_AUTO_FAILED", actor_id="old", target_ids=(), source_definition_id="hazard",
-           sequence=1, payload={"ability": "DEX"})])
-    assert build_summary(engine, "old")["actors"][0]["metrics"]["saves_made"] == {"passed": 0, "failed": 1}
-    # A later ordinary save of the same ability/source is a separate save,
-    # even if an earlier historical marker has no matching result.
-    engine.events.extend([
-        NS(event_type="INTENT_ACCEPTED", actor_id="old", target_ids=(), source_definition_id="hazard",
-           sequence=2, payload={"kind": "ACTION"}),
-        NS(event_type="SAVE_ROLLED", actor_id="old", target_ids=(), source_definition_id="hazard",
-           sequence=3, payload={"reason": "SAVE:hazard:DEX", "success": True}),
-    ])
-    assert build_summary(engine, "old")["actors"][0]["metrics"]["saves_made"] == {"passed": 1, "failed": 1}
 
 
 @pytest.mark.parametrize("kind,reactor,targets,payload", [

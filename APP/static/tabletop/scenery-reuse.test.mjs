@@ -1,7 +1,7 @@
 // SOL196 review (speed): the production scenery layer (scenery-raster.js createSpriteLayer, used by board.js for trees
 // and decoration) reuses drawings, never redraws unchanged content, ignores stale results, keeps its sprite cache within
 // its byte limit, and falls back to live SVG -- then retries -- when a drawing fails to decode. A fake window stands in
-// for the browser's image decoder and canvas. Timings live in perf.browser.test.mjs.
+// for the browser's image decoder and canvas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TREE_LOOKS, TREE_VARIANTS, treeLayerMarkup, treeMarkup, treeScene} from './tree-art.js';

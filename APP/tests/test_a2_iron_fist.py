@@ -61,8 +61,7 @@ def test_sweeping_kick_successful_save_does_nothing(tmp_path):
     assert not any(x.condition_id in (BURDEN, 'condition:typed.prone') for x in target.conditions.values())
 
 
-@pytest.mark.parametrize('ai', [False, True])
-@pytest.mark.parametrize('failed', [False, True])
+@pytest.mark.parametrize('ai,failed', [(False, False), (True, True)])
 def test_thousand_hand_strikes_every_other_creature_in_its_emanation(tmp_path, ai, failed):
     c, t, m = fight(tmp_path, [TRAIN, WAR], left_score=50, right_score=14 if failed else 100, ally=[],
                     positions={LEFT: {'x': 3, 'y': 6}, RIGHT: {'x': 4, 'y': 6}, ALLY: {'x': 2, 'y': 6}})

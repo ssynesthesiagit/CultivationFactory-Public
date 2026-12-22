@@ -17,7 +17,6 @@ from character_creation.constructed_arts.forged_technique import (  # noqa: E402
 )
 from character_creation.constructed_arts.forging_authority import load_forging_authority  # noqa: E402
 from character_creation.constructed_arts.records import (  # noqa: E402
-    FORGED_TECHNIQUE_PACK_ID,
     build_forged_technique_record,
     validate_forged_technique_record,
 )
@@ -217,17 +216,6 @@ console.log(ownerDiagnosticMessage({code: diagnostic.code, details: {technique_i
     assert "tianxia." not in messages[1]
 
 
-def test_record_is_schema_valid_and_re_derives(authority):
-    technique = construct_forged_technique(authority, _request())
-    record = build_forged_technique_record(technique)
-    assert record["content_type"] == "forged_technique_component"
-    assert record["content_binding"]["pack_id"] == FORGED_TECHNIQUE_PACK_ID
-    report = SchemaRegistry(ROOT).report(record, "TianxiaFoundry.RulesCatalogRecord.v1")
-    assert report["valid"], report["diagnostics"]
-    assert validate_forged_technique_record(record, root_dir=ROOT)["technique_id"] == technique["technique_id"]
-    assert build_forged_technique_record(technique) == record
-
-
 def _manual_request(
     access_category: str = "open",
     *,
@@ -338,15 +326,3 @@ def test_lineage_manual_difficulty_follows_source_access_category():
     for category, expected in (("open", 1), ("restricted", 2), ("rare", 2), ("forbidden", 3), ("secret", 3)):
         bundle = construct_lineage_manual(_manual_request(category))
         assert {art["learning_dc"]["difficulty"] for art in bundle["recorded_arts"]} == {expected}
-
-
-
-def test_seeded_generator_successor_preserves_valid_legacy_record_bytes(authority):
-    legacy = construct_forged_technique(authority, _request(), generator_version=1)
-    assert "generator_version" not in legacy["construction"]
-    record = build_forged_technique_record(legacy)
-    assert validate_forged_technique_record(record, root_dir=ROOT) == legacy
-    current = construct_forged_technique(authority, _request())
-    assert current["construction"]["generator_version"] == 2
-    assert current["technique_id"] != legacy["technique_id"]
-    assert validate_forged_technique_record(build_forged_technique_record(current), root_dir=ROOT) == current

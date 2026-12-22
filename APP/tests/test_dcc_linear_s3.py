@@ -6,14 +6,12 @@ from character_creation.creative_controller import (
     CommittedState,
     build_asi_milestone_menu,
     build_background_language_menu,
-    build_path_progression_menu,
     build_path_skill_menu,
     build_point_buy_assignment_menu,
     build_point_buy_preset_menu,
     build_step_menu,
     commit_option,
 )
-from character_creation.creative_controller.linear_walk import _step_descriptors
 
 
 ABILITIES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")
@@ -112,10 +110,6 @@ def _fixture() -> tuple[dict, dict]:
     return request, envelope
 
 
-def _first_option(menu):
-    return next(option for option in menu.options if option.choice_ids)
-
-
 def _score_tokens(option, prefix: str) -> dict[str, int]:
     result = {}
     for token in option.choice_ids:
@@ -183,17 +177,6 @@ def test_l3_asi_options_are_contract_subsets_and_respect_cap_and_budget() -> Non
     assert committed.bounded["ability_score_changes_by_milestone_id"]["milestone.asi"]["deltas"]
 
 
-def test_l3_progression_is_only_ambiguous_contract_values() -> None:
-    request, envelope = _fixture()
-    selected = _score_state().with_slot("path_choice", ["path.fire", "path.water"])
-    menu = build_path_progression_menu(request, envelope, selected, cl=1)
-    assert menu is not None
-    assert {option.choice_ids for option in menu.options} == {("path.fire",), ("path.water",)}
-    assert build_path_progression_menu(request, envelope, selected, cl=2) is None
-    state = commit_option(menu, menu.options[0].option_id, selected)
-    assert state.bounded["path_progression_by_cl"]["1"] in {"path.fire", "path.water"}
-
-
 def test_l3_starting_proficiency_values_are_exact_and_repeated_steps_are_bounded() -> None:
     request, envelope = _fixture()
     state = _score_state().with_slot("path_choice", ["path.fire"])
@@ -211,22 +194,3 @@ def test_l3_starting_proficiency_values_are_exact_and_repeated_steps_are_bounded
     language = build_background_language_menu(request, envelope, state, background_id="background.wanderer")
     assert language is not None
     assert {option.choice_ids[0] for option in language.options} == {"Classical", "Draconic"}
-
-
-def test_l3_descriptor_order_places_path_skill_before_asi_and_items() -> None:
-    request, envelope = _fixture()
-    state = (
-        _score_state()
-        .with_slot("path_choice", ["path.fire"])
-        .with_slot("origin_insight_choice", ["origin.scholar"])
-        .with_slot("background_choice", ["background.wanderer"])
-        .with_bounded("path_skill_choices_by_path_id", {"path.fire": ["Arcana"]})
-        .with_bounded("origin_skill_choices_by_origin_id", {"origin.scholar": ["History"]})
-        .with_bounded("background_language_choices_by_background_id", {"background.wanderer": ["Classical"]})
-        .with_bounded("path_progression_by_cl", {"1": "path.fire"})
-    )
-    descriptors = _step_descriptors(request, envelope, state)
-    kinds = [kind for _step_id, kind, _slot in descriptors]
-    assert kinds.index("path_skill") < kinds.index("asi_milestone") < kinds.index("item_priorities")
-    # The character is conceived first (identity opens the walk, 2026-09-23).
-    assert kinds[0] == "identity"

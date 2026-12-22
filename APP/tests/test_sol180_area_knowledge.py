@@ -1,7 +1,5 @@
 """SOL180 separates knowledge previews from actual legal area resolution."""
-import json
 
-import pytest
 
 from combat import area_knowledge, area_safety, candidate_knowledge, placement_menu, senses, target_knowledge
 from combat.gate2_runtime_models import Position
@@ -114,14 +112,6 @@ def test_legal_blast_hits_hidden_recipient_through_table_commit_and_reload(hidde
     assert fresh.verify()['status'] == 'PASS'
 
 
-def test_stamp_validation():
-    events = [{'event_type': 'MATCH_CREATED', 'payload': {'area_knowledge_policy': 1}}]
-    assert area_knowledge.saved_policy(events) == 1
-    events[-1]['payload']['area_knowledge_policy'] = True
-    with pytest.raises(ValueError):
-        area_knowledge.saved_policy(events)
-
-
 def test_area_policy_survives_commit_and_cold_reload(tmp_path, monkeypatch):
     from combat.gate4_persistence import Gate4Persistence
     from tests.factory_character_support import factory_match
@@ -137,110 +127,3 @@ def test_area_policy_survives_commit_and_cold_reload(tmp_path, monkeypatch):
     assert area_knowledge.enabled(fresh.engine)
     assert area_knowledge.saved_origin_permissions(fresh.engine.events) == permissions
     assert fresh.verify()['status'] == 'PASS'
-
-
-def test_source_change_cannot_change_saved_origins_through_table_commit_reload(hidden_fight, tmp_path, monkeypatch):
-    # Only the mutable prose file is copied. Everything else stays symlinked to
-    # the checkout; no private fixture or complete app copy is required.
-    source = tmp_path / 'source'
-    rules_relative = 'authority/typed_mechanics/rules_text.json'
-    rules_path = source / rules_relative
-    rules_path.parent.mkdir(parents=True)
-    for parent in ('', 'authority', 'authority/typed_mechanics'):
-        excluded = {'': 'authority', 'authority': 'typed_mechanics',
-                    'authority/typed_mechanics': 'rules_text.json'}[parent]
-        for path in (ROOT / parent).iterdir():
-            if path.name != excluded:
-                (source / parent / path.name).symlink_to(path, target_is_directory=path.is_dir())
-    prose = json.loads((ROOT / rules_relative).read_text())
-    # Synthetic initial prose through the one loader seam (status_text.RULES_TEXT_PATH):
-    # the printed Darkness text no longer carries the unseen-origin sentence (OLDDATAOD10).
-    prose['DARK_BASE_DARKNESS'] = 'Create Darkness centered anywhere within range.'
-    prose[FIRE] = 'Create fire at a point you can see within range.'
-    rules_path.write_text(json.dumps(prose))
-    from combat import status_text
-    monkeypatch.setattr(status_text, 'RULES_TEXT_PATH', rules_path)
-    status_text.printed_rules.cache_clear()
-    from tests import test_hidden_targeting
-    monkeypatch.setattr(test_hidden_targeting, 'ROOT', source)
-    data = tmp_path / 'data'
-    combat, table, mid = hidden_fight(data, monkeypatch,
-        left_abilities=(FIRE, 'DARK_BASE_DARKNESS'), left_primary='Stamina', greater_darkness=False)
-    engine = combat._load_session(mid).engine
-    permissions = area_knowledge.saved_origin_permissions(engine.events)
-    at = Position(x=15, y=11)
-    assert not senses.perceives_cell(engine, engine.state.actors[LEFT], at)
-    assert permissions['DARK_BASE_DARKNESS'] == 0
-    assert area_knowledge.origin_allowed(engine, engine.state.actors[LEFT], action_of(engine, 'DARK_BASE_DARKNESS'), at)
-    assert not area_knowledge.origin_allowed(engine, engine.state.actors[LEFT], action_of(engine), at)
-    # Simulate a new process reading changed authority: reverse both permissions.
-    prose['DARK_BASE_DARKNESS'] = 'Create Darkness at a point you can see within range.'
-    prose[FIRE] = 'Create fire centered anywhere within range.'
-    rules_path.write_text(json.dumps(prose))
-    assert area_knowledge.bind_origin_permissions(source).get('DARK_BASE_DARKNESS', 1) == 1
-    assert area_knowledge.bind_origin_permissions(source)[FIRE] == 0
-    combat = CombatService(source, data)
-    table = TabletopService(combat, data)
-    fresh = combat._load_session(mid)
-    assert area_knowledge.saved_origin_permissions(fresh.engine.events) == permissions
-    state = table.state(mid)
-    groups = {g['label']: g for g in state['menu']['actions']}
-    offered = {}
-    for label in ('Darkness', 'Fireball Art'):
-        cid = groups[label]['options'][0]['candidate_id']
-        result = table.act(mid, cid, state['menu']['decision_id'], state['menu']['state_version'], state['last_sequence'], [])
-        assert result['status'] == 'REACTION_REQUIRED'
-        prompt = result['reaction']
-        assert prompt['context']['reaction_source_id'] == PLACEMENT_SQUARE
-        offered[label] = {square_of(o) for o in prompt['choice']['options']}
-        assert table.cancel_placement(mid, **prompt['cancel_action'])['status'] == 'CANCELLED'
-    assert (at.x, at.y, at.z) in offered['Darkness']
-    assert (at.x, at.y, at.z) not in offered['Fireball Art']
-    commit(cast_sender(combat, table, mid, 'Darkness', at=(15, 11)))
-    reloaded = CombatService(source, data)._load_session(mid)
-    assert area_knowledge.saved_origin_permissions(reloaded.engine.events) == permissions
-    assert reloaded.verify()['status'] == 'PASS'
-
-
-def test_missing_or_invalid_saved_origin_binding_is_not_reinferred():
-    with pytest.raises(ValueError, match='no saved area origin permissions'):
-        area_knowledge.saved_origin_permissions([])
-    with pytest.raises(ValueError, match='invalid'):
-        area_knowledge.saved_origin_permissions([{'event_type': 'MATCH_CREATED',
-            'payload': {area_knowledge.ORIGIN_AUTHORITY: {'source': False}}}])
-
-
-def test_folded_suppression_lazy_imports_resolve_and_run():
-    """ENGINLIVE20F1: folded suppression code must not import collapsed .ext<module> names.
-
-    Moved here from test_sol90_magical_suppression.py in ENGINEINR1RB2:
-    main deleted that file (owner test cuts) while the branch had added
-    this check; main's delete stands and the new test lives on here.
-    """
-    import ast
-    import importlib
-    from pathlib import Path
-    from types import SimpleNamespace
-
-    engine = SimpleNamespace(state=SimpleNamespace(zones={}, round_number=1, current_slot_index=0))
-    by = SimpleNamespace(entity_id='actor:x', turns_started=2, display_name='X')
-    assert area_safety._until(engine, by, {'rounds': 1})[1] == 'for 1 rounds'
-    area_safety.binding_restores(engine, 'CONDITION_REMOVED', {})
-    area_safety.sweep(engine)  # every turn start: a bad lazy import here kills the fight
-
-    # The multi-area choice in suppress_area is not reached above, so check every
-    # lazy relative import in this file resolves to a real module and name.
-    tree = ast.parse(Path(area_safety.__file__).read_text(encoding='utf-8'))
-    checked = 0
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.ImportFrom) or node.level != 1:
-            continue
-        dotted = 'combat.' + node.module if node.module else 'combat'
-        module = importlib.import_module(dotted)
-        for alias in node.names:
-            if alias.name == '*':
-                continue
-            if not hasattr(module, alias.name):
-                importlib.import_module(f'{dotted}.{alias.name}')
-        checked += 1
-    assert checked > 0

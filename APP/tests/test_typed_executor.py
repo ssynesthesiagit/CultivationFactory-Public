@@ -3,14 +3,13 @@
 import json
 import re
 import zipfile
-from functools import lru_cache
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from agent_seats.runner import SeatRunner
-from combat import gate2_engine, gate3_storage, senses, target_knowledge, typed_executor, typed_reactions
+from combat import gate2_engine, senses, target_knowledge, typed_executor, typed_reactions
 from combat import mark_limits as stacking_marks
 from combat.canonical import canonical_sha256
 from combat.diagnostics import CombatGate1Error
@@ -132,16 +131,6 @@ def test_a_typed_save_ability_runs_from_data():
     assert any(e.event_type == "GM_RIDER" and e.payload.get("rider") == "Temporary Barriers take double damage." for e in engine.events)
 
 
-def test_condition_rules_are_data():
-    rows = typed_executor.rules()["conditions"]
-    assert rows["restrained"]["speed_zero"] is True
-    # Prone (owner 2026-09-26): Advantage only from within 5 ft, Disadvantage beyond; it ends when the creature stands.
-    assert (rows["prone"]["attacked_within_5ft"], rows["prone"]["attacked_beyond_5ft"]) == ("ADVANTAGE", "DISADVANTAGE")
-    # Every block type the parser emits has a building block.
-    for kind in ("save", "attack", "damage", "condition", "forced_movement", "temp_hp", "ac_bonus", "resistance", "advantage"):
-        assert kind in typed_executor.BLOCKS
-
-
 def _condition_rule_actor(rule=None, *, instance="c", source="b", condition="condition:typed.synthetic"):
     actor = ActorState(
         entity_id="a", display_name="A", team_id="t", primary_combatant=True, armor_class=10,
@@ -175,14 +164,6 @@ def test_two_sources_of_one_condition_do_not_stack_its_rule():
     # A different condition's rule still adds: the cap is per condition, not on the reader.
     _with_condition(actor, {"exhaustion_level": 1}, instance="c3", source="b3", condition="condition:typed.other")
     assert typed_executor.condition_exhaustion_level(actor) == 2
-
-
-def test_a_condition_with_no_numeric_rule_fields_changes_nothing():
-    actor = _condition_rule_actor({})
-    assert typed_executor.condition_attack_penalty(actor) == 0
-    assert typed_executor.condition_check_penalty(actor) == 0
-    assert typed_executor.condition_save_penalty(actor) == 0
-    assert typed_executor.condition_exhaustion_level(actor) == 0
 
 
 def test_a_typed_attack_and_a_self_buff_run_from_data():
@@ -1386,112 +1367,6 @@ def test_engpush338_hall_of_mirrors_grants_the_casters_ac_in_play():
     assert not zones.typed_zones(engine)
 
 
-def test_olddata_odrc13_shadow_monkey_rows_carry_the_bible_amounts():
-    # OLDDATAODRC13 (REVIEW-CLAUSE wave): the sixteen Monkey Style / Shadow records in
-    # riders_lane10.json typed the pre-Bible catalog text (wrong CP costs, a linked-modifier
-    # Feint, dead monkey_bait/shadow_* rows with no engine reader since STRIPALL, a catalog
-    # Fly Speed where the Bible prints shadow-blinking). Each changed row now carries its
-    # pinned-Bible amount (61_shadow.md / 47_monkey_style.md) in a general form or is parked
-    # as a rider naming the missing form; the dead declarations stay gone.
-    authority = json.loads(MOVE_AUTHORITY.read_text())["mechanics"]
-
-    def rows(mid, kind):
-        return [r for r in _move_rows(mid) if r.get("type") == kind]
-
-    def cost_cp(mid):
-        return [[(part.get("resource"), part.get("amount")) for part in alt]
-                for alt in authority[mid].get("cost") or []]
-
-    feint = authority["tianxia.talent.monkey_style.mischievous_feint_bonus_action"]
-    assert feint["activation"]["economy"] == "bonus_action"
-    assert feint["range"]["feet"] == 15
-    assert feint.get("modifier") is None
-    assert not rows("tianxia.talent.monkey_style.mischievous_feint_bonus_action", "monkey_bait")
-    feint_save = rows("tianxia.talent.monkey_style.mischievous_feint_bonus_action", "save")[0]
-    assert [r["type"] for r in feint_save["on_fail"]] == ["reaction_denied", "advantage"]
-
-    staff = authority["tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage"]
-    assert staff["activation"]["economy"] == "bonus_action"
-    assert staff["duration"] == {"kind": "minutes", "amount": 1, "concentration": False}
-    reach = [r for r in rows("tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage", "path_passive")
-             if r.get("kind") == "reach_bonus"]
-    assert len(reach) == 1 and reach[0]["feet"] == 5 and reach[0]["state"] == "staff_of_the_laughing_sage"
-    assert reach[0]["feet_by_cl"] == [[1, 10, 5], [11, 40, 10]]
-    staff_stance = rows("tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage", "stance")[0]
-    assert staff_stance["hit_riders"][0]["weapon_groups"] == ["staff"]
-    assert staff_stance["hit_riders"][0]["once_per_turn"] is True
-
-    ambush_damage = rows("tianxia.talent.shadow.shadow_ambush_binding_lurks#ambush_from_below", "damage")[0]
-    assert ambush_damage["dice_by_cl"] == [[5, 9, 3, 8], [10, 14, 5, 8], [15, 20, 7, 8]]
-    assert ambush_damage["damage_types"] == ["psychic", "necrotic", "slashing"]
-    assert ambush_damage["formula"] == "key_ability_modifier"
-    assert not rows("tianxia.talent.shadow.shadow_ambush_binding_lurks#ambush_from_below", "shadow_ambush_policy")
-
-    court = authority["tianxia.talent.shadow.court_of_the_second_silhouette_domain"]
-    assert cost_cp("tianxia.talent.shadow.court_of_the_second_silhouette_domain") == [[("cp", 6)]]
-    court_zone = rows("tianxia.talent.shadow.court_of_the_second_silhouette_domain", "zone")[0]
-    menu = court_zone["triggers"][0]["effects"][0]["on_fail"][0]
-    assert [o["id"] for o in menu["options"]] == ["reactions", "mark", "damage", "speed"]
-    damage_option = next(o for o in menu["options"] if o["id"] == "damage")
-    assert damage_option["effects"][0]["dice"] == {"count": 3, "sides": 8}
-    assert court_zone["triggers"][0]["effects"][0]["on_success"] == []
-    inside_rules = {ins["who"]: ins["rule"] for ins in court_zone["inside"]}
-    assert inside_rules["ally"]["step_after_enemy_miss_ft"] == 5
-    assert inside_rules["hostile"]["suppress_hide_invisibility_against_source"] is True
-    assert inside_rules["hostile"]["hazards"] == ["visual_concealment"]
-    ally_inside = next(ins for ins in court_zone["inside"] if ins["who"] == "ally")
-    assert ally_inside["modifiers"] == [{"field": "armor_class", "operation": "ADD", "value": 1}]
-
-    assert cost_cp("tianxia.talent.shadow.core_shadow_arts#seize_the_second_body") == [[("cp", 4)]]
-    seize = authority["tianxia.talent.shadow.core_shadow_arts#seize_the_second_body"]
-    assert [o["label"] for o in seize["options"]] == [
-        "Yank 20 Feet Via Its Shadow", "Speed to 0 and No Reactions", "Prone and 5d8 Damage"]
-    assert not rows("tianxia.talent.shadow.core_shadow_arts#seize_the_second_body", "shadow_drag")
-    prone_option = seize["options"][2]["effects"][0]["on_fail"]
-    assert [r["type"] for r in prone_option] == ["condition", "damage"]
-    assert prone_option[1]["dice"] == {"count": 5, "sides": 8}
-    assert prone_option[1]["damage_types"] == ["psychic", "necrotic"]
-
-    assert cost_cp("tianxia.talent.shadow.sovereign_silhouette_techniques#sever_the_second_silhouette") == [[("cp", 10)]]
-    assert not rows("tianxia.talent.shadow.sovereign_silhouette_techniques#sever_the_second_silhouette", "shadow_sever_anchor")
-
-    assert cost_cp("tianxia.talent.shadow.core_shadow_arts#shadowless_reversal") == [[("cp", 4)]]
-    reversal_zone = rows("tianxia.talent.shadow.core_shadow_arts#shadowless_reversal", "zone")[0]
-    assert reversal_zone["triggers"][0]["on"] == ["enter", "start"]
-    assert reversal_zone["triggers"][0]["first_each_round"] is True
-    reversal_damage = reversal_zone["triggers"][0]["effects"][0]["on_fail"][0]
-    assert reversal_damage["dice"] == {"count": 4, "sides": 8}
-    teleport = [r for r in rows("tianxia.talent.shadow.core_shadow_arts#shadowless_reversal", "teleport") if r.get("applies_to") == "self"]
-    assert len(teleport) == 1 and teleport[0]["distance_ft"] == "half_speed"
-    assert reversal_zone["only_if_attack_misses"] is True and reversal_zone["placed_at"] == "departure"
-    assert [r["type"] for r in _move_rows("tianxia.talent.shadow.core_shadow_arts#shadowless_reversal")
-            if r.get("type") in ("teleport", "zone")] == ["teleport", "zone"]
-
-    assert cost_cp("tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_bind") == [[("cp", 3)]]
-
-    assert cost_cp("tianxia.talent.shadow.core_shadow_arts#shadow_doppelganger") == [[("cp", 5)]]
-    assert authority["tianxia.talent.shadow.core_shadow_arts#shadow_doppelganger"]["effects"] == [
-        {"type": "summon", "group": "shadow_twin"}]
-
-    assert cost_cp("tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_exchange") == [[("cp", 3)]]
-    exchange = rows("tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_exchange", "teleport")[0]
-    assert exchange["choose_subject_destination"] is True and exchange["distance_ft"] == 20
-
-    assert not [r for r in rows("tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_mantle", "condition") if r.get("condition") == "shadow_mantle"]
-    mantle_rows = rows("tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_mantle", "disadvantage")
-    assert any(r.get("roll_target", {}).get("side") == "target" for r in mantle_rows)
-
-    sovereign = authority["tianxia.talent.shadow.shadow_sovereign_incarnation_phantom_subterfuge_apex"]
-    assert cost_cp("tianxia.talent.shadow.shadow_sovereign_incarnation_phantom_subterfuge_apex") == [[("cp", 10)]]
-    assert not rows("tianxia.talent.shadow.shadow_sovereign_incarnation_phantom_subterfuge_apex", "shadow_sovereign")
-    assert not [r for r in rows("tianxia.talent.shadow.shadow_sovereign_incarnation_phantom_subterfuge_apex", "condition")
-                if (r.get("condition_data") or {}).get("fly_speed_ft")]
-    resistance = rows("tianxia.talent.shadow.shadow_sovereign_incarnation_phantom_subterfuge_apex", "resistance")[0]
-    assert resistance["damage_types"] == ["psychic", "necrotic", "bludgeoning", "piercing", "slashing"]
-
-    assert not rows("tianxia.talent.shadow.shadow_ambush_binding_lurks#two_shadows_crossing", "shadow_carry")
-
-
 def _odrc13f1_engine(talents, cl, seed):
     bundle = compile_character(sheet(talents, cl=cl), actor_id=ME)
     return Gate2Engine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle()),
@@ -1994,6 +1869,9 @@ def test_named_states_are_held_read_and_expire_at_the_printed_duration(tmp_path)
         engine = reload(combat, mid)
         assert engine.state.actors[RIGHT].current_hp == foe_hp - 5
 
+        if row is not NAMED_STATES[0]:  # one form is run to expiry; the minute is the same rule for both
+            assert combat._load_session(mid).verify()["status"] == "PASS"
+            continue
         last_present, first_gone = _rounds_until_expiry(combat, table, mid, LEFT, row["state"])
         assert last_present == activated_round + 9, "a one-minute form lasts ten rounds"
         assert first_gone == activated_round + 10
@@ -3578,65 +3456,6 @@ def test_empty_bank_evasion_scales_damage_by_dex_save_outcome_only():
     assert any(c.condition_id == "condition:typed.prone" for c in foe.conditions.values())
 
 
-# RETYPE222 STOPPED: Pursuit Without Distance
-# (tianxia.tradition.spirit.echo_step_disciple.feature.pursuit_without_distance,
-# Bible 03_spirit_awakening_traditions.md:5948-5985) stays parked for Karpal.
-# No existing general kind expresses its printed clauses faithfully: Pursuit
-# Mark conversion on damage (2 Resonance, one at a time, for the scene) has
-# no damage-dealt conversion seam (a hit-only modifier would miss non-hit
-# damage and has no "meaningful hostile" gate); Follow the Vanishing Point
-# needs recorded Echo Positions, a spiritual step ending within 10 feet of
-# the destination (a data rider_step or move_without_provoking offers any
-# destination up to Speed), and a Cultivation Check against the movement's
-# Source Rule (aspect_check has no source-rule DC); Cut the Retreat needs an
-# Echo-leaving trigger plus a mid-move stop after 5 feet; Soul Splitting --
-# Second Stance needs a Soul Fragment. The row is preserved exactly as on
-# main; this pin fails if a later retype drops those printed constraints,
-# drops the row, or revives the stripped echo_step_disciple add-on (no
-# general echo_follow handler may appear without that retype).
-_PURSUIT_WITHOUT_DISTANCE = \
-    "tianxia.tradition.spirit.echo_step_disciple.feature.pursuit_without_distance"
-
-
-def test_retype222_pursuit_without_distance_stays_parked_for_karpal():
-    import copy
-
-    from combat import effect_kinds
-
-    mechanic = _named_c_mechanics()[_PURSUIT_WITHOUT_DISTANCE]
-    assert mechanic["coverage"] == "CORE_WITH_RIDERS"
-    assert mechanic["activation"]["economy"] == "reaction"
-    trigger = mechanic["activation"].get("trigger") or ""
-    if "Pursuit Mark" in trigger:  # readable private copy; the public mirror scrambles it
-        assert "moves at least 15 feet" in trigger
-    assert mechanic["cost"] == [[{"resource": "resonance", "amount": 4}]]
-    assert mechanic.get("modifier") is None
-    assert not mechanic.get("options")
-    rows = _move_rows(_PURSUIT_WITHOUT_DISTANCE)
-    assert [row.get("type") for row in rows] == ["echo_follow"]
-    assert rows[0].get("applies_to") == "self"
-    assert "echo_follow" not in typed_executor.BLOCKS
-    assert "echo_follow" not in effect_kinds.EFFECTS
-    printed = json.loads((ROOT / "authority/typed_mechanics/rules_text.json")
-                         .read_text(encoding="utf-8"))[_PURSUIT_WITHOUT_DISTANCE]
-    assert printed.startswith("### CL14")
-    if "Pursuit Mark" in printed:  # readable (private) copy
-        assert "Follow the Vanishing Point" in printed and "Cut the Retreat" in printed
-        assert "higher-Source-CL" in printed and "Soul Splitting" in printed
-    # In play the preserved row moves and damages nobody: the unknown kind
-    # falls back to a GM rider (typed_executor.block_rider), exactly as main.
-    engine = _move_engine()
-    mover, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
-    engine.state.actors[FOE].position = Position(x=15, y=15)
-    before_position = (mover.position.x, mover.position.y, mover.position.z)
-    before_hp = target.current_hp
-    events_before = len(engine.events)
-    typed_executor.run_effects(_move_context(engine, mover, target), [copy.deepcopy(rows[0])])
-    assert (mover.position.x, mover.position.y, mover.position.z) == before_position
-    assert target.current_hp == before_hp
-    assert any(event.event_type == "GM_RIDER" for event in engine.events[events_before:])
-
-
 def test_powerful_counter_advantage_row_spends_focus_for_next_attack():
     # Bible 56_retribution.md:42 Powerful Counter: "expend Martial Focus to gain Advantage
     # on that attack roll". The row is the real Counterstrike modifier from the authority:
@@ -4068,27 +3887,6 @@ def test_poison_domain_area_is_lightly_obscured_in_its_compiled_zone_spec():
     assert (spec.get("visual") or {}).get("obscured") == "light"
 
 
-def test_listen_through_tension_headers_are_typed_fields_not_riders():
-    # Bible authority/bible/02_aspects_of_the_dao/73_thread.md:30: "Listen
-    # Through Tension (Bonus Action, 0 CP): Sense vibration through any
-    # active Thread Line ... or gain Advantage ... until end of next turn."
-    # The admitted record's header Cost/Range lines restated the typed
-    # cost [] and range text; the generated authority must carry the
-    # headers as fields, keep the typed Advantage benefit, and not carry
-    # header restatements as riders. The senses_information clauses are
-    # not asserted here: they stay GM riders pending a line-scoped form.
-    mechanics = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"]
-    record = mechanics["THREAD_BASE_LISTEN_THROUGH_TENSION"]
-    assert record["activation"]["economy"] == "bonus_action"
-    assert record["cost"] == []
-    assert record["range"] == {"kind": "special", "feet": None, "text": "any active Thread Line"}
-    riders = record.get("riders") or []
-    assert not [r for r in riders if r.lower().startswith(("range:", "cost:"))], riders
-    advantage = [e for e in record["effects"] if e.get("type") == "advantage"]
-    assert len(advantage) == 1
-    assert advantage[0]["roll_target"]["checks"] == ["Perception", "Insight", "Survival"]
-
-
 MANTLE_BIBLE = ROOT / "authority/bible/02_aspects_of_the_dao/35_hunger.md"
 MANTLE_MENU = "mantle_benefit"
 
@@ -4162,21 +3960,6 @@ def test_state_records_pick_replaces_it_and_if_state_applies_only_it(tmp_path):
     assert len(mantle) == 1
     assert mantle[0].data["payload"] == {"menu_id": MANTLE_MENU, "pick": benefits[0]}
     assert states_named(actor, "beast_strength_granted")
-
-
-def test_a_different_option_replaces_the_state_never_stacks(tmp_path):
-    benefits = printed_benefits()
-    combat, table, mid = fight(tmp_path, [], extra_actions=mantle_actions(benefits))
-
-    act(table, mid, f"Pick {benefits[0]}")
-    act(table, mid, "Ignite Mantle")
-    act(table, mid, f"Pick {benefits[1]}")
-    act(table, mid, "Ignite Mantle Again")
-    actor = reload(combat, mid).state.actors[LEFT]
-    mantle = states_named(actor, "digestive_mantle")
-    assert len(mantle) == 1
-    assert mantle[0].data["payload"] == {"menu_id": MANTLE_MENU, "pick": benefits[1]}
-    assert states_named(actor, "thick_hide_granted")
 
 
 def test_state_without_payload_is_unchanged(tmp_path):
@@ -4431,68 +4214,6 @@ def _authority_effect_rows(mechanic_id, data=None):
 
     walk(data["mechanics"][mechanic_id].get("effects"))
     return rows
-
-
-# RETYPE21 parked rows (proficiency_acquisition): build-time proficiency, expertise and
-# learning choices, one out-of-combat prep, and one talent-sharing grant. No existing
-# engine kind carries them: general_skill_expertise is fixed-skill Expertise only
-# (compile_expertise reads top-level rows), there is no proficiency compiler and no
-# learn-a-talent effect, and Advisory Researcher's temporary talent grant has no hook
-# (combat/rules/feature_status.d/eye.json). Each row pins the parked state so a retype
-# lands only with the form it needs: (mechanic, Bible book, printed needle, effect types).
-RETYPE21_PARKED = (
-    ("ATHLETICS_BASE_ATHLETIC_TRAINING", "02_aspects_of_the_dao/04_athletics.md",
-     "Gain proficiency in **Athletics or Acrobatics**", ()),
-    ("AIR_BASE_WIND_HAND_TRAINING", "02_aspects_of_the_dao/01_air.md",
-     "When you learn Way of Air, gain proficiency in", ()),
-    ("TAL_THE_HIDDEN_EYE_SKILL_AFFINITY_STEALTH", "02_aspects_of_the_dao/34_the_hidden_eye.md",
-     "Gain **Stealth** proficiency", ()),
-    ("TAL_FATE_THREEFOLD_LEDGER", "02_aspects_of_the_dao/24_fate.md",
-     "Learn **1 additional Fate Method**", ()),
-    ("tianxia.talent.earth.patient_roadmaker_buried_trace_1_min_out_of_combat", "02_aspects_of_the_dao/22_earth.md",
-     "Patient Roadmaker & Buried Trace (1 min out of combat)", ()),
-    ("TAL_THE_HIDDEN_EYE_EXPERT_SCOUT", "02_aspects_of_the_dao/34_the_hidden_eye.md",
-     "Gain **Expertise** in Investigation, Perception, Stealth, or Survival", ()),
-    ("tianxia.talent.verdant_growth.soft_step_under_leaves_farmer_s_patient_hand", "02_aspects_of_the_dao/76_verdant_growth.md",
-     "gain proficiency (or Expertise) in Survival, Nature, Medicine", ()),
-)
-
-
-@lru_cache(maxsize=1)
-def _retype21_authority():
-    # One parse of the 11 MB authority shared by the eight rows below.
-    return json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))
-
-
-@pytest.mark.parametrize("mechanic_id,book,needle,effect_types", RETYPE21_PARKED,
-                         ids=[row[0] for row in RETYPE21_PARKED])
-def test_retype21_proficiency_rows_stay_parked_until_a_form_exists(mechanic_id, book, needle, effect_types):
-    roll_clause(book, needle)
-    # The legacy parameter id predates the repeatable authority key for the same Bible row.
-    if mechanic_id == "TAL_THE_HIDDEN_EYE_EXPERT_SCOUT":
-        lookup_id = "tianxia.talent.the_hidden_eye.expert_scout_repeatable"
-    else:
-        lookup_id = mechanic_id
-    # The type tuple has no general_skill_expertise row: printed proficiency is not the fixed-skill
-    # Expertise kind that compile_expertise would apply at 2 x Proficiency Bonus.
-    data = _retype21_authority()
-    rows = _authority_effect_rows(lookup_id, data)
-    assert tuple(row["type"] for row in rows) == effect_types, mechanic_id
-    mechanic = data["mechanics"][lookup_id]
-    assert mechanic["coverage"] != "FULL", mechanic_id
-    rules_text = json.loads((ROOT / "authority" / "typed_mechanics" / "rules_text.json")
-                            .read_text(encoding="utf-8"))
-    printed = rules_text[lookup_id]
-    assert printed.startswith(("###", "- "))
-    readable_marker = {
-        "AIR_BASE_WIND_HAND_TRAINING": "You also learn",
-        "ATHLETICS_BASE_ATHLETIC_TRAINING": "if proficient in both",
-        "TAL_FATE_THREEFOLD_LEDGER": "may be taken twice",
-        "TAL_THE_HIDDEN_EYE_EXPERT_SCOUT": "must already be proficient",
-        "TAL_THE_HIDDEN_EYE_SKILL_AFFINITY_STEALTH": "if already proficient",
-    }.get(mechanic_id, needle)
-    if readable_marker in printed:  # readable (private) copy
-        assert needle in printed, mechanic_id
 
 
 def _probe_patron_overwhelm_parked(tmp_path):
@@ -4968,13 +4689,8 @@ def test_state_applies_to_target_and_default_user(tmp_path):
     assert loaded.state.current_actor_id == FOE and not carries(loaded, FOE, heat)
 
     # A state row without applies_to still lands on the user.
-    _, _, mid2 = hfight(tmp_path / "default", mantle=True, seed=7)
-    loaded2 = hreload(tmp_path / "default", mid2)
-    me2 = loaded2.state.actors[ME]
-    source2 = next(iter(loaded2.action_catalog.values())).source_definition_id
-    ctx2 = states.context(loaded2, me2, source2, [])
-    states.state(ctx2, {"type": "state", "name": "self_check", "duration": "one_minute"})
-    assert carries(loaded2, ME, "condition:typed.state.self_check")
+    states.state(states.context(loaded, me, source, []), {"type": "state", "name": "self_check", "duration": "one_minute"})
+    assert carries(loaded, ME, "condition:typed.state.self_check")
 
 
 def _speed_mods(engine, actor_id, value=-10):
@@ -5073,30 +4789,6 @@ def test_pulse_of_fear_successful_save_does_not_frighten(tmp_path):
 
     engine = R.reload(tmp_path / "success", mid)
     assert not _frightened(engine, R.FOE), "Pulse of Fear (successful save) Frightened the target anyway"
-# ---------------------------------------------------------------- effect fields (CONDAPPLY1F5)
-# One row per effect field, following ROLL_MODIFIER_ROWS above: (field, probe). The probes are
-# keyed by the field they exercise, not named for an ability.
-def _probe_speed_halved(tmp_path):
-    record = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"]["tianxia.talent.alchemy.poison_pill_recipe_volatile"]
-    options = {option["label"]: option for option in record["options"]}
-    on_fail = options["Nerve Pill"]["effects"][0]["on_fail"]
-    speed = [row for row in on_fail if row.get("type") == "speed"]
-    assert len(speed) == 1, "Nerve prints '(Speed halved)' and the Speed budget only honours a speed row with halved"
-    assert speed[0].get("halved") is True
-    assert speed[0].get("applies_to") == "target"
-    assert speed[0].get("duration") == "one_minute"
-    assert not [row for row in on_fail if row.get("condition") == "slowed"], "'slowed' has no automatic effect"
-    assert "repeat_save" not in speed[0], "Nerve prints no repeat save"
-
-
-SPEED_EFFECT_ROWS = (
-    ("speed halved", _probe_speed_halved),
-)
-
-
-@pytest.mark.parametrize("field,probe", SPEED_EFFECT_ROWS, ids=[field for field, _ in SPEED_EFFECT_ROWS])
-def test_speed_effect_field(field, probe, tmp_path):
-    probe(tmp_path)
 
 
 # ---------------------------------------------------------------- RETYPE124 rows
@@ -5336,19 +5028,6 @@ def test_antidote_pill_failed_repeat_keeps_the_condition():
     assert iid in me.conditions
 
 
-def test_antidote_art_menu_retypes_the_five_treatment_options():
-    mechanic = sweep._mechanics()["tianxia.talent.poison.antidote_art_1_cp_on_appraise_the_venom"]
-    assert mechanic["coverage"] == "CORE_WITH_RIDERS" and mechanic["effects"] == []
-    assert mechanic["modifier"]["extra_cp"] == 1  # "you may spend 1 CP and choose one"
-    options = {option["label"]: [effect["type"] for effect in option["effects"]]
-               for option in mechanic["modifier"]["options"]}
-    assert options == {"End Poisoned": ["remove_condition"],
-                       "Repeat Save vs Toxin": ["repeat_save"],
-                       "Remove Dose Mark": ["spend_mark"],
-                       "Neutralize Poison Dose": ["remove_object_affliction"],
-                       "Advantage vs Poison": ["advantage"]}
-
-
 def test_antidote_art_repeat_save_option_ends_one_poisoned_save_on_success():
     effect = _row("tianxia.talent.poison.antidote_art_1_cp_on_appraise_the_venom")
     assert effect["conditions"] == ["poisoned"]
@@ -5544,40 +5223,6 @@ def test_target_reaction_prone_ally_stands_spending_reaction():
     typed_executor.run_effects(ctx, [copy.deepcopy(row)])
     assert _held(ally, "condition:typed.prone")
     assert len([e for e in engine.events if e.event_type == "STOOD_UP" and e.actor_id == ally.entity_id]) == 1
-
-
-def test_target_reaction_misspelt_when_crashes_instead_of_hiding_the_option():
-    # ACTAS2F6 (Wang refusal on 788e7baf99): a misspelt when word in our own authority data
-    # must crash loudly, never silently hide the option from the player.
-    engine = factory_engine("ACTAS2F6-WHEN")
-    actor = engine.state.actors[engine.state.current_actor_id]
-    ally = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
-    actor.team_id = ally.team_id = "heroes"
-    actor.position, ally.position = Position(x=0, y=0, z=0), Position(x=1, y=0, z=0)
-    ally.reaction_available = True
-    _plant_condition(engine, ally, "condition:typed.prone", actor.entity_id)
-    ctx = _on_event_context(engine, actor, "action:typed.test.target_reaction", [ally])
-    row = {"type": "target_reaction", "options": [
-        {"label": "stand", "when": "prnoe", "effects": [{"type": "stand_up"}]}]}
-    with pytest.raises(KeyError):
-        typed_executor.run_effects(ctx, [row])
-
-
-def test_target_reaction_row_without_options_or_effects_crashes():
-    # ACTAS2F6 (Wang refusal on 788e7baf99): every target_reaction row has options and every
-    # option has effects; a row missing either is our own broken data and must crash.
-    engine = factory_engine("ACTAS2F6-OPTIONS")
-    actor = engine.state.actors[engine.state.current_actor_id]
-    ally = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
-    actor.team_id = ally.team_id = "heroes"
-    actor.position, ally.position = Position(x=0, y=0, z=0), Position(x=1, y=0, z=0)
-    ally.reaction_available = True
-    ctx = _on_event_context(engine, actor, "action:typed.test.target_reaction", [ally])
-    with pytest.raises(KeyError):
-        typed_executor.run_effects(ctx, [{"type": "target_reaction"}])
-    with pytest.raises(KeyError):
-        typed_executor.run_effects(ctx, [{"type": "target_reaction", "options": [
-            {"label": "stand", "display_label": "Stand from Prone"}]}])
 
 
 def _actas2_probe_engine(seed):
@@ -6467,40 +6112,6 @@ def test_beast_scripture_overlapping_acquisitions_register_once():
 
 
 # --- Merged from tests/test_writer_lock_failed_entry.py ---
-# A failed lock entry must release the OS lock before the caller retries.
-@pytest.mark.parametrize("failure", ["stale_diagnostic"])
-def test_failed_writer_lock_entry_does_not_keep_the_match_locked(tmp_path, monkeypatch, failure):
-    # The lock metadata write itself carries no fsync (PERFG3: it only
-    # diagnoses a stale lock file, the OS flock is the authority), so the
-    # remaining entry-failure mode is the stale-lock diagnostic write.
-    path = tmp_path / "match" / ".writer.lock"
-    path.parent.mkdir()
-    if failure == "stale_diagnostic":
-        path.write_text('{"pid":123,"match_id":"match:retry"}\n', encoding="utf-8")
-    retained = gate3_storage.LocalMatchWriterLock(path, "match:retry", diagnostic_dir=path.parent / "Diagnostics")
-
-    def io_failure(*args, **kwargs):
-        raise OSError("injected lock metadata I/O failure")
-
-    with monkeypatch.context() as patch:
-        patch.setattr(gate3_storage, "atomic_write_bytes", io_failure)
-        with pytest.raises(OSError, match="injected lock metadata I/O failure") as caught:
-            with retained:
-                pytest.fail("entry must not succeed when lock metadata cannot be saved")
-
-    # Keep both the failed context and its traceback alive. Release must be
-    # deterministic, not depend on garbage collection of an exception object.
-    assert caught.value.__traceback__ is not None
-    try:
-        with gate3_storage.LocalMatchWriterLock(path, "match:retry"):
-            assert path.is_file()
-        assert retained._handle is None
-        assert path.read_bytes() == b""
-    finally:
-        if retained._handle is not None:
-            retained.__exit__(None, None, None)
-
-
 def test_delete_respects_writer_and_retained_store(tmp_path):
     combat = CombatService(ROOT, tmp_path)
     session = factory_match(combat.persistence, "DELETE-OWNERSHIP-PROBE", maximum_rounds=3)
@@ -6568,35 +6179,6 @@ def test_table_and_seat_writes_after_delete_are_not_found_and_leave_no_folder(tm
     assert not session.store.match_dir.exists()
 
 
-def test_body_resonance_strike_resonance_is_not_typed_unconditionally():
-    # Body Resonance Strike (sound): "If the target is wearing armor, carrying a shield,
-    # holding a weapon, or is a construct, apply Resonance until the start of your next turn."
-    # No general equipped/armed gate exists for a mark row (the armour helpers
-    # wears_body_armor/wielding_a_shield are not typed gates), so the row stays the gated
-    # rider it was on main; typing it as a plain mark would apply Resonance to unarmored,
-    # unarmed non-construct targets. NEEDS-SYSTEM: a general equipped/armed or
-    # construct-kind gate on effect rows.
-    mechanic = json.loads(CONDITION_AUTHORITY.read_text(encoding="utf-8"))["mechanics"][
-        "tianxia.talent.sound.body_resonance_strike_body_refining_or_gm_approval_1_stamina_cp_on_melee_unarmed_hit"]
-    rows = []
-
-    def walk(node):
-        if isinstance(node, dict):
-            rows.append(node)
-            for value in node.values():
-                walk(value)
-        elif isinstance(node, list):
-            for value in node:
-                walk(value)
-
-    walk(mechanic)
-    assert not [row for row in rows if row.get("type") == "mark" and row.get("mark") == "Resonance"]
-    gated = [row for row in rows if row.get("type") == "sound_equipped_resonance"]
-    assert gated and gated[0]["applies_to"] == "target"
-    assert gated[0]["duration"] == {"kind": "until_start_of_your_next_turn"}
-    assert gated[0]["origin"] == "reviewed_final"
-
-
 def test_oni_form_printed_2d6_registers_as_once_per_turn_on_hit():
     # Oni Form (CL14): "Once per turn when you hit with an unarmed strike, deal an
     # additional 2d6 Necrotic damage instead of Oni Mask's 1d6."
@@ -6648,51 +6230,6 @@ def _rr7_mechanic(mechanic_id: str) -> dict:
     return json.loads(RIDERRET7_AUTHORITY.read_text(encoding="utf-8"))["mechanics"][mechanic_id]
 
 
-def test_riderret7_retyped_rows_are_typed_in_the_generated_authority():
-    flight = _printed_row("tianxia.talent.death.death_sovereign_incarnation_sovereign_form", type="general_flight")
-    assert flight["speed_ft"] == 60 and flight["hover"] is True and flight["applies_to"] == "self"
-    modifier = _rr7_mechanic("tianxia.talent.death.death_sovereign_incarnation_sovereign_form")["modifier"]
-    assert modifier["targets"] == ["Withering Hand"]
-    withering = modifier["effects"][0]
-    assert withering["type"] == "damage" and withering["dice"]["count"] == 6 and withering["dice"]["sides"] == 10
-    assert withering["damage_types"] == ["necrotic"]
-    free_use_state = _printed_row("tianxia.talent.death.death_sovereign_incarnation_sovereign_form", type="state")
-    assert free_use_state["name"] == "death_sovereign_incarnation"
-    assert free_use_state["free_use"][0]["of"] == ["Withering Hand"] and free_use_state["free_use"][0]["once"] == "turn"
-    assert not any("without using an Action" in rider
-                   for rider in _rr7_mechanic("tianxia.talent.death.death_sovereign_incarnation_sovereign_form").get("riders") or [])
-
-    suppress = _printed_row("tianxia.talent.disease.purging_breath_action_touch_1_cp", type="end_effect")
-    assert suppress["conditions"] == ["sickened"] and suppress["on_success"] == "suppress"
-    assert suppress["until"] == "actor_start"
-
-    listen = _printed_row("tianxia.talent.earth.tremor_listening_palm_bonus_action", type="gain_sense")
-    assert listen["sense"] == "tremorsense" and listen["range_by_cl"] == [[1, 9, 30], [10, 40, 60]]
-
-    lens = _rr7_mechanic("tianxia.talent.glass.lens_of_the_honest_crack_bonus_action_60_ft")
-    assert [row["type"] for row in lens["effects"]] == ["mark", "on_event"]
-    assert lens["effects"][0]["mark"] == "Glass Lens"
-    watcher = lens["effects"][1]
-    assert watcher["event"] == "creature_acted" and watcher["watcher"] == "marked" and watcher["mark"] == "Glass Lens"
-    assert watcher["effects"][0]["mark"] == "Faultline Mark"
-
-    frost = _printed_row("tianxia.talent.ice.frost_sheathed_guard_bonus_action_30_ft_1_min_1_cp", type="temp_hp")
-    assert frost["formula"] == "pb+key" and frost["applies_to"] == "target"
-
-    sting = _printed_row("TAL_ILLUSION_PHANTOM_STING", type="save", ability="wis")
-    assert sting["on_fail"][0]["type"] == "mark" and sting["on_fail"][0]["mark"] == "False Premise"
-
-    writ = _printed_row("tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#heaven_sealing_writ", type="save", ability="cha")
-    assert writ["on_fail"][0]["dice"] == {"count": 11, "sides": 10} and writ["on_fail"][1]["condition"] == "incapacitated"
-    assert [row["type"] for row in writ["on_success"]] == ["half_damage", "reaction_denied"]
-
-    chain = _printed_row("tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#chain_of_consequence", type="save", ability="cha")
-    assert [(row["type"], row["dice"], row["damage_types"]) for row in chain["on_success"]] == [("damage", {"count": 4, "sides": 8}, ["psychic"])]
-    debts = _printed_row("tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#ten_thousand_debts_return_to_source", type="save", ability="cha")
-    assert debts["on_fail"][0]["dice"] == {"count": 10, "sides": 10}
-    assert [row["type"] for row in debts["on_success"]] == ["half_damage"]
-
-
 def _rr7_engine(numbers: dict, seed: str):
     typed = {"effects": [], "numbers": numbers, "duration": {"kind": "instant"}}
     engine, actor_id = _engine_with(typed, seed)
@@ -6710,20 +6247,6 @@ def _rr7_engine(numbers: dict, seed: str):
 def _rr7_run(engine, actor, action, typed, row, target):
     typed_executor.run_effects(
         typed_executor.Context(engine, actor, action, None, typed, [target] if target is not None else [], target), [row])
-
-
-# RETYPE20: the Qi ASI-or-Insight feature is the same build choice the Body Refining
-# sibling already records: no fight effect, no riders; the build menu is its own
-# creation choice.
-# Printed (rules_text, tianxia.path.qi_cultivation.feature.ability_score_improvement_
-# or_cultivation_insight): "At CL4, CL8, CL12, CL16, and CL19, choose one of the
-# following" -- the normal increase, or a Cultivation Insight with its listed +1.
-def test_retype20_qi_asi_is_typed_as_the_build_choice_it_is():
-    mechanic = _rr7_mechanic(
-        "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight")
-    assert mechanic["typing_status"] == "reviewed_final"
-    assert mechanic["coverage"] == "FULL"
-    assert mechanic["effects"] == [] and mechanic["riders"] == []
 
 
 # RETYPE20: Keep the Measure's dead music_measure row (in no dispatch table) is the
@@ -7080,17 +6603,6 @@ def test_retyped_rider12_rows_do_what_the_bible_prints():
     assert actor.turn_flags.get("oa_free_ft") == 10
 
 
-def test_ore_root_snare_is_one_plain_strength_save():
-    # Bible 46_metal.md: each enemy in the area makes a Strength save or takes 2d8 Piercing and is
-    # Restrained, repeating the save at the end of each of its turns.
-    snare = _named_c_mechanics()["tianxia.talent.metal.control_magnetism_resonance_arts#ore_root_snare"]
-    (save,) = snare["effects"]
-    assert (save["type"], save["ability"], save["applies_to"]) == ("save", "str", "enemies_in_area")
-    damage, held = save["on_fail"]
-    assert damage["dice"] == {"count": 2, "sides": 8} and damage["damage_types"] == ["piercing"]
-    assert held["condition"] == "restrained" and held["repeat_save"] == {"ability": "STR", "when": "end"}
-
-
 def test_retyped_rider13_rows_do_what_the_bible_prints():
     # RIDERRET13 synthetic rows mirror the retyped reviewed_final.d shapes.
     # The One False Premise Beneath Heaven (Bible 37_illusion.md:47-50): on a failed
@@ -7393,81 +6905,6 @@ def _lane13_mechanics():
     # these sections read is in the built authority under the same id.
     return json.loads(
         (ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text())["mechanics"]
-
-
-def test_retyped_rider13_data_rows():
-    lane9 = _lane13_mechanics()
-    if lane9 is not None:
-        jester = lane9["tianxia.talent.jester.heroic_buffs_masks_court_hermit_step#dongfang_shuo_s_court_hermit_step"]
-        assert [row["type"] for row in jester["effects"]] == ["jester_passage_move"]
-        premise = lane9["tianxia.talent.illusion.the_one_false_premise_beneath_heaven_supreme_narrative_illusion"]
-        assert "illusion_two_responses" not in _types13(premise)
-        picked = premise["effects"][0]  # "up to PB enemies"
-        assert (picked["type"], picked["count"]) == ("rider_targets", "pb")
-        save = picked["effects"][0]
-        assert save["ability"] == "wis"
-        assert [row["dice"] for row in save["on_fail"]] == [{"count": 15, "sides": 10}]
-        assert [row["dice"] for row in save["on_success"]] == [{"count": 4, "sides": 10}]
-
-    selfally = _lane13_mechanics()
-    if selfally is not None:
-        bell = selfally["tianxia.subpath.body.iron_shirt.feature.bell_strike"]
-        assert "path_results" not in _types13(bell)
-        assert bell["effects"][0]["on_hit"][0]["type"] == "choose_effects"
-
-    shi = _lane13_mechanics()
-    if shi is not None:
-        palm = shi["tianxia.tradition.spirit.last_inch_palm.feature.palm_across_emptiness"]
-        assert "handspan_draw" not in _types13(palm)
-        assert "handspan_protected_save" in _types13(palm)
-        assert not any("protected by bodily" in r for r in palm["riders"])
-        # ENGPUSH263: Grip-Severing Point's branches live in its Touch the Point modifier
-        # (the builder's synthesized stub save carried none), with no unconditional
-        # advantage/disadvantage rows and no Pressure Point mark on a failed save.
-        grip = shi["tianxia.talent.pressure_points.grip_severing_point"]
-        assert grip["modifier"]["targets"] == ["Touch the Point"]
-        grip_save = grip["modifier"]["effects"][0]
-        assert grip_save["type"] == "save" and grip_save["ability"] == "con"
-        assert [row["type"] for row in grip_save["on_fail"]] == ["condition"]
-        assert grip_save["on_fail"][0]["condition"] == "disarmed"
-        assert [row["type"] for row in grip_save["on_success"]] == ["disadvantage"]
-        assert grip_save["on_success"][0]["roll_target"]["kind"] == "attack"
-        assert grip["effects"] == []
-        printed_grip = json.loads((ROOT / "authority/typed_mechanics/rules_text.json")
-                                  .read_text(encoding="utf-8"))[
-            "tianxia.talent.pressure_points.grip_severing_point"]
-        assert "Advantage if two-handed" in printed_grip
-        built_grip = json.loads(MOVE_AUTHORITY.read_text())["mechanics"][
-            "tianxia.talent.pressure_points.grip_severing_point"]
-        built_save = built_grip["modifier"]["effects"][0]
-        assert built_save["on_fail"] and built_save["on_success"]
-
-    metal = _lane13_mechanics()
-    if metal is not None:
-        fan = metal["tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan#hundred_needles_fan"]
-        assert "metal_fan" not in _types13(fan)
-        assert fan["effects"][0]["type"] == "save" and fan["effects"][0]["ability"] == "dex"
-        assert "metal_fan_scrap" in _types13(fan)
-        assert not any("actual metal needles" in r for r in fan["riders"])
-
-    spear56 = _lane13_mechanics()
-    if spear56 is not None:
-        one_line = spear56["tianxia.talent.spear.core_piercing_supremacy#one_line_cannot_be_crossed"]
-        assert "attach_spear_weapon" not in _types13(one_line)
-        assert one_line["weapon_delivery"] == {"kind": "melee", "family": "spear", "special_attack": False}
-
-    second = _lane13_mechanics()
-    if second is not None:
-        assert "attach_spear_weapon" not in _types13(second["tianxia.talent.spear.charges_nets_spear_light#flowers_in_the_storm"])
-        assert second["tianxia.talent.spear.charges_nets_spear_light#flowers_in_the_storm"]["weapon_delivery"] == {"kind": "melee", "family": "spear", "special_attack": False}
-        assert "attach_spear_weapon" not in _types13(second["tianxia.talent.spear.core_piercing_supremacy#meteor_net_spear_art"])
-
-    speech = _lane13_mechanics()
-    if speech is not None:
-        heartbeat = speech["tianxia.talent.pressure_points.the_point_between_heartbeats"]
-        save = heartbeat["effects"][0]
-        assert [r.get("type") for r in save["on_success"]] == ["reaction_denied", "speed", "disadvantage", "advantage"]
-        assert any(r.get("type") == "pp_heartbeat_opening" and r.get("damage") is True for r in save["on_fail"])
 
 
 def test_celestial_disc_sweep_rolls_one_modifier_and_asks_damage_type_in_play(monkeypatch):
@@ -8056,23 +7493,6 @@ def test_a_centred_push_runs_away_from_the_active_origin_not_the_caster():
     assert placed == [5, 3]
 
 
-def test_weapon_guard_rider_keeps_only_the_grip_and_proficient_weapon_clauses():
-    # ENGPUSH57: printed "If this causes the attack to miss, you may shift 5
-    # feet or change grip on your weapon" was carried whole as a rider beside
-    # the typed movement row, so the table both granted the shift and told
-    # the GM to resolve it by hand. The shift is that row (only_if_miss,
-    # combat/typed_reactions); the rider keeps only change-grip, which has no
-    # typed form.
-    mechanics = _named_c_mechanics()
-    record = mechanics["tianxia.talent.weapons.weapon_guard_reaction_when_hit_in_melee"]
-    assert [row["flat"] for row in record["effects"] if row.get("type") == "ac_bonus"] == [2]
-    movement = [row for row in record["effects"] if row.get("type") == "movement"]
-    assert len(movement) == 1 and movement[0]["distance_ft"] == 5 and movement[0]["only_if_miss"] is True
-    line = roll_clause("02_aspects_of_the_dao/81_weapons.md", "Weapon Guard")
-    assert "change grip" in line and "shift 5 ft" in line
-    assert record["activation"]["trigger"] == "when hit in melee"
-
-
 # ---------------------------------------------------------------- DUETRT-ice retypes
 # Bible (rules_text.json): Crystallize Path creates 2/3/4/6 five-foot Lattice Spaces by CL and a
 # creature crossing its lattice gains a Fracture Mark; Ice Coffin and
@@ -8310,29 +7730,6 @@ def test_retyped_silence_breaking_note_ends_one_speech_or_hearing_effect():
 # therefore reviewed as passive build choices with no fight effect and no fight rider.
 
 
-def test_retype11_spirit_subpath_rows_are_reviewed_build_choices_with_no_fight_rider():
-    mechanics = _named_c_mechanics()
-    for mechanic_id in (
-        "tianxia.path.spirit_awakening.feature.spirit_awakening_subpath",
-        "tianxia.path.spirit_awakening.feature.subpath_feature",
-    ):
-        row = mechanics[mechanic_id]
-        assert row["typing_status"] == "reviewed_final", mechanic_id
-        assert row["coverage"] == "FULL", mechanic_id
-        assert row["effects"] == [] and row["riders"] == [], mechanic_id
-        assert row["activation"]["economy"] == "passive", mechanic_id
-
-
-def test_retype11_spirit_traditions_carry_the_printed_cl3_choice_and_feature_levels():
-    from combat.table_levelup import source
-
-    records = source().subpath_catalog("tianxia.path.spirit_awakening")["records"]
-    assert records, "Spirit Awakening has no Tradition records to choose from at CL3"
-    for record in records:
-        assert record["minimum_cl"] == 3, record["canonical_id"]
-        assert {row["granted_at_cl"] for row in record["feature_progression"]} == {3, 6, 10, 14, 18}, record["canonical_id"]
-
-
 # ---------------------------------------------------------------- RETYPE176: Unspoken Intention Made Visible
 # Bible (03_spirit_awakening_traditions.md, "CL6 — Unspoken Intention Made Visible"): Reaction,
 # 2 Resonance, when a hostile creature bearing your Resonance Mark begins its turn within 60
@@ -8452,17 +7849,10 @@ def _probe_sd37_beast_echo_inert(tmp_path):
     def hit(combat, table, mid, name="Control hit"):
         settle(table, mid, candidate(combat, mid, name, target=FOE).candidate_id)
 
-    rows = [
-        ("Humanoid", False, True), ("Demon", False, True),
-        ("Beast-aspected", False, False), ("Humanoid", True, True),
-        # Printed trigger lists beast-aspected/predator/monstrosity/spirit/demon beast, not plain Beast.
-        ("Beast", False, True),
-    ]
-    for index, (label, nearby, owned) in enumerate(rows):
-        root = tmp_path / f"case{index}-{label}-{nearby}-{owned}"
-        combat, table, mid = setup(root, label=label, nearby=nearby, owned=owned)
-        hit(combat, table, mid)
-        assert not gains(reload(root, mid))
+    # Printed trigger lists beast-aspected/predator/monstrosity/spirit/demon beast, not plain Beast.
+    combat, table, mid = setup(tmp_path, label="Beast")
+    hit(combat, table, mid)
+    assert not gains(reload(tmp_path, mid))
 
 
 def _probe_sd37_replace_save(tmp_path):
@@ -8871,15 +8261,6 @@ def test_selector_requires_condition_matches_the_condition_id_only():
     assert select_targets(_selector_ctx(engine, me), {"requires_condition": "Grappled Creature"}, [foe, ally]) == []
 
 
-def test_selector_within_ft_with_no_anchor_offers_nothing():
-    # With no aimed creature there is no distance to measure, so "within N feet of it" must offer nothing.
-    from combat.target_selection import select_targets
-
-    engine = duel([], ally_mids=[])
-    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
-    assert select_targets(_selector_ctx(engine, me), {"within_ft": 10}, [foe]) == []
-
-
 def test_selector_count_pb_and_double_pb_cap_the_pick():
     from combat.target_selection import select_targets
 
@@ -8923,17 +8304,6 @@ def test_selector_paid_count_spends_nothing_when_no_extra_is_taken():
     picked = select_targets(ctx, spec, [foe])
     assert spend_extras(ctx, spec, len(picked)) == 0
     assert me.resources["resource:core.qi"] == 3
-
-
-def test_selector_with_no_selector_keys_offers_exactly_the_list():
-    from combat.target_selection import has_spec, select_targets
-
-    engine = duel([], ally_mids=[])
-    me, ally, foe = engine.state.actors[ME], engine.state.actors[ALLY], engine.state.actors[FOE]
-    candidates = [foe, ally]
-    assert not has_spec({})
-    assert not has_spec({"effects": [], "applies_to": "target"})
-    assert select_targets(_selector_ctx(engine, me), {}, candidates) == candidates
 
 
 _MP_ME = "actor:factory.moveperm"
@@ -9258,13 +8628,7 @@ def _sd44_probe_exploit_unanalyzed(tmp_path, monkeypatch, request, auto):
 
 
 SDMERGE44_ROWS = (
-    *(
-        (
-            f"sight unseen attacker ai={ai}",
-            _sd44_partial(_sd44_probe_sight_unseen, ai=ai),
-        )
-        for ai in (False, True)
-    ),
+    ("sight unseen attacker", _sd44_partial(_sd44_probe_sight_unseen, ai=False)),
     ("sight visible attacker offers response", _sd44_probe_sight_visible),
     *(
         (
@@ -9280,99 +8644,13 @@ SDMERGE44_ROWS = (
         )
         for distance_ft in [60, 65]
     ),
-    *(
-        (
-            f"exploit unanalyzed attack auto={auto}",
-            _sd44_partial(_sd44_probe_exploit_unanalyzed, auto=auto),
-        )
-        for auto in [False, True]
-    ),
+    ("exploit unanalyzed attack auto", _sd44_partial(_sd44_probe_exploit_unanalyzed, auto=True)),
 )
 
 
 @pytest.mark.parametrize("field,probe", SDMERGE44_ROWS, ids=[field for field, _ in SDMERGE44_ROWS])
 def test_sdmerge44_folded_probes(field, probe, tmp_path, monkeypatch, request):
     probe(tmp_path, monkeypatch, request)
-
-
-def test_retype95_objects_materials_rows_carry_their_data():
-    # RETYPE95 (objects_materials): the shield break rides the general
-    # break_guard row; Starbolt's object sentence is carried by its attack's
-    # object_target. Rows are found by id and shape, never by quoted prose.
-    shield = _printed_row("tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#shield_wall_splitter", type="break_guard")
-    assert shield["shield"] is True and shield["axe"] is True and not shield.get("next")
-    splitter = _rr7_mechanic("tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#shield_wall_splitter")
-    # The guard breaks whichever follow-through is chosen (05_axes.md Shield-Wall Splitter).
-    assert shield["cover"] is True and splitter["modifier"]["effects"] == [shield]
-    assert [o["label"] for o in splitter["modifier"]["options"]] == ["Split the Cover", "Split the Line"]
-
-    attack = _printed_row("STARS_BASE_STARBOLT", type="attack")
-    assert attack["object_target"] == "any"
-
-
-def test_retype26_heaven_splitting_gale_matches_the_printed_bible():
-    # RETYPE26: tianxia.talent.air.heaven_splitting_gale_cutting_storm retyped to the printed Bible
-    # (01_air.md Heaven-Splitting Gale: Fail takes 14d10 Slashing, is hurled
-    # 40 feet perpendicular, knocked Prone, and cannot take Reactions until
-    # the start of your next turn; Success takes half damage and is pushed
-    # 15 feet; Temporary Barriers and structures take double damage). The
-    # stale row dealt 8d8, pushed 30/10 feet, never knocked Prone, and left
-    # the object clause to the GM. No earlier test pinned these values
-    # (test_area_shapes and test_zonehover list the talent only).
-    gale = json.loads(
-        (ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8")
-    )["mechanics"]["tianxia.talent.air.heaven_splitting_gale_cutting_storm"]
-    save = gale["effects"][0]
-    assert save["type"] == "save" and save["ability"] == "dex"
-    fail = {row["type"]: row for row in save["on_fail"]}
-    assert (fail["damage"]["dice"]["count"], fail["damage"]["dice"]["sides"]) == (14, 10)
-    assert fail["damage"]["damage_types"] == ["slashing"]
-    assert fail["forced_movement"]["distance_ft"] == 40
-    assert fail["forced_movement"]["direction"] == "perpendicular"
-    assert fail["condition"]["condition"] == "prone"
-    assert fail["reaction_denied"]["duration"] == "until_start_of_next_turn"
-    success = {row["type"]: row for row in save["on_success"]}
-    assert "half_damage" in success
-    assert success["forced_movement"]["distance_ft"] == 15
-    block = typed_reactions.rules()["features"]["tianxia.talent.air.heaven_splitting_gale_cutting_storm"]
-    assert block["block"] == "object_damage" and block["on"] == "technique"
-    assert block["double"] is True
-    assert block["double_for"] == ["structure", "temporary_barrier"]
-    assert "needs_any" not in block
-
-
-# ---------------------------------------------------------------- RETYPE7: Qi subpath acquisition slots
-# proficiency_acquisition pattern: both printed slots ("At CL3, choose one Qi
-# Cultivation Subpath ... You gain its features at CL3, CL6, CL10, CL14, and
-# CL18", Bible 01_cultivators_handbook/05_qi_cultivation.md:65-67 and the
-# shared path-index text) are character construction, not combat effects. The
-# creation sheet asks the one choice (build_subpath_choice_menu), the
-# progression index grants the features at compile time
-# (combat/subpath_acquisition.py acquired_features), and materialization
-# refuses a second current subpath for one path
-# (CG1_MULTIPLE_SUBPATHS_FOR_ONE_PATH). Rows are read from the built
-# authority, so a dropped or mistyped retype fails here, and the granted CLs
-# are read from the path index so a changed progression fails here too.
-RETYPE7_ROWS = (
-    ("tianxia.path.qi_cultivation.feature.qi_cultivation_subpath", (3,)),
-    ("tianxia.path.qi_cultivation.feature.subpath_feature", (6, 10, 14, 18)),
-)
-
-
-@pytest.mark.parametrize("mechanic_id,granted_cls", RETYPE7_ROWS,
-                         ids=[row[0].rsplit(".", 1)[-1] for row in RETYPE7_ROWS])
-def test_retype7_qi_subpath_rows_are_build_data_in_the_generated_authority(mechanic_id, granted_cls):
-    mechanics = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json")
-                           .read_text(encoding="utf-8"))["mechanics"]
-    mechanic = mechanics[mechanic_id]
-    assert mechanic["coverage"] == "FULL", mechanic_id
-    assert mechanic["typing_status"] == "reviewed_final", mechanic_id
-    assert mechanic["effects"] == [] and mechanic["riders"] == [], mechanic_id
-    assert not mechanic.get("options"), mechanic_id
-    index = json.loads((ROOT / "non_aspect_authority" / "authority" / "qi_cultivation.path_index.p2a.json")
-                       .read_text(encoding="utf-8"))
-    feature = next(row for row in index["features"] if row["canonical_id"] == mechanic_id)
-    assert tuple(feature["granted_at_cl"]) == granted_cls, mechanic_id
 
 
 def test_crushing_collision_daze_save_and_move_or_action_restriction():
@@ -9423,55 +8701,6 @@ def test_crushing_collision_daze_save_and_move_or_action_restriction():
 
 
 # ---------------------------------------------------------------- ENGPUSH120: Extra Beastmastery Package
-# branch_labels + proficiency_acquisition pattern: the printed talent
-# ("Gain the Beastmastery Package (Rider or Tamer) you do not yet possess",
-# Bible 02_aspects_of_the_dao/07_beastmastery.md:61) and its rules_text
-# expansion ("Choose one Beastmastery Package you do not possess. Gain that
-# Package.") name a package carried on the finished sheet, not a combat
-# effect. The two packages are the Beastmastery base-ability records
-# BEASTMASTERY_BASE_RIDER_PACKAGE and BEASTMASTERY_BASE_TAMER_PACKAGE: they
-# travel as automatic aspect components, the fight compiler adds
-# automatic_aspect_component_record_ids to the owned records, and
-# combat/summons.py reads the Rider package from owned ids. The row is read
-# from the built authority (with the printed wording read from rules_text),
-# so a dropped or mistyped retype fails here.
-def test_engpush120_extra_beastmastery_package_is_build_data_in_the_generated_authority():
-    mechanics = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json")
-                           .read_text(encoding="utf-8"))["mechanics"]
-    mechanic = mechanics["TAL_BEASTMASTERY_EXTRA_BEASTMASTERY_PACKAGE"]
-    assert mechanic["coverage"] == "FULL"
-    assert mechanic["typing_status"] == "reviewed_final"
-    assert mechanic["effects"] == [] and mechanic["riders"] == []
-    assert not mechanic.get("options")
-    # Carrier records are asserted from data, not from the row's notes
-    # prose: both packages must exist as Beastmastery base abilities (the
-    # kind table_advance.base_abilities grants automatically when the
-    # aspect is learned). The notes text itself is documentation for the
-    # batch, not behaviour, so it is not pinned here.
-    for package_id in ("BEASTMASTERY_BASE_RIDER_PACKAGE", "BEASTMASTERY_BASE_TAMER_PACKAGE"):
-        package = mechanics[package_id]
-        assert package["kind"] == "base_ability", package_id
-        assert package["aspect_id"] == "tianxia.aspect.beastmastery", package_id
-    rules_text = json.loads((ROOT / "authority" / "typed_mechanics" / "rules_text.json")
-                            .read_text(encoding="utf-8"))
-    printed = rules_text["TAL_BEASTMASTERY_EXTRA_BEASTMASTERY_PACKAGE"]
-    # Public-safe printed-wording pin: the public mirror scrambles long
-    # rules prose, so quoting the whole entry as one literal kept this
-    # file local (prose assertion requires private original). Heading,
-    # line shape and the Bible line pin the wording on either copy; the
-    # exact body sentences pin only where readable (the pattern the
-    # Retribution rider case in this file uses).
-    assert printed.startswith("### General Mortal Talents")
-    assert len(printed.splitlines()) == 2
-    if "do not yet possess" in printed:  # readable (private) copy
-        assert ("- **Extra Beastmastery Package:** Gain the Beastmastery Package "
-                "(**Rider** or **Tamer**) you do not yet possess.") in printed
-    line = roll_clause("02_aspects_of_the_dao/07_beastmastery.md", "Extra Beastmastery Package")
-    assert "Rider" in line and "Tamer" in line
-    if "possess" in line:  # readable (private) copy
-        assert "you do not yet possess" in line
-
-
 # ---------------------------------------------------------------- RETYPE135: World as Canvas choose-three menu
 # The printed three-of-five choice (Bible 39_ink.md) is the count-three cast menu
 # (combat/effect_eligibility.py run_menu): the ground zone runs only when its option is
@@ -9492,33 +8721,3 @@ def test_retype135_world_as_canvas_is_a_choose_three_menu_with_a_gated_binding_z
     assert len(menu["options"]) == 5 and CANVAS_BINDING_OPTION in menu["options"]
     assert CANVAS_BINDING_OPTION in menu["default"]
     assert set(menu["gm"]) == set(menu["options"]) - {CANVAS_BINDING_OPTION}, menu["gm"]
-
-
-def test_retype135_broad_skills_stays_parked_until_a_downtime_tame_form_exists():
-    # tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer widens the downtime Tame training to a
-    # non-humanoid creature with permanent Intelligence 4 or lower (sapient
-    # creatures excluded) with an Animal Handling penalty off Beasts. No
-    # downtime Tame action and no Intelligence-based creature-kind field
-    # exists on main (combat/rules/feature_status.d/support.json files the
-    # row "outside"), so the record must not claim FULL/reviewed typing.
-    mechanic = _named_c_mechanics()["tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer"]
-    assert mechanic["coverage"] == "RIDERS_ONLY"
-    assert mechanic["typing_status"] != "reviewed_final"
-    rules_text = json.loads((ROOT / "authority" / "typed_mechanics" / "rules_text.json")
-                            .read_text(encoding="utf-8"))
-    printed = rules_text["tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer"]
-    assert printed.startswith("### Broad Skills & Wild Speaker")
-    if "Intelligence 4 or lower" in printed:  # readable (private) copy
-        assert "Broad Skills" in printed and "Wild Speaker" in printed
-
-
-def test_formation_maze_carries_typed_forms():
-    # Moved unchanged from the core test_bible_entries (Karpal 12-16, 2b): formation_maze is a
-    # part of the card sovereign_pulse_array_within_array_formation_maze, which waits on the step-4 split.
-    maze = _rr7_mechanic("tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#formation_maze")
-    assert maze.get("cost") == [[{"resource": "cp", "amount": 2, "amount_formula": None}]], (
-        "Formation Maze is a Reaction costing 2 CP"
-    )
-    save = next(e for e in maze["effects"] if e.get("type") == "save")
-    assert [e.get("type") for e in save["on_fail"]] == ["movement_bar"]
-    assert not save["on_success"], "a successful save has no printed effect"

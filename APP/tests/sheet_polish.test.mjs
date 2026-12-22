@@ -74,14 +74,6 @@ function actionListHarness(savedChoice = null) {
   return {rows, list, state, storage, applyLegal: () => vm.runInContext("applyLegal()", context)};
 }
 
-test("unavailable actions hide only when connected, present, and not explicitly shown", () => {
-  assert.equal(unavailableRowsHidden(true, 2, false), true);
-  assert.equal(unavailableRowsHidden(true, 2, true), false);
-  assert.equal(unavailableRowsHidden(false, 2, false), false);
-  assert.equal(unavailableRowsHidden(null, 2, false), false);
-  assert.equal(unavailableRowsHidden(true, 0, false), false);
-});
-
 test("real legality update hides, toggles, restores preference, and clears rows offline", () => {
   const ui = actionListHarness();
   ui.applyLegal();

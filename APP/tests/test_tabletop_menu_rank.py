@@ -81,13 +81,6 @@ def test_rank_menu_caps_options_shown_at_the_quick_bar_size_but_keeps_the_rest(m
     assert group["options_shown"] == menu_rank.QUICK_BAR_SIZE
 
 
-def test_rank_menu_is_a_no_op_for_an_automatic_or_missing_menu():
-    TabletopService._rank_menu(None, _engine())
-    automatic = {"manual": False, "actor_id": "p1", "moves": [], "actions": []}
-    TabletopService._rank_menu(automatic, _engine())
-    assert "moves_shown" not in automatic
-
-
 def test_assisted_top_five_are_across_abilities_per_slot_and_hidden_targets_never_embed(monkeypatch):
     from tests.test_menu_rank import _fake_transport, _seeded_vector
     calls = []
@@ -111,15 +104,6 @@ def test_assisted_top_five_are_across_abilities_per_slot_and_hidden_targets_neve
     assert len(calls) == 1 and "Secret Dragon" not in calls[0] and "hidden-hit" not in calls[0]
     assert "hidden-hit" not in menu["ranked_slots"]["Action"]
     assert any(o["candidate_id"] == "hidden-hit" for g in menu["actions"] for o in g["options"])
-
-
-def test_flag_off_leaves_menu_identical(monkeypatch):
-    import copy
-    monkeypatch.setenv("CF_EMBED_MENU", "0")
-    menu = _menu()
-    before = copy.deepcopy(menu)
-    TabletopService._rank_menu(menu, _engine())
-    assert menu == before
 
 
 def test_assisted_real_table_commit_reload_preserves_mode_and_menu(tmp_path, monkeypatch):

@@ -13,7 +13,7 @@ from typing import Any
 
 import pytest
 
-from app.core import FoundryError, sha256_json
+from app.core import sha256_json
 from character_builder import CharacterBuilderService
 from character_creation.choice_snapshot import materialize_choice_snapshot
 from character_creation.service import CharacterCreationExecutionService
@@ -663,79 +663,3 @@ def test_occurrences_bind_repeated_choices_to_real_events_and_consumer(occurrenc
     choice = next(row for row in filtered["earned_feature_occurrences"] if row.get("selection"))
     assert choice["selection"]["deltas"] == {"CHA": 1, "CON": 1}
     assert choice["selection"]["ability_scores_after"]["CHA"] == 11
-
-
-@pytest.mark.parametrize("mutation", ["source", "parent", "causal_event"])
-def test_consumer_rejects_source_parent_and_resealed_nonexistent_event(occurrence_cases, mutation):
-    case = occurrence_cases["oni"]
-    occurrences, history = _occurrences(case, body_level=6, qi_level=10)
-    payload = _display_payload(case, occurrences, history)
-    tampered = deepcopy(payload)
-    row_index = next(
-        index for index, row in enumerate(tampered["ledger"]["earned_feature_occurrences"])
-        if row["parent_kind"] == "subpath"
-    )
-    contract_row = tampered["contract"]["earned_feature_occurrences"][row_index]
-    ledger_row = tampered["ledger"]["earned_feature_occurrences"][row_index]
-    if mutation == "source":
-        contract_row["source_text"] += "\nforged"
-        ledger_row["source_text"] += "\nforged"
-    elif mutation == "parent":
-        contract_row["parent_record_hash"] = "0" * 64
-        ledger_row["parent_record_hash"] = "0" * 64
-    else:
-        fake = "event.item6.resealed.nonexistent"
-        contract_row["acquisition_event_id"] = fake
-        contract_row["event_id"] = fake
-        contract_row["acquisition_event_hash"] = "f" * 64
-        contract_row["event_hash"] = "f" * 64
-        ledger_row["acquisition_event_id"] = fake
-        ledger_row["event_id"] = fake
-        ledger_row["acquisition_event_hash"] = "f" * 64
-        ledger_row["event_hash"] = "f" * 64
-
-    with pytest.raises(FoundryError) as rejected:
-        CharacterSheetService._validate_earned_feature_occurrences(
-            **tampered,
-            factory_root=case["factory_root"],
-        )
-    assert rejected.value.code == "CHARACTER_SHEET_EARNED_FEATURE_OCCURRENCES_INVALID"
-
-
-def test_consumer_rejects_reusing_an_earlier_choice_for_a_later_grant(occurrence_cases):
-    case = occurrence_cases["oni"]
-    occurrences, history = _occurrences(
-        case,
-        body_level=8,
-        qi_level=10,
-        event_target_cl=10,
-        choice_path_ids={BODY_PATH},
-    )
-    payload = _display_payload(case, occurrences, history)
-    body_choices = {
-        row["acquired_at_path_level"]: row
-        for row in payload["ledger"]["earned_feature_occurrences"]
-        if row["owning_path_id"] == BODY_PATH and row.get("selection")
-    }
-    assert {4, 8}.issubset(body_choices)
-    earlier_selection = deepcopy(body_choices[4]["selection"])
-    earlier_packet_id = earlier_selection["event"]["packet_id"]
-    for rows in (
-        payload["contract"]["earned_feature_occurrences"],
-        payload["ledger"]["earned_feature_occurrences"],
-    ):
-        later = next(
-            row
-            for row in rows
-            if row["owning_path_id"] == BODY_PATH
-            and row["acquired_at_path_level"] == 8
-        )
-        later["selection"] = deepcopy(earlier_selection)
-        later["source_packet_ids"].append(earlier_packet_id)
-
-    with pytest.raises(FoundryError) as rejected:
-        CharacterSheetService._validate_earned_feature_occurrences(
-            **payload,
-            factory_root=case["factory_root"],
-        )
-    assert rejected.value.code == "CHARACTER_SHEET_EARNED_FEATURE_OCCURRENCES_INVALID"

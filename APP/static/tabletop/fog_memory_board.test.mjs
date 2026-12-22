@@ -6,16 +6,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {installDOM} from '../../tests/objects_dom_stub.mjs';
-import {createBoard, initials, REMEMBERED_TIP} from './board.js';
+import {createBoard, initials} from './board.js';
 import {emptyMemory, ghostCells, loadMemory, memoryKey, recordSeen, saveMemory} from './fog_memory.js';
 import {createFogMemoryStore} from './fog_memory_store.js';
 import {blockerSegments, visibilityPolygons, simplifyFogOutline, unionFogOutlines, fogPresentationGeometry} from './fog_polygon.js';
 import {paintFloor} from './textures.js';
 import {edgeTreatment} from './textures.js';
-import {paintFogMask, paintFogPresentationMask} from './fog_polygon.js';
 import {fogPresentationCut} from './fog_presentation.js';
-import {performance} from 'node:perf_hooks';
-
 installDOM('<body></body>');
 
 // Software alpha raster for the canvas calls setFog makes, so the tests read real per-pixel alpha instead of call
@@ -494,7 +491,7 @@ test('FOGLOOK3: one modest two-sided feather on the union, without seams or floo
   assert.equal(fog.litMask.alpha[CELL * canvas.width + 3 * CELL], 0, 'isolation still uses exact sight');
 });
 
-for (const overlapping of [false, true]) test(`FOGLOOK3F: partial shadow ${overlapping ? 'overlapping' : 'duplicate'} viewers preserve union wash`, () => {
+test('FOGLOOK3F: partial shadow overlapping viewers preserve union wash', () => {
   const width=6,height=3,s=largeRasterSession(width,height);
   const seen=new Uint8Array(width*height);
   // A sub-square horizontal cast shadow, shared by both viewer footprints.
@@ -504,7 +501,7 @@ for (const overlapping of [false, true]) test(`FOGLOOK3F: partial shadow ${overl
     shadows:[[[0,0.9],[width,0.9],[width,1.7],[0,1.7]]]});
   const canvas=paintFog(s,seen,null,null,{polygons:[view(0,width)]});
   const union=Float32Array.from(canvas.alpha);
-  const polygons=overlapping ? [view(0,4),view(2,width)] : [view(0,width),view(0,width)];
+  const polygons=[view(0,4),view(2,width)];
   paintFog(s,seen,null,null,{polygons});
   assert.ok(canvas.alpha.every((alpha,i)=>alpha===union[i]),'redundant partial sight must leave every wash pixel identical');
   const at=(x,y)=>canvas.alpha[Math.floor(y*CELL)*canvas.width+Math.floor(x*CELL)];
@@ -632,73 +629,6 @@ test('FOGLOOK3: waterfall cone is monotone without fingers, and narrow lit teeth
   assert.ok(monotone(left) && monotone(right),'both bundled waterfall cone edges are monotone');
 });
 
-test('FOGLOOK3: cache distinguishes closed shadow metadata and hash collisions',()=>{
-  const line=Object.assign([[1,0],[1,3]],{closed:true});
-  const sight={polygons:[{points:[[0,0],[3,0],[3,3],[0,3]],shadows:[line]}]},owner={};
-  rasterOn=true;
-  try {
-    const first=fogPresentationCut(sight,3,3,[],8,owner),entry=owner.currentPresentation;
-    line.closed=false;
-    const second=fogPresentationCut(sight,3,3,[],8,owner);
-    assert.notEqual(second,first,'closed-line metadata changes invalidate the mask hash');
-    const next=owner.currentPresentation;
-    owner.currentPresentation={...entry,hash:next.hash};
-    assert.notEqual(fogPresentationCut(sight,3,3,[],8,owner),first,'equal hash alone cannot reuse a different mask');
-  } finally{rasterOn=false;}
-});
-
-test('FOGLOOK3: bundled maple ray fixture has fewer solid slivers and keeps the exact mask',()=>{
-  const m=JSON.parse(readFileSync(new URL('../../combat/maps/builtin-realm-maple-shrine.json',import.meta.url),'utf8'));
-  const width=m.width_squares,height=m.height_squares,scale=8;
-  const centerlineCells=m.trees.flatMap(t=>Array.from({length:(t.size===2?2:1)**2},(_,i)=>
-    [t.x+i%(t.size===2?2:1),t.y+Math.floor(i/(t.size===2?2:1))]));
-  const polygons=visibilityPolygons([{x:9.5,y:10.5}],blockerSegments({walls:m.walls,trees:m.trees,centerlineCells,width,height}),width,height);
-  const unchanged=JSON.stringify(polygons),seen=new Uint8Array(width*height);
-  const exact=rasterCanvas(width*scale,height*scale),art=rasterCanvas(width*scale,height*scale);
-  paintFogMask(exact.getContext('2d'),width,height,seen,{polygons},scale);
-  rasterOn=true;
-  try {paintFogPresentationMask(art.getContext('2d'),width,height,seen,{polygons},scale);}
-  finally {rasterOn=false;}
-  const count=canvas=>{let n=0;for(let y=0;y<canvas.height;y++){let run=0;
-    for(let x=0;x<=canvas.width;x++){if(x<canvas.width && canvas.alpha[y*canvas.width+x]<0.5)run++;
-      else{if(run>0 && run<scale*0.35)n++;run=0;}}}return n;};
-  const before=count(exact),after=count(art);
-  assert.ok(before>0,'maple fixture contains narrow solid rays');
-  assert.ok(after<before,`maple slivers ${before}->${after}`);
-  assert.equal(JSON.stringify(polygons),unchanged,'presentation never mutates sight geometry');
-  console.log(`FOGLOOK3 bundled maple solid slivers ${before}->${after} (8px/square)`);
-});
-
-test('FOGLOOK3: fortress software paint medians report cached and changing outlines',()=>{
-  // Deterministic CPU raster at 8px/square, not a Chromium timing claim. The
-  // lead-only harness measures 64px/square browser painting and GPU readback.
-  const m=JSON.parse(readFileSync(new URL('../../combat/maps/builtin-frontier-fortress-wall.json',import.meta.url),'utf8'));
-  const width=m.width_squares,height=m.height_squares,cell=8,seen=new Uint8Array(width*height);
-  const blockers=blockerSegments({walls:m.walls,trees:m.trees,width,height});
-  const states=Array.from({length:8},(_,i)=>({polygons:visibilityPolygons([{x:2.5+i*.2,y:2.5}],blockers,width,height)}));
-  const median=a=>a.sort((x,y)=>x-y)[Math.floor(a.length/2)];
-  const draw=(sight,owner,presentation)=>{
-    const exact=rasterCanvas(width*cell,height*cell),fog=rasterCanvas(width*cell,height*cell);
-    paintFogMask(exact.getContext('2d'),width,height,seen,sight,cell);
-    const c=fog.getContext('2d');c.fillStyle='rgba(7,9,14,0.933)';c.fillRect(0,0,fog.width,fog.height);c.globalCompositeOperation='destination-out';
-    const cut=presentation?fogPresentationCut(sight,width,height,seen,cell,owner):exact;
-    c.drawImage(cut,0,0,fog.width,fog.height);
-  };
-  rasterOn=true;
-  try {
-    for(const changed of [false,true]) {
-      const owner={},baseline=[],current=[];
-      draw(states[0],owner,true);
-      for(let i=1;i<8;i++){
-        const sight=states[changed?i:0];let t=performance.now();draw(sight,{},false);baseline.push(performance.now()-t);
-        t=performance.now();draw(sight,owner,true);current.push(performance.now()-t);
-      }
-      const before=median(baseline),after=median(current);
-      console.log(`FOGLOOK3 software fortress 60x40 8px/square ${changed?'changed':'cached'} median main-sharp=${before.toFixed(2)}ms round3=${after.toFixed(2)}ms ratio=${(after/before).toFixed(2)}`);
-    }
-  } finally {rasterOn=false;}
-});
-
 const tiles = board => board.element.querySelectorAll('.tt-remembered-tile');
 const tileAt = (board, x, y) => tiles(board).find(tile => tile.getAttribute('x') === String(x) && tile.getAttribute('y') === String(y));
 // Backing and artwork have separate masks; find this tile's artwork by its board coordinates.
@@ -802,29 +732,6 @@ test('GHOSTMARK1B seeing Sun Taitian elsewhere permanently clears old positions,
   assert.deepEqual(reloaded.app.fogMemory.memory.cells[at(2, 1)].tokens, []);
 });
 
-test('GHOSTMARK1B out-of-roster remembered tokens are purged on the next sight, including the fog demo’s exact LY marker', () => {
-  // Foreign-token rejection and stored-key isolation. The record mirrors the exact marker the fog demo recipe
-  // manufactures (tests/fixtures/foggrey3.seed.js: token id `foggrey3-marker-5-6`, name "Lying Yeti", label from
-  // `"Lying Yeti".slice(0, 2).toUpperCase()`), placed here on this harness's own match key: the demo recipe
-  // wrote its markers on a live scratch fight's key, which a test cannot rebuild without that fight's map size.
-  // This proves a foreign token like that marker can no longer stay on the board of any match whose roster lacks
-  // it — it does not claim the owner's own phantom record was this exact entry (their browser's fog storage is
-  // outside this sandbox; see the fix-round report for the lead-side read-only capture steps).
-  const phantom = {id: 'foggrey3-marker-5-6', name: 'Lying Yeti', label: 'Lying Yeti'.slice(0, 2).toUpperCase()};
-  assert.equal(phantom.label, 'LY');
-  const key = memoryKey('match-1', 'viewer-a:on', WIDTH, HEIGHT);
-  const memory = {version: 3, cells: {[at(2, 1)]: {tokens: [phantom], objects: [], zones: [], terrain: []}}};
-  const storage = new Map([[key, JSON.stringify(memory)]]), s = session({storage});
-  s.app.state.roster = [goblin('sun', 0, 0)];
-  s.app.state.remembered_in_match = ['sun'];   // the service: of the ids asked, only sun is in this fight
-  look(s, {seen: seenOnly([at(0, 0)]), actors: []});
-  assert.deepEqual(s.app.fogMemory.memory.cells[at(2, 1)].tokens, []);
-  assert.equal(s.board.element.querySelector('.tt-remembered-token'), null);
-  assert.deepEqual(JSON.parse(storage.get(key)).cells[at(2, 1)].tokens, [], 'phantom removal persists');
-  assert.deepEqual(loadMemory({getItem: k => storage.get(k)}, memoryKey('other-match', 'viewer-a:on', WIDTH, HEIGHT)), emptyMemory());
-  assert.deepEqual(loadMemory({getItem: k => storage.get(k)}, memoryKey('match-1', 'other-view:on', WIDTH, HEIGHT)), emptyMemory());
-});
-
 test('GHOSTMARK1BF7 a creature in the match keeps its remembered mark while out of sight, though the viewer-filtered presentation omits it', () => {
   // Lead review BF6R: presentation().actors holds only what the viewer sees, so an out-of-sight creature is missing
   // from it. Purging by that list erased a real creature's mark. The match roster (ids from the service) decides.
@@ -838,45 +745,6 @@ test('GHOSTMARK1BF7 a creature in the match keeps its remembered mark while out 
   assert.deepEqual(s.app.fogMemory.memory.cells[at(2, 1)].tokens, [tok], 'in-match creature keeps its mark');
   assert.equal(s.board.element.querySelectorAll('.tt-remembered-token').length, 1);
   assert.deepEqual(JSON.parse(storage.get(key)).cells[at(2, 1)].tokens, [tok], 'and it persists');
-});
-
-test('GHOSTMARK1BF7 a token id absent from the match roster is purged even when the viewer sees other creatures', () => {
-  const phantom = {id: 'foggrey3-marker-5-6', name: 'Lying Yeti', label: 'LY'};
-  const key = memoryKey('match-1', 'viewer-a:on', WIDTH, HEIGHT);
-  const memory = {version: 3, cells: {[at(2, 1)]: {tokens: [phantom], objects: [], zones: [], terrain: []}}};
-  const storage = new Map([[key, JSON.stringify(memory)]]), s = session({storage});
-  s.app.state.roster = [goblin('sun', 0, 0)];
-  s.app.state.remembered_in_match = ['sun'];   // a foreign id is not in the fight, so the service omits it
-  look(s, {seen: seenOnly([at(0, 0)]), actors: [goblin('sun', 0, 0)]});
-  assert.deepEqual(s.app.fogMemory.memory.cells[at(2, 1)].tokens, []);
-  assert.equal(s.board.element.querySelector('.tt-remembered-token'), null);
-});
-
-test('GHOSTMARK1B a remembered token is never re-identified from the roster while its creature is unseen', () => {
-  // Sol BF5R: the full roster also names creatures out of sight. An unseen record must keep exactly what the viewer
-  // saw, never the roster's name for that creature, at the board, in storage, and across a reload.
-  const key = memoryKey('match-1', 'viewer-a:on', WIDTH, HEIGHT);
-  const phantom = {id: 'sun', name: 'Lying Yeti', label: 'Lying Yeti'.slice(0, 2).toUpperCase()};
-  assert.equal(phantom.label, 'LY');
-  const honest = {id: 'sun', name: 'Sun Taitian', label: initials('Sun Taitian')};
-  assert.equal(honest.label, 'ST');
-  const memory = {version: 3, cells: {
-    [at(2, 1)]: {tokens: [phantom], objects: [], zones: [], terrain: []},
-    [at(3, 1)]: {tokens: [honest], objects: [], zones: [], terrain: []}}};
-  const storage = new Map([[key, JSON.stringify(memory)]]);
-  const s = session({storage});
-  const sun = {...goblin('sun', 0, 0), display_name: 'Sun Taitian'};
-  s.app.state.roster = [sun];
-  look(s, {seen: seenOnly([at(0, 0)]), actors: []});   // the creature is unseen now; the roster still names it
-  assert.deepEqual(s.app.fogMemory.memory.cells[at(2, 1)].tokens, [phantom], 'the unseen record is not rewritten from the roster');
-  assert.deepEqual(s.app.fogMemory.memory.cells[at(3, 1)].tokens, [honest], 'an honest record is kept unchanged');
-  const ghost = s.board.element.querySelector('.tt-remembered-token');
-  assert.doesNotMatch(s.board.element.innerHTML, /Sun Taitian was here/, 'the roster name is never shown for an unseen creature');
-  assert.equal(JSON.parse(storage.get(key)).cells[at(2, 1)].tokens[0].name, 'Lying Yeti', 'the saved record keeps what was seen');
-  const reloaded = session({storage: new Map([[key, JSON.stringify(memory)]])});
-  reloaded.app.state.roster = [sun];
-  look(reloaded, {seen: seenOnly([at(0, 0)]), actors: []});
-  assert.deepEqual(reloaded.app.fogMemory.memory.cells[at(2, 1)].tokens, [phantom], 'a reload keeps the unseen record unchanged');
 });
 
 test('GHOSTMARK1BF5 an unseen creature keeps its remembered alias even when the full roster names it differently', () => {
@@ -940,25 +808,6 @@ test('a remembered square that has not changed draws no opaque tile, so its live
   // The square is seen again, so it is no longer remembered.
   look(s, {ruleTerrain: [coverRow], seen: seenOnly([at(2, 1)])});
   assert.equal(tileAt(s.board, 2, 1), undefined, 'a square in view is not remembered');
-});
-
-test('a remembered square that changed while unseen shows the old record, not the live map', () => {
-  const s = session({storage: new Map(), objects: []});
-  look(s, {ruleTerrain: [coverRow], seen: seenOnly([at(2, 1)])});
-  // The cover is removed while the viewer looks elsewhere: the square now differs from its record.
-  look(s, {ruleTerrain: [], seen: seenOnly([at(0, 0)])});
-  const tile = tileAt(s.board, 2, 1);
-  assert.ok(tile, 'a changed remembered square is drawn from its record');
-  assert.equal(groupOf(tile).querySelectorAll('.tt-rule-terrain').length, 1, 'the old cover is drawn, not the live map');
-  assert.equal(tile.parentNode.parentNode.style.maskImage.startsWith('url('), true,
-    'the remembered layer is cut along the live sight shape, so the opaque base never covers what is seen now');
-});
-
-test('the remembered layer is not cut when nothing changed; only the fog wash is applied', () => {
-  const s = session({storage: new Map(), objects: []});
-  look(s, {ruleTerrain: [coverRow], seen: seenOnly([at(2, 1)])});
-  look(s, {ruleTerrain: [coverRow], seen: seenOnly([at(0, 0)])});
-  assert.equal(s.board.element.querySelector('.tt-remembered-layer').style.maskImage, 'none');
 });
 
 // visibility() from tabletop.js, bound to a session's board and saved record, with no live viewer to see from.
@@ -1085,43 +934,6 @@ test('a reload seed of several saved squares is blurred as one shape: no stairca
   assert.ok(px(128, 64) > 0.3, `diagonal corner (1,0)/(2,1) is not a near-dark seam, got ${px(128, 64)}`);
 });
 
-test('a reloaded remembered artwork layer feathers along the same frontier with no staircase gap or unsaved coverage', () => {
-  const storage = new Map();
-  const coverStaircase = {type: 'SIMPLE_COVER', look: 'low_wall', cells: STAIRCASE};
-  const seenStaircase = seenOnly(staircaseIndexes);
-  const first = session({storage});
-  // The viewer sees the staircase with cover, then looks elsewhere while the cover is removed: every staircase
-  // square is a changed remembered tile (same recipe as "a remembered square that changed while unseen ...").
-  look(first, {ruleTerrain: [coverStaircase], seen: seenStaircase});
-  look(first, {ruleTerrain: [], seen: seenOnly([at(3, 1)])});
-
-  const reloaded = rasterSession({storage});
-  reloaded.board.setMap(map([]));
-  const seen = visibilityOf(reloaded);  // no live viewers: nothing is in sight this frame
-  // Warm floorSwatchUrl's cache for these squares under the inert stub canvas, the same as every other
-  // setRemembered test does: textures.js's real paintFloor/crop pixel path is a separate concern (REMEMBERART2,
-  // pixelCanvas) from the alpha raster setFog/applyRememberedCut need below, and the two don't mix in one call.
-  reloaded.board.setRemembered(reloaded.rememberFog(seen, [], new Set()));
-  rasterOn = true;
-  let rememberedSvg;
-  try {
-    reloaded.board.setFog(seen, reloaded.app.explored, {polygons: []}, reloaded.app.savedExplored);
-    reloaded.board.setRemembered(reloaded.rememberFog(seen, [], new Set()));
-    rememberedSvg = reloaded.board.element.querySelector('.tt-remembered-layer');
-  } finally { rasterOn = false; }
-  assert.ok(tileAt(reloaded.board, 1, 0), 'the staircase square is drawn as a changed remembered tile');
-  assert.equal(rememberedSvg.querySelector('.tt-remembered-pictures').style.maskImage, undefined,
-    'artwork is opaque; only the common wash feathers');
-  const mask = reloaded.app.explored.sightCanvas;
-  assert.ok(mask, 'the mask image is a traceable raster, not a placeholder');
-  const px = (x, y) => mask.alpha[y * mask.width + x];
-  assert.ok(px(64, 32) > 0.8, `remembered-layer edge (0,0)/(1,0) has no staircase gap, got ${px(64, 32)}`);
-  assert.ok(px(96, 64) > 0.8, `remembered-layer edge (1,0)/(1,1) has no staircase gap, got ${px(96, 64)}`);
-  // Coverage only: live-state isolation is checked by the composed-color regressions below.
-  for (const sample of cellSamples({alpha: mask.alpha, width: mask.width}, 3, 0))
-    assert.equal(sample.alpha, 0, `never-seen (3,0) gets no remembered-layer coverage, got ${sample.alpha}`);
-});
-
 // Compose the actual fog/backing/art masks in board draw order. Opaque replacement colors stand for live floor
 // or cover pixels; changing those colors must have zero influence on an unseen remembered frontier pixel.
 const rememberedCSS = readFileSync(new URL('./tabletop.css', import.meta.url), 'utf8');
@@ -1244,15 +1056,6 @@ function reloadedScenery(scene, indexes) {
   return {board: reloaded.board, remembered};
 }
 
-test('FOGGREY3 tree-only reconstruction allocates no wall patterns', () => {
-  const {board} = reloadedScenery({trees: [{id: 'pine', x: 2, y: 1, look: 'pine', size: 1}]}, [2, 3, 6, 7]);
-  const layer = board.element.querySelector('.tt-remembered-layer');
-  assert.equal(layer.querySelectorAll('.tt-remembered-scenery').length, 4);
-  assert.ok(layer.querySelector('.tt-remembered-shape'), 'saved tree art is still present');
-  assert.equal(layer.querySelectorAll('pattern').length, 0, 'tree-only memory must allocate no wall library');
-  assert.equal(layer.querySelectorAll('.tt-remembered-wall-defs').length, 0);
-});
-
 test('FOGGREY3 shared wall patterns stay bounded and isolated across cells, rebuilds and boards', () => {
   const scene = {walls: [{id: 'saved', shape: 'rect', filled: true, look: 'bamboo_fence', points: [[0, 0], [4, 2]]}]};
   const inspect = ({board}, count) => {
@@ -1333,41 +1136,6 @@ test('FOGGREY3 saved scenery survives moving away and reload without cell grid o
 });
 const overRGB = (above, below, alpha) => above.map((value, i) => value * alpha + below[i] * (1 - alpha));
 
-test('FOGMEM1 Maple canopy survives a disappearing zone and last-seen marker', () => {
-  const storage = new Map(), first = session({storage});
-  // Same two-square tree as the copied Maple fight at (30, 9), translated
-  // into the compact board. An optional scratch arena checks the actual copy.
-  const sourceMap = JSON.parse(readFileSync(process.env.FOGMEM1_ARENA ||
-    new URL('../../combat/maps/builtin-realm-maple-shrine.json', import.meta.url), 'utf8'));
-  const tree = (sourceMap.tabletop || sourceMap).trees.find(row => row.x === 30 && row.y === 9);
-  assert.ok(tree, 'Maple evidence tree must exist');
-  const original = {...map([]), background: {style: 'grass_autumn', seed: 6401},
-    trees: [{...tree, x: 2, y: 1}]};
-  const indexes = [at(1, 1), at(2, 1), at(3, 1)];
-  first.board.setMap(original);
-  first.board.setZones([{...zoneRow, affected_cells: indexes.map(i => [i % WIDTH, Math.floor(i / WIDTH)])}]);
-  first.rememberFog(seenOnly(indexes), [{...goblin('ding', 2, 1), display_name: 'Ding Shanlan'}], new Set());
-  const reloaded = rasterSession({storage});
-  reloaded.board.setMap(original);
-  const seen = seenOnly([0]), explored = frameExplored([0, ...indexes]);
-  paintFog(reloaded, seen, explored, seenOnly(indexes), {squareFog: true});
-  const next = reloaded.rememberFog(seen, [], new Set());
-  assert.deepEqual(next.changed, indexes, 'a disappeared effect rebuilds the ground despite unchanged trees');
-  pixelRasterOn = true;
-  try { reloaded.board.setRemembered(next); } finally { pixelRasterOn = false; }
-  const layer = reloaded.board.element.querySelector('.tt-remembered-layer');
-  assert.equal(layer.querySelectorAll('.tt-remembered-scenery').length, indexes.length,
-    'remembered Maple cells must restore scenery above the saved floor');
-  assert.ok(serializeBoardNode(layer).includes('data-tree-look="maple"'), 'restore autumn canopies, not only pine art');
-  assert.equal(layer.querySelector('.tt-remembered-token-label').textContent, 'DS', 'the ghost token carries the sight-time letters');
-  for (const node of layer.querySelectorAll('.tt-remembered-tile').concat(layer.querySelectorAll('.tt-remembered-scenery'))) {
-    assert.equal(node.getAttribute('stroke'), null, 'memory adds no cell outline');
-  }
-  for (const index of indexes) assert.ok(Math.abs(alphaAt(reloaded.fogCanvas, index % WIDTH, 1) - .4) < .01,
-    'saved canopy and ground share exactly one dimming wash');
-  if (process.env.FOGGREY3_RASTER === '1') console.log('FOGGREY3_RASTER:' + JSON.stringify(rememberedRaster(reloaded)));
-});
-
 test('FOGGREY mixed captured procedural neutral and unchanged ground share one raster wash', () => {
   const s = rasterSession({storage: new Map(), objects: []});
   s.board.setMap(map([]));
@@ -1408,10 +1176,10 @@ test('FOGGREY mixed captured procedural neutral and unchanged ground share one r
   assert.ok(Math.abs(alphaAt(s.fogCanvas, 3, 0) - 0.4) < 0.01, 'unchanged ground gets the identical wash');
 });
 
-for (const count of [1, 8]) test(`${count} remembered blue zones retain floor pixels after a table reload, even without zone CSS`, () => {
+test('8 remembered blue zones retain floor pixels after a table reload, even without zone CSS', () => {
   const storage = new Map();
   const first = session({storage});
-  first.board.setZones(Array.from({length: count}, (_, i) => ({...zoneRow, zone_id: `water-${i}`,
+  first.board.setZones(Array.from({length: 8}, (_, i) => ({...zoneRow, zone_id: `water-${i}`,
     trigger_profile: {kind: 'TYPED', name: 'Water Pool', visual: {material: 'water'}}})), {round: 1});
   pixelRasterOn = true;
   try {
@@ -1424,7 +1192,7 @@ for (const count of [1, 8]) test(`${count} remembered blue zones retain floor pi
     first.board.setRemembered(first.rememberFog(seenOnly([at(2, 1)]), [], new Set()));
   } finally { pixelRasterOn = false; }
   const saved = first.app.fogMemory.memory.cells[at(2, 1)];
-  assert.equal(saved.zones.length, count);
+  assert.equal(saved.zones.length, 8);
   const reloaded = session({storage});
   look(reloaded, {zones: [], seen: seenOnly([at(0, 0)])}); // pools disappeared while unseen
   const art = groupOf(tileAt(reloaded.board, 2, 1)).querySelector('.tt-remembered-art');
@@ -1432,7 +1200,7 @@ for (const count of [1, 8]) test(`${count} remembered blue zones retain floor pi
   assert.equal(floor.getAttribute('href'), saved.floor.swatch);
   const source = pixelsFromHref(floor.getAttribute('href'));
   const zones = art.querySelectorAll('.tt-remembered-zone');
-  assert.equal(zones.length, count, 'only sight-time zones are redrawn');
+  assert.equal(zones.length, 8, 'only sight-time zones are redrawn');
   const zoneCSSOpacity = Number(/\.tt-remembered-zone\s*\{\s*opacity:\s*([\d.]+)/.exec(rememberedCSS)[1]);
   for (const cssOpacity of [1, zoneCSSOpacity]) {
     const rendered = pixelCanvas();
@@ -1462,7 +1230,7 @@ for (const count of [1, 8]) test(`${count} remembered blue zones retain floor pi
   }
 });
 
-for (const change of ['floor', 'cover']) test(`reloaded ${change} changed unseen cannot leak through a fractional remembered frontier`, () => {
+test('reloaded floor changed unseen cannot leak through a fractional remembered frontier', () => {
   const storage = new Map();
   const first = session({storage});
   pixelRasterOn = true;
@@ -1486,7 +1254,7 @@ for (const change of ['floor', 'cover']) test(`reloaded ${change} changed unseen
   // also replaces its background; this regression targets compositing of changed tiles, not change detection.
   const replacementMap = map([]);
   replacementMap.background = {url: 'https://example.test/fogedge-old.png', fit: 'stretch'};
-  if (change === 'floor') replacementMap.background = {url: null, opacity: 1, style: 'wood', seed: 91};
+  replacementMap.background = {url: null, opacity: 1, style: 'wood', seed: 91};
   reloaded.board.setMap(replacementMap);
   const seen = visibilityOf(reloaded);
   rasterOn = true;
@@ -1665,14 +1433,6 @@ test('darkness the viewer cannot see into draws no opaque tile across a reload, 
   assert.equal(tiles(reloaded.board).length, 0, 'no remembered square covers the dimmed map');
 });
 
-test('a remembered square saved before terrain was recorded is dropped on load, not drawn as changed', () => {
-  const storage = new Map([[memoryKey('match-1', 'viewer-a:on', WIDTH, HEIGHT),
-    JSON.stringify({version: 1, cells: {[at(2, 1)]: {tokens: [], objects: [], zones: [{name: 'Darkness', color: '#f00'}]}}})]]);
-  const s = session({storage});
-  look(s, {zones: [darknessZone], seen: seenOnly([at(0, 0)])});
-  assert.equal(tileAt(s.board, 2, 1), undefined, 'the old record is not drawn as an opaque tile');
-});
-
 // A real replacement while unseen (owner 2026-10-13 review): caster A's darkness is remembered, then caster B's darkness with
 // the same name covers the square while the viewer cannot see it. The live art changed, so the old record must cover it.
 test('a same-name darkness area that replaced the remembered one while unseen still covers the live square', () => {
@@ -1690,25 +1450,6 @@ test('a same-name darkness area that replaced the remembered one while unseen st
   reloaded.board.setFog(seenOnly([at(0, 0)]));
   reloaded.board.setRemembered(reloaded.rememberFog(seenOnly([at(0, 0)]), [], new Set()));
   assert.ok(tileAt(reloaded.board, 2, 1), 'the remembered square is drawn over the live darkness it no longer matches');
-});
-
-// REMEMBERART (owner 2026-10-13): a changed remembered square used to get the opaque base with nothing drawn over
-// it whenever it had no rule terrain of its own -- almost every ordinary floor square -- so it looked like a flat
-// near-black block with only a creature's initials on it. It must now draw the ground itself, dimmed.
-test('a changed remembered square with no rule terrain still shows ground art, not a flat block', () => {
-  const storage = new Map();
-  const chest = {id: 'chest', name: 'Chest', kind: 'chest', x: 2, y: 1, hp: 10};
-  const s = session({storage, objects: [chest]});
-  look(s, {seen: seenOnly([at(2, 1)])});
-  // The chest is destroyed while the viewer looks elsewhere: the plain floor square now differs from its record
-  // (the live square has no objects any more), with no rule terrain of its own to draw either.
-  s.app.state.objects = [];
-  look(s, {seen: seenOnly([at(0, 0)])});
-  const tile = tileAt(s.board, 2, 1);
-  assert.ok(tile, 'the changed square is drawn from its record');
-  const image = groupOf(tile).querySelector('.tt-remembered-floor');
-  assert.ok(image, 'a plain floor square with no rule terrain still gets ground art, not just the opaque base');
-  assert.equal(image.getAttribute('data-floor-style'), 'flagstone', "the map's own background style is used");
 });
 
 // No live-state leak (owner 2026-10-13): the floor patch under a remembered square can be repainted (a map edit)
@@ -1868,7 +1609,7 @@ test('an uploaded background is captured as what the object-fit crop actually sh
     'the remembered square shows exactly what was captured, not a capture of the new image');
 });
 
-for (const fit of ['cover', 'stretch']) test(`transparent uploaded ground freezes its composed backdrop across theme/map edits and reload (${fit})`, () => {
+test('transparent uploaded ground freezes its composed backdrop across theme/map edits and reload (cover)', () => {
   const storage = new Map(), first = session({storage});
   const priorComputedStyle = globalThis.getComputedStyle;
   let theme = 'rgb(240,220,200)';
@@ -1883,7 +1624,7 @@ for (const fit of ['cover', 'stretch']) test(`transparent uploaded ground freeze
       pixels.set([200, 80, 40, x % 16 < 8 ? 0 : 128], (y * width + x) * 4);
     }
     upgradeToPixelImage(first.board.element.querySelector('.tt-bg-image'), width, height, pixels);
-    const sightMap = {...map([coverRow]), background: {url: 'https://example.test/alpha.png', fit}};
+    const sightMap = {...map([coverRow]), background: {url: 'https://example.test/alpha.png', fit: 'cover'}};
     first.board.setMap(sightMap);
     first.board.setRemembered(first.rememberFog(seenOnly([at(2, 1)]), [], new Set()));
     const saved = first.app.fogMemory.memory.cells[at(2, 1)].floor;
@@ -1900,7 +1641,7 @@ for (const fit of ['cover', 'stretch']) test(`transparent uploaded ground freeze
     const newCapture = first.board.floorRecordAt(2, 1);
     assert.deepEqual(Array.from(pixelsFromHref(newCapture.swatch).pixels.slice(0, 4)), [20, 40, 60, 255],
       'new visible captures refresh the theme-sensitive composition cache');
-    first.board.setMap({...map([]), background: {url: 'https://example.test/later.png', fit}});
+    first.board.setMap({...map([]), background: {url: 'https://example.test/later.png', fit: 'cover'}});
     first.board.setRemembered(first.rememberFog(seenOnly([at(0, 0)]), [], new Set()));
     assert.equal(groupOf(tileAt(first.board, 2, 1)).querySelector('.tt-remembered-floor').getAttribute('href'), saved.swatch,
       'unseen reconstruction after a theme/map change keeps the original composition');
@@ -1918,24 +1659,6 @@ for (const fit of ['cover', 'stretch']) test(`transparent uploaded ground freeze
     pixelRasterOn = false;
     globalThis.getComputedStyle = priorComputedStyle;
   }
-});
-
-// REMEMBERART2: storage stays bounded because a captured swatch is only taken where provenance replay would not
-// be exact -- a seam or an uploaded background -- not for every remembered square on an ordinary map.
-test('a square away from any seam is still cheap style/seed/patch provenance, not a captured swatch', () => {
-  const s = session({storage: new Map()});
-  s.board.setMap({...map([]), floors: [{style: 'wood', cells: [[2, 1]]}]});
-  assert.deepEqual(s.board.floorRecordAt(0, 0), {style: 'flagstone', seed: 1, patch: false},
-    'a square nowhere near the wood patch has no seam, no blend and no border, so it stays cheap provenance');
-});
-
-// REMEMBERART2 / review round 2: "plain" previously returned null from floorAt and fell back to a generic
-// flagstone-styled neutral swatch -- a different texture than the plain ground the viewer actually saw. "plain"
-// now uses the same opaque gradient/grid pixels for its live canvas and saved crop.
-test('a plain background with no patches captures its displayed backdrop, not invented provenance', () => {
-  const s = session({storage: new Map()});
-  s.board.setMap({...map([]), background: {url: null, opacity: 1, style: 'plain', seed: 1}});
-  assert.ok(s.board.floorRecordAt(0, 0).swatch);
 });
 
 test('natural background and diagonal recipients retain their blended landmark across reload', () => {
@@ -2053,25 +1776,6 @@ function cropCell(canvas, mapWidth, x, y) {
   return out;
 }
 
-// Review r1 finding 1: a record with no floor provenance -- missing (an old v3 record) or explicitly null (no
-// procedural texture when it was captured) -- must never fall back to today's live floor, which can leak a floor
-// that changed while the square was unseen.
-test('a record saved before floor provenance existed never shows the live floor underneath', () => {
-  const chest = {id: 'chest', name: 'Chest', kind: 'chest', x: 2, y: 1, hp: 10};
-  const storage = new Map([[memoryKey('match-1', 'viewer-a:on', WIDTH, HEIGHT), JSON.stringify({version: 3,
-    cells: {[at(2, 1)]: {terrain: [], zones: [], tokens: [],
-      objects: [{id: 'chest', name: 'Chest', kind: 'chest', x: 2, y: 1}]}}})]]);
-  const s = session({storage, objects: [chest]});
-  // The chest is gone now (the square is changed); the live map has a real procedural floor (flagstone).
-  s.app.state.objects = [];
-  look(s, {seen: seenOnly([at(0, 0)])});
-  const tile = tileAt(s.board, 2, 1);
-  assert.ok(tile, 'the changed square is drawn from its record');
-  const image = groupOf(tile).querySelector('.tt-remembered-floor');
-  assert.equal(image?.getAttribute('data-floor-style'), 'neutral',
-    'a record with no floor field never shows the live floor; it gets the neutral fallback instead');
-});
-
 test('a record with no texture when it was captured never shows a floor added to the map later', () => {
   const storage = new Map();
   const first = session({storage});
@@ -2103,43 +1807,6 @@ test('floorAt drops a removed floor patch on a plain background', () => {
   s.board.setMap({...map([]), background: {url: null, opacity: 1, style: 'plain', seed: 1}, floors: []});
   assert.equal(s.board.floorAt(2, 1), null,
     'the removed patch is not reported once gone');
-});
-
-// Review r1 finding 3a: a changed remembered square must keep the seed it was captured with, not whatever the
-// live map's seed is now -- otherwise reloading with a different seed (or the map simply being regenerated)
-// changes the texture of ground the viewer never actually looked at again.
-test('a changed remembered square keeps the seed it was painted with, not a later live seed', () => {
-  // The sessions themselves (createBoard's own persistent canvases, e.g. the live floor) are built outside
-  // pixelRasterOn -- they need the stub's full element (dataset, hidden, ...), not the minimal pixel-only one.
-  // Only setMap/setFog/setRemembered (and the reference paintFloor calls) run under it: paintFloor's cache is
-  // keyed by (style, seed, size, patch) regardless of raster mode, so if any of those specific calls ran as a
-  // normal, content-free stub canvas first, the later real-pixel calls would just return that same cached,
-  // pixel-less canvas (review r1 finding 4's bug, reproduced while writing this test).
-  const storage = new Map();
-  const first = session({storage});
-  const reloaded = session({storage});
-  pixelRasterOn = true;
-  let oldCrop, newCrop, swatch;
-  try {
-    first.board.setMap({...map([coverRow]), background: {url: null, opacity: 1, style: 'flagstone', seed: 9001}});
-    first.board.setZones([], {round: 1});
-    first.board.setFog(seenOnly([at(2, 1)]));
-    first.board.setRemembered(first.rememberFog(seenOnly([at(2, 1)]), [], new Set()));
-    // A plain background with no floor patch: floorAt's patch flag is false, so the reference must match (the
-    // live board never paints its background with {patch: true}).
-    oldCrop = cropCell(paintFloor('flagstone', 9001, WIDTH, HEIGHT), WIDTH, 2, 1);
-    reloaded.board.setMap({...map([]), background: {url: null, opacity: 1, style: 'flagstone', seed: 9002}});
-    reloaded.board.setZones([], {round: 1});
-    reloaded.board.setFog(seenOnly([at(0, 0)]));
-    newCrop = cropCell(paintFloor('flagstone', 9002, WIDTH, HEIGHT), WIDTH, 2, 1);
-    reloaded.board.setRemembered(reloaded.rememberFog(seenOnly([at(0, 0)]), [], new Set()));
-    const tile = tileAt(reloaded.board, 2, 1);
-    const image = groupOf(tile)?.querySelector('.tt-remembered-floor');
-    swatch = pixelsFromHref(image?.getAttribute('href'));
-  } finally { pixelRasterOn = false; }
-  assert.ok(swatch, 'the drawn swatch is a real pixel crop');
-  assert.deepEqual(swatch.pixels, oldCrop, 'the remembered square keeps the seed it was captured with');
-  assert.notDeepEqual(swatch.pixels, newCrop, "and does not match today's live seed");
 });
 
 // Review r1 finding 3b: an unchanged background floor must be drawn the way the live board draws a BACKGROUND

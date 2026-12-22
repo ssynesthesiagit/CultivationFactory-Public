@@ -97,6 +97,16 @@ def _setup_unseen_ally_search_state(tmp_path, monkeypatch):
 
 def test_seat_runner_advances_and_ends_mastermind_turn_past_unseen_ally(tmp_path, monkeypatch):
     combat, table, mid = _setup_unseen_ally_search_state(tmp_path, monkeypatch)
+    # The AI's chosen move uses only what it knows, and binds again for recovery.
+    session = combat._load_session(mid)
+    choice, candidates, _ = combat._local_choice(session)
+    selected = next(c for c in candidates if c.candidate_id == choice.intent.candidate_id)
+    assert selected.kind.value == "MOVE"
+    assert (selected.destination.x, selected.destination.y) == (24, 18)
+
+    assert session.engine.candidates_for_intent(choice.intent) == (selected,)
+    assert session.engine.bind_recorded_move(choice.intent, selected.model_dump(mode="json")) == selected
+
     providers = tmp_path / "providers.json"
     providers.write_text(json.dumps({"providers": []}), encoding="utf-8")
     runner = SeatRunner(table, registry=ProviderRegistry(providers), background=False)
@@ -118,15 +128,3 @@ def test_seat_runner_advances_and_ends_mastermind_turn_past_unseen_ally(tmp_path
 
     cold = CombatService(ROOT, tmp_path)._load_session(mid)
     assert cold.verify()["status"] == cold.mechanical.replay()["status"] == "PASS"
-
-
-def test_personal_knowledge_move_validates_and_binds_for_recovery(tmp_path, monkeypatch):
-    combat, _table, mid = _setup_unseen_ally_search_state(tmp_path, monkeypatch)
-    session = combat._load_session(mid)
-    choice, candidates, _ = combat._local_choice(session)
-    selected = next(c for c in candidates if c.candidate_id == choice.intent.candidate_id)
-    assert selected.kind.value == "MOVE"
-    assert (selected.destination.x, selected.destination.y) == (24, 18)
-
-    assert session.engine.candidates_for_intent(choice.intent) == (selected,)
-    assert session.engine.bind_recorded_move(choice.intent, selected.model_dump(mode="json")) == selected

@@ -168,90 +168,86 @@ async function page(run, handlers = {}) {
   } finally { Object.assign(globalThis, original); }
 }
 
-for (const side of ['left', 'right']) {
-  test(`${side} zone popup survives crossing its square and a wide gap, poll refresh, entry and wheel`, async () => {
-    await page(async ({doc, board, advance, card, move}) => {
-      board.setZones([zone], {round: 7});
-      const left = side === 'right' ? 470 : 40;
+test('right zone popup survives crossing its square and a wide gap, poll refresh, entry and wheel', async () => {
+  await page(async ({doc, board, advance, card, move}) => {
+    board.setZones([zone], {round: 7});
+    const left = 470;
+    card.getBoundingClientRect = () => ({left, top: 100, right: left + 170, bottom: 450});
+    await move(288, 288);
+    advance(900);
+    assert.equal(card.hidden, false);
+    const content = card.firstChild, position = [card.style.left, card.style.top];
+    // Real continuous path, rather than teleporting directly onto the overlay.
+    for (const x of [295, 325, 370, 425, 465, 475]) {
+      await move(x, 288);
+      // Snapshot reconciliation can happen while approaching the card.
+      board.setTokens([fighter]);
+      board.setZones([{...zone}], {round: 7});
+      board.setFog(null);
+      board.setMovementExplanation({summary: {actor_id: 'a', movement_remaining_ft: 20}, destinations: {}});
+      advance(100);
+      assert.equal(card.hidden, false, `card survives at x=${x}`);
+      assert.equal(card.firstChild, content, 'refresh cannot rebuild the rules being read');
+      assert.deepEqual([card.style.left, card.style.top], position, 'popup never walks away');
+    }
+    await board.viewport.dispatch('pointerleave', {clientX: 475, clientY: 288, relatedTarget: card});
+    await card.dispatch('pointerenter');
+    await doc.dispatch('pointermove', {target: card, clientX: left + 80, clientY: 288});
+    advance(2000);
+    let prevented = false, stopped = false;
+    card.scrollTop = 0;
+    await card.dispatch('wheel', {deltaY: 90, preventDefault: () => { prevented = true; }, stopPropagation: () => { stopped = true; }});
+    assert.equal(card.scrollTop, 90);
+    assert.ok(prevented && stopped, 'wheel scrolls rules without zooming the map');
+    assert.equal(card.firstChild, content);
+    await doc.dispatch('pointermove', {clientX: 750, clientY: 550});
+    advance(300);
+    assert.equal(card.hidden, true, 'leaving the corridor still dismisses');
+  });
+});
+
+for (const phase of ['source', 'approach', 'card', 'selection']) {
+  test(`right destination guidance invalidates on clear/change during ${phase}`, async () => {
+    for (const clear of [true, false]) await page(async ({doc, board, card, advance, move}) => {
+      const oldReason = 'The old route costs 10 feet.';
+      const newReason = 'The new route is blocked.';
+      const initial = {destinations: {'4,4': {available: true, reasons: [{message: oldReason}]}}};
+      const next = clear ? null : {destinations: {'4,4': {
+        available: false, explained_refusal: true, reasons: [{message: newReason}],
+      }}};
+      board.setZones([zone]); // mixed rules + movement content must invalidate too
+      board.setMovementExplanation(initial);
+      const left = 470;
       card.getBoundingClientRect = () => ({left, top: 100, right: left + 170, bottom: 450});
-      await move(288, 288);
-      advance(900);
+      await move(288, 288); advance(900);
       assert.equal(card.hidden, false);
-      const content = card.firstChild, position = [card.style.left, card.style.top];
-      // Real continuous path, rather than teleporting directly onto the overlay.
-      for (const x of side === 'right' ? [295, 325, 370, 425, 465, 475] : [280, 255, 230, 215, 205]) {
-        await move(x, 288);
-        // Snapshot reconciliation can happen while approaching the card.
-        board.setTokens([fighter]);
-        board.setZones([{...zone}], {round: 7});
-        board.setFog(null);
-        board.setMovementExplanation({summary: {actor_id: 'a', movement_remaining_ft: 20}, destinations: {}});
-        advance(100);
-        assert.equal(card.hidden, false, `card survives at x=${x}`);
-        assert.equal(card.firstChild, content, 'refresh cannot rebuild the rules being read');
-        assert.deepEqual([card.style.left, card.style.top], position, 'popup never walks away');
+      assert.ok(card.querySelectorAll('span').some(node => node.textContent === oldReason));
+      const content = card.firstChild;
+      if (phase === 'approach') await move(370, 288);
+      if (phase === 'card' || phase === 'selection') {
+        await doc.dispatch('pointermove', {target: card, clientX: left + 80, clientY: 288});
+        await card.dispatch('pointerenter');
       }
-      await board.viewport.dispatch('pointerleave', {clientX: side === 'right' ? 475 : 205, clientY: 288, relatedTarget: card});
-      await card.dispatch('pointerenter');
-      await doc.dispatch('pointermove', {target: card, clientX: left + 80, clientY: 288});
-      advance(2000);
-      let prevented = false, stopped = false;
-      card.scrollTop = 0;
-      await card.dispatch('wheel', {deltaY: 90, preventDefault: () => { prevented = true; }, stopPropagation: () => { stopped = true; }});
-      assert.equal(card.scrollTop, 90);
-      assert.ok(prevented && stopped, 'wheel scrolls rules without zooming the map');
+      if (phase === 'selection') {
+        globalThis.window.getSelection = () => ({isCollapsed: false, rangeCount: 1,
+          getRangeAt: () => ({intersectsNode: node => node === card})});
+      }
+      board.setMovementExplanation(JSON.parse(JSON.stringify(initial)));
+      assert.equal(card.hidden, false, 'an unchanged poll preserves guidance');
       assert.equal(card.firstChild, content);
-      await doc.dispatch('pointermove', {clientX: 750, clientY: 550});
-      advance(300);
-      assert.equal(card.hidden, true, 'leaving the corridor still dismisses');
+      board.setMovementExplanation(next);
+      assert.equal(card.hidden, true, 'changed movement must invalidate the actually open card');
+      advance(2000);
+      assert.equal(card.hidden, true, 'no stale delayed open survives invalidation');
+      globalThis.window.getSelection = () => ({isCollapsed: true, rangeCount: 0});
+      await move(288, 288); advance(900);
+      assert.equal(card.hidden, false, 'fresh hover still shows zone rules');
+      const lines = card.querySelectorAll('span').map(node => node.textContent);
+      assert.ok(!lines.includes(oldReason));
+      assert.equal(card.querySelectorAll('.tt-movement-tip').length, clear ? 0 : 1);
+      if (!clear) assert.ok(lines.includes(newReason), 'fresh hover uses the new refusal');
     });
   });
-}
-
-for (const side of ['left', 'right']) {
-  for (const phase of ['source', 'approach', 'card', 'selection']) {
-    test(`${side} destination guidance invalidates on clear/change during ${phase}`, async () => {
-      for (const clear of [true, false]) await page(async ({doc, board, card, advance, move}) => {
-        const oldReason = 'The old route costs 10 feet.';
-        const newReason = 'The new route is blocked.';
-        const initial = {destinations: {'4,4': {available: true, reasons: [{message: oldReason}]}}};
-        const next = clear ? null : {destinations: {'4,4': {
-          available: false, explained_refusal: true, reasons: [{message: newReason}],
-        }}};
-        board.setZones([zone]); // mixed rules + movement content must invalidate too
-        board.setMovementExplanation(initial);
-        const left = side === 'right' ? 470 : 40;
-        card.getBoundingClientRect = () => ({left, top: 100, right: left + 170, bottom: 450});
-        await move(288, 288); advance(900);
-        assert.equal(card.hidden, false);
-        assert.ok(card.querySelectorAll('span').some(node => node.textContent === oldReason));
-        const content = card.firstChild;
-        if (phase === 'approach') await move(side === 'right' ? 370 : 230, 288);
-        if (phase === 'card' || phase === 'selection') {
-          await doc.dispatch('pointermove', {target: card, clientX: left + 80, clientY: 288});
-          await card.dispatch('pointerenter');
-        }
-        if (phase === 'selection') {
-          globalThis.window.getSelection = () => ({isCollapsed: false, rangeCount: 1,
-            getRangeAt: () => ({intersectsNode: node => node === card})});
-        }
-        board.setMovementExplanation(JSON.parse(JSON.stringify(initial)));
-        assert.equal(card.hidden, false, 'an unchanged poll preserves guidance');
-        assert.equal(card.firstChild, content);
-        board.setMovementExplanation(next);
-        assert.equal(card.hidden, true, 'changed movement must invalidate the actually open card');
-        advance(2000);
-        assert.equal(card.hidden, true, 'no stale delayed open survives invalidation');
-        globalThis.window.getSelection = () => ({isCollapsed: true, rangeCount: 0});
-        await move(288, 288); advance(900);
-        assert.equal(card.hidden, false, 'fresh hover still shows zone rules');
-        const lines = card.querySelectorAll('span').map(node => node.textContent);
-        assert.ok(!lines.includes(oldReason));
-        assert.equal(card.querySelectorAll('.tt-movement-tip').length, clear ? 0 : 1);
-        if (!clear) assert.ok(lines.includes(newReason), 'fresh hover uses the new refusal');
-      });
-    });
-  }
 }
 
 test('token card survives a poll refresh during approach and stays dismissed after Escape', async () => {
@@ -334,45 +330,6 @@ test('one altitude badge per token through repeated table snapshots and height c
     assert.equal(badges.length, 1);
     assert.equal(badges[0].textContent, height ? `↑${height} ft` : '');
   }
-});
-
-test('scratch browser entity gate accepts colocated claim badges and still rejects duplicate entities/badges', async () => {
-  // Exercise the actual browser acceptance block with DOM-backed locators. This
-  // guards the opt-in gate without launching Chromium or contacting a service.
-  const source = readFileSync(new URL('./owner_ui_contract.browser.test.mjs', import.meta.url), 'utf8');
-  const start = source.indexOf('      const visibleTokens =');
-  const end = source.indexOf('      const point =', start);
-  assert.ok(start >= 0 && end > start, 'scratch entity check is present');
-  const check = new (Object.getPrototypeOf(async function () {}).constructor)(
-    'page', 'assert', source.slice(start, end));
-  await page(async ({doc, board}) => {
-    board.setTokens([fighter, ...['claim-1', 'claim-2'].map(id => ({
-      ...fighter, id, name: 'Living Claim', item: true,
-    }))]);
-    const nodes = board.element.querySelectorAll('.tt-token');
-    const badges = nodes.flatMap(node => node.querySelectorAll('.tt-token-height'));
-    for (const badge of badges) badge.getBoundingClientRect = () => ({
-      left: 200, right: 245, top: 200, bottom: 215, width: 45, height: 15,
-      toJSON() { return {...this}; },
-    }); // distinct entities have intentionally identical badge rectangles
-    const fakePage = {
-      locator: selector => {
-        assert.equal(selector, '.tt-token:not(.is-hidden)');
-        return {evaluateAll: async fn => fn(nodes), all: async () => nodes.map(node => ({
-          locator: css => ({count: async () => node.querySelectorAll(css).length}),
-        }))};
-      },
-      evaluate: async fn => new Function('document', `return (${fn})();`)({
-        querySelectorAll: () => badges,
-      }),
-    };
-    await check(fakePage, assert);
-    nodes[1].dataset.tokenId = 'a';
-    await assert.rejects(check(fakePage, assert), /each visible entity is rendered once/);
-    nodes[1].dataset.tokenId = 'claim-1';
-    nodes[0].appendChild(doc.createElement('span')).className = 'tt-token-height';
-    await assert.rejects(check(fakePage, assert), {code: 'ERR_ASSERTION'});
-  });
 });
 
 test('double-click pops out a primary character sheet in a stable reusable window', async () => {

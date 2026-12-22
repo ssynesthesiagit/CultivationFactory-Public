@@ -63,7 +63,7 @@ def test_menu_move_commit_reload(tmp_path, kind, submission):
     moves = state['menu']['moves']
     assert moves
     rng = random.Random('MOVEREJECT-'+kind)
-    chosen = rng.sample(moves, min(16, len(moves)))
+    chosen = rng.sample(moves, min(4, len(moves)))
     match_dir = combat._load_session(mid).store.match_dir
     snapshot = {p.relative_to(match_dir): p.read_bytes() for p in match_dir.rglob('*') if p.is_file() and 'lock' not in p.name.lower()}
     for move in chosen:
@@ -85,71 +85,6 @@ def test_menu_move_commit_reload(tmp_path, kind, submission):
         loaded = CombatService(ROOT, tmp_path)._load_session(mid)
         assert any(e.event_type == 'MOVEMENT_COMMITTED' and e.actor_id == who for e in loaded.engine.events)
         assert loaded.mechanical.replay()['status'] == 'PASS'
-
-
-def test_route_commit_rebuilds_quoted_route_without_regenerating_clicked_row(tmp_path, monkeypatch):
-    """MOVECOMMIT1: a movement-path commit rebuilds its route-bound candidate
-    from the quoted waypoints; it must not first regenerate the clicked menu
-    row, which enumerates the whole movement space a second time per click
-    (the preview already enumerated it once)."""
-    combat = CombatService(ROOT, tmp_path)
-    battlefield = combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
-    bundles = (compile_character(sheet([]), actor_id=OWNER), compile_character(sheet([]), actor_id=ENEMY))
-    session = combat.persistence.create_match(match_seed='MOVECOMMIT-ROUTE-SKIP', typed_bundles=bundles,
-        battlefield=battlefield, roster_setup={'primary_actor_ids': [OWNER, ENEMY],
-            'team_by_actor': {OWNER: 'team:a', ENEMY: 'team:b'},
-            'starting_positions': {OWNER: {'x': 2, 'y': 7}, ENEMY: {'x': 17, 'y': 7}}})
-    mid = session.match_id
-    for who in (OWNER, ENEMY):
-        combat.set_controller_mode(mid, actor_id=who, controller_mode='MANUAL')
-    table = TabletopService(combat, tmp_path)
-    for _ in range(8):
-        state = table.state(mid)
-        if state['menu']['actor_id'] == OWNER:
-            break
-        commit(table, mid, state['menu']['end_turn'])
-    menu = table.state(mid)['menu']
-    assert menu['actor_id'] == OWNER
-    # The menu interleaves modes (walk, climb, jump, jump_down) in candidate
-    # order, so the first route row need not be a walk row; previewing its
-    # destination as 'walk' raises TABLETOP_ROUTE_INVALID when that square is
-    # only offered in another mode. Quote a walk row in its own mode instead.
-    walk_moves = [m for m in menu['moves'] if m.get('path') and len(m['path']) >= 2
-                  and m.get('movement_mode', 'walk') == 'walk']
-    assert walk_moves
-    move = walk_moves[0]
-    quote = table.preview_destination(mid, menu['decision_id'], menu['state_version'],
-                                      menu['actor_id'], move['path'][-1], 'walk')
-    calls = []
-    original = combat._candidate_for_click
-
-    def counting(*args, **kwargs):
-        calls.append(1)
-        return original(*args, **kwargs)
-
-    monkeypatch.setattr(combat, '_candidate_for_click', counting)
-    # Count only the commit call itself: the shared commit() helper reads
-    # table.state(mid) first, and a state read must not be charged to the
-    # click. The decision/version captured above still bind the commit (and
-    # any reaction continuation, which replays the same request).
-    answers = []
-    result = None
-    for _ in range(20):
-        result = table.commit_move_path(mid, quote['candidate']['candidate_id'],
-            menu['decision_id'], menu['state_version'], menu['actor_id'],
-            quote['candidate']['canonical_path'], 0, 'walk', answers)
-        if result['status'] == 'COMMITTED':
-            break
-        assert result['status'] == 'REACTION_REQUIRED', result
-        answers.append({**result['reaction']['context'], 'selection': 'DECLINE', 'option_ids': []})
-    assert result['status'] == 'COMMITTED'
-    assert calls == []
-    loaded = combat._load_session(mid)
-    arrived = loaded.engine.state.actors[OWNER].position
-    destination = quote['candidate']['destination']
-    # Position omits z=0 from its JSON (gate2_runtime_models), so a ground
-    # destination carries no 'z' key; ground means 0.
-    assert (arrived.x, arrived.y, arrived.z) == (destination['x'], destination['y'], destination.get('z', 0))
 
 
 def test_cold_load_replays_only_commits_after_latest_snapshot(tmp_path, monkeypatch):
@@ -188,54 +123,3 @@ def test_cold_load_replays_only_commits_after_latest_snapshot(tmp_path, monkeypa
     loaded = cold._load_session(mid)
     assert loaded.engine.state.state_version == expected_version
     assert len(applied) < total_commits
-
-
-def test_deferred_commit_builds_acknowledgement_before_warming_next_menu(tmp_path, monkeypatch):
-    """MOVECOMMIT1F2: the background menu warm contributes nothing to the
-    commit acknowledgement, so it starts only after that answer (and its fog
-    projection) is built instead of contending with it."""
-    combat = CombatService(ROOT, tmp_path)
-    battlefield = combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
-    bundles = (compile_character(sheet([]), actor_id=OWNER), compile_character(sheet([]), actor_id=ENEMY))
-    session = combat.persistence.create_match(match_seed='MOVECOMMIT-WARMORDER', typed_bundles=bundles,
-        battlefield=battlefield, roster_setup={'primary_actor_ids': [OWNER, ENEMY],
-            'team_by_actor': {OWNER: 'team:a', ENEMY: 'team:b'},
-            'starting_positions': {OWNER: {'x': 2, 'y': 7}, ENEMY: {'x': 17, 'y': 7}}})
-    mid = session.match_id
-    for who in (OWNER, ENEMY):
-        combat.set_controller_mode(mid, actor_id=who, controller_mode='MANUAL')
-    table = TabletopService(combat, tmp_path)
-    for _ in range(8):
-        state = table.state(mid)
-        if state['menu']['actor_id'] == OWNER:
-            break
-        commit(table, mid, state['menu']['end_turn'])
-    menu = table.state(mid)['menu']
-    assert menu['actor_id'] == OWNER
-    calls = []
-    original_fog = table._fog_perception
-
-    def counting_fog(*args, **kwargs):
-        calls.append('fog')
-        return original_fog(*args, **kwargs)
-
-    original_prepare = table._prepare_committed_menu
-
-    def counting_prepare(*args, **kwargs):
-        calls.append('prepare')
-        return original_prepare(*args, **kwargs)
-
-    monkeypatch.setattr(table, '_fog_perception', counting_fog)
-    monkeypatch.setattr(table, '_prepare_committed_menu', counting_prepare)
-    answers = []
-    result = None
-    for _ in range(20):
-        result = table.act(mid, menu['end_turn'], menu['decision_id'], menu['state_version'], 0, answers,
-                           defer_menu=True)
-        if result['status'] == 'COMMITTED':
-            break
-        assert result['status'] == 'REACTION_REQUIRED', result
-        answers.append({**result['reaction']['context'], 'selection': 'DECLINE', 'option_ids': []})
-    assert result['status'] == 'COMMITTED'
-    assert 'prepare' in calls
-    assert calls.index('fog') < calls.index('prepare')

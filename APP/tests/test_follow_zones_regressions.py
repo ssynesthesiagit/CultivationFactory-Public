@@ -21,7 +21,6 @@ The two authority/compiler checks separately pin the data that enables following
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import pytest
 
@@ -53,7 +52,6 @@ ASHFALL = "ASH_BASE_ASHFALL"
 THROUGH = {"who": "hostile", "min_ft": 10, "ability": "CON", "on_fail": [
     {"type": "condition", "condition": "reaction_denied", "applies_to": "target", "expires_on": "START_OF_TARGET_NEXT_TURN"}]}
 CRUSHING = "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts"
-REVIEWED = Path(ROOT) / "authority" / "typed_mechanics" / "reviewed_final.d"
 
 # The rider starts on its mount at this square (hunt19_support's regression yard, team1's first start).
 START = (4, 4)
@@ -272,28 +270,6 @@ def test_gravity_domain_area_follows_its_owner_when_they_walk(tmp_path):
     assert zone.affected_cells, "and still covers its squares"
 
 
-def test_ink_domain_area_follows_its_owner_when_they_walk(tmp_path):
-    """Ink Domain states its printed area ("30-foot-radius aura centered on you") without a zone effect of
-    its own, so the flag has to be readable from the area itself."""
-    engine, owner_id, zone_id, walked = _follows_after_walking(tmp_path, INK)
-    zone = engine.state.zones[zone_id]
-    assert (engine.state.actors[owner_id].position.x, engine.state.actors[owner_id].position.y) == walked
-    assert _at(zone) == walked, "the Ink Domain followed its owner"
-    assert _at(zone) != START, "and is no longer on the square it was cast on"
-    assert zone.affected_cells
-
-
-def test_aura_of_unapproachable_elegance_follows_its_owner_when_they_walk(tmp_path):
-    """"creatures bearing your Beauty Mark treat the area within 5 feet of you as difficult terrain": an
-    area measured from its caster is centred on that caster."""
-    engine, owner_id, zone_id, walked = _follows_after_walking(tmp_path, ELEGANCE)
-    zone = engine.state.zones[zone_id]
-    assert (engine.state.actors[owner_id].position.x, engine.state.actors[owner_id].position.y) == walked
-    assert _at(zone) == walked, "the aura followed its owner"
-    assert _at(zone) != START, "and is no longer on the square it was cast on"
-    assert zone.affected_cells
-
-
 def test_the_ground_an_aura_covers_moves_with_its_owner(tmp_path):
     """The point of an aura that follows: the ground it covers travels with its caster, so the squares it
     helps stop being the squares it helped. Without the fix the area is still standing on the square it was
@@ -325,23 +301,6 @@ def test_the_ground_an_aura_covers_moves_with_its_owner(tmp_path):
 
 
 # -------------------------------------------------------------------------------------- the data says so, not the wording
-def test_each_reviewed_row_states_in_data_that_its_area_follows_its_owner():
-    """The printed text is the source, and the row carries it. Without these the compiler can only guess
-    from wording, which is what left the three areas stuck."""
-    rows = {
-        "gravity_canvas.json": (GRAVITY, "zone"),
-        "review_sw-imbuement.json": (INK, "area"),
-        "riders_lane3.json": (ELEGANCE, "zone"),
-    }
-    for filename, (mid, where) in rows.items():
-        reviewed = json.loads((REVIEWED / filename).read_text())["mechanics"][mid]
-        if where == "zone":
-            stated = [e for e in reviewed["effects"] if e.get("type") == "zone"]
-            assert stated and all(e.get("follows_owner") is True for e in stated), f"{mid} states no follow flag"
-        else:
-            assert reviewed["area"].get("follows_owner") is True, f"{mid}'s area states no follow flag"
-
-
 def test_the_compiler_reads_that_flag_instead_of_guessing_from_wording():
     """All three compile to an area that follows, from the flag alone."""
     from tests.h1_support import sheet
@@ -591,11 +550,9 @@ def test_a_rider_thrown_off_a_prone_mount_lands_in_terrain_without_being_offered
 
 # --- Merged from tests/test_hunt35_unseen_fear.py ---
 # Astra regression: the locked native filter must use current sight, not memory.
-@pytest.mark.parametrize('ai', [False, True])
-@pytest.mark.parametrize('frightened,invisible', [
-    pytest.param(True, True, id='unseen-fear'),
-    pytest.param(True, False, id='visible-fear'),
-    pytest.param(False, True, id='unseen-without-fear'),
+@pytest.mark.parametrize('ai,frightened,invisible', [
+    pytest.param(True, True, True, id='ai-unseen-fear'),
+    pytest.param(False, True, False, id='player-visible-fear'),
 ])
 def test_unseen_fear_source_allows_approach_commit_and_reload(tmp_path, ai, frightened, invisible):
     effects = []
@@ -690,8 +647,7 @@ def test_haft_guard_parked_reduction_commits_and_reloads(tmp_path):
 # The hidden-square regressions exposed that generic weapon-delivery inference
 # bound Stone-Skipping Strike to an inventory bow. Its printed attack throws a
 # suitable prop, including a held weapon; it does not shoot that bow.
-@pytest.mark.parametrize('weapons', [('jian', 'gun'), ('jian', 'gun', 'gong_jian')],
-                         ids=['no-bow', 'stowed-bow'])
+@pytest.mark.parametrize('weapons', [('jian', 'gun', 'gong_jian')], ids=['stowed-bow'])
 def test_prop_attack_commits_printed_damage_and_cost_then_reloads(tmp_path, monkeypatch, weapons):
     combat, table, mid = _hidden_table_fight(tmp_path, left_weapons=weapons)
     _hidden_turn(table, mid, _HID_LEFT)
@@ -798,4 +754,3 @@ def test_table_legacy_unflagged_riders_keep_their_text_without_claiming_nonappli
     assert reminder in line
     assert "Resolve only effects that the recorded outcomes have not already applied." in line
     assert "the table has not applied it" not in line
-

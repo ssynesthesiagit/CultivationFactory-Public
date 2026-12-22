@@ -14,15 +14,11 @@ hands the chooser exactly the printed types.
 """
 from __future__ import annotations
 
-import json
-from pathlib import Path
 from types import SimpleNamespace
 
 from combat import typed_executor as executor
 from factory_authoring.typed_mechanics import type_mechanic
 
-ROOT = Path(__file__).resolve().parents[1]
-AUTHORITY = ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
 
 HEADER = """Action Type: Action
 Range: 60 feet
@@ -66,18 +62,6 @@ def _damage_rows(printed: str) -> list[dict]:
     """The damage rows the real parser types out of one printed mechanic."""
     mechanic = type_mechanic("TEST", "Synthetic", printed, kind="talent", aspect_id=None, source={})
     return _walked(mechanic["effects"], "damage")
-
-
-def _authority() -> dict:
-    return json.loads(AUTHORITY.read_text(encoding="utf-8"))["mechanics"]
-
-
-def _plain_choice(effect: dict) -> bool:
-    """A row whose damage type is chosen from its own printed list alone: no weapon, no inherited or declared type,
-    no owner pick, no grouped bonus roll. Those rows are what the chooser answers for an ordinary printed choice."""
-    return (len(effect.get("damage_types") or []) > 1
-            and not any(effect.get(key) for key in ("damage_bonus_group", "weapon_damage", "inherit_damage_type",
-                                                    "owner_chooses_type", "resolved_damage_type")))
 
 
 def _roll(monkeypatch, effect: dict) -> tuple[int, str, list[list[str]]]:
@@ -128,54 +112,3 @@ def test_single_printed_type_is_unchanged(monkeypatch) -> None:
     assert total == 7
     assert asked == [["PIERCING"]], asked
     assert damage_type == "PIERCING", damage_type
-
-
-def test_reviewed_rows_feed_the_chooser_their_own_printed_types() -> None:
-    """Live rows: the choice lives in damage_types, and the chooser is handed exactly the printed types."""
-    rows = [row for mechanic in _authority().values() for row in _walked(mechanic.get("effects"), "damage")]
-    assert rows, "the reviewed authority holds no damage row"
-    typed = [row for row in rows if row.get("damage_types")]
-    assert len(typed) > 100, "a damage row prints its types"
-    choices = [row for row in typed if len(row["damage_types"]) > 1]
-    assert len(choices) > 100, "reviewed rows still print a choice among types"
-    for effect in rows:
-        assert "type_choice" not in effect, effect
-        offered = executor.damage_choices(effect)
-        assert offered and all(isinstance(kind, str) and kind == kind.upper() for kind in offered), (offered, effect)
-        if not effect.get("damage_types"):
-            assert offered == ["UNTYPED"], (offered, effect)
-            continue
-        printed = [str(kind).upper() for kind in effect["damage_types"]]
-        assert offered == printed, (offered, printed)
-
-
-def test_reviewed_choice_rows_reach_the_damage_block(monkeypatch) -> None:
-    """Live choice rows, rolled: the chooser is asked the row own printed types and the damage carries its answer."""
-    rows = [row for mechanic in _authority().values() for row in _walked(mechanic.get("effects"), "damage")]
-    sampled = sorted((row for row in rows if _plain_choice(row)), key=lambda row: str(row.get("evidence") or ""))
-    assert len(sampled) > 12, "reviewed rows that choose a damage type"
-    for effect in sampled[:6] + sampled[-6:]:
-        printed = [str(kind).upper() for kind in effect["damage_types"]]
-        total, damage_type, asked = _roll(monkeypatch, effect)
-        assert total == 7
-        assert asked == [printed], (asked, printed)
-        assert damage_type == printed[-1], (damage_type, printed)
-
-
-def test_no_typed_row_carries_the_dead_type_choice_key() -> None:
-    """One form per rule: the damage_types list is the choice, so no reviewed row repeats it as a boolean."""
-    offenders = []
-
-    def walk(node, mechanic_id, path):
-        if isinstance(node, dict):
-            if "type_choice" in node:
-                offenders.append(mechanic_id + ":" + path)
-            for key, child in node.items():
-                walk(child, mechanic_id, (path + "." + key) if path else key)
-        elif isinstance(node, list):
-            for index, child in enumerate(node):
-                walk(child, mechanic_id, path + "[" + str(index) + "]")
-
-    for mechanic_id, mechanic in _authority().items():
-        walk(mechanic, mechanic_id, "")
-    assert offenders == []

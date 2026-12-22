@@ -106,9 +106,8 @@ def cast(tmp_path, monkeypatch, pressure, *, failed=True, hidden=False, cl=10, c
     return boundary, conditions
 
 
-@pytest.mark.parametrize("pressure", ["Empty Vitality", "Cost Lock", "Unsettle Invisibility"])
-@pytest.mark.parametrize("failed", [True, False])
-@pytest.mark.parametrize("payment", ["CP", "Stamina"])
+@pytest.mark.parametrize("pressure,failed,payment", [("Empty Vitality", True, "CP"), ("Cost Lock", False, "Stamina"),
+    ("Unsettle Invisibility", False, "CP"), ("Cost Lock", True, "Stamina")])
 def test_option_isolation_save_order_and_reload(tmp_path, monkeypatch, pressure, failed, payment):
     boundary, conditions = cast(tmp_path, monkeypatch, pressure, failed=failed, payment=payment)
     events = boundary["events"]

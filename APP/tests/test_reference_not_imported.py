@@ -12,7 +12,6 @@ import ast
 import os
 from pathlib import Path
 
-import pytest
 
 APP = Path(__file__).resolve().parents[1]
 PACKAGE = "reference"
@@ -88,100 +87,6 @@ def test_no_app_file_imports_the_retired_addons():
             continue  # not Python this interpreter parses (a template or fixture), so it cannot import anything
         sites.extend(f"{path.relative_to(APP)}:{line}" for line in lines)
     assert sites == [], "APP must not load reference/addons (STRIPALL): " + ", ".join(sites)
-
-
-@pytest.mark.parametrize("source", [
-    "import reference",
-    "import reference.addons.combat.ext.trap as trap",
-    "from reference.addons.combat.ext import trap",
-    "from reference import addons",
-    "import importlib\nimportlib.import_module('reference.addons.combat.ext.trap')",
-    "__import__('reference.addons')",
-    "import sys\nsys.path.insert(0, '/repo/reference/addons')",
-    "import sys\nfrom pathlib import Path\nsys.path.append(str(Path(__file__).parents[2] / 'reference' / 'addons'))",
-    "import sys\nsys.path += ['../reference/addons']",
-    "import site\nsite.addsitedir('reference/addons')",
-    "import runpy\nrunpy.run_path('../reference/addons/combat/ext/trap.py')",
-])
-def test_detector_flags_every_import_form(source):
-    assert offending_lines(source) != []
-
-
-@pytest.mark.parametrize("source", [
-    "from .reference import thing",          # a relative module named reference inside a package is not the root folder
-    "reference = 'see the printed reference'",
-    "import sys\nsys.path.insert(0, '/repo/APP')",
-    "x = 'reference/addons is read-only'",   # naming the folder in text loads nothing
-])
-def test_detector_ignores_what_loads_nothing(source):
-    assert offending_lines(source) == []
-
-
-# ---- Engine modules must not import names combat.ext no longer provides ----
-# Moved here from tests/test_combat_ext_imports.py (deleted on main by SDCUT4;
-# the fold added these checks there). Most engine imports from combat.ext are
-# lazy (inside a function), so importing the module alone cannot catch a name
-# that was removed from combat.ext. That dangling-name failure is what
-# ENGINFINAL8 shipped: seven multi-name ``from .ext import ..., objects, ...``
-# lines still named the moved objects module and crashed every fight at runtime.
-ENGINE_MODULES = (
-    "combat.effect_kinds",
-    "combat.gate2_engine",
-    "combat.gate4_engine",
-    "combat.action_legality",
-    "combat.roll_checkpoints",
-    "combat.typed_reactions",
-)
-
-
-@pytest.mark.parametrize("name", ENGINE_MODULES)
-def test_engine_module_that_imports_from_ext_imports(name):
-    import importlib
-
-    importlib.import_module(name)
-
-
-def _ext_provided_names(combat_dir: Path) -> set[str]:
-    """Names ``from .ext import <name>`` can resolve: ext submodules, plus any
-    name ext/__init__.py itself binds."""
-    ext_dir = combat_dir / "ext"
-    init_path = ext_dir / "__init__.py"
-    if not init_path.exists():
-        return set()  # ADDONSOUT1: the empty combat/ext package was deleted; it binds no names.
-    provided = {path.stem for path in ext_dir.glob("*.py")}
-    init_tree = ast.parse(init_path.read_text(encoding="utf-8"))
-    for node in init_tree.body:
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            provided.add(node.name)
-        elif isinstance(node, ast.Assign):
-            provided.update(t.id for t in node.targets if isinstance(t, ast.Name))
-        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
-            provided.add(node.target.id)
-        elif isinstance(node, (ast.Import, ast.ImportFrom)):
-            provided.update(alias.asname or alias.name.split(".")[0] for alias in node.names)
-    return provided
-
-
-def test_engine_from_ext_import_names_exist():
-    import combat
-
-    combat_dir = Path(combat.__file__).resolve().parent
-    provided = _ext_provided_names(combat_dir)
-    dangling = []
-    for path in sorted(combat_dir.glob("*.py")):
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-        for node in ast.walk(tree):
-            if not isinstance(node, ast.ImportFrom):
-                continue
-            from_ext = (node.module == "ext" and node.level == 1) or node.module in {
-                "combat.ext", "APP.combat.ext",
-            }
-            if not from_ext:
-                continue
-            for alias in node.names:
-                if alias.name != "*" and alias.name not in provided:
-                    dangling.append(f"{path.name}:{node.lineno}: {alias.name}")
-    assert not dangling, "engine modules import names combat.ext no longer provides: " + ", ".join(dangling)
 
 
 def test_engine_modules_have_no_unbound_global_names():

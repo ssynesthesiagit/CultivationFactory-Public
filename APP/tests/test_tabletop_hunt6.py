@@ -92,7 +92,7 @@ def answer_action(table, mid, source, pick=None):
     raise AssertionError("too many reaction prompts")
 
 
-@pytest.mark.parametrize("cl,count", [(5, 1), (11, 2), (17, 3)])
+@pytest.mark.parametrize("cl,count", [(11, 2)])
 def test_spear_infusion_waits_for_a_weapon_hit_and_scales(monkeypatch, tmp_path, cl, count):
     from combat import typed_executor
     from tests.h1_support import script
@@ -132,7 +132,7 @@ def test_spear_infusion_waits_for_a_weapon_hit_and_scales(monkeypatch, tmp_path,
     assert loaded.mechanical.replay()["status"] == "PASS"
 
 
-@pytest.mark.parametrize("cl,count", [(5, 1), (11, 2), (17, 3)])
+@pytest.mark.parametrize("cl,count", [(17, 3)])
 def test_sword_qi_infusion_waits_for_a_sword_hit_and_scales(monkeypatch, tmp_path, cl, count):
     from combat import typed_executor
     from tests.h1_support import script

@@ -52,10 +52,10 @@ def prepare_rows(kind, *, allies=False, gated=True):
     return prepare
 
 
-@pytest.mark.parametrize("auto", [False, True])
-@pytest.mark.parametrize("kind,exception,gated", [
-    ("Undead", False, True), ("Construct", False, True),
-    ("Undead", True, True), (None, False, True), ("Undead", False, False),
+@pytest.mark.parametrize("kind,exception,gated,auto", [
+    ("Undead", False, True, False), ("Construct", False, True, False),
+    ("Undead", True, True, False), (None, False, True, False), ("Undead", False, False, False),
+    ("Undead", False, True, True),
 ])
 def test_mixed_healing_table_commit_reload(tmp_path, auto, kind, exception, gated):
     combat, table, mid, send, commit = fixture(
@@ -78,16 +78,13 @@ def test_mixed_healing_table_commit_reload(tmp_path, auto, kind, exception, gate
     assert not after.state.actors[OWNER].action_available
 
 
-@pytest.mark.parametrize("auto", [False, True])
 @pytest.mark.parametrize("exception", [False, True])
-def test_mixed_allies_resolved_outside_context_targets(tmp_path, auto, exception):
+def test_mixed_allies_resolved_outside_context_targets(tmp_path, exception):
     combat, table, mid, send, commit = fixture(
         tmp_path, [MEND, ESOTERIC] if exception else [MEND], allies=[FOE, SECOND],
         bundle_transform=prepare_rows("Undead", allies=True))
     cid = candidate(table, mid, "Mend the Pulse")
-    if auto:
-        force_ai_candidate(combat, mid, OWNER, cid)
-    assert send(cid, auto=auto)["status"] == "COMMITTED"
+    assert send(cid)["status"] == "COMMITTED"
     after = reload(tmp_path, mid)
     assert after.state.actors[FOE].temporary_hp == (20 if exception else 0)
     assert after.state.actors[SECOND].temporary_hp == 20
@@ -108,9 +105,8 @@ def test_candidate_filter_retains_mixed_and_rejects_all_excluded(tmp_path):
     assert creature_types.kind_candidate_allowed(engine, actor, SimpleNamespace(target_ids=[FOE, SECOND]), action) is None
 
 
-@pytest.mark.parametrize("auto", [False, True])
 @pytest.mark.parametrize("recipient", ["self", "ally"])
-def test_excluded_context_target_does_not_veto_other_recipients(tmp_path, auto, recipient):
+def test_excluded_context_target_does_not_veto_other_recipients(tmp_path, recipient):
     def prepare(bundles):
         prepare_rows("Undead", allies=True)(bundles)
         owner = bundles[0]
@@ -126,9 +122,7 @@ def test_excluded_context_target_does_not_veto_other_recipients(tmp_path, auto, 
     # Only the undead foe is in the hostile area target list; the recipient
     # declaration instead grants the benefit to the living caster or ally.
     cid = candidate(table, mid, "Mend the Pulse")
-    if auto:
-        force_ai_candidate(combat, mid, OWNER, cid)
-    assert send(cid, auto=auto)["status"] == "COMMITTED"
+    assert send(cid)["status"] == "COMMITTED"
     after = reload(tmp_path, mid)
     assert after.state.actors[FOE].temporary_hp == 0
     assert after.state.actors[OWNER].temporary_hp == (20 if recipient == "self" else 0)

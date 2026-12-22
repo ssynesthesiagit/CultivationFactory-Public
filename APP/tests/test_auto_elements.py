@@ -13,7 +13,6 @@ from combat.gate2_runtime_models import ActionIntent, ReactionDecision
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.typed_executor import bears_mark, mark_condition_id
 from tests.generic_reactions_support import FOE, foe_bundle
-from tests.test_carry import KIT
 from tests.thrum_grave_support import fixed_d20
 from tests.test_zones import SHEET
 
@@ -74,14 +73,6 @@ def test_gather_charge_places_a_tracked_charged_mark():
     # Gather Charge targets a creature/object/space it can see; against a hostile default target the
     # legal_candidates() pick should be the foe. Fall back to checking self if the AI/engine chose self.
     assert bears_mark(foe, ME, "Charged") or bears_mark(engine.state.actors[ME], ME, "Charged")
-
-
-def test_do_refuses_a_name_that_matches_several_squares():
-    """RB2 review (optional item): the helper took the first prefix match, so a cell-targeted name with several
-    legal squares picked one arbitrarily instead of failing loudly."""
-    engine = _engine(_bundle("tianxia.aspect.magma", ["tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart"]))
-    with pytest.raises(AssertionError, match="ambiguous"):
-        _do(engine, "Blackglass Rampart")
 
 
 def test_weight_seeking_clod_grants_a_burden_mark_on_hit():

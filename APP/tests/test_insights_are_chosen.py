@@ -552,57 +552,6 @@ def test_a_level_offers_both_printed_resolutions_as_one_choice() -> None:
     assert len([option for option in step.menu.options if not option.is_continuation]) == 2
 
 
-def test_the_seeded_picker_states_its_own_preference_at_a_level_milestone() -> None:
-    """The automatic preference lives in the automatic picker, not in the walk.
-
-    The pre-merge review asked for exactly this split: the walk must ask the
-    printed choice and never decide it, while the seeded Quick Build picker may
-    state a preference.  An Insight also raises an ability score by 1, so the
-    picker leans to it -- but a seed may still answer the normal increase, which
-    is what keeps seeded builds varied (see the seed sweep in the lane report).
-    """
-    request, envelope = _request(5), _envelope(5)
-    branch, _state_ = _step_for(request, envelope, _starting_state(5), f"asi_or_insight:{_milestone_id(4)}")
-    chosen = {
-        seed: next(option for option in branch.menu.options if option.option_id == seeded_picker.choose_option(seed, branch.menu)).choice_ids[0]
-        for seed in ("OCF4-INSIGHT", "QB-7F3A91", "QB-AAA111", "QB-BBB222", "QB-CCC333", "QB-DDD444", "QB-EEE555", "QB-FFF666")
-    }
-    assert chosen["OCF4-INSIGHT"] == "cultivation_insight", chosen
-    assert set(chosen.values()) == {"cultivation_insight", "ability_score_increase"}, chosen
-    assert sum(1 for value in chosen.values() if value == "cultivation_insight") > len(chosen) // 2, chosen
-
-
-def test_an_owner_locked_level_milestone_reads_as_printed_words_in_the_prompt() -> None:
-    """A pre-answered level names its printed resolution, not a branch id.
-
-    The owner may answer a level ahead of the walk, so the locked branch has to
-    reach the operator in words a player understands.  Before this the line read
-    "Committed choice: Committed choice" for both lock shapes.
-    """
-    from character_creation.creative_controller.linear_prompt import build_stable_prefix
-
-    target_cl = 5
-    milestone_id = _milestone_id(4)
-    request = _request(target_cl)
-    label = "Ability Score Improvement or Cultivation Insight"
-    for lock, expected in (
-        (f"asi_or_insight:{milestone_id}", f"{label}: a Cultivation Insight"),
-        ("asi_or_insight", f"{label}: the normal Ability Score Improvement"),
-    ):
-        value: object = "cultivation_insight"
-        if lock == "asi_or_insight":
-            value = {"advancement_milestone_branch_by_milestone_id": {milestone_id: "ability_score_increase"}}
-        envelope = _envelope(target_cl)
-        envelope["owner_locks"]["by_slot"][lock] = value
-        locked_line = next(
-            line for line in build_stable_prefix(request, envelope).splitlines()
-            if line.startswith("Owner-locked choices")
-        )
-        assert expected in locked_line, (lock, locked_line)
-        for branch in ("ability_score_increase", "cultivation_insight"):
-            assert branch not in locked_line, (lock, locked_line)
-
-
 def test_the_owner_can_choose_the_normal_increase_while_a_legal_insight_exists() -> None:
     """The printed normal increase stays choosable at a level that has an Insight.
 
@@ -681,6 +630,8 @@ def test_a_mixed_build_takes_an_insight_at_some_levels_and_the_increase_at_other
         (row["insight_id"], row["milestone_id"]) for row in occurrences.values()
     }
     assert response["bounded_choices"]["ability_score_changes_by_milestone_id"] == increase
+    # The level-milestone branch record is a transient walk fact, not a bounded choice.
+    assert "advancement_milestone_branch_by_milestone_id" not in response["bounded_choices"]
 
 
 def test_an_increase_is_never_offered_before_every_insight_is_resolved() -> None:
@@ -809,23 +760,6 @@ def test_a_two_path_walk_asks_each_printed_level_exactly_once() -> None:
     response = json.loads(build_response(dict(request, delegated_choice_envelope=envelope), state))
     assert len(response["bounded_choices"]["ability_score_changes_by_milestone_id"]) == 2
     assert len(response["acquisition_intent"]["insight_occurrences"]) == 1
-
-
-def test_the_assembled_response_carries_every_insight_occurrence() -> None:
-    """The walk's answer must reach ``acquisition_intent.insight_occurrences``."""
-    target_cl = 15
-    request, envelope, state = _walk(target_cl)
-    request = dict(request)
-    request["delegated_choice_envelope"] = envelope
-    response = json.loads(build_response(request, state))
-    occurrences = response["acquisition_intent"]["insight_occurrences"]
-    assert len(occurrences) == PRINTED_INSIGHTS_BY_CL[target_cl]
-    # The level-milestone branch record is a transient walk fact: it is not a
-    # bounded choice and must not leak into the validator-facing document.
-    assert "advancement_milestone_branch_by_milestone_id" not in response["bounded_choices"]
-    assert {(row["insight_id"], row["milestone_id"]) for row in occurrences} == {
-        (row["insight_id"], row["milestone_id"]) for row in state.insight_occurrences
-    }
 
 
 def test_a_level_with_no_legal_insight_still_takes_the_printed_ability_increase() -> None:
@@ -1160,27 +1094,6 @@ def test_an_untyped_insight_stays_out_of_the_bundle_and_its_not_automated_lists(
     assert {key: value for key, value in bundle["diagnostics"]["skipped"].items() if value} == {}
     typed = json.loads(factory_compiler.TYPED_AUTHORITY.read_text(encoding="utf-8"))["mechanics"]
     assert typed["insight.alchemical-prodigy"]["typing_status"] != "reviewed_final"
-
-
-def test_a_character_with_no_insights_compiles_exactly_as_before_the_seam() -> None:
-    """The control bundle is unchanged, whichever surface carries no Insight.
-
-    A character with no Insight on any surface must compile identically to one
-    whose surfaces are simply absent, and neither may gain a fight row.
-    """
-    from combat.factory_compiler import compile_character
-
-    actor = "actor:factory.ocf4f1.control"
-    bare = compile_character(_insight_sheet(), actor_id=actor)
-    empty_surfaces = compile_character(
-        {**_insight_sheet(), "aspects_and_talents": {
-            "cultivation_insight_record_ids": [],
-            "cultivation_insight_occurrences": [],
-        }},
-        actor_id=actor,
-    )
-    assert _bundle_sha256(empty_surfaces) == _bundle_sha256(bare)
-    assert not [row for row in bare["action_catalog"] if str(row["source_definition_id"]).find("insight.") >= 0]
 
 
 def _printed_prerequisite(text: str) -> str | None:

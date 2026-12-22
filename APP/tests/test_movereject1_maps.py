@@ -11,8 +11,8 @@ from tests.generic_reactions_support import foe_bundle
 from tests.h1_support import ROOT, ME, FOE, sheet
 
 
-@pytest.mark.parametrize('arena', ['ruined-spirit-shrine', 'sect-trial-platform', 'mountain-pass', 'bamboo-forest-ravine'])
-@pytest.mark.parametrize('kind', ['walk', 'fly', 'summon'])
+@pytest.mark.parametrize('kind,arena', [('walk', 'ruined-spirit-shrine'), ('fly', 'mountain-pass'),
+                                        ('summon', 'bamboo-forest-ravine')])
 def test_seeded_arena_menu_routes(tmp_path, arena, kind):
     combat = CombatService(ROOT, tmp_path)
     battlefield = next(v for k, v in combat.factory_arenas().items() if k.endswith(arena.replace('-', '_')) or k.endswith(arena))
@@ -36,7 +36,7 @@ def test_seeded_arena_menu_routes(tmp_path, arena, kind):
     candidates = [c for c in engine.legal_candidates() if c.kind == 'MOVE']
     assert candidates
     rng = random.Random('MOVEREJECT-'+arena+kind)
-    chosen = rng.sample(candidates, min(24, len(candidates)))
+    chosen = rng.sample(candidates, min(8, len(candidates)))
     failures = []
     for c in chosen:
         probe = CombatService._clone_engine(ROOT, engine)

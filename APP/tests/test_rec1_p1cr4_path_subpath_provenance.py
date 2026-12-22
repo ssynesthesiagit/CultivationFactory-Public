@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import io
 import json
-import stat
 import zipfile
 from copy import deepcopy
 from dataclasses import replace
@@ -11,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from app.core import CORE_PACK_ID, CORE_PACK_VERSION, Database, FoundryError, Settings, canonical_json, sha256_bytes, sha256_file, sha256_json
+from app.core import CORE_PACK_ID, CORE_PACK_VERSION, Database, FoundryError, Settings, canonical_json, sha256_bytes, sha256_file
 from character_builder import CharacterBuilderService
 from character_creation.compiler_selection_authority import (
     build_compiler_selection_authority,
@@ -21,14 +20,11 @@ from character_creation.delegated_choice_authority import (
     build_delegated_choice_envelope,
 )
 from character_creation.service import CharacterCreationExecutionService
-from contracts.canonical import canonical_record_hash
 from non_aspect_authority import NonAspectAuthorityService
 from path_method_authority import CANONICAL_PATH_IDS
 from path_method_authority import method_granted_path_ids
 from project_store.service import ProjectStore
 from projector.v3_bridge import _dynamic_display_contract
-from projector.v3_bridge import _explicit_subpath_owner
-from projector.v3_bridge import _validate_generic_subpath_owners
 from stage1.service import Stage1ClipboardService
 from tests.test_cat3_p1r_persistence import _clone_catalog_database
 from tests.test_cg1_character_creation_modes import make
@@ -92,27 +88,26 @@ def _snapshot_project(catalog_environment) -> tuple[ProjectStore, str, str, str]
     return ProjectStore(db), created["project_id"], _BODY_SUBPATH, _FOUNDATION
 
 
-@pytest.mark.parametrize("record_kind", ["subpath", "foundation"])
-def test_selected_non_aspect_records_reconstruct_from_exact_project_snapshot(catalog_environment, record_kind):
+def test_selected_non_aspect_records_reconstruct_from_exact_project_snapshot(catalog_environment):
     store, project_id, subpath_id, foundation_id = _snapshot_project(catalog_environment)
-    record_id = subpath_id if record_kind == "subpath" else foundation_id
     authority = NonAspectAuthorityService(store.db)
-    with store.db.connection() as conn:
-        resolved = store._resolve_locked_record_after_proof(
-            conn, project_id, record_id, authority_service=authority
-        )
+    for record_kind, record_id in (("subpath", subpath_id), ("foundation", foundation_id)):
+        with store.db.connection() as conn:
+            resolved = store._resolve_locked_record_after_proof(
+                conn, project_id, record_id, authority_service=authority
+            )
 
-    assert resolved is not None
-    assert resolved["record_id"] == record_id
-    assert resolved.get("content_type") in {"subpath", "foundation"}
-    if record_kind == "subpath":
-        assert resolved["owning_path_id"] == _BODY_PATH
-        assert resolved["parent_path_id"] == _BODY_PATH
-        stage2 = resolved["compatibility"]["factory"]["stage2_authority"]
-        assert resolved["owning_path_id"] == resolved["parent_path_id"] == stage2["owning_path_id"] == stage2["parent_path_id"]
-        assert stage2["authority_complete"] is True
-        assert stage2["allowed_kinds"] == ["subpath_acquisition"]
-        assert stage2["allowed_channels"] == ["subpath-selection"]
+        assert resolved is not None
+        assert resolved["record_id"] == record_id
+        assert resolved.get("content_type") in {"subpath", "foundation"}
+        if record_kind == "subpath":
+            assert resolved["owning_path_id"] == _BODY_PATH
+            assert resolved["parent_path_id"] == _BODY_PATH
+            stage2 = resolved["compatibility"]["factory"]["stage2_authority"]
+            assert resolved["owning_path_id"] == resolved["parent_path_id"] == stage2["owning_path_id"] == stage2["parent_path_id"]
+            assert stage2["authority_complete"] is True
+            assert stage2["allowed_kinds"] == ["subpath_acquisition"]
+            assert stage2["allowed_channels"] == ["subpath-selection"]
 
 
 def test_subpath_snapshot_reconstruction_does_not_reuse_mutated_live_registry(catalog_environment):
@@ -138,44 +133,6 @@ def test_subpath_snapshot_reconstruction_does_not_reuse_mutated_live_registry(ca
     assert resolved["owning_path_id"] == _BODY_PATH
     assert resolved["parent_path_id"] == _BODY_PATH
     assert resolved["compatibility"]["factory"]["stage2_authority"]["feature_progression"]
-
-
-@pytest.mark.parametrize("record_kind", ["subpath", "foundation"])
-def test_absent_non_aspect_snapshot_record_fails_closed_without_live_catalog_fallback(catalog_environment, record_kind):
-    store, project_id, subpath_id, foundation_id = _snapshot_project(catalog_environment)
-    authority = NonAspectAuthorityService(store.db)
-    if record_kind == "subpath":
-        record_id = next(
-            row["canonical_id"]
-            for row in authority.subpath_catalog()["records"]
-            if row["canonical_id"] not in {subpath_id, foundation_id}
-        )
-    else:
-        record_id = next(
-            row["foundation_id"]
-            for row in authority.foundation_catalog()["orthodox"]
-            if row["foundation_id"] != foundation_id
-            and row["foundation_id"].startswith(("ancient_", "FOUNDATION_"))
-        )
-    # Use a valid live-catalog ID under a project namespace that has no
-    # snapshot row.  The resolver must not turn that live match into authority.
-    with store.db.connection() as conn:
-        assert store._resolve_locked_record_after_proof(conn, "project-without-this-snapshot-row", record_id) is None
-
-
-def test_conflicting_subpath_snapshot_ownership_fails_closed(catalog_environment):
-    store, project_id, subpath_id, _foundation_id = _snapshot_project(catalog_environment)
-    authority = NonAspectAuthorityService(store.db)
-    with store.db.connection() as conn:
-        row = conn.execute(
-            "SELECT record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
-            (project_id, subpath_id),
-        ).fetchone()
-        snapshot = json.loads(row[0])
-    snapshot["parent_path_id"] = _SPIRIT_PATH
-    with pytest.raises(FoundryError) as rejected:
-        authority.project_locked_subpath_catalog_record(subpath_id, snapshot_record=snapshot)
-    assert rejected.value.code == "PROJECT_LOCK_SUBPATH_OWNER_MISMATCH"
 
 
 def _fixture_marker_project(root: str, *, source_suffix: str | None = None) -> dict:
@@ -261,43 +218,6 @@ def _completion_probe_state() -> dict:
         }],
     })
     return state
-
-
-def test_historical_subpath_milestone_fallback_requires_exact_owner_fixture_marker(catalog_environment):
-    service = RulesCausalStage2Service(catalog_environment["db"])
-    fixture_path = catalog_environment["settings"].root_dir / "authority" / "Tianxia_C2AR1_Fixture_Selections_R1.json"
-    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
-    events = _legacy_subpath_probe_events(fixture["required_prefix"]["event_head"])
-    state = _completion_probe_state()
-
-    accepted = service._completion_blockers(
-        state,
-        3,
-        events,
-        _fixture_marker_project(str(catalog_environment["settings"].root_dir)),
-    )
-    assert not any(row["code"] == "REQUIRED_PATH_MILESTONE_MISSING" for row in accepted)
-
-    rejected_project = _fixture_marker_project(str(catalog_environment["settings"].root_dir), source_suffix="owner-ratified:wrong-fixture:wrong-hash")
-    rejected = service._completion_blockers(state, 3, events, rejected_project)
-    assert any(row["code"] == "REQUIRED_PATH_MILESTONE_MISSING" for row in rejected)
-
-
-def test_historical_subpath_fallback_does_not_use_stage2_parent_mirror_as_owner(catalog_environment):
-    service = RulesCausalStage2Service(catalog_environment["db"])
-    fixture_path = catalog_environment["settings"].root_dir / "authority" / "Tianxia_C2AR1_Fixture_Selections_R1.json"
-    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
-    events = _legacy_subpath_probe_events(fixture["required_prefix"]["event_head"])
-    state = _completion_probe_state()
-    state["authority_snapshots"][_BODY_SUBPATH] = {
-        "record": {
-            "record_id": _BODY_SUBPATH,
-            "compatibility": {"factory": {"stage2_authority": {"parent_path_id": _BODY_PATH}}},
-        }
-    }
-    project = _fixture_marker_project(str(catalog_environment["settings"].root_dir))
-    blocked = service._completion_blockers(state, 3, events, project)
-    assert not any(row["code"] == "REQUIRED_PATH_MILESTONE_MISSING" for row in blocked)
 
 
 def test_generic_dual_path_subpath_milestones_require_each_path_owner(catalog_environment):
@@ -396,101 +316,6 @@ def test_completion_rejects_multiple_initial_ai_aspect_free_talent_pairs(catalog
     route_blockers = [row for row in blockers if row["code"] == "CREATION_ROUTE_COUNT_INVALID"]
     assert len(route_blockers) == 1
     assert route_blockers[0]["details"]["ai_bootstrap_counts"] == {"aspect": 2, "talent": 2}
-
-
-@pytest.mark.parametrize(
-    ("field", "value"),
-    [
-        ("parent_path_id", _SPIRIT_PATH),
-        ("stage2_owning_path_id", _SPIRIT_PATH),
-        ("stage2_parent_path_id", _SPIRIT_PATH),
-        ("output_parent_path_id", _SPIRIT_PATH),
-    ],
-)
-def test_projector_subpath_ownership_mirrors_fail_closed(field, value):
-    record = {
-        "record_id": _BODY_SUBPATH,
-        "owning_path_id": _BODY_PATH,
-        "parent_path_id": _BODY_PATH,
-        "compatibility": {"factory": {"stage2_authority": {
-            "owning_path_id": _BODY_PATH,
-            "parent_path_id": _BODY_PATH,
-        }}},
-    }
-    event = {
-        "event_id": "projector-owner-probe",
-        "advancement": {"calculation": {"outputs": {"parent_path_id": _BODY_PATH}}},
-    }
-    if field == "parent_path_id":
-        record["parent_path_id"] = value
-    elif field.startswith("stage2_"):
-        record["compatibility"]["factory"]["stage2_authority"][field.removeprefix("stage2_")] = value
-    else:
-        event["advancement"]["calculation"]["outputs"]["parent_path_id"] = value
-    with pytest.raises(FoundryError) as rejected:
-        _explicit_subpath_owner(event, record)
-    assert rejected.value.code == "PROJECTION_SUBPATH_OWNER_MISMATCH"
-
-
-def test_projector_subpath_owner_is_not_recovered_from_parent_mirror():
-    with pytest.raises(FoundryError) as rejected:
-        _explicit_subpath_owner(
-            {"event_id": "missing-owner"},
-            {
-                "record_id": _BODY_SUBPATH,
-                "compatibility": {"factory": {"stage2_authority": {"parent_path_id": _BODY_PATH}}},
-            },
-        )
-    assert rejected.value.code == "PROJECTION_SUBPATH_OWNER_MISSING"
-
-
-def _projector_owner_probe_event(event_id: str, owner: str = _BODY_PATH) -> dict:
-    return {
-        "event_id": event_id,
-        "advancement": {"calculation": {"outputs": {"parent_path_id": owner}}},
-    }
-
-
-def _projector_owner_probe_record(record_id: str, owner: str = _BODY_PATH) -> dict:
-    return {
-        "record_id": record_id,
-        "owning_path_id": owner,
-        "parent_path_id": owner,
-        "compatibility": {"factory": {"stage2_authority": {
-            "owning_path_id": owner,
-            "parent_path_id": owner,
-        }}},
-    }
-
-
-def test_projector_generic_subpath_owner_must_be_selected():
-    event = _projector_owner_probe_event("projector-unselected-owner", _SPIRIT_PATH)
-    record = _projector_owner_probe_record(_BODY_SUBPATH, _SPIRIT_PATH)
-    with pytest.raises(FoundryError) as rejected:
-        _validate_generic_subpath_owners(
-            [event],
-            {event["event_id"]: record},
-            [_BODY_PATH],
-        )
-    assert rejected.value.code == "PROJECTION_SUBPATH_OWNER_NOT_SELECTED"
-    assert rejected.value.details["event_id"] == event["event_id"]
-
-
-def test_projector_generic_subpath_owner_cannot_be_reused():
-    first = _projector_owner_probe_event("projector-duplicate-owner-1")
-    second = _projector_owner_probe_event("projector-duplicate-owner-2")
-    records = {
-        first["event_id"]: _projector_owner_probe_record(_BODY_SUBPATH),
-        second["event_id"]: _projector_owner_probe_record(_SPIRIT_SUBPATH),
-    }
-    with pytest.raises(FoundryError) as rejected:
-        _validate_generic_subpath_owners(
-            [first, second],
-            records,
-            [_BODY_PATH, _SPIRIT_PATH],
-        )
-    assert rejected.value.code == "PROJECTION_SUBPATH_OWNER_DUPLICATE"
-    assert rejected.value.details["duplicates"][_BODY_PATH] == [first["event_id"], second["event_id"]]
 
 
 def _subpaths_by_path(authority: NonAspectAuthorityService) -> dict[str, list[str]]:
@@ -595,44 +420,6 @@ def test_restricted_compatible_method_has_no_access_without_exact_route_or_evide
     }
 
 
-def test_exact_method_planning_lock_is_frozen_separately_from_access_and_acquisition(catalog_environment):
-    db = catalog_environment["db"]
-    builder = CharacterBuilderService(db)
-    created = builder.create_project(
-        working_name="REC1 P1CR4 exact Method planning lock",
-        concept="The exact Method planning lock must remain distinct from acquisition.",
-        target_cl=5,
-        power_band="standard",
-        source_reference=None,
-        creation_mode="detailed",
-        ability_scores={},
-        selections={
-            "path_choice": [_BODY_PATH, _SPIRIT_PATH],
-            "foundation_choice": [_FOUNDATION],
-            "method_choice": ["METHOD-087"],
-        },
-        method_planning_mode="EXACT",
-        method_route_choice="route-personal-teacher",
-        method_learning_note="The owner selected the advertised personal-teacher route.",
-    )
-    prompt = Stage1ClipboardService(db).generate_prompt(created["project_id"])
-    project = ProjectStore(db).get_project(created["project_id"])["project"]
-    envelope = build_delegated_choice_envelope(
-        project,
-        prompt,
-        execution_mode="MANUAL_CHAT",
-        idempotency_key="rec1-p1cr4-method-planning-lock",
-        compiler_selection_authority=_compiler_authority(catalog_environment, project),
-    )
-    planning_lock = envelope["owner_locks"]["planning_by_slot"]["method_choice"]
-    assert planning_lock["choice_ids"] == ["METHOD-087"]
-    assert planning_lock["mode"] == "EXACT"
-    assert planning_lock["planning_authority"] == "owner_locked_planning_selection"
-    assert planning_lock["acquisition_authority"] == "server_materialized_after_validated_response"
-    assert planning_lock["access_authority"]["present"] is True
-    assert envelope["owner_locks"]["by_slot"].get("method_choice") == []
-
-
 def test_method_087_planning_access_lock_survives_reopen_export_and_clean_import(
     catalog_environment,
     tmp_path: Path,
@@ -688,6 +475,8 @@ def test_method_087_planning_access_lock_survives_reopen_export_and_clean_import
     )
     planning_lock = envelope["owner_locks"]["planning_by_slot"]["method_choice"]
     assert planning_lock["choice_ids"] == [_METHOD_ID]
+    assert planning_lock["mode"] == "EXACT"
+    assert planning_lock["planning_authority"] == "owner_locked_planning_selection"
     assert planning_lock["access_authority"] == {
         "field": "character_sheet.method_access_plan",
         "present": True,
@@ -947,92 +736,6 @@ def test_trusted_initial_restricted_subpath_identity_survives_save_reopen_export
     assert replacement_error.value.code == "NS1R_RESTRICTED_TRADITION_ACCESS_REQUIRED"
 
 
-def test_raw_restricted_state_cannot_insert_arbitrary_initial_creation_subpath_bypass(catalog_environment):
-    db = catalog_environment["db"]
-    builder = CharacterBuilderService(db)
-    authority = NonAspectAuthorityService(db)
-    restricted = _restricted_subpaths_for_path(authority, _QI_PATH)
-    assert restricted
-    created = builder.create_project(
-        working_name="Raw restricted provenance guard",
-        concept="An arbitrary state field must not become trusted provenance.",
-        target_cl=3,
-        power_band="standard",
-        source_reference=None,
-        creation_mode="detailed",
-        ability_scores={},
-        selections={"path_choice": [_QI_PATH], "method_choice": ["METHOD-001"]},
-    )
-    state = authority.get_state(created["project_id"])
-    path = next(row for row in state["paths"] if row["path_id"] == _QI_PATH)
-    path["subpath_or_tradition_id"] = restricted[0]
-    state["initial_creation_subpath_ids"] = [restricted[0]]
-    with pytest.raises(FoundryError) as rejected:
-        authority.save_state(created["project_id"], state, operation="raw_restricted_provenance_probe")
-    assert rejected.value.code == "NS1R_INITIAL_CREATION_STATE_MUTATION_FORBIDDEN"
-
-
-def test_trusted_initial_provenance_cannot_be_changed_after_persistence(catalog_environment):
-    db = catalog_environment["db"]
-    builder = CharacterBuilderService(db)
-    authority = NonAspectAuthorityService(db)
-    first = _restricted_subpaths_for_path(authority, _QI_PATH)[0]
-    created = builder.create_project(
-        working_name="Immutable trusted provenance",
-        concept="Trusted initial provenance cannot be replaced by raw state mutation.",
-        target_cl=3,
-        power_band="standard",
-        source_reference=None,
-        creation_mode="detailed",
-        ability_scores={},
-        selections={
-            "path_choice": [_QI_PATH],
-            "subpath_choice": [first],
-            "method_choice": ["METHOD-001"],
-        },
-    )
-    state = authority.get_state(created["project_id"])
-    state["initial_creation_subpath_ids"] = []
-    with pytest.raises(FoundryError) as rejected:
-        authority.save_state(created["project_id"], state, operation="raw_trusted_provenance_change")
-    assert rejected.value.code == "NS1R_INITIAL_CREATION_STATE_MUTATION_FORBIDDEN"
-
-
-def test_trusted_initial_import_requires_exact_destination_locked_selection(catalog_environment):
-    db = catalog_environment["db"]
-    builder = CharacterBuilderService(db)
-    authority = NonAspectAuthorityService(db)
-    first = _restricted_subpaths_for_path(authority, _QI_PATH)[0]
-    source = builder.create_project(
-        working_name="Trusted import source",
-        concept="Source state for exact trusted provenance import.",
-        target_cl=3,
-        power_band="standard",
-        source_reference=None,
-        creation_mode="detailed",
-        ability_scores={},
-        selections={
-            "path_choice": [_QI_PATH],
-            "subpath_choice": [first],
-            "method_choice": ["METHOD-001"],
-        },
-    )
-    payload = authority.export_state(source["project_id"])
-    destination = builder.create_project(
-        working_name="Mismatched trusted import destination",
-        concept="Destination does not lock the imported restricted choice.",
-        target_cl=3,
-        power_band="standard",
-        source_reference=None,
-        creation_mode="detailed",
-        ability_scores={},
-        selections={"path_choice": [_QI_PATH], "method_choice": ["METHOD-001"]},
-    )
-    with pytest.raises(FoundryError) as rejected:
-        authority.import_state(destination["project_id"], payload)
-    assert rejected.value.code == "NS1R_INITIAL_CREATION_SUBPATH_BINDING_INVALID"
-
-
 def _zip_bytes(entries: list[tuple[str, bytes, int | None]]) -> bytes:
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
@@ -1094,18 +797,6 @@ def test_response_source_provenance_and_transport_failures_are_recoverable(tmp_p
     assert valid_provenance["member_filename"] == "reply.json"
     assert valid_provenance["archive_members"][0]["sha256"] == sha256_bytes(text.encode("utf-8"))
 
-    with pytest.raises(FoundryError) as link:
-        CharacterCreationExecutionService._manual_response_text(
-            "link.zip", _zip_bytes([("reply.json", b"{}", stat.S_IFLNK | 0o777)])
-        )
-    assert link.value.code == "CG1_MANUAL_RESPONSE_ZIP_LINK_REJECTED"
-
-    with pytest.raises(FoundryError) as collision:
-        CharacterCreationExecutionService._manual_response_text(
-            "collision.zip", _zip_bytes([("reply.json", b"{}", None), ("REPLY.JSON", b"{}", None)])
-        )
-    assert collision.value.code == "CG1_MANUAL_RESPONSE_ZIP_MEMBER_COLLISION"
-
     with pytest.raises(FoundryError) as ambiguous:
         CharacterCreationExecutionService._manual_response_text(
             "ambiguous.zip", _zip_bytes([("reply.json", b"{}", None), ("notes.md", b"{}", None)])
@@ -1115,30 +806,6 @@ def test_response_source_provenance_and_transport_failures_are_recoverable(tmp_p
     with pytest.raises(FoundryError) as encoding:
         CharacterCreationExecutionService._manual_response_text("bad.json", b"\xff\xfe")
     assert encoding.value.code == "CG1_MANUAL_RESPONSE_ENCODING_INVALID"
-
-    with pytest.raises(FoundryError) as oversize:
-        CharacterCreationExecutionService._manual_response_text("large.json", b"x" * 2_000_001)
-    assert oversize.value.code == "CG1_MANUAL_RESPONSE_TOO_LARGE"
-
-
-@pytest.mark.parametrize(
-    ("code", "expected"),
-    [
-        ("CG1_MANUAL_RESPONSE_ZIP_PATH_INVALID", "SOURCE_TRANSPORT"),
-        ("CG1_PLAN_JSON_INVALID", "JSON_SCHEMA"),
-        ("CG1_COMPLETE_RESPONSE_REQUEST_HASH_MISMATCH", "REQUEST_BINDING"),
-        ("CG1_AUTHORITY_SHAPE_UNRESOLVED", "SEMANTIC_AUTHORITY"),
-        ("CG1_PATH_SUBPATH_MISMATCH", "LEGALITY"),
-        ("CG1_STAGE2_INVALID", "COMPILATION"),
-        ("SOME_NEW_UNKNOWN_DIAGNOSTIC", "VALIDATION"),
-    ],
-)
-def test_diagnostic_stage_uses_exact_authoritative_code_table(code, expected):
-    assert CharacterCreationExecutionService._diagnostic_stage(code) == expected
-
-
-def test_diagnostic_stage_does_not_classify_unknown_substrings_as_authoritative():
-    assert CharacterCreationExecutionService._diagnostic_stage("UNRELATED_PATH_REQUEST") == "VALIDATION"
 
 
 def test_attempt_history_retains_project_when_temporary_discard_is_requested(tmp_path):

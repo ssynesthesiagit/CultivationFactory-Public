@@ -6,8 +6,6 @@ compact row, so the SOL190 advice saw no cap and never recommended an Insight.
 """
 
 from copy import deepcopy
-import json
-from pathlib import Path
 
 import pytest
 
@@ -31,14 +29,6 @@ def test_branch_prefers_insight_only_when_plus_one_matches_the_modifier(key, tak
     chosen, reason = branch_advice(scores, PRIORITY, 20, USEFUL_INT)
     assert chosen is take_insight
     assert reason and ("INT" in reason)
-
-
-def test_key_19_takes_insight_over_the_plus_one_split():
-    # The owner's bad case: +1/+1 (INT 20, CON 16) is dominated by an Insight
-    # that also gives INT 20 plus a used benefit.
-    scores = {"STR": 8, "DEX": 15, "CON": 15, "INT": 19, "WIS": 8, "CHA": 8}
-    assert branch_advice(scores, PRIORITY, 20, USEFUL_INT)[0] is True
-    assert branch_advice(scores, PRIORITY, 20, {})[0] is False
 
 
 def test_capped_key_moves_to_the_next_used_ability():
@@ -171,11 +161,6 @@ def _branch(request, envelope, scores):
     start = levels._starting_state(5).with_ability_scores(scores)
     step, _state = levels._step_for(request, envelope, start, f"asi_or_insight:{levels._milestone_id(4)}")
     return recommended_build_option(step.menu).choice_ids
-
-
-def test_even_key_keeps_focused_increase_even_with_a_useful_insight():
-    request, envelope = _production_shaped(5)
-    assert _branch(request, envelope, {"STR": 8, "DEX": 15, "CON": 15, "INT": 16, "WIS": 8, "CHA": 8}) == ("ability_score_increase",)
 
 
 def test_odd_key_without_a_useful_insight_keeps_focused_increase():

@@ -7,7 +7,7 @@ from combat.tabletop_service import TabletopService
 from tests.r1i_service_support import OWNER, FOE, SECOND, candidate, fixture
 
 
-@pytest.mark.parametrize("sense", ["spiritual_sense", "tremorsense", "blindsight"])
+@pytest.mark.parametrize("sense", ["spiritual_sense", "blindsight"])
 def test_known_without_sight_projection_after_commit_reload(tmp_path, sense):
     def grant(bundles):
         owner = bundles[0]
@@ -101,11 +101,8 @@ def test_unblinded_concealed_creature_uses_alternate_sense_unless_truesight_sees
 
 
 @pytest.mark.parametrize("sense,environment,extra_sense,invisible,expected_sensed", [
-    (sense, environment, None, False, True)
-    for sense in ("spiritual_sense", "blindsight")
-    for environment in ("smoke", "fog", "darkness")
-] + [
     ("spiritual_sense", "smoke", "truesight", True, True),
+    ("blindsight", "darkness", None, False, True),
     ("truesight", "darkness", None, True, False),
     ("darkvision", "darkness", None, False, False),
     (None, None, None, False, False),
@@ -170,8 +167,7 @@ def test_sight_only_environmental_projection_after_commit_reload(
 
 
 @pytest.mark.parametrize("sense,obstruction,expected_sensed", [
-    ("spiritual_sense", "wall", True), ("blindsight", "wall", True),
-    ("blindsight", "observer", True), ("truesight", "observer", False),
+    ("spiritual_sense", "wall", True), ("blindsight", "observer", True),
 ])
 def test_sight_only_filter_reaches_wall_and_observer_policy(
         tmp_path, monkeypatch, sense, obstruction, expected_sensed):

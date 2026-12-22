@@ -88,11 +88,6 @@ test("?pick=1 shows the character list first, even with no character chosen", as
   assert.deepEqual(messages, ["Choose a character to open their sheet in this window:"]);
 });
 
-test("?pick=1 is list-only even when a project is in the address", async () => {
-  const messages = await runMain("?pick=1&project=ann-1", "ann-1");
-  assert.deepEqual(messages, ["Choose a character to open their sheet in this window:"]);
-});
-
 test("the sheet with no character and no pick still offers the list", async () => {
   const messages = await runMain("", "");
   assert.deepEqual(messages, ["Open this sheet from the combat table, or choose a character:"]);

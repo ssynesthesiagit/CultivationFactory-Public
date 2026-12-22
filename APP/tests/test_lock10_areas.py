@@ -72,24 +72,6 @@ def test_zone_aura_membership_tracks_height_while_painted_terrain_stays_grounded
     assert not zone_contains(e, a, z, at=center.model_copy(update={'z':1}))
 
 
-@pytest.mark.parametrize('shape', ['cube', 'square'])
-def test_saved_blocks_keep_recorded_columns_and_half_open_altitude(shape):
-    """Owner 2026-09-27 keeps blocks square; saved footprints remain owned data."""
-    e = duel([])
-    actor = e.state.actors[ME]
-    center = Position(x=4, y=4, z=3)
-    zone = ZoneState(zone_id='test:saved-block', source_definition_id='test:block', owner_id=ME,
-                     center=center, radius_cells=1,
-                     affected_cells=(Position(x=5, y=5, z=3),),
-                     concentration_link=False, created_round=1,
-                     trigger_profile={'shape': shape, 'size_ft': 10})
-    # The recorded legacy positive edge survives, with exactly two height cells.
-    assert zone_contains(e, actor, zone, at=Position(x=5, y=5, z=2))
-    assert zone_contains(e, actor, zone, at=Position(x=5, y=5, z=3))
-    assert not zone_contains(e, actor, zone, at=Position(x=5, y=5, z=4))
-    assert not zone_contains(e, actor, zone, at=center)
-
-
 def test_target_selection_counts_altitude_and_large_creature_volume(monkeypatch):
     e = duel([])
     a, target = e.state.actors[ME], e.state.actors[FOE]

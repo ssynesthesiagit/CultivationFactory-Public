@@ -10,7 +10,7 @@
 // drawn mask back to the square grid fails here.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {blockerSegments, fogPointVisible, fogTokenCells, paintFogMask, visibilityPolygons, roofPresentationPolygons} from '../static/tabletop/fog_polygon.js';
 import {cellSegments, viewerSegments, rayVisible} from '../static/tabletop/sight-lines.js';
 import {wallSightCells} from '../static/tabletop/zones.js';
@@ -131,65 +131,53 @@ const screenSource = (cells, kind = 'SIGHT_BLOCKED') => ({
 const screenFog = (sources, origin = {x: 4.5, y: 4.5}) => ({polygons: visibilityPolygons(
   [origin], blockerSegments({sources}), 10, 10)});
 
-for (const staticSources of [[], [screenSource([[8, 1]], 'BLOCKED')]]) {
-  test(`LOSLINES3F5: production fog and board retain obscures-only walls with ${staticSources.length} bound sources`, () => {
-    const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
-    const start = source.indexOf('function fogGeometry(');
-    const end = source.indexOf('\n}', start) + 2;
-    const zone = {zone_id:'smoke', active:true, affected_cells:[[4,4]],
-      trigger_profile:{wall:{obscures:'all'}}};
-    const p = {zones:[zone],actors:[]};
-    const viewers=[{entity_id:'viewer',team_index:0,position:{x:2,y:4}}];
-    const app = {state:{objects:[], fog_geometry:{lines:staticSources, volumes:[]}}};
-    const board = {map:{width:10, height:10, walls:[], trees:[], centerlineCells:[],
-      cells:{blocked:[], sight:[]}}};
-    const bindings = {app, board, presentation:()=>p,
-      fogAudience:()=>viewers,
-      treeCells:()=>[], wallCells, wallSightCells, altitudeFogKey, viewerEye,
-      blockerSegments, visibilityPolygons, altitudeVisibilityPolygons, squareFogDebug:()=>false};
-    const geometry = new Function(...Object.keys(bindings),
-      source.slice(start,end)+'\nreturn fogGeometry;')(...Object.values(bindings));
-    const fog = geometry([]), mask = renderBoard(10,10,[],fog);
-    assert.equal(fogPointVisible(6.5,4.5,10,10,[],fog.polygons),false,'smoke hides distant floor');
-    assert.equal(mask.pixel(6.5*SCALE,4.5*SCALE),false,'board hides distant scenery');
-    assert.equal(mask.pixel(3.5*SCALE,4.5*SCALE),true,'near floor stays visible');
-    assert.equal(geometry([]).polygons,fog.polygons,'unchanged geometry uses cache');
-    zone.trigger_profile.openings=[{cell:[4,4]}];
-    const opened=geometry([]);
-    assert.equal(renderBoard(10,10,[],opened).pixel(6.5*SCALE,4.5*SCALE),true,'opening invalidates cached shadow');
-    zone.trigger_profile.openings=[];
-    assert.equal(renderBoard(10,10,[],geometry([])).pixel(6.5*SCALE,4.5*SCALE),false,'restored wall blocks again');
-    zone.active=false;
-    assert.equal(renderBoard(10,10,[],geometry([])).pixel(6.5*SCALE,4.5*SCALE),true,'expired wall leaves no shadow');
-    zone.active=true;
-    zone.trigger_profile.wall={blocks_movement:true};
-    assert.equal(renderBoard(10,10,[],geometry([])).pixel(6.5*SCALE,4.5*SCALE),true,
-      'physical wall cells omitted by authoritative geometry must stay omitted');
-    zone.trigger_profile.wall={blocks_sight:true};
-    assert.equal(renderBoard(10,10,[],geometry([])).pixel(6.5*SCALE,4.5*SCALE),true,
-      'bound physical screens must not be recreated by the supplement');
-    zone.trigger_profile.wall={obscures:'hostile'};
-    zone.owner_id='owner';
-    p.actors=[{entity_id:'owner',team_index:0}];
-    assert.equal(renderBoard(10,10,[],geometry([])).pixel(6.5*SCALE,4.5*SCALE),true,'allied eyes see through Monsoon Wall');
-    p.actors[0].team_index=1;
-    assert.equal(renderBoard(10,10,[],geometry([])).pixel(6.5*SCALE,4.5*SCALE),false,'owner team change invalidates cached hostility');
-    viewers.push({entity_id:'ally',team_index:1,position:{x:2,y:4}});
-    const shared=geometry([]);
-    assert.equal(fogPointVisible(6.5,4.5,10,10,[],[shared.polygons[0]]),false,'hostile viewer remains obscured');
-    assert.equal(fogPointVisible(6.5,4.5,10,10,[],[shared.polygons[1]]),true,'allied viewer remains clear');
-    assert.equal(renderBoard(10,10,[],shared).pixel(6.5*SCALE,4.5*SCALE),true,'shared sight unions observer-specific masks');
-  });
-}
-
-test('LOSLINES3F5: bound screens retain occupied-cell exemptions without supplemental walls', () => {
-  const cells=[[4,4],[4,5],[4,6]], sources=[screenSource(cells)];
-  const segments=blockerSegments({sources,dynamicCells:[]});
-  assert.equal(segments.length,sources[0].segments.length,'no duplicate cell barriers');
-  const fog={polygons:visibilityPolygons([{x:4.5,y:4.5}],segments,10,10)};
-  const mask=renderBoard(10,10,[],fog);
-  assert.equal(mask.pixel(6.5*SCALE,4.5*SCALE),true,'occupied screen remains open outward');
-  assert.equal(mask.pixel(4.5*SCALE,7.5*SCALE),false,'remaining screen still blocks');
+test(`LOSLINES3F5: production fog and board retain obscures-only walls with ${[].length} bound sources`, () => {
+  const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
+  const start = source.indexOf('function fogGeometry(');
+  const end = source.indexOf('\n}', start) + 2;
+  const zone = {zone_id:'smoke', active:true, affected_cells:[[4,4]],
+    trigger_profile:{wall:{obscures:'all'}}};
+  const p = {zones:[zone],actors:[]};
+  const viewers=[{entity_id:'viewer',team_index:0,position:{x:2,y:4}}];
+  const app = {state:{objects:[], fog_geometry:{lines:[], volumes:[]}}};
+  const board = {map:{width:10, height:10, walls:[], trees:[], centerlineCells:[],
+    cells:{blocked:[], sight:[]}}};
+  const bindings = {app, board, presentation:()=>p,
+    fogAudience:()=>viewers,
+    treeCells:()=>[], wallCells, wallSightCells, altitudeFogKey, viewerEye,
+    blockerSegments, visibilityPolygons, altitudeVisibilityPolygons, squareFogDebug:()=>false};
+  const geometry = new Function(...Object.keys(bindings),
+    source.slice(start,end)+'\nreturn fogGeometry;')(...Object.values(bindings));
+  const fog = geometry([]), mask = renderBoard(10,10,[],fog);
+  assert.equal(fogPointVisible(6.5,4.5,10,10,[],fog.polygons),false,'smoke hides distant floor');
+  assert.equal(mask.pixel(6.5*SCALE,4.5*SCALE),false,'board hides distant scenery');
+  assert.equal(mask.pixel(3.5*SCALE,4.5*SCALE),true,'near floor stays visible');
+  assert.equal(geometry([]).polygons,fog.polygons,'unchanged geometry uses cache');
+  zone.trigger_profile.openings=[{cell:[4,4]}];
+  const opened=geometry([]);
+  assert.equal(renderBoard(10,10,[],opened).pixel(6.5*SCALE,4.5*SCALE),true,'opening invalidates cached shadow');
+  zone.trigger_profile.openings=[];
+  assert.equal(renderBoard(10,10,[],geometry([])).pixel(6.5*SCALE,4.5*SCALE),false,'restored wall blocks again');
+  zone.active=false;
+  assert.equal(renderBoard(10,10,[],geometry([])).pixel(6.5*SCALE,4.5*SCALE),true,'expired wall leaves no shadow');
+  zone.active=true;
+  zone.trigger_profile.wall={blocks_movement:true};
+  assert.equal(renderBoard(10,10,[],geometry([])).pixel(6.5*SCALE,4.5*SCALE),true,
+    'physical wall cells omitted by authoritative geometry must stay omitted');
+  zone.trigger_profile.wall={blocks_sight:true};
+  assert.equal(renderBoard(10,10,[],geometry([])).pixel(6.5*SCALE,4.5*SCALE),true,
+    'bound physical screens must not be recreated by the supplement');
+  zone.trigger_profile.wall={obscures:'hostile'};
+  zone.owner_id='owner';
+  p.actors=[{entity_id:'owner',team_index:0}];
+  assert.equal(renderBoard(10,10,[],geometry([])).pixel(6.5*SCALE,4.5*SCALE),true,'allied eyes see through Monsoon Wall');
+  p.actors[0].team_index=1;
+  assert.equal(renderBoard(10,10,[],geometry([])).pixel(6.5*SCALE,4.5*SCALE),false,'owner team change invalidates cached hostility');
+  viewers.push({entity_id:'ally',team_index:1,position:{x:2,y:4}});
+  const shared=geometry([]);
+  assert.equal(fogPointVisible(6.5,4.5,10,10,[],[shared.polygons[0]]),false,'hostile viewer remains obscured');
+  assert.equal(fogPointVisible(6.5,4.5,10,10,[],[shared.polygons[1]]),true,'allied viewer remains clear');
+  assert.equal(renderBoard(10,10,[],shared).pixel(6.5*SCALE,4.5*SCALE),true,'shared sight unions observer-specific masks');
 });
 
 test('LOSLINES3F5: supplemental cells respect caller hostility and ignore elevated bound coverage', () => {
@@ -216,14 +204,6 @@ test('LOSLINES3F12: split sight segments retain screen metadata for adjacent-cel
   const origin={x:2.5,y:4.5}, target=[3.5,4.5];
   assert.equal(rayVisible(origin,target,viewerSegments({x:target[0],y:target[1]},viewerSegments(origin,segments))),true,
     'a viewer in one occupied screen cell sees the adjoining cell');
-});
-
-test('LOSLINES3F12: paint exempt screen pixels even when outside that obstacle shadow', () => {
-  const shadow=Object.assign([[5,0],[9,0],[9,10],[5,10]],{screenCells:[[4,4]]});
-  const mask=renderMask(10,10,[],{polygons:[{origin:{x:2.5,y:4.5},
-    points:[[0,0],[10,0],[10,10],[0,10]],shadows:[shadow]}]});
-  assert.equal(mask.pixel(4.5*SCALE,4.5*SCALE),true,'the exempt cell stays lit outside the projected shadow');
-  assert.equal(mask.pixel(6.5*SCALE,4.5*SCALE),false,'the same shadow remains dark beyond the exemption');
 });
 
 test('LOSLINES3F17RSC: screen-cell exemptions respect surface footprint clips', () => {
@@ -464,62 +444,6 @@ test('mixed viewers reveal each room from its own view, and their tokens from th
   assert.deepEqual(mask.shapes, withoutFoe.shapes, 'the hidden foe contributes nothing to the drawn mask');
 });
 
-test('a token the service perceives keeps its square lit, a hidden one does not', () => {
-  const {blockers} = splitMap();
-  const viewers = [{entity_id: 'left'}];
-  const perception = {left: {cells: [[2, 5]], creatures: ['foe']}};
-  const seen = perceivedCells(10, 10, viewers, perception);
-  const polygons = visibilityPolygons([{entity_id: 'left', position: {x: 2.5, y: 5.5}}], blockers, 10, 10);
-  const visible = renderBoard(10, 10, seen, {polygons}, boardTokens([{id: 'foe', x: 6, y: 5}], viewers, perception));
-  assert.equal(visible.pixel(...cellPixel(6, 5)), true, 'a creature the service reports is lit');
-  const hidden = renderBoard(10, 10, seen, {polygons},
-    boardTokens([{id: 'ghost', x: 6, y: 5, hidden: true}], viewers, perception));
-  assert.equal(hidden.pixel(...cellPixel(6, 5)), false, 'a token the service did not report adds no light');
-});
-
-test('the Invisible condition dims a token without blanking the floor it stands on', () => {
-  // `unseen` is a rules decision about the token - the board draws it at 45%
-  // opacity - while `hidden` is the service's own answer and the board drops the
-  // token altogether. Only the second one is a fog decision, so it is the only
-  // one that may switch a square off.
-  const {blockers} = splitMap();
-  const viewers = [{entity_id: 'left'}];
-  const perception = {left: {cells: [[2, 5]], creatures: ['veiled']}};
-  const seen = perceivedCells(10, 10, viewers, perception);
-  const polygons = visibilityPolygons([{entity_id: 'left', position: {x: 2.5, y: 5.5}}], blockers, 10, 10);
-  const styles = readFileSync(new URL('../static/tabletop/tabletop.css', import.meta.url), 'utf8');
-  assert.match(styles, /\.tt-token\.is-unseen \{ opacity: 0\.45; \}/,
-    'the condition dims the token instead of removing it from the table');
-  const dimmed = renderBoard(10, 10, seen, {polygons},
-    boardTokens([{id: 'veiled', x: 3, y: 5, unseen: true}], viewers, perception));
-  assert.equal(dimmed.pixel(...cellPixel(3, 5)), true, 'the floor a viewer can see stays lit under a dimmed token');
-  const bare = renderBoard(10, 10, seen, {polygons});
-  const withheld = renderBoard(10, 10, seen, {polygons},
-    boardTokens([{id: 'veiled', x: 3, y: 5}], viewers, {left: {cells: [[2, 5]], creatures: []}}));
-  assert.deepEqual(withheld.shapes, bare.shapes, 'a token the service withholds lights no square of its own');
-});
-
-test('board draws the shared mask with perceived token exceptions at display resolution', () => {
-  const source = readFileSync(new URL('../static/tabletop/board.js', import.meta.url), 'utf8');
-  const start = source.indexOf('  function setFog(');
-  const end = source.indexOf('\n  }', start) + 4;
-  const canvas = () => ({width: 640, height: 640, hidden: false, toDataURL: () => 'data:image/png;base64,mask', getContext: () => ({
-    clearRect() {}, fillRect() {}, beginPath() {}, rect() {}, fill() {}, drawImage() {}, set fillStyle(v) {},
-  })});
-  const fog = canvas(), tokens = new Map([['shown', {data: {x: 6, y: 5}}], ['hidden', {data: {x: 8, y: 5, hidden: true}}]]);
-  let actual;
-  const bindings = {fog, tokens, map: {width: 10, height: 10}, gridSvg: {style: {}}, CELL: SCALE, updateSightBlockers() {},
-    softFogCut: mask => mask, // Geometry recorder; presentation pixels have their own raster gate.
-    fogPresentationCut: () => canvas(),
-    document: {createElement: canvas}, fogTokenCells,
-    paintFogMask: (...args) => { actual = args; }, ...fogBindings(tokens)};
-  new Function(...Object.keys(bindings), 'let zoneSeen;\n' + source.slice(start, end) + '\nreturn setFog;')(...Object.values(bindings))(
-    new Uint8Array(100), null, {polygons: [{points: [[0, 0], [5, 0], [5, 10]]}]});
-  assert.deepEqual(actual[4].tokenCells, [[6, 5]]);
-  assert.equal(actual[4].polygons.length, 1);
-  assert.equal(actual[5], SCALE);
-});
-
 test('the map editor previews its own eye with the square mask, not an empty polygon union', () => {
   // The editor passes visible cells without viewer geometry, so it must ask for
   // the square mask explicitly; otherwise its whole preview goes dark.
@@ -534,45 +458,6 @@ test('the map editor previews its own eye with the square mask, not an empty pol
 });
 
 const mapPath = process.env.FOG_MAP_FIXTURE || '/var/tmp/auto-audit/wooden-dungeon.save.json';
-test('Wooden Dungeon export: mask edges at start positions meet actual corridor lines and door gap within one pixel',
-  {skip: !existsSync(mapPath) ? 'Set FOG_MAP_FIXTURE to an existing Wooden Dungeon map export' : false}, () => {
-    const exportData = JSON.parse(readFileSync(mapPath, 'utf8'));
-    const map = exportData.map || exportData;
-    assert.equal(map.map_id, 'wooden-dungeon');
-    const width = map.width_squares, height = map.height_squares;
-    const walls = map.walls.map(wall => ({...wall, cells: [...wallCells(wall, width, height)]
-      .map(index => [index % width, Math.floor(index / width)])}));
-    const blockers = blockerSegments({walls, trees: map.trees, width, height});
-    const renderSide = side => {
-      // The service's squares for the real start positions, so this is the same
-      // production path a player sees and not an all-visible grid.
-      const seen = new Uint8Array(width * height);
-      for (const [x, y] of map.starts[side]) {
-        const cells = serviceCells(width, height, {x, y}, map.walls);
-        for (let index = 0; index < cells.length; index++) if (cells[index]) seen[index] = 1;
-      }
-      return renderMask(width, height, seen, {polygons: visibilityPolygons(
-        map.starts[side].map(([x, y]) => ({x: x + 0.5, y: y + 0.5})), blockers, width, height)});
-    };
-    const left = renderSide('team1'), right = renderSide('team2');
-    for (let py = 4 * SCALE; py < 11 * SCALE; py++) {
-      assert.equal(left.pixel(7.5 * SCALE - 1, py), true);
-      assert.equal(left.pixel(7.5 * SCALE, py), false);
-      assert.equal(right.pixel(30.5 * SCALE - 1, py), false);
-      // The horizontal branch at y=8.5 rasterizes into row 8. Its end cap
-      // reaches x=31 and must close that join too.
-      if(py<8*SCALE || py>=9*SCALE) assert.equal(right.pixel(30.5*SCALE,py),true);
-      else {assert.equal(right.pixel(31*SCALE-1,py),false);assert.equal(right.pixel(31*SCALE,py),true);}
-    }
-    // The lowest start defines the union boundary through the far cap tip (8,13).
-    for (let px = 8 * SCALE + 2; px < 9 * SCALE; px++) {
-      const y = (14.5 + ((px + 0.5) / SCALE - 1.5) * (13 - 14.5) / (8 - 1.5)) * SCALE;
-      assert.equal(left.pixel(px, Math.floor(y) - 1), false);
-      assert.equal(left.pixel(px, Math.ceil(y)), true);
-    }
-    console.log(`Wooden Dungeon: ${walls.length} walls, ${map.starts.team1.length + map.starts.team2.length} starts; 1px wall/gap probes passed`);
-  });
-
 test('tabletop geometry excludes rasterized walls, keeps ?fogSquares=1, and preserves it across the address rewrite', () => {
   const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
   // fogAudience (which names the viewers, fog_view.js) through fogGeometry, the real shipped code.

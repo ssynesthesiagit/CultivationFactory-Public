@@ -26,7 +26,7 @@ def cold(data, mid):
     return combat, table, loaded.engine
 
 
-@pytest.mark.parametrize('resolver,delivery,attacker_at,target_at,expected', [
+CANOPY_CASES = [  # resolver, delivery, attacker square, target square, expected roll
     ('native', 'ranged', (10, 4), (3, 4), 'DISADVANTAGE'),
     ('typed', 'ranged', (10, 4), (3, 4), 'DISADVANTAGE'),
     ('portable', 'ranged', (10, 4), (3, 4), 'DISADVANTAGE'),
@@ -35,8 +35,10 @@ def cold(data, mid):
     ('native', 'ranged', (2, 4, 1), (3, 4, 1), 'NORMAL'),  # both inside above aim plane
     ('native', 'ranged', (10, 4), (7, 4), 'NORMAL'),  # less than ten feet
     ('native', 'melee', (10, 4), (3, 4), 'NORMAL'),
-])
-def test_canopy_ranged_crossing_table_cold_reload(monkeypatch, tmp_path, resolver, delivery, attacker_at, target_at, expected):
+]
+
+
+def test_canopy_ranged_crossing_table_cold_reload(monkeypatch, tmp_path):
     combat, table, mid = H.table_fight(tmp_path, [CANOPY],
         ally_talents=['POISON_BASE_DELIVER_THE_DOSE', 'tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#corrosive_dose'])
     # Create the actual compiled canopy through the player's placement picker.
@@ -50,29 +52,33 @@ def test_canopy_ranged_crossing_table_cold_reload(monkeypatch, tmp_path, resolve
     while table.state(mid)['menu']['actor_id'] != H.LEFT:
         assert act(table, mid, 'end')['status'] == 'COMMITTED'
     def attack(e):
-        attacker, target = e.state.actors[H.ALLY if resolver == 'typed' else H.RIGHT], e.state.actors[H.LEFT]
-        attacker.position = Position(x=attacker_at[0], y=attacker_at[1], z=attacker_at[2] if len(attacker_at) > 2 else 0)
-        target.position = Position(x=target_at[0], y=target_at[1], z=target_at[2] if len(target_at) > 2 else 0)
-        if resolver == 'typed':
-            action = next(a for a in e.action_catalog.values() if a.owner_id == H.ALLY
-                          and 'Deliver the Dose' in a.display_name and 'Corrosive Dose' in a.display_name)
-            typed = dict(action.parameters['typed'])
-            typed['numbers'] = {**typed['numbers'], 'attack_bonus': -100}
-            ctx = te.Context(e, attacker, action, e._active_intent, typed, [target], target, {})
-            te.run_effects(ctx, typed['effects'])
-        elif resolver == 'portable':
-            from combat.character_runtime_adapter import CharacterCombatRuntimeEngine
-            CharacterCombatRuntimeEngine._resolve_character_attack(e, attacker, target, source_id='test:canopy-path', attack_bonus=-100,
-                damage=None, damage_type='UNTYPED', intent=e._active_intent, ranged=True)
-        else:
-            e._resolve_attack_spec(attacker, target, {'attack_profile': 'cultivation_' + delivery,
-                'range_ft': 100, 'attack_bonus': -100}, e._active_intent, source_definition_id='test:canopy-path')
+        for resolver, delivery, attacker_at, target_at, _ in CANOPY_CASES:
+            attacker, target = e.state.actors[H.ALLY if resolver == 'typed' else H.RIGHT], e.state.actors[H.LEFT]
+            before = attacker.position, target.position
+            attacker.position = Position(x=attacker_at[0], y=attacker_at[1], z=attacker_at[2] if len(attacker_at) > 2 else 0)
+            target.position = Position(x=target_at[0], y=target_at[1], z=target_at[2] if len(target_at) > 2 else 0)
+            if resolver == 'typed':
+                action = next(a for a in e.action_catalog.values() if a.owner_id == H.ALLY
+                              and 'Deliver the Dose' in a.display_name and 'Corrosive Dose' in a.display_name)
+                typed = dict(action.parameters['typed'])
+                typed['numbers'] = {**typed['numbers'], 'attack_bonus': -100}
+                ctx = te.Context(e, attacker, action, e._active_intent, typed, [target], target, {})
+                te.run_effects(ctx, typed['effects'])
+            elif resolver == 'portable':
+                from combat.character_runtime_adapter import CharacterCombatRuntimeEngine
+                CharacterCombatRuntimeEngine._resolve_character_attack(e, attacker, target, source_id='test:canopy-path', attack_bonus=-100,
+                    damage=None, damage_type='UNTYPED', intent=e._active_intent, ranged=True)
+            else:
+                e._resolve_attack_spec(attacker, target, {'attack_profile': 'cultivation_' + delivery,
+                    'range_ft': 100, 'attack_bonus': -100}, e._active_intent, source_definition_id='test:canopy-path')
+            attacker.position, target.position = before  # the next case starts from legal squares
     H.on_hold(monkeypatch, attack)
     assert act(table, mid, H.HOLD)['status'] == 'COMMITTED'
     _, _, engine = cold(tmp_path, mid)
-    roll = next(e for e in reversed(engine.events) if e.event_type == 'ATTACK_ROLLED')
-    assert roll.payload['mode'] == expected
-    assert len(roll.payload['dice']) == (2 if expected == 'DISADVANTAGE' else 1)
+    rolls = [e for e in engine.events if e.event_type == 'ATTACK_ROLLED'][-len(CANOPY_CASES):]
+    expected = [case[-1] for case in CANOPY_CASES]
+    assert [roll.payload['mode'] for roll in rolls] == expected
+    assert [len(roll.payload['dice']) for roll in rolls] == [2 if mode == 'DISADVANTAGE' else 1 for mode in expected]
 
 
 @pytest.mark.parametrize('mutual,expected', [(False, 'DISADVANTAGE'), (True, 'NORMAL')])

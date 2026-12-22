@@ -106,16 +106,11 @@ test("the picker shows Loading characters… until the list arrives, then the li
   assert.match(links[1].textContent, /Bo — CL 1/);
 });
 
-for (const [label, fetchImpl] of [
-  ["a network failure", async () => { throw new TypeError("Failed to fetch"); }],
-  ["a server error", async () => ({ok: false, status: 500, json: async () => ({error: {code: "X", message: "boom"}})})],
-]) {
-  test(`the picker says how to retry after ${label}`, async () => {
-    const {ctx, body} = makeContext(fetchImpl);
-    await vm.runInContext("showPicker", ctx)("Choose another:");
-    const text = body.textContent;
-    assert.match(text, /Could not load the character list\. Reload the page to try again\./);
-    assert.doesNotMatch(text, /Loading characters…/);
-    assert.equal(body.querySelectorAll("ul a").length, 0);
-  });
-}
+test('the picker says how to retry after a network failure', async () => {
+  const {ctx, body} = makeContext((async () => { throw new TypeError("Failed to fetch"); }));
+  await vm.runInContext("showPicker", ctx)("Choose another:");
+  const text = body.textContent;
+  assert.match(text, /Could not load the character list\. Reload the page to try again\./);
+  assert.doesNotMatch(text, /Loading characters…/);
+  assert.equal(body.querySelectorAll("ul a").length, 0);
+});

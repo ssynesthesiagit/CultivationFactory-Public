@@ -143,6 +143,8 @@ def test_a_composed_augment_button_shows_the_cost_it_is_charged(tmp_path):
         assert hover_figure == figure, "the structured hover and flat menu must state the same charge"
     assert free_seen, "no free (+0 CP) composed-augment button in this menu to check"
     assert charged_seen, "no composed-augment button in this menu carries a resource charge to check"
+    assert _corrector()("Cost: no resource cost Create a aspect of Darkness.",
+                        [["resource:core.qi", 2]]) == "Cost: 2 Qi Create a aspect of Darkness."
 
 
 def test_the_base_button_keeps_its_own_free_cost(tmp_path):
@@ -153,22 +155,6 @@ def test_the_base_button_keeps_its_own_free_cost(tmp_path):
     assert _printed_cost(description) == [], description[:200]
     assert _cost_figure(description) is None, description[:200]
     assert not re.search(r"no (?:resource )?cost", description, re.IGNORECASE), description[:200]
-
-
-# ------------------------------------------------------------------ the CP / pool name gap
-def test_a_printed_CP_cost_reads_as_the_pool_the_log_names():
-    """P3: the rules print "Cost: 8 CP" and the log says "spent 8 Stamina".  The cost now names the pool
-    the log names, so a newcomer meets one name for one pool."""
-    assert _corrector()("### Cut\nAction Type: Action\nCost: 8 CP\nProse.",
-                           [("resource:core.stamina", 8)]) == "### Cut\nAction Type: Action\nCost: 8 Stamina\nProse."
-
-
-def test_a_printed_free_cost_reads_as_the_cost_the_engine_charges():
-    """The same rule where the printed figure is missing entirely: a free base ability with an augment on
-    it is charged the augment, so the button must not keep claiming the ability is free."""
-    assert _corrector()("Cost: no resource cost Create a aspect of Darkness.",
-                           [["resource:core.qi", 2]]) == \
-        "Cost: 2 Qi Create a aspect of Darkness."
 
 
 def test_the_owner_own_choices_are_never_overwritten():
@@ -368,51 +354,6 @@ def test_a_creature_missing_from_the_cached_names_is_read_from_the_live_roster(t
             f"with only {list(cached.values())} cached, the prompt shows {prompt['affected']!r} instead of a creature's name"
         assert prompt["trigger_actor"] == triggering, \
             f"with only {list(cached.values())} cached, the prompt shows {prompt['trigger_actor']!r} instead of a creature's name"
-
-
-def test_a_creature_that_resolves_to_nobody_reads_as_words_not_an_id(tmp_path):
-    """A prompt whose creature id belongs to nobody reads as words: a player never sees "actor:...".
-
-    Change standard item 13. The field exists to name a creature, so an id nobody answers to has to be
-    readable English rather than leaking the engine's own addressing into the page.
-    """
-    from tests.test_reaction_ask_binding import _ask_all, _foe_attack
-
-    service, engine = _named_fight(tmp_path)
-    _answers, asked = _ask_all(service, engine, _foe_attack(engine), lambda ctx: "DECLINE")
-    assert asked, "this fight raised no reaction, so the prompt text is unchecked"
-    table = TabletopService(service, tmp_path)
-
-    fields = asked[0].model_dump(mode="json", by_alias=True)
-    fields.setdefault("choice_trigger", {})["target_id"] = "actor:gone.long.ago"
-    table._names["mmx80"] = ({}, {})
-    prompt = table._reaction_prompt("mmx80", fields, engine=engine)
-    shown = str(prompt.get("affected") or "")
-    assert shown and "actor:" not in shown and ":" not in shown, \
-        f"a prompt shows an id instead of readable words: {prompt}"
-
-
-def test_every_ask_me_prompt_names_the_creature_it_is_about(tmp_path):
-    """Change standard item 9 for every family, not one: no Ask me prompt may arrive without the
-    creature it is about, and none may answer with a raw id.
-    """
-    from tests.test_reaction_ask_binding import _ask_all, _fight, _foe_attack
-
-    service, engine = _fight(tmp_path)
-    _answers, asked = _ask_all(service, engine, _foe_attack(engine), lambda ctx: "DECLINE")
-    assert asked, "this fight raised no reaction, so the prompt text is unchecked"
-
-    table = TabletopService(service, tmp_path)
-    for context in asked:
-        # The service renders the prompt from the context as a plain dict, so hand it the same shape.
-        fields = context.model_dump(mode="json") if hasattr(context, "model_dump") else dict(context)
-        table._names["mmx80"] = ({actor.entity_id: actor.display_name
-                                  for actor in engine.state.actors.values()}, {})
-        prompt = table._reaction_prompt("mmx80", fields, engine=engine)
-        assert str(prompt.get("affected") or "").strip(), \
-            f"an Ask me prompt ({fields.get('reaction_source_id')}) does not name the creature it is about: {prompt}"
-        assert str(prompt.get("affected") or "").strip() not in {str(actor.entity_id) for actor in engine.state.actors.values()}, \
-            f"an Ask me prompt shows a raw id instead of a creature name: {prompt}"
 
 
 # ------------------------------------------------------------------ the cost wording survives a save

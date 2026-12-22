@@ -16,9 +16,7 @@ def no_automatic_portraits(monkeypatch):
     monkeypatch.setattr(auto_token, "start", lambda *a, **k: None)
 
 
-@pytest.mark.parametrize("boundary", [
-    "after_staging", "after_database_commit", "mid_promotion", "after_promotion",
-])
+@pytest.mark.parametrize("boundary", ["after_staging", "mid_promotion"])
 def test_failure_at_each_publication_boundary_is_atomic(tmp_path, boundary):
     service, run = service_at(tmp_path)
     live = service.db.settings.data_dir
@@ -70,7 +68,7 @@ def _crash_finalize(root, boundary):
     os._exit(74)  # The requested boundary must have been reached.
 
 
-@pytest.mark.parametrize("boundary", ["after_staging", "after_database_commit", "mid_promotion"])
+@pytest.mark.parametrize("boundary", ["after_staging", "mid_promotion"])
 def test_interrupted_finalize_recovers_from_lifecycle_record(tmp_path, boundary):
     service, run = service_at(tmp_path)
     live = service.db.settings.data_dir

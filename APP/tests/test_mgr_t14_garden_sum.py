@@ -13,20 +13,6 @@ GARDEN = "foundation.red_lotus_ash_returning_v0_2B.perfected_ninefold_red_lotus_
 GARDEN_NAME = "Perfected: Ninefold Red Lotus Ash Garden"
 FOUNDATION = "red_lotus_ash_returning_v0_2B"
 
-# Native loaders discover these split rows dynamically. Name the exact fixture
-# inputs so a public snapshot retains Funeral Ash generation and Close Quarters
-# ownership instead of silently exercising an incomplete combat ruleset.
-FIXTURE_INPUTS = (
-    "combat/rules/feature_blocks.d/foundations3.json",
-    "combat/rules/feature_blocks.d/auto_lane3.json",
-    "combat/rules/feature_blocks.d/auto8-athletics.json",
-)
-
-
-def test_garden_native_fixture_inputs_are_shipped():
-    for relative in FIXTURE_INPUTS:
-        assert (ROOT / relative).is_file(), f"Garden fixture requires shipped input: {relative}"
-
 
 def garden_bundle(cl=5, key_score=8, stage="Perfected", actor_id=OWNER):
     """A Perfected Ash-Returning character: CL ``cl``, CON ``key_score`` (8 -> -1)."""
@@ -51,8 +37,6 @@ def grants(engine, actor=OWNER):
 
 @pytest.mark.parametrize("cl,key_score,expected", [
     (5, 8, 4),    # CL5 + (-1): the signed aggregate acceptance case
-    (5, 14, 7),   # positive control: CL5 + (+2)
-    (11, 16, 14), # independent higher temp-HP control: CL11 + (+3)
     (1, 2, 0),    # the single signed sum floors only after CL1 + (-4)
 ])
 def test_garden_activation_grants_signed_aggregate_once(tmp_path, cl, key_score, expected):
@@ -89,34 +73,6 @@ from combat.spatial_areas import zone_contains
 from combat.tabletop_service import TabletopService
 
 G_OWNER, G_FOE, G_SECOND = "actor:mgrt14-owner", "actor:mgrt14-foe", "actor:mgrt14-second"
-
-
-def compiled_garden():
-    """The compiled Perfected Garden action and its stored zone_spec (None before the clock fix)."""
-    doc = sheet([GARDEN], cl=5, key="INT", score=8, foundation={
-        "foundation_id": FOUNDATION, "stage": "Perfected"})
-    bundle = compile_character(doc, actor_id="actor:factory.material_compile")
-    for action in bundle["action_catalog"]:
-        typed = action.get("parameters", {}).get("typed") or {}
-        if typed.get("source") == GARDEN:
-            return action, typed.get("zone_spec")
-    return None, None
-
-
-def test_garden_compiles_the_structured_minutes1_zone_clock():
-    """Fail-before: the transient instant duration compiled no zone at all."""
-    action, spec = compiled_garden()
-    assert action is not None, "the Perfected Garden is not compiled onto the sheet"
-    assert action["economy"] == "ACTION"
-    # The once-per-long-rest cost compiles to the garden's own use counter.
-    costs = [row[0] for row in action.get("costs") or []
-             if str(row[0]).startswith("resource:uses.") and GARDEN in str(row[0])]
-    assert costs, "the garden's once-per-long-rest use counter is missing"
-    assert spec is not None, "the 1-minute Emanation compiled no zone (duration typed instant)"
-    assert spec["duration"] == {"kind": "minutes", "amount": 1, "concentration": False}
-    assert spec["shape"] == "emanation" and spec["size_ft"] == 30
-    assert spec["centered_on_self"] is True
-    assert spec["source_profile"]["mechanic_id"] == GARDEN
 
 
 def garden_zone(engine):

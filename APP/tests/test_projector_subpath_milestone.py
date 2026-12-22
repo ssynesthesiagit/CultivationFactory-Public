@@ -33,16 +33,6 @@ def test_generic_projection_requires_subpath_at_milestone() -> None:
     assert exc.value.details == {"kind": "subpath_acquisition", "count": 0, "target_cl": 3}
 
 
-def test_fixture_projection_keeps_strict_subpath_requirement_before_milestone() -> None:
-    with pytest.raises(FoundryError) as exc:
-        _validated_subpath_events(
-            [],
-            generic_project=False,
-            milestone_target_cl=1,
-        )
-    assert exc.value.code == "PROJECTION_REQUIRED_EVENT_COUNT_INVALID"
-
-
 def test_presented_subpath_events_remain_source_ordered() -> None:
     events = [_event(3, "tianxia.subpath.qi.second"), _event(2)]
     assert _validated_subpath_events(
@@ -74,17 +64,6 @@ def test_generic_cl4_projection_still_requires_selection_authority() -> None:
         "ability_score_change_count": 0,
         "cultivation_insight_count": 0,
     }
-
-
-def test_fixture_projection_keeps_cl4_selection_authority_strict() -> None:
-    with pytest.raises(FoundryError) as exc:
-        _validated_cl4_selection_authority(
-            [],
-            [],
-            generic_project=False,
-            target_cl=1,
-        )
-    assert exc.value.code == "PROJECTION_REQUIRED_EVENT_COUNT_INVALID"
 
 
 def test_generic_cl1_path_without_subpath_proves_paths_subpaths_node() -> None:

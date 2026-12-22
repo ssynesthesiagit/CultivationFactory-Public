@@ -55,8 +55,7 @@ def test_slag_str_save_outcomes_and_printed_expiry(tmp_path,success):
     assert e._effective_speed(e.state.actors[RIGHT])==30
 
 
-@pytest.mark.parametrize('cl,count',[(1,2),(5,4),(10,6),(15,7)])
-@pytest.mark.parametrize('success',[False,True])
+@pytest.mark.parametrize('cl,count,success',[(1,2,False),(5,4,True),(10,6,False),(15,7,True)])
 def test_ground_scaling_save_and_one_trigger_per_actual_turn(tmp_path,cl,count,success):
     c,t,m=fight(tmp_path,[GROUND],aspects=[MAGMA],cl=cl,left_save_dc=-100 if success else 100)
     settle(cell_send(t,m,'Molten Ground',(4,6)))

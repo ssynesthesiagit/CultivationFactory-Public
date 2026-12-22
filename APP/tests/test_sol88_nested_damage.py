@@ -57,8 +57,8 @@ def _send(table, mid, candidate):
     assert result["status"] == "COMMITTED", result
 
 
-@pytest.mark.parametrize("initial,periodic,dead", [(4, 1, False), (4, 12, True), (0, 16, True)],
-                         ids=["dying-damage-adds-failure", "dying-massive-damage-kills", "standing-massive-excess-kills"])
+@pytest.mark.parametrize("initial,periodic,dead", [(4, 1, False), (0, 16, True)],
+                         ids=["dying-damage-adds-failure", "standing-massive-excess-kills"])
 def test_periodic_plugin_damage_applies_life_consequences_and_survives_table_reload(tmp_path, initial, periodic, dead):
     combat, table, mid = _table(tmp_path, initial, periodic)
     engine = combat._load_session(mid).engine

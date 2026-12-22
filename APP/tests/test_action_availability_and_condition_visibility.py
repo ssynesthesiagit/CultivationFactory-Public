@@ -35,20 +35,6 @@ def test_disabled_action_reason_reports_unaffordable_cp_when_turn_action_is_avai
     )
 
 
-def test_hidden_condition_bookkeeping_is_omitted_from_player_history():
-    events = [{
-        "event_type": "CONDITION_APPLIED", "actor_id": "a", "target_ids": ["a"],
-        "source_definition_id": "action:typed.smoke.court", "sequence": 1,
-        "payload": {"condition_id": "condition:typed.concentration_deadline",
-                    "gate3_condition_after": {"data": {"hidden": True, "started_sequence": 7}}},
-    }]
-
-    rows = format_history_feed(events, [], pre_state=None, post_state={}, actor_names={"a": "Lingfeng Ironclad"},
-                               definition_names={"action:typed.smoke.court": "Court of Hidden Witnesses"})
-
-    assert rows == []
-
-
 def test_hidden_condition_removal_is_omitted_with_and_without_snapshot_metadata():
     for payload in (
         {"condition_id": "condition:typed.concentration_deadline", "instance_id": "deadline"},
@@ -77,16 +63,3 @@ def test_transient_deadline_history_is_hidden_without_changing_replay_enrichment
     # plug-in's history adapter hides the timer without changing replay bytes.
     assert events[0]["payload"]["gate3_condition_after"]["data"] == {}
     assert format_history_feed(events, [], pre_state=None, post_state={}, actor_names={}, definition_names={}) == []
-
-
-def test_deadline_plugin_removal_event_carries_the_removed_hidden_row():
-    from combat.concentration import DEADLINE, remove
-    from tests.test_effect_durations import _fight
-
-    engine, actor, _foe = _fight()
-    engine._apply_condition(actor, DEADLINE, "action:typed.smoke.court", actor.entity_id,
-                            expires_on="UNTIL_REMOVED", data={"hidden": True, "started_sequence": 1})
-    instance_id = next(iid for iid, row in actor.conditions.items() if row.condition_id == DEADLINE)
-    remove(engine, actor, instance_id)
-    event = next(event for event in reversed(engine.events) if event.event_type == "CONDITION_REMOVED")
-    assert event.payload["gate3_condition_before"]["data"]["hidden"] is True

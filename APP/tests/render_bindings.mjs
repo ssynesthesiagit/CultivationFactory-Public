@@ -11,7 +11,6 @@ export const disconnectedFightStream = Object.freeze({
 export const renderBindings = Object.freeze({
   fightStream: disconnectedFightStream,
   reconcileViewerIdentity: noop,
-  renderCommitNotice: noop,
   maybeOpenFightSummary: noop,
   reconcileOptionDraft: noop,
   broadcastDraftStates: noop,

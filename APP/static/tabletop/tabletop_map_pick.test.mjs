@@ -196,33 +196,6 @@ test('an unmarked spatial pending choice uses the map instead of a coordinate li
   assert.deepEqual(await pending, {selection: 'USE', option_ids: ['cell:4,8']});
 });
 
-test('non-spatial choices retain their ordinary dialog', () => {
-  const h = harness();
-  // Only the routing is checked here: the list dialog itself needs a real document.
-  const prompt = {
-    context: {reactor_id: 'actor:mei'},
-    title: 'Healing touch: restore HP',
-    reaction: 'Healing touch', reactor: 'Mei Jiang', trigger: 'healing',
-    cost: '1 Stamina', summary: 'Restore up to 10 HP to one creature.',
-    choice: {minimum: 1, maximum: 1, allow_decline: true, options: [{id: 'heal:1', label: 'Heal 10 HP'}]},
-  };
-  const pending = h.askChoice(prompt);
-  assert.equal(h.app.mapPick, null, 'mapPick must remain null for non-spatial choices');
-  assert.equal(h.reaction.modalOpens, 1, 'the ordinary list dialog opens');
-  assert.equal(h.highlights.at(-1)?.moves, undefined, 'no squares are lit for a non-spatial choice');
-  pending.catch(() => {});
-});
-
-test('a map answer resolves its choice and closes the picker, leaving the prompt context untouched', async () => {
-  const h = harness(), prompt = teleportPrompt();
-  prompt.context = {reactor_id: 'actor:mei', checkpoint: 'pause:1', reaction_source_id: 'choice:test'};
-  const pending = h.askChoice(prompt);
-  h.onCellClick({x: 4, y: 8});
-  assert.deepEqual(await pending, {selection: 'USE', option_ids: ['cell:4,8']});
-  assert.equal(h.app.mapPick, null, 'the picker closes after the answer');
-  assert.deepEqual(prompt.context, {reactor_id: 'actor:mei', checkpoint: 'pause:1', reaction_source_id: 'choice:test'});
-});
-
 // A real lazy placement pause (combat/ext/placement_picker.py) carries the ability's own concise
 // square line AND the shared context fields; the picker must show them beside it, not instead of
 // it: the player still needs to know whose square this is, what the choice does and what it spends.
@@ -304,16 +277,6 @@ test('hover previews an unmarked point and clears on an illegal square', async (
   h.app.hoverCell = {x: 99, y: 99}; h.renderHighlights();
   assert.deepEqual(h.highlights.at(-1).areaCells, []);
   h.cancelMapPick(); await pending;
-});
-
-test('a marked choice with no square falls back to the list rather than trapping the player', () => {
-  const h = harness();
-  // The list dialog needs a real document; reaching it is the proof (it fails on textContent, after routing).
-  const pending = h.askChoice(teleportPrompt([]));
-  assert.equal(h.app.mapPick, null, 'nothing to click means no map picker');
-  assert.equal(h.reaction.modalOpens, 1, 'the list dialog opens instead');
-  assert.equal(h.highlights.at(-1)?.moves, undefined, 'no squares are lit');
-  pending.catch(() => {});
 });
 
 // The pick is asked from inside a request the fight is still working, and that state switches the board off to

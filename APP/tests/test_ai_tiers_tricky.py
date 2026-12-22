@@ -168,24 +168,6 @@ def test_unusable_stowed_ranged_weapon_does_not_set_planned_range(tmp_path):
     assert TurnPlan(context).attack_range <= 5, "range must come from the usable melee attack, not the stowed weapon"
 
 
-def test_move_into_best_owned_range_is_credited_when_a_strike_is_offered(tmp_path):
-    from combat.ai_tactics import TurnPlan
-    combat, _, session = fight(tmp_path, melee=True)
-    context = context_for(combat, session)
-    plan = TurnPlan(context)
-    plan.bands = ((5, 5),)
-    plan.attack_range = 5
-    plan.best_attack_value = 1000
-    focus = plan.focus.position
-    move = next(c for c in context.legal_candidates if c.kind == "MOVE")
-    arrive = move.model_copy(update={"destination": Position(x=focus.x - 1, y=focus.y)})
-    plan.best_attack_id, plan.offered_strikes = "owned:melee", {"owned:ranged"}
-    plan.has_strike = True
-    assert plan.movement_value(arrive) >= plan.best_attack_value, "arrival enables the owned melee strike"
-    plan.offered_strikes = {"owned:melee"}
-    assert plan.movement_value(arrive) < plan.best_attack_value, "a square already offering the best strike earns no arrival credit"
-
-
 def test_action_and_bonus_strikes_sharing_resources_are_scored_jointly(tmp_path):
     from combat.ai_tactics import TurnPlan
     combat, _, session = fight(tmp_path, ["FIRE_TAL_FIREBALL_ART"], foe_at={"x": 10, "y": 5})
@@ -410,27 +392,3 @@ def test_dash_does_not_outrank_an_offered_strike(tmp_path):
                for c in context.legal_candidates if c.kind == "ACTION"
                and plan.actions.get(c.source_definition_id, {}).get("damage") and c.target_ids]
     assert strikes and max(s.total for s in strikes) > scored.total
-
-
-def test_non_tricky_profile_returns_the_legacy_scores_unchanged(tmp_path):
-    """A seat without the Tricky profile (the old AI) gets its own scores back object-for-object.
-
-    TRICKYTUNE4R finding 4: the tactics plug-in sits on the shared controller seam, so a non-TRICKY
-    profile must be completely inert. This is the non-TRICKY half of the stock-replay check: every
-    legal candidate's legacy score is returned unchanged (same object, same components, same total),
-    for the same reason no stock capture can move.
-    """
-    from combat.ai_tactics import TurnPlan
-    combat, _, session = fight(tmp_path, melee=True)
-    context = context_for(combat, session)
-    old_ai = context.model_copy(update={"tactics": {}})
-    plan = TurnPlan(old_ai)
-    assert plan.enabled is False, "a profile without tactics data must switch the plug-in off"
-    controller = LocalDeterministicController()
-    checked = 0
-    for candidate in old_ai.legal_candidates:
-        legacy = controller._score_candidate(old_ai, candidate, candidate.option_ids)
-        returned = plan.score(candidate, legacy)
-        assert returned is legacy, "the legacy score object must be returned unchanged"
-        checked += 1
-    assert checked > 0

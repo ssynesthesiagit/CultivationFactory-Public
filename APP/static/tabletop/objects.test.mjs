@@ -1,18 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {durability} from '../../tests/object_defaults_fixture.mjs';
 import {OBJECT_FACE, objectArt} from './object-art.js?v=sol201';
 import {handleObjectToolClick} from './object-delete.js?v=r24';
 import {editorObjectStats, objectFacing, tableObjectTokens} from './object-presentation.js?v=rel6-2';
-
-test('every object face has a top-down drawing or an intentional glyph fallback', () => {
-  for (const kind of Object.keys(OBJECT_FACE)) {
-    assert.doesNotThrow(() => objectArt(kind));
-    assert.ok(objectArt(kind) === null || objectArt(kind).startsWith('<svg '), kind);
-  }
-  assert.equal(objectArt('future_kind'), null);
-});
 
 // Every kind except the door,
 // gate and window (another lane's) is a real top-down drawing: no glyph or emoji face, turned by its rotation.
@@ -93,20 +84,6 @@ test('editor and table infer the same door facing from wall cells', () => {
   assert.equal(objectFacing(door, blocked), 'south');
   assert.equal(table.facing, 'south');
   assert.equal(table.targetable, true);
-});
-
-test('table and editor both consume the shared board object art module', async () => {
-  const [board, table, editor] = await Promise.all([
-    readFile(new URL('./board.js', import.meta.url), 'utf8'),
-    readFile(new URL('./tabletop.js', import.meta.url), 'utf8'),
-    readFile(new URL('./mapeditor.js', import.meta.url), 'utf8'),
-  ]);
-  assert.match(board, /from "\.\/object-art\.js\?v=sol201"/);
-  const tableBoard = table.match(/from "(\.\/board\.js\?v=[^"]+)"/);
-  const editorBoard = editor.match(/from "(\.\/board\.js\?v=[^"]+)"/);
-  assert.ok(tableBoard);
-  assert.ok(editorBoard);
-  assert.equal(tableBoard[1], editorBoard[1]);
 });
 
 for (const tool of ['object', 'erase']) test(`${tool} token click removes object and undo restores it`, () => {

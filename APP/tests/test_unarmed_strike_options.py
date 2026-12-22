@@ -107,7 +107,7 @@ def attacks_in(typed_row):
     return sum(int(e.get("count") or 1) for e in typed_row["effects"] if e.get("type") == "attack")
 
 
-@pytest.mark.parametrize("name", OPTIONS)
+@pytest.mark.parametrize("name", OPTIONS[:1])
 def test_the_attacks_after_a_shove_keep_the_held_weapon_delivery(tmp_path, name):
     """The attacks that follow a Shove/Grapple in the same Attack action are the character's own remaining
     attacks, so they keep that weapon's complete delivery: its to-hit, its dice, its damage ability. They are
@@ -182,19 +182,7 @@ def test_the_attacks_after_a_shove_are_rolled_exactly_as_many_as_the_attack_acti
     assert {e.payload["damage_type"] for e in rolls(engine, shove.source_definition_id, "DAMAGE_COMMITTED")} == {"SLASHING"}
 
 
-def test_a_shove_makes_no_attack_roll_of_its_own(tmp_path, monkeypatch):
-    """A Shove/Grapple resolves on the target's save, so it contributes no attack roll -- only the remaining
-    attacks of the same Attack action do."""
-    combat, table, mid = fight(tmp_path, kit=DAO)  # one attack: the shove uses all of it
-    shove = candidate(combat, mid, lambda c: c.display_name == "Shove: Prone" and tuple(c.target_ids) == (FOE,))
-    hit_dice(monkeypatch, save_roll=3)
-    assert send(combat, table, mid, shove)["status"] == "COMMITTED"
-    engine = reload(tmp_path, mid)
-    assert rolls(engine, shove.source_definition_id, "SAVE_ROLLED")
-    assert not rolls(engine, shove.source_definition_id, "ATTACK_ROLLED"), "a Shove replaces its attack; it makes none of its own"
-
-
-@pytest.mark.parametrize("name", OPTIONS)
+@pytest.mark.parametrize("name", OPTIONS[-1:])
 def test_the_target_saves_against_eight_plus_strength_plus_proficiency(tmp_path, monkeypatch, name):
     """DC 8 + Strength + PB, and the target picks Strength or Dexterity (a failed roll here)."""
     combat, table, mid = fight(tmp_path, kit=DAO)

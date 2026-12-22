@@ -1,13 +1,10 @@
 """Public/offline tier and synthetic-fixture regressions; no combat runtime."""
-import ast
 from pathlib import Path
 
 import pytest
 
-from tests import ai_tiers_fixtures
 
 from combat.ai_tiers import tier_for_power_band, tier_for_sheet
-from tests.ai_tiers_fixtures import sheet
 
 
 @pytest.mark.parametrize("band,tier", [(None, "TRICKY"), ("", "TRICKY"), ("supporting", "TRICKY"),
@@ -48,46 +45,3 @@ def test_creation_defaults_match_and_select_tricky(tmp_path, monkeypatch):
     javascript = (Path(__file__).resolve().parents[1] / "static/app.js").read_text()
     assert 'document.getElementById("guidedCreate").reset()' in javascript
     assert 'document.getElementById("guidedPower").value = "rival/boss"' not in javascript
-
-
-def test_synthetic_sheet_helper_does_not_import_native_runtime():
-    # Guard the fixture boundary, not merely the helper's current return value.
-    # The old h1 harness imports the compiler, executor and Gate4 engine.
-    tree = ast.parse(Path(ai_tiers_fixtures.__file__).read_text())
-    native_imports = []
-    for node in ast.walk(tree):
-        names = ([alias.name for alias in node.names] if isinstance(node, ast.Import)
-                 else [node.module or ""] if isinstance(node, ast.ImportFrom) else [])
-        native_imports.extend(name for name in names if name.startswith(
-            ("combat", "factory_authoring", "tests")))
-    assert not native_imports, f"synthetic sheets import native runtime: {native_imports}"
-
-
-def test_equal_build_sheets_are_independent_synthetic_records():
-    records = {
-        "test:base": {"aspect_id": "test:aspect", "kind": "base_ability"},
-        "test:talent": {"aspect_id": "test:aspect", "kind": "talent"},
-        "test:other": {"aspect_id": "test:other_aspect", "kind": "base_ability"},
-    }
-    left = sheet(["test:talent"], mechanics=records, name="Planner")
-    right = sheet(["test:talent"], mechanics=records, name="Opponent")
-    assert left["aspects_and_talents"] == right["aspects_and_talents"] == {
-        "aspect_record_ids": ["test:aspect"],
-        "learned_talent_record_ids": ["test:talent"],
-        "automatic_aspect_component_record_ids": ["test:base"],
-    }
-    assert left["ability_scores_and_statistics"] == right["ability_scores_and_statistics"]
-    right["ability_scores_and_statistics"]["hit_points"]["maximum"] = 25
-    right["aspects_and_talents"]["learned_talent_record_ids"].clear()
-    assert left["ability_scores_and_statistics"]["hit_points"]["maximum"] == 60
-    assert left["aspects_and_talents"]["learned_talent_record_ids"] == ["test:talent"]
-    assert left["identity"]["name"] == "Planner"
-    assert right["identity"]["name"] == "Opponent"
-
-
-def test_empty_opponent_sheet_needs_no_corpus_or_owner_data():
-    doc = sheet([], mechanics={}, name="Opponent")
-    assert "aspects_and_talents" not in doc
-    assert "equipment" not in doc
-    assert doc["ability_scores_and_statistics"]["primary_resource"] == {"name": "Qi", "maximum": 30}
-    assert doc["ability_scores_and_statistics"]["technique_attack_bonus"] == 8

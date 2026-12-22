@@ -87,16 +87,6 @@ def test_actual_strike_spends_one_arrow_across_table_reload_and_replay(tmp_path)
     assert loaded.mechanical.replay()["status"] == "PASS"
 
 
-def test_bundle_without_ammunition_counts_keeps_legacy_unlimited_behavior():
-    actor = SimpleNamespace(entity_id=LEFT, turn_flags={})
-    ammo = {"item_id": ARROWS, "label": "arrow"}
-    old = SimpleNamespace(typed_bundle_documents=({"actor_id": LEFT},))
-    explicit_empty = SimpleNamespace(typed_bundle_documents=({"actor_id": LEFT, "carrying": {"items": []}},))
-    assert _stock(old, actor, ammo) is None
-    assert _stock(explicit_empty, actor, ammo) is None
-    assert _stock(explicit_empty, actor, {**ammo, "tracked": True}) == 0
-
-
 def test_unlisted_arrows_fire_repeatedly_through_table_reload_and_replay(tmp_path):
     combat, table, match_id = table_fight(tmp_path, [EXTRA_ATTACK], cl=11, kit=kit())
     assert any(".weapon.gong_jian" in group["source_definition_id"] for group in table.state(match_id)["menu"]["actions"])
@@ -183,61 +173,6 @@ def test_pack_piece_count_uses_ammunition_identity_not_display_name():
     actor.conditions = {}
     engine = SimpleNamespace(typed_bundle_documents=(bundle,), state=SimpleNamespace(actors={LEFT: actor}))
     assert _stock(engine, actor, {"item_id": ARROWS, "tracked": True}) == 40
-
-
-def test_spent_count_stays_with_its_stack_after_another_stack_is_dropped():
-    from combat.equipment_properties import _SPENT_PREFIX
-    from combat import carry
-
-    actor = SimpleNamespace(entity_id=LEFT, turn_flags={_SPENT_PREFIX + ARROWS + ":used": 20}, conditions={})
-    rows = [
-        {"key": "used", "item_id": ARROWS, "quantity": 1},
-        {"key": "fresh", "item_id": ARROWS, "quantity": 1},
-    ]
-    engine = SimpleNamespace(typed_bundle_documents=({"actor_id": LEFT, "carrying": {"items": rows}},))
-    assert _stock(engine, actor, {"item_id": ARROWS, "tracked": True}) == 20
-    actor.conditions["dropped-fresh"] = SimpleNamespace(
-        condition_id=carry.DROPPED, data={"item_key": "fresh"})
-    assert _stock(engine, actor, {"item_id": ARROWS, "tracked": True}) == 0
-    del actor.conditions["dropped-fresh"]  # picking up the same stack restores only its unspent pieces
-    assert _stock(engine, actor, {"item_id": ARROWS, "tracked": True}) == 20
-
-
-def test_mixed_zero_and_positive_rows_do_not_create_phantom_stock_after_drop(tmp_path):
-    mixed = {"starting_kit": {"items": [
-        {"item_id": BOW, "quantity": 1},
-        {"item_id": ARROWS, "name": "empty bundle", "quantity": 0},
-        {"item_id": ARROWS, "name": "full bundle", "quantity": 1},
-    ]}}
-    combat, table, match_id = table_fight(tmp_path, [], kit=mixed)
-    before = table.state(match_id)
-    drops = [group for group in before["menu"]["actions"]
-             if ".item_drop." in group["source_definition_id"] and "full bundle" in group["label"].lower()]
-    assert drops
-    drop_id = drops[0]["options"][0]["candidate_id"]
-    assert table.act(match_id, drop_id, before["menu"]["decision_id"], before["menu"]["state_version"],
-                     before["last_sequence"], [])["status"] == "COMMITTED"
-    loaded = combat._load_session(match_id)
-    assert _stock(loaded.engine, loaded.engine.state.actors[LEFT], {"item_id": ARROWS, "tracked": True,
-                    "zero_stack_keys": ARROWS}) == 0
-    assert not any("gong_jian" in group["source_definition_id"]
-                   for group in table.state(match_id)["menu"]["actions"])
-    assert loaded.mechanical.replay()["status"] == "PASS"
-
-
-def test_last_projectile_fires_then_attack_disappears_after_reload_and_replay(tmp_path, monkeypatch):
-    import combat.equipment_properties as ammunition
-
-    monkeypatch.setitem(ammunition._PIECES_PER_UNIT, ARROWS, 1)
-    combat, table, match_id = table_fight(tmp_path, [], kit=kit(ammo=ARROWS))
-    assert any("gong_jian" in group["source_definition_id"] for group in table.state(match_id)["menu"]["actions"])
-    answer_action(table, match_id, ".weapon.gong_jian")
-    loaded = combat._load_session(match_id)
-    rolls = [event for event in loaded.engine.events if event.event_type == "ATTACK_ROLLED"
-             and event.actor_id == LEFT and event.source_definition_id.endswith(".weapon.gong_jian")]
-    assert len(rolls) == 1
-    assert not any("gong_jian" in group["source_definition_id"] for group in table.state(match_id)["menu"]["actions"])
-    assert loaded.mechanical.replay()["status"] == "PASS"
 
 
 def test_extra_attack_spends_one_projectile_per_strike_and_stops_at_zero(tmp_path, monkeypatch):

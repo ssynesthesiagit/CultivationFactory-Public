@@ -136,15 +136,6 @@ test('each pick posts a draft-states message for the draft creature only', () =>
   assert.equal(h.posted[0].button_states['act:greater'].active, true);
 });
 
-test('draftButtonStates projects draft picks into button Active marks', () => {
-  const draft = new OptionDraft(menu, 'match');
-  draft.choose('pureC');
-  const states = draftButtonStates(draft, shapes.me);
-  assert.equal(states['act:pure'], true);
-  assert.equal(states['act:plain'], false);
-  assert.equal(shapes.me[0].choices[1].active, true, 'input rows are not mutated');
-});
-
 // Sheet-side handler: sheet.js receives "draft-states" messages posted by
 // broadcastDraftStates in tabletop.js and must re-mark only this actor's rows.
 // Extract the handler body from sheet.js and verify it scopes by actor_id/match_id.

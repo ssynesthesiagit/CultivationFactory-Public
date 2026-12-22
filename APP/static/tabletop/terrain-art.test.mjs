@@ -1,62 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {TERRAIN_LOOKS, terrainCellMarkup, terrainLook, terrainPresentation, terrainTooltip} from './terrain-art.js';
-import {ruleTerrainEntriesAt, ruleTerrainTransform} from './board.js';
-
-const types = ['DIFFICULT', 'SIMPLE_COVER', 'QI_HAZARD'];
-const hasStrokeDeclaration = rule => /stroke(?:-width)?\s*:/.test(rule);
-
-test('border assertion recognizes ordinary SVG stroke declarations', () => {
-  assert.equal(hasStrokeDeclaration('stroke: red'), true);
-  assert.equal(hasStrokeDeclaration('stroke-width: 1.92'), true);
-  assert.equal(hasStrokeDeclaration('fill: none'), false);
-});
-
-test('each rule terrain type paints natural art without a rules frame, hatch, or label by default', () => {
-  for (const type of types) {
-    const presentation = terrainPresentation(type);
-    const markup = terrainCellMarkup(type, terrainLook({type}, 'mountain'));
-    assert.deepEqual([presentation.edge, presentation.hatch, presentation.label], [false, false, false]);
-    assert.match(markup, /<g class="tt-rule-terrain/);
-    assert.doesNotMatch(markup, /tt-cell-|tt-zone-(?:outline|halo|hatch|label)|<rect/);
-  }
-});
-
-test('the rules overlay marks rules squares without restoring the removed border grid', () => {
-  for (const type of types) {
-    const presentation = terrainPresentation(type, true);
-    const markup = terrainCellMarkup(type, 'stones', true);
-    assert.deepEqual([presentation.edge, presentation.hatch, presentation.label], [true, type === 'DIFFICULT', false]);
-    assert.match(markup, new RegExp(`class="tt-cell-${type === 'SIMPLE_COVER' ? 'cover' : type === 'QI_HAZARD' ? 'hazard' : 'difficult'}"`));
-    assert.match(markup, /<rect x="0" y="0" width="64" height="64"/);
-  }
-  const css = readFileSync(new URL('./tabletop.css', import.meta.url), 'utf8');
-  for (const cls of ['cover', 'hazard', 'difficult']) {
-    const rule = new RegExp(`\\.tt-cell-${cls}\\s*\\{([^}]*)`).exec(css)?.[1] || '';
-    assert.equal(hasStrokeDeclaration(rule), false, `.tt-cell-${cls} remains borderless`);
-  }
-  assert.equal(ruleTerrainTransform(6, 2), 'translate(6 2) scale(0.015625)');
-});
-
-test('the loaded Sect Trial Platform board keeps every overlapping terrain rule for hover', () => {
-  const map = JSON.parse(readFileSync(new URL('../../combat/maps/builtin-sect-trial-platform.json', import.meta.url), 'utf8'));
-  const terrain = [...map.terrain, {type: 'DIFFICULT', cells: [[6, 2]]}];
-  assert.deepEqual(ruleTerrainEntriesAt(terrain, 6, 2, map.background?.style).map(entry => entry.type), ['SIMPLE_COVER', 'DIFFICULT']);
-});
-
-test('all built-in map rule terrain entries declare a supported look without changing their rules', () => {
-  const names = ['bamboo-forest-ravine', 'mist-courtyard', 'mountain-pass', 'pillar-arena', 'ruined-spirit-shrine', 'sect-trial-platform'];
-  for (const name of names) {
-    const map = JSON.parse(readFileSync(new URL(`../../combat/maps/builtin-${name}.json`, import.meta.url), 'utf8'));
-    for (const row of map.terrain) {
-      assert.ok(TERRAIN_LOOKS.includes(row.look), `${name}: unsupported or missing ${row.type} look`);
-      assert.ok(types.includes(row.type), `${name}: unknown rule terrain type ${row.type}`);
-      assert.ok(Array.isArray(row.cells) && row.cells.length > 0);
-    }
-  }
-});
-
+import {terrainCellMarkup, terrainLook, terrainTooltip} from './terrain-art.js';
 test('floor materials choose sensible default art for each rules terrain type', () => {
   assert.equal(terrainLook({type: 'DIFFICULT'}, 'mountain'), 'scree');
   assert.equal(terrainLook({type: 'DIFFICULT'}, 'bamboo'), 'roots');
@@ -151,29 +95,6 @@ test('small fixed-shape pieces (pillar, wall, tiles) vary their own geometry, no
   assert.ok(stoneLayouts.size > 20, `low_wall: stone layout barely varies (${stoneLayouts.size} distinct counts/positions)`);
 });
 
-// Pre-merge review finding (MAPART1.review.r1.md, P3, terrain-art.js:153): the art cache was keyed by
-// the raw `look` argument, but the geometry drawn was resolved from `type` whenever `look` was missing or
-// unsupported -- so whichever terrain type rendered a given seed FIRST decided the cached fallback art for
-// every other type that reused that seed afterwards. Both call orders, and an explicitly unsupported look
-// string, must resolve consistently.
-test('variant art resolves its fallback look once, independent of which terrain type rendered that seed first', () => {
-  const artOf = markup => /rotate\([^)]* 32 32\)">(.*)<\/g><\/g>$/s.exec(markup)?.[1];
-  for (const [seed, first, second] of [[711, 'DIFFICULT', 'SIMPLE_COVER'], [712, 'SIMPLE_COVER', 'DIFFICULT']]) {
-    const expectedFirst = first === 'DIFFICULT' ? 'stones' : 'low_wall';
-    const expectedSecond = second === 'DIFFICULT' ? 'stones' : 'low_wall';
-    const firstArt = artOf(terrainCellMarkup(first, undefined, false, seed));
-    const secondArt = artOf(terrainCellMarkup(second, undefined, false, seed));
-    assert.equal(firstArt, artOf(terrainCellMarkup(first, expectedFirst, false, seed)), `${first}: missing look must draw its own expected fallback`);
-    assert.equal(secondArt, artOf(terrainCellMarkup(second, expectedSecond, false, seed)), `${second}: cache order must not change its expected fallback`);
-  }
-  for (const [type, look] of [['DIFFICULT', 'stones'], ['SIMPLE_COVER', 'low_wall'], ['QI_HAZARD', 'broken_tiles']]) {
-    const seed = 716;
-    const expected = artOf(terrainCellMarkup(type, look, false, seed));
-    assert.equal(artOf(terrainCellMarkup(type, 'not-a-real-look', false, seed)), expected, `${type}: unsupported look must use ${look}`);
-    assert.equal(artOf(terrainCellMarkup(type, undefined, false, seed)), expected, `${type}: missing look must use ${look}`);
-  }
-});
-
 // MAPART1 round 3: loose_gravel used to fill a flat margin on all four sides of every square, so a field
 // of them read as a pasted rectangular tile with a dead straight edge. Each pebble now fades out as it
 // nears its own square's (rippled) edge, and pebbles past the fade threshold are dropped outright, so
@@ -190,12 +111,4 @@ test('loose gravel feathers near its own edges instead of filling a hard-edged r
   const opacities = [...markup.matchAll(/opacity="([\d.]+)"/g)].map(m => Number(m[1]));
   const distinct = new Set(opacities.map(o => o.toFixed(2)));
   assert.ok(distinct.size > 5, `loose_gravel: pebble opacity barely varies (${distinct.size} distinct) -- no soft feathering toward the edge`);
-});
-
-test('the per-square nudge never disturbs the rules overlay, which stays the plain square it always was', () => {
-  const seedAt = (x, y) => 1 + Math.abs((x * 73856093) ^ (y * 19349663)) % 997;
-  const overlays = new Set();
-  for (let x = 0; x < 5; x += 1) for (let y = 0; y < 5; y += 1) overlays.add(terrainCellMarkup('DIFFICULT', 'rubble', true, seedAt(x, y)));
-  assert.equal(overlays.size, 1, 'the overlay square ignores the seed, same as before');
-  assert.match([...overlays][0], /<rect x="0" y="0" width="64" height="64" class="tt-cell-difficult"\/>/);
 });

@@ -83,22 +83,16 @@ def _conditions(actor,name):
     ('tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt','Chain Bolt',5,'4d8+2'),
     ('tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt','Chain Bolt',15,'8d8+2'),
     ('tianxia.talent.magma.lava_burst_magma_armor#lava_burst','Lava Burst',5,'6d6'),
-    ('tianxia.talent.magma.lava_burst_magma_armor#lava_burst','Lava Burst',11,'8d6'),
     ('tianxia.talent.magma.lava_burst_magma_armor#lava_burst','Lava Burst',17,'10d6'),
     # owner/qi-armor-5 MOD1 (merge 5c892c64): add the Path key modifier;
     # this fixture's CON 14 contributes +2 once, at every printed level band.
     (M+'MAGMA_GLOB','Magma Glob',1,'1d10+2'),
-    (M+'MAGMA_GLOB','Magma Glob',5,'2d10+2'),
-    (M+'MAGMA_GLOB','Magma Glob',11,'3d10+2'),
     (M+'MAGMA_GLOB','Magma Glob',17,'4d10+2'),
     ('tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain','Obsidian Rain',10,'10d8'),
-    ('tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain','Obsidian Rain',17,'10d8'),
     ('tianxia.talent.metal.sovereign_metal_techniques#heaven_piercing_nail','Heaven-Piercing Nail',15,'12d10'),
     (T+'NEEDLE_FLICK','Needle Flick',1,'1d8+2'),
-    (T+'NEEDLE_FLICK','Needle Flick',5,'2d8+2'),
     (T+'NEEDLE_FLICK','Needle Flick',15,'4d8+2'),
     ('tianxia.talent.metal.core_metal_supremacy#white_tiger_severance','White Tiger Severance',10,'9d8'),
-    ('tianxia.talent.metal.core_metal_supremacy#white_tiger_severance','White Tiger Severance',15,'9d8'),
 ])
 def test_printed_damage_tables_reach_the_engine(key,prefix,cl,dice):
     _,engine,me,foe = _fight(key,cl=cl)

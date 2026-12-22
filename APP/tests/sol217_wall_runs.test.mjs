@@ -4,7 +4,7 @@ import {installDOM} from './objects_dom_stub.mjs';
 import {createBoard} from '../static/tabletop/board.js';
 import {unsealShapes} from '../static/tabletop/unseal-shapes.js';
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js';
-import {readdirSync, readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 
 const section = (x, y, state = 'intact', kind = 'wall_section') =>
   ({id: `${x}:${y}`, kind, x, y, state, hp: state === 'destroyed' ? 0 : 27, max_hp: 27, name: 'Stone wall'});
@@ -115,22 +115,4 @@ test('sandbag ramparts join too; unrelated or shared props retain their original
   const {board} = render([]);
   board.setTokens([{...section(2, 2), object: true, shared: true, scale: .5}]);
   assert.doesNotMatch(board.element.querySelector('.tt-token-face').innerHTML, /data-wall-axis/);
-});
-
-test('every shipped map uses the same seam-free section path, without altering its data', () => {
-  const dir = new URL('../combat/maps/', import.meta.url);
-  let sections = 0;
-  for (const file of readdirSync(dir).filter(f => f.endsWith('.json'))) {
-    const original = readFileSync(new URL(file, dir), 'utf8');
-    const map = JSON.parse(original);
-    const rows = (map.objects || []).map(r => ({...r, hp: r.hp ?? 27, max_hp: r.hp ?? 27}));
-    const {faces} = render(rows);
-    rows.forEach((r, i) => {
-      if (r.kind !== 'wall_section' && r.kind !== 'sandbag_wall') return;
-      sections++;
-      assert.match(faces[i], /width="1" height="1" style="fill:url/);
-    });
-    assert.equal(readFileSync(new URL(file, dir), 'utf8'), original);
-  }
-  assert.ok(sections >= 35);
 });

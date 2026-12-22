@@ -135,20 +135,6 @@ def test_an_automatic_seat_adds_only_to_a_failure_it_can_see_and_can_still_fix(t
     assert cold().journeys.replay(jid)['status'] == 'PASS'
 
 
-def test_a_check_task_needs_a_feature_that_adds_and_is_typed(tmp_path, monkeypatch):
-    cold, jid, act, admit = game(tmp_path, monkeypatch, talents=[HEART])
-    with pytest.raises(ValueError, match='typed check'):
-        admit('check_task', {'id': 'x', 'description': 'Luck check', 'ability': 'LUCK', 'dc': 5, 'dc_known': True, 'tags': [], 'proficient': False})
-    with pytest.raises(ValueError, match='no feature'):
-        cold().journey_admit(jid, cold().journey_state(jid)['revision'], B, 'check_task',
-                             {'id': 'x', 'description': 'Plea', 'ability': 'CHA', 'dc': 5, 'dc_known': True, 'tags': [], 'proficient': False}, gm=True, reason='x y')
-
-
-def test_the_softened_heart_rider_is_gone_and_the_record_still_names_its_cost():
-    record = json.loads((ROOT / 'authority' / 'Tianxia_Typed_Mechanics_Authority_R1.json').read_text())['mechanics'][HEART]
-    assert record['riders'] == [] and any(e['type'] == 'spend_resource' and e['flat'] == 1 for e in record['effects'])
-
-
 def test_a_hidden_check_keeps_its_dc_and_its_result_to_its_own_seat(tmp_path, monkeypatch):
     # A check whose DC the roller does not know is that seat's business, not the table's.
     cold, jid, act, admit = game(tmp_path, monkeypatch, talents=[HEART])

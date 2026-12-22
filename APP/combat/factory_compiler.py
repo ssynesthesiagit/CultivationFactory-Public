@@ -7250,43 +7250,6 @@ def delivery_range_ft(action: Any) -> int | None:
     return action.range_ft if action.range_ft is not None else action.reach_ft
 
 
-def strike_identity(action: Any) -> str:
-    """Persistent compiled weapon/natural/unarmed identity across delivery variants.
-
-    Ice coatings use this identity rather than a delivery action. Compiler modifiers
-    name their parent with variant_of/option_of; thrown, maneuver and offhand actions
-    share the base action before '#'. Distinct weapons (including two copies of one
-    item type) retain their distinct base IDs; never collapse by implement/item ID.
-    This is a query only and does not change attack eligibility or targeting.
-    """
-    typed = (getattr(action, 'parameters', None) or {}).get('typed') or {}
-    source = typed.get('variant_of') or typed.get('option_of') or getattr(action, 'source_definition_id', '')
-    return str(source).split('#', 1)[0]
-
-
-def unrolled_weapon_misses(ctx: Any, target: Any, attack: dict[str, Any], count: int) -> int:
-    """Fire up to count automatic misses, returning only actual admitted shots.
-
-    Recheck after each release: a nonreturning copy is no longer possessed and
-    the last tracked arrow cannot fund another strike. Returning Inscription
-    (including its native area restrictions) and Ceaseless use normal policies.
-    No hit/miss riders run: the consumer has replaced the weapon's resolution
-    with an automatic result. No stock or weapon identity is invented.
-    """
-    from .typed_executor import _attack_refused
-    from .equipment_properties import spend_unrolled_projectile
-    from .loadout import release, return_inscription
-    fired = 0
-    for _ in range(max(0, count)):
-        if _attack_refused(ctx, target, attack):
-            break
-        spend_unrolled_projectile(ctx)
-        release(ctx, target, attack)
-        return_inscription(ctx, target, False, attack)
-        fired += 1
-    return fired
-
-
 def _kind(row: Any, typed: dict[str, Any], attack: dict[str, Any]) -> str:
     if ".natural." in row.source_definition_id:
         return "natural"

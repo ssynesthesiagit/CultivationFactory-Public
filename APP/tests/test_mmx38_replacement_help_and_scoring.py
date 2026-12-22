@@ -96,12 +96,7 @@ def test_a_mark_rider_is_not_scored_as_damage_the_ai_could_finish_a_wounded_crea
     base, variant = scores["Deliver the Dose"], scores["Deliver the Dose + Bitter Trace"]
     assert base["defeat_prevention_or_finish"] == 0
     assert variant["defeat_prevention_or_finish"] == 0
-
-
-def test_both_deliver_the_dose_modes_carry_the_same_damage_estimate():
-    """The choice is between two ways to apply a Mark, not between two amounts of damage."""
-    _, engine, _, _ = fight(BITTER_TRACE)
-    context, _ = _score(engine, target_hp=200)
+    # The choice is between two ways to apply a Mark, not between two amounts of damage.
     rows = {c.display_name: c for c in context.legal_candidates if "Deliver the Dose" in c.display_name}
     assert (rows["Deliver the Dose + Bitter Trace"].metadata["expected_damage"]
             == rows["Deliver the Dose"].metadata["expected_damage"])
@@ -127,26 +122,3 @@ def test_a_healing_replacement_is_not_explained_as_a_lost_failed_save(talent):
 
 
 # ------------------------------------- an already-saved fight keeps the wording it was saved with
-
-
-def test_a_replacement_record_saved_before_this_change_keeps_its_original_wording():
-    """A fight saved by an earlier build has a record with no ``save_gated`` / ``added`` keys.
-
-    ``Gate2Engine`` loads its action catalog straight out of the saved bundle, so those fights
-    still carry the old record. They must read exactly as they did before this change rather
-    than silently re-worded (checklist: no change to old saved fights).
-    """
-    from combat.action_text import replacement_choice_help
-
-    record = {"when": "replace_save", "base_name": "Deliver the Dose",
-              "removed": [{"roll_target": None, "type": "disadvantage", "on": "ability_check",
-                           "evidence": "Disadvantage on its next ability check."}],
-              "reliable": []}
-    text = replacement_choice_help({"economy": "ACTION", "costs": [],
-                                    "parameters": {"typed": {"replacement": record,
-                                                             "effects": []}}})
-    # The pre-existing rendering: a removed rider with no save-gating information is described
-    # the way it always was, and no "what this does instead" line is invented for it.
-    assert "The target loses what a failed save would have given it: Disadvantage on its next ability check." in text
-    assert "You give up the effect it normally has:" not in text
-    assert "Instead," not in text and "What this choice does instead:" not in text

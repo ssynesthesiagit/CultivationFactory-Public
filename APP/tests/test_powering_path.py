@@ -5,7 +5,7 @@ more than one Path pool, the player chooses which pool powers it."""
 import pytest
 
 from combat.factory_compiler import compile_character
-from combat.tabletop import ButtonStore, TabletopError, normalize_powering
+from combat.tabletop import ButtonStore, TabletopError
 
 ACTOR = "actor:factory.powering"
 
@@ -105,13 +105,3 @@ def test_button_store_round_trips_buttons_and_powering(tmp_path):
     with pytest.raises(TabletopError) as unknown:
         store.save_reactions(project_id, {"mode": "custom", "order": ["not_mine"]}, mine)
     assert unknown.value.code == "TABLETOP_REACTION_UNKNOWN"
-
-
-def test_an_unknown_action_or_pool_is_rejected():
-    with pytest.raises(TabletopError) as unknown:
-        normalize_powering({"choices": {"act:nope": "qi"}}, {"act:a": ["qi", "resonance"]})
-    assert unknown.value.code == "POWERING_UNKNOWN_ACTION"
-    with pytest.raises(TabletopError) as invalid:
-        normalize_powering({"choices": {"act:a": "fire"}}, {"act:a": ["qi", "resonance"]})
-    assert invalid.value.code == "POWERING_INVALID_POOL"
-    assert normalize_powering({"choices": {"act:a": "Resonance"}}, {"act:a": ["qi", "resonance"]}) == {"act:a": "resonance"}

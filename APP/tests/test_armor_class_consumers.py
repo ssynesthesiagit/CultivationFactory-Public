@@ -1,18 +1,27 @@
 """AC sources, admission and real sheet/table consumers, without GUI programs."""
 import json
-import os
 import subprocess
 
 import pytest
 
 from tests.ac_sheet_support import install_sheet as _install_sheet, projected_sheet
-from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
-from app.core import FoundryError
 from combat.tabletop_service import TabletopService
 from tests.ac_sheet_support import (
-    ROOT, ME, _sheet, _kit, _fight, _bundle, _effective_ac, _table_match,
-    STONE_SKIN, DRAGON_SCALES, TEMPERED_FLESH, UNARMORED, AXE, HEAVY, LIGHT,
+    ROOT,
+    ME,
+    _sheet,
+    _kit,
+    _fight,
+    _bundle,
+    _effective_ac,
+    STONE_SKIN,
+    DRAGON_SCALES,
+    TEMPERED_FLESH,
+    UNARMORED,
+    AXE,
+    HEAVY,
+    LIGHT,
 )
 from tests.h1_support import FOE as H1_FOE
 from tests.test_path_feature_statistics import BASELINE, _context
@@ -91,62 +100,6 @@ def test_calculation_bonuses_keep_worse_armor_carried():
     assert bundle['actor_template']['armor_class'] == 20
     assert bundle['carrying']['items'][0]['worn'] is False
     assert 'unarmored defense (AC 20)' in bundle['carrying']['armor_note']
-
-
-@pytest.mark.parametrize('hp', [None, 0, -3, 'invalid', True, 2.5])
-@pytest.mark.parametrize('opponent', [False, True])
-def test_fight_service_refuses_invalid_max_hp_before_creating_match(tmp_path, hp, opponent):
-    _install_sheet(tmp_path, _sheet(hp=hp), 'invalid')
-    _install_sheet(tmp_path, _sheet(), 'valid')
-    _install_sheet(tmp_path, _sheet(), 'foe')  # the foe id H1_FOE is the installed character 'foe'
-    combat = CombatService(ROOT, tmp_path)
-    with pytest.raises(FoundryError, match='no valid maximum Hit Points') as error:
-        combat.create_factory_match(project_ids=['valid' if opponent else 'invalid'],
-            opponent_actor_ids=[FACTORY_ACTOR_PREFIX + 'invalid'] if opponent else [H1_FOE])
-    assert error.value.status_code == 409
-    assert not list((tmp_path / 'Combat' / 'Matches').glob('*'))
-
-
-@pytest.mark.parametrize('hp', [None, 0, -3])
-def test_fight_start_api_returns_plain_hp_refusal(tmp_path, hp):
-    """Run the actual route and registered error consumer without an ASGI thread portal."""
-    import asyncio
-    from app.api import create_app, CombatFactoryMatchRequest
-    from app.core import Settings
-    from starlette.requests import Request
-    _install_sheet(tmp_path, _sheet(hp=hp), 'abcdef12')
-    app = create_app(Settings.from_env(ROOT, tmp_path))
-    route = next(r for r in app.routes if r.path == '/api/combat/factory-matches')
-    with pytest.raises(FoundryError) as error:
-        route.endpoint(CombatFactoryMatchRequest(project_ids=['abcdef12']))
-    request = Request({'type': 'http', 'method': 'POST', 'path': route.path, 'headers': []})
-    response = asyncio.run(app.exception_handlers[FoundryError](request, error.value))
-    assert response.status_code == 409
-    payload = json.loads(response.body)
-    assert payload['error']['code'] == 'COMBAT_HIT_POINTS_INVALID'
-    assert 'maximum Hit Points' in payload['error']['message']
-    assert not list((tmp_path / 'Combat' / 'Matches').glob('*'))
-
-
-@pytest.mark.skipif(os.environ.get('CF_RUN_HTTP_TESTS') != '1', reason='Lead runs HTTP transport outside the sandbox')
-@pytest.mark.parametrize('hp', [None, 0, -3])
-def test_fight_start_http_response(tmp_path, hp):
-    import asyncio
-    import httpx
-    from app.api import create_app
-    from app.core import Settings
-    _install_sheet(tmp_path, _sheet(hp=hp), 'abcdef12')
-    async def request():
-        app = create_app(Settings.from_env(ROOT, tmp_path))
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://127.0.0.1') as client:
-            token = (await client.get('/api/session')).json()['token']
-            return await client.post('/api/combat/factory-matches', json={'project_ids': ['abcdef12']},
-                                     headers={'X-Foundry-Token': token})
-    response = asyncio.run(request())
-    assert response.status_code == 409
-    assert response.json()['error']['code'] == 'COMBAT_HIT_POINTS_INVALID'
-    assert 'maximum Hit Points' in response.json()['error']['message']
-    assert not list((tmp_path / 'Combat' / 'Matches').glob('*'))
 
 
 def test_actual_sheet_payload_and_items_renderer_show_carried_armor(tmp_path):

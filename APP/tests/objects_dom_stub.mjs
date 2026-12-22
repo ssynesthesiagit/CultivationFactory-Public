@@ -8,6 +8,32 @@ function textNode(text) {
   return {nodeType: 3, parentNode: null, children: [], textContent: String(text),
     matches: () => false};
 }
+// Each selector text is turned into a test once; pages ask for the same ones thousands of times.
+const once = make => { const made = new Map(); return s => { if (!made.has(s)) made.set(s, make(s)); return made.get(s); }; };
+const simple = once(s => {
+  if (s.startsWith('#')) { const id = s.slice(1); return node => node.id === id; }
+  if (s.startsWith('.')) { const names = s.slice(1).split('.'); return node => !!node.classes && names.every(c => node.classes.has(c)); }
+  const attr = s.match(/^(?:([\w-]+))?\[([^=\]]+)(?:=["']?([^"'\]]*)["']?)?\]$/);
+  if (attr) {
+    const [, tag, key, value] = attr;
+    return node => !!node.tagName && (!tag || node.tagName.toLowerCase() === tag)
+      && (value === undefined ? node.hasAttribute(key) : node.getAttribute(key) === value);
+  }
+  return node => node.tagName?.toLowerCase() === s;
+});
+const compiled = once(selector => {
+  const paths = selector.split(',').map(s => s.trim().split(/\s+/).map(simple).reverse());
+  return node => paths.some(([own, ...above]) => {
+    if (!own(node)) return false;
+    let parent = node.parentNode;
+    for (const match of above) {
+      while (parent && !match(parent)) parent = parent.parentNode;
+      if (!parent) return false;
+      parent = parent.parentNode;
+    }
+    return true;
+  });
+});
 export class Element {
   constructor(tag = 'div') {
     this.tagName = tag.toUpperCase(); this.children = []; this.dataset = {}; this.attributes = {};
@@ -77,25 +103,17 @@ export class Element {
   // already appended as a text node), so production renderers may use either.
   get childNodes() { return this.children; }
   remove() { if (this.parentNode) this.parentNode.children = this.parentNode.children.filter(n => n !== this); }
-  matches(s) {
-    if (s.startsWith('#')) return this.id === s.slice(1);
-    if (s.startsWith('.')) return s.slice(1).split('.').every(c => this.classes.has(c));
-    const attr = s.match(/^(?:([\w-]+))?\[([^=\]]+)(?:=["']?([^"'\]]*)["']?)?\]$/);
-    if (attr) { const [, tag, key, value] = attr; return (!tag || this.tagName.toLowerCase() === tag) && (value === undefined ? this.hasAttribute(key) : this.getAttribute(key) === value); }
-    return this.tagName.toLowerCase() === s;
-  }
+  matches(s) { return simple(s)(this); }
   querySelectorAll(selector) {
-    const result = [];
-    const matches = node => selector.split(',').some(s => {
-      const parts = s.trim().split(/\s+/); if (!node.matches(parts.pop())) return false;
-      let parent = node.parentNode;
-      while (parts.length) { const part = parts.pop(); while (parent && !parent.matches(part)) parent = parent.parentNode; if (!parent) return false; parent = parent.parentNode; }
-      return true;
-    });
-    const walk = n => n.children.forEach(child => { if (matches(child)) result.push(child); walk(child); });
+    const result = [], matches = compiled(selector);
+    const walk = n => { for (const child of n.children) { if (matches(child)) result.push(child); walk(child); } };
     walk(this); return result;
   }
-  querySelector(s) { return this.querySelectorAll(s)[0] || null; }
+  querySelector(selector) {
+    const matches = compiled(selector);
+    const walk = n => { for (const child of n.children) { if (matches(child)) return child; const found = walk(child); if (found) return found; } return null; };
+    return walk(this);
+  }
   closest(s) { return s.split(',').some(v => this.matches(v.trim())) ? this : this.parentNode?.closest(s) || null; }
   // Capture listeners are also kept in captureListeners so a test can model the capture phase
   // (dispatchOnToken in ruler.test.mjs); plain dispatch() still calls every listener, as before.

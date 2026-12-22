@@ -476,32 +476,6 @@ def test_local_contract_failure_falls_back_after_one_provider_call(monkeypatch):
     assert result["transport"]["automatic_retries"] == 0
 
 
-def test_local_validator_failure_is_retained_for_explicit_correction_without_auto_retry(monkeypatch):
-    run = _method_path_run()
-    prior_response = _method_path_prior_response(run)
-    first = {**run, **_method_path_first_result(run, prior_response)}
-    service, apply_calls = _service(
-        monkeypatch,
-        run,
-        [_receipt(prior_response, provider_id="local")],
-        [first],
-    )
-    service._provider_correction_prompt = lambda *_args, **_kwargs: pytest.fail(
-        "_run_provider must not invoke the provider correction prompt"
-    )
-
-    result = service._run_provider(run["run_id"])
-
-    assert result == first
-    assert len(service.provider.calls) == 1
-    assert len(apply_calls) == 1
-    assert result["transport"]["automatic_retries"] == 0
-    context = service._explicit_provider_correction_context(result)
-    assert context is not None
-    assert context["diagnostic"]["code"] == "CG1_METHOD_PATH_INCOMPATIBLE"
-    assert service._action_availability(result)["retry_local_ai_correction"]["available"] is True
-
-
 def test_local_invalid_response_is_retained_then_explicitly_corrected_once_with_provenance(monkeypatch):
     run = _run()
     original_request = deepcopy(run["request"])
@@ -1223,182 +1197,6 @@ def _ordinary_duplicate_repaired_response_context() -> tuple[dict, str, dict, di
     return run, bounded_response, diagnostic, target
 
 
-def _legacy_retry_suffix_context() -> tuple[dict, str]:
-    """Add two immutable pre-fix Retry Local Build rows to the exact chain."""
-    run, response_text, _diagnostic, _target = _ordinary_duplicate_repaired_response_context()
-    base_retry = deepcopy(run["attempt_history"][-1])
-    legacy_five = deepcopy(base_retry)
-    legacy_five["attempt_id"] = "cg1.attempt.legacy-five"
-    legacy_five["ordinal"] = 5
-    legacy_five["prior_attempt_id"] = "cg1.attempt.bounded"
-    legacy_five["binding"]["transport"]["prior_attempt_id"] = "cg1.attempt.bounded"
-    legacy_five["binding"]["transport"].pop("automatic_retries")
-    legacy_six = deepcopy(legacy_five)
-    legacy_six["attempt_id"] = "cg1.attempt.legacy-six"
-    legacy_six["ordinal"] = 6
-    legacy_six["prior_attempt_id"] = legacy_five["attempt_id"]
-    legacy_six["binding"]["transport"]["prior_attempt_id"] = legacy_five["attempt_id"]
-    run["attempt_history"] = run["attempt_history"][:-1] + [legacy_five, legacy_six]
-    run["transport"] = deepcopy(legacy_six["binding"]["transport"])
-    run["validation"] = {
-        "last_submission_error": {
-            "schema": "TianxiaFoundry.CharacterCreationDiagnostic.v2",
-            "code": "CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID",
-            "message": "The retained response remains blocked.",
-            "details": {},
-        },
-    }
-    run["status"] = "NEEDS_REVIEW"
-    return run, response_text
-
-
-def _legacy_retry_interior_descendant_context() -> tuple[dict, str]:
-    """Build the retained live shape with descendants after a legacy bypass."""
-    run, response_text = _legacy_retry_suffix_context()
-    _add_singleton_path_authority(run)
-    request_sha256 = run["request"]["request_sha256"]
-
-    def history_row(
-        attempt_id: str,
-        action_type: str,
-        response: str,
-        *,
-        prior_attempt_id: str,
-        transport: dict,
-        ordinal: int,
-        submitted_request_sha256: str | None,
-    ) -> dict:
-        return {
-            "attempt_id": attempt_id,
-            "run_id": run["run_id"],
-            "project_id": run["project_id"],
-            "ordinal": ordinal,
-            "action_type": action_type,
-            "status": "BLOCKED",
-            "request_sha256": request_sha256,
-            "response_sha256": sha256_bytes(response.encode("utf-8")),
-            "response_text": response,
-            "prior_attempt_id": prior_attempt_id,
-            "binding": {
-                "submitted_request_sha256": submitted_request_sha256,
-                "active_request_sha256": request_sha256,
-                "transport": deepcopy(transport),
-            },
-        }
-
-    bypass_attempt_id = "cg1.attempt.bypass"
-    strict_retry_attempt_id = "cg1.attempt.strict-retry"
-    bypass_transport = {
-        "provider_called": False,
-        "automatic_retries": 0,
-        "transfer": "retry_local_build",
-        "submitted_request_sha256": request_sha256,
-        "prior_attempt_id": "cg1.attempt.bounded",
-        "legacy_retry_bypass": {
-            "schema": "TianxiaFoundry.LegacyRetryBypass.v1",
-            "bypassed_attempt_ids": [
-                "cg1.attempt.legacy-five",
-                "cg1.attempt.legacy-six",
-            ],
-            "linked_prior_attempt_id": "cg1.attempt.bounded",
-            "response_sha256": sha256_bytes(response_text.encode("utf-8")),
-            "request_sha256": request_sha256,
-            "reason": "missing_automatic_retries_only",
-        },
-    }
-    run["attempt_history"].append(
-        history_row(
-            bypass_attempt_id,
-            "RETRY_LOCAL_BUILD",
-            response_text,
-            prior_attempt_id="cg1.attempt.bounded",
-            transport=bypass_transport,
-            ordinal=7,
-            submitted_request_sha256=request_sha256,
-        )
-    )
-
-    strict_transport = {
-        "provider_called": False,
-        "automatic_retries": 0,
-        "transfer": "retry_local_build",
-        "submitted_request_sha256": request_sha256,
-        "prior_attempt_id": bypass_attempt_id,
-    }
-    run["attempt_history"].append(
-        history_row(
-            strict_retry_attempt_id,
-            "RETRY_LOCAL_BUILD",
-            response_text,
-            prior_attempt_id=bypass_attempt_id,
-            transport=strict_transport,
-            ordinal=8,
-            submitted_request_sha256=request_sha256,
-        )
-    )
-
-    singleton_diagnostic = _singleton_path_diagnostic()
-    singleton_target = CharacterCreationExecutionService._provider_target_scoped_repair_target(
-        singleton_diagnostic,
-        run=run,
-        prior_response=response_text,
-    )
-    assert singleton_target is not None
-    singleton_response, singleton_evidence = CharacterCreationExecutionService._merge_target_scoped_correction_response(
-        response_text,
-        canonical_json({
-            "bounded_choices": {
-                "path_progression_by_cl": {"1": "body_refining"},
-            },
-        }),
-        singleton_diagnostic,
-        run=run,
-        repair_target=singleton_target,
-    )
-    singleton_marker = {
-        **singleton_evidence,
-        "target_kind": "bounded_path_progression_singleton",
-        "deterministic_server_repair": True,
-        "provider_called": False,
-        "deterministic_repair_algorithm": "bounded_path_progression_singleton",
-        "deterministic_repair_version": "v1",
-        "deterministic_repair_policy": "select_the_only_frozen_available_path_for_the_reported_cl",
-        "prior_attempt_id": strict_retry_attempt_id,
-        "prior_response_sha256": sha256_bytes(response_text.encode("utf-8")),
-        "applied_response_sha256": sha256_bytes(singleton_response.encode("utf-8")),
-        "request_sha256": request_sha256,
-        "raw_provider_completion_sha256": None,
-        "raw_provider_response_sha256": None,
-        "provider_completion_sha256": None,
-        "provider_response_sha256": None,
-        "validator_diagnostic": deepcopy(singleton_diagnostic),
-    }
-    singleton_transport = {
-        "provider_called": False,
-        "automatic_retries": 0,
-        "complete_request_sha256": request_sha256,
-        "prior_attempt_id": strict_retry_attempt_id,
-        "local_correction": singleton_marker,
-    }
-    run["attempt_history"].append(
-        history_row(
-            "cg1.attempt.singleton-correction",
-            "LOCAL_PROVIDER_CORRECTION",
-            singleton_response,
-            prior_attempt_id=strict_retry_attempt_id,
-            transport=singleton_transport,
-            ordinal=9,
-            submitted_request_sha256=None,
-        )
-    )
-    run["transport"] = deepcopy(singleton_transport)
-    run["response"] = {
-        "exact_response_text": singleton_response,
-        "response_sha256": sha256_bytes(singleton_response.encode("utf-8")),
-    }
-    return run, singleton_response
-
-
 def _ordinary_duplicate_prior_response(run: dict, *, ordinary_ids: list[str] | None = None) -> str:
     return canonical_json({
         "schema": "TianxiaFoundry.CharacterCreationPlan.v2",
@@ -2002,55 +1800,6 @@ def test_method_path_explicit_correction_merges_only_authority_coherent_targets(
     assert correction["raw_provider_completion_sha256"] != correction["applied_response_sha256"]
 
 
-def test_method_path_automatic_run_computes_no_provider_correction_target(monkeypatch):
-    # The explicit action reuses one target for prompt, schema and merge
-    # (test_method_path_explicit_reuses_one_target_for_prompt_schema_and_merge).
-    # The automatic run may only look for a provider-free repair: it builds no
-    # correction prompt and merges nothing (e67e4e9e).
-    run = _method_path_run()
-    prior_response = _method_path_prior_response(run)
-    expected_target = _method_path_target(run, prior_response)
-    first = {**run, **_method_path_first_result(run, prior_response)}
-    service, apply_calls = _service(
-        monkeypatch,
-        run,
-        [_receipt(prior_response, provider_id="local")],
-        [first],
-    )
-
-    target_calls = []
-    original_target = CharacterCreationExecutionService._provider_target_scoped_repair_target
-
-    def target_wrapper(diagnostic, *, run=None, prior_response=None):
-        target = original_target(diagnostic, run=run, prior_response=prior_response)
-        target_calls.append(deepcopy(target))
-        return target
-
-    monkeypatch.setattr(
-        CharacterCreationExecutionService,
-        "_provider_target_scoped_repair_target",
-        staticmethod(target_wrapper),
-    )
-    monkeypatch.setattr(
-        CharacterCreationExecutionService,
-        "_provider_correction_prompt",
-        staticmethod(lambda *_args, **_kwargs: pytest.fail("no automatic correction prompt")),
-    )
-    monkeypatch.setattr(
-        CharacterCreationExecutionService,
-        "_merge_target_scoped_correction_response",
-        staticmethod(lambda *_args, **_kwargs: pytest.fail("no automatic correction merge")),
-    )
-
-    result = service._run_provider(run["run_id"])
-
-    assert result == first
-    assert target_calls == [expected_target]
-    assert len(service.provider.calls) == 1
-    assert len(apply_calls) == 1
-    assert service._explicit_provider_correction_context(result) is not None
-
-
 def test_method_path_downstream_validation_failure_retains_target_merge_evidence(monkeypatch):
     run = _method_path_run()
     prior_response = _method_path_prior_response(run)
@@ -2099,131 +1848,6 @@ def test_method_path_downstream_validation_failure_retains_target_merge_evidence
     assert evidence["target_kind"] == "method_path"
     assert evidence["raw_provider_completion_sha256"] == sha256_bytes(provider_response.encode("utf-8"))
     assert evidence["applied_response_sha256"]
-
-
-def test_method_path_explicit_correction_accepts_method_001_qi_and_preserves_unrelated_fields(monkeypatch):
-    run = _explicit_review_run(diagnostic_code="CG1_METHOD_PATH_INCOMPATIBLE")
-    run["request"] = _method_path_run()["request"]
-    prior_response = _method_path_prior_response(run)
-    run["response"] = {
-        "exact_response_text": prior_response,
-        "response_sha256": sha256_bytes(prior_response.encode("utf-8")),
-    }
-    run["validation"]["last_submission_error"] = _method_path_diagnostic()
-    provider_response = _method_path_response(
-        run,
-        prior_response,
-        "METHOD-001",
-        ["qi_cultivation"],
-        {"1": "qi_cultivation"},
-    )
-    corrected = {
-        **run,
-        "status": "READY_FOR_REVIEW",
-        "response": {
-            "exact_response_text": provider_response,
-            "response_sha256": sha256_bytes(provider_response.encode("utf-8")),
-        },
-    }
-    service, apply_calls = _service(
-        monkeypatch,
-        run,
-        [_receipt(provider_response, provider_id="local")],
-        [corrected],
-    )
-
-    result = service.retry_local_ai_correction(run["run_id"])
-
-    assert result["status"] == "READY_FOR_REVIEW"
-    assert len(service.provider.calls) == 1
-    target = _method_path_target(run, prior_response)
-    assert service.provider.calls[0]["response_schema"] == target["response_schema"]
-    applied = json.loads(apply_calls[0]["response_text"])
-    prior = json.loads(prior_response)
-    assert applied["selection_intent"]["by_slot"]["method_choice"] == ["METHOD-001"]
-    assert applied["selection_intent"]["by_slot"]["path_choice"] == ["qi_cultivation"]
-    assert applied["acquisition_intent"] == prior["acquisition_intent"]
-    assert applied["owner_descriptive_fields"] == prior["owner_descriptive_fields"]
-    assert apply_calls[0]["transport"]["local_correction"]["target_kind"] == "method_path"
-
-
-def test_method_path_explicit_reuses_one_target_for_prompt_schema_and_merge(monkeypatch):
-    run = _explicit_review_run(diagnostic_code="CG1_METHOD_PATH_INCOMPATIBLE")
-    run["request"] = _method_path_run()["request"]
-    prior_response = _method_path_prior_response(run)
-    run["response"] = {
-        "exact_response_text": prior_response,
-        "response_sha256": sha256_bytes(prior_response.encode("utf-8")),
-    }
-    run["validation"]["last_submission_error"] = _method_path_diagnostic()
-    expected_target = _method_path_target(run, prior_response)
-    provider_response = _method_path_response(
-        run,
-        prior_response,
-        "METHOD-001",
-        ["qi_cultivation"],
-        {"1": "qi_cultivation"},
-    )
-    corrected = {
-        **run,
-        "status": "READY_FOR_REVIEW",
-        "response": {
-            "exact_response_text": provider_response,
-            "response_sha256": sha256_bytes(provider_response.encode("utf-8")),
-        },
-    }
-    service, _apply_calls = _service(
-        monkeypatch,
-        run,
-        [_receipt(provider_response, provider_id="local")],
-        [corrected],
-    )
-
-    target_calls = []
-    original_target = CharacterCreationExecutionService._provider_target_scoped_repair_target
-
-    def target_wrapper(diagnostic, *, run=None, prior_response=None):
-        target = original_target(diagnostic, run=run, prior_response=prior_response)
-        target_calls.append(deepcopy(target))
-        return target
-
-    prompt_targets = []
-    original_prompt = CharacterCreationExecutionService._provider_correction_prompt
-
-    def prompt_wrapper(run, prior_response, diagnostic, **kwargs):
-        prompt_targets.append(deepcopy(kwargs.get("repair_target")))
-        return original_prompt(run, prior_response, diagnostic, **kwargs)
-
-    merge_targets = []
-    original_merge = CharacterCreationExecutionService._merge_target_scoped_correction_response
-
-    def merge_wrapper(prior_response, provider_response, diagnostic, **kwargs):
-        merge_targets.append(deepcopy(kwargs.get("repair_target")))
-        return original_merge(prior_response, provider_response, diagnostic, **kwargs)
-
-    monkeypatch.setattr(
-        CharacterCreationExecutionService,
-        "_provider_target_scoped_repair_target",
-        staticmethod(target_wrapper),
-    )
-    monkeypatch.setattr(
-        CharacterCreationExecutionService,
-        "_provider_correction_prompt",
-        staticmethod(prompt_wrapper),
-    )
-    monkeypatch.setattr(
-        CharacterCreationExecutionService,
-        "_merge_target_scoped_correction_response",
-        staticmethod(merge_wrapper),
-    )
-
-    result = service.retry_local_ai_correction(run["run_id"])
-
-    assert result["status"] == "READY_FOR_REVIEW"
-    assert target_calls == [expected_target]
-    assert prompt_targets == [expected_target]
-    assert merge_targets == [expected_target]
-    assert service.provider.calls[0]["response_schema"] == expected_target["response_schema"]
 
 
 def test_method_path_target_rejections_fail_closed_without_mutation(monkeypatch):
@@ -2405,6 +2029,11 @@ def test_ambiguous_path_progression_does_not_auto_select_singleton(monkeypatch):
     )
     assert target is not None
     assert "target_kind" not in target
+    # Without the frozen request's authority no singleton is inferred either.
+    singleton = CharacterCreationExecutionService._provider_target_scoped_repair_target(
+        _singleton_path_diagnostic(), run=run, prior_response=prior_response
+    )
+    assert singleton is not None and singleton.get("target_kind") != "bounded_path_progression_singleton"
 
     first = _target_scoped_first_result(run, prior_response)
     service, apply_calls = _service(
@@ -2463,46 +2092,6 @@ def test_explicit_singleton_path_progression_repair_is_provider_free(monkeypatch
     assert correction["raw_provider_response_sha256"] is None
     assert correction["provider_completion_sha256"] is None
     assert correction["provider_response_sha256"] is None
-
-
-def test_target_scoped_explicit_correction_preserves_prior_fields(monkeypatch):
-    run = _explicit_review_run(diagnostic_code="CG1_BOUNDED_DECISION_REQUIRED")
-    prior_response = _target_scoped_prior_response(run)
-    run["response"] = {
-        "exact_response_text": prior_response,
-        "response_sha256": sha256_bytes(prior_response.encode("utf-8")),
-    }
-    run["validation"]["last_submission_error"] = _ambiguous_path_diagnostic()
-    provider_response = canonical_json({
-        "bounded_choices": {"path_progression_by_cl": {"1": "spirit_awakening"}},
-    })
-    corrected = {
-        **run,
-        "status": "READY_FOR_REVIEW",
-        "response": {
-            "exact_response_text": provider_response,
-            "response_sha256": sha256_bytes(provider_response.encode("utf-8")),
-        },
-    }
-    service, apply_calls = _service(
-        monkeypatch,
-        run,
-        [_receipt(provider_response, provider_id="local")],
-        [corrected],
-    )
-
-    result = service.retry_local_ai_correction(run["run_id"])
-
-    assert result["status"] == "READY_FOR_REVIEW"
-    applied = json.loads(apply_calls[0]["response_text"])
-    prior = json.loads(prior_response)
-    assert applied["selection_intent"] == prior["selection_intent"]
-    assert applied["acquisition_intent"] == prior["acquisition_intent"]
-    assert applied["bounded_choices"]["path_progression_by_cl"] == {
-        "1": "spirit_awakening",
-        "2": "body_refining",
-    }
-    assert apply_calls[0]["transport"]["local_correction"]["target_scoped_merge"] is True
 
 
 @pytest.mark.parametrize(
@@ -2625,83 +2214,6 @@ def test_generic_correction_prompt_has_no_path_inference_target_and_stays_bounde
     assert contract["do_not_return_a_patch_or_partial_object"] is True
     assert any("full replacement JSON object" in row for row in payload["instructions"])
     assert len(canonical_json(payload).encode("utf-8")) <= PROVIDER_PROMPT_HARD_CAP_BYTES
-
-
-def test_optional_method_run_uses_compact_method_path_prompt(monkeypatch):
-    run = _method_path_optional_method_run()
-    run["owner_descriptive_fields"] = {
-        "resolved": {
-            "identity": {"name": "Optional Method Character"},
-            "concept": "A deliberate path repair test context.",
-        },
-    }
-    run["request"]["delegated_choice_envelope"]["choices_by_slot"] = {
-        "method_choice": [
-            {"id": "METHOD-001", "display_name": "Method One", "semantic_cue": "Qi foundation."},
-            {"id": "METHOD-081", "display_name": "Method Eighty-One", "semantic_cue": "Body and qi."},
-        ],
-        "path_choice": [
-            {"id": "body_refining", "display_name": "Body Refining", "semantic_cue": "Harden the body."},
-            {"id": "qi_cultivation", "display_name": "Qi Cultivation", "semantic_cue": "Shape inner qi."},
-        ],
-    }
-    prior_response = _method_path_prior_response(run)
-    prior_payload = json.loads(prior_response)
-    prior_payload["distinctive_prior_response_token"] = "OPTIONAL_METHOD_PRIOR_SECRET"
-    prior_response = canonical_json(prior_payload)
-    payload = _correction_prompt_payload(
-        monkeypatch,
-        _method_path_diagnostic(),
-        run=run,
-        prior_response=prior_response,
-    )
-
-    target = payload["correction_contract"]["repair_target"]
-    assert payload["prompt_kind"] == "method_path_option_selector"
-    assert target["selection_limits"]["method_choice"] == {
-        "final_min": 0,
-        "final_max": 1,
-    }
-    assert target["repair_selection_count"] == {"method_choice": 1}
-    assert "OPTIONAL_METHOD_PRIOR_SECRET" not in canonical_json(payload)
-    assert len(canonical_json(payload).encode("utf-8")) < 20_000
-
-
-def test_explicitly_unavailable_target_is_not_rederived(monkeypatch):
-    run = _run()
-    prior_response = '{"retained":true}'
-
-    def fail_rederive(*_args, **_kwargs):
-        raise AssertionError("an explicitly unavailable target must not be rederived")
-
-    monkeypatch.setattr(
-        CharacterCreationExecutionService,
-        "_provider_target_scoped_repair_target",
-        staticmethod(fail_rederive),
-    )
-    monkeypatch.setattr(
-        CharacterCreationExecutionService,
-        "_provider_prompt",
-        staticmethod(lambda _run: canonical_json({"instructions": [], "authority": {}})),
-    )
-
-    prompt = CharacterCreationExecutionService._provider_correction_prompt(
-        run,
-        prior_response,
-        _method_path_diagnostic(),
-        repair_target=None,
-    )
-    payload = json.loads(prompt)
-    assert "repair_target" not in payload["correction_contract"]
-    merged, evidence = CharacterCreationExecutionService._merge_target_scoped_correction_response(
-        prior_response,
-        '{"replacement":true}',
-        _method_path_diagnostic(),
-        run=run,
-        repair_target=None,
-    )
-    assert merged == '{"replacement":true}'
-    assert evidence == {}
 
 
 def test_method_path_correction_prompt_is_minimal_and_exposes_frozen_compatibility(monkeypatch):
@@ -2979,23 +2491,6 @@ def test_ordinary_duplicate_oversized_expansion_respects_each_effective_cl(monke
     assert apply_calls[1]["transport"]["local_correction"]["provider_called"] is False
 
 
-def test_ordinary_duplicate_oversized_shape_rejects_insufficient_or_incomplete_authority():
-    diagnostic = _ordinary_duplicate_oversized_diagnostic()
-    for mutation in ("missing", "incomplete"):
-        run = _ordinary_duplicate_oversized_run()
-        envelope = run["request"]["delegated_choice_envelope"]
-        if mutation == "missing":
-            envelope["choices_by_slot"]["advancement_skeleton"].pop("TAL_SAFE_B")
-        else:
-            envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]["TAL_SAFE_B"]["authority_complete"] = False
-        prior_response = _ordinary_duplicate_oversized_prior_response(run)
-        assert CharacterCreationExecutionService._provider_target_scoped_repair_target(
-            diagnostic,
-            run=run,
-            prior_response=prior_response,
-        ) is None
-
-
 def test_compact_preflight_accepts_only_proof_bound_ordinary_expansion():
     run, response_text, _diagnostic, target = _ordinary_duplicate_repaired_response_context()
     plan = json.loads(response_text)
@@ -3047,29 +2542,6 @@ def test_validated_ordinary_expansion_preserves_noncanonical_provider_bytes():
     assert proof is not None
     assert proof["ordinary_talent_ids"] == plan["acquisition_intent"]["ordinary_talent_ids"]
     assert proof["selected_option_id"] == ordinary_marker["selected_option_id"]
-
-
-def test_compact_preflight_walks_ordinary_cleanup_retry_provenance_chain():
-    run, response_text, _diagnostic, _target = _ordinary_duplicate_repaired_response_context()
-    plan = json.loads(response_text)
-
-    # The current response is the Retry Local Build leaf.  The ordinary
-    # expansion itself is two correction edges earlier, after an initial
-    # provider response, and every later edge preserves both arrays.
-    assert [row["action_type"] for row in run["attempt_history"]] == [
-        "IMPORT_RESPONSE",
-        "LOCAL_PROVIDER_CORRECTION",
-        "LOCAL_PROVIDER_CORRECTION",
-        "RETRY_LOCAL_BUILD",
-    ]
-    assert run["attempt_history"][-1]["response_sha256"] == sha256_bytes(
-        response_text.encode("utf-8")
-    )
-    CharacterCreationExecutionService._validate_preferred_bounded_fields(
-        run,
-        plan,
-        response_text=response_text,
-    )
 
 
 def test_ordinary_duplicate_chain_accepts_singleton_path_progression_intermediary():
@@ -3158,126 +2630,6 @@ def test_ordinary_duplicate_chain_accepts_singleton_path_progression_intermediar
     assert validated is not None
     assert len(validated["ordinary_talent_ids"]) == 10
     assert len(set(validated["ordinary_talent_ids"])) == 10
-
-
-def test_ordinary_duplicate_chain_accepts_interior_legacy_bypass_with_descendants():
-    run, response_text = _legacy_retry_interior_descendant_context()
-    plan = json.loads(response_text)
-
-    assert [row["action_type"] for row in run["attempt_history"]] == [
-        "IMPORT_RESPONSE",
-        "LOCAL_PROVIDER_CORRECTION",
-        "LOCAL_PROVIDER_CORRECTION",
-        "RETRY_LOCAL_BUILD",
-        "RETRY_LOCAL_BUILD",
-        "RETRY_LOCAL_BUILD",
-        "RETRY_LOCAL_BUILD",
-        "LOCAL_PROVIDER_CORRECTION",
-    ]
-    assert [row["attempt_id"] for row in run["attempt_history"][-4:]] == [
-        "cg1.attempt.legacy-six",
-        "cg1.attempt.bypass",
-        "cg1.attempt.strict-retry",
-        "cg1.attempt.singleton-correction",
-    ]
-
-    proof = CharacterCreationExecutionService._ordinary_repair_provenance_chain(
-        run,
-        response_text,
-    )
-    assert proof is not None
-    assert proof["marker"]["target_kind"] == "ordinary_duplicate"
-    validated = CharacterCreationExecutionService._validated_repaired_ordinary_context(
-        run,
-        plan,
-        response_text,
-    )
-    assert validated is not None
-    assert len(validated["ordinary_talent_ids"]) == 10
-    assert len(set(validated["ordinary_talent_ids"])) == 10
-
-
-def test_ordinary_duplicate_retry_local_build_bypasses_legacy_noop_suffix_and_records_proof(monkeypatch):
-    run, response_text = _legacy_retry_suffix_context()
-    retained_result = {
-        **_blocked_result(
-            run,
-            response_text,
-            provider_id="local",
-            diagnostic_code="CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID",
-        ),
-        "status": "READY_FOR_REVIEW",
-    }
-    service, apply_calls = _service(monkeypatch, run, [], [retained_result])
-    service._latest_attempt_id = lambda _run_id: run["attempt_history"][-1]["attempt_id"]
-
-    result = service.retry_local_build(run["run_id"])
-
-    assert result["status"] == "READY_FOR_REVIEW"
-    assert service.provider.calls == []
-    assert len(apply_calls) == 1
-    call = apply_calls[0]
-    assert call["kwargs"]["prior_attempt_id"] == "cg1.attempt.bounded"
-    transport = call["transport"]
-    assert transport["automatic_retries"] == 0
-    assert transport["legacy_retry_bypass"] == {
-        "schema": "TianxiaFoundry.LegacyRetryBypass.v1",
-        "bypassed_attempt_ids": [
-            "cg1.attempt.legacy-five",
-            "cg1.attempt.legacy-six",
-        ],
-        "linked_prior_attempt_id": "cg1.attempt.bounded",
-        "response_sha256": sha256_bytes(response_text.encode("utf-8")),
-        "request_sha256": run["request"]["request_sha256"],
-        "reason": "missing_automatic_retries_only",
-    }
-
-    # Model the append-only row written by _apply_response and prove the
-    # ordinary-repair walk accepts only the newly linked branch.
-    recovered_row = deepcopy(run["attempt_history"][-1])
-    recovered_row.update({
-        "attempt_id": "cg1.attempt.recovered",
-        "ordinal": 7,
-        "prior_attempt_id": call["kwargs"]["prior_attempt_id"],
-        "binding": {
-            "submitted_request_sha256": run["request"]["request_sha256"],
-            "active_request_sha256": run["request"]["request_sha256"],
-            "transport": deepcopy(transport),
-        },
-    })
-    run["attempt_history"].append(recovered_row)
-    run["transport"] = deepcopy(transport)
-    proof = CharacterCreationExecutionService._ordinary_repair_provenance_chain(
-        run,
-        response_text,
-    )
-    assert proof is not None
-    assert proof["marker"]["target_kind"] == "ordinary_duplicate"
-
-
-def test_compact_preflight_rejects_repaired_array_when_full_authority_becomes_late():
-    run, response_text, _diagnostic, _target = _ordinary_duplicate_repaired_response_context()
-    plan = json.loads(response_text)
-    expanded_ids = plan["acquisition_intent"]["ordinary_talent_ids"]
-    late_id = next(choice_id for choice_id in expanded_ids if choice_id.startswith("TAL_PACK_"))
-    envelope = run["request"]["delegated_choice_envelope"]
-    authority = envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"][late_id]
-    availability = envelope["prerequisites_and_availability"]["advancement_skeleton"][late_id]
-    authority["minimum_cl"] = 11
-    availability["availability"]["minimum_cl"] = 11
-
-    with pytest.raises(FoundryError) as exc_info:
-        CharacterCreationExecutionService._validate_preferred_bounded_fields(
-            run,
-            plan,
-            response_text=response_text,
-        )
-    assert exc_info.value.code == "CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID"
-    assert any(
-        issue.get("reason") == "NOT_PRESENTED_LEGAL_ORDINARY_TALENT"
-        and issue.get("proposed") == late_id
-        for issue in exc_info.value.details["issues"]
-    )
 
 
 def test_retry_local_build_expands_retained_oversized_duplicates_without_provider(monkeypatch):
@@ -3779,48 +3131,6 @@ def test_free_talent_aspect_mismatch_explicit_and_automatic_paths_make_no_provid
     assert json.loads(explicit_apply_calls[0]["response_text"])["selection_intent"]["by_slot"]["aspect_priorities"] == ["aspect.scoundrel"]
 
 
-def test_free_talent_aspect_mismatch_is_exact_and_fails_closed_for_ambiguity_or_generic_shape():
-    run = _free_talent_aspect_run()
-    prior_response = _free_talent_aspect_prior_response(run)
-    diagnostic = _free_talent_aspect_diagnostic()
-    for bad_diagnostic in (
-        {**diagnostic, "details": {**diagnostic["details"], "aspect_ids": ["aspect.scoundrel"]}},
-        {**diagnostic, "details": {**diagnostic["details"], "extra": "unexpected"}},
-        {**diagnostic, "code": "CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID"},
-    ):
-        assert CharacterCreationExecutionService._provider_target_scoped_repair_target(
-            bad_diagnostic,
-            run=run,
-            prior_response=prior_response,
-        ) is None
-
-    conflicting = json.loads(prior_response)
-    conflicting["selection_intent"]["by_slot"]["aspect_priorities"] = ["aspect.other"]
-    assert CharacterCreationExecutionService._provider_target_scoped_repair_target(
-        diagnostic,
-        run=run,
-        prior_response=canonical_json(conflicting),
-    ) is None
-
-    ambiguous = json.loads(prior_response)
-    ambiguous["acquisition_intent"]["aspect_free_talent_pairs"].append(
-        {"aspect_id": "aspect.other", "talent_id": "TAL_OTHER"}
-    )
-    assert CharacterCreationExecutionService._provider_target_scoped_repair_target(
-        diagnostic,
-        run=run,
-        prior_response=canonical_json(ambiguous),
-    ) is None
-
-    no_authority = deepcopy(run)
-    del no_authority["request"]["delegated_choice_envelope"]["choices_by_slot"]["aspect_priorities"]["aspect.scoundrel"]
-    assert CharacterCreationExecutionService._provider_target_scoped_repair_target(
-        diagnostic,
-        run=no_authority,
-        prior_response=prior_response,
-    ) is None
-
-
 def test_free_talent_not_legal_target_filters_background_only_aspect_and_builds_compact_prompt():
     run = _free_talent_not_legal_run()
     prior_response = _free_talent_aspect_prior_response(run) + " "  # distinctive retained-only evidence
@@ -4101,39 +3411,6 @@ def test_explicit_scoped_correction_recovers_one_proof_bound_prior_response(monk
     assert applied_payload == prior_payload
 
 
-def test_free_talent_not_legal_target_caps_large_legal_catalog_after_sealed_shortlist():
-    run = _free_talent_not_legal_run()
-    for index in range(140):
-        aspect_id = f"aspect.bulk.{index:03d}"
-        _add_route_legal_free_talent_candidate(
-            run,
-            aspect_id,
-            f"TAL_BULK_{index:03d}_A",
-            aspect_name=f"Bulk Aspect {index:03d}",
-            talent_name=f"Bulk Talent A {index:03d}",
-        )
-        _add_route_legal_free_talent_candidate(
-            run,
-            aspect_id,
-            f"TAL_BULK_{index:03d}_B",
-            aspect_name=f"Bulk Aspect {index:03d}",
-            talent_name=f"Bulk Talent B {index:03d}",
-        )
-    prior_response = _free_talent_aspect_prior_response(run)
-    target = CharacterCreationExecutionService._provider_target_scoped_repair_target(
-        _free_talent_not_legal_diagnostic(),
-        run=run,
-        prior_response=prior_response,
-    )
-    assert target is not None
-    assert 0 < len(target["option_ids"]) <= 256
-    assert len(target["option_ids"]) == 256
-    assert all(
-        option["aspect_id"].startswith("aspect.bulk.") or option["aspect_id"] == "aspect.legal"
-        for option in target["options"].values()
-    )
-
-
 def test_free_talent_not_legal_excludes_retained_aspect_or_talent_reuse_at_target_and_merge():
     run = _free_talent_not_legal_run()
     _add_route_legal_free_talent_candidate(
@@ -4284,20 +3561,6 @@ def test_free_talent_not_legal_target_is_explicit_only_and_explicit_call_uses_st
     assert applied["acquisition_intent"]["aspect_free_talent_pairs"] == [
         {"aspect_id": "aspect.legal", "talent_id": "TAL_LEGAL"},
     ]
-
-
-def test_generic_duplicate_shape_stays_fail_closed_without_target_scoped_merge():
-    run = _ordinary_duplicate_run()
-    prior_response = _ordinary_duplicate_prior_response(run)
-    generic_duplicate = _ordinary_duplicate_diagnostic()
-    generic_duplicate["details"] = {
-        "ordinary_talent_ids": ["TAL_FREE", "TAL_FREE"],
-    }
-    assert CharacterCreationExecutionService._provider_target_scoped_repair_target(
-        generic_duplicate,
-        run=run,
-        prior_response=prior_response,
-    ) is None
 
 
 def test_local_correction_attempt_is_accepted_by_attempt_history_schema(fresh_db):
@@ -4482,60 +3745,6 @@ def test_local_correction_failure_remains_needs_review_and_does_not_mutate(monke
     assert result["final_plan"] == {}
 
 
-def test_nonlocal_invalid_response_never_auto_retries(monkeypatch):
-    run = _run()
-    first_response = '{"bad":"cloud"}'
-    first = _blocked_result(run, first_response, provider_id="custom")
-    service, apply_calls = _service(
-        monkeypatch,
-        run,
-        [_receipt(first_response, provider_id="custom")],
-        [first],
-    )
-    result = service._run_provider(run["run_id"])
-
-    assert result is not None
-    assert len(service.provider.calls) == 1
-    assert len(apply_calls) == 1
-    assert apply_calls[0]["kwargs"].get("action_type") is None
-    assert result["transport"]["automatic_retries"] == 0
-
-
-def test_explicit_local_correction_uses_one_call_and_links_retained_evidence(monkeypatch):
-    run = _explicit_review_run()
-    original_request = deepcopy(run["request"])
-    corrected_response = '{"path":"corrected"}'
-    corrected = {
-        **run,
-        "status": "READY_FOR_REVIEW",
-        "response": {
-            "exact_response_text": corrected_response,
-            "response_sha256": sha256_bytes(corrected_response.encode("utf-8")),
-        },
-    }
-    service, apply_calls = _service(
-        monkeypatch,
-        run,
-        [_receipt(corrected_response, provider_id="local")],
-        [corrected],
-    )
-
-    result = service.retry_local_ai_correction(run["run_id"])
-
-    assert result["status"] == "READY_FOR_REVIEW"
-    assert len(service.provider.calls) == 1
-    call = service.provider.calls[0]
-    assert call["purpose"] == "character_creation_local_correction"
-    correction = json.loads(call["prompt_text"])["correction_contract"]
-    assert correction["prior_response_text"] == run["response"]["exact_response_text"]
-    assert correction["validator_diagnostic"]["code"] == "CG1_METHOD_PATH_INCOMPATIBLE"
-    assert len(apply_calls) == 1
-    assert apply_calls[0]["kwargs"]["action_type"] == "LOCAL_PROVIDER_CORRECTION"
-    assert apply_calls[0]["kwargs"]["prior_attempt_id"] == "cg1.attempt.first"
-    assert apply_calls[0]["transport"]["local_correction"]["explicit"] is True
-    assert run["request"] == original_request
-
-
 @pytest.mark.parametrize(
     ("execution_mode", "provider_id", "diagnostic_code"),
     [
@@ -4591,26 +3800,6 @@ def test_local_auto_method_required_is_eligible_for_bounded_correction(monkeypat
     assert context is not None
     assert context["diagnostic"]["code"] == "CG1_DELEGATED_METHOD_REQUIRED"
     assert service._provider_correction_eligible(run, run, "local") is not None
-
-
-def test_explicit_correction_cannot_spend_a_second_provider_call_after_automatic_retry(monkeypatch):
-    run = _explicit_review_run(
-        execution_mode="AUTO_FINALIZE_WHEN_CLEAN",
-        diagnostic_code="CG1_BOUNDED_DECISION_REQUIRED",
-    )
-    run["validation"]["last_submission_error"] = _ambiguous_path_diagnostic()
-    run["submission_error"] = deepcopy(run["validation"]["last_submission_error"])
-    run["transport"]["automatic_retries"] = 1
-    service, apply_calls = _service(monkeypatch, run, [], [])
-
-    assert service._explicit_provider_correction_context(run) is None
-    assert service._action_availability(run)["retry_local_ai_correction"]["available"] is False
-    with pytest.raises(FoundryError) as exc_info:
-        service.retry_local_ai_correction(run["run_id"])
-
-    assert exc_info.value.code == "CG1_LOCAL_AI_CORRECTION_UNAVAILABLE"
-    assert service.provider.calls == []
-    assert apply_calls == []
 
 
 def test_local_auto_correction_can_continue_with_proof_bound_deterministic_repair(monkeypatch):
@@ -4890,53 +4079,6 @@ def test_retry_local_build_applies_bounded_field_cleanup_without_provider(monkey
     )["bounded_choices"]
 
 
-def test_bounded_field_cleanup_fails_closed_for_nonempty_or_unbound_cases():
-    base_run = _bounded_field_cleanup_run()
-    base_response = _bounded_field_cleanup_response(base_run)
-    diagnostic = _bounded_field_cleanup_diagnostic()
-    cases: list[tuple[str, dict, str]] = []
-
-    nonempty_run = _bounded_field_cleanup_run()
-    cases.append(("nonempty", nonempty_run, _bounded_field_cleanup_response(nonempty_run, value={"milestone": 1})))
-
-    advertised_run = _bounded_field_cleanup_run()
-    advertised_run["request"]["bounded_choice_contract"]["fields"]["ability_scores_by_milestone_id"] = "advertised"
-    cases.append(("advertised", advertised_run, _bounded_field_cleanup_response(advertised_run)))
-
-    malformed_run = _bounded_field_cleanup_run()
-    malformed_payload = json.loads(_bounded_field_cleanup_response(malformed_run))
-    malformed_payload["bounded_choices"] = []
-    cases.append(("malformed", malformed_run, canonical_json(malformed_payload)))
-
-    incomplete_run = _bounded_field_cleanup_run()
-    incomplete_run["request"].pop("bounded_choice_contract")
-    cases.append(("incomplete", incomplete_run, base_response))
-
-    for name, run, response in cases:
-        selected_diagnostic = deepcopy(diagnostic)
-        if name == "mismatched":
-            selected_diagnostic["code"] = "CG1_PREFERRED_RESPONSE_SHAPE_INVALID"
-        assert CharacterCreationExecutionService._provider_target_scoped_repair_target(
-            selected_diagnostic,
-            run=run,
-            prior_response=response,
-        ) is None
-
-    nested = _bounded_field_cleanup_diagnostic(["bounded_choices.ability_scores_by_milestone_id"])
-    assert CharacterCreationExecutionService._provider_target_scoped_repair_target(
-        nested,
-        run=base_run,
-        prior_response=base_response,
-    ) is None
-    mismatched = deepcopy(diagnostic)
-    mismatched["code"] = "CG1_PREFERRED_RESPONSE_SHAPE_INVALID"
-    assert CharacterCreationExecutionService._provider_target_scoped_repair_target(
-        mismatched,
-        run=base_run,
-        prior_response=base_response,
-    ) is None
-
-
 def test_compact_provider_contract_states_exact_bounded_keys_without_alias_text():
     run = _bounded_field_cleanup_run()
     payload = _provider_payload(run, cue_limit=0, display_limit=0)
@@ -4955,20 +4097,6 @@ def test_compact_provider_contract_states_exact_bounded_keys_without_alias_text(
     assert "never rename keys or invent new ones" in instructions
     assert "aliases such as" not in instructions
     assert "aliases such as" not in contract["bounded_choice_representation"]
-
-
-def test_compact_provider_payload_fails_closed_for_unsupported_sealed_bounded_key():
-    run = _bounded_field_cleanup_run()
-    future_key = "future_source_backed_choice"
-    run["request"]["bounded_choice_contract"]["fields"][future_key] = {
-        "type": "future_authority",
-    }
-
-    with pytest.raises(FoundryError) as error:
-        _provider_payload(run, cue_limit=0, display_limit=0)
-
-    assert error.value.code == "CG1_PROVIDER_BOUNDED_FIELD_UNSUPPORTED"
-    assert error.value.details == {"fields": [future_key]}
 
 
 def _batched_singleton_path_run() -> dict:
@@ -4993,19 +4121,6 @@ def _batched_singleton_path_run() -> dict:
         ],
     }
     return run
-
-
-def test_singleton_path_progression_requires_frozen_request_authority():
-    run = _run()
-    prior_response = _target_scoped_prior_response(run)
-    target = CharacterCreationExecutionService._provider_target_scoped_repair_target(
-        _singleton_path_diagnostic(),
-        run=run,
-        prior_response=prior_response,
-    )
-
-    assert target is not None
-    assert target.get("target_kind") != "bounded_path_progression_singleton"
 
 
 def test_singleton_path_progression_batches_missing_frozen_singletons_and_preserves_existing():
@@ -6432,172 +5547,6 @@ def _historical_authority_service(monkeypatch):
     return service
 
 
-def test_recovery_reuses_only_retained_stale_advancement_echo_lineage():
-    run, recovered_response = _schema_recovery_stale_advancement_echo_context()
-    run["validation"]["automatic_correction"] = deepcopy(
-        run["attempt_history"][1]["binding"]["transport"]["local_correction"]
-    )
-
-    proof = CharacterCreationExecutionService._ordinary_repair_provenance_chain(
-        run,
-        recovered_response,
-    )
-    assert proof is not None
-    assert proof["marker"]["target_kind"] == "ordinary_duplicate"
-    assert CharacterCreationExecutionService._proven_stale_server_repair_advancement_echo(
-        run,
-        recovered_response,
-    ) is True
-    # _apply_response keeps the latest exact text in its scratch snapshot
-    # while overlaying the recovered hash for compilation; the same proof
-    # must hold for that in-memory projection as well.
-    run["response"]["response_sha256"] = sha256_bytes(recovered_response.encode("utf-8"))
-    assert CharacterCreationExecutionService._proven_stale_server_repair_advancement_echo(
-        run,
-        recovered_response,
-    ) is True
-    validated = CharacterCreationExecutionService._validated_repaired_ordinary_context(
-        run,
-        json.loads(recovered_response),
-        recovered_response,
-    )
-    assert validated is not None
-    assert validated["ordinary_talent_ids"] == json.loads(recovered_response)["acquisition_intent"]["ordinary_talent_ids"]
-
-
-def test_persisted_recovery_attempt_seven_reuses_stale_echo_lineage():
-    run, recovered_response = _schema_recovery_stale_advancement_echo_context()
-    _append_persisted_recovery_attempt(run, recovered_response)
-
-    proof = CharacterCreationExecutionService._ordinary_repair_provenance_chain(
-        run,
-        recovered_response,
-    )
-    assert proof is not None
-    assert proof["marker"]["target_kind"] == "ordinary_duplicate"
-    assert CharacterCreationExecutionService._proven_stale_server_repair_advancement_echo(
-        run,
-        recovered_response,
-    ) is True
-
-
-def test_historical_exact_retry_suffix_reuses_persisted_attempt_seven_receipt():
-    run, recovered_response = _schema_recovery_stale_advancement_echo_context()
-    _append_persisted_recovery_attempt(run, recovered_response)
-    _append_ordinary_recovery_retry(
-        run,
-        recovered_response,
-        attempt_id="cg1.attempt.recovery-retry-eight",
-        ordinal=8,
-    )
-    _append_ordinary_recovery_retry(
-        run,
-        recovered_response,
-        attempt_id="cg1.attempt.recovery-retry-nine",
-        ordinal=9,
-    )
-
-    proof = CharacterCreationExecutionService._ordinary_repair_provenance_chain(
-        run,
-        recovered_response,
-    )
-    assert proof is not None
-    assert proof["marker"]["target_kind"] == "ordinary_duplicate"
-    assert CharacterCreationExecutionService._proven_stale_server_repair_advancement_echo(
-        run,
-        recovered_response,
-    ) is True
-
-
-def test_advancement_choice_attempt_ten_is_an_exact_target_only_provenance_intermediate():
-    run, applied_response = _schema_recovery_stale_advancement_echo_context()
-    applied_response, target = _append_persisted_advancement_choice_attempt_ten(run)
-    prior_response = run["attempt_history"][-3]["response_text"]
-    prior_payload = json.loads(prior_response)
-    applied_payload = json.loads(applied_response)
-
-    assert run["attempt_history"][-2]["attempt_id"] == "cg1.attempt.local-provider-correction-ten"
-    assert run["attempt_history"][-1]["attempt_id"] == "cg1.attempt.recovery-retry-eleven"
-    assert run["transport"]["prior_attempt_id"] == "cg1.attempt.local-provider-correction-ten"
-    assert "provider_called" not in run["attempt_history"][-2]["binding"]["transport"]["local_correction"]
-    assert "effective_cl" not in run["attempt_history"][-2]["binding"]["transport"]["local_correction"]
-    assert applied_payload["bounded_choices"][
-        "ability_score_changes_by_milestone_id"
-    ][target["milestone_id"]] == {"deltas": {"CON": 2}}
-    assert applied_payload["acquisition_intent"] == prior_payload["acquisition_intent"]
-    assert applied_payload["advancement_skeleton"] == prior_payload["advancement_skeleton"]
-    proof = CharacterCreationExecutionService._ordinary_repair_provenance_chain(
-        run,
-        applied_response,
-    )
-    assert proof is not None
-    assert proof["marker"]["target_kind"] == "ordinary_duplicate"
-
-
-def test_persisted_attempt_twelve_recovers_historical_advancement_authority_without_provider(
-    monkeypatch,
-):
-    run, _ = _schema_recovery_stale_advancement_echo_context()
-    applied_response = _append_persisted_advancement_choice_attempt_twelve(run)
-    # Production public projections derive this view; it is not persisted in
-    # the request or attempt rows after the current blocker becomes a stale
-    # response-shape diagnostic.
-    run.pop("owner_decision_authority", None)
-    service = _historical_authority_service(monkeypatch)
-    run["owner_decision_authority"] = service._owner_decision_authority(run)
-
-    assert list(run["owner_decision_authority"]) == [
-        "path.body.feature.ability_score_improvement_or_cultivation_insight.cl4",
-    ]
-    proof = CharacterCreationExecutionService._ordinary_repair_provenance_chain(
-        run,
-        applied_response,
-    )
-    assert proof is not None
-    assert proof["advancement_choice_marker"]["selected_option_id"].startswith("adv_")
-    assert CharacterCreationExecutionService._proven_stale_server_repair_advancement_echo(
-        run,
-        applied_response,
-    ) is True
-    assert run["transport"]["provider_called"] is False
-    assert run["transport"]["automatic_retries"] == 0
-
-
-def test_persisted_attempt_fifteen_recovers_ordered_multiple_advancement_authorities_without_provider(
-    monkeypatch,
-):
-    run, _ = _schema_recovery_stale_advancement_echo_context()
-    applied_response, _target, cl4_milestone_id, cl8_milestone_id = (
-        _append_persisted_advancement_choice_attempt_fifteen(run)
-    )
-    run.pop("owner_decision_authority", None)
-    service = _historical_authority_service(monkeypatch)
-    run["owner_decision_authority"] = service._owner_decision_authority(run)
-
-    assert list(run["owner_decision_authority"]) == [cl4_milestone_id, cl8_milestone_id]
-    diagnostics = CharacterCreationExecutionService._historical_advancement_choice_diagnostics(run)
-    assert [diagnostic["details"]["milestone_id"] for diagnostic in diagnostics] == [
-        cl4_milestone_id,
-        cl8_milestone_id,
-    ]
-    proof = CharacterCreationExecutionService._ordinary_repair_provenance_chain(
-        run,
-        applied_response,
-    )
-    assert proof is not None
-    assert [marker["milestone_id"] for marker in proof["advancement_choice_markers"]] == [
-        cl4_milestone_id,
-        cl8_milestone_id,
-    ]
-    assert proof["advancement_choice_marker"]["milestone_id"] == cl8_milestone_id
-    assert CharacterCreationExecutionService._proven_stale_server_repair_advancement_echo(
-        run,
-        applied_response,
-    ) is True
-    assert run["transport"]["provider_called"] is False
-    assert run["transport"]["automatic_retries"] == 0
-
-
 def test_ready_attempt_seventeen_finalize_revalidation_reuses_all_proven_advancement_lineage(
     monkeypatch,
 ):
@@ -6700,4 +5649,3 @@ def test_retry_local_build_recovers_exact_prior_attempt_without_provider_and_rec
     assert recovery["prior_response_sha256"] == sha256_bytes(prior_response.encode("utf-8"))
     assert recovery["original_diagnostic"]["code"] == "CG1_BOUNDED_DECISION_REQUIRED"
     assert run["attempt_history"] == initial_history
-

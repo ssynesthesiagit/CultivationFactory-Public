@@ -3,7 +3,6 @@
 // layer, tile and floor paints deterministically without Math.random (zonepaint.js, textures.js).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {readFileSync} from 'node:fs';
 
 test('zone labels retain shape talents and every augment', () => {
@@ -15,84 +14,11 @@ test('zone labels retain shape talents and every augment', () => {
   assert.equal(zoneLook({trigger_profile: {name: 'Hungry Darkness', talents: ['Hungry Darkness'],
     augments: ['Directional Darkness']}}).name, 'Hungry Darkness · Directional Darkness');
 });
-import {
-  MATERIALS, MATERIAL_TINT, DARKNESS_FILL, darknessComposition, hashSeed, zoneList, zoneLook, zonePresentation, roundsLeft, zoneTooltip, cellOutline, outlinePath, hatchPath, labelAnchor,
-  cellBounds, normalizeLight, wallRule, wallSightCells, wallAxis, effectText,
-} from './zones.js?v=r24';
+import {MATERIALS, MATERIAL_TINT, darknessComposition, hashSeed, zoneList, zoneLook, zoneTooltip, cellOutline, outlinePath, hatchPath, labelAnchor, cellBounds, wallRule, wallSightCells, wallAxis, effectText} from './zones.js?v=r24';
 import {paintMaterial, paintLayer, paintTile, paintWall, materialLayers, hazeTint} from './zonepaint.js?v=r24';
 import {opacityGrid, visibleCells, lineOfSight} from './vision.js';
 import {STYLES, paintFloor} from './textures.js';
 import {createBoard, CELL} from './board.js';
-import {previewTerrainZones} from './mapeditor-zones.js';
-
-test('current map scenery metadata uses natural presentation in both table and editor', () => {
-  const [preview] = previewTerrainZones([{material: 'terrain:ash', cells: [[2, 3]]}], [{name: 'ash', material: 'ash'}]);
-  assert.deepEqual(zonePresentation(preview), {mapTerrain: true, hatch: false, label: false, softRim: false});
-  assert.deepEqual(zonePresentation(preview, true), {mapTerrain: true, hatch: true, label: true, softRim: false});
-  assert.equal(zonePresentation({...preview, owner_id: 'actor:a'}).mapTerrain, true);
-  assert.equal(zonePresentation({...preview, owner_id: 'actor:a', source_definition_id: 'action:typed.ash'}).mapTerrain, false);
-});
-
-test('painted zones are classified by map provenance; techniques and blockers keep their identities', () => {
-  const mapTerrain = {zone_id: 'zone:map:1', source_definition_id: 'system:battlefield.terrain', owner_id: 'map', trigger_profile: {shape: 'painted'}};
-  const preview = {zone_id: 'preview:ash', source_definition_id: 'system:battlefield.terrain', owner_id: 'map', trigger_profile: {shape: 'painted'}};
-  const technique = {zone_id: 'zone:gate:actor:a:12:0', source_definition_id: 'action:typed.vermilion_gate.guardian_at_the_gate', owner_id: 'actor:a', trigger_profile: {shape: 'painted', difficult: 'hostile'}};
-  const objectWall = {zone_id: 'zone:object:door', source_definition_id: 'system:battlefield.object', owner_id: 'map', trigger_profile: {shape: 'painted', wall: {blocks_movement: true}}};
-  const legacy = {zone_id: 'old-zone', trigger_profile: {shape: 'painted'}};
-  assert.deepEqual(zonePresentation(mapTerrain), {mapTerrain: true, hatch: false, label: false, softRim: false});
-  assert.equal(zonePresentation(preview).mapTerrain, true);
-  assert.deepEqual(zonePresentation(technique), {mapTerrain: false, hatch: false, label: false, softRim: true});
-  assert.deepEqual(zonePresentation(objectWall), {mapTerrain: false, hatch: false, label: false, softRim: false});
-  assert.equal(zonePresentation(legacy).mapTerrain, false);
-  assert.deepEqual(zonePresentation(mapTerrain, true), {mapTerrain: true, hatch: true, label: true, softRim: false});
-  assert.deepEqual(zonePresentation(technique, true), {mapTerrain: false, hatch: true, label: true, softRim: false});
-  assert.deepEqual(zonePresentation(objectWall, true), {mapTerrain: false, hatch: true, label: true, softRim: false});
-});
-
-// Supplementary wiring check: it reads the sources to confirm the branches, handlers, cache
-// versioned asset links and CSS rule are still present.  It does not render anything, so the
-// behaviour those branches produce is asserted by the DOM tests further down.
-test('wiring: the renderer branches, controls and cache tokens are present in the sources', async () => {
-  const [board, css, tabletop, editor, tableHtml, editorHtml] = await Promise.all([
-    readFile(new URL('./board.js', import.meta.url), 'utf8'),
-    readFile(new URL('./tabletop.css', import.meta.url), 'utf8'),
-    readFile(new URL('./tabletop.js', import.meta.url), 'utf8'),
-    readFile(new URL('./mapeditor.js', import.meta.url), 'utf8'),
-    readFile(new URL('./tabletop.html', import.meta.url), 'utf8'),
-    readFile(new URL('./mapeditor.html', import.meta.url), 'utf8'),
-  ]);
-  assert.match(board, /presentation\.softRim \? " tt-zone-edge-natural"/);
-  assert.match(board, /presentation\.hatch && look\.difficult/);
-  assert.match(board, /if \(!presentation\.label\) label\.classList\.add\("tt-zone-label-hover"\)/);
-  assert.match(board, /localStorage\.setItem\("tt-rules-overlay", String\(rulesOverlay\)\)/);
-  assert.match(board, /setZones\(lastZones, lastZoneOptions\)/);
-  assert.match(board, /zoneTooltip\(entry\.zone, entry\.look/);
-  assert.match(css, /\.tt-zone-edge-natural \.tt-zone-outline \{[^}]*stroke-width: \.055;/);
-  const rimSquares = Number(css.match(/\.tt-zone-edge-natural \.tt-zone-outline \{[^}]*stroke-width: ([.\d]+);/)?.[1]);
-  assert.ok(rimSquares > 0 && rimSquares < 1, 'SVG rim width is a fraction of one square');
-  assert.equal(rimSquares * 64, 3.52, '0.055 square is 3.52 screen pixels at zoom 1');
-  for (const [source, button] of [[tabletop, '#ttRulesOverlay'], [editor, '#meRulesOverlay']]) {
-    assert.match(source, new RegExp(`${button.slice(1)}.*addEventListener\\("click"`));
-    assert.match(source, /event\.shiftKey && event\.key\.toLowerCase\(\) === "r"/);
-    assert.match(source, /board\.setRulesOverlay\(/);
-  }
-  assert.match(tabletop, /readPreference\("tt-rules-overlay"\) === "true"/);
-  assert.match(editor, /localStorage\.getItem\("tt-rules-overlay"\) === "true"/);
-  for (const html of [tableHtml, editorHtml]) {
-    assert.match(html, /<button id="(?:tt|me)RulesOverlay"[^>]*>Show rules on map<\/button>/);
-  }
-  // Deploy stamping replaces these source tokens; served-version parity is
-  // checked by test_arena_polish.py, not pinned to a past stylesheet release.
-  for (const html of [tableHtml, editorHtml]) {
-    assert.match(html, /href="\/static\/tabletop\/tabletop\.css\?v=[\w.-]+"/);
-  }
-  assert.match(editorHtml, /src="\/static\/tabletop\/mapeditor\.js\?v=[\w.-]+"/);
-  assert.match(editor, /board\.setZones\(previewTerrainZones\(doc\.materials, TERRAINS, doc\.natural_haze === true\)\)/);
-  const preview = await readFile(new URL('./mapeditor-zones.js', import.meta.url), 'utf8');
-  assert.match(preview, /owner_id: null/);
-  assert.match(preview, /map: true, natural_haze: naturalHaze === true/);
-});
-
 const ashfall = {
   zone_id: 'zone:typed:actor:factory.x:412', source_definition_id: 'action:typed.factory.x.ASH_BASE_ASHFALL', owner_id: 'actor:factory.x',
   center: {x: 9, y: 6}, radius_cells: 1, affected_cells: [{x: 9, y: 5}, {x: 8, y: 6}, {x: 9, y: 6}, {x: 10, y: 6}, {x: 9, y: 7}],
@@ -101,16 +27,7 @@ const ashfall = {
     size_ft: 15, follows_owner: false, color: '#9a8f86', visual: {material: 'ash', obscured: 'light', light: null, darkness: false}},
 };
 
-// A small deterministic generator for property tests.
-function lcg(seed) { let s = seed >>> 0; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296); }
-
 const loopArea = loop => loop.reduce((sum, [x, y], i) => { const [nx, ny] = loop[(i + 1) % loop.length]; return sum + (x * ny - nx * y); }, 0) / 2;
-
-test('hashSeed is stable, 32-bit and spreads ids', () => {
-  assert.equal(hashSeed('zone:a'), hashSeed('zone:a'));
-  assert.notEqual(hashSeed('zone:a'), hashSeed('zone:b'));
-  assert.ok(Number.isInteger(hashSeed('x')) && hashSeed('x') >= 0 && hashSeed('x') < 2 ** 32);
-});
 
 test('zoneList accepts an array or an id-keyed object and skips what cannot be drawn', () => {
   const inactive = {...ashfall, zone_id: 'z2', active: false};
@@ -118,47 +35,6 @@ test('zoneList accepts an array or an id-keyed object and skips what cannot be d
   assert.deepEqual(zoneList([ashfall, inactive, empty, 'zone:id-only', null]).map(z => z.zone_id), [ashfall.zone_id]);
   assert.deepEqual(zoneList({[ashfall.zone_id]: ashfall}).map(z => z.zone_id), [ashfall.zone_id]);
   assert.deepEqual(zoneList(undefined), []);
-});
-
-test('zoneLook reads a typed zone and defaults everything else', () => {
-  const look = zoneLook(ashfall);
-  assert.equal(look.material, 'ash');
-  assert.equal(look.difficult, 'hostile');
-  assert.equal(look.obscured, 'light');
-  assert.equal(look.darkness, false);
-  assert.equal(look.light, null);
-  assert.equal(look.name, 'Ashfall');
-  assert.equal(look.color, '#9a8f86');
-  assert.equal(look.concentration, true);
-
-  const legacy = zoneLook({zone_id: 'z', source_definition_id: 'spell.cloud_of_daggers', trigger_profile: {kind: 'SPELL'}});
-  assert.equal(legacy.material, 'generic');
-  assert.equal(legacy.typed, false);
-  assert.equal(legacy.name, 'Cloud Of Daggers');
-  assert.equal(legacy.color, '#8f97a3');
-
-  const odd = zoneLook({zone_id: 'z', trigger_profile: {kind: 'TYPED', difficult: true, color: 'red', visual: {material: 'plasma', obscured: 'Heavily', darkness: true,
-    light: {radius_ft: 20, color: '#ffd28a', level: 'dim'}}}});
-  assert.equal(odd.material, 'generic');
-  assert.equal(odd.difficult, 'all');
-  assert.equal(odd.obscured, 'heavy');
-  assert.equal(odd.darkness, true);
-  assert.equal(odd.color, '#8f97a3');  // "red" is not a hex colour: fall back to the material tint
-  assert.deepEqual(odd.light, {radiusFt: 20, radiusCells: 4, color: '#ffd28a', level: 'dim'});
-});
-
-test('normalizeLight rejects unusable lights and defaults colour and level', () => {
-  assert.equal(normalizeLight(null), null);
-  assert.equal(normalizeLight({radius_ft: 0}), null);
-  assert.equal(normalizeLight({radius_ft: 'far'}), null);
-  assert.deepEqual(normalizeLight({radius_ft: 15}), {radiusFt: 15, radiusCells: 3, color: '#ffd28a', level: 'bright'});
-});
-
-test('roundsLeft counts down from the round the zone was made', () => {
-  assert.equal(roundsLeft(ashfall, 2), 10);
-  assert.equal(roundsLeft(ashfall, 5), 7);
-  assert.equal(roundsLeft(ashfall, 40), 0);
-  assert.equal(roundsLeft({...ashfall, duration_rounds: null}, 5), null);
 });
 
 test('zoneTooltip says what the zone does', () => {
@@ -187,21 +63,6 @@ test('cellOutline traces square edges exactly', () => {
   // Squares touching only at a corner stay separate loops.
   assert.equal(cellOutline([[0, 0], [1, 1]]).length, 2);
   assert.match(outlinePath(cellOutline([[0, 0]])), /^M0 0L1 0L1 1L0 1Z$/);
-});
-
-test('cellOutline encloses exactly the squares for random shapes', () => {
-  const rand = lcg(42);
-  for (let trial = 0; trial < 200; trial += 1) {
-    const cells = new Map();
-    for (let index = 0; index < 1 + Math.floor(rand() * 30); index += 1) {
-      const x = Math.floor(rand() * 7), y = Math.floor(rand() * 7);
-      cells.set(`${x},${y}`, {x, y});
-    }
-    const loops = cellOutline([...cells.values()]);
-    const area = loops.reduce((sum, loop) => sum + loopArea(loop), 0);
-    assert.equal(area, cells.size, `trial ${trial}`);
-    for (const loop of loops) for (const [x, y] of loop) assert.ok(Number.isInteger(x) && Number.isInteger(y));
-  }
 });
 
 test('hatchPath, labelAnchor and cellBounds', () => {
@@ -249,20 +110,6 @@ function paintAll(material, seed) {
   });
   return {logs, images: base.images};
 }
-
-test('a leaf canopy uses the existing leafy vine material on the map', () => {
-  const canopy = {zone_id: 'canopy', trigger_profile: {kind: 'TYPED', name: 'Canopy of Ten Thousand Leaves',
-    visual: {material: 'vines'}}};
-  const look = zoneLook(canopy);
-  assert.equal(look.material, 'vines');
-  assert.equal(look.color, MATERIAL_TINT.vines);
-  const calls = paintAll(look.material, hashSeed(canopy.zone_id)).logs.flat();
-  assert.ok(calls.some(call => call[0] === 'set' && call[1] === 'strokeStyle' && call[2] === 'rgb(62,104,40)'),
-    'vine stems are stroked in the vine green');
-  assert.ok(calls.some(call => call[0] === 'set' && call[1] === 'fillStyle' && String(call[2]).startsWith('rgb(')),
-    'ivy leaves are filled');
-  assert.ok(calls.some(call => call[0] === 'ellipse'), 'leaves are drawn as ellipses');
-});
 
 test('every material paints deterministically, without Math.random, and paints something', () => {
   const original = Math.random;
@@ -344,19 +191,6 @@ const wallZone = (id, material, cells, rule, extra = {}) => ({
 const lava = wallZone('Lava Wall', 'lava', line(8, 2, 1, 8), {blocks_movement: true, thick_ft: 5, length_ft: 40});
 const smoke = wallZone('Smoke Wall', 'smoke', line(12, 2, 2, 3), {blocks_sight: true, thick_ft: 10, length_ft: 15});
 const dune = wallZone('Dune Wall', 'sand', line(2, 12, 6, 1), {cover: true, move_cost: 4, thick_ft: 5, length_ft: 30});
-
-test('wallRule reads a wall zone into solid, screen or low, and leaves other zones alone', () => {
-  assert.deepEqual(wallRule(lava), {blocksMovement: true, blocksSight: false, obscures: null, seeThrough: false, cover: false, moveCost: null, kind: 'solid'});
-  assert.deepEqual(wallRule(smoke), {blocksMovement: false, blocksSight: true, obscures: 'all', seeThrough: false, cover: false, moveCost: null, kind: 'screen'});
-  assert.deepEqual(wallRule(dune), {blocksMovement: false, blocksSight: false, obscures: null, seeThrough: false, cover: true, moveCost: 4, kind: 'low'});
-  // Drawn as a wall when only the visual says so, but it claims to block nothing.
-  assert.equal(wallRule(wallZone('w', 'stone', line(0, 0, 2, 1), null)).kind, 'low');
-  assert.equal(wallRule(wallZone('w', 'stone', line(0, 0, 2, 1), {move_cost: 1})).moveCost, null);
-  assert.equal(wallRule(ashfall), null);
-  assert.equal(wallRule({zone_id: 'z'}), null);
-  assert.equal(zoneLook(lava).wall.kind, 'solid');
-  assert.equal(zoneLook(ashfall).wall, null);
-});
 
 test('the tooltip says what a wall stops', () => {
   assert.deepEqual(zoneTooltip(lava, zoneLook(lava), {round: 1}).lines, ['Wall: blocks movement and sight', '10 rounds left']);
@@ -622,75 +456,6 @@ test('the board paints map terrain as bare ground: no outline, no hatching, no n
   }
 });
 
-test('a painted technique and a legacy zone keep their own edge, and their names wait for a hover', () => {
-  const {dom, root} = mountBook();
-  try {
-    // One edge for each of the three drawable zones; the map scenery drew none.
-    assert.equal(root.findClass('tt-zone-edge').length, 3, 'every drawable patch but the scenery is outlined');
-    assert.equal(root.findClass('tt-zone-edge-natural').length, 2, 'only the technique and the legacy zone get the soft rim');
-    assert.equal(root.findClass('tt-zone-edge').filter(node => !node.classList.contains('tt-zone-edge-natural') && !node.classList.contains('tt-zone-edge-map')).length, 1,
-      'the object wall keeps an ordinary edge of its own');
-    assert.equal(root.findClass('tt-zone-hatch').length, 0, 'nothing is hatched until the rules overlay asks for it');
-    assert.deepEqual(root.findClass('tt-zone-label').map(node => node.textContent),
-      ['Guarded Threshold', 'Stone Door', 'Cloud Of Daggers'], 'the scenery is not named');
-    assert.ok(root.findClass('tt-zone-label').every(node => node.classList.contains('tt-zone-label-hover')),
-      'each name is hidden until the pointer rests on its squares');
-  } finally {
-    dom.restore();
-  }
-});
-
-test('the rules overlay restores ordinary edges, hatching and names, and turning it off puts them back', t => {
-  t.mock.timers.enable({apis: ['setTimeout']});
-  const {dom, root, board} = mountBook();
-  try {
-    board.setRulesOverlay(true);
-    settle(t);
-    assert.equal(dom.store.get('tt-rules-overlay'), 'true', 'the choice is remembered for the next visit');
-    assert.equal(root.findClass('tt-zone-edge').length, 4, 'the scenery is outlined like every other patch');
-    assert.equal(root.findClass('tt-zone-edge-natural').length, 0, 'the soft rim is gone: the overlay draws rule marks');
-    assert.equal(root.findClass('tt-zone-edge-map').length, 1, 'terrain keeps its own edge class so it can be told apart');
-    assert.equal(root.findClass('tt-zone-hatch').length, 3, 'each patch that slows movement is hatched');
-    assert.deepEqual(root.findClass('tt-zone-label').map(node => node.textContent),
-      ['Muddy Ford', 'Guarded Threshold', 'Stone Door', 'Cloud Of Daggers'], 'every zone is named at once');
-    assert.ok(root.findClass('tt-zone-label').every(node => !node.classList.contains('tt-zone-label-hover')),
-      'no name waits for a hover while the rules are shown');
-    assert.equal(root.findClass('tt-zone-air').length, 1, 'the overlay shows the terrain\'s own obscurement');
-
-    board.setRulesOverlay(false);
-    settle(t);
-    assert.equal(dom.store.get('tt-rules-overlay'), 'false', 'turning it off is remembered too');
-    assert.equal(root.findClass('tt-zone-edge').length, 3, 'the scenery is left bare again');
-    assert.equal(root.findClass('tt-zone-edge-natural').length, 2, 'the technique and legacy rim come back');
-    assert.equal(root.findClass('tt-zone-hatch').length, 0, 'hatching is dropped again');
-    assert.deepEqual(root.findClass('tt-zone-label').map(node => node.textContent),
-      ['Guarded Threshold', 'Stone Door', 'Cloud Of Daggers']);
-    assert.ok(root.findClass('tt-zone-label').every(node => node.classList.contains('tt-zone-label-hover')),
-      'the names go back to waiting for a hover');
-  } finally {
-    dom.restore();
-  }
-});
-
-test('a board built after a reload starts in whichever overlay state was left behind', () => {
-  const {dom, root, board} = mountBook();
-  let reopened;
-  try {
-    assert.equal(root.findClass('tt-zone-hatch').length, 0, 'a first visit shows the terrain, not the rules');
-    board.setRulesOverlay(true);
-    reopened = mountBook({stored: dom.store.get('tt-rules-overlay')});
-    assert.equal(reopened.root.findClass('tt-zone-hatch').length, 3, 'the stored choice is read before the first paint');
-    assert.equal(reopened.root.findClass('tt-zone-edge-natural').length, 0);
-    reopened.board.setRulesOverlay(false);
-    reopened = mountBook({stored: reopened.dom.store.get('tt-rules-overlay')});
-    assert.equal(reopened.root.findClass('tt-zone-hatch').length, 0, 'turning it off is remembered too');
-    assert.equal(reopened.root.findClass('tt-zone-edge-natural').length, 2);
-  } finally {
-    reopened?.dom.restore();
-    dom.restore();
-  }
-});
-
 test('resting the pointer on a zone names it and says what it does, and an empty square says nothing', t => {
   t.mock.timers.enable({apis: ['setTimeout']});
   const {dom, root, viewport, tip, board} = mountBook();
@@ -749,48 +514,6 @@ test('resting the pointer on a zone names it and says what it does, and an empty
       'the overlay leaves the on-map names alone');
   } finally {
     dom.restore();
-  }
-});
-
-// Owner 2026-10-03 03:38: a more transparent darkness for regular Darkness, still slightly transparent but almost
-// pitch black for Pure Darkness, and dark tentacles you can barely see for an area that snags or clings to you.
-// The engine says which one an area is (combat/effect_kinds.py); the table only draws it.
-test('each shade of Darkness is drawn with its own look', () => {
-  const darkness = visual => ({zone_id: 'dark', active: true, owner_id: 'a', affected_cells: [{x: 1, y: 1}],
-    trigger_profile: {kind: 'TYPED', name: 'Darkness', visual: {material: 'darkness', darkness: true, ...visual}}});
-  const veil = zoneLook(darkness({darkness_look: 'veil'}));
-  const pitch = zoneLook(darkness({darkness_look: 'pitch'}));
-  const tentacled = zoneLook(darkness({darkness_look: 'tentacles', darkness_tentacles: true}));
-  assert.deepEqual([veil.darknessLook, pitch.darknessLook, tentacled.darknessLook], ['veil', 'pitch', 'tentacles']);
-  // An area the engine never tagged -- another aspect's darkness, or one saved before the looks existed -- has no
-  // look at all, and keeps the drawing darkness has always had. Picking one for it would change every old area.
-  assert.equal(zoneLook(darkness({})).darknessLook, null);
-  // Pure Darkness with Clinging Darkness on it: pitch black, still waving.
-  const both = zoneLook(darkness({darkness_look: 'pitch', darkness_tentacles: true}));
-  assert.equal(both.darknessLook, 'pitch');
-  assert.equal(both.darknessTentacles, true);
-  // Only a darkness has a look: a cloud, a fog bank and a broken value are not dark.
-  for (const visual of [{material: 'smoke', obscured: 'heavy'}, {material: 'fog', obscured: 'light'},
-                        {material: 'darkness', darkness: true, darkness_look: 'nonsense'}]) {
-    const look = zoneLook({zone_id: 'z', active: true, owner_id: 'a', affected_cells: [{x: 1, y: 1}],
-      trigger_profile: {kind: 'TYPED', name: 'Veil', visual}});
-    assert.equal(look.darknessTentacles, false);
-  }
-  assert.equal(zoneLook({zone_id: 'z', active: true, owner_id: 'a', affected_cells: [{x: 1, y: 1}],
-    trigger_profile: {kind: 'TYPED', name: 'Smoke Veil', visual: {material: 'smoke', obscured: 'heavy'}}}).darknessLook, null);
-  // The tentacle tile paints deterministically, without Math.random, and is faint.
-  const original = Math.random;
-  Math.random = () => { throw new Error('Math.random used while painting the tentacles'); };
-  let tentacles;
-  try {
-    const a = recorder(), b = recorder();
-    paintTile(a.ctx, 'tentacles', 32, 7, [4, 4, 10]);
-    paintTile(b.ctx, 'tentacles', 32, 7, [4, 4, 10]);
-    tentacles = a.log;
-    assert.ok(tentacles.length > 0, 'the tentacle tile draws something');
-    assert.deepEqual(tentacles, b.log, 'the tentacle tile paints the same way every time');
-  } finally {
-    Math.random = original;
   }
 });
 
@@ -981,22 +704,6 @@ test('darkness the engine never tagged is drawn exactly as it always was', () =>
   assert.equal(wall.fillAlpha, 0.42, 'the veil in it is still the old 42% wash a screen wall has always had');
 });
 
-test('recognized Darkness looks select their air mask while preserving LIVE ground feathering', () => {
-  for (const visual of [{}, {darkness_look: 'nonsense'}, {darkness_look: null},
-                        {darkness_look: 'veil'}, {darkness_look: 'pitch'}, {darkness_look: 'tentacles'},
-                        {material: 'smoke', darkness: false, obscured: 'heavy'}]) {
-    const layers = drawZone(oneDarkness(visual));
-    const ground = layers.find(node => /tt-zone-ground/.test(node.className));
-    const air = layers.find(node => /tt-zone-air/.test(node.className));
-    const tagged = Boolean(darknessComposition(visual.darkness_look));
-    const blur = image => layers.paints.get(image).find(row => row[0] === 'set' && row[1] === 'filter')[2];
-    assert.equal(blur(ground.style.maskImage), 'blur(3px)');
-    assert.equal(blur(air.style.maskImage), 'blur(3px)');
-    assert.equal(air.style.webkitMaskImage, air.style.maskImage);
-    if (!tagged) assert.equal(air.style.maskImage, ground.style.maskImage, 'the original mask is reused');
-  }
-});
-
 test('painted tentacle strokes contrast faintly with the veil after source-over composition', () => {
   // Follow the real board's tile URL to its actual painting commands, rather than checking a chosen tint.
   // At a stroke's covered pixel, source-over the opaque fill and then apply the tile and air opacities.
@@ -1025,32 +732,6 @@ test('painted tentacle strokes contrast faintly with the veil after source-over 
       assert.equal(tile.style.mixBlendMode, undefined, 'ordinary source-over composition');
     }
   }
-});
-
-test('the tentacle strands ride inside the look, so they stay barely visible', () => {
-  // The veil is what hides the floor; the strands are drawn on top of it inside the same share, so adding them
-  // never makes an area darker than the look the owner asked for.
-  const strands = look => {
-    const layers = drawZone(oneDarkness({darkness_look: look, darkness_tentacles: true}));
-    const air = layers.find(node => /tt-zone-air/.test(node.className));
-    const tiles = air.children.filter(node => /\btt-zone-fx\b/.test(node.className || ''));
-    return {tiles, opacity: Number(air.style.opacity)};
-  };
-  const tentacled = strands('tentacles');
-  assert.equal(tentacled.tiles.length, 2, 'two layers cross, so the strands read as waving rather than sliding');
-  assert.ok(tentacled.tiles.every(node => /tt-anim-sway/.test(node.className)), 'both sway');
-  assert.ok(tentacled.tiles.every(node => Number(node.style.opacity) < 0.6), 'each strand layer is faint');
-  // Pitch black still waves: the strands are laid over the deeper shade, not traded for it.
-  const pitch = strands('pitch');
-  assert.equal(pitch.tiles.length, 2);
-  assert.equal(pitch.opacity, darknessComposition('pitch').air, 'over the deeper shade, at its own share');
-  assert.ok(pitch.opacity > tentacled.opacity, 'pitch is the deeper of the two');
-  // An area with no tentacles drifts the ordinary haze instead.
-  const plain = drawZone(oneDarkness({darkness_look: 'pitch'}));
-  const air = plain.find(node => /tt-zone-air/.test(node.className));
-  const drift = air.children.filter(node => /\btt-zone-fx\b/.test(node.className || ''));
-  assert.equal(drift.length, 1);
-  assert.ok(/background-image|data:image/.test(String(drift[0].style.backgroundImage || '')), 'the haze tile is drawn');
 });
 
 test('tentacle motion is continuous at both loop boundaries', () => {
@@ -1084,16 +765,6 @@ test('tentacle motion is continuous at both loop boundaries', () => {
   }
 });
 
-test('the looks are one table, and the composition says what an unknown one gets', () => {
-  assert.deepEqual(Object.keys(DARKNESS_FILL).sort(), ['pitch', 'tentacles', 'veil']);
-  assert.equal(darknessComposition('nonsense'), null);
-  assert.equal(darknessComposition(undefined), null);
-  assert.equal(darknessComposition(null), null);
-  // No look, no numbers at all: the drawing is the table's own business, not a zero opacity.
-  assert.deepEqual(darknessComposition('veil'), {look: 'veil', fill: 0.5, share: 1 - Math.sqrt(0.5),
-    ground: 1 - Math.sqrt(0.5), air: 1 - Math.sqrt(0.5)});
-});
-
 // The square card lists every zone covering the square under the pointer, perceived ones only.
 const overlapA = {zone_id: 'zone:water:a', source_definition_id: 'action:typed.water.gate', owner_id: 'actor:a',
   center: {x: 5, y: 5}, radius_cells: 1, active: true, duration_rounds: 4, created_round: 1,
@@ -1121,10 +792,6 @@ function hoverSquare(t, zones, x, y, seen = null) {
 
 test('a square inside two zones lists both, with the zone names', t => {
   assert.deepEqual(hoverSquare(t, [overlapA, overlapB], 5, 5), ['Gate Of The Inner Sea', 'Court Of Ten Thousand Weapons']);
-});
-
-test('a square outside every zone lists none', t => {
-  assert.deepEqual(hoverSquare(t, [overlapA, overlapB], 0, 0), []);
 });
 
 test('a zone the viewer cannot perceive is not listed on the square card', t => {

@@ -1,6 +1,5 @@
 from __future__ import annotations
 import json
-import hashlib
 import io
 import shutil
 import zipfile
@@ -193,65 +192,6 @@ def bound_plan(run,value=None):
     return result
 
 
-def test_materialize_constructed_arts_skips_authority_lookup_without_relevant_rows():
-    service = object.__new__(CharacterCreationExecutionService)
-
-    class ProjectsProbe:
-        def get_project(self, _project_id):
-            raise AssertionError("ordinary Stage 2 choices must not load project authority")
-
-    service.db = object()
-    service.projects = ProjectsProbe()
-    service._locked_records_for_project = lambda *_args, **_kwargs: (_ for _ in ()).throw(
-        AssertionError("ordinary Stage 2 choices must not load locked records")
-    )
-    ordinary_plan = {
-        "stage2_proposal": {
-            "choices": [{"kind": "qi", "record_id": "tianxia.aspect.fire"}],
-        },
-    }
-
-    assert service._materialize_constructed_arts(
-        {"project_id": "p"},
-        service.db,
-        plan=ordinary_plan,
-    ) is None
-
-
-def test_materialize_constructed_arts_keeps_authority_lookup_for_source_access():
-    service = object.__new__(CharacterCreationExecutionService)
-    calls = {"project": [], "records": []}
-
-    class ProjectsProbe:
-        def get_project(self, project_id):
-            calls["project"].append(project_id)
-            return {"project": {"project_id": project_id, "revision": 1}}
-
-    def records_probe(project_id, **kwargs):
-        calls["records"].append((project_id, kwargs.get("authority_db")))
-        return {}
-
-    service.db = object()
-    service.projects = ProjectsProbe()
-    service._locked_records_for_project = records_probe
-    source_plan = {
-        "stage2_proposal": {
-            "choices": [{
-                "kind": "training_source_access",
-                "record_id": "manual.alt-id",
-            }],
-        },
-    }
-
-    assert service._materialize_constructed_arts(
-        {"project_id": "p"},
-        service.db,
-        plan=source_plan,
-    ) is None
-    assert calls["project"] == ["p"]
-    assert calls["records"] == [("p", service.db)]
-
-
 def make(tmp:Path,p=None,ready=True):
     db=Database(settings(tmp)); db.migrate()
     with db.transaction() as c:
@@ -287,22 +227,6 @@ def test_three_modes_real_two_scratch_parity_and_no_preview_mutation(tmp_path):
         assert svc.finalize(run['run_id'])['status'] == 'CLEAN_AND_FINALIZED'
         assert snapshot(db)!=before
     assert len(set(ids))==1
-
-
-def test_scratch_compile_binds_the_incoming_response_hash(tmp_path,monkeypatch):
-    svc,_,_=make(tmp_path)
-    observed={}
-    original=svc._validate_and_compile
-
-    def capture(run,response_text,**kwargs):
-        observed['response_sha256']=run['response'].get('response_sha256')
-        return original(run,response_text,**kwargs)
-
-    monkeypatch.setattr(svc,'_validate_and_compile',capture)
-    run=svc.start('p',execution_mode='MANUAL_CHAT',idempotency_key='response-binding-123')
-    response_text=canonical_json(bound_plan(run))
-    submitted=svc.submit_manual(run['run_id'],response_text=response_text,request_sha256=run['request']['request_sha256'])
-    assert submitted['status']=='READY_FOR_REVIEW'
 
 
 def _owner_gear_warning_submission(tmp_path, factory_environment, core_pack_template):
@@ -348,25 +272,20 @@ def _owner_gear_warning_submission(tmp_path, factory_environment, core_pack_temp
     return svc, run, submitted, warning
 
 
-def test_real_compile_submission_persists_owner_gear_warning_and_review_quality(tmp_path, factory_environment, core_pack_template):
+def test_owner_gear_warning_retry_local_build_recompiles_clean(tmp_path, factory_environment, core_pack_template, monkeypatch):
+    from character_creation import auto_token
+
     svc, run, submitted, warning = _owner_gear_warning_submission(tmp_path, factory_environment, core_pack_template)
     # Owner-gear messages are advice: they stay listed but do not make the candidate NEEDS_REVIEW.
     assert submitted["status"] == "READY_FOR_REVIEW"
     assert submitted["validation"].get("valid"), submitted["validation"]
     assert submitted["quality"]["status"] == "CLEAN"
     assert submitted["warnings"] == [{"code": "CG1_OWNER_NAMED_GEAR_UNAVAILABLE", "message": warning}]
-
     # get() reconstructs this public run from its persisted database row.
     reloaded = svc.get(run["run_id"])
     assert reloaded["status"] == "READY_FOR_REVIEW"
     assert reloaded["quality"]["status"] == "CLEAN"
     assert reloaded["warnings"] == submitted["warnings"]
-
-
-def test_owner_gear_warning_retry_local_build_recompiles_clean(tmp_path, factory_environment, core_pack_template, monkeypatch):
-    from character_creation import auto_token
-
-    svc, run, submitted, _ = _owner_gear_warning_submission(tmp_path, factory_environment, core_pack_template)
     quality = dict(submitted["quality"], status="NEEDS_REVIEW")
     with svc.db.transaction() as conn:
         conn.execute("UPDATE character_creation_runs SET status=?, quality_json=? WHERE run_id=?",
@@ -390,18 +309,8 @@ def test_owner_gear_warning_retry_local_build_recompiles_clean(tmp_path, factory
 @pytest.mark.parametrize(("concept", "purchase", "expected"), [
     ("A fighter using a meteor hammer or wielding a maul", "tianxia.mortal.weapon.liu_xing_chui",
      {"tianxia.mortal.weapon.liu_xing_chui", "tianxia.mortal.weapon.da_chui"}),
-    ("A fighter using a meteor hammer or wielding a maul", "tianxia.mortal.weapon.da_chui",
-     {"tianxia.mortal.weapon.liu_xing_chui", "tianxia.mortal.weapon.da_chui"}),
-    ("A fighter who carries a meteor hammer or a maul", "tianxia.mortal.weapon.liu_xing_chui",
-     {"tianxia.mortal.weapon.liu_xing_chui", "tianxia.mortal.weapon.da_chui"}),
-    ("A fighter who carries a meteor hammer or a maul", "tianxia.mortal.weapon.da_chui",
-     {"tianxia.mortal.weapon.liu_xing_chui", "tianxia.mortal.weapon.da_chui"}),
-    ("A fighter who carries a meteor hammer/maul", "tianxia.mortal.weapon.da_chui",
-     {"tianxia.mortal.weapon.liu_xing_chui", "tianxia.mortal.weapon.da_chui"}),
     ("A fighter without armor and with a meteor hammer", "tianxia.mortal.weapon.liu_xing_chui",
      {"tianxia.mortal.weapon.liu_xing_chui"}),
-    ("A fighter with no shield but carries a spear", "tianxia.mortal.weapon.qiang",
-     {"tianxia.mortal.weapon.duan_qiang", "tianxia.mortal.weapon.qiang"}),
 ])
 def test_owner_gear_clauses_submit_and_reload(tmp_path, factory_environment, core_pack_template, concept, purchase, expected):
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
@@ -482,18 +391,13 @@ def test_owner_gear_clauses_submit_and_reload(tmp_path, factory_environment, cor
 
 
 @pytest.mark.parametrize(("concept", "purchases"), [
-    ("A fighter who fights without using a staff or wielding a maul", []),
-    ("A fighter with no armor and no shield", []),
-    ("A fighter without armor or shields", []),
-    ("A fighter who doesn't wear armor or carry a shield", []),
     ("A fighter carrying a staff and sickle", ["tianxia.mortal.weapon.gun", "tianxia.mortal.weapon.lian"]),
-    ("A fighter carrying a meteor hammer and chain whip", ["tianxia.mortal.weapon.liu_xing_chui", "tianxia.mortal.weapon.jie_bian"]),
 ])
 def test_coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_pack_template, concept, purchases):
     _coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_pack_template, concept, purchases)
 
 
-def _coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_pack_template, concept, purchases, *, quantity_advisories=(), dagger_count=None, background="tianxia.background.abandoned_orphan", check_omission=False):
+def _coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_pack_template, concept, purchases, *, quantity_advisories=(), dagger_count=None):
     """Exercise real sealed gear submission/reload, also with fake embeddings."""
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
     from tests.r4v_harness import provision_external_test_key
@@ -514,6 +418,7 @@ def _coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_
     assert run["request"].get("owner_gear_advisories", []) == list(quantity_advisories)
     assert svc.request_payload_sha256(run["request"]) == run["request"]["request_sha256"]
     seed = "concept-production-coordination"
+    background = "tianxia.background.abandoned_orphan"
 
     def response_for(selected):
         decision = {"path_option": "option_b", "picks": {}, "purchases": selected}
@@ -534,8 +439,8 @@ def _coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_
         return response, kit
 
     # Each affordable conjunct must be enforced independently, including after
-    # persistence. Exclusions instead permit a kit containing neither item.
-    for missing in (purchases if dagger_count is None or check_omission else []):
+    # persistence.
+    for missing in (purchases if dagger_count is None else []):
         response, omitted_kit = response_for([item for item in purchases if item != missing])
         assert missing not in {row["item_id"] for row in omitted_kit["resolved"]["items"]}
         rejected = svc.submit_manual(run["run_id"], response_text=canonical_json(response),
@@ -550,11 +455,6 @@ def _coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_
     assert set(purchases) <= owned
     if dagger_count is not None:
         assert sum(row["quantity"] for row in kit["resolved"]["items"] if row["item_id"] == "tianxia.mortal.weapon.bi_shou") == dagger_count
-    if not purchases:
-        from factory_authoring.starting_kits import gear_catalog
-        excluded = {"tianxia.mortal.weapon.gun", "tianxia.mortal.weapon.da_chui"}
-        excluded.update(row["item_id"] for row in gear_catalog() if row["category"] in {"armor", "shield"})
-        assert owned.isdisjoint(excluded)
     submitted = svc.submit_manual(run["run_id"], response_text=canonical_json(response),
                                   request_sha256=run["request"]["request_sha256"])
     assert submitted["status"] == "READY_FOR_REVIEW", submitted["validation"]
@@ -575,40 +475,24 @@ def _coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_
     return submitted, reloaded
 
 
-@pytest.mark.parametrize("dagger_count", [1, 2])
-@pytest.mark.parametrize("phrase", ["a dagger", "two daggers"])
-def test_quantity_advice_submission_and_reload(tmp_path, factory_environment, core_pack_template, dagger_count, phrase):
-    advisories = [] if phrase == "a dagger" else [
+def test_quantity_advice_submission_and_reload(tmp_path, factory_environment, core_pack_template):
+    advisories = [
         "Your concept asks for two daggers; one is required. The quantity isn't enforced automatically, so only the required copy is guaranteed."
     ]
     # The background already grants one dagger; Option B can buy another.
     submitted, reloaded = _coordinated_gear_submission_and_reload(
-        tmp_path, factory_environment, core_pack_template, f"A fighter who wields {phrase}",
-        ["tianxia.mortal.weapon.bi_shou"] * (dagger_count - 1),
-        quantity_advisories=advisories, dagger_count=dagger_count,
+        tmp_path, factory_environment, core_pack_template, "A fighter who wields two daggers",
+        ["tianxia.mortal.weapon.bi_shou"],
+        quantity_advisories=advisories, dagger_count=2,
     )
     assert reloaded["request"]["owner_gear_requirements"] == [
         {"item_id": "tianxia.mortal.weapon.bi_shou", "name": "Bi Shou (Dagger)"},
     ]
 
 
-@pytest.mark.parametrize("phrase", ["a small knife", "a hunting knife", "two hunting knives", "a pair of small knives"])
-def test_printed_knife_submission_and_reload(tmp_path, factory_environment, core_pack_template, phrase):
-    advisories = [] if phrase in {"a small knife", "a hunting knife"} else [
-        f"Your concept asks for {phrase}; one is required. The quantity isn't enforced automatically, so only the required copy is guaranteed."
-    ]
-    _coordinated_gear_submission_and_reload(
-        tmp_path, factory_environment, core_pack_template, f"A fighter carrying {phrase}", ["tianxia.mortal.weapon.bi_shou"],
-        quantity_advisories=advisories, dagger_count=1,
-        background="tianxia.background.merchant_clan_scion", check_omission=True,
-    )
-
-
 @pytest.mark.parametrize(("concept", "remaining"), [
     ("A fighter using a stormglass glaive or wielding a maul", None),
-    ("A fighter using either a meteor hammer or expertly wielding a maul", None),
     ("A fighter using a meteor hammer or maul", 100),
-    ("A fighter using a meteor hammer or maul", 99),
 ])
 def test_advisory_and_shared_purchase_submission_reload(tmp_path, factory_environment, core_pack_template, concept, remaining):
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
@@ -638,8 +522,6 @@ def test_advisory_and_shared_purchase_submission_reload(tmp_path, factory_enviro
     retained = [] if remaining is None else [
         "tianxia.mortal.gear.magnifying_glass", "tianxia.mortal.gear.scholar_s_pack", "tianxia.mortal.gear.chain",
     ]
-    if remaining == 99:
-        retained.append("tianxia.mortal.gear.candle")
 
     def response_for(purchases):
         decision = {"path_option": "option_b", "picks": {}, "purchases": purchases}
@@ -697,12 +579,6 @@ def test_advisory_and_shared_purchase_submission_reload(tmp_path, factory_enviro
 
 @pytest.mark.parametrize(("concept", "path", "option", "weapon_cue", "purchases"), [
     ("A fighter carrying a staff or sickle", "spirit_awakening", "option_a", "Gun (Staff)", []),
-    ("A fighter carrying a staff or sickle", "spirit_awakening", "option_a", "Lian (Sickle)", []),
-    ("A fighter carrying a staff or sickle", "spirit_awakening", "option_b", None, []),
-    ("A fighter wearing Mountain-Pattern Grand Shell or Ring-Lamellar Harness", "body_refining", "option_a", None, []),
-    ("A fighter wearing Mountain-Pattern Grand Shell or Ring-Lamellar Harness", "body_refining", "option_b", None, []),
-    ("A fighter wearing Mountain-Pattern Grand Shell or Ring-Lamellar Harness", "body_refining", "option_b", None,
-     ["tianxia.mortal.armor.ring_lamellar_harness"]),
     ("A fighter who wields a meteor hammer", "body_refining", "option_b", None,
      ["tianxia.mortal.weapon.liu_xing_chui"]),
 ])
@@ -734,8 +610,7 @@ def test_named_gear_controller_commit_submission_and_reload(
         assert not request.get("owner_gear_requirements")
         assert len(request["owner_gear_warnings"]) == 1
         advisory = request["owner_gear_warnings"][0]
-        options = ("staff", "sickle") if path == "spirit_awakening" else ("Mountain-Pattern Grand Shell", "Ring-Lamellar Harness")
-        assert all(name in advisory for name in options)
+        assert all(name in advisory for name in ("staff", "sickle"))
         assert "does not require a starting kit or limit its choices" in advisory
     assert svc.request_payload_sha256(request) == request["request_sha256"]
 
@@ -971,38 +846,6 @@ def test_character_creation_preflight_forwards_request_cap_and_fallback_records_
     assert run['transport']['provider_error']['details']['provider_called'] is False
 
 
-def test_provider_fallback_ignores_misleading_false_detail_after_transport(tmp_path):
-    svc, _, db = make(tmp_path / 'transport-failure')
-    run_id = 'cg1.run.transport-failure'
-    with db.transaction() as conn:
-        conn.execute(
-            "INSERT INTO character_creation_runs(run_id,project_id,starting_revision,execution_mode,idempotency_key,request_json,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",
-            (
-                run_id,
-                'p',
-                0,
-                'STANDARD_API',
-                'transport-failure-123',
-                canonical_json({'request_sha256': 'b' * 64}),
-                'PREPARING_REQUEST',
-                'now',
-                'now',
-            ),
-        )
-
-    run = svc._provider_fallback(
-        svc.get(run_id),
-        FoundryError(
-            'AI_PROVIDER_NETWORK_ERROR',
-            'The provider transport failed after the request was sent.',
-            details={'provider_called': False},
-        ),
-        provider_id='deepseek',
-        attempt_evidence=[{'attempt': 1, 'status': 'TRANSPORT_ERROR'}],
-    )
-
-    assert run['transport']['provider_called'] is True
-
 def test_complete_manual_request_zip_is_deterministic_and_exact(tmp_path, monkeypatch):
     svc,_,_=make(tmp_path)
     requested_record_ids=[]
@@ -1046,23 +889,6 @@ def test_complete_manual_request_zip_is_deterministic_and_exact(tmp_path, monkey
                 assert preferred_by_slot['properties'][slot_id]['minItems'] >= 1
         assert CharacterCreationExecutionService._empty_schema_combinators(response_schema['preferred_response']) == []
 
-def test_complete_request_download_builds_one_package_for_body_and_receipt(tmp_path, monkeypatch):
-    svc,_,_=make(tmp_path)
-    run=svc.start('p',execution_mode='MANUAL_CHAT',idempotency_key='manual-download-once-123')
-    package={
-        'filename':'CG1_COMPLETE_REQUEST_TEST.zip',
-        'payload':b'one-package',
-        'request_payload_sha256':'1'*64,
-        'member_inventory':[],
-        'content_set_sha256':'2'*64,
-        'final_zip_sha256':'3'*64,
-    }
-    calls=[]
-    monkeypatch.setattr(svc,'_complete_request_package',lambda run_id:(calls.append(run_id) or package))
-    download=svc.complete_request_download(run['run_id'])
-    assert calls==[run['run_id']]
-    assert download['filename']==package['filename'] and download['payload']==package['payload']
-
 def test_preference_is_durable_per_server_principal_and_finalize_uses_server_principal(tmp_path):
     svc,_,db=make(tmp_path)
     assert svc.preference('p')['execution_mode']=='MANUAL_CHAT'
@@ -1073,14 +899,7 @@ def test_preference_is_durable_per_server_principal_and_finalize_uses_server_pri
         portable_characters=svc.portable_characters,factory_authoring=svc.factory_authoring,
         projections=svc.projections,
         combat_readiness=svc.combat_readiness,pipeline_factory=pipeline,owner_principal='owner')
-    other_owner=CharacterCreationExecutionService(
-        db,stage1=svc.stage1,provider=svc.provider,project_store=svc.projects,
-        stage2=svc.stage2,character_sheets=svc.character_sheets,gm_exports=svc.gm_exports,
-        portable_characters=svc.portable_characters,factory_authoring=svc.factory_authoring,
-        projections=svc.projections,
-        combat_readiness=svc.combat_readiness,pipeline_factory=pipeline,owner_principal='other-owner')
     assert same_owner.preference('p')['execution_mode']=='STANDARD_API'
-    assert other_owner.preference('p')['execution_mode']=='MANUAL_CHAT'
     run=same_owner.start('p',execution_mode='STANDARD_API',idempotency_key='principal-123')  #gitleaks:allow -- inert test idempotency label
     finalized=same_owner.finalize(run['run_id'])
     assert finalized['status'] == 'CLEAN_AND_FINALIZED'

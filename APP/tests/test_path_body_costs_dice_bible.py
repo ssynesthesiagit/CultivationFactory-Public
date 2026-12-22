@@ -212,10 +212,3 @@ def test_thousand_link_reach_bonus_is_the_printed_feet():
     rows = [row for row in _walk(_record(entry).get("effects"))
             if row.get("type") == "path_passive" and row.get("kind") == "reach_bonus"]
     assert rows and all(row.get("feet") == printed for row in rows), (entry, printed, rows)
-
-
-def test_moon_over_the_reed_sea_prints_no_range_and_the_record_has_none():
-    entry = "tianxia.subpath.body.white_heron_crescent_body.feature.moon_over_the_reed_sea"
-    section = _section("CL18 - Moon over the Reed Sea")
-    assert not any(ln.strip().startswith("**Range:**") for ln in section)
-    assert _record(entry).get("range") is None

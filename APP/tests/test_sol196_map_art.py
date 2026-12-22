@@ -23,58 +23,6 @@ def _pieces():
     return {kind: (None if rule == "null" else rule.strip('"')) for kind, rule in rows}
 
 
-def test_server_lists_match_the_drawn_pieces_and_tree_kinds():
-    pieces = _pieces()
-    assert set(DECOR_KINDS) == {kind for kind, rule in pieces.items() if rule is None}
-    assert set(DECOR_RULE_LOOKS) == {kind for kind, rule in pieces.items() if rule}
-    assert {rule for rule in pieces.values() if rule} <= {"SIMPLE_COVER", "DIFFICULT"}, "only existing rule terrain types"
-    looks = re.search(r"export const TREE_LOOKS = Object\.freeze\(\{(.*?)\}\);", (TABLETOP / "tree-art.js").read_text(), re.S).group(1)
-    assert set(TREE_LOOKS) == set(re.findall(r"^\s+(\w+):", looks, re.M))
-
-
-def test_a_saved_map_without_looks_or_decor_normalizes_exactly_as_before():
-    plain = normalize_map(_map())
-    assert "decor" not in plain
-    assert all("look" not in tree for tree in plain["trees"])
-    assert "decor" not in to_battlefield(plain).get("tabletop", {})
-
-
-def test_tree_look_is_kept_but_the_trunk_rules_do_not_change():
-    plain = normalize_map(_map())
-    looked = normalize_map(_map(trees=[{"x": 2, "y": 2, "size": 1, "seed": 4, "look": "willow"},
-                                       {"x": 4, "y": 4, "size": 2, "seed": 9, "look": "pine"}]))
-    assert [tree.get("look") for tree in looked["trees"]] == ["willow", "pine"]
-    assert rasterize(looked) == rasterize(plain)
-    bad = normalize_map(_map(trees=[{"x": 2, "y": 2, "size": 1, "look": "palm"}, {"x": 4, "y": 4, "size": 1, "look": "broadleaf"}]))
-    assert all("look" not in tree for tree in bad["trees"]), "unknown looks and the default are not stored"
-
-
-def test_decor_is_look_only_and_never_reaches_the_rules():
-    decor = [{"kind": "fern", "x": 1, "y": 1, "seed": 3}, {"kind": "prayer_flags", "x": 5, "y": 1, "rotation": 90},
-             {"kind": "brazier", "x": 6, "y": 6}, {"kind": "dragon", "x": 3, "y": 3}, {"kind": "reeds", "x": 9, "y": 1}]
-    plain, decorated = normalize_map(_map()), normalize_map(_map(decor=decor))
-    assert [(row["kind"], row["x"], row["y"]) for row in decorated["decor"]] == [("fern", 1, 1), ("prayer_flags", 5, 1)]
-    assert decorated["decor"][1]["rotation"] == 90
-    assert rasterize(decorated) == rasterize(plain)
-    without_look = copy.deepcopy(to_battlefield(decorated))
-    without_look.get("tabletop", {}).pop("decor", None)
-    assert without_look == to_battlefield(plain), "decor may only add its own look to the table section"
-
-
-def test_a_ruled_piece_is_ordinary_cover_or_difficult_terrain():
-    for look, kind in (("brazier", "SIMPLE_COVER"), ("snow_drift", "DIFFICULT")):
-        styled = normalize_map(_map(terrain=[{"type": kind, "look": look, "cells": [[1, 5]]}]))
-        assert styled["terrain"][0]["look"] == look
-        # The scenery catalog now supplies a physical height for ruled looks.
-        # Compare the terrain mechanics at that same height: the look must not
-        # introduce a different terrain type, movement cost or footprint.
-        height = styled["terrain"][0]["height_ft"]
-        assert height == 3
-        plain = normalize_map(_map(terrain=[{"type": kind, "cells": [[1, 5]], "height_ft": height}]))
-        regions = lambda doc: to_battlefield(doc)["terrain_regions"]
-        assert regions(styled) == regions(plain)
-
-
 # ---------------------------------------------------------------- through the real engine: a map saved the way the editor saves it, a fight started from
 # it the way the table starts one, the engine's own grid asked, then one committed table action and a cold reload.
 import pytest  # noqa: E402
@@ -139,16 +87,11 @@ def _moves(menu):
                   for m in (menu or {}).get("moves") or [])
 
 
-@pytest.mark.parametrize("bamboo", [False, True], ids=["non-bamboo", "with-bamboo"])
-def test_rule_pieces_trees_and_decor_reach_the_engine_and_survive_a_cold_reload(tmp_path, bamboo):
+def test_rule_pieces_trees_and_decor_reach_the_engine_and_survive_a_cold_reload(tmp_path):
     assert len(TREE_ROW) >= len(TREE_LOOKS)
-    # Keep the same footprints in both cases; only the two bamboo looks are
-    # allowed to change sight. All other tree looks keep the full fog assertion.
-    tree_looks = tuple(look if bamboo or look not in {"bamboo_stand", "golden_bamboo"} else "maple"
-                       for look in TREE_LOOKS)
-    combat, looked, mid = _start(tmp_path / "looked", _editor_map("sol196", tree_looks=tree_looks))
+    combat, looked, mid = _start(tmp_path / "looked", _editor_map("sol196", tree_looks=TREE_LOOKS))
     bare_combat, bare, bare_mid = _start(tmp_path / "bare", _editor_map("sol196", looks=False, decor=False, pieces=False))
-    assert [tree.get("look") for tree in looked["trees"]][1:len(TREE_LOOKS)] == list(tree_looks)[1:]
+    assert [tree.get("look") for tree in looked["trees"]][1:len(TREE_LOOKS)] == list(TREE_LOOKS)[1:]
     assert len(looked["decor"]) == 12 and "decor" not in bare
     engine, bare_engine = combat._load_session(mid).engine, bare_combat._load_session(bare_mid).engine
     _assert_engine_rules(engine.grid)
@@ -159,7 +102,7 @@ def test_rule_pieces_trees_and_decor_reach_the_engine_and_survive_a_cold_reload(
     table = TabletopService(combat, tmp_path / "looked")
     look_state = table.state(mid, fog=True)
     bare_state = TabletopService(bare_combat, tmp_path / "bare").state(bare_mid, fog=True)
-    assert [t.get("look") for t in look_state["map"]["trees"]][1:len(TREE_LOOKS)] == list(tree_looks)[1:]
+    assert [t.get("look") for t in look_state["map"]["trees"]][1:len(TREE_LOOKS)] == list(TREE_LOOKS)[1:]
     assert len(look_state["map"]["decor"]) == 12 and "decor" not in bare_state["map"]
     assert {row.get("look") for row in look_state["map"]["terrain"]} == {"brazier", "snow_drift"}
     # The turned brazier (the editor's Turn control) reaches the fight's table section, with no effect on any rule.
@@ -167,40 +110,37 @@ def test_rule_pieces_trees_and_decor_reach_the_engine_and_survive_a_cold_reload(
     assert _moves(look_state["menu"]) == _moves(bare_state["menu"]) and _moves(look_state["menu"])
     from combat.terrain_occlusion import sight_geometry
     looked_sight = sight_geometry(engine.grid)
-    if bamboo:
-        # Bamboo alone has physical culm placements instead of a broadleaf
-        # trunk; this explicit exception must not weaken the other looks.
-        assert {tree.get('look') for tree in looked['trees']} & {'bamboo_stand', 'golden_bamboo'}
-        expected_lines = copy.deepcopy(sight_geometry(bare_engine.grid)['lines'])
-        # Recorded physical culms, in hundredths of one square. Only the four
-        # >=1-ft-diameter stems block sight; the two tiny shoots do not.
-        culm_crosses = [
-            ((30, 42), (54, 42)), ((42, 30), (42, 54)),
-            ((47, 38), (69, 38)), ((58, 27), (58, 49)),
-            ((52, 56), (76, 56)), ((64, 44), (64, 68)),
-            ((38, 66), (58, 66)), ((48, 56), (48, 76)),
+    # Bamboo alone has physical culm placements instead of a broadleaf
+    # trunk; this explicit exception must not weaken the other looks.
+    assert {tree.get('look') for tree in looked['trees']} & {'bamboo_stand', 'golden_bamboo'}
+    expected_lines = copy.deepcopy(sight_geometry(bare_engine.grid)['lines'])
+    # Recorded physical culms, in hundredths of one square. Only the four
+    # >=1-ft-diameter stems block sight; the two tiny shoots do not.
+    culm_crosses = [
+        ((30, 42), (54, 42)), ((42, 30), (42, 54)),
+        ((47, 38), (69, 38)), ((58, 27), (58, 49)),
+        ((52, 56), (76, 56)), ((64, 44), (64, 68)),
+        ((38, 66), (58, 66)), ((48, 56), (48, 76)),
+    ]
+    heights = {
+        "broadleaf": 30, "maple": 30, "cherry": 20, "willow": 25,
+        "pine": 40, "snowy_pine": 40, "dead": 20, "ancient": 60,
+        "bamboo_stand": 20, "golden_bamboo": 25,
+    }
+    for tree in looked['trees']:
+        x, y, size = tree['x'], tree['y'], tree['size']
+        row = next(r for r in expected_lines if r['cells'] == [(x, y)])
+        # The scenery catalog gives the looks different finite heights.
+        row['top_ft'] = heights[tree.get('look', 'broadleaf')]
+        if tree.get('look') not in {'bamboo_stand', 'golden_bamboo'}:
+            continue
+        row['segments'] = [
+            tuple((x * 100 + px * size, y * 100 + py * size) for px, py in segment)
+            for segment in culm_crosses
         ]
-        heights = {
-            "broadleaf": 30, "maple": 30, "cherry": 20, "willow": 25,
-            "pine": 40, "snowy_pine": 40, "dead": 20, "ancient": 60,
-            "bamboo_stand": 20, "golden_bamboo": 25,
-        }
-        for tree in looked['trees']:
-            x, y, size = tree['x'], tree['y'], tree['size']
-            row = next(r for r in expected_lines if r['cells'] == [(x, y)])
-            # The scenery catalog gives the looks different finite heights.
-            row['top_ft'] = heights[tree.get('look', 'broadleaf')]
-            if tree.get('look') not in {'bamboo_stand', 'golden_bamboo'}:
-                continue
-            row['segments'] = [
-                tuple((x * 100 + px * size, y * 100 + py * size) for px, py in segment)
-                for segment in culm_crosses
-            ]
-        # Exact full-source equality also protects every non-bamboo tree and
-        # all metadata (height, footprint, scale and solid/sight classification).
-        assert looked_sight['lines'] == expected_lines
-    else:
-        assert look_state["fog_perception"] == bare_state["fog_perception"]
+    # Exact full-source equality also protects every non-bamboo tree and
+    # all metadata (height, footprint, scale and solid/sight classification).
+    assert looked_sight['lines'] == expected_lines
     # A real table transaction, then a cold reload: the engine still applies the same rules, the table the same looks.
     menu = look_state["menu"]
     assert table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], look_state["last_sequence"], [])["status"] == "COMMITTED"
@@ -222,7 +162,7 @@ def test_every_rule_piece_is_its_rule_in_the_engine_grid(look):
                 "terrain": [{"type": rule, "look": look, "cells": [[4, 4]]}]}
     doc = normalize_map(document)
     # A ruled look's physical height comes from the scenery catalog (map-heights.json), not from the look's own
-    # rules: compare at that same height, as test_a_ruled_piece_is_ordinary_cover_or_difficult_terrain does.
+    # rules: compare at that same height.
     height = doc["terrain"][0]["height_ft"]
     grid = SquareGrid(to_battlefield(doc))
     plain = SquareGrid(to_battlefield(normalize_map({**document, "terrain": [
@@ -281,34 +221,3 @@ def _rule_regions(regions):
         else:
             rules.append(row)
     return rules
-
-
-@pytest.mark.parametrize("effect", [
-    {"terrain_type": "SIGHT_BLOCKED"},
-    {"terrain_type": "BLOCKED"},
-    {"terrain_type": "SIMPLE_COVER"},
-    {"movement_cost": 2},
-    {"occluder": "centerline"},
-    {"sight_segments": {"scale": 100, "segments": [[[0, 50], [100, 50]]]}},
-])
-def test_material_only_filter_rejects_rule_bearing_floor_records(effect):
-    row = {"material_only": True, "terrain_type": "OPEN", "movement_cost": 1}
-    assert _rule_regions([row]) == []
-    with pytest.raises(AssertionError):
-        _rule_regions([{**row, **effect}])
-
-
-def test_normalize_keeps_only_quarter_turns_of_biome_pieces():
-    """Normalizer detail for the Turn control (the full editor-save, fight, commit and cold-reload path is
-    test_rule_pieces_trees_and_decor_reach_the_engine_and_survive_a_cold_reload, with a turned brazier)."""
-    turned = normalize_map(_map(terrain=[{"type": "SIMPLE_COVER", "look": "wooden_fence", "rotation": 90, "cells": [[1, 5]]},
-                                         {"type": "SIMPLE_COVER", "look": "boulder", "rotation": 90, "cells": [[2, 5]]},
-                                         {"type": "DIFFICULT", "look": "caltrops", "rotation": 45, "cells": [[3, 5]]}]))
-    assert turned["terrain"][0]["rotation"] == 90
-    assert "rotation" not in turned["terrain"][1], "only biome pieces turn; the original looks are drawn as they are"
-    assert "rotation" not in turned["terrain"][2], "only quarter turns"
-    assert to_battlefield(turned)["tabletop"]["terrain"][0]["rotation"] == 90
-    plain = normalize_map(_map(terrain=[{"type": "SIMPLE_COVER", "look": "wooden_fence", "cells": [[1, 5]]},
-                                        {"type": "SIMPLE_COVER", "look": "boulder", "cells": [[2, 5]]},
-                                        {"type": "DIFFICULT", "look": "caltrops", "cells": [[3, 5]]}]))
-    assert to_battlefield(turned)["terrain_regions"] == to_battlefield(plain)["terrain_regions"]

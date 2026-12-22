@@ -134,18 +134,6 @@ test("after both attacks of the Attack action, every rest row is greyed with the
   assert.doesNotMatch(bonus.dataset.tip, /Not available/);
 });
 
-test("after one of two attacks the rest row stays usable", () => {
-  const ui = harness({legal: [IRON, REST], reasons: {}});
-  ui.applyLegal();
-  const rest = ui.rows[1];
-  assert.equal(rest.classList.contains("is-legal"), true);
-  assert.equal(rest.classList.contains("is-illegal"), false);
-  assert.equal(rest.getAttribute("aria-description"), null);
-  assert.doesNotMatch(rest.dataset.tip, /Not available/);
-  const card = rest.tipCard(new Element("doc"), {});
-  assert.equal(card.children.some(child => child.className === "tip-unavailable"), false);
-});
-
 test("the reason clears when the table says the row is usable again", () => {
   const ui = harness({legal: [IRON], reasons: {[REST]: REASON}});
   ui.applyLegal();

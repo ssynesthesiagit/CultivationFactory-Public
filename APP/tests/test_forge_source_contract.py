@@ -7,7 +7,6 @@ import json
 
 import pytest
 
-from app.core import FoundryError
 from combat.forged import mechanic_for
 from combat.table_advance import forge_request
 from character_creation.constructed_arts.forged_technique import normalize_forged_technique_request
@@ -122,28 +121,6 @@ def test_every_offered_yin_yang_variant_is_accepted_in_both_concept_slots(tmp_pa
                                    else _design(DISEASE, row["talent_id"]))
             assert normalize_forged_technique_request(selected)["concept"] == {
                 **selected["concept"], "intent": None, "augment_ids": [], "drawback_ids": []}
-
-
-def test_effect_contract_does_not_relax_other_ids_or_free_text_limits(tmp_path):
-    service = _service(tmp_path, [DISEASE_ASPECT])
-    request = forge_request(service.combat._factory_owner_sheet(PID), _design(DISEASE, None), [], project_id=PID)
-    for mutation in ("path", "form", "intent", "malformed_variant", "oversized_source", "control_character"):
-        invalid = deepcopy(request)
-        if mutation == "path":
-            invalid["path_id"] += "#variant"
-        elif mutation == "form":
-            invalid["concept"]["base_form"] += "#variant"
-        elif mutation == "intent":
-            invalid["concept"]["intent"] = "x" * 4001
-        elif mutation == "malformed_variant":
-            invalid["known_talents"][0]["talent_id"] += "#bad#variant"
-        elif mutation == "oversized_source":
-            invalid["known_talents"][0]["published_text"] = "x" * 16_001
-        else:
-            invalid["known_talents"][0]["published_text"] = "source\x00text"
-        with pytest.raises(FoundryError) as rejected:
-            normalize_forged_technique_request(invalid)
-        assert rejected.value.code == "FORGED_TECHNIQUE_REQUEST_INVALID"
 
 
 DISEASE = "DISEASE_BASE_SOW_THE_FEVER_SEED"

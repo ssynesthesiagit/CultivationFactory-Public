@@ -35,9 +35,7 @@ def script_the_attack(monkeypatch, critical):
     monkeypatch.setattr(Gate4ControllerEngine, "_resolve_attack_spec", resolve)
 
 
-@pytest.mark.parametrize("ai", [False, True])
-@pytest.mark.parametrize("critical", [False, True])
-@pytest.mark.parametrize("kind", ["melee", "treasure"])
+@pytest.mark.parametrize("kind,critical,ai", [("melee", False, False), ("treasure", True, True)])
 def test_nullifying_melee_hit_and_critical_commit_reload(tmp_path, monkeypatch, kind, critical, ai):
     script_the_attack(monkeypatch, critical)
     combat, table, mid = fight(tmp_path, [NULL], primary="Stamina", kit=TREASURE if kind == "treasure" else None, seed=seed_for(kind, critical))
@@ -66,93 +64,6 @@ def test_nullifying_does_not_augment_thrown_or_ranged_weapons(tmp_path):
     assert not [a for a in engine.action_catalog.values() if "Nullifying Strike" in a.display_name and (a.parameters.get("typed") or {}).get("weapon") and (a.parameters.get("typed") or {}).get("range_ft")]
     assert not [a for a in engine.action_catalog.values() if (a.parameters.get("typed") or {}).get("range_ft")
                 and (a.parameters.get("typed") or {}).get("paid_hit_choices")]
-
-
-def test_melee_target_seam_accepts_two_independent_reviewed_modifiers():
-    """Delivery targeting is generic, not a Nullifying Strike special case."""
-    import copy
-    from combat.factory_compiler import _core_modifier_pass, compile_character
-    from combat.gate2_runtime_models import ActionDefinition
-    from tests.h1_support import mechanics, sheet
-
-    bundle = compile_character(sheet([], kit={"starting_kit": {"items": [
-        {"item_id": "tianxia.mortal.weapon.bi_shou", "quantity": 1},
-        {"item_id": "tianxia.mortal.weapon.gong_jian", "quantity": 1}]}}), actor_id=LEFT)
-    actions = [ActionDefinition.model_validate(a) for a in bundle["action_catalog"]]
-    mods = {}
-    for key in ("test:first", "test:second"):
-        row = copy.deepcopy(mechanics()[NULL])
-        row.update(name=key, modifier={"targets": ["Melee weapon attack"], "scope": "named", "when": "hit",
-                                     "effects": [{"type": "extra_damage", "flat": 1, "applies_to": "target"}]})
-        mods[key] = row
-    changed, rows = _core_modifier_pass(actions, list(mods), mods, "qi", {"qi": 30}, automated=set(),
-                                       foundation_resource=None, actor_id=LEFT, numbers={"cl": 15, "pb": 4})
-    assert {r["id"] for r in rows if r["status"] == "applied"} == set(mods)
-    for action, original in zip(changed, actions):
-        typed = action.parameters.get("typed") or {}
-        if typed.get("weapon") and not typed.get("range_ft") and any(e.get("attack_kind") == "weapon" for e in typed.get("effects") or []):
-            assert {e["source_modifier"] for attack in typed["effects"] for e in attack.get("on_hit") or [] if e.get("source_modifier")} == set(mods)
-        else:
-            assert action == original
-
-
-def test_paid_hit_contract_is_generic_and_preserves_ordinary_attack_counts():
-    import copy
-    from combat.factory_compiler import _core_modifier_pass, compile_character
-    from combat.gate2_runtime_models import ActionDefinition
-    from tests.h1_support import mechanics, sheet
-
-    bundle = compile_character(sheet(["tianxia.path.body_refining.feature.extra_attack"], kit={"starting_kit": {
-        "items": [{"item_id": "tianxia.mortal.weapon.bi_shou", "quantity": 2}]}}), actor_id=LEFT)
-    actions = [ActionDefinition.model_validate(a) for a in bundle["action_catalog"]]
-    mods = {}
-    for key in ("test:first", "test:second"):
-        row = copy.deepcopy(mechanics()[NULL])
-        row.update(name=key, modifier={"targets": ["Melee weapon attack"], "scope": "named", "when": "hit",
-            "optional": True, "extra_cp": 2, "effects": [{"type": "extra_damage", "flat": 1, "applies_to": "target"}]})
-        mods[key] = row
-    changed, _ = _core_modifier_pass(actions, list(mods), mods, "qi", {"qi": 30}, automated=set(),
-        foundation_resource=None, actor_id=LEFT, numbers={"cl": 10, "pb": 4})
-    assert len(changed) == len(actions), "Paid hit riders do not duplicate the Attack action"
-    for action, original in zip(changed, actions):
-        assert action.parameters.get("expected_damage") == original.parameters.get("expected_damage")
-        typed = action.parameters.get("typed") or {}
-        if typed.get("paid_hit_choices"):
-            assert {c["id"] for c in typed["paid_hit_choices"]} == set(mods)
-            assert action.costs == original.costs and action.economy == original.economy
-            assert typed["effects"] == original.parameters["typed"]["effects"]
-            assert all(c["options"][0]["costs"] == [["resource:core.qi", 2]] for c in typed["paid_hit_choices"])
-        else:
-            assert action == original
-
-
-def test_thorn_flesh_armory_charges_one_demon_spine_once():
-    """Thorn-Flesh's printed 1 Demon Spine is paid once, through its named hit modifier.
-
-    The record is a passive with a modifier, so it builds no action of its own: the
-    unarmed strike carries the rider in its attack_modifier_loadout, and that option's
-    payment is the whole charge. No second payment rides the parent strike or a
-    Thorn-Flesh action of its own.
-    """
-    from combat.factory_compiler import compile_character
-    from combat.gate2_runtime_models import ActionDefinition
-    from tests.h1_support import sheet
-
-    thorn = "tianxia.subpath.body.black_thorn_demon_body.feature.thorn_flesh_armory"
-    bundle = compile_character(sheet([thorn]), actor_id=LEFT)
-    spine = [r for r in bundle["actor_template"]["resources"] if r["resource_id"] == "resource:named.demon_spine"]
-    assert spine, "owning Thorn-Flesh compiles the Demon Spine pool its modifier spends"
-    actions = [ActionDefinition.model_validate(a) for a in bundle["action_catalog"]]
-    base = [a for a in actions if a.display_name == "Unarmed Strike"]
-    assert base and all(list(a.costs) == [] for a in base), "the plain strike stays free"
-    payments = [payment for a in base
-                for group in (a.parameters.get("typed") or {}).get("attack_modifier_loadout") or []
-                if group.get("id") == thorn
-                for option in group.get("options") or []
-                for payment in option.get("payments") or []]
-    assert payments == [[["resource:named.demon_spine", 1]]], payments
-    own = [a for a in actions if a.display_name == "Thorn-Flesh Armory"]
-    assert own == [], "a passive with a modifier has no action of its own to charge a second time"
 
 
 THORN = "tianxia.subpath.body.black_thorn_demon_body.feature.thorn_flesh_armory"

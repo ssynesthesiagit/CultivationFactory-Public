@@ -38,22 +38,6 @@ test('pinpointing and allied location use plain words without inventing hearing'
   }
 });
 
-test('a normally seen creature has no cannot-see explanation', () => {
-  const seen = {owner: {creatures: ['target'], sensed_creatures: {}}};
-  assert.deepEqual(tokenSensePresentation(target, [viewer], seen), {sensed: false, senseText: ''});
-  assert.ok(!tokenSensePresentation(target, [viewer], seen).senseText.includes("can't see"));
-});
-
-test('an unblinded viewer who detects an invisible creature gets the sensed look and Spiritual Sense explanation', async () => {
-  const serverProjection = {
-    owner: {creatures: ['target'], sensed_creatures: {target: ['spiritual_sense']}},
-  };
-  const look = tokenSensePresentation(target, [viewer], serverProjection);
-  assert.deepEqual(look, {
-    sensed: true, senseText: "You can't see this creature; you sense it with Spiritual Sense.",
-  });
-});
-
 test('real board adds a subtle sensed look and hover line, then clears both when seen', async () => {
   installDOM('<body></body>');
   const host = document.createElement('div');

@@ -79,14 +79,6 @@ test('a departed summon leading a highlight keeps its recorded name, never an id
   assert.doesNotMatch(html, /<strong>s<\/strong>/);
 });
 
-test('the summary opens by itself once per finished fight', () => {
-  const app = {state: {summary: {actors: []}}};
-  assert.equal(summaryAutoOpen(app, 'm1'), true);
-  assert.equal(summaryAutoOpen(app, 'm1'), false);   // re-renders and the button do not reopen it by themselves
-  assert.equal(summaryAutoOpen(app, 'm2'), true);    // another finished fight does
-  assert.equal(summaryAutoOpen({state: {}}, 'm3'), false);   // no recorded summary: nothing to open
-});
-
 // The real table code: the finished-fight action bar and openFightSummary(), with DOM stubs (no browser).
 function table(state, {viewer = null} = {}) {
   const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');

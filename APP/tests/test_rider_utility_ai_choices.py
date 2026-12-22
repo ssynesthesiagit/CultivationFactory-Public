@@ -27,12 +27,10 @@ from __future__ import annotations
 import pytest
 
 from combat import factory_compiler as compiler
-from combat.gate3_reducer import canonical_state_sha256
 from combat.gate4_context import build_decision_context
 from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate4_policy import PolicyLibrary
-from combat.gate5_service import CombatService
 from tests.h1_support import ROOT, sheet
 from tests.generic_reactions_support import foe_bundle
 
@@ -43,14 +41,10 @@ FOE = "actor:factory.foe"
 #: The two candidates are the same attack with the same average damage, so only the
 #: published hint separates them.
 POISON_MIDS = ["tianxia.talent.poison.bitter_trace"]
-#: A printed "Regain Martial Focus" action: a refill whose pool the compiler cannot read.
-REFILL_MIDS = ["tianxia.talent.beastmastery.focusing_connection_bonus_action"]
 #: A talisman crafter. "Binding Talisman" deals no damage: a failed save Restrains, a made
 #: save cuts Speed by 10 feet, so the published hint is all that puts it above a punch.
 BINDING_MIDS = ["tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae"]
 BINDING = "#binding_talisman"
-#: The three printed control actions every fighter owns, in the order they are listed here.
-LINE = ("unarmed.grapple", "unarmed.shove_prone", "unarmed.shove_push")
 
 
 def _bundle(mids, *, hints: bool = True, cl: int = 12):
@@ -67,11 +61,6 @@ def _bundle(mids, *, hints: bool = True, cl: int = 12):
         return compiler.compile_character(sheet(mids, cl=cl), actor_id=ME)
     finally:
         compiler._with_rider_utility = saved
-
-
-def _hints(mids, *, cl: int = 12) -> dict:
-    return {row["source_definition_id"]: (row.get("parameters") or {}).get("rider_utility")
-            for row in _bundle(mids, hints=False, cl=cl)["action_catalog"]}
 
 
 def _duel(bundle, *, seed: str = "PRO16F2-DUEL"):
@@ -144,59 +133,6 @@ def test_the_published_hint_is_the_ability_the_controller_takes_and_it_lands():
     assert any("restrained" in name for name in held), held
 
 
-def test_the_published_hint_reorders_the_real_abilities_the_ai_chooses_between():
-    """Real characters, real candidates, the controller's own ordering and its choice.
-
-    Unarmed Grapple, Shove: Prone and Shove: Push are three printed control actions.
-    The published hint is what puts the grapple first and the prone shove second;
-    compiled without the hint all three are worth the same, so their order is the
-    engine's own. The state is one where a stocked control action outranks all three
-    either way, and the controller takes it either way: the hint reorders real
-    abilities, and this state is not where it changes what the AI does. The decision it
-    does change is above."""
-    def line(table):
-        return {name: table[next(item for item in table if name in item)] for name in LINE}
-
-    _choice, context, picked = _decide(_duel(_bundle(REFILL_MIDS)))
-    quiet_choice, quiet, quiet_picked = _decide(_duel(_bundle(REFILL_MIDS, hints=False)))
-    hinted = {row.source_definition_id: row.metadata.get("rider_utility") for row in context.legal_candidates}
-    unvalued = {row.source_definition_id: row.metadata.get("rider_utility") for row in quiet.legal_candidates}
-    with_hints, without = line(hinted), line(unvalued)
-    assert [with_hints[name] for name in LINE] == [2, 1, None]
-    assert [without[name] for name in LINE] == [None, None, None]
-    scores, quiet_scores = _scores(context), _scores(quiet)
-    assert [scores[next(k for k in scores if name in k)][0] for name in LINE] == [36.0, 26.0, 16.0]
-    assert [quiet_scores[next(k for k in quiet_scores if name in k)][0] for name in LINE] == [16.0, 16.0, 16.0], (
-        "without the published hint the three control actions are worth the same, so their order "
-        "is the engine's own and not this publisher's")
-    assert picked.source_definition_id == quiet_picked.source_definition_id, (
-        "this state's choice is made by something else; the pairing above is a ranking claim only")
-    assert max(scores.values(), key=lambda item: item[0])[0] > 36.0
-
-
-def test_only_the_published_hints_differ_between_the_two_compilations():
-    """The paired trace for every decision above, byte for byte.
-
-    The two catalogs are the same compiled character; the only difference anywhere is
-    the integer the estimator published on some actions. The pre-existing reliable
-    replacement value is in both, because it is not this publisher's to set."""
-    with_hints = {row["source_definition_id"]: row for row in _bundle(POISON_MIDS)["action_catalog"]}
-    without = {row["source_definition_id"]: row for row in _bundle(POISON_MIDS, hints=False)["action_catalog"]}
-    assert set(with_hints) == set(without)
-    published = []
-    for source, row in with_hints.items():
-        mine, other = dict(row["parameters"]), dict(without[source]["parameters"])
-        mine_hint, other_hint = mine.pop("rider_utility", None), other.pop("rider_utility", None)
-        assert mine == other, f"{source} differs in more than its published hint"
-        assert {key: value for key, value in row.items() if key != "parameters"} == \
-               {key: value for key, value in without[source].items() if key != "parameters"}
-        if mine_hint != other_hint:
-            published.append((source, mine_hint))
-    assert published, "the fixture must publish at least one hint"
-    for source, hint in published:
-        assert isinstance(hint, int) and hint > 0, f"{source} published {hint!r}"
-
-
 def test_the_reliable_replacement_floor_survives_its_own_execution():
     """Bitter Trace guarantees its mark; ordinary Deliver the Dose still needs a failed save."""
     engine = _duel(_bundle(POISON_MIDS))
@@ -244,108 +180,3 @@ def test_the_reliable_replacement_floor_survives_its_own_execution():
         assert len(saves) == 1 and saves[0].payload['success'] == success
         marked = any('dose_mark' in row.condition_id for row in base.state.actors[FOE].conditions.values())
         assert marked == (not success)
-
-
-def test_a_newly_published_hint_drives_a_saved_fight_through_a_commit_and_a_reopen(tmp_path):
-    """Continuation at the service: the fight is really saved, dropped and reopened.
-
-    The talisman crafter really takes the ability this publisher promoted, and that ability's
-    hint is one the pre-publisher compilation does not carry, so the decision this fight
-    made is one the published hint made."""
-    combat = CombatService(ROOT, tmp_path)
-    left, right = ME, "actor:factory.pro16f2-foe"
-    bundles = [compiler.compile_character(sheet(BINDING_MIDS, cl=12), actor_id=left),
-               compiler.compile_character(sheet([], cl=12), actor_id=right)]
-    match = combat._finish_factory_match(
-        bundles, [left, right], {left: "team:a", right: "team:b"},
-        {left: {"x": 3, "y": 6}, right: {"x": 4, "y": 6}},
-        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [left], [right],
-        control_modes={left: "LOCAL_AUTO", right: "LOCAL_AUTO"},
-        match_seed="PRO16F2-CONTINUATION", display_name="PRO16f2 continuation",
-        maximum_rounds=20)["match_id"]
-
-    def play(root, steps, *, stop_after_promoted=False):
-        session = CombatService(ROOT, root)._load_session(match)
-        controller, policies = LocalDeterministicController(), PolicyLibrary(ROOT)
-        taken = []
-        for _ in range(steps):
-            if session.engine.state.terminal_result is not None:
-                break
-            policy, _p = policies.for_actor(session.engine.state.current_actor_id)
-            choice = controller.choose_primary_action(build_decision_context(session.engine, policy, for_ai=True))
-            row = next(item for item in session.engine.legal_candidates()
-                       if item.candidate_id == choice.intent.candidate_id)
-            taken.append((row.source_definition_id, row.metadata.get("rider_utility")))
-            session.execute_controller_choice(choice, controller=controller, policy_library=policies)
-            if stop_after_promoted and BINDING in row.source_definition_id and row.metadata.get("rider_utility"):
-                break
-        return session, taken
-
-    # Cut after the promoted ability's real commit, not after an assumed
-    # number of menu choices. An AI that no longer paces can finish this
-    # fixture before choice 16; that would test reopening a
-    # completed fight, rather than the continuation this test promises.
-    session, taken = play(tmp_path, 16, stop_after_promoted=True)
-    assert session.engine.state.terminal_result is None, "the continuation cut must be inside the fight"
-    assert taken, "the saved fight must actually reach AI decisions"
-    promoted = [(source, hint) for source, hint in taken
-                if BINDING in source and hint]
-    assert promoted, (
-        f"the ability this publisher promoted must be one the AI really takes in a saved fight; "
-        f"it took {taken}")
-    unvalued = _hints(BINDING_MIDS)
-    fresh = [(source, hint) for source, hint in taken
-             if hint and unvalued.get(source) != hint]
-    assert fresh, (
-        f"a real AI decision in a saved fight must carry a value this publisher produced; it "
-        f"took {taken}, and the pre-publisher compilation of the same sheet published {unvalued}")
-    assert canonical_state_sha256(session.engine.state) == canonical_state_sha256(
-        CombatService(ROOT, tmp_path)._load_session(match).engine.state)
-
-    reopened = CombatService(ROOT, tmp_path)._load_session(match)
-    assert reopened.verify()["status"] == reopened.mechanical.replay()["status"] == "PASS"
-    session, more = play(tmp_path, 16)
-    assert more, "the reopened fight must go on making decisions"
-    assert len(session.engine.events) > len(reopened.engine.events)
-    assert CombatService(ROOT, tmp_path)._load_session(match).verify()["status"] == "PASS"
-
-
-# Removed (MAINREDMUSE2): test_a_refill_earns_no_credit_at_any_pool_level_and_is_not_chosen.
-# Its fixture ability's effect handler (beastmastery_focusing_connection) lived in the
-# stripped add-on (reference/addons/combat/ext/beastmastery_tamer.py), so no
-# FOCUSING_CONNECTION candidate exists on main. The refill-earns-nothing rule itself
-# remains covered at estimator level by tests/test_rider_value.py
-# (test_a_refill_alone_never_makes_an_activation_look_useful).
-def test_both_branches_of_one_save_reach_the_controller():
-    """Review finding 2, at the controller: one action, two exclusive outcomes.
-
-    The save grapples on failure and shoves on success. Each outcome is worth its own
-    weighted value, 2 condition points plus 2 movement points, so the controller reads
-    four points; the grappled branch must not delete the shoved one."""
-    from combat.gate2_runtime_models import ActionDefinition, EconomyKind
-    from combat.factory_compiler import _with_rider_utility
-    effects = [{"type": "save", "ability": "CON", "applies_to": "target", "on_fail": [
-        {"type": "condition", "condition": "grappled", "applies_to": "target"}],
-        "on_success": [{"type": "forced_movement", "distance_ft": 20, "applies_to": "target"}]}]
-    action = ActionDefinition(source_definition_id="action:test.pro16f2_grapple_or_shove",
-                               display_name="Grapple or Shove", owner_id=ME,
-                               economy=EconomyKind.ACTION, resolution_kind="TYPED",
-                               target_kind="HOSTILE_ENTITY", range_ft=5,
-                               parameters={"typed": {"effects": effects,
-                                                     "numbers": {"pb": 4, "cl": 12, "key_mod": 3}},
-                                           "expected_damage": 0})
-    published = _with_rider_utility(action)
-    assert published.parameters["rider_utility"] == 4, (
-        "one grappled outcome and one shoved outcome, each halved, are four points")
-
-    engine = _duel(_bundle(POISON_MIDS))
-    engine.action_catalog[published.source_definition_id] = published
-    engine.state.actors[ME].action_ids = (*engine.state.actors[ME].action_ids,
-                                          published.source_definition_id)
-    _, context, _picked = _decide(engine)
-    row = next(item for item in context.legal_candidates
-               if item.source_definition_id == published.source_definition_id)
-    assert row.metadata["rider_utility"] == 4
-    components = _scores(context)[published.source_definition_id][1]
-    assert components["rider_utility"] == 4 * 10, "the generic policy weights the rider as immediate effect"
-    assert components["defeat_prevention_or_finish"] == 0

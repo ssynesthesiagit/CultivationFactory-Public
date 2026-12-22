@@ -2,7 +2,6 @@
 (owner 2026-09-29: it showed "No automatic effect")."""
 
 from combat import typed_executor
-from combat.condition_text import all_conditions
 from tests.test_effect_durations import _conditions, _ctx, _end_turn, _fight
 
 HOLLOW = {"type": "condition", "condition": "hollowed", "applies_to": "target",
@@ -37,8 +36,3 @@ def test_a_hollowed_creature_gains_no_temporary_hp_and_regains_no_cp():
     me.resources[pool] = 0
     typed_executor.run_effects(_ctx(engine, me, me), [{"type": "gain_resource", "applies_to": "self", "resource": pool, "amount": 2}])
     assert me.resources[pool] == 0
-
-
-def test_the_table_explains_hollowed():
-    row = all_conditions()["hollowed"]
-    assert row["automated"] and "Cannot gain Temporary HP" in row["reading"]

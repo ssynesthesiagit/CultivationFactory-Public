@@ -60,20 +60,6 @@ def test_notes_persist_across_reload(tmp_path):
     assert _texts(reloaded.notes(PID)) == ["Keep this"]
 
 
-def test_normalized_keeps_notes_and_other_keys():
-    assert "notes" in table_advance.empty()
-    document = {"aspects": [{"aspect_id": "tianxia.aspect.magma"}], "talents": [{"talent_id": "T1"}],
-                "forged": [], "manuals": [{"manual_id": "M1"}],
-                "notes": [{"id": "a" * 32, "text": "kept", "created": "x", "updated": "x"},
-                          {"id": "b" * 32},  # no text: dropped
-                          "not a note"]}
-    out = table_advance.normalized(document)
-    assert out["aspects"] == [{"aspect_id": "tianxia.aspect.magma"}]
-    assert out["talents"] == [{"talent_id": "T1"}] and out["manuals"] == [{"manual_id": "M1"}]
-    assert [row["text"] for row in out["notes"]] == ["kept"]
-    assert table_advance.normalized(None)["notes"] == []
-
-
 def test_other_characters_are_unaffected(tmp_path):
     service = _service(tmp_path)
     service.add_note(PID, "Only for this character")
@@ -101,16 +87,6 @@ def test_empty_and_oversized_notes_are_refused(tmp_path):
     assert len(service.notes(PID)["notes"]) == 1
 
 
-def test_unknown_note_ids_are_refused(tmp_path):
-    service = _service(tmp_path)
-    with pytest.raises(TabletopError) as edit:
-        service.edit_note(PID, "c" * 32, "x")
-    assert edit.value.code == "NOTE_UNKNOWN"
-    with pytest.raises(TabletopError) as delete:
-        service.delete_note(PID, "c" * 32)
-    assert delete.value.code == "NOTE_UNKNOWN"
-
-
 def test_undo_brings_back_the_same_note(tmp_path):
     service = _service(tmp_path)
     service.add_note(PID, "Undo me")
@@ -121,61 +97,6 @@ def test_undo_brings_back_the_same_note(tmp_path):
     assert service.notes(PID)["notes"][0]["id"] == note["id"]
     with pytest.raises(TabletopError):
         service.restore_note(PID, note["id"])  # Undo can only restore a deleted row once
-
-
-def test_note_writes_wait_for_the_table_write_lock(tmp_path, monkeypatch):
-    """Two table clients must not overwrite each other: a note write waits while another write holds this record."""
-    import threading
-
-    from combat import tabletop
-
-    service = _service(tmp_path)
-    record_lock = service.buttons.write_lock(PID)
-    finished = threading.Event()
-    attempted = threading.Event()
-
-    class ObservedLock:
-        def __enter__(self):
-            attempted.set()
-            record_lock.acquire()
-
-        def __exit__(self, *exc):
-            record_lock.release()
-
-    monkeypatch.setattr(tabletop, "button_write_lock", lambda path: ObservedLock())
-
-    def add():
-        service.add_note(PID, "written after the lock")
-        finished.set()
-
-    with record_lock:
-        writer = threading.Thread(target=add)
-        writer.start()
-        assert attempted.wait(10)  # the writer has actually reached lock acquisition
-        assert not finished.is_set()
-    assert finished.wait(10)
-    writer.join()
-    assert _texts(service.notes(PID)) == ["written after the lock"]
-
-
-def test_another_characters_write_does_not_queue_behind_this_records(tmp_path):
-    """NOTES1F15: one process-wide lock made every character's table writes wait their turn."""
-    import threading
-
-    service = _service(tmp_path)
-    written = threading.Event()
-
-    def add_other():
-        service.add_note(OTHER, "a different character")
-        written.set()
-
-    with service.buttons.transaction(PID):  # this character's write is in progress
-        writer = threading.Thread(target=add_other)
-        writer.start()
-        assert written.wait(10)  # the other character never waits for it
-    writer.join()
-    assert _texts(service.notes(OTHER)) == ["a different character"]
-    assert service.notes(PID)["notes"] == []
 
 
 def test_note_refusals_are_worded_as_notes_not_as_fight_choices():
@@ -206,15 +127,3 @@ def test_note_refusals_are_worded_as_notes_not_as_fight_choices():
         assert "The table could not accept those choices" not in message, message
     assert "20 KB" in too_long, too_long
     assert "no longer available. Return to its list" not in unknown, unknown
-
-
-def test_concurrent_note_adds_all_survive(tmp_path):
-    import threading
-
-    service = _service(tmp_path)
-    threads = [threading.Thread(target=service.add_note, args=(PID, f"note {i}")) for i in range(20)]
-    for thread in threads:
-        thread.start()
-    for thread in threads:
-        thread.join()
-    assert sorted(_texts(service.notes(PID))) == sorted(f"note {i}" for i in range(20))

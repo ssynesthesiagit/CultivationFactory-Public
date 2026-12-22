@@ -5,8 +5,6 @@ no such list keep their historical unlimited-ammunition behavior. Spent pieces
 are integer turn flags so a commit, reload, and replay retain the same count.
 The shared ammunition_choice query serves ordinary candidate gating and Sky-Net
 Suppression's granted-attack weapon menu, using the same tracked-stock policy.
-The shared spend_unrolled_projectile mutation serves barrage_second_pass's
-automatic misses, reusing these counters and Ceaseless policy without a roll.
 
 ``spend_projectiles`` (defined here and, through the public helpers
 ``projectile_requirement`` / ``projectiles_available``, by any ability whose
@@ -591,19 +589,3 @@ def _take_thrown(actor: Any, rows: list[dict[str, Any]], needed: int) -> int:
         if spent >= needed:
             break
     return spent
-
-
-def spend_unrolled_projectile(ctx: Any) -> None:
-    """Consume this weapon's ordinary ammunition for a shot that needs no roll.
-
-    The caller validates attack_allowed first and owns the automatic outcome.
-    Physical thrown weapons use thrown_equipment.release separately. No fallback
-    to another carried ammunition kind; Ceaseless uses its normal stock gate.
-    """
-    ammo = _context_ammo(ctx)
-    if not ammo or _stock(ctx.engine, ctx.actor, ammo) is None or _ceaseless(ctx.engine, ctx.actor, ammo):
-        return
-    stack = _available_stack(ctx.engine, ctx.actor, ammo)
-    if stack is not None:
-        key = _SPENT_PREFIX + str(ammo['item_id']) + ':' + str(stack.get('key') or '')
-        ctx.actor.turn_flags[key] = int(ctx.actor.turn_flags.get(key, 0)) + 1

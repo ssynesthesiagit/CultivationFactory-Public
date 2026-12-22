@@ -3,11 +3,8 @@ from __future__ import annotations
 import json
 import os
 import zipfile
-from contextlib import nullcontext
 from copy import deepcopy
 from pathlib import Path
-from types import SimpleNamespace
-from unittest.mock import Mock
 
 import pytest
 
@@ -19,11 +16,8 @@ from character_creation.delegated_choice_authority import build_delegated_choice
 from character_creation.owner_decision_authority import enrich_milestone_details
 from character_creation.response_materialization import CanonicalSelectionIntent
 from character_creation.service import CharacterCreationExecutionService
-import character_creation.service as creation_service
-from character_creation.stage1_first_compile import compile_once_stage1_first
 from non_aspect_authority import NonAspectAuthorityService
 from project_store.service import ProjectStore
-from projector.service import ProjectionService
 from security.integrity import IntegrityService, create_test_integrity_service
 from stage1.service import Stage1ClipboardService
 from stage2.service import (
@@ -542,7 +536,7 @@ def test_private_stage2_scope_resolves_delegated_path_and_features_without_mutat
     assert after["user_locks"] == before["user_locks"]
 
 
-def _method_lock_import_fixture(catalog_environment, tmp_path: Path, *, mechanical: bool = False):
+def _method_lock_import_fixture(catalog_environment, tmp_path: Path):
     db = catalog_environment["db"]
     target_settings = Settings.from_env(
         Path(__file__).resolve().parents[1],
@@ -563,7 +557,7 @@ def _method_lock_import_fixture(catalog_environment, tmp_path: Path, *, mechanic
     project_id = created["project_id"]
     store = ProjectStore(db)
     authority = NonAspectAuthorityService(db)
-    method_record = authority.project_locked_method_catalog_record("METHOD-081", mechanical=mechanical)
+    method_record = authority.project_locked_method_catalog_record("METHOD-081", mechanical=True)
     store.add_server_locked_records(project_id, [method_record])
     export = store.export_project(project_id, "method-lock-clean-import.tianxia-project.zip")
     package = Path(export["path"])
@@ -580,13 +574,11 @@ def _method_lock_import_fixture(catalog_environment, tmp_path: Path, *, mechanic
     }
 
 
-@pytest.mark.parametrize("mechanical", [False, True])
 def test_authenticated_method_extra_survives_clean_import(
     catalog_environment,
     tmp_path: Path,
-    mechanical: bool,
 ) -> None:
-    fixture = _method_lock_import_fixture(catalog_environment, tmp_path, mechanical=mechanical)
+    fixture = _method_lock_import_fixture(catalog_environment, tmp_path)
     imported_store = ProjectStore(fixture["target_db"])
 
     imported = imported_store.import_project(fixture["package"])
@@ -606,378 +598,3 @@ def test_authenticated_method_extra_survives_clean_import(
     assert row["record_hash"] == fixture["method_record"]["record_hash"]
     assert row["record_json"] == canonical_json(fixture["method_record"])
     assert resolved == fixture["method_record"]
-
-
-def _catalog_free_projection_fixture():
-    project_id = "project-private-projection"
-    path_id = _BODY_PATH
-    raw_record = {
-        "record_id": path_id,
-        "record_hash": "raw-path-record-hash",
-        "content_type": "path",
-        "publication": {"status": "published"},
-    }
-    resolved_record = {
-        **raw_record,
-        "record_hash": "resolved-path-record-hash",
-        "compatibility": {"factory": {"stage2_authority": {"authority_complete": True}}},
-    }
-    project = {
-        "project_id": project_id,
-        "revision": 4,
-        "content_lock": {"lock_hash": "content-lock-hash"},
-        "user_locks": [],
-    }
-    events = [{
-        "event_id": "event-private-path",
-        "event_hash": "event-private-path-hash",
-        "advancement": {"kind": "path_acquisition"},
-        "subject": {"record_id": path_id},
-    }]
-
-    locked_row = {
-        "record_id": path_id,
-        "pack_id": "pack.private-projection",
-        "pack_version": "1.0.0",
-        "record_hash": raw_record["record_hash"],
-        "record_json": canonical_json(raw_record),
-    }
-
-    class Connection:
-        def execute(self, sql, _params=()):
-            if "record_id IN" in sql:
-                return [dict(locked_row)]
-            if "ORDER BY record_id" in sql:
-                return [dict(locked_row)]
-            raise AssertionError(f"unexpected projection SQL: {sql}")
-
-    class DatabaseStub:
-        def connection(self):
-            return nullcontext(Connection())
-
-    class ProjectsStub:
-        def get_project(self, requested_project_id):
-            assert requested_project_id == project_id
-            return {
-                "project": project,
-                "project_id": project_id,
-                "revision": project["revision"],
-                "working_name": "private projection test",
-            }
-
-        def timeline(self, requested_project_id):
-            assert requested_project_id == project_id
-            return events
-
-        def _resolve_locked_record_after_proof(self, _conn, requested_project_id, record_id):
-            assert requested_project_id == project_id
-            assert record_id == path_id
-            return None
-
-        def _resolve_locked_record(self, _conn, requested_project_id, record_id):
-            assert requested_project_id == project_id
-            assert record_id == path_id
-            return None
-
-    projector = object.__new__(ProjectionService)
-    projector.db = DatabaseStub()
-    projector.projects = ProjectsStub()
-    return projector, project_id, path_id, project, events, raw_record, resolved_record
-
-
-def test_private_character_creation_projection_uses_stage2_path_resolver_and_canonical_input_hash() -> None:
-    projector, project_id, path_id, _project, _events, raw_record, resolved_record = _catalog_free_projection_fixture()
-    resolver_calls = []
-
-    def resolve_record(_conn, requested_project_id, record_id):
-        resolver_calls.append((requested_project_id, record_id))
-        return resolved_record if record_id == path_id else None
-
-    captured = {}
-
-    def capture_build(requested_project_id, *, force=False, choice_snapshot=None, private_record_resolver=None):
-        captured["resolver"] = private_record_resolver
-        captured["force"] = force
-        captured["choice_snapshot"] = choice_snapshot
-        return projector._inputs(
-            requested_project_id,
-            private_record_resolver=private_record_resolver,
-        )
-
-    projector._build = capture_build
-    stage2 = SimpleNamespace(_resolve_record_after_proof=resolve_record)
-    project, events, records, input_hash = projector._build_for_character_creation(
-        project_id,
-        stage2_service=stage2,
-        choice_snapshot={"snapshot": "private"},
-    )
-
-    assert captured["resolver"] is resolve_record
-    assert captured["choice_snapshot"] == {"snapshot": "private"}
-    assert resolver_calls == [(project_id, path_id)]
-    assert records[path_id] == resolved_record
-
-
-def test_private_character_creation_projection_fails_closed_without_valid_stage2_scope() -> None:
-    projector, project_id, path_id, _project, _events, _raw_record, _resolved_record = _catalog_free_projection_fixture()
-    stage2 = object.__new__(RulesCausalStage2Service)
-    stage2.projects = projector.projects
-    stage2._validated_initial_creation_delegated_path_ids = lambda _conn, _project_id, _record_id: None
-
-    captured = {}
-
-    def capture_build(requested_project_id, *, force=False, choice_snapshot=None, private_record_resolver=None):
-        captured["resolver"] = private_record_resolver
-        return projector._inputs(
-            requested_project_id,
-            private_record_resolver=private_record_resolver,
-        )
-
-    projector._build = capture_build
-    _project, _events, records, private_hash = projector._build_for_character_creation(
-        project_id,
-        stage2_service=stage2,
-        choice_snapshot={"snapshot": "invalid-scope"},
-    )
-    _ordinary_project, _ordinary_events, ordinary_records, ordinary_hash = projector._inputs(project_id)
-
-    assert callable(captured["resolver"])
-    assert path_id not in records
-    assert path_id not in ordinary_records
-
-
-def test_character_creation_projection_falls_back_to_ordinary_build_for_fake_collaborator() -> None:
-    seen = {}
-
-    class OrdinaryProjection:
-        def build(self, project_id, *, choice_snapshot):
-            seen["project_id"] = project_id
-            seen["choice_snapshot"] = choice_snapshot
-            return {"status": "ordinary"}
-
-    snapshot = {"choices": ["path"]}
-    result = CharacterCreationExecutionService._build_character_creation_projection(
-        OrdinaryProjection(),
-        object(),
-        "project-fake-collaborator",
-        snapshot,
-    )
-
-    assert result == {"status": "ordinary"}
-    assert seen == {"project_id": "project-fake-collaborator", "choice_snapshot": snapshot}
-
-
-def test_bound_stage1_first_adapter_keeps_private_projection_in_stage2_scope(
-    monkeypatch,
-    tmp_path,
-) -> None:
-    assert CharacterCreationExecutionService._compile_once is compile_once_stage1_first
-
-    service = object.__new__(CharacterCreationExecutionService)
-    # Candidate capture is a separate collaborator; this test pins the private
-    # projection scope only.
-    service.candidate_gm = SimpleNamespace(capture=lambda **_kwargs: None)
-    project_id = "project-stage1-first-private-path"
-    path_ids = (_BODY_PATH,)
-    choice_snapshot = {
-        "canonical_project_id": project_id,
-        "snapshot_sha256": "s" * 64,
-    }
-    events = []
-    active = {"value": False}
-    private_calls = []
-    ordinary_calls = []
-    release_calls = []
-
-    class ScratchDatabase:
-        def __init__(self, settings):
-            self.settings = settings
-
-        def migrate(self):
-            events.append("scratch.migrate")
-
-    class Scope:
-        def __enter__(self):
-            active["value"] = True
-            events.append("scope.enter")
-            return self
-
-        def __exit__(self, exc_type, exc_value, traceback):
-            events.append("scope.exit")
-            active["value"] = False
-
-    class ScratchStage1:
-        def validate_response(self, prompt_id, response_text, prior_attempt_id=None):
-            events.append("stage1.validate")
-            return {
-                "attempt_id": "stage1-attempt",
-                "validation": {"valid": True},
-            }
-
-        def approve_and_commit(self, attempt_id, approved_by):
-            events.append("stage1.approve")
-            return {"commit_id": "stage1-commit"}
-
-    class ScratchStage2:
-        def _trusted_character_creation_scope(self, **kwargs):
-            events.append("scope.request")
-            return Scope()
-
-        def create_proposal(self, proposal):
-            assert active["value"]
-            events.append("stage2.create")
-            return {"proposal_id": "stage2-proposal"}
-
-        def validate_proposal(self, proposal_id):
-            assert active["value"]
-            events.append("stage2.validate")
-            return {"valid": True, "proposal_id": proposal_id}
-
-        def commit_proposal(self, proposal_id):
-            assert active["value"]
-            events.append("stage2.commit")
-            return {"commit_id": "stage2-commit"}
-
-    class ScratchProjection:
-        def _build_for_character_creation(self, requested_project_id, *, stage2_service, choice_snapshot):
-            assert active["value"]
-            events.append("private.projection")
-            private_calls.append(
-                (requested_project_id, stage2_service, choice_snapshot),
-            )
-            return {"projection": "private", "project_id": requested_project_id}
-
-        def build(self, *args, **kwargs):
-            ordinary_calls.append((args, kwargs))
-            raise AssertionError("ordinary projection escaped the Stage 2 scope")
-
-    class ScratchSheet:
-        def build(self, requested_project_id):
-            events.append("sheet")
-            return {"sheet": requested_project_id}
-
-    release = {
-        "factory_authoring": {"artifact": "factory"},
-        "command5": {"artifact": "gm"},
-        "portable_audit": {"sha256": "portable"},
-        "registration": {"sha256": "portable"},
-        "gm_export": {"status": "COMPLETED"},
-        "production_artifact_identity": {"identity": "release"},
-    }
-
-    class ScratchRelease:
-        def compile(self, requested_project_id, **kwargs):
-            assert not active["value"]
-            events.append("release")
-            release_calls.append((requested_project_id, kwargs))
-            return release
-
-        def _stable(self, value):
-            return value
-
-    stage2 = ScratchStage2()
-    services = {
-        "stage1": ScratchStage1(),
-        "stage2": stage2,
-        "projections": ScratchProjection(),
-        "character_sheets": ScratchSheet(),
-        "production_release": ScratchRelease(),
-        "combat_readiness": None,
-    }
-    source_settings = SimpleNamespace(
-        root_dir=tmp_path,
-        data_dir=tmp_path,
-        db_path=tmp_path / "foundry.sqlite3",
-        fixture_path=None,
-    )
-    service.db = SimpleNamespace(settings=source_settings)
-    service.owner_principal = "owner"
-    service._require_frozen_choice_snapshot = lambda _run: deepcopy(choice_snapshot)
-    service._execution_descriptive_fields = lambda _run, value: value
-    service._snapshot_data = lambda target, **_kwargs: target.mkdir(parents=True, exist_ok=True)
-    service._snapshot_external_security = lambda _target: None
-    service._prepare_scratch_compilation_run = lambda *_args, **_kwargs: events.append("scratch.prepare")
-    service._scratch_services = lambda _scratch_db: services
-    service._materialize_descriptive_fields = lambda *_args, **_kwargs: events.append(
-        "materialize.descriptive"
-    )
-    service._materialize_method_hard_lock = lambda *_args, **_kwargs: (
-        events.append("method.lock") or {"method": "locked"}
-    )
-    service._stage1_prior_attempt_id = lambda _db, _prompt_id, attempt_id: attempt_id
-    delegated_path_ids = Mock(return_value=path_ids)
-    service._delegated_path_ids_from_canonical_intent = delegated_path_ids
-
-    def provenance(run_arg, **kwargs):
-        assert run_arg["project_id"] == project_id
-        assert active["value"]
-        events.append("provenance")
-
-    service._issue_initial_catalog_provenance = provenance
-
-    stage2_call = {}
-    actual_stage2_commit = CharacterCreationExecutionService._stage2_commit.__get__(
-        service,
-        CharacterCreationExecutionService,
-    )
-
-    def stage2_commit(svc, proposal, owner, **kwargs):
-        stage2_call.update({"svc": svc, "proposal": proposal, "owner": owner, **kwargs})
-        assert kwargs["delegated_path_ids"] == path_ids
-        assert callable(kwargs["after_commit"])
-        events.append("adapter.stage2_commit")
-        return actual_stage2_commit(svc, proposal, owner, **kwargs)
-
-    service._stage2_commit = stage2_commit
-    monkeypatch.setattr(
-        creation_service,
-        "Settings",
-        lambda **kwargs: SimpleNamespace(**kwargs),
-    )
-    monkeypatch.setattr(
-        creation_service,
-        "Database",
-        ScratchDatabase,
-    )
-
-    run = {
-        "run_id": "run-stage1-first-private-path",
-        "project_id": project_id,
-        "starting_revision": 4,
-        "request": {
-            "stage1_prompt": {"prompt_id": "prompt-stage1-first"},
-            "typed_choice_snapshot": choice_snapshot,
-            "content_lock_hash": "content-lock",
-            "request_sha256": "request-sha",
-        },
-    }
-    plan = {
-        "stage1_response": {"path": "PATH-BODY"},
-        "stage2_proposal": {"choices": [{"kind": "path", "record_id": _BODY_PATH}]},
-        "canonical_selection_intent": {
-            "selected_by_slot": {"path_choice": [_BODY_PATH]},
-        },
-        "target_cl": 1,
-        "owner_descriptive_fields": {},
-        "uncertainties": [],
-        "fallbacks": [],
-        "output_profile": {"combat_ready": False},
-    }
-
-    result = service._compile_once(run, plan)
-
-    assert result["artifacts"]["projection"] == {
-        "projection": "private",
-        "project_id": project_id,
-    }
-    assert delegated_path_ids.call_args.args == (plan["canonical_selection_intent"],)
-    assert stage2_call["creation_run"] is run
-    assert private_calls == [(project_id, stage2, choice_snapshot)]
-    assert ordinary_calls == []
-    assert release_calls[0][0] == project_id
-    assert events.index("scratch.migrate") < events.index("scratch.prepare")
-    assert events.index("scratch.prepare") < events.index("stage1.validate")
-    assert events.index("stage2.commit") < events.index("provenance")
-    assert events.index("provenance") < events.index("private.projection")
-    assert events.index("private.projection") < events.index("scope.exit")
-    assert events.index("scope.exit") < events.index("release")

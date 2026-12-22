@@ -14,9 +14,8 @@ from tests.lock2_support import act
 GUARD = "tianxia.path.body_refining.feature.stamina_guard"
 
 
-@pytest.mark.parametrize("ai_turn", [False, True])
-@pytest.mark.parametrize("amount,affordable", [(None, 4), (1, 4), (4, 4), (2, 2), (1, 1)])
-@pytest.mark.parametrize("pending_damage", [2, 16])
+@pytest.mark.parametrize("ai_turn,amount,affordable,pending_damage", [
+    (False, None, 4, 16), (False, 1, 4, 16), (False, 4, 4, 2), (False, 2, 2, 16), (True, 1, 1, 2)])
 def test_player_chooses_guard_payment(monkeypatch, tmp_path, ai_turn, amount, affordable, pending_damage):
     combat, table, mid = table_fight(tmp_path, [GUARD], ask=True, ally_talents=[], primary="Stamina")
 

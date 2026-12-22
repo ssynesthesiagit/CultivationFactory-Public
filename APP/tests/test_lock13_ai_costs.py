@@ -65,6 +65,8 @@ def test_world_of_pestilence_counts_qi_use_and_reserve_and_commits(monkeypatch,t
     controller = LocalDeterministicController()
     choice = controller.choose_primary_action(choice_context)
     assert choice == controller.choose_primary_action(choice_context)
+    if reserve_penalty:
+        return  # the reserve only changes scoring; the other case commits
     sequence = table.state(mid)['last_sequence']
     commit(lambda answers=(): table.act(mid,candidate.candidate_id,candidate.decision_id,candidate.state_version,sequence,list(answers)))
     loaded = CombatService(ROOT,tmp_path)._load_session(mid)

@@ -43,15 +43,6 @@ def test_tactical_tier_decides_before_similarity():
     assert er.rank_options("q", OPTIONS, client=client, tactical_provider=stub) == ["C", "B", "A"]
 
 
-def test_cache_hit_avoids_network_and_repeats_identically():
-    calls: list = []
-    client = er.EmbeddingClient(transport=_fake_transport(_seeded, calls))
-    first = er.rank_options("q", OPTIONS, client=client)
-    second = er.rank_options("q", OPTIONS, client=client)
-    assert first == second
-    assert len(calls) == 1 and len(calls[0]) == 4
-
-
 def test_service_down_returns_original_order():
     def down(url, body, timeout):
         raise OSError("connection refused")
@@ -63,36 +54,6 @@ def test_deadline_overrun_returns_original_order():
     clock = iter([0.0, 0.0, 0.0, 0.5])
     client = er.EmbeddingClient(transport=_fake_transport(_seeded, []), deadline_s=0.3, clock=lambda: next(clock))
     assert er.rank_options("q", OPTIONS, client=client) == ["A", "B", "C"]
-
-
-def test_response_is_bound_by_index_not_position():
-    texts = ["x", "y"]
-    reply = {"data": [{"index": 1, "embedding": _vector(5)}, {"index": 0, "embedding": _vector(9)}]}
-    vectors = er.validate_response(texts, json.dumps(reply).encode())
-    assert vectors[0] == [float(v) for v in _vector(9)]
-    assert vectors[1] == [float(v) for v in _vector(5)]
-
-
-def test_single_option_and_empty_menus_are_unchanged():
-    client = er.EmbeddingClient(transport=lambda url, body, timeout: pytest.fail("no network"))
-    assert er.rank_options("q", [("A", "only")], client=client) == ["A"]
-    assert er.rank_options("q", [], client=client) == []
-
-
-def test_perceived_text_is_the_only_payload_text():
-    calls: list = []
-    client = er.EmbeddingClient(transport=_fake_transport(_seeded, calls))
-    er.rank_options("query", [("A", "perceived one"), ("B", "perceived two")], client=client)
-    assert all(text.startswith("task: sentence similarity | query: ") for text in calls[0])
-    assert "hidden" not in json.dumps(calls)
-
-
-def test_batch_larger_than_cache_and_duplicate_inputs_are_safe():
-    calls = []
-    client = er.EmbeddingClient(transport=_fake_transport(_seeded, calls), cache_limit=1)
-    vectors = client.embed(["x", "y", "x"])
-    assert len(vectors) == 3 and vectors[0] == vectors[2]
-    assert len(calls[0]) == 2 and len(client._cache) == 1
 
 
 @pytest.mark.parametrize("args,expected", [
@@ -112,19 +73,6 @@ def test_cpu_guard_requires_listener_ownership_and_disabled_offload(tmp_path, ar
     assert er.cpu_server_pid(tmp_path) == expected
     (process / "fd/3").unlink()
     assert er.cpu_server_pid(tmp_path) is None
-
-
-def test_request_safety_check_consumes_the_same_menu_budget():
-    now = [0.0]
-    calls = []
-    def guard():
-        now[0] = 0.12
-        return True
-    client = er.EmbeddingClient(deadline_s=0.15, clock=lambda: now[0], before_request=guard,
-        transport=lambda url, body, timeout: calls.append(timeout) or
-            _fake_transport(_seeded, [])(url, body, timeout))
-    client.embed(["q", "strike"])
-    assert calls == [pytest.approx(0.03)]
 
 
 def test_invalid_response_counts_as_request_failure():

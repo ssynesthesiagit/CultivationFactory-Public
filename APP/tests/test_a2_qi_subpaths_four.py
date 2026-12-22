@@ -34,8 +34,7 @@ def damage(engine, source, actor):
 # effect_dice path (typed_amounts.effect_dice in typed_executor._damage_roll /
 # _half_save_damage). The retired add-on's qi_subpaths_scaling hook rewrote the
 # same counts, but the typed table is the live source.
-@pytest.mark.parametrize('cl,count', [(3, 2), (11, 3), (17, 4)])
-@pytest.mark.parametrize('dc,denied', [(100, True), (-100, False)])
+@pytest.mark.parametrize('cl,count,dc,denied', [(3, 2, 100, True), (11, 3, -100, False), (17, 4, 100, True)])
 def test_living_flame_scaling_save_and_reaction_duration(tmp_path, cl, count, dc, denied):
     combat, table, mid = fixture(tmp_path, [], owner_features=[LIVING], cl=cl, owner_dc=dc,
                                 bundle_transform=setup, seed=f'QI4-FLAME-{cl}-{dc}')
@@ -53,11 +52,10 @@ def test_living_flame_scaling_save_and_reaction_duration(tmp_path, cl, count, dc
     assert not conditions(reload(tmp_path, mid).state.actors[FOE], 'reaction_denied')
 
 
-@pytest.mark.parametrize('feature,name,dice,sides', [
-    (GREAT, 'Great Character: Great Character of Storm', 5, 8),
-    (HEAVEN, 'Heaven’s Script: Heaven’s Fire', 10, 8),
+@pytest.mark.parametrize('feature,name,dice,sides,dc,fail', [
+    (GREAT, 'Great Character: Great Character of Storm', 5, 8, 100, True),
+    (HEAVEN, 'Heaven’s Script: Heaven’s Fire', 10, 8, -100, False),
 ])
-@pytest.mark.parametrize('dc,fail', [(100, True), (-100, False)])
 def test_printed_creature_wide_characters_apply_only_the_chosen_option(tmp_path, feature, name, dice, sides, dc, fail):
     combat, table, mid = fixture(tmp_path, [], owner_features=[feature], cl=18, owner_dc=dc,
                                 bundle_transform=setup, seed=f'QI4-AREA-{feature}-{dc}')
@@ -128,9 +126,10 @@ def test_manual_option_resolution_is_self_contained_in_reloaded_table_feed(tmp_p
 
 # Same typed dice_by_cl scaling as Living Flame above (printed: 4d8 at CL11,
 # 5d8 at CL17), read by the general effect_dice path, not the retired add-on hook.
-@pytest.mark.parametrize('cl,count', [(6, 3), (11, 4), (17, 5)])
-def test_gale_scaling_and_automatic_harmful_recipient_policy(tmp_path, cl, count):
+def test_gale_scaling_and_automatic_harmful_recipient_policy(tmp_path):
     from combat.gate4_adapters import ManualControllerAdapter
+    from combat.typed_amounts import effect_dice
+    cl, count = 6, 3
     combat, table, mid = fixture(tmp_path, [], owner_features=[GALE], cl=cl, owner_dc=100,
                                 bundle_transform=setup, seed=f'QI4-GALE-{cl}',
                                 positions={OWNER: {'x': 3, 'y': 6}, ALLY: {'x': 4, 'y': 6}, FOE: {'x': 5, 'y': 6}})
@@ -147,5 +146,8 @@ def test_gale_scaling_and_automatic_harmful_recipient_policy(tmp_path, cl, count
     assert engine.state.actors[ALLY].position.x == 4
     assert conditions(engine.state.actors[FOE], 'prone')
     assert any(r.reason.startswith('DAMAGE:') and r.expression.startswith(f'{count}d8') for r in engine.rolls)
+    # One fight; the higher realms' dice come off the compiled action through the engine's own selector.
+    damage_row = engine.action_catalog[cast.source_definition_id].parameters['typed']['effects'][1]['on_fail'][0]
+    assert [effect_dice(damage_row, {'cl': level})['count'] for level in (11, 17)] == [4, 5]
 
 

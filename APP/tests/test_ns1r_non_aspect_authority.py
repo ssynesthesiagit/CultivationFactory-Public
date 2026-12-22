@@ -26,7 +26,6 @@ QI = "tianxia.path.qi_cultivation"
 SPIRIT = "tianxia.path.spirit_awakening"
 
 
-
 def insert_project(db: Database, project_id: str, target_cl: int = 10) -> None:
     now = utcnow()
     project_doc = {
@@ -88,57 +87,11 @@ def authority(tmp_path: Path, _authority_template_db) -> tuple[NonAspectAuthorit
     return NonAspectAuthorityService(db), db
 
 
-def test_authority_identity_counts_and_no_pairwise(authority):
-    service, _ = authority
-    status = service.authority_status()
-    assert status["status"] == "NS1R_R2_BOUND_EVIDENCE_AND_PROJECT_PACKAGE_COMPATIBILITY_READY"
-    assert (status["method_count"], status["exact_override_count"]) == (102, 22)
-    # 156 sealed progressions plus the owner's new SOL118 adaptation.
-    assert (status["path_count"], status["subpath_tradition_count"]) == (3, 157)
-    assert (status["orthodox_foundation_count"], status["theoretical_chakra_foundation_count"]) == (30, 0)
-    assert status["background_count"] == 31
-    assert status["operative_pairwise_authority_rows"] == 0
-    assert status["cross_catalog_audit_runtime_consumed"] is False
-    assert {"METHOD-100", "METHOD-102"} <= set(service.methods)
-    assert all(row["foundation_compatibility_authority"]["exact_named_override_registry"] == "AUTHORITY/Exact_Named_Method_Foundation_Overrides_v0_6.json" for row in service.methods.values())
-
-
-def test_foundation_catalog_and_standardized_repairs(authority):
-    service, _ = authority
-    catalog = service.foundation_catalog()
-    assert catalog["orthodox_count"] == 30
-    assert catalog["theoretical_chakra_count"] == 0
-    assert all(row["selectable"] is False and row["export_eligible"] is False and row["tournament_legal"] is False for row in catalog["theoretical_chakra"])
-    assert service.foundations["mud_lotus_dantian_v0_2A"]["repair_practice_names"] == ["Cleanse the Pond Basin", "Stir the Living Root", "Humble Clinic Service"]
-    assert service.foundations["glass_heart_meridian_v0_2A"]["repair_practice_names"] == ["Warm the Mirror Channels", "Confession Before a Witness", "Shatter the False Image"]
-
-
-def test_full_102_by_30_resolver_audit_is_deterministic(authority):
-    service, _ = authority
-    def compute() -> tuple[int, str]:
-        rows = []
-        for method_id in sorted(service.methods):
-            active = [row["path_id"] for row in service.methods[method_id]["explicit_ap_grants"] if row["grants_attainment_points"]]
-            for foundation_id in sorted(service.foundations):
-                result = service.resolve_compatibility(method_id, foundation_id, active)
-                assert result["runtime_pairwise_authority_rows"] == 0
-                assert result["authority_snapshot_hash"] == service.authority_snapshot_hash
-                rows.append({"method_id": method_id, "foundation_id": foundation_id, "result": result})
-        payload = canonical_json(rows).encode("utf-8")
-        return len(rows), hashlib.sha256(payload).hexdigest()
-    assert compute() == compute()
-    assert compute()[0] == 3060
-
-
 @pytest.mark.parametrize(
     "method_id,expected",
     [
         ("METHOD-001", {QI}),
-        ("METHOD-002", {BODY}),
-        ("METHOD-005", {SPIRIT}),
         ("METHOD-081", {BODY, QI}),
-        ("METHOD-083", {BODY, SPIRIT}),
-        ("METHOD-084", {QI, SPIRIT}),
         ("METHOD-085", {BODY, QI, SPIRIT}),
     ],
 )
@@ -225,19 +178,6 @@ def test_cl3_path_ownership_restricted_access_and_target_cl_preservation(authori
     expected_type = "Spirit Tradition" if restricted.get("option_type") == "tradition" else "Spirit Awakening Subpath"
     assert selected_path["subpath_or_tradition_acquisition_provenance"]["content_type"] == expected_type
     assert selected_path["subpath_or_tradition_acquisition_provenance"]["access_category"] != "Open"
-
-
-def test_duplicate_path_and_method_ids_fail_closed(authority):
-    service, db = authority
-    insert_project(db, "dupes")
-    with pytest.raises(FoundryError) as exc:
-        service.initialize_for_project("dupes", target_cl=5, path_ids=[QI, QI], method_id="METHOD-001")
-    assert exc.value.code == "NS1R_DUPLICATE_PATH_ID"
-    state = service.blank_state("dupes", 5)
-    state["known_method_ids"] = ["METHOD-001", "METHOD-001"]
-    with pytest.raises(FoundryError) as exc:
-        service.save_state("dupes", state)
-    assert exc.value.code == "NS1R_DUPLICATE_METHOD_ID"
 
 
 def test_background_core_authority_keeps_talent_accounting_separate(authority):

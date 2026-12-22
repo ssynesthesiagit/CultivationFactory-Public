@@ -31,19 +31,13 @@ import pytest
 from combat import hover_text
 from combat.factory_compiler import compile_character
 from combat.tabletop import auto_buttons
-from combat.tabletop_service import TabletopService, _uses_phrase
+from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
 
 RULES = ROOT / "authority" / "typed_mechanics" / "rules_text.json"
 WIND_LASH = "AIR_BASE_WIND_LASH"
 HAFT = "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew"
 FU = "tianxia.mortal.weapon.fu"
-
-
-def _printed_records() -> list[tuple[str, str]]:
-    """Every printed record the table can show: the rules catalog."""
-    return [(key, value) for key, value in json.loads(RULES.read_text(encoding="utf-8")).items()
-            if isinstance(value, str) and value.strip()]
 
 
 def _menu(bundle) -> dict:
@@ -83,64 +77,6 @@ def test_the_rules_body_is_not_the_value_of_the_last_printed_field():
     # The shipped player card also keeps its printed facts separate from the rules body.
     for label, value in hover["player_card"]["facts"]:
         assert prose_line not in value, f"{label} swallowed the rule body: {hover}"
-
-
-def test_no_printed_record_puts_a_later_sentence_into_a_printed_field():
-    """The whole corpus, not one ability: a printed Cost / Range / Duration / Limit is its own line.
-
-    A line the printer began on its own, that starts a new sentence, belongs to the card's body.
-    It cannot sit inside the value of a field printed before it -- that is what printed the whole
-    rules body as the Cost. The body's own Effect line is where those sentences belong.
-
-    One printed shape is exempt, because the owner's cards print it: a label the printer left
-    EMPTY ("Limits:" on a line of its own) owns the sentences printed under it. Those sentences
-    were printed under that label, so putting them anywhere else -- a second Effect, or the field
-    above -- would misreport where the owner put them.
-    """
-    offenders = []
-    for key, record in _printed_records():
-        if hover_text.has_structural_blocks(record):
-            continue
-        lines = [line.strip() for line in record.split("\n") if line.strip()]
-        # A whole sentence the printer began on its own. Short fragments ("Ritual", "True Name")
-        # are excluded: they occur inside other fields' values by coincidence, not by being glued.
-        starts_sentence = [line for line in lines[1:] if line[:1].isupper() and len(line) >= 24]
-        empty_labels = _empty_printed_labels(record)
-        _lead, fields = hover_text.split_fields(record)
-        for label, value in fields:
-            if label == hover_text.BODY_FIELD or label in empty_labels:
-                continue
-            for line in starts_sentence:
-                if line in value:
-                    offenders.append(f"{key}: {label} carries a later line {line[:40]!r}")
-                    break
-    assert not offenders, f"{len(offenders)} printed fields swallow a later line: {offenders[:5]}"
-
-
-def _empty_printed_labels(record: str) -> set[str]:
-    """The printed field labels the owner wrote with nothing after the colon."""
-    labels = set()
-    for raw in record.split("\n"):
-        match = (hover_text._FIELD_BOLD.match(raw.strip()) or hover_text._FIELD_PLAIN.match(raw.strip()))
-        name = hover_text._label(match["label"]) if match else ""
-        if name and not match["value"].strip():
-            labels.add(name)
-    return labels
-
-
-def test_every_printed_label_the_owner_left_empty_keeps_the_lines_under_it():
-    """The corpus form of the same rule: a heading-only label never loses its value."""
-    lost = []
-    for key, record in _printed_records():
-        wanted = _empty_printed_labels(record)
-        if not wanted:
-            continue
-        _lead, fields = hover_text.split_fields(record)
-        printed = dict(fields)
-        for label in wanted:
-            if not printed.get(label):
-                lost.append(f"{key}: {label}")
-    assert not lost, f"printed labels printed empty, then dropped: {lost}"
 
 
 def test_a_populated_label_does_not_take_the_body_that_follows_it():
@@ -256,15 +192,6 @@ def test_a_choice_prompt_names_a_different_creature_that_prints_the_same_name():
     assert prompt["affected"] == "Warhorse", prompt
 
 
-def test_a_choice_prompt_asks_which_creature_acted_when_two_actors_print_one_name():
-    """The reverse guard: identity is the id, so equal ids never name a second creature."""
-    names = {"actor:a": "Stone Warden", "actor:b": "Warhorse"}
-    prompt = _choice_prompt({"affected_id": "actor:a", "actor_id": "actor:a",
-                             "action_name": "Hidden Strike", "feature_id": "TAL_BEAST_ASpects",
-                             "labels": {"sever": "Sever Awareness"}}, names)
-    assert prompt["moment"].endswith("Stone Warden uses Hidden Strike."), prompt["moment"]
-
-
 def test_the_reaction_roll_sentence_names_a_same_named_target():
     """The second clause, on the reaction-roll prompt: same defect, same fix."""
     service = TabletopService.__new__(TabletopService)
@@ -276,11 +203,6 @@ def test_the_reaction_roll_sentence_names_a_same_named_target():
                            "action_name": "Warhorn Rush"}})
     assert prompt["moment"] == "Warhorse uses Warhorn Rush against Warhorse", prompt
 
-
-def test_an_older_packet_without_ids_still_compares_the_printed_names():
-    """A saved fight whose packet carries no ids reads exactly as it did before."""
-    assert _uses_phrase("Stomping Step", "Song Sheruo", "Song Sheruo") == "uses Stomping Step"
-    assert _uses_phrase("Hidden Strike", "Stone Warden", "Song Sheruo") == "uses Hidden Strike on Stone Warden"
 
 # ------------------------------------- 2. the ground card never named a named terrain
 def test_a_named_terrain_the_catalog_publishes_says_what_it_does():

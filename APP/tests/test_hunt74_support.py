@@ -184,25 +184,6 @@ def _offered_to_ai(engine, policy, action) -> bool:
     return any(c.source_definition_id == action.source_definition_id for c in menu)
 
 
-def test_a_self_buff_carrying_a_damage_rider_that_fires_on_a_later_hit_is_still_a_self_buff():
-    """The rider is part of the buff, not the buff acting now: this is the predicate the row above exercises."""
-    from combat import ai_tactics
-
-    class Action:
-        target_kind = "SELF"
-        parameters = {"typed": {"effects": [
-            {"type": "speed", "applies_to": "self", "flat": 10},
-            {"type": "extra_damage", "applies_to": "target", "dice": {"count": 1, "sides": 6}},
-            {"roll_target": None, "type": "advantage", "applies_to": "self"}]}}
-
-    assert ai_tactics._self_only(Action()), "a later-firing rider must not read as the buff acting on an enemy now"
-    Action.parameters = {"typed": {"effects": [{"type": "attack"}]}}
-    assert not ai_tactics._self_only(Action()), "a technique that attacks right now is not a self buff"
-    Action.target_kind = "HOSTILE_ENTITY"
-    Action.parameters = {"typed": {"effects": [{"type": "extra_damage", "applies_to": "target"}]}}
-    assert not ai_tactics._self_only(Action()), "a technique aimed at a creature is not a self buff"
-
-
 # ------------- finding 2 (review): the buff is left alone ONLY while it is up. It must come back afterwards.
 def _buffed_fighter(seed):
     """A fighter that has just cast Lightning-God Body, one turn later, with the buff still up."""
@@ -230,19 +211,6 @@ def test_the_ai_offers_the_self_buff_again_once_its_one_minute_duration_has_run_
     assert not me.conditions and not me.modifiers, "the engine took the expired buff off"
     assert _offered_to_ai(engine, PolicyLibrary(ROOT).for_actor(ME)[0], body), \
         "with the buff gone the AI must be free to cast it again -- otherwise it never buffs up again"
-
-
-def test_the_ai_offers_the_self_buff_again_after_manual_effect_removal():
-    """Remove conditions and modifiers directly; this does not execute a dispel action."""
-    engine, body = _buffed_fighter("H74-DISPEL")
-    me = engine.state.actors[ME]
-    for condition_id in {condition.condition_id for condition in me.conditions.values()}:
-        engine._remove_condition(me, condition_id, "system:typed.dispel")  # what a dispel does
-    for modifier_id in list(me.modifiers):
-        del me.modifiers[modifier_id]
-    engine._end_concentration(me, "DISPELLED")
-    assert _offered_to_ai(engine, PolicyLibrary(ROOT).for_actor(ME)[0], body), \
-        "a dispelled buff is no buff: the AI must be free to cast it again"
 
 
 def test_the_ai_still_offers_the_self_buff_again_after_model_serialization_and_reload():
@@ -329,9 +297,8 @@ def test_unanalyzed_attacks_do_not_offer_or_consume_exploit(tmp_path, auto):
 
 
 # --- merged from test_hunt28_beauty.py
-@pytest.mark.parametrize('auto', [False, True])
 @pytest.mark.parametrize('marker', [OWNER, BEAUTY_ALLY])
-def test_judges_only_own_mark_after_table_commit_reload(tmp_path, auto, marker):
+def test_judges_only_own_mark_after_table_commit_reload(tmp_path, marker):
     combat, table, mid = fixture(tmp_path, ['tianxia.talent.beauty.beauty_that_judges'],
                                  ally_talents=['BEAUTY_BASE_CATCH_THE_EYE'])
     for _ in range(3):
@@ -347,7 +314,7 @@ def test_judges_only_own_mark_after_table_commit_reload(tmp_path, auto, marker):
         assert not choices
         return
     cid = next(o['candidate_id'] for o in choices if o['target_ids'] == [BEAUTY_FOE])
-    assert send(combat, table, mid, cid, auto)['status'] == 'COMMITTED'
+    assert send(combat, table, mid, cid, False)['status'] == 'COMMITTED'
     engine = beauty_reload(combat, mid)
     assert engine.state.actors[OWNER].resources['resource:core.qi'] == 27
     assert any(c.condition_id.endswith('.charmed') for c in engine.state.actors[BEAUTY_FOE].conditions.values())

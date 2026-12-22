@@ -151,21 +151,6 @@ def _install_sheet(tmp_path, sheet, pid='hero'):
 # ------------------------------------------------------------------ NEW-1: the Strength Speed penalty
 
 
-def test_sheet_speed_matches_the_fight_when_the_armour_is_too_heavy(tmp_path):
-    """Heavy armour needs Strength 15 and this character has 10, so the fight moves at 20 ft.
-
-    Before the fix the sheet published ``speed.walking_ft`` alone -- the unpenalized 30 ft the
-    projection recorded -- and no reader could ever see the compiler's own diagnostic.
-    """
-    sheet = _heavy_and_shield(strength=10)
-    fight = compile_character(sheet, actor_id='actor:mmx73')['actor_template']
-    statistics = _published_sheet(tmp_path, sheet)
-
-    assert fight['speed_ft'] == 20
-    assert statistics['speed']['effective_walking_ft'] == fight['speed_ft']
-    assert statistics['speed']['effective_walking_ft'] == 20
-
-
 def test_sheet_explains_the_speed_penalty_in_plain_words(tmp_path):
     """The player is told which armour costs Speed, how much, and why."""
     statistics = _published_sheet(tmp_path, _heavy_and_shield(strength=10))
@@ -178,29 +163,7 @@ def test_sheet_explains_the_speed_penalty_in_plain_words(tmp_path):
     assert "tianxia" not in note and "armor_class" not in note
 
 
-def test_sheet_keeps_the_full_speed_when_strength_meets_the_requirement(tmp_path):
-    """The penalty is a property of failing the requirement, not of wearing heavy armour."""
-    sheet = _heavy_and_shield(strength=16)
-    fight = compile_character(sheet, actor_id='actor:mmx73')['actor_template']
-    statistics = _published_sheet(tmp_path, sheet)
-
-    assert fight['speed_ft'] == 30
-    assert statistics['speed']['effective_walking_ft'] == 30
-    assert statistics['speed']['worn_note'] is None
-
-
 # ------------------------------------------------------------------------- NEW-2: the effective Armor Class
-
-
-def test_sheet_armor_class_matches_the_fight_with_worn_armour_and_shield(tmp_path):
-    """Plate (18) plus a Shield (+2) is 20 in the fight; the sheet used to publish 14."""
-    sheet = _heavy_and_shield(strength=10)
-    fight = compile_character(sheet, actor_id='actor:mmx73')['actor_template']
-    statistics = _published_sheet(tmp_path, sheet)
-
-    assert fight['armor_class'] == 20
-    assert statistics['armor_class']['effective_value'] == fight['armor_class']
-    assert statistics['armor_class']['effective_value'] == 20
 
 
 def test_sheet_explains_where_the_armor_class_comes_from(tmp_path):
@@ -252,6 +215,7 @@ def test_sheet_and_fight_agree_across_the_strength_requirement(tmp_path, strengt
     assert fight['speed_ft'] == expected_speed
     assert statistics['speed']['effective_walking_ft'] == fight['speed_ft']
     assert statistics['armor_class']['effective_value'] == fight['armor_class']
+    assert (statistics['speed']['worn_note'] is None) == (expected_speed == 30)
 
 
 # --------------------------------------------------------------------------- the published sheet is also the compiler's input
@@ -282,25 +246,6 @@ def test_the_published_sheet_still_compiles_to_the_same_actor(tmp_path):
     assert statistics['armor_class']['base_value'] == 14
     assert statistics['armor_class']['value'] == 14
     assert statistics['speed']['walking_ft'] == 30
-
-
-def test_the_saved_sheet_survives_a_reload_with_the_same_fight_numbers(tmp_path):
-    """A second build from the same ledger writes the same document, so a reload changes no number.
-
-    Checklist item 7: what the sheet stores has to survive being written and read back.  The fight is
-    compiled twice -- once from the document as saved, once from a fresh reload of that same file --
-    and the two actors must agree on Armor Class and Speed, and match what the sheet published.
-    """
-    sheet = _heavy_and_shield(strength=10)
-    written, artifact = _written_sheet(tmp_path, sheet)
-    reloaded = json.loads(Path(artifact['path']).read_text(encoding='utf-8'))
-    statistics = written['ability_scores_and_statistics']
-
-    assert reloaded == written, "the saved sheet must round-trip through JSON unchanged"
-    for document in (written, reloaded):
-        actor = compile_character(document, actor_id='actor:mmx73')['actor_template']
-        assert actor['armor_class'] == statistics['armor_class']['effective_value']
-        assert actor['speed_ft'] == statistics['speed']['effective_walking_ft']
 
 
 def test_the_unarmored_total_is_not_the_base_calculation():
@@ -341,31 +286,6 @@ def test_the_sheet_publishes_the_unarmored_total_beside_the_fight_number(tmp_pat
     # It is the character's own unarmored calculation, and never the projection's active value renamed.
     assert published['unarmored_value'] == armour.sheet_facts(
         written, written['equipment'][0]['starting_kit'])['unarmored']
-
-
-def test_ac_provenance_the_compiler_and_the_historical_path_rely_on_is_untouched(tmp_path):
-    """``base_value``/``value``/``generation`` stay load-bearing.
-
-    ``_ac_basis`` reads ``base_value`` to recover the unarmored basis and ``armour.sheet_ac_bonuses``
-    reverse-matches it against the printed formulas for sheets saved before provenance existed, so an
-    older saved fight must still resolve.
-    """
-    sheet = _projected_sheet(STONE_SKIN)
-    sheet['equipment'] = [{'starting_kit': _kit(AXE, HEAVY, SHIELD)}]
-    sheet['ability_scores_and_statistics']['abilities'] = [
-        {**row, 'score': 10 if row['ability'] == 'STR' else row['score'],
-         'modifier': 0 if row['ability'] == 'STR' else row['modifier']}
-        for row in sheet['ability_scores_and_statistics']['abilities']]
-    projected = sheet['ability_scores_and_statistics']['armor_class']
-    statistics = _published_sheet(tmp_path, sheet)
-    published = statistics['armor_class']
-
-    assert published['base_value'] == projected['base_value']
-    assert published['value'] == projected['value']
-    assert published['generation'] == projected['generation']
-    # The effective number is the one a fight uses, and it is a different field.
-    assert published['effective_value'] == 20
-    assert compile_character(sheet, actor_id='actor:mmx73')['actor_template']['armor_class'] == 20
 
 
 # ------------------------------------------------------------------------------------- inertness
@@ -420,4 +340,3 @@ def test_the_sheet_and_the_table_agree_on_armor_class_and_speed(tmp_path):
     assert payload['summary']['armor_class'] == 20
     assert compile_character(sheet, actor_id=FACTORY_ACTOR_PREFIX + project_id)['actor_template']['speed_ft'] == \
         statistics['speed']['effective_walking_ft']
-

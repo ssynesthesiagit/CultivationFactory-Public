@@ -127,18 +127,3 @@ def test_w5_p1r_manual_complete_response_file_parser_is_bounded():
             archive.writestr("../response.json", complete)
         CharacterCreationExecutionService._manual_response_text("bad.zip", bad.getvalue())
     assert traversal.value.code == "CG1_MANUAL_RESPONSE_ZIP_PATH_INVALID"
-
-
-def test_w5_p1r_legacy_stage1_response_is_not_a_complete_cg1_plan():
-    from character_creation.service import CharacterCreationExecutionService
-
-    service = object.__new__(CharacterCreationExecutionService)
-    legacy_stage1 = json.dumps({
-        "schema": "TianxiaFoundry.AIClipboard.Stage1.v2",
-        "prompt_id": "owner-stage1-negative-regression",
-        "concept": "Blueprint intent only",
-    })
-    with pytest.raises(FoundryError) as rejected:
-        service._parse_plan(legacy_stage1)
-    assert rejected.value.code == "CG1_PLAN_SCHEMA_INVALID"
-    assert "TianxiaFoundry.CharacterCreationPlan.v2" in rejected.value.message

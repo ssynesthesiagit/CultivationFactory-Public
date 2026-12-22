@@ -6,9 +6,8 @@ import json
 from pathlib import Path
 
 import pytest
-from fastapi.testclient import TestClient
 
-from app.api import _character_creation_api_view, create_app
+from app.api import _character_creation_api_view
 from app.core import Database, FoundryError, Settings, canonical_json
 from character_creation.creative_controller import (
     ACTIVE_ROUTE_BINDING_SCHEMA,
@@ -19,7 +18,6 @@ from character_creation.creative_controller import (
     ControllerRoutePersistence,
     build_active_controller_route_binding,
     build_route_binding,
-    validate_route_binding,
 )
 import character_creation.creative_controller.route_persistence as route_persistence
 
@@ -57,28 +55,6 @@ def _db(tmp_path: Path) -> Database:
             ),
         )
     return db
-
-
-def _run(db: Database, run_id: str, *, request: dict | None = None) -> None:
-    now = "2026-09-02T00:00:00Z"
-    with db.transaction() as conn:
-        conn.execute(
-            """INSERT INTO character_creation_runs(
-               run_id,project_id,starting_revision,execution_mode,idempotency_key,
-               request_json,status,created_at,updated_at)
-               VALUES(?,?,?,?,?,?,?,?,?)""",
-            (
-                run_id,
-                "p",
-                0,
-                "MANUAL_CHAT",
-                f"key-{run_id}",
-                canonical_json(request or {}),
-                "WAITING_FOR_RESPONSE",
-                now,
-                now,
-            ),
-        )
 
 
 class _Projects:
@@ -192,32 +168,6 @@ def _stub_service(db: Database) -> tuple[object, _Provider]:
 
     service._complete_request = complete
     return service, provider
-
-
-def _seed_dcc_run(db: Database, run_id: str) -> dict:
-    from character_creation.service import CharacterCreationExecutionService
-
-    binding = build_route_binding(DETERMINISTIC_CREATIVE_CONTROLLER)
-    request = {
-        "schema": "TianxiaFoundry.CharacterCreationPlanRequest.v3",
-        "project_id": "p",
-        "project_revision": 0,
-        "content_lock_hash": "a" * 64,
-        "controller_route": DETERMINISTIC_CREATIVE_CONTROLLER,
-        "controller_route_binding": binding,
-    }
-    request["request_sha256"] = CharacterCreationExecutionService.request_payload_sha256(request)
-    _run(db, run_id, request=request)
-    with db.transaction() as conn:
-        ControllerRoutePersistence(db).bind_run(
-            conn,
-            run_id=run_id,
-            project_id="p",
-            request_sha256=request["request_sha256"],
-            binding=binding,
-            created_at="2026-09-02T00:00:00Z",
-        )
-    return request
 
 
 def test_service_start_pins_dcc_route_before_request_hash_and_does_not_call_provider(tmp_path: Path) -> None:
@@ -389,118 +339,6 @@ def test_service_omitted_route_is_legacy_and_binding_failure_rolls_back_run(tmp_
     with db.connection() as conn:
         assert conn.execute("SELECT count(*) FROM character_creation_runs WHERE idempotency_key='dcc-rollback-1234'").fetchone()[0] == 0
         assert conn.execute("SELECT count(*) FROM dcc_controller_run_bindings").fetchone()[0] == 0
-
-
-def test_omitted_route_is_legacy_and_preexisting_rows_are_not_retrofitted(tmp_path: Path) -> None:
-    db = _db(tmp_path)
-    binding = build_route_binding(None)
-    assert binding["route_mode"] == LEGACY_FULL_PLAN
-    _run(db, "legacy")
-    store = ControllerRoutePersistence(db)
-    with db.transaction() as conn:
-        assert store.bind_run(
-            conn,
-            run_id="legacy",
-            project_id="p",
-            request_sha256="a" * 64,
-            binding=binding,
-        ) is None
-    assert store.projection("legacy") is None
-    with db.connection() as conn:
-        assert conn.execute("SELECT count(*) FROM dcc_controller_run_bindings").fetchone()[0] == 0
-
-
-def test_dcc_binding_is_hashed_persisted_atomically_and_reloadable(tmp_path: Path) -> None:
-    db = _db(tmp_path)
-    binding = build_route_binding(DETERMINISTIC_CREATIVE_CONTROLLER)
-    _run(db, "dcc")
-    store = ControllerRoutePersistence(db)
-    with db.transaction() as conn:
-        receipt = store.bind_run(
-            conn,
-            run_id="dcc",
-            project_id="p",
-            request_sha256="b" * 64,
-            binding=binding,
-            created_at="2026-09-02T00:00:00Z",
-        )
-    assert receipt and receipt["event_count"] == 1
-    assert validate_route_binding(binding) == binding
-    first = store.projection("dcc")
-    second = ControllerRoutePersistence(db).projection("dcc")
-    assert first == second
-    assert first["binding"]["binding_sha256"] == binding["binding_sha256"]
-    assert first["events"][0]["previous_event_sha256"] is None
-    assert first["events"][0]["event_sha256"] == first["event_head_sha256"]
-
-
-def test_append_only_and_strict_cas_reject_stale_or_mutating_writes(tmp_path: Path) -> None:
-    db = _db(tmp_path)
-    _run(db, "dcc")
-    store = ControllerRoutePersistence(db)
-    with db.transaction() as conn:
-        store.bind_run(
-            conn,
-            run_id="dcc",
-            project_id="p",
-            request_sha256="c" * 64,
-            binding=build_route_binding(DETERMINISTIC_CREATIVE_CONTROLLER),
-        )
-    current = store.projection("dcc")
-    state = current["state_sha256"]
-    event = store.append_event(
-        "dcc",
-        event_type="FUTURE_SEAM_PROBE",
-        subject_sha256="d" * 64,
-        state_sha256_before=state,
-        state_sha256_after="e" * 64,
-        expected_ordinal=2,
-        expected_event_head_sha256=current["event_head_sha256"],
-        payload={"state": "INACTIVE"},
-    )
-    assert event["ordinal"] == 2
-    with pytest.raises(FoundryError) as stale:
-        store.append_event(
-            "dcc",
-            event_type="FUTURE_SEAM_PROBE",
-            subject_sha256="d" * 64,
-            state_sha256_before=state,
-            state_sha256_after="e" * 64,
-            expected_ordinal=2,
-            expected_event_head_sha256=current["event_head_sha256"],
-            payload={"state": "INACTIVE"},
-        )
-    assert stale.value.code == "DCC_CONTROLLER_EVENT_STALE"
-    with db.connection() as conn:
-        with pytest.raises(Exception):
-            conn.execute("UPDATE dcc_controller_run_bindings SET state='INACTIVE' WHERE run_id='dcc'")
-        with pytest.raises(Exception):
-            conn.execute("DELETE FROM dcc_controller_events WHERE run_id='dcc'")
-
-
-def test_http_run_list_redacts_dcc_binding_and_events(tmp_path: Path) -> None:
-    db = _db(tmp_path)
-    _seed_dcc_run(db, "http-dcc")
-    app = create_app(db.settings)
-    with TestClient(app) as client:
-        response = client.get("/api/projects/p/character-creation/runs")
-
-    assert response.status_code == 200, response.text
-    envelope = response.json()
-    assert envelope["project_id"] == "p"
-    assert len(envelope["runs"]) == 1
-    public = envelope["runs"][0]
-    assert public["run_id"] == "http-dcc"
-    assert public["controller_route_status"]["mode"] == DETERMINISTIC_CREATIVE_CONTROLLER
-    assert public["controller_route_status"]["event_count"] == 1
-    assert "controller_route_binding" not in public["request"]
-    serialized = json.dumps(public, sort_keys=True)
-    assert "controller_version_sha256" not in serialized
-    assert "operator_contract_sha256" not in serialized
-    assert "selected_ai_identity_state" not in serialized
-    assert "ROUTE_BOUND" not in serialized
-    assert "event_json" not in serialized
-    assert "events" not in public
 
 
 def test_private_run_provider_rejects_frozen_dcc_before_provider_audit_or_transport(

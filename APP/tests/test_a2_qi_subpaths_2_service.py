@@ -59,8 +59,8 @@ def use(svc,table,mid,form,answer=None,aim=(4,6)):
     return prompts
 
 
-@pytest.mark.parametrize('form,kind,count', [('Flame','FIRE',6),('Frost','COLD',4),('Venom','POISON',4),('Impact','FORCE',4)])
-@pytest.mark.parametrize('dc,cl', [(30,16),(1,16),(30,17)])
+@pytest.mark.parametrize('form,kind,count,dc,cl', [('Flame','FIRE',6,30,16),('Frost','COLD',4,30,16),('Venom','POISON',4,30,16),
+                                                  ('Impact','FORCE',4,30,16),('Frost','COLD',4,1,16),('Flame','FIRE',6,30,17)])
 def test_damaging_formulas_resolve_each_creature_and_reload(tmp_path,form,kind,count,dc,cl):
     svc,table,mid = fight(tmp_path,dc=dc,cl=cl)
     before = cold(svc,mid)

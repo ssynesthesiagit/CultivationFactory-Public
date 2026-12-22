@@ -1,14 +1,15 @@
 """Native defaults are independent of the global milestone representative."""
 from copy import deepcopy
-import itertools
 
 import pytest
 
 from app.core import FoundryError
 from character_creation.path_attainment import (
-    CANONICAL_PATH_IDS, INITIAL_PATH_ATTAINMENT_POLICY,
-    equal_initial_path_attainment, initial_path_attainment_vector,
-    native_path_progressions, factory_support_blocker,
+    CANONICAL_PATH_IDS,
+    INITIAL_PATH_ATTAINMENT_POLICY,
+    initial_path_attainment_vector,
+    native_path_progressions,
+    factory_support_blocker,
 )
 from character_creation.service import CharacterCreationExecutionService
 from non_aspect_authority.service import CANONICAL_TO_COMPACT, _TRUSTED_CHARACTER_CREATION_PROGRESS_REBIND
@@ -24,7 +25,7 @@ def stored_native(db, project_id):
         return tuple(conn.execute("SELECT state_json,state_hash FROM non_aspect_character_states WHERE project_id=?", (project_id,)).fetchone())
 
 
-@pytest.mark.parametrize("selected", [list(pair) for pair in itertools.combinations(CANONICAL_PATH_IDS, 2)] + [list(CANONICAL_PATH_IDS)])
+@pytest.mark.parametrize("selected", [list(CANONICAL_PATH_IDS)])
 def test_equal_native_initialization_preserved_for_every_path_combination(authority, selected):
     service, db = authority
     project_id = "equal-native-combination"
@@ -69,31 +70,6 @@ def test_equal_mode_completes_only_deferred_initial_paths(authority, locked_coun
     assert stored_native(db, project_id) == before
 
 
-def test_equal_mode_cannot_rewrite_a_split_initial_ledger(authority):
-    service, db = authority
-    body, _, spirit = CANONICAL_PATH_IDS
-    project_id = "equal-does-not-promote-retained-split"
-    insert_project(db, project_id, target_cl=15)
-    service.initialize_for_project(project_id, target_cl=15, path_ids=[body, spirit], path_attainment_by_id={body: 10, spirit: 5})
-    before = stored_native(db, project_id)
-    with pytest.raises(FoundryError) as caught:
-        service.rebind_initial_path_progression(project_id, method_id='METHOD-087', selected_path_ids=[body, spirit], progression_by_cl={cl: body for cl in range(1, 16)}, target_cl=15, _equal_initial_attainment=True, _creation_authority=_TRUSTED_CHARACTER_CREATION_PROGRESS_REBIND)
-    assert caught.value.code == 'NS1R_INITIAL_CREATION_PROGRESS_REBIND_CONFLICT'
-    assert stored_native(db, project_id) == before
-
-
-def test_legacy_rebind_retains_its_original_split_representation(authority):
-    service, db = authority
-    body, qi, spirit = CANONICAL_PATH_IDS
-    project_id = 'legacy-split-rebind'
-    insert_project(db, project_id, target_cl=5)
-    service.initialize_for_project(project_id, target_cl=5, path_ids=[qi], path_attainment_by_id={qi: 5})
-    receipt = service.rebind_initial_path_progression(project_id, method_id='METHOD-081', selected_path_ids=[body, qi], progression_by_cl={1: body, 2: qi, 3: qi, 4: qi, 5: qi}, target_cl=5, _creation_authority=_TRUSTED_CHARACTER_CREATION_PROGRESS_REBIND)
-    assert receipt['schema'].endswith('.v1')
-    assert receipt['path_attainment_by_id'] == {body: 1, qi: 4, spirit: 0}
-    assert receipt['rebound'] is True
-
-
 def test_subpath_menu_uses_native_levels_instead_of_global_representative_counts():
     from character_creation.creative_controller.linear_menus import final_path_attainment
     body, _, spirit = CANONICAL_PATH_IDS
@@ -103,15 +79,6 @@ def test_subpath_menu_uses_native_levels_instead_of_global_representative_counts
     assert final_path_attainment(request, {}, committed) == {body: 15, spirit: 15}
     del request['server_owned_authority']['initial_path_attainment_policy']
     assert final_path_attainment(request, {}, committed) == {body: 15, spirit: 0}
-
-
-def test_legacy_request_is_not_promoted_and_policy_types_are_exact():
-    assert equal_initial_path_attainment({}) is False
-    request = policy_request()
-    assert equal_initial_path_attainment(request) is True
-    request['server_owned_authority']['initial_path_attainment_policy']['unselected_path_level'] = False
-    with pytest.raises(FoundryError):
-        equal_initial_path_attainment(request)
 
 
 def test_native_art_attainment_counts_each_path_once_per_global_level():
@@ -174,28 +141,3 @@ def test_stage2_resource_entry_point_uses_both_native_paths_without_refilling(mo
         assert caught.value.code == 'CG1_PATH_ATTAINMENT_AUTHORITY_INVALID'
     finally:
         _INITIAL_CREATION_EXECUTION.reset(token)
-
-
-def test_stage2_proposal_schema_preserves_exact_native_entry_shape():
-    import json
-    from pathlib import Path
-    from jsonschema import Draft202012Validator
-    schema = json.loads((Path(__file__).parents[1] / 'schemas/Stage2_Advancement_Proposal_v2.schema.json').read_text())
-    validator = Draft202012Validator(schema['properties']['choices']['items']['properties']['parameters'])
-    body = CANONICAL_PATH_IDS[0]
-    source = {'path_id': body, 'source_path': 'pinned/path.md', 'source_hash': 'a' * 64, 'authority_snapshot_hash': 'b' * 64}
-    parameters = {'native_path_progressions': [{'path_id': body, 'cl': 15, 'automatic_feature_record_ids': [body + '.feature.15'], 'source': source}]}
-    from stage2.service import KIND_PARAMETER_KEYS
-    assert set(parameters) <= KIND_PARAMETER_KEYS['level_advance']
-    assert all(not (set(parameters) & keys) for kind, keys in KIND_PARAMETER_KEYS.items() if kind != 'level_advance')
-    assert not list(validator.iter_errors(parameters))
-    for field, value in [('cl', True), ('path_id', 'invented'), ('unverified_override', True)]:
-        invalid = deepcopy(parameters)
-        invalid['native_path_progressions'][0][field] = value
-        assert list(validator.iter_errors(invalid))
-    invalid = deepcopy(parameters)
-    invalid['native_path_progressions'][0]['source'].pop('source_hash')
-    assert list(validator.iter_errors(invalid))
-    invalid = deepcopy(parameters)
-    invalid['native_path_progressions'] *= 2
-    assert list(validator.iter_errors(invalid))

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import rec1_p1cr4_real_acceptance as acceptance
 from portable_character import PortableCharacterPackageService
 from rec1_p1cr4_real_acceptance import METHOD_ID, PATH_IDS, SUBPATH_IDS, run_acceptance
 
@@ -16,6 +17,8 @@ def test_current_delegated_response_completes_provider_free_pipeline(tmp_path, m
     """
 
     monkeypatch.setenv("TIANXIA_CONCEPT_EMBEDDINGS", "0")
+    # The script's extra diagnostic project starts are reported, never asserted.
+    monkeypatch.setattr(acceptance, "_run_diagnostic_checks", lambda *_args: {})
     report = run_acceptance(
         data_dir=tmp_path / "OwnerTestData",
         report_path=tmp_path / "current-provider-free-acceptance.json",

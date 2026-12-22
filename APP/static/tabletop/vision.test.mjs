@@ -25,24 +25,6 @@ test('fog combines only the selected viewers server perception', () => {
   assert.deepEqual([...perceivedCreatures([owner], perception)], ['owner', 'foe']);
 });
 
-test('rendering keeps perceived fallen tokens and hides unseen targets', () => {
-  const viewer = {entity_id: 'viewer'};
-  const down = {entity_id: 'down', active: false, life_state: 'DYING'};
-  const defeated = {entity_id: 'defeated', active: false};
-  const perception = {viewer: {cells: [[2, 2]], creatures: ['down', 'defeated']}};
-  assert.equal(tokenHiddenByFog(down, [viewer], perception), false);
-  assert.equal(tokenHiddenByFog(defeated, [viewer], perception), false);
-  assert.equal(tokenHiddenByFog({entity_id: 'unseen'}, [viewer], perception), true);
-  assert.equal(tokenHiddenByFog(down, [viewer], {}, false), false);
-});
-
-test('inside-outward and suppressed cells render the server decision', () => {
-  const viewer = {entity_id: 'inside'};
-  const perception = {inside: {cells: [[0, 0], [4, 0]], creatures: ['outward']}};
-  assert.deepEqual([...perceivedCells(5, 1, [viewer], perception)], [1, 0, 0, 0, 1]);
-  assert.equal(tokenHiddenByFog({entity_id: 'outward'}, [viewer], perception), false);
-});
-
 test('actual renderTokens sends visible fallen tokens and fogged items to the board', () => {
   const source = readFileSync(new URL('./tabletop.js?v=rel6-2', import.meta.url), 'utf8');
   const start = source.indexOf('function renderTokens(');

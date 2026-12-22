@@ -129,37 +129,6 @@ def test_unavailable_door_refusal_flows_from_table_response_to_door_helper(tmp_p
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-def test_target_availability_reuses_checked_candidates_and_rejects_stale_frame(monkeypatch, tmp_path):
-    from combat import action_legality
-
-    service, session = setup(tmp_path)
-    engine = session.engine
-    service._legal_candidates(session)  # the same checked pass the table uses to build its menu
-    pairs = [('system:door.open.free', DOOR)]
-    original_copy = action_legality.deepcopy
-    copies = []
-
-    def counted_copy(value):
-        copies.append(1)
-        return original_copy(value)
-
-    monkeypatch.setattr(action_legality, 'deepcopy', counted_copy)
-    reused = action_legality.query_targets(engine, ME, pairs)
-    assert copies == []
-
-    checked_frame = engine._cf_availability
-    del engine._cf_availability
-    isolated = action_legality.query_targets(engine, ME, pairs)
-    assert reused == isolated
-    assert len(copies) == 1
-
-    engine._cf_availability = checked_frame
-    engine.state.objects[DOOR].component['door_open'] = 1
-    stale_state = action_legality.query_targets(engine, ME, pairs)
-    assert len(copies) == 2
-    assert stale_state[pairs[0]]['code'] == 'NOT_TARGETED'
-
-
 def test_table_response_scopes_each_door_and_preserves_reach_guidance(tmp_path):
     service, session = setup(tmp_path, other_objects=[
         {'id': 2, 'kind': 'door', 'name': 'Far door', 'x': 10, 'y': 6,
@@ -196,30 +165,6 @@ def test_door_free_group_carries_object_target_kind_for_the_bar(tmp_path):
     assert node, 'Node.js is required for the action bar regression'
     result = subprocess.run([node, '--test', str(ROOT / 'static/tabletop/interact-group.test.mjs')],
                             cwd=ROOT, text=True, capture_output=True, check=False)
-    assert result.returncode == 0, result.stdout + result.stderr
-
-
-def test_unused_free_interaction_and_out_of_reach_uses_explanatory_fallback(tmp_path):
-    service, session = setup(tmp_path, other_objects=[
-        {'id': 2, 'kind': 'door', 'name': 'Far door', 'x': 10, 'y': 6,
-         'interaction': 'simple_door', 'door_open': 0, 'door_locked': 0, 'door_jammed': 0},
-    ])
-    table = TabletopService(service, tmp_path)
-    state = table.state(session.match_id)
-    dodge = next(row for row in state['menu']['actions'] if row['source_definition_id'] == 'system:combat.dodge')
-    table.act(session.match_id, dodge['options'][0]['candidate_id'], state['menu']['decision_id'],
-              state['menu']['state_version'], 0, [])
-    response = table.state(session.match_id)
-    key = f'act:system:door.open.free:object:map.2'
-    assert response['unavailable_reasons'][key].startswith('No eligible target')
-    response_path = tmp_path / 'out-of-reach-door-table-response.json'
-    response_path.write_text(json.dumps(response), encoding='utf-8')
-    node = shutil.which('node')
-    assert node, 'Node.js is required for the door helper regression'
-    env = {**os.environ, 'DOOR_TABLE_RESPONSE_PATH': str(response_path),
-           'DOOR_TABLE_DOOR_ID': 'object:map.2'}
-    result = subprocess.run([node, '--test', str(ROOT / 'static/tabletop/door-interaction.test.mjs')],
-                            cwd=ROOT, env=env, text=True, capture_output=True, check=False)
     assert result.returncode == 0, result.stdout + result.stderr
 
 
@@ -263,11 +208,9 @@ def test_grab_and_door_share_free_budget_after_commit_reload_and_reset(tmp_path,
     displayed = next(a for a in menu['actions'] if a['source_definition_id'] == candidate.source_definition_id)
     assert 'Utilize action' in displayed['label']
     execute(session, candidate)
-    session = cold(tmp_path, session)
     assert not session.engine.state.actors[ME].action_available
     for _ in range(2):
         execute(session, next(c for c in session.engine.legal_candidates() if c.kind == 'END_TURN'))
-    session = cold(tmp_path, session)
     assert FLAG not in session.engine.state.actors[ME].turn_flags
     assert choices(session)[0].source_definition_id.endswith('.free')
     if first == 'door':

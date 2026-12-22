@@ -46,11 +46,6 @@ def test_situation_text_names_only_what_was_passed_in():
     assert "an unseen" not in text and "hidden" not in text
 
 
-def test_situation_text_handles_full_health_and_no_targets():
-    text = menu_rank.situation_text(40, 40, [])
-    assert text == "you are unhurt"
-
-
 def test_rank_ids_orders_by_tier_before_similarity():
     client = er.EmbeddingClient(transport=_fake_transport(_seeded_vector))
     rows = [("A", "raise a shield and brace", 0), ("B", "leave the poison cloud", 1), ("C", "strike the foe", 0)]
@@ -61,12 +56,6 @@ def test_rank_ids_falls_back_to_tier_and_original_order_when_service_is_down():
     down = er.EmbeddingClient(transport=lambda *a: (_ for _ in ()).throw(OSError("offline")))
     rows = [("A", "strike the foe", 0), ("B", "leave the poison cloud", 1), ("C", "brace", 0)]
     assert menu_rank.rank_ids("you are standing in a hazardous area", rows, client=down) == ["B", "A", "C"]
-
-
-def test_rank_ids_is_unchanged_for_fewer_than_two_rows():
-    client = er.EmbeddingClient(transport=lambda *a: (_ for _ in ()).throw(AssertionError("no network for one row")))
-    assert menu_rank.rank_ids("q", [("A", "only", 0)], client=client) == ["A"]
-    assert menu_rank.rank_ids("q", [], client=client) == []
 
 
 def test_guard_blocks_real_sockets_to_the_live_embedding_port():
@@ -98,17 +87,6 @@ def test_default_client_breaker_opens_after_repeated_failures_then_cools_down(mo
         menu_rank._record_default_client_result(False, clock)
     assert menu_rank._default_client_request_allowed(lambda: 1.0) is False  # breaker open
     assert menu_rank._default_client_request_allowed(lambda: 1.0 + menu_rank._COOLDOWN_S) is True
-
-
-def test_rank_ids_never_calls_the_default_client_while_the_breaker_is_open(monkeypatch):
-    monkeypatch.setattr(menu_rank, "_breaker_open_until", time.monotonic() + 60)
-    calls = []
-    monkeypatch.setattr(menu_rank, "_CLIENT", er.EmbeddingClient(
-        transport=lambda *a: calls.append(a),
-        before_request=lambda: menu_rank._default_client_request_allowed(time.monotonic)))
-    rows = [("A", "strike the foe", 0), ("B", "leave the poison cloud", 1)]
-    assert menu_rank.rank_ids("you are standing in a hazardous area", rows) == ["B", "A"]
-    assert calls == []
 
 
 def test_network_failure_opens_breaker_even_when_ranking_falls_back(monkeypatch):

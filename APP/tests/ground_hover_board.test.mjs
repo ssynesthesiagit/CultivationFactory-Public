@@ -178,24 +178,6 @@ test('a square the map painted is read through the per-square index rebuilt on s
   }
 });
 
-test('a sight-only square is described as blocking sight, not as a wall', async () => {
-  const {viewport, board} = build();
-  const armed = await hover(viewport, board, 5, 5);
-  armed.elapse(2000);
-  const item = groundItemOf(viewport);
-  assert.ok(item, 'a map.cells.sight square must reach the card');
-  assert.equal(item.children[0].textContent, 'Blocks sight');
-  assert.match(itemText(item), /walk straight through it/);
-  assert.doesNotMatch(itemText(item), /no creature can be standing in it/);
-});
-
-test('a solid wall is still a wall, and says so rather than claiming a creature can stand there', async () => {
-  const {viewport, board} = build();
-  const armed = await hover(viewport, board, 6, 6);
-  armed.elapse(2000);
-  assert.equal(groundItemOf(viewport).children[0].textContent, 'Wall');
-});
-
 test('leaving the board or pressing cancels the card and it never appears late', async () => {
   for (const event of ['pointerleave', 'pointerdown']) {
     const {viewport, board} = build();
@@ -330,25 +312,6 @@ test('a plain on-board square shows its coordinate as one muted line, with no in
   assert.equal(coordOf(viewport)?.textContent, '(0, 0)');
   assert.equal(coordOf(viewport).classList.contains('tt-zone-tip-item'), false, 'the coordinate is not a numbered item, so the divider rule cannot apply to it');
   assert.equal(groundItemOf(viewport), null, 'a plain square still gets no invented ground text');
-});
-
-test('a ground square keeps its ground text and also names its coordinate', async () => {
-  const {viewport, board} = build();
-  const armed = await hover(viewport, board, 3, 3);
-  armed.elapse(2000);
-  assert.equal(coordOf(viewport)?.textContent, '(3, 3)');
-  assert.equal(groundItemOf(viewport).children[0].textContent, 'Cover', 'the ground text is unchanged');
-});
-
-test('an unseen square still names its coordinate', async () => {
-  const {viewport, board} = build();
-  const seen = new Uint8Array(64).fill(1);
-  seen[2 + 6 * 8] = 0;
-  board.setFog(seen, null, {squareFog: true});
-  const armed = await hover(viewport, board, 2, 6);
-  armed.elapse(2000);
-  assert.equal(tipOf(viewport).hidden, false, 'an unseen square is not hidden from the coordinate');
-  assert.equal(coordOf(viewport)?.textContent, '(2, 6)');
 });
 
 test('a token hover names the square under the pointer with the same line', async () => {

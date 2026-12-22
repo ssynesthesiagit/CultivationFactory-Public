@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {renderRankedMenu, slotRows} from './ranked-menu.js';
-import {setupControlHtml, splitSetupControl} from './seats.js';
 import {economySections} from './action-economy.js';
 
 const menu = {ranked_slots: {Movement: ['move'], Action: ['a0','a1','a2','a3','a4'], 'Bonus action': ['b']},
@@ -67,11 +66,6 @@ test('three slots have top five with More preserving every candidate and exact c
   assert.deepEqual(acts, ['a0','a7']); assert.deepEqual(moves, ['move']);
   assert.equal(slotRows(menu)['Bonus action'][0].detail, 'yourself · Bonus action · 1 CP');
 });
-test('Assisted maps to existing player-owned SUGGESTED mode', () => {
-  assert.match(setupControlHtml([]), /SUGGESTED.*Assisted/);
-  assert.deepEqual(splitSetupControl('SUGGESTED'), {mode:'SUGGESTED',provider:null});
-});
-
 test('same square movement shows height, route mode and exact movement cost', () => {
   const rows = slotRows({moves: [
     {candidate_id: 'ground', destination: {x: 2, y: 3, z: 0}, cost_ft: 5},

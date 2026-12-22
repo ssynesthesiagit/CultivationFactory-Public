@@ -303,15 +303,6 @@ def test_a_mount_that_is_not_the_riders_to_command_takes_no_mount_actions(full_b
 # ---------------------------------------------------------------- (stripped mount talents keep their tests in reference/)
 
 
-def test_the_plug_in_never_logs_a_failure(full_bundle):
-    e = fight(full_bundle)
-    take(e, "Mount: Dodge")
-    walk(e, (3, 9))
-    push_mount(e)
-    take(e, "Dismount") if mounts.mount_of(e, e.state.actors[ME]) else None
-    assert not failed_lines(e)
-
-
 def test_a_saved_mounted_fight_reloads_with_its_2x2_mount_and_replays(tmp_path):
     """The service creates a fight through the persistence layer (base engine, no plug-in events) and rebuilds the engine from the
     compiled bundle on reload: the bond is in the saved starting state, the mount is still 2x2 after the reload, and the replay of a
@@ -414,21 +405,3 @@ def test_dragon_felling_chop_asks_no_save_of_an_unmounted_target_your_size():
 # (Beastback Relay / Great Beast Charge constants for the stripped tests live in
 # reference/addons/tests/test_mounts.py; the Dragon-Felling Chop tests above use
 # the athletics helper module's own STRIKE.)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

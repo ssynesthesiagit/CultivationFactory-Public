@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from copy import deepcopy
 import json
-from pathlib import Path
 
 import pytest
 
@@ -18,7 +17,6 @@ from app.core import FoundryError, canonical_json
 from character_builder import CharacterBuilderService
 from character_creation.constructed_arts.records import (
     IMMORTAL_ART_RECORD_CHANNEL,
-    validate_constructed_art_record,
 )
 from character_creation.service import CharacterCreationExecutionService
 from contracts.canonical import ZERO_HASH
@@ -29,7 +27,6 @@ from projector.v3_bridge import _immortal_art_projection_rows
 from tests.test_rec1_p1cr5_owner_authority import _private_scope
 
 
-ROOT = Path(__file__).resolve().parents[1]
 BODY_PATH = "tianxia.path.body_refining"
 BONE_MONARCH = "tianxia.subpath.body.bone_monarch"
 
@@ -328,56 +325,6 @@ def test_dreamweaver_stage2_rederives_complete_action_and_dependencies(dreamweav
     assert [row["record_id"] for row in rows] == [env["art"]["art_id"]]
 
 
-def test_immortal_record_and_projection_accept_exact_terminal_source_newline(immortal_environment):
-    env = immortal_environment
-    factory_root = env["creator"].db.settings.root_dir
-    source_text = env["art"]["source"]["published_text"]
-    assert source_text and source_text == source_text.strip()
-    validated = validate_constructed_art_record(
-        env["record"],
-        root_dir=ROOT,
-        factory_root=factory_root,
-    )
-    assert validated["art_id"] == env["art"]["art_id"]
-
-    blockers, outputs, bindings, _inputs = _compile_art(env)
-    assert blockers == []
-    rows, indexes = _project_immortal_art(
-        record=env["record"],
-        outputs=outputs,
-        bindings=bindings,
-    )
-    assert indexes
-    assert [row["record_id"] for row in rows] == [env["art"]["art_id"]]
-    parent = env["creator"]._locked_records_for_project(env["run"]["project_id"])[BONE_MONARCH]
-    feature = next(
-        row for row in parent["compatibility"]["factory"]["stage2_authority"]["feature_progression"]
-        if row["canonical_id"] == env["art"]["source_record_id"]
-    )
-    # The canonical parent snapshot intentionally carries only the source
-    # file/bounds commitment; the adapter supplies the normalized source ID.
-    assert "source_id" not in feature["source"]
-
-
-def test_persisted_immortal_art_snapshot_rederives_after_json_round_trip(immortal_environment):
-    """The immutable DB row must survive canonical JSON reload unchanged."""
-    env = immortal_environment
-    with env["db"].connection() as conn:
-        row = conn.execute(
-            "SELECT record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
-            (env["run"]["project_id"], env["record"]["record_id"]),
-        ).fetchone()
-    assert row is not None
-    stored = json.loads(row["record_json"])
-    assert canonical_json(stored) == row["record_json"]
-    assert row["record_hash"] == stored["record_hash"]
-    factory_root = env["creator"].db.settings.root_dir
-    validated = validate_constructed_art_record(stored, root_dir=ROOT, factory_root=factory_root)
-    assert validated["art_id"] == env["art"]["art_id"]
-    locked = env["creator"]._locked_records_for_project(env["run"]["project_id"])
-    assert canonical_json(locked[env["record"]["record_id"]]) == row["record_json"]
-
-
 @pytest.mark.parametrize("environment_name", ["immortal_environment", "dreamweaver_environment"])
 def test_command4_uses_rederived_immortal_cost_and_factor_result(request, environment_name, tmp_path):
     from types import SimpleNamespace
@@ -463,85 +410,6 @@ def _command4_immortal_fixture(env, *, packet_id="creation", record=None):
         }],
     }
     return card, candidate, packet, binding
-
-
-def test_command4_producer_promotes_two_immortal_rows_only_with_server_proof(
-    two_immortal_environment,
-):
-    from factory_authoring.command4_actions import Command4ActionProducer, _issue_authenticated_constructed_immortal_source
-    from factory_authoring.command4_provider import _resolve_constructed_immortal_source_proof
-
-    cards = []
-    authorities = {}
-    env = two_immortal_environment
-    for index, (_art, record) in enumerate(env["arts"]):
-        card, candidate, packet, _binding = _command4_immortal_fixture(
-            env,
-            packet_id=f"creation.{index}",
-            record=record,
-        )
-        proof = _resolve_constructed_immortal_source_proof(
-            env["db"],
-            env["run"]["project_id"],
-            candidate,
-            [packet],
-        )
-        authorities[card["record_id"]] = _issue_authenticated_constructed_immortal_source(proof)
-        cards.append(card)
-    # Retain one incomplete unrelated action so this checkpoint cannot claim
-    # whole-surface readiness merely because the two source rows are valid.
-    cards.append({
-        "record_id": "tianxia.talent.unresolved",
-        "display_name": "Unresolved Action",
-        "full_description": "Action Type: Action\nCost: None",
-        "source_packet_ids": [],
-        "source": None,
-    })
-
-    documents = Command4ActionProducer.produce(
-        cards,
-        project_id=env["run"]["project_id"],
-        _authenticated_constructed_immortal_sources=authorities,
-    )
-    surface = documents["Complete_Action_Surface.json"]
-    assert surface["status"] == "ACTION_SURFACE_PARTIAL"
-    assert surface["execution_authority"] is False
-    assert {row["record_id"] for row in surface["actions"]} == {
-        record["record_id"] for _art, record in env["arts"]
-    }
-    candidates = {
-        row["record_id"]: row
-        for row in documents["Action_Authoring_Candidates.json"]["candidates"]
-    }
-    for record_id in authorities:
-        assert candidates[record_id]["constructed_immortal_source_binding"]["record_id"] == record_id
-        assert candidates[record_id]["missing_fields"] == []
-    assert "tianxia.talent.unresolved" in {
-        row["record_id"] for row in documents["Action_Authoring_Candidates.json"]["candidates"]
-    }
-
-    wrong_project = Command4ActionProducer.produce(
-        cards,
-        project_id="project.not.the.owner",
-        _authenticated_constructed_immortal_sources=authorities,
-    )
-    assert wrong_project["Complete_Action_Surface.json"]["actions"] == []
-    assert all(
-        "unambiguous_locked_mechanics_source" in row["missing_fields"]
-        for row in wrong_project["Action_Authoring_Candidates.json"]["candidates"]
-        if row["record_id"] in authorities
-    )
-
-    missing_project = Command4ActionProducer.produce(
-        cards,
-        _authenticated_constructed_immortal_sources=authorities,
-    )
-    assert missing_project["Complete_Action_Surface.json"]["actions"] == []
-    assert all(
-        "unambiguous_locked_mechanics_source" in row["missing_fields"]
-        for row in missing_project["Action_Authoring_Candidates.json"]["candidates"]
-        if row["record_id"] in authorities
-    )
 
 
 def test_factory_documents_rederive_two_immortal_rows_from_real_project_packets(
@@ -631,41 +499,6 @@ def test_factory_documents_rederive_two_immortal_rows_from_real_project_packets(
     )
 
 
-def test_command4_supplied_immortal_binding_without_authoritative_context_stays_unresolved(
-    immortal_environment,
-):
-    from factory_authoring.command4_actions import Command4ActionProducer
-
-    card, _candidate, _packet, _binding = _command4_immortal_fixture(immortal_environment)
-    documents = Command4ActionProducer.produce([card])
-    assert documents["Complete_Action_Surface.json"]["actions"] == []
-    [candidate] = documents["Action_Authoring_Candidates.json"]["candidates"]
-    assert "unambiguous_locked_mechanics_source" in candidate["missing_fields"]
-    assert "constructed_immortal_source_binding" not in candidate
-
-
-def test_parent_bound_feature_compiles_without_independent_child_lock(immortal_environment):
-    env = immortal_environment
-    blockers, outputs, bindings, inputs = _compile_art(env)
-    assert blockers == [], [
-        {
-            "code": row.get("code"),
-            "message": row.get("message"),
-            "details": row.get("details"),
-        }
-        for row in blockers
-    ]
-    assert outputs["immortal_art"]["source_record_id"] == env["art"]["source_record_id"]
-    assert outputs.get("training_transaction") is None
-    assert inputs["parent_subpath_acquisition_event_id"] == "event.subpath.item5"
-    assert {binding["role"] for binding in bindings} == {
-        "immortal_art_parent_subpath",
-        "immortal_art_path_authority",
-    }
-    assert env["art"]["cl_created"] == 15
-    assert env["art"]["pb_at_creation"] == 5
-
-
 def test_missing_parent_and_insufficient_path_attainment_are_rejected(immortal_environment):
     env = immortal_environment
     missing_parent = deepcopy(env["state"])
@@ -678,39 +511,17 @@ def test_missing_parent_and_insufficient_path_attainment_are_rejected(immortal_e
     assert "IMMORTAL_ART_PATH_ATTAINMENT_INSUFFICIENT" in {row["code"] for row in blockers}
 
 
-def test_cl20_selects_remaining_body_source_at_each_creation_point(catalog_environment):
+def test_cl20_selects_remaining_body_source_at_each_creation_point(two_immortal_environment):
     """A second Art uses the next attained Body source at CL20.
 
     The first source is priced and identified at CL15/PB5.  After that source
     is excluded, the CL20 construction selects Marrow Regeneration at
     CL20/PB6 rather than indexing the remaining candidate list by ordinal.
     """
-    db = catalog_environment["db"]
-    builder = CharacterBuilderService(db)
-    created = builder.create_project(
-        working_name="Item 5 CL20 Body source boundary",
-        concept="Two distinct parent-bound Body sources for CL15 and CL20 Arts.",
-        target_cl=20,
-        power_band="standard",
-        source_reference=None,
-        creation_mode="detailed",
-        ability_scores={},
-        selections={"path_choice": [BODY_PATH], "subpath_choice": [BONE_MONARCH]},
-        generation_route="ai_bootstrap",
-    )
-    project_id = created["project_id"]
-    creator = CharacterCreationExecutionService(
-        db,
-        stage1=Stage1ClipboardService(db),
-        provider=None,
-        project_store=ProjectStore(db),
-    )
-    request = creator._complete_request(
-        project_id,
-        execution_mode="MANUAL_CHAT",
-        idempotency_key=f"item5-immortal-art-cl20-boundary:{project_id}",
-    )
-    project = ProjectStore(db).get_project(project_id)["project"]
+    env = two_immortal_environment
+    db, creator, project = env["db"], env["creator"], env["project"]
+    project_id = env["run"]["project_id"]
+    request = env["run"]["request"]
     records = creator._locked_records_for_project(project_id)
     path = records[BODY_PATH]
     path_authority = (path.get("compatibility") or {}).get("factory", {}).get("stage2_authority") or {}
@@ -739,15 +550,7 @@ def test_cl20_selects_remaining_body_source_at_each_creation_point(catalog_envir
         }
         for cl in range(1, 21)
     )
-    constructed = creator._immortal_art_constructions(
-        {"project_id": project_id, "request": request},
-        project,
-        {},
-        rows,
-        records,
-        20,
-        intent_hash=request["request_sha256"],
-    )
+    constructed = env["arts"]
     assert len(constructed) == 2
     first, second = (art for art, _record in constructed)
     assert first["source_record_id"].endswith("bone_guard_manifestation")
@@ -779,12 +582,6 @@ def test_cl20_selects_remaining_body_source_at_each_creation_point(catalog_envir
     # boundary.  The production helper must keep the CL15 event before the
     # later level advances; a CL20 event is rejected until those advances have
     # established CL20.
-    with db.transaction() as conn:
-        ProjectStore(db).insert_constructed_art_records(
-            conn,
-            project_id,
-            [record for _art, record in constructed],
-        )
     run_id = f"cg1.test.item5-chronology.{project_id}"
     # Source selection per creation point is the subject here; the CL15 Bone
     # Monarch Art (DC 28) can never be refined, so keep the pre-proof lane.

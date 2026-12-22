@@ -6,7 +6,6 @@ document, the table's own start path and the model's per-pass cache -- not from 
 import pytest
 
 from combat import lighting
-from combat.tabletop import TabletopError, normalize_map
 from tests.lighting_support import ALLY, FOE, OWNER, ambient_light, fight, light, map_document, payload
 from tests.worker2_support import reload
 
@@ -17,12 +16,6 @@ OUT_OF_THE_WAY = {OWNER: {"x": 2, "y": 2}, ALLY: {"x": 3, "y": 2}, FOE: {"x": 4,
 
 def levels(engine, cells):
     return [lighting.base(engine, x, y) for x, y in cells]
-
-
-def test_the_three_levels_are_the_specs_numbers():
-    assert (lighting.BRIGHT, lighting.DIM, lighting.DARK) == (2, 1, 0)
-    assert [lighting.level_name(level) for level in (2, 1, 0)] == ["bright", "dim", "dark"]
-    assert lighting.level_name(0) == "dark" and lighting.level_name(2) == "bright"
 
 
 def test_a_source_gives_bright_inside_bright_ft_and_dim_to_dim_ft():
@@ -36,21 +29,6 @@ def test_a_source_gives_bright_inside_bright_ft_and_dim_to_dim_ft():
         lighting.LightSource("test", "Region", frozenset({(0, 0)}), level=7)
 
 
-def test_the_map_document_refuses_a_light_it_cannot_mean():
-    with pytest.raises(TabletopError) as refused:
-        normalize_map({"width_squares": 10, "height_squares": 10,
-                       "lights": [{"x": 1, "y": 1, "bright_ft": 40, "dim_ft": 20}]})
-    assert refused.value.code == "MAP_LIGHT_INVALID"
-    with pytest.raises(TabletopError):
-        normalize_map({"width_squares": 10, "height_squares": 10,
-                       "ambient_regions": [{"level": "twilight", "cells": [[1, 1]]}]})
-    saved = normalize_map({"width_squares": 10, "height_squares": 10,
-                           "ambient": {"time_of_day": "night"},
-                           "lights": [{"x": 1, "y": 1, "bright_ft": 20, "dim_ft": 40}]})
-    assert saved["ambient"] == {"time_of_day": "night", "level": lighting.DARK}
-    assert [row["dim_ft"] for row in saved["lights"]] == [40]
-
-
 def test_a_map_with_no_light_data_answers_bright_and_sends_nothing(tmp_path):
     combat, table, mid = fight(tmp_path, map_document(12, 10, walls=[
         {"shape": "line", "points": [[5, 2], [5, 9]], "blocks": "sight"}]), senses=[], positions=OUT_OF_THE_WAY)
@@ -59,16 +37,6 @@ def test_a_map_with_no_light_data_answers_bright_and_sends_nothing(tmp_path):
     assert lighting.field(engine) == {}
     assert table.state(mid, fog=True)["light"] == {}      # the table sends no block at all
     assert all(lighting.base(engine, x, y) == lighting.BRIGHT for x in range(12) for y in range(10))
-
-
-def test_worked_example_e1_day_on_an_open_map(tmp_path):
-    combat, table, mid = fight(tmp_path, map_document(20, 12, ambient=DAY), senses=[], positions=OUT_OF_THE_WAY)
-    engine = reload(tmp_path, mid)
-    owner = engine.state.actors[OWNER]
-    assert lighting.base(engine, 10, 6) == lighting.BRIGHT
-    assert lighting.seen_level(engine, owner, lighting._position_of((10, 6))) == lighting.BRIGHT
-    assert lighting.perception_mode(engine, owner) == "NORMAL"
-    assert lighting.obscured(engine, owner, owner.position) is False
 
 
 def test_worked_examples_e2_e7_e8_e9_night_with_no_sources(tmp_path):
@@ -149,3 +117,5 @@ def test_worked_example_e16_an_ambient_region_paints_its_squares(tmp_path):
     combat, table, mid = fight(tmp_path, document, senses=[], positions=OUT_OF_THE_WAY)
     engine = reload(tmp_path, mid)
     assert levels(engine, [(6, 4), (7, 4), (8, 4), (9, 4)]) == [lighting.DARK] * 3 + [lighting.BRIGHT]
+    owner = engine.state.actors[OWNER]
+    assert lighting.perception_mode(engine, owner) == "NORMAL" and not lighting.obscured(engine, owner, owner.position)

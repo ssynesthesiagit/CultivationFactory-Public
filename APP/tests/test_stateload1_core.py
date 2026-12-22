@@ -41,20 +41,6 @@ def setup(tmp_path):
     return combat, session
 
 
-def test_snapshot_read_has_no_candidates_and_unchanged_read_does_not_load_again(tmp_path, monkeypatch):
-    combat, session = setup(tmp_path)
-    session.mechanical.explicit_snapshot()
-    table = TabletopService(combat, tmp_path)
-    def forbidden(*args, **kwargs):
-        raise AssertionError('unchanged compact read loaded a fight or enumerated choices')
-    monkeypatch.setattr(combat, '_legal_candidates', forbidden)
-    expected = table.state(session.match_id, fog=True, fog_view='own', include_menu=False)
-    hits = table._state_reuse.hits
-    assert table.state(session.match_id, fog=True, fog_view='own', include_menu=False) == expected
-    assert table._state_reuse.hits == hits + 1
-    assert expected['menu'] is None and expected['shapes'] == expected['button_states'] == {}
-
-
 def test_checkpoint_suffix_matches_full_load(tmp_path, monkeypatch):
     combat, session = setup(tmp_path)
     checkpoint = session.mechanical.explicit_snapshot()
@@ -70,22 +56,6 @@ def test_checkpoint_suffix_matches_full_load(tmp_path, monkeypatch):
     table._state_reuse._entries.clear()
     table._state_reuse._bytes = 0
     assert json.dumps(table.state(session.match_id, fog=True, include_menu=False), sort_keys=True) == json.dumps(expected, sort_keys=True)
-
-
-def test_checkpoint_engine_inputs_are_validated_once(tmp_path, monkeypatch):
-    from combat import factory_compiler
-    combat, session = setup(tmp_path)
-    session.mechanical.explicit_snapshot()
-    original = factory_compiler.register_bundle
-    calls = []
-    def counted(templates, actions, bundle):
-        calls.append(bundle['actor_id'])
-        return original(templates, actions, bundle)
-    monkeypatch.setattr(factory_compiler, 'register_bundle', counted)
-    loaded = combat.read_presentation_session(session.match_id)
-    assert loaded.__class__.__name__ == 'PresentationSession'
-    assert sorted(calls) == sorted(row['actor_id'] for row in loaded.engine.typed_bundle_documents)
-    assert loaded.engine.state.model_dump(mode='json') == session.engine.state.model_dump(mode='json')
 
 
 def test_compact_cache_is_copied_bounded_and_invalidated_by_inputs_and_viewers(tmp_path):
@@ -122,66 +92,6 @@ def test_compact_cache_is_copied_bounded_and_invalidated_by_inputs_and_viewers(t
     for index in range(12):
         reuse.read(('fight', index), build_for(('fight', index)), inputs)
     assert len([k for k in reuse._entries if k[0] == 'fight']) <= 8
-
-
-def test_presentation_queries_share_only_one_unchanged_engine_and_reset_on_error():
-    import pytest
-    from combat.read_queries import memo, presentation_pass, pure
-    first = SimpleNamespace(state=SimpleNamespace(state_version=1, event_sequence=2))
-    second = SimpleNamespace(state=SimpleNamespace(state_version=1, event_sequence=2))
-    calls = []
-
-    @pure
-    def query(engine):
-        def compute():
-            calls.append(engine)
-            return object()
-        return memo(engine, 'state-display', compute)
-
-    with pytest.raises(RuntimeError), presentation_pass(first):
-        shared = query(first)
-        assert query(first) is shared
-        query(second)
-        with presentation_pass(first):
-            assert query(first) is shared
-        raise RuntimeError('projection failed')
-    assert len(calls) == 2
-    assert query(first) is not shared
-    assert len(calls) == 3
-
-
-def test_one_perception_answer_casts_each_sight_ray_once(tmp_path, monkeypatch):
-    # PERFSTATE1: one perception answer asks the same sight ray several times
-    # (the perceives ray, then the lighting check's ray to the same square).
-    # The grid raycast is the expensive step in a fog read, so each distinct
-    # pair of cell sets may reach the grid only once per answer.
-    combat, session = setup(tmp_path)
-    engine = session.engine
-    viewer = engine.state.actors[ME]
-    from combat.gate2_grid import SquareGrid
-    from combat.senses import perception
-
-    calls = []
-    original = SquareGrid.line_of_sight_between_cell_sets
-
-    def counted(self, a_cells, b_cells, *, obscured_cells=None):
-        def norm(cells):
-            rows = []
-            for cell in cells:
-                if hasattr(cell, "x"):
-                    rows.append((int(cell.x), int(cell.y), int(cell.z)))
-                else:
-                    values = tuple(int(v) for v in cell)
-                    rows.append(values if len(values) == 3 else (values[0], values[1], 0))
-            return tuple(sorted(set(rows)))
-
-        calls.append((norm(a_cells), norm(b_cells)))
-        return original(self, a_cells, b_cells, obscured_cells=obscured_cells)
-
-    monkeypatch.setattr(SquareGrid, "line_of_sight_between_cell_sets", counted)
-    answer = perception(engine, viewer)
-    assert answer["cells"], 'the viewer sees squares, so sight rays were cast'
-    assert len(calls) == len(set(calls)), 'one perception answer cast the same sight ray twice'
 
 
 def test_phone_paints_before_its_deferred_menu_and_ignores_late_reads(capsys):

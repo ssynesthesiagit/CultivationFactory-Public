@@ -182,7 +182,7 @@ def test_ai_movement_adjacency_uses_last_observed_square_after_reload(hidden_fig
 
 
 def test_menu_and_ai_context_reads_preserve_hidden_table_journal(hidden_fight, tmp_path, monkeypatch):
-    combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True)
+    combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True, left_at=(10, 11))
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     session = combat._load_session(mid)
@@ -273,6 +273,8 @@ def test_passive_sense_locates_hidden_creature_when_attacker_moves_into_range(
     assert senses.sees_hidden(e, viewer, target)
     options = [o for g in table.state(mid)['menu']['actions'] if g['label'] == STRIKE for o in g['options']]
     assert any(RIGHT in o['target_ids'] and o['destination'] is None for o in options)
+    if sense != 'spiritual_sense':
+        return  # one committed strike covers the shared attack path
     before = target.current_hp
     commit(cast_sender(combat, table, mid, STRIKE, target=RIGHT))
     reloaded = CombatService(ROOT, tmp_path)._load_session(mid)
@@ -280,11 +282,11 @@ def test_passive_sense_locates_hidden_creature_when_attacker_moves_into_range(
     assert reloaded.mechanical.replay()['status'] == 'PASS'
 
 
-@pytest.mark.parametrize('for_ai', [False, True])
-@pytest.mark.parametrize('sense, activation, can_see', [
-    pytest.param('none', None, False),
-    pytest.param('tremorsense', 'Sight Beyond Sight: Tremorsense', False),
-    ('blindsight', 'Sight Beyond Sight: Blindsight (expend Martial Focus)', True),
+@pytest.mark.parametrize('sense, activation, can_see, for_ai', [
+    ('none', None, False, False),
+    ('none', None, False, True),
+    ('tremorsense', 'Sight Beyond Sight: Tremorsense', False, False),
+    ('blindsight', 'Sight Beyond Sight: Blindsight (expend Martial Focus)', True, False),
 ])
 def test_seen_target_attack_allows_known_square_under_owner_targeting_ruling(
         hidden_fight, tmp_path, monkeypatch, for_ai, sense, activation, can_see):

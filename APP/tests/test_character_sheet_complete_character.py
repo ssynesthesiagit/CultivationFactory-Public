@@ -1,12 +1,7 @@
 from __future__ import annotations
 
-import functools
 import json
-import os
-import subprocess
-import threading
 import zipfile
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -18,7 +13,6 @@ from character_sheet.service import CharacterSheetService
 from portable_character.service import PortableCharacterPackageService
 
 
-APP = Path(__file__).resolve().parents[1]
 PROJECT_ID = "project.complete-character"
 PROJECTION_ID = "projection.complete-character"
 
@@ -258,62 +252,6 @@ def test_sheet_emits_verified_candidate_envelope_with_all_canonical_surfaces(tmp
     assert "composite_playbooks" not in envelope["surfaces"]
     assert "Composite_Playbook.json" in zipfile.ZipFile(_candidate).namelist()
     assert "malicious_receipt" not in json.dumps(envelope["surfaces"], sort_keys=True)
-
-
-def test_compact_sheet_does_not_touch_candidate_or_portable_mechanics(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    service = _service(tmp_path)
-    _sheet_stubs(service)
-    candidate = service.db.settings.data_dir / "candidate.zip"
-    candidate.write_bytes(b"must-not-be-read")
-    workspace_calls: list[dict[str, object]] = []
-
-    service._factory_workspace_status = lambda _project_id, **kwargs: (
-        workspace_calls.append(kwargs)
-        or {
-            "status": "NOT_ATTEMPTED",
-            "command5": "NOT_RUN",
-            "command6": "NOT_RUN",
-            "gm_export_available": False,
-        }
-    )
-    portable_calls: list[str] = []
-
-    def fail_if_called(*_args: object, **_kwargs: object) -> None:
-        raise AssertionError("compact sheet loaded the mechanics package")
-
-    service._complete_character_with_portable = fail_if_called  # type: ignore[method-assign]
-    monkeypatch.setattr(
-        PortableCharacterPackageService,
-        "verified_status",
-        lambda _self, project_id: (portable_calls.append(project_id) or {"project_id": project_id}),
-    )
-
-    result = service.sheet(PROJECT_ID, compact=True)
-
-    assert "complete_character" not in result
-    assert candidate.read_bytes() == b"must-not-be-read"
-    assert workspace_calls == [{"include_candidate": False}]
-    assert portable_calls == [PROJECT_ID]
-
-
-def test_invalid_candidate_does_not_downgrade_verified_base_sheet_readiness(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    service = _service(tmp_path)
-    _sheet_stubs(service)
-    _candidate, _candidate_sha256 = _write_candidate(service.db.settings.data_dir, candidate_sha256="0" * 64)
-    monkeypatch.setattr(
-        PortableCharacterPackageService,
-        "verified_status",
-        lambda _self, project_id: {"project_id": project_id},
-    )
-
-    result = service.sheet(PROJECT_ID)
-
-    assert result["complete_character"]["available"] is False
-    assert result["complete_character"]["reason_code"] == "COMPLETE_CHARACTER_CANDIDATE_HASH_MISMATCH"
-    assert result["gm_export"]["available"] is True
 
 
 def test_finalized_source_takes_precedence_only_when_linked_to_current_candidate(
@@ -1004,77 +942,3 @@ def test_leveling_joins_all_same_event_path_occurrences_without_backdating_subpa
     )
     filtered = surfaces["leveling"]["data"]["levels"][0]
     assert filtered["earned_feature_occurrences"][0]["occurrence_id"] == "path.1a"
-
-
-@pytest.mark.skipif(os.getenv("SHEETHOVER_BROWSER") != "1",
-                    reason="Lead must run Chromium outside the sandbox")
-def test_sheet_hover_real_row_screenshot(tmp_path):
-    from playwright.sync_api import sync_playwright, expect
-
-    fixture = json.loads(subprocess.check_output(
-        ["node", str(APP / "tests/sheet_hover_render_source.cjs")], text=True))
-
-    class Handler(SimpleHTTPRequestHandler):
-        def log_message(self, *args):
-            pass
-
-    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(APP)))
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
-            try:
-                # Screenshot's sheet occupies about 720 px; the rest leaves room for its card.
-                width = int(os.getenv("SHEETHOVER_SHEET_WIDTH", "720"))
-                page = browser.new_page(viewport={"width": width + 400, "height": 850})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/static/themes.css")
-                page.set_content(f'''<link rel="stylesheet" href="/static/themes.css">
-                  <link rel="stylesheet" href="/static/tabletop/hovercard.css">
-                  <link rel="stylesheet" href="/static/tabletop/sheet.css">
-                  <main class="sheet" style="width:{width}px;max-width:{width}px;margin:0">
-                    <h1>Chain Adept</h1><section class="agroup"><h3>Bonus Actions</h3>
-                    <div id="rows"></div></section></main>''')
-                page.evaluate('''async source => {
-                  document.documentElement.dataset.theme = 'lacquer';
-                  const {actionHoverText, actionTipCard, cleanRules, uniqueRuleBlocks} = await import('/static/tabletop/rules.js');
-                  const {layoutText} = await import('/static/tabletop/presentation.js');
-                  const {installGlossary} = await import('/static/tabletop/newcomer.js');
-                  const {createHoverCard, bindTipTargets} = await import('/static/tabletop/hovercard.js');
-                  // Execute the actual sheet actionRow/h/describe functions, not an imitation.
-                  const paint = new Function('actionHoverText', 'actionTipCard', 'cleanRules', 'layoutText', 'uniqueRuleBlocks', source +
-                    '\\n document.querySelector("#rows").append(actionRow(row));');
-                  paint(actionHoverText, actionTipCard, cleanRules, layoutText, uniqueRuleBlocks);
-                  installGlossary(); bindTipTargets(createHoverCard(), document);
-                }''', fixture["source"])
-                row = page.locator('[data-button-id="act:lantern-parade"]')
-                row.locator('.arow-sub').hover()
-                card = page.locator('.tt-hovercard')
-                expect(card).to_be_visible()
-                # Wait beyond the native tooltip delay and hover a nested cost label.
-                page.wait_for_timeout(1800)
-                assert page.locator('[data-tip][title]:not([title=""]), [data-hover-card][title]:not([title=""]), [data-tip] [title]:not([title=""])').count() == 0
-                assert fixture["row"]["hover"]["player_card"]
-                rules = card.locator('details')
-                expect(rules).to_have_count(1)
-                assert rules.get_attribute('open') is None
-                text = card.inner_text()
-                for part in ('A test lantern glows around the bearer', '7 Resonance',
-                             'Until the next bell', 'Partly automated:'):
-                    assert text.count(part) == 1
-                definition = page.evaluate("async () => (await import('/static/tabletop/newcomer.js')).glossaryDefinitions('Resonance', false)[0]")
-                assert definition not in text
-                out = Path(os.getenv('SHEETHOVER_SCREENSHOT_DIR', str(tmp_path)))
-                out.mkdir(parents=True, exist_ok=True)
-                page.screenshot(path=str(out / 'SOL187-sheet-hover.png'))
-                row.focus()
-                expect(card).to_be_visible()
-                assert not errors, errors
-            finally:
-                browser.close()
-    finally:
-        server.shutdown()
-        server.server_close()
-        thread.join(timeout=5)

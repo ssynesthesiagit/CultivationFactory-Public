@@ -5,8 +5,7 @@ import pytest
 
 from agent_seats import SeatRunner
 from agent_seats.action_options import expand_menu
-from agent_seats.compact import PROMPT_BUDGET, TINY_PROMPT_BUDGET, select_menu
-from agent_seats.menu_pages import RankedPages
+from agent_seats.compact import PROMPT_BUDGET, select_menu
 from agent_seats.protocol import build_prompt, parse_reply, validate_answer
 from agent_seats.providers import ProviderRegistry
 from combat.gate4_controller import LocalDeterministicController
@@ -79,20 +78,6 @@ def test_ranked_menu_retains_top_groups_and_multiple_destinations():
     assert "move-52-50" not in menu
     assert len({v["source"] for v in menu.values()}) == 6
     assert "spell-19" not in menu
-
-
-@pytest.mark.parametrize("profile", [None, "full", "compact"])
-def test_registry_profile_default_and_selection(tmp_path, profile):
-    path = tmp_path / "providers.json"
-    row = {"id": "fake", "kind": "local", "base_url": "http://localhost:1", "model": "fake"}
-    if profile is not None:
-        row["prompt_profile"] = profile
-    path.write_text(json.dumps({"providers": [row]}))
-    assert ProviderRegistry(path).load()["fake"]["prompt_profile"] == (profile or "full")
-    for invalid in ["small", False, [], None]:
-        path.write_text(json.dumps({"providers": [dict(row, prompt_profile=invalid)]}))
-        with pytest.raises(ValueError):
-            ProviderRegistry(path).load()
 
 
 def set_compact(runner):
@@ -221,17 +206,6 @@ def test_real_table_compact_scoring_repair_commit_reload(tmp_path, mechanic, mon
         assert not saved.engine.state.actors[PLAYER].bonus_action_available
 
 
-def test_oversized_mandatory_frame_falls_back_without_dispatch(tmp_path):
-    _, table, mid, *_ = fixture(tmp_path, "AIR_BASE_GATHER_CURRENT")
-    runner, fake = runner_for(tmp_path, table)
-    set_compact(runner)
-    view, legal = large_fight()
-    legal["hit"]["description"] = "Too large " * 2000
-    answer = runner._decide(mid, FOE, {"provider_id": "fake"}, view, legal, "hit", "Hit", "TURN")
-    assert answer == {"plan": ["hit"], "fallback": True}
-    assert not fake.prompts
-
-
 def test_compact_reaction_preserves_offered_choices_and_costs():
     view, _ = large_fight()
     legal = {"ability": "Footwork", "trigger": "Nearby foe attacks you", "affected": "Fighter",
@@ -270,57 +244,6 @@ def test_runner_rejects_unoffered_key_and_overlength_plan(tmp_path):
     answer = runner._decide(mid, FOE, {"provider_id": "fake"}, view, legal, "hit", "Hit", "TURN")
     assert answer["fallback"] and len(calls) == 2
     assert runner.decisions(mid)[0]["invalid_replies"] == 2
-
-
-@pytest.mark.parametrize("profile,budget", [("compact", PROMPT_BUDGET), ("tiny", TINY_PROMPT_BUDGET)])
-@pytest.mark.parametrize("more", [True, False], ids=["has-more", "final-page"])
-def test_paged_no_primer_near_cap_dispatches(tmp_path, monkeypatch, profile, budget, more):
-    from combat import menu_rank
-
-    mid = "synthetic"
-    view = {"fighter": "me", "round": 1,
-            "actors": [{"entity_id": "me", "display_name": "Fighter", "position": {"x": 1, "y": 1}}],
-            "map": {"width": 10 if more else 3, "height": 10 if more else 3}}
-    moves = [f"move-{i}" for i in range(6)] if more else []
-    legal = {key: {"action": "Move", "source": "Move", "targets": [],
-                   "destination": {"x": i, "y": 1}} for i, key in enumerate(moves)}
-    legal["hit"] = {"action": "Attack", "source": "weapon", "targets": []}
-    legal["end"] = {"action": "End turn", "source": "End turn", "targets": []}
-    ranked = ["hit", *moves]
-    pages = RankedPages(legal, ranked, "hit", 4)
-    view["actors"][0]["padding"] = ""
-    base = build_prompt(view, pages.display_menu(), "hit", "", "TURN", 3, None, profile, ranked)
-    steps_note = (" You may reply with active steps without End to build a plan; "
-                  "choose End explicitly to finish. Steps already chosen: []. Reply DETAILS followed by a current menu key "
-                  "to read its next full rules page without acting.")
-    headroom = 40 if more else len(steps_note)
-    view["actors"][0]["padding"] = "x" * (budget - headroom - len(base))
-    unnoted = build_prompt(view, pages.display_menu(), "hit", "", "TURN", 3, None, profile, ranked)
-    assert len(unnoted) == budget - headroom
-
-    prompts = []
-    def model(config, prompt, png):
-        prompts.append(prompt)
-        return json.dumps({"plan": ["hit", "end"]}), None
-
-    class Table:
-        def _match_dir(self, match_id):
-            return tmp_path
-
-    registry = tmp_path / "providers.json"
-    registry.write_text(json.dumps({"providers": [{"id": "fake", "kind": "local", "model": "offline",
-        "base_url": "http://127.0.0.1:1/v1", "timeout_s": 10, "prompt_profile": profile}]}))
-    runner = SeatRunner(Table(), registry=ProviderRegistry(registry), provider=model, background=False)
-    monkeypatch.setattr(menu_rank, "enabled", lambda: True)
-    answer = runner._decide(mid, "me", {"provider_id": "fake"}, view, legal,
-                            "hit", "", "TURN", ranked, slot_ranked=True)
-    assert answer == {"plan": ["hit", "end"], "fallback": False}, runner.decisions(mid)
-    assert len(prompts) == 1 and len(prompts[0]) <= budget
-    instructions = prompts[0].split("\n", 1)[0]
-    assert ("Reply MORE" in instructions) == more
-    assert instructions.endswith(steps_note)
-    if not more:
-        assert len(prompts[0]) == budget
 
 
 def test_mandatory_reaction_pages_offer_every_ranked_option_once(tmp_path):

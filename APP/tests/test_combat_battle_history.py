@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 
 from combat.gate2_runtime_models import ActionIntent
@@ -167,24 +166,3 @@ def test_history_service_formats_recorded_rolls_and_preserves_legacy_metadata_ab
     )[0]
     assert fallback["detailed_breakdown_recorded"] is False
     assert fallback["summary"] == "Detailed breakdown was not recorded for this event."
-
-
-def test_history_ui_is_scrubbable_read_only_and_responsive() -> None:
-    html = (ROOT / "static/index.html").read_text(encoding="utf-8")
-    script = (ROOT / "static/app.js").read_text(encoding="utf-8")
-    css = (ROOT / "static/styles.css").read_text(encoding="utf-8")
-    ids = set(re.findall(r'\bid="([^"]+)"', html))
-    assert {
-        "combatHistoryPanel", "combatHistorySlider", "combatHistoryPrevious", "combatHistoryNext",
-        "combatHistoryJump", "combatReturnLive", "combatHistoricalBanner", "combatHistoryRaw",
-        "combatDecisionPanel", "combatControllerPanel", "combatAIBridgePanel",
-    }.issubset(ids)
-    assert 'type="range"' in html
-    assert "combatIsHistorical()" in script
-    assert 'document.getElementById(panelId).hidden = historical' in script
-    assert 'Historical view is read-only. Return to Live before submitting an action.' in script
-    assert '/history`' in script
-    assert "ArrowLeft" in script and "ArrowRight" in script
-    assert "grid-template-columns: repeat(var(--board-columns), minmax(0, 1fr))" in css
-    assert "min-width: 620px" not in css
-    assert "overflow-x: clip" in css

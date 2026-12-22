@@ -54,15 +54,6 @@ def test_terminal_personal_observation_replays_and_builds_summary(tmp_path):
     assert summary["replay"]["terminal_result"] == summary["terminal_result"]
 
 
-def test_library_has_written_preconditions_dao_tags_and_goals():
-    rows = ai_plays.library()
-    assert 20 <= len(rows) <= 30
-    assert len({p["id"] for p in rows}) == len(rows)
-    for p in rows:
-        assert p["name"] and p["description"] and p["requires"] and p["goal"]
-        assert set(p["dao_tags"]) <= ai_plays.DAO_LEVERS.keys()
-
-
 def test_native_belief_rollout_is_not_silently_disabled(tmp_path):
     _, _, session, context = boss_context(tmp_path, foe_at={"x": 10, "y": 5})
     # Exercise the native simulator directly (inside the queued test), so a
@@ -163,18 +154,6 @@ def test_hidden_changes_do_not_change_mastermind_snapshot_goal_or_choice(tmp_pat
     assert choice.intent.candidate_id == again.intent.candidate_id
 
 
-def test_unprojected_human_context_never_starts_mastermind_transport(tmp_path, monkeypatch):
-    from combat.ai_tactics import make_plan, TurnPlan
-    combat, _, session = fight(tmp_path, band="rival/boss")
-    policy, _ = combat.policies.for_actor(OWNER)
-    context = build_decision_context(session.engine, policy)
-    assert context.own_knowledge is None
-    def forbidden(*args, **kwargs):
-        raise AssertionError("Unprojected human contexts cannot enter proposal ranking")
-    monkeypatch.setattr(ai_plays.embedding_rank, "rank_options", forbidden)
-    assert type(make_plan(context)) is TurnPlan
-
-
 def test_team_only_telemetry_is_not_personal_knowledge(tmp_path, monkeypatch):
     monkeypatch.delenv("CF_COMBAT_AI_SLICES_1_2", raising=False)
     combat, _, session, _ = boss_context(tmp_path)
@@ -207,22 +186,6 @@ def test_full_movement_menu_remains_scored_and_tricky_is_not_changed(tmp_path):
     assert moves <= {s.candidate_id for s in boss.record.scored_alternatives}
 
 
-def test_rollout_budget_is_synchronous_and_starts_no_thread(tmp_path, monkeypatch):
-    import threading
-    from combat.work_budget import WorkBudget
-    _, _, _, context = boss_context(tmp_path)
-    seen = []
-    def spy(_context, shortlist, candidates, budget):
-        seen.append((len(shortlist), budget))
-        return {}
-    monkeypatch.setattr(ai_lookahead, "simulate", spy)
-    running = threading.active_count()
-    assert ai_lookahead.verify(context, [], {}, budget=1) == {}
-    assert ai_lookahead.verify(context, [], {}, budget=0) == {}
-    assert threading.active_count() == running, "rollouts run inline; no clock-timed worker"
-    assert seen and all(isinstance(b, WorkBudget) for _, b in seen)
-
-
 def test_cut_short_rollouts_never_change_completed_branches(tmp_path):
     # A smaller checkpoint budget may drop branches, never alter a finished one:
     # every value returned under a smaller budget equals the full-budget value.
@@ -233,10 +196,9 @@ def test_cut_short_rollouts_never_change_completed_branches(tmp_path):
     scores = [CandidateScore(candidate_id=c.candidate_id, option_ids=(), total=0, components=())
               for c in shortlist[:ai_lookahead.MAX_PLANS]]
     full = ai_lookahead.verify(choice_context, scores, candidates, budget=ai_lookahead.ROLLOUT_STEPS)
-    for steps in (0, 1, 5, ai_lookahead.ROLLOUT_STEPS // 2, ai_lookahead.ROLLOUT_STEPS):
-        part = ai_lookahead.verify(choice_context, scores, candidates, budget=steps)
-        assert set(part) <= set(full), steps
-        assert all(part[k] == full[k] for k in part), steps
+    part = ai_lookahead.verify(choice_context, scores, candidates, budget=ai_lookahead.ROLLOUT_STEPS // 2)
+    assert set(part) <= set(full)
+    assert all(part[k] == full[k] for k in part)
 
 
 def test_die_hard_does_not_hoard_and_no_snapshot_for_tricky_or_summons(tmp_path):

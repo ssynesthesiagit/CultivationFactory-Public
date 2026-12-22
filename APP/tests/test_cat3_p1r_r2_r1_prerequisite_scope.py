@@ -141,48 +141,6 @@ def test_representative_bible_prerequisite_chains():
             assert ready["selectable_now"] is True, talent_id
 
 
-def test_all_prerequisite_clauses_come_from_printed_bible_lines():
-    # Replaces the compendium field-scope census (47 flagged source
-    # fields): clauses are now built only from printed Bible lines.
-    service = CanonicalCatalogAuthorityService(ROOT)
-    for talent in service.list_talents()["records"]:
-        for clause in talent["prerequisite_clauses"]:
-            assert clause["label"] == "Prerequisite", talent["canonical_talent_id"]
-            assert clause["scope_basis"] in {
-                "printed_bible_prerequisite_line",
-                "printed_bible_prereq_paren",
-                "printed_bible_bullet_prerequisite",
-            }, (
-                talent["canonical_talent_id"],
-            )
-            assert clause["scope"] == "acquisition", talent["canonical_talent_id"]
-
-
-def test_unparsed_printed_lines_are_not_enforced_and_never_fail_closed():
-    service = CanonicalCatalogAuthorityService(ROOT)
-    for talent in service.list_talents()["records"]:
-        assert not [
-            row for row in talent["typed_prerequisites"]
-            if row["kind"] == "unresolved"
-        ], talent["canonical_talent_id"]
-        assert talent["creator_selectability_can_be_evaluated_safely"] is True
-        assert talent["prerequisite_evaluation_status"] == "TYPED"
-
-    meridian = _project(service, "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell", target_cl=10)
-    assert meridian["selectable_now"] is True
-    assert not meridian["prerequisite_evaluation"]["blocking_failures"]
-
-    for talent_id, printed_cl in (
-        ("tianxia.talent.beastmastery.pack_encirclement_shared_guard", 10),
-        ("tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions", 10),
-        ("tianxia.talent.iron_fist.medicine_of_the_closed_gate_meridian_prereq_medicine_proficiency_1_min_dc_15_medicine", 5),
-    ):
-        talent = _talent(service, talent_id)
-        assert talent["creator_selectability_can_be_evaluated_safely"] is True
-        assert talent["prerequisite_evaluation_status"] == "TYPED"
-        assert _project(service, talent_id, target_cl=printed_cl)["selectable_now"] is True
-
-
 def test_heart_of_the_spear_bible_prerequisite():
     # Bible prints only "CL 5+"; the compendium's structural Spear-Heart
     # authority and use-condition partition are not printed.

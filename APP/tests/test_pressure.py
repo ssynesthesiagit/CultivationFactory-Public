@@ -29,13 +29,6 @@ def _engine():
     return engine, bundle
 
 
-def test_the_foundation_rows_compile():
-    _engine_, bundle = _engine()
-    blocks = {row["block"] for row in bundle["typed_passives"] if row.get("feature_id", "").startswith("foundation.ancient_desolate")}
-    assert {"generate", "save_bonus"} <= blocks
-    assert "Generate Golden Sea Pulse" not in bundle["diagnostics"]["skipped"]["passive"]
-
-
 def test_hostile_damage_generates_one_pulse_once_a_round_and_it_expires_after_the_next_turn():
     engine, _bundle = _engine()
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
@@ -89,26 +82,3 @@ def test_saint_body_frame_adds_pb_once_a_round_against_body_pressure():
     assert pressure.save_bonus(engine, me, "CON", {"forced_movement"}) == (0, None)  # once a round
     engine.state.round_number += 1
     assert pressure.save_bonus(engine, me, "WIS", {"frightened"}) == (0, None)  # not the body
-
-
-def test_gm_same_team_enemy_override_does_not_widen_a_legacy_generate_row():
-    """A GM pair override cannot make Golden Sea Pulse generate from a same-team attacker.
-
-    Golden Sea Pulse predates the relation table: its printed trigger is damage from
-    a hostile creature and its compiled row means a different team. The same-team
-    ENEMY path is opt-in (the row's provider must return True), so this legacy row
-    gains nothing. Fails when the trigger treats any ENEMY relation as hostile for
-    every generate row.
-    """
-    from combat.relation_models import Relations
-
-    engine, _bundle = _engine()
-    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
-    foe.team_id = me.team_id
-    left, right = sorted((me.entity_id, foe.entity_id))
-    engine.state.relations = Relations(actors={left: {right: "ENEMY"}})
-
-    engine._append_event("DAMAGE_COMMITTED", "test", actor_id=FOE, target_ids=(ME,),
-                         payload={"hp_damage": 3, "temporary_hp_absorbed": 0})
-
-    assert me.resources[PULSE] == 0

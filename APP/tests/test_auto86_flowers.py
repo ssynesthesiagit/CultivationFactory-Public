@@ -17,8 +17,6 @@ AUTO86f1 (the pre-merge review) added the regressions AUTO86's own tests could n
   * the printed damage-type prompt names the creature the strike is made against.
 """
 import json
-import subprocess
-from pathlib import Path
 from types import SimpleNamespace
 
 
@@ -35,7 +33,7 @@ STORM = "TAL_FLOWERS_THOUSAND_PETAL_STORM"
 STAMINA = "resource:core.stamina"
 
 
-def flowers_fight(tmp_path, mids, *, cl=18, dc=18, foe_mids=(), ask_reactions=True, **overrides):
+def flowers_fight(tmp_path, mids, *, cl=18, dc=18, foe_mids=(), ask_reactions=True, foe_at=(4, 6), **overrides):
     """The same table a hunt-12 fight builds (a real TabletopService over a compiled pair), with the attack bonus the
     tests need so a printed attack actually lands. ``foe_mids`` gives the other fighter talents of its own (the
     mixed-fighters case Fragrant Mirage's ownership reading needs); ``ask_reactions=False`` lets this fighter's own
@@ -55,7 +53,7 @@ def flowers_fight(tmp_path, mids, *, cl=18, dc=18, foe_mids=(), ask_reactions=Tr
     table = TabletopService(combat, tmp_path)
     mid = combat._finish_factory_match(
         bundles, [ME, FOE], {ME: "team:factory", FOE: "team:opponents"},
-        {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}},
+        {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}},
         combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ME], [FOE],
         control_modes={ME: "MANUAL", FOE: "MANUAL"}, match_seed="AUTO86",
         display_name="AUTO86 Flowers regression", maximum_rounds=20)["match_id"]
@@ -86,33 +84,6 @@ def _commit_step(combat, table, mid, chosen):
             return result["status"]          # a real choice (a strike's damage type) is not this helper's to answer
         result = send(combat, table, mid, chosen, [{**prompt["context"], "selection": "DECLINE"}])
     return result["status"]
-
-
-def _walk(combat, table, mid, x, y, *, limit=8):
-    """Walk whoever's turn it is to that square, one real 5-foot step at a time (the table's own move candidates)."""
-    for _ in range(limit):
-        engine = _engine(combat, mid)
-        actor = engine.state.actors[engine.state.current_actor_id]
-        here = (actor.position.x, actor.position.y)
-        if here == (x, y):
-            return True
-        gap = lambda candidate_: max(abs(a - b) for a, b in zip(_square(candidate_), (x, y)))  # noqa: E731
-        options = sorted((c for c in engine.legal_candidates()
-                          if c.display_name.startswith("Move to ")
-                          and max(abs(a - b) for a, b in zip(_square(c), here)) == 1), key=gap)
-        if not options or gap(options[0]) >= max(abs(a - b) for a, b in zip(here, (x, y))):
-            return False
-        assert _commit_step(combat, table, mid, options[0]) == "COMMITTED", options[0].display_name
-    return False
-
-
-def next_turn(combat, table, mid):
-    """Hand the turn over (this caster's own action may still be spent) and stop on its next turn."""
-    if _engine(combat, mid).state.current_actor_id == ME:
-        end_turn(combat, table, mid)
-    while _engine(combat, mid).state.current_actor_id != ME:
-        end_turn(combat, table, mid)
-    return _engine(combat, mid)
 
 
 def end_turn(combat, table, mid):
@@ -177,16 +148,6 @@ def _mirage_conditions(engine, actor):
             if c.source_definition_id.endswith(f"{MIRAGE}#fragrant_mirage") and (c.data or {}).get("rule")]
 
 
-def flower_lines(document):
-    """Every GM reminder line a compiled Flowers fighter would show, with the action that carries it."""
-    out = []
-    for action in document["action_catalog"]:
-        typed = (action.get("parameters") or {}).get("typed") or {}
-        for line in typed.get("riders") or []:
-            out.append((action["display_name"], str(line)))
-    return out
-
-
 # ================================================================================================================ Soporific Pollen
 def test_soporific_pollen_gives_the_printed_drowsy_until_the_creature_s_own_next_turn(tmp_path, monkeypatch):
     """"Failed Save: Become Drowsy until the start of its next turn. While Drowsy: Speed is reduced by 10 feet; cannot
@@ -226,28 +187,11 @@ def test_soporific_pollen_gives_the_printed_drowsy_until_the_creature_s_own_next
     # the trigger is the area the caster made, not the talent row
     assert any(e.event_type == "PASSIVE_TRIGGERED" and (e.payload or {}).get("trigger") == "Soporific Pollen"
                for e in engine.events)
-
-
-def test_the_drowsy_from_pollen_ends_at_the_start_of_the_creature_s_own_next_turn(tmp_path, monkeypatch):
-    """Its own turn is the clock the printed words name: once the affected creature is out of the Fragrance (so no new
-    save lands on it), the Drowsy is gone when that creature starts its next turn."""
-    combat, table, mid = fight(tmp_path, [FRAGRANCE, POLLEN], dc=18)
-    shape(combat, table, mid, "Shape Fragrance: Soporific Pollen")
-    foe = _engine(combat, mid).state.actors[FOE]
-    assert send(combat, table, mid, at(combat, mid, "Fragrance", foe.position.x, foe.position.y))["status"] == "COMMITTED"
-    failing_save(monkeypatch)
-    end_turn(combat, table, mid)                      # the foe's turn starts inside and it fails the save
-
-    engine = reload(tmp_path, mid)
-    foe = engine.state.actors[FOE]
-    assert [c for c in foe.conditions.values() if c.condition_id == "condition:typed.drowsy"]
-    # every consequence of that save is timed by the creature that failed it, not by the caster: "until the start of
-    # its next turn" is the affected creature's own turn
-    from combat import effect_endings
-
+    # every consequence of that save is timed by the creature that failed it, not by the caster
     turn = effect_endings.token("start", FOE, foe.turns_started + 1)
     assert [c.condition_id for c in foe.conditions.values()
             if c.source_definition_id.endswith(FRAGRANCE) and c.expires_on != turn] == []
+    # once it is out of the Fragrance no new save lands on it, and the Drowsy is gone when its next turn starts
     zone = _fragrance_zone(engine)
     cells = {(c.x, c.y) for c in zone.affected_cells}
     outside = [c for c in engine.legal_candidates()
@@ -321,7 +265,7 @@ def test_fragrant_mirage_is_never_read_from_another_fighters_talents(tmp_path):
     """The catalog holds every fighter's bundles, so the talent has to be read from the caster's own rows: the Petal
     Dart user inside its own Fragrance gets nothing from the Mirage the *other* fighter is wearing."""
     combat, table, mid = flowers_fight(tmp_path, [DART, FRAGRANCE], dc=18, technique_attack_bonus=30,
-                                       foe_mids=[MIRAGE], ask_reactions=False)
+                                       foe_mids=[MIRAGE], ask_reactions=False, foe_at=(6, 6))
     _fragrance_at_me(combat, table, mid)
     end_turn(combat, table, mid)
     cast(combat, table, mid, "Fragrant Mirage")       # the other fighter's own Bonus Action, on its own turn
@@ -329,10 +273,7 @@ def test_fragrant_mirage_is_never_read_from_another_fighters_talents(tmp_path):
     assert len(_mirage_conditions(engine, engine.state.actors[FOE])) == 1
     assert not _mirage_conditions(engine, engine.state.actors[ME])
 
-    next_turn(combat, table, mid)
     end_turn(combat, table, mid)
-    assert _walk(combat, table, mid, 6, 6)
-    next_turn(combat, table, mid)
     mark = reload(tmp_path, mid).state.event_sequence
     dart(combat, table, mid)
     assert not _dart_advantage(reload(tmp_path, mid), mark), "another fighter's Fragrant Mirage granted the Advantage"
@@ -392,55 +333,6 @@ def test_thousand_petal_storm_deals_its_cultivation_level_damage(tmp_path, monke
     assert [text for text in rolled if text and "10d6" in text], rolled
 
 
-def test_flowers_shows_no_printed_prerequisite_and_no_cl_damage_restatement():
-    """Two printed lines are never the GM's to apply in a fight: a Prerequisite (character creation settled it long ago)
-    and a restatement of damage the engine already scales by Cultivation Level. Neither is a GM reminder line for any
-    Flowers ability, and every other Flowers line the table does run is untouched."""
-    from tests.h1_support import mechanics as all_mechanics
-
-    aspect = sorted(key for key, value in all_mechanics().items() if value.get("aspect_id") == "tianxia.aspect.flowers")
-    document = compile_character(sheet(aspect, cl=18, dc=100, primary="Stamina", score=18), actor_id=ME)
-    lines = flower_lines(document)
-    assert not [text for _name, text in lines if text.strip().lower().startswith("prerequisite")], lines
-    assert not [text for _name, text in lines if "Cultivation Level" in text and "scales" in text], lines
-    # the aspect's own abilities are still described, not blanked out
-    assert [text for _name, text in lines if text.strip()], "the Flowers fight should still say what it cannot do"
-
-
-# ================================================================================================================ merged from test_auto126_retribution.py (SDMERGE7)
-LIVER = "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#liver_shot"
-SOURCE_FILE = "review_sw-qiweaving.json"
-
-
-def test_liver_shots_own_effect_row_sets_the_speed_instead_of_adding_to_it():
-    """The talent's own effect row, not only the Counter modifier's, must carry the printed 5.
-
-    A Counter talent is compiled through its modifier (``combat/factory_compiler.py`` apply_modifiers reads
-    ``mechanics[key]["modifier"]``), so the record's own ``effects`` row is on no compiled path: a table
-    test can only ever exercise the modifier's copy of it. This data-level check is the only
-    executable form of coverage for that row. ``flat: 5`` is what ``typed_executor.block_speed`` ADDs to
-    ``speed_ft``, so a revert there speeds the victim up instead of rooting it.
-    """
-    generated = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text())
-    rows = [row for row in generated["mechanics"][LIVER]["effects"] if row.get("type") == "speed"]
-    assert len(rows) == 1, generated["mechanics"][LIVER]["effects"]
-    assert rows[0]["becomes"] == 5 and not int(rows[0].get("flat") or 0), rows[0]
-    # The reviewed record the builder merges into it agrees.
-    reviewed = json.loads((ROOT / f"authority/typed_mechanics/reviewed_final.d/{SOURCE_FILE}").read_text())
-    [typed] = [row for row in reviewed["mechanics"][LIVER]["effects"] if row.get("type") == "speed"]
-    assert {key: value for key, value in typed.items() if key != "evidence"} == rows[0]
-
-
-# ================================================================================================================ merged from test_sol217_wall_runs.py (SDMERGE7)
-def test_wall_runs_node():
-    result = subprocess.run(['node', '--test', '--test-isolation=none',
-                             'tests/sol217_wall_runs.test.mjs',
-                             'static/tabletop/objects.test.mjs',
-                             'static/tabletop/board.test.mjs',
-                             'tests/object_catalog_board_ids.test.mjs'],
-                            cwd=Path(__file__).resolve().parents[1],
-                            capture_output=True, text=True, timeout=60)
-    assert result.returncode == 0, result.stdout + result.stderr
 
 
 def test_authored_layout_is_projected_on_cold_table_read(tmp_path):

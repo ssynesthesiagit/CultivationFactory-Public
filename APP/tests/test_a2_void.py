@@ -36,17 +36,6 @@ def test_shell_does_not_retaliate_for_other_attack_deliveries(tmp_path,kind):
     assert reload(c,m).state.actors[RIGHT].current_hp==1000
 
 
-def test_shell_legacy_saved_packet_keeps_damage_timing(tmp_path):
-    def legacy(bundle):
-        for a in bundle['action_catalog']:
-            typed=a.get('parameters',{}).get('typed',{})
-            typed['effects']=[r for r in typed.get('effects',[]) if r.get('condition')!='void_shell_hits']
-    c,t,m=fight(tmp_path,[SHELL],cause=attack(),right_score=214,bundle_edit=lambda b:(legacy(b),accurate(b)))
-    settle(action_sender(c,t,m,'Void Shell'))
-    turn(t,m,RIGHT);settle(action_sender(c,t,m,'Cause',target_id=LEFT))
-    assert reload(c,m).state.actors[RIGHT].current_hp==1000
-
-
 def test_no_purchase_without_shell_has_no_prompt(tmp_path):
     c,t,m=fight(tmp_path,[PURCHASE],cause=attack('weapon'),right_score=214,bundle_edit=accurate)
     turn(t,m,RIGHT)

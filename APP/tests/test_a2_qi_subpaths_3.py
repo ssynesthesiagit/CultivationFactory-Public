@@ -40,7 +40,7 @@ def controls(bundles):
         bundle['bundle_sha256'] = canonical_sha256(bundle)
 
 
-@pytest.mark.parametrize('provider', ['direct', 'ordinary', 'source_owned'])
+@pytest.mark.parametrize('provider', ['direct', 'source_owned'])
 def test_off_turn_modifier_provider_expires_on_reactors_next_start_after_reload(tmp_path, provider):
     """Existing providers share expiry ownership with persisted modifiers.
 

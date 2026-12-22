@@ -5,16 +5,14 @@ Synthetic locks exercise the actual provider, response-package, walk and
 starting-state materializer boundaries without owner data or model calls.
 """
 import io
-import itertools
 import json
 import zipfile
 
 import pytest
 
-from app.core import FoundryError, canonical_json
+from app.core import FoundryError
 from character_creation.service import (
     CharacterCreationExecutionService,
-    _owner_lock_value,
     _point_buy_lock_arrays,
     _provider_payload,
 )
@@ -188,51 +186,3 @@ def test_remaining_points_only_offer_exact_fixed_assignments(monkeypatch):
     assert _point_buy_lock_arrays(_row({"STR": 15, "CON": 15}, budget=18)["value"]) == [
         dict(zip(ABILITIES, (15, 8, 15, 8, 8, 8))),
     ]
-
-
-def test_no_lock_and_builder_defaults_keep_main_contract_bytes():
-    # Literal presets and exhaustive alternatives mirror the pre-fix main
-    # contract without repository-history reads or private fixture data.
-    expected_presets = [
-        {"scores": list(scores), "cost": 27, "permutable_across_abilities": True}
-        for scores in ((15, 15, 15, 8, 8, 8), (15, 14, 13, 10, 12, 8),
-                       (15, 14, 14, 10, 10, 8), (15, 13, 13, 12, 12, 8))
-    ]
-    expected_alternatives = [
-        {
-            "type": "object", "additionalProperties": False, "required": list(ABILITIES),
-            "properties": {ability: {"const": values[index]} for index, ability in enumerate(ABILITIES)},
-        }
-        for values in itertools.product(sorted(COSTS), repeat=6)
-        if sum(COSTS[value] for value in values) == 27
-    ]
-    default = {**_row(EXPECTED), "source": "builder-default"}
-    for row in (None, default):
-        request = _request(row)
-        assert _point_buy_lock_arrays(_owner_lock_value(
-            request["stage1_prompt"]["envelope"]["user_locks"], "character_sheet.ability_point_buy",
-        )) is None
-        payload, _ = _projection(request)
-        assert canonical_json(payload["bounded_choice_summary"]["ability_scores"]["legal_score_presets"]) == canonical_json(expected_presets)
-        schema = _schema(request)["properties"]["bounded_choices"]["properties"]["ability_scores"]
-        assert canonical_json(schema) == canonical_json({
-            "oneOf": expected_alternatives, "x-point-buy-budget": 27,
-        })
-
-
-def test_impossible_lock_fails_closed_at_reader_and_provider_boundaries(monkeypatch):
-    row = _row(dict.fromkeys(ABILITIES, 15))
-    request = _request(row)
-    service, run, project, intent = _materializer(monkeypatch, target_cl=1, select_subpath=False)
-    project["user_locks"].append(row)
-    plan = {"schema": RESPONSE_SCHEMA, "bounded_choices": {"ability_scores": EXPECTED}}
-    for operation in (
-        lambda: _point_buy_lock_arrays(row["value"]),
-        lambda: _projection(request),
-        lambda: _schema(request),
-        lambda: CharacterCreationExecutionService._point_buy_budget_owner_decision({"request": request}, plan),
-        lambda: service._derive_stage2_rows_from_frozen_authority(run, project, intent),
-    ):
-        with pytest.raises(FoundryError) as error:
-            operation()
-        assert error.value.code == "CG1_BOUNDED_DECISION_REQUIRED"

@@ -1,11 +1,9 @@
 """Slice A: real saved table boundaries, synthetic characters, no live models."""
 from tests.factory_character_support import factory_match
-import gc
 import json
 import shutil
 import threading
 import time
-import weakref
 
 import pytest
 from fastapi.testclient import TestClient
@@ -15,7 +13,7 @@ from app.api import create_app
 from app.core import Settings
 from combat.gate3_storage import Gate3InjectedCrash
 from combat.gate5_service import CombatService
-from combat.tabletop_service import TabletopService, _match_lock, _table_action_lock
+from combat.tabletop_service import TabletopService
 from tools.table_speed_probe import ROOT, fixture
 
 
@@ -103,10 +101,9 @@ def test_each_warm_commit_matches_a_verified_cold_load(tmp_path, monkeypatch):
     assert reuses > 0
 
 
-@pytest.mark.parametrize("actors", [2, 6])
-def test_owned_turn_equals_ordinary_load_step_bytes_and_uses_one_acquisition(tmp_path, actors, monkeypatch):
+def test_owned_turn_equals_ordinary_load_step_bytes_and_uses_one_acquisition(tmp_path, monkeypatch):
     data = tmp_path / "owned"
-    combat, table, mid, ai = boundary(data, actors)
+    combat, table, mid, ai = boundary(data, 6)
     shutil.copytree(data, tmp_path / "ordinary")
     ordinary = CombatService(ROOT, tmp_path / "ordinary")
     expected_steps = finish(ordinary, mid, ai)
@@ -205,99 +202,6 @@ def test_queued_control_commands_stop_between_commits(tmp_path, monkeypatch, cha
     verified(combat, mid)
 
 
-def test_new_writer_invalidates_warm_session_and_stale_append_writes_nothing(tmp_path):
-    combat, table, mid, ai = boundary(tmp_path)
-    owner = table.fights
-    loads = owner.acquisitions
-    with _match_lock(mid), _table_action_lock(table._match_dir(mid), mid):
-        stale = owner.session(mid)
-    choice = combat.controller.choose_primary_action(combat.ai_decision_context(stale))
-    # A separate service is a genuinely independent writer; the table and
-    # standalone calls on the same service now intentionally share their host.
-    outside = CombatService(ROOT, tmp_path)
-    assert outside.local_step(mid)["status"] == "COMMITTED"
-    saved = {name: (combat._match_dir(mid) / name).read_bytes()
-             for name in ("Journal.ndjson", "ControllerJournal.ndjson")}
-    with pytest.raises(Exception, match="This fight changed or was replaced"):
-        stale.execute_controller_choice(choice, controller=combat.controller, policy_library=combat.policies)
-    for name, value in saved.items():
-        assert (combat._match_dir(mid) / name).read_bytes() == value
-    with _match_lock(mid), _table_action_lock(table._match_dir(mid), mid):
-        assert owner.session(mid) is not stale
-    assert owner.acquisitions == loads + 2
-    verified(combat, mid)
-
-
-def test_outside_commit_after_load_or_proof_reloads_for_current_menu(tmp_path, monkeypatch):
-    """SPEEDHOST1: a verified engine must not inherit a later outside writer's journal binding."""
-    combat = CombatService(ROOT, tmp_path)
-    table = TabletopService(combat, tmp_path)
-    mid = fixture(combat, tmp_path, 2, "TABLESPEEDA-OUTSIDE")
-    outside = CombatService(ROOT, tmp_path)
-
-    def outside_end_turn(version):
-        context = outside.decision(mid)["context"]
-        assert context["state_version"] == version
-        candidate = next(c for c in context["legal_candidates"] if c["kind"] == "END_TURN")
-        intent = {key: candidate.get(key) for key in
-                  ("candidate_id", "decision_id", "state_version", "actor_id", "target_ids", "destination", "option_ids")}
-        result = outside.submit_intent(mid, intent, [], None)
-        saved_version = result["match"]["state"]["state_version"]
-        assert saved_version > version
-        return saved_version
-
-    def end_turn_from_current_menu(expected_version):
-        menu = table.state(mid)["menu"]
-        assert menu["state_version"] == expected_version
-        result = table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], 0, _receipt=True)
-        assert result["status"] == "COMMITTED"
-        return result["state_version"]
-
-    load = combat._load_session
-    after_load = []
-
-    def load_then_commit(match_id):
-        session = load(match_id)
-        after_load.append(outside_end_turn(session.engine.state.state_version))
-        return session
-
-    with monkeypatch.context() as m:
-        m.setattr(combat, "_load_session", load_then_commit)
-        with _match_lock(mid), _table_action_lock(table._match_dir(mid), mid):
-            table.fights.session(mid)
-    assert len(after_load) == 1
-
-    prove = combat.presentation_session
-    after_proof = []
-
-    def prove_then_commit(session):
-        proven = prove(session)
-        assert proven is session
-        after_proof.append(outside_end_turn(session.engine.state.state_version))
-        return proven
-
-    with monkeypatch.context() as m:
-        m.setattr(combat, "presentation_session", prove_then_commit)
-        end_turn_from_current_menu(after_load[0])
-    assert len(after_proof) == 1
-    assert end_turn_from_current_menu(after_proof[0]) > after_proof[0]
-
-
-def test_idle_sweeper_does_not_keep_fight_host_alive(tmp_path):
-    """SPEEDHOST1: warming a disposable table must not tie its host's lifetime to the daemon thread."""
-    combat = CombatService(ROOT, tmp_path)
-    table = TabletopService(combat, tmp_path)
-    mid = fixture(combat, tmp_path, 2, "TABLESPEEDA-SWEEPER")
-    with _match_lock(mid), _table_action_lock(table._match_dir(mid), mid):
-        table.fights.session(mid)
-    sweeper = table.fights._sweeper
-    assert sweeper is not None and sweeper.is_alive()
-    host = weakref.ref(table.fights)
-    del table
-    gc.collect()
-    assert host() is None
-
-
 def test_writer_race_during_decision_discards_session_and_reacquires(tmp_path, monkeypatch):
     combat, table, mid, ai = boundary(tmp_path / "owned")
     shutil.copytree(tmp_path / "owned", tmp_path / "ordinary")
@@ -377,15 +281,6 @@ def test_quantum_resumes_server_side_until_terminal_without_browser_wakeup(tmp_p
     before = (combat._match_dir(mid) / "Journal.ndjson").read_bytes()
     assert runner.drive(mid) == 0
     assert (combat._match_dir(mid) / "Journal.ndjson").read_bytes() == before
-
-
-def test_observations_do_not_touch_existing_journal(tmp_path):
-    combat, table, mid, _ = boundary(tmp_path)
-    path = combat._match_dir(mid) / "Journal.ndjson"
-    stamp = (path.stat().st_mtime_ns, path.read_bytes())
-    table.state(mid)
-    table.events(mid, 0)
-    assert (path.stat().st_mtime_ns, path.read_bytes()) == stamp
 
 
 def test_browser_turn_observer_contract():

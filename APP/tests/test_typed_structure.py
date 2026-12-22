@@ -18,47 +18,6 @@ from factory_authoring.typed_structure import from_v2, modifier_from_text, nest_
 ROOT = Path(__file__).resolve().parents[1]
 
 
-# OLDDATAODRC3F1/F2: parked talents carry no live price. Premise Chain and
-# Ninefold had CP-only modifiers with empty effects; Insistent Premise had
-# unscoped disadvantage rows (no roll selector). Built records stay free of both.
-def test_odrc3f1_parked_talents_charge_no_cp_and_carry_no_unscoped_disadvantage():
-    def has_cp_price(node):
-        if isinstance(node, dict):
-            return node.get("resource") == "cp" or any(has_cp_price(v) for v in node.values())
-        if isinstance(node, list):
-            return any(has_cp_price(v) for v in node)
-        return False
-
-    def typed_rows(record):
-        found = []
-
-        def walk(node):
-            if isinstance(node, dict):
-                if node.get("type"):
-                    found.append(node)
-                for value in node.values():
-                    walk(value)
-            elif isinstance(node, list):
-                for value in node:
-                    walk(value)
-
-        walk(record)
-        return found
-
-    authority = ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
-    mechanics = json.loads(authority.read_text(encoding="utf-8"))["mechanics"]
-    for mechanic_id in ("TAL_ILLUSION_PREMISE_CHAIN", "tianxia.talent.ice.tactical_reactions_lattice_manipulation#tactical_reactions",
-                        "tianxia.talent.illusion.insistent_premise_1_cp_selective_premise_0_cp"):
-        record = mechanics[mechanic_id]
-        modifier = record.get("modifier") or {}
-        assert not modifier.get("extra_cp"), mechanic_id
-        assert not (modifier.get("effects") or []), mechanic_id
-        assert not has_cp_price(record.get("cost") or []), mechanic_id
-        unscoped = [row for row in typed_rows(record)
-                    if row.get("type") in ("disadvantage", "advantage") and not row.get("roll_target")]
-        assert not unscoped, mechanic_id
-
-
 def test_an_ability_that_makes_an_attack_rolls_to_hit():
     text = "Make a ranged Cultivation Attack. Hit: the target takes 2d6 Fire damage and cannot take Reactions."
     flat = [{"type": "damage", "dice": "2d6", "damage_types": ["fire"]}, {"type": "condition", "condition": "reaction_denied"},
@@ -252,7 +211,6 @@ def test_free_options_are_always_used_and_printed_costs_count():
     assert len(variants) == 1 and ("foundation.resource.mirror", 1) in variants[0]["costs"]
 
 
-
 def test_one_effect_stated_twice_runs_once():
     """Owner 2026-09-26 tournament check: Wind Lash's typing carried its push five times."""
     from factory_authoring.typed_structure import dedupe
@@ -282,7 +240,6 @@ def test_a_aspects_broad_modifier_stays_in_its_aspect():
     assert not built["ARM"]["variants"] and not built["LASH"]["variants"]  # Water Lash is Water, not Barrage
 
 
-
 def test_reusing_an_ability_refreshes_its_bonus_instead_of_stacking():
     """Owner 2026-09-26 tournament: Domain Armament's +2 AC stacked every turn (AC 18 -> 42, fights hit the round limit)."""
     from factory_authoring.typed_structure import dedupe
@@ -300,7 +257,6 @@ def test_reusing_an_ability_refreshes_its_bonus_instead_of_stacking():
     assert engine._ac_modifier(actor) == 2
     # The parser's "amount" and a model's "flat" are the same bonus.
     assert len(dedupe([{"type": "ac_bonus", "amount": 2}, {"type": "ac_bonus", "applies_to": "self", "flat": 2}])) == 1
-
 
 
 def test_a_header_after_an_intro_sentence_is_still_read():

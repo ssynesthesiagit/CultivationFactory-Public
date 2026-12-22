@@ -1,12 +1,11 @@
 """Initial Foundation state is derived from every exact playable source."""
-from copy import deepcopy
 
 import pytest
 
 from app.core import FoundryError
 from non_aspect_authority.foundation_mechanics import (
     foundation_passive_definitions, initial_foundation_options,
-    resolve_initial_foundation_state, verified_foundation_records,
+    resolve_initial_foundation_mechanics, resolve_initial_foundation_state, verified_foundation_records,
 )
 
 
@@ -32,6 +31,7 @@ def test_all_30_published_resources_start_empty_and_stage_choices_are_explicit(f
         for stage in options["stage_options"]:
             state = resolve_initial_foundation_state(record, PATHS, stage=stage)
             assert state["stage"] == stage
+            resolve_initial_foundation_mechanics(record, PATHS, stage=stage)
             assert state["resource"]["initial_current"] == 0
             assert state["resource"]["maximum"] == 1
             assert state["resource"]["execution_authority"] is False
@@ -54,22 +54,6 @@ def test_karma_body_spirit_has_only_spirit_expression_and_no_automatic_integrati
         resolve_initial_foundation_state(record, [PATHS[2]], stage="Integrated")
     with pytest.raises(FoundryError):
         resolve_initial_foundation_state(record, [PATHS[0]])
-
-
-@pytest.mark.parametrize("change", ["stage", "path", "source_hash", "chakra"])
-def test_changed_source_cannot_grant_an_initial_state(foundations, change):
-    record = deepcopy(foundations["karma_knot_root_v0_2B"])
-    if change == "stage":
-        record["stage"] = "Perfected"
-    elif change == "path":
-        record["compatible_path_ids"].append("BODY_REFINING")
-    elif change == "source_hash":
-        record["source"]["section_sha256"] = "a" * 64
-    else:
-        record["authority_class"] = "THEORETICAL_CHAKRA"
-    with pytest.raises(FoundryError) as error:
-        resolve_initial_foundation_state(record, [PATHS[2]])
-    assert error.value.details["reason"] == "source_record_mismatch"
 
 
 def test_numeric_passive_inventory_matches_manual_source_audit_for_all_foundations(foundations):

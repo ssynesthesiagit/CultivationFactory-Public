@@ -217,15 +217,6 @@ def test_an_ai_creature_is_still_never_asked():
     assert (engine.state.actors[OWNER].position.x, engine.state.actors[OWNER].position.y) == (3, 6)
 
 
-def test_a_non_teleport_space_choice_keeps_its_list_presentation():
-    """The seam is opt-in and general: no answer from the owning plug-in means the list, exactly as before."""
-    from combat.choice_presentation import map_pick
-
-    choice = {"options": [{"id": "cell:1,2"}], "maximum": 1}
-    assert map_pick(None, choice, {"reaction_source_id": "choice:needle.wide_open"}) is None
-    assert map_pick(None, choice, {"reaction_source_id": "choice:needle.teleport_destination"}) is not None
-
-
 def test_the_table_client_picks_a_teleport_square_on_the_main_map():
     """The other half of the owner's bug, which is a display one: run the table's own client test.
 
@@ -256,43 +247,3 @@ def test_the_map_and_the_way_out_are_clickable_while_the_fight_is_working_the_ac
     assert script.exists(), f"the client hit-test regression is missing: {script}"
     result = subprocess.run(["node", "--test", "--test-isolation=none", str(script)], capture_output=True, text=True, timeout=300)
     assert result.returncode == 0, f"a teleport square cannot be clicked while the fight is working:\n{result.stdout}\n{result.stderr}"
-
-
-def test_pause_snapshot_reload_and_token_covered_clicks_use_the_real_board_paths():
-    """SOLFMMX108r2: render actual board tokens and dispatch their shipped listeners.
-
-    Headless DOM evidence only; the lead runs rendered browser checks outside the sandbox.
-    """
-    import subprocess
-
-    script = ROOT / "static" / "tabletop" / "tabletop_map_pick_hit.test.mjs"
-    result = subprocess.run(
-        ["node", "--test", "--test-isolation=none", "--test-name-pattern", "movement before|reload resumes|Large chooser", str(script)],
-        capture_output=True, text=True, timeout=300)
-    assert result.returncode == 0, f"pause/token event-path regression:\n{result.stdout}\n{result.stderr}"
-
-
-def test_the_working_turn_hands_the_map_back_to_an_open_pick():
-    """The same fix seen from the stylesheet, so it is checked even where node is not run.
-
-    While a turn is being worked out the page deliberately switches the board and the hint off to clicks (that
-    is the "working" cue, and it is what kept the new picker unclickable). An open pick has to hand exactly those
-    two surfaces back, and the rule doing it has to outrank the one that took them.
-    """
-    import re
-    from pathlib import Path
-
-    css = (Path(__file__).resolve().parents[1] / "static" / "tabletop" / "tabletop.css").read_text()
-    working = re.search(r"body\.is-working :is\(([^)]*)\)\s*\{[^}]*pointer-events:\s*none", css)
-    assert working, "the working turn no longer switches the map off; this test needs rethinking"
-    disabled = {name.strip() for name in working.group(1).split(",")}
-    assert {"#ttViewport", "#ttHint"} <= disabled, "the working cue is expected to take these two surfaces off"
-
-    handed_back = re.search(
-        r"body\.is-working\.is-map-pick :is\(([^)]*)\)\s*\{[^}]*pointer-events:\s*(auto|all)", css)
-    assert handed_back, "an open map pick has to hand the map and the hint back to the pointer"
-    assert {"#ttViewport", "#ttHint"} <= {name.strip() for name in handed_back.group(1).split(",")}
-
-    # Two classes beat one, so this rule wins over the one above it wherever the sheet is later in the file.
-    assert css.index("body.is-working.is-map-pick") > css.index("body.is-working :is("), \
-        "the rule that hands the map back has to come after the rule that takes it"

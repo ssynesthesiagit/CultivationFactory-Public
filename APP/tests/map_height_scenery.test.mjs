@@ -5,7 +5,6 @@ import {readFileSync} from 'node:fs';
 import {setImmediate as tick} from 'node:timers/promises';
 import {installDOM} from './objects_dom_stub.mjs';
 import {createBoard, CELL} from '../static/tabletop/board.js';
-import {sceneryHeightFt, sceneryHeightText} from '../static/tabletop/map-heights.js';
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js';
 
 function map() {
@@ -19,12 +18,6 @@ function map() {
       {material:'terrain:bamboo thicket',cells:[[1,2],[2,2],[1,3],[2,3],[8,1],[9,1],[8,2],[9,2]],height_ft:30}]};
 }
 const text = node => [node?.textContent || '', ...(node?.children || []).map(text)].join(' ');
-
-test('plain heights include raised tops and explicit zero',()=>{
-  assert.equal(sceneryHeightFt({kind:'future-furniture'},'object'),5);
-  assert.equal(sceneryHeightFt({kind:'village_well',height_ft:0},'object'),0);
-  assert.match(sceneryHeightText({kind:'village_well',z:2},'object','Stone well'),/3 ft high above its base · top 13 ft above ground/);
-});
 
 test('production board hovers explain raised and zero tree, cover and bamboo spans',async()=>{
   const dom=installDOM('<body></body>'), board=createBoard(dom.body), d=map();

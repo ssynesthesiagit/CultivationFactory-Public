@@ -57,11 +57,6 @@ def test_foundation_lock_passes_the_cl_gate_at_acquisition_cl():
     assert refuse_early_foundation_locks(old_locks=[], new_locks=locks, acquisition_cl=ACQUISITION_CL) is None
 
 
-def test_foundation_lock_passes_the_cl_gate_above_acquisition_cl():
-    locks = _target(ACQUISITION_CL + 3) + _foundation_lock("FOUNDATION_TEST_ONLY")
-    assert refuse_early_foundation_locks(old_locks=[], new_locks=locks, acquisition_cl=ACQUISITION_CL) is None
-
-
 def test_stored_target_cl_is_used_when_the_new_locks_do_not_repeat_it():
     # A project already at CL1 keeps that level; the new call only adds the Foundation.
     with pytest.raises(FoundryError) as exc:

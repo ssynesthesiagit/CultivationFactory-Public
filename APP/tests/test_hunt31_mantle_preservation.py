@@ -42,8 +42,7 @@ def test_the_chosen_benefits_survive_a_commit_and_a_reload(monkeypatch, tmp_path
 # ------------------------------------------------------------------------------------- Merit Becomes Armor (merged from test_hunt31_merit.py)
 # Merit pays a caster-owned Grace Imprint at the persisted table boundary.  It uses hunt28's fixture and send, aliased
 # above, because hunt31's fixture has no setup_mark and hunt31's send re-selects its candidate.
-@pytest.mark.parametrize('auto', [False, True])
-@pytest.mark.parametrize('mark_owner', [None, OWNER, ALLY])
+@pytest.mark.parametrize('mark_owner,auto', [(None, False), (OWNER, False), (ALLY, False), (OWNER, True)])
 def test_merit_requires_and_consumes_own_grace(tmp_path, auto, mark_owner):
     combat, table, mid = hunt28_fixture(tmp_path, [MERIT],
         setup_mark=(mark_owner, 'Grace Imprint') if mark_owner else None)

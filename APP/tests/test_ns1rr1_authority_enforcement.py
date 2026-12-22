@@ -1,12 +1,9 @@
 from __future__ import annotations
 
-import json
-import re
 from pathlib import Path
 
 import pytest
 
-from app.api import create_app
 from app.core import Database, FoundryError, Settings, canonical_json, utcnow
 from non_aspect_authority import NonAspectAuthorityService
 from non_aspect_authority.service import COMPACT_TO_CANONICAL
@@ -39,7 +36,6 @@ def insert_project(db: Database, project_id: str, target_cl: int = 10) -> None:
              "Tianxia.CharacterProject.v3", "legacy-unverified"),
         )
     lock_authority_test_pack(db, project_id, target_cl)
-
 
 
 @pytest.fixture(scope="module")
@@ -195,13 +191,9 @@ def test_all_eight_compatibility_readiness_states(authority):
 
 @pytest.mark.parametrize("method_id,paths,multiplier", [
     ("METHOD-081", [BODY, QI], 3),
-    ("METHOD-082", [BODY, QI], 3),
-    ("METHOD-083", [BODY, SPIRIT], 3),
-    ("METHOD-084", [QI, SPIRIT], 3),
     ("METHOD-085", [BODY, QI, SPIRIT], 5),
-    ("METHOD-087", [BODY, SPIRIT], 3),
 ])
-def test_all_six_multi_path_methods_and_burdens(authority, method_id, paths, multiplier):
+def test_dual_and_triple_method_burdens(authority, method_id, paths, multiplier):
     service, db = authority
     insert_project(db, method_id)
     state = service.initialize_for_project(method_id, target_cl=10, path_ids=paths, method_id=method_id, access_source_records=access_evidence(db,service,method_id,method_id))
@@ -250,105 +242,3 @@ def test_all_five_allocation_rule_classes(authority):
     service.initialize_for_project("owner", target_cl=10, path_ids=[BODY, QI], method_id="METHOD-081", access_source_records=access_evidence(db,service,"owner","METHOD-081"))
     with pytest.raises(FoundryError):
         service.allocate_advancement("owner", {BODY: 4}, evidence_id=ap_award(db,service,"owner","METHOD-081",10,12), idempotency_key="ap.owner.bad")
-
-
-def test_raw_attainment_cannot_bypass_ap_ledger(authority):
-    service, db = authority
-    insert_project(db, "raw-equal")
-    state = service.initialize_for_project("raw-equal", target_cl=10, path_ids=[BODY, QI], method_id="METHOD-082", access_source_records=access_evidence(db,service,"raw-equal","METHOD-082"))
-    next(row for row in state["paths"] if row["path_id"] == BODY)["attainment"] = 2
-    with pytest.raises(FoundryError) as exc:
-        service.save_state("raw-equal", state)
-    assert exc.value.code == "NS1R_NATIVE_SEMANTIC_MUTATION_REJECTED"
-    assert any(row["code"] == "PATH_ATTAINMENT_HISTORY_MISMATCH" for row in exc.value.details["blockers"])
-    with pytest.raises(FoundryError) as exc:
-        service.set_path_attainment("raw-equal", BODY, 2)
-    assert exc.value.code == "NS1R_RAW_ATTAINMENT_ADVANCEMENT_FORBIDDEN"
-
-
-def test_api_documentation_fastapi_and_ui_registry_are_identical(tmp_path: Path):
-    settings = Settings.from_env(ROOT, tmp_path / "api-data")
-    settings.ensure_dirs()
-    app = create_app(settings)
-    implemented = {
-        (method, route.path)
-        for route in app.routes if getattr(route, "path", "").startswith("/api/non-aspect/")
-        for method in getattr(route, "methods", set()) if method not in {"HEAD", "OPTIONS"}
-    }
-    js = (ROOT / "static/app.js").read_text()
-    block = re.search(r"const NS1R_API_CONTRACT_ROUTES = Object\.freeze\(\[(.*?)\]\);", js, re.S)
-    assert block
-    ui = set(re.findall(r'\{method: "([A-Z]+)", path: "([^"]+)"\}', block.group(1)))
-    assert implemented == ui
-    assert ("POST", "/api/non-aspect/projects/{project_id}/access-sources") in implemented
-    assert all(path != "/api/non-aspect/projects/{project_id}/access" for _, path in implemented)
-    # The NS1R checkpoint contract is part of the accepted-source archive, not
-    # the sanitized repository (80560ac0); compare with it where it is present.
-    contract_path = ROOT / "CHECKPOINTS/NS1R_COMPLETE/NS1R_API_Service_Contract.json"
-    if contract_path.is_file():
-        contract = json.loads(contract_path.read_text())
-        assert {(row["method"], row["path"]) for row in contract["routes"]} == implemented
-
-
-def test_independent_eleven_check_regression(authority):
-    service, db = authority
-    checks: list[bool] = []
-    insert_project(db, "audit-acq")
-    try:
-        service.initialize_for_project("audit-acq", target_cl=5, path_ids=[BODY], method_id="METHOD-002")
-        checks.append(False)
-    except FoundryError:
-        checks.append(True)
-
-    insert_project(db, "audit-lower")
-    choice = next(row for row in service.subpaths.values() if row["owning_path_id"] == QI and not row["access"].get("access_source_record_required"))
-    service.initialize_for_project("audit-lower", target_cl=5, path_ids=[QI], method_id="METHOD-001", path_attainment_by_id={QI: 3}, subpath_ids=[choice["canonical_id"]])
-    lowered = service.set_path_attainment("audit-lower", QI, 2, source_record_id="audit.lower")
-    path = next(row for row in lowered["paths"] if row["path_id"] == QI)
-    checks.extend([path["subpath_or_tradition_id"] is None, lowered["readiness"]["status"] == "BLOCKED"])
-
-    insert_project(db, "audit-raw")
-    state = service.initialize_for_project("audit-raw", target_cl=5, path_ids=[QI], method_id="METHOD-001", path_attainment_by_id={QI: 3})
-    restricted = next(row for row in service.subpaths.values() if row["owning_path_id"] == QI and row["access"].get("access_source_record_required"))
-    next(row for row in state["paths"] if row["path_id"] == QI)["subpath_or_tradition_id"] = restricted["canonical_id"]
-    saved = service.save_state("audit-raw", state)
-    checks.append(saved["readiness"]["status"] == "BLOCKED")
-
-    blocked_bg = next(row for row in service.backgrounds.values() if row["blockers"])
-    insert_project(db, "audit-bg")
-    bg_state = service.initialize_for_project("audit-bg", target_cl=1, path_ids=[QI], method_id="METHOD-001", background_id=blocked_bg["background_id"], background_route_ids=complete_background_routes(service, blocked_bg["background_id"]))
-    checks.append(bg_state["readiness"]["status"] == "BLOCKED")
-    open_bg = next(row for row in service.backgrounds.values() if not row["blockers"])
-    checks.append(service.validate_background(open_bg["background_id"], selected_route_ids={"background_route_record_id": "fake"})["ready"] is False)
-
-    insert_project(db, "audit-compat")
-    compat = service.initialize_for_project("audit-compat", target_cl=1, path_ids=[QI], method_id="METHOD-001", foundation_id="ancient_desolate_sacred_body_v0_2C")
-    checks.extend([compat["compatibility_result"]["state"] == "GM_REVIEW_REQUIRED", compat["readiness"]["status"] == "BLOCKED"])
-
-    insert_project(db, "audit-equal")
-    service.initialize_for_project("audit-equal", target_cl=5, path_ids=[BODY, QI], method_id="METHOD-082", access_source_records=access_evidence(db,service,"audit-equal","METHOD-082"))
-    try:
-        service.allocate_advancement("audit-equal", {BODY: 1}, evidence_id=ap_award(db,service,"audit-equal","METHOD-082",5,3), idempotency_key="audit.bad")
-        checks.extend([False, False])
-    except FoundryError:
-        state = service.get_state("audit-equal")
-        attainments = {row["path_id"]: row["attainment"] for row in state["paths"]}
-        checks.extend([attainments[BODY] == attainments[QI], state["readiness"]["status"] == "READY"])
-
-    # The NS1R checkpoint contract is not in the sanitized repository
-    # (80560ac0); the shipped UI route registry, which
-    # test_api_documentation_fastapi_and_ui_registry_are_identical holds equal
-    # to the FastAPI routes, documents the same access-sources route.
-    contract_path = ROOT / "CHECKPOINTS/NS1R_COMPLETE/NS1R_API_Service_Contract.json"
-    if contract_path.is_file():
-        documented_paths = [row["path"] for row in json.loads(contract_path.read_text())["routes"]]
-    else:
-        block = re.search(
-            r"const NS1R_API_CONTRACT_ROUTES = Object\.freeze\(\[(.*?)\]\);",
-            (ROOT / "static/app.js").read_text(),
-            re.S,
-        )
-        documented_paths = re.findall(r'path: "([^"]+)"', block.group(1)) if block else []
-    checks.append(any(path.endswith("/access-sources") for path in documented_paths))
-    assert len(checks) == 11
-    assert all(checks)

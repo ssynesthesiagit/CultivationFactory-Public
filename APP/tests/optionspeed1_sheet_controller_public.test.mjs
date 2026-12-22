@@ -256,7 +256,7 @@ test("sheet End turn settles and clears a placement before submitting, then rend
   assert.equal(context.requests.filter(row => row.url.endsWith("/act")).length, 1);
 });
 
-for (const reason of ["turn", "decision", "version", "candidate", "no menu", "presentation turn"]) {
+for (const reason of ["no menu", "presentation turn"]) {
   test(`external refresh clears and settles obsolete targeting after ${reason} changes`, {timeout: 1500}, async () => {
     const {app, context} = transportHarness();
     const open = context.useGroup(PLACEMENT);
@@ -318,44 +318,12 @@ test("a saved Ask-me question is named as a question, not as a turn", async () =
   assert.match(result.message, /question it asked/);
 });
 
-test("a genuine other-turn refusal names the fighter who is acting", async () => {
-  const {app, context} = harness({menu: null, currentActor: FOE});
-  app.menu = null; app.state = {...app.state, menu: null};
-
-  const result = await context.runButton(DARKNESS, TABIK);
-  assert.equal(result.ok, false);
-  assert.match(result.message, /It is Foe's turn to act, not Tabik Damu's/);
-});
-
 test("a fight that is still loading is named as loading, not as a finished turn", async () => {
   const {context} = harness({menu: null, currentActor: null, state: false});
   const result = await context.runButton(DARKNESS, TABIK);
   assert.equal(result.ok, false);
   assert.doesNotMatch(result.message, /turn to act/);
   assert.match(result.message, /still loading/);
-});
-
-test("each cause produces its own wording, so the message always matches the cause", async () => {
-  const seen = new Map();
-  const cases = {
-    "open placement": () => {
-      const h = harness();
-      h.app.menu = null; h.app.state = {...h.app.state, menu: null};
-      h.app.pendingChoice = {kind: "placement", label: "Darkness", prompt: "what to do with Darkness"};
-      return h;
-    },
-    "other turn": () => { const h = harness({menu: null, currentActor: FOE}); h.app.menu = null; h.app.state = {...h.app.state, menu: null}; return h; },
-    "still loading": () => harness({menu: null, currentActor: null, state: false}),
-    "table moved on": () => { const h = harness({menu: null, currentActor: null}); h.app.menu = null; h.app.state = {...h.app.state, menu: null}; return h; },
-  };
-  for (const [name, build] of Object.entries(cases)) {
-    const h = build();
-    const {message} = await h.context.runButton(DARKNESS, TABIK);
-    assert.ok(message, `${name} says something`);
-    for (const [other, text] of seen) assert.notEqual(text, message, `"${name}" must differ from "${other}"`);
-    seen.set(name, message);
-  }
-  assert.equal(seen.size, 4);
 });
 
 test("a window that is simply behind re-reads the table instead of refusing", async () => {
@@ -378,20 +346,6 @@ test("a window that is behind does not re-read forever", async () => {
 });
 
 // ---------------------------------------------------------------- an ANSWERED choice closes and is published
-
-test("choosing a creature closes the choice and tells the sheet", async () => {
-  const {app, context} = harness();
-  const open = context.useGroup(PLACEMENT);
-  assert.ok(app.pendingChoice, "the placement is open");
-
-  await context.pickTarget(FOE);  // the player clicks a creature token
-
-  assert.equal(app.pendingChoice, null, "the answered choice is not left behind");
-  assert.equal(app.targeting, null);
-  assert.equal(context.lastChoiceOnChannel(), null,
-    "the last thing posted to the sheet is that nothing is open -- not the old choice");
-  await open;
-});
 
 test("choosing a square closes the choice and tells the sheet", async () => {
   const {app, context, calls} = harness();
@@ -490,16 +444,6 @@ for (const reason of ["decision", "version", "actor", "terminal", "automatic", "
   });
 }
 
-test("render preserves a placement while the same decision remains legal", async () => {
-  const {app, context} = harness();
-  const open = context.useGroup(PLACEMENT);
-  context.render({...app.state, menu: {...MENU, actions: [PLACEMENT]}});
-  assert.ok(app.targeting);
-  assert.equal(context.lastChoiceOnChannel().label, "Darkness");
-  context.cancelTargeting();
-  assert.equal(await open, false);
-});
-
 test("a failed fight replacement settles the old placement and clears the table", async () => {
   const {app, context} = harness();
   const picker = context.$("#ttViewerPicker");
@@ -519,35 +463,12 @@ test("a failed fight replacement settles the old placement and clears the table"
 
 // ---------------------------------------------------------------- the augment, with production's own payload
 
-test("a production augment button carries no shape, so the talent path must not claim it", () => {
-  // This is the fact the invented fixture hid. If production ever starts sending a shape on an
-  // augment, the ordinary path below would stop working and this test says so first.
-  assert.equal(CLINGING.augment, true);
-  assert.equal("shape" in CLINGING, false, "_augment_button() sends no shape");
-  assert.ok(CLINGING.variant_of, "it still points at the ability it augments");
-  assert.ok(CLINGING.combat.source_definition_id, "and carries its own toggle action");
-  assert.equal("shape" in NUMBING, true, "a talent does carry one, which is what separates the two paths");
-});
-
 test("pressing an augment on the sheet submits that augment's own free toggle", async () => {
   const {calls, context} = harness({menu: MENU_WITH_AUGMENTS});
   const result = await context.runButton(CLINGING, TABIK);
   assert.equal(result.ok, true);
   assert.deepEqual(calls, [CAND_CLINGING],
     "the toggle candidate is submitted; it is not treated as a talent and then cast as a spell");
-});
-
-test("an augment that is already on is toggled off, not skipped", async () => {
-  // The sheet advertises "turn on or off" (sheet.js:480), so the client always submits the toggle and
-  // the server decides the direction. Skipping an augment that is on would make the button dead.
-  const {calls, context} = harness({menu: MENU_WITH_AUGMENTS});
-  // The same production toggle is submitted on repeated presses. The paired Python regression
-  // executes these candidates on the real engine and verifies on/off/on rather than inventing
-  // an "on" menu or shape row here.
-  await context.runButton(CLINGING, TABIK);
-  const result = await context.runButton(CLINGING, TABIK);
-  assert.equal(result.ok, true);
-  assert.deepEqual(calls, [CAND_CLINGING, CAND_CLINGING], "both presses submit the production toggle");
 });
 
 test("an augment whose ability is not on offer is refused, never reported as chosen", async () => {

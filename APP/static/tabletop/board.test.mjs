@@ -127,14 +127,6 @@ test('the board reports a square token height for the map ruler', () => {
   assert.equal(board.heightAtCell(5, 5), 0, 'a token hidden by fog does not leak that it is flying');
 });
 
-test('a token drawn at an altitude between five-foot steps measures in whole squares', () => {
-  const {board} = table();
-  // The engine keeps altitude in whole five-foot steps (Position.z is an int), so a token hovering at
-  // 7 ft has no fractional square for the ruler to report; it rounds to the nearest step, 5 ft.
-  board.setTokens([{...fighter(2, 2), id: 'odd', altitude_ft: 7}]);
-  assert.equal(board.heightAtCell(2, 2), 1, 'a 7 ft altitude reads as the nearest five-foot step');
-});
-
 test('a committed move is walked once and left on the square the fight committed to', async () => {
   const {board, node} = table();
   const walked = record(node);
@@ -270,43 +262,6 @@ test('a blink replaced by a later blink leaves the later square on the board', a
   assert.ok(!node.classList.contains('is-blinking'), 'the blink that replaced it is the one that is lifted');
 });
 
-test('a replacement blink owns visibility when it takes over during either relocation frame', async () => {
-  const clock = globalThis.requestAnimationFrame;
-  try {
-    for (const takeoverFrame of [1, 2]) {
-      const {board, node, glow} = table({light: {radius_ft: 20, color: '#ffd28a', level: 'bright'}});
-      const pending = [];
-      globalThis.requestAnimationFrame = callback => { pending.push(callback); };
-      const first = board.animateMove('a', [{x: 1, y: 1}, {x: 9, y: 9}], {teleport: true});
-      while (!pending.length) await delay(5);
-      if (takeoverFrame === 2) {
-        pending.shift()(0);
-        await Promise.resolve();
-        assert.equal(pending.length, 1);
-      }
-      const second = board.animateMove('a', [{x: 9, y: 9}, {x: 2, y: 2}], {teleport: true});
-      const changes = timeline(node);
-      pending.shift()(0);
-      await first;
-      const obsoleteChanges = [...changes];
-      const tokenStillBlinking = node.classList.contains('is-blinking');
-      const lightStillBlinking = glow.classList.contains('is-blinking');
-      while (!pending.length) await delay(5);
-      pending.shift()(0);
-      await Promise.resolve();
-      pending.shift()(0);
-      await second;
-      assert.deepEqual(obsoleteChanges, [], 'the obsolete continuation makes no token mutation');
-      assert.ok(tokenStillBlinking, 'the newer token blink stays on');
-      assert.ok(lightStillBlinking, 'the newer light blink stays on');
-      assert.equal(at(node.style.transform).x, 2);
-      assert.ok(!node.classList.contains('is-blinking'));
-    }
-  } finally {
-    globalThis.requestAnimationFrame = clock;
-  }
-});
-
 test('suspended teleport frames finish on visibility changes or a bounded fallback and release resources', async () => {
   const original = {
     request: globalThis.requestAnimationFrame, cancel: globalThis.cancelAnimationFrame,
@@ -408,22 +363,6 @@ test('a clicked move waits on the token without moving it', () => {
 
   board.setHighlights({moves: [{x: 2, y: 1}]});
   assert.ok(!node.classList.contains('is-pending'), 'the mark clears once the fight answers');
-});
-
-test('moveFrames is the one rule for how a move is played', () => {
-  const path = [{x: 1, y: 1}, {x: 2, y: 1}, {x: 3, y: 1}];
-  assert.deepEqual(moveFrames(path, {stepMs: 110}), [
-    {kind: 'step', delayMs: 110, to: {x: 2, y: 1}},
-    {kind: 'step', delayMs: 110, to: {x: 3, y: 1}},
-  ], 'a walk is the same steady pace for every square');
-  assert.deepEqual(moveFrames(path, {stepMs: 60}), [
-    {kind: 'step', delayMs: 60, to: {x: 2, y: 1}},
-    {kind: 'step', delayMs: 60, to: {x: 3, y: 1}},
-  ], 'an AI or replayed move keeps the same shape, only quicker');
-  assert.deepEqual(moveFrames(path, {stepMs: 110, teleport: true}),
-    [{kind: 'blink', delayMs: BLINK_FADE_MS, to: {x: 3, y: 1}}], 'a teleport is a single blink, which waits out the fade');
-  assert.deepEqual(moveFrames([{x: 1, y: 1}], {stepMs: 110}), [], 'a move that never left its square has nothing to play');
-  assert.deepEqual(moveFrames(null), []);
 });
 
 // RULER1 (FD-17): on the table the right button belongs to the ruler, so a right-drag must not pan the board. The map

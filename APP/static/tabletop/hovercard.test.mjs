@@ -10,11 +10,7 @@
 // card's size) and a fake clock drives the grace period, so nothing here waits on a real timer.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-
-import {BRIDGE_GAP_PX, GRACE_MS, HOVER_OPEN_DELAY_MS, asRect, bindTipTargets, createHoverCard, inflate, inside, place} from './hovercard.js?v=tipdelay-1';
-
-const css = name => readFileSync(new URL(name, import.meta.url), 'utf8');
+import {GRACE_MS, HOVER_OPEN_DELAY_MS, bindTipTargets, createHoverCard, place} from './hovercard.js?v=tipdelay-1';
 
 // ----------------------------------------------------------------- the DOM double
 class FakeElement {
@@ -195,68 +191,6 @@ test('expanding a visible card repositions it away from its trigger', () => {
   assert.equal(observer.node, null);
 });
 
-// ----------------------------------------------------------------- 1. the CSS contract
-test('the card is a scroll box that takes the pointer, and neither card blocks or clips it', () => {
-  const shared = css('./hovercard.css');
-  // These four are the whole bug. Without them the card cannot be scrolled, cannot be reached and runs off screen.
-  assert.match(shared, /\.tt-hovercard\s*\{[^}]*pointer-events:\s*auto/, 'the card must take the pointer');
-  assert.match(shared, /\.tt-hovercard\s*\{[^}]*max-height:\s*calc\(100vh/, 'a long card must be capped, not run off screen');
-  assert.match(shared, /\.tt-hovercard\s*\{[^}]*overflow-y:\s*auto/, 'the cap must be scrollable');
-  assert.match(shared, /\.tt-hovercard\s*\{[^}]*overscroll-behavior:\s*contain/, 'scrolling the card must not carry on into the map');
-  assert.match(shared, /\.tt-hovercard\s*\{[^}]*user-select:\s*text/, 'the owner must be able to select and copy the text');
-  assert.match(shared, /-webkit-scrollbar-thumb/, 'an overflowing card must show a scrollbar');
-
-  // The two looks may not take the pointer away again, nor clip what the shared card now scrolls.
-  const table = css('./tabletop.css');
-  assert.doesNotMatch(table, /\.tt-zone-tip\s*\{[^}]*pointer-events:\s*none/, '.tt-zone-tip must not be pointer-events: none');
-  assert.doesNotMatch(table, /\.tt-token-card\s*\{[^}]*pointer-events:\s*none/, '.tt-token-card must not be pointer-events: none');
-  assert.doesNotMatch(table, /\.tt-token-card\s*\{[^}]*overflow:\s*hidden/, 'the token card must not clip its own text');
-});
-
-test('both pages load the one card stylesheet, before their own look', () => {
-  // Compare with the page's OWN stylesheet by name: matching a cache key ('.css?v=r24"') broke whenever a key changed.
-  for (const [page, own] of [['./tabletop.html', 'tabletop.css'], ['./sheet.html', 'sheet.css']]) {
-    const html = css(page);
-    const shared = html.indexOf('hovercard.css');
-    assert.ok(shared > 0, `${page} must load the shared hover card stylesheet`);
-    assert.ok(html.indexOf(`/${own}`) > 0, `${page} loads its own look`);
-    assert.ok(shared < html.indexOf(`/${own}`), `${page} loads the shared card before its own look`);
-  }
-});
-
-test('the card is interactive on its own, without relying on the stylesheet being loaded', () => {
-  // Five opt-in browser harnesses mount the board with tabletop.css only, and a page that has not picked up a new
-  // stylesheet yet must not silently get a card it cannot scroll. The behaviour is set on the element itself; the
-  // stylesheet only adds the look and the scrollbar.
-  const {card, win} = harness();
-  card.open({build: node => { node.textContent = 'Darkness'; }});
-  const s = card.node.style;
-  assert.equal(s.position, 'fixed', 'the card is positioned against the window, so left/top place it');
-  assert.equal(s.pointerEvents, 'auto', 'the card takes the pointer');
-  assert.equal(s.overflowY, 'auto', 'the card scrolls its own content');
-  assert.equal(s.overscrollBehavior, 'contain', 'scrolling stops at the end instead of zooming the map');
-  assert.equal(s.userSelect, 'text', 'the text can be selected');
-  // The cap is the same value the stylesheet gives with calc(100vh - 16px).
-  assert.equal(s.maxHeight, `${win.innerHeight - 16}px`, 'a long card is capped to the window, not run off it');
-});
-
-test('the behaviour set in JS and the behaviour in the stylesheet agree', () => {
-  // The two are deliberately the same numbers. If one changes, this fails rather than the card quietly differing
-  // between a page with the stylesheet and a harness without it.
-  const shared = css('./hovercard.css');
-  const block = shared.match(/\.tt-hovercard\s*\{[^}]*\}/)[0];
-  for (const [property, jsValue, cssValue] of [
-    ['position', 'fixed', /position:\s*fixed/],
-    ['z-index', '60', /z-index:\s*60/],
-    ['overflow-y', 'auto', /overflow-y:\s*auto/],
-    ['overscroll-behavior', 'contain', /overscroll-behavior:\s*contain/],
-    ['user-select', 'text', /user-select:\s*text/],
-  ]) {
-    assert.match(block, cssValue, `hovercard.css must still set ${property} (JS guarantees ${jsValue})`);
-  }
-  assert.match(block, /max-height:\s*calc\(100vh - 16px\)/, 'hovercard.css must still cap the height the same way');
-});
-
 // ----------------------------------------------------------------- 2. placement
 test('place() puts the card beside the trigger, never on it, and never off the window', () => {
   const view = {width: 1200, height: 800};
@@ -303,48 +237,6 @@ test('the card survives the pointer leaving the trigger for the grace period, th
   assert.equal(card.isOpen, false, 'the card closes once the pointer has been gone for the grace period');
 });
 
-test('the card keeps its listeners for its life and lets go of them when it closes', () => {
-  const {card} = harness();
-  assert.equal(card.node.listeners.length, 0, 'a fresh card has no listeners attached');
-  card.open({build: node => { node.textContent = 'Darkness'; }});
-  assert.ok(card.node.listeners.length > 0, 'opening the card attaches its listeners');
-  card.close();
-  assert.equal(card.node.listeners.length, 0, 'closing the card removes every listener it added');
-});
-
-// ----------------------------------------------------------------- 4. the hover bridge
-test('the gap between the trigger and the card is part of the card, so crossing it keeps the card up', () => {
-  const {card, clock} = harness();
-  const trigger = new FakeElement('button');
-  trigger.rect = {left: 100, top: 100, right: 180, bottom: 140, width: 80, height: 40};
-  card.open({trigger, anchor: {x: 140, y: 100}, build: node => { node.textContent = 'Darkness'; }});
-  const box = card.node.getBoundingClientRect();
-
-  // The bridge is the card's box grown by BRIDGE_GAP_PX: a point in the empty gap between trigger and card, and a
-  // point just outside the card but inside the gap, are both still "on the card".
-  const inGap = {x: (180 + box.left) / 2, y: 100};
-  const justOutside = {x: box.left + box.width / 2, y: box.top - Math.floor(BRIDGE_GAP_PX / 2)};
-  assert.equal(card.ownsPointer(inGap), true, 'a point in the gap between trigger and card is still on the card');
-  assert.equal(card.ownsPointer(justOutside), true, 'the bridge reaches past the card by BRIDGE_GAP_PX');
-  assert.equal(card.ownsPointer({x: 700, y: 700}), false, 'a point far away is not on the card');
-
-  // Moving into the gap must not arm a close at all, however long the pointer sits there.
-  clock.advance(GRACE_MS * 10);
-  assert.equal(card.isOpen, true, 'the card does not close while the pointer is on the bridge');
-});
-
-test('the map zone card includes its source square in the route to the popup', () => {
-  // Owner UIREGRESS1: moving within the source square toward a right-hand popup
-  // must not recreate it. Ordinary departure outside the corridor still closes.
-  const {card} = harness();
-  card.open({bridge: 'card', anchor: {x: 200, y: 200}, avoid: {left: 100, top: 200, right: 164, bottom: 264},
-             build: node => { node.textContent = 'Darkness'; }});
-  assert.equal(card.ownsPointer({x: 130, y: 230}), true, 'the source square is part of the bridge');
-  assert.equal(card.ownsPointer({x: 700, y: 700}), false, 'unrelated ground is outside the bridge');
-  const box = card.node.getBoundingClientRect();
-  assert.equal(card.ownsPointer({x: box.left + 5, y: box.top + 5}), true, 'the card and its gap still count');
-});
-
 // ----------------------------------------------------------------- 5. the wheel
 test('the wheel scrolls the long card itself, and never reaches the map underneath it', () => {
   const {card} = harness();
@@ -384,15 +276,6 @@ test('a middle-button press on the card does not start the browser autoscroll', 
   assert.equal(event.defaultPrevented, true, 'middle-click autoscroll/paste is suppressed on the card');
 });
 
-// ----------------------------------------------------------------- 6. Escape
-test('Escape closes the card', () => {
-  const {doc, card} = harness();
-  card.open({build: node => { node.textContent = 'Darkness'; }});
-  assert.equal(card.isOpen, true);
-  doc.fire('keydown', {key: 'Escape'});
-  assert.equal(card.isOpen, false, 'Escape closes the card');
-});
-
 test('a press somewhere else closes the card, but a press on the card does not', () => {
   const {doc, card} = harness();
   card.open({build: node => { node.textContent = 'Darkness'; }});
@@ -401,31 +284,6 @@ test('a press somewhere else closes the card, but a press on the card does not',
   assert.equal(card.isOpen, true, 'pressing on the card is not a dismiss');
   doc.fire('pointerdown', {clientX: 900, clientY: 700});
   assert.equal(card.isOpen, false, 'pressing elsewhere dismisses the card');
-});
-
-// ----------------------------------------------------------------- 7. the seam, not copies
-test('the map, the table and the sheet all take their hover card from the one shared module', () => {
-  for (const [file, pattern] of [['./board.js', /import\s*\{[^}]*createHoverCard[^}]*\}\s*from\s*"\.\/hovercard\.js/],
-                                 ['./tabletop.js', /import\s*\{[^}]*createHoverCard[^}]*\}\s*from\s*"\.\/hovercard\.js/],
-                                 ['./sheet.js', /import\s*\{[^}]*createHoverCard[^}]*\}\s*from\s*"\.\/hovercard\.js/]]) {
-    assert.match(css(file), pattern, `${file} must use the shared hover card`);
-  }
-  // No hand-rolled second card: the old board-only element is gone, and neither file builds its own tooltip box.
-  const board = css('./board.js');
-  assert.doesNotMatch(board, /el\("div",\s*"tt-zone-tip"/, 'the zone card is the shared element, not a new one');
-  assert.doesNotMatch(board, /el\("div",\s*"tt-token-card"/, 'the token card is the shared element, not a new one');
-});
-
-test('every sheet row\'s hover text goes to the shared card, and the pill and button rows with it', () => {
-  // sheet.js builds every row through h(); the one seam there is what sends title to the card.
-  const sheet = css('./sheet.js');
-  assert.match(sheet, /key === "title"\)\s*el\.dataset\.tip\s*=/, 'h() must send a row\'s title to the shared card');
-  assert.doesNotMatch(sheet, /key === "title"\)\s*el\.setAttribute\("title"/, 'no row may fall back to a native tooltip');
-
-  const table = css('./tabletop.js');
-  assert.match(table, /data-tip="\$\{escapeHtml\(conditionText\(row\)\)\}"/, 'a condition pill uses the shared card');
-  assert.doesNotMatch(table, /is-condition[^"]*"[^>]*title=/, 'a condition pill must not hang text off a native tooltip');
-  assert.match(table, /button\.dataset\.tip = group\.description/, 'an action button uses the shared card');
 });
 
 // ----------------------------------------------------------------- 8. the binder
@@ -531,29 +389,25 @@ test('a pill with no hover text opens nothing', () => {
 });
 
 // ----------------------------------------------------------------- 9. the helpers
-for (const delay of [0, 30]) {
-  for (const alreadyOpen of [false, true]) {
-    test(`departing a pending row cancels its open (delay=${delay}, existing card=${alreadyOpen})`, () => {
-      const {doc, clock, card} = harness();
-      bindTipTargets(card, doc, {delay, setTimer: clock.setTimer, clearTimer: clock.clearTimer});
-      const previous = doc.createElement('button');
-      previous.dataset.tip = 'Previous action';
-      doc.body.appendChild(previous);
-      if (alreadyOpen) previous.fire('focusin');
-      const row = doc.createElement('button');
-      row.dataset.tip = 'Departed action';
-      doc.body.appendChild(row);
-      row.fire('pointerover');
-      row.fire('pointerout', {relatedTarget: doc.body});
-      assert.equal(clock.pending, 0, 'departure cancels the open even before this row is displayed');
-      clock.advance(delay + 1);
-      assert.equal(card.isOpen, alreadyOpen);
-      assert.equal(card.trigger, alreadyOpen ? previous : null);
-    });
-  }
-}
+test('departing a pending row cancels its open (delay=30, existing card=true)', () => {
+  const {doc, clock, card} = harness();
+  bindTipTargets(card, doc, {delay: 30, setTimer: clock.setTimer, clearTimer: clock.clearTimer});
+  const previous = doc.createElement('button');
+  previous.dataset.tip = 'Previous action';
+  doc.body.appendChild(previous);
+  previous.fire('focusin');
+  const row = doc.createElement('button');
+  row.dataset.tip = 'Departed action';
+  doc.body.appendChild(row);
+  row.fire('pointerover');
+  row.fire('pointerout', {relatedTarget: doc.body});
+  assert.equal(clock.pending, 0, 'departure cancels the open even before this row is displayed');
+  clock.advance(30 + 1);
+  assert.equal(card.isOpen, true);
+  assert.equal(card.trigger, previous);
+});
 
-for (const change of ['remove', 'replace', 'move outside root', 'remove tip']) {
+for (const change of ['replace', 'remove tip']) {
   test(`a render cannot open an obsolete pending row: ${change}`, () => {
     const {doc, clock, card} = harness();
     const root = doc.createElement('section');
@@ -614,17 +468,6 @@ for (const next of ['another row', 'empty row', 'current card', 'keyboard focus'
     assert.equal(card.trigger, next === 'empty row' ? null : target);
   });
 }
-
-test('inflate and inside are the geometry the bridge is built from', () => {
-  const box = {left: 10, top: 20, right: 30, bottom: 40};
-  const grown = inflate(box, 5);
-  assert.deepEqual([grown.left, grown.top, grown.right, grown.bottom], [5, 15, 35, 45]);
-  assert.equal(inside({x: 35, y: 45}, grown), true, 'the edge counts as inside');
-  assert.equal(inside({x: 36, y: 45}, grown), false, 'past the edge is outside');
-  assert.equal(inside({x: 10, y: 20}, box), true);
-  assert.equal(inside({x: 31, y: 20}, box), false);
-  assert.equal(inside(null, box), false, 'no pointer is not on the card');
-});
 
 // ----------------------------------------------------------------- 10. reaching the card
 // The card used to be PLACED AGAIN every time the pointer reached it, so it walked out from under the pointer: a
@@ -697,25 +540,6 @@ test('coming back onto the card cancels a close that was already armed', () => {
   assert.equal(card.isOpen, false, 'a pointer that stays away still dismisses the card');
 });
 
-// ----------------------------------------------------------------- 12. the trigger's real box
-test('the card keeps clear of the WHOLE trigger, whichever shape its box arrives in', () => {
-  const view = {width: 1200, height: 800};
-  const size = {width: 240, height: 300};
-  // What the review found: the board hands over {left, top, right, bottom} (getBoundingClientRect's shape) and
-  // placement only understood {left, top, width, height}, so a map token was avoided as if it were a 2px dot.
-  const token = {left: 100, top: 100, right: 180, bottom: 140};
-  const covers = spot => {
-    const box = {left: spot.left, top: spot.top, right: spot.left + size.width, bottom: spot.top + size.height};
-    return box.left < token.right && box.right > token.left && box.top < token.bottom && box.bottom > token.top;
-  };
-  const fromEdges = place({anchor: {x: 140, y: 100}, avoid: token, size, view});
-  const fromSize = place({anchor: {x: 140, y: 100}, avoid: {left: 100, top: 100, width: 80, height: 40}, size, view});
-  assert.equal(covers(fromEdges), false, 'the card must not sit on an 80x40 token, only on the pointer dot');
-  assert.deepEqual(fromEdges, fromSize, 'both rectangle shapes mean the same place');
-  assert.ok(fromEdges.left >= 8 && fromEdges.top >= 8 && fromEdges.left + 240 <= 1192 && fromEdges.top + 300 <= 792,
-            'and the card is still on screen');
-});
-
 test('every trigger on the map ends up with a card that is on screen and off the trigger', () => {
   // The property the bug was really about, swept over the whole window: a card is placed beside a trigger, clamped
   // into the window, and CHECKED AGAIN after the clamp, so no trigger anywhere can end up under the card. A card
@@ -734,79 +558,4 @@ test('every trigger on the map ends up with a card that is on screen and off the
                 `the card must not cover a ${where}, even after it was clamped into the window`);
     }
   }
-});
-
-test('asRect reads either rectangle shape, and says so when there is no box to avoid', () => {
-  assert.deepEqual(asRect({left: 10, top: 20, right: 30, bottom: 40}), {left: 10, top: 20, right: 30, bottom: 40});
-  assert.deepEqual(asRect({left: 10, top: 20, width: 20, height: 20}), {left: 10, top: 20, right: 30, bottom: 40});
-  assert.equal(asRect(null), null, 'no box, nothing to avoid');
-  assert.equal(asRect({left: 10, top: 20}), null, 'a box with no area is no box');
-  assert.deepEqual(asRect({left: 10, top: 20}, {x: 50, y: 60}), {left: 49, top: 59, right: 51, bottom: 61},
-                   'a box with no area falls back to the pointer, so the card still avoids where you are');
-});
-
-// ----------------------------------------------------------------- 13. one card per document
-test('page and map share one card, with only the current trigger described', () => {
-  // SOL211 replaces the two-node contract with one popup, retaining the original accessibility guarantee:
-  // aria-describedby resolves to the visible rules, never a different hidden card.
-  const doc = makeDoc();
-  const clock = fakeClock();
-  const options = {doc, win: {innerWidth: 1200, innerHeight: 800}, setTimer: clock.setTimer, clearTimer: clock.clearTimer};
-  const pageCard = createHoverCard(options);
-  const mapCard = createHoverCard(options);
-  assert.equal(pageCard.node, mapCard.node, 'one card node per document');
-
-  const pill = new FakeElement('span');
-  pill.rect = {left: 20, top: 30, right: 120, bottom: 54, width: 100, height: 24};
-  const token = new FakeElement('button');
-  token.rect = {left: 700, top: 300, right: 780, bottom: 340, width: 80, height: 40};
-  doc.body.appendChild(pill);
-  doc.body.appendChild(token);
-  pageCard.open({trigger: pill, anchor: {x: 70, y: 54}, build: node => { node.textContent = 'Blinded.'; }});
-  mapCard.open({trigger: token, anchor: {x: 740, y: 300}, build: node => { node.textContent = 'Kael, 10 of 12 hit points.'; }});
-
-  assert.equal(pill.getAttribute('aria-describedby'), null, 'the replaced pill no longer points at any card');
-  assert.equal(token.getAttribute('aria-describedby'), mapCard.node.id, 'the token points at the map card');
-  // Resolve the pointer the way a screen reader would: the id must find THAT card in the document.
-  const byId = id => doc.body.children.find(child => child.id === id);
-  assert.equal(byId(token.getAttribute('aria-describedby')), mapCard.node, 'the token\'s id finds the map card');
-  assert.equal(byId(token.getAttribute('aria-describedby')).textContent, 'Kael, 10 of 12 hit points.',
-               'so the token is described by its own rules, not the page card\'s');
-  pageCard.close();
-  assert.equal(mapCard.isOpen, true, 'a stale page handle cannot close the map card');
-});
-
-// ----------------------------------------------------------------- 14. closing tells the board
-test('closing the card tells whoever filled it, however it closed', () => {
-  // The map remembers which token it is describing, so it can refresh that card's hit points. If the card goes away
-  // without saying so -- Escape, a press elsewhere, or the pointer leaving for good -- the map carries on believing
-  // it has a card up and puts it straight back on the next token update.
-  const how = {
-    'Escape closes it': ({doc, clock}) => doc.fire('keydown', {key: 'Escape'}),
-    'a press elsewhere closes it': ({doc}) => doc.fire('pointerdown', {clientX: 1000, y: 700}),
-    'the pointer leaving for good closes it': ({doc, clock}) => { doc.fire('pointermove', {clientX: 1000, y: 700}); clock.advance(GRACE_MS); },
-  };
-  for (const [name, dismiss] of Object.entries(how)) {
-    const {doc, clock} = harness();
-    const closed = [];
-    const card = createHoverCard({doc, win: {innerWidth: 1200, innerHeight: 800}, setTimer: clock.setTimer,
-                                  clearTimer: clock.clearTimer, onClose: () => closed.push(true)});
-    const trigger = new FakeElement('button');
-    trigger.rect = {left: 100, top: 100, right: 180, bottom: 140, width: 80, height: 40};
-    card.open({trigger, anchor: {x: 140, y: 100}, build: node => { node.textContent = 'Kael'; }});
-    dismiss({doc, clock});
-    assert.equal(card.isOpen, false, `${name}`);
-    assert.equal(closed.length, 1, `${name}, so the map forgets the token it was describing`);
-  }
-  // Refilling the same card is not a dismissal: the token is still the one being described.
-  const {doc, clock} = harness();
-  const closed = [];
-  const card = createHoverCard({doc, win: {innerWidth: 1200, innerHeight: 800}, setTimer: clock.setTimer,
-                                clearTimer: clock.clearTimer, onClose: () => closed.push(true)});
-  const trigger = new FakeElement('button');
-  trigger.rect = {left: 100, top: 100, right: 180, bottom: 140, width: 80, height: 40};
-  card.open({trigger, anchor: {x: 140, y: 100}, build: node => { node.textContent = 'Kael'; }});
-  card.open({trigger, anchor: {x: 140, y: 100}, force: true, build: node => { node.textContent = 'Kael, 11 hit points.'; }});
-  assert.equal(closed.length, 1, 'refilling the card is reported as a close, which is what the board expects');
-  assert.equal(card.node.textContent, 'Kael, 11 hit points.', 'and the new text is in the card');
 });

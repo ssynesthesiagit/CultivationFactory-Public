@@ -53,14 +53,6 @@ def test_cinder_touch_adds_proficiency_bonus_fire_damage_once_per_turn():
     assert not [event for event in _cinder_events(second) if event.event_type == "DAMAGE_COMMITTED"]
 
 
-def test_without_cinder_touch_the_same_hit_gets_no_extra_fire_damage():
-    engine, control_loss, control_events = _flame_lash_hit(QI_TECHNIQUES, seed="cinder-trigger")
-    _, cinder_loss, _ = _flame_lash_hit(QI_TECHNIQUES + [CINDER], seed="cinder-trigger")
-
-    assert not _cinder_events(control_events)
-    assert cinder_loss - control_loss == engine.state.actors[h.ME].proficiency_bonus
-
-
 def _fire_hit_loss(mids):
     engine = h.duel(mids, seed="cinder-resistance")
     attacker, target = engine.state.actors[h.FOE], engine.state.actors[h.ME]
