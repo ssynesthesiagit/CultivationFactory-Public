@@ -19,11 +19,11 @@ intent_changed=True are kept in the file (for the owner's review doc) but never 
 from __future__ import annotations
 
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 OVERLAY_PATH = Path(__file__).resolve().parents[1] / "authority" / "typed_mechanics" / "trigger_normalization.jsonl"
-_CACHE: dict[str, Any] = {}
 
 
 def from_model(row: dict[str, Any]) -> bool:
@@ -97,17 +97,11 @@ EVENT_TO_KIND = {
 }
 
 
-def _load() -> dict[tuple[str, str], dict[str, Any]]:
-    mtime = (OVERLAY_PATH.stat().st_mtime_ns if OVERLAY_PATH.is_file() else None,)
-    if _CACHE.get("mtime") != mtime:
-        rows: dict[tuple[str, str], dict[str, Any]] = {}
-        if OVERLAY_PATH.is_file():
-            for line in OVERLAY_PATH.read_text(encoding="utf-8").splitlines():
-                if line.strip():
-                    row = json.loads(line)
-                    rows[(row["mechanic_id"], row["text_sha256"])] = row
-        _CACHE.update(mtime=mtime, rows=rows)
-    return _CACHE["rows"]
+@lru_cache(maxsize=None)
+def rows_by_text(path: Path) -> dict[tuple[str, str], dict[str, Any]]:
+    """A reviewed trigger file's rows by (mechanic id, hash of its printed text)."""
+    return {(row["mechanic_id"], row["text_sha256"]): row
+            for row in map(json.loads, filter(str.strip, path.read_text(encoding="utf-8").splitlines()))}
 
 
 def lookup(mechanic_id: str | None, source_text_sha256: str | None) -> dict[str, Any] | None:
@@ -118,7 +112,7 @@ def lookup(mechanic_id: str | None, source_text_sha256: str | None) -> dict[str,
     """
     if not mechanic_id:
         return None
-    row = _load().get((mechanic_id, source_text_sha256 or ""))
+    row = rows_by_text(OVERLAY_PATH).get((mechanic_id, source_text_sha256 or ""))
     if row is None or not usable(row):
         return None
     return row
@@ -132,7 +126,7 @@ _GENERIC_CREATURES = {"a creature", "a hostile creature", "one creature", "an en
 def model_row(mechanic_id: str | None, source_text_sha256: str | None) -> dict[str, Any] | None:
     """The model row for this mechanic's current printed text, used or not (it also tells the
     phrase classifier when a trigger has a limit combat can't check)."""
-    row = _load().get((mechanic_id or "", source_text_sha256 or ""))
+    row = rows_by_text(OVERLAY_PATH).get((mechanic_id or "", source_text_sha256 or ""))
     return row if row is not None and from_model(row) else None
 
 

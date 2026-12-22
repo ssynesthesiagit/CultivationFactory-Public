@@ -11,7 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 from factory_authoring.path_access import access
 
-from .read_queries import file_snapshot
+from rule_files import rule_json
 from .subpath_acquisition import progression_index
 
 APP = Path(__file__).resolve().parents[1]
@@ -79,27 +79,10 @@ def ability_source(typed):
     return source if isinstance(source, str) else typed.get("mechanic_id")
 
 
-@lru_cache(maxsize=1)
-def _read_overrides(path, mtime_ns, size):
-    data = json.loads(Path(path).read_text())
-    for row in data["abilities"].values():
-        if row["recipients"] not in {"enemies", "everyone"} or not row.get("reason"):
-            raise ValueError("Area recipient overrides need enemies/everyone and a reason")
-    return data["abilities"]
-
-
 def recipient_override(typed):
-    """Current owner ruling; edits apply to future actions, including old fights.
+    """The reviewed roster for one ability, or None.
 
-    The tiny file is parsed only on change. No character/fight state is stored.
     A ruling outranks an action's printed scope and a zone trigger's reviewed
     roster (area_recipients.scoped_area, zones._applies).
     """
-    entries = file_snapshot(('area_recipient_overrides', OVERRIDES), _current_overrides)
-    source = ability_source(typed)
-    return entries.get(source)
-
-
-def _current_overrides():
-    stat = OVERRIDES.stat()
-    return _read_overrides(str(OVERRIDES), stat.st_mtime_ns, stat.st_size)
+    return rule_json(OVERRIDES)["abilities"].get(ability_source(typed))

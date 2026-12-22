@@ -14277,9 +14277,10 @@ class CharacterCreationExecutionService:
         # learned talents. Base abilities are authenticated by typed authority
         # source hashes and the public rules-text catalog, not invented text.
         from combat.factory_compiler import TYPED_AUTHORITY
-        typed = json.loads(TYPED_AUTHORITY.read_bytes())
-        printed = json.loads((TYPED_AUTHORITY.parent / "typed_mechanics" / "rules_text.json").read_bytes())
-        mechanics = typed.get("mechanics") or {}
+        from combat.status_text import printed_rules
+        from rule_files import rule_json
+        mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
+        printed = printed_rules()
         from character_creation.constructed_arts.aspect_effects import base_effect_rows, known_forging_talent_ids, part_rows
         talents = [part for row in talents
                    for part in (part_rows(row, mechanics, printed) if (mechanics.get(row["talent_id"]) or {}).get("split_into") else [row])]

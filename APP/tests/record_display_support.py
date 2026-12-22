@@ -20,5 +20,4 @@ def install_display_rules(tmp_path, monkeypatch, rules):
     }.items():
         (data / name).write_text(json.dumps(value))
     monkeypatch.setattr(record_display, "DATA", data)
-    monkeypatch.setattr(record_display, "SECTIONS", data / "record_sections.json")
     monkeypatch.setattr(status_text, "RULES_TEXT_PATH", data / "rules_text.json")

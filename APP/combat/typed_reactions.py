@@ -30,13 +30,13 @@ import re
 from contextlib import ContextDecorator, contextmanager
 from contextvars import ContextVar
 from copy import deepcopy
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from .resource_costs import as_dict as cost_dict
 from .effect_harm import classify_effect, children as effect_children
 from .typed_amounts import kept_hp, static_bonus
-from .read_queries import file_snapshot
 from . import motion, unmaking
 from .creature_passage import protection as passage_protection
 from .granted_movement import exempt as granted_movement_exempt
@@ -45,31 +45,19 @@ from .relations import opportunity as charm_opportunity
 from .typed_executor import opportunity as absence_opportunity, passage_no_opportunity
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "feature_blocks.json"
-_CACHE: dict[str, Any] = {}
 
 
 def rules() -> dict[str, Any]:
-    """combat/rules/feature_blocks.json, with every combat/rules/feature_blocks.d/*.json's features merged in.
-
-    Checked once per read_queries.file_snapshot_scope (fight setup, table request); outside one, every call checks
-    the files for edits."""
-    return file_snapshot(("feature_blocks", RULES_PATH), _current_rules)
+    """combat/rules/feature_blocks.json, with every combat/rules/feature_blocks.d/*.json's features merged in."""
+    return _merged_rules(RULES_PATH)
 
 
-def _current_rules() -> dict[str, Any]:
-    directory = RULES_PATH.parent / "feature_blocks.d"
-    if not directory.is_dir():
-        # Required rules data: a glob over a missing directory is empty, which silently drops every feature the
-        # directory declares (their ids then compile to no row at all). Fail loud, naming the path.
-        raise FileNotFoundError(f"required feature-block rules directory is missing: {directory}")
-    extra = sorted(directory.glob("*.json"))
-    mtime = (RULES_PATH.stat().st_mtime_ns, tuple((path.name, path.stat().st_mtime_ns) for path in extra))
-    if _CACHE.get("mtime") != mtime:
-        data = json.loads(RULES_PATH.read_text(encoding="utf-8"))
-        for path in extra:
-            data["features"] = {**data["features"], **(json.loads(path.read_text(encoding="utf-8")).get("features") or {})}
-        _CACHE.update(mtime=mtime, data=data)
-    return _CACHE["data"]
+@lru_cache(maxsize=None)
+def _merged_rules(path: Path) -> dict[str, Any]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for extra in sorted((path.parent / "feature_blocks.d").glob("*.json")):
+        data["features"].update(json.loads(extra.read_text(encoding="utf-8")).get("features") or {})
+    return data
 
 
 # A typed ``on_event`` row is a passive declaration read by :func:`on_event`, not an effect of using an

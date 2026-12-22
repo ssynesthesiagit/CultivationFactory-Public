@@ -25,21 +25,18 @@ called from combat/ext/concentration_copies.py); copies aimed at different creat
 from __future__ import annotations
 
 import copy
-import json
 from pathlib import Path
 from typing import Any
 
+from rule_files import rule_json
+
 HELD = "condition:typed.concentration_held"
 _RULES = Path(__file__).resolve().parent / "rules" / "concentration.json"
-_cache: dict[str, Any] = {}
 _LEGACY_RULES = {"capacity": "cultivation_level", "limits_by_cl": [[1, 1], [5, 2], [10, 3], [15, 4], [20, 5]]}
 
 
 def rules() -> dict[str, Any]:
-    stamp = _RULES.stat().st_mtime if _RULES.is_file() else 0
-    if _cache.get("stamp") != stamp:
-        _cache.update(stamp=stamp, rules=json.loads(_RULES.read_text(encoding="utf-8")) if _RULES.is_file() else {})
-    return _cache["rules"]
+    return rule_json(_RULES)
 
 
 def limit_for_cl(cl: int, configured: dict[str, Any] | None = None) -> int | None:

@@ -19,6 +19,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from rule_files import rule_json
 from .gate2_runtime_models import ActionDefinition, ActorState, ActorTemplate, EconomyKind, Position
 from .creature_types import from_record as printed_creature_types
 
@@ -28,7 +29,7 @@ COMMAND_SOURCE = "system:combat.summon_default"
 
 
 def rules() -> dict[str, Any]:
-    return json.loads(RULES_PATH.read_text(encoding="utf-8"))
+    return rule_json(RULES_PATH)
 
 
 def _value(formula: Any, names: dict[str, int]) -> int:

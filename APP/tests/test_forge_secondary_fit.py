@@ -61,19 +61,12 @@ def test_same_aspect_and_unknown_form_are_refused_with_plain_words():
     assert secondary_fit("nope", PRIMARY, AREA, MECHANICS)[0] is False
 
 
-def test_advancement_payload_ships_the_fit_table_and_reuses_authority_catalog(tmp_path):
-    from combat.factory_compiler import TYPED_AUTHORITY
-    from combat.tabletop_service import _typed_mechanics_catalog
-
+def test_advancement_payload_ships_the_fit_table(tmp_path):
     seal(tmp_path, installed_sheet())
     service = growth_service(tmp_path)
-    first = service.advancement(PID)
-    forge = first["forge"]
+    forge = service.advancement(PID)["forge"]
     assert set(forge["fit"]) == set(rules()["forms"])
     assert isinstance(forge["aspect_complexity"], int) and forge["aspect_complexity"] >= 1
-    cached = _typed_mechanics_catalog(str(TYPED_AUTHORITY), TYPED_AUTHORITY.stat().st_mtime_ns)
-    assert service.advancement(PID)["forge"]["fit"] == forge["fit"]
-    assert _typed_mechanics_catalog(str(TYPED_AUTHORITY), TYPED_AUTHORITY.stat().st_mtime_ns) is cached
 
 
 NODE_SCRIPT = r"""

@@ -14,29 +14,17 @@ feature_blocks resolves against the built authority.
 
 from __future__ import annotations
 
-from .authority_cache import read_record_authority
 from pathlib import Path
 from typing import Any
+
+from .authority_cache import read_authority
 
 AUTHORITY_PATH = Path(__file__).resolve().parents[1] / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
 
 
-_MEMO: dict[str, Any] = {}
-
-
 def authority_mechanics() -> dict[str, dict[str, Any]]:
-    """The built authority's record-aware view, rebuilt only when the file's path, mtime or size changes.
-
-    Engine hooks call this per lookup, so the view is memoized here: a repeat call does not re-read, re-hash or
-    re-copy the 10 MB authority. Freshness is the same (mtime, size) contract this reader always had.
-    """
-    if not AUTHORITY_PATH.is_file():
-        return {}
-    stat = AUTHORITY_PATH.stat()
-    key = (str(AUTHORITY_PATH), stat.st_mtime_ns, stat.st_size)
-    if _MEMO.get("key") != key:
-        _MEMO.update(key=key, records=read_record_authority(AUTHORITY_PATH).records())
-    return _MEMO["records"]
+    """The built authority's ability records."""
+    return read_authority(AUTHORITY_PATH)[0]["mechanics"]
 
 
 def ac_bonus(record: dict[str, Any] | None) -> int | None:

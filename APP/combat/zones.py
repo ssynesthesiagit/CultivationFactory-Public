@@ -35,7 +35,6 @@ the effect's source or name, and survives ordinary table commits and cold reload
 from __future__ import annotations
 
 import copy
-import json
 from pathlib import Path
 from typing import Any, Callable, Iterable, Literal
 
@@ -43,18 +42,15 @@ from . import senses
 from . import damage_context
 from .terrain_patches import create_patch, terrain_triggers as ground_triggers
 from .gate2_runtime_models import ActorState, Position, ZoneState
-from .read_queries import file_snapshot, shared_query
+from rule_files import rule_json
+from .read_queries import shared_query
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "terrain.json"
 KIND = "TYPED"
 
 
 def terrain_rules() -> dict[str, Any]:
-    """combat/rules/terrain.json. Inside a read_queries.file_snapshot_scope (a table request, a fight setup) one
-    document is read once and shared: callers treat it as read-only. Outside a scope each call reads the file afresh
-    and returns an independent document."""
-    path = RULES_PATH
-    return file_snapshot(("terrain_rules", path), lambda: json.loads(path.read_text(encoding="utf-8")))
+    return rule_json(RULES_PATH)
 
 
 def run_axis(center: Position, origin: Position) -> str:

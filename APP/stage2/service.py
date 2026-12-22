@@ -2432,10 +2432,11 @@ class RulesCausalStage2Service:
         if any(entry.get("record_id") == record["record_id"] for entry in known):
             blockers.append(_block("FORGED_TECHNIQUE_DUPLICATE", pointer, "The same Forged Technique cannot be created twice.", record_id=record["record_id"]))
         try:
+            from rule_files import rule_json
             from combat.factory_compiler import TYPED_AUTHORITY
             from combat.status_text import printed_rules as _printed_rules
             from character_creation.constructed_arts.aspect_effects import known_forging_talent_ids
-            typed_authority = json.loads(TYPED_AUTHORITY.read_bytes())
+            typed_authority = rule_json(TYPED_AUTHORITY)
             printed_rules = _printed_rules()
             known_at_compile = known_forging_talent_ids(
                 state["known_talents"], state["known_aspects"],

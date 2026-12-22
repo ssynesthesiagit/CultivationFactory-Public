@@ -6,27 +6,27 @@ when the owner edits display wording during play.
 """
 from functools import lru_cache
 from pathlib import Path
-import json
 import re
+
+from rule_files import rule_json
 
 from .player_rules import (build_player_text, card_default_text, display_prose, project_player_card,
                            render_player_card)
 
 DATA = Path(__file__).resolve().parents[1] / "authority/typed_mechanics"
-SECTIONS = DATA / "record_sections.json"
 # What a sheet says for a record the game no longer has.
 OLDER_VERSION_LINE = "Made with an older version of the game."
 
 
 @lru_cache(maxsize=1)
-def _catalogue(stamp):
-    rules = json.loads((DATA / "rules_text.json").read_text(encoding="utf-8"))
+def _catalogue(data):
+    rules = rule_json(data / "rules_text.json")
     names = {}
     for key, text in rules.items():
         title = re.sub(r"^#+\s*|\*\*", "", text.splitlines()[0] if text else "")
         title = re.sub(r"^CL\s*\d+\s*[-—–]\s*", "", title)
         names.setdefault(_words(title), []).append(key)
-    return rules, names, json.loads(SECTIONS.read_text(encoding="utf-8"))
+    return rules, names, rule_json(data / "record_sections.json")
 
 
 def _words(text):
@@ -99,12 +99,6 @@ def _selected_evidence(text, evidence):
                       *lines[:start], *lines[end:]])
 
 
-def display_version():
-    """Shared asset identity for record_display and combat.condition_text caches."""
-    paths = [DATA / "rules_text.json", SECTIONS]
-    return tuple((str(path), (stat := path.stat()).st_mtime_ns, stat.st_size) for path in paths)
-
-
 def record_display(record, section="", *, fallback="", feature_section=""):
     """One display source: clarified text from the printed record; Rules collapsed.
 
@@ -114,8 +108,7 @@ def record_display(record, section="", *, fallback="", feature_section=""):
     """
     if not record and not fallback:
         return None
-    stamp = display_version()
-    display = _record_display(stamp, str(record or ""), str(section or ""), str(feature_section or ""))
+    display = _record_display(DATA, str(record or ""), str(section or ""), str(feature_section or ""))
     if display or not fallback:
         return display
     clarified = display_prose(fallback)
@@ -125,8 +118,8 @@ def record_display(record, section="", *, fallback="", feature_section=""):
 
 
 @lru_cache(maxsize=8192)
-def _record_display(stamp, record, section, feature_section):
-    rules, names, sections = _catalogue(stamp)
+def _record_display(data, record, section, feature_section):
+    rules, names, sections = _catalogue(data)
     if record not in rules:
         matches = names.get(_words(record), []) if record else []
         if len(matches) != 1:

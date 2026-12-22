@@ -35,6 +35,7 @@ from .sheet_fields import (
     saving_throw_totals, skill_rows,
 )
 import path_keys
+from rule_files import rule_json
 
 SCHEMA = "TianxiaTableAdvancement.v1"
 
@@ -517,7 +518,7 @@ def _holds(constraint: dict[str, Any], have: dict[str, Any]) -> bool | None:
         target = constraint.get("target_id")
         if not isinstance(target, str) or not target:
             return None
-        aliases = structural_component_ids(TYPED_AUTHORITY.stat().st_mtime)
+        aliases = structural_component_ids(TYPED_AUTHORITY)
         return True if target in have["talents"] or any(aliases.get(rid) == target for rid in have["talents"]) else None
     if kind == "path":
         return constraint.get("target_id") in have["paths"]
@@ -600,37 +601,34 @@ def aspect_status(aspect_id: str, have: dict[str, Any]) -> dict[str, Any]:
     return {"legal": True, "gm": False, "reasons": []}
 
 
-@lru_cache(maxsize=2)
-def structural_component_ids(mtime: float) -> dict[str, str]:
+@lru_cache(maxsize=None)
+def structural_component_ids(authority: Path) -> dict[str, str]:
     """Exact same-Aspect structural names for acquired native base components.
 
     CAT3's structural targets use printed-name slugs; the combat authority uses
     runtime component IDs. Bind only a source-owned component's own exact name,
     never a substring, talent lookalike, or an unacquired Aspect.
     """
-    from .factory_compiler import TYPED_AUTHORITY
     return {key: "tianxia.structural." + row["aspect_id"].removeprefix("tianxia.aspect.") + "."
             + re.sub(r"[^a-z0-9]+", "_", row["name"].casefold()).strip("_")
-            for key, row in json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"].items()
+            for key, row in rule_json(authority)["mechanics"].items()
             if row.get("kind") == "base_ability" and row.get("aspect_id") and row.get("name")}
 
 
-@lru_cache(maxsize=2)
-def _base_ability_index(mtime: float) -> dict[str, list[str]]:
-    from .factory_compiler import TYPED_AUTHORITY
-
+@lru_cache(maxsize=None)
+def _base_ability_index(authority: Path) -> dict[str, list[str]]:
     index: dict[str, list[str]] = {}
-    for key, row in json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"].items():
+    for key, row in rule_json(authority)["mechanics"].items():
         if row.get("kind") == "base_ability" and row.get("aspect_id"):
             index.setdefault(row["aspect_id"], []).append(key)
     return {aspect: sorted(keys) for aspect, keys in index.items()}
 
 
 def base_ability_index() -> dict[str, list[str]]:
-    """Each Aspect's base abilities (read once per change of the typed authority)."""
+    """Each Aspect's base abilities."""
     from .factory_compiler import TYPED_AUTHORITY
 
-    return _base_ability_index(TYPED_AUTHORITY.stat().st_mtime)
+    return _base_ability_index(TYPED_AUTHORITY)
 
 
 def base_abilities(aspect_id: str, mechanics: dict[str, Any]) -> list[str]:
@@ -979,7 +977,7 @@ def forge_request(sheet: dict[str, Any], design: dict[str, Any], talent_rows: It
     from .factory_compiler import TYPED_AUTHORITY
     from .status_text import printed_rules
     if mechanics is None:
-        mechanics = json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"]
+        mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
     rows = []
     aspects: dict[str, str] = {}
     for record in talent_rows:  # canonical catalog talents (/api/catalog/canonical/talents)

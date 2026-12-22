@@ -63,7 +63,7 @@ APP/tests/test_auto_H1_rerolls.py	painless martyr and laughing rerolls in real d
 APP/tests/test_auto_martial.py	axe bite mark and spear weapon delivery damage	APP/combat/typed_executor.py:bears_mark
 APP/tests/test_auto_support.py	space reach, meridian choice, marks and companion save	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_auto_wenxue.py	saber forward cut dao damage and guard pressured	APP/combat/typed_executor.py:bears_mark
-APP/tests/test_barrage_hits.py	scorching ray second-ray burn and returning weapon misses	APP/combat/factory_compiler.py:unrolled_weapon_misses
+APP/tests/test_barrage_hits.py	scorching ray second-ray burn and returning weapon misses	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_bible_entries.py	every mechanic source path resolves in repo	APP/tools/build_typed_mechanics_authority.py:main
 APP/tests/test_bible_source.py	typed rows carry pinned Bible lines and costs	APP/tools/build_typed_mechanics_authority.py:build
 APP/tests/test_builtin_arenas.py	shipped arenas validate, start fighters, replay AI fights	APP/combat/tabletop.py:normalize_map
@@ -415,7 +415,6 @@ APP/tests/test_unmaking.py	Black Trace Ruin Channel strain backlash reaction den
 APP/tests/test_variant_pick.py	augment version click replaces set aims casts own cost	APP/combat/tabletop_service.py:select_ability_version
 APP/tests/test_viewer_identity.py	per-tab viewer identity survives reload two player views	APP/combat/tabletop_service.py:commit_move_path
 APP/tests/test_w1_owner_workflow.py	owner character import preview is non-mutating exact	APP/portable_character/service.py:preview_for_factory
-APP/tests/test_w5_current_provider_free_acceptance.py	manual chat delegated response builds loadable sheet provider-free	APP/character_creation/service.py:finalize
 APP/tests/test_w5_p1r_primary_character_creation.py	builder Aspect surface complete preferences never become grants	APP/character_builder/service.py:options
 APP/tests/test_w5_p1r_r1_production_endpoints.py	real endpoints complete character creation finalize flow	APP/app/api.py:character_creation_finalize
 APP/tests/test_w5_production_receipt_identity.py	production release identity stable across isolated copies	APP/character_creation/production_release.py:_stable
@@ -491,7 +490,7 @@ APP/tests/condition_tooltip_resolver.test.mjs	Every real table row gets a non-em
 APP/tests/delete1_dom.test.mjs	Delete cards name the character, confirm, undo and archive safely	APP/static gm_sheet delete code vm; gm_sheet_dom_stub
 APP/tests/door_edges.test.mjs	Opening placement snaps to wall edges and refuses squares without a wall	APP/static/tabletop/wall-openings.js:snapOpening/nearestOpeningSpot/wallMount; mapeditor.html DOM
 APP/tests/door_marker.test.mjs	Door art, state, hover text and roof-lift marker render	APP/static/tabletop/object-art.js; object-presentation.js:doorMarkerAboveRoof/tableObjectTokens; door-interaction.js:doorDetail; board.js
-APP/tests/doors_geometry.test.mjs	Wall openings, rotation and swung leaves compute correctly	APP/static/tabletop/wall-openings.js:wallMount/wallPieces/openingRotation; vision.js; object-art.js
+APP/tests/doors_geometry.test.mjs	Wall openings, rotation and swung leaves compute correctly	APP/static/tabletop/wall-openings.js:wallPieces/openingRotation; vision.js; object-art.js
 APP/tests/fighter_picker.test.mjs	Fighter search, filters, sort, pick and add-slot work	APP/static/tabletop/tabletop.js buildFightBuilder vm; limits.js; seats.js
 APP/tests/fight_setup.test.mjs	Fight setup caps sides, validates errors and explains a full map	APP/static/tabletop/limits.js:canAddFighter; error-text.js:playerError; seats.js; tabletop.js buildFightBuilder vm
 APP/tests/fight_sort_1_lobby.test.mjs	Lobby lists saved fights in API order with plain activity time	APP/static/tabletop/tabletop.js:playedAgo/openLobby runInContext

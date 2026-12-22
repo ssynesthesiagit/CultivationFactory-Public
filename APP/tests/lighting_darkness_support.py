@@ -21,7 +21,6 @@ def use_printed_rules_file(tmp_path, monkeypatch, rules, name="printed-rules.jso
     path = tmp_path / name
     path.write_text(json.dumps(rules))
     monkeypatch.setattr(status_text, "RULES_TEXT_PATH", path)
-    status_text.printed_rules.cache_clear()
     return path
 
 

@@ -29,12 +29,13 @@ import tempfile
 import threading
 from .map_openings import placed_wall_cells
 import path_keys
+from rule_files import rule_json
 from .roof_settings import normalize_roofs
 from .map_heights import wall_height_ft, scenery_span
 from .scenery_sight import bamboo_groups, bamboo_culms, tree_trunks, plant_segments, terrain_blocks_sight, terrain_occluder
 from .roof_coverage import roof_cells
 from contextlib import contextmanager
-from contextvars import ContextVar
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -2161,10 +2162,11 @@ def _toggle_owner(name: str, bundle: dict[str, Any], *, owned_ids: frozenset[str
     # against every owned id per button (~150 million checks per refresh in a 15-creature fight, 2026-10-06).
     # The answer depends only on the button name, the owned ids and the authority files, so remember it.
     owned_key = frozenset(owned)
-    cache_key = (name, owned_key, _text_stamp("names", _MECHANIC_NAMES), _text_stamp("authority", _AUTHORITY_INDEX))
+    from .factory_compiler import TYPED_AUTHORITY
+    cache_key = (name, owned_key, TYPED_AUTHORITY)
     if cache_key in _TOGGLE_OWNERS:
         return _TOGGLE_OWNERS[cache_key]
-    mine_key = (owned_key, _text_stamp("authority", _AUTHORITY_INDEX))
+    mine_key = (owned_key, TYPED_AUTHORITY)
     if mine_key not in _OWNED_KEYS:
         if len(_OWNED_KEYS) > 256:
             _OWNED_KEYS.clear()
@@ -2198,93 +2200,44 @@ _TOGGLE_OWNERS: dict[tuple, str | None] = {}
 _OWNED_KEYS: dict[tuple, set[str]] = {}
 
 
-_TEXT_SNAPSHOT: ContextVar[dict | None] = ContextVar("tabletop_text_snapshot", default=None)
-_TEXT_INDEX_LOCK = threading.RLock()
-
-
-@contextmanager
-def text_snapshot():
-    """Resolve static text assets once per request, including nested table calls.
-
-    Names and printed authority entries retain their own file identities. Each
-    outer request checks them afresh; concurrent requests cannot replace this
-    request's captured rows or ownership-cache stamps. Outside the scope each
-    provider keeps its normal file checks. This never snapshots fight state.
-    """
-    if _TEXT_SNAPSHOT.get() is not None:
-        yield
-        return
-    token = _TEXT_SNAPSHOT.set({})
-    try:
-        yield
-    finally:
-        _TEXT_SNAPSHOT.reset(token)
-
-
-def _text_stamp(name: str, cache: dict) -> Any:
-    frame = _TEXT_SNAPSHOT.get()
-    return frame[name][0] if frame is not None and name in frame else cache.get("mtime")
-
-
 def _mechanic_names() -> dict[str, str]:
-    frame = _TEXT_SNAPSHOT.get()
-    if frame is not None and "names" in frame:
-        return frame["names"][1]
+    """mechanic id -> its name, lower case."""
     from .factory_compiler import TYPED_AUTHORITY
-    with _TEXT_INDEX_LOCK:
-        rows = _load_mechanic_names(TYPED_AUTHORITY)
-        if frame is not None:
-            frame["names"] = (_MECHANIC_NAMES["mtime"], rows, _MECHANIC_NAMES["first"])
-        return rows
+    return _names_of(TYPED_AUTHORITY)
 
 
-def _load_mechanic_names(path: Path) -> dict[str, str]:
-    """mechanic id -> its name, lower case (cached with the authority index)."""
-    mtime = _text_file_identity(path)
-    if _MECHANIC_NAMES.get("mtime") != mtime:
-        # The text index already preserves every original name in source order.
-        # Reuse that projection only for this exact file identity; a name-only
-        # request still reads its own source without loading unrelated rules.
-        indexed = _AUTHORITY_INDEX.get("mtime")
-        if indexed is not None and indexed[0] == mtime:
-            mechanics = _AUTHORITY_INDEX["rows"]
-        else:
-            mechanics = json.loads(path.read_text(encoding="utf-8"))["mechanics"]
-        rows = {key: " ".join(str(row.get("name") or "").lower().split()) for key, row in mechanics.items()}
-        first = {}
-        for key, name in rows.items():
-            first.setdefault(name, key)  # preserve the original first-match order
-        _MECHANIC_NAMES.update(mtime=mtime, rows=rows, first=first, words=None)
-    return _MECHANIC_NAMES["rows"]
-
-
-_MECHANIC_NAMES: dict[str, Any] = {}
+@lru_cache(maxsize=None)
+def _names_of(authority: Path) -> dict[str, str]:
+    return {key: " ".join(str(row["name"] or "").lower().split()) for key, row in _authority_index_of(authority).items()}
 
 
 def _name_words(value: str) -> set[str]:
     return {token[:6] for token in re.findall(r"[a-z]+", value.lower())}
 
 
+@lru_cache(maxsize=None)
+def _words_of(authority: Path) -> dict[str, set[str]]:
+    """mechanic id -> the words of its id and name."""
+    return {key: _name_words(key.replace("_", " ") + " " + name) for key, name in _names_of(authority).items()}
+
+
+@lru_cache(maxsize=None)
+def _keys_by_name(authority: Path) -> dict[str, str]:
+    """lower-case name -> the first mechanic id printed with it."""
+    first: dict[str, str] = {}
+    for key, name in _names_of(authority).items():
+        first.setdefault(name, key)
+    return first
+
+
 def _mechanic_words() -> dict[str, set[str]]:
-    """mechanic id -> the words of its id and name, part of the name index."""
-    rows = _mechanic_names()
-    if _MECHANIC_NAMES.get("words") is None:
-        _MECHANIC_NAMES["words"] = {key: _name_words(key.replace("_", " ") + " " + name) for key, name in rows.items()}
-    return _MECHANIC_NAMES["words"]
+    from .factory_compiler import TYPED_AUTHORITY
+    return _words_of(TYPED_AUTHORITY)
 
 
 def _mechanic_key(name: str) -> str | None:
-    """First exact name match, indexed with the same authority snapshot."""
-    rows = _mechanic_names()
-    frame = _TEXT_SNAPSHOT.get()
-    if frame is not None and "names" in frame:
-        return frame["names"][2].get(name)
-    with _TEXT_INDEX_LOCK:
-        if _MECHANIC_NAMES.get("rows") is rows:
-            return _MECHANIC_NAMES["first"].get(name)
-    # An unscoped caller may hold the older rows while another request reloads
-    # the file. Preserve that caller's snapshot and original first-match order.
-    return next((key for key, value in rows.items() if value == name), None)
+    from .factory_compiler import TYPED_AUTHORITY
+    return _keys_by_name(TYPED_AUTHORITY).get(name)
 
 
 class _AuthorityNames:
@@ -2298,13 +2251,6 @@ class _AuthorityNames:
 
     def get(self, key: Any) -> Any:
         return (self.rows.get(key) or {}).get("name")
-
-
-def _text_file_identity(path: Path) -> tuple:
-    """Invalidate presentation indexes on source switches, edits or replacement."""
-    stat = path.stat()
-    return (str(path.absolute()), stat.st_dev, stat.st_ino, stat.st_size,
-            stat.st_mtime_ns, stat.st_ctime_ns)
 
 
 def _all_effects(effects: list[Any]):
@@ -2828,42 +2774,25 @@ class ButtonStore:
 # ---------------------------------------------------------------- ability library (owner 2026-09-25)
 # "The character sheets should have all the Aspects on it, so the player can search through
 # their stuff and think about what they want to do, reading about what their abilities do."
-_AUTHORITY_INDEX: dict[str, Any] = {}
-
-
 def _authority_index() -> dict[str, dict[str, Any]]:
-    frame = _TEXT_SNAPSHOT.get()
-    if frame is not None and "authority" in frame:
-        return frame["authority"][1]
     from .factory_compiler import TYPED_AUTHORITY
-    with _TEXT_INDEX_LOCK:
-        rows = _load_authority_index(TYPED_AUTHORITY)
-        if frame is not None:
-            frame["authority"] = (_AUTHORITY_INDEX["mtime"], rows)
-        return rows
+    return _authority_index_of(TYPED_AUTHORITY)
 
 
-def _load_authority_index(path: Path) -> dict[str, dict[str, Any]]:
-    """record id -> {aspect_id, economy, coverage} from the typed-mechanics authority (cached by mtime)."""
-    rules_path = path.parent / "typed_mechanics" / "rules_text.json"
-    mtime = (_text_file_identity(path), _text_file_identity(rules_path) if rules_path.is_file() else None)
-    if _AUTHORITY_INDEX.get("mtime") != mtime:
-        mechanics = json.loads(path.read_text(encoding="utf-8"))["mechanics"]
-        # The full printed rules text (tools/build_typed_mechanics_authority.py), not the parser's untyped
-        # remainder -- Wind Lash's hover said only "When Wind Lash hits, choose one basic Vector:" (owner
-        # 2026-09-26 overnight check of the 2026-09-25 hover request).
-        rules_text = json.loads(rules_path.read_text(encoding="utf-8")) if rules_path.is_file() else {}
-        _AUTHORITY_INDEX.update(mtime=mtime, rows={
-            key: {"name": row.get("name"), "kind": row.get("kind"), "aspect_id": row.get("aspect_id"), "economy": (row.get("activation") or {}).get("economy"), "coverage": row.get("coverage"),
-                  "description": rules_text.get(key) or ("\n".join(str(line) for line in row.get("description") or [])
-                                                        if isinstance(row.get("description"), list) else str(row.get("description") or ""))}
-            for key, row in mechanics.items()})
-    return _AUTHORITY_INDEX["rows"]
+@lru_cache(maxsize=None)
+def _authority_index_of(authority: Path) -> dict[str, dict[str, Any]]:
+    """record id -> {aspect_id, economy, coverage, printed text} from the typed-mechanics authority."""
+    # The full printed rules text (tools/build_typed_mechanics_authority.py), not the parser's untyped remainder.
+    texts_path = authority.parent / "typed_mechanics" / "rules_text.json"
+    texts = rule_json(texts_path) if texts_path.is_file() else {}
+    return {key: {"name": row.get("name"), "kind": row.get("kind"), "aspect_id": row.get("aspect_id"),
+                  "economy": (row.get("activation") or {}).get("economy"), "coverage": row.get("coverage"),
+                  "description": texts.get(key) or ("\n".join(str(line) for line in row.get("description") or [])
+                                                    if isinstance(row.get("description"), list) else str(row.get("description") or ""))}
+            for key, row in rule_json(authority)["mechanics"].items()}
 
 
-_ASPECT_TEXT_INDEX: dict[str, Any] = {}
-
-
+@lru_cache(maxsize=None)
 def _aspect_text_index() -> dict[str, dict[str, Any]]:
     """Aspect id -> {name, text} from the compiled canonical catalog, for an Aspect the table added.
 
@@ -2871,23 +2800,10 @@ def _aspect_text_index() -> dict[str, dict[str, Any]]:
     An Aspect learned at the table has no such row yet, so the same printed text the catalog projects
     is read here (display only; no character state).
     """
-    frame = _TEXT_SNAPSHOT.get()
-    if frame is not None and "aspects" in frame:
-        return frame["aspects"][1]
     from .factory_compiler import APP
-    path = APP / "catalog_authority" / "cat3" / "generated" / "catalog_authority.v1.json"
-    with _TEXT_INDEX_LOCK:
-        mtime = _text_file_identity(path) if path.is_file() else None
-        if _ASPECT_TEXT_INDEX.get("mtime") != mtime:
-            rows: dict[str, dict[str, Any]] = {}
-            if mtime is not None:
-                document = json.loads(path.read_text(encoding="utf-8"))
-                rows = {str(row["canonical_aspect_id"]): {"name": row.get("display_name"), "text": row.get("full_exact_source_text") or ""}
-                        for row in document.get("aspects") or [] if row.get("canonical_aspect_id")}
-            _ASPECT_TEXT_INDEX.update(mtime=mtime, rows=rows)
-        if frame is not None:
-            frame["aspects"] = (_ASPECT_TEXT_INDEX["mtime"], _ASPECT_TEXT_INDEX["rows"])
-        return _ASPECT_TEXT_INDEX["rows"]
+    document = json.loads((APP / "catalog_authority/cat3/generated/catalog_authority.v1.json").read_text(encoding="utf-8"))
+    return {str(row["canonical_aspect_id"]): {"name": row.get("display_name"), "text": row.get("full_exact_source_text") or ""}
+            for row in document["aspects"] if row.get("canonical_aspect_id")}
 
 
 ECONOMY_LABELS = {"action": "Action", "bonus_action": "Bonus action", "reaction": "Reaction", "passive": "Passive", "free": "Free"}

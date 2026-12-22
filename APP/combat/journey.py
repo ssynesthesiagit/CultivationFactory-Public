@@ -19,6 +19,7 @@ from fractions import Fraction
 from contextlib import contextmanager
 from pathlib import Path
 
+from rule_files import rule_json
 from .ability_scores import ability_modifiers as ability_modifiers
 from .gate2_grid import SquareGrid
 from .gate2_runtime_models import Position
@@ -1275,15 +1276,11 @@ def requested_checks(session,aid):
 # "add a die after the d20, before the result is declared". Pending state is the
 # actor's pending_roll and lives only for the open window.
 RULES_PATH = Path(__file__).resolve().parents[0] / "rules" / "journey_rolls.json"
-_CACHE: dict = {}
 ABILITIES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")
 
 
 def rules() -> dict:
-    mtime = RULES_PATH.stat().st_mtime_ns
-    if _CACHE.get("mtime") != mtime:
-        _CACHE.update(mtime=mtime, data=json.loads(RULES_PATH.read_text(encoding="utf-8")))
-    return _CACHE["data"]
+    return rule_json(RULES_PATH)
 
 
 from .gate2_rolls import DeterministicRollAuthority

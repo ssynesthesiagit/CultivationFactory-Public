@@ -21,19 +21,19 @@ its policy simple (combat/typed_reactions.py's module docstring).
 
 from __future__ import annotations
 
-import json
 import re
 from dataclasses import dataclass, replace
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from rule_files import rule_json
+
 from .trigger_overlay import from_model as _overlay_from_model, kind_for_event, own_action as _overlay_own_action
-from .trigger_overlay import lookup as _overlay_lookup, model_row as _overlay_model_row
+from .trigger_overlay import lookup as _overlay_lookup, model_row as _overlay_model_row, rows_by_text
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "reaction_trigger_phrases.json"
 SUMMONS_PATH = RULES_PATH.parent / "summons.json"
-_CACHE: dict[str, Any] = {}
-_SUMMON_GROUPS_CACHE: dict[str, Any] = {}
 
 # Kinds an engine hook actually runs (combat/typed_reactions.py). ally_hit/ally_attacked/
 # ally_missed/ally_damaged are offered to other active Factory fighters on the target's own
@@ -166,19 +166,11 @@ def _requires_mark(trigger: str) -> str | None:
 _BOND_FORM_GROUPS = {"hosted vessel": "hosted_vessel", "spirit shrine": "spirit_shrine"}
 
 
-def _summon_groups_by_name() -> dict[str, str]:
+@lru_cache(maxsize=None)
+def _summon_groups_by_name(path: Path) -> dict[str, str]:
     """Summon creature printed name (lowercase) to summon group, from summons.json data."""
-    mtime = SUMMONS_PATH.stat().st_mtime_ns if SUMMONS_PATH.exists() else None
-    if _SUMMON_GROUPS_CACHE.get("mtime") != mtime:
-        names = dict(_BOND_FORM_GROUPS)
-        if mtime is not None:
-            creatures = json.loads(SUMMONS_PATH.read_text(encoding="utf-8")).get("creatures") or {}
-            for group, creature in creatures.items():
-                name = str(creature.get("name") or "").lower()
-                if name:
-                    names[name] = group
-        _SUMMON_GROUPS_CACHE.update(mtime=mtime, data=names)
-    return _SUMMON_GROUPS_CACHE["data"]
+    creatures = rule_json(path)["creatures"]
+    return {**_BOND_FORM_GROUPS, **{creature["name"].lower(): group for group, creature in creatures.items() if creature.get("name")}}
 
 
 def _subject_summon_groups(trigger: str) -> frozenset[str]:
@@ -191,7 +183,7 @@ def _subject_summon_groups(trigger: str) -> frozenset[str]:
     as before. Enforced for ally_* rows in combat/typed_reactions.py.
     """
     text = (trigger or "").lower()
-    names = _summon_groups_by_name()
+    names = _summon_groups_by_name(SUMMONS_PATH)
     present = {group for name, group in names.items() if re.search(rf"\b{re.escape(name)}\b", text)}
     if not present:
         return frozenset()
@@ -201,10 +193,7 @@ def _subject_summon_groups(trigger: str) -> frozenset[str]:
 
 
 def rules() -> dict[str, Any]:
-    mtime = RULES_PATH.stat().st_mtime_ns
-    if _CACHE.get("mtime") != mtime:
-        _CACHE.update(mtime=mtime, data=json.loads(RULES_PATH.read_text(encoding="utf-8")))
-    return _CACHE["data"]
+    return rule_json(RULES_PATH)
 
 
 @dataclass(frozen=True)
@@ -370,23 +359,9 @@ _UNCHECKED_STATE = re.compile(r"\b(?:that|who) (?:is|are|you (?:damaged|hit|stru
 
 
 READINGS_PATH = Path(__file__).resolve().parents[1] / "authority" / "typed_mechanics" / "trigger_readings.jsonl"
-_READINGS: dict[str, Any] = {}
 _READING_FIELDS = {"range_ft", "natural_reach", "melee_only", "ranged_only", "includes_self", "any_subject", "self_only", "mark_on", "opportunity_only",
                    "teleport_only", "min_move_ft", "source_within_reach", "requires_hearing_technique", "requires_sight", "outcome",
                    "toward", "needs", "requires_mark", "requires_resource", "action", "source_name", "min_cost", "grappling", "at_step"}
-
-
-def _reading_rows() -> dict[tuple[str, str], dict[str, Any]]:
-    mtime = READINGS_PATH.stat().st_mtime_ns if READINGS_PATH.exists() else None
-    if _READINGS.get("mtime") != mtime:
-        rows = {}
-        if mtime is not None:
-            for line in READINGS_PATH.read_text(encoding="utf-8").splitlines():
-                if line.strip():
-                    row = json.loads(line)
-                    rows[(row["mechanic_id"], row["text_sha256"])] = row
-        _READINGS.update(mtime=mtime, rows=rows)
-    return _READINGS["rows"]
 
 
 def _match_from_event(event: dict[str, Any], reading: str) -> TriggerMatch:
@@ -473,7 +448,7 @@ def readings_for(mechanic: dict[str, Any]) -> list[TriggerMatch] | None:
     if declared is not None:
         return declared
     identity = str(mechanic.get("mechanic_id"))
-    row = _reading_rows().get((identity, (mechanic.get("source") or {}).get("text_sha256") or ""))
+    row = rows_by_text(READINGS_PATH).get((identity, (mechanic.get("source") or {}).get("text_sha256") or ""))
     # Sealed event grammar is mechanics, not display prose. Keep an available
     # legacy reading's descriptive label while executing the sealed events.
     # This path serves Yang completion/Overkindled and other reviewed readings.

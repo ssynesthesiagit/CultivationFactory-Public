@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 import re
 
-from authority_records import Authority
+from rule_files import rule_json
 
 APP = Path(__file__).resolve().parent
 RULES = APP / "combat/rules/weapon_requirements.json"
@@ -46,25 +46,18 @@ def owns_maneuver(spec, info):
     return bool(spec.get("aspect_grants", True)) and spec["aspect"] in set(info.get("aspects") or ())
 
 
-_GROUPS: dict = {}
-
-
 def weapon_groups():
-    """The owner-editable weapon-proficiency groups (combat/rules/weapon_specials.json), re-read when it changes.
+    """The owner-editable weapon-proficiency groups (combat/rules/weapon_specials.json).
 
     Shared with the compiler's own group checks: a weapon belongs to a group by the
     last part of its item id, never by a word in its display name.
     """
-    mtime = WEAPON_SPECIALS.stat().st_mtime_ns if WEAPON_SPECIALS.exists() else None
-    if _GROUPS.get("mtime") != mtime:
-        data = json.loads(WEAPON_SPECIALS.read_text(encoding="utf-8")) if mtime is not None else {}
-        _GROUPS.update(mtime=mtime, data=(data.get("proficiency") or {}).get("groups") or {})
-    return _GROUPS["data"]
+    return rule_json(WEAPON_SPECIALS)["proficiency"]["groups"]
 
 
 @lru_cache(maxsize=1)
-def _mechanics(path, mtime, size):
-    return Authority(json.loads(Path(path).read_text(encoding="utf-8"))).records()
+def _mechanics():
+    return rule_json(APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json")["mechanics"]
 
 
 def owned_weapon_requirements(owned=(), aspects=(), *, mechanics=None):
@@ -77,9 +70,7 @@ def owned_weapon_requirements(owned=(), aspects=(), *, mechanics=None):
     requirements = [{"name": spec["name"], "kinds": list(spec["kinds"])}
                     for spec in maneuver_specs() if owns_maneuver(spec, info)]
     if mechanics is None:
-        path = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
-        stat = path.stat()
-        mechanics = _mechanics(str(path), stat.st_mtime_ns, stat.st_size)
+        mechanics = _mechanics()
     for record_id in sorted(set(owned)):
         row = mechanics.get(record_id) or {}
         delivery = row.get("weapon_delivery") or (row.get("range") or {}).get("weapon_delivery")

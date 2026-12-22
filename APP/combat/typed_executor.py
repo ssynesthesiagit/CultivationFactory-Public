@@ -19,10 +19,8 @@ Anything the typed data cannot express is shown to the GM as a rider event.
 from __future__ import annotations
 
 import copy
-import json
 import math
 import re
-import threading
 from contextlib import ExitStack, contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field, replace
@@ -32,7 +30,8 @@ from typing import Any, Callable, NamedTuple
 from .effect_rows import walk_effects
 from .gate2_runtime_models import ActionDefinition, ActorState, DiceSpec, LegalCandidate, ActionIntent, Position, RollRecord
 from .temp_hp_terms import is_temp_hp_term as _is_temp_hp_term
-from .read_queries import file_snapshot, shared_query
+from rule_files import rule_json
+from .read_queries import shared_query
 from .on_hit_data import require_on_hit
 from .sheet_fields import published_total
 from . import damage_context
@@ -46,9 +45,6 @@ from .zones import wall_cells_for
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "typed_conditions.json"
 CONDITION_PREFIX = "condition:typed."
 MARK_PREFIX = CONDITION_PREFIX + "mark."
-_RULES_CACHE: dict[str, Any] = {"mtime": None, "data": None}
-_RULES_LOCK = threading.RLock()
-_REQUEST_RULES: ContextVar[dict[str, Any] | None] = ContextVar("typed_request_rules", default=None)
 _ACTIVE_SAVES: ContextVar[tuple[tuple[int, str, str], ...]] = ContextVar("typed_active_saves", default=())
 
 
@@ -60,19 +56,6 @@ def active_save_pending(engine: Any, source: str, subject_id: str) -> bool:
     own event handling. Context-local nesting is cleared even on preview pauses.
     """
     return (id(engine), source, subject_id) in _ACTIVE_SAVES.get()
-
-
-@contextmanager
-def rules_snapshot():
-    """Check the editable rules once at the request boundary, including nested table calls."""
-    if _REQUEST_RULES.get() is not None:
-        yield
-        return
-    token = _REQUEST_RULES.set(rules())
-    try:
-        yield
-    finally:
-        _REQUEST_RULES.reset(token)
 
 
 def _literal_slug(name: str) -> str:
@@ -136,26 +119,7 @@ def is_active_typed_condition(condition: Any) -> bool:
 
 
 def rules() -> dict[str, Any]:
-    """The owner-editable rules, refreshed on each request (or each unscoped call).
-
-    Inside read_queries.candidate_pass the file check runs once per pass
-    (file_snapshot), so one AI decision stats the editable rules once instead of
-    once per query. Outside any pass this keeps its per-call change check.
-    """
-    snapshot = _REQUEST_RULES.get()
-    if snapshot is not None:
-        return snapshot
-    return file_snapshot(('typed_conditions', RULES_PATH), _current_rules)
-
-
-def _current_rules():
-    with _RULES_LOCK:
-        mtime = RULES_PATH.stat().st_mtime_ns
-        if _RULES_CACHE["mtime"] != mtime or _RULES_CACHE.get("path") != RULES_PATH:
-            _RULES_CACHE["data"] = json.loads(RULES_PATH.read_text(encoding="utf-8"))
-            _RULES_CACHE["mtime"] = mtime
-            _RULES_CACHE["path"] = RULES_PATH
-        return _RULES_CACHE["data"]
+    return rule_json(RULES_PATH)
 
 
 def _walk_rows(effects: Any):

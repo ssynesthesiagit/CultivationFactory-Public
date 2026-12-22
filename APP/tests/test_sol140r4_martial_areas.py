@@ -93,19 +93,6 @@ def test_army_field_owner_default_and_flip_commit_reload_replay(tmp_path, monkey
     assert loaded.verify()['status'] == loaded.mechanical.replay()['status'] == 'PASS'
 
 
-def test_owner_flip_is_read_after_compile_without_service_restart(tmp_path, monkeypatch):
-    path = tmp_path / 'owner-area-rulings.json'
-    path.write_text(json.dumps({'abilities': {}}))
-    monkeypatch.setattr(area_recipient_rules, 'OVERRIDES', path)
-    bundle = compile_character(sheet([ARMY]), actor_id='user')
-    typed = next(a['parameters']['typed'] for a in bundle['action_catalog'] if ARMY in a['source_definition_id'])
-    assert typed['area']['harmful_recipients'] == 'hostile'
-    path.write_text(json.dumps({'abilities': {ARMY: {'recipients': 'everyone', 'reason': 'Owner wants collateral'}}}))
-    updated = scoped_area(typed['area'], typed['effects'], typed=typed)
-    assert updated['harmful_recipients'] == 'all'
-    assert updated['include_self']
-
-
 def test_removing_non_martial_override_restores_printed_scope(tmp_path, monkeypatch):
     path = tmp_path / 'owner-area-rulings.json'
     path.write_text(json.dumps({'abilities': {'practice': {'recipients': 'enemies', 'reason': 'Owner ruling'}}}))
@@ -115,7 +102,9 @@ def test_removing_non_martial_override_restores_printed_scope(tmp_path, monkeypa
                           'evidence': 'Each creature in the area takes damage.'}]}
     area = scoped_area({'shape': 'sphere', 'size_ft': 15}, typed['effects'], typed=typed)
     assert area['harmful_recipients'] == 'hostile'
-    path.write_text(json.dumps({'abilities': {}}))
+    unruled = tmp_path / 'no-rulings.json'
+    unruled.write_text(json.dumps({'abilities': {}}))
+    monkeypatch.setattr(area_recipient_rules, 'OVERRIDES', unruled)
     area = scoped_area(area, typed['effects'], typed=typed)
     assert area['recipients'] == 'all' and area['harmful_recipient_override'] == 'all'
 
