@@ -89,10 +89,6 @@ APP/tests/test_character_sheet_complete_character.py	completed character sheet s
 APP/tests/test_check_modes.py	ability check advantage and disadvantage reach the roll	APP/combat/typed_executor.py:check_mode
 APP/tests/test_choice_eligibility_rows.py	both menus serve every printed option, saber gate enforced	APP/combat/gate2_engine.py:legal_candidates
 APP/tests/test_choice_without_buttons.py	choice-less prompts never advertise unanswerable selections	APP/combat/decision_text.py:_build_time_selection
-APP/tests/test_ci_artifact_packaging.py	CI run evidence is packed and oversized evidence fails	ci/finalize_artifacts.py:main
-APP/tests/test_ci_contract.py	CI sorts product, harness and machine failures correctly	ci/run_tier.py
-APP/tests/test_ci_public_shard_pack.py	every requested test file runs in exactly one public shard	ci/public_test_shard.py:pack
-APP/tests/test_ci_source_verification.py	CI source check catches missing, extra or changed source files	ci/verify_source.py:verify
 APP/tests/test_combat_battle_history.py	recorded history scrubbable read-only with rolled values	APP/combat/history_feed.py:format_history_feed
 APP/tests/test_combat_gate2b_kernel.py	core rolls, grid movement and candidate binding in engine	APP/combat/gate2_engine.py:execute_intent
 APP/tests/test_combat_gate3_persistence.py	saved fights replay, recover crashes, reload committed state	APP/combat/gate3_reducer.py:apply_events_in_place
@@ -286,7 +282,7 @@ APP/tests/test_project_permanent_deletion.py	Permanent deletion removes exactly 
 APP/tests/test_prompt_moment_wording.py	Ask-me prompts read as plain English sentences	APP/combat/decision_text.py:_moment_sentence
 APP/tests/test_provider_idempotency_race.py	Concurrent winner rechecked against exact request bytes	APP/ai_provider/service.py:complete_json
 APP/tests/test_provider_transport.py	AI seat replies bounded, errors propagate without retry	APP/agent_seats/providers.py:complete
-APP/tests/test_public_ci_shard_guard.py	Hung public test fails alone, shard still reports; every test file has a reason row	owner order 2026-10-17
+APP/tests/test_public_ci_shard_guard.py	Public CI runs every test file once and names each red, hung, killed or unrun one; every test file has a reason row; the Windows build lists only existing tests	ci/public_test_shard.py
 APP/tests/test_public_scratch_fixtures.py	Public GM sheet fixtures hold no real owner data	owner order 2026-10-17
 APP/tests/test_pulls_and_ranges.py	Pulls push nowhere, ranges match printed feet	APP/factory_authoring/typed_structure.py:derive_forced_movement_directions
 APP/tests/test_qb_generated_gear_preferences.py	Seeded concept gear stays hint, never owner-required	APP/character_creation/service.py:_complete_request

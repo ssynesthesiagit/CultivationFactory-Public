@@ -1,4 +1,4 @@
-"""Compact JUnit results shared by the public runner and private collector."""
+"""Compact JUnit results of the public runner."""
 import math
 import xml.etree.ElementTree as ET
 
@@ -73,7 +73,7 @@ def junit_seconds(path, selected, single=None):
     return {file: round(total, 3) for file, total in seconds.items()}
 
 
-def file_results(selected, tests, exit_code, seconds=None, narrowed=(), collected=None):
+def file_results(selected, tests, exit_code, seconds=None, collected=None):
     """Per-file status from the shard's test rows and the collection records the guard logged.
 
     A selected file with no attributed cases is NOT_RUN, even after a successful process exit, unless
@@ -83,9 +83,6 @@ def file_results(selected, tests, exit_code, seconds=None, narrowed=(), collecte
     collected: {file: {'outcome': 'passed'|'failed'|'skipped', 'count': items, 'error': text}}.
     seconds: {file: JUnit seconds}; a file without a JUnit report (not run, or its process was stopped) records
     None, unknown: never 0, which would make the slowest unfinished files look free to the shard packing.
-    whole: the seconds are the file's cost, the only rows the per-file seconds are built from: it was asked whole (not
-    in NARROWED, the files asked by test id) and its cases ran (no ERROR: a collection or setup error runs nothing).
-    FILESECS20261109 (Ino 2026-11-09): id-narrowed and errored runs priced 94 slow files 20x+ too cheap.
     """
     seconds = seconds or {}
     collected = collected or {}
@@ -105,6 +102,5 @@ def file_results(selected, tests, exit_code, seconds=None, narrowed=(), collecte
         if not error and record.get('outcome') == 'failed':
             error = record.get('error') or ''
         rows.append({'file': file, 'status': status, 'error': error,
-                     'seconds': round(seconds[file], 3) if file in seconds else None,
-                     'whole': file in seconds and file not in narrowed and status in ('PASS', 'FAIL', 'SKIP')})
+                     'seconds': round(seconds[file], 3) if file in seconds else None})
     return rows

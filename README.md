@@ -35,10 +35,7 @@ credentials remain outside Git.
 
 Tests run through the Factory pipe (heavyq + pytest from `APP` with `APP` on
 the path); there is no local test runner in this repository. The public
-mirror below runs the same qualified `APP/tests/` files through GitHub
-shards, and `ci-fast` runs only source verification, JavaScript syntax,
-JSON schema validation, and the catalog compile-twice
-comparison. See [Testing and release gates](docs/TESTING.md).
+mirror below runs the same `APP/tests/` files through GitHub shards. See [Testing and release gates](docs/TESTING.md).
 
 ## Temporary public test mirror
 
