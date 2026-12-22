@@ -143,7 +143,7 @@ function harness({menu = MENU, currentActor = TABIK, state = true, shapes = SHAP
     board: {setMap() {}, setRoofView() {}, setTokens() {}, setZones() {}, setHighlights() {}, setMovementExplanation() {}, setFog() {}}, wallSightCells: () => [], opacityGrid: () => [],
     loadConditionInfo() {}, tabletopUrl: id => `?match=${id}`,
     history: {replaceState() {}}, feedFollow: {},
-    readTableState: async () => { throw new Error("test stops after replacing the fight"); }, openLobby() {},
+    menuReadFor: () => ({}), readTableState: async () => { throw new Error("test stops after replacing the fight"); }, openLobby() {},
   };
   runInNewContext("let refreshSequence = 0; let seatReadSequence = 0;", context);
   for (const name of ["refuseCoveredView", "closeChoice", "invalidateTargeting", "reconcileOptionDraft", "render", "closeLoadedFight", "handleUnavailableFight", "loadMatch", "actOnce", "pendingChoiceText", "refusalFor", "draftOptionRows", "chooseLocalOption", "runButton", "useGroup",

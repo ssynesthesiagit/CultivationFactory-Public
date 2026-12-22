@@ -3675,7 +3675,7 @@ async function act(candidateId, route = null, {instant = false, queued = false} 
     let endpoint = 'act';
     let actionRequest = {candidate_id: candidateId, decision_id: menu.decision_id, state_version: menu.state_version};
     if (composition) actionRequest.composition = composition.request;
-    if (freeChoice) actionRequest.menu_read = menuReadFor(actionMatchId);
+    if (!composition) actionRequest.menu_read = {...menuReadFor(actionMatchId), menu: freeChoice};
     const deferred = menu.moves?.find(row => row.candidate_id === candidateId && row.deferred_route);
     if (deferred) {
       // Like the Jump down quote, Cancel releases this preview at once; a late answer is ignored.
@@ -3719,7 +3719,7 @@ async function act(candidateId, route = null, {instant = false, queued = false} 
       }
       if (!quote.candidate?.candidate_id) throw new Error('The fight could not confirm this Jump down route. Choose it again.');
       endpoint = 'movement-path/commit';
-      actionRequest = {...quoteRequest, candidate_id: quote.candidate.candidate_id};
+      actionRequest = {...quoteRequest, candidate_id: quote.candidate.candidate_id, menu_read: actionRequest.menu_read};
     }
     if (!instant) hint("Loading ability choices…", () => cancelAbilityChoice());
     const result = await withReactions(async reactions => {
@@ -3871,7 +3871,7 @@ function rememberedTokenIds(matchId, fog) {
   } catch { return null; }
 }
 
-// The state read a free choice's /act answer must match: the same fog audience and compact transport as readTableState.
+// The state an action's answer shows: the same fog audience and compact transport as readTableState.
 function menuReadFor(matchId, fog = app.fog) {
   const read = {fog: true, compact: true};
   const binding = viewerStore.read(matchId);

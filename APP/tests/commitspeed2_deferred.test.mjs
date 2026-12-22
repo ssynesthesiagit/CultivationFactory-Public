@@ -32,7 +32,7 @@ test('menu read starts during commit playback and applies after it', async () =>
     playEvents: async () => { app.eventPlayback = playback.promise; await playback.promise; },
     readTableState: (...args) => { reads++; readArgs = args; return fetchedRead.promise; },
     refresh: () => { throw new Error('deferred menu must not use the refresh waterfall'); },
-    resumeServerPrompt() {}, gmNotice() {}, toast() {}, handleUnavailableFight: async () => false,
+    menuReadFor: () => ({}), resumeServerPrompt() {}, gmNotice() {}, toast() {}, handleUnavailableFight: async () => false,
   };
   const code = `let refreshSequence=0; let deferredMenuRead=null;
     ${piece('requestDeferredMenu')}
@@ -165,7 +165,7 @@ test('an acknowledgement for a closed fight cannot clear another fight menu', as
     withReactions: send => send([]), api: () => { started.resolve(); return acknowledgement.promise; },
     invalidateTargeting: forbidden, renderActionBar: forbidden, playEvents: forbidden,
     render: forbidden, refresh: forbidden, requestDeferredMenu: forbidden, gmNotice: forbidden,
-    toast: forbidden, handleUnavailableFight: async () => false,
+    toast: forbidden, menuReadFor: () => ({}), handleUnavailableFight: async () => false,
   };
   const act = Function(...Object.keys(bindings), `let refreshSequence=0;
     ${piece('act', true)}; return act;`)(...Object.values(bindings));

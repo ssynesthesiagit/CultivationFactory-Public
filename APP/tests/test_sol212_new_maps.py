@@ -74,7 +74,7 @@ def test_hall_wall_and_door_break_through_table_actions_and_reload(tmp_path):
     engine.legal_candidates()
     assert cell in engine.grid.blocked
     assert not engine.grid.line_of_sight(Position(x=origin[0],y=origin[1]),Position(x=beyond[0],y=beyond[1]))
-    assert not _clear_line(engine,origin,beyond)
+    assert not _clear_line(engine,Position(x=origin[0],y=origin[1]),Position(x=beyond[0],y=beyond[1]))
     # Movement only: a directional cone/line aim may still name this square to choose its
     # direction (combat/targeting.py directional_area_aim); that is not entry into it.
     assert not any(c.kind==CandidateKind.MOVE and c.destination==Position(x=cell[0],y=cell[1]) for c in engine.legal_candidates())
@@ -97,7 +97,7 @@ def test_hall_wall_and_door_break_through_table_actions_and_reload(tmp_path):
     assert loaded.engine.state.objects[oid].destroyed
     assert cell not in loaded.engine.grid.blocked
     assert loaded.engine.grid.line_of_sight(Position(x=origin[0],y=origin[1]),Position(x=beyond[0],y=beyond[1]))
-    assert _clear_line(loaded.engine,origin,beyond)
+    assert _clear_line(loaded.engine,Position(x=origin[0],y=origin[1]),Position(x=beyond[0],y=beyond[1]))
     # The adjacent section stays solid: a breach must not erase the whole hall.
     neighbor=(cell[0],cell[1]-1)
     assert neighbor in loaded.engine.grid.blocked

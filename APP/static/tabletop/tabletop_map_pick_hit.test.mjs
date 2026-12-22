@@ -131,7 +131,7 @@ function harness(prompts) {
     shownCondition: () => false, tableObjectTokens: () => [],
     lineOfSight: () => true, enc: value => value, api,
     synchronizePresets: async () => {},
-    playEvents: async () => {}, readTableState: async () => ({menu: null}), refreshSequence: 0,
+    playEvents: async () => {}, menuReadFor: () => ({}), readTableState: async () => ({menu: null}), refreshSequence: 0,
   };
   const code = [
     // LIVE renderTokens also calls this helper; these picker fixtures use fog off.

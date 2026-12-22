@@ -10,6 +10,7 @@ from combat import factory_compiler, senses, stealth, zones
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
+from combat.sight_lines import bind
 from tests.generic_reactions_support import FOE, foe_bundle
 from tests.lighting_darkness_support import use_printed_rules_file
 from tests.test_zones import SHEET
@@ -187,6 +188,7 @@ def _wall(engine, cells):
     """A wall drawn on the map (the grid's own blocked squares)."""
     engine.grid.blocked |= set(cells)
     engine.grid.opaque |= set(cells)
+    bind(engine.grid)
     engine._wall_base = None  # combat/zones.py sync_walls takes the map's walls from the grid again
 
 

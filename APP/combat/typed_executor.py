@@ -6153,22 +6153,6 @@ def _line_ray(engine: Any, vertex, aim, area: dict[str, Any] | None) -> tuple[An
     return start, tuple(value / length for value in direction)
 
 
-def _ray_offsets(engine: Any, vertex, aim, point, area: dict[str, Any] | None = None) -> tuple[float, float] | None:
-    """Along/perpendicular distances in feet for a 3D line or cone.
-
-    Placed shapes start at the aim; other shapes start at the user.
-    Coincident user and aim points provide no direction.
-    """
-    ray = _line_ray(engine, vertex, aim, area)
-    if ray is None:
-        return None
-    start, direction = ray
-    square = engine.grid.square_size_ft
-    vector = tuple((b-a) * square for a, b in zip((start.x, start.y, start.z), (point.x, point.y, point.z)))
-    along = sum(a*b for a, b in zip(vector, direction))
-    return along, math.sqrt(max(0.0, sum(value * value for value in vector) - along * along))
-
-
 def _area_targets(engine: Any, actor: ActorState, center, area: dict[str, Any], *, include_allies: bool = False, include_self: bool = False, typed: dict[str, Any] | None = None, actors=None) -> list[ActorState]:
     """Shape-aware area membership (owner 2026-09-26): sphere/cylinder/emanation are a radius
     around the aim point; cube/square is a block with the printed side length (see in_area);
@@ -6242,9 +6226,13 @@ def _clear_line(engine: Any, origin, position) -> bool:
     blocked = getattr(engine.grid, "blocked", None)
     if not blocked:
         return True
-    if engine.grid.terrain_at(position, "BLOCKED") and position != origin:
-        return False
-    return not any(engine.grid.terrain_at(cell, "BLOCKED") for cell in engine.grid.effect_ray_cells(origin, position)[1:-1])
+    from .sight_lines import answers
+    known = answers(engine.grid)
+    key = ("clear", origin.x, origin.y, origin.z, position.x, position.y, position.z)
+    if key not in known:
+        known[key] = not (engine.grid.terrain_at(position, "BLOCKED") and key[1:4] != key[4:]) and not any(
+            engine.grid.terrain_at(cell, "BLOCKED") for cell in engine.grid.effect_ray_cells(origin, position)[1:-1])
+    return known[key]
 
 
 def _spread(engine: Any, origin, cells: tuple, *, grid=None) -> tuple:
@@ -6283,9 +6271,9 @@ def in_area(engine: Any, vertex, aim, position, area: dict[str, Any]) -> bool:
     so the aim selects the positive-side middle square (the same tie-break as wall_cells).
     Odd square counts retain their symmetric footprint. This shared membership feeds targets,
     area_cells previews and persisted zones; radius and ray shapes keep their own geometry."""
-    origin = _shape_origin(engine, vertex, aim, position, area)
     # Not through a wall (_clear_line); an area that spreads around corners is walked square by square in area_cells.
-    return origin is not None and (bool(area.get("spreads")) or _clear_line(engine, origin, position))
+    return _in_shape(engine, vertex, aim, area)(position) and (
+        bool(area.get("spreads")) or _clear_line(engine, _shape_origin(vertex, aim, area), position))
 
 
 class _Cell(NamedTuple):
@@ -6295,41 +6283,48 @@ class _Cell(NamedTuple):
     z: int
 
 
-def _shape_origin(engine: Any, vertex, aim, position, area: dict[str, Any]):
-    """The point the shape starts from when ``position`` is inside it (walls aside; see in_area), otherwise None."""
+def _shape_origin(vertex, aim, area: dict[str, Any]):
+    """A line or cone runs out from its user, and a ``placed`` one from the point it was laid down at; every other
+    shape stands around its aim point."""
+    return vertex if area.get("shape") in ("line", "cone") and not placed_at_aim(area) else aim
+
+
+def _in_shape(engine: Any, vertex, aim, area: dict[str, Any]) -> Callable[[Any], bool]:
+    """The test whether a square's centre lies in this shape (walls aside; see in_area)."""
     size = int(area.get("size_ft") or 0)
     shape = area.get("shape") or "sphere"
     square = engine.grid.square_size_ft
+    ax, ay, az = aim.x, aim.y, aim.z
     if shape in ("cube", "square"):
-        inside = all(-size / 2 <= offset * square < size / 2
-                     for offset in (position.x - aim.x, position.y - aim.y, position.z - aim.z))
-        origin = aim
-    elif shape == "cylinder" and area.get("height_ft") is not None:
+        return lambda p: all(-size / 2 <= offset * square < size / 2 for offset in (p.x - ax, p.y - ay, p.z - az))
+    if shape == "cylinder" and area.get("height_ft") is not None:
         # Explicit cylinders use a radius on the ground plane and a height
         # above the aim plane. Missing height retains sealed legacy geometry.
-        inside = (math.hypot(position.x - aim.x, position.y - aim.y) * square <= size + 1e-9
-                  and 0 <= (position.z - aim.z) * square < int(area["height_ft"]))
-        origin = aim
-    elif shape in ("line", "cone"):
-        offsets = _ray_offsets(engine, vertex, aim, position, area)
-        if offsets is None:
-            return None
-        along, perp = offsets
-        origin = aim if placed_at_aim(area) else vertex
-        # A cone begins beyond its point of origin; creature-wide recipient
-        # wording cannot put its caster into the emitted cone. Placed cones
-        # use the same rule at their actual vertex. An explicit include_origin
-        # geometry choice can include it; broad include_self recipient metadata
-        # is not that choice. Lines retain their existing origin behavior.
-        if along < 0 or (shape == 'cone' and along == 0 and not area.get('include_origin')) or engine.grid.distance_ft(origin, position) > size:
-            return None
-        inside = perp <= (float(area.get("width_ft") or 5.0) / 2 if shape == "line" else along * 0.5)
-        # Where the shape actually starts: the point it was laid down at, or its user.
-        origin = aim if placed_at_aim(area) else vertex
-    else:
-        inside = math.hypot(position.x - aim.x, position.y - aim.y, position.z - aim.z) * square <= size + 1e-9
-        origin = aim
-    return origin if inside else None
+        height = int(area["height_ft"])
+        return lambda p: math.hypot(p.x - ax, p.y - ay) * square <= size + 1e-9 and 0 <= (p.z - az) * square < height
+    if shape not in ("line", "cone"):
+        return lambda p: math.hypot(p.x - ax, p.y - ay, p.z - az) * square <= size + 1e-9
+    ray = _line_ray(engine, vertex, aim, area)
+    if ray is None:
+        return lambda p: False  # user and aim point coincide: no direction
+    start, (dx, dy, dz) = ray
+    sx, sy, sz = start.x, start.y, start.z
+    half_width = float(area.get("width_ft") or 5.0) / 2 if shape == "line" else None
+    # A cone begins beyond its point of origin; creature-wide recipient
+    # wording cannot put its caster into the emitted cone. Placed cones
+    # use the same rule at their actual vertex. An explicit include_origin
+    # geometry choice can include it; broad include_self recipient metadata
+    # is not that choice. Lines retain their existing origin behavior.
+    from_start = shape == "line" or bool(area.get("include_origin"))
+
+    def inside(p) -> bool:
+        x, y, z = (p.x - sx) * square, (p.y - sy) * square, (p.z - sz) * square
+        along = x * dx + y * dy + z * dz
+        if along < 0 or (along == 0 and not from_start):
+            return False
+        across = math.sqrt(max(0.0, x * x + y * y + z * z - along * along))
+        return across <= (along * 0.5 if half_width is None else half_width) and engine.grid.distance_ft(start, p) <= size
+    return inside
 
 
 def area_cells(engine: Any, vertex, aim, area: dict[str, Any], *, include_altitude: bool = False) -> tuple[Position, ...]:
@@ -6339,14 +6334,12 @@ def area_cells(engine: Any, vertex, aim, area: dict[str, Any], *, include_altitu
     """
     size = int(area.get("size_ft") or 0)
     reach = size // engine.grid.square_size_ft + 1
-    shape = area.get("shape") or "sphere"
-    # A line or cone runs out from its user, and a ``placed`` one from the point it was laid down at.
-    origin = vertex if shape in ("line", "cone") and not placed_at_aim(area) else aim
+    origin, in_shape = _shape_origin(vertex, aim, area), _in_shape(engine, vertex, aim, area)
     xs = range(max(0, origin.x - reach), min(engine.grid.width, origin.x + reach + 1))
     ys = range(max(0, origin.y - reach), min(engine.grid.height, origin.y + reach + 1))
     zs = range(max(0, origin.z - reach), origin.z + reach + 1) if include_altitude else (aim.z,)
     inside = (Position(x=x, y=y, z=z) for z in zs for y in ys for x in xs
-              if _shape_origin(engine, vertex, aim, _Cell(x, y, z), area) is not None)
+              if in_shape(_Cell(x, y, z)))
     cells = tuple(inside if area.get("spreads") else (cell for cell in inside if _clear_line(engine, origin, cell)))
     if area.get('spreads'):
         grid=engine.grid

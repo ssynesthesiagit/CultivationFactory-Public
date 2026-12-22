@@ -65,7 +65,7 @@ function harness({flying = true} = {}) {
     toast: message => messages.push(message),
     synchronizePresets: async () => h.syncHook?.(),
     refresh: async () => { h.refreshes++; },
-    readTableState: async () => ({menu: null}),
+    menuReadFor: () => ({}), readTableState: async () => ({menu: null}),
     render: state => { renders.push(state); app.state = state; app.menu = state.menu; },
     askReaction: async prompt => { prompts.push(prompt); return 'DECLINE'; },
     playEvents: async (batch, options) => { played.push({batch, options}); app.lastSequence = batch.last_sequence; },
@@ -135,7 +135,7 @@ test('flyer deliberately drops using only marked edge routes and the quoted cand
   assert.deepEqual(preview.body, {decision_id: 'd', state_version: 2, actor_id: 'a',
     waypoints: h.edge.path, movement_mode: 'jump_down'});
   assert.ok(commit.url.endsWith('/movement-path/commit'));
-  assert.deepEqual(commit.body, {...preview.body, candidate_id: 'quoted-drop', after: 6, reactions: []});
+  assert.deepEqual(commit.body, {...preview.body, candidate_id: 'quoted-drop', menu_read: {menu: false}, after: 6, reactions: []});
   assert.equal(h.app.busy, false);
   assert.equal(h.app.pendingMove, null);
   assert.equal(h.document.body.classList.contains('is-working'), false);

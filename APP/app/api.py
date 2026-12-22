@@ -2548,7 +2548,7 @@ def match_routes(seats, *, route_class=APIRoute):
     def tabletop_route_commit(match_id: str, body: TabletopRouteCommitRequest) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.commit_move_path(match_id, body.candidate_id, body.decision_id,
             body.state_version, body.actor_id, body.waypoints, body.after, body.movement_mode, body.reactions,
-            defer_menu=True))
+            defer_menu=True, menu_read=body.menu_read.model_dump() if body.menu_read is not None else None))
 
     @app.delete("/api/tabletop/matches/{match_id}")
     def tabletop_delete_match(match_id: str) -> dict[str, Any]:
