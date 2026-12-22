@@ -68,6 +68,11 @@ function harness() {
     key: String(index), label: row.reaction, modes: [{row, index}], useful: true, priority: 0,
   }));
   return {context, app, nodes, listeners, sent, rendered, reads, dialog, classes,
+    // An action with drafted settings: its choices are gathered first, and its prompts are saved once it is sent.
+    compose(candidate) {
+      app.composedAction = {request: {...app.state.menu, sources: ['setting'], source_definition_id: candidate, request_id: 'draft'},
+        menu: {...app.state.menu, actions: [{options: [{candidate_id: candidate}]}]}};
+    },
     escape() { listeners.keydown({key: 'Escape', target: {closest: () => 'select'}, preventDefault() {}}); }};
 }
 async function tick() { for (let i = 0; i < 12; i++) await Promise.resolve(); }
@@ -248,11 +253,10 @@ test('unanswered preparation survives repeated pollTable reads, then commits exa
   const requests = [];
   h.context.api = async (path, options) => {
     requests.push({path, body: options?.body});
-    if (path.endsWith('/prepare')) return options.body.reactions.length
-      ? {status: 'PREPARED'}
+    if (path.endsWith('/act')) return options.body.reactions.length
+      ? submitted.promise
       : {status: 'REACTION_REQUIRED', reaction: {title: 'Choose breath area', context: {choice: 'area'},
         choice: {minimum: 1, maximum: 1, allow_decline: false, options: [{id: 'cone', label: 'Cone'}]}}, events: {}};
-    if (path.endsWith('/act')) return submitted.promise;
     return {events: []};
   };
   let settled = false;
@@ -270,13 +274,14 @@ test('unanswered preparation survives repeated pollTable reads, then commits exa
     assert.equal(h.app.waitingReaction, waiting);
     assert.equal(h.app.finishReaction, finish, 'preserve the unanswered dialog');
     assert.equal(h.app.busy, true);
-    assert.equal(requests.filter(row => row.path.endsWith('/act')).length, 0);
+    assert.equal(requests.filter(row => row.path.endsWith('/act')).length, 1);
   }
   h.dialog.options[0].onclick();
   await tick();
-  const commits = requests.filter(row => row.path.endsWith('/act'));
-  assert.equal(commits.length, 1);
-  assert.equal(commits[0].body.reactions[0].option_ids[0], 'cone');
+  const sent = requests.filter(row => row.path.endsWith('/act'));
+  assert.equal(sent.length, 2, 'the action asked once and was answered once');
+  assert.equal(sent[0].body.gather, true, 'its choices reserve nothing');
+  assert.equal(sent[1].body.reactions[0].option_ids[0], 'cone');
   assert.equal(settled, false, 'only the actual submit response can finish the action');
   submitted.resolve({status: 'COMMITTED', events: {}, state: {menu: null}});
   assert.equal(await pending, true);
@@ -352,7 +357,7 @@ for (const read of ['pollTable', 'refresh']) {
 
 test('preparation remains bound to the submitted preview request, not a newer local menu', async () => {
   const h = harness(), response = deferred();
-  h.context.api = async path => path.endsWith('/prepare') ? response.promise : {events: []};
+  h.context.api = async path => path.endsWith('/act') ? response.promise : {events: []};
   const pending = h.context.act('breath');
   await tick();
   h.app.state = {...h.app.state, menu: {...h.app.state.menu, state_version: 2}};
@@ -371,7 +376,7 @@ for (const change of ['version', 'terminal', 'saved prompt']) {
     const h = harness(), initial = h.app.state;
     h.context.api = async path => {
       h.sent.push(path);
-      if (path.endsWith('/prepare')) return {status: 'REACTION_REQUIRED', reaction: {
+      if (path.endsWith('/act')) return {status: 'REACTION_REQUIRED', reaction: {
         context: {choice: 'area'}, choice: {minimum: 1, maximum: 1, options: [{id: 'cone', label: 'Cone'}]}}, events: {}};
       assert.ok(path.includes('/events?'), 'an invalidated preview must never submit');
       return {events: []};
@@ -389,7 +394,7 @@ for (const change of ['version', 'terminal', 'saved prompt']) {
     h.reads.at(-1).resolve(state);
     await reading;
     assert.equal(await pending, false, 'remote supersession is not this unsubmitted action succeeding');
-    assert.equal(h.sent.some(row => typeof row === 'string' && row.endsWith('/act')), false);
+    assert.equal(h.sent.filter(row => typeof row === 'string' && row.endsWith('/act')).length, 1, 'its choice is never answered');
     assert.equal(h.app.state, state);
     assert.equal(h.app.waitingReaction, null);
     assert.equal(h.app.busy, false);
@@ -409,6 +414,7 @@ test('a submitted choice follows the saved prompt instead of its old preparation
       : {status: 'COMMITTED', events: {}, state: {menu: null}};
     return {events: []};
   };
+  h.compose('breath');
   const pending = h.context.act('breath');
   await until(() => h.app.waitingReaction);
   const waiting = h.app.waitingReaction;
@@ -447,9 +453,7 @@ for (const mode of ['picker', 'single', 'preferred']) {
         ...(mode === 'single' ? [] : [{candidate_id: 'draft-other', target_ids: ['other']}])];
       h.context.api = async (path, request) => {
         requests.push({path, body: request?.body});
-        if (path.endsWith('/composition/preview')) return preview.promise;
-        if (path.endsWith('/prepare')) return replacement.promise;
-        return {status: 'COMMITTED', events: {}, state: {menu: null}};
+        return path.endsWith('/composition/preview') ? preview.promise : replacement.promise;
       };
       let settled = false;
       const pending = h.context.useGroup(group, {preferTargets: mode === 'preferred' ? ['enemy'] : []})
@@ -472,7 +476,7 @@ for (const mode of ['picker', 'single', 'preferred']) {
       assert.equal(h.app.showShape, null);
       // A native action remains usable even while the old preview is in flight.
       const nextAction = h.context.useGroup(native);
-      await until(() => requests.some(row => row.path.endsWith('/prepare')));
+      await until(() => requests.some(row => row.path.endsWith('/act')));
       const nextChoice = h.app.abilityChoice;
       preview.resolve({menu: {...originalMenu, state_version: 2,
         actions: [{...group, options}]}});
@@ -484,14 +488,12 @@ for (const mode of ['picker', 'single', 'preferred']) {
       assert.equal(h.app.abilityChoice, nextChoice, 'late cleanup preserves the replacement choice');
       assert.equal(h.app.busy, true);
       assert.equal(h.classes.has('is-working'), true);
-      assert.match(h.nodes.get('#ttHint').firstChild.textContent, /Loading ability choices/);
-      assert.equal(requests.length, 2, 'only preview and replacement prepare; no cancelled prepare or act');
+      assert.match(h.nodes.get('#ttHint').firstChild.textContent, /Applying/);
+      assert.equal(requests.length, 2, 'only the preview and the replacement; no cancelled prepare or act');
       assert.equal(requests[1].body.candidate_id, 'end-turn');
-      replacement.resolve({status: 'PREPARED'});
+      replacement.resolve({status: 'COMMITTED', events: {}, state: {menu: null}});
       assert.equal(await nextAction, true);
-      assert.equal(requests.length, 3);
-      assert.ok(requests[2].path.endsWith('/act'));
-      assert.equal(requests[2].body.candidate_id, 'end-turn', 'only the replacement action submits');
+      assert.equal(requests.length, 2, 'only the replacement action submits');
       assert.equal(h.app.busy, false);
       assert.equal(h.app.abilityChoice, null);
     }
@@ -534,34 +536,16 @@ test('initial composition preview still reaches every target and single/preferre
   }
 });
 
-test('late area response after cancel opens no dialog and submits no answer', async () => {
-  const h = harness(), response = deferred();
-  h.context.api = async path => { h.sent.push(path); return response.promise; };
-  h.context.askReaction = () => { throw Error('cancelled response reopened a picker'); };
-  const pending = h.context.act('breath');
-  await tick();
-  assert.equal(h.sent.length, 1);
-  h.escape();
-  response.resolve({status: 'REACTION_REQUIRED', reaction: {context: {choice: 'area'}}});
-  assert.equal(await pending, false);
-  assert.equal(h.sent.length, 1);
-  h.app.viewerDeferredPrompt = true;
-  h.context.resumeServerPrompt({menu: h.app.menu, pending_action: null});
-  assert.equal(h.sent.length, 1, 'poll cannot reopen a cancelled preview');
-});
-
 for (const method of ['Escape', 'right-click', 'Cancel button']) {
   test(`${method} releases an unresolved preparation before its response and preserves the next action`, async () => {
     const h = harness(), oldResponse = deferred(), nextResponse = deferred();
     h.context.api = async (path, options) => {
       h.sent.push(path);
-      if (path.endsWith('/prepare')) {
-        return options.body.candidate_id === 'breath' ? oldResponse.promise : nextResponse.promise;
-      }
-      return {status: 'COMMITTED', events: {}, state: {menu: null}};
+      return options.body.candidate_id === 'breath' ? oldResponse.promise : nextResponse.promise;
     };
     h.context.askReaction = () => { throw Error('abandoned preparation reopened a picker'); };
     let settled = false;
+    h.compose('breath');
     const oldAction = h.context.act('breath').then(result => { settled = true; return result; });
     await tick();
     assert.equal(h.app.busy, true);
@@ -569,11 +553,12 @@ for (const method of ['Escape', 'right-click', 'Cancel button']) {
     if (method === 'right-click') h.nodes.get('#ttViewport').contextmenu({preventDefault() {}});
     if (method === 'Cancel button') h.nodes.get('#ttHint').lastChild.click();
     assert.equal(h.app.busy, false, 'Cancel releases the turn without waiting for the server');
+    h.app.composedAction = null;
     const nextAction = h.context.act('other');
     await tick();
     assert.equal(settled, true, 'the abandoned act promise settles before its transport');
     assert.equal(await oldAction, false);
-    assert.equal(h.sent.filter(path => path.endsWith('/prepare')).length, 2, 'another legal action starts immediately');
+    assert.deepEqual(h.sent.map(path => path.split('/').at(-1)).filter(name => !name.startsWith('events')), ['prepare', 'act'], 'another legal action starts immediately');
     const nextChoice = h.app.abilityChoice;
     assert.equal(h.app.busy, true);
     assert.equal(h.classes.has('is-working'), true);
@@ -582,8 +567,8 @@ for (const method of ['Escape', 'right-click', 'Cancel button']) {
     assert.equal(h.app.abilityChoice, nextChoice, 'late cleanup cannot retire the newer choice');
     assert.equal(h.app.busy, true, 'late cleanup cannot release the newer request');
     assert.equal(h.classes.has('is-working'), true);
-    assert.match(h.nodes.get('#ttHint').firstChild.textContent, /Loading/);
-    nextResponse.resolve({status: 'PREPARED'});
+    assert.match(h.nodes.get('#ttHint').firstChild.textContent, /Applying/);
+    nextResponse.resolve({status: 'COMMITTED', events: {}, state: {menu: null}});
     assert.equal(await nextAction, true);
     assert.equal(h.app.busy, false);
     assert.equal(h.classes.has('is-working'), false);
@@ -600,8 +585,7 @@ for (const stage of ['settings', 'route quote']) {
     h.context.api = async path => {
       h.sent.push(path);
       if (path.endsWith('/movement-path/preview')) return response.promise;
-      return path.endsWith('/prepare') ? {status: 'PREPARED'}
-        : {status: 'COMMITTED', events: {}, state: {menu: null}};
+      return {status: 'COMMITTED', events: {}, state: {menu: null}};
     };
     const oldAction = h.context.act('edge', stage === 'route quote' ? {movement_mode: 'jump_down'} : null)
       .then(result => { settled = true; return result; });
@@ -628,13 +612,12 @@ test('a cancelled deferred destination quote cannot touch a newer grouped prompt
   h.app.pendingMove = {path: 'before'};
   const prompt = {context: {choice: 'grouped'},
     alternatives: [{reaction: 'Parry', context: {reaction_source_id: 'parry', reactor_id: 'hero'}}]};
-  let prepares = 0;
+  let acts = 0;
   h.context.api = async path => {
     h.sent.push(path);
     if (path.endsWith('/movement-destination/preview')) return quote.promise;
-    if (path.endsWith('/prepare')) return ++prepares === 1
-      ? {status: 'REACTION_REQUIRED', reaction: prompt, events: {}} : {status: 'PREPARED'};
-    if (path.endsWith('/act')) return {status: 'COMMITTED', events: {}, state: {menu: null}};
+    if (path.endsWith('/act')) return ++acts === 1
+      ? {status: 'REACTION_REQUIRED', reaction: prompt, events: {}} : {status: 'COMMITTED', events: {}, state: {menu: null}};
     return {events: []};
   };
   const oldAction = h.context.act('far');
@@ -657,7 +640,7 @@ test('a cancelled deferred destination quote cannot touch a newer grouped prompt
   assert.doesNotMatch(h.nodes.get('#ttHint').firstChild.textContent, /Loading ability choices/);
   use.onclick();
   assert.equal(await nextAction, true, 'the newer action completes with its own answer');
-  assert.equal(h.sent.filter(path => path.endsWith('/act')).length, 1, 'only the newer action commits');
+  assert.equal(acts, 2, 'only the newer action asks and commits');
   assert.equal(h.app.busy, false);
 });
 
@@ -734,7 +717,6 @@ test('Cancel is withdrawn once the action is sent, and the answer to it is appli
   const h = harness(), response = deferred();
   h.context.api = async path => {
     h.sent.push(path);
-    if (path.endsWith('/prepare')) return {status: 'PREPARED'};
     return response.promise;
   };
   const pending = h.context.act('breath');
@@ -757,7 +739,6 @@ test('a choice answered after the action is sent is shown, not dropped by Esc', 
   let acts = 0;
   h.context.api = async path => {
     h.sent.push(path);
-    if (path.endsWith('/prepare')) return {status: 'PREPARED'};
     return ++acts === 1 ? first.promise : {status: 'COMMITTED', events: {}, state: {menu: null}};
   };
   const pending = h.context.act('breath');
@@ -766,7 +747,7 @@ test('a choice answered after the action is sent is shown, not dropped by Esc', 
   first.resolve({status: 'REACTION_REQUIRED', reaction: {context: {choice: 'late'}}, events: {}});
   assert.equal(await pending, true);
   assert.equal(asked.length, 1, 'the late pending choice is answered, not hidden');
-  assert.deepEqual(h.sent.map(path => path.split('/').at(-1)), ['prepare', 'act', 'act'], 'a sent action is never previewed again');
+  assert.deepEqual(h.sent.map(path => path.split('/').at(-1)), ['act', 'act'], 'the answer goes with the action itself');
 });
 
 // Since session-owned automatic turns (f6c9aa84b) the browser no longer posts an auto-step itself: the server's

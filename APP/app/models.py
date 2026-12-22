@@ -710,6 +710,8 @@ class TabletopActRequest(StrictModel):
     composition: TabletopCompositionRequest | None = None
     # Answers to the Ask me reaction prompts this action raised so far (step 16): ReactionDecision rows.
     reactions: list[dict[str, Any]] = Field(default_factory=list, max_length=40)
+    # A question comes back without reserving the action, so the player can still cancel it.
+    gather: StrictBool = False
     # The committed state is read as the client's own state read would be, so only the eyes it shows are worked out.
     # A free choice (an Options-panel setting) asks for the menu too and updates it in place without a second read.
     menu_read: TabletopMenuRead | None = None

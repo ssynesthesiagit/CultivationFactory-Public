@@ -161,7 +161,6 @@ def operation(data, mid, name, *, table=None):
         raise AssertionError(f'No legal {name} boundary in 16 turns')
     def act():
         args = (mid, candidate.candidate_id, menu['decision_id'], menu['state_version'], 0)
-        preview = table.act(*args, prepare_only=True)
         result = table.act(*args)
         answers = []
         for _ in range(64):
@@ -174,7 +173,7 @@ def operation(data, mid, name, *, table=None):
             answers.append(answer)
             result = table.act(*args, reactions=answers)
         assert result['status'] == 'COMMITTED', result
-        return {'prepare': preview, 'act': result}
+        return {'act': result}
     return act
 
 

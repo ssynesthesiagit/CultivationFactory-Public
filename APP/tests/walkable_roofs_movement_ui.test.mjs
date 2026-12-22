@@ -72,7 +72,6 @@ function harness({flying = true} = {}) {
     api: async (url, options) => {
       const body = structuredClone(options?.body);
       calls.push({url, body});
-      if (url.endsWith('/prepare')) return {status: 'PREPARED'};
       if (url.endsWith('/movement-path/preview')) {
         await h.previewHook?.(body);
         return {status: 'ROUTE_PREVIEW', candidate: {candidate_id: 'quoted-drop', path: body.waypoints,
@@ -111,10 +110,9 @@ test('on-roof flyer keeps Move / Fly by default and uses its native candidate', 
   assert.equal(h.selectedMoves().length, 3);
   assert.ok(selectByLabel(h.document, 'Fly to height'));
   await h.onCellClick(h.edge.destination);
-  assert.equal(h.calls.length, 2);
-  assert.ok(h.calls[0].url.endsWith('/prepare'));
-  assert.ok(h.calls[1].url.endsWith('/act'));
-  assert.equal(h.calls[1].body.candidate_id, 'native-edge');
+  assert.equal(h.calls.length, 1);
+  assert.ok(h.calls[0].url.endsWith('/act'));
+  assert.equal(h.calls[0].body.candidate_id, 'native-edge');
 });
 
 test('flyer deliberately drops using only marked edge routes and the quoted candidate', async () => {

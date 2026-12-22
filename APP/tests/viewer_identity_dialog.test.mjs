@@ -163,7 +163,7 @@ async function latePromptTable(kind) {
   const response = result => new Response(JSON.stringify(result), {status: 200});
   globalThis.fetch = async (path,options = {}) => {
     calls.push({path,options,body:options.body ? JSON.parse(options.body) : null});
-    // Preparation reserves nothing; only the final /act is the submitted action these assertions count.
+    // Drafted settings gather their choices first; the prompts of the submitted /act are saved, and those are tested here.
     if (path.endsWith('/prepare')) return response({status:'PREPARED'});
     if (path.endsWith('/act')) {
       const actions = calls.filter(call=>call.path.endsWith('/act'));
@@ -191,6 +191,8 @@ async function latePromptTable(kind) {
   await until(()=>calls.filter(call=>call.path.endsWith('/seat-status')).length >= 2,
     'idle seat-status read is in flight before the action');
   let settled = false;
+  app.composedAction = {menu:{...state.menu,actions:[{options:[{candidate_id:'end-turn'}]}]},
+    request:{...state.menu,sources:['setting'],source_definition_id:'end-turn',request_id:'draft'}};
   const action = act('end-turn').then(value=>{settled=true;return value;});
   await until(()=>calls.some(call=>call.path.endsWith('/act')), 'real action request is in flight');
   seats = 'failed';
