@@ -12,18 +12,17 @@
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:67",
      "origin": "reviewed"
-    },
-    {
-     "type": "negate_attack",
-     "if_out_of_reach": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:67",
-     "origin": "reviewed"
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "hit"
+     }
+    ]
    },
    "cost": [
     [
@@ -38,7 +37,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#spatial_displacement": {
    "text_sha256": "e15899fca994188de9a75e4cd776751556fef171e313c043dff443034e6742dc",

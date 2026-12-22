@@ -908,11 +908,8 @@
    "text_sha256": "340314500495152349b1904865a3f14c507ce71d4a537a535b9fecd3626dcf0f",
    "effects": [
     {
-     "type": "negate_attack"
-    },
-    {
      "type": "teleport",
-     "applies_to": "self",
+     "applies_to": "ally",
      "distance_ft": 60
     }
    ],
@@ -923,7 +920,7 @@
     "source": "reviewed",
     "trigger_events": [
      {
-      "kind": "ally_attacked",
+      "kind": "ally_hit",
       "includes_self": true,
       "range_ft": 60
      }
@@ -947,7 +944,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.smoke.the_last_breath_hides_the_empire": {
    "text_sha256": "ee396146dbff7220e50eae51e5fd49bc22510c747350eb981089cf4ff4f9f783",

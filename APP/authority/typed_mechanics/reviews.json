@@ -209,11 +209,6 @@
         "distance_ft": "half_speed",
         "no_opportunity_attacks": true,
         "evidence": "Move up to half your Speed without provoking opportunity attacks"
-      },
-      {
-        "type": "negate_attack",
-        "if_out_of_reach": true,
-        "evidence": "If this movement places you outside the triggering effect's area or reach: avoid the triggering attack's damage"
       }
     ],
     "riders": [],

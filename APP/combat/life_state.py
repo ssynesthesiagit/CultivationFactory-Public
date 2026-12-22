@@ -975,15 +975,9 @@ def survival_consent(engine: Any, row: dict[str, Any], reactor: Any, checkpoint:
 
 
 def _hp_returned(ctx: Any, eff: dict[str, Any], unending: bool) -> int:
-    """Hit Points a soul-return talent gives back: a number, or from the leader's own (Recall Spirit: CL + key modifier; Unending
-    Loyalty: twice CL + key modifier)."""
-    formula = eff.get("hp_unending_formula") if unending and eff.get("hp_unending_formula") else eff.get("hp_formula")
-    cl, key = int(ctx.numbers.get("cl") or 1), int(ctx.numbers.get("key_mod") or 0)
-    if formula == "cl_key":
-        return max(1, cl + key)
-    if formula == "two_cl_key":
-        return max(1, 2 * cl + key)
-    return int(eff.get("hp") or 1)
+    """Hit Points a soul-return talent gives back: a number or a formula, a better one with Unending Loyalty."""
+    formula = unending and eff.get("hp_unending_formula") or eff.get("hp_formula")
+    return max(1, ctx.formula(formula)) if formula else int(eff.get("hp") or 1)
 
 
 def soul_return(ctx: Any, eff: dict[str, Any]) -> None:

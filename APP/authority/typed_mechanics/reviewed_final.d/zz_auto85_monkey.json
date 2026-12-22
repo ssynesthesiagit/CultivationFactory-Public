@@ -35,7 +35,12 @@
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "hit"
+     }
+    ]
    },
    "cost": [
     [
@@ -58,7 +63,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.monkey_style.core_monkey_mastery#laughing_theft_of_timing": {
    "effects": [

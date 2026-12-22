@@ -817,6 +817,8 @@ def reaction_teleport(ctx: Any, row: dict[str, Any]) -> bool:
     from .needle import CHOICE, ask, cell_id, checkpoint_id, position_of
 
     feet = int(row.get("distance_ft") or 0)
+    if row.get("applies_to") == "ally":  # the ally this Reaction protects; the user, when it protects itself
+        ctx = replace(ctx, actor=ctx.engine.state.actors.get(ctx.typed.get("protects")) or ctx.actor)
     actor = ctx.actor
     if not actor.active or feet <= 0:
         return False

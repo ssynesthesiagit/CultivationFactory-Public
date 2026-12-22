@@ -2923,8 +2923,10 @@ def _offer_ally_hit(engine: Any, target: Any, attacker: Any, spec: dict[str, Any
                     from .paid_relocation import capture
                     receipt = capture(engine)
                     rest = _remaining_rider_effects(row, hit_after=hit_after, spent=[*penalty_effects, *reduction_effects, *miss_only])
+                    stood = target.position
                     _run_generic_effects(engine, bystander, attacker, row, rest, protects=target,
                                          triggering_action=_attack_name(spec))
+                    hit_after = not _escaped(engine, attacker, target, spec, stood) and hit_after
                     engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=bystander.entity_id, target_ids=(attacker.entity_id,),
                                          payload={"checkpoint": "ATTACK_HIT_BEFORE_DAMAGE", "ac_bonus": ac_amount, "attack_penalty": penalty,
                                               "new_ac": new_ac, "hit_after_recheck": hit_after, "protects": target.entity_id,
@@ -2953,6 +2955,19 @@ def _offer_ally_hit(engine: Any, target: Any, attacker: Any, spec: dict[str, Any
     return effective_ac, True
 
 
+def _spec_reach(spec: dict[str, Any]) -> int:
+    return max(int(spec.get("reach_ft") or 5), int(spec.get("range_ft") or 0))
+
+
+def _escaped(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], stood: Any) -> bool:
+    """The Reaction just resolved undid the hit: it negated it, or moved the target out of the attack's reach or range."""
+    pair = (attacker.entity_id, target.entity_id)
+    if pair in engine._typed_negated:
+        engine._typed_negated = engine._typed_negated - {pair}
+        return True
+    return target.position != stood and engine._distance_actor_to_actor(attacker, target) > _spec_reach(spec)
+
+
 def on_attack_hit(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], total: int, natural: int, effective_ac: int, *, correct_ac_miss=None, replace_ac_miss=None) -> tuple[int, bool]:
     """Checkpoint ATTACK_HIT_BEFORE_DAMAGE: an AC reaction that turns the hit into a miss.
 
@@ -2963,7 +2978,12 @@ def on_attack_hit(engine: Any, attacker: Any, target: Any, spec: dict[str, Any],
     """
     from .attack_outcomes import record_attack_outcome
 
+    from .paid_relocation import preserve_pending
+    preserve_pending(engine, "_typed_pending_attack")
+    engine._typed_pending_attack = {"attacker": attacker.entity_id, "target": target.entity_id, "action_name": _attack_name(spec),
+                                    "bonus": int(spec.get("attack_bonus") or 0), "reach": _spec_reach(spec)}
     faced, hit = _on_attack_hit(engine, attacker, target, spec, total, natural, effective_ac, correct_ac_miss=correct_ac_miss, replace_ac_miss=replace_ac_miss)
+    engine._typed_pending_attack = None
     if int(faced) > int(effective_ac):
         record_attack_outcome(engine, attacker, faced, spec.get("source_definition_id") or "")
     # EVENTSEAM1: after the Reactions have resolved, so their order is unchanged.
@@ -3106,7 +3126,9 @@ def _on_attack_hit(engine: Any, attacker: Any, target: Any, spec: dict[str, Any]
                 from .paid_relocation import capture
                 receipt = capture(engine)
                 rest = _remaining_rider_effects(row, hit_after=hit_after, spent=[*penalty_effects, *reduction_effects, *zero_only, *miss_only])
+                stood = target.position
                 _run_generic_effects(engine, target, attacker, row, rest, triggering_action=_attack_name(spec))
+                hit_after = not _escaped(engine, attacker, target, spec, stood) and hit_after
                 if zero_only:
                     from .paid_relocation import retain_effect
 

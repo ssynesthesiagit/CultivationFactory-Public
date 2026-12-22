@@ -754,8 +754,10 @@ def object_damage(ctx: Any, eff: dict[str, Any]) -> None:
             amount += typed_executor._roll(ctx, DiceSpec(count=dice.count, sides=dice.sides, modifier=0), "DAMAGE")
     if any(_matches_group(obj, group) for group in _groups(eff)):
         amount += int(ctx.numbers.get("pb") or 0)
+    only = eff.get("multiplier_for")  # tag groups, like add_pb_for_groups; without it every object
+    multiplier = int(eff.get("multiplier") or 1) if not only or any(_matches_group(obj, group) for group in only) else 1
     result = deal(ctx.engine, ctx.actor, obj, [(int(amount), str(kind).upper())], ctx.source, ignore_threshold=bool(eff.get("ignore_threshold")),
-                  ignore_resistance=bool(eff.get("ignore_resistance")), multiplier=int(eff.get("multiplier") or 1))
+                  ignore_resistance=bool(eff.get("ignore_resistance")), multiplier=multiplier)
     burst = eff.get("on_destroy")
     if burst and result.get("destroyed"):
         _burst(ctx, obj, burst)
