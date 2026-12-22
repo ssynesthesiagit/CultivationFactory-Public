@@ -700,6 +700,10 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     # Impulse (Heavenly Leap) routes rise and fall in three dimensions just like flight.
     vertical = mode in ("fly", "impulse")
     ceiling = start[2] + budget // engine.grid.square_size_ft if vertical and capability.can_ascend else start[2]
+    from . import candidate_knowledge
+    if candidate_knowledge.active(engine):
+        from .flight_decision import highest_useful
+        ceiling = min(ceiling, highest_useful(engine, actor))
     legal = {}
     def fits(cell):
         cell = cell[:3]

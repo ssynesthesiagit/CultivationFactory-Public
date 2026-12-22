@@ -147,6 +147,23 @@ def attacks_of(view, actor, *, own):
     return tuple(out)
 
 
+def highest_useful(engine, actor):
+    """The highest square the computer's own flyer has any use for.
+
+    Height earns nothing by itself (gate4_controller._flight_move_value), so the search stops above every wall,
+    roof and perceived foe, one square out of that foe's melee reach. People keep the whole sky.
+    """
+    from .attack_reach import maximum
+    from .candidate_knowledge import roster
+    size = engine.grid.square_size_ft
+    top = max(actor.position.z, engine.grid.altitude_ceiling_z)
+    for foe in roster(engine):
+        if foe.active and relation(engine, actor, foe) == ENEMY:
+            reach = max((maximum(engine, foe, action) or 0 for action in attacks_of(engine, foe, own=False)), default=0)
+            top = max(top, foe.position.z + engine._footprint(foe).width_cells + reach // size)
+    return top
+
+
 def _expiry_due(view, holder, row, checkpoint):
     """Ask the native deadline reader about this row's own skipped-slot clock.
 

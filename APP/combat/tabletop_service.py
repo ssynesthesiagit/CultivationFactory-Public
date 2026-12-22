@@ -842,8 +842,10 @@ class TabletopService:
         # The table streams its history feed from /events, so the live boundary's feed (a replay of the whole journal) is skipped.
         from . import lazy_menu
         lazy_query = lazy_menu.active(engine)
-        presentation = self.combat.presentation(match_id, feed=False, session=session,
-                                                include_candidates=include_menu and not lazy_query)
+        # On a computer's turn the table offers nobody a choice, so nothing asks what that creature could do.
+        presentation = self.combat.presentation(
+            match_id, feed=False, session=session,
+            include_candidates=include_menu and not lazy_query and self._manual_turn(match_id, session))
         if engine is not None:
             # Physical weapon copies still in this creature's possession (drawn or
             # stowed), so the sheet can show "Biao Qiang (Javelin) ×2" and drop to
