@@ -1010,7 +1010,7 @@ class Gate2Engine:
         *,
         position: Position | None = None,
     ) -> bool:
-        return bool(set(self._actor_volume(actor, position)) & {point(cell) for cell in cells})
+        return bool(cells) and bool(set(self._actor_volume(actor, position)) & {point(cell) for cell in cells})
 
     def _path_intersects_cells(
         self,
@@ -1018,7 +1018,7 @@ class Gate2Engine:
         path: Iterable[Position],
         cells: set[tuple[int, int]],
     ) -> bool:
-        return any(self._footprint_intersects(actor, cells, position=position) for position in path)
+        return bool(cells) and any(self._footprint_intersects(actor, cells, position=position) for position in path)
 
     # ------------------------------------------------------------------
     # Match creation and transactions
@@ -4559,46 +4559,38 @@ class Gate2Engine:
         """
         if (int(mover.turn_flags.get('oa_free_ft') or 0) if free_ft is None else free_ft) > 0:
             return ()
-        projected = None
+        # The caller's cache belongs to one unchanged mover/menu query: who could react at all, and who reaches each square.
         cache = {} if cache is None else cache
-        eligible = []
-        for hostile in self.state.actors.values() if reactors is None else reactors:
-            if hostile.entity_id in ignore_oa_from or not hostile.active or relation(self, hostile, mover) != ENEMY:
-                continue
-            if hostile.entity_id not in cache:
-                row = typed_reactions.opportunity_reaction_row(self, hostile)
-                reach = None
-                if typed_reactions._can_react(self, hostile, row):
-                    if hostile.entity_id in getattr(self, 'typed_actor_ids', set()):
-                        reach = self._typed_opportunity_reach(hostile)
-                    else:
-                        params = self.reaction_parameters.get('reaction:core.opportunity_attack', {})
-                        reach = params.get('reach_ft', 5)
-                cache[hostile.entity_id] = reach
-            reach = cache[hostile.entity_id]
-            if reach is None:
-                continue
-            # The caller's cache belongs to one unchanged mover/menu query.
-            # Each cell occurs on many DAG edges; price its footprint distance
-            # once per reactor, preserving the same 3D leave-reach predicate.
-            def distance(position):
-                key = ('oa_distance', mover.entity_id, hostile.entity_id,
-                       position.x, position.y, position.z)
-                if key not in cache:
-                    cache[key] = self._distance_actor_to_actor(mover, hostile, actor_position=position)
-                return cache[key]
-            if not distance(previous) <= reach < distance(nxt):
-                continue
-            if projected is None:
-                projected = mover.model_copy(deep=True, update={'position': previous})
-            if bool(projected.turn_flags.get('disengaged')):
-                continue
-            if projected.turn_flags.get('spark_step_ignore_oa_from') == hostile.entity_id or self._opportunity_refused(hostile, projected):
-                continue
-            if hostile.entity_id in getattr(self, 'typed_actor_ids', set()) and not typed_reactions.wants_opportunity_attack(self, hostile, projected, ask=False):
-                continue
-            eligible.append(hostile.entity_id)
-        return tuple(sorted(eligible))
+        if 'oa_reactors' not in cache:
+            typed = getattr(self, 'typed_actor_ids', set())
+            native = self.reaction_parameters.get('reaction:core.opportunity_attack', {}).get('reach_ft', 5)
+            cache['oa_reactors'] = [
+                (hostile, reach) for hostile in (self.state.actors.values() if reactors is None else reactors)
+                if hostile.active and relation(self, hostile, mover) == ENEMY
+                and typed_reactions._can_react(self, hostile, typed_reactions.opportunity_reaction_row(self, hostile))
+                and (reach := self._typed_opportunity_reach(hostile) if hostile.entity_id in typed else native) is not None]
+        def reached_by(position):
+            key = ('oa_reached_by', position.x, position.y, position.z)
+            if key not in cache:
+                cache[key] = {hostile.entity_id: hostile for hostile, reach in cache['oa_reactors']
+                              if self._distance_actor_to_actor(mover, hostile, actor_position=position) <= reach}
+            return cache[key]
+        before = reached_by(previous)
+        if not before:
+            return ()
+        after = reached_by(nxt)
+        leaving = [hostile for key, hostile in before.items() if key not in after and key not in ignore_oa_from]
+        if not leaving:
+            return ()
+        projected = mover.model_copy(deep=True, update={'position': previous})
+        if bool(projected.turn_flags.get('disengaged')):
+            return ()
+        return tuple(sorted(
+            hostile.entity_id for hostile in leaving
+            if projected.turn_flags.get('spark_step_ignore_oa_from') != hostile.entity_id
+            and not self._opportunity_refused(hostile, projected)
+            and (hostile.entity_id not in getattr(self, 'typed_actor_ids', set())
+                 or typed_reactions.wants_opportunity_attack(self, hostile, projected, ask=False))))
 
     def _opportunity_refused(self, reactor: ActorState, mover: ActorState) -> bool:
         """Whether an engine rule refuses this Opportunity Attack: charm, a creature-passage protection, granted

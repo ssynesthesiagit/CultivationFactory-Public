@@ -43,20 +43,18 @@ def profile(engine, actor, *, excluding_conditions=()):
     their existing pure scope.
 
     Within one read-only query frame the capability of one unchanged projected
-    creature at one square is shared: flight promotion asks it for every route
-    endpoint and waypoint. Held objects keep their identity alive; outside a
+    creature is shared, per square only where a standing area limits flight:
+    flight promotion asks it for every route endpoint and waypoint. Held objects keep their identity alive; outside a
     frame, or after a recorded change, every call computes afresh. This query
     does not mutate the actor. Native flight, provider answers and
     effective-speed restrictions remain authoritative.
     """
 
     excluded = frozenset(excluding_conditions)
-    # The grant rows come from this creature's recorded conditions and the
-    # plug-in providers, plus any standing area's inside rule at its square.
-    # Share the rows for one unchanged creature at one square, while the
-    # effective Speed restriction below is re-read live.
+    # The effective Speed restriction below is re-read live.
     with grant_basis(engine, actor):
-        capability = shared_query(engine, ('flight_capability', id(actor), point(actor.position), excluded),
+        capability = shared_query(engine, ('flight_capability', id(actor),
+                                           point(actor.position) if _areas_limit_flight(engine) else None, excluded),
                                   lambda: _capability(engine, actor, excluded), refs=(actor,))
     speed, hover, suspended, disabled, cannot_ascend, wing_grant = capability
     if disabled:
@@ -70,6 +68,14 @@ def profile(engine, actor, *, excluding_conditions=()):
     # a zeroed Fly Speed (tests/test_auto67_gravity.py).
     hover |= bool(wing_grant and speed > 0 and effective > 0)
     return Profile(speed, hover, suspended, not cannot_ascend)
+
+
+def _areas_limit_flight(engine):
+    """Whether any standing area has an inside rule about flying, so the square matters."""
+    from .zones import typed_zones
+    return shared_query(engine, ('areas_limit_flight',), lambda: any(
+        (row.get('rule') or {}).get('no_fly_unless_hover') or (row.get('rule') or {}).get('flight_disabled')
+        for zone in typed_zones(engine) for row in zone.trigger_profile.get('inside') or []))
 
 
 def _capability(engine, actor, excluded):

@@ -32,18 +32,13 @@ def observe(engine):
 
 
 def signature(engine):
-    """Bind transient explanations to state, catalogue and control modes.
+    """The fight's own revision and who controls each seat: what the retained answers were worked out from.
 
-    CombatService retains these alongside its saved-state candidate cache. Direct
-    queries must also reject them after an in-memory state or catalogue edit.
+    Every change to a fight advances one of these counters (fight_host relies on the same rule).
     """
-    from .canonical import canonical_sha256
-    return canonical_sha256({
-        'state': engine.state.model_dump(mode='json'),
-        'catalogue': {source: action.model_dump(mode='json')
-                      for source, action in engine.action_catalog.items()},
-        'control_modes': getattr(engine, 'typed_control_modes', {}),
-    })
+    state = engine.state
+    return (state.state_version, state.event_sequence, state.roll_counter,
+            dict(getattr(engine, 'typed_control_modes', {})))
 
 
 def remember(engine, candidates, observations):
@@ -423,8 +418,8 @@ def query_targets(engine, actor_id, source_target_pairs):
     # Table state has already checked the complete candidate set to build the
     # active menu. Reuse that exact pass for object-target explanations instead
     # of deep-copying the engine and enumerating every ability a second time.
-    # The state/catalogue signature rejects this path after any recorded or
-    # in-memory change; standalone callers retain the isolated fallback below.
+    # The revision rejects this path after any change to the fight;
+    # standalone callers retain the isolated fallback below.
     frame = getattr(engine, '_cf_availability', None)
     sources = {source for source, _ in pairs}
     if (frame is not None and frame[1] == actor_id
@@ -487,8 +482,8 @@ def query_many(engine, actor_id, source_ids):
 
     Shared by the single-source API and Table's button explanations. Each source
     has its own rejection stage and result. No intent or player decision is
-    executed. Refusals are reused only when an observed candidate pass has the exact same state,
-    catalogue and control modes. Other callers still get an isolated fresh pass.
+    executed. Refusals are reused only when an observed candidate pass has the exact same revision
+    and control modes. Other callers still get an isolated fresh pass.
     """
     observations = {source: {} for source in source_ids}
     if not observations:

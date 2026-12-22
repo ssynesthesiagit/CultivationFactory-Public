@@ -184,10 +184,10 @@ def native_rows(engine, candidates):
 
 
 def search(engine, root, context, *, budget=None, exact_cache=None):
-    """Score a rotating, well-spread sample, then refine the best's neighbors.
+    """Score every known creature's square and a rotating, well-spread sample, then the best one's neighbours.
 
-    The sample is a ranking heuristic, not the legal choice set. On a miss,
-    enumerate the legal set.
+    The sample is a ranking heuristic, not the legal choice set: an area that
+    catches nothing from any of these squares is not worth using this turn.
     Scores use the ordinary controller unchanged; exhaustive choices remain
     available through cells() and explicit aims through exact().
 
@@ -197,10 +197,8 @@ def search(engine, root, context, *, budget=None, exact_cache=None):
     the option roots of every ability share declared pass-invariant perception
     instead of reopening it per root. Nothing survives the pass.
 
-    Optional deterministic work budget (see work_budget) bounds refinement AFTER
-    obtaining an admitted seed at a known creature/witness. It never bounds legal enumeration: if no
-    seed is admitted, retain the ordinary exhaustive fallback/impossibility
-    proof. None preserves the original ordering and results exactly.
+    Optional deterministic work budget (see work_budget) bounds the search after
+    the known creatures' squares; it never bounds the legal choices.
     """
     from .gate2_runtime_models import Position
     from .gate4_controller import LocalDeterministicController, _option_sets
@@ -224,8 +222,6 @@ def search(engine, root, context, *, budget=None, exact_cache=None):
     points = [Position(x=(i // len(levels)) % width,
                        y=i // (len(levels) * width), z=levels[i % len(levels)])
               for i in sorted(indices)]
-    points += [a.position for a in sorted(context.actors, key=lambda a: a.entity_id)[:8]]
-    points.append(Position.model_validate(root.metadata['placement_witness']))
     controller = LocalDeterministicController()
     from .gate4_controller import _deals_damage
     strike_available = any(_deals_damage(c) for c in context.legal_candidates)
@@ -261,15 +257,14 @@ def search(engine, root, context, *, budget=None, exact_cache=None):
         # and engine play placed the zone on different squares).
         return min(safe or scored, key=lambda item: (
             -item[0], item[2].destination.x, item[2].destination.y, item[2].destination.z))[2] if scored else None
-    def probe(point, row=None):
+    def probe(point):
         key = (point.x, point.y, point.z)
         if key in seen or not (0 <= point.x < width and 0 <= point.y < height):
             return
         seen.add(key)
-        if row is None:
-            if in_bounds is not None and not in_bounds(point):
-                return  # outside the printed range: no native aim can exist here
-            row = exact(engine, root, point, cache=exact_cache)
+        if in_bounds is not None and not in_bounds(point):
+            return  # outside the printed range: no native aim can exist here
+        row = exact(engine, root, point, cache=exact_cache)
         if row is None:
             return
         from .gate2_engine import ai_candidate_vetoed
@@ -288,12 +283,10 @@ def search(engine, root, context, *, budget=None, exact_cache=None):
     # reused by execution/the next decision. annotate() may already own the pass
     # for every root; candidate_pass joins it instead of reopening it.
     with observed(engine), candidate_pass(engine):
-        if budget is not None:
-            # Seed each legal root before refining any one root. These are
-            # already projected creatures, not hidden battlefield positions.
-            for point in [*(a.position for a in context.actors),
-                          Position.model_validate(root.metadata['placement_witness'])]:
-                probe(point)
+        # These are already projected creatures, not hidden battlefield positions.
+        for point in [*(a.position for a in context.actors),
+                      Position.model_validate(root.metadata['placement_witness'])]:
+            probe(point)
         for point in points:
             if scored and budget is not None and not budget.step():
                 break
@@ -306,11 +299,6 @@ def search(engine, root, context, *, budget=None, exact_cache=None):
                         break
                     if 0 <= best.x + dx < width and 0 <= best.y + dy < height:
                         probe(Position(x=best.x + dx, y=best.y + dy, z=best.z))
-        else:
-            for row in cells(engine, root):
-                probe(row.destination, row)
-                if scored:
-                    break  # First usable fallback; ranking need not find a global optimum.
     return best_row()
 
 
@@ -318,7 +306,7 @@ def annotate(engine, context, *, budget=None):
     """Attach previews, optionally bounding refinement; retain every legal root.
 
     Budget is transient, defaults to unbounded and never affects cells/exact.
-    Each root still obtains an admitted seed or the exhaustive miss proof.
+    Every root is still tried at each known creature's square.
     """
     candidates = []
     # Option roots of one ability ask identical exact-cell questions; share the
@@ -333,8 +321,7 @@ def annotate(engine, context, *, budget=None):
                 best = search(engine, root, context, budget=budget,
                               exact_cache=exact_cache)
                 if best is None:
-                    # A completed miss (or an ability-owned impossibility proof)
-                    # is not a usable preview. Retain authority for explicit
+                    # A miss is not a usable preview. Retain authority for explicit
                     # seats, while the local controller can distinguish AI
                     # admission.
                     candidates.append(root.model_copy(update={'metadata': {
