@@ -91,11 +91,11 @@ def _finalization_service_and_run(*, owner_resolutions=True):
         raise ReachedLiveExecution
 
     service._approved_candidate_for_finalization = stop_before_live
-    return service, run, response_plan
+    return service, run
 
 
-def test_exact_applied_owner_batch_reconstructs_reviewed_plan_before_live_execution():
-    service, run, _ = _finalization_service_and_run()
+def test_applied_owner_batch_reaches_live_execution():
+    service, run = _finalization_service_and_run()
 
     with pytest.raises(ReachedLiveExecution):
         service.finalize(run["run_id"])
@@ -103,7 +103,7 @@ def test_exact_applied_owner_batch_reconstructs_reviewed_plan_before_live_execut
 
 @pytest.mark.parametrize("state", ("PENDING", "LEGACY", "NON_LIST", "NON_DICT", "BINDING", "DUPLICATE", "EMPTY_APPLIED"))
 def test_invalid_owner_batch_fails_before_live_execution_without_mutation(state):
-    service, run, _ = _finalization_service_and_run()
+    service, run = _finalization_service_and_run()
     validation = run["validation"]
     original_rows = deepcopy(validation["owner_resolutions"])
     if state == "PENDING":
@@ -147,13 +147,3 @@ def test_invalid_owner_batch_fails_before_live_execution_without_mutation(state)
 
     assert exc.value.code == "CG1_OWNER_DECISION_AUTHORIZATION_INVALID"
     assert run == before
-
-
-def test_finalize_without_owner_resolutions_keeps_existing_hash_path():
-    service, run, response_plan = _finalization_service_and_run(owner_resolutions=False)
-    run["validation"]["plan_sha256"] = sha256_json(response_plan)
-    run["final_plan"]["plan_sha256"] = sha256_json(response_plan)
-    run["final_plan"]["final_plan_sha256"] = final_plan_sha256(run["final_plan"])
-
-    with pytest.raises(ReachedLiveExecution):
-        service.finalize(run["run_id"])

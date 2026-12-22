@@ -74,10 +74,6 @@ def seed(db, pid="00000000-0000-4000-8000-000000000001", state="temporary", run_
     diagnostic = root / "diagnostics/character_creation" / f"{digest[:32]}.jsonl"
     diagnostic.parent.mkdir(parents=True, exist_ok=True)
     diagnostic.write_text("{}\n")
-    review_name = "final-review." + hashlib.sha256(pid.encode()).hexdigest()
-    review = root / "factory_final_character/reviews" / f"{review_name}.json"
-    review.parent.mkdir(exist_ok=True)
-    review.write_text(json.dumps({"record_id": review_name, "binding": {"project_id": pid}}))
     return ProjectStore(db)
 
 

@@ -366,7 +366,7 @@ def test_server_materializes_evidence_bound_final_title_lock() -> None:
             "concept": "A resourceful survivor.",
         },
     }
-    service._materialize_descriptive_fields(run, plan, service.projects, phase="finalization")
+    service._materialize_descriptive_fields(run, plan, service.projects)
     by_field = {call["field"]: call for call in calls}
     assert by_field["character.identity.final_title"]["value"] == {
         "value": "Furnace-Bound Alchemist",

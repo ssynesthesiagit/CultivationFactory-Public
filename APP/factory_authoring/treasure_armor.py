@@ -1,6 +1,6 @@
-"""Treasure armour built by Item Book R1 Chapter 3.
+"""Treasure armour built by Treasury and Armory.
 
-Order (Chapter 3A): armour or shield profile -> Primary Material -> finished
+Order: armour or shield profile -> Primary Material -> finished
 grade (Refinement Bonus to AC, enhancement capacity) -> enhancements -> final
 entry.  The server sets the finished grade from what the treasure budget leaves
 after the signature weapon; only one treasure may sit at the Realm's signature

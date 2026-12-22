@@ -70,9 +70,9 @@ def test_exact_method_choice_blocks_without_route_then_materializes_server_autho
     execution.db = fresh_db
     execution.projects = ProjectStore(fresh_db)
     run = {"run_id": "cg1.run.method-access", "project_id": created["project_id"]}
-    receipt = execution._materialize_method_hard_lock(run, fresh_db, phase="scratch_compile")
+    receipt = execution._materialize_method_hard_lock(run, fresh_db)
     assert receipt["primary_method_id"] == "METHOD-002"
-    assert execution._materialize_method_hard_lock(run, fresh_db, phase="finalization") == receipt
+    assert execution._materialize_method_hard_lock(run, fresh_db) == receipt
     state = NonAspectAuthorityService(fresh_db).get_state(created["project_id"])
     assert state["primary_method_id"] == "METHOD-002"
     evidence = next(row for row in state["access_source_records"] if row["authority_type"] == "method_access")

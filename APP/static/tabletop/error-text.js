@@ -11,7 +11,6 @@ export const SHEET_NOT_INSTALLED_MESSAGE = "That character isn't installed here.
 export function sheetLoadMessage(error) {
   const code = error?.body?.error?.code || "";
   if (code === "COMBAT_CONTENT_NOT_READY") return SHEET_NOT_INSTALLED_MESSAGE;
-  if (code === "CHARACTER_OLDER_VERSION") return "That character was made with an older version. Choose another:";
   return `Could not load this character (${error?.message || "unknown error"}). Choose another:`;
 }
 

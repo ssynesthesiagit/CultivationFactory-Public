@@ -555,62 +555,6 @@
           <button id="guidedCancel" type="button" hidden>Cancel Build</button>
         </div>
       </section>
-      <section id="guidedManualLineageResolver" class="manual-lineage-resolver" aria-labelledby="guidedManualLineageHeading" hidden>
-        <div class="section-heading">
-          <div>
-            <h4 id="guidedManualLineageHeading">Where did they learn this Manual Lineage?</h4>
-            <p id="guidedManualLineageRequirement">This character needs one training source before it can be finalized.</p>
-          </div>
-          <span id="guidedManualLineageStatusPill" class="owner-status-pill">Choice required</span>
-        </div>
-        <div id="guidedManualLineageRoutes" class="manual-lineage-route-grid" role="list" aria-label="Manual Lineage resolution routes"></div>
-        <p id="guidedManualLineageStatus" class="friendly-status" role="status" aria-live="polite">Loading the choices…</p>
-        <form id="guidedManualLineageOwnerForm" class="manual-lineage-owner-form" hidden>
-          <div class="numbered-action">
-            <span class="step-number">1</span>
-            <div><h5>Describe the source</h5><p>Nothing is saved yet.</p></div>
-          </div>
-          <div class="sheet-field-grid">
-            <label>Confirmed by<input id="guidedManualLineageOwnerConfirmation" required maxlength="200" autocomplete="off" placeholder="Your name"></label>
-            <label>Display name<input id="guidedManualLineageDisplayName" required maxlength="300" autocomplete="off"></label>
-            <label class="span-2">Summary<textarea id="guidedManualLineageSummary" required maxlength="8000" rows="3"></textarea></label>
-            <label class="span-2">Full text<textarea id="guidedManualLineageSourceText" required maxlength="65536" rows="7"></textarea></label>
-            <label>Where it is written<input id="guidedManualLineageSourceAnchor" required maxlength="512" autocomplete="off"></label>
-            <label>How they gained access<input id="guidedManualLineageAccessMode" required maxlength="200" autocomplete="off" placeholder="Owner-confirmed study"></label>
-            <label class="span-2">Training types<select id="guidedManualLineageTrainingTypes" multiple size="3" required aria-describedby="guidedManualLineageTargetHelp"><option value="new_aspect">New Aspect</option><option value="known_aspect_talent">Known Aspect Talent</option><option value="recorded_art">Recorded Art</option></select></label>
-          </div>
-          <fieldset class="manual-lineage-target-picker" aria-describedby="guidedManualLineageTargetHelp">
-            <legend>What it teaches</legend>
-            <p id="guidedManualLineageTargetHelp" class="field-help">Search, then choose one or more from the list.</p>
-            <div class="manual-lineage-target-search">
-              <label for="guidedManualLineageTargetQuery">Search by name</label>
-              <input id="guidedManualLineageTargetQuery" type="search" maxlength="200" autocomplete="off" placeholder="Aspect, Talent or Art">
-              <button id="guidedManualLineageTargetSearch" type="button">Search</button>
-            </div>
-            <p id="guidedManualLineageTargetStatus" class="availability-note" role="status" aria-live="polite">Choose a training type first.</p>
-            <select id="guidedManualLineageTargetOptions" class="manual-lineage-target-options" multiple size="8" aria-label="Things this source can teach"></select>
-          </fieldset>
-          <div class="button-row">
-            <button id="guidedManualLineagePrepare" class="primary-action" type="submit">Continue to review</button>
-          </div>
-        </form>
-        <section id="guidedManualLineagePreview" class="manual-lineage-preview" aria-labelledby="guidedManualLineagePreviewHeading" hidden>
-          <div class="numbered-action">
-            <span class="step-number">2</span>
-            <div><h5 id="guidedManualLineagePreviewHeading">Review and approve</h5><p>Read it once more before you approve.</p></div>
-          </div>
-          <div id="guidedManualLineagePreviewFields" class="manual-lineage-preview-fields"></div>
-          <label class="manual-lineage-confirmation"><input id="guidedManualLineageApprovalConfirm" type="checkbox"> I read this source and approve it.</label>
-          <div class="button-row">
-            <button id="guidedManualLineageApprove" class="primary-action" type="button" disabled>Approve source</button>
-          </div>
-          <p id="guidedManualLineagePostApproval" class="friendly-status success" role="status" hidden>Source approved. Build the character once more, then finalize it.</p>
-          <details id="guidedManualLineageAdvanced" class="owner-advanced-disclosure">
-            <summary><span>Advanced: approval record</span></summary>
-            <pre id="guidedManualLineageAdvancedDetails"></pre>
-          </details>
-        </section>
-      </section>
       <details id="ownerSheetPreviewSection" class="owner-advanced-disclosure owner-review-section">
         <summary><span>Full sheet preview</span><small id="ownerSheetPreviewSummary">The sheet as it will be saved</small></summary>
         <div class="section-heading"><div><h4 id="ownerSheetPreviewHeading">Character sheet</h4><p class="field-help" id="ownerSheetStateLabel">Preview</p><p id="ownerSheetPreviewIntro">This is a preview until you finalize.</p></div><span id="ownerSheetState" class="owner-status-pill">Not built yet</span></div>
@@ -1216,49 +1160,6 @@
     </section>
     <section id="ownerWorkflowPanel" class="owner-workflow-panel" aria-labelledby="ownerWorkflowHeading">
       <div class="owner-workflow-heading"><div><h3 id="ownerWorkflowHeading">Save or export this character</h3><p>Create backups or specialist packages when you need them.</p></div></div>
-      <section id="finalCharacterReviewPanel" class="final-character-review-panel" aria-labelledby="finalCharacterReviewHeading" hidden>
-        <div class="final-character-review-heading">
-          <div>
-            <h3 id="finalCharacterReviewHeading">Final Character review</h3>
-            <p>Check the finished character, approve it, then save it. Nothing changes until the last step.</p>
-          </div>
-          <span id="finalCharacterReviewStatus" class="final-character-review-status" role="status" aria-live="polite">Checking…</span>
-        </div>
-        <div id="finalCharacterReviewPreview" class="final-character-review-preview" aria-live="polite"></div>
-        <div class="final-character-review-stages" aria-label="Final Character review stages">
-          <section class="final-character-review-stage" data-final-review-stage="challenge" aria-labelledby="finalCharacterReviewChallengeHeading">
-            <div class="step-number" aria-hidden="true">1</div>
-            <div>
-              <h4 id="finalCharacterReviewChallengeHeading">Start the review</h4>
-              <p>You then have five minutes to approve.</p>
-              <button id="finalCharacterReviewIssueChallenge" type="button" disabled>Start review</button>
-              <p id="finalCharacterReviewChallengeStatus" class="friendly-status" role="status" aria-live="polite"></p>
-            </div>
-          </section>
-          <section id="finalCharacterReviewApprovalStage" class="final-character-review-stage" data-final-review-stage="approve" aria-labelledby="finalCharacterReviewApprovalHeading" hidden>
-            <div class="step-number" aria-hidden="true">2</div>
-            <div>
-              <h4 id="finalCharacterReviewApprovalHeading">Approve</h4>
-              <label class="final-character-review-checkbox" for="finalCharacterReviewApprovalConfirm"><input id="finalCharacterReviewApprovalConfirm" type="checkbox" disabled> I have checked this character.</label>
-              <button id="finalCharacterReviewApprove" class="primary-action" type="button" disabled>Approve</button>
-              <p id="finalCharacterReviewApprovalStatus" class="friendly-status" role="status" aria-live="polite"></p>
-            </div>
-          </section>
-          <section id="finalCharacterReviewMaterializeStage" class="final-character-review-stage" data-final-review-stage="materialize" aria-labelledby="finalCharacterReviewMaterializeHeading" hidden>
-            <div class="step-number" aria-hidden="true">3</div>
-            <div>
-              <h4 id="finalCharacterReviewMaterializeHeading">Save</h4>
-              <label class="final-character-review-checkbox" for="finalCharacterReviewMaterializeConfirm"><input id="finalCharacterReviewMaterializeConfirm" type="checkbox" disabled> Save this approved character.</label>
-              <button id="finalCharacterReviewMaterialize" class="primary-action" type="button" disabled>Save final character</button>
-              <p id="finalCharacterReviewMaterializeStatus" class="friendly-status" role="status" aria-live="polite"></p>
-            </div>
-          </section>
-        </div>
-        <details id="finalCharacterReviewAdvanced" class="owner-advanced-disclosure final-character-review-advanced" hidden>
-          <summary><span>Advanced: review record</span></summary>
-          <pre id="finalCharacterReviewTechnical"></pre>
-        </details>
-      </section>
       <details id="advancedExports" class="advanced-exports">
         <summary>Advanced exports</summary>
         <p>Prepare a file, then choose where to save it.</p>

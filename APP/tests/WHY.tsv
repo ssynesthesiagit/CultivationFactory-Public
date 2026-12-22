@@ -134,9 +134,6 @@ APP/tests/test_fight_start_once.py	fight opening turn starts once each fighter b
 APP/tests/test_fight_stream.py	saved actions publish to subscribers once in order	APP/combat/fight_stream.py:subscribe
 APP/tests/test_fight_summary.py	end fight summary counts journal after reload honestly	APP/combat/fight_summary.py:build_summary
 APP/tests/test_fight_worker_lifecycle.py	fights keep being served when worker busy, loses reply or hangs	APP/app/fight_worker.py:serve
-APP/tests/test_final_character_workflow.py	final character preview approval materialization and GM export work	APP/factory_authoring/final_character_workflow.py:preview_current_triplet
-APP/tests/test_final_compiler_v2.py	Bible character rules: immortal realm, CP minimum, level 1 bonus	APP/authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md:46
-APP/tests/test_final_immortal_art_translation.py	controller immortal arts translate to executable compiler rows	APP/factory_authoring/constructed_immortal_arts.py:translate_constructed_immortal_arts
 APP/tests/test_finalsafe1_restore_scope.py	failed finalize retry succeeds; second finalize is idempotent	APP/character_creation/service.py:finalize
 APP/tests/test_flanking.py	flanking grants advantage only with eligible melee reach allies	APP/authority/bible/01_cultivators_handbook/11_combat_and_cultivation_actions.md:135
 APP/tests/test_flightsight.py	flight descent and sight lines use real height	APP/combat/flight.py:reachable
@@ -332,7 +329,7 @@ APP/tests/test_reference_not_imported.py	Retired add-ons in reference never load
 APP/tests/test_region_wall_rendering_node.py	Walls, fog and board visuals render correctly on table	APP/static/tabletop/fog_polygon.js:visibilityPolygons
 APP/tests/test_restore_data_never_loses_live_data.py	Interrupted character publication never loses live database or files	APP/character_creation/finalization.py:finish
 APP/tests/test_retired_maps.py	Retired maps unpickable for new fights; sealed fights still load	APP/combat/tabletop.py:TabletopMapStore
-APP/tests/test_reviewed_command4_overlay.py	Reviewed Command 4 overlay validates before production character release	APP/character_creation/production_release.py:compile
+APP/tests/test_reviewed_command4_overlay.py	Production compile builds the workspace once before Command 5, which projects its executable action surface	APP/character_creation/production_release.py:compile
 APP/tests/test_review_sw-chains.py	Printed Chains corrections resolve in isolated fights	APP/authority/bible/02_aspects_of_the_dao/13_chains.md:96
 APP/tests/test_review_sw-death.py	Death, Destruction and Disease abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/16_death.md:93
 APP/tests/test_review_sw-dreams.py	Dreams, Drunken Style and Dual Wielding abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:102
@@ -388,7 +385,7 @@ APP/tests/test_stage1_insight_window.py	insight choices vary and every fitting c
 APP/tests/test_stage2_immortal_art_count_ceiling.py	immortal art count ceiling by cultivation tier	APP/stage2/service.py:_completion_blockers
 APP/tests/test_starting_kit_citation_identity.py	citation-only data edits preserve starting kit identity	APP/character_creation/constructed_arts/records.py:construct_starting_kit
 APP/tests/test_starting_kits.py	printed background and path kits resolve correctly	APP/factory_authoring/starting_kits.py:resolve_starting_kit
-APP/tests/test_starting_kit_stage2_route.py	starting kit survives Stage 2 final projection	APP/factory_authoring/final_character_materializer.py:_project_background_equipment_for_compiler
+APP/tests/test_starting_kit_stage2_route.py	starting kit record and weapon coverage survive Stage 2	APP/character_creation/constructed_arts/records.py:build_starting_kit_record
 APP/tests/test_starting_loadout.py	starting weapons usable and carried correctly at table	APP/combat/carry.py:occupancy
 APP/tests/test_starting_proficiency_choice_contract.py	starting proficiency choices sealed and materialized server-side	APP/character_creation/service.py:_materialize_starting_proficiency_choices
 APP/tests/test_starting_proficiency_projection.py	proficiency lock projects to ledger and sheet	APP/projector/v3_bridge.py:_project_starting_proficiency_skills

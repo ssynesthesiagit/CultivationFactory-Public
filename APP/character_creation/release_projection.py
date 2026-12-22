@@ -171,7 +171,6 @@ def _evidence(
         "reason_code": None if source else NOT_COMPILER_BACKED_CODE,
         "reason": None if source else "No exact active compiler-corpus excerpt proves this canonical option.",
         "corpus_sha256": corpus["corpus_sha256"],
-        "compiler_sha256": corpus["compiler_sha256"],
     }
     if source:
         item.update(source)

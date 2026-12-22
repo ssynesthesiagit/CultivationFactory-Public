@@ -24,8 +24,6 @@ from tests.command4_provider_fixture_support import synthetic_field_domains, wit
 
 PROJECT_ID = "project.reviewed-overlay"
 PROJECT_REVISION = 7
-_SCOPE = "Command 4 action-authoring execution surface only; no global combat readiness claim."
-_OMIT_COMMAND4_RECEIPT = object()
 
 
 def _refresh_checksums(root: Path) -> None:
@@ -139,52 +137,9 @@ def _overlay_fixture(
     }
     validated = authoring._validate_response(prepared, response)
     surface = authoring._surface(prepared, validated, response_sha256)
-    workspace_sha256 = prepared["source_workspace_sha256"]
-
     overlay = tmp_path / "overlay"
     shutil.copytree(base, overlay)
-    request_sha256 = prepared["request_sha256"]
     (overlay / "Command_4/Complete_Action_Surface.json").write_text(canonical_json(surface), encoding="utf-8")
-    (overlay / "Command_4/Provider_Action_Authoring_Audit.json").write_text(
-        canonical_json({
-            "execution_authority": True,
-            "global_combat_readiness": False,
-            "provider_id": "local",
-            "purpose": "factory_command4_action_authoring",
-            "request_sha256": request_sha256,
-            "response_sha256": response_sha256,
-            "schema": "TianxiaFoundry.Command4ProviderAudit.v1",
-            "source_workspace_sha256": workspace_sha256,
-        }),
-        encoding="utf-8",
-    )
-    (overlay / "Validation").mkdir()
-    (overlay / "Validation/Command4_Provider.validation.json").write_text(
-        canonical_json({
-            "execution_authority": True,
-            "request_sha256": request_sha256,
-            "response_sha256": response_sha256,
-            "schema": "TianxiaFoundry.Command4ProviderAuthoringEvidence.v1",
-            "valid": True,
-        }),
-        encoding="utf-8",
-    )
-    overlay_id = sha256_json({
-        "request_sha256": request_sha256,
-        "response_sha256": response_sha256,
-        "source_workspace_sha256": workspace_sha256,
-    })
-    (overlay / "Command4_Provider_Overlay_Manifest.json").write_text(
-        canonical_json({
-            "overlay_id": overlay_id,
-            "request_sha256": request_sha256,
-            "response_sha256": response_sha256,
-            "schema": "TianxiaFoundry.Command4ProviderOverlayManifest.v1",
-            "scope": _SCOPE,
-            "source_workspace_sha256": workspace_sha256,
-        }),
-        encoding="utf-8",
-    )
     _refresh_checksums(overlay)
     return base, overlay, surface
 
@@ -193,104 +148,24 @@ def _service() -> CharacterGMCommand5Profile:
     return object.__new__(CharacterGMCommand5Profile)
 
 
-def _deterministic_overlay_fixture(tmp_path: Path) -> tuple[Path, Path]:
-    base, _unused_overlay, _surface = _overlay_fixture(tmp_path)
+def test_materialize_deterministic_writes_a_closed_world_overlay(tmp_path: Path) -> None:
+    base, _overlay, _surface = _overlay_fixture(tmp_path)
     result = Command4ProviderAuthoring(workspace_root=base).materialize_deterministic(
         PROJECT_ID,
         tmp_path / "deterministic-output",
     )
-    return base, Path(result["overlay_path"])
-
-
-def _validate_fixture_overlay(service: CharacterGMCommand5Profile, base: Path, overlay: Path) -> tuple[Path, dict]:
-    manifest = json.loads((base / "Workspace_Manifest.json").read_text(encoding="utf-8"))
-    return service._validate_reviewed_overlay(
-        PROJECT_ID,
-        project={"revision": PROJECT_REVISION},
-        workspace_status={"workspace_sha256": _tree_hash(base)},
-        base_workspace=base,
-        base_manifest=manifest,
-        reviewed_overlay_root=overlay,
-    )
-
-
-def _rebind_overlay_request(overlay: Path, request_sha256: str, *, deterministic: bool) -> None:
-    manifest_path = overlay / "Command4_Provider_Overlay_Manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    response_sha256 = manifest["response_sha256"]
-    source_workspace_sha256 = manifest["source_workspace_sha256"]
-    identity = {
-        "source_workspace_sha256": source_workspace_sha256,
-        "request_sha256": request_sha256,
-        "response_sha256": response_sha256,
-    }
-    if deterministic:
-        identity["resolution_mode"] = "deterministic_closed_world"
-    manifest["request_sha256"] = request_sha256
-    manifest["overlay_id"] = sha256_json(identity)
-    manifest_path.write_text(canonical_json(manifest), encoding="utf-8")
-    for relative in (
-        "Command_4/Provider_Action_Authoring_Audit.json",
-        "Validation/Command4_Provider.validation.json",
-    ):
-        path = overlay / relative
-        value = json.loads(path.read_text(encoding="utf-8"))
-        value["request_sha256"] = request_sha256
-        path.write_text(canonical_json(value), encoding="utf-8")
-    surface_path = overlay / "Command_4/Complete_Action_Surface.json"
-    surface = json.loads(surface_path.read_text(encoding="utf-8"))
-    surface["request_sha256"] = request_sha256
-    surface["provenance"]["request_sha256"] = request_sha256
-    surface_path.write_text(canonical_json(surface), encoding="utf-8")
-    _refresh_checksums(overlay)
-
-
-def test_reviewed_overlay_consumes_materialize_deterministic_output(tmp_path: Path) -> None:
-    base, overlay = _deterministic_overlay_fixture(tmp_path)
-    result_root, receipt = _validate_fixture_overlay(_service(), base, overlay)
-    assert result_root == overlay.resolve()
-    assert receipt["provider_id"] == "server_deterministic"
-    assert receipt["record_count"] == 11
+    overlay = Path(result["overlay_path"])
     manifest = json.loads((overlay / "Command4_Provider_Overlay_Manifest.json").read_text(encoding="utf-8"))
     assert manifest["overlay_id"] == overlay.name
     assert manifest["resolution_mode"] == "deterministic_closed_world"
-
-
-def test_reviewed_overlay_accepts_exact_rederived_legacy_provider_request(tmp_path: Path) -> None:
-    base, overlay, _surface = _overlay_fixture(tmp_path)
-    prepared = Command4ProviderAuthoring(workspace_root=base).prepare(PROJECT_ID)
-    legacy_request = prepared["legacy_provider_request_sha256"]
-    assert legacy_request != prepared["request_sha256"]
-    assert "legacy_provider_request_sha256" not in prepared["prompt_text"]
-    assert "legacy_provider_request_sha256" not in canonical_json(prepared["response_schema"])
-    _rebind_overlay_request(overlay, legacy_request, deterministic=False)
-    _result_root, receipt = _validate_fixture_overlay(_service(), base, overlay)
-    assert receipt["request_sha256"] == legacy_request
-
-
-def test_reviewed_overlay_accepts_exact_surface_and_preserves_mid_ledger_procedure(tmp_path: Path) -> None:
-    base, overlay, surface = _overlay_fixture(tmp_path)
-    service = _service()
-    manifest = json.loads((base / "Workspace_Manifest.json").read_text(encoding="utf-8"))
-    result_root, provenance = service._validate_reviewed_overlay(
-        PROJECT_ID,
-        project={"revision": PROJECT_REVISION},
-        workspace_status={"workspace_sha256": _tree_hash(base)},
-        base_workspace=base,
-        base_manifest=manifest,
-        reviewed_overlay_root=overlay,
-    )
-    assert result_root == overlay.resolve()
-    assert provenance["record_count"] == 11
-    assert provenance["action_count"] == 10
-    assert provenance["procedure_count"] == 1
-    assert provenance["overlay_id"] == json.loads((overlay / "Command4_Provider_Overlay_Manifest.json").read_text())["overlay_id"]
-    assert json.loads((overlay / "Command_4/Complete_Action_Surface.json").read_text()) == surface
+    surface = json.loads((overlay / "Command_4/Complete_Action_Surface.json").read_text(encoding="utf-8"))
+    assert len(surface["actions"]) == 10
+    assert len(surface["procedures"]) == 1
 
 
 def _state_validation_service(
     tmp_path: Path, *, gm_export: object, gm_classification: str = "OWNER_RATIFIED_GM_AUTHORING",
-) -> tuple[CharacterGMCommand5Profile, Path]:
+) -> CharacterGMCommand5Profile:
     base = tmp_path / "state-base"
     (base / "Command_4").mkdir(parents=True)
     manifest = {
@@ -321,10 +196,6 @@ def _state_validation_service(
     (base / "Validation").mkdir()
     (base / "Validation/C2B2_Workspace.validation.json").write_text(canonical_json({"valid": True}), encoding="utf-8")
     _refresh_checksums(base)
-    verified = tmp_path / "verified-overlay"
-    shutil.copytree(base, verified)
-    input_overlay = tmp_path / "input-overlay"
-    shutil.copytree(base, input_overlay)
 
     sheet_response = {
         "owner_character_sheet": {},
@@ -345,19 +216,13 @@ def _state_validation_service(
         base,
         manifest,
     )
-    service._validate_reviewed_overlay = lambda *_args, **_kwargs: (
-        verified,
-        {"overlay_id": "a" * 64},
-    )
-    service._test_base_root = base
-    service._test_verified_root = verified
-    return service, input_overlay
+    return service
 
 
 def test_provisional_gm_guidance_does_not_block_the_command4_profile(tmp_path: Path) -> None:
     """Owner ruling 2026-09-13: a build that passes the inner gates is not held for GM authoring."""
     legacy_export = {"available": False, "blockers": ["pending"]}
-    service, _overlay = _state_validation_service(
+    service = _state_validation_service(
         tmp_path, gm_export=legacy_export, gm_classification="PROVISIONAL_GM_GUIDANCE",
     )
     result = service.validate_command4(PROJECT_ID)
@@ -366,7 +231,7 @@ def test_provisional_gm_guidance_does_not_block_the_command4_profile(tmp_path: P
     assert result["gm_guidance_status"] == "PROVISIONAL"
     assert result["gm_export_available"] is False
     # Ratified guidance keeps its own status; nothing else changes.
-    service, _overlay = _state_validation_service(tmp_path / "ratified", gm_export=legacy_export)
+    service = _state_validation_service(tmp_path / "ratified", gm_export=legacy_export)
     assert service.validate_command4(PROJECT_ID)["gm_guidance_status"] == "OWNER_RATIFIED"
 
 
@@ -374,38 +239,31 @@ def _production_compile_harness(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     *,
-    command4_receipt: object,
-    default_authoring_receipt: object | None = None,
-) -> tuple[CharacterProductionReleaseAdapter, dict[str, object], object]:
+    authoring_receipt: dict,
+) -> tuple[CharacterProductionReleaseAdapter, dict[str, object]]:
     calls: dict[str, object] = {"command5": 0, "command6": 0, "factory_build": 0, "events": []}
-    overlay = tmp_path / "reviewed-overlay"
-    overlay.mkdir(parents=True)
     package = tmp_path / "portable.zip"
     package.write_bytes(b"portable-package")
     workspace = tmp_path / "command5-workspace"
     workspace.mkdir()
-    command5_receipt = command4_receipt
 
     class FakeProfile:
         def __init__(self, _db: object, *, factory_root: Path):
             calls["factory_root"] = factory_root
 
         def validate_command4(self, *_args: object, **_kwargs: object) -> dict:
-            raise AssertionError("explicit production compile must not prevalidate Command 4")
+            raise AssertionError("production compile must not prevalidate Command 4")
 
         def command5(self, project_id: str, **kwargs: object) -> dict:
             calls["command5"] = int(calls["command5"]) + 1
             calls["events"].append("command5")
-            calls["command5_overlay"] = kwargs.get("reviewed_overlay_root")
-            command5 = {
+            return {
                 "project_id": project_id,
                 "workspace": str(workspace),
                 "candidate_sha256": "c" * 64,
                 "gm_model_sha256": "m" * 64,
+                "character_gm_command4": {"valid": True, "source": "command5"},
             }
-            if command5_receipt is not _OMIT_COMMAND4_RECEIPT:
-                command5["character_gm_command4"] = command5_receipt
-            return command5
 
     class FakeFactoryAuthoring:
         def __init__(self, _db: object):
@@ -414,9 +272,7 @@ def _production_compile_harness(
         def build(self, _project_id: str) -> dict:
             calls["factory_build"] = int(calls["factory_build"]) + 1
             calls["events"].append("factory_build")
-            if default_authoring_receipt is None:
-                raise AssertionError("explicit production compile must not build the sealed base")
-            return default_authoring_receipt
+            return authoring_receipt
 
     class FakeVerifier:
         def __init__(self, *_args: object, **_kwargs: object):
@@ -428,17 +284,9 @@ def _production_compile_harness(
                 "portable_character_zip": str(package),
             }
 
-    class FakeSheet:
-        def __init__(self, _db: object):
-            pass
-
-        def sheet(self, _project_id: str) -> dict:
-            return {}
-
     monkeypatch.setattr(production_release_module, "CharacterGMCommand5Profile", FakeProfile)
     monkeypatch.setattr(production_release_module, "FactoryAuthoringWorkspaceService", FakeFactoryAuthoring)
     monkeypatch.setattr(production_release_module, "ProjectionVerifier", FakeVerifier)
-    monkeypatch.setattr(production_release_module, "CharacterSheetService", FakeSheet)
 
     adapter = object.__new__(CharacterProductionReleaseAdapter)
     adapter.db = SimpleNamespace(settings=SimpleNamespace(root_dir=tmp_path))
@@ -452,47 +300,17 @@ def _production_compile_harness(
         }
     )
     adapter.readiness = lambda: {"ready": True, "factory": {"factory_root": str(tmp_path / "factory-root")}}
-    adapter._command5_model_proof = lambda _command5: {}
-    adapter._package_model_proof = lambda _package: {}
-    adapter._clean_import_proof = lambda *_args, **_kwargs: {
-        "first": {},
-        "second": {},
-        "character_sheet": {},
-        "gm_model": {},
-        "combat": {},
-    }
-    return adapter, calls, overlay
-
-
-def test_production_explicit_overlay_skips_build_and_derives_command5_receipt(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    command4_receipt = {"valid": True, "reviewed_command4_overlay": {"overlay_id": "a" * 64}, "nested": {"values": ["sealed"]}}
-    adapter, calls, overlay = _production_compile_harness(tmp_path, monkeypatch, command4_receipt=command4_receipt)
-    result = adapter.compile("project.reviewed-overlay", output_root=tmp_path / "release", reviewed_overlay_root=overlay)
-    assert calls["command5"] == 1
-    assert calls["command6"] == 1
-    assert calls["command5_overlay"] == overlay
-    assert result["factory_authoring"] == command4_receipt
-    assert result["factory_authoring"] is not command4_receipt
-    result["factory_authoring"]["nested"]["values"].append("release-only")
-    assert command4_receipt["nested"]["values"] == ["sealed"]
+    return adapter, calls
 
 
 def test_production_default_path_builds_once_before_command5_and_uses_exact_receipt(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     default_receipt = {"valid": True, "source": "factory-authoring", "nested": {"values": ["sealed"]}}
-    adapter, calls, overlay = _production_compile_harness(
-        tmp_path,
-        monkeypatch,
-        command4_receipt={"valid": True, "source": "command5"},
-        default_authoring_receipt=default_receipt,
-    )
+    adapter, calls = _production_compile_harness(tmp_path, monkeypatch, authoring_receipt=default_receipt)
     result = adapter.compile("project.reviewed-overlay", output_root=tmp_path / "release")
     assert calls["events"] == ["factory_build", "command5"]
     assert calls["factory_build"] == 1
     assert calls["command5"] == 1
-    assert calls["command5_overlay"] is None
-    assert result["factory_authoring"] == default_receipt
     assert result["factory_authoring"] is default_receipt
-    assert overlay.is_dir()
 
 
 def test_command5_projects_reviewed_surface_and_all_r2k_sidecars(tmp_path: Path) -> None:
@@ -569,22 +387,15 @@ def test_command5_projects_reviewed_surface_and_all_r2k_sidecars(tmp_path: Path)
     )
     required_sidecars = {
         "Character_Master_Ledger.json", "Tianxia_GM_Character_Model_v1.json", "Tianxia_GM_Character_View_Model_v2.json",
-        "Equipment_Ledger.json", "Equipment_Ledger_Legacy.json", "Selected_Item_GM_Projection.json", "Item_Execution_Coverage.json",
-        "Selected_Rule_Execution_Coverage.json", "Feature_Coverage_Manifest.json", "Path_Feature_Coverage.json", "Subpath_Feature_Coverage.json",
-        "Insight_Execution_Coverage.json", "Companion_Execution_Coverage.json", "Source_CL_and_Realm_Suppression.json", "Modifier_Ledger.json",
-        "Procedure_Ledger.json", "Passive_Statistic_Ledger.json", "Permission_Record_Ledger.json", "Complete_Action_Surface.json",
-        "State_Effect_Registry.json", "Leveling_Ledger.json", "Rules_Selection_Packets.json", "GM_Screen_Display_Rows.json",
-        "GM_Screen_Projection_Rows.json", "Semantic_Validation_Report.json", "Signature_Loadout.json",
+        "Equipment_Ledger.json", "Feature_Coverage_Manifest.json",
+        "Insight_Execution_Coverage.json", "Companion_Execution_Coverage.json", "Source_CL_and_Realm_Suppression.json",
+        "Complete_Action_Surface.json", "State_Effect_Registry.json", "Leveling_Ledger.json", "Rules_Selection_Packets.json", "GM_Screen_Display_Rows.json",
+        "Semantic_Validation_Report.json", "Signature_Loadout.json",
     }
     assert required_sidecars <= set(surfaces)
     assert len(surfaces["Complete_Action_Surface.json"]["actions"]) == len(action_surface["actions"])
     assert "Composite_Playbook.json" not in surfaces
     assert len(surfaces["Signature_Loadout.json"]["actions"]) == 10
-    assert set(surfaces["GM_Screen_Tab_Expectation_Manifest.json"]["expected_counts"]) == {
-        "level_rows", "aspects", "talents", "actions", "training_sources", "forged_techniques",
-        "preserved_forged_expressions", "emergency_technique_seeds", "recorded_arts", "immortal_arts", "equipment", "states",
-    }
-    assert surfaces["GM_Screen_Tab_Expectation_Manifest.json"]["expected_counts"]["equipment"] == 0
     semantic = surfaces["Semantic_Validation_Report.json"]
     assert semantic["schema"] == "HF05ZVK-R1F.SemanticValidationReport.v1"
     assert semantic["verdict"] == "PASS_HF05ZVK_R1F_SEMANTIC_VALIDATION"

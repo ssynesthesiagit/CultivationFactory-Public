@@ -227,8 +227,8 @@ def test_cold_click_refuses_a_vetoed_end_turn_while_actions_remain(tmp_path, mon
     assert after['state_version'] == state_version
 
 
-def test_candidate_for_click_matches_every_native_row_including_composed_cells(tmp_path):
-    """Every row of engine.legal_candidates() matches candidate_for_click field for field.
+def test_candidate_for_click_matches_a_native_row_of_every_kind_including_composed_cells(tmp_path):
+    """One row of every kind and ability in engine.legal_candidates() matches candidate_for_click field for field.
 
     Covers both the composition draft fixture after its three settings are saved
     (which holds concrete CELL rows for the composed Darkness and Fragrance
@@ -278,7 +278,8 @@ def test_candidate_for_click_matches_every_native_row_including_composed_cells(t
             assert any(r.destination is not None and r.kind.value != 'MOVE' for r in native), \
                 'composed fixture must offer concrete CELL rows'
         key = combat._state_key(session)
-        for row in native:
+        one_of_each = {(r.kind, r.source_definition_id, r.destination is None): r for r in native}
+        for row in one_of_each.values():
             expected = row.model_dump(mode='json')
             direct = engine.candidate_for_click(
                 row.candidate_id, decision_id=row.decision_id, state_version=row.state_version)

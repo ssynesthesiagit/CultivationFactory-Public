@@ -323,7 +323,6 @@ class Stage1ClipboardService:
         """Freeze the same proved package targets the Stage 2 reducer uses."""
         result: dict[str, dict[str, str]] = {}
         with self.db.connection() as conn:
-            self.projects.project_lock_proof(conn, project_id)
             for record in records:
                 projected = self.projects._resolve_project_locked_background_after_proof(
                     conn, project_id, record["record_id"],

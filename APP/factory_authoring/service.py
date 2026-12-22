@@ -134,29 +134,13 @@ class FactoryAuthoringWorkspaceService:
         *,
         principal_provider: PrincipalProvider | None = None,
         integrity: IntegrityService | None = None,
-        final_character_workflow: Any | None = None,
     ):
         self.db = db
         self.principal_provider = principal_provider or ProcessPrincipalProvider()
         self.integrity = integrity or IntegrityService.for_database(db)
-        self.projects = ProjectStore(
-            db,
-            principal_provider=self.principal_provider,
-            integrity=self.integrity,
-        )
+        self.projects = ProjectStore(db, integrity=self.integrity)
         self.projections = ProjectionService(db)
         self.sheets = CharacterSheetService(db)
-        if final_character_workflow is None:
-            # Keep this import lazy: the workflow imports the authoring
-            # controllers, which in turn refer back to this service module.
-            from factory_authoring.final_character_workflow import FinalCharacterWorkflowService
-
-            final_character_workflow = FinalCharacterWorkflowService(
-                db,
-                principal_provider=self.principal_provider,
-                integrity=self.integrity,
-            )
-        self.final_character_workflow = final_character_workflow
 
     @property
     def _contracts_dir(self) -> Path:
@@ -1943,7 +1927,6 @@ class FactoryAuthoringWorkspaceService:
             action_cards,
             project_id=project["project_id"],
             project_revision=project["revision"],
-            projection_provenance=projection_artifacts["Projection_Provenance_Map.json"],
             native_authority_root=self.db.settings.root_dir,
             _authenticated_constructed_immortal_sources=authenticated_immortal_sources,
             acquisition_packets=packets["packets"],
@@ -2334,47 +2317,6 @@ class FactoryAuthoringWorkspaceService:
                 })
         root.mkdir(parents=True,exist_ok=True); pointer_tmp=root/"current.json.tmp"; _write_json(pointer_tmp,{**pointer,"workspace_path":stored_data_path(pointer["workspace_path"],self.db.settings.data_dir)}); pointer_tmp.replace(self._pointer(project_id))
         return {**pointer,"artifact_hashes":file_hashes,"readiness":workspace_profile["semantics"],"legacy_boundaries":workspace_profile["legacy_boundaries"]}
-
-    def author_command4(self, project_id: str, provider: Any) -> dict[str, Any]:
-        """Explicitly invoke bounded Command 4 provider authoring.
-
-        The output root is deliberately server-owned beneath the configured
-        logs directory; callers cannot redirect provider evidence or overlays
-        to an arbitrary filesystem path.  Workspace construction remains a
-        separate explicit operation and never calls this method implicitly.
-        """
-
-        from factory_authoring.command4_provider import Command4ProviderAuthoring
-
-        output_root = (self.db.settings.logs_dir / "factory_command4_authoring").resolve()
-        result = Command4ProviderAuthoring(workspace_service=self).author(project_id, provider, output_root)
-        if isinstance(result, Mapping) and result.get("valid") is True:
-            workflow = getattr(self, "final_character_workflow", None)
-            if workflow is not None:
-                receipt = workflow.record_action_workspace(project_id, result)
-                if receipt is not None:
-                    return {**result, "final_character_component": receipt}
-        return result
-
-    def author_composite_controller(self, project_id: str, provider: Any) -> dict[str, Any]:
-        """Explicitly invoke the provider-free-prepared local controller target.
-
-        Workspace construction and Command 5 remain separate operations; this
-        method is the only service entry point that can request the future
-        ``composite_controller`` provider proposal.
-        """
-
-        from factory_authoring.composite_controller import CompositeControllerAuthoring
-
-        output_root = (self.db.settings.logs_dir / "factory_composite_controller").resolve()
-        result = CompositeControllerAuthoring(workspace_service=self).author(project_id, provider, output_root)
-        if isinstance(result, Mapping) and result.get("valid") is True:
-            workflow = getattr(self, "final_character_workflow", None)
-            if workflow is not None:
-                receipt = workflow.record_composite_controller(project_id, result)
-                if receipt is not None:
-                    return {**result, "final_character_component": receipt}
-        return result
 
     def status(self, project_id: str) -> dict[str, Any]:
         pointer=self._pointer(project_id)

@@ -39,8 +39,9 @@ _HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 _ABILITY_CODES = frozenset({"STR", "DEX", "CON", "INT", "WIS", "CHA"})
 _REALMS = ("Nascent Soul", "Immortal", "Earth Immortal", "Heaven Immortal", "True Immortal")
 _REALM_ALIASES = {"True Immortality": "Immortal"}
-# Core Rules Reference v0.2C §17.6 and opening rules Step 7 print one Mandate
-# Threshold per tier (Nascent Soul 3, Immortal 6, ...).  In the text that
+# The Bible's 07_immortal_arts_and_mythic/01_immortal_art_construction.md, Step 7
+# "Default thresholds", prints one Mandate Threshold per tier (Nascent Soul 3,
+# Immortal 6, ...).  In the text that
 # number is a per-Art Mandate Complexity budget (Heaven Pressure applies above
 # it; see ``construct_immortal_art``).  The owner ruling of 2026-09-11 applies
 # the same tier number as the ceiling on how many refined Immortal Arts a
@@ -49,7 +50,7 @@ _REALM_ALIASES = {"True Immortality": "Immortal"}
 IMMORTAL_ART_MINIMUM_CL = 15
 IMMORTAL_ART_COUNT_CEILING_RULE_ID = "tianxia.owner.immortal_art.count_ceiling.mandate_threshold.v1"
 IMMORTAL_ART_COUNT_CEILING_AUTHORITY = (
-    "Core Rules Reference v0.2C §17.6 Mandate Thresholds; opening rules Step 7; "
+    "07_immortal_arts_and_mythic/01_immortal_art_construction.md, Step 7, Default thresholds; "
     "owner ruling 2026-09-11: refined Immortal Art count <= tier Mandate Threshold"
 )
 IMMORTAL_ART_COUNT_CEILING_BY_TIER = {"Nascent Soul": 3, "Immortal": 6}

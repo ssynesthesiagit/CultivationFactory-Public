@@ -517,8 +517,8 @@ def test_descriptive_materialization_invokes_starting_lock_for_each_compile_phas
     run, plan = _starting_preflight_run_plan(contract, selected, bounded)
     service = _starting_lock_service()
 
-    service._materialize_descriptive_fields(run, plan, service.db, phase="scratch_compile")
-    service._materialize_descriptive_fields(run, plan, service.db, phase="finalization")
+    service._materialize_descriptive_fields(run, plan, service.db)
+    service._materialize_descriptive_fields(run, plan, service.db)
 
     assert len(service.projects.calls) == 2
     assert service.projects.calls[0]["field"] == "character.choices.starting_proficiencies"

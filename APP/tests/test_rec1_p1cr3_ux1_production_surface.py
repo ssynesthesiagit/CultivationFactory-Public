@@ -153,8 +153,6 @@ def test_character_creation_api_view_uses_bounded_owner_projection_and_eight_scr
         },
         "dry_run": {
             "schema": "TianxiaFoundry.CompiledCharacterCandidate.v3",
-            "deterministic": True,
-            "independent_compilations": 2,
             "preview": {
                 "target_cl": 20,
                 "compiled": {
@@ -269,8 +267,6 @@ def test_candidate_compaction_preserves_identity_owner_sheet_and_full_evidence()
             "schema": "TianxiaFoundry.CharacterCreationDryRun.v3",
             "candidate_identity": candidate_identity,
             "identities": identities,
-            "deterministic": True,
-            "independent_compilations": 2,
             "artifacts": deepcopy(compacted["artifacts"]),
             "preview": deepcopy(compacted["preview"]),
         },

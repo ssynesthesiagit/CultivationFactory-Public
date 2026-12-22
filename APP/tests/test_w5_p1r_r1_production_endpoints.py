@@ -357,13 +357,12 @@ def test_w5_p1r_r1_real_application_endpoints_and_provider(tmp_path: Path, monke
         assert committed_choices["grant_plan"]["ready"] is True
         normal_before = _project_identity(app, normal_id)
 
-        # Standard API performs two isolated builds and stops for owner review.
+        # Standard API builds the candidate and stops for owner review.
         context["behavior"] = "clean"
         standard = _start(client, headers, normal_id, "STANDARD_API", "w5.r1.standard.clean")
         assert standard["status"] == "READY_FOR_REVIEW", canonical_json(
             {"status": standard["status"], "blockers": standard["blockers"]}
         )
-        assert standard["dry_run"]["independent_compilations"] == 2
         assert standard["transport"]["provider_called"] is True
         assert standard["transport"]["provider_request_sha256"]
         assert standard["transport"]["provider_response_sha256"]

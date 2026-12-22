@@ -14,12 +14,10 @@ import character_creation.service as cc_service
 pytestmark = pytest.mark.slow
 
 class Projects:
-    def __init__(self,db): self.db=db; self.lock_proof_calls=[]
+    def __init__(self,db): self.db=db
     def get_project(self,pid):
         with self.db.connection() as c: row=c.execute('select revision,project_json from projects where project_id=?',(pid,)).fetchone()
         p=json.loads(row['project_json']); p['revision']=row['revision']; return {'project':p}
-    def project_lock_proof(self,conn,pid):
-        self.lock_proof_calls.append(pid); return {'project_id':pid}
 
 class Stage1:
     def __init__(self,db): self.db=db
@@ -228,7 +226,6 @@ def test_materialize_constructed_arts_skips_authority_lookup_without_relevant_ro
     assert service._materialize_constructed_arts(
         {"project_id": "p"},
         service.db,
-        phase="scratch_compile",
         plan=ordinary_plan,
     ) is None
 
@@ -261,7 +258,6 @@ def test_materialize_constructed_arts_keeps_authority_lookup_for_source_access()
     assert service._materialize_constructed_arts(
         {"project_id": "p"},
         service.db,
-        phase="scratch_compile",
         plan=source_plan,
     ) is None
     assert calls["project"] == ["p"]
@@ -290,7 +286,6 @@ def test_three_modes_real_two_scratch_parity_and_no_preview_mutation(tmp_path):
         run=svc.start('p',execution_mode=mode,idempotency_key='same-key-123')
         if mode=='MANUAL_CHAT': run=svc.submit_manual(run['run_id'],response_text=canonical_json(bound_plan(run)),request_sha256=run['request']['request_sha256'])
         assert snapshot(db)==before
-        assert run['dry_run']['independent_compilations']==2 and run['dry_run']['deterministic']
         frozen = run['request']['typed_choice_snapshot']
         assert frozen['canonical_project_id']=='p'
         assert frozen['display_name_content']=='P'
@@ -301,22 +296,10 @@ def test_three_modes_real_two_scratch_parity_and_no_preview_mutation(tmp_path):
         # artifact identities and the frozen choice snapshot.
         ids.append(canonical_json({'identities':run['dry_run']['identities'],'snapshot':frozen['snapshot_sha256']}))
         assert run['status']=='READY_FOR_REVIEW'
-        with pytest.raises(FoundryError) as exc:
-            svc.finalize(run['run_id'])
-        assert exc.value.code == 'CG1_FINALIZATION_ROLLED_BACK'
-        assert svc.get(run['run_id'])['status'] == 'READY_FOR_REVIEW'
+        assert svc.finalize(run['run_id'])['status'] == 'CLEAN_AND_FINALIZED'
+        assert snapshot(db)!=before
     assert len(set(ids))==1
 
-
-def test_finalize_without_production_release_rolls_back_and_never_persists_clean_status(tmp_path):
-    svc, _, db = make(tmp_path / "no-production-release")
-    run = svc.start("p", execution_mode="STANDARD_API", idempotency_key="no-release-finalize-123")
-    before = snapshot(db)
-    with pytest.raises(FoundryError) as exc:
-        svc.finalize(run["run_id"])
-    assert exc.value.code == "CG1_FINALIZATION_ROLLED_BACK"
-    assert snapshot(db) == before
-    assert svc.get(run["run_id"])["status"] == "READY_FOR_REVIEW"
 
 def test_scratch_compile_binds_the_incoming_response_hash(tmp_path,monkeypatch):
     svc,_,_=make(tmp_path)
@@ -387,7 +370,6 @@ def test_real_compile_submission_persists_owner_gear_warning_and_review_quality(
     # Owner-gear messages are advice: they stay listed but do not make the candidate NEEDS_REVIEW.
     assert submitted["status"] == "READY_FOR_REVIEW"
     assert submitted["validation"].get("valid"), submitted["validation"]
-    assert submitted["dry_run"]["independent_compilations"] == 2
     assert submitted["quality"]["status"] == "CLEAN"
     assert submitted["warnings"] == [{"code": "CG1_OWNER_NAMED_GEAR_UNAVAILABLE", "message": warning}]
 
@@ -399,7 +381,6 @@ def test_real_compile_submission_persists_owner_gear_warning_and_review_quality(
 
 
 def test_owner_gear_warning_retry_local_build_recompiles_clean(tmp_path, factory_environment, core_pack_template, monkeypatch):
-    from types import SimpleNamespace
     from character_creation import auto_token
 
     svc, run, submitted, _ = _owner_gear_warning_submission(tmp_path, factory_environment, core_pack_template)
@@ -419,18 +400,6 @@ def test_owner_gear_warning_retry_local_build_recompiles_clean(tmp_path, factory
     assert retried["quality"]["status"] == "CLEAN"
     assert retried["warnings"] == submitted["warnings"]
 
-    # The synthetic pipeline has no production release; stub only the release
-    # boundary while exercising the real finalization gate and persisted commit.
-    compact = svc._compact_finalization_candidate
-    def compact_without_release_identities(*args):
-        candidate = compact(*args)
-        return {**candidate, "identities": {}}
-    monkeypatch.setattr(svc, "_compact_finalization_candidate", compact_without_release_identities)
-    monkeypatch.setattr(svc, "_execute_live", lambda *args, **kwargs: {
-        "_production_release": {"production_artifact_identity": "synthetic"}})
-    stable = {key: {} for key in ("factory_authoring", "command5", "portable_audit", "clean_import")}
-    monkeypatch.setattr(svc, "production_release", SimpleNamespace(_stable=lambda release: stable))
-    monkeypatch.setattr(svc, "_assert_completed_release_gate", lambda outputs: None)
     monkeypatch.setattr(auto_token, "start", lambda *args: None)
     assert svc.finalize(run["run_id"])["status"] == "CLEAN_AND_FINALIZED"
     assert svc.get(run["run_id"])["status"] == "CLEAN_AND_FINALIZED"
@@ -505,7 +474,6 @@ def test_owner_gear_clauses_submit_and_reload(tmp_path, factory_environment, cor
             assert result["validation"]["last_submission_error"]["code"] == "CG1_OWNER_NAMED_GEAR_MISSING"
         else:
             assert result["validation"]["valid"], result["validation"]
-            assert result["dry_run"]["independent_compilations"] == 2
             assert len(result["warnings"]) == 1
             assert "Optional gear suggestion" in result["warnings"][0]["message"]
         assert svc.get(run["run_id"])["validation"] == result["validation"]
@@ -522,7 +490,6 @@ def test_owner_gear_clauses_submit_and_reload(tmp_path, factory_environment, cor
                                   request_sha256=run["request"]["request_sha256"])
     assert submitted["status"] == "READY_FOR_REVIEW", submitted["validation"]
     assert submitted["validation"]["valid"]
-    assert submitted["dry_run"]["independent_compilations"] == 2
     assert bool(submitted["warnings"]) == (not mandatory)
     reloaded = svc.get(run["run_id"])
     assert reloaded["status"] == submitted["status"]
@@ -617,7 +584,6 @@ def _coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_
                                   request_sha256=run["request"]["request_sha256"])
     assert submitted["status"] == "READY_FOR_REVIEW", submitted["validation"]
     assert submitted["validation"]["valid"]
-    assert submitted["dry_run"]["independent_compilations"] == 2
     assert not any(row.get("code", "").startswith("CG1_OWNER_NAMED_GEAR") for row in submitted["warnings"])
     assert submitted["quality"]["status"] == "CLEAN"
     assert [row["message"] for row in submitted["warnings"] if row.get("code") == "CG1_OWNER_GEAR_QUANTITY_ADVISORY"] == list(quantity_advisories)
@@ -748,7 +714,6 @@ def test_advisory_and_shared_purchase_submission_reload(tmp_path, factory_enviro
         assert submitted["warnings"]
         assert any(row["code"] == "CG1_OWNER_NAMED_GEAR_UNAVAILABLE" for row in submitted["warnings"])
     assert submitted["validation"]["valid"]
-    assert submitted["dry_run"]["independent_compilations"] == 2
     reloaded = svc.get(run["run_id"])
     assert reloaded["status"] == submitted["status"]
     assert reloaded["validation"] == submitted["validation"]
@@ -863,7 +828,6 @@ def test_named_gear_controller_commit_submission_and_reload(
             assert submitted["validation"]["last_submission_error"]["code"] == "CG1_OWNER_NAMED_GEAR_MISSING"
         else:
             assert submitted["validation"]["valid"], submitted["validation"]
-            assert submitted["dry_run"]["independent_compilations"] == 2
             assert submitted["warnings"] == ([] if mandatory else [{"code": "CG1_OWNER_NAMED_GEAR_UNAVAILABLE", "message": advisory}])
         reloaded = svc.get(run["run_id"])
         assert reloaded["validation"] == submitted["validation"]
@@ -978,7 +942,6 @@ def test_guaranteed_gear_budget_assembly_submission_reload(
     response, kit = response_for(decision)
     submitted = svc.submit_manual(run["run_id"], response_text=canonical_json(response), request_sha256=request["request_sha256"])
     assert submitted["validation"]["valid"], submitted["validation"]
-    assert submitted["dry_run"]["independent_compilations"] == 2
     actual = {row["item_id"] for row in kit["resolved"]["items"]}
     assert (shell in actual) == (coin_case != "lucky")
     if coin_case == "lucky":
@@ -1089,7 +1052,6 @@ def test_complete_manual_request_zip_is_deterministic_and_exact(tmp_path, monkey
     name,first=svc.complete_request_zip(run['run_id'])
     assert (name,first)==svc.complete_request_zip(run['run_id'])
     assert requested_record_ids==[(),()]
-    assert svc.projects.lock_proof_calls==['p','p']
     assert name.startswith('CG1_COMPLETE_REQUEST_p_')
     with zipfile.ZipFile(io.BytesIO(first)) as archive:
         assert archive.namelist()==[
@@ -1157,22 +1119,20 @@ def test_preference_is_durable_per_server_principal_and_finalize_uses_server_pri
     assert same_owner.preference('p')['execution_mode']=='STANDARD_API'
     assert other_owner.preference('p')['execution_mode']=='MANUAL_CHAT'
     run=same_owner.start('p',execution_mode='STANDARD_API',idempotency_key='principal-123')  #gitleaks:allow -- inert test idempotency label
-    with pytest.raises(FoundryError) as exc:
-        same_owner.finalize(run['run_id'])
-    assert exc.value.code == 'CG1_FINALIZATION_ROLLED_BACK'
-    assert same_owner.get(run['run_id'])['status'] == 'READY_FOR_REVIEW'
+    finalized=same_owner.finalize(run['run_id'])
+    assert finalized['status'] == 'CLEAN_AND_FINALIZED'
+    assert finalized['commit']['approved_by'] == 'owner'
 
 def test_auto_finalize_requires_explicit_durable_bound_opt_in(tmp_path):
     svc,_,db=make(tmp_path)
     run=svc.start('p',execution_mode='AUTO_FINALIZE_WHEN_CLEAN',idempotency_key='auto-optin-123')
     assert run['status']=='READY_FOR_REVIEW' and not run['commit']
-    with pytest.raises(FoundryError) as exc:
-        svc.create_auto_finalize_opt_in(run['run_id'])
-    assert exc.value.code == 'CG1_FINALIZATION_ROLLED_BACK'
+    finalized=svc.create_auto_finalize_opt_in(run['run_id'])
+    assert finalized['status'] == 'CLEAN_AND_FINALIZED'
+    assert finalized['commit']['auto_finalize_opt_in_receipt_sha256'] == finalized['auto_finalize_opt_in']['receipt_sha256']
     with db.connection() as conn:
         row=conn.execute('select count(*) from character_creation_auto_finalize_opt_ins').fetchone()
     assert row[0] == 1
-    assert svc.get(run['run_id'])['status'] == 'READY_FOR_REVIEW'
     manual,_,_=make(tmp_path/'manual')
     manual_run=manual.start('p',execution_mode='MANUAL_CHAT',idempotency_key='manual-no-auto-123')
     manual_run=manual.submit_manual(manual_run['run_id'],response_text=canonical_json(bound_plan(manual_run)),request_sha256=manual_run['request']['request_sha256'])
@@ -1185,7 +1145,6 @@ def test_accepted_final_plan_and_response_are_immutable(tmp_path):
     before=snapshot(svc.db)
     run=svc.start('p',execution_mode='STANDARD_API',idempotency_key='immutable-123')  #gitleaks:allow -- inert test idempotency label
     assert snapshot(svc.db)==before
-    assert run['dry_run']['independent_compilations']==2 and run['dry_run']['deterministic']
     final_plan=run['final_plan']
     exact_response=run['response']['exact_response_text']
     changed=json.loads(exact_response)

@@ -1,77 +1,48 @@
 """What each condition does, for the table's hover.
 
-The mechanics are read from the rules the engine applies (combat/rules/typed_conditions.json: attack modes, speed 0, no
-actions or reactions, saving-throw modes), so the text says what the fight will actually do; a short reading of the
-condition (2024 rules, or the Tianxia talent that makes it) adds what the engine leaves to the GM.
+A condition says the Bible passage that defines it, where the "bible" map in combat/rules/typed_conditions.json names
+one, and otherwise the engine's own rule for it (attack modes, Speed 0, no actions or reactions, saving-throw modes).
+With neither it has no sentence: the ability's own card is on the same hover.
 
-The same two sources answer for every surface that has to show a condition without asking the API:
-zone_readings() builds the lasting-area reader's copy from this module, so the sheet hover and the
-area reader cannot drift apart (a second hand-written dictionary is what let them).
+Every surface reads from here: /api/tabletop/conditions for the sheet, and zone_readings() for the lasting-area
+reader's generated copy.
 """
 
 from __future__ import annotations
 
+import copy
 import re
-import functools
+import threading
 from pathlib import Path
 from typing import Any
 
 from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section
 
 from .typed_executor import rules
-from .display_text import (ends_sentence, keep_owner_words_in_note, one_paragraph, reading as _player_reading,
-                           rule_after_a_citation,
-                           source_reading as _source_reading)
+from .display_text import ends_sentence, one_paragraph, plain
 
 _BIBLE = Path(__file__).resolve().parents[1] / "authority/bible"
-_ASPECTS, _TRADITIONS = "02_aspects_of_the_dao", "03_paths_and_subpaths/03_spirit_awakening_traditions"
-
-# Where the Bible prints a condition's own entry: {condition key: (book, how the printed line starts)}.
-PRINTED = {
-    "battered": (f"{_ASPECTS}/09_berserker", "- **Batter:**"),
-    "bitter_edge": (f"{_ASPECTS}/36_ice", "- **Bitter Edge "),
-    "bound": (f"{_ASPECTS}/13_chains", "- **Bound:**"),
-    "buried": (f"{_ASPECTS}/58_sand", "- **Buried:**"),
-    "captivated": (f"{_ASPECTS}/08_beauty", "- **Captivated:**"),
-    "choke_hold": (f"{_ASPECTS}/83_wrestling", "- **Choke Hold:**"),
-    "confession_crack": (_TRADITIONS, "While cracked:"),
-    "creeping_lethargy": (f"{_ASPECTS}/15_dark", "- **Creeping Lethargy "),
-    "diamond_rime": (f"{_ASPECTS}/36_ice", "- **Diamond Rime Body "),
-    "dizzying_combination": (f"{_ASPECTS}/21_dual_wielding", "- **Dizzying Combination:**"),
-    "drowsy": (f"{_ASPECTS}/19_dreams", "- **Drowsy:**"),
-    "far_sided": (_TRADITIONS, "While Far-Sided:"),
-    "flustered": (f"{_ASPECTS}/41_jester", "- **Flustered:**"),
-    "heat_pressure": (f"{_ASPECTS}/45_magma", "- **Heat Pressure:**"),
-    "hollowed": (f"{_ASPECTS}/77_void", "- **Hollowed:**"),
-    "kindled": (f"{_ASPECTS}/25_fire", "- **Kindled:**"),
-    "meat_shield": (f"{_ASPECTS}/07_beastmastery", "- **Meat Shield "),
-    "perfect_witness": (_TRADITIONS, "While under Perfect Witness"),
-    "sickened": (f"{_ASPECTS}/18_disease", "- **Sickened:**"),
-    "smothered": (f"{_ASPECTS}/03_ash", "- **Smothered:**"),
-    "starpath_step": (f"{_ASPECTS}/70_stars", "- **Starpath Step "),
-}
 
 
-def _printed_readings() -> dict[str, str]:
-    """{condition key: its printed text}: the shared conditions table, then each entry in PRINTED."""
-    shared = bible_section(f"{_ASPECTS}/00_how_aspects_work.md", "Shared Combat Conditions & Terrain Hazards")
-    readings = {}
-    for names, text in re.findall(r"^\| \*\*(.+?)\*\* \| (.+) \|$", shared.text, re.M):
-        if "Terrain" not in names:
-            readings[names.split(" / ")[-1].lower()] = text
-    for key, (book, start) in PRINTED.items():
-        lines = (_BIBLE / f"{book}.md").read_text(encoding="utf-8").splitlines()
-        first = last = next(no for no, line in enumerate(lines) if line.startswith(start))
-        # The list printed under the entry belongs to it.
+def passage(where: dict[str, str]) -> str:
+    """The printed words one locator names, label and all: a heading's section, or a line with the list under it."""
+    if "heading" in where:
+        return bible_section(where["file"], where["heading"]).text
+    lines = (_BIBLE / where["file"]).read_text(encoding="utf-8").splitlines()
+    start = where["line"]
+    first = last = next(no for no, line in enumerate(lines) if line.startswith(start))
+    if not start.startswith("|"):
         bullet = "  - " if start.startswith("- ") else "- "
         while lines[last + 1].startswith(bullet) or (not lines[last + 1] and lines[last + 2].startswith(bullet)):
             last += 1
-        text = bible_line_span(f"{book}.md", first + 1, last + 1).text
-        readings[key] = re.sub(r"^- \*\*.+?:?\*\*:?\s*", "", text)
-    return readings
+    return bible_line_span(where["file"], first + 1, last + 1).text
 
 
-READING: dict[str, str] = _printed_readings()
+def _definition(text: str) -> str:
+    """The passage without its list marker, and without a table cell or bold label that is only the name."""
+    if text.startswith("|"):
+        return text.split("|")[2].strip()
+    return re.sub(r"^(?:- (?:\*\*[^*(]+:\*\*\s*)?|\d+\. )", "", text)
 
 
 def mechanics(rule: dict[str, Any]) -> list[str]:
@@ -161,350 +132,57 @@ def _ability(code: str) -> str:
     return {"STR": "Strength", "DEX": "Dexterity", "CON": "Constitution", "INT": "Intelligence", "WIS": "Wisdom", "CHA": "Charisma"}.get(code, code)
 
 
-def extension_readings() -> dict[str, str]:
-    from factory_authoring.record_display import display_version
-    return _extension_readings(display_version())
-
-
-@functools.lru_cache(maxsize=1)
-def _extension_readings(version) -> dict[str, str]:
-    """One shared record card for each mapped extension status, never raw prose.
-
-    Native conditions keep their engine readings. Selected instances override
-    this unselected catalogue with the same record's selected section.
-    """
-    return {}
-
-_ALL_CONDITIONS: dict[str, Any] = {}
-_ALL_CONDITIONS_LOCK = __import__("threading").Lock()
-
-
-def all_conditions() -> dict[str, dict[str, Any]]:
-    """Memoised :func:`_all_conditions` (2026-10-06: the character sheet rebuilt the whole table -- ~240 readings through
-    the player-text cleaner -- once per attack button, 27,000 cleanups and most of a 13 s sheet load). The answer depends
-    only on the owner-editable rules (``rules()`` returns the same object until its file changes), the READING
-    lines and the extensions' cached readings, so it is cached per rules/reading snapshot and handed out as a deep copy."""
-    import copy
-
-    return copy.deepcopy(condition_table())
-
-
-def condition_reading(key: str) -> tuple[str, str] | None:
-    """Read one condition's name and player text without copying the whole catalog.
-
-    Attack-modifier descriptions use this shared read seam. Both returned values
-    are immutable strings; mutable mechanics stay private or go through the copied
-    all_conditions() API. Rules and handwritten-reading edits use the same cache
-    invalidation as the full catalog, including cached missing entries.
-    """
-    row = condition_table().get(key)
-    return (row["name"], row["reading"]) if row else None
+_TABLE: list = [None, {}]  # the rules snapshot the table was built from, and the table
+_TABLE_LOCK = threading.Lock()
 
 
 def condition_table() -> dict[str, dict[str, Any]]:
-    """The shared table: read it, never change it (all_conditions() hands out a copy)."""
+    """{condition key: {"name", "reading", "mechanics", ...}}: read it, never change it (all_conditions() copies).
+
+    Built once per rules snapshot (the sheet asks for it once per attack button)."""
     source = rules()
-    readings = dict(READING)
-    from factory_authoring.record_display import display_version
-    reading_key = (tuple(readings.items()), display_version())
-    with _ALL_CONDITIONS_LOCK:
-        cached = _ALL_CONDITIONS.get("entry")
-        if cached is None or cached[0] is not source or cached[2] != reading_key:
-            # Built and stored as one (source, table) pair, so a request holding an older rules snapshot can never be
-            # handed a table built from a newer one (or the reverse) by a concurrent request.
-            cached = (source, _all_conditions_from(source, readings=readings), reading_key)
-            _ALL_CONDITIONS["entry"] = cached
-            _ALL_CONDITIONS["builds"] = _ALL_CONDITIONS.get("builds", 0) + 1
-        return cached[1]
+    with _TABLE_LOCK:
+        if _TABLE[0] is not source:
+            _TABLE[:] = source, _table(source)
+        return _TABLE[1]
 
 
-def _all_conditions() -> dict[str, dict[str, Any]]:
-    """The uncached build against the current rules (tests compare the cache with it)."""
-    return _all_conditions_from(rules())
-
-
-def _all_conditions_from(source: dict[str, Any], *, readings: dict[str, str] | None = None) -> dict[str, dict[str, Any]]:
-    """{condition key: {"name", "reading", "mechanics": [...]}} for the mapped condition sources.
-
-    A row without its own detail needs a resolvable entry here for its hover text.
-    Three sources supply them: the engine rules in ``typed_conditions.json``, the short
-    ``READING`` lines, and the extensions' own catalog for the settings and trackers they
-    create. ``tests/test_condition_tooltips.py`` guards their mapped readings,
-    exempting internal markers that do not appear as chips. Dotted catalog keys
-    still need a separate client lookup fix when a row has no detail.
-
-    That guarantee is about the keys this function serves, not about every status the
-    engine can produce: a condition invented outside all three (an ad-hoc tracker, a
-    scratch audit status) still reaches a chip with a blank hover. Those are tracked
-    separately rather than papered over with filler text, because inventing a reading for
-    a rule nobody has written down is worse than showing nothing.
-    """
-    readings = READING if readings is None else readings
-    table = source.get("conditions") or {}
-    aliases = source.get("condition_aliases") or {}
-    extension = extension_readings()
-    from factory_authoring.player_rules import plain_card_text
-    from factory_authoring.record_display import record_display
-    keys = sorted(set(table) | set(readings) | set(aliases) | set(extension))
+def _table(source: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    table, aliases, bible = source["conditions"], source["condition_aliases"], source["bible"]
     out = {}
-    for key in keys:
+    for key in sorted(set(table) | set(aliases)):
         canonical = aliases.get(key, key)
         rule = dict(table.get(canonical) or {})
-        # Colour metadata is not a condition description. These trackers already
-        # receive their owning plug-in's row-specific detail; adding an empty
-        # catalog entry would falsely advertise a fallback reading for them.
-        if set(rule) == {"pill_tone"} and canonical not in readings and canonical not in extension:
+        # A pill colour alone is not a description: those trackers get their detail from their own row.
+        if set(rule) == {"pill_tone"} and canonical not in bible:
             continue
         lines = mechanics(rule)
-        # The printed entry already says everything the engine applies.
-        shown = [] if readings.get(canonical) else lines
-        # The raw evidence sentence the engine falls back on cites the file that typed
-        # the condition, so it goes through the cleaner before the table can show it.
-        raw_rule = rule.get("_rule") or ""
-        source_text = readings.get(canonical) or (plain_reading(raw_rule) if raw_rule else "") or extension.get(canonical, "")
-        # An extension entry is a quote of the printed record, so it keeps the
-        # printed wording instead of being reflowed as a player card.
-        if not readings.get(canonical) and not raw_rule and canonical in extension:
-            text = _source_reading(source_text)
-        else:
-            text = _player_reading(source_text)
-        display = record_display(None)
-        out[key] = {"name": canonical.replace("_", " ").title(), "reading": plain_card_text(display["text"]) if display else text,
-                    **({"player_card": display} if display else {}), "mechanics": shown,
+        out[key] = {"name": canonical.replace("_", " ").title(),
+                    "reading": plain(_definition(passage(bible[canonical]))) if canonical in bible else "",
+                    # The printed passage already says everything the engine applies.
+                    "mechanics": [] if canonical in bible else lines,
                     "automated": bool(lines), "rule": rule}
     return out
 
 
-
-# A parenthetical that names the workshop rather than the fight: a file, a lane, a rule key, a
-# collector class or a book. A player hovers a zone to learn what will happen to them, so these go.
-_SOURCE_NOTE = re.compile(r"combat/|tools/|\.py\b|gate[1-9]|typed_|reviewed_final|model_v2|Factory|rider|block_|"
-                          r"subpath|lane\b|owner 20|Cultivator|Compendium|Source Record|Master Ledger|"
-                          r"this table|the table|the engine", re.I)
-# The same, for a whole sentence: only what talks about the implementation, so a printed word that
-# merely shares a name with the workshop ("a Banner Cultivator set its Stance") still reaches a player.
-_IMPLEMENTATION = re.compile(r"combat/|tools/|\.py\b|gate[1-9]|typed_|reviewed_final|model_v2|block_|subpath|"
-                             r"this table|the table|the engine|adjudicated|no generic|lane\b|owner 20", re.I)
-_PARENTHETICAL = re.compile(r"\s*\((?:[^()]|\([^()]*\))*\)")
-# The workshop named as the actor of something a fight does. "The table applies the penalties" is
-# the owner saying the fight already tracks them, so the sentence is kept with the fight as its
-# actor instead of dropped: what it does, to whom, and when is the part a player plans around.
-_FIGHT_SUBJECT = re.compile(r"\b(?:this|the) (?:table|engine)\b", re.I)
-# What the workshop cannot do, or what it only has for itself, which is the other way a sentence can
-# open with it. Either is a fact about the build and not about the creature, so a sentence carrying
-# one still goes whole: "the table blocks its own self-teleport abilities" tells a player nothing
-# they can act on, and "the table cannot distinguish hands" is a limit they should never be shown.
-_WORKSHOP_LIMIT = re.compile(r"\bcannot\b|\bcan\s?not\b|\bhas\s+no\b|\bhave\s+no\b|\blacks?\b|"
-                             r"\bno \w+ (?:system|rule|trigger|row|hook)\b|\bdoes\s+not\b|\bdo\s+not\b|"
-                             r"\bis\s+not\b|\bare\s+not\b|\bnot (?:modelled|implemented|registered|typed|"
-                             r"carried|supported|enforced)\b|\bnothing\s|\bits own\b|\btheir own\b|"
-                             r"\bitself\b|\binternal\b", re.I)
-# A clause that hands an effect to the Game Master. Dropping it tells the player the fight does
-# something it only asks the Game Master to do, so a filtered reading keeps the clause (or, when
-# the source only says "GM-adjudicated", says plainly that the Game Master resolves it).
-_MANUAL = re.compile(r"\b(?:Game Master|GM)\b")
-# The file part of a workshop note, and the workshop's own word for a note it leaves itself. Both
-# are bookkeeping: a player cannot act on a path, and "GM reminder" says nothing they can use.
-_FILE_REFERENCE = re.compile(r"[\w./-]*\.py\b|combat/[\w./-]*|tools/[\w./-]*|\bgate[1-9]\b|"
-                             r"\btyped_[\w]+\b|\bblock_[\w]+\b|\bthis table\b|\bthe table\b|\bthe engine\b", re.I)
-_GM_JARGON = re.compile(r"\b(?:reminder|rider|adjudicated|judged|managed)\b", re.I)
-# The Game Master's name on its own, and a bare "it": after both are gone, the clause had nothing
-# but the name to say, which is what MANUAL_NOTE is for.
-_ONLY_THE_NAME = re.compile(r"\b(?:your|the)?\s*game\s+master\b|\bit\b", re.I)
-# The workshop's short form of the name, spelled out before a player reads it.
-_GAMMASTER = re.compile(r"\bGM\b")
-# The restatement for a source that named the Game Master only as a workshop word.
-MANUAL_NOTE = "Your Game Master resolves it."
-_WORDS = re.compile(r"[a-z0-9']+")
-_FILLER = frozenset("it its on the a an has have with from to and of that are be they're their".split())
+def all_conditions() -> dict[str, dict[str, Any]]:
+    """A private copy of the condition table."""
+    return copy.deepcopy(condition_table())
 
 
-def _sentence(clause: str) -> str:
-    """A clause a player reads as its own sentence, without lowercasing what the GM's name spells.
-
-    The Game Master's name is spelled out rather than left as "GM": the readings a player meets
-    use the full name everywhere, so a kept clause that says "the GM" is the one place a newcomer
-    has to guess at a workshop abbreviation."""
-    clause = _GAMMASTER.sub("Game Master", clause.strip(" .;,"))
-    return f"{clause[:1].upper()}{clause[1:]}." if clause else ""
-
-
-def _plain_manual(clause: str) -> str:
-    """One Game Master instruction lifted out of a workshop parenthetical, said plainly.
-
-    The workshop writes its instructions as a dash and then a note to itself ("nothing clears it
-    on rest yet -- GM reminder"), so the text after the dash is the instruction. A file path and a
-    workshop word go; the Game Master's name is spelled out, like everywhere else a player reads.
-    What is left is either a sentence a player can plan around ("Until the Game Master ends it")
-    or nothing but the name, and a bare name says nothing useful -- then the module's own
-    restatement is used instead.
-    """
-    tail = re.split(r"\s*-{2,}\s*", clause)[-1]
-    text = _FILE_REFERENCE.sub(" ", tail)
-    text = _GM_JARGON.sub(" ", text)
-    text = _GAMMASTER.sub("Game Master", re.sub(r"\s+", " ", text).strip(" .;,-"))
-    sentence = _sentence(text)
-    if not sentence:
-        return ""
-    if re.fullmatch(r"(?:your |the )?Game Master call\.?", sentence, re.I):
-        return MANUAL_NOTE  # A bare adjudication label, not a distinct responsibility.
-    return MANUAL_NOTE if not _ONLY_THE_NAME.sub("", sentence).strip(" .;,") else sentence
-
-
-def _lift_manual_notes(text: str, lifted: list[str]) -> str:
-    """The text with the workshop's own parts of each parenthetical removed, keeping what a player needs.
-
-    A parenthetical that names a file often also says who still has to do the work, and dropping
-    the whole thing would promise a plain reading the fight does not deliver: a condition that says
-    it lasts "until a short or long rest (… -- GM reminder)" reads as if the rest ends it, while
-    the stored condition waits for the Game Master to clear it. Each such instruction is appended
-    to `lifted`, in order, for plain_reading() to keep once.
-
-    A note can also carry the owner's own words beside the citation, and those are not workshop
-    bookkeeping: "combat/ext/stone_womb.py ends it early on healing" is the build naming its
-    subject, and the predicate after it is how the protection ends, while "Rest Hold,
-    combat/ext/hold_still.py" is the ability that explains the rule. The shared player cleaner
-    already judges a bracket a part at a time (display_text.keep_owner_words_in_note), so it answers
-    here instead of a second set of rules that would drift. A clause that handed a duty to the Game
-    Master is not offered to it, so a lifted instruction cannot also survive inside a rule.
-
-    What comes back is dropped whole when it still names the workshop: "Way of Sand" or "the
-    table" is provenance a player cannot act on, and half of a note is worse than none.
-    """
-    def drop(match: re.Match[str]) -> str:
-        note = match.group(0)
-        if not _SOURCE_NOTE.search(note):
-            return note
-        kept: list[str] = []
-        for clause in note.strip().strip("()").split(";"):
-            if _MANUAL.search(clause):
-                lifted.append(_plain_manual(clause))
-                continue
-            kept.append(clause)
-        if not kept:
-            return ""
-        kept_note = keep_owner_words_in_note(f" ({'; '.join(kept)})")
-        return "" if _SOURCE_NOTE.search(kept_note) else kept_note
-
-    return _PARENTHETICAL.sub(drop, text or "")
-
-
-def plain_reading(text: str) -> str:
-    """A reading with the workshop's own bookkeeping removed, for a surface nobody can ask about:
-    a parenthetical naming a file, a lane or a collector class is dropped, and a sentence that says
-    what the table or the engine does or does not do loses that clause -- and, when the clause opens
-    the sentence, the whole sentence, so no half of it is left standing. What the fight actually
-    does arrives separately, through mechanics().
-
-    Who resolves an effect is never workshop bookkeeping, though: a clause that gives a decision,
-    damage or an expiry to the Game Master is kept, so a reading never promises a roll the fight
-    only asks the Game Master to make. That holds inside a parenthetical too: the instruction is
-    lifted out before the note around it is judged (_lift_manual_notes). Nor is a rule printed
-    beside a citation: the note is asked what the owner wrote rather than dropped whole, so how a
-    protection ends survives the file that implements it."""
-    lifted: list[str] = []
-    stripped = _lift_manual_notes(text, lifted)
-    kept: list[str] = []
-
-    def manual_key(clause: str) -> str:
-        # Deduplicate wording, not the actor: an expiry and a damage roll are different duties.
-        normalized = _sentence(clause).casefold().rstrip(".")
-        return re.sub(r"\b(?:your|the) game master\b", "game master", normalized)
-
-    def keep_manual(clause: str) -> None:
-        instruction = _sentence(clause)
-        said = {manual_key(part) for text in kept
-                for part in re.split(r"(?<=\.)\s+|;", text) if _MANUAL.search(part)}
-        if instruction and manual_key(instruction) not in said:
-            kept.append(instruction)
-
-    for sentence in re.split(r"(?<=\.)\s+", one_paragraph(stripped)):
-        sentence = sentence.strip()
-        if not sentence:
-            continue
-        marker = _IMPLEMENTATION.search(sentence)
-        if marker is None:
-            kept.append(sentence)
-            continue
-        if not sentence[:marker.start()].strip(" ,;:"):
-            # The whole sentence is about the implementation; keep only what it says the Game
-            # Master still resolves, which is the part a player acts on.
-            for clause in sentence.split(";"):
-                if _MANUAL.search(clause):
-                    keep_manual(clause)
-            # Unless it says what the fight itself already does, which is a fact about the
-            # creature, not about the build: "the table applies the penalties" told a player the
-            # fight tracks Exhaustion for them, and dropping it left them to work that out. A
-            # clause that handed work to the Game Master is left out, because the loop above
-            # already restated it and saying it twice would be worse than not saying it.
-            restated = " ".join(clause.strip() for clause in sentence.split(";")
-                                if not _MANUAL.search(clause))
-            if _FIGHT_SUBJECT.search(restated) and not _WORKSHOP_LIMIT.search(restated):
-                kept.append(_sentence(_FIGHT_SUBJECT.sub("the fight", restated)))
-            continue
-        cut = sentence.find(";", marker.end())
-        part = re.sub(r"[,;:]?\s*(?:which|and)?\s*$", "", sentence[:marker.start() if cut < 0 else cut]).strip()
-        # The cut clause may be the only thing that said a Game Master still resolves the effect.
-        note = bool(_MANUAL.search(sentence[cut + 1 if cut >= 0 else marker.start():]))
-        # A clause cut for naming the build can still be a rule whose subject was that file, which
-        # is what display_text.plain() rescues before it drops the clause. Without the rescue
-        # "…; combat/ext/silken_whip.py offers its attack while it stands" lost the whole rule.
-        rescued = rule_after_a_citation(sentence[marker.start():])
-        if note or rescued:
-            # Whatever survived the cut is its own sentence: the source only said "GM-adjudicated",
-            # or a rule now follows the citation that was cut away with the author's ";".
-            part = _sentence(part)
-        if part:
-            kept.append(part)
-        if rescued:
-            kept.append(_sentence(rescued))
-        if note:
-            keep_manual(MANUAL_NOTE)
-    for instruction in lifted:
-        keep_manual(instruction)
-    # A generic workshop reminder adds nothing once a specific responsibility is stated.
-    generic = manual_key(MANUAL_NOTE)
-    if any(_MANUAL.search(part) and manual_key(part) != generic for part in kept):
-        kept = [part for part in kept if manual_key(part) != generic]
-    return one_paragraph("\n".join(kept))
-
-
-def _said(line: str) -> set[str]:
-    return {word for word in _WORDS.findall(line.casefold()) if word not in _FILLER}
-
-
-def _together(gloss: str, lines: list[str]) -> str:
-    """The reading first, then what the engine applies, as whole sentences and without saying it twice."""
-    out = [gloss] if gloss else []
-    said = _said(gloss)
-    said_text = gloss.casefold()
-    for line in lines:
-        flat = line.casefold().rstrip(".")
-        head = re.split(r"[:,]", line, 1)[0].casefold().rstrip(".")
-        words = _said(line)
-        if flat in said_text or (head and head in said_text) or (words and words <= said):
-            continue  # the reading already says this one
-        out.append(line)
-        said |= words
-        said_text += f" {flat}"
-    # Zone readings are complete sentences even when the last mechanic is a label.
-    reading = one_paragraph("\n".join(out)).rstrip(" ;,")
-    return reading + "." if reading and not ends_sentence(reading) else reading
+def condition_reading(key: str) -> tuple[str, str] | None:
+    """One condition's name and Bible words, without copying the whole table."""
+    row = condition_table().get(key)
+    return (row["name"], row["reading"]) if row else None
 
 
 def zone_readings() -> dict[str, str]:
-    """{condition key: what a lasting area says about it} for every condition the table may show.
-
-    Built from the same reading and the same engine mechanics the sheet hover uses, so a player
-    reading an area and a player reading a condition pill are told the same thing. A condition with
-    neither a printed entry nor an engine rule has no line here: the area shows its name."""
-    aliases = rules().get("condition_aliases") or {}
+    """{condition key: what a lasting area says about it}; a condition with no sentence shows its name."""
     out: dict[str, str] = {}
     for key, row in condition_table().items():
-        printed = aliases.get(key, key) in READING
-        text = row["reading"] if printed else _together(plain_reading(row["reading"]), row["mechanics"])
+        text = row["reading"] or one_paragraph("\n".join(row["mechanics"]))
         if text:
-            out[key] = text
+            out[key] = text if ends_sentence(text) else text + "."
     return out
 
 

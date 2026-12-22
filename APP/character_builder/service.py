@@ -2140,9 +2140,7 @@ class CharacterBuilderService:
             "foundation_or_feature_ids": exact_non_aspect_ids,
             "character_feature_ids": exact_non_aspect_ids,
         }
-        canonical_grant_plan = self.canonical_catalog.validate_grant_plan_for_initial_creation(
-            **canonical_context
-        ) if explicit_grant_submission else self.canonical_catalog.creator_projection_for_initial_creation(**canonical_context)
+        canonical_grant_plan = self.canonical_catalog.validate_grant_plan_for_initial_creation(**canonical_context)
         canonical_character_projection = self.canonical_catalog.owner_projection_for_character(canonical_grant_plan)
         from character_creation.acquisition_choices import FIELD, validate as validate_acquisition_choices
         acquired_choices = validate_acquisition_choices(

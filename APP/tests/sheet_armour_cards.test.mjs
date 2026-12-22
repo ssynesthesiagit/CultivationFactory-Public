@@ -55,9 +55,6 @@ vm.createContext(sandbox);
 for (const file of ["aspect_talent_logic.js", "sheet_view_model.js", "complete_request_save.js", "character_search.js"]) {
   vm.runInContext(readStatic(file), sandbox, {filename: file});
 }
-// The permissive stub does not parse HTML select options; seed the one option
-// read by the existing manual-lineage initializer before loading app.js.
-documentStub.getElementById("guidedManualLineageTrainingTypes").options = [{selected: false}];
 vm.runInContext(readStatic("app.js"), sandbox, {filename: "app.js"});
 
 // ------------------------------------------------------------------ rendered-text helpers

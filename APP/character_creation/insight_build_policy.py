@@ -17,6 +17,30 @@ def printed_insight_rules():
     return json.loads((Path(__file__).resolve().parents[1] / "authority/typed_mechanics/rules_text.json").read_text())
 
 
+@lru_cache(maxsize=1)
+def _printed_attack_abilities():
+    """Ability names in the printed attack and DC formulas of each base Aspect rule, read once."""
+    names = {"Strength": "STR", "Dexterity": "DEX", "Constitution": "CON",
+             "Intelligence": "INT", "Wisdom": "WIS", "Charisma": "CHA",
+             "STR": "STR", "DEX": "DEX", "CON": "CON",
+             "INT": "INT", "WIS": "WIS", "CHA": "CHA"}
+    ability_modifier = re.compile(r"\b(" + "|".join(names) + r") (?:modifier|mod)\b")
+    result = []
+    for rule_id, text in printed_insight_rules().items():
+        if "_BASE_" not in rule_id:
+            continue
+        found = set()
+        for paragraph in text.split("\n\n"):
+            if not re.search(r"(?:save dc|escape dc|attack roll|attack modifier)", paragraph, re.I):
+                continue
+            for line in paragraph.splitlines():
+                if "+" in line:
+                    found.update(names[name] for name in ability_modifier.findall(line))
+        if found:
+            result.append((rule_id, frozenset(found)))
+    return tuple(result)
+
+
 def aspect_attack_abilities(aspect_ids):
     """Explicit actor attack/DC formulas in owned base Aspect rules.
 
@@ -24,26 +48,10 @@ def aspect_attack_abilities(aspect_ids):
     throw names and Dao flavor are not actor ability requirements. Only printed
     formulas count; unknown or Path-key formulas keep the Path fallback.
     """
-    names = {"Strength": "STR", "Dexterity": "DEX", "Constitution": "CON",
-             "Intelligence": "INT", "Wisdom": "WIS", "Charisma": "CHA",
-             "STR": "STR", "DEX": "DEX", "CON": "CON",
-             "INT": "INT", "WIS": "WIS", "CHA": "CHA"}
-    ability_modifier = re.compile(r"\b(" + "|".join(names) + r") (?:modifier|mod)\b")
-    prefixes = {aspect.split(".")[-1].upper() + "_BASE_" for aspect in aspect_ids
-                if aspect.startswith("tianxia.aspect.")}
-    if not prefixes:
-        return set()
-    result = set()
-    for rule_id, text in printed_insight_rules().items():
-        if not any(rule_id.startswith(prefix) for prefix in prefixes):
-            continue
-        for paragraph in text.split("\n\n"):
-            if not re.search(r"(?:save dc|escape dc|attack roll|attack modifier)", paragraph, re.I):
-                continue
-            for line in paragraph.splitlines():
-                if "+" in line:
-                    result.update(names[name] for name in ability_modifier.findall(line))
-    return result
+    prefixes = tuple(aspect.split(".")[-1].upper() + "_BASE_" for aspect in aspect_ids
+                     if aspect.startswith("tianxia.aspect."))
+    return {ability for rule_id, found in _printed_attack_abilities()
+            if rule_id.startswith(prefixes) for ability in found}
 
 
 @lru_cache(maxsize=1)

@@ -7,8 +7,7 @@ From ``APP/``::
         --draft-project 00000000-0000-4000-8000-000000000001 \
         --target-cl 20 --method-mode AUTO --receipt /var/tmp/factory-probe/receipt.json
 
-Use ``--finalize`` to opt into the real finalize, final-character review,
-materialization, and GM export chain. Use ``--resume-run RUN_ID --finalize``
+Use ``--finalize`` to opt into the real finalize and GM export chain. Use ``--resume-run RUN_ID --finalize``
 to continue that chain from an existing scratch run without another walk.
 No model provider is called; the walk uses the first-option provider from the
 provider-free controller tests.
@@ -149,7 +148,6 @@ def _phase(
 
 def run_finalize_chain(
     service: Any,
-    workflow: Any,
     gm_exports: Any,
     *,
     run_id: str,
@@ -157,7 +155,7 @@ def run_finalize_chain(
     receipt: dict[str, Any],
     persist: Callable[[], None],
 ) -> bool:
-    """Run real finalization and final-character consumer calls in order."""
+    """Run real finalization and GM export in order."""
 
     current = service.get(run_id)
     if isinstance(current, Mapping) and current.get("status") == "CLEAN_AND_FINALIZED":
@@ -180,86 +178,11 @@ def run_finalize_chain(
         persist()
         return False
 
-    challenge = _phase(receipt, "review_challenge", lambda: workflow.issue_review_challenge(project_id), persist)
-    if challenge is None:
-        return False
-    envelope = challenge.get("challenge") if isinstance(challenge, Mapping) else None
-    if not isinstance(envelope, Mapping) or not all(isinstance(envelope.get(key), str) for key in ("challenge_id", "nonce")):
-        receipt.update({
-            "status": "BLOCKED",
-            "error": {
-                "phase": "review_challenge",
-                "code": "PROBE_REVIEW_CHALLENGE_INVALID",
-                "message": "The review service returned no usable challenge envelope.",
-            },
-        })
-        persist()
-        return False
-    redactions = (envelope["nonce"],)
-
-    approved = _phase(
-        receipt,
-        "approve",
-        lambda: workflow.approve_current_triplet(project_id, envelope["challenge_id"], envelope["nonce"]),
-        persist,
-        redactions=redactions,
-    )
-    if approved is None:
-        return False
-    if not isinstance(approved, Mapping) or approved.get("status") != "APPROVED":
-        receipt["phases"][-1]["status"] = "BLOCKED"
-        receipt.update({
-            "status": "BLOCKED",
-            "error": {
-                "phase": "approve",
-                "code": "PROBE_REVIEW_APPROVAL_STATUS_UNEXPECTED",
-                "message": "The review service did not approve the current triplet.",
-                "details": receipt.get("approve"),
-            },
-        })
-        persist()
-        return False
-    record_id = approved.get("review_record_id") if isinstance(approved, Mapping) else None
-    if not isinstance(record_id, str) or not record_id:
-        receipt.update({
-            "status": "BLOCKED",
-            "error": {
-                "phase": "approve",
-                "code": "PROBE_REVIEW_RECORD_INVALID",
-                "message": "The review service returned no review record ID.",
-            },
-        })
-        persist()
-        return False
-
-    materialized = _phase(
-        receipt,
-        "materialize",
-        lambda: workflow.materialize_current_triplet(project_id, record_id),
-        persist,
-        redactions=redactions,
-    )
-    if materialized is None:
-        return False
-    if isinstance(materialized, Mapping) and materialized.get("status") not in {"MATERIALIZED", "ALREADY_MATERIALIZED"}:
-        receipt.update({
-            "status": "BLOCKED",
-            "error": {
-                "phase": "materialize",
-                "code": "PROBE_MATERIALIZE_STATUS_UNEXPECTED",
-                "message": "The materialization service returned an unexpected status.",
-                "details": receipt.get("materialize"),
-            },
-        })
-        persist()
-        return False
-
     exported = _phase(
         receipt,
         "gm_export",
         lambda: gm_exports.export(project_id, filename=f"ASTRA_{project_id}.zip"),
         persist,
-        redactions=redactions,
     )
     if exported is None:
         return False
@@ -288,7 +211,7 @@ def _run(args: argparse.Namespace, data_root: Path, resume_run: str | None, rece
     from character_creation.production_release import CharacterProductionReleaseAdapter
     from character_creation.service import CharacterCreationExecutionService
     from character_sheet import CharacterSheetService
-    from factory_authoring import FactoryAuthoringWorkspaceService, FinalCharacterWorkflowService
+    from factory_authoring import FactoryAuthoringWorkspaceService
     from gm_export import GMCharacterExportService
     from non_aspect_authority import NonAspectAuthorityService
     from portable_character import PortableCharacterPackageService
@@ -308,15 +231,14 @@ def _run(args: argparse.Namespace, data_root: Path, resume_run: str | None, rece
     principal = ProcessPrincipalProvider().current_principal()
     bound = BoundPrincipalProvider(principal)
     integrity = IntegrityService.for_database(db)
-    projects = ProjectStore(db, principal_provider=bound, integrity=integrity)
+    projects = ProjectStore(db, integrity=integrity)
     gm_exports = GMCharacterExportService(db)
-    workflow = FinalCharacterWorkflowService(db, principal_provider=bound, integrity=integrity)
     service = CharacterCreationExecutionService(
         db,
         stage1=Stage1ClipboardService(db), provider=_GoldenFirstProvider(), project_store=projects,
         stage2=Stage2AdvancementService(db, principal_provider=bound), character_sheets=CharacterSheetService(db),
         gm_exports=gm_exports, portable_characters=PortableCharacterPackageService(db),
-        factory_authoring=FactoryAuthoringWorkspaceService(db, principal_provider=bound, integrity=integrity, final_character_workflow=workflow),
+        factory_authoring=FactoryAuthoringWorkspaceService(db, principal_provider=bound, integrity=integrity),
         projections=ProjectionService(db), production_release=CharacterProductionReleaseAdapter(db), owner_principal=principal.principal_id,
     )
 
@@ -376,7 +298,7 @@ def _run(args: argparse.Namespace, data_root: Path, resume_run: str | None, rece
     if not isinstance(run_id, str) or not run_id:
         raise ProbeSafetyError("The creation service returned no run ID.")
     if args.finalize:
-        ok = run_finalize_chain(service, workflow, gm_exports, run_id=run_id, project_id=project_id, receipt=receipt, persist=persist)
+        ok = run_finalize_chain(service, gm_exports, run_id=run_id, project_id=project_id, receipt=receipt, persist=persist)
         print("phases:", [(row.get("phase"), row.get("status")) for row in receipt.get("phases") or []])
         return 0 if ok else 1
     persist()
@@ -391,7 +313,7 @@ def main() -> int:
     parser.add_argument("--target-cl", type=int)
     parser.add_argument("--method-mode")
     parser.add_argument("--name", default="ASTRA provider-free probe")
-    parser.add_argument("--finalize", action="store_true", help="opt in to finalize, review, materialize, and export")
+    parser.add_argument("--finalize", action="store_true", help="opt in to finalize and export")
     parser.add_argument("--receipt", help="persist the JSON phase receipt at this path")
     args = parser.parse_args()
     if args.resume_run and args.draft_project:

@@ -12,7 +12,6 @@ from character_creation.compiler_selection_authority import (
     CompilerSelectionAuthoritySnapshot,
     NOT_COMPILER_BACKED_CODE,
     PINNED_ACTIVE_SOURCE_INDEX_SHA256,
-    PINNED_COMPILER_SHA256,
     PINNED_CORPUS_SHA256,
     build_compiler_selection_authority,
     normalize_canonical_option_name,
@@ -175,9 +174,7 @@ def _project() -> dict:
 
 def test_real_pinned_index_is_compiler_backed_and_excludes_known_unbacked_choices(pinned_authority: dict) -> None:
     assert isinstance(pinned_authority, CompilerSelectionAuthoritySnapshot)
-    assert pinned_authority["factory"]["compiler_sha256"] == PINNED_COMPILER_SHA256
     assert pinned_authority["factory"]["corpus_sha256"] == PINNED_CORPUS_SHA256
-    assert pinned_authority["factory"]["compiler_relative_path"] == "factory_authoring/final_compiler/compile_character_v2.py"
     assert "factory_root_tree_sha256" not in pinned_authority["factory"]
     assert pinned_authority["source_authority"]["active_source_index_sha256"] == method_corpus_release.ACTIVE_SOURCE_INDEX_SHA256
 
@@ -301,11 +298,6 @@ def test_production_service_freezes_compiler_gate_and_never_calls_provider(facto
                 assert project_id == project["project_id"]
                 assert records
 
-            def project_lock_proof(self, _conn, project_id: str) -> None:
-                # The request freezes offered Methods under the project lock
-                # proof (80fee3e0); this in-memory project has no locked rows.
-                assert project_id == project["project_id"]
-
         service = CharacterCreationExecutionService(
             db,
             stage1=Stage1(),
@@ -315,7 +307,6 @@ def test_production_service_freezes_compiler_gate_and_never_calls_provider(facto
         before = {
             path: sha256(path.read_bytes()).hexdigest()
             for path in (
-                factory_environment["root"] / "factory_authoring" / "final_compiler" / "compile_character_v2.py",
                 factory_environment["root"] / "authority" / "bible" / "04_methods_and_foundations" / "01_cultivation_methods_catalog.md",
             )
         }

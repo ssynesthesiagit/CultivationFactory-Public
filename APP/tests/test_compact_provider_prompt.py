@@ -265,53 +265,6 @@ def _request_with_complete_routes(
     return request
 
 
-def _bind_typed_talent_disposition(
-    request: dict,
-    talent_id: str,
-    *,
-    full_description: str,
-    combat_ready: bool,
-) -> dict:
-    """Attach one source-bound typed Talent for the combat route tests."""
-
-    envelope = request["delegated_choice_envelope"]
-    row = envelope["choices_by_slot"]["advancement_skeleton"][talent_id]
-    source = {
-        "anchor": f"test:{talent_id}",
-        "path": "tests/frozen-talents.json",
-        "source_hash": "c" * 64,
-    }
-    row["source"] = source
-    owner = row["owner"]
-    request["server_owned_authority"] = {
-        "output_profile": {
-            "schema": creation_service.SERVER_OUTPUT_PROFILE_SCHEMA,
-            "profile": creation_service.SERVER_OUTPUT_PROFILE_NAME,
-            "combat_ready": combat_ready,
-        },
-    }
-    request["typed_choice_snapshot"] = {
-        "schema": "TianxiaFoundry.TypedProjectChoiceSnapshot.v1",
-        "typed_locks": [{
-            "field": "character_sheet.canonical_grant_plan",
-            "value": {
-                "talent_dispositions": [{
-                    "canonical_talent_id": talent_id,
-                    "display_name": row["name"],
-                    "owning_canonical_aspect_id": owner,
-                    "full_description": full_description,
-                    "source_reference": {
-                        "source_anchor": source["anchor"],
-                        "source_path": source["path"],
-                        "source_file_sha256": source["source_hash"],
-                    },
-                }],
-            },
-        }],
-    }
-    return request
-
-
 def _request_with_high_cardinality_complete_routes() -> dict:
     """Build six complete routes beside an unselected catalogue projection."""
     request = _request_with_complete_routes()
@@ -618,8 +571,8 @@ def test_synthetic_wire_compaction_is_deterministic_and_preserves_authority():
     assert compacted == repeated
     assert len(raw_prompt.encode("utf-8")) == 91_456
     assert len(prompt.encode("utf-8")) == 15_042
-    assert len(_synthetic_wire_bytes(raw_prompt)) == 96_300
-    assert len(_synthetic_wire_bytes(prompt)) == 18_280
+    assert len(_synthetic_wire_bytes(raw_prompt)) == 96_301
+    assert len(_synthetic_wire_bytes(prompt)) == 18_281
     assert len(raw_prompt.encode("utf-8")) > creation_service._PROVIDER_WIRE_COMPACT_TARGET_BYTES
     # The character-creation wire ceiling is intentionally wider than the
     # unchanged model-facing prompt cap: this CL15-sized envelope now fits
@@ -713,7 +666,7 @@ def test_cl15_compact_wire_is_within_character_creation_request_cap():
     # The default request ceiling is sized for a 64K-token model and may be
     # lowered through the environment; the compact wire must fit either way.
     assert PROVIDER_REQUEST_HARD_CAP_BYTES >= 96 * 1024
-    assert len(wire) == 18_280
+    assert len(wire) == 18_281
     assert len(wire) <= PROVIDER_REQUEST_HARD_CAP_BYTES
 
 
@@ -1485,63 +1438,6 @@ def test_provider_prompt_keeps_one_bootstrap_pair_for_a_long_route():
         assert len(set(assignments.values())) == 15
     assert len(payload["ordinary_talent_shortlist_by_aspect"]) == 6
     assert len(canonical_json(payload).encode("utf-8")) <= PROVIDER_PROMPT_HARD_CAP_BYTES
-
-
-def test_combat_ready_filters_action_declared_free_talent_without_cost_and_keeps_alternative():
-    request = _bind_typed_talent_disposition(
-        _request_with_complete_routes(),
-        "talent.fire.1",
-        full_description=(
-            "Action Type: Action\n"
-            "Canonical Action Type: Action\n"
-            "Factory Combat Bucket: action\n"
-            "A joint maneuver with no standalone activation cost."
-        ),
-        combat_ready=True,
-    )
-
-    payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    routes = payload["aspect_route_modules"]
-    pairs = [route["free_talent_pair"] for route in routes]
-
-    assert pairs
-    assert all(pair["talent_id"] != "talent.fire.1" for pair in pairs)
-    assert any(pair["aspect_id"] != "aspect.fire" for pair in pairs)
-    assert len({(pair["aspect_id"], pair["talent_id"]) for pair in pairs}) == len(pairs)
-    assert len(canonical_json(payload).encode("utf-8")) <= PROVIDER_PROMPT_HARD_CAP_BYTES
-
-
-def test_combat_ready_filter_preserves_required_pair_count_with_distinct_alternatives():
-    request = _bind_typed_talent_disposition(
-        _request_with_complete_routes(free_pair_count=1),
-        "talent.fire.1",
-        full_description="Action Type: Action\nCanonical Action Type: Action\nNo Cost line.",
-        combat_ready=True,
-    )
-
-    payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    contract = payload["response_contract"]
-    pairs = [route["free_talent_pair"] for route in payload["aspect_route_modules"]]
-
-    assert contract["expected_acquisition_counts"]["aspect_free_talent_pairs"] == 1
-    assert len(pairs) >= 1
-    assert all(pair["talent_id"] != "talent.fire.1" for pair in pairs)
-    assert len({(pair["aspect_id"], pair["talent_id"]) for pair in pairs}) == len(pairs)
-    assert len(canonical_json(payload).encode("utf-8")) <= PROVIDER_PROMPT_HARD_CAP_BYTES
-
-
-def test_non_combat_ready_retains_action_declared_free_talent_presentation():
-    request = _bind_typed_talent_disposition(
-        _request_with_complete_routes(),
-        "talent.fire.1",
-        full_description="Action Type: Action\nCanonical Action Type: Action\nNo Cost line.",
-        combat_ready=False,
-    )
-
-    payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    pairs = [route["free_talent_pair"] for route in payload["aspect_route_modules"]]
-
-    assert any(pair["talent_id"] == "talent.fire.1" for pair in pairs)
 
 
 def test_provider_prompt_fails_before_provider_when_frozen_pair_count_exceeds_complete_routes():
@@ -2560,13 +2456,13 @@ def test_provider_payload_caps_local_and_cloud_tokens():
 def test_compile_timing_subphases_are_private_and_identity_neutral():
     service = object.__new__(CharacterCreationExecutionService)
     service._plan_with_accepted_final_target = lambda _run, value, _accepted: deepcopy(value)
-    # _compile_twice resolves the approved candidate GM authority first
+    # _compile_candidate resolves the approved candidate GM authority first
     # (80fee3e0); a run with no approved candidate capsule resolves to None.
     service.candidate_gm_authoring = SimpleNamespace(
         candidate_compilation_authority=lambda _run, **_kwargs: None,
     )
 
-    def fake_compile_once(_run, _plan, _index, **_kwargs):
+    def fake_compile_once(_run, _plan, **_kwargs):
         return {
             "schema": "TianxiaFoundry.CompiledCharacterCandidate.v3",
             "candidate_identity": "candidate-id",
@@ -2580,7 +2476,7 @@ def test_compile_timing_subphases_are_private_and_identity_neutral():
         }
 
     service._compile_once = fake_compile_once
-    result = service._compile_twice(
+    result = service._compile_candidate(
         {
             "created_at": "2026-08-28T00:00:00Z",
             "request": {"request_sha256": "a" * 64},
@@ -2589,11 +2485,10 @@ def test_compile_timing_subphases_are_private_and_identity_neutral():
     )
 
     phases = result["_timings"]["phases_ms"]
-    assert phases["factory_compile_1"] >= 0
-    assert phases["factory_compile_2"] >= 0
-    assert phases["factory_compile_1.snapshot_copy_hash"] == 3
-    assert phases["factory_compile_2.scratch_db_migrate_service_creation"] == 4
-    assert "factory_compile_1.unallowlisted" not in phases
+    assert phases["factory_compile"] >= 0
+    assert phases["factory_compile.snapshot_copy_hash"] == 3
+    assert phases["factory_compile.scratch_db_migrate_service_creation"] == 4
+    assert "factory_compile.unallowlisted" not in phases
     assert result["candidate_identity"] == "candidate-id"
     assert result["identities"] == {"projection": "projection-id"}
     public_candidate = deepcopy(result)

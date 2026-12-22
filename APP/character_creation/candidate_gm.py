@@ -441,157 +441,6 @@ class CandidateGMCapsuleStore:
             )
 
     @staticmethod
-    def _project_lock_proof(db: Any, project_id: str) -> Mapping[str, Any]:
-        """Prove immutable project membership through the existing pack-seal path."""
-        try:
-            from project_store.service import ProjectStore, ensure_project_lock_proof_cache_scope
-
-            project_store = ProjectStore(db)
-            with db.connection() as conn, ensure_project_lock_proof_cache_scope():
-                proof = project_store.project_lock_proof(conn, project_id)
-                sealed_member_records: list[dict[str, Any]] = []
-                for lock in proof.get("locks", ()):
-                    # The proof above verified this seal inside the same
-                    # scope; reuse it instead of re-reading the whole pack.
-                    seal = project_store.verified_pack_seal(
-                        conn, lock["pack_id"], lock["version"], lock["pack_hash"],
-                    )
-                    sealed_member_records.extend(
-                        {
-                            "record_id": member["record_id"],
-                            "record_hash": member["record_hash"],
-                            "pack_id": member["pack_id"],
-                            "pack_version": member["pack_version"],
-                            "record_json": member["record_json"],
-                        }
-                        for member in seal.records
-                    )
-                sealed_member_ids = {member["record_id"] for member in sealed_member_records}
-                actual_rows = conn.execute(
-                    "SELECT record_id,pack_id,pack_version,record_hash,record_json "
-                    "FROM project_locked_records WHERE project_id=? ORDER BY record_id",
-                    (project_id,),
-                ).fetchall()
-                authorized_extra_records = [
-                    {
-                        "record_id": row["record_id"],
-                        "record_hash": row["record_hash"],
-                        "pack_id": row["pack_id"],
-                        "pack_version": row["pack_version"],
-                        "record_json": row["record_json"],
-                    }
-                    for row in actual_rows
-                    if row["record_id"] not in sealed_member_ids
-                ]
-        except FoundryError as exc:
-            _fail(
-                "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                "The project lock proof cannot authenticate the Foundation source snapshot.",
-                details={"project_id": project_id, "cause": exc.code},
-            )
-        except (OSError, sqlite3.Error, TypeError, ValueError) as exc:
-            _fail(
-                "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                "The project lock proof is unavailable for the Foundation source snapshot.",
-                details={"project_id": project_id, "cause": type(exc).__name__},
-            )
-        if not isinstance(proof, Mapping) or not isinstance(proof.get("record_snapshot_hash"), str):
-            _fail(
-                "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                "The project lock proof is malformed for the Foundation source snapshot.",
-                details={"project_id": project_id},
-            )
-        return {
-            **proof,
-            "sealed_member_records": sorted(sealed_member_records, key=lambda row: row["record_id"]),
-            "authorized_extra_records": sorted(authorized_extra_records, key=lambda row: row["record_id"]),
-        }
-
-    @staticmethod
-    def _assert_project_lock_snapshot(
-        proof: Mapping[str, Any],
-        record_rows: list[Any],
-        *,
-        project_id: str,
-    ) -> None:
-        sealed_member_records = proof.get("sealed_member_records")
-        authorized_extra_records = proof.get("authorized_extra_records")
-        if not isinstance(sealed_member_records, (list, tuple)) or not isinstance(authorized_extra_records, (list, tuple)):
-            _fail(
-                "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                "The project lock proof lacks its authenticated sealed-member identities.",
-                details={"project_id": project_id},
-            )
-        sealed_by_id = {
-            row.get("record_id"): row
-            for row in sealed_member_records
-            if isinstance(row, Mapping) and isinstance(row.get("record_id"), str)
-        }
-        extra_by_id = {
-            row.get("record_id"): row
-            for row in authorized_extra_records
-            if isinstance(row, Mapping) and isinstance(row.get("record_id"), str)
-        }
-        if len(sealed_by_id) != len(sealed_member_records) or len(extra_by_id) != len(authorized_extra_records) or set(sealed_by_id) & set(extra_by_id):
-            _fail(
-                "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                "The project lock proof has conflicting authenticated record identities.",
-                details={"project_id": project_id},
-            )
-        rows_by_id: dict[str, Any] = {}
-        for row in record_rows:
-            record_id = row["record_id"]
-            if not isinstance(record_id, str) or record_id in rows_by_id:
-                _fail(
-                    "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                    "The project lock snapshot contains a duplicate or invalid record identity.",
-                    details={"project_id": project_id, "record_id": record_id},
-                )
-            rows_by_id[record_id] = row
-        trusted_ids = set(sealed_by_id) | set(extra_by_id)
-        if trusted_ids != set(rows_by_id):
-            _fail(
-                "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                "The project lock proof does not cover the exact Foundation source snapshot.",
-                details={"project_id": project_id},
-            )
-        ordered_ids = sorted(sealed_by_id) + sorted(extra_by_id)
-        snapshot_rows = []
-        for record_id in ordered_ids:
-            row = rows_by_id[record_id]
-            record_json = row["record_json"]
-            if not isinstance(record_json, str):
-                _fail(
-                    "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                    "The project lock snapshot contains a non-text record document.",
-                    details={"project_id": project_id, "record_id": row["record_id"]},
-                )
-            expected = sealed_by_id.get(record_id) or extra_by_id.get(record_id)
-            if any(
-                row[field] != expected.get(field)
-                for field in ("record_hash", "pack_id", "pack_version", "record_json")
-            ):
-                _fail(
-                    "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                    "The project lock proof does not cover the exact Foundation source bytes.",
-                    details={"project_id": project_id, "record_id": record_id},
-                )
-            snapshot_rows.append(
-                {
-                    "record_id": row["record_id"],
-                    "record_hash": row["record_hash"],
-                    "pack_id": row["pack_id"],
-                    "pack_version": row["pack_version"],
-                }
-            )
-        if proof.get("record_snapshot_hash") != sha256_json(snapshot_rows):
-            _fail(
-                "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                "The project lock proof does not cover the exact Foundation source snapshot.",
-                details={"project_id": project_id},
-            )
-
-    @staticmethod
     def _resolve_versioned_method_snapshot(
         db: Any,
         *,
@@ -1303,8 +1152,6 @@ class CandidateGMCapsuleStore:
         row_pack_version: Any,
         row_pack_hash: Any = None,
         sealed_record_hash: str | None = None,
-        proof: Mapping[str, Any] | None = None,
-        proof_record_rows: list[Any] | None = None,
     ) -> tuple[dict[str, Any], dict[str, Any]]:
         """Project one selected Path-family card after exact lock authentication.
 
@@ -1366,16 +1213,6 @@ class CandidateGMCapsuleStore:
             from project_store.service import ProjectStore
 
             project_store = ProjectStore(db)
-            if proof is None:
-                proof = self._project_lock_proof(db, project_id)
-            if proof_record_rows is None:
-                proof_record_rows = self._row_query(
-                    db,
-                    "SELECT record_id,pack_id,pack_version,record_hash,record_json "
-                    "FROM project_locked_records WHERE project_id=? ORDER BY record_id",
-                    (project_id,),
-                )
-            self._assert_project_lock_snapshot(proof, proof_record_rows, project_id=project_id)
             with db.connection() as conn:
                 row = conn.execute(
                     "SELECT pack_id,pack_version,record_hash,record_json "
@@ -1395,17 +1232,11 @@ class CandidateGMCapsuleStore:
                         details={"record_id": record_id},
                     )
                 authority = project_store._cached_non_aspect_authority()
-                # The row above is the exact sealed lock member, so a Path the
-                # model chose (not an owner lock) is authorized here as the
-                # candidate's own delegated Path (multi-Path CL18 build,
-                # 2026-09-23).
-                delegated_path = record_id.split(".feature.", 1)[0] if record_id.startswith("tianxia.path.") else None
                 resolved_projection = project_store._resolve_locked_record_after_proof(
                     conn,
                     project_id,
                     record_id,
                     authority_service=authority,
-                    authorized_delegated_path_ids=[delegated_path] if delegated_path else None,
                 )
                 expected_authority_hash = getattr(authority, "authority_snapshot_hash", None)
         except FoundryError as exc:
@@ -1516,25 +1347,6 @@ class CandidateGMCapsuleStore:
             )
         except FoundryError:
             raise
-        has_authenticated_projection_record = False
-        for row in record_rows:
-            try:
-                probe = json.loads(row["record_json"])
-            except (TypeError, json.JSONDecodeError):
-                continue
-            if isinstance(probe, dict) and probe.get("content_type") in {"foundation", "origin_insight"}:
-                has_authenticated_projection_record = True
-                break
-        if has_authenticated_projection_record:
-            proof = self._project_lock_proof(db, project_id)
-            # Re-read after the proof so the proof hash covers the exact rows
-            # consumed by this snapshot, including their canonical JSON bytes.
-            record_rows = self._row_query(
-                db,
-                "SELECT record_id,pack_id,pack_version,record_hash,record_json FROM project_locked_records WHERE project_id=? ORDER BY record_id",
-                (project_id,),
-            )
-            self._assert_project_lock_snapshot(proof, record_rows, project_id=project_id)
         lock_pack_hashes: dict[tuple[Any, Any], set[Any]] = {}
         for lock_row in lock_rows:
             lock = _row_dict(lock_row)
@@ -1996,8 +1808,6 @@ class CandidateGMCapsuleStore:
                 details={"cause": type(exc).__name__},
             )
         locked_records: list[dict[str, Any]] = []
-        path_proof: Mapping[str, Any] | None = None
-        path_proof_rows: list[Any] | None = None
         background_project_store: Any = None
         for row in selected["records"]:
             card = row["record"]
@@ -2054,14 +1864,6 @@ class CandidateGMCapsuleStore:
                             details={"record_id": record_id},
                         )
                     project_id = candidate_project["project"]["project_id"]
-                    if path_proof is None:
-                        path_proof = self._project_lock_proof(source_db, project_id)
-                        path_proof_rows = self._row_query(
-                            source_db,
-                            "SELECT record_id,pack_id,pack_version,record_hash,record_json "
-                            "FROM project_locked_records WHERE project_id=? ORDER BY record_id",
-                            (project_id,),
-                        )
                     lock_hash_rows = self._row_query(
                         source_db,
                         "SELECT pack_hash FROM project_content_locks "
@@ -2083,8 +1885,6 @@ class CandidateGMCapsuleStore:
                         row_pack_version=locked["pack_version"],
                         row_pack_hash=row_pack_hash,
                         sealed_record_hash=locked["record_hash"],
-                        proof=path_proof,
-                        proof_record_rows=path_proof_rows,
                     )
                     resolved_json = canonical_json(resolved_record)
                     resolved_binding = resolved_record["content_binding"]

@@ -2630,7 +2630,7 @@ def test_l4_opt_in_li_wei_public_dcc_start_uses_real_apply_and_validates_plan() 
         from character_creation.delegated_choice_authority import validate_delegated_choice_plan
         from character_creation.production_release import CharacterProductionReleaseAdapter
         from character_sheet import CharacterSheetService
-        from factory_authoring import FactoryAuthoringWorkspaceService, FinalCharacterWorkflowService
+        from factory_authoring import FactoryAuthoringWorkspaceService
         from gm_export import GMCharacterExportService
         from portable_character import PortableCharacterPackageService
         from project_store.service import ProjectStore
@@ -2646,9 +2646,8 @@ def test_l4_opt_in_li_wei_public_dcc_start_uses_real_apply_and_validates_plan() 
         principal = ProcessPrincipalProvider().current_principal()
         bound = BoundPrincipalProvider(principal)
         integrity = IntegrityService.for_database(db)
-        workflow = FinalCharacterWorkflowService(db, principal_provider=bound, integrity=integrity)
         provider = _GoldenFirstProvider()
-        projects = ProjectStore(db, principal_provider=bound, integrity=integrity)
+        projects = ProjectStore(db, integrity=integrity)
         service = CharacterCreationExecutionService(
             db,
             stage1=Stage1ClipboardService(db),
@@ -2658,12 +2657,7 @@ def test_l4_opt_in_li_wei_public_dcc_start_uses_real_apply_and_validates_plan() 
             character_sheets=CharacterSheetService(db),
             gm_exports=GMCharacterExportService(db),
             portable_characters=PortableCharacterPackageService(db),
-            factory_authoring=FactoryAuthoringWorkspaceService(
-                db,
-                principal_provider=bound,
-                integrity=integrity,
-                final_character_workflow=workflow,
-            ),
+            factory_authoring=FactoryAuthoringWorkspaceService(db, principal_provider=bound, integrity=integrity),
             projections=ProjectionService(db),
             production_release=CharacterProductionReleaseAdapter(db),
             owner_principal=principal.principal_id,

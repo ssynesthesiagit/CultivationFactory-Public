@@ -1056,7 +1056,7 @@ def _step_descriptors(request: Any, envelope: Any, state: CommittedState) -> lis
                     kit_step_id = f"starting_kit_choice:{kit_menu['choice_id']}"
                     descriptors.append((kit_step_id, "starting_kit_choice", kit_step_id))
                     break
-    # Treasures (Item Book Chapters 2-5): weapon, armour, Wondrous Treasures
+    # Treasures (Treasury and Armory): weapon, armour, Wondrous Treasures
     # and consumables, one closed menu at a time.
     treasure_step = treasure_next_step(request, envelope, state)
     if treasure_step is not None:

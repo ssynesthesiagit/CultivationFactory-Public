@@ -40,7 +40,6 @@ from catalog_choice_authority import (
 )
 from character_creation.choice_snapshot import materialize_choice_snapshot, valid_choice_snapshot
 from character_creation.candidate_gm import CandidateGMCapsuleStore
-from character_creation import clean_import_workspace
 from character_creation.insight_build_policy import AUTOMATIC_INSIGHT_ADVICE
 from character_creation.delegated_choice_authority import (
     build_delegated_choice_envelope,
@@ -789,11 +788,6 @@ _IDENTITY_TRANSIENT_PATHS = {
     ("provenance", "mechanical_projection", "projection", "artifacts", "path"),
     ("sheet_artifact", "path"),
     ("audit", "path"),
-    ("clean_import", "first", "installed_audit", "path"),
-    ("clean_import", "first", "package_path"),
-    ("clean_import", "gm_model", "installed_package_path"),
-    ("clean_import", "second", "installed_audit", "path"),
-    ("clean_import", "second", "package_path"),
 }
 _IDENTITY_SURFACE_ROOT_FIELDS = {
     "gm_model": frozenset({
@@ -880,10 +874,8 @@ CHARACTER_CREATION_PROVIDER_SYSTEM_MESSAGE = (
     "Do not invent Stage 1 bindings, Stage 2 rows, event kinds, "
     "channels, effective CL values, automatic grants, hashes, compiled surfaces, readiness, artifact identities, "
     "actions, tools, or network instructions. The local Factory validates every choice, materializes the exact "
-    "Stage 1/Stage 2 authority, performs two isolated compilations, and retains sole mechanical and commit authority."
+    "Stage 1/Stage 2 authority, compiles the character in isolation, and retains sole mechanical and commit authority."
 )
-_SERVER_FINALIZATION_AUTHORITY = object()
-_SERVER_SCRATCH_COMPILATION_AUTHORITY = object()
 _OWNER_DECISION_TRANSITION_AUTHORITY = object()
 _OWNER_RESOLUTION_BATCH_SCHEMA = "TianxiaFoundry.OwnerResolutionBatch.v1"
 
@@ -959,57 +951,6 @@ _PROVIDER_REPAIR_ENUMERATION_CEILING = 50_000
 _PROVIDER_ROUTE_MAX_MODULES = 6
 _PROVIDER_HIGH_LEVEL_MAX_ROWS = 12
 _LOCAL_PROVIDER_IDS = frozenset({"local", "lemonade"})
-# A combat-ready provider route may only present a first-cycle free Talent
-# whose sealed source text gives an executable action economy *and* an
-# unambiguous activation cost.  These line-anchored grammars mirror the
-# strict Command 4 parser while keeping character creation import-independent.
-_PROVIDER_COMBAT_ACTION_LABEL_RE = re.compile(
-    r"^\s*(?:#{1,6}\s*)?(?:[-*>]\s*)?(?:\*\*)?"
-    r"(?:Action Type|Canonical Action Type)(?:\*\*)?\s*(?::|-)\s*"
-    r"(?P<action_type>Action|Bonus Action|Reaction)\s*\.?\s*$",
-    re.IGNORECASE,
-)
-_PROVIDER_COST_LABEL_RE = re.compile(
-    r"^\s*(?:#{1,6}\s*)?(?:[-*>]\s*)?(?:\*\*)?Cost(?:\*\*)?\s*"
-    r"(?::|-)\s*(?P<value>.*?)\s*$",
-    re.IGNORECASE,
-)
-_PROVIDER_COST_CONTEXT_LABEL_RE = re.compile(
-    r"^\s*(?:#{1,6}\s*)?(?:[-*>]\s*)?(?:\*\*)?"
-    r"(?:Ingredient|Refinement)(?:\*\*)?\s*$",
-    re.IGNORECASE,
-)
-_PROVIDER_INLINE_COST_CONTEXT_RE = re.compile(
-    r"^\s*(?:#{1,6}\s*)?(?:[-*>]\s*)?(?:\*\*)?"
-    r"(?P<context>Ingredient|Refinement)(?:\*\*)?\s*/\s*"
-    r"(?:\*\*)?Cost(?:\*\*)?\s*(?::|-)\s*(?P<value>.*?)\s*$",
-    re.IGNORECASE,
-)
-_PROVIDER_RESOURCE_CLAUSE_RE = re.compile(
-    r"^(?P<amount>[0-9]+|one|a|an)\s+"
-    r"(?P<resource>[A-Za-z][A-Za-z0-9_.:/-]*(?:\s+[A-Za-z][A-Za-z0-9_.:/-]*){0,3})$",
-    re.IGNORECASE,
-)
-_PROVIDER_NONE_COST_VALUES = frozenset({
-    "none",
-    "no action",
-    "no cost",
-    "no qi",
-    "no resource",
-    "no resources",
-    "no resource cost",
-    "no additional resource cost",
-    "0",
-    "zero",
-})
-_PROVIDER_RESOURCE_ID_ALIASES = {
-    "banked heat": "RES_HEAT",
-    "martial focus": "RES_MARTIAL_FOCUS",
-    "qi": "RES_QI",
-    "resolve": "RES_RESOLVE",
-}
-_PROVIDER_RESOURCE_COST_TIMING = "When the action is declared and confirmed legal."
-_PROVIDER_RESOURCE_COST_CONDITION = "Always for a legal use of this action."
 _PROVIDER_COMPARABILITY_TAG_LEXICON: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("mobility", ("mobile", "mobility", "move", "movement", "speed", "swift", "leap", "flight", "teleport", "dash")),
     ("defense", ("defense", "defensive", "guard", "ward", "armor", "protect", "shield", "barrier", "resist")),
@@ -1204,24 +1145,12 @@ _COMPILE_TIMING_PHASE_ALLOWLIST = frozenset({
     "production_release.factory_authoring",
     "production_release.command5",
     "production_release.command6",
-    "production_release.audit_model_proofs",
-    "production_release.clean_import_proof",
-    "production_release.clean_import.producer_sheet_semantic_hash",
-    "production_release.clean_import.clean_root_prepare_copy",
-    "production_release.clean_import.clean_db_migrate_vendor_status",
-    "production_release.clean_import.catalog_rebuild",
-    "production_release.clean_import.retained_pack_carry_over",
-    "production_release.clean_import.first_package_import",
-    "production_release.clean_import.reopen_migrate_project_sheet",
-    "production_release.clean_import.identical_second_import",
-    "production_release.clean_import.installed_package_hash_audit_model_proof",
-    "production_release.clean_import.semantic_combat_equality_checks",
+    "production_release.audit",
     "production_release.registration_export",
     "production_release.receipt_identity",
 })
 _TIMING_PHASE_ALLOWLIST = frozenset({
-    "factory_compile_1",
-    "factory_compile_2",
+    "factory_compile",
     "factory_finalization",
     "factory_legality_materialization",
     "factory_persistence",
@@ -1232,8 +1161,7 @@ _TIMING_PHASE_ALLOWLIST = frozenset({
     "request_preparation",
     "response_body_parse",
 }) | frozenset(
-    f"factory_compile_{compile_index}.{phase}"
-    for compile_index in (1, 2)
+    f"factory_compile.{phase}"
     for phase in _COMPILE_TIMING_PHASE_ALLOWLIST
 )
 _PROVIDER_TIMING_ALLOWLIST = frozenset({
@@ -1283,74 +1211,6 @@ def _elapsed_ms(start: float, end: float) -> int:
     return round(elapsed)
 
 
-_PRODUCTION_RELEASE_COMBAT_EVIDENCE_SCHEMA = (
-    "TianxiaFoundry.CharacterProductionCombatEvidence.v2"
-)
-_PRODUCTION_RELEASE_COMBAT_RECEIPT_SECTIONS = (
-    "raw_evidence_hashes",
-    "semantic_projections",
-    "layer_status",
-    "schema_presence",
-    "equalities",
-)
-
-
-def _production_release_combat_receipt(release: Any) -> dict[str, Any]:
-    """Return the audited combat proof emitted by a production release.
-
-    ``CharacterProductionReleaseAdapter`` owns the expensive cross-surface
-    combat checks.  The creation compiler must still bind the value it records
-    to that exact completed receipt, rather than invoking a second optional
-    collaborator or accepting a receipt-shaped placeholder.
-    """
-
-    receipt = release.get("combat_readiness") if isinstance(release, dict) else None
-    completion_proof = release.get("completion_proof") if isinstance(release, dict) else None
-    proof_combat = (
-        completion_proof.get("combat")
-        if isinstance(completion_proof, dict)
-        else None
-    )
-    valid = (
-        isinstance(receipt, dict)
-        and bool(receipt)
-        and isinstance(proof_combat, dict)
-        and bool(proof_combat)
-        and receipt == proof_combat
-        and receipt.get("schema_version") == _PRODUCTION_RELEASE_COMBAT_EVIDENCE_SCHEMA
-        and receipt.get("equality") is True
-        and all(
-            isinstance(receipt.get(section), dict)
-            for section in _PRODUCTION_RELEASE_COMBAT_RECEIPT_SECTIONS
-        )
-    )
-    if not valid:
-        raise FoundryError(
-            "CG1_PRODUCTION_RELEASE_COMBAT_RECEIPT_INVALID",
-            "The production release did not provide an exact audited combat receipt.",
-            details={
-                "release_present": isinstance(release, dict),
-                "receipt_present": isinstance(receipt, dict),
-                "completion_proof_present": isinstance(completion_proof, dict),
-                "proof_combat_present": isinstance(proof_combat, dict),
-                "receipt_equals_proof": isinstance(receipt, dict)
-                and isinstance(proof_combat, dict)
-                and receipt == proof_combat,
-                "schema_version": receipt.get("schema_version") if isinstance(receipt, dict) else None,
-                "equality": receipt.get("equality") if isinstance(receipt, dict) else None,
-                "missing_sections": [
-                    section
-                    for section in _PRODUCTION_RELEASE_COMBAT_RECEIPT_SECTIONS
-                    if not isinstance(receipt.get(section), dict)
-                ]
-                if isinstance(receipt, dict)
-                else list(_PRODUCTION_RELEASE_COMBAT_RECEIPT_SECTIONS),
-            },
-            status_code=409,
-        )
-    return deepcopy(receipt)
-
-
 def _timing_receipt(
     *,
     phases_ms: dict[str, Any] | None = None,
@@ -1380,7 +1240,7 @@ def _compile_timing_receipt(phases_ms: dict[str, Any] | None = None) -> dict[str
 
     This is intentionally separate from ``_timing_receipt`` because the
     unprefixed phase names exist only inside one isolated compile.  The
-    caller prefixes them with ``factory_compile_1.``/``factory_compile_2.``
+    caller prefixes them with ``factory_compile.``
     before merging into the persisted diagnostic receipt.
     """
 
@@ -2686,283 +2546,6 @@ def settings_provider_id(run: Mapping[str, Any]) -> str | None:
     return None
 
 
-def _provider_frozen_talent_dispositions(request: dict[str, Any]) -> dict[str, dict[str, Any] | None]:
-    """Index full Talent descriptions from the sealed typed snapshot.
-
-    The compact envelope deliberately carries only a short presentation cue.
-    A combat-ready eligibility decision must therefore use the frozen typed
-    grant projection.  Duplicate canonical IDs are represented by ``None`` so
-    callers fail closed instead of selecting one by list order.
-    """
-
-    snapshot = request.get("typed_choice_snapshot") if isinstance(request, dict) else None
-    locks = snapshot.get("typed_locks") if isinstance(snapshot, dict) else None
-    if not isinstance(locks, list):
-        return {}
-    indexed: dict[str, dict[str, Any] | None] = {}
-    for lock in locks:
-        value = lock.get("value") if isinstance(lock, dict) else None
-        rows = value.get("talent_dispositions") if isinstance(value, dict) else None
-        if not isinstance(rows, list):
-            continue
-        for disposition in rows:
-            if not isinstance(disposition, dict):
-                continue
-            talent_id = disposition.get("canonical_talent_id")
-            if not isinstance(talent_id, str) or not talent_id.strip():
-                continue
-            if talent_id in indexed:
-                indexed[talent_id] = None
-            else:
-                indexed[talent_id] = disposition
-    return indexed
-
-
-def _provider_bound_talent_disposition(
-    choice_id: str,
-    compact_row: dict[str, Any],
-    source_row: dict[str, Any],
-    authority: dict[str, Any],
-    dispositions: dict[str, dict[str, Any] | None],
-) -> dict[str, Any] | None:
-    """Return one disposition only when its source identity binds exactly."""
-
-    disposition = dispositions.get(choice_id)
-    if not isinstance(disposition, dict):
-        return None
-    if disposition.get("canonical_talent_id") != choice_id:
-        return None
-    for row in (compact_row, source_row):
-        row_id = row.get("id") or row.get("choice_id")
-        if row_id is not None and row_id != choice_id:
-            return None
-
-    explicit_owners = [
-        value
-        for value in (
-            compact_row.get("owner"),
-            authority.get("owning_canonical_aspect_id"),
-            authority.get("owning_aspect_id"),
-            authority.get("aspect_id"),
-            source_row.get("owner"),
-        )
-        if isinstance(value, str) and value.strip()
-    ]
-    if not explicit_owners or len(set(explicit_owners)) != 1:
-        return None
-    if disposition.get("owning_canonical_aspect_id") != explicit_owners[0]:
-        return None
-
-    source = source_row.get("source")
-    source_reference = disposition.get("source_reference")
-    if not isinstance(source, dict) or not isinstance(source_reference, dict):
-        return None
-    source_anchor = source.get("anchor")
-    source_path = source.get("path")
-    source_hash = source.get("source_hash")
-    if (
-        not isinstance(source_anchor, str)
-        or not source_anchor.strip()
-        or not isinstance(source_path, str)
-        or not source_path.strip()
-        or not isinstance(source_hash, str)
-        or len(source_hash) != 64
-        or any(character not in "0123456789abcdef" for character in source_hash)
-        or source_reference.get("source_anchor") != source_anchor
-        or source_reference.get("source_path") != source_path
-        or source_reference.get("source_file_sha256") != source_hash
-    ):
-        return None
-
-    source_name = source_row.get("name") or source_row.get("display_name")
-    frozen_name = disposition.get("display_name")
-    if (
-        not isinstance(source_name, str)
-        or not source_name.strip()
-        or not isinstance(frozen_name, str)
-        or " ".join(source_name.split()).casefold() != " ".join(frozen_name.split()).casefold()
-    ):
-        return None
-    return disposition
-
-
-def _provider_combat_action_type(value: Any) -> tuple[bool, str | None]:
-    """Return whether text has one unambiguous supported action label.
-
-    The label is intentionally line-anchored.  A prose mention of an Action
-    must not turn a non-action Talent into a combat route, while conflicting
-    Action/Reaction labels fail closed rather than selecting one by order.
-    """
-
-    if not isinstance(value, str):
-        return False, None
-    normalized_types: list[str] = []
-    for line in value.splitlines():
-        match = _PROVIDER_COMBAT_ACTION_LABEL_RE.fullmatch(line.strip())
-        if match is None:
-            continue
-        normalized = " ".join(match.group("action_type").split()).casefold()
-        normalized_types.append(normalized)
-    if not normalized_types:
-        return False, None
-    if len(set(normalized_types)) != 1:
-        return True, None
-    return True, {
-        "action": "Action",
-        "bonus action": "Bonus Action",
-        "reaction": "Reaction",
-    }.get(normalized_types[0])
-
-
-def _provider_explicit_combat_action_text(value: Any) -> bool:
-    return _provider_combat_action_type(value)[0]
-
-
-def _provider_complete_action_resource_projection(
-    description: Any,
-    *,
-    expected_action_type: str,
-    record_id: str,
-    display_name: Any,
-) -> bool:
-    """Recognize only the strict standalone-cost Command 4 grammar.
-
-    This intentionally remains a local pure predicate.  Importing the
-    ``factory_authoring`` package here initializes its service facade and
-    creates a character-sheet/projector import cycle.  The grammar mirrors
-    Command 4's source projection: one non-contextual Cost line, explicit
-    ``None``, or one/two distinct positive typed resource clauses.  The
-    returned transaction shape is server-owned and therefore includes the
-    same timing/condition commitments as the executable projection.
-    """
-
-    del record_id, display_name
-    if not isinstance(description, str) or not description.strip():
-        return False
-    action_label_present, parsed_action_type = _provider_combat_action_type(description)
-    if not action_label_present or parsed_action_type != expected_action_type:
-        return False
-
-    action_cost_values: list[str] = []
-    context: str | None = None
-    for raw_line in description.splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
-        inline_context = _PROVIDER_INLINE_COST_CONTEXT_RE.fullmatch(line)
-        if inline_context is not None:
-            context = None
-            continue
-        context_match = _PROVIDER_COST_CONTEXT_LABEL_RE.fullmatch(line)
-        if context_match is not None:
-            context = line.casefold()
-            continue
-        cost_match = _PROVIDER_COST_LABEL_RE.fullmatch(line)
-        if cost_match is not None:
-            value = cost_match.group("value").strip()
-            if context is None:
-                action_cost_values.append(value)
-            context = None
-            continue
-        # Ingredient/Refinement context applies only to the immediately next
-        # labelled Cost line; prose cannot inherit recipe cost authority.
-        context = None
-
-    if len(action_cost_values) != 1:
-        return False
-    value = action_cost_values[0].strip().casefold().rstrip(".")
-    if not value:
-        return False
-    if value in _PROVIDER_NONE_COST_VALUES:
-        return True
-
-    clauses = [part.strip() for part in re.split(r"\s+and\s+", value, flags=re.IGNORECASE)]
-    if not 1 <= len(clauses) <= 2:
-        return False
-    parsed_ids: list[str] = []
-    for clause in clauses:
-        match = _PROVIDER_RESOURCE_CLAUSE_RE.fullmatch(clause.rstrip("."))
-        if match is None:
-            return False
-        amount_text = match.group("amount").casefold()
-        amount = int(amount_text) if amount_text.isdigit() else 1
-        if amount <= 0:
-            return False
-        resource = match.group("resource").strip()
-        normalized = " ".join(resource.casefold().replace("_", " ").replace("-", " ").split())
-        resource_id = _PROVIDER_RESOURCE_ID_ALIASES.get(normalized)
-        if resource_id is None:
-            slug = re.sub(r"[^A-Z0-9]+", "_", normalized.upper()).strip("_")
-            resource_id = f"RES_{slug}"
-        parsed_ids.append(resource_id)
-
-    if len(set(parsed_ids)) != len(parsed_ids):
-        return False
-    # Keep these explicit so a future caller cannot accidentally treat the
-    # source amount/resource grammar as executable without its transaction
-    # timing and condition semantics.
-    return bool(_PROVIDER_RESOURCE_COST_TIMING and _PROVIDER_RESOURCE_COST_CONDITION)
-
-
-def _provider_combat_ready_free_talent_allowed(
-    request: dict[str, Any],
-    compact_row: dict[str, Any],
-    source_row: dict[str, Any],
-    authority: dict[str, Any],
-    *,
-    dispositions: dict[str, dict[str, Any] | None] | None = None,
-) -> bool:
-    """Gate only ambiguous action-declared free Talents for combat targets."""
-
-    if not _provider_combat_ready_requested(request):
-        return True
-    choice_id = compact_row.get("id")
-    if not isinstance(choice_id, str) or not choice_id.strip():
-        return False
-    dispositions = (
-        dispositions
-        if isinstance(dispositions, dict)
-        else _provider_frozen_talent_dispositions(request)
-    )
-    disposition = _provider_bound_talent_disposition(
-        choice_id,
-        compact_row,
-        source_row,
-        authority,
-        dispositions,
-    )
-    if disposition is None:
-        # If the compact/frozen row itself declares a supported combat action,
-        # missing or mismatched full source authority cannot be treated as a
-        # harmless non-action.  Non-action legacy rows retain their old path.
-        raw_disposition = dispositions.get(choice_id)
-        return not any(
-            _provider_explicit_combat_action_text(value)
-            for value in (
-                compact_row.get("semantic_cue"),
-                compact_row.get("description"),
-                source_row.get("description"),
-                source_row.get("full_description"),
-                raw_disposition.get("full_description")
-                if isinstance(raw_disposition, dict)
-                else None,
-            )
-        )
-    action_label_present, expected_action_type = _provider_combat_action_type(
-        disposition.get("full_description")
-    )
-    if not action_label_present:
-        return True
-    if expected_action_type is None:
-        return False
-    return _provider_complete_action_resource_projection(
-        disposition.get("full_description"),
-        expected_action_type=expected_action_type,
-        record_id=choice_id,
-        display_name=disposition.get("display_name"),
-    )
-
-
 def _provider_free_talent_candidate_is_eligible(
     compact_row: dict[str, Any],
     source_row: dict[str, Any],
@@ -2970,9 +2553,6 @@ def _provider_free_talent_candidate_is_eligible(
     *,
     free_kind: str,
     target_cl: int | None,
-    request: dict[str, Any] | None = None,
-    combat_ready: bool = False,
-    dispositions: dict[str, dict[str, Any] | None] | None = None,
 ) -> bool:
     """Apply the shared sealed Talent predicate before/after presentation caps."""
 
@@ -3012,14 +2592,6 @@ def _provider_free_talent_candidate_is_eligible(
         or source_row.get("prerequisites")
         or source_row.get("incompatibility_ids")
         or source_row.get("incompatibilities")
-    ):
-        return False
-    if combat_ready and isinstance(request, dict) and not _provider_combat_ready_free_talent_allowed(
-        request,
-        compact_row,
-        source_row,
-        authority,
-        dispositions=dispositions,
     ):
         return False
     return True
@@ -3072,8 +2644,6 @@ def _provider_free_talent_pairs(
     }
     free_kind = _provider_free_talent_kind(request)
     free_aspect_kind = _provider_free_aspect_kind(request)
-    combat_ready = _provider_combat_ready_requested(request)
-    dispositions = _provider_frozen_talent_dispositions(request) if combat_ready else None
     pairs: list[dict[str, str]] = []
     for talent_id in sorted(presented_talents):
         compact_row = compact_talents.get(talent_id)
@@ -3108,9 +2678,6 @@ def _provider_free_talent_pairs(
             authority,
             free_kind=free_kind,
             target_cl=1,
-            request=request,
-            combat_ready=combat_ready,
-            dispositions=dispositions,
         ):
             continue
         pairs.append({"aspect_id": owner, "talent_id": talent_id})
@@ -3148,8 +2715,6 @@ def _provider_free_talent_pair_shortlist(
     # of a legal free-Talent row in a large Aspect; capping first would hide
     # the only choices this scoped correction is allowed to offer.
     free_kind = _provider_free_talent_kind(request)
-    combat_ready = _provider_combat_ready_requested(request)
-    dispositions = _provider_frozen_talent_dispositions(request) if combat_ready else None
     aspect_rows = (compact_model.get("choices_by_slot") or {}).get("aspect_priorities")
     aspect_ids = {
         row.get("id")
@@ -3194,9 +2759,6 @@ def _provider_free_talent_pair_shortlist(
             authority,
             free_kind=free_kind,
             target_cl=target_cl,
-            request=request,
-            combat_ready=combat_ready,
-            dispositions=dispositions,
         ):
             continue
         minimum_cl = compact_row.get("minimum_cl")
@@ -4095,10 +3657,6 @@ def _provider_response_template(
 
 
 
-class _DeferSecondCompilation(Exception):
-    """Internal control flow: the walk-completion build stops after compile 1."""
-
-
 def _provider_payload(
     run: dict[str, Any],
     *,
@@ -4905,7 +4463,6 @@ def _provider_payload(
             "provider_mechanical_authority": False,
             "provider_direct_commit_allowed": False,
             "automatic_retries": 0,
-            "local_two_isolated_compilations_required": True,
         },
     }
 
@@ -5501,7 +5058,6 @@ class CharacterCreationExecutionService:
         authority_db: Database,
         *,
         method_id: str,
-        phase: str,
     ) -> dict[str, Any] | None:
         """Rebind the pristine native ledger to the exact server Path route."""
         if not isinstance(plan, dict):
@@ -5526,7 +5082,7 @@ class CharacterCreationExecutionService:
             raise FoundryError(
                 "CG1_METHOD_PATH_PROGRESSION_TARGET_INVALID",
                 "Exact Path progression materialization requires the server-bound target CL.",
-                details={"method_id": method_id, "phase": phase},
+                details={"method_id": method_id},
                 status_code=409,
             )
         if not isinstance(raw_progression, dict):
@@ -5535,7 +5091,7 @@ class CharacterCreationExecutionService:
             raise FoundryError(
                 "CG1_METHOD_PATH_PROGRESSION_REQUIRED",
                 "Exact multi-Path Method materialization requires the server-bound Path progression map.",
-                details={"method_id": method_id, "selected_path_ids": selected_path_ids, "phase": phase},
+                details={"method_id": method_id, "selected_path_ids": selected_path_ids},
                 status_code=409,
             )
         if not raw_progression:
@@ -5543,7 +5099,7 @@ class CharacterCreationExecutionService:
                 raise FoundryError(
                     "CG1_METHOD_PATH_PROGRESSION_REQUIRED",
                     "Exact multi-Path Method materialization requires the server-bound Path progression map.",
-                    details={"method_id": method_id, "selected_path_ids": selected_path_ids, "phase": phase},
+                    details={"method_id": method_id, "selected_path_ids": selected_path_ids},
                     status_code=409,
                 )
             # The provider contract deliberately represents a sole selected
@@ -5559,7 +5115,7 @@ class CharacterCreationExecutionService:
                 raise FoundryError(
                     "CG1_METHOD_PATH_PROGRESSION_INVALID",
                     "The server-bound Path progression map contains an invalid CL key.",
-                    details={"cl": raw_cl, "phase": phase},
+                    details={"cl": raw_cl},
                     status_code=409,
                 )
             if isinstance(raw_cl, int):
@@ -5570,14 +5126,14 @@ class CharacterCreationExecutionService:
                 raise FoundryError(
                     "CG1_METHOD_PATH_PROGRESSION_INVALID",
                     "The server-bound Path progression map contains an invalid CL key.",
-                    details={"cl": raw_cl, "phase": phase},
+                    details={"cl": raw_cl},
                     status_code=409,
                 )
             if effective_cl in progression:
                 raise FoundryError(
                     "CG1_METHOD_PATH_PROGRESSION_INVALID",
                     "The server-bound Path progression map contains duplicate CL entries.",
-                    details={"cl": effective_cl, "phase": phase},
+                    details={"cl": effective_cl},
                     status_code=409,
                 )
             progression[effective_cl] = path_id
@@ -5599,7 +5155,7 @@ class CharacterCreationExecutionService:
                     raise FoundryError(
                         "CG1_METHOD_PATH_PROGRESSION_STAGE2_MISMATCH",
                         "The server-derived Stage 2 proposal contains conflicting Path routes for one CL.",
-                        details={"cl": effective_cl, "phase": phase},
+                        details={"cl": effective_cl},
                         status_code=409,
                     )
                 stage2_progression[effective_cl] = path_id
@@ -5611,7 +5167,6 @@ class CharacterCreationExecutionService:
                     "method_id": method_id,
                     "bounded_progression": progression,
                     "stage2_progression": stage2_progression,
-                    "phase": phase,
                 },
                 status_code=409,
             )
@@ -5634,7 +5189,6 @@ class CharacterCreationExecutionService:
         run: dict[str, Any],
         authority_db: Database,
         *,
-        phase: str,
         plan: dict[str, Any] | None = None,
     ) -> dict[str, Any] | None:
         """Materialize a server-derived exact Method route during local compilation."""
@@ -5712,7 +5266,6 @@ class CharacterCreationExecutionService:
                 plan,
                 authority_db,
                 method_id=method_id,
-                phase=phase,
             )
         state = authority.get_state(run["project_id"])
         if state.get("primary_method_id") == method_id:
@@ -5775,10 +5328,9 @@ class CharacterCreationExecutionService:
         run: dict[str, Any],
         authority_db: Database,
         *,
-        phase: str,
         plan: dict[str, Any] | None = None,
     ) -> dict[str, Any] | None:
-        receipt = self._materialize_method_exact_choice(run, authority_db, phase=phase, plan=plan)
+        receipt = self._materialize_method_exact_choice(run, authority_db, plan=plan)
         self._sync_accepted_foundation(run, NonAspectAuthorityService(authority_db), plan)
         return receipt
 
@@ -8515,7 +8067,7 @@ class CharacterCreationExecutionService:
             "quality": deepcopy(run.get("quality") or {}),
             "dry_run": {
                 key: deepcopy((run.get("dry_run") or {}).get(key))
-                for key in ("schema", "candidate_identity", "identities", "deterministic", "independent_compilations", "artifacts", "preview")
+                for key in ("schema", "candidate_identity", "identities", "artifacts", "preview")
                 if key in (run.get("dry_run") or {})
             },
             "next_legal_action": self._next_action_for_status(run),
@@ -8892,16 +8444,10 @@ class CharacterCreationExecutionService:
                 # Freeze missing source rows only. Revisions may select a new
                 # derived version, but packed and extra snapshots are immutable.
                 with self.db.connection() as conn:
-                    self.projects.project_lock_proof(conn, project_id)
                     frozen_ids = {row[0] for row in conn.execute(
                         "SELECT record_id FROM project_locked_records WHERE project_id=?",
                         (project_id,),
                     )}
-                    for method_id in method_ids:
-                        if method_id in frozen_ids:
-                            self.projects._resolve_project_locked_method_after_proof(
-                                conn, project_id, method_id, authority_service=authority,
-                            )
                 missing_sources = [authority.project_locked_method_catalog_record(method_id)
                                    for method_id in method_ids if method_id not in frozen_ids]
                 if missing_sources:
@@ -9810,8 +9356,7 @@ class CharacterCreationExecutionService:
         # RESPONSE_SCHEMA only consults locked records for advertised Path
         # milestone features. Reconstructing every locked catalog row here
         # repeated schema validation and audit writes for records that never
-        # enter the package, making one browser download take minutes. Keep the
-        # complete project-lock proof, then resolve only the consumed features.
+        # enter the package, making one browser download take minutes.
         locked_records = self._locked_records_for_project_ids(
             run["project_id"],
             milestone_feature_ids,
@@ -11544,13 +11089,9 @@ class CharacterCreationExecutionService:
 
         The response transport is not allowed to resolve a display name or to
         consult the live catalog.  Materialization therefore reads the same
-        immutable snapshot that Stage 2 will later validate.  The proof is
-        performed once for this read; each record is reconstructed through
-        ProjectStore's proof-bound resolver (including authenticated Path and
-        Background projections) when it is first read.
-        An explicit authority database is used for scratch compilation so
-        this proof and every subsequent lookup share one immutable local
-        authority context.
+        immutable snapshot that Stage 2 will later validate; each record is
+        resolved through ProjectStore when it is first read.
+        An explicit authority database is used for scratch compilation.
         """
         selected_db = authority_db if authority_db is not None else self.db
         if selected_db is self.db:
@@ -11559,7 +11100,6 @@ class CharacterCreationExecutionService:
             from project_store.service import ProjectStore
             selected_projects = ProjectStore(selected_db)
         with selected_db.connection() as conn:
-            selected_projects.project_lock_proof(conn, project_id)
             project_row = conn.execute(
                 "SELECT project_json FROM projects WHERE project_id=?",
                 (project_id,),
@@ -11620,14 +11160,13 @@ class CharacterCreationExecutionService:
         project_id: str,
         record_ids: Collection[str],
     ) -> dict[str, dict[str, Any]]:
-        """Resolve a bounded subset after proving the complete project lock once."""
+        """Resolve a bounded subset of a project's locked records."""
         requested = sorted({
             record_id
             for record_id in record_ids
             if isinstance(record_id, str) and record_id
         })
         with self.db.connection() as conn:
-            self.projects.project_lock_proof(conn, project_id)
             if not requested:
                 return {}
             authority = NonAspectAuthorityService(self.db)
@@ -11973,6 +11512,7 @@ class CharacterCreationExecutionService:
         intent: CanonicalSelectionIntent,
         *,
         target_cl: int,
+        records: dict[str, dict[str, Any]],
     ) -> CanonicalSelectionIntent:
         """Inject the server-owned new-request Manual collection before acceptance."""
         from character_creation.response_materialization import canonical_semantic_acquisition
@@ -12050,8 +11590,8 @@ class CharacterCreationExecutionService:
             project,
             intent,
             include_manual_collection=False,
+            records=records,
         )
-        records = self._locked_records_for_run(run)
         # Derive the server-owned collection independently of any provider
         # supplied manifest.  Otherwise the explicit branch would reuse a
         # forged collection_id as the construction input and the subsequent
@@ -12186,17 +11726,14 @@ class CharacterCreationExecutionService:
         store: Any,
     ) -> None:
         """Add the exact authority records of delegated Paths and their features."""
-        authorized = frozenset(path_ids)
         path_authority = NonAspectAuthorityService(db)
         for path_id in path_ids:
             with db.connection() as conn:
-                store.project_lock_proof(conn, run["project_id"])
                 path_record = store._resolve_locked_record_after_proof(
                     conn,
                     run["project_id"],
                     path_id,
                     authority_service=path_authority,
-                    authorized_delegated_path_ids=authorized,
                 )
             if path_record is None:
                 raise FoundryError(
@@ -12236,6 +11773,7 @@ class CharacterCreationExecutionService:
         intent: CanonicalSelectionIntent,
         *,
         include_manual_collection: bool = True,
+        records: dict[str, dict[str, Any]] | None = None,
     ) -> list[dict[str, Any]]:
         """Build the closed Stage 2 event request from stable-ID intent.
 
@@ -12245,7 +11783,8 @@ class CharacterCreationExecutionService:
         here from the frozen project snapshot.  A missing non-derivable value is
         reported as an owner decision rather than guessed.
         """
-        records = self._locked_records_for_run(run)
+        if records is None:
+            records = self._locked_records_for_run(run)
         intent_doc = intent.as_dict()
         # A delegated Path is selected in the frozen Stage 1 envelope rather
         # than necessarily being an owner lock on the project.  Reconstruct its
@@ -12281,17 +11820,14 @@ class CharacterCreationExecutionService:
                 },
                 status_code=409,
             )
-        authorized_delegated_path_ids = frozenset(selected_path_ids)
         path_authority = NonAspectAuthorityService(self.db)
         for path_id in selected_path_ids:
             with self.db.connection() as conn:
-                self.projects.project_lock_proof(conn, run["project_id"])
                 path_record = self.projects._resolve_locked_record_after_proof(
                     conn,
                     run["project_id"],
                     path_id,
                     authority_service=path_authority,
-                    authorized_delegated_path_ids=authorized_delegated_path_ids,
                 )
             if path_record is None:
                 # A delegated Path is not necessarily an owner lock, but it is
@@ -15506,7 +15042,7 @@ class CharacterCreationExecutionService:
         factory generation.  The normal run therefore constructs one Art at
         CL15 and one at CL20, each subject to the Refinement Check (opening
         rules 4-6, an unrefinable Art drops out) and to the tier count ceiling
-        (Core Rules Reference §17.6 / Step 7, owner ruling 2026-09-11).
+        (Immortal Art construction, Step 7, owner ruling 2026-09-11).
         """
         if int(target_cl) < 15:
             return []
@@ -15825,7 +15361,6 @@ class CharacterCreationExecutionService:
         run: dict[str, Any],
         authority_db: Database,
         *,
-        phase: str,
         plan: dict[str, Any] | None,
     ) -> dict[str, Any] | None:
         """Lock every Factory-constructed record named by the accepted plan.
@@ -15928,7 +15463,6 @@ class CharacterCreationExecutionService:
             raise FoundryError(
                 "CG1_CONSTRUCTED_ART_SEED_MISSING",
                 "The accepted plan carries no canonical intent hash to seed its constructed arts.",
-                details={"phase": phase},
             )
         target_cl = frozen_owner_target_cl(project)
 
@@ -16047,7 +15581,6 @@ class CharacterCreationExecutionService:
                 "CG1_CONSTRUCTED_ART_MISMATCH",
                 "The accepted plan's Manual and Recorded Art rows do not re-derive from the frozen authority.",
                 details={
-                    "phase": phase,
                     "expected_record_ids": expected_manual_ids,
                     "derived_record_ids": actual_manual_ids,
                 },
@@ -16060,7 +15593,6 @@ class CharacterCreationExecutionService:
                 "CG1_CONSTRUCTED_ART_MISMATCH",
                 "The accepted plan's Forged Technique rows do not re-derive from the frozen authority.",
                 details={
-                    "phase": phase,
                     "expected_record_ids": expected_forged_ids,
                     "derived_record_ids": actual_forged_ids,
                 },
@@ -16074,7 +15606,6 @@ class CharacterCreationExecutionService:
                 "CG1_CONSTRUCTED_ART_MISMATCH",
                 "The accepted plan's Immortal Art rows do not re-derive from the frozen authority.",
                 details={
-                    "phase": phase,
                     "expected_record_ids": expected_immortal_ids,
                     "derived_record_ids": actual_immortal_ids,
                 },
@@ -16093,7 +15624,7 @@ class CharacterCreationExecutionService:
             raise FoundryError(
                 "CG1_CONSTRUCTED_ART_MISMATCH",
                 "The accepted plan's starting-kit row does not re-derive from the frozen kit decision.",
-                details={"phase": phase, "expected_record_ids": expected_kit_ids, "derived_record_ids": actual_kit_ids},
+                details={"expected_record_ids": expected_kit_ids, "derived_record_ids": actual_kit_ids},
                 status_code=409,
             )
 
@@ -16157,7 +15688,6 @@ class CharacterCreationExecutionService:
 
         return {
             "schema": "TianxiaFoundry.ConstructedArtsReceipt.v1",
-            "phase": phase,
             "route_origin": "factory_constructed",
             "manuals": manual_receipt_rows,
             "recorded_arts": recorded_art_receipt_rows,
@@ -16361,6 +15891,7 @@ class CharacterCreationExecutionService:
         project: dict[str, Any],
         intent: CanonicalSelectionIntent,
         plan: dict[str, Any],
+        records: dict[str, dict[str, Any]],
     ) -> dict[str, Any] | None:
         """Materialize explicit acquisition intent into Stage 2 request rows.
 
@@ -16371,7 +15902,7 @@ class CharacterCreationExecutionService:
         a new authority surface.
         """
         existing = plan.get("stage2_proposal")
-        rows = self._derive_stage2_rows_from_frozen_authority(run, project, intent)
+        rows = self._derive_stage2_rows_from_frozen_authority(run, project, intent, records=records)
         result = {
             "schema_version": "TianxiaFoundry.Stage2AdvancementProposal.v2",
             "project_id": run["project_id"],
@@ -17038,11 +16569,13 @@ class CharacterCreationExecutionService:
             intent,
             run["request"].get("delegated_choice_envelope") or {},
         )
+        records = self._locked_records_for_run(run)
         intent = self._server_manual_collection_intent(
             run,
             project,
             intent,
             target_cl=target_cl,
+            records=records,
         )
         normalized = inject_canonical_intent(plan, intent, target_cl=target_cl)
         if not isinstance(normalized.get("stage1_response"), dict):
@@ -17057,7 +16590,7 @@ class CharacterCreationExecutionService:
             if server_output_profile is not None
             else {"combat_ready": False, "profile": SERVER_OUTPUT_PROFILE_NAME}
         )
-        stage2 = self._server_materialized_stage2_proposal(run, project, intent, normalized)
+        stage2 = self._server_materialized_stage2_proposal(run, project, intent, normalized, records)
         if stage2 is not None:
             normalized["stage2_proposal"] = stage2
         normalized["materialization_receipt"] = {
@@ -19551,9 +19084,6 @@ class CharacterCreationExecutionService:
 
     def _required_collaborators(self, combat_requested: bool) -> list[str]:
         if self.production_release is not None:
-            # The release adapter already performs and seals the complete
-            # combat cross-surface proof.  A separate combat collaborator is
-            # only required on the legacy/non-production pipeline.
             return ["stage1", "stage2", "projections", "character_sheets", "factory_authoring"]
         required = ["stage1", "stage2", "projections", "character_sheets", "factory_authoring", "gm_exports", "portable_characters"]
         if combat_requested:
@@ -19627,9 +19157,8 @@ class CharacterCreationExecutionService:
 
         ``backups/`` holds the pre-migration database copies (4.6 GB on the
         owner's machine next to a 2.1 GB live database).  Every scratch
-        compile copied it into the service's tmpfs and the clean-import proof
-        copied it again, so one compile could stage over 13 GB of RAM inside a
-        12 GB cgroup.  Nothing in a compile reads those backups; staging uses the same exclusion.
+        compile copied it into the service's tmpfs inside a 12 GB cgroup.
+        Nothing in a compile reads those backups; staging uses the same exclusion.
         """
         settings = self.db.settings
         try:
@@ -19690,7 +19219,7 @@ class CharacterCreationExecutionService:
         from factory_authoring import FactoryAuthoringWorkspaceService
         from gm_export import GMCharacterExportService
         from portable_character import PortableCharacterPackageService
-        from character_creation.production_release import CharacterProductionReleaseAdapter, _COMBAT_REQUIRED_FIELDS
+        from character_creation.production_release import CharacterProductionReleaseAdapter
         return {
             "stage1": Stage1ClipboardService(scratch_db), "stage2": Stage2AdvancementService(scratch_db),
             "projections": ProjectionService(scratch_db), "character_sheets": CharacterSheetService(scratch_db),
@@ -19757,23 +19286,6 @@ class CharacterCreationExecutionService:
         )
 
     @staticmethod
-    def _capture_character_creation_path_authority(
-        stage2: Any,
-        delegated_path_ids: Collection[str],
-    ) -> Any | None:
-        """Capture the private Path proof while the Stage 2 scope is active."""
-        if not delegated_path_ids:
-            return None
-        issuer = getattr(stage2, "_issue_character_creation_path_authority_handoff", None)
-        if not callable(issuer):
-            raise FoundryError(
-                "CG1_PATH_AUTHORITY_HANDOFF_UNAVAILABLE",
-                "The private Stage 2 authority required by production clean import is unavailable.",
-                status_code=409,
-            )
-        return issuer()
-
-    @staticmethod
     def _canonicalize_stage2_proposal(proposal: dict[str, Any]) -> dict[str, Any]:
         """Copy the Stage 2 request and canonicalize its one legacy kind alias."""
         normalized = deepcopy(proposal)
@@ -19792,7 +19304,6 @@ class CharacterCreationExecutionService:
         owner: str,
         *,
         creation_run: dict[str, Any] | None = None,
-        phase: str | None = None,
         delegated_path_ids: Collection[str] | None = None,
         after_commit: Callable[[], Any] | None = None,
         _timing_sink: dict[str, Any] | None = None,
@@ -19827,8 +19338,6 @@ class CharacterCreationExecutionService:
                 typed_choice_snapshot_sha256=snapshot["snapshot_sha256"],
                 request_sha256=creation_run["request"].get("request_sha256"),
                 authorized_delegated_path_ids=delegated_path_ids,
-                phase=phase,
-                candidate_identity=(creation_run.get("dry_run") or {}).get("candidate_identity") if phase == "finalization" else None,
                 _server_authority=_TRUSTED_CHARACTER_CREATION_EXECUTION,
             )
         with ensure_project_lock_proof_cache_scope(), stage2_compiled_validation_cache_scope(), scope, stage2_commit_timing_scope(timing_sink):
@@ -20000,32 +19509,6 @@ class CharacterCreationExecutionService:
                 for v in value
             ]
         return value
-
-    @staticmethod
-    def _identity_differences(left: Any, right: Any, *, _path: tuple[str, ...] = ()) -> list[dict[str, Any]]:
-        if len(_path) > 8:
-            return [] if left == right else [{"path": ".".join(_path), "left": left, "right": right}]
-        if isinstance(left, dict) and isinstance(right, dict):
-            differences: list[dict[str, Any]] = []
-            for key in sorted(set(left) | set(right)):
-                if key not in left or key not in right:
-                    differences.append({"path": ".".join((*_path, str(key))), "left": left.get(key), "right": right.get(key)})
-                else:
-                    differences.extend(CharacterCreationExecutionService._identity_differences(left[key], right[key], _path=(*_path, str(key))))
-                if len(differences) >= 20:
-                    return differences[:20]
-            return differences
-        if isinstance(left, list) and isinstance(right, list):
-            differences: list[dict[str, Any]] = []
-            for index in range(max(len(left), len(right))):
-                if index >= len(left) or index >= len(right):
-                    differences.append({"path": ".".join((*_path, str(index))), "left": left[index] if index < len(left) else None, "right": right[index] if index < len(right) else None})
-                else:
-                    differences.extend(CharacterCreationExecutionService._identity_differences(left[index], right[index], _path=(*_path, str(index))))
-                if len(differences) >= 20:
-                    return differences[:20]
-            return differences
-        return [] if left == right else [{"path": ".".join(_path), "left": left, "right": right}]
 
     @staticmethod
     def _has_delegated_envelope(run: dict[str, Any]) -> bool:
@@ -20344,8 +19827,6 @@ class CharacterCreationExecutionService:
         run: dict[str, Any],
         final_plan: dict[str, Any],
         authority_db: Database,
-        *,
-        phase: str,
     ) -> dict[str, Any] | None:
         if not self._has_delegated_envelope(run):
             return None
@@ -20434,227 +19915,6 @@ class CharacterCreationExecutionService:
                 (run["run_id"], run["project_id"]),
             )
 
-    def _compile_once(
-        self,
-        run: dict[str, Any],
-        plan: dict[str, Any],
-        index: int,
-        *,
-        prior_attempt_id: str | None = None,
-        accepted_final_plan: dict[str, Any] | None = None,
-        final_plan: dict[str, Any] | None = None,
-        candidate_gm_authority: Mapping[str, Any] | None = None,
-        _timing_sink: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
-        compile_timings: dict[str, Any] = (
-            _timing_sink if isinstance(_timing_sink, dict) else {}
-        )
-
-        def finish_timing(phase: str, started: float) -> None:
-            compile_timings[phase] = _elapsed_ms(started, time.perf_counter())
-
-        compile_plan = self._plan_with_accepted_final_target(run, plan, accepted_final_plan)
-        compile_plan = self._execution_descriptive_fields(run, compile_plan)
-        choice_snapshot = self._require_frozen_choice_snapshot(run)
-        with tempfile.TemporaryDirectory(prefix=f"cg1-scratch-{index}-", ignore_cleanup_errors=True) as td:
-            root=Path(td); data=root/"data"
-            phase_started = time.perf_counter()
-            self._snapshot_data(data, hash_tree=False)
-            self._snapshot_external_security(data)
-            finish_timing("snapshot_copy_hash", phase_started)
-            s=self.db.settings
-            settings=Settings(root_dir=s.root_dir,data_dir=data,db_path=data/s.db_path.name,inbox_dir=data/"inbox",exports_dir=data/"exports",packs_dir=data/"content_packs",vendor_dir=data/"vendor",logs_dir=data/"logs",backups_dir=data/"backups",security_dir=data/"security",fixture_path=s.fixture_path)
-            phase_started = time.perf_counter()
-            scratch_db=Database(settings); scratch_db.migrate()
-            self._prepare_scratch_compilation_run(run, scratch_db, scratch_root=root)
-            services=self._scratch_services(scratch_db)
-            finish_timing("scratch_db_migrate_service_creation", phase_started)
-            phase_started = time.perf_counter()
-            self._materialize_descriptive_fields(run, compile_plan, scratch_db, phase="scratch_compile")
-            self._materialize_delegated_final_grant_plan(
-                run,
-                accepted_final_plan or {},
-                scratch_db,
-                phase="scratch_compile",
-            )
-            finish_timing("descriptive_grant_materialization", phase_started)
-            stage1=services["stage1"]
-            s1=compile_plan["stage1_response"]; text=s1 if isinstance(s1,str) else canonical_json(s1)
-            phase_started = time.perf_counter()
-            attempt=stage1.validate_response(
-                run["request"]["stage1_prompt"]["prompt_id"],
-                text,
-                prior_attempt_id=self._stage1_prior_attempt_id(
-                    scratch_db,
-                    run["request"]["stage1_prompt"].get("prompt_id"),
-                    prior_attempt_id,
-                ),
-            )
-            v=attempt.get("validation") or {}
-            if v.get("valid") is False or v.get("errors") or v.get("blockers"):
-                raise FoundryError("CG1_STAGE1_INVALID","Stage 1 validation rejected the plan.",details=v)
-            stage1_commit=stage1.approve_and_commit(attempt.get("attempt_id"),self.owner_principal)
-            finish_timing("stage1_validate_commit", phase_started)
-            phase_started = time.perf_counter()
-            method_access_receipt = self._materialize_method_hard_lock(
-                run,
-                scratch_db,
-                phase="scratch_compile",
-                plan=compile_plan,
-            )
-            finish_timing("method_lock", phase_started)
-            phase_started = time.perf_counter()
-            constructed_arts_receipt = self._materialize_constructed_arts(
-                run,
-                scratch_db,
-                phase="scratch_compile",
-                plan=compile_plan,
-            )
-            finish_timing("constructed_arts", phase_started)
-            delegated_path_ids = self._delegated_path_ids_from_canonical_intent(
-                compile_plan.get("canonical_selection_intent"),
-            )
-            path_authority_handoff: dict[str, Any] = {}
-            def build_scratch_projection_inside_stage2_scope() -> Any:
-                self._issue_initial_catalog_provenance(
-                    run,
-                    frozen_snapshot=choice_snapshot,
-                    phase="scratch_compile",
-                    authority_db=scratch_db,
-                    _finalization_authority=_SERVER_SCRATCH_COMPILATION_AUTHORITY,
-                    accepted_final_plan=accepted_final_plan,
-                )
-                projection = self._build_character_creation_projection(
-                    services["projections"],
-                    services["stage2"],
-                    run["project_id"],
-                    choice_snapshot,
-                )
-                if services.get("production_release") is not None:
-                    path_authority_handoff["value"] = self._capture_character_creation_path_authority(
-                        services["stage2"],
-                        delegated_path_ids,
-                    )
-                return projection
-
-            phase_started = time.perf_counter()
-            stage2_validation,stage2_commit,projection=self._stage2_commit(
-                services["stage2"], deepcopy(compile_plan["stage2_proposal"]), self.owner_principal,
-                creation_run=run, phase="scratch_compile",
-                delegated_path_ids=delegated_path_ids,
-                after_commit=build_scratch_projection_inside_stage2_scope,
-                _timing_sink=compile_timings,
-            )
-            finish_timing("stage2_commit_projection", phase_started)
-            phase_started = time.perf_counter()
-            sheet=self._invoke(services["character_sheets"],("build","build_sheet","sheet","current"),run["project_id"])
-            finish_timing("character_sheet_build", phase_started)
-            candidate_capsule = None
-            if services.get("production_release") is not None:
-                # Compare the approved workspace with the reproduced
-                # post-Stage-2 project immediately before release admission.
-                self._materialize_candidate_gm_authority(
-                    run,
-                    scratch_db,
-                    services,
-                    final_plan=final_plan,
-                    authority=candidate_gm_authority,
-                )
-
-                def capture_candidate_workspace(factory_authoring: Mapping[str, Any]) -> None:
-                    nonlocal candidate_capsule
-                    phase_started = time.perf_counter()
-                    candidate_capsule = self.candidate_gm.capture(
-                        run=run,
-                        root_db=self.db,
-                        scratch_db=scratch_db,
-                        scratch_root=root,
-                        sheet=sheet,
-                        projection=projection,
-                        stage2_validation=stage2_validation,
-                        stage2_commit=stage2_commit,
-                        stage2_service=services.get("stage2"),
-                        final_plan=final_plan,
-                        factory_authoring=factory_authoring,
-                    )
-                    finish_timing("gm_candidate_context_capture", phase_started)
-
-                release_kwargs = {
-                    "output_root": root / "release",
-                    "register": False,
-                    "output_profile": deepcopy(compile_plan.get("output_profile") or {}),
-                    "_candidate_authoring_callback": capture_candidate_workspace,
-                    "_timing_sink": compile_timings,
-                }
-                if path_authority_handoff.get("value") is not None:
-                    release_kwargs["_character_creation_path_authority"] = path_authority_handoff["value"]
-                phase_started = time.perf_counter()
-                try:
-                    release=services["production_release"].compile(
-                        run["project_id"],
-                        **release_kwargs,
-                    )
-                except FoundryError as exc:
-                    if candidate_capsule is None:
-                        raise
-                    if isinstance(exc.details, dict):
-                        details = deepcopy(exc.details)
-                    else:
-                        details = {"original_details": deepcopy(exc.details)}
-                    details["gm_candidate_capsule"] = deepcopy(candidate_capsule)
-                    raise FoundryError(
-                        exc.code,
-                        exc.message,
-                        details=details,
-                        status_code=exc.status_code,
-                    ) from exc
-                finish_timing("production_release", phase_started)
-                authoring=release["factory_authoring"]
-                gm=release["command5"]
-                portable={"package_sha256": release["portable_audit"].get("sha256"), "audit": release["portable_audit"], "clean_import": release["clean_import"], "release_identity": release["production_artifact_identity"]}
-                stable_release=services["production_release"]._stable(release)
-            else:
-                authoring=self._invoke(services["factory_authoring"],("build",),run["project_id"])
-                gm=self._invoke(services["gm_exports"],("export",),run["project_id"])
-                portable=self._invoke(services["portable_characters"],("build_for_project","build_verified","export","verified_status"),run["project_id"])
-            combat=None
-            if bool((compile_plan.get("output_profile") or {}).get("combat_ready")):
-                phase_started = time.perf_counter()
-                if services.get("production_release") is not None:
-                    combat = _production_release_combat_receipt(release)
-                else:
-                    combat=self._invoke(services["combat_readiness"],("compile","build","verify"),run["project_id"])
-                finish_timing("optional_combat", phase_started)
-            phase_started = time.perf_counter()
-            artifacts={"stage1":stage1_commit,"stage2_validation":stage2_validation,"stage2":stage2_commit,"method_access":method_access_receipt,"constructed_arts":constructed_arts_receipt,"projection":projection,"character_sheet":sheet,"factory_authoring":authoring,"gm_model":gm,"portable_character":portable,"combat":combat}
-            identity_artifacts=artifacts
-            if services.get("production_release") is not None:
-                identity_artifacts={
-                    **artifacts,
-                    "factory_authoring":stable_release["factory_authoring"],
-                    "gm_model":stable_release["command5"],
-                    "portable_character":{
-                        "package_sha256":stable_release["portable_audit"].get("sha256"),
-                        "audit":stable_release["portable_audit"],
-                        "clean_import":stable_release["clean_import"],
-                        "release_identity":release["production_artifact_identity"],
-                    },
-                }
-            identities={k:sha256_json(self._identity_payload(v, _surface=k)) for k,v in identity_artifacts.items() if v is not None}
-            preview={"identity":deepcopy(compile_plan.get("owner_descriptive_fields") or {}),"target_cl":compile_plan.get("target_cl"),"compiled":deepcopy(artifacts),"readiness":{k:{"service":k,"identity":identities.get(k),"verification_status":"VERIFIED","receipt":deepcopy(artifacts.get(k))} for k in REQUIRED_SURFACES},"uncertainties":deepcopy(compile_plan.get("uncertainties") or []),"fallbacks":deepcopy(compile_plan.get("fallbacks") or [])}
-            if combat is not None: preview["readiness"]["combat"]={"service":"combat_readiness","identity":identities["combat"],"verification_status":"VERIFIED","receipt":deepcopy(combat)}
-            candidate_identity=sha256_json({"plan_sha256":sha256_json(compile_plan),"typed_choice_snapshot_sha256":choice_snapshot["snapshot_sha256"],"identities":identities})
-            finish_timing("identity_preview_construction", phase_started)
-            return {
-                "schema":"TianxiaFoundry.CompiledCharacterCandidate.v3",
-                "candidate_identity":candidate_identity,
-                "typed_choice_snapshot":deepcopy(choice_snapshot),
-                "identities":identities,
-                "preview":preview,
-                "artifacts":artifacts,
-                "_timings": _compile_timing_receipt(compile_timings),
-            }
-
     def _compile_checkpoint_path(self, run: dict[str, Any]) -> Path | None:
         """Return the private diagnostic sidecar path for one creation run."""
         settings = getattr(getattr(self, "db", None), "settings", None)
@@ -20679,7 +19939,6 @@ class CharacterCreationExecutionService:
         *,
         phase: str,
         status: str,
-        compile_index: int | None = None,
         elapsed_ms: int | float | None = None,
         timing_phases_ms: Mapping[str, Any] | None = None,
         candidate_identity: str | None = None,
@@ -20711,8 +19970,6 @@ class CharacterCreationExecutionService:
             "phase": safe_identifier(phase, 64),
             "status": safe_identifier(status, 32),
         }
-        if isinstance(compile_index, int) and not isinstance(compile_index, bool) and 1 <= compile_index <= 2:
-            record["compile_index"] = compile_index
         safe_elapsed = _safe_timing_number(elapsed_ms)
         if safe_elapsed is not None:
             record["elapsed_ms"] = safe_elapsed
@@ -20746,7 +20003,7 @@ class CharacterCreationExecutionService:
         except OSError:
             return
 
-    def _compile_twice(
+    def _compile_candidate(
         self,
         run: dict[str, Any],
         plan: dict[str, Any],
@@ -20755,250 +20012,71 @@ class CharacterCreationExecutionService:
         accepted_final_plan: dict[str, Any] | None = None,
         final_plan: dict[str, Any] | None = None,
         candidate_gm_authority: Mapping[str, Any] | None = None,
-        compilations: int = 2,
-        reuse_first: Mapping[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Compile the candidate in isolation twice and require equal identities.
-
-        ``compilations=1`` (walk completion only) stops after the first build
-        and marks the candidate ``independent_compilations: 1``; the second,
-        independent build then runs where it is needed: in the GM retry (a
-        full pair) or at finalize (``reuse_first`` = the stored first build,
-        so only compile 2 runs and must reproduce its identities).  Nothing
-        is finalized without two matching builds.
-        """
-        if compilations not in (1, 2) or (reuse_first is not None and compilations != 2):
-            raise FoundryError("CG1_COMPILATION_COUNT_INVALID", "A candidate is compiled once (deferred) or proven twice.")
+        """Compile the candidate the owner reviews, in an isolated copy of the data."""
         with deterministic_replay(run["created_at"], run["request"]["request_sha256"]):
-            return self._compile_twice_in_replay(
-                run, plan, prior_attempt_id=prior_attempt_id,
-                accepted_final_plan=accepted_final_plan, final_plan=final_plan,
-                candidate_gm_authority=candidate_gm_authority,
-                compilations=compilations, reuse_first=reuse_first,
-            )
-
-    def _compile_twice_in_replay(
-        self,
-        run: dict[str, Any],
-        plan: dict[str, Any],
-        *,
-        prior_attempt_id: str | None,
-        accepted_final_plan: dict[str, Any] | None,
-        final_plan: dict[str, Any] | None,
-        candidate_gm_authority: Mapping[str, Any] | None,
-        compilations: int,
-        reuse_first: Mapping[str, Any] | None,
-    ) -> dict[str, Any]:
-        self._write_compile_checkpoint(run, phase="compile_twice", status="started")
-        # Declared before the guarded block: a failure while resolving the
-        # candidate authority must report its own diagnostic, not an
-        # UnboundLocalError from the checkpoint writer in ``except``.
-        active_compile_index: int | None = None
-        active_compile_started: float | None = None
-        active_compile_timings: dict[str, Any] | None = None
-        # Two acceptance-app cores (2026-09-10 PID 1938122, 2026-09-11 PID
-        # 2394503) segfaulted inside the cyclic collector's dict traversal
-        # during these long compiles.  Reference counting still frees the
-        # compile's transient objects; only automatic cycle collection is
-        # paused for the duration, then restored in ``finally``.
-        automatic_gc_was_enabled = gc.isenabled()
-        gc.disable()
-        try:
-            if candidate_gm_authority is None:
-                candidate_gm_authority = self.candidate_gm_authoring.candidate_compilation_authority(
+            self._write_compile_checkpoint(run, phase="compile", status="started")
+            started = time.perf_counter()
+            phase_timings: dict[str, Any] = {}
+            # Two acceptance-app cores (2026-09-10 PID 1938122, 2026-09-11 PID
+            # 2394503) segfaulted inside the cyclic collector's dict traversal
+            # during these long compiles.  Reference counting still frees the
+            # compile's transient objects; only automatic cycle collection is
+            # paused for the duration, then restored in ``finally``.
+            automatic_gc_was_enabled = gc.isenabled()
+            gc.disable()
+            try:
+                if candidate_gm_authority is None:
+                    candidate_gm_authority = self.candidate_gm_authoring.candidate_compilation_authority(
+                        run,
+                        final_plan=final_plan,
+                    )
+                candidate = self._compile_once(
                     run,
+                    deepcopy(self._plan_with_accepted_final_target(run, plan, accepted_final_plan)),
+                    prior_attempt_id=prior_attempt_id,
+                    accepted_final_plan=accepted_final_plan,
                     final_plan=final_plan,
+                    candidate_gm_authority=candidate_gm_authority,
+                    keep_build=True,
+                    _timing_sink=phase_timings,
                 )
-            compile_1_timings: dict[str, Any] = {}
-            compile_2_timings: dict[str, Any] = {}
-            compile_1_kwargs = {
-                "prior_attempt_id": prior_attempt_id,
-                "_timing_sink": compile_1_timings,
-            }
-            compile_2_kwargs = {
-                "prior_attempt_id": prior_attempt_id,
-                "_timing_sink": compile_2_timings,
-            }
-            if accepted_final_plan is not None:
-                compile_1_kwargs["accepted_final_plan"] = accepted_final_plan
-                compile_2_kwargs["accepted_final_plan"] = accepted_final_plan
-            if final_plan is not None:
-                compile_1_kwargs["final_plan"] = final_plan
-                compile_2_kwargs["final_plan"] = final_plan
-            if candidate_gm_authority is not None:
-                compile_1_kwargs["candidate_gm_authority"] = candidate_gm_authority
-                compile_2_kwargs["candidate_gm_authority"] = candidate_gm_authority
-            rebound_plan = self._plan_with_accepted_final_target(
-                run,
-                plan,
-                accepted_final_plan,
-            )
-            first_plan = deepcopy(rebound_plan)
-            second_plan = deepcopy(rebound_plan)
-            rebound_plan_sha256 = sha256_json(rebound_plan)
-            first_plan_sha256 = sha256_json(first_plan)
-            second_plan_sha256 = sha256_json(second_plan)
-            if first_plan_sha256 != rebound_plan_sha256 or second_plan_sha256 != rebound_plan_sha256:
-                raise FoundryError(
-                    "CG1_NONDETERMINISTIC_COMPILATION",
-                    "The central scratch-compilation plan rebind was not canonical.",
-                    details={
-                        "rebound_plan_sha256": rebound_plan_sha256,
-                        "first_plan_sha256": first_plan_sha256,
-                        "second_plan_sha256": second_plan_sha256,
-                    },
-                )
-            if reuse_first is not None:
-                # The first independent build already ran at walk completion
-                # and was reviewed; only the second build runs now.
-                a = deepcopy(dict(reuse_first))
-                a.pop("_timings", None)
-                compile_1_ms = 0
-                first_candidate_identity = a["candidate_identity"]
-                first_identities = deepcopy(a["identities"])
-                first_timing_receipt = None
-            else:
-                active_compile_index = 1
-                active_compile_started = time.perf_counter()
-                active_compile_timings = compile_1_timings
-                self._write_compile_checkpoint(run, phase="compile_1", status="started", compile_index=1)
-                a=self._compile_once(run, first_plan, 1, **compile_1_kwargs)
-                compile_1_ms = _elapsed_ms(active_compile_started, time.perf_counter())
-                active_compile_index = None
-                active_compile_started = None
-                active_compile_timings = None
-                first_candidate_identity = a["candidate_identity"]
-                first_identities = deepcopy(a["identities"])
-                first_timing_receipt = deepcopy(a.get("_timings"))
-                # Release the first build's duplicate presentation graph before
-                # starting the independent second build.  Canonical artifacts and
-                # all identity inputs remain intact in ``a``.
-                a = self._compact_candidate_for_persistence(a)
+            except Exception as exc:
                 self._write_compile_checkpoint(
                     run,
-                    phase="compile_1",
-                    status="complete",
-                    compile_index=1,
-                    elapsed_ms=compile_1_ms,
-                    candidate_identity=first_candidate_identity,
+                    phase="compile",
+                    status="failed",
+                    elapsed_ms=_elapsed_ms(started, time.perf_counter()),
+                    timing_phases_ms=phase_timings,
+                    error_code=getattr(exc, "code", type(exc).__name__),
                 )
-            if compilations == 1:
-                b = None
-                raise _DeferSecondCompilation
-            active_compile_index = 2
-            active_compile_started = time.perf_counter()
-            active_compile_timings = compile_2_timings
-            self._write_compile_checkpoint(run, phase="compile_2", status="started", compile_index=2)
-            b=self._compile_once(run, second_plan, 2, **compile_2_kwargs)
-            compile_2_ms = _elapsed_ms(active_compile_started, time.perf_counter())
-            active_compile_index = None
-            active_compile_started = None
-            active_compile_timings = None
+                raise
+            finally:
+                if automatic_gc_was_enabled:
+                    gc.enable()
+            compile_ms = _elapsed_ms(started, time.perf_counter())
             self._write_compile_checkpoint(
                 run,
-                phase="compile_2",
+                phase="compile",
                 status="complete",
-                compile_index=2,
-                elapsed_ms=compile_2_ms,
-                candidate_identity=b.get("candidate_identity") if isinstance(b, dict) else None,
-            )
-        except _DeferSecondCompilation:
-            pass
-        except Exception as exc:
-            failed_elapsed_ms = (
-                _elapsed_ms(active_compile_started, time.perf_counter())
-                if isinstance(active_compile_started, (int, float))
-                else None
-            )
-            self._write_compile_checkpoint(
-                run,
-                phase="compile_twice",
-                status="failed",
-                compile_index=active_compile_index,
-                elapsed_ms=failed_elapsed_ms,
-                timing_phases_ms=active_compile_timings,
-                error_code=getattr(exc, "code", type(exc).__name__),
-            )
-            raise
-        finally:
-            if automatic_gc_was_enabled:
-                gc.enable()
-        if compilations == 1:
-            single_phases: dict[str, Any] = {"factory_compile_1": compile_1_ms}
-            phase_values = first_timing_receipt.get("phases_ms") if isinstance(first_timing_receipt, dict) else None
-            if isinstance(phase_values, dict):
-                for phase, value in phase_values.items():
-                    single_phases[f"factory_compile_1.{phase}"] = value
-            self._write_compile_checkpoint(
-                run,
-                phase="compile_once_deferred",
-                status="complete",
-                elapsed_ms=compile_1_ms,
-                candidate_identity=first_candidate_identity,
+                elapsed_ms=compile_ms,
+                candidate_identity=candidate["candidate_identity"],
             )
             return {
-                **a,
+                **candidate,
                 "schema": DRY_RUN_SCHEMA,
-                # Not yet proven: the independent second build runs in the GM
-                # retry or at finalize before any live write.
-                "deterministic": None,
-                "independent_compilations": 1,
-                "_timings": _timing_receipt(phases_ms=single_phases),
+                # This private handoff is consumed by _validate_and_compile before
+                # the candidate is persisted, keeping timing out of identity data.
+                "_timings": _timing_receipt(
+                    phases_ms={
+                        "factory_compile": compile_ms,
+                        **{
+                            f"factory_compile.{phase}": value
+                            for phase, value in candidate["_timings"]["phases_ms"].items()
+                        },
+                    },
+                ),
             }
-        if first_candidate_identity != b["candidate_identity"] or first_identities != b["identities"]:
-            first_identity_payload = {
-                key: self._identity_payload(value, _surface=key)
-                for key, value in (a.get("artifacts") or {}).items()
-                if value is not None
-            }
-            second_identity_payload = {
-                key: self._identity_payload(value, _surface=key)
-                for key, value in (b.get("artifacts") or {}).items()
-                if value is not None
-            }
-            self._write_compile_checkpoint(
-                run,
-                phase="identity_compare",
-                status="failed",
-                error_code="CG1_NONDETERMINISTIC_COMPILATION",
-            )
-            raise FoundryError(
-                "CG1_NONDETERMINISTIC_COMPILATION",
-                "The two isolated Factory compilations produced different identities.",
-                details={
-                    "first": first_identities,
-                    "second": b["identities"],
-                    "differences": self._identity_differences(first_identity_payload, second_identity_payload),
-                },
-            )
-        compile_timing_phases: dict[str, Any] = {
-            "factory_compile_1": compile_1_ms,
-            "factory_compile_2": compile_2_ms,
-        }
-        for compile_index, private_timings in ((1, first_timing_receipt), (2, b.get("_timings") if isinstance(b, dict) else None)):
-            phase_values = private_timings.get("phases_ms") if isinstance(private_timings, dict) else None
-            if not isinstance(phase_values, dict):
-                continue
-            for phase, value in phase_values.items():
-                compile_timing_phases[f"factory_compile_{compile_index}.{phase}"] = value
-        self._write_compile_checkpoint(
-            run,
-            phase="compile_twice",
-            status="complete",
-            elapsed_ms=compile_1_ms + compile_2_ms,
-            candidate_identity=first_candidate_identity,
-        )
-        return {
-            **a,
-            "schema":DRY_RUN_SCHEMA,
-            "deterministic":True,
-            "independent_compilations":2,
-            # This private handoff is consumed by _validate_and_compile before
-            # the candidate is persisted, keeping timing out of identity data.
-            "_timings": _timing_receipt(
-                phases_ms=compile_timing_phases,
-            ),
-        }
 
     @staticmethod
     def _compact_candidate_for_persistence(candidate: dict[str, Any]) -> dict[str, Any]:
@@ -21344,7 +20422,6 @@ class CharacterCreationExecutionService:
         submitted_request_sha256: str | None = None,
         prior_attempt_id: str | None = None,
         owner_resolution_transition_authorized: bool = False,
-        compilations: int = 2,
     ) -> dict[str, Any]:
         """Validate and compile one response inside one proof-cache scope.
 
@@ -21362,7 +20439,6 @@ class CharacterCreationExecutionService:
                 submitted_request_sha256=submitted_request_sha256,
                 prior_attempt_id=prior_attempt_id,
                 owner_resolution_transition_authorized=owner_resolution_transition_authorized,
-                compilations=compilations,
             )
 
     def _validate_and_compile_unscoped(
@@ -21373,7 +20449,6 @@ class CharacterCreationExecutionService:
         submitted_request_sha256: str | None = None,
         prior_attempt_id: str | None = None,
         owner_resolution_transition_authorized: bool = False,
-        compilations: int = 2,
     ) -> dict[str, Any]:
         response_schema_started = time.perf_counter()
         compatibility_receipt: dict[str, Any] = {}
@@ -21547,13 +20622,12 @@ class CharacterCreationExecutionService:
             legality_materialization_started,
             time.perf_counter(),
         )
-        candidate=self._compile_twice(
+        candidate = self._compile_candidate(
             run,
             plan,
             prior_attempt_id=prior_attempt_id,
             accepted_final_plan=final_plan if delegated_run else None,
             final_plan=final_plan,
-            compilations=compilations,
         )
         candidate = self._compact_candidate_for_persistence(candidate)
         compile_timings = candidate.pop("_timings", {})
@@ -22087,10 +21161,6 @@ class CharacterCreationExecutionService:
                 submitted_request_sha256=submitted_request_sha256,
                 prior_attempt_id=prior_attempt_id,
                 owner_resolution_transition_authorized=owner_resolution_transition_authorized,
-                # A finished DCC walk compiles once; its independent second
-                # build runs in the GM retry or at finalize (owner-approved
-                # 2026-09-24).  Every other path still proves the pair here.
-                compilations=1 if action_type == "DCC_LINEAR_WALK" else 2,
             )
             if (
                 existing_final_plan
@@ -22544,7 +21614,7 @@ class CharacterCreationExecutionService:
         result["owner_descriptive_fields"] = CharacterCreationExecutionService._descriptive_fields(resolved)
         return result
 
-    def _materialize_descriptive_fields(self, run: dict[str, Any], plan: dict[str, Any], authority_db: Database, *, phase: str) -> None:
+    def _materialize_descriptive_fields(self, run: dict[str, Any], plan: dict[str, Any], authority_db: Database) -> None:
         fields = self._descriptive_fields(plan.get("owner_descriptive_fields") or {})
         from project_store.service import ProjectStore
         store = self.projects if authority_db is self.db else ProjectStore(authority_db)
@@ -33049,67 +32119,15 @@ class CharacterCreationExecutionService:
         # deterministic, provider-free repair above.
         return self._record_provider_timing(first_result)
 
-    def _live_pipeline(self) -> dict[str,Any]:
-        return {"stage1":self.stage1,"stage2":self.stage2,"projections":self.projections,"character_sheets":self.character_sheets,"factory_authoring":self.factory_authoring,"gm_exports":self.gm_exports,"portable_characters":self.portable_characters,"combat_readiness":self.combat_readiness,"production_release":getattr(self,"production_release",None)}
-
     def _issue_initial_catalog_provenance(
         self,
         run: dict[str, Any],
         *,
         frozen_snapshot: dict[str, Any],
-        phase: str,
         authority_db: Database,
-        _finalization_authority: object | None = None,
         accepted_final_plan: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Materialize exact initial evidence only in a sealed server phase.
-
-        Scratch materialization occurs only in an isolated database that is
-        discarded; it makes the reviewed package identity equal the final one.
-        The finalization phase is the only persistent issuance.
-        """
-        authorized = (
-            phase == "scratch_compile"
-            and _finalization_authority is _SERVER_SCRATCH_COMPILATION_AUTHORITY
-        ) or (
-            phase == "finalization"
-            and _finalization_authority is _SERVER_FINALIZATION_AUTHORITY
-        )
-        if not authorized:
-            raise FoundryError(
-                "CG1_INITIAL_PROVENANCE_ISSUANCE_FORBIDDEN",
-                "Initial provenance can be materialized only by an active sealed server creation phase.",
-                status_code=403,
-            )
-        with authority_db.connection() as conn:
-            persisted_row = conn.execute(
-                "SELECT * FROM character_creation_runs WHERE run_id=? AND project_id=?",
-                (run.get("run_id"), run.get("project_id")),
-            ).fetchone()
-        if persisted_row is None:
-            raise FoundryError(
-                "CG1_INITIAL_PROVENANCE_CONTEXT_INVALID",
-                "Initial provenance requires the exact persisted active creation run.",
-                status_code=409,
-            )
-        persisted_request = json.loads(persisted_row["request_json"] or "{}")
-        persisted_quality = json.loads(persisted_row["quality_json"] or "{}")
-        persisted_candidate = json.loads(persisted_row["dry_run_json"] or "{}")
-        phase_valid = (
-            phase == "scratch_compile"
-            and persisted_row["status"] in {"PREPARING_REQUEST", "WAITING_FOR_RESPONSE", "READY_FOR_REVIEW", "NEEDS_REVIEW"}
-        ) or (
-            phase == "finalization"
-            and persisted_row["status"] in {"READY_FOR_REVIEW", "NEEDS_REVIEW"}
-            and persisted_quality.get("status") == "CLEAN"
-            and persisted_candidate.get("candidate_identity") == (run.get("dry_run") or {}).get("candidate_identity")
-        )
-        if not phase_valid or persisted_request.get("typed_choice_snapshot") != (run.get("request") or {}).get("typed_choice_snapshot"):
-            raise FoundryError(
-                "CG1_INITIAL_PROVENANCE_CONTEXT_INVALID",
-                "Initial provenance requires the exact active revision-bound server creation context.",
-                status_code=409,
-            )
+        """Record where each restricted Talent of the new character came from."""
         snapshot = deepcopy(frozen_snapshot)
         if snapshot != (run.get("request") or {}).get("typed_choice_snapshot") or not valid_choice_snapshot(snapshot):
             raise FoundryError(
@@ -33147,7 +32165,6 @@ class CharacterCreationExecutionService:
                 "project_id": run["project_id"],
                 "character_id": run["project_id"],
                 "run_id": run["run_id"],
-                "candidate_identity": (run.get("dry_run") or {}).get("candidate_identity"),
                 "typed_choice_snapshot_sha256": snapshot["snapshot_sha256"],
                 "issuance_route": "initial_character_finalization",
                 "record_count": 0,
@@ -33167,8 +32184,6 @@ class CharacterCreationExecutionService:
             starting_revision=run["starting_revision"],
             content_lock_hash=run["request"]["content_lock_hash"],
             typed_choice_snapshot_sha256=snapshot["snapshot_sha256"],
-            phase=phase,
-            candidate_identity=(run.get("dry_run") or {}).get("candidate_identity") if phase == "finalization" else None,
             _authority=_TRUSTED_INITIAL_CATALOG_FINALIZATION,
         )
         issued: list[dict[str, Any]] = []
@@ -33291,450 +32306,11 @@ class CharacterCreationExecutionService:
             "project_id": run["project_id"],
             "character_id": run["project_id"],
             "run_id": run["run_id"],
-            "candidate_identity": (run.get("dry_run") or {}).get("candidate_identity"),
             "typed_choice_snapshot_sha256": snapshot["snapshot_sha256"],
             "issuance_route": "initial_character_finalization",
             "record_count": len(issued),
             "records": issued,
         }
-
-    def _execute_live(
-        self,
-        run: dict[str, Any],
-        plan: dict[str, Any],
-        fail_after: str | None = None,
-        *,
-        candidate_gm_authority: Mapping[str, Any] | None = None,
-        _timing_sink: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
-        timings: dict[str, Any] = _timing_sink if isinstance(_timing_sink, dict) else {}
-        phase_started = time.perf_counter()
-        choice_snapshot=self._require_frozen_choice_snapshot(run)
-        accepted_final_plan = deepcopy(run.get("final_plan") or {})
-        execute_plan = self._plan_with_accepted_final_target(run, plan, accepted_final_plan)
-        execute_plan = self._execution_descriptive_fields(run, execute_plan)
-        self._materialize_descriptive_fields(run, execute_plan, self.db, phase="finalization")
-        self._materialize_delegated_final_grant_plan(
-            run,
-            accepted_final_plan,
-            self.db,
-            phase="finalization",
-        )
-        svc=self._live_pipeline(); outputs={}
-        text=execute_plan["stage1_response"] if isinstance(execute_plan["stage1_response"],str) else canonical_json(execute_plan["stage1_response"])
-        attempt=svc["stage1"].validate_response(
-            run["request"]["stage1_prompt"]["prompt_id"],
-            text,
-            prior_attempt_id=self._stage1_prior_attempt_id(
-                self.db,
-                run["request"]["stage1_prompt"].get("prompt_id"),
-                run["transport"].get("prior_attempt_id"),
-            ),
-        )
-        outputs["stage1"]=svc["stage1"].approve_and_commit(attempt.get("attempt_id"),self.owner_principal)
-        outputs["method_access"] = self._materialize_method_hard_lock(
-            run,
-            self.db,
-            phase="finalization",
-            plan=execute_plan,
-        )
-        outputs["constructed_arts"] = self._materialize_constructed_arts(
-            run,
-            self.db,
-            phase="finalization",
-            plan=execute_plan,
-        )
-        if fail_after=="stage1": raise RuntimeError("forced failure after stage1")
-        if fail_after=="stage2":
-            delegated_path_ids = self._delegated_path_ids_from_canonical_intent(
-                execute_plan.get("canonical_selection_intent"),
-            )
-            outputs["stage2_validation"],outputs["stage2"]=self._stage2_commit(
-                svc["stage2"], deepcopy(execute_plan["stage2_proposal"]), self.owner_principal,
-                creation_run=run, phase="finalization",
-                delegated_path_ids=delegated_path_ids,
-            )
-            raise RuntimeError("forced failure after stage2")
-
-        delegated_path_ids = self._delegated_path_ids_from_canonical_intent(
-            execute_plan.get("canonical_selection_intent"),
-        )
-        path_authority_handoff: dict[str, Any] = {}
-        def build_final_projection_inside_stage2_scope() -> Any:
-            outputs["catalog_acquisition_evidence"] = self._issue_initial_catalog_provenance(
-                run,
-                frozen_snapshot=choice_snapshot,
-                phase="finalization",
-                authority_db=self.db,
-                _finalization_authority=_SERVER_FINALIZATION_AUTHORITY,
-                accepted_final_plan=accepted_final_plan,
-            )
-            projection = self._build_character_creation_projection(
-                svc["projections"],
-                svc["stage2"],
-                run["project_id"],
-                choice_snapshot,
-            )
-            if svc.get("production_release") is not None:
-                path_authority_handoff["value"] = self._capture_character_creation_path_authority(
-                    svc["stage2"],
-                    delegated_path_ids,
-                )
-            return projection
-
-        timings["live.before_stage2"] = _elapsed_ms(phase_started, time.perf_counter())
-        phase_started = time.perf_counter()
-        outputs["stage2_validation"],outputs["stage2"],outputs["projection"]=self._stage2_commit(
-            svc["stage2"], deepcopy(execute_plan["stage2_proposal"]), self.owner_principal,
-            creation_run=run, phase="finalization",
-            delegated_path_ids=delegated_path_ids,
-            after_commit=build_final_projection_inside_stage2_scope,
-            _timing_sink=timings,
-        )
-        timings["live.stage2_commit_projection"] = _elapsed_ms(phase_started, time.perf_counter())
-        phase_started = time.perf_counter()
-        if fail_after=="projection": raise RuntimeError("forced failure after projection")
-        outputs["character_sheet"]=self._invoke(svc["character_sheets"],("build","build_sheet","sheet","current"),run["project_id"])
-        if fail_after=="character_sheet": raise RuntimeError("forced failure after character_sheet")
-        if svc.get("production_release") is not None:
-            # The live project has now reproduced the approved Stage-1/Stage-2
-            # state.  Only then can the immutable candidate workspace be
-            # admitted to the ordinary release validator.
-            self._materialize_candidate_gm_authority(
-                run,
-                self.db,
-                svc,
-                final_plan=accepted_final_plan,
-                authority=candidate_gm_authority,
-            )
-            # The clean-import proof works on a full copy of the data root, so the
-            # run is reserved here: from this point the copy exists and is read by
-            # the proof, and no tidy-up of the scratch folder may delete it.  The
-            # reservation is an OS file lock, so it also holds against another
-            # process finalizing against the same data folder.
-            clean_import_root = clean_import_workspace.run_copy(self.db.settings.data_dir, run["run_id"])
-            if not clean_import_workspace.reserve(self.db.settings.data_dir, run["run_id"]):
-                raise FoundryError(
-                    "CG1_CLEAN_IMPORT_RESERVATION_FAILED",
-                    "The temporary import check could not be protected. Try finalizing again later.",
-                    status_code=409,
-                )
-            release_kwargs = {
-                "output_root": self.db.settings.logs_dir/"cg1_release"/run["run_id"],
-                "register": True,
-                "fail_after": fail_after,
-                "output_profile": deepcopy(execute_plan.get("output_profile") or {}),
-                "clean_import_root": clean_import_root,
-            }
-            if path_authority_handoff.get("value") is not None:
-                release_kwargs["_character_creation_path_authority"] = path_authority_handoff["value"]
-            timings["live.sheet_and_gm_authority"] = _elapsed_ms(phase_started, time.perf_counter())
-            phase_started = time.perf_counter()
-            release_timings: dict[str, Any] = {}
-            release=svc["production_release"].compile(
-                run["project_id"],
-                **release_kwargs,
-                _timing_sink=release_timings,
-            )
-            timings["live.production_release"] = _elapsed_ms(phase_started, time.perf_counter())
-            timings.update({f"live.production_release.{key}": value for key, value in release_timings.items()})
-            outputs["factory_authoring"]=release["factory_authoring"]
-            outputs["gm_model"]=release["command5"]
-            if fail_after=="gm_export": raise RuntimeError("forced failure after gm_export")
-            outputs["portable_character"]={"package_sha256":release["portable_audit"].get("sha256"),"audit":release["portable_audit"],"clean_import":release["clean_import"],"registration":release["registration"],"gm_export":release["gm_export"],"release_identity":release["production_artifact_identity"]}
-            outputs["_production_release"]=release
-        else:
-            outputs["factory_authoring"]=self._invoke(svc["factory_authoring"],("build",),run["project_id"])
-            if fail_after=="factory_authoring": raise RuntimeError("forced failure after factory authoring")
-            outputs["gm_model"]=self._invoke(svc["gm_exports"],("export",),run["project_id"])
-            if fail_after=="gm_export": raise RuntimeError("forced failure after gm_export")
-            outputs["portable_character"]=self._invoke(svc["portable_characters"],("build_for_project","build_verified","export","verified_status"),run["project_id"])
-        if fail_after in {"portable","portable_registration"}: raise RuntimeError("forced failure after portable")
-        if bool((execute_plan.get("output_profile") or {}).get("combat_ready")):
-            if svc.get("production_release") is not None:
-                outputs["combat"] = _production_release_combat_receipt(
-                    outputs.get("_production_release")
-                )
-            else:
-                outputs["combat"]=self._invoke(svc["combat_readiness"],("compile","build","verify"),run["project_id"])
-            if fail_after=="combat": raise RuntimeError("forced failure after combat")
-        return outputs
-
-    @staticmethod
-    def _assert_completed_release_gate(outputs: dict[str, Any]) -> None:
-        """Require the physical, audited completed package before clean state.
-
-        Production release is intentionally a hard gate.  A receipt-shaped
-        dictionary, an unaudited path, or a clean-import status without the
-        actual bytes is not sufficient to persist ``CLEAN_AND_FINALIZED``.
-        """
-        from portable_character import PortableCharacterPackageService
-        from character_creation.production_release import CharacterProductionReleaseAdapter, _COMBAT_REQUIRED_FIELDS
-
-        release = outputs.get("_production_release")
-        if not isinstance(release, dict):
-            raise FoundryError(
-                "CG1_COMPLETED_PACKAGE_GATE_FAILED",
-                "A production release completion proof is required before CLEAN_AND_FINALIZED.",
-                details={"release_present": False},
-                status_code=409,
-            )
-        command6 = release.get("command6") or {}
-        proof = release.get("completion_proof") or {}
-        package_proof = proof.get("package") or {}
-        package_value = package_proof.get("path") or command6.get("portable_character_zip") or (release.get("portable_audit") or {}).get("path")
-        package = Path(str(package_value)) if package_value else None
-        audit = release.get("portable_audit") or {}
-        clean_import = release.get("clean_import") or {}
-        first = clean_import.get("first") or {}
-        second = clean_import.get("second") or {}
-        failures: dict[str, Any] = {}
-        if proof.get("schema") != "TianxiaFoundry.CharacterProductionCompletionProof.v1":
-            failures["completion_proof_schema"] = proof.get("schema")
-        if package is None or not package.is_file():
-            failures["package"] = {"path": str(package) if package else None, "exists": False}
-        else:
-            actual_sha = sha256_file(package)
-            actual_bytes = package.stat().st_size
-            if audit.get("sha256") != actual_sha or release.get("portable_zip_sha256") != actual_sha or package_proof.get("sha256") != actual_sha:
-                failures["package_sha256"] = {
-                    "audit": audit.get("sha256"),
-                    "receipt": release.get("portable_zip_sha256"),
-                    "proof": package_proof.get("sha256"),
-                    "actual": actual_sha,
-                }
-            if package_proof.get("filename") != package.name or package_proof.get("bytes") != actual_bytes:
-                failures["package_physical_identity"] = {
-                    "filename": package.name,
-                    "proof_filename": package_proof.get("filename"),
-                    "bytes": actual_bytes,
-                    "proof_bytes": package_proof.get("bytes"),
-                }
-            try:
-                physical_audit = PortableCharacterPackageService.audit(package)
-            except Exception as exc:
-                failures["physical_audit"] = {"error": str(exc)}
-            else:
-                for field in ("sha256", "bytes", "entry_count", "checksum_count", "member_inventory_sha256"):
-                    if physical_audit.get(field) != audit.get(field):
-                        failures.setdefault("audit_identity", {})[field] = {
-                            "receipt": audit.get(field),
-                            "physical": physical_audit.get(field),
-                        }
-                if physical_audit.get("member_inventory") != package_proof.get("member_inventory"):
-                    failures["member_inventory"] = {
-                        "physical_count": len(physical_audit.get("member_inventory") or []),
-                        "proof_count": len(package_proof.get("member_inventory") or []),
-                    }
-                if physical_audit.get("checksum_manifest") != package_proof.get("checksum_manifest"):
-                    failures["checksum_manifest"] = {
-                        "physical": physical_audit.get("checksum_manifest"),
-                        "proof": package_proof.get("checksum_manifest"),
-                    }
-                if physical_audit.get("crc_validation") != package_proof.get("crc_validation"):
-                    failures["crc_validation"] = {
-                        "physical": physical_audit.get("crc_validation"),
-                        "proof": package_proof.get("crc_validation"),
-                    }
-        if audit.get("valid") is not True:
-            failures["audit"] = {"valid": audit.get("valid"), "audit": audit}
-        if first.get("status") != "IMPORTED" or second.get("status") != "ALREADY_INSTALLED_IDENTICAL":
-            failures["clean_import"] = {"first": first, "second": second}
-        clean_proof = proof.get("clean_import") or {}
-        if (
-            clean_proof.get("first_status") != "IMPORTED"
-            or clean_proof.get("second_status") != "ALREADY_INSTALLED_IDENTICAL"
-            or clean_proof.get("identical_reimport") is not True
-        ):
-            failures["clean_import_proof"] = clean_proof
-        sheet_proof = proof.get("character_sheet") or {}
-        if (
-            sheet_proof.get("semantic_equal") is not True
-            or not sheet_proof.get("producer_semantic_hash")
-            or sheet_proof.get("producer_semantic_hash") != sheet_proof.get("reopened_semantic_hash")
-        ):
-            failures["character_sheet_semantics"] = sheet_proof
-        gm_proof = proof.get("gm") or {}
-        gm_equalities = gm_proof.get("equalities") or {}
-        gm_source_conversion = gm_proof.get("source_conversion") or {}
-        installed_gm_path = Path(str(gm_proof.get("installed_package_path") or ""))
-        installed_gm_sha256 = sha256_file(installed_gm_path) if installed_gm_path.is_file() else None
-        if installed_gm_sha256 != release.get("portable_zip_sha256"):
-            failures["installed_gm_package"] = {
-                "path": str(installed_gm_path),
-                "expected_sha256": release.get("portable_zip_sha256"),
-                "actual_sha256": installed_gm_sha256,
-            }
-        if (
-            gm_proof.get("semantic_equal") is not True
-            or not gm_proof.get("package_semantic_hash")
-            or not gm_proof.get("installed_semantic_hash")
-            or gm_proof.get("package_semantic_hash") != gm_proof.get("installed_semantic_hash")
-            or not gm_proof.get("producer_model_sha256")
-            or not gm_proof.get("package_sha256")
-            or gm_proof.get("package_sha256") != release.get("portable_zip_sha256")
-            or gm_source_conversion.get("valid") is not True
-            or not gm_equalities
-            or not all(value is True for value in gm_equalities.values())
-        ):
-            failures["gm_semantics"] = gm_proof
-        combat_proof = proof.get("combat") or {}
-        raw_combat_hashes = combat_proof.get("raw_evidence_hashes") or {}
-        raw_combat_sections = {
-            "producer": combat_proof.get("producer"),
-            "producer_output_profile": (combat_proof.get("producer") or {}).get("output_profile") if isinstance(combat_proof.get("producer"), dict) else None,
-            "producer_sheet": (combat_proof.get("producer") or {}).get("character_sheet") if isinstance(combat_proof.get("producer"), dict) else None,
-            "producer_command5": (combat_proof.get("producer") or {}).get("command5") if isinstance(combat_proof.get("producer"), dict) else None,
-            "package": combat_proof.get("package"),
-            "clean_import": (combat_proof.get("clean_import") or {}).get("import_report"),
-            "installed": (combat_proof.get("clean_import") or {}).get("installed_audit"),
-            "reopened_sheet": (combat_proof.get("clean_import") or {}).get("reopened_sheet"),
-        }
-        expected_raw_names = {
-            "producer",
-            "producer_output_profile",
-            "producer_sheet",
-            "producer_command5",
-            "package",
-            "clean_import",
-            "installed",
-            "reopened_sheet",
-        }
-        raw_combat_hashes_valid = (
-            set(raw_combat_hashes) == expected_raw_names
-            and all(
-                isinstance(section, dict)
-                and isinstance(raw_combat_hashes.get(name), str)
-                and raw_combat_hashes.get(name) == sha256_json(section)
-                for name, section in raw_combat_sections.items()
-            )
-        )
-        expected_semantic_projections = {
-            name: CharacterProductionReleaseAdapter._combat_semantics(section)
-            for name, section in {
-                key: value
-                for key, value in raw_combat_sections.items()
-                if key != "producer"
-            }.items()
-            if isinstance(section, dict)
-        }
-        semantic_projections = combat_proof.get("semantic_projections") or {}
-        semantic_projections_valid = (
-            set(semantic_projections) == set(expected_semantic_projections)
-            and semantic_projections == expected_semantic_projections
-        )
-        combat_layers = {
-            name: section
-            for name, section in raw_combat_sections.items()
-            if name not in {"producer", "producer_output_profile"}
-        }
-        computed_schema_presence = {
-            name: isinstance(section, dict)
-            and all(
-                field in CharacterProductionReleaseAdapter._combat_semantics(section)
-                for field in _COMBAT_REQUIRED_FIELDS
-            )
-            for name, section in combat_layers.items()
-        }
-        producer_profile = (
-            (raw_combat_sections.get("producer_output_profile") or {}).get("output_profile")
-            if isinstance(raw_combat_sections.get("producer_output_profile"), dict)
-            else None
-        )
-        producer_sheet_raw = raw_combat_sections.get("producer_sheet")
-        producer_command5_raw = raw_combat_sections.get("producer_command5")
-        package_raw = raw_combat_sections.get("package")
-        clean_import_raw = raw_combat_sections.get("clean_import")
-        installed_raw = raw_combat_sections.get("installed")
-        reopened_sheet_raw = raw_combat_sections.get("reopened_sheet")
-        command5_layer_status = CharacterProductionReleaseAdapter._layer_combat_execution_status(
-            producer_command5_raw,
-            layer="command5",
-        )
-        package_layer_status = CharacterProductionReleaseAdapter._layer_combat_execution_status(
-            package_raw,
-            layer="package",
-        )
-        computed_schema_presence["producer_command5"] = computed_schema_presence["producer_command5"] and command5_layer_status["valid"]
-        computed_schema_presence["package"] = computed_schema_presence["package"] and package_layer_status["valid"]
-        expected_layer_status = {
-            "producer_command5": command5_layer_status,
-            "package": package_layer_status,
-        }
-        layer_status_valid = (combat_proof.get("layer_status") or {}) == expected_layer_status
-        command5_package_execution_equal = (
-            command5_layer_status["valid"]
-            and package_layer_status["valid"]
-            and command5_layer_status.get("report_combat_execution")
-            == package_layer_status.get("statuses", {}).get("manifest")
-            == package_layer_status.get("statuses", {}).get("readiness")
-            and CharacterProductionReleaseAdapter._combat_fields_equal(
-                producer_command5_raw,
-                package_raw,
-                fields=("combat_execution",),
-            )
-        )
-        computed_combat_equalities = {
-            "producer_sheet_reopened_sheet_status_equal": CharacterProductionReleaseAdapter._combat_fields_equal(producer_sheet_raw, reopened_sheet_raw),
-            "producer_command5_package_combat_execution_equal": command5_package_execution_equal,
-            "producer_command5_package_combat_surfaces_equal": CharacterProductionReleaseAdapter._combat_fields_equal(producer_command5_raw, package_raw) and command5_package_execution_equal,
-            "package_installed_audit_status_equal": CharacterProductionReleaseAdapter._combat_fields_equal(package_raw, installed_raw),
-            "package_import_status_equal": CharacterProductionReleaseAdapter._combat_fields_equal(package_raw, clean_import_raw),
-            "package_clean_import_installed_readiness_equal": CharacterProductionReleaseAdapter._combat_fields_equal(clean_import_raw, installed_raw),
-            "package_reopened_sheet_combat_semantics_equal": CharacterProductionReleaseAdapter._combat_fields_equal(package_raw, reopened_sheet_raw),
-            "all_corresponding_combat_semantics_equal": all(
-                (
-                    CharacterProductionReleaseAdapter._combat_fields_equal(producer_sheet_raw, reopened_sheet_raw),
-                    command5_package_execution_equal,
-                    CharacterProductionReleaseAdapter._combat_fields_equal(producer_command5_raw, package_raw) and command5_package_execution_equal,
-                    CharacterProductionReleaseAdapter._combat_fields_equal(package_raw, installed_raw),
-                    CharacterProductionReleaseAdapter._combat_fields_equal(package_raw, clean_import_raw),
-                    CharacterProductionReleaseAdapter._combat_fields_equal(clean_import_raw, installed_raw),
-                    CharacterProductionReleaseAdapter._combat_fields_equal(package_raw, reopened_sheet_raw),
-                )
-            ),
-            "evidence_schema_complete": all(computed_schema_presence.values()),
-            "no_false_combat_ready": CharacterProductionReleaseAdapter._combat_no_false_ready_claim(
-                combat_layers,
-                producer_profile if isinstance(producer_profile, dict) else {},
-            ),
-        }
-        expected_combat_equalities = {
-            "producer_sheet_reopened_sheet_status_equal",
-            "producer_command5_package_combat_execution_equal",
-            "producer_command5_package_combat_surfaces_equal",
-            "package_installed_audit_status_equal",
-            "package_import_status_equal",
-            "package_clean_import_installed_readiness_equal",
-            "package_reopened_sheet_combat_semantics_equal",
-            "all_corresponding_combat_semantics_equal",
-            "evidence_schema_complete",
-            "no_false_combat_ready",
-        }
-        actual_combat_equalities = combat_proof.get("equalities") or {}
-        if (
-            combat_proof.get("schema_version") != "TianxiaFoundry.CharacterProductionCombatEvidence.v2"
-            or combat_proof.get("equality") is not True
-            or not raw_combat_hashes_valid
-            or not semantic_projections_valid
-            or not layer_status_valid
-            or (combat_proof.get("schema_presence") or {}) != computed_schema_presence
-            or actual_combat_equalities != computed_combat_equalities
-            or combat_proof.get("equality") is not all(computed_combat_equalities.values())
-            or set(actual_combat_equalities) != expected_combat_equalities
-            or not all(value is True for value in actual_combat_equalities.values())
-        ):
-            failures["combat_proof"] = combat_proof
-        registration = release.get("registration")
-        if not isinstance(registration, dict) or registration.get("package_sha256") != release.get("portable_zip_sha256"):
-            failures["registration"] = registration
-        if failures:
-            raise FoundryError(
-                "CG1_COMPLETED_PACKAGE_GATE_FAILED",
-                "The completed-character package was absent, tampered, unaudited, or failed clean-import proof; finalization is rolled back.",
-                details=failures,
-                status_code=409,
-            )
 
     @classmethod
     def _can_reuse_reviewed_candidate(cls, run: dict[str, Any]) -> bool:
@@ -33765,7 +32341,6 @@ class CharacterCreationExecutionService:
     def _approved_candidate_for_finalization(
         self,
         run: dict[str, Any],
-        plan: dict[str, Any],
         final_plan: dict[str, Any],
     ) -> dict[str, Any]:
         projection = run.get("owner_descriptive_fields")
@@ -33785,28 +32360,34 @@ class CharacterCreationExecutionService:
         if set(candidate.get("identities") or {}) == current_surfaces and (
             not accepted_is_substantive or self._can_reuse_reviewed_candidate(run)
         ):
-            return candidate
-        return self._compile_twice(
+            from . import finalization
+            build = finalization.stored_build(self.db, run["run_id"])
+            if build is not None and build["candidate_identity"] == candidate["candidate_identity"]:
+                return candidate
+        response_text = run["response"]["exact_response_text"]
+        plan, _ = self._parse_plan(
+            response_text,
+            expected_project_id=run.get("project_id"),
+            expected_project_revision=run.get("starting_revision"),
+            expected_request_sha256=(run.get("request") or {}).get("request_sha256"),
+            allow_proven_stale_advancement_echo=(
+                self._proven_stale_server_repair_advancement_echo(run, response_text)
+            ),
+            creation_training_active=self._creation_training_contract_active(run),
+            explicit_forging_active=self._explicit_forging_contract_active(run),
+        )
+        if (run.get("validation") or {}).get("owner_resolutions"):
+            plan = self._apply_owner_resolutions(run, plan)
+        if self._has_delegated_envelope(run):
+            validate_delegated_target_cl(run, self._project(run["project_id"]), plan)
+            plan, rebound_intent, _ = self._normalize_and_materialize_response(run, plan)
+            if rebound_intent is not None:
+                run["canonical_selection_intent"] = rebound_intent.as_dict()
+        return self._compile_candidate(
             run,
             plan,
             accepted_final_plan=final_plan,
         )
-
-    @staticmethod
-    def _compact_finalization_candidate(
-        run: dict[str, Any],
-        candidate: dict[str, Any],
-    ) -> dict[str, Any]:
-        """Drop the large preview before live execution, preserving the durable identity."""
-        candidate_identity = run["dry_run"]["candidate_identity"]
-        run["dry_run"] = {"candidate_identity": candidate_identity}
-        return {
-            "schema": candidate.get("schema"),
-            "candidate_identity": candidate_identity,
-            "identities": deepcopy(candidate.get("identities") or {}),
-            "deterministic": candidate.get("deterministic"),
-            "independent_compilations": candidate.get("independent_compilations"),
-        }
 
     @staticmethod
     def _finalization_failure_details(
@@ -33898,72 +32479,15 @@ class CharacterCreationExecutionService:
             final_plan_identity_sha256=sha256_json(final_plan),
         )
         final_plan = run.get("final_plan") or {}
-        validation = run.get("validation") if isinstance(run.get("validation"), dict) else {}
-        plan, _ = self._parse_plan(
-            response_text,
-            expected_project_id=run.get("project_id"),
-            expected_project_revision=run.get("starting_revision"),
-            expected_request_sha256=(run.get("request") or {}).get("request_sha256"),
-            allow_proven_stale_advancement_echo=(
-                self._proven_stale_server_repair_advancement_echo(run, response_text)
-            ),
-            creation_training_active=self._creation_training_contract_active(run),
-            explicit_forging_active=self._explicit_forging_contract_active(run),
-        )
-        owner_resolutions = self._require_applied_owner_resolution_batch(
-            run,
-            response_sha256=response_sha256,
-        )
-        if owner_resolutions is not None:
-            plan = self._apply_owner_resolutions(run, plan)
-        if self._has_delegated_envelope(run):
-            validate_delegated_target_cl(run, self._project(run["project_id"]), plan)
-            plan, rebound_intent, _ = self._normalize_and_materialize_response(run, plan)
-            if rebound_intent is not None:
-                run["canonical_selection_intent"] = rebound_intent.as_dict()
-        if sha256_json(plan) != validation.get("plan_sha256"):
-            raise FoundryError("CG1_APPROVED_RESPONSE_DIVERGED","The exact approved response bytes no longer match the reviewed request.",status_code=409)
-        if self._has_delegated_envelope(run):
-            validate_delegated_target_cl(run, self._project(run["project_id"]), plan)
-        if final_plan.get("plan_sha256") and final_plan.get("plan_sha256") != sha256_json(plan):
-            raise FoundryError("CG1_FINAL_PLAN_BINDING_DIVERGED", "The accepted final plan is not bound to the exact reviewed plan.", status_code=409)
-        if final_plan.get("response_sha256") != run["response"].get("response_sha256") or final_plan.get("request_sha256") != run["request"].get("request_sha256"):
-            raise FoundryError("CG1_FINAL_PLAN_BINDING_DIVERGED", "The accepted final plan is not bound to the exact reviewed response and request.", status_code=409)
+        self._require_applied_owner_resolution_batch(run, response_sha256=response_sha256)
         # Reuse the reviewed candidate when acceptance only confirms the
         # already-compiled AI wording.  Actual owner edits still require a
         # fresh isolated compilation with the accepted identity.
         finalize_phases: dict[str, Any] = {}
         phase_started = time.perf_counter()
-        approved_candidate = self._approved_candidate_for_finalization(
-            run,
-            plan,
-            final_plan,
-        )
+        approved_candidate = self._approved_candidate_for_finalization(run, final_plan)
         finalize_phases["approved_candidate"] = _elapsed_ms(phase_started, time.perf_counter())
-        if approved_candidate.get("independent_compilations") == 1:
-            # The walk-completion build was compiled once; the independent
-            # second build must reproduce its identities before any live write.
-            approved_candidate = self._compile_twice(
-                run,
-                plan,
-                accepted_final_plan=final_plan if self._has_delegated_envelope(run) else None,
-                final_plan=final_plan,
-                reuse_first=approved_candidate,
-            )
-            finalize_phases["deferred_second_compile"] = _elapsed_ms(phase_started, time.perf_counter())
-        if not approved_candidate.get("deterministic") or approved_candidate.get("independent_compilations") != 2:
-            raise FoundryError("CG1_APPROVED_CANDIDATE_DIVERGED","The approved candidate lacks two verified isolated compilations.",status_code=409)
-        candidate_gm_authority = self.candidate_gm_authoring.candidate_compilation_authority(
-            run,
-            final_plan=final_plan,
-        )
         self._require_frozen_choice_snapshot(run)
-        # Tidy the clean-import scratch folder before this run adds another copy to
-        # it, so a crash or a kill that skipped the usual clean-up still cannot
-        # fill the disk.  Copies a run is still reading are never touched, and this
-        # run's own copy is named as protected besides its reservation, so it is
-        # safe even if this finalize was reached without the reservation.
-        clean_import_workspace.prune(self.db.settings.data_dir, protect={run_id})
         from . import finalization
         with finalization.publication_lock(self.db):
             finalization.recover(self.db)
@@ -33973,44 +32497,27 @@ class CharacterCreationExecutionService:
             if recovered["status"] == "CLEAN_AND_FINALIZED":
                 return recovered
             del recovered
-            compiled = {"plan": plan, "candidate": approved_candidate}
-            del approved_candidate
             return self._publish_finalization(
-                run, compiled, candidate_gm_authority, approved_by,
+                run, approved_candidate, approved_by,
                 final_plan, finalize_phases, fail_after, auto_finalize_receipt,
             )
 
-    def _publication_service(self, staged_db: Database):
-        """Reuse the normal collaborators against staged files and the live DB."""
-        from copy import copy
-        from project_store.service import ProjectStore
-        worker = copy(self)
-        worker.db = staged_db
-        worker.projects = ProjectStore(staged_db)
-        for name, collaborator in self._scratch_services(staged_db).items():
-            setattr(worker, name, collaborator)
-        # Approved candidate stores are read-only sources here; the existing
-        # materializer receives staged_db explicitly as its destination.
-        return worker
-
     def _publish_finalization(
-        self, run, compiled, candidate_gm_authority, approved_by, final_plan,
+        self, run, candidate, approved_by, final_plan,
         finalize_phases, fail_after, auto_finalize_receipt,
     ):
+        """Publish the build that was compiled for review."""
         from . import finalization
         run_id = run["run_id"]
         started = time.perf_counter()
-        publication = finalization.Publication.stage(self)
+        build = finalization.stored_build(self.db, run_id)
+        outputs = build["outputs"]
         committed = False
-        phase = "live_execution"
-        automatic_gc_was_enabled = gc.isenabled()
-        gc.disable()
+        phase = "publishing_rows"
         try:
-            worker = self._publication_service(publication.database())
             with self.db.transaction(atomic=True) as conn:
                 if self._revision(run["project_id"]) != run["starting_revision"] or self._content_lock_hash(run["project_id"]) != run["request"].get("content_lock_hash"):
                     raise FoundryError("CG1_STALE_RUN", "The project changed before finalization committed.", status_code=409)
-                candidate = compiled.pop("candidate")
                 if candidate["candidate_identity"] != run["dry_run"]["candidate_identity"]:
                     # Recompilation can change the identity Stage 2 authenticates.
                     # Publish the approved proof in the same transaction as the live
@@ -34028,51 +32535,9 @@ class CharacterCreationExecutionService:
                         (canonical_json(candidate), canonical_json(run["quality"]), run_id),
                     ).fetchone()
                     run["dry_run"] = dict(row)
-                compact = self._compact_finalization_candidate(run, candidate)
-                del candidate
-                candidate_identity = compact["candidate_identity"]
-                expected = compact["identities"]
-                gc.collect()
-                with deterministic_replay(run["created_at"], run["request"]["request_sha256"]):
-                    outputs = worker._execute_live(
-                        run, compiled["plan"], fail_after=fail_after,
-                        candidate_gm_authority=candidate_gm_authority,
-                        _timing_sink=finalize_phases,
-                    )
-                phase = "live_identity_verification"
-                identity_outputs = outputs
-                release = outputs.get("_production_release")
-                if isinstance(release, dict):
-                    stable_release = worker.production_release._stable(release)
-                    identity_outputs = {
-                        **outputs,
-                        "factory_authoring": stable_release["factory_authoring"],
-                        "gm_model": stable_release["command5"],
-                        "portable_character": {
-                            "package_sha256": stable_release["portable_audit"].get("sha256"),
-                            "audit": stable_release["portable_audit"],
-                            "clean_import": stable_release["clean_import"],
-                            "release_identity": release["production_artifact_identity"],
-                        },
-                    }
-                live_ids = {
-                    key: sha256_json(self._identity_payload(value, _surface=key))
-                    for key, value in identity_outputs.items()
-                    if key in expected
-                }
-                if live_ids != expected:
-                    raise FoundryError(
-                        "CG1_LIVE_OUTPUT_DIVERGED",
-                        "Final live outputs do not match the approved scratch candidate.",
-                        details={"expected": expected, "actual": live_ids},
-                    )
-                phase = "completed_release_gate"
-                worker._assert_completed_release_gate(outputs)
-                clean_import_workspace.discard(worker.db.settings.data_dir, run_id)
-                outputs.pop("_production_release", None)
-                outputs = finalization.relocate(outputs, publication.data, self.db.settings.data_dir)
-                phase = "staging"
-                receipt = publication.receipt()
+                candidate_identity = candidate["candidate_identity"]
+                for statement in build["rows"]:
+                    conn.execute(statement)
                 finalization.failpoint("after_staging", fail_after)
                 finalization_ms = _elapsed_ms(started, time.perf_counter())
                 finalize_phases["finalization_total"] = finalization_ms
@@ -34084,7 +32549,7 @@ class CharacterCreationExecutionService:
                     "auto_finalize_opt_in_receipt_sha256": (auto_finalize_receipt or {}).get("receipt_sha256"),
                     "outputs": {key: sha256_json(value) for key, value in outputs.items()},
                     "timings": _timing_receipt(phases_ms={"factory_finalization": finalization_ms}),
-                    "publication": receipt,
+                    "publication": build["receipt"],
                 }
                 now = utcnow()
                 conn.execute(
@@ -34123,20 +32588,15 @@ class CharacterCreationExecutionService:
                         status_code=503,
                     ) from exc
             else:
-                clean_import_workspace.discard(publication.data, run_id)
-                publication.discard()
                 details = self._finalization_failure_details(exc, phase=phase, restored=True)
                 if isinstance(exc, FoundryError):
                     details.update(cause_code=exc.code, cause_details=exc.details)
                 self._record_finalize_failure(run_id, details)
                 raise FoundryError(
                     "CG1_FINALIZATION_ROLLED_BACK",
-                    "Finalization failed; its database changes were rolled back and its staged files removed.",
+                    "Finalization failed; its database changes were rolled back.",
                     details=details,
                 ) from exc
-        finally:
-            if automatic_gc_was_enabled:
-                gc.enable()
         self._record_stage_timings(run_id, "finalize", finalize_phases)
         return self.get(run_id)
 

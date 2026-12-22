@@ -1,15 +1,18 @@
 from __future__ import annotations
 
+from pathlib import Path
+
+from portable_character import PortableCharacterPackageService
 from rec1_p1cr4_real_acceptance import METHOD_ID, PATH_IDS, SUBPATH_IDS, run_acceptance
 
 
-def test_current_delegated_response_completes_provider_free_pipeline(tmp_path, monkeypatch):
+def test_current_delegated_response_completes_provider_free_pipeline(tmp_path, monkeypatch, stage1_db):
     """Prove the current model-facing contract through a loadable sheet.
 
     ``run_acceptance`` starts the real Manual Chat workflow, validates a
     deterministic preferred response against the sealed schema, uploads it
-    through the production response-file boundary, finalizes two isolated
-    builds, and verifies export/import/re-import without calling a provider.
+    through the production response-file boundary, finalizes the build,
+    and imports the package into another Factory without calling a provider.
     """
 
     monkeypatch.setenv("TIANXIA_CONCEPT_EMBEDDINGS", "0")
@@ -35,10 +38,7 @@ def test_current_delegated_response_completes_provider_free_pipeline(tmp_path, m
     assert finalized["method_id"] == METHOD_ID
     assert finalized["paths"] == PATH_IDS
     assert finalized["subpaths"] == SUBPATH_IDS
-    assert finalized["dry_run"]["deterministic"] is True
-    assert finalized["dry_run"]["independent_compilations"] == 2
     assert finalized["package_members"]["checks"]["accepted_insights_survive_export"] is True
-    assert finalized["import_reimport"]["first_status"] == "IMPORTED"
-    assert finalized["import_reimport"]["second_status"] == "ALREADY_INSTALLED_IDENTICAL"
-    assert finalized["import_reimport"]["character_sheet_semantic_equal"] is True
-    assert finalized["import_reimport"]["gm_model_semantic_equal"] is True
+    imported = PortableCharacterPackageService(stage1_db).import_into_factory(Path(finalized["package"]["path"]))
+    assert imported["status"] == "IMPORTED"
+    assert imported["character_sheet"]["status"] == "CHARACTER_SHEET_READY"

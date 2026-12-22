@@ -1,4 +1,4 @@
-"""Starting kit through Stage 2: constructed record, projector row shape, final projection."""
+"""Starting kit through Stage 2: constructed record and weapon coverage."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ from pathlib import Path
 
 import pytest
 
-import factory_authoring.final_character_materializer as materializer
 from character_creation.constructed_arts.records import (
     STARTING_KIT_PACK_ID,
     build_starting_kit_record,
@@ -35,71 +34,6 @@ def sealed_kit() -> dict:
     return kit
 
 
-def _projector_row(kit: dict) -> dict:
-    resolved = kit["resolved"]
-    return {
-        "record_id": kit["kit_id"], "name": "Starting kit", "content_type": "item", "gained_at_cl": 1,
-        "acquisition_event_id": "event.kit",
-        "starting_kit": {
-            "kit_id": kit["kit_id"], "background_id": kit["background_id"], "path_id": kit["path_id"],
-            **({"resolution_version": kit["resolution_version"]} if "resolution_version" in kit else {}),
-            "path_option": kit["path_option"], "picks": kit["picks"], "seed": kit["seed"],
-            "weapon_requirements": kit.get("weapon_requirements", []),
-            "items": resolved["items"], "trinkets": resolved["trinkets"], "coin_cc": resolved["coin_cc"],
-            "printed_coin_rolls": resolved["printed_coin_rolls"], "choices": resolved["choices"],
-        },
-    }
-
-
-def _with_kit(workspace: Path, row: dict) -> None:
-    """Write synthetic sealed equipment inputs, without private test-module imports."""
-    background_origin = {
-        "background": {"background_id": ORPHAN, "name": "Abandoned Orphan"},
-        "origin_insight": {"origin_insight_id": "tianxia.origin_insight.born_under_suspicion"},
-    }
-    ledger = {
-        "schema_version": "HF05ZVK-R1F",
-        "equipment": [row],
-        "typed_none": {},
-        "background_origin": background_origin,
-    }
-    surfaces = {
-        materializer._PATH_PROJECTION_RAW_PROVENANCE_RELATIVE: ledger,
-        "Build/Character_Master_Ledger.json": ledger,
-        "Build/Background_Origin_Ledger.json": {
-            "schema_version": "TianxiaFoundry.CharacterGMBackgroundOrigin.v1",
-            "background_origin": background_origin,
-        },
-        "Build/Equipment_Ledger.json": {
-            "schema_version": "TianxiaFoundry.CharacterGMEquipment.v1",
-            "source": "Character_Master_Ledger.json",
-            "equipment": [row],
-            "none_state": None,
-        },
-        "Build/Equipment_Ledger_Legacy.json": {
-            "schema_version": "TianxiaFoundry.CharacterGMEquipmentLegacy.v1",
-            "source": "Character_Master_Ledger.json",
-            "equipment": [row],
-            "none_state": None,
-        },
-        "Build/Item_Execution_Coverage.json": {
-            "schema_version": "TianxiaFoundry.ItemExecutionCoverage.v1",
-            "coverage": [],
-            "items": [],
-            "status": "SOURCE_EXPLICIT_NONE",
-        },
-        "Build/Selected_Item_GM_Projection.json": {
-            "schema_version": "TianxiaFoundry.ItemGMScreenSelectedProjection.v1",
-            "items": [],
-            "status": "SOURCE_EXPLICIT_NONE",
-        },
-    }
-    for relative, value in surfaces.items():
-        path = workspace / relative
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(value, sort_keys=True) + "\n", encoding="utf-8")
-
-
 def test_kit_record_rederives_and_rejects_tampering(sealed_kit) -> None:
     record = build_starting_kit_record(sealed_kit)
     assert record["content_type"] == "item" and record["content_binding"]["pack_id"] == STARTING_KIT_PACK_ID
@@ -108,19 +42,6 @@ def test_kit_record_rederives_and_rejects_tampering(sealed_kit) -> None:
     restored = json.loads(persisted)
     assert validate_constructed_art_record(restored, root_dir=Path(".")) == sealed_kit
     assert json.dumps(restored, sort_keys=True) == persisted
-
-
-def test_final_projection_keeps_a_rederived_starting_kit(tmp_path: Path, sealed_kit) -> None:
-    workspace = tmp_path / "starting-kit-workspace"
-    row = _projector_row(sealed_kit)
-    _with_kit(workspace, row)
-    projection = materializer._project_background_equipment_for_compiler(workspace)
-    ledger = json.loads((workspace / "Build/Character_Master_Ledger.json").read_text(encoding="utf-8"))
-    assert projection["inventory_state"] == "SOURCE_STARTING_KIT"
-    assert ledger["starting_kit"] == row and ledger["equipment"] == []
-    assert ledger["starting_kit"]["starting_kit"]["weapon_requirements"] == sealed_kit.get("weapon_requirements", [])
-    reconciliation = ledger["background_origin"]["background"]["equipment_reconciliation"]
-    assert reconciliation["ledger_equipment_ids"] == [row["record_id"]] and reconciliation["missing_items"] == []
 
 
 def test_existing_generated_character_weapon_gap_metric() -> None:

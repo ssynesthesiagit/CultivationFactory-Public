@@ -387,16 +387,9 @@ _DATABASE_TRANSACTIONS: ContextVar[dict[str, sqlite3.Connection]] = ContextVar(
 
 
 class Database:
-    def __init__(self, settings: Settings, *, published_data_dir: Path | None = None):
+    def __init__(self, settings: Settings):
         self.settings = settings
-        self.published_data_dir = published_data_dir
         self.settings.ensure_dirs()
-
-    def published_path(self, path: Path) -> Path:
-        """Persistent artifact location when outputs are staged before publication."""
-        if self.published_data_dir is None:
-            return path
-        return self.published_data_dir / path.relative_to(self.settings.data_dir)
 
     def connect(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self.settings.db_path, timeout=30, isolation_level=None)
@@ -431,7 +424,7 @@ class Database:
 
         Only the atomic scope commits. Outside such a scope the established
         independent-transaction behaviour is unchanged. Connections to other
-        database paths (for example a clean-import proof) stay independent.
+        database paths (for example a scratch compile) stay independent.
         """
         key = str(self.settings.db_path.resolve())
         active = _DATABASE_TRANSACTIONS.get().get(key)

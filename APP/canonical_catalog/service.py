@@ -1309,6 +1309,13 @@ class CanonicalCatalogAuthorityService:
         return result
 
 
+def shipped_talent(talent_id: str) -> dict[str, Any] | None:
+    """One Talent of the shipped catalog, or None when the id names no Talent."""
+    catalog = CanonicalCatalogAuthorityService(Path(__file__).resolve().parents[1])
+    row = catalog._load()["talent_by_id"].get(talent_id)
+    return catalog._talent_row(row) if row else None
+
+
 def talent_prerequisite_gates() -> dict[str, list[list[list[str]]]]:
     """Talent -> acquisition clauses -> alternatives -> required prerequisite Talents.
 

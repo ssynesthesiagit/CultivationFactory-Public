@@ -57,7 +57,7 @@ exports in shared export directories are retained. Paths stored inside arbitrary
 database documents are never interpreted as deletion authority.
 
 Filesystem ownership layouts are documented by `PROJECT_FOLDERS`,
-`PROJECT_FILES`, `RUN_FOLDERS`, `RUN_ID_FOLDERS` and the diagnostic/review layouts
+`PROJECT_FILES`, `RUN_FOLDERS`, `RUN_ID_FOLDERS` and the diagnostic layout
 in `permanent_deletion.py`. A new project storage layout must be registered and
 covered by preservation and round-trip tests. Symlinks, special files, parent
 paths and databases outside the configured data root are refused.

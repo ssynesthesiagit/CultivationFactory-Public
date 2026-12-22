@@ -1,6 +1,6 @@
-"""Treasure weapons built by Item Book R1 Chapter 2.
+"""Treasure weapons built by Treasury and Armory.
 
-Order (Chapter 2A): chassis -> Primary Material -> finished grade (Refinement
+Order: chassis -> Primary Material -> finished grade (Refinement
 Bonus, enchantment capacity) -> enchantments -> final entry.  The finished grade
 is set by the server from the CL treasure budget, the Background wealth
 multiplier and the Realm cap (owner-approved draft §4; owner ruling 2026-09-24:

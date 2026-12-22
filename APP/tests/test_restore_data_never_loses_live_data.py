@@ -49,6 +49,9 @@ def test_failure_at_each_publication_boundary_is_atomic(tmp_path, boundary):
     assert (live / "unrelated.json").read_text() == "keep"
     assert (sealed / "manifest.json").read_text() == "sealed original"
     assert sealed.stat().st_mode & 0o777 == 0o500
+    if boundary == "after_staging":
+        # The reviewed build is kept, so finalizing again simply works.
+        assert service.finalize(run["run_id"])["status"] == "CLEAN_AND_FINALIZED"
     assert_no_stage(service)
     sealed.chmod(0o700)
 
@@ -119,6 +122,8 @@ def test_interrupted_finalize_recovers_from_lifecycle_record(tmp_path, boundary)
         assert conn.execute("SELECT value FROM preferences").fetchone()[0] == "MANUAL_CHAT"
         assert len(conn.execute("SELECT * FROM owned").fetchall()) == (0 if boundary == "after_staging" else 2)
     assert (live / "unrelated.json").read_text() == "keep"
+    if boundary == "after_staging":
+        assert service.finalize(run["run_id"])["status"] == "CLEAN_AND_FINALIZED"
     assert_no_stage(service)
 
 

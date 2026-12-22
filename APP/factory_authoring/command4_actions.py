@@ -6,11 +6,12 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from app.core import sha256_json
+from canonical_catalog.service import shipped_talent
 from combat.typed_numbers import authority_mechanics
-from factory_authoring.final_compiler.compile_character_v2 import BUCKETS
 from factory_authoring.native_path_mechanics import native_path_binding
 
 
+BUCKETS = {"action", "bonus_action", "reaction", "passive", "procedure"}
 ACTION_CANDIDATES_SCHEMA = "TianxiaFoundry.Command4ActionAuthoringCandidates.v1"
 ACTION_SURFACE_SCHEMA = "TianxiaFoundry.Command4CompleteActionSurface.v1"
 ACTION_AUDIT_SCHEMA = "TianxiaFoundry.Command4ExecutableActionAudit.v1"
@@ -449,7 +450,7 @@ def _candidate(
             "missing_fields": missing,
             "diagnostics": diagnostics,
             "status": "NON_EXECUTABLE_AMBIGUOUS_SOURCE" if isinstance(source_error, Mapping) and source_error.get("code") in {
-                "LOCKED_MECHANICS_OWNER_MISMATCH", "LOCKED_MECHANICS_SOURCE_AMBIGUOUS_OR_OWNER_INVALID"
+                "LOCKED_MECHANICS_OWNER_MISMATCH"
             } else "NON_EXECUTABLE_INCOMPLETE_EXPLICIT_ACTION",
         }
     return values, unresolved
@@ -460,48 +461,6 @@ _OWNER_KEYS = (
     "owning_aspect_id",
     "aspect_id",
 )
-
-
-def _resolved_aspect_owner(value: Mapping[str, Any] | None) -> str | None:
-    """Return one unambiguous owner from the sealed row's recognized aliases."""
-
-    if not isinstance(value, Mapping):
-        return None
-    owners = {
-        str(value[key]).strip()
-        for key in _OWNER_KEYS
-        if isinstance(value.get(key), str) and value.get(key, "").strip()
-    }
-    return next(iter(owners)) if len(owners) == 1 else None
-
-
-def _locked_record_id(value: Mapping[str, Any]) -> str | None:
-    return next(
-        (
-            value.get(key)
-            for key in ("canonical_talent_id", "canonical_record_id", "record_id", "choice_id")
-            if isinstance(value.get(key), str) and value.get(key, "").strip()
-        ),
-        None,
-    )
-
-
-def _locked_talents(projection_provenance: Mapping[str, Any] | None):
-    """Look up the selected talents in the sealed choice locks."""
-    snapshot = (projection_provenance or {}).get("typed_choice_snapshot")
-    records = {}
-    ambiguous = set()
-    locks = snapshot.get("typed_locks") if isinstance(snapshot, Mapping) else None
-    for lock in locks or []:
-        value = lock.get("value") if isinstance(lock, Mapping) else None
-        if not isinstance(value, Mapping):
-            continue
-        for row in value.get("talent_dispositions") or []:
-            if not isinstance(row, Mapping) or not (record_id := _locked_record_id(row)):
-                continue
-            if _resolved_aspect_owner(row) is None or records.setdefault(record_id, row) != row:
-                ambiguous.add(record_id)
-    return records, ambiguous
 
 
 def _typed_source_identity(record_id: str, mechanic: Mapping[str, Any]) -> dict[str, str]:
@@ -522,36 +481,32 @@ def _owns_packet_record(
 
 def _enrich_cards(
     cards: list[dict[str, Any]],
-    projection_provenance: Mapping[str, Any] | None,
     packets: Mapping[str, Mapping[str, Any]],
 ) -> list[dict[str, Any]]:
-    talents, ambiguous = _locked_talents(projection_provenance)
     mechanics = authority_mechanics()
     enriched: list[dict[str, Any]] = []
     for original in cards:
         card = deepcopy(original)
         record_id = card.get("record_id")
         mechanic = mechanics.get(record_id) if isinstance(record_id, str) else None
-        locked = talents.get(record_id) if isinstance(record_id, str) else None
+        talent = shipped_talent(record_id) if isinstance(record_id, str) else None
         stated_owners = {card[key] for key in (*_OWNER_KEYS, "parent_aspect_id") if card.get(key)}
         code = None
-        if isinstance(record_id, str) and record_id in ambiguous:
-            code = "LOCKED_MECHANICS_SOURCE_AMBIGUOUS_OR_OWNER_INVALID"
-        elif mechanic is None:
+        if mechanic is None:
             # No typed row. The card stays in as an unresolved action only when its record is of a kind
-            # whose mechanics are typed: a Talent (sealed lock or record id), an Aspect base ability, or
+            # whose mechanics are typed: a Talent (catalog entry or record id), an Aspect base ability, or
             # a constructed art. Any other selected record (Aspect, Path, Background...) is no action.
-            if not (locked or (isinstance(record_id, str) and record_id.startswith(_TALENT_RECORD_PREFIXES))
+            if not (talent or (isinstance(record_id, str) and record_id.startswith(_TALENT_RECORD_PREFIXES))
                     or card.get("section") == "aspect_automatic_components"
                     or card.get("constructed_immortal_source_binding") or card.get("constructed_forged_source_binding")):
                 enriched.append(card)
                 continue
             code = "LOCKED_MECHANICS_SOURCE_NOT_FOUND"
         elif (stated_owners and stated_owners != {mechanic.get("aspect_id")}) or (
-            locked is not None and _resolved_aspect_owner(locked) != mechanic.get("aspect_id")
+            talent is not None and talent["owning_canonical_aspect_id"] != mechanic.get("aspect_id")
         ):
             code = "LOCKED_MECHANICS_OWNER_MISMATCH"
-        elif locked is None and not _owns_packet_record(
+        elif talent is None and not _owns_packet_record(
             record_id, card.get("parent_aspect_id"), mechanic, card.get("source_packet_ids"), packets
         ):
             code = "LOCKED_MECHANICS_OWNER_MISMATCH"
@@ -559,9 +514,9 @@ def _enrich_cards(
         if code:
             card["_source_authority_error"] = {"code": code}
         else:
-            if locked:
+            if talent:
                 for key, source_key in (("full_description", "full_description"), ("one_line_description", "short_description")):
-                    text = locked.get(source_key)
+                    text = talent.get(source_key)
                     if isinstance(text, str) and text.strip():
                         card[key] = text.strip()
             card["mechanics_source"] = _typed_source_identity(record_id, mechanic)
@@ -574,7 +529,6 @@ def produce_action_documents(
     *,
     project_id: str | None = None,
     project_revision: int | None = None,
-    projection_provenance: Mapping[str, Any] | None = None,
     native_authority_root: Path | None = None,
     acquisition_packets: Iterable[Mapping[str, Any]] = (),
     _authenticated_constructed_immortal_sources: Mapping[str, Any] | None = None,
@@ -583,7 +537,7 @@ def produce_action_documents(
 
     materialized = _sorted_cards(selected_record_cards)
     materialized = _enrich_cards(
-        materialized, projection_provenance, {p["packet_id"]: p for p in acquisition_packets}
+        materialized, {p["packet_id"]: p for p in acquisition_packets}
     )
     if native_authority_root is not None:
         for card in materialized:
@@ -740,7 +694,6 @@ class Command4ActionProducer:
         *,
         project_id: str | None = None,
         project_revision: int | None = None,
-        projection_provenance: Mapping[str, Any] | None = None,
         native_authority_root: Path | None = None,
         acquisition_packets: Iterable[Mapping[str, Any]] = (),
         _authenticated_constructed_immortal_sources: Mapping[str, Any] | None = None,
@@ -749,7 +702,6 @@ class Command4ActionProducer:
             selected_record_cards,
             project_id=project_id,
             project_revision=project_revision,
-            projection_provenance=projection_provenance,
             native_authority_root=native_authority_root,
             acquisition_packets=acquisition_packets,
             _authenticated_constructed_immortal_sources=_authenticated_constructed_immortal_sources,

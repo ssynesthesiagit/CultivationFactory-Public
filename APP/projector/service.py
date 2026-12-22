@@ -289,8 +289,7 @@ class ProjectionService:
                 "The sealed projection artifact path is outside the current project projection directory.",
                 details={"artifact_name": artifact_name},
             )
-        # During publication the stored path is the eventual live location.
-        # Prefer this workspace's corresponding bytes for build/verification.
+        # Prefer this data root's own bytes over the stored location.
         if candidate.is_file():
             return candidate
         stored = Path(stored_path)
@@ -387,7 +386,7 @@ class ProjectionService:
         raw_row: dict[str, Any],
         event_bindings: list[Any],
         project: dict[str, Any],
-        lock_proof_verified: bool,
+        has_authority_records: bool,
     ) -> dict[str, Any] | None:
         """Prefer reconstructed authority, with a proof-bound historical fallback."""
         if not event_bindings:
@@ -398,7 +397,7 @@ class ProjectionService:
         ):
             return current_record
         if (
-            not lock_proof_verified
+            not has_authority_records
             or not all(ProjectionService._binding_matches_raw_row(raw_record, raw_row, binding) for binding in event_bindings)
             or not all(ProjectionService._binding_is_in_content_lock(project, binding) for binding in event_bindings)
         ):
@@ -413,10 +412,10 @@ class ProjectionService:
         raw_row: dict[str, Any],
         events: list[dict[str, Any]],
         project: dict[str, Any],
-        lock_proof_verified: bool,
+        has_authority_records: bool,
     ) -> dict[str, Any]:
         """Project a legacy Subpath owner only from matching sealed evidence."""
-        if not lock_proof_verified or record.get("content_type") != "subpath":
+        if not has_authority_records or record.get("content_type") != "subpath":
             return record
         if record.get("owning_path_id") is not None or record.get("parent_path_id") is not None:
             return record
@@ -602,9 +601,7 @@ class ProjectionService:
                     if json.loads(row["record_json"]).get("content_type") == "foundation":
                         snapshot_foundation_ids.add(row["record_id"])
             authority_record_ids.update(referenced_record_ids & snapshot_foundation_ids)
-            authority_proof_verified = bool(authority_record_ids)
-            if authority_proof_verified:
-                self.projects.project_lock_proof(conn, project_id)
+            has_authority_records = bool(authority_record_ids)
 
             def resolve_record_after_proof(record_id: str) -> dict[str, Any] | None:
                 if record_id.startswith("METHOD-"):
@@ -641,14 +638,14 @@ class ProjectionService:
                     }
                 if row["record_id"] in referenced_record_ids:
                     raw_record = json.loads(row["record_json"])
-                    if authority_proof_verified and row["record_id"] in background_event_record_ids:
+                    if has_authority_records and row["record_id"] in background_event_record_ids:
                         current_record = self.projects._resolve_project_locked_background_content_after_proof(
                             conn, project_id, row["record_id"]
                         ) or resolve_record_after_proof(row["record_id"])
                     else:
                         current_record = (
                             resolve_record_after_proof(row["record_id"])
-                            if authority_proof_verified and row["record_id"] in authority_record_ids
+                            if has_authority_records and row["record_id"] in authority_record_ids
                             else raw_record
                         )
                     record = self._select_event_bound_record(
@@ -662,7 +659,7 @@ class ProjectionService:
                         },
                         event_bindings=event_bindings_by_record_id.get(row["record_id"], []),
                         project=project,
-                        lock_proof_verified=authority_proof_verified,
+                        has_authority_records=has_authority_records,
                     )
                     if record is raw_record:
                         record = self._normalize_historical_subpath_owner(
@@ -676,26 +673,23 @@ class ProjectionService:
                             },
                             events=events_by_record_id.get(row["record_id"], []),
                             project=project,
-                            lock_proof_verified=authority_proof_verified,
+                            has_authority_records=has_authority_records,
                         )
                     if record is not None:
                         records[row["record_id"]] = record
-                    if record is not None and authority_proof_verified and row["record_id"] in authority_record_ids:
+                    if record is not None and has_authority_records and row["record_id"] in authority_record_ids:
                         locked_record_json[row["record_id"]] = canonical_json(record)
             # Some authenticated non-Aspect records, notably the exact Method
             # selected during normal creation, are intentionally not HF2 rows.
-            # Prove the complete immutable project lock before reconstructing
-            # those deterministic projections; never make the projector a live
-            # catalog lookup boundary.
             for record_id in sorted(referenced_record_ids - records.keys()):
-                if authority_proof_verified and record_id in background_event_record_ids:
+                if has_authority_records and record_id in background_event_record_ids:
                     projected = self.projects._resolve_project_locked_background_content_after_proof(
                         conn, project_id, record_id
                     ) or resolve_record_after_proof(record_id)
                 else:
                     projected = (
                         resolve_record_after_proof(record_id)
-                        if authority_proof_verified
+                        if has_authority_records
                         else self.projects._resolve_locked_record(conn, project_id, record_id)
                     )
                 if projected is not None:
@@ -900,7 +894,7 @@ class ProjectionService:
                     command5_status,command6_status,created_at,completed_at,diagnostics_json)
                     VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (
-                        projection_id, project_id, project["revision"], content_lock_hash, head_hash, status, stored_data_path(self.db.published_path(generated_dir), self.db.settings.data_dir),
+                        projection_id, project_id, project["revision"], content_lock_hash, head_hash, status, stored_data_path(generated_dir, self.db.settings.data_dir),
                         sha256_file(generated_dir / "Character_Master_Ledger.json"),
                         sha256_file(generated_dir / "Rules_Selection_Packets.json"),
                         sha256_file(generated_dir / "Projection_Provenance_Map.json"),
@@ -913,7 +907,7 @@ class ProjectionService:
                     path = generated_dir / name
                     conn.execute(
                         "INSERT INTO projection_artifacts(projection_id,artifact_name,path,sha256,bytes,media_type) VALUES(?,?,?,?,?,?)",
-                        (projection_id, name, stored_data_path(self.db.published_path(path), self.db.settings.data_dir), sha256_file(path), path.stat().st_size, ARTIFACT_MEDIA[name]),
+                        (projection_id, name, stored_data_path(path, self.db.settings.data_dir), sha256_file(path), path.stat().st_size, ARTIFACT_MEDIA[name]),
                     )
                 conn.execute(
                     "UPDATE projects SET compatibility_projection_status=? WHERE project_id=?",
@@ -931,7 +925,7 @@ class ProjectionService:
                     projection_id,project_id,project_revision,content_lock_hash,event_head_hash,status,generated_dir,
                     command5_status,command6_status,created_at,completed_at,diagnostics_json)
                     VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
-                    (projection_id, project_id, project["revision"], content_lock_hash, head_hash, "FAILED", stored_data_path(self.db.published_path(generated_dir), self.db.settings.data_dir), "NOT_RUN", "NOT_RUN", utcnow(), utcnow(), canonical_json([{"code": "PROJECTION_INTERNAL_ERROR", "message": str(exc)}])),
+                    (projection_id, project_id, project["revision"], content_lock_hash, head_hash, "FAILED", stored_data_path(generated_dir, self.db.settings.data_dir), "NOT_RUN", "NOT_RUN", utcnow(), utcnow(), canonical_json([{"code": "PROJECTION_INTERNAL_ERROR", "message": str(exc)}])),
                 )
             raise
 

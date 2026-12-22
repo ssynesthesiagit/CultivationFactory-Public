@@ -261,7 +261,7 @@ def build_diversity_seeds(semantics: Mapping[str, ChoiceSemantics], *, count: in
     return tuple(seeds)
 
 
-def _compile_twice(inputs: ShadowInputs, semantics: Mapping[str, ChoiceSemantics]) -> tuple[CompilationResult, dict[str, str]]:
+def _compile_legal_plans(inputs: ShadowInputs, semantics: Mapping[str, ChoiceSemantics]) -> CompilationResult:
     controlled_hash = controlled_preferences_sha256(inputs.intent)
 
     def aggregate(payload: Mapping[str, Any]) -> dict[str, Any] | None:
@@ -338,14 +338,7 @@ def _compile_twice(inputs: ShadowInputs, semantics: Mapping[str, ChoiceSemantics
         affinity_policy_version=inputs.affinity_policy_version,
         backtrack_limit=inputs.backtrack_limit,
     )
-    first = compiler.compile()
-    second = compiler.compile()
-    first_bytes = canonical_json({"plans": [plan.plan_payload for plan in first.plans], "proofs": [plan.proof for plan in first.plans]})
-    second_bytes = canonical_json({"plans": [plan.plan_payload for plan in second.plans], "proofs": [plan.proof for plan in second.plans]})
-    if first_bytes != second_bytes or [plan.legal_plan_sha256 for plan in first.plans] != [plan.legal_plan_sha256 for plan in second.plans]:
-        fail("DCC_DOUBLE_COMPILE_MISMATCH", "Two isolated shadow compilations produced different legal plans.")
-    identities = {plan.legal_plan_sha256: sha256_json(plan.plan_payload) for plan in first.plans}
-    return first, identities
+    return compiler.compile()
 
 
 def run_shadow_controller(inputs: ShadowInputs) -> ShadowResult:
@@ -380,7 +373,7 @@ def run_shadow_controller(inputs: ShadowInputs) -> ShadowResult:
         )
     if choice_semantics_set_sha256(semantics, required_choice_ids=inputs.content_snapshot.active_choice_ids, vocabulary_authority=inputs.vocabulary_authority) != inputs.content_snapshot.choice_semantics_set_sha256:
         fail("DCC_CHOICE_SEMANTICS_STALE", "The semantics set does not match the active snapshot commitment.")
-    compiled, double_compile_identities = _compile_twice(inputs, semantics)
+    compiled = _compile_legal_plans(inputs, semantics)
     if not compiled.plans:
         fail("DCC_NO_LEGAL_PLANS", "The shadow compiler found no complete legal plans satisfying the controlled predicates.")
     compiler_authority = {
@@ -414,7 +407,6 @@ def run_shadow_controller(inputs: ShadowInputs) -> ShadowResult:
         page_size=4,
         maximum_visible_for_intent=12,
         card_metadata_by_plan=inputs.card_metadata_by_plan,
-        double_compile_identity_by_plan=double_compile_identities,
         ranking_receipt_sha256=ranked.private_receipt["ranking_receipt_sha256"],
         factory_validator_authority_sha256=inputs.final_validator.authority_sha256,
     )

@@ -2,9 +2,6 @@
   "format": 1,
   "manifest_member": "_CANON_AUTHORITY_MANIFEST.json",
   "compiler": {
-    "factory_archive_sha256": "4daf167cf634f27efef4dd2f1c8700bb4b7037cc6234c32be1af90aea5916385",
-    "compiler_relative_path": "factory_authoring/final_compiler/compile_character_v2.py",
-    "compiler_sha256": "1a3e9569dfc84fb33e6f9ccb5d6ebb69ae3df96c35f307aac7858616731f8cac",
     "corpus_relative_path": "authority/bible/04_methods_and_foundations/01_cultivation_methods_catalog.md",
     "corpus_sha256": "1adb77b1598a7698723daa05f35c473cd41d7f4da90622e51a59fc8c3e82aba9"
   },
@@ -16,8 +13,8 @@
       "manifest_sha256": "8e3ab16aca1acb34ce9778bdffd7a48b1e14267e53c124715825a61131cf21e7",
       "active_source_index_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "projection": {
-        "method_records_sha256": "83bf19516f174d9e2b056f84d158bedf4c79d7c9d7f9f2296ad50613eb7435ea",
-        "foundation_records_sha256": "b7773ba5071259eaffb7f34d82ec6eb546927ae485254f0b1a6ca8410a026e23",
+        "method_records_sha256": "4f1454e77752996c023c866e8ef81be4205817ef14f08f3069d6e64b2a1a2ea6",
+        "foundation_records_sha256": "6a5398126343d006610e38a982af41afb3206c26898509f9ba11e822ced79554",
         "compiler_backed_method_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "compiler_backed_foundation_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       },
@@ -36,8 +33,8 @@
       "manifest_sha256": "2b559f30ed54114a498bed377f348ec431b5cd55175a6a386e1761ac478a7b43",
       "active_source_index_sha256": "e62738bb03b46d508cbf5a3eac6eb870ea4e5527b0e42e778f3772d5156c9578",
       "projection": {
-        "method_records_sha256": "d5d3fe8acef593a90944c3648c3583c85b9745b0b83f4eba0d1b9dff8f3c2285",
-        "foundation_records_sha256": "f7f6c285969b0bf40abb0778058d23e919840ff44a55a622338bba906e3d9937",
+        "method_records_sha256": "77858b282318defa42c906d46857a1c1eca1256e056592e6a7680b8e2b7c9746",
+        "foundation_records_sha256": "197bc615092cd06c96c98f13bf7f320f36c127737ee7e7922515a53bcc4d6833",
         "compiler_backed_method_ids_sha256": "f1fe7b3b5469fbd2c744729291989825eda007082d34f1344a612abbf3c9d7cb",
         "compiler_backed_foundation_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       },
@@ -162,8 +159,8 @@
       "manifest_sha256": "c23b11aa8cd02d42580acffc2115b4c605079afbbf23545c7235d0f36197ca49",
       "active_source_index_sha256": "20d30055f064bf405467678625d91fee7c5ffb4383c648089eacd1f6c0ca713f",
       "projection": {
-        "method_records_sha256": "d916e608b8ca15d64c943653801c56888593437ef6b44c8b184fafcf153ba1c5",
-        "foundation_records_sha256": "6ba54b1d1a9757627c0fe6701d4b9d1dad39ce6305b9733a95d15b48ae8159a9",
+        "method_records_sha256": "b2cfba3bec0fcb71520a1aaaef4bef1c14caca461e64791da22ee8e7b627896b",
+        "foundation_records_sha256": "2509886bcfe6a0dce4d6d3bc8b40ee1f99374800011e031d8ce8a21e7a4828a5",
         "compiler_backed_method_ids_sha256": "f1fe7b3b5469fbd2c744729291989825eda007082d34f1344a612abbf3c9d7cb",
         "compiler_backed_foundation_ids_sha256": "167187d57e2f59f0588048ec1051f3109131d377b77e28b87ee1050c8a787cd5"
       },

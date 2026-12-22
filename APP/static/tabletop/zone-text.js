@@ -12,13 +12,9 @@ export function saveName(value) {
     ? `${choices.map(choice => ABILITIES[choice]).join(" or ")} (target chooses)` : "Ability not shown";
 }
 
-// What each condition does, in the plain words the sheet's own condition hover uses
-// (combat/condition_text.py READING plus the engine mechanics it reads from
-// combat/rules/typed_conditions.json, served to the sheet by /api/tabletop/conditions).
-// The area reader needs its answer synchronously, so it cannot fetch that API: its copy is
-// generated from the same two sources by tools/newcomer_text_data.py build_condition_readings()
-// (combat.condition_text.zone_readings) and shipped in zone-text-data.js. Re-exported under the old
-// name for the coverage guard in tests/test_zone_condition_text.py. A second hand-written dictionary
+// What each condition does, the same words as the sheet's own condition hover. The area reader needs its answer
+// synchronously, so it cannot fetch /api/tabletop/conditions: its copy is generated from combat/condition_text.py
+// zone_readings() by tools/newcomer_text_data.py and shipped in zone-text-data.js. A second hand-written dictionary
 // here is what let the two surfaces disagree about Stunned and Muffle; do not add one back.
 export {CONDITIONS};
 

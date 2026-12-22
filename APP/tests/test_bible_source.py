@@ -345,6 +345,16 @@ def test_typed_conditions_has_no_duplicate_keys():
         f"lost): {duplicates}")
 
 
+def test_every_condition_locator_opens_a_passage_that_names_it():
+    """A condition's hover prints the passage its locator opens, so a Bible edit that moves or renames the
+    entry has to fail here instead of putting another entry's words on the table."""
+    from combat.condition_text import passage
+
+    for key, where in json.loads(TYPED_CONDITIONS.read_text(encoding="utf-8"))["bible"].items():
+        words = passage(where).lower().replace("-", " ")
+        assert all(word in words for word in key.split("_")), (key, where)
+
+
 TYPED_ABILITIES = {
     "strength": "STR", "dexterity": "DEX", "constitution": "CON",
     "intelligence": "INT", "wisdom": "WIS", "charisma": "CHA",

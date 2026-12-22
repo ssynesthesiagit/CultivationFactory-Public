@@ -1,15 +1,10 @@
 from __future__ import annotations
 
-import importlib.util
 import json
-import os
 import re
 import shutil
-import stat
 import subprocess
-import tempfile
 import zipfile
-import sys
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Mapping
@@ -27,8 +22,14 @@ from project_store.service import ProjectStore
 
 _FINAL_COMPILER_DIR = Path(__file__).resolve().parent / "final_compiler"
 _GM_VIEW_MODEL_SCHEMA_PATH = _FINAL_COMPILER_DIR / "schemas" / "gm_character_view_model.schema.json"
-_COMPILE_CHARACTER_V2_PATH = _FINAL_COMPILER_DIR / "compile_character_v2.py"
 _SEAL_CHARACTER_ZIP_PATH = _FINAL_COMPILER_DIR / "tools" / "seal_character_zip.py"
+_BUILD_IDENTITY = {
+    "schema_version": "HF05ZVK-R1F",
+    "producer_release": "HF05ZVK-R1H",
+    "compiler_version": "HF05ZVK-R1H.Compiler.Phase2I.v2-rulebook",
+    "consumer": "HF05ZUI-R2K",
+    "consumer_patch": "HF05ZUI-R2K.3",
+}
 
 BUILD_PROFILE_CONTRACT = "Tianxia_C2B3_Factory_Build_Profiles_R1.json"
 GM_MODEL_PROFILE_SCHEMA = "Tianxia_C2B3_GM_Character_Model_Profile_R1.schema.json"
@@ -38,78 +39,9 @@ CHARACTER_GM_COMMAND4_PASS = "CHARACTER_GM_COMMAND_4_PROFILE_PASS"
 _SERVER_COMPOSITE_GUIDANCE_SCHEMA = "TianxiaFoundry.ServerDerivedCompositeGuidance.v1"
 GM_CANDIDATE_READY = "GM_MODEL_CANDIDATE_READY"
 
-_REVIEWED_OVERLAY_SCHEMA = "TianxiaFoundry.Command4ProviderOverlayManifest.v1"
-_REVIEWED_OVERLAY_SCOPE = "Command 4 action-authoring execution surface only; no global combat readiness claim."
-_REVIEWED_OVERLAY_AUDIT_SCHEMA = "TianxiaFoundry.Command4ProviderAudit.v1"
-_REVIEWED_OVERLAY_VALIDATION_SCHEMA = "TianxiaFoundry.Command4ProviderAuthoringEvidence.v1"
-_REVIEWED_OVERLAY_SURFACE_SCHEMA = "TianxiaFoundry.Command4ProviderCompleteActionSurface.v1"
-_REVIEWED_OVERLAY_PROVIDER_IDS = frozenset({"local", "lemonade", "agent"})
-_REVIEWED_DETERMINISTIC_PROVENANCE = {
-    "provider_id": "server_deterministic",
-    "purpose": "factory_command4_action_authoring",
-    "finish_reason": "stop",
-    "resolution_mode": "deterministic_closed_world",
-    "provider_calls": 0,
-    "model": None,
-    "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
-}
-_REVIEWED_DETERMINISTIC_ONLY_KEYS = frozenset({
-    "finish_reason",
-    "resolution_mode",
-    "provider_calls",
-    "model",
-    "usage",
-})
 _SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 _R1F_SEMANTIC_SCHEMA = "HF05ZVK-R1F.SemanticValidationReport.v1"
 _R1F_SIGNATURE_SCHEMA = "HF05ZVK-R1F.SignatureLoadout.v1"
-_R2K_EXPECTED_COUNT_KEYS = (
-    "level_rows",
-    "aspects",
-    "talents",
-    "actions",
-    "training_sources",
-    "forged_techniques",
-    "preserved_forged_expressions",
-    "emergency_technique_seeds",
-    "recorded_arts",
-    "immortal_arts",
-    "equipment",
-    "states",
-)
-
-# This ordered tuple is the single server-side declaration of the standalone
-# sidecars consumed by the bundled R2K renderer.  Keep names and order aligned
-# with its SIDECARE_NAMES list; the projection code below derives the values,
-# but never invents a second sidecar contract.
-R2K_REQUIRED_SIDECAR_NAMES = (
-    "Character_Master_Ledger.json",
-    "Tianxia_GM_Character_Model_v1.json",
-    "Tianxia_GM_Character_View_Model_v2.json",
-    "Equipment_Ledger.json",
-    "Equipment_Ledger_Legacy.json",
-    "Selected_Item_GM_Projection.json",
-    "Item_Execution_Coverage.json",
-    "Selected_Rule_Execution_Coverage.json",
-    "Feature_Coverage_Manifest.json",
-    "Path_Feature_Coverage.json",
-    "Subpath_Feature_Coverage.json",
-    "Insight_Execution_Coverage.json",
-    "Companion_Execution_Coverage.json",
-    "Source_CL_and_Realm_Suppression.json",
-    "Modifier_Ledger.json",
-    "Procedure_Ledger.json",
-    "Passive_Statistic_Ledger.json",
-    "Permission_Record_Ledger.json",
-    "Complete_Action_Surface.json",
-    "State_Effect_Registry.json",
-    "Leveling_Ledger.json",
-    "Rules_Selection_Packets.json",
-    "GM_Screen_Display_Rows.json",
-    "GM_Screen_Projection_Rows.json",
-    "Semantic_Validation_Report.json",
-    "Signature_Loadout.json",
-)
 
 # The character view model has a fixed set of tabs.  Keep the
 # machine-facing IDs here (rather than deriving them from display labels) so
@@ -233,14 +165,23 @@ def _write_json(path: Path, value: Any) -> None:
     path.write_text(canonical_json(value), encoding="utf-8", newline="\n")
 
 
-def _load_module(path: Path, name: str):
-    spec = importlib.util.spec_from_file_location(name, path)
-    if spec is None or spec.loader is None:
-        raise FoundryError("COMPILE_CHARACTER_V2_UNAVAILABLE", f"Unable to load repository compile_character_v2 module: {path}")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[name] = module
-    spec.loader.exec_module(module)
-    return module
+def _write_build(out: Path, surfaces: Mapping[str, Any]) -> None:
+    """One build's GM model files, with their manifest and checksums."""
+    def dump(path: Path, value: Any) -> None:
+        path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    def files() -> list[Path]:
+        return [path for path in sorted(out.iterdir()) if path.is_file()]
+
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    for name, data in surfaces.items():
+        dump(out / name, data)
+    dump(out / "PACKAGE_MANIFEST.json", {**_BUILD_IDENTITY, "files": [
+        {"path": path.name, "sha256": sha256_file(path), "bytes": path.stat().st_size} for path in files()]})
+    (out / "SHA256SUMS.txt").write_text(
+        "".join(f"{sha256_file(path)}  {path.name}\n" for path in files()), encoding="utf-8")
 
 
 class CharacterGMCommand5Profile:
@@ -308,993 +249,6 @@ class CharacterGMCommand5Profile:
         if digest.lower() != actual or declared.strip().lstrip("*") != path.name:
             raise FoundryError("GM_MODEL_PROFILE_SCHEMA_STALE", "The Character/GM model profile schema checksum is stale.")
         return json.loads(path.read_text(encoding="utf-8")), actual
-
-    @staticmethod
-    def _is_sha256(value: Any) -> bool:
-        return isinstance(value, str) and _SHA256_RE.fullmatch(value) is not None
-
-    @staticmethod
-    def _tree_hashes(root: Path, *, include_checksum_ledger: bool = False) -> dict[str, str]:
-        """Return the canonical file hash map used by sealed workspaces.
-
-        Overlay validation deliberately keeps this local to the Command 5
-        profile.  It avoids trusting the provider-authoring module's internal
-        helpers and lets the profile verify the base workspace again at the
-        exact handoff where the reviewed surface is consumed.
-        """
-
-        return {
-            path.relative_to(root).as_posix(): sha256_file(path)
-            for path in sorted(root.rglob("*"))
-            if path.is_file()
-            and (include_checksum_ledger or path.name != "SHA256SUMS.txt")
-        }
-
-    @staticmethod
-    def _snapshot_stat_identity(value: os.stat_result) -> tuple[int, int, int, int, int, int, int]:
-        """Return the mutation-relevant part of a descriptor's stat result."""
-
-        return (
-            value.st_dev,
-            value.st_ino,
-            value.st_mode,
-            value.st_nlink,
-            value.st_size,
-            value.st_mtime_ns,
-            value.st_ctime_ns,
-        )
-
-    @classmethod
-    def _snapshot_tree_no_follow(
-        cls,
-        source_root: Path,
-        destination_root: Path,
-        *,
-        code_prefix: str,
-    ) -> Path:
-        """Copy a workspace using directory descriptors and no-follow opens.
-
-        Path-based ``copytree`` has a check/use gap: an entry can be replaced
-        by a symlink after the preflight walk and before the copy opens it.
-        This helper anchors every child operation to its already-open parent
-        descriptor, rejects links/special files at the descriptor boundary,
-        and compares each source descriptor before and after reading it.  The
-        destination is created by the caller in a private staging directory;
-        a failed copy is removed here so no partial snapshot can be consumed.
-        """
-
-        if not isinstance(source_root, Path) or not isinstance(destination_root, Path):
-            raise FoundryError(f"{code_prefix}_INVALID", "Snapshot roots must be Path values.")
-        source_path = Path(os.path.abspath(os.fspath(source_root)))
-        destination_path = Path(os.path.abspath(os.fspath(destination_root)))
-        nofollow = getattr(os, "O_NOFOLLOW", None)
-        directory_flag = getattr(os, "O_DIRECTORY", 0)
-        if nofollow is None or not directory_flag:
-            raise FoundryError(f"{code_prefix}_INVALID", "The platform cannot provide no-follow directory snapshots.")
-        common_flags = os.O_RDONLY | nofollow | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_BINARY", 0)
-        directory_flags = common_flags | directory_flag
-        file_flags = common_flags
-        destination_file_flags = (
-            os.O_WRONLY
-            | os.O_CREAT
-            | os.O_EXCL
-            | nofollow
-            | getattr(os, "O_CLOEXEC", 0)
-            | getattr(os, "O_BINARY", 0)
-        )
-
-        def fail(kind: str, message: str, *, path: str | None = None) -> None:
-            details = {"path": path} if path is not None else None
-            raise FoundryError(f"{code_prefix}_{kind}", message, details=details)
-
-        def same(before: os.stat_result, after: os.stat_result) -> bool:
-            return cls._snapshot_stat_identity(before) == cls._snapshot_stat_identity(after)
-
-        def same_destination_object(before: os.stat_result, after: os.stat_result) -> bool:
-            """Compare destination identity without treating writes as replacement."""
-
-            return (
-                before.st_dev,
-                before.st_ino,
-                stat.S_IFMT(before.st_mode),
-            ) == (
-                after.st_dev,
-                after.st_ino,
-                stat.S_IFMT(after.st_mode),
-            )
-
-        def entry_name(value: str) -> str:
-            if (
-                not isinstance(value, str)
-                or not value
-                or value in {".", ".."}
-                or "/" in value
-                or "\\" in value
-                or "\x00" in value
-            ):
-                fail("INVALID", "The snapshot contains an unsafe directory entry.", path=value if isinstance(value, str) else None)
-            return value
-
-        def copy_file(
-            source_parent_fd: int,
-            destination_parent_fd: int,
-            name: str,
-            relative: str,
-            expected: os.stat_result,
-        ) -> None:
-            try:
-                source_fd = os.open(name, file_flags, dir_fd=source_parent_fd)
-            except OSError:
-                fail("SOURCE_CHANGED", "A snapshot file could not be opened without following links.", path=relative)
-            try:
-                opened = os.fstat(source_fd)
-                if not same(expected, opened) or not stat.S_ISREG(opened.st_mode):
-                    fail("SOURCE_CHANGED", "A snapshot file changed before it was read.", path=relative)
-                try:
-                    destination_fd = os.open(
-                        name,
-                        destination_file_flags,
-                        stat.S_IMODE(opened.st_mode),
-                        dir_fd=destination_parent_fd,
-                    )
-                except OSError:
-                    fail("DESTINATION_CHANGED", "A snapshot destination file could not be opened without following links.", path=relative)
-                try:
-                    destination_opened = os.fstat(destination_fd)
-                    if not stat.S_ISREG(destination_opened.st_mode):
-                        fail("DESTINATION_CHANGED", "A snapshot destination file is not regular.", path=relative)
-                    while True:
-                        chunk = os.read(source_fd, 1024 * 1024)
-                        if not chunk:
-                            break
-                        view = memoryview(chunk)
-                        while view:
-                            written = os.write(destination_fd, view)
-                            if written <= 0:
-                                fail("INVALID", "The snapshot destination could not be written.", path=relative)
-                            view = view[written:]
-                    after = os.fstat(source_fd)
-                    if not same(opened, after):
-                        fail("SOURCE_CHANGED", "A snapshot file changed while it was read.", path=relative)
-                    os.fchmod(destination_fd, stat.S_IMODE(opened.st_mode))
-                finally:
-                    os.close(destination_fd)
-                try:
-                    destination_after = os.lstat(name, dir_fd=destination_parent_fd)
-                except OSError:
-                    fail("DESTINATION_CHANGED", "A snapshot destination file was replaced while it was copied.", path=relative)
-                if not same_destination_object(destination_opened, destination_after):
-                    fail("DESTINATION_CHANGED", "A snapshot destination file was replaced while it was copied.", path=relative)
-            except FoundryError:
-                raise
-            except OSError:
-                fail("SOURCE_CHANGED", "A snapshot file could not be read safely.", path=relative)
-            finally:
-                os.close(source_fd)
-
-        def copy_directory(source_fd: int, destination_fd: int, relative_parent: str) -> None:
-            before_directory = os.fstat(source_fd)
-            try:
-                names = sorted(os.listdir(source_fd))
-            except OSError:
-                fail("SOURCE_CHANGED", "A snapshot directory could not be enumerated.", path=relative_parent or ".")
-            for raw_name in names:
-                name = entry_name(raw_name)
-                relative = f"{relative_parent}/{name}" if relative_parent else name
-                try:
-                    expected = os.lstat(name, dir_fd=source_fd)
-                except OSError:
-                    fail("SOURCE_CHANGED", "A snapshot entry changed during enumeration.", path=relative)
-                mode = expected.st_mode
-                if stat.S_ISLNK(mode):
-                    fail("SYMLINK", "Symbolic links are not allowed in a detached snapshot.", path=relative)
-                if not stat.S_ISREG(mode) and not stat.S_ISDIR(mode):
-                    fail("SPECIAL_FILE", "Special files are not allowed in a detached snapshot.", path=relative)
-                if stat.S_ISDIR(mode):
-                    try:
-                        child_fd = os.open(name, directory_flags, dir_fd=source_fd)
-                    except OSError:
-                        fail("SOURCE_CHANGED", "A snapshot directory changed before it was opened.", path=relative)
-                    try:
-                        opened = os.fstat(child_fd)
-                        if not same(expected, opened) or not stat.S_ISDIR(opened.st_mode):
-                            fail("SOURCE_CHANGED", "A snapshot directory changed before it was read.", path=relative)
-                        try:
-                            os.mkdir(name, stat.S_IMODE(opened.st_mode), dir_fd=destination_fd)
-                        except OSError:
-                            fail("DESTINATION_CHANGED", "A snapshot destination directory could not be created safely.", path=relative)
-                        try:
-                            destination_child_fd = os.open(name, directory_flags, dir_fd=destination_fd)
-                        except OSError:
-                            fail("DESTINATION_CHANGED", "A snapshot destination directory could not be opened without following links.", path=relative)
-                        try:
-                            destination_opened = os.fstat(destination_child_fd)
-                            if not stat.S_ISDIR(destination_opened.st_mode):
-                                fail("DESTINATION_CHANGED", "A snapshot destination entry is not a directory.", path=relative)
-                            copy_directory(child_fd, destination_child_fd, relative)
-                        finally:
-                            os.close(destination_child_fd)
-                        try:
-                            destination_after = os.lstat(name, dir_fd=destination_fd)
-                        except OSError:
-                            fail("DESTINATION_CHANGED", "A snapshot destination directory was replaced while it was copied.", path=relative)
-                        if not same_destination_object(destination_opened, destination_after):
-                            fail("DESTINATION_CHANGED", "A snapshot destination directory was replaced while it was copied.", path=relative)
-                        after = os.fstat(child_fd)
-                        if not same(opened, after):
-                            fail("SOURCE_CHANGED", "A snapshot directory changed while it was read.", path=relative)
-                    finally:
-                        os.close(child_fd)
-                else:
-                    copy_file(source_fd, destination_fd, name, relative, expected)
-            after_directory = os.fstat(source_fd)
-            if not same(before_directory, after_directory):
-                fail("SOURCE_CHANGED", "A snapshot directory changed while it was read.", path=relative_parent or ".")
-
-        destination_created = False
-        try:
-            try:
-                root_lstat = os.lstat(source_path)
-            except OSError:
-                fail("MISSING", "The snapshot source directory is missing.")
-            if stat.S_ISLNK(root_lstat.st_mode):
-                fail("SYMLINK", "The snapshot source root must not be a symbolic link.")
-            if not stat.S_ISDIR(root_lstat.st_mode):
-                fail("INVALID", "The snapshot source root is not a directory.")
-            source_fd = os.open(source_path, directory_flags)
-            try:
-                opened_root = os.fstat(source_fd)
-                if not same(root_lstat, opened_root) or not stat.S_ISDIR(opened_root.st_mode):
-                    fail("SOURCE_CHANGED", "The snapshot source root changed before it was opened.")
-                try:
-                    destination_parent_fd = os.open(destination_path.parent, directory_flags)
-                except OSError:
-                    fail("DESTINATION_INVALID", "The snapshot destination parent is not a safe directory.")
-                try:
-                    try:
-                        os.mkdir(destination_path.name, 0o700, dir_fd=destination_parent_fd)
-                    except FileExistsError:
-                        fail("DESTINATION_INVALID", "The snapshot destination already exists.", path=destination_path.name)
-                    except OSError:
-                        fail("DESTINATION_INVALID", "The snapshot destination directory could not be created.", path=destination_path.name)
-                    destination_created = True
-                    try:
-                        destination_fd = os.open(destination_path.name, directory_flags, dir_fd=destination_parent_fd)
-                    except OSError:
-                        fail("DESTINATION_CHANGED", "The snapshot destination root could not be opened without following links.")
-                    try:
-                        destination_root_opened = os.fstat(destination_fd)
-                        if not stat.S_ISDIR(destination_root_opened.st_mode):
-                            fail("DESTINATION_CHANGED", "The snapshot destination root is not a directory.")
-                        copy_directory(source_fd, destination_fd, "")
-                    finally:
-                        os.close(destination_fd)
-                    try:
-                        destination_root_after = os.lstat(destination_path.name, dir_fd=destination_parent_fd)
-                    except OSError:
-                        fail("DESTINATION_CHANGED", "The snapshot destination root was replaced while it was copied.")
-                    if not same_destination_object(destination_root_opened, destination_root_after):
-                        fail("DESTINATION_CHANGED", "The snapshot destination root was replaced while it was copied.")
-                finally:
-                    os.close(destination_parent_fd)
-                after_root = os.fstat(source_fd)
-                if not same(opened_root, after_root):
-                    fail("SOURCE_CHANGED", "The snapshot source root changed while it was read.")
-            finally:
-                os.close(source_fd)
-        except BaseException:
-            if destination_created:
-                shutil.rmtree(destination_path, ignore_errors=True)
-            raise
-        return destination_path
-
-    @classmethod
-    def _verify_checksum_ledger(cls, root: Path, *, code_prefix: str) -> None:
-        ledger_path = root / "SHA256SUMS.txt"
-        if not ledger_path.is_file():
-            raise FoundryError(f"{code_prefix}_MISSING", "The sealed checksum ledger is missing.")
-        if any(path.is_symlink() for path in root.rglob("*")):
-            raise FoundryError(f"{code_prefix}_INVALID", "The sealed workspace contains a symbolic link.")
-        declared: dict[str, str] = {}
-        try:
-            lines = ledger_path.read_text(encoding="utf-8").splitlines()
-        except (OSError, UnicodeError) as exc:
-            raise FoundryError(f"{code_prefix}_INVALID", "The sealed checksum ledger cannot be read.") from exc
-        for line in lines:
-            if not line.strip():
-                continue
-            parts = line.split(None, 1)
-            if len(parts) != 2:
-                raise FoundryError(f"{code_prefix}_INVALID", "The sealed checksum ledger is malformed.")
-            digest, relative = parts
-            relative = relative.lstrip("*").strip()
-            relative_path = Path(relative)
-            if (
-                not cls._is_sha256(digest)
-                or not relative
-                or relative in declared
-                or relative_path.is_absolute()
-                or ".." in relative_path.parts
-                or relative_path.as_posix() != relative
-            ):
-                raise FoundryError(f"{code_prefix}_INVALID", "The sealed checksum ledger contains an unsafe entry.")
-            declared[relative] = digest
-        actual = cls._tree_hashes(root)
-        if declared != actual:
-            raise FoundryError(
-                f"{code_prefix}_STALE",
-                "The sealed checksum ledger does not match its files.",
-                details={
-                    "missing": sorted(set(actual) - set(declared)),
-                    "extra": sorted(set(declared) - set(actual)),
-                },
-            )
-
-    @classmethod
-    def _verify_reviewed_surface(
-        cls,
-        surface: Any,
-        *,
-        project_id: str,
-        source_workspace_sha256: str,
-        request_sha256: str,
-        response_sha256: str,
-        deterministic: bool = False,
-    ) -> dict[str, Any]:
-        """Validate a provider or deterministic surface before Command 5 consumes it."""
-
-        if not isinstance(surface, Mapping):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "The reviewed Command 4 surface is not an object.")
-        required = {
-            "schema_version",
-            "status",
-            "candidate_status",
-            "mechanical_authority",
-            "execution_authority",
-            "global_combat_readiness",
-            "workspace_authority",
-            "project_id",
-            "source_workspace_sha256",
-            "request_sha256",
-            "response_sha256",
-            "mechanics_sha256_by_record_id",
-            "actions",
-            "procedures",
-            "ledger_order",
-            "signature_loadout_record_ids",
-            "unresolved",
-            "provenance",
-        }
-        if not required.issubset(surface):
-            raise FoundryError(
-                "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                "The reviewed Command 4 surface is missing required authority fields.",
-                details={"missing": sorted(required - set(surface))},
-            )
-        if (
-            surface.get("schema_version") != _REVIEWED_OVERLAY_SURFACE_SCHEMA
-            or surface.get("status") != "COMMAND4_ACTION_AUTHORITY_READY"
-            or surface.get("candidate_status") != "CANDIDATE_NON_AUTHORITATIVE"
-            or surface.get("mechanical_authority") is not True
-            or surface.get("execution_authority") is not True
-            or surface.get("global_combat_readiness") is not False
-            or surface.get("workspace_authority") != "C2B2_INPUT_ONLY"
-            or surface.get("project_id") != project_id
-            or surface.get("source_workspace_sha256") != source_workspace_sha256
-            or surface.get("request_sha256") != request_sha256
-            or surface.get("response_sha256") != response_sha256
-            or surface.get("unresolved") != []
-        ):
-            raise FoundryError(
-                "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                "The reviewed Command 4 surface makes an invalid authority or provenance claim.",
-            )
-        if not all(cls._is_sha256(value) for value in (source_workspace_sha256, request_sha256, response_sha256)):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "The reviewed surface hash bindings are malformed.")
-
-        actions = surface.get("actions")
-        procedures = surface.get("procedures")
-        ledger = surface.get("ledger_order")
-        mechanics_hashes = surface.get("mechanics_sha256_by_record_id")
-        provenance = surface.get("provenance")
-        loadout = surface.get("signature_loadout_record_ids")
-        if not all(isinstance(value, list) for value in (actions, procedures, ledger, loadout)) or not isinstance(mechanics_hashes, Mapping) or not isinstance(provenance, Mapping):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "The reviewed surface ledger fields have invalid types.")
-        if (
-            provenance.get("workspace_sha256") != source_workspace_sha256
-            or provenance.get("request_sha256") != request_sha256
-            or provenance.get("response_sha256") != response_sha256
-            or provenance.get("mechanics_sha256_by_record_id") != dict(mechanics_hashes)
-        ):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "The reviewed surface provenance is not bound to its root hashes.")
-
-        rows = [*(('action', row) for row in actions), *(('procedure', row) for row in procedures)]
-        record_ids: list[str] = []
-        action_ids: list[str] = []
-        row_by_record_id: dict[str, Mapping[str, Any]] = {}
-        for expected_kind, row in rows:
-            if not isinstance(row, Mapping):
-                raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "A reviewed surface record is not an object.")
-            record_id = row.get("record_id")
-            action_id = row.get("action_id")
-            runtime_kind = row.get("runtime_kind")
-            if not isinstance(record_id, str) or not record_id.strip() or record_id in row_by_record_id:
-                raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "Reviewed surface record IDs must be unique nonblank strings.")
-            if not isinstance(action_id, str) or not action_id.strip() or action_id in action_ids:
-                raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "Reviewed surface action IDs must be unique nonblank strings.")
-            if runtime_kind != expected_kind or not isinstance(row.get("authoring_field_packets"), Mapping):
-                raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "Reviewed surface records have inconsistent runtime kinds or packets.")
-            row_by_record_id[record_id] = row
-            record_ids.append(record_id)
-            action_ids.append(action_id)
-            if row.get("mechanics_sha256") != mechanics_hashes.get(record_id) or not cls._is_sha256(row.get("mechanics_sha256")):
-                raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "Reviewed surface source hashes are inconsistent.")
-
-        if set(mechanics_hashes) != set(record_ids) or len(mechanics_hashes) != len(record_ids):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "Reviewed surface source hash coverage is inconsistent.")
-        if len(loadout) != len(set(loadout)) or any(value not in {row.get("record_id") for row in actions} for value in loadout):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "Reviewed surface signature loadout is invalid.")
-        if len(ledger) != len(rows):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "Reviewed surface ledger coverage is inconsistent.")
-        seen_ordinals: list[int] = []
-        seen_records: set[str] = set()
-        for entry in ledger:
-            if not isinstance(entry, Mapping):
-                raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "A reviewed surface ledger entry is not an object.")
-            ordinal = entry.get("ledger_ordinal")
-            record_id = entry.get("record_id")
-            row = row_by_record_id.get(record_id)
-            if (
-                type(ordinal) is not int
-                or ordinal <= 0
-                or record_id in seen_records
-                or row is None
-                or entry.get("runtime_kind") != row.get("runtime_kind")
-                or entry.get("action_id") != row.get("action_id")
-            ):
-                raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "Reviewed surface ledger order is inconsistent.")
-            seen_ordinals.append(ordinal)
-            seen_records.add(record_id)
-        if seen_ordinals != list(range(1, len(rows) + 1)) or seen_records != set(record_ids):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "Reviewed surface ledger ordinals are not contiguous.")
-        return {
-            "record_count": len(rows),
-            "action_count": len(actions),
-            "procedure_count": len(procedures),
-            "source_record_count": len(mechanics_hashes),
-        }
-
-    @classmethod
-    def _verify_source_bound_command4_contract(
-        cls,
-        project_id: str,
-        *,
-        base_workspace: Path,
-        source_workspace_sha256: str,
-        request_sha256: str,
-        surface: Mapping[str, Any],
-        deterministic: bool = False,
-        allow_legacy_request: bool = False,
-        authority_db: Any = None,
-    ) -> None:
-        """Re-derive Command 4 authority from the sealed base workspace.
-
-        The overlay is a reviewed receipt, not an authority root.  Its surface
-        is accepted only when the current deterministic Command 4 preparer
-        produces the same request/source identity, candidate ledger, source
-        hashes, server-derived fields, and one of the freshly derived field
-        option packets for every authorable slot.
-        """
-
-        # Keep this import local: Command 4 and the Character/GM profile are
-        # sibling lifecycle layers and must not introduce an import cycle.
-        from factory_authoring.command4_provider import (
-            COMMAND4_EXECUTION_FIELDS,
-            Command4ProviderAuthoring,
-            _candidate_action_type,
-            _candidate_runtime_kind,
-            _candidate_value,
-            _field_domain_identity,
-            _provider_authorable_fields,
-            _provider_field_domain,
-        )
-
-        try:
-            prepared = Command4ProviderAuthoring(
-                workspace_root=base_workspace,
-                authority_db=authority_db,
-            ).prepare(project_id)
-        except FoundryError as exc:
-            raise FoundryError(
-                "CHARACTER_GM_REVIEWED_OVERLAY_SOURCE_INVALID",
-                "The sealed base cannot reproduce the deterministic Command 4 authority contract.",
-                details={"cause": exc.code},
-            ) from None
-
-        current_request_sha256 = prepared.get("request_sha256") if isinstance(prepared, Mapping) else None
-        legacy_request_sha256 = prepared.get("legacy_provider_request_sha256") if isinstance(prepared, Mapping) else None
-        request_matches_current = request_sha256 == current_request_sha256
-        request_matches_legacy = allow_legacy_request and request_sha256 == legacy_request_sha256
-        if (
-            not isinstance(prepared, Mapping)
-            or prepared.get("source_workspace_sha256") != source_workspace_sha256
-            or not (request_matches_current or request_matches_legacy)
-        ):
-            raise FoundryError(
-                "CHARACTER_GM_REVIEWED_OVERLAY_SOURCE_MISMATCH",
-                "The reviewed overlay request/source identity does not match a fresh sealed Command 4 preparation.",
-                details={
-                    "prepared_source_workspace_sha256": prepared.get("source_workspace_sha256") if isinstance(prepared, Mapping) else None,
-                    "prepared_request_sha256": current_request_sha256,
-                },
-            )
-
-        candidates = prepared.get("candidates")
-        candidate_ids = prepared.get("candidate_ids")
-        mechanics_hashes = prepared.get("mechanics_sha256_by_record_id")
-        provider_fields_by_id = prepared.get("provider_authorable_fields_by_record_id")
-        domains_by_id = prepared.get("provider_field_domains_by_record_id")
-        bindings_by_id = prepared.get("provider_field_domain_bindings_by_record_id")
-        if (
-            not isinstance(candidates, list)
-            or not isinstance(candidate_ids, list)
-            or candidate_ids != [row.get("record_id") for row in candidates if isinstance(row, Mapping)]
-            or len(candidate_ids) != len(candidates)
-            or len(candidate_ids) != len(set(candidate_ids))
-            or not isinstance(mechanics_hashes, Mapping)
-            or not isinstance(provider_fields_by_id, Mapping)
-            or not isinstance(domains_by_id, Mapping)
-            or not isinstance(bindings_by_id, Mapping)
-            or set(mechanics_hashes) != set(candidate_ids)
-            or set(provider_fields_by_id) != set(candidate_ids)
-            or set(domains_by_id) != set(candidate_ids)
-            or set(bindings_by_id) != set(candidate_ids)
-        ):
-            raise FoundryError(
-                "CHARACTER_GM_REVIEWED_OVERLAY_SOURCE_INVALID",
-                "The freshly prepared Command 4 candidate authority is malformed.",
-            )
-
-        surface_actions = surface.get("actions")
-        surface_procedures = surface.get("procedures")
-        surface_ledger = surface.get("ledger_order")
-        surface_mechanics_hashes = surface.get("mechanics_sha256_by_record_id")
-        if (
-            not isinstance(surface_actions, list)
-            or not isinstance(surface_procedures, list)
-            or not isinstance(surface_ledger, list)
-            or not isinstance(surface_mechanics_hashes, Mapping)
-            or surface_mechanics_hashes != dict(mechanics_hashes)
-        ):
-            raise FoundryError(
-                "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                "The reviewed surface does not preserve the freshly sealed Command 4 source ledger.",
-            )
-        surface_rows = [*surface_actions, *surface_procedures]
-        rows_by_id: dict[str, Mapping[str, Any]] = {}
-        for row in surface_rows:
-            if not isinstance(row, Mapping) or not isinstance(row.get("record_id"), str) or row["record_id"] in rows_by_id:
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                    "The reviewed surface contains duplicate or malformed candidate rows.",
-                )
-            rows_by_id[row["record_id"]] = row
-        if (
-            [entry.get("record_id") for entry in surface_ledger if isinstance(entry, Mapping)] != candidate_ids
-            or len(surface_ledger) != len(candidate_ids)
-            or set(rows_by_id) != set(candidate_ids)
-        ):
-            raise FoundryError(
-                "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                "The reviewed surface ledger does not retain the sealed candidate order.",
-            )
-
-        for ledger_ordinal, candidate in enumerate(candidates, start=1):
-            record_id = str(candidate["record_id"])
-            row = rows_by_id[record_id]
-            runtime_kind = _candidate_runtime_kind(candidate)
-            action_type = _candidate_action_type(candidate)
-            expected_action_id = _candidate_value(candidate, "action_id")
-            entry = surface_ledger[ledger_ordinal - 1]
-            if (
-                row.get("runtime_kind") != runtime_kind
-                or row.get("action_type") != action_type
-                or row.get("action_id") != expected_action_id
-                or row.get("record_id") != record_id
-                or row.get("mechanics_sha256") != mechanics_hashes.get(record_id)
-                or row.get("bucket") != _candidate_value(candidate, "bucket")
-                or entry.get("ledger_ordinal") != ledger_ordinal
-                or entry.get("record_id") != record_id
-                or entry.get("runtime_kind") != runtime_kind
-                or entry.get("action_id") != expected_action_id
-            ):
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                    "A reviewed surface row is not bound to its sealed Command 4 candidate identity.",
-                    details={"record_id": record_id, "ledger_ordinal": ledger_ordinal},
-                )
-
-            if (
-                row.get("area") != candidate.get("area")
-                or row.get("resource_cost_options") != _candidate_value(candidate, "resource_cost_options")
-            ):
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                    "The reviewed surface does not preserve the sealed area and payment choices.",
-                    details={"record_id": record_id},
-                )
-
-            expected_packet_ids = candidate.get("source_packet_ids")
-            if (
-                not isinstance(expected_packet_ids, list)
-                or row.get("source_rule_ids") != expected_packet_ids
-                or row.get("source_packet_ids") != expected_packet_ids
-                or row.get("state_arrays") != []
-            ):
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                    "A reviewed surface row is not bound to its sealed source packets or state projection.",
-                    details={"record_id": record_id},
-                )
-
-            provider_fields = list(_provider_authorable_fields(candidate))
-            if provider_fields_by_id.get(record_id) != provider_fields:
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_SOURCE_INVALID",
-                    "The prepared provider-field projection is not the freshly derived candidate projection.",
-                    details={"record_id": record_id},
-                )
-            domains = domains_by_id.get(record_id)
-            binding = bindings_by_id.get(record_id)
-            if not isinstance(domains, Mapping) or not isinstance(binding, Mapping):
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_SOURCE_INVALID",
-                    "The prepared provider-field domain authority is incomplete.",
-                    details={"record_id": record_id},
-                )
-            packets = row.get("authoring_field_packets")
-            if not isinstance(packets, Mapping) or set(packets) != set(provider_fields):
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                    "A reviewed surface row does not cover exactly its sealed provider fields.",
-                    details={"record_id": record_id},
-                )
-
-            for field in provider_fields:
-                fresh_domain = _provider_field_domain(candidate, field)
-                fresh_tokens = fresh_domain.get("selection_tokens") if isinstance(fresh_domain, Mapping) else None
-                fresh_options = fresh_domain.get("options") if isinstance(fresh_domain, Mapping) else None
-                fresh_option_records = fresh_domain.get("option_records") if isinstance(fresh_domain, Mapping) else None
-                fresh_token_map = fresh_domain.get("token_to_option") if isinstance(fresh_domain, Mapping) else None
-                if deterministic and (
-                    not isinstance(fresh_options, list)
-                    or len(fresh_options) != 1
-                    or not isinstance(fresh_option_records, list)
-                    or len(fresh_option_records) != 1
-                    or not isinstance(fresh_tokens, list)
-                    or len(fresh_tokens) != 1
-                    or not isinstance(fresh_tokens[0], str)
-                    or not isinstance(fresh_token_map, Mapping)
-                    or set(fresh_token_map) != {fresh_tokens[0]}
-                ):
-                    raise FoundryError(
-                        "CHARACTER_GM_REVIEWED_OVERLAY_SOURCE_INVALID",
-                        "A deterministic overlay claims authority for a non-singleton sealed field domain.",
-                        details={"record_id": record_id, "field": field},
-                    )
-                expected_binding = {
-                    **_field_domain_identity(candidate),
-                    "fields": {field_name: list(domain["options"]) for field_name, domain in domains.items()},
-                    "option_records": {field_name: deepcopy(domain["option_records"]) for field_name, domain in domains.items()},
-                    "selection_tokens": {field_name: list(domain["selection_tokens"]) for field_name, domain in domains.items()},
-                    "token_to_option": {field_name: deepcopy(domain["token_to_option"]) for field_name, domain in domains.items()},
-                }
-                if (
-                    domains.get(field) != fresh_domain
-                    or binding != expected_binding
-                    or binding.get("fields", {}).get(field) != fresh_domain.get("options")
-                    or binding.get("option_records", {}).get(field) != fresh_domain.get("option_records")
-                    or binding.get("selection_tokens", {}).get(field) != fresh_domain.get("selection_tokens")
-                    or binding.get("token_to_option", {}).get(field) != fresh_domain.get("token_to_option")
-                ):
-                    raise FoundryError(
-                        "CHARACTER_GM_REVIEWED_OVERLAY_SOURCE_INVALID",
-                        "A reviewed surface field is not bound to the freshly derived Command 4 domain.",
-                        details={"record_id": record_id, "field": field},
-                    )
-                option_packets = []
-                for option in fresh_domain.get("option_records", []):
-                    if option.get("authority") == "not_applicable":
-                        option_packets.append({"value": None, "authority": "not_applicable", "evidence": None})
-                    else:
-                        option_packets.append({
-                            "value": option.get("provider_value"),
-                            "authority": option.get("authority"),
-                            "evidence": option.get("evidence"),
-                        })
-                if packets.get(field) not in option_packets:
-                    raise FoundryError(
-                        "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                        "A reviewed surface field packet is not one of the freshly sealed options.",
-                        details={"record_id": record_id, "field": field},
-                    )
-
-            for field in COMMAND4_EXECUTION_FIELDS:
-                expected_value = packets[field]["value"] if field in provider_fields else _candidate_value(candidate, field)
-                if row.get(field) != expected_value:
-                    raise FoundryError(
-                        "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                        "A reviewed surface execution field is not bound to sealed candidate authority.",
-                        details={"record_id": record_id, "field": field},
-                    )
-
-            expected_mechanics_source = (
-                prepared.get("locked_source_proof_by_record_id", {}).get(record_id)
-                or candidate.get("source")
-                or candidate.get("mechanics_source")
-            )
-            if row.get("mechanics_source") != expected_mechanics_source:
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                    "A reviewed surface mechanics source is not bound to sealed source authority.",
-                    details={"record_id": record_id},
-                )
-
-        loadout = surface.get("signature_loadout_record_ids")
-        eligible = {
-            str(candidate["record_id"])
-            for candidate in candidates
-            if _candidate_runtime_kind(candidate) == "action"
-            and _candidate_action_type(candidate) not in {"passive", "basic"}
-        }
-        eligible_order = [
-            str(candidate["record_id"])
-            for candidate in candidates
-            if _candidate_runtime_kind(candidate) == "action"
-            and _candidate_action_type(candidate) not in {"passive", "basic"}
-        ]
-        if deterministic:
-            prepared_eligible = prepared.get("signature_loadout_eligible_record_ids")
-            prepared_min = prepared.get("signature_loadout_min_items")
-            prepared_max = prepared.get("signature_loadout_max_items")
-            if (
-                not isinstance(prepared_eligible, list)
-                or prepared_eligible != [str(value) for value in prepared_eligible]
-                or prepared_eligible != eligible_order
-                or type(prepared_min) is not int
-                or type(prepared_max) is not int
-                or prepared_min != prepared_max
-                or prepared_min != len(prepared_eligible)
-                or not isinstance(loadout, list)
-                or loadout != prepared_eligible
-            ):
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                    "The deterministic overlay loadout is not the complete singleton-forced sealed action set.",
-                )
-        else:
-            prepared_eligible = prepared.get("signature_loadout_eligible_record_ids")
-            prepared_min = prepared.get("signature_loadout_min_items")
-            prepared_max = prepared.get("signature_loadout_max_items")
-            if (
-                not isinstance(prepared_eligible, list)
-                or prepared_eligible != [str(value) for value in prepared_eligible]
-                or prepared_eligible != eligible_order
-                or type(prepared_min) is not int
-                or type(prepared_max) is not int
-                or not isinstance(loadout, list)
-                or not prepared_min <= len(loadout) <= prepared_max
-                or len(loadout) != len(set(loadout))
-                or any(record_id not in eligible for record_id in loadout)
-            ):
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID",
-                    "The reviewed surface signature loadout is not drawn from sealed action authority.",
-                )
-
-            if request_matches_legacy and not request_matches_current:
-                legacy_max_items = min(14, len(eligible_order))
-                if (
-                    len(eligible_order) < 10
-                    or not isinstance(loadout, list)
-                    or not 10 <= len(loadout) <= legacy_max_items
-                    or len(loadout) != len(set(loadout))
-                    or any(record_id not in set(eligible_order) for record_id in loadout)
-                ):
-                    raise FoundryError(
-                        "CHARACTER_GM_REVIEWED_OVERLAY_SOURCE_MISMATCH",
-                        "The legacy Command 4 request identity requires the legacy 10–14 action loadout domain.",
-                        details={
-                            "eligible_action_count": len(eligible_order),
-                            "loadout_count": len(loadout) if isinstance(loadout, list) else None,
-                            "legacy_min_items": 10,
-                            "legacy_max_items": legacy_max_items,
-                        },
-                    )
-
-    def _validate_reviewed_overlay(
-        self,
-        project_id: str,
-        *,
-        project: Mapping[str, Any],
-        workspace_status: Mapping[str, Any],
-        base_workspace: Path,
-        base_manifest: Mapping[str, Any],
-        reviewed_overlay_root: Path,
-    ) -> tuple[Path, dict[str, Any]]:
-        """Fail closed on anything except the exact reviewed C2B.4 overlay."""
-
-        if not isinstance(reviewed_overlay_root, Path):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_INVALID", "The reviewed overlay path is internal-only and must be a Path.")
-        if not isinstance(base_workspace, Path) or base_workspace.is_symlink():
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_BASE_SYMLINK", "The sealed base workspace root must not be a symbolic link.")
-        if reviewed_overlay_root.is_symlink():
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SYMLINK", "The reviewed overlay root must not be a symbolic link.")
-        try:
-            overlay_stat = os.lstat(reviewed_overlay_root)
-        except OSError as exc:
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_MISSING", "The reviewed Command 4 overlay directory is missing.") from exc
-        if stat.S_ISLNK(overlay_stat.st_mode):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SYMLINK", "The reviewed overlay root must not be a symbolic link.")
-        overlay = Path(os.path.abspath(os.fspath(reviewed_overlay_root)))
-        if not stat.S_ISDIR(overlay_stat.st_mode) or overlay == base_workspace:
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_INVALID", "The reviewed overlay is not a detached directory.")
-        self._verify_checksum_ledger(base_workspace, code_prefix="CHARACTER_GM_WORKSPACE_CHECKSUMS")
-        base_hash = sha256_json(self._tree_hashes(base_workspace, include_checksum_ledger=True))
-        if workspace_status.get("workspace_sha256") != base_hash:
-            raise FoundryError(
-                "CHARACTER_GM_WORKSPACE_STALE",
-                "The current sealed Factory workspace no longer matches its pointer identity.",
-                details={"expected": workspace_status.get("workspace_sha256"), "actual": base_hash},
-            )
-        if (
-            base_manifest.get("project_id") != project_id
-            or base_manifest.get("project_revision") != project.get("revision")
-            or base_manifest.get("workspace_status") != "FACTORY_COMMAND_1_TO_4_WORKSPACE_COMPLETE"
-        ):
-            raise FoundryError("CHARACTER_GM_WORKSPACE_PROJECT_IDENTITY_MISMATCH", "The current sealed Factory workspace is not bound to this project revision.")
-
-        self._verify_checksum_ledger(overlay, code_prefix="CHARACTER_GM_REVIEWED_OVERLAY_CHECKSUMS")
-        overlay_files = set(self._tree_hashes(overlay))
-        base_files = set(self._tree_hashes(base_workspace))
-        expected_extra = {
-            "Command4_Provider_Overlay_Manifest.json",
-            "Command_4/Provider_Action_Authoring_Audit.json",
-            "Validation/Command4_Provider.validation.json",
-        }
-        if overlay_files != base_files | expected_extra:
-            raise FoundryError(
-                "CHARACTER_GM_REVIEWED_OVERLAY_FILES_INVALID",
-                "The reviewed overlay contains an unexpected or missing file.",
-                details={"missing": sorted((base_files | expected_extra) - overlay_files), "extra": sorted(overlay_files - (base_files | expected_extra))},
-            )
-        for relative in sorted(base_files - {"Command_4/Complete_Action_Surface.json"}):
-            if (overlay / relative).read_bytes() != (base_workspace / relative).read_bytes():
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_BASE_CHANGED",
-                    "The reviewed overlay changed a sealed base file outside the Command 4 surface.",
-                    details={"path": relative},
-                )
-        try:
-            overlay_workspace_manifest = json.loads((overlay / "Workspace_Manifest.json").read_text(encoding="utf-8"))
-            overlay_manifest = json.loads((overlay / "Command4_Provider_Overlay_Manifest.json").read_text(encoding="utf-8"))
-            audit = json.loads((overlay / "Command_4/Provider_Action_Authoring_Audit.json").read_text(encoding="utf-8"))
-            validation = json.loads((overlay / "Validation/Command4_Provider.validation.json").read_text(encoding="utf-8"))
-            surface = json.loads((overlay / "Command_4/Complete_Action_Surface.json").read_text(encoding="utf-8"))
-        except (OSError, UnicodeError, ValueError) as exc:
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_MANIFEST_INVALID", "The reviewed overlay contains invalid JSON artifacts.") from exc
-        if overlay_workspace_manifest != dict(base_manifest):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_BASE_CHANGED", "The reviewed overlay workspace manifest is not byte-equivalent to the sealed base manifest.")
-        surface_provenance = surface.get("provenance") if isinstance(surface, Mapping) else None
-        deterministic_hint = any(
-            isinstance(payload, Mapping)
-            and (
-                payload.get("provider_id") == _REVIEWED_DETERMINISTIC_PROVENANCE["provider_id"]
-                or any(key in payload for key in _REVIEWED_DETERMINISTIC_ONLY_KEYS)
-            )
-            for payload in (overlay_manifest, audit, validation, surface_provenance)
-        )
-        deterministic = bool(deterministic_hint)
-        deterministic_keys = set(_REVIEWED_DETERMINISTIC_PROVENANCE)
-        expected_manifest_keys = {"overlay_id", "request_sha256", "response_sha256", "schema", "scope", "source_workspace_sha256"}
-        if deterministic:
-            expected_manifest_keys |= deterministic_keys
-        if set(overlay_manifest) != expected_manifest_keys or overlay_manifest.get("schema") != _REVIEWED_OVERLAY_SCHEMA or overlay_manifest.get("scope") != _REVIEWED_OVERLAY_SCOPE:
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_MANIFEST_INVALID", "The reviewed overlay manifest is not the expected provider-authoring manifest.")
-        request_sha256 = overlay_manifest.get("request_sha256")
-        response_sha256 = overlay_manifest.get("response_sha256")
-        source_workspace_sha256 = overlay_manifest.get("source_workspace_sha256")
-        if not all(self._is_sha256(value) for value in (request_sha256, response_sha256, source_workspace_sha256)):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_MANIFEST_INVALID", "The reviewed overlay hash bindings are malformed.")
-        overlay_identity = {
-            "source_workspace_sha256": source_workspace_sha256,
-            "request_sha256": request_sha256,
-            "response_sha256": response_sha256,
-        }
-        if deterministic:
-            overlay_identity["resolution_mode"] = _REVIEWED_DETERMINISTIC_PROVENANCE["resolution_mode"]
-        if source_workspace_sha256 != base_hash or overlay_manifest.get("overlay_id") != sha256_json(overlay_identity):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SOURCE_MISMATCH", "The reviewed overlay is not bound to the current sealed workspace and hashes.")
-        if deterministic and any(
-            type(overlay_manifest.get(key)) is not type(value) or overlay_manifest.get(key) != value
-            for key, value in _REVIEWED_DETERMINISTIC_PROVENANCE.items()
-        ):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_MANIFEST_INVALID", "The deterministic overlay provenance is not the server-owned marker.")
-        audit_legacy_keys = {"execution_authority", "global_combat_readiness", "provider_id", "purpose", "request_sha256", "response_sha256", "schema", "source_workspace_sha256"}
-        validation_legacy_keys = {"execution_authority", "request_sha256", "response_sha256", "schema", "valid"}
-        expected_audit_keys = audit_legacy_keys | deterministic_keys if deterministic else audit_legacy_keys
-        expected_validation_keys = validation_legacy_keys | deterministic_keys if deterministic else validation_legacy_keys
-        if set(audit) != expected_audit_keys or audit.get("schema") != _REVIEWED_OVERLAY_AUDIT_SCHEMA or audit.get("execution_authority") is not True or audit.get("global_combat_readiness") is not False:
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_AUDIT_INVALID", "The reviewed overlay audit is not an accepted authoring receipt.")
-        if deterministic:
-            if any(
-                type(audit.get(key)) is not type(value) or audit.get(key) != value
-                for key, value in _REVIEWED_DETERMINISTIC_PROVENANCE.items()
-            ):
-                raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_AUDIT_INVALID", "The deterministic overlay audit provenance is not the server-owned marker.")
-        elif audit.get("purpose") != "factory_command4_action_authoring" or audit.get("provider_id") not in _REVIEWED_OVERLAY_PROVIDER_IDS:
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_AUDIT_INVALID", "The reviewed overlay audit is not an accepted local authoring receipt.")
-        if (
-            audit.get("request_sha256") != request_sha256
-            or audit.get("response_sha256") != response_sha256
-            or audit.get("source_workspace_sha256") != source_workspace_sha256
-        ):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_HASH_BINDING_INVALID", "The reviewed overlay audit hash bindings do not agree.")
-        if set(validation) != expected_validation_keys or validation.get("schema") != _REVIEWED_OVERLAY_VALIDATION_SCHEMA or validation.get("valid") is not True or validation.get("execution_authority") is not True or validation.get("request_sha256") != request_sha256 or validation.get("response_sha256") != response_sha256:
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_VALIDATION_INVALID", "The reviewed overlay validation receipt is not bound to its manifest.")
-        if deterministic and any(
-            type(validation.get(key)) is not type(value) or validation.get(key) != value
-            for key, value in _REVIEWED_DETERMINISTIC_PROVENANCE.items()
-        ):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_VALIDATION_INVALID", "The deterministic validation provenance is not the server-owned marker.")
-        if deterministic:
-            expected_surface_provenance_keys = {
-                "workspace_sha256",
-                "request_sha256",
-                "response_sha256",
-                "mechanics_sha256_by_record_id",
-            } | deterministic_keys
-            if (
-                not isinstance(surface_provenance, Mapping)
-                or set(surface_provenance) != expected_surface_provenance_keys
-                or any(
-                    type(surface_provenance.get(key)) is not type(value)
-                    or surface_provenance.get(key) != value
-                    for key, value in _REVIEWED_DETERMINISTIC_PROVENANCE.items()
-                )
-            ):
-                raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_SURFACE_INVALID", "The deterministic surface provenance is not the server-owned marker.")
-        surface_summary = self._verify_reviewed_surface(
-            surface,
-            project_id=project_id,
-            source_workspace_sha256=source_workspace_sha256,
-            request_sha256=request_sha256,
-            response_sha256=response_sha256,
-            deterministic=deterministic,
-        )
-        self._verify_source_bound_command4_contract(
-            project_id,
-            base_workspace=base_workspace,
-            source_workspace_sha256=source_workspace_sha256,
-            request_sha256=request_sha256,
-            surface=surface,
-            deterministic=deterministic,
-            allow_legacy_request=not deterministic,
-            authority_db=getattr(getattr(self, "workspaces", None), "db", None),
-        )
-        return overlay, {
-            "overlay_id": overlay_manifest["overlay_id"],
-            "overlay_tree_sha256": sha256_json(self._tree_hashes(overlay, include_checksum_ledger=True)),
-            "manifest_sha256": sha256_file(overlay / "Command4_Provider_Overlay_Manifest.json"),
-            "surface_sha256": sha256_file(overlay / "Command_4/Complete_Action_Surface.json"),
-            "audit_sha256": sha256_file(overlay / "Command_4/Provider_Action_Authoring_Audit.json"),
-            "validation_sha256": sha256_file(overlay / "Validation/Command4_Provider.validation.json"),
-            "source_workspace_sha256": source_workspace_sha256,
-            "request_sha256": request_sha256,
-            "response_sha256": response_sha256,
-            "provider_id": audit["provider_id"],
-            **surface_summary,
-        }
 
     def _workspace_identity(self, project_id: str) -> tuple[dict[str, Any], Path, dict[str, Any]]:
         status = self.workspaces.status(project_id)
@@ -1364,11 +318,10 @@ class CharacterGMCommand5Profile:
 
     @staticmethod
     def _display_actions_from_surface(action_surface: Mapping[str, Any]) -> list[dict[str, Any]]:
-        """Project reviewed action records into the GM display action shape.
+        """Project executable action records into the GM display action shape.
 
-        The reviewed surface is the only source of executable action mechanics
-        for an explicit overlay.  Keep its complete fields intact, while
-        adding the small display-only envelope required by the Command 5
+        An executable surface is the only source of executable action
+        mechanics.  Keep its complete fields intact, while adding the small display-only envelope required by the Command 5
         model contract.  Procedures remain in their separate surface ledger.
         """
 
@@ -1425,10 +378,6 @@ class CharacterGMCommand5Profile:
         project_id: str,
         *,
         profile_id: str = CHARACTER_GM_PROFILE,
-        reviewed_overlay_root: Path | None = None,
-        _workspace_snapshot: Path | None = None,
-        _workspace_status_snapshot: Mapping[str, Any] | None = None,
-        _workspace_manifest_snapshot: Mapping[str, Any] | None = None,
     ) -> dict[str, Any]:
         profile, profile_contract_sha = self.select_profile(profile_id)
         if profile.get("profile_id") != CHARACTER_GM_PROFILE:
@@ -1436,43 +385,13 @@ class CharacterGMCommand5Profile:
         project = self.projects.get_project(project_id)["project"]
         sheet_response = self.sheets.sheet(project_id)
         snapshot = sheet_response.get("owner_character_sheet") or {}
-        if _workspace_snapshot is not None:
-            if reviewed_overlay_root is None or not isinstance(_workspace_snapshot, Path) or _workspace_snapshot.is_symlink():
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_BASE_SYMLINK",
-                    "The private sealed workspace snapshot is required only for explicit reviewed overlays and must not be a symbolic link.",
-                )
-            if not isinstance(_workspace_status_snapshot, Mapping) or not isinstance(_workspace_manifest_snapshot, Mapping):
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_BASE_INVALID",
-                    "The private sealed workspace snapshot context is incomplete.",
-                )
-            workspace_status = dict(_workspace_status_snapshot)
-            workspace_root = _workspace_snapshot
-            manifest = dict(_workspace_manifest_snapshot)
-        else:
-            workspace_status, workspace_root, manifest = self._workspace_identity(project_id)
-        content_root = workspace_root
-        reviewed_overlay: dict[str, Any] | None = None
-        if reviewed_overlay_root is not None:
-            verified_overlay_root, reviewed_overlay = self._validate_reviewed_overlay(
-                project_id,
-                project=project,
-                workspace_status=workspace_status,
-                base_workspace=workspace_root,
-                base_manifest=manifest,
-                reviewed_overlay_root=reviewed_overlay_root,
-            )
-            # The sealed base remains the identity/source binding, while all
-            # post-validation Command 4 content reads come from the exact
-            # detached root that passed overlay validation.
-            content_root = verified_overlay_root
+        workspace_status, workspace_root, manifest = self._workspace_identity(project_id)
         diagnostics: list[dict[str, Any]] = []
         readiness = sheet_response.get("readiness") or {}
         if readiness.get("advancement") != "ADVANCEMENT_READY": diagnostics.append({"code":"CHARACTER_GM_ADVANCEMENT_NOT_READY"})
         if readiness.get("character_sheet") != "CHARACTER_SHEET_READY": diagnostics.append({"code":"CHARACTER_GM_SHEET_NOT_READY"})
         gm_export = sheet_response.get("gm_export")
-        if reviewed_overlay_root is None and (not isinstance(gm_export, Mapping) or gm_export.get("available") is not False):
+        if not isinstance(gm_export, Mapping) or gm_export.get("available") is not False:
             diagnostics.append({"code":"CHARACTER_GM_EXPORT_MUST_REMAIN_BLOCKED"})
         if manifest.get("project_id") != project_id or manifest.get("project_revision") != project.get("revision"):
             diagnostics.append({"code":"CHARACTER_GM_WORKSPACE_PROJECT_IDENTITY_MISMATCH"})
@@ -1484,10 +403,10 @@ class CharacterGMCommand5Profile:
             "Validation/C2B2_Workspace.validation.json",
         ]
         for rel in required:
-            if not (content_root / rel).is_file(): diagnostics.append({"code":"CHARACTER_GM_AUTHORING_ARTIFACT_MISSING","path":rel})
-        training = json.loads((content_root / "Command_4/Training_Sources.json").read_text(encoding="utf-8")) if (content_root / "Command_4/Training_Sources.json").is_file() else {}
-        dao = json.loads((content_root / "Command_4/Dao_I_Ching_GM_Authoring.json").read_text(encoding="utf-8")) if (content_root / "Command_4/Dao_I_Ching_GM_Authoring.json").is_file() else {}
-        ai = json.loads((content_root / "Command_4/Descriptive_AI_Behavior.json").read_text(encoding="utf-8")) if (content_root / "Command_4/Descriptive_AI_Behavior.json").is_file() else {}
+            if not (workspace_root / rel).is_file(): diagnostics.append({"code":"CHARACTER_GM_AUTHORING_ARTIFACT_MISSING","path":rel})
+        training = json.loads((workspace_root / "Command_4/Training_Sources.json").read_text(encoding="utf-8")) if (workspace_root / "Command_4/Training_Sources.json").is_file() else {}
+        dao = json.loads((workspace_root / "Command_4/Dao_I_Ching_GM_Authoring.json").read_text(encoding="utf-8")) if (workspace_root / "Command_4/Dao_I_Ching_GM_Authoring.json").is_file() else {}
+        ai = json.loads((workspace_root / "Command_4/Descriptive_AI_Behavior.json").read_text(encoding="utf-8")) if (workspace_root / "Command_4/Descriptive_AI_Behavior.json").is_file() else {}
         selected_ids = {str(row.get("record_id")) for row in self._all_cards(snapshot)}
         required_training_ids = set(manifest.get("required_training_source_coverage") or [])
         if not required_training_ids:
@@ -1566,8 +485,6 @@ class CharacterGMCommand5Profile:
             "command5_invoked":False,"command6_invoked":False,"gm_export_available":False,
             "diagnostics":diagnostics,"valid":not diagnostics,
         }
-        if reviewed_overlay is not None:
-            result["reviewed_command4_overlay"] = reviewed_overlay
         if diagnostics:
             raise FoundryError("CHARACTER_GM_COMMAND4_BLOCKED", "The Character/GM Command 4 profile failed validation.", details=result)
         return result
@@ -2143,45 +1060,6 @@ class CharacterGMCommand5Profile:
         }, True
 
     @staticmethod
-    def _expected_counts(
-        gm_model: Mapping[str, Any],
-        master: Mapping[str, Any],
-        action_surface: Mapping[str, Any],
-        *,
-        display_ers: Mapping[str, Any] | None = None,
-    ) -> dict[str, int]:
-        def count_list(value: Any) -> int:
-            return len(value) if isinstance(value, list) else 0
-
-        advancement = master.get("advancement") if isinstance(master.get("advancement"), Mapping) else {}
-        levels = gm_model.get("leveling_ledger")
-        if not isinstance(levels, list):
-            levels = advancement.get("levels") if isinstance(advancement, Mapping) else []
-        aspects = master.get("aspects")
-        talents = master.get("talents")
-        if not isinstance(aspects, list):
-            aspects = []
-        if not isinstance(talents, list):
-            talents = []
-        ers = display_ers if isinstance(display_ers, Mapping) else gm_model.get("equipment_resources_states")
-        equipment = ers.get("equipment") if isinstance(ers, Mapping) else []
-        states = ers.get("states") if isinstance(ers, Mapping) else []
-        return {
-            "level_rows": count_list(levels),
-            "aspects": count_list(aspects),
-            "talents": count_list(talents),
-            "actions": count_list(action_surface.get("actions")),
-            "training_sources": count_list(gm_model.get("training_sources")),
-            "forged_techniques": count_list(gm_model.get("forged_techniques")),
-            "preserved_forged_expressions": count_list(gm_model.get("preserved_forged_expressions")),
-            "emergency_technique_seeds": count_list(gm_model.get("emergency_technique_seeds")),
-            "recorded_arts": count_list(gm_model.get("recorded_arts")),
-            "immortal_arts": count_list(gm_model.get("immortal_arts")),
-            "equipment": count_list(equipment),
-            "states": count_list(states),
-        }
-
-    @staticmethod
     def _semantic_report(
         master: Any,
         packets: Any,
@@ -2239,11 +1117,10 @@ class CharacterGMCommand5Profile:
         gm_model, view, tabs = self._models(project=project,sheet_response=sheet_response,workspace_root=workspace_root,workspace_status=workspace_status,profile=profile,profile_contract_sha=profile_contract_sha,command4=command4,master=master)
         action_surface = self._action_surface(workspace_root, gm_model["actions"])
         if action_surface.get("execution_authority") is True:
-            # An explicit reviewed overlay owns the complete action records;
-            # the owner-sheet index is only a display fallback for the default
-            # non-authoritative path.  Project reviewed actions into the
-            # consumer envelope before every model/tab audit and count is
-            # derived, while procedures stay in Procedure_Ledger.json.
+            # An executable surface owns the complete action records; the
+            # owner-sheet index is only a display fallback for the
+            # non-authoritative one.  Project its actions into the
+            # consumer envelope before every model/tab audit is derived.
             surface_actions = self._display_actions_from_surface(action_surface)
             gm_model["actions"] = deepcopy(surface_actions)
             view["actions"] = deepcopy(surface_actions)
@@ -2264,24 +1141,15 @@ class CharacterGMCommand5Profile:
         signature, signature_proven = self._signature_loadout_projection(action_surface)
         path_coverage, subpath_coverage, insight_coverage, companion_coverage = self._feature_coverage_projection(master)
         # Keep the v1 source model's typed container intact.  Only the
-        # consumer-facing sidecars and their count projection receive the
-        # array-safe derived representation.
+        # consumer-facing sidecars receive the array-safe representation.
         display_ers = self._display_resource_container(snapshot)
-        expected_counts = self._expected_counts(
-            gm_model,
-            master,
-            action_surface,
-            display_ers=display_ers,
-        )
         semantic = self._semantic_report(master, packets, coverage, projection_diagnostics, action_surface, signature, signature_proven)
         surfaces: dict[str, Any] = {
             "C2B3_Build_Profile.json":{"schema_version":"TianxiaFoundry.FactoryBuildProfileSelection.v1","profile":profile,"profile_contract_sha256":profile_contract_sha,"default_legacy_behavior_preserved":True},
             "C2B3_Character_GM_Command_4_Validation.json":command4,
             "Tianxia_GM_Character_Model_v1.json":gm_model,
             "Tianxia_GM_Character_View_Model_v2.json":view,
-            "GM_Screen_Tab_Expectation_Manifest.json":{**tabs,"expected_counts":expected_counts},
             "GM_Screen_Display_Rows.json":{"schema_version":"TianxiaFoundry.CharacterGMDisplayRows.v1","rows":deepcopy(tabs["rows"])},
-            "GM_Screen_Projection_Rows.json":{"schema_version":"TianxiaFoundry.CharacterGMProjectionRows.v1","rows":deepcopy(tabs["rows"]),"source":"C2B3 CHARACTER_GM_MODEL deterministic profile"},
             "Character_Master_Ledger.json":projections["Character_Master_Ledger.json"],
             "Rules_Selection_Packets.json":projections["Rules_Selection_Packets.json"],
             "Projection_Provenance_Map.json":projections["Projection_Provenance_Map.json"],
@@ -2299,130 +1167,19 @@ class CharacterGMCommand5Profile:
             "Cultivation_Method_Profile.json":{"schema_version":"TianxiaFoundry.CharacterGMMethod.v1","method":deepcopy(gm_model["method"])},
             "Dao_IChing_Combat_Profile.json":{"schema_version":"TianxiaFoundry.CharacterGMDaoIChing.v1","dao":deepcopy(gm_model["dao_i_ching"].get("dao")),"i_ching":deepcopy(gm_model["dao_i_ching"].get("i_ching")),"dao_i_ching":deepcopy(gm_model["dao_i_ching"]),"classification":"GM_GUIDANCE_ONLY","execution_authority":False},
             "Equipment_Ledger.json":{"schema_version":"TianxiaFoundry.CharacterGMEquipment.v1","equipment":deepcopy(display_ers.get("equipment") or []),"none_state":deepcopy(display_ers.get("equipment_none_state")),"source":"Character_Master_Ledger.json"},
-            "Equipment_Ledger_Legacy.json":{"schema_version":"TianxiaFoundry.CharacterGMEquipmentLegacy.v1","equipment":deepcopy(display_ers.get("equipment") or []),"none_state":deepcopy(display_ers.get("equipment_none_state")),"source":"Character_Master_Ledger.json"},
-            "Selected_Item_GM_Projection.json":{"schema_version":"TianxiaFoundry.ItemGMScreenSelectedProjection.v1","items":[] ,"status":"SOURCE_EXPLICIT_NONE"},
-            "Item_Execution_Coverage.json":{"schema_version":"TianxiaFoundry.ItemExecutionCoverage.v1","coverage":[],"items":[],"status":"SOURCE_EXPLICIT_NONE"},
-            "Selected_Rule_Execution_Coverage.json":{"schema_version":"TianxiaFoundry.SelectedRuleExecutionCoverage.v1","coverage":deepcopy(master.get("selected_rule_execution_coverage") or []),"status":"SOURCE_PROJECTED" if master.get("selected_rule_execution_coverage") else "SOURCE_EXPLICIT_NONE"},
             "Feature_Coverage_Manifest.json":{"schema_version":"TianxiaFoundry.FeatureCoverageManifest.v1","source_of_truth":"Character_Master_Ledger.json","path_feature_coverage":deepcopy(path_coverage),"subpath_feature_coverage":deepcopy(subpath_coverage),"insight_coverage":deepcopy(insight_coverage),"companion_coverage":deepcopy(companion_coverage),"item_coverage":[]},
-            "Path_Feature_Coverage.json":{"schema_version":"TianxiaFoundry.PathFeatureCoverage.v1","coverage":deepcopy(path_coverage),"source":"Character_Master_Ledger.json"},
-            "Subpath_Feature_Coverage.json":{"schema_version":"TianxiaFoundry.SubpathFeatureCoverage.v1","coverage":deepcopy(subpath_coverage),"source":"Character_Master_Ledger.json"},
             "Insight_Execution_Coverage.json":{"schema_version":"TianxiaFoundry.InsightExecutionCoverage.v1","coverage":deepcopy(insight_coverage),"source":"Character_Master_Ledger.json"},
             "Companion_Execution_Coverage.json":{"schema_version":"TianxiaFoundry.CompanionExecutionCoverage.v1","coverage":deepcopy(companion_coverage),"companions":[],"source":"Character_Master_Ledger.json"},
             "Source_CL_and_Realm_Suppression.json":{"schema_version":"TianxiaFoundry.SourceCLRealmSuppression.v1","character_cl":(master.get("character") or {}).get("cl") if isinstance(master.get("character"), Mapping) else None,"status":"SOURCE_EXPLICIT_NONE","rule_exports":[],"source":"Character_Master_Ledger.json"},
-            "Modifier_Ledger.json":{"schema_version":"TianxiaFoundry.ModifierLedger.v1","modifiers":deepcopy(master.get("modifiers") or []),"status":"SOURCE_PROJECTED" if master.get("modifiers") else "SOURCE_EXPLICIT_NONE","source":"Character_Master_Ledger.json"},
-            "Procedure_Ledger.json":{"schema_version":"TianxiaFoundry.ProcedureLedger.v1","procedures":deepcopy(action_surface.get("procedures") or []),"source":"Complete_Action_Surface.json"},
-            "Passive_Statistic_Ledger.json":{"schema_version":"TianxiaFoundry.PassiveStatisticLedger.v1","passive_statistics":deepcopy(master.get("passive_statistics") or []),"status":"SOURCE_PROJECTED" if master.get("passive_statistics") else "SOURCE_EXPLICIT_NONE","source":"Character_Master_Ledger.json"},
-            "Permission_Record_Ledger.json":{"schema_version":"TianxiaFoundry.PermissionRecordLedger.v1","permission_records":deepcopy(master.get("permission_records") or []),"status":"SOURCE_PROJECTED" if master.get("permission_records") else "SOURCE_EXPLICIT_NONE","source":"Character_Master_Ledger.json"},
             "State_Effect_Registry.json":{"schema_version":"TianxiaFoundry.StateEffectRegistry.v1","states":deepcopy(display_ers.get("states") or []),"status":"SOURCE_EXPLICIT_NONE" if not display_ers.get("states") else "SOURCE_PROJECTED","source":"Character_Master_Ledger.json"},
             "Forged_Techniques.json":{"schema_version":"TianxiaFoundry.CharacterGMForgedTechniques.v1","none_state":deepcopy(gm_model["forged_techniques_none_state"]),"forged_techniques":deepcopy(gm_model["forged_techniques"])},
             "Immortal_Arts.json":{"schema_version":"TianxiaFoundry.CharacterGMImmortalArts.v1","none_state":deepcopy(gm_model["immortal_arts_none_state"]),"immortal_arts":deepcopy(gm_model["immortal_arts"])},
-            "AI_Combat_Behavior_Profile.json":{"schema_version":"TianxiaFoundry.CharacterGMDescriptiveAI.v1","profile":deepcopy(gm_model["ai_behavior"]),"not_executable_controller_policy":True},
             "Semantic_Validation_Report.json":semantic,
             "Signature_Loadout.json":signature,
             "C2B3_Character_GM_Live_Render_Seal.json":{"schema_version":"TianxiaFoundry.CharacterGMLiveRenderSeal.v1","status":"PASS_STATIC_CHARACTER_GM_RENDER_SEAL","evidence_boundary":"static_character_gm_candidate","consumer_verification":"NOT_ATTEMPTED","tab_manifest_sha256":sha256_json(tabs),"gm_model_sha256":sha256_json(gm_model),"view_model_sha256":sha256_json(view),"array_preservation":True,"readable_structured_values":True},
             "C2B3_Character_GM_Deep_Audit.json":audit,
-            "Build_Reconciliation.json":{"schema_version":"TianxiaFoundry.CharacterGMBuildReconciliation.v1","status":GM_CANDIDATE_READY,"build_profile":CHARACTER_GM_PROFILE,"all_derived_from_canonical_or_sealed_authoring":True,"manual_derived_file_edits_allowed":False,"legacy_full_execution_status":"BLOCKED_NOT_RUN_COMBAT_EXECUTION_INCOMPLETE","command6_status":"NOT_RUN","gm_export_available":False},
         }
-        missing_r2k_sidecars = set(R2K_REQUIRED_SIDECAR_NAMES) - set(surfaces)
-        if missing_r2k_sidecars:
-            raise FoundryError(
-                "CHARACTER_GM_R2K_SIDECAR_CONTRACT_INVALID",
-                "The Character/GM projection did not produce every bundled R2K sidecar.",
-                details={"missing": sorted(missing_r2k_sidecars)},
-            )
         return surfaces
-
-    @classmethod
-    def _snapshot_reviewed_overlay(
-        cls,
-        reviewed_overlay_root: Path,
-        *,
-        output_root: Path,
-    ) -> tuple[Path, Path]:
-        """Copy an explicit overlay into a private, descriptor-detached root."""
-
-        if not isinstance(reviewed_overlay_root, Path):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_INVALID", "The reviewed overlay path is internal-only and must be a Path.")
-        output_root = Path(output_root)
-        output_root.parent.mkdir(parents=True, exist_ok=True)
-        staging_parent = Path(tempfile.mkdtemp(prefix=".reviewed-command4-", dir=str(output_root.parent)))
-        snapshot = staging_parent / "overlay"
-        try:
-            cls._snapshot_tree_no_follow(
-                reviewed_overlay_root,
-                snapshot,
-                code_prefix="CHARACTER_GM_REVIEWED_OVERLAY",
-            )
-            return snapshot, staging_parent
-        except BaseException:
-            shutil.rmtree(staging_parent, ignore_errors=True)
-            raise
-
-    @classmethod
-    def _snapshot_reviewed_inputs(
-        cls,
-        base_workspace: Path,
-        reviewed_overlay_root: Path,
-        *,
-        output_root: Path,
-    ) -> tuple[Path, Path, Path]:
-        """Snapshot both explicit inputs under one private staging parent."""
-
-        if not isinstance(base_workspace, Path) or not isinstance(reviewed_overlay_root, Path):
-            raise FoundryError("CHARACTER_GM_REVIEWED_OVERLAY_INVALID", "Reviewed Command 5 inputs must be Path values.")
-        output_root = Path(output_root)
-        output_root.parent.mkdir(parents=True, exist_ok=True)
-        staging_parent = Path(tempfile.mkdtemp(prefix=".reviewed-command4-", dir=str(output_root.parent)))
-        base_snapshot = staging_parent / "base"
-        overlay_snapshot = staging_parent / "overlay"
-        try:
-            cls._snapshot_tree_no_follow(
-                base_workspace,
-                base_snapshot,
-                code_prefix="CHARACTER_GM_REVIEWED_OVERLAY_BASE",
-            )
-            cls._snapshot_tree_no_follow(
-                reviewed_overlay_root,
-                overlay_snapshot,
-                code_prefix="CHARACTER_GM_REVIEWED_OVERLAY",
-            )
-            return base_snapshot, overlay_snapshot, staging_parent
-        except BaseException:
-            shutil.rmtree(staging_parent, ignore_errors=True)
-            raise
-
-    @classmethod
-    def _verify_workspace_snapshot(
-        cls,
-        snapshot: Path,
-        *,
-        workspace_status: Mapping[str, Any],
-        expected_manifest: Mapping[str, Any],
-    ) -> dict[str, Any]:
-        """Verify a detached base snapshot before it becomes Command 4 input."""
-
-        cls._verify_checksum_ledger(snapshot, code_prefix="CHARACTER_GM_WORKSPACE_SNAPSHOT_CHECKSUMS")
-        actual = sha256_json(cls._tree_hashes(snapshot, include_checksum_ledger=True))
-        expected = workspace_status.get("workspace_sha256")
-        if actual != expected:
-            raise FoundryError(
-                "CHARACTER_GM_WORKSPACE_SNAPSHOT_MISMATCH",
-                "The detached sealed workspace snapshot does not match its pointer identity.",
-                details={"expected": expected, "actual": actual},
-            )
-        try:
-            manifest = json.loads((snapshot / "Workspace_Manifest.json").read_text(encoding="utf-8"))
-        except (OSError, UnicodeError, ValueError) as exc:
-            raise FoundryError(
-                "CHARACTER_GM_WORKSPACE_SNAPSHOT_MANIFEST_INVALID",
-                "The detached sealed workspace snapshot manifest cannot be read.",
-            ) from exc
-        if not isinstance(manifest, Mapping) or dict(manifest) != dict(expected_manifest):
-            raise FoundryError(
-                "CHARACTER_GM_WORKSPACE_SNAPSHOT_MISMATCH",
-                "The detached sealed workspace snapshot manifest changed during handoff.",
-            )
-        return dict(manifest)
 
     def _command5_build_from_source(
         self,
@@ -2435,62 +1192,25 @@ class CharacterGMCommand5Profile:
         project: dict[str, Any],
         sheet_response: dict[str, Any],
         workspace_status: dict[str, Any],
-        base_workspace: Path,
-        source_workspace: Path,
-        reviewed_overlay: dict[str, Any] | None,
+        sealed_workspace: Path,
     ) -> dict[str, Any]:
         if output_root.exists():
             if output_root.is_symlink():
                 raise FoundryError("CHARACTER_GM_COMMAND5_OUTPUT_INVALID", "The Command 5 output root must not be a symbolic link.")
             shutil.rmtree(output_root)
         workspace = output_root / "workspace"
-        shutil.copytree(source_workspace, workspace)
-        if reviewed_overlay is not None:
-            self._verify_checksum_ledger(
-                source_workspace,
-                code_prefix="CHARACTER_GM_REVIEWED_OVERLAY_SNAPSHOT_CHECKSUMS",
-            )
-            source_snapshot_hash = sha256_json(self._tree_hashes(source_workspace, include_checksum_ledger=True))
-            if source_snapshot_hash != reviewed_overlay.get("overlay_tree_sha256"):
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_SNAPSHOT_CHANGED",
-                    "The trusted reviewed overlay snapshot changed after verification.",
-                )
-            self._verify_checksum_ledger(
-                workspace,
-                code_prefix="CHARACTER_GM_REVIEWED_OVERLAY_COPY_CHECKSUMS",
-            )
-            copied_snapshot_hash = sha256_json(self._tree_hashes(workspace, include_checksum_ledger=True))
-            if copied_snapshot_hash != source_snapshot_hash:
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_COPY_MISMATCH",
-                    "The Command 5 workspace copy is not byte-equivalent to the verified overlay snapshot.",
-                )
-            self._verify_checksum_ledger(
-                base_workspace,
-                code_prefix="CHARACTER_GM_WORKSPACE_CHECKSUMS",
-            )
-            current_base_hash = sha256_json(self._tree_hashes(base_workspace, include_checksum_ledger=True))
-            if (
-                current_base_hash != reviewed_overlay.get("source_workspace_sha256")
-                or current_base_hash != workspace_status.get("workspace_sha256")
-            ):
-                raise FoundryError(
-                    "CHARACTER_GM_WORKSPACE_STALE",
-                    "The sealed Factory workspace changed before Command 5 consumed the reviewed overlay.",
-                )
+        shutil.copytree(sealed_workspace, workspace)
         build = workspace / "Build"
         surfaces = self._surfaces(
             project=project,
             sheet_response=sheet_response,
-            workspace_root=source_workspace,
+            workspace_root=sealed_workspace,
             workspace_status=workspace_status,
             profile=profile,
             profile_contract_sha=profile_contract_sha,
             command4=command4,
         )
-        compiler = _load_module(_COMPILE_CHARACTER_V2_PATH, "tianxia_compile_character_v2_command5")
-        compiler.write_build(build, surfaces)
+        _write_build(build, surfaces)
         candidate = output_root / "candidate.zip"
         seal_tool = _SEAL_CHARACTER_ZIP_PATH
         # The sealer receives absolute inputs, so launch it from the stable
@@ -2547,8 +1267,6 @@ class CharacterGMCommand5Profile:
             "combat_execution": "NOT_ATTEMPTED",
             "seal_run": {"exit_code": completed.returncode, "stdout": completed.stdout, "stderr": completed.stderr},
         }
-        if reviewed_overlay is not None:
-            report["reviewed_command4_overlay"] = deepcopy(reviewed_overlay)
         candidate_root = self.db.settings.data_dir / "factory_candidates" / project_id
         candidate_root.mkdir(parents=True, exist_ok=True)
         durable = candidate_root / report["candidate_sha256"]
@@ -2586,86 +1304,24 @@ class CharacterGMCommand5Profile:
             conn.execute("UPDATE projects SET compile_status=? WHERE project_id=?", (GM_CANDIDATE_READY, project_id))
         return pointer
 
-    def command5(
-        self,
-        project_id: str,
-        *,
-        output_root: Path,
-        reviewed_overlay_root: Path | None = None,
-    ) -> dict[str, Any]:
+    def command5(self, project_id: str, *, output_root: Path) -> dict[str, Any]:
         profile, profile_contract_sha = self.select_profile(CHARACTER_GM_PROFILE)
-        if reviewed_overlay_root is None:
-            # Preserve the established default path byte-for-byte: Command 4
-            # validates the sealed base, then Command 5 consumes that base.
-            command4 = self.validate_command4(project_id, profile_id=CHARACTER_GM_PROFILE)
-            project = self.projects.get_project(project_id)["project"]
-            sheet_response = self.sheets.sheet(project_id)
-            workspace_status, base_workspace, base_manifest = self._workspace_identity(project_id)
-            return self._command5_build_from_source(
-                project_id,
-                output_root=output_root,
-                profile=profile,
-                profile_contract_sha=profile_contract_sha,
-                command4=command4,
-                project=project,
-                sheet_response=sheet_response,
-                workspace_status=workspace_status,
-                base_workspace=base_workspace,
-                source_workspace=base_workspace,
-                reviewed_overlay=None,
-            )
-
-        staging_parent: Path | None = None
-        try:
-            # Read the pointer once, then detach both the sealed base and the
-            # caller-supplied overlay before any Command 4 content validation.
-            # All later reads use these descriptor-verified snapshots; the
-            # mutable caller path and live base are never consumed.
-            workspace_status, base_workspace, base_manifest = self._workspace_identity(project_id)
-            base_snapshot, source_workspace, staging_parent = self._snapshot_reviewed_inputs(
-                base_workspace,
-                reviewed_overlay_root,
-                output_root=output_root,
-            )
-            base_snapshot_manifest = self._verify_workspace_snapshot(
-                base_snapshot,
-                workspace_status=workspace_status,
-                expected_manifest=base_manifest,
-            )
-            project = self.projects.get_project(project_id)["project"]
-            sheet_response = self.sheets.sheet(project_id)
-            command4 = self.validate_command4(
-                project_id,
-                profile_id=CHARACTER_GM_PROFILE,
-                reviewed_overlay_root=source_workspace,
-                _workspace_snapshot=base_snapshot,
-                _workspace_status_snapshot=workspace_status,
-                _workspace_manifest_snapshot=base_snapshot_manifest,
-            )
-            # The returned receipt is the only overlay authority passed into
-            # the builder.  The caller's mutable path is never consumed.
-            reviewed_overlay = deepcopy(command4.get("reviewed_command4_overlay") or {})
-            if not reviewed_overlay:
-                raise FoundryError(
-                    "CHARACTER_GM_REVIEWED_OVERLAY_VALIDATION_INVALID",
-                    "The explicit reviewed overlay validation did not return its immutable receipt.",
-                )
-            return self._command5_build_from_source(
-                project_id,
-                output_root=output_root,
-                profile=profile,
-                profile_contract_sha=profile_contract_sha,
-                command4=command4,
-                project=project,
-                sheet_response=sheet_response,
-                workspace_status=workspace_status,
-                base_workspace=base_snapshot,
-                source_workspace=source_workspace,
-                reviewed_overlay=reviewed_overlay,
-            )
-        finally:
-            if staging_parent is not None:
-                shutil.rmtree(staging_parent, ignore_errors=True)
+        # Command 4 validates the sealed workspace, then Command 5 consumes it.
+        command4 = self.validate_command4(project_id, profile_id=CHARACTER_GM_PROFILE)
+        project = self.projects.get_project(project_id)["project"]
+        sheet_response = self.sheets.sheet(project_id)
+        workspace_status, sealed_workspace, _manifest = self._workspace_identity(project_id)
+        return self._command5_build_from_source(
+            project_id,
+            output_root=output_root,
+            profile=profile,
+            profile_contract_sha=profile_contract_sha,
+            command4=command4,
+            project=project,
+            sheet_response=sheet_response,
+            workspace_status=workspace_status,
+            sealed_workspace=sealed_workspace,
+        )
 
     def status(self, project_id: str) -> dict[str, Any]:
         path = self.db.settings.data_dir / "factory_candidates" / project_id / "current.json"

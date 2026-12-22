@@ -1,22 +1,21 @@
-"""Run-owned file publication for CharacterCreationExecutionService.
+"""Keep a reviewed character build and publish it when the owner finalizes.
 
-Order: stage files; commit all character rows AND the run's publishing receipt
-in one live Database transaction; atomically rename each staged output into
-place (retaining replaced files); mark the lifecycle done; discard staging.
-Before commit, failure is a database rollback and staging removal. After commit,
-recovery always rolls forward, including after interruption between renames.
-The receipt, not a database/file snapshot, is the publication authority.
+The candidate is compiled in a scratch copy of the data root. Its changed files
+and the database rows it wrote are kept, one build per run, beside the data
+root. Finalizing replays the rows AND the run's publishing receipt in one live
+Database transaction, renames each kept file into place (retaining replaced
+files), marks the lifecycle done and removes the build. Before commit, failure
+is a database rollback. After commit, recovery always rolls forward, including
+after interruption between renames.
 """
 from __future__ import annotations
 
 from contextlib import contextmanager
-from dataclasses import fields, replace
 import fcntl
 import json
 import os
 from pathlib import Path
 import shutil
-import uuid
 
 from app.core import Database, canonical_json, utcnow
 
@@ -73,99 +72,117 @@ def relocate(value, source: Path, target: Path):
     return value
 
 
+def file_stats(root: Path):
+    return {
+        path.relative_to(root).as_posix(): (
+            path.lstat().st_mtime_ns, path.lstat().st_ctime_ns,
+            path.lstat().st_size, path.lstat().st_ino,
+        )
+        for path in root.rglob("*") if path.is_file() or path.is_symlink()
+    }
+
+
+def directory_modes(root: Path):
+    return {path.relative_to(root).as_posix(): path.stat().st_mode & 0o777
+            for path in root.rglob("*") if path.is_dir()}
+
+
+# Creation-run bookkeeping stays with the live run, the library revision is kept
+# by triggers, and the approval clock belongs to the process that observes it.
+_ROWS_NOT_RECORDED = (
+    "character_creation_runs", "project_library_source_revision",
+    "approval_clock_authority_state", "approval_process_epochs", "_build_rows",
+)
+
+
+def record_rows(scratch_db: Database) -> None:
+    """From here on, log every row change in the scratch database as SQL."""
+    def name(value):
+        return '"' + value + '"'
+
+    with scratch_db.transaction() as conn:
+        conn.execute("CREATE TABLE _build_rows(sequence INTEGER PRIMARY KEY, statement TEXT NOT NULL)")
+        tables = [row[0] for row in conn.execute(
+            "SELECT name FROM pragma_table_list WHERE schema='main' AND type='table' AND name NOT LIKE 'sqlite_%'"
+        ) if row[0] not in _ROWS_NOT_RECORDED]
+        for table in tables:
+            info = conn.execute(f"PRAGMA table_info({name(table)})").fetchall()
+            columns = [row["name"] for row in info]
+            keys = [row["name"] for row in info if row["pk"]] or ["rowid"]
+            if len(keys) == 1 and any(row["pk"] and row["type"] == "INTEGER" for row in info):
+                columns.remove(keys[0])  # a running number: the live database gives its own
+            where = "' WHERE " + "||' AND ".join(f"{name(key)}='||quote(OLD.{name(key)})" for key in keys)
+            values = "||','||".join(f"quote(NEW.{name(column)})" for column in columns)
+            changed = " OR ".join(f"NEW.{name(column)} IS NOT OLD.{name(column)}" for column in columns)
+            settings = "||".join(
+                f"CASE WHEN NEW.{name(column)} IS NOT OLD.{name(column)} "
+                f"THEN ',{name(column)}='||quote(NEW.{name(column)}) ELSE '' END"
+                for column in columns
+            )
+            for event, condition, statement in (
+                # Content-addressed record blobs may already be in the live database.
+                ("INSERT", "", f"'INSERT INTO {name(table)}({','.join(map(name, columns))}) VALUES('||{values}||') ON CONFLICT DO NOTHING'"),
+                ("UPDATE", f"WHEN {changed}", f"'UPDATE {name(table)} SET '||substr({settings},2)||{where}"),
+                ("DELETE", "", f"'DELETE FROM {name(table)}'||{where}"),
+            ):
+                conn.execute(
+                    f"CREATE TRIGGER {name(f'_build_{event}_{table}')} AFTER {event} ON {name(table)} {condition} "
+                    f"BEGIN INSERT INTO _build_rows(statement) VALUES({statement}); END"
+                )
+
+
+def store_build(db: Database, run_id: str, scratch_db: Database, *, candidate_identity, outputs, baseline, baseline_modes):
+    """Keep the finished scratch build of ``run_id`` until it is finalized."""
+    from .service import _reflink_copy2
+    source = scratch_db.settings.data_dir
+    database = scratch_db.settings.db_path.name
+    with scratch_db.connection() as conn:
+        rows = [row[0] for row in conn.execute("SELECT statement FROM _build_rows ORDER BY sequence")]
+    files = sorted(
+        path for path, stat in file_stats(source).items()
+        if baseline.get(path) != stat and path not in {database, database + "-wal", database + "-shm"}
+    )
+    with publication_lock(db):
+        directory = publication_root(db) / run_id
+        if directory.exists():
+            remove_tree(directory)
+        for path in files:
+            target = directory / "data" / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            _reflink_copy2(source / path, target)
+        directory.mkdir(parents=True, exist_ok=True)
+        build = {
+            "candidate_identity": candidate_identity,
+            "outputs": outputs,
+            "rows": rows,
+            "receipt": {
+                "state": "publishing", "directory": run_id, "files": files,
+                "directory_modes": {path: mode for path, mode in directory_modes(source).items()
+                                    if baseline_modes.get(path) != mode},
+            },
+        }
+        (directory / "build.json").write_text(json.dumps(build), encoding="utf-8")
+        for path in directory.rglob("*"):
+            if path.is_dir():
+                sync_directory(path)
+            else:
+                with path.open("rb") as handle:
+                    os.fsync(handle.fileno())
+        sync_directory(directory)
+        sync_directory(directory.parent)
+
+
+def stored_build(db: Database, run_id: str):
+    path = publication_root(db) / run_id / "build.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
 class Publication:
     def __init__(self, db: Database, directory: Path):
         self.db = db
         self.directory = directory
         self.data = directory / "data"
         self.backups = directory / "replaced"
-        self.baseline = {}
-        self.baseline_modes = {}
-
-    @classmethod
-    def stage(cls, service):
-        from .service import _reflink_copy2
-        db = service.db
-        directory = publication_root(db) / uuid.uuid4().hex
-        publication = cls(db, directory)
-        publication.data.mkdir(parents=True)
-        try:
-            excluded = service._snapshot_excluded_names()
-            for child in db.settings.data_dir.iterdir():
-                if child.name in excluded or child in {
-                    db.settings.db_path, Path(str(db.settings.db_path) + "-wal"),
-                    Path(str(db.settings.db_path) + "-shm"),
-                }:
-                    continue
-                target = publication.data / child.name
-                if child.is_dir():
-                    shutil.copytree(child, target, symlinks=False, copy_function=_reflink_copy2)
-                else:
-                    _reflink_copy2(child, target)
-            publication.baseline = publication.file_stats()
-            publication.baseline_modes = publication.directory_modes()
-            return publication
-        except BaseException:
-            remove_tree(directory)
-            raise
-
-    def file_stats(self):
-        return {
-            path.relative_to(self.data).as_posix(): (
-                path.lstat().st_mtime_ns, path.lstat().st_ctime_ns,
-                path.lstat().st_size, path.lstat().st_ino,
-            )
-            for path in self.data.rglob("*") if path.is_file() or path.is_symlink()
-        }
-
-    def directory_modes(self):
-        return {path.relative_to(self.data).as_posix(): path.stat().st_mode & 0o777
-                for path in self.data.rglob("*") if path.is_dir()}
-
-    def database(self):
-        settings = self.db.settings
-        replacements = {"data_dir": self.data}
-        for field in fields(settings):
-            value = getattr(settings, field.name)
-            if field.name in {"root_dir", "db_path", "fixture_path"}:
-                continue
-            if isinstance(value, Path):
-                try:
-                    replacements[field.name] = self.data / value.relative_to(settings.data_dir)
-                except ValueError:
-                    pass
-        staged = Database(replace(settings, **replacements),
-                          published_data_dir=settings.data_dir)
-        return staged
-
-    def receipt(self):
-        current = self.file_stats()
-        changed = sorted(name for name, stat in current.items()
-                         if self.baseline.get(name) != stat)
-        for name in changed:
-            path = self.data / name
-            # Mutable discovery pointers contain absolute locations, unlike sealed
-            # artifact payloads. Keep their locations valid after the rename.
-            if path.name == "current.json" and not path.is_symlink():
-                raw = json.loads(path.read_text(encoding="utf-8"))
-                relocated = relocate(raw, self.data, self.db.settings.data_dir)
-                if relocated != raw:
-                    path.write_text(canonical_json(relocated), encoding="utf-8")
-            if path.is_symlink():
-                raise ValueError("Finalization outputs must not be symlinks")
-            with path.open("rb") as handle:
-                os.fsync(handle.fileno())
-            sync_directory(path.parent)
-        for directory in sorted((p for p in self.data.rglob("*") if p.is_dir()),
-                                key=lambda p: len(p.parts), reverse=True):
-            sync_directory(directory)
-        sync_directory(self.data)
-        sync_directory(self.directory)
-        sync_directory(self.directory.parent)
-        modes = {name: mode for name, mode in self.directory_modes().items()
-                 if self.baseline_modes.get(name) != mode}
-        return {"state": "publishing", "directory": self.directory.name,
-                "files": changed, "directory_modes": modes}
 
     def promote(self, receipt, fail_after=None):
         self.backups.mkdir(exist_ok=True)
@@ -247,9 +264,12 @@ def recover(db):
             finish(db, row["run_id"], commit)
         else:
             Publication(db, publication_root(db) / directory).discard()
-    # The lock excludes an in-flight stage. Anything left without a publishing
-    # record was interrupted before commit and owns no live files or rows.
-    root = publication_root(db)
-    for directory in root.iterdir():
-        if directory.is_dir():
+    # A build is kept only while its run can still be finalized.
+    with db.connection() as conn:
+        unfinished = {row["run_id"] for row in conn.execute(
+            "SELECT run_id FROM character_creation_runs "
+            "WHERE status NOT IN ('CLEAN_AND_FINALIZED','CANCELLED','REVISED')"
+        )}
+    for directory in publication_root(db).iterdir():
+        if directory.is_dir() and directory.name not in unfinished:
             remove_tree(directory)

@@ -1,6 +1,6 @@
 """Stage 2 enforces the Immortal Art lane rules on the final state.
 
-Core Rules Reference v0.2C §17.6 / opening rules Step 7 (owner ruling
+The Bible's Immortal Art construction, Step 7 "Default thresholds" (owner ruling
 2026-09-11): a Nascent Soul character (CL 15-19) may hold at most 3 refined
 Immortal Arts and an Immortal-tier character (CL 20) at most 6.  The lane is
 resolved by an Art or a causal typed-none, never filled to a fixed count.
@@ -49,7 +49,7 @@ def test_an_immortal_tier_character_may_hold_at_most_six_arts(catalog_environmen
     assert [row["code"] for row in rows] == ["IMMORTAL_ARTS_COUNT_EXCEEDS_TIER_CEILING"]
     payload = json.dumps(rows[0])
     assert '"tier": "Immortal"' in payload and '"ceiling": 6' in payload and '"actual": 7' in payload
-    assert "17.6" in payload
+    assert "Default thresholds" in payload
 
 
 def test_a_nascent_soul_character_may_hold_at_most_three_arts(catalog_environment):

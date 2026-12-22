@@ -49,31 +49,6 @@ def component_purpose(row):
     return "ability"
 
 
-def effective_component_rules(row, receipt):
-    """Use current display prose; receipts fill only unauthenticated empty cards.
-
-    A short rule is still a rule. Only missing text, a known title, or card
-    headers without a rules body establish incompleteness; length does not.
-    Source-labelled/authenticated and owner-edited rows always take precedence.
-    """
-    text = str(row.get("full_description") or "").strip()
-    if row.get("full_description_source") or row.get("rules_text_source_locator"):
-        return row
-    receipt_text = str(receipt.get("player_rules_text") or "").strip()
-    titles = {str(row.get("display_name") or "").strip().lstrip("# ")}
-    titles.update(line.strip().lstrip("# ") for line in receipt_text.splitlines()
-                  if line.lstrip().startswith("#"))
-    body = [line.strip() for line in text.splitlines() if line.strip()]
-    incomplete = all(line.lstrip("# ") in titles or re.fullmatch(
-        r"(?:Action Type|Range|Target|Cost|Duration):\s*[^\n]+", line, re.I)
-        for line in body)
-    if receipt_text and incomplete and receipt_text != text:
-        display = deepcopy(row)
-        display["full_description"] = receipt_text
-        return display
-    return row
-
-
 def present_build_provenance(snapshot):
     """Copy only when needed; retain source rows and all signed identities unchanged.
 
@@ -85,18 +60,15 @@ def present_build_provenance(snapshot):
     if not isinstance(snapshot, dict):
         return snapshot
     rows = (snapshot.get("selected_record_sections") or {}).get("aspect_automatic_components") or []
-    components = {r.get("component_id"): r for r in (snapshot.get("aspects_and_talents") or {}).get("automatic_aspect_components") or []}
     moved, references, kept = [], [], []
     for row in rows:
-        display = effective_component_rules(row, components.get(row.get("record_id")) or {})
-        # Display prose has already passed through the owner/current-rules
-        # overlay. Do not classify a stale player_rules_text acquisition receipt.
-        purpose = component_purpose({**display, "player_rules_text": display.get("full_description")})
+        # Classify the sheet's own prose (today's text after the overlay), not a saved acquisition receipt.
+        purpose = component_purpose({**row, "player_rules_text": row.get("full_description")})
         if purpose == "ability":
-            kept.append(display)
+            kept.append(row)
             continue
-        (moved if purpose == "build" else references).append(deepcopy(display))
-    if not moved and not references and kept == rows:
+        (moved if purpose == "build" else references).append(deepcopy(row))
+    if not moved and not references:
         return snapshot
     out = deepcopy(snapshot)
     out["selected_record_sections"]["aspect_automatic_components"] = deepcopy(kept)
