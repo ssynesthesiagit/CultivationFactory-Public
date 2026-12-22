@@ -1777,22 +1777,70 @@
    "text_sha256": "b971640511f45332cbad7ad37913712a51176cff391f50c412429be9ea9214a6",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5486"
+     "type": "if_marked",
+     "mark": "Resonance",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 15,
+       "no_opportunity_attacks": true
+      }
+     ]
+    },
+    {
+     "type": "if_not_marked",
+     "mark": "Resonance",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ]
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": "After you deal damage to a meaningful hostile creature with Mind Spike, a Spirit Awakening technique, an unarmed strike, or a weapon attack with a weapon you are proficient with",
+    "economy": "no_action",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "own_turn": true
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self",
+       "of": [
+        "tianxia.path.spirit_awakening.feature.mind_spike"
+       ],
+       "own_turn": true
+      }
+     },
+     {
+      "kind": "creature_save_succeeded",
+      "where": {
+       "by": "self",
+       "of": [
+        "tianxia.path.spirit_awakening.feature.mind_spike"
+       ],
+       "own_turn": true
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_turn",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -1801,7 +1849,9 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.tradition.spirit.black_current_walker.feature.river_cut_passage": {
    "text_sha256": "3a0b2a84caf4042548f65b548c3bbb8d262c8ffe21dadcc7f55b19abfba8f6fa",
@@ -3307,7 +3357,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.unwritten_footprint.feature.step_no_record_keeps": {
    "text_sha256": "4f50f992c4c397d32b6083bc3e5076f15fb3ea7591be445b60d003d6e174e0e3",
@@ -3604,12 +3655,135 @@
     "economy": "passive",
     "trigger": "You hit with an unarmed strike or integrated Blade attack",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "of": [
+       "unarmed_strike"
+      ]
+     }
+    }
    },
    "text_sha256": "6790964f286acabaf1ef67618ab5606d4cb3b581a8d94e29cefd65bec41db5e0",
    "modifier": null,
    "effects": [],
-   "options": null,
+   "options": [
+    {
+     "label": "Leg",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "halved": true,
+         "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "halved": true,
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Breath",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Flow",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "concentration"
+         },
+         "on": "Concentration saving throws",
+         "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "concentration"
+         },
+         "on": "Concentration saving throws",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Guard",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "ac_bonus",
+         "amount": -2,
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "ac_bonus",
+         "amount": -1,
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "cost": [
     [
      {
@@ -3625,7 +3799,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.subpath.body.yamabushi.feature.stone_skin": {
    "text_sha256": "3c2bf24a67ec2a65f6927af9755e3dd824670cd7ba58720d735f8ae77205057e",
@@ -3848,8 +4023,9 @@
    "text_sha256": "e76b55647a576659ab64defc14d18c3a7ed413a90c26c7b799df1483307498ec",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:1248"
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "prone"
     }
    ],
    "options": null,
@@ -3858,7 +4034,13 @@
     "economy": "reaction",
     "trigger": "You are knocked Prone, moved against your will, Grappled or Restrained by a spirit-affecting effect, or an effect attempts to separate your soul from your body",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "condition_gained",
+     "conditions": [
+      "prone"
+     ]
+    }
    },
    "range": null,
    "area": null,
@@ -3878,29 +4060,62 @@
     "concentration": false
    },
    "target": null,
-   "after": null,
+   "after": "condition_applied",
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.solar_soul_gate": {
    "text_sha256": "6db7aec766a4224f5e14f734708f44aa5569f97d2c5c0e3d7d17217cce7b8714",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:1319",
-     "dice": {
-      "count": 2,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "damage_types": [
-      "psychic",
-      "radiant"
+     "type": "state",
+     "name": "Solar Opening",
+     "label": "Solar Opening",
+     "applies_to": "self",
+     "duration": {
+      "kind": "scene"
+     }
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "frightened"
      ],
-     "formula": "key_ability_modifier",
-     "flat": 0
+     "damage_types": [],
+     "duration": {
+      "kind": "scene"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "own_save_succeeded",
+     "while": "Solar Opening",
+     "by": "self",
+     "on": "enemy",
+     "within_ft": 60,
+     "against": [
+      "charmed",
+      "frightened",
+      "possession",
+      "emotional_domination"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "formula": "key",
+       "damage_types": [
+        "psychic",
+        "radiant"
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -3931,7 +4146,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.drunken_fist.feature.swaying_step": {
    "activation": {
@@ -5068,8 +5284,9 @@
    "text_sha256": "12affca4529cb933264e7d81dd092e464b67d6ed9bfe8a34fe26f367f271b3a1",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3305"
+     "type": "hold_at_1hp",
+     "applies_to": "target",
+     "keep": 1
     }
    ],
    "options": null,
@@ -5078,7 +5295,16 @@
     "economy": "reaction",
     "trigger": "A creature within 30 feet of you or your Soul Candle is reduced to 0 Hit Points, fails a death saving throw, would die from an ordinary instant-death effect, or would have its soul removed from its body",
     "requirement": "Your Soul Candle is present and has at least 1 Hit Point",
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "drop_to_zero"
+     },
+     {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 30
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -5099,7 +5325,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.candlemaker.feature.thousand_year_lantern": {
    "text_sha256": "0cae1cb9886d1530ffe12ee0fe8a17bca152cffffb8b4658d2f04ec3e4e85c90",
@@ -5179,8 +5406,19 @@
      "applies_to": "target",
      "duration": {
       "kind": "until_end_of_your_next_turn"
-     },
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2179"
+     }
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.stolen_radiance",
+     "flat": 1,
+     "formula": "none"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "pb"
     }
    ],
    "options": null,
@@ -5189,7 +5427,23 @@
     "economy": "reaction",
     "trigger": "A creature within 60 feet gains or activates qualifying radiance, receives supernatural healing, or becomes Resonance Marked by you while carrying qualifying radiance",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "healed",
+      "range_ft": 60,
+      "where": {
+       "on": "enemy"
+      }
+     },
+     {
+      "kind": "temp_hp_gained",
+      "range_ft": 60,
+      "where": {
+       "on": "enemy"
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -5210,26 +5464,36 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.echo_step_disciple.feature.echo_counter": {
    "text_sha256": "dbb56ff1e6e40048ec66004b4530f0386c5198d404cbcf7f98f18eac120f7f51",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5894",
+     "type": "reaction_move",
+     "applies_to": "self",
+     "direction": "away",
+     "distance_ft": 10
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "duration": "triggering_attack"
+    },
+    {
+     "type": "damage",
+     "applies_to": "attacker",
      "dice": {
       "count": 2,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
+      "sides": 8
      },
+     "formula": "key",
      "damage_types": [
       "psychic"
      ],
-     "formula": "key_ability_modifier",
-     "flat": 0
+     "only_if_miss": true
     }
    ],
    "options": null,
@@ -5238,7 +5502,10 @@
     "economy": "reaction",
     "trigger": "A creature you can perceive targets you with an attack or enters your reach",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "attacked"
+    }
    },
    "range": null,
    "area": null,
@@ -5259,7 +5526,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.echo_step_disciple.feature.three_step_soul_execution": {
    "text_sha256": "36b5df9cc059fa8d9a9a647a8beb0cdfa34f0746f903703e29e31531c310945e",

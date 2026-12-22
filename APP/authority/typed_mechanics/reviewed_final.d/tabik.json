@@ -1133,23 +1133,47 @@
    "modifier": null,
    "effects": [
     {
-     "type": "river_second_pass",
-     "kind": "reed_in_storm"
+     "type": "state",
+     "name": "reed_in_storm",
+     "label": "Reed in Storm",
+     "applies_to": "self",
+     "duration": "until_start_of_next_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ],
+     "on": "self",
+     "watcher": "self",
+     "melee": true,
+     "while": "reed_in_storm"
     }
    ],
    "automation_coverage": "FULL",
    "activation": {
-    "economy": "passive",
-    "trigger": null,
+    "economy": "no_action",
+    "trigger": "When you take the Dodge action",
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": {
+     "kind": "own_action",
+     "action": "dodge"
+    }
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "free": true
   },
   "tianxia.talent.flowing_river.court_of_returning_water_martial_domain": {
    "area": {

@@ -28,19 +28,38 @@
   },
   "insight.poise-tempered-presence": {
    "text_sha256": "4192e802acfefc4c92b960638a47f7d34e383265b7cb51859cc0f206d3b07c58",
-   "effects": [],
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Beauty Mark",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     }
+    }
+   ],
    "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": [
+     {
+      "kind": "own_save_succeeded",
+      "conditions": [
+       "charmed",
+       "frightened"
+      ],
+      "range_ft": 60
+     }
+    ]
    },
    "options": null,
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_scene",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -49,7 +68,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "insight.unbroken-grace": {
    "text_sha256": "74e48a5c5368b2d2359de0ca7111bf3f1b43ed474659d410f3f7eb028aebad98",

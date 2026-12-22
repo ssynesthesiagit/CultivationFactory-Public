@@ -390,7 +390,78 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Harmonic Weakness",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ],
+     "by": "self",
+     "watcher": "any_creature",
+     "kinds": [
+      "construct"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         9,
+         1,
+         8
+        ],
+        [
+         10,
+         14,
+         1,
+         10
+        ],
+        [
+         15,
+         20,
+         2,
+         8
+        ]
+       ],
+       "damage_types": [
+        "thunder"
+       ]
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Harmonic Weakness",
+       "applies_to": "target"
+      }
+     ],
+     "by": "self",
+     "watcher": "any_creature",
+     "mark": "Harmonic Weakness"
+    }
+   ],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -409,7 +480,8 @@
     "precondition": "",
     "effects": []
    },
-   "text_sha256": "0833849d5cd9c2088058d53aee993cc1161b7ef446bc68e9ec49178231ff3cda"
+   "text_sha256": "0833849d5cd9c2088058d53aee993cc1161b7ef446bc68e9ec49178231ff3cda",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.space.folded_reach_bonus_action_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -1,10 +1,5 @@
 {
   "features": {
-    "TAL_DRUNKEN_STYLE_LOOSE_CUP_FOOTWORK": {
-      "block": "drunken_step_benefit",
-      "kind": "loose_cup_footwork",
-      "keeps_compiling": true
-    },
     "tianxia.talent.drunken_style.chaos_step_awakening_realm_evolution": {
       "block": "drunken_step_benefit",
       "kind": "chaos_step_awakening",

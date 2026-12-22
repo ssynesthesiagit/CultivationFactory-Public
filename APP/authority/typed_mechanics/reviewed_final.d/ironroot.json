@@ -283,8 +283,11 @@
    "text_sha256": "314aead9f27a6a1ca45a8b9e8d9eee45f7d75ce67065d3d7e7b15895818b222f",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:1975"
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.soul_fragment",
+     "flat": 1,
+     "formula": "none"
     }
    ],
    "options": null,
@@ -293,7 +296,11 @@
     "economy": "reaction",
     "trigger": "A meaningful creature dies within 30 feet, an undead or spirit is destroyed within 30 feet, or a willing spirit within 30 feet deliberately gives you a fragment",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "any_drop_to_zero",
+     "range_ft": 30
+    }
    },
    "range": null,
    "area": null,
@@ -315,7 +322,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation": {
    "text_sha256": "f4ab549a947025be5ef30be082b79cd27d9c50188c24678520d398a19269987a",
@@ -922,13 +930,9 @@
   "tianxia.talent.daemonic_cultivation.heaven_spiting_recovery_hunger": {
    "effects": [
     {
-     "type": "rider_seed_gate"
-    },
-    {
      "type": "hold_at_1hp",
      "applies_to": "self",
-     "keep": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:86"
+     "keep": 1
     },
     {
      "type": "temp_hp",
@@ -936,8 +940,7 @@
      "dice": null,
      "flat": 0,
      "formula": "double_pb",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:86"
+     "duration": "instant"
     },
     {
      "type": "gain_resource",
@@ -945,22 +948,24 @@
      "flat": 1,
      "formula": "none",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:86"
+     "resource_id": "resource:named.corruption"
     },
     {
      "type": "remove_condition",
      "condition": "prone",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:86"
+     "applies_to": "self"
     }
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "Drop to 0 HP while Demon Seed is active",
+    "trigger": "Drop to 0 HP",
     "requirement": null,
     "trigger_reading": [
      {
-      "kind": "drop_to_zero"
+      "kind": "drop_to_zero",
+      "where": {
+       "while": "demon_seed"
+      }
      }
     ]
    },
@@ -997,7 +1002,25 @@
    },
    "target": null,
    "text_sha256": "5b77d0e58a20dff027b3388988845d558c06fbab8751a93f1b1b4529947ac1cd",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DAEMONIC_CULTIVATION_DEMON_SEED"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "demon_seed",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   ]
   },
   "TAL_DAEMONIC_CULTIVATION_DEVOUR_ESSENCE": {
    "text_sha256": "7cdec657209b4616e6c75a8d63e0acdf6cbf71fb5e8142034f3e796edae0a62f",
@@ -1008,13 +1031,33 @@
     "trigger_reading": [
      {
       "kind": "any_drop_to_zero",
-      "range_ft": 30
+      "range_ft": 30,
+      "where": {
+       "on": "enemy"
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "range_ft": 30,
+      "where": {
+       "by": "self",
+       "aspects": [
+        "tianxia.aspect.daemonic_cultivation"
+       ]
+      }
      }
     ]
    },
    "cost": [],
    "use_limit": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.devoured_essence",
+     "flat": 1
+    }
+   ],
    "range": {
     "feet": 30,
     "kind": "feet"
@@ -1023,7 +1066,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.daemonic_cultivation.devour_the_scripture_fragment_demon_bone_regeneration": {
    "text_sha256": "fb73895305c15dcf35f949fb248b0224d43618a1483f2988dddf146ec6a06437",
@@ -1033,37 +1077,58 @@
      "applies_to": "self",
      "dice": {
       "count": 1,
-      "sides": 8,
-      "bonus_formula": "key_ability_modifier"
+      "sides": 8
      },
-     "flat": 0,
-     "formula": "none",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:130"
-    },
-    {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:130"
+     "formula": "key_ability_modifier"
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "While Demon Seed is active, at the start of your turn"
+    "trigger": "At the start of your turn",
+    "trigger_reading": {
+     "kind": "own_turn_start",
+     "where": {
+      "while": "demon_seed",
+      "self": "wounded"
+     }
+    }
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "devoured_essence",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true,
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DAEMONIC_CULTIVATION_DEMON_SEED"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "demon_seed",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#borrow_the_monster_s_shape": {
    "text_sha256": "86970e8098d52602e8c0c6f7424bd4a6a7691079a64a02f47aba79ee0776423f",

@@ -1,9 +1,0 @@
-{
-  "features": {
-    "insight.burden-mark-adept": {
-      "block": "earth_second_pass",
-      "kind": "mark_adept",
-      "text_sha256": "7f153a5a729a75782bcad4fd3d70db7e68779e1b283569c2833cbd82b7bd26db"
-    }
-  }
-}

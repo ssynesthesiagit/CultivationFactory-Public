@@ -772,12 +772,25 @@
   "tianxia.talent.warleader.core_shouts_morale_miracles#master_s_presence": {
    "text_sha256": "dbfa99a0e96afb666d8b19f5e68ff84d6654b46b65181f3a3829458d0ae211f2",
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": "When a Commanded ally begins its turn within 5 feet of you",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": [
+     {
+      "kind": "ally_turn_start",
+      "range_ft": 5
+     }
+    ]
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "formula": "pb",
+     "duration": "until_start_of_next_turn"
+    }
+   ],
    "modifier": null,
    "cost": [],
    "duration": {
@@ -785,7 +798,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#ordered_retreat": {
    "text_sha256": "554a0f60388936afde1b27841e8348116ca1dd402cdb7d8176c05311b25e1883",

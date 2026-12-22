@@ -11,9 +11,11 @@
       "text_sha256": "3accf59f49edb6248ea36528bf4639304e7e1b1782647b197e4227cb34c16764"
     },
     "insight.careful-grip-disciple": {
-      "block": "weapons_second_pass",
-      "kind": "careful",
-      "text_sha256": "053a6f03335971bb6f738c248f0fee435f3b92163b8b9f17d613b11c0b7ca9e6"
+      "block": "foundations3_vessel",
+      "abilities": [],
+      "against": [
+        "disarmed"
+      ]
     },
     "insight.conduit-hand-correction": {
       "block": "weapons_second_pass",

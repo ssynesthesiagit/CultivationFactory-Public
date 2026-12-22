@@ -46,10 +46,6 @@
    "block": "lane9_jester",
    "kind": "focused_applause"
   },
-  "tianxia.talent.jester.false_opening_pratfall_focus": {
-   "block": "lane9_jester",
-   "kind": "false_opening"
-  },
   "tianxia.talent.jester.grand_entrance_setup": {
    "block": "lane9_jester",
    "kind": "grand_entrance"

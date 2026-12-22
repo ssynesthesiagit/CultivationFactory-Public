@@ -64,12 +64,7 @@
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [
-    {
-     "type": "warleader_second_pass",
-     "feature": "insight.voice-that-carries"
-    }
-   ],
+   "effects": [],
    "options": [],
    "modifier": null,
    "range": null,
@@ -83,7 +78,201 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "WARLEADER_BASE_FIERCE_SHOUT"
+     ],
+     "set": {
+      "area": {
+       "centered_on_self": true,
+       "shape": "emanation",
+       "size_ft": 20
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.warleader.call_attention_shout"
+     ],
+     "set": {
+      "area": {
+       "shape": "emanation",
+       "size_ft": 20,
+       "centered_on_self": true
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.warleader.core_shouts_morale_miracles#darklands_cry"
+     ],
+     "set": {
+      "area": {
+       "shape": "emanation",
+       "size_ft": 20,
+       "centered_on_self": true,
+       "printed_recipient_seal": {
+        "inclusive": false,
+        "other_creatures": false,
+        "chosen": false,
+        "payload_scopes": {
+         "6aeb6d57b7b41121027ac1812e3f562215ed5418a38923cd892272b27394c795": "hostile"
+        },
+        "cues": {
+         "enemy": true,
+         "allies": false,
+         "choice": false,
+         "in_area": false,
+         "self": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.warleader.core_shouts_morale_miracles#recall_spirit"
+     ],
+     "set": {
+      "area": {
+       "shape": "emanation",
+       "size_ft": 20,
+       "centered_on_self": true
+      },
+      "effects": [
+       {
+        "type": "soul_return",
+        "applies_to": "ally",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:91",
+        "origin": "reviewed",
+        "shout": true,
+        "area_ft": 20,
+        "hp_formula": "cl+key",
+        "hp_unending_formula": "2*cl+key",
+        "exhaustion": 2,
+        "exhaustion_cap": 5,
+        "since_last_turn": true,
+        "minute_gate": false,
+        "unending": true,
+        "within_rounds": 1
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.warleader.core_shouts_morale_miracles#thunder_banner_cry"
+     ],
+     "set": {
+      "area": {
+       "shape": "emanation",
+       "size_ft": 20,
+       "centered_on_self": true,
+       "printed_recipient_seal": {
+        "inclusive": false,
+        "other_creatures": false,
+        "chosen": false,
+        "payload_scopes": {
+         "8e97dd1fbc4d0ef42c63ed6dc55ae54582b3d3b532a6c428b28857addb40868c": "hostile"
+        },
+        "cues": {
+         "enemy": true,
+         "allies": false,
+         "choice": false,
+         "in_area": false,
+         "self": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.warleader.focusing_cry_shout_expend_focus"
+     ],
+     "set": {
+      "area": {
+       "shape": "emanation",
+       "size_ft": 20,
+       "centered_on_self": true
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.warleader.frightful_roar_shout_expend_focus"
+     ],
+     "set": {
+      "area": {
+       "shape": "emanation",
+       "size_ft": 20,
+       "centered_on_self": true,
+       "printed_recipient_seal": {
+        "inclusive": false,
+        "other_creatures": false,
+        "chosen": false,
+        "payload_scopes": {
+         "277d8ee71ae5c477949995effc74ce0c915104066294be3e8488bb250f7cf96a": "hostile"
+        },
+        "cues": {
+         "enemy": true,
+         "allies": false,
+         "choice": false,
+         "in_area": false,
+         "self": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue"
+     ],
+     "set": {
+      "area": {
+       "shape": "emanation",
+       "size_ft": 20,
+       "centered_on_self": true
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rallying_speech"
+     ],
+     "set": {
+      "area": {
+       "shape": "emanation",
+       "size_ft": 20,
+       "centered_on_self": true
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rousing_claxon"
+     ],
+     "set": {
+      "area": {
+       "shape": "emanation",
+       "size_ft": 20,
+       "centered_on_self": true
+      }
+     }
+    }
+   ]
   },
   "insight.iron-captain": {
    "text_sha256": "23fe5517f2371072325669546535004e6ae3fc6b67ddb92e0c8444b349c75e94",

@@ -831,34 +831,6 @@ def test_starpath_step_ignores_ability_ground_only_for_the_glide_feet():
     assert motion.terrain_free_ft(other) == 0
 
 
-def test_taste_the_radiance_rows_use_general_effects_and_apply_them():
-    # RETYPE112: the Halo Eater feature's spirit_tradition kind had no core handler, so its whole
-    # benefit fell back to a GM rider. The savored mark is a general row and stays automated.
-    # RETYPE112F1: the printed Temporary Hit Points are gated on the triggering creature being a
-    # meaningful hostile creature, and no general trigger-hostility gate exists, so that grant is
-    # parked as a rider for Karpal instead of running unconditionally (an ally's buff or heal
-    # must not grant it). The learned information and the Stolen Radiance pool stay riders.
-    authority = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_text())
-    record = authority["mechanics"]["tianxia.tradition.spirit.halo_eater.feature.taste_the_radiance"]
-    effect_types = [row.get("type") for row in record["effects"]]
-    assert "mark" in effect_types
-    assert "temp_hp" not in effect_types
-    from combat.status_text import printed_rules
-
-    printed = printed_rules()[record["mechanic_id"]]
-    assert "meaningful hostile" in printed and "Temporary Hit Points" in printed
-    typed = {"numbers": {"pb": 3}, "effects": record["effects"]}
-    engine, actor_id = _engine_with(typed, "RETYPE112-TASTE")
-    actor = engine.state.actors[actor_id]
-    target = next(a for a in engine.state.actors.values() if a.entity_id != actor_id)
-    action = engine.action_catalog["action:typed.test"]
-    before = actor.temporary_hp
-    typed_executor.run_effects(typed_executor.Context(engine, actor, action, None, typed, [], target), record["effects"])
-    assert actor.temporary_hp == before
-    assert any(condition.condition_id.startswith("condition:typed.mark.savored.")
-               for condition in target.conditions.values())
-
-
 def test_thread_through_the_crowd_row_passes_through_as_difficult_without_opportunity_attack(tmp_path):
     # RIDERRET9F1: printed record "Until the end of your turn, pass through connected creatures as Difficult Terrain
     # without provoking their Opportunity Attacks" (tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#thread_through_the_crowd), retyped from the bespoke

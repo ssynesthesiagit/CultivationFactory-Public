@@ -25,13 +25,26 @@
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#identify_rhythms",
    "text_sha256": "5ce5edcda78d2516198bcff0dcc630808bd2d4ca0242072aef70f086d1852ce9",
-   "effects": [],
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "formula": "half_pb",
+     "duration": "triggering_attack"
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "requires_mark": "Analyzed"
+     }
+    ]
    },
    "cost": [],
    "duration": {
@@ -39,7 +52,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.talent.the_hidden_eye.hidden_focus_120_ft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -265,7 +279,44 @@
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.the_hidden_eye.heaven_keeps_no_secret_from_the_patient_eye_absolute_exposure_assassination_mark",
    "text_sha256": "0eeb2abbeff94777d7283224c1106aa359ce3140cdb042b2b5462061268cb349",
-   "effects": [],
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Analyzed",
+     "applies_to": "target",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "mark",
+     "mark": "Exposed",
+     "applies_to": "target",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "sides": 10
+       }
+      }
+     ],
+     "by": "self",
+     "watcher": "any_creature",
+     "mark": "Exposed",
+     "limit": "once_per_turn"
+    }
+   ],
    "activation": {
     "economy": "action",
     "modifies": null,
@@ -286,7 +337,8 @@
    },
    "target": {
     "text": "one creature"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.cooperative_stealth_60_ft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

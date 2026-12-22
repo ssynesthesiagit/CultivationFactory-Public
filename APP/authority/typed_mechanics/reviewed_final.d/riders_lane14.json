@@ -711,10 +711,17 @@
     "text_sha256": "51021fc79afdcf367221eb6b49457bd84646e7767beb25e357ee8c017bc551c8"
    },
    "activation": {
-    "economy": "bonus_action",
+    "economy": "reaction",
     "trigger": "When a creature Analyzed by you is reduced to 0 Hit Points",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "any_drop_to_zero",
+     "where": {
+      "on": "enemy"
+     },
+     "requires_mark": "Analyzed"
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -729,8 +736,10 @@
    },
    "effects": [
     {
-     "type": "eye_rider_rule",
-     "kind": "adroit_reaction"
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:core.martial_focus",
+     "flat": 1
     }
    ],
    "coverage": "RIDERS_ONLY",

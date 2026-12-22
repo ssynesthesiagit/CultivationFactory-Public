@@ -469,7 +469,8 @@ DICE_LINES = {
     P + "soul_warden_necromancer.feature.lord_of_the_dead": [2111, 2139],
     P + "halo_eater.feature.stolen_benediction": [2242],
     P + "seraphic_molter.feature.molt_the_mortal_name": [2929],
-    P + "fate_reader.feature.nudge_consequence": [3057],
+    # fate_reader.feature.nudge_consequence deliberately absent: its 1d4 is what is left when an unwilling creature
+    # saves, and the ability only helps the owner's side so far. Add line 3057 when it can worsen an enemy's roll.
     P + "mirror_speaker.feature.borrowed_reflection": [4184],
     P + "thrum_of_the_grave.feature.burial_drum": [4998],
     P + "thrum_of_the_grave.feature.call_the_unquiet": [5034, 5044, 5050],

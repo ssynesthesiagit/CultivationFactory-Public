@@ -3,14 +3,6 @@
   "tianxia.subpath.body.bojutsu.feature.sweeping_strike": {
    "block": "already_applied"
   },
-  "tianxia.subpath.body.kensei.feature.severing_palm": {
-   "block": "kensei",
-   "kind": "severing_palm"
-  },
-  "tianxia.tradition.spirit.black_current_walker.feature.enter_the_black_current": {
-   "block": "black_current_walker",
-   "kind": "flow_after_the_strike"
-  },
   "tianxia.tradition.spirit.echo_step_disciple.feature.afterimage_edge": {
    "block": "echo_step_disciple",
    "kind": "strike_from_the_echo"
@@ -20,8 +12,15 @@
    "kind": "demon_seed_overdraw"
   },
   "tianxia.subpath.qi.black_sea_leviathan_womb.feature.inner_sea_awakening": {
-   "block": "black_sea_leviathan_womb",
-   "kind": "inner_sea_awakening"
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "COLD"
+     ]
+    }
+   ]
   }
  }
 }

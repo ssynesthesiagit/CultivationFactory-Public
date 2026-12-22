@@ -1065,13 +1065,29 @@
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.heart_soul_gate": {
    "text_sha256": "8527c6db961c7cbd0bdd9babaa120936fd63b8e7c0551d50258f4993c22352fe",
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:1344"
+     "label": "End Charmed",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "charmed",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "label": "End Frightened",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "frightened",
+       "applies_to": "target"
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -1088,8 +1104,7 @@
     [
      {
       "resource": "resonance",
-      "amount": 5,
-      "amount_formula": null
+      "amount": 5
      }
     ]
    ],
@@ -1102,7 +1117,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.mirror_speaker.feature.world_behind_the_glass": {
    "text_sha256": "518098e8203491d9eed1c23da0419d79b4eb1d3de9284dda15d1dae743a6708d",

@@ -995,51 +995,8 @@
   },
   "tianxia.talent.void.core_void_nullification#no_purchase_body": {
    "text_sha256": "76e0cfbf343e788f358b78b735365284f1c02114ba19cb8d908d7e35ffdd232e",
-   "effects": [
-    {
-     "roll_target": null,
-     "type": "disadvantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Opportunity Attacks against you",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:92",
-     "origin": "model_v2"
-    },
-    {
-     "type": "forced_movement",
-     "applies_to": "self",
-     "flat": -10,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:92",
-     "origin": "model_v2"
-    }
-   ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "While Void Shell is active",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Void Needle"
-    ],
-    "when": "hit"
-   },
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": "Void Shell",
@@ -1052,7 +1009,27 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#void_shell"
+     ],
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "side": "target"
+       },
+       "on": "Opportunity Attacks against you",
+       "duration": "concentration"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#void_walking_guard": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1094,7 +1071,21 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "fd129f6e7d05761315433f36aa4abd0e02f011c3ca987fd5dddfcf685f1b494a",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.void.void_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp_stamina"
+     ],
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 10
+      }
+     ]
+    }
+   ]
   },
   "TAL_VOID_RETURN_THE_TECHNIQUE_TO_NOTHING": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

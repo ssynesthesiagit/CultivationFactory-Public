@@ -3,13 +3,7 @@
  "mechanics": {
   "insight.careful-grip-disciple": {
    "text_sha256": "bc07f391a39786e11f8c60147ee35233ee6acbf981d7bab372d0202aa844fa48",
-   "effects": [
-    {
-     "type": "weapons_second_pass_marker",
-     "kind": "careful",
-     "applies_to": "self"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "options": [],
    "activation": {
@@ -29,7 +23,8 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": 0
+   "min_cp_cost": 0,
+   "automation_coverage": "FULL"
   },
   "insight.conduit-hand-correction": {
    "text_sha256": "190412c5e958e4f9d85f89745db7ab2b8696b836c4ae68002e260ad4785cfe63",

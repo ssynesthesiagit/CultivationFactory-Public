@@ -4,7 +4,71 @@
   "tianxia.subpath.qi.kiai_master.feature.commanding_voice": {
    "text_sha256": "bb4878702e511cf08874d5e4384726d14ed42adc6f6dce3e7f0163b0c66dea7a",
    "effects": [],
-   "options": [],
+   "options": [
+    {
+     "label": "Halt",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": 0,
+         "becomes": 0,
+         "expires_on": "END_OF_HOLDER_NEXT_TURN"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "END_OF_HOLDER_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Kneel",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        },
+        {
+         "type": "cannot_stand",
+         "applies_to": "target",
+         "expires_on": "END_OF_HOLDER_NEXT_TURN",
+         "label": "Kneel: cannot stand"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "action",
     "modifies": null,
@@ -32,7 +96,8 @@
    },
    "target": {
     "text": "One creature that can hear and understand you"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

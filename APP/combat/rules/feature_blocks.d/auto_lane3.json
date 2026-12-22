@@ -1,9 +1,5 @@
 {
   "features": {
-    "tianxia.talent.berserker.savage_focus_sanguine_invigoration#savage": {
-      "block": "kill_focus",
-      "kind": "savage"
-    },
     "tianxia.talent.wrestling.impale_opening_strike_tackle#tackle": {
       "block": "already_applied"
     }

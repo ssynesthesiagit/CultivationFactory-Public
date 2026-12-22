@@ -46,17 +46,6 @@
         }
       ]
     },
-    "tianxia.talent.athletics.moving_target_motion": {
-      "block": "athletics",
-      "rules": [
-        {
-          "kind": "moving_target",
-          "purchases": 1,
-          "half_cover_ft": 20,
-          "three_quarters_cover_ft": 40
-        }
-      ]
-    },
     "tianxia.talent.athletics.court_of_ten_thousand_steps_martial_domain": {
       "block": "athletics",
       "rules": [
@@ -102,14 +91,6 @@
         {
           "kind": "helicopter_descent",
           "fall_speed_ft": 60
-        }
-      ]
-    },
-    "tianxia.talent.athletics.flash_step_motion": {
-      "block": "athletics",
-      "rules": [
-        {
-          "kind": "flash_step"
         }
       ]
     },

@@ -8,21 +8,18 @@
       "block": "insights6",
       "text_sha256": "dfd6205d86e2ab2cf6d7f199763657de8d83fc009a0b4ee910604d46651b246c"
     },
-    "insight.meridian-pincer-method": {
-      "block": "insights6",
-      "text_sha256": "f3c22320e79afec7be26212d4c073892b2381a371d325c5759b9491662eae29a"
-    },
-    "insight.null-script-adept": {
-      "block": "insights6",
-      "text_sha256": "3044b1e1e87c20b99e93a8657d7da2655ba5fea2b331c2b9e1ceefa7f9e25928"
-    },
     "insight.one-breath-discipline": {
       "block": "insights6",
       "text_sha256": "abf9bb793b1cb342bdde545d2dd0d60e0a50688cf34ecafaf52135933b83e013"
     },
     "insight.mountain-core-stability": {
-      "block": "insights6",
-      "text_sha256": "b0ed44b156392fd80f230959e0dc27c2a9e476553fa63d2d40b590f41fde9772",
+      "block": "foundations3_vessel",
+      "abilities": [],
+      "against": [
+        "prone",
+        "forced_movement",
+        "unwilling_spatial_transport"
+      ],
       "passive_traits": [
         {
           "kind": "forced_movement_reduction",
@@ -33,10 +30,6 @@
     "insight.mountain-forged-frame": {
       "block": "insights6",
       "text_sha256": "e5e160d95e1a6e1643533005f0c70fabd6878cde17b34cc984a26a89ea7dcacc"
-    },
-    "insight.nightmare-feaster": {
-      "block": "insights6",
-      "text_sha256": "09a4ef5cce72858418e49320b016e1f38d358c0b9dabc25351e4431d54bfc936"
     },
     "insight.living-siege-engine": {
       "block": "object_damage",

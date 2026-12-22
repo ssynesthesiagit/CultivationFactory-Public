@@ -24,7 +24,15 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.ice.frost_sheathed_guard_bonus_action_30_ft_1_min_1_cp"
+     ],
+     "plus": "pb"
+    }
+   ]
   },
   "insight.shatter-without-waste": {
    "text_sha256": "56cd7c9c312ed015e52fb9ae5486bc2c6f44d51296c7e515627a4c94307914a2",

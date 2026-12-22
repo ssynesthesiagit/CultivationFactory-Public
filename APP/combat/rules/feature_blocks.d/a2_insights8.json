@@ -1,9 +1,5 @@
 {
   "features": {
-    "insight.wine-gourd-immortal": {
-      "block": "insights8",
-      "text_sha256": "73ef02ecaeae2a5b4a8e1de04b078302c793a78eb639807d712b918f546f8497"
-    },
     "insight.two-moons-focus": {
       "block": "insights8",
       "text_sha256": "3efa6149ebae6c579931b28af4797f9aed9a168c075302d8f4657bd7a8368732"

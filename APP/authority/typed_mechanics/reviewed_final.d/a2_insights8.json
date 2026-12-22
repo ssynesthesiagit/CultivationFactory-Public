@@ -90,19 +90,31 @@
   },
   "insight.wine-gourd-immortal": {
    "text_sha256": "84d8d41996eb8a93ed08dc4d6ee8680243d63b4ecfbb98e2d86b8586bafc774c",
-   "effects": [],
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 5,
+     "no_opportunity_attacks": true
+    }
+   ],
    "options": [],
    "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_partial_clause"
+    "source": "reviewed_partial_clause",
+    "trigger_reading": [
+     {
+      "kind": "missed"
+     }
+    ]
    },
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_round",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -111,7 +123,9 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "insight.tempered-reflexes": {
    "text_sha256": "13dde410c2501bee88a2d6ddc9fa7249908850c537ea47e1402442b4f119d34e",

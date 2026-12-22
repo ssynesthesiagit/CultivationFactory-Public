@@ -5,9 +5,6 @@
       "caps": {
         "smoke trace": "pb"
       }
-    },
-    "TAL_DAEMONIC_CULTIVATION_DEVOUR_ESSENCE": {
-      "block": "devour_essence"
     }
   }
 }

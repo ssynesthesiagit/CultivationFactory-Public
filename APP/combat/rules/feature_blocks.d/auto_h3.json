@@ -1,9 +1,5 @@
 {
   "features": {
-    "tianxia.talent.shield.projected_shield_face_returning_shield_disc#projected_shield_face": {
-      "block": "shield_face",
-      "kind": "projected"
-    },
     "tianxia.talent.shield.foundation_deflections_rescue_arts#moving_rampart": {
       "block": "shield_face",
       "kind": "moving_rampart"

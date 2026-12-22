@@ -22,10 +22,6 @@
    "kind": "hundred_line_weaving",
    "lines": 2
   },
-  "TAL_SOUND_HARMONIC_WEAKNESS": {
-   "block": "sound_structures",
-   "kind": "harmonic_weakness"
-  },
   "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#through_the_wrong_door": {
    "block": "sniper_angles",
    "kind": "through_the_wrong_door"

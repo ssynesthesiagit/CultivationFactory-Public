@@ -167,23 +167,30 @@
    "text_sha256": "29f671e34a919010bd51e150e3fba40d924145fe2ef12fad0f79fb4cb3bfba33",
    "effects": [
     {
-     "type": "cover",
-     "applies_to": "self",
-     "bonus": 2,
-     "distance_ft": 20,
-     "against": "ranged and melee attacks",
-     "expires_on": "START_OF_SELF_NEXT_TURN",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:49"
-    },
-    {
-     "type": "cover",
-     "applies_to": "self",
-     "bonus": 5,
-     "distance_ft": 40,
-     "cost": "martial_focus",
-     "against": "ranged and melee attacks",
-     "expires_on": "START_OF_SELF_NEXT_TURN",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:49"
+     "type": "on_event",
+     "event": "moved",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 2,
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "save_bonus",
+       "applies_to": "self",
+       "flat": 2,
+       "abilities": [
+        "DEX"
+       ],
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "by": "self",
+     "watcher": "self",
+     "own_turn": true,
+     "walked_ft": 20,
+     "limit": "once_per_turn"
     }
    ],
    "activation": {
@@ -367,9 +374,7 @@
     {
      "type": "teleport",
      "applies_to": "self",
-     "distance_ft": "dash_reach",
-     "on": "Dash",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:124"
+     "distance_ft": "dash_reach"
     }
    ],
    "modifier": {
@@ -401,20 +406,36 @@
     ]
    },
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "modifies": "Dash",
     "requirement": null,
     "source": "model_v2",
     "trigger": "When you Dash (Action or Bonus Action)"
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 3
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
    "min_cl": 10,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "self"
+   }
   },
   "tianxia.talent.athletics.speed_boost_focus": {
    "text_sha256": "055f973d7dbf4f1281d8c0648f54f57ac288f5d1cca0f4f44d31bcbbee41c68e",

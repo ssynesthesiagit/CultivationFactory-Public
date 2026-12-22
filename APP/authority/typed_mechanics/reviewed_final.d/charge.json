@@ -668,7 +668,42 @@
   "tianxia.talent.lightning.ozone_reading_arc_primer": {
    "text_sha256": "7f1a8a92a695429a609f31b60f88071814c6fa5e8be4abf14a8d4cbca2af3748",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Arc Primer",
+     "applies_to": "target",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "lightning"
+       ]
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Arc Primer",
+       "applies_to": "target"
+      }
+     ],
+     "on": "enemy",
+     "watcher": "any_creature",
+     "mark": "Arc Primer",
+     "types": [
+      "lightning"
+     ]
+    }
+   ],
    "activation": {
     "economy": "bonus_action",
     "source": "printed_action_type"
@@ -682,7 +717,7 @@
    "target": {
     "text": "a Conductive target"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.lightning.sovereign_thunder_techniques#one_circuit_under_heaven": {
    "text_sha256": "01fd669c7b6dd2bfb689130ec0b9721a7701b0a5ee0ab804b07bc5c2e01018e5",

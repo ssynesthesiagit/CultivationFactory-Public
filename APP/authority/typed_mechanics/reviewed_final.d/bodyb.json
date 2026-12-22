@@ -539,7 +539,46 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+     ],
+     "set": {
+      "activation": {
+       "economy": "reaction",
+       "requirement": null,
+       "source": "printed_action_type",
+       "requires_sight": true,
+       "trigger": "A visible foe makes a melee or ranged weapon attack against you",
+       "trigger_events": [
+        {
+         "kind": "attacked",
+         "melee_only": true
+        },
+        {
+         "kind": "attacked",
+         "ranged_only": true,
+         "where": {
+          "weapon": true
+         }
+        }
+       ],
+       "trigger_qualifiers": {
+        "includes_self": false,
+        "min_move_ft": 0,
+        "movement_measure": null,
+        "once": "round",
+        "reactor_hears": false,
+        "requires_resource": null,
+        "requires_zone_los": null
+       }
+      }
+     }
+    }
+   ]
   },
   "TAL_FLOWING_RIVER_TURNING_GUARD": {
    "effects": [

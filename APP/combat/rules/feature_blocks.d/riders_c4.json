@@ -15,13 +15,6 @@
     "TAL_VOID_COST_DENYING_NEEDLE": {
       "block": "void_cost_deny"
     },
-    "tianxia.talent.void.core_void_nullification#no_purchase_body": {
-      "block": "void_no_purchase",
-      "hit_policy": 1
-    },
-    "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#void_walking_guard": {
-      "block": "void_walking_guard"
-    },
     "tianxia.talent.void.core_void_nullification#return_to_zero": {
       "block": "void_return_to_zero"
     },

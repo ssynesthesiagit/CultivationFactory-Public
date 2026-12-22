@@ -4,18 +4,29 @@
   "insight.radiance-s-blessing": {
    "text_sha256": "68bfb011acddea73d0f776f4146ac84ae5975ae60d55a351c1a9557c582120b8",
    "activation": {
-    "economy": "passive",
-    "trigger": null,
+    "economy": "no_action",
+    "trigger": "At the start of your turn",
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": {
+     "kind": "own_turn_start"
+    }
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "evidence": "regain CP"
+    }
+   ],
    "options": null,
    "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_scene",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -24,7 +35,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true
   }
  }
 }

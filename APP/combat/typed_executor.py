@@ -4062,6 +4062,16 @@ def block_movement(ctx: Context, effect: dict[str, Any]) -> None:
     explicit_disengage = token in (None, 0)
     distance = movement_distance(ctx.engine, ctx.actor.entity_id, ctx.source, ctx.actor.entity_id, distance)
     movement_committed(ctx.engine, ctx.actor.entity_id, ctx.source, ctx.actor.entity_id, distance)
+    if distance > 0 and ctx.engine.state.current_actor_id != ctx.actor.entity_id:
+        # In a Reaction there is no turn to spend the feet in: it moves now.
+        from .granted_movement import step
+        from .paid_relocation import player_controls
+
+        if player_controls(ctx.engine, ctx.actor):
+            step(ctx, {"distance_ft": distance, "no_oa": bool(effect.get("no_opportunity_attacks"))})
+        else:
+            block_reaction_move(ctx, {"distance_ft": distance, "direction": "away"})
+        return
     ctx.actor.movement_remaining_ft += distance
     if token == "speed":
         from .flight import dash
@@ -5717,10 +5727,12 @@ def block_reaction_move(ctx: Context, effect: dict[str, Any]) -> None:
     from .gate2_runtime_models import Position
 
     engine, actor, other = ctx.engine, ctx.actor, ctx.target
+    if other is actor:  # a reaction protecting the reactor is aimed at itself: the attacker is who it moves from
+        other = engine.state.actors.get(ctx.typed.get("triggering_source_id"))
     aim = effect.get("toward_position")
     if aim is not None:
         aim = Position.model_validate(aim)
-    elif other is None or other is actor:
+    elif other is None:
         return
     aim = aim or other.position
     feet = movement_distance_ft(engine, actor, effect.get("distance_ft"), ctx.numbers)

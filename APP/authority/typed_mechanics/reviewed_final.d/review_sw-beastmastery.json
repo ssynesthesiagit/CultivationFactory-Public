@@ -797,47 +797,50 @@
            "dice": {
             "count": 4,
             "sides": 10
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:144"
+           }
           },
           {
            "type": "condition",
            "applies_to": "target",
-           "condition": "prone",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:144"
+           "condition": "prone"
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:144"
+           "applies_to": "target"
           }
          ],
-         "applies_to": "enemies_in_area",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:144"
+         "applies_to": "enemies_in_area"
         }
        ]
       }
      ],
      "duration": "one_minute",
      "follows_owner": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:144",
      "recipient_text": "Enemies starting their turn in the aura make a Strength save"
     },
     {
-     "type": "speed",
+     "type": "if_creature_kind",
      "applies_to": "ally",
-     "flat": 20,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:140",
-     "origin": "model_v2"
+     "kinds": [
+      "beast"
+     ],
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "ally",
+       "flat": 20,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "one_minute",
+       "origin": "model_v2"
+      }
+     ]
     }
    ],
    "activation": {
@@ -865,7 +868,8 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": false
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.beastmastery.court_of_fang_and_rein_martial_domain": {
    "effects": [

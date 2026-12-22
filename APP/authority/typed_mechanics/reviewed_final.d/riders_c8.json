@@ -673,8 +673,16 @@
    "text_sha256": "01bff19e96d512caf39910eed6add6c58d13dd712e455e6560007a6f040707af",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5512"
+     "type": "reaction_move",
+     "applies_to": "self",
+     "direction": "away",
+     "distance_ft": 10
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "duration": "triggering_attack"
     }
    ],
    "options": null,
@@ -683,7 +691,10 @@
     "economy": "reaction",
     "trigger": "A creature you can perceive targets you with an attack, attempts to Grapple you, or enters a space in your Soulwake",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "attacked"
+    }
    },
    "range": null,
    "area": null,
@@ -705,15 +716,17 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.black_current_walker.feature.no_bank_holds_the_river": {
    "text_sha256": "279235967719f4a86f5550865c38501e920a26519bf8fa1da9aa5cb88664959b",
    "effects": [
     {
-     "type": "black_current_undertow",
+     "type": "reaction_move",
      "applies_to": "self",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5559"
+     "direction": "toward",
+     "distance_ft": "half_speed"
     }
    ],
    "options": null,
@@ -722,7 +735,13 @@
     "economy": "reaction",
     "trigger": "A Resonance Marked creature within 60 feet moves at least 15 feet, teleports, or is forcibly moved",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "moved",
+     "range_ft": 60,
+     "min_move_ft": 15,
+     "requires_mark": "Resonance"
+    }
    },
    "range": null,
    "area": null,
@@ -744,7 +763,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.black_current_walker.feature.procession_of_the_black_river": {
    "text_sha256": "bbad2ab790a7da1f143bf20a32fd50d2bf598e2934e25c90d5aae4e8cbbce417",
@@ -1479,12 +1499,7 @@
   },
   "tianxia.tradition.spirit.compass_breaking_hand.feature.no_fixed_compass": {
    "text_sha256": "85f411025effcda3949dd533b15dd83789a8bb7b78b048122440b6598c321edc",
-   "effects": [
-    {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6411"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1506,7 +1521,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.compass_breaking_hand.feature.heaven_has_no_fixed_north": {
    "text_sha256": "edfbc63de1da5ca8ba3a2ab2963c23e659d22c53ff27a6042ad6aa3f26b1b4de",
@@ -2069,8 +2085,12 @@
    "text_sha256": "f23b6ca033bfd68c81bbd18f7c1d367deeac848ceac53e2b610bb7ca1766f8bd",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:33"
+     "type": "disadvantage",
+     "applies_to": "target",
+     "roll_target": {
+      "kind": "attack"
+     },
+     "on": "triggering_attack"
     }
    ],
    "options": null,
@@ -2092,7 +2112,14 @@
     "economy": "reaction",
     "trigger": "A creature you can perceive within 60 feet makes an attack roll.",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "creature_d20",
+     "rolls": [
+      "attack"
+     ],
+     "range_ft": 60
+    }
    },
    "range": null,
    "area": null,
@@ -2114,7 +2141,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.dreamweaver.feature.unreality_bites_back": {
    "text_sha256": "ec4a040bdb12cb53af623b14ad6a4b35bee3fdffc1713577ea2e3cca991fdd01",
@@ -2422,219 +2450,43 @@
    "text_sha256": "775cc8916a161b09705c94ba4c2643f3a0b03a47a6f52599949c4095021abb2b",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4556"
-    }
-   ],
-   "options": [
-    {
-     "label": "Strike the Phrase",
-     "effects": [
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
       {
-       "type": "save",
+       "type": "damage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "cha",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4556",
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 4,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "psychic"
-         ],
-         "ability": "wis",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4556"
-        }
-       ],
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 4,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "psychic"
-         ],
-         "ability": "wis",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4556"
-        },
-        {
-         "roll_target": {
-          "kind": "attack",
-          "preview": {
-           "kind": "attack",
-           "group": "attack"
-          }
-         },
-         "type": "disadvantage",
-         "applies_to": "attacker",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "roll": "triggering_attack",
-         "on": "attack roll",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4556",
-         "origin": "model_options"
-        },
-        {
-         "roll_target": null,
-         "type": "advantage",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "roll": "triggering_save",
-         "on": "saving throw",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4556",
-         "origin": "model_options"
-        }
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "psychic"
        ]
       }
-     ]
-    },
-    {
-     "label": "Record the Lie",
-     "effects": [
+     ],
+     "on_success": [
       {
-       "type": "save",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "cha",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4556",
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 4,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "psychic"
-         ],
-         "ability": "wis",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4556"
-        }
-       ],
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 4,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "psychic"
-         ],
-         "ability": "wis",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4556"
-        },
-        {
-         "roll_target": {
-          "kind": "save",
-          "next": true,
-          "against": [],
-          "abilities": [
-           "CHA"
-          ],
-          "preview": {
-           "kind": "save",
-           "group": "charisma saving throw against you"
-          },
-          "inside": {
-           "saves": [
-            "CHA"
-           ]
-          }
-         },
-         "type": "disadvantage",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "first Charisma saving throw it makes against you when that Entry is relevant",
-         "duration": "special",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4556",
-         "origin": "model_options"
-        }
-       ]
+       "type": "half_damage"
       }
      ]
     }
    ],
+   "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
     "trigger": "A Resonance Marked creature within 60 feet knowingly speaks a direct lie, uses a verbal or spiritual command, activates an audible or named technique, or targets you or an ally with a mental, emotional, memory, dream, or possession effect",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "requires_mark": "Resonance"
+    }
    },
    "range": null,
    "area": null,
@@ -2656,7 +2508,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.echo_scribe.feature.marginal_correction": {
    "text_sha256": "3b8f7aaece559660052704a56814894f382110ca5aaad5075cd69fd13703d2c3",
@@ -3684,18 +3537,9 @@
    "text_sha256": "67db5fd113d87efe0c1e63b5c752da5ce7a0c1984ab51b6ebbbca7e14f364685",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3046",
-     "dice": {
-      "count": 1,
-      "count_formula": null,
-      "sides": 4,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "damage_types": [],
-     "formula": "none",
-     "flat": 0
+     "type": "roll_die",
+     "applies_to": "target",
+     "die": 8
     }
    ],
    "options": null,
@@ -3704,7 +3548,17 @@
     "economy": "reaction",
     "trigger": "A creature you can see within 60 feet makes an attack roll, ability check, saving throw, death saving throw, or Cultivation Check",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "creature_d20",
+     "rolls": [
+      "attack",
+      "save"
+     ],
+     "range_ft": 60,
+     "allies_only": true,
+     "includes_self": true
+    }
    },
    "range": null,
    "area": null,
@@ -3726,7 +3580,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.fate_reader.feature.borrowed_ending": {
    "text_sha256": "3c823aba0e1a347ed8f3a74451410016440c829aa1a4a1b757a7c01ba327cf90",
@@ -3821,8 +3676,27 @@
    "text_sha256": "0725528203bb2ccd81de72c086a38f4471c7c90e48e879b0487aa06aca342b71",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3886"
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.sorrow_burden",
+     "flat": 1,
+     "formula": "none"
+    },
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Resonance",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
     }
    ],
    "options": null,
@@ -3831,7 +3705,11 @@
     "economy": "reaction",
     "trigger": "A meaningful creature within 60 feet becomes Bloodied, Frightened, Charmed, possessed, reduced to 0 Hit Points, dies, or experiences a major emotional break",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "any_drop_to_zero",
+     "range_ft": 60
+    }
    },
    "range": null,
    "area": null,
@@ -3845,7 +3723,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.grief_eater.feature.eat_the_bitter_memory": {
    "text_sha256": "d35da4fff1ed6b6de64a92c93d070777e6b4d492aeb91458ed89bc3d233c2a95",
@@ -4236,18 +4115,69 @@
    "text_sha256": "ed5b7d0ab42a5a7ab66047ade938ae1ef964b9580fea90533cd0c4ab00f6614a",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2230",
+     "type": "menu",
+     "id": "benediction",
+     "name": "Benediction Shape",
+     "label": "Choose one Benediction Shape",
+     "count": 1,
+     "options": [
+      "Restoring Shape",
+      "Warding Shape",
+      "Cleansing Shape",
+      "Reflecting Shape"
+     ],
+     "default": [
+      "Restoring Shape"
+     ]
+    },
+    {
+     "type": "healing",
+     "applies_to": "self",
      "dice": {
       "count": 2,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
+      "sides": 8
      },
-     "damage_types": [],
      "formula": "key_ability_modifier",
-     "flat": 0
+     "option": "Restoring Shape",
+     "menu": "benediction"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "double_pb",
+     "option": "Warding Shape",
+     "menu": "benediction"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "key_ability_modifier",
+     "option": "Warding Shape",
+     "menu": "benediction"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "frightened",
+     "option": "Cleansing Shape",
+     "menu": "benediction"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "charmed",
+     "option": "Cleansing Shape",
+     "menu": "benediction"
+    },
+    {
+     "type": "mark",
+     "mark": "Resonance",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     },
+     "option": "Reflecting Shape",
+     "menu": "benediction"
     }
    ],
    "options": null,
@@ -4256,7 +4186,17 @@
     "economy": "reaction",
     "trigger": "A meaningful hostile creature within 60 feet receives supernatural healing, gains Temporary Hit Points, or succeeds on a save against Charmed, Frightened, possession, curse, spiritual contamination, identity damage, or memory damage because of qualifying radiance",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "healed",
+      "range_ft": 60
+     },
+     {
+      "kind": "temp_hp_gained",
+      "range_ft": 60
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -4281,7 +4221,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.halo_eater.feature.crown_of_borrowed_light": {
    "text_sha256": "2017eb9b599d6f5351ed947de71f6e3b18ed67a855ba52a34d409da733b3f305",
@@ -4461,8 +4402,29 @@
    "text_sha256": "9ab84c20a89f5e59c1041be0a58b36b62cd9565d6d4d25d3901e6882c553a187",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:1392"
+     "type": "state",
+     "name": "crown_opening",
+     "label": "Crown Opening",
+     "applies_to": "self",
+     "duration": {
+      "kind": "scene"
+     }
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "abilities": [
+       "INT",
+       "WIS",
+       "CHA"
+      ]
+     },
+     "duration": {
+      "kind": "scene"
+     }
     }
    ],
    "options": null,
@@ -4493,7 +4455,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.knot_weaver.feature.red_thread_sense": {
    "text_sha256": "254c1a2f7060ce33e89272f42606f6764cd27e33f6746cfc7938b5fe12af8de1",
@@ -4944,8 +4907,12 @@
    "text_sha256": "85be39ba4cd80b40f2441c895fbeaf14faf7112da31d5483deadfe4d51f7b052",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6106"
+     "type": "disadvantage",
+     "applies_to": "target",
+     "roll_target": {
+      "kind": "attack"
+     },
+     "on": "triggering_attack"
     }
    ],
    "options": null,
@@ -4954,7 +4921,10 @@
     "economy": "reaction",
     "trigger": "A creature you can perceive targets you or a creature Near to you with an attack or a single-target hostile technique",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "attacked"
+    }
    },
    "range": null,
    "area": null,
@@ -4976,7 +4946,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.law_of_near_and_far.feature.collapse_the_interval": {
    "text_sha256": "4bd5a6e76a889fe573f9f8f001661d80d1a66842e90ff41bdf8deac2e117db1e",
@@ -7889,17 +7860,42 @@
    "text_sha256": "4e8031b4948f61e72e6f70a85e65a2983eca75a037e337aeb8f3e39520d6b906",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3738"
+     "type": "mark",
+     "mark": "Choreography String",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_removed"
+     }
+    },
+    {
+     "type": "forced_movement",
+     "applies_to": "target",
+     "distance_ft": 5
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "riders_c8"
+    "source": "riders_c8",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "of": [
+        "tianxia.path.spirit_awakening.feature.mind_spike"
+       ]
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self"
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -7913,7 +7909,9 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.tradition.spirit.soulstring_dancer.feature.stolen_rhythm": {
    "text_sha256": "12113a702b848839a64a2b25ebc7a441336d6a764371a2b6c8719aacb87bda69",
@@ -8387,8 +8385,95 @@
    "text_sha256": "da872101febbf338970936f03408f401e0b58e95f1ab793fd2466ae0546c8bad",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:220"
+     "type": "extra_targets",
+     "count": 1,
+     "range_ft": 30,
+     "prefer": "hostile_or_decline",
+     "choice_name": "Break Their Will",
+     "who": "hostile",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_target_next_turn"
+         }
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "halved": true,
+         "duration": {
+          "kind": "until_end_of_target_next_turn"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "menu",
+         "id": "spiritual_pressure",
+         "name": "Spiritual Pressure",
+         "label": "Choose one Spiritual Pressure effect",
+         "count": 1,
+         "options": [
+          "Heavy Soul",
+          "Stilled Intent",
+          "Shaken Purpose",
+          "Repelled Heart"
+         ],
+         "default": [
+          "Heavy Soul"
+         ]
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "on": "walk",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Heavy Soul",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Stilled Intent",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Shaken Purpose",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Repelled Heart",
+         "menu": "spiritual_pressure"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -8398,7 +8483,23 @@
     "trigger": "A meaningful hostile creature within 60 feet is reduced to 0 Hit Points, surrenders, becomes Incapacitated through one of your Spirit Awakening effects, or fails a saving throw against Commanding Voice",
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Commanding Voice"
+    "modifies": "Commanding Voice",
+    "trigger_reading": [
+     {
+      "kind": "any_drop_to_zero",
+      "range_ft": 60
+     },
+     {
+      "kind": "creature_save_failed",
+      "range_ft": 60,
+      "where": {
+       "by": "self",
+       "of": [
+        "tianxia.tradition.spirit.sovereign_will.feature.commanding_voice"
+       ]
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -8420,7 +8521,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.sovereign_will.feature.edict_of_heaven": {
    "text_sha256": "9c84f1d1400bfb86864d2f00535687618f008d7d93665aeddc69c287cec9f1ba",
@@ -9006,8 +9108,10 @@
    "text_sha256": "269ddaf84cdff5e9e8699a8c55da639e4ac02ca804dd5aaa949b1d3579d654d6",
    "effects": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5769"
+     "type": "reaction_move",
+     "applies_to": "self",
+     "direction": "away",
+     "distance_ft": "half_speed"
     }
    ],
    "options": null,
@@ -9016,7 +9120,10 @@
     "economy": "reaction",
     "trigger": "A creature notices you, a ward identifies you, a tracking effect acquires your trail, or an attack targets you",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "attacked"
+    }
    },
    "range": null,
    "area": null,
@@ -9038,16 +9145,12 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.well_of_hours.feature.ripple_of_before": {
    "text_sha256": "349164b4cca5e13fa01c52ab5c406d7437375b85c513594c61d8c9de87dad84f",
-   "effects": [
-    {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5175"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -9076,17 +9179,54 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.well_of_hours.feature.borrowed_second": {
    "text_sha256": "ca8b48ceb6082ec7770ff00e176d8f0c2f0fec0055a8a130a5e377999bb950a4",
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5217"
+     "label": "Step (half Speed, no opportunity attacks)",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": "half_speed",
+       "no_opportunity_attacks": true
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.time_debt",
+       "flat": 1,
+       "formula": "none"
+      }
+     ]
+    },
+    {
+     "label": "Rise and move 10 feet",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "prone"
+      },
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.time_debt",
+       "flat": 1,
+       "formula": "none"
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
@@ -9114,7 +9254,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.well_of_hours.feature.hourglass_mark": {
    "text_sha256": "c59c7fd258cb5e904728fecb5479a18c1cbf556f6a44432f9d7e419f94fd4ffd",

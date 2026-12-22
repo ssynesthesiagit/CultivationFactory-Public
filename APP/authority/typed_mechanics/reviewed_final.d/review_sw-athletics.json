@@ -1733,11 +1733,15 @@
    },
    "effects": [
     {
+     "type": "rider_step",
+     "applies_to": "self",
+     "distance_ft": 15
+    },
+    {
      "type": "condition",
      "applies_to": "self",
      "condition": "prone",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:57"
+     "duration": "special"
     },
     {
      "roll_target": {
@@ -1750,8 +1754,7 @@
      "type": "disadvantage",
      "applies_to": "attacker",
      "roll": "triggering_attack",
-     "on": "the triggering attack roll",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:57"
+     "on": "the triggering attack roll"
     }
    ],
    "cost": [],

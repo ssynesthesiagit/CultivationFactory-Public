@@ -4,10 +4,6 @@
       "block": "shield_breaking_eye",
       "text_sha256": "3198eb26967aafcb6e673a6725910fe37033f3928b2f8f87aba41929615ccff8"
     },
-    "insight.red-execution-discipline": {
-      "block": "red_execution",
-      "text_sha256": "d9fa17dc5cf549395ee14b2b40820eee4c55e0aada5b59ccd4b602d8af28ee95"
-    },
     "insight.resonance-breaker": {
       "block": "music_insights",
       "text_sha256": "e62f47e442efda55743bb29011ed367d720552014d525b7e79427910c55bfd92"

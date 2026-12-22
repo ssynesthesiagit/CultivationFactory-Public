@@ -82,5 +82,6 @@
  {"id": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#twofold_rising", "numbers": [8, 15], "reason": "dice of the base ability Rising Thread, 84_yang.md:31-35"},
  {"id": "tianxia.tradition.spirit.equal_measure_scripture.feature.threefold_recompense", "numbers": [60], "reason": "Martial Strike range, here Mind Spike 60 ft, 06_spirit_awakening.md:70"},
  {"id": "tianxia.tradition.spirit.halo_eater.feature.crown_of_borrowed_light", "numbers": [40], "reason": "20 feet of bright light and another 20 feet of dim light, 03_spirit_awakening_traditions.md:2269"},
- {"id": "tianxia.tradition.spirit.heartbinder.feature.vow_mark", "numbers": [2], "reason": "2 Resonance during combat, 03_spirit_awakening_traditions.md:4705"}
+ {"id": "tianxia.tradition.spirit.heartbinder.feature.vow_mark", "numbers": [2], "reason": "2 Resonance during combat, 03_spirit_awakening_traditions.md:4705"},
+ {"id": "tianxia.tradition.spirit.sovereign_will.feature.break_their_will", "numbers": [10], "reason": "Heavy Soul, one of the Spiritual Pressure effects: Speed reduced by 10 feet, 06_spirit_awakening.md:21"}
 ]

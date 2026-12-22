@@ -11,11 +11,6 @@
    "kind": "orbiting",
    "keeps_compiling": true
   },
-  "tianxia.talent.shield.shield_skate_bonus_action_when_dashing_or_moving_downhill": {
-   "block": "auto55_shield",
-   "kind": "skating",
-   "keeps_compiling": true
-  },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#riding_the_falling_star": {
    "block": "auto55_shield",
    "kind": "falling_star",

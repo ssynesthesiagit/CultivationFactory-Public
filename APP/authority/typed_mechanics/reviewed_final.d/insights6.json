@@ -47,9 +47,34 @@
    "text_sha256": "3d7649ba2b60fcf001d625bf0a25cbd22e911a9865e32e300a6431dd7177399d",
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": {
+     "kind": "creature_save_failed",
+     "where": {
+      "by": "self",
+      "of": [
+       "tianxia.subpath.body.mantis_style.feature.joint_lock"
+      ]
+     }
+    }
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "becomes": 0,
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    },
+    {
+     "type": "disadvantage",
+     "applies_to": "target",
+     "roll_target": {
+      "kind": "concentration"
+     },
+     "on": "Concentration saving throws",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    }
+   ],
    "options": null,
    "modifier": null,
    "range": null,
@@ -62,7 +87,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "insight.null-script-adept": {
    "text_sha256": "010b1dcbcaa7c3710c39f51cce547ea37904571c63fa8abdf9eee49c3aaefe92",
@@ -83,7 +109,69 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.void.core_void_nullification#return_to_zero"
+     ],
+     "set": {
+      "activation": {
+       "economy": "reaction",
+       "trigger": "Reaction within 60 ft, a newly activated temporary buff",
+       "requirement": null,
+       "source": "printed_action_type",
+       "trigger_reading": {
+        "kind": "technique_used",
+        "range_ft": 90
+       }
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.void.sovereign_erasure_arts#cause_emptying_reversal"
+     ],
+     "set": {
+      "activation": {
+       "economy": "reaction",
+       "trigger": "Reaction within 90 ft, a temporary buff, teleport, or cost-reduction",
+       "requirement": null,
+       "source": "printed_action_type",
+       "trigger_reading": {
+        "kind": "technique_used",
+        "range_ft": 120
+       },
+       "trigger_events": [
+        {
+         "kind": "technique_used",
+         "range_ft": 120
+        }
+       ]
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.void.erode_technique_reaction_within_60_ft_when_foe_gains_temp_hp_dr_ac_bonus_speed_bonus_resistance_invisibility_or_cost_reduction_1_cp_stamina"
+     ],
+     "set": {
+      "activation": {
+       "economy": "reaction",
+       "trigger": "within 60 ft when foe gains Temp HP, DR, AC bonus, Speed bonus, Resistance, Invisibility, or cost reduction",
+       "requirement": null,
+       "source": "printed_action_type",
+       "classification": {
+        "kinds": [
+         "temp_hp_gained",
+         "benefit_gained"
+        ],
+        "range_ft": 90
+       }
+      }
+     }
+    }
+   ]
   },
   "insight.one-breath-discipline": {
    "text_sha256": "b02b8db87b0b7d46d48854598a7c23e3e1fcde3ec71ef7ffc41c51da6545aebe",
@@ -154,7 +242,26 @@
     "economy": "passive",
     "source": "reviewed_final"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb",
+       "duration": "special"
+      }
+     ],
+     "by": "self",
+     "watcher": "any_creature",
+     "aspects": [
+      "tianxia.aspect.dreams"
+     ],
+     "limit": "once_per_round"
+    }
+   ],
    "options": null,
    "modifier": null,
    "range": null,
