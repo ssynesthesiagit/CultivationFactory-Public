@@ -1,0 +1,360 @@
+{
+ "mechanics": {
+  "foundation.heaven_tyrant_body_v0_2D.generate_tyrant_form_pulse": {
+   "text_sha256": "3fe8b2e3992fc2d5447b9aa6376176c4ecf6d8778c4329b4bf62650b4e854fd2",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After one of these events resolves while you are conscious: you hit a hostile creature within your reach with a close-range body-bound or martial attack; you take hostile damage from a creature within 10 feet; or you succeed on a Strength or Constitution save/check/contest against hostile forced movement, Prone, Grappled, Restrained, or body-suppression pressure."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.heaven_tyrant_body_v0_2D.tyrant_form_crush": {
+   "text_sha256": "7485958cbcd4a13cece12c4b08830b6abe30c485e5b5d54ccaf533beb8a0b972",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb+key",
+     "inherit_damage_type": true
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After you hit a hostile creature within your reach with a close-range body-bound, unarmed, weapon-body, or martial attack.",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "melee": true
+     }
+    }
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Tyrant Form Pulse"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One hostile creature you hit within reach"
+   },
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.heaven_tyrant_body_v0_2D.imperial_shoulder_gate": {
+   "text_sha256": "5074180e69655440cfc693b200a92ffdb126a83ba41f732d199beae4714803c4",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "2*pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When hostile damage from a creature within 10 feet affects you, or when you fail an eligible Strength or Constitution save/check/contest against hostile forced movement, Prone, Grappled, Restrained, or body-suppression pressure.",
+    "trigger_events": [
+     {
+      "kind": "damaged",
+      "range_ft": 10
+     },
+     {
+      "kind": "save",
+      "save_abilities": [
+       "str",
+       "con"
+      ]
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    },
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "by": "enemy",
+      "by_within_ft": 10
+     }
+    }
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Tyrant Form Pulse"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.heaven_tyrant_body_v0_2D.tyrant_blood_frame": {
+   "text_sha256": "8b5adccba10ddc41863c67dbd73fa13c4552e7a61f57ca5cb9efb13022f5a5c6",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Always active while the Foundation is available."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.heaven_tyrant_body_v0_2D.refined_nine_form_blood": {
+   "text_sha256": "7851556fb0169f134ed5262ea93aa4a2911eb43049560111d491899b2593dd03",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Always active while this Foundation is Refined."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.heaven_tyrant_body_v0_2D.refined_tyrant_momentum": {
+   "text_sha256": "4f174ca7748738478bf9cc1f8fd711dc32c4e638f00fd82620697d72fc84aeda",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you spend Tyrant Form Pulse."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Triggering spend target"
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.heaven_tyrant_body_v0_2D.tyrant_form_crush",
+      "foundation.heaven_tyrant_body_v0_2D.imperial_shoulder_gate",
+      "foundation.heaven_tyrant_body_v0_2D.tyrant_blood_surge"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.heaven_tyrant_body_v0_2D.tyrant_blood_surge": {
+   "text_sha256": "7a5f91a55bc4922aa80d93ed6b2a7d50f95b40dd767423bba23bb3c3a5f57764",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "2*pb+key"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "on": "the next attack",
+     "roll_target": {
+      "kind": "attack",
+      "next": true
+     }
+    }
+   ],
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "target": {
+    "text": "Self"
+   },
+   "area": null,
+   "duration": {
+    "kind": "until_end_of_turn"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Tyrant Form Pulse"
+     }
+    ]
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": "On your turn while you have Tyrant Form Pulse.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "use_limit": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.heaven_tyrant_body_v0_2D.perfected_heaven_tyrant_blood_declaration": {
+   "text_sha256": "be0c1c202286b4575c140571afce97880ab8a04fe6c5b341db079f8324979ab3",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "stance",
+     "name": "Heaven Tyrant Blood",
+     "hit_riders": [
+      {
+       "attack_kinds": [
+        "unarmed",
+        "weapon"
+       ],
+       "melee_only": true,
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "inherit_damage_type": true,
+         "on_hit_bonus": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "on": "saving throws against forced movement, Prone, Grappled, Restrained and body suppression",
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "forced_movement",
+       "prone",
+       "grappled",
+       "restrained",
+       "body_suppression"
+      ],
+      "abilities": []
+     }
+    }
+   ],
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "target": {
+    "text": "Self"
+   },
+   "area": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Once per long rest"
+     }
+    ]
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": "On your turn while this Foundation is Perfected.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "use_limit": "once_per_long_rest",
+   "automation_coverage": "FULL"
+  }
+ }
+}

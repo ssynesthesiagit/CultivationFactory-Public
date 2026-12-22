@@ -76,9 +76,12 @@
     {
      "type": "hold_at_1hp",
      "applies_to": "self",
-     "keep": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:117",
-     "origin": "reviewed"
+     "keep": 1
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "flat": 25
     }
    ],
    "cost": [],
@@ -86,7 +89,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus": {
    "text_sha256": "6ead764b9ee24863e4b45e5348d68957577b092d0e36152dbd83ddea18074a9f",

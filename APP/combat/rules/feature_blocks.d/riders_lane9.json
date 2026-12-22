@@ -26,11 +26,6 @@
     }
    ]
   },
-  "tianxia.talent.equipment.circuit_armor_guard": {
-   "block": "lane9_equipment",
-   "kind": "circuit",
-   "keeps_compiling": true
-  },
   "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#qi_conductive_lacing": {
    "block": "lane9_equipment",
    "kind": "qi_lacing"
@@ -123,21 +118,10 @@
    "kind": "subvert",
    "keeps_compiling": false
   },
-  "tianxia.talent.fate.borrowed_lifespan_talisman_sever_the_red_thread_golden_road_of_fortune": {
-   "block": "lane9_fate",
-   "kind": "borrowed",
-   "keeps_compiling": true
-  },
   "tianxia.talent.fate.words#marked_by_the_ledger": {
    "block": "lane9_fate",
    "kind": "ledger",
    "keeps_compiling": true
-  },
-  "ICE_BASE_CORE_FRACTURE_RESPONSES": {
-   "block": "lane9_ice",
-   "kind": "fracture",
-   "auto66": true,
-   "keeps_compiling": false
   },
   "ICE_BASE_CRYSTALLIZE_PATH": {
    "block": "lane9_ice",
@@ -192,37 +176,14 @@
    "kind": "nascent",
    "keeps_compiling": false
   },
-  "tianxia.talent.hunger.marrow_furnace_pulse_mantle": {
-   "block": "lane9_hunger",
-   "kind": "marrow",
-   "keeps_compiling": false,
-   "reads": [
-    "demon_beast"
-   ]
-  },
-  "tianxia.talent.hunger.bitter_medicine_belly_mantle_1_cp": {
-   "block": "lane9_hunger",
-   "kind": "bitter",
-   "keeps_compiling": true
-  },
   "tianxia.talent.hunger.imperial_banquets_soul_appetite#the_empty_bowl_watches": {
    "block": "lane9_hunger",
    "kind": "empty_bowl",
    "keeps_compiling": true
   },
-  "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#borrowed_tomorrow": {
-   "block": "lane9_karma",
-   "kind": "borrowed",
-   "keeps_compiling": false
-  },
   "tianxia.talent.karma.fate_deferred": {
    "block": "lane9_karma",
    "kind": "deferred",
-   "keeps_compiling": false
-  },
-  "GLASS_BASE_CORE_REFRACTION_RESPONSES": {
-   "block": "lane9_glass",
-   "kind": "refraction",
    "keeps_compiling": false
   },
   "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow": {

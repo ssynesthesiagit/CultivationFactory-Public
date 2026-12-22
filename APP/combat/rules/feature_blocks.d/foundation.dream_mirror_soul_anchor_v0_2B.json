@@ -1,0 +1,52 @@
+{
+ "features": {
+  "foundation.dream_mirror_soul_anchor_v0_2B.true_name_witness": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "True-Name Witness",
+     "rolls": [
+      "save",
+      "check",
+      "attack"
+     ],
+     "who": "self",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "mirror_trace": 1
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.generate_mirror_trace": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "on": [
+    {
+     "event": "missed",
+     "by": "enemy",
+     "on": "self"
+    },
+    {
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "missed",
+     "by": "enemy",
+     "on": "ally",
+     "within_ft": 30,
+     "while": "Dream-Mirror Domain"
+    }
+   ]
+  }
+ }
+}

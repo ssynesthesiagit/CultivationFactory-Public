@@ -16,10 +16,6 @@
       "block": "blacksmith_forge",
       "kind": "field_repair"
     },
-    "tianxia.talent.blacksmith.quench_in_breath_quench": {
-      "block": "blacksmith_forge",
-      "kind": "quench_in_breath"
-    },
     "tianxia.talent.blacksmith.seven_hammer_revision_quench": {
       "block": "blacksmith_forge",
       "kind": "seven_hammer_revision"

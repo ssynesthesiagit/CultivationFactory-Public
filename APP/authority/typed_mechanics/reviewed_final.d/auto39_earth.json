@@ -4,24 +4,67 @@
   "TAL_EARTH_WEIGHT_SEAL_STRIKE": {
    "text_sha256": "e903f70cf7629461b61f6ee41b2dc67a75ac549b29af2cef986805500c3af343",
    "activation": {
-    "economy": "passive",
-    "source": "reviewed_final"
+    "economy": "no_action",
+    "source": "reviewed_final",
+    "trigger": "You hit with Weight-Seeking Clod or a melee attack",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "melee": true
+      }
+     },
+     {
+      "kind": "own_hit",
+      "where": {
+       "of": [
+        "EARTH_BASE_WEIGHT_SEEKING_CLOD"
+       ]
+      }
+     }
+    ]
    },
    "modifier": null,
-   "effects": [
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:56",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true,
+   "options": [
+    {
+     "label": "Speed -5 ft",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -5,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "Disadvantage on next Shove or Grapple",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "its next Shove or Grapple",
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "Athletics"
+        ],
+        "next": true
+       },
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#mule_shoulder_method": {
    "text_sha256": "ddbb1af2d412430f7559d2ae5d0ab3cb909d9635d8614667a1011a32b39eff14",

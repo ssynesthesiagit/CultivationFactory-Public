@@ -1,0 +1,37 @@
+{
+ "features": {
+  "foundation.true_blackblood_physique_v0_2C.generate_blackblood_pressure": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "on": [
+    {
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "self": "bloodied"
+    }
+   ]
+  },
+  "foundation.true_blackblood_physique_v0_2C.blackblood_refusal": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Blackblood Refusal",
+     "abilities": [
+      "CON"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "blackblood_pressure": 1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -2469,55 +2469,48 @@
    "text_sha256": "8485451187855f45d18ec4ed446403ead484abebc3292083e0c2fa4f569fc7a1",
    "effects": [
     {
-     "effects": [
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 8,
+      "sides": 10
+     },
+     "damage_types": [
+      "slashing",
+      "force"
+     ]
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
       {
+       "type": "healing_reduction",
+       "amount": "none",
        "applies_to": "target",
-       "damage_types": [
-        "slashing",
-        "force"
-       ],
-       "dice": {
-        "count": 8,
-        "sides": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:109",
-       "on_hit_bonus": null,
-       "type": "extra_damage"
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
       },
       {
-       "ability": "con",
+       "type": "suppress_regeneration",
+       "name": "Fatal Strike",
        "applies_to": "target",
-       "on_fail": [
-        {
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:109",
-         "type": "healing_reduction",
-         "amount": "none"
-        },
-        {
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "name": "Fatal Strike",
-         "type": "suppress_regeneration"
-        },
-        {
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "type": "reaction_denied"
-        }
-       ],
-       "on_success": [],
-       "type": "save"
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
       }
      ],
-     "type": "sword_fatal_strike"
+     "on_success": []
     }
    ],
    "modifier": null,
@@ -2527,7 +2520,27 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You hit a Bloodied creature bearing your Sword Intent with a Sword attack"
+    "trigger": "You hit a Bloodied creature bearing your Sword Intent with a Sword attack",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "aspects": [
+        "tianxia.aspect.sword"
+       ],
+       "subject": "bloodied"
+      },
+      "requires_mark": "Sword Intent"
+     },
+     {
+      "kind": "own_hit",
+      "where": {
+       "weapon": true,
+       "subject": "bloodied"
+      },
+      "requires_mark": "Sword Intent"
+     }
+    ]
    },
    "cost": [
     [
@@ -2557,7 +2570,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent": {
    "text_sha256": "fa249a57bc0d49ea97a457241c3cf661b9a7736a1f4c7c31769c27dc02295533",

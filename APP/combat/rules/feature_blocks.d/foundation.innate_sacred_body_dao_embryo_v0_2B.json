@@ -1,0 +1,99 @@
+{
+ "features": {
+  "foundation.innate_sacred_body_dao_embryo_v0_2B.generate_origin_bell_tone": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": false,
+   "on": [
+    {
+     "event": "creature_save_succeeded",
+     "on": "self",
+     "by": "enemy",
+     "against": [
+      "forced_movement",
+      "prone",
+      "grappled",
+      "restrained",
+      "body_suppression",
+      "formation",
+      "gravity",
+      "fate",
+      "spatial"
+     ]
+    },
+    {
+     "event": "hit",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "hit",
+     "by": "self",
+     "on": "enemy",
+     "weapon": true,
+     "melee": true
+    }
+   ]
+  },
+  "foundation.innate_sacred_body_dao_embryo_v0_2B.no_beginning_guard": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "No-Beginning Guard",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "abilities": [
+      "STR",
+      "CON"
+     ],
+     "against": [
+      "forced_movement",
+      "prone",
+      "grappled",
+      "restrained",
+      "body_suppression",
+      "formation",
+      "gravity",
+      "fate",
+      "spatial"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb",
+      "pb",
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "origin_bell_tone": 1
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "foundation.innate_sacred_body_dao_embryo_v0_2B.sacred_dao_embryo_frame": {
+   "block": "foundations3_vessel",
+   "abilities": [
+    "STR",
+    "CON"
+   ],
+   "against": [
+    "forced_movement",
+    "prone",
+    "grappled",
+    "restrained",
+    "body_suppression",
+    "formation",
+    "gravity",
+    "fate",
+    "spatial"
+   ],
+   "checks": true
+  }
+ }
+}

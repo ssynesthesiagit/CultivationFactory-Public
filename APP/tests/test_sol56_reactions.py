@@ -100,10 +100,10 @@ def test_bloodletting_on_saved_factory_opportunity_hit(tmp_path, monkeypatch, us
     damage = [e for e in events if e["event_type"] == "DAMAGE_COMMITTED"
               and e["actor_id"] == IDS[0] and IDS[2] in e["target_ids"]]
     necrotic = [e for e in damage if e["payload"].get("damage_type") == "NECROTIC"]
-    # The hit's 1d6 plus, on a failed save, the PB burn at the start of the target's next turn.
+    # The hit's 2d8 (CL 10+) plus, on a failed save, the PB burn at the start of the target's next turn.
     assert len(necrotic) == 2 * int(use)
     if use:
-        assert 1 <= necrotic[0]["payload"]["hp_damage"] <= 6
+        assert 2 <= necrotic[0]["payload"]["hp_damage"] <= 16
         assert necrotic[-1]["payload"]["hp_damage"] == 4
     saves = [e for e in events if e["event_type"] == "SAVE_ROLLED" and e["actor_id"] == IDS[2]]
     assert len(saves) == int(use)

@@ -1,0 +1,53 @@
+{
+ "features": {
+  "foundation.beast_echo_marrow_v0_2A.generate_pack_echo": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "on": [
+    {
+     "event": "own_hit",
+     "by": "self",
+     "scoped": true,
+     "self": "beside_ally"
+    },
+    {
+     "event": "own_hit",
+     "by": "self",
+     "kinds": [
+      "beast",
+      "monstrosity",
+      "spirit beast",
+      "demon beast"
+     ]
+    }
+   ],
+   "scope": {
+    "weapon": true
+   }
+  },
+  "foundation.beast_echo_marrow_v0_2A.beast_sense_witness": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Beast-Sense Witness",
+     "rolls": [
+      "save",
+      "check",
+      "attack"
+     ],
+     "who": "self",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "pack_echo": 1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

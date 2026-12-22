@@ -1,0 +1,105 @@
+{
+ "features": {
+  "foundation.origin_spirit_body_v0_2B.feed_the_living_circuit": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Feed the Living Circuit",
+     "who": "ally",
+     "range_ft": 30,
+     "concentration": true,
+     "op": "bonus",
+     "bonus": [
+      "pb",
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "spirit_source_dew": 1
+      }
+     ],
+     "reaction": true,
+     "then": {
+      "success": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Feed the Living Circuit",
+     "who": "ally",
+     "range_ft": 30,
+     "op": "bonus",
+     "bonus": [
+      "pb",
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "spirit_source_dew": 1
+      }
+     ],
+     "reaction": true,
+     "then": {
+      "success": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     },
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "against": [
+      "frightened",
+      "exhaustion",
+      "cursed"
+     ]
+    }
+   ]
+  },
+  "foundation.origin_spirit_body_v0_2B.generate_spirit_source_dew": {
+   "block": "generate",
+   "resource": "foundation",
+   "on": [
+    {
+     "event": "healed",
+     "by": "self",
+     "on": "other"
+    },
+    {
+     "event": "temp_hp_gained",
+     "by": "self",
+     "on": "other"
+    },
+    {
+     "event": "damage_reduced",
+     "by": "self",
+     "on": "other"
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "ally",
+     "by": "enemy",
+     "within_ft": 30,
+     "while": "Origin-Spirit Returning Field",
+     "against": [
+      "drain",
+      "backlash",
+      "curse",
+      "cursed",
+      "frightened",
+      "exhaustion"
+     ]
+    }
+   ]
+  }
+ }
+}

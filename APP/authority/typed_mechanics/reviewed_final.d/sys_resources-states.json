@@ -1,49 +1,6 @@
 {
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
-  "foundation.star_sovereign_core_imprint_v0_2B.star_sovereign_core_state": {
-   "text_sha256": "0137c18b46f5116d34755cd9bb00ff1c445344bea8828ea99bd012d549356a18",
-   "effects": [
-    {
-     "type": "state",
-     "name": "star_sovereign_core_state",
-     "label": "Star-Sovereign Core State",
-     "applies_to": "self",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     },
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2216"
-    }
-   ],
-   "activation": {
-    "economy": "bonus_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "Spend 1 Old Light + 2 Path resource"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "amount": 1,
-    "concentration": false,
-    "kind": "minutes"
-   },
-   "target": {
-    "text": "Self"
-   }
-  },
   "tianxia.talent.warleader.standards#shieldbrothers": {
    "text_sha256": "7d23921473ec14427f1d473f1e19bbe4a492dc458ab176e9c88f0d8176f93a4b",
    "activation": {
@@ -1644,10 +1601,27 @@
     "trigger": "When a hostile creature fails its saving throw against your Turbulent Field",
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Turbulent Field"
+    "modifies": "Turbulent Field",
+    "trigger_reading": {
+     "kind": "creature_save_failed",
+     "where": {
+      "by": "self",
+      "of": [
+       "TAL_QIWEAVING_TURBULENT_FIELD"
+      ]
+     }
+    }
    },
    "header_economy": false,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
    "use_limit": null,
    "range": null,
    "area": null,
@@ -1657,7 +1631,28 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "formula": "pb+key",
+     "damage_types": [
+      "force"
+     ]
+    },
+    {
+     "type": "ongoing",
+     "condition": "turbulent_backlash",
+     "applies_to": "target",
+     "rule": {
+      "concentration_mode": "DISADVANTAGE",
+      "next": true
+     },
+     "turn_start_effects": [],
+     "duration": "instant",
+     "expires_on": "UNTIL_REMOVED"
+    }
+   ],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1666,7 +1661,8 @@
    "structure_source": "model_v2",
    "text_sha256": "2d8a8aa9ebad28b7280b5bd452173e4fd13240d102915999bb1148dcf42eff8b",
    "modifier": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.qiweaving.quiet_the_flaw_turbulence_reaction_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

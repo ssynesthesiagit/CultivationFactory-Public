@@ -1,0 +1,22 @@
+{
+ "features": {
+  "foundation.furnace_heart_record_v0_2B.generate_furnace_heat": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "on": [
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    },
+    {
+     "event": "damaged",
+     "by": "self",
+     "on": "self",
+     "scoped": true
+    }
+   ]
+  }
+ }
+}

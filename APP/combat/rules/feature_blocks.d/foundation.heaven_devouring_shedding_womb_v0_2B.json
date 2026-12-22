@@ -1,0 +1,38 @@
+{
+ "features": {
+  "foundation.heaven_devouring_shedding_womb_v0_2B.generate_devoured_origin_spark": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": false,
+   "on": [
+    {
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "self",
+     "by": "enemy",
+     "against": [
+      "drain",
+      "origin_theft",
+      "possession",
+      "source_corruption"
+     ]
+    }
+   ]
+  },
+  "foundation.heaven_devouring_shedding_womb_v0_2B.devouring_womb_frame": {
+   "block": "foundations3_vessel",
+   "abilities": [],
+   "against": [
+    "drain",
+    "origin_theft",
+    "possession",
+    "source_corruption"
+   ]
+  }
+ }
+}

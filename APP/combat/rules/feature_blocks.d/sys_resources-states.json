@@ -1,101 +1,5 @@
 {
  "features": {
-  "foundation.heavenly_body_v0_2F.generate_heavenly_integrity": {
-   "block": "generate",
-   "resource": "foundation",
-   "on": [
-    "damaged"
-   ],
-   "max": 1,
-   "per_round": 1,
-   "expires": "end_of_next_turn",
-   "refresh": true
-  },
-  "foundation.star_sovereign_core_imprint_v0_2B.generate_old_light": {
-   "block": "generate",
-   "resource": "foundation",
-   "on": [
-    "star_sovereign_scope"
-   ],
-   "max": 1,
-   "per_round": 1,
-   "expires": "end_of_next_turn",
-   "refresh": true
-  },
-  "foundation.white_crane_cloud_step_v0_2B.generate_crane_breath": {
-   "block": "generate",
-   "resource": "foundation",
-   "on": [
-    "crane_moved",
-    "crane_missed",
-    "crane_saved"
-   ],
-   "max": 1,
-   "per_round": 1,
-   "expires": "end_of_next_turn"
-  },
-  "foundation.glass_heart_meridian_v0_2A.generate_glass_reflection": {
-   "block": "generate",
-   "resource": "foundation",
-   "on": [
-    "glass_scope_spend",
-    "glass_reflection_save"
-   ],
-   "max": 1,
-   "per_round": 1,
-   "expires": "end_of_next_turn",
-   "refresh": true
-  },
-  "foundation.heavenly_body_v0_2F.integrity_rejection": {
-   "block": "heavenly_rejection",
-   "kind": "rejection",
-   "resource": "foundation"
-  },
-  "foundation.heavenly_body_v0_2F.heaven_rejecting_marrow": {
-   "block": "heavenly_rejection",
-   "kind": "marrow",
-   "resource": "foundation"
-  },
-  "foundation.star_sovereign_core_imprint_v0_2B.sovereign_ray": {
-   "block": "foundation_spend",
-   "resource": "foundation",
-   "kind": "sovereign_ray"
-  },
-  "foundation.star_sovereign_core_imprint_v0_2B.omen_witness": {
-   "block": "foundation_spend",
-   "resource": "foundation",
-   "kind": "omen_witness"
-  },
-  "foundation.star_sovereign_core_imprint_v0_2B.omen_core": {
-   "block": "foundation_spend",
-   "resource": "foundation",
-   "kind": "omen_core"
-  },
-  "foundation.heavenly_body_v0_2F.integrity_strike": {
-   "block": "foundation_spend",
-   "resource": "foundation",
-   "kind": "integrity_strike"
-  },
-  "foundation.heavenly_body_v0_2F.orthodox_answering_strike": {
-   "block": "foundation_spend",
-   "resource": "foundation",
-   "kind": "orthodox_answering_strike"
-  },
-  "foundation.heavenly_body_v0_2F.heaven_recognized_vessel": {
-   "block": "foundation_spend",
-   "resource": "foundation",
-   "kind": "heaven_recognized_vessel"
-  },
-  "foundation.white_crane_cloud_step_v0_2B.crane_wing_cut": {
-   "block": "foundation_spend",
-   "resource": "foundation",
-   "kind": "crane_wing_cut"
-  },
-  "foundation.white_crane_cloud_step_v0_2B.refined_wings_remember_ground": {
-   "block": "foundation_spend",
-   "resource": "foundation",
-   "kind": "wings_remember_ground"
-  },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#layered_orders": {
    "block": "warleader_known",
    "talent": "layered_orders"
@@ -244,10 +148,6 @@
      "keeps_compiling": true
     }
    ]
-  },
-  "tianxia.talent.qiweaving.core_unweaving_control#turbulent_backlash": {
-   "block": "qi_turbulence",
-   "kind": "backlash"
   },
   "tianxia.talent.qiweaving.quiet_the_flaw_turbulence_reaction_1_cp": {
    "block": "qi_turbulence",

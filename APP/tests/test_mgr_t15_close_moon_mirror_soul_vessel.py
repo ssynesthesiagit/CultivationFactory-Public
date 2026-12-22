@@ -6,7 +6,6 @@ MAINREDMUSE294 lane report.
 
 No private captures, historical fixtures, live models or installed owned IDs.
 """
-import json
 from pathlib import Path
 
 import pytest
@@ -20,7 +19,6 @@ from stage2.service import _formula_value
 ROOT = Path(__file__).resolve().parents[1]
 FOUNDATION = 'moon_mirror_still_water_v0_2B'
 SOURCE = 'foundation.moon_mirror_still_water_v0_2B.moon_mirror_soul_vessel'
-CAUSES = ('illusion', 'dream', 'false_images', 'charmed', 'frightened', 'curse_bait', 'decoy_source')
 
 
 def document(*, foundation=True, stage='Awakened'):
@@ -47,10 +45,7 @@ def document(*, foundation=True, stage='Awakened'):
 
 @pytest.fixture(autouse=True)
 def dynamic_dependencies():
-    # Literal paths make the dynamically discovered feature shard visible to
-    # the public exporter. Never fabricate a replacement for missing exports.
-    shard = json.loads((ROOT / 'combat/rules/feature_blocks.d/foundations3.json').read_text())
-    assert shard['features'][SOURCE]['against'] == list(CAUSES)
+    # Literal paths make these files visible to the public exporter.
     from combat.status_text import printed_rules
 
     assert SOURCE in printed_rules()

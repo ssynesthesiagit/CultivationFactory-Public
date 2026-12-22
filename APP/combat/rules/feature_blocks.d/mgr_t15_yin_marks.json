@@ -3,9 +3,6 @@
   "features": {
     "TAL_YIN_MARKED_ALLIES": {
       "block": "yin_marked_allies"
-    },
-    "tianxia.talent.yin.preserving_yin_reaction_when_willing_ally_within_30_ft_drops_to_0_hp_2_cp_1_sr_per_ally": {
-      "block": "yin_preserving_yin"
     }
   }
 }

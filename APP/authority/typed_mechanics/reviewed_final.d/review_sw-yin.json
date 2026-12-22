@@ -483,22 +483,14 @@
     {
      "type": "hold_at_1hp",
      "applies_to": "target",
-     "keep": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:51"
+     "keep": 1
     },
     {
-     "type": "damage_modifier",
+     "type": "damage_reduction",
      "applies_to": "target",
-     "flat": 0,
      "formula": "pb",
      "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "damage the target takes",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:51",
-     "origin": "model"
+     "duration": "until_start_of_next_turn"
     },
     {
      "type": "mark",
@@ -506,8 +498,7 @@
      "applies_to": "target",
      "duration": {
       "kind": "until_end_of_your_next_turn"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:51"
+     }
     }
    ],
    "activation": {
@@ -545,7 +536,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "use_limit": "text:once per creature per short rest"
+   "use_limit": "text:once per creature per short rest",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.yin.core_receptive_suppression#incomplete_departure": {
    "text_sha256": "ed7696ec40c8b6d74064eec6a2c92a1924edef1b3a9c7665c4c76ef52af93303",

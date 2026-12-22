@@ -998,7 +998,38 @@
   },
   "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#dawnmark_scripture": {
    "text_sha256": "8e2ef9a28cbeaaf5a4f1374c69812cf3790d90455c860ad4e701abf28564e291",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "effects": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "if_creature_kind",
+       "kinds": [
+        "unclean"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "damage_types": [
+          "radiant"
+         ]
+        }
+       ]
+      }
+     ],
+     "watcher": "marked",
+     "mark": "Dawnmark",
+     "once": "turn"
+    }
+   ],
    "modifier": {
     "effects": [
      {
@@ -1067,7 +1098,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp": {
    "text_sha256": "bcab50cbcd09fe2b4798883d61bab11709876f3f0fd29e2e9446be9e5333c3cb",

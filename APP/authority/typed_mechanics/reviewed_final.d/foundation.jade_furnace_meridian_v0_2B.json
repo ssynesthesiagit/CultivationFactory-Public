@@ -1,0 +1,305 @@
+{
+ "mechanics": {
+  "foundation.jade_furnace_meridian_v0_2B.generate_furnace_heat": {
+   "text_sha256": "5aa9ab93f3ee8f8aa1f86cf9f3820fccf4aceb8ea8e3ffc7637dd07fe345e388",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:434",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After you pay CP for a Foundation-aligned technique, refinement, talisman, formation, medicine, purification, or body-as-cauldron method with final CP cost 1 or higher, and that event resolves."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self resource"
+   }
+  },
+  "foundation.jade_furnace_meridian_v0_2B.furnace_vent_guard": {
+   "text_sha256": "4c35b3f77de4bc1b225ee2673a81377083bfbd07b72882bf5200246fbc194a4f",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb+key"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb",
+     "only_damage_types": [
+      "POISON"
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "the triggering damage, or an eligible Constitution save",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Furnace Heat"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.jade_furnace_meridian_v0_2B.jade_furnace_meridian_frame": {
+   "text_sha256": "5a67264014b82a966fd18c58177bbe4fdb4b9aa60ec729b8ad902f20164fd770",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Always active while the Foundation is available."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.jade_furnace_meridian_v0_2B.refined_clean_residue_circulation": {
+   "text_sha256": "ee34e9e59e403470b674c52f6d8843f7ddd5c805447410472f65a5a1e3a51d47",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you spend Furnace Heat on any base spend."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.jade_furnace_meridian_v0_2B.furnace_vent_guard"
+     ],
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "against": [
+         "poisoned",
+         "poison",
+         "miasma",
+         "furnace_backlash",
+         "contaminated_qi",
+         "technique_residue"
+        ],
+        "abilities": [
+         "CON"
+        ]
+       },
+       "duration": "until_end_of_your_next_turn",
+       "on": "saving throws against poisoned, poison, miasma, furnace_backlash, contaminated_qi, technique_residue"
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.jade_furnace_meridian_v0_2B.refined_jade_furnace_core": {
+   "text_sha256": "68623653a41f52da98ba52c2236dc4bc29e1696b181ea6d294a159d9a222a3bc",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Always active after the Foundation is Refined."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.jade_furnace_meridian_v0_2B.banked_furnace_expenditure": {
+   "text_sha256": "22a0acdc7f6111c1771df5abd297b4046b24aa2b549ad4031f053ea055bff58a",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Before you pay CP for a Foundation-aligned technique, refinement, talisman, formation, medicine, purification, or body-as-cauldron method."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Furnace Heat"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One qualifying CP expenditure"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.jade_furnace_meridian_v0_2B.jade_furnace_release": {
+   "text_sha256": "40dc726c78e1c091214e470033d49ab3b055f41aba5a92d98361bbe4364d34ea",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "feet": null,
+    "kind": "special",
+    "text": "Technique range"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Furnace Heat"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One affected target or value"
+   }
+  },
+  "foundation.jade_furnace_meridian_v0_2B.perfected_jade_furnace_meridian_cycle": {
+   "text_sha256": "c50a2a696d55b0dfc2de5109aa831e68cf4391665d3581d1b9124d121a3cde68",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    }
+   ],
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "target": {
+    "text": "Self"
+   },
+   "area": null,
+   "duration": {
+    "kind": "one_minute"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Once per long rest"
+     }
+    ]
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": "On your turn after the Foundation is Perfected.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "use_limit": "once_per_long_rest",
+   "automation_coverage": "FULL"
+  }
+ }
+}

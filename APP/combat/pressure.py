@@ -1,20 +1,14 @@
-"""Foundation resource triggers and body-pressure save bonuses: Ancient Desolate Sacred Body's Golden Sea Pulse, which Golden Sea Guard and Saint-Body Rebuke spend,
-and Saint-Body Frame's once-per-round bonus against what tries to seize the body.
+"""A Foundation's one-point pool (Severance Edge, Golden Sea Pulse, ...) and body-pressure saves, as data.
 
-Rows in the bundle's typed_passives (combat/rules/feature_blocks.json, compiled by combat/typed_reactions.py compile_blocks);
-a fight saved before they existed has none and replays unchanged.
+Rows in the character's typed_passives (combat/rules/feature_blocks.d, compiled by typed_reactions.compile_blocks):
 
-  generate    gain 1 of ``resource_id`` (up to ``max``, at most ``per_round`` a round) after one of ``on``:
-                damaged        it takes damage from a hostile creature and is still conscious
-                hit_aggressor  its melee hit within 5 feet on a creature that damaged it, moved it or put a condition on it
-                               since the start of its previous turn
-                pressure_save  it made a save with its save_bonus (Saint-Body Frame's "eligible resistance roll")
-              ``expires``: "end_of_next_turn" -- gone at the end of its next turn (a Pulse gained on its own turn lasts
-              through the following one)
+  generate    gain 1 of ``resource_id`` (up to ``max``, at most ``per_round`` a round) after an event that one of the
+              ``on`` lines names (combat/event_filters.py). ``refresh``: gaining it again while held renews its time.
+              ``expires``: "end_of_next_turn" -- gone at the end of the owner's next turn (one gained on its own turn
+              lasts through the following one). ``exclude_own_spend``: not from an ability this pool paid for
   save_bonus  +``bonus`` to a save of ``abilities`` against ``against`` (conditions, or "forced_movement"), once a round
 
-A resource gained by an event is gained after that event has resolved, so it cannot pay for that same event (Golden Sea
-Guard reduces damage as it lands; the Pulse that damage generates comes after).
+What an event gives comes after that event, so it cannot pay for the same event (combat/activation_payments.py).
 """
 
 from __future__ import annotations
@@ -34,52 +28,31 @@ def _clock(engine: Any, actor: Any) -> dict[str, Any]:
     return actor.turn_flags.setdefault(CLOCK, {})
 
 
-def generate(engine: Any, actor: Any, reason: str, *, event: Any = None, require_opt_in: bool = False,
-             trigger_round: int | None = None, trigger_owner_turn: int | None = None) -> bool:
-    """Gain (or, for a row with ``refresh``, renew) the resource; True when it did. ``refresh`` (sys-resources-states 2026-09-29):
-    "if already held, refresh expiration instead of stacking" (Old Light, Heavenly Integrity, Crane Breath, Glass Reflection).
+def generate(engine: Any, actor: Any, row: dict[str, Any], event: dict[str, Any]) -> None:
+    """Gain, or for a ``refresh`` row renew, the pool when the event is one of the row's."""
+    from .event_filters import fits
 
-    ``exclude_own_spend`` rows cannot generate from an activation in which this
-    actor paid the generated resource. The causal payment scope separates nested
-    reactions and other creatures; absent the flag, generation is unchanged.
+    resource = row["resource_id"]
+    entry = _clock(engine, actor).get(resource) or {}
+    if resource not in actor.resources or actor.current_hp <= 0 or (row["per_round"] and entry.get("round") == engine.state.round_number):
+        return
+    held = actor.resources[resource] >= row["max"]
+    if held and not row["refresh"] or not any(line["event"] == event["kind"] and fits(engine, actor, line, event) for line in row["on"]):
+        return
+    if row.get("exclude_own_spend"):
+        from .paid_relocation import current_activation
 
-    ``require_opt_in`` is set by the same-team hostile-damage path: no row opts in
-    there, so a GM pair relation override cannot widen a row's trigger."""
-    if require_opt_in:
-        return False
-    # Deferred completed-event consumers preserve the event's clock even when
-    # settling an end-turn intent has advanced initiative.
-    generation_round = engine.state.round_number if trigger_round is None else int(trigger_round)
-    done = False
-    for row in _rows(engine, actor, "generate"):
-        if reason not in (row.get("on") or []):
-            continue
-        resource = str(row.get("resource_id") or "")
-        if not resource or resource not in actor.resources or not actor.active or actor.current_hp <= 0:
-            continue
-        if row.get("exclude_own_spend"):
-            from .paid_relocation import current_activation
-            activation = current_activation(engine)
-            if (activation is not None and activation.actor_id == actor.entity_id
-                    and dict(activation.payments).get(resource, 0) > 0):
-                continue
-        held = actor.resources.get(resource, 0) >= int(row.get("max") or actor.resource_maximums.get(resource, 1))
-        if held and not row.get("refresh"):
-            continue
-        clock = _clock(engine, actor)
-        entry = clock.get(resource) or {}
-        if int(row.get("per_round") or 0) and entry.get("round") == generation_round and int(entry.get("count") or 0) >= int(row["per_round"]):
-            continue
-        if not held:
-            engine._gain_resource(actor, resource, 1, f"passive:{row['feature_id']}")
-        own_turn = engine.state.current_actor_id == actor.entity_id
-        expiry = ({'expires_after_turn': int(trigger_owner_turn) + 1} if trigger_owner_turn is not None
-                  else {"ends_left": 2 if own_turn else 1}) if row.get("expires") == "end_of_next_turn" else {}
-        clock[resource] = {"round": generation_round,
-                           "count": (int(entry.get("count") or 0) if entry.get("round") == generation_round else 0) + 1,
-                           **expiry}
-        done = True
-    return done
+        activation = current_activation(engine)
+        if activation is not None and activation.actor_id == actor.entity_id and dict(activation.payments).get(resource, 0) > 0:
+            return
+    if not held:
+        engine._gain_resource(actor, resource, 1, f"passive:{row['feature_id']}")
+    schedule_expiry(engine, actor, resource, row["expires"])
+    _clock(engine, actor).setdefault(resource, {})["round"] = engine.state.round_number
+    if not held:
+        from .typed_reactions import on_event
+
+        on_event(engine, {"kind": "pool_gained", "actor": actor, "source_id": row["feature_id"]})
 
 
 def schedule_expiry(engine: Any, actor: Any, resource: str, expires: str | None) -> None:
@@ -120,56 +93,20 @@ def on_turn_ended(engine: Any, actor: Any) -> None:
 
 
 def after_damage(engine: Any, event: Any) -> None:
+    """Publish damage once the whole hit has landed."""
     from .hit_settlement import after_damage as defer_notification
+    from .typed_reactions import on_event
+
     if defer_notification(engine, lambda: after_damage(engine, event)):
         return
-    source = engine.state.actors.get(event.actor_id or "")
-    if int((event.payload or {}).get("hp_damage") or 0) + int((event.payload or {}).get("temporary_hp_absorbed") or 0) <= 0:
+    payload, source = event.payload or {}, engine.state.actors.get(event.actor_id or "")
+    amount = int(payload.get("hp_damage") or 0) + int(payload.get("temporary_hp_absorbed") or 0)
+    if amount <= 0 or source is None:
         return
-    from .relations import ENEMY, relation
-
     for target_id in event.target_ids or ():
-        target = engine.state.actors.get(target_id)
-        if target is None or source is None:
-            continue
-        if source.team_id != target.team_id:
-            # The established trigger for every existing row: different teams are
-            # hostile, independent of relation overrides.
-            generate(engine, target, "damaged", event=event)
-        elif relation(engine, source, target) == ENEMY:
-            # A pair relation override to ENEMY makes same-team damage hostile in the
-            # printed sense (relations.py: callers ask relation(), never compare team
-            # identifiers), but only a row whose provider explicitly opts in generates.
-            # Golden Sea Pulse, Old Light, Crane Breath, Glass Reflection and every
-            # other legacy row keep the different-team rule.
-            generate(engine, target, "damaged", event=event, require_opt_in=True)
-
-
-def _pressed_by(engine: Any, actor: Any, other: Any) -> bool:
-    """Whether ``other`` damaged ``actor``, moved it or put a condition on it since the start of ``actor``'s previous turn."""
-    from .state_events import is_retained_update
-
-    starts = 0
-    for event in reversed(engine.events):
-        if is_retained_update(event.event_type, event.payload or {}):
-            continue
-        if event.event_type == "TURN_STARTED" and event.actor_id == actor.entity_id:
-            starts += 1
-            if starts >= 2:
-                return False
-        if event.actor_id == other.entity_id and actor.entity_id in (event.target_ids or ()) and \
-                event.event_type in ("DAMAGE_COMMITTED", "CONDITION_APPLIED", "MOVEMENT_COMMITTED"):
-            return True
-        if event.event_type == "CONDITION_APPLIED" and (event.payload or {}).get("source_actor_id") == other.entity_id and event.actor_id == actor.entity_id:
-            return True
-    return False
-
-
-def after_hit(engine: Any, actor: Any, target: Any, *, ranged: bool) -> None:
-    if ranged or not _rows(engine, actor, "generate") or engine.grid.distance_ft(actor.position, target.position) > 5:
-        return
-    if any("hit_aggressor" in (row.get("on") or []) for row in _rows(engine, actor, "generate")) and _pressed_by(engine, actor, target):
-        generate(engine, actor, "hit_aggressor")
+        if target_id in engine.state.actors:
+            on_event(engine, {"kind": "damaged", "actor": source, "subject": engine.state.actors[target_id], "amount": amount,
+                              "damage_type": payload.get("damage_type"), "source_id": event.source_definition_id})
 
 
 def save_advantage(engine: Any, actor: Any, ability: str, against: set[str]) -> bool:
@@ -199,7 +136,3 @@ def save_bonus(engine: Any, actor: Any, ability: str, against: set[str]) -> tupl
         clock[key] = engine.state.round_number
         return int(row.get("bonus") or 0), str(row["feature_id"])
     return 0, None
-
-
-def after_pressure_save(engine: Any, actor: Any) -> None:
-    generate(engine, actor, "pressure_save")

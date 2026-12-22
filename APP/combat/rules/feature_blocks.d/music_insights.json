@@ -3,10 +3,6 @@
     "insight.ensemble-leader": {
       "block": "music_insights",
       "text_sha256": "951363b1ee539f9865ccf40567b34a72a4c77f95364e5d5f3bacefa07c163d92"
-    },
-    "insight.legacy-musical-resonance": {
-      "block": "music_insights",
-      "text_sha256": "8ff834fb9a161a45086a758e33f2bcbf3f741d80e29646fbb0b1af741ebb1a34"
     }
   }
 }

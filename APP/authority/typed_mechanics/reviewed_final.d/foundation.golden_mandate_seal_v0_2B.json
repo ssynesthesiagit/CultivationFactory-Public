@@ -1,0 +1,380 @@
+{
+ "mechanics": {
+  "foundation.golden_mandate_seal_v0_2B.generate_edict_seal": {
+   "text_sha256": "f1c5136d5ce8bdec89e94155d76ba1323af1b68fd35411b3ff90033ea5eaf077",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After a hostile creature fails a saving throw against your visible Foundation-aligned command, seal, talisman, formation, karma, fate, protection, or authority technique, or after you maintain perceptible authority through a hostile attempt to silence, shame, frighten, charm, or suppress your command."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.golden_mandate_seal_v0_2B.golden_mandate_vessel": {
+   "text_sha256": "42a047e6cd695ec8f333c2cb3f6059c14c5adfa7aee914ca14d5dde6f96998fe",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Always active while the Foundation is available."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.golden_mandate_seal_v0_2B.refined_edict_bites_deeper": {
+   "text_sha256": "6f80149b2dcf6f3575d90f535bd15035ad6dfd29f767fe85b28c62832afc8162",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you spend Edict Seal."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.golden_mandate_seal_v0_2B.golden_writ_rebuke",
+      "foundation.golden_mandate_seal_v0_2B.golden_seal_bearing",
+      "foundation.golden_mandate_seal_v0_2B.seal_of_final_authority"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.golden_mandate_seal_v0_2B.refined_imperial_writ_meridians": {
+   "text_sha256": "0d14300e76ca53dbf34188b5a91edaa2b4c108e8bcd808b136f19f7bd06527f2",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Refined Foundation active."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.golden_mandate_seal_v0_2B.golden_seal_bearing": {
+   "text_sha256": "81a1684598e647bba38c64474e05e5597b2d752ce6835e7259924522d7ca81c5",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "pb+key"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "saving throws against Frightened, Charmed, hostile command or false authority",
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "frightened",
+       "charmed"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against Frightened, Charmed, hostile command or false authority"
+      }
+     },
+     "duration": "until_start_of_next_turn",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    }
+   ],
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "target": {
+    "text": "Self"
+   },
+   "area": null,
+   "duration": {
+    "kind": "until_start_of_your_next_turn"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Edict Seal"
+     }
+    ]
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "use_limit": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.golden_mandate_seal_v0_2B.perfected_golden_mandate_court": {
+   "text_sha256": "107d0e8686aa2cc775945682306a22a5f8ff72f3702667f90fbd78f7d9941756",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "Golden Mandate Court",
+     "label": "Golden Mandate Court",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [],
+     "inside": [
+      {
+       "id": "golden_mandate_court",
+       "who": "ally",
+       "name": "Golden Mandate Court",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened",
+          "charmed",
+          "command",
+          "false_authority"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       },
+       "reading": "Advantage on saving throws against fear, charm, false authority, compulsion to kneel, and hostile command pressure"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "while": "Golden Mandate Court",
+     "within_ft": 30,
+     "by": "self",
+     "on": "enemy",
+     "scoped": true,
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "while": "Golden Mandate Court",
+     "within_ft": 30,
+     "by": "self",
+     "on": "enemy",
+     "scoped": true,
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true,
+       "damage_types": [
+        "radiant"
+       ]
+      }
+     ]
+    }
+   ],
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "target": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "cost": [],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "use_limit": "once_per_long_rest",
+   "automation_coverage": "FULL"
+  },
+  "foundation.golden_mandate_seal_v0_2B.golden_writ_rebuke": {
+   "text_sha256": "796424000c94343128e5eea8f0d90ef3b1c5ef15c4a19ad435de15a25b55c59b",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb+key",
+     "inherit_damage_type": true,
+     "damage_types": [
+      "radiant",
+      "force",
+      "psychic"
+     ]
+    },
+    {
+     "type": "deny_reactions_against",
+     "applies_to": "target",
+     "expires_on": "START_OF_TARGET_NEXT_TURN"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After you hit a hostile creature or it fails a save against your Foundation-aligned command, seal, talisman, formation, karma, fate, protection, or authority technique.",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "scoped": true
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self",
+       "scoped": true
+      }
+     }
+    ]
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Edict Seal"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One hostile creature affected by the triggering technique"
+   },
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.golden_mandate_seal_v0_2B.seal_of_final_authority": {
+   "text_sha256": "25476f3607e9038be116b8c83da223520106294a5d5beed494e32425c3b9b5ca",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A hostile creature you can perceive succeeds on a saving throw against your visible Foundation-aligned command, seal, talisman, formation, karma, fate, protection, or authority technique."
+   },
+   "range": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Edict Seal"
+     }
+    ]
+   ],
+   "use_limit": "text:requires perceptible authority.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One triggering hostile creature"
+   }
+  }
+ }
+}

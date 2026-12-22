@@ -1,0 +1,96 @@
+{
+ "features": {
+  "foundation.mud_lotus_dantian_v0_2A.humble_medicine_witness": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Humble Medicine Witness",
+     "against": [
+      "poison",
+      "poisoned",
+      "disease",
+      "diseased",
+      "rot",
+      "polluted_water",
+      "sickness_exhaustion",
+      "terrain_contamination",
+      "failed_medicine_backlash"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "lotus_dew": 1
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.mud_lotus_dantian_v0_2A.generate_lotus_dew": {
+   "block": "generate",
+   "resource": "foundation",
+   "on": [
+    {
+     "event": "healed",
+     "on": "team",
+     "within_ft": 30,
+     "scoped": true
+    },
+    {
+     "event": "temp_hp_gained",
+     "on": "team",
+     "within_ft": 30,
+     "scoped": true
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "team",
+     "within_ft": 30,
+     "against": [
+      "poison",
+      "poisoned",
+      "disease",
+      "diseased",
+      "rot",
+      "polluted_water",
+      "sickness_exhaustion",
+      "terrain_contamination",
+      "failed_medicine_backlash"
+     ]
+    },
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    }
+   ]
+  },
+  "foundation.mud_lotus_dantian_v0_2A.mud_lotus_reserve": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [
+      "CON",
+      "WIS"
+     ],
+     "against": [
+      "poison",
+      "poisoned",
+      "disease",
+      "diseased",
+      "rot",
+      "polluted_water",
+      "sickness_exhaustion",
+      "terrain_contamination",
+      "failed_medicine_backlash",
+      "humble_origin_shame",
+      "low_status_shame"
+     ]
+    }
+   ]
+  }
+ }
+}

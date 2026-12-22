@@ -1,0 +1,52 @@
+{
+ "features": {
+  "foundation.jade_furnace_meridian_v0_2B.generate_furnace_heat": {
+   "block": "generate",
+   "resource": "foundation",
+   "on": [
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    }
+   ]
+  },
+  "foundation.jade_furnace_meridian_v0_2B.furnace_vent_guard": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Furnace Vent Guard",
+     "abilities": [
+      "CON"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb",
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "furnace_heat": 1
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "foundation.jade_furnace_meridian_v0_2B.jade_furnace_meridian_frame": {
+   "block": "foundations3_vessel",
+   "abilities": [
+    "CON"
+   ],
+   "against": [
+    "poisoned",
+    "poison",
+    "miasma",
+    "furnace_backlash",
+    "contaminated_qi",
+    "technique_residue"
+   ]
+  }
+ }
+}

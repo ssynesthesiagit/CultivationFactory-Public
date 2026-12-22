@@ -98,7 +98,7 @@ def _authority_mechanics():
     (LOCK, "pb+key", 2 + 4),
 ])
 def test_ancient_desolate_rows_add_the_path_key_ability_not_constitution(mechanic, formula, expected):
-    [effect] = _authority_mechanics()[mechanic]["effects"]
+    effect, *_ = _authority_mechanics()[mechanic]["effects"]
     assert effect["formula"] == formula
     assert static_bonus(effect, {"pb": 2, "key_mod": 4, "con_mod": -1}) == expected
 

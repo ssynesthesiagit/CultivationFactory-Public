@@ -61,7 +61,7 @@ def recovery(engine, event_type: str, kwargs: dict) -> None:
             if subject is None or not subject.active:
                 continue
             engine._yang_recovery_event = {"kind": kind, "subject": target_id}
-            typed_reactions.on_creature_event(engine, subject, kind)
+            typed_reactions.on_creature_event(engine, subject, kind, by=engine.state.actors.get(kwargs.get("actor_id")))
     finally:
         engine._yang_recovery_event = prior
 

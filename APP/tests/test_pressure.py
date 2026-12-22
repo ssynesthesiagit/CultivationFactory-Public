@@ -59,7 +59,8 @@ def test_generation_spend_exclusion_uses_only_its_own_activation(exclude_own_spe
     engine, _bundle = _engine()
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     row = next(r for r in engine.typed_passive_rows[ME] if r['block'] == 'generate')
-    row.update(on=['test_support'], exclude_own_spend=exclude_own_spend)
+    row.update(on=[{'event': 'test_support'}], exclude_own_spend=exclude_own_spend)
+    support = {'kind': 'test_support', 'actor': me, 'subject': me}
     payer = foe if scope == 'other_actor' else me
     payer.resources[PULSE] = 1
     payer.resource_maximums[PULSE] = 1
@@ -67,10 +68,9 @@ def test_generation_spend_exclusion_uses_only_its_own_activation(exclude_own_spe
         engine._spend_resource(payer, PULSE, 1, 'test:paid_support')
         if scope == 'nested':
             with activation(engine, me, 'test:independent_support'):
-                generated = pressure.generate(engine, me, 'test_support')
+                pressure.generate(engine, me, row, support)
         else:
-            generated = pressure.generate(engine, me, 'test_support')
-        assert generated is expected
+            pressure.generate(engine, me, row, support)
         assert me.resources[PULSE] == int(expected)
 
 

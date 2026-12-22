@@ -3659,7 +3659,7 @@ class Gate2Engine:
         target.current_hp = min(target.maximum_hp, before + amount)
         if notify_healed and target.current_hp > before:
             from .typed_reactions import on_creature_event
-            on_creature_event(self, target, "healed")
+            on_creature_event(self, target, "healed", by=self.state.actors.get(source_actor_id), source_id=source_id)
         self._append_event("HEALING_APPLIED", source_id, actor_id=source_actor_id, target_ids=(target.entity_id,),
                            payload={"offered": amount, "before": before, "after": target.current_hp})
         return target.current_hp - before
@@ -3828,6 +3828,8 @@ class Gate2Engine:
         elif action.economy==EconomyKind.REACTION:
             if not actor.reaction_available:raise ValueError("reaction unavailable")
             actor.reaction_available=False
+        elif action.parameters.get("once_a_turn"):
+            actor.turn_flags[action.parameters["blocked_by_turn_flag"]]=True
 
     def _set_life_state(self, target: ActorState, state: str | None, source_id: str, *, initial_damage_excess: int | None = None) -> None:
         """Evented lifecycle seam; no healing or refunded economy is implied."""

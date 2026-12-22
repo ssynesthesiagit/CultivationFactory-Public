@@ -1,8 +1,0 @@
-{
-  "features": {
-    "tianxia.talent.sword.sovereign_sword_arts#fatal_strike": {
-      "block": "sword_second_pass",
-      "optional": true
-    }
-  }
-}

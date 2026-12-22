@@ -151,14 +151,6 @@
    "block": "sabers_rider",
    "kind": "short_saber_infighting"
   },
-  "tianxia.talent.blood.bloodletting_strike_thread_augment": {
-   "block": "blood_rider",
-   "kind": "bloodletting_strike"
-  },
-  "tianxia.talent.blood.crimson_feast_thread": {
-   "block": "blood_rider",
-   "kind": "crimson_feast"
-  },
   "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile": {
    "block": "bloodless_devouring",
    "a2_packets": true,

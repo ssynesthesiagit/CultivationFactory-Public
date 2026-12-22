@@ -1,0 +1,25 @@
+{
+ "features": {
+  "foundation.seven_star_sword_heart_v0_2B.generate_star_intent": {
+   "block": "generate",
+   "resource": "foundation",
+   "on": [
+    {
+     "event": "own_hit",
+     "by": "self",
+     "subject": "marked"
+    },
+    {
+     "event": "missed",
+     "by": "self",
+     "subject": "marked"
+    },
+    {
+     "event": "creature_save_succeeded",
+     "by": "self",
+     "subject": "marked"
+    }
+   ]
+  }
+ }
+}

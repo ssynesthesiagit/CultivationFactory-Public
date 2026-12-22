@@ -46,6 +46,8 @@ def _risk(ctx, effects, *, self_only=False, saving_throw=False):
         if cl < int(row.get('min_cl') or 0) or (row.get('max_cl') is not None and cl > int(row['max_cl'])):
             continue
         kind = row.get('type')
+        if kind == 'on_event':  # answers a later event; the button itself does nothing with it
+            continue
         own = self_only or row.get('applies_to') == 'self'
         # Match execution's transient parent permission without mutating the
         # caller or leaking an inclusive container's scope into its siblings.

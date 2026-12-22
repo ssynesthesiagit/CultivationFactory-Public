@@ -61,7 +61,7 @@ def _printed_cp(entry_text):
     amounts = []
     for sentence in re.split(r"(?<=[.!?])\s+", " ".join(entry_text.split())):
         if re.search(r"\b(spend|spends|spent|spending|cost|costs|pay|pays)\b", sentence, re.IGNORECASE):
-            amounts += [int(value) for value in re.findall(r"(\d+)\s*CP\b", sentence)]
+            amounts += [int(value) for value in re.findall(r"(\d+)\s*(?:CP|Path resource)\b", sentence)]
     return sorted(amounts)
 
 

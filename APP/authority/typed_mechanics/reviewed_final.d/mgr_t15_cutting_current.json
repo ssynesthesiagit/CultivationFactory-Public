@@ -7,12 +7,42 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed"
+    "source": "printed",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "aspects": [
+       "tianxia.aspect.water"
+      ]
+     }
+    }
    },
    "modifier": null,
    "effects": [
     {
-     "type": "water_second_pass_owned"
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "dice_by_cl": [
+      [
+       1,
+       10,
+       1,
+       8
+      ],
+      [
+       11,
+       40,
+       2,
+       8
+      ]
+     ],
+     "damage_types": [
+      "slashing"
+     ]
     }
    ],
    "cost": [],
@@ -21,7 +51,9 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "free": true,
+   "use_limit": null
   }
  }
 }

@@ -1,8 +1,0 @@
-{
- "features": {
-  "tianxia.talent.water.living_current_water_pressure#water_shield": {
-   "block": "water_defenses",
-   "kind": "shield"
-  }
- }
-}

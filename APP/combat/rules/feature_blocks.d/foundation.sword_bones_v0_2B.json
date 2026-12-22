@@ -1,0 +1,41 @@
+{
+ "features": {
+  "foundation.sword_bones_v0_2B.generate_severance_edge": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "own_hit",
+     "by": "self",
+     "scoped": true
+    }
+   ]
+  },
+  "foundation.sword_bones_v0_2B.severing_clarity": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Severing Clarity",
+     "against": [
+      "disarmed",
+      "restrained",
+      "prone"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "severance_edge": 1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,461 @@
+{
+ "mechanics": {
+  "foundation.mud_lotus_dantian_v0_2A.refined_lotus_recovery": {
+   "text_sha256": "65a8f8d1274161bd6a6e15065490bfa03906f56b76069f55fec45ab7631f7943",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You have chosen or unlocked the Lotus Recovery refined expression and spend Lotus Dew on a qualifying recovery use.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "Base spend target"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.mud_lotus_dantian_v0_2A.mud_lotus_guard",
+      "foundation.mud_lotus_dantian_v0_2A.lotus_root_recovery",
+      "foundation.mud_lotus_dantian_v0_2A.humble_medicine_witness"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.mud_lotus_dantian_v0_2A.humble_medicine_witness": {
+   "text_sha256": "150b3478c0ad07832c850a93ec9cc7d5cfeeedf8fc6c4b7b962804b34dcf8f32",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2653",
+     "flat": 1,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "spend_resource"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2653",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "origin": "model_v2",
+     "roll_target": null,
+     "type": "attack_modifier"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You roll a qualifying Fixed Mud Lotus Scope check or saving throw"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Lotus Dew"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.mud_lotus_dantian_v0_2A.refined_pond_shelter_aura": {
+   "text_sha256": "27fb3a5c3d8fea75f0416158917abe70283f84fbf375bb9f287792ede2dc5488",
+   "automation_coverage": "RIDERS_ONLY",
+   "effects": [],
+   "activation": {
+    "economy": "special",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You conduct shared food, medicine, treatment, or living-water rest with willing creatures."
+   },
+   "range": {
+    "feet": null,
+    "kind": "special",
+    "text": "Short rest group"
+   },
+   "cost": [],
+   "use_limit": "once_per_short_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Up to PB willing creatures who rest with you"
+   }
+  },
+  "foundation.mud_lotus_dantian_v0_2A.refined_muddy_filter_dantian": {
+   "text_sha256": "4cf02857d942d7da25ffb4b1baa9ef3f60137b90ba98b836ad8551a89e6cd50a",
+   "automation_coverage": "RIDERS_ONLY",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "when a Poison, Disease, Hunger, Alchemy, Medicine, Impurity, Pill Impurity, Poisoned, or Disease consequence would affect you"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.mud_lotus_dantian_v0_2A.lotus_recovery_field": {
+   "text_sha256": "3730167e058458358c18f21376de875365a11aa5aeb10506ada46704ae8658ce",
+   "automation_coverage": "FULL",
+   "effects": [
+    {
+     "type": "state",
+     "name": "Lotus Recovery Field",
+     "label": "Lotus Recovery Field",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [],
+     "inside": [
+      {
+       "id": "lotus_recovery_field",
+       "who": "ally",
+       "name": "Lotus Recovery Field",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "poison",
+          "poisoned",
+          "damage:poison",
+          "disease",
+          "diseased",
+          "rot",
+          "sickness_exhaustion",
+          "polluted_water",
+          "terrain_contamination"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       },
+       "reading": "Advantage on saving throws against poison, disease, exhaustion from sickness, rot, polluted water, and terrain-based contamination"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "while": "Lotus Recovery Field",
+     "on": "ally",
+     "within_ft": 20,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "temp_hp_gained",
+     "while": "Lotus Recovery Field",
+     "on": "ally",
+     "within_ft": 20,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_succeeded",
+     "while": "Lotus Recovery Field",
+     "on": "ally",
+     "within_ft": 20,
+     "limit": "once_per_round",
+     "against": [
+      "poison",
+      "poisoned",
+      "damage:poison",
+      "disease",
+      "diseased",
+      "rot"
+     ],
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Spend 2 CP to create the Lotus Recovery Field"
+   },
+   "range": {
+    "emanation_ft": 20,
+    "feet": 0,
+    "kind": "self"
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null
+  },
+  "foundation.mud_lotus_dantian_v0_2A.lotus_root_recovery": {
+   "text_sha256": "2270079d338724a4558ac2c86495dff5c9bba2eb9e73eab3a3c4e02e498315b3",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": "You spend Lotus Dew to support a willing creature through living-water, medicine, or humble recovery.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "target": {
+    "text": "Self or one willing creature"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Lotus Dew"
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "formula": "pb+key"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "target",
+     "duration": "until_start_of_your_next_turn",
+     "on": "the next saving throw against poison, disease, rot, polluted water, sickness-exhaustion, failed medicine backlash, or terrain contamination",
+     "roll_target": {
+      "kind": "save",
+      "next": true,
+      "abilities": [],
+      "against": [
+       "poison",
+       "poisoned",
+       "disease",
+       "diseased",
+       "rot",
+       "polluted_water",
+       "sickness_exhaustion",
+       "terrain_contamination",
+       "failed_medicine_backlash"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "the next saving throw against poison, disease, rot, polluted water, sickness-exhaustion, failed medicine backlash, or terrain contamination"
+      }
+     }
+    }
+   ],
+   "coverage": "FULL",
+   "modifier": null,
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.mud_lotus_dantian_v0_2A.generate_lotus_dew": {
+   "text_sha256": "2efd2f4759179f1dbe236bb07bc3107ae6caac801ccdbeadd06eab90c553b6b2",
+   "effects": [],
+   "coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You are conscious, have no Lotus Dew, and a real qualifying recovery, treatment, living-water, or contamination-resistance event resolves."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self, one ally, or qualifying scene event"
+   }
+  },
+  "foundation.mud_lotus_dantian_v0_2A.mud_lotus_reserve": {
+   "text_sha256": "165bd4dcdc2cde07d6050bd8d54e0eeda38a979a82278e9a1ad89752cfbe31d6",
+   "effects": [],
+   "coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Always active while this Foundation is installed."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "text:always active; no resource generated by this row.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.mud_lotus_dantian_v0_2A.mud_lotus_guard": {
+   "text_sha256": "16f6af709fdf23093cf3a7ec30bcc8077d2ed443e4e0fc79877f0eb198b28679",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "target",
+     "formula": "pb+key"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "target",
+     "formula": "pb",
+     "only_damage_types": [
+      "POISON",
+      "NECROTIC"
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "range_ft": 30,
+     "includes_self": true,
+     "damage_types": [
+      "poison",
+      "acid",
+      "necrotic"
+     ]
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Lotus Dew"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

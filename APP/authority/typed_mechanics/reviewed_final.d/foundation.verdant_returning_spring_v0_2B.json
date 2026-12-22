@@ -1,0 +1,358 @@
+{
+ "mechanics": {
+  "foundation.verdant_returning_spring_v0_2B.spring_renewal_pulse": {
+   "text_sha256": "f3b73f2548ee123f39fca127629a7876e9065bc3f011802aabc508f34071133b",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "formula": "pb+key"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": true,
+      "against": [
+       "damage:poison",
+       "damage:necrotic",
+       "poisoned"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "the next saving throw it makes against poison, disease, rot, withering, anti-healing pressure, or spiritual depletion"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "target",
+     "on": "the next saving throw it makes against poison, disease, rot, withering, anti-healing pressure, or spiritual depletion",
+     "duration": "until_start_of_next_turn",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You take a Bonus Action on your turn while Spring Dew is available."
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Spring Dew"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self or one willing creature within 30 feet"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.verdant_returning_spring_v0_2B.refined_moonspring_root": {
+   "text_sha256": "0fced5b736ea53cff9a69ef7ecc212b5495ba12e8e5eed4bedcb83f615d0bf56",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "This rider is active while the Foundation is Refined."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.verdant_returning_spring_v0_2B.returning_spring_guard"
+     ],
+     "set": {
+      "activation": {
+       "economy": "reaction",
+       "requirement": null,
+       "source": "printed_action_type",
+       "trigger": "You or an ally within 60 feet takes hostile damage.",
+       "trigger_reading": {
+        "kind": "ally_damaged",
+        "range_ft": 60,
+        "includes_self": true
+       },
+       "requires_sight_of_subject": true
+      },
+      "range": {
+       "kind": "feet",
+       "feet": 60
+      }
+     }
+    }
+   ]
+  },
+  "foundation.verdant_returning_spring_v0_2B.returning_spring_guard": {
+   "text_sha256": "6ee567076028220f7e7bc56f42d8cc32785ffd476cc88e97d54fca3ff681892c",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You or an ally within 30 feet takes hostile damage.",
+    "classification": {
+     "kinds": [
+      "ally_damaged"
+     ],
+     "includes_self": true
+    },
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "range_ft": 30,
+     "includes_self": true
+    }
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Spring Dew"
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb+key"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb",
+     "only_damage_types": [
+      "poison",
+      "necrotic"
+     ]
+    }
+   ],
+   "automation_coverage": "FULL"
+  },
+  "foundation.verdant_returning_spring_v0_2B.verdant_mercy_bloom": {
+   "text_sha256": "4a15418fca05324a90c5a563f505a4d1a2bed1b30b106638ec81dd3ae25b9171",
+   "effects": [
+    {
+     "type": "healing",
+     "applies_to": "target",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You restore Hit Points to a creature other than yourself.",
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "healed",
+     "where": {
+      "by": "self",
+      "on": "other"
+     }
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Spring Dew"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.verdant_returning_spring_v0_2B.refined_dew_returns_outward": {
+   "text_sha256": "9180c8abcc697c0032fdba5fa0386829f6e466ba315fb9c593b67c9f8bfcedb0",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.verdant_returning_spring_v0_2B.returning_spring_guard",
+      "foundation.verdant_returning_spring_v0_2B.verdant_mercy_bloom",
+      "foundation.verdant_returning_spring_v0_2B.spring_renewal_pulse"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.verdant_returning_spring_v0_2B.perfected_returning_spring_grove": {
+   "text_sha256": "09b318a6b885022cea44120383641b097c277433df71f89498c4e2012c59f9c9",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "Returning-Spring Grove",
+     "label": "Returning-Spring Grove",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [],
+     "inside": [
+      {
+       "id": "returning_spring_grove",
+       "who": "ally",
+       "name": "Returning-Spring Grove",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "damage:poison",
+          "poisoned",
+          "poison",
+          "disease",
+          "diseased",
+          "rot",
+          "withering",
+          "anti_healing",
+          "spiritual_depletion"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       },
+       "reading": "Advantage on saving throws against poison, disease, rot, withering, anti-healing pressure, and spiritual depletion"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.verdant_returning_spring_v0_2B.spring_renewal_pulse",
+      "foundation.verdant_returning_spring_v0_2B.verdant_mercy_bloom"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "Returning-Spring Grove"
+       ],
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "foundation.verdant_returning_spring_v0_2B.returning_spring_guard"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "Returning-Spring Grove"
+       ],
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "ally",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

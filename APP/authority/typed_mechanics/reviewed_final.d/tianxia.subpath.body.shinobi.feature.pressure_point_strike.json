@@ -3,7 +3,144 @@
  "mechanics": {
   "tianxia.subpath.body.shinobi.feature.pressure_point_strike": {
    "text_sha256": "da44f823814d6d14f7326baad07ab83f2855953e1dbf0ee8d173f30d03137c13",
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "scope": "named",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "when": "hit",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "You hit with an unarmed strike",
+    "effects": [],
+    "cost": [
+     [
+      {
+       "resource": "stamina",
+       "amount": 1
+      }
+     ]
+    ],
+    "options": [
+     {
+      "label": "No Reactions",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "reaction_denied",
+          "duration": "until_start_of_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "reaction_denied",
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Speed -10 ft",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "duration": "until_start_of_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "reaction_denied",
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Disadvantage on next attack",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "attack",
+           "next": true
+          },
+          "duration": "until_start_of_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "reaction_denied",
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Disadvantage on next Concentration save",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "concentration",
+           "next": true
+          },
+          "duration": "until_start_of_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "reaction_denied",
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
    "effects": [],
    "activation": {
     "economy": "passive",

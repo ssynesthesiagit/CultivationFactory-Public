@@ -1,0 +1,252 @@
+{
+ "mechanics": {
+  "foundation.karma_knot_root_v0_2B.ledger_witness": {
+   "text_sha256": "aa03833561a74f544e30f793b912211a366e0299b357980ee3503e003bc1744e",
+   "effects": [],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1613",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "origin": "model_v2",
+      "roll_target": {
+       "kind": "save"
+      },
+      "type": "attack_modifier"
+     },
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1613",
+      "flat": 1,
+      "formula": "none",
+      "on": "",
+      "origin": "model_v2",
+      "type": "spend_resource"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "roll must be inside Fixed Karma Knot Scope",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_save",
+    "source": "model_v2",
+    "targets": [],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Spend 1 Karmic Due after rolling but before the outcome"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Karmic Due"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.karma_knot_root_v0_2B.red_cord_guard": {
+   "text_sha256": "a8c8e43f0e157a0b94c98211faa607d5be39e0f57f52be85c0c43a2cee9f53ea",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you take damage",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
+   },
+   "range": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Karmic Due"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.karma_knot_root_v0_2B.knot_judgment": {
+   "text_sha256": "fa01bfb075caf6cc6b4320f1e01705e3bd243f822437e189635cf17744544562",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "inherit_damage_type": true
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "After one hit or one damaging technique effect resolves.",
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self"
+      }
+     }
+    ]
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Karmic Due"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.karma_knot_root_v0_2B.refined_debt_answer_judgment": {
+   "text_sha256": "bfe19255517a8451606ec0d75b7d7b93bae0c5f2e16df78e3c6e495579eb1299",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.karma_knot_root_v0_2B.knot_judgment"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.karma_knot_root_v0_2B.refined_guardian_knot": {
+   "text_sha256": "89070c646e7882bfbcbc6d73cc7c3796a32b5a36fa6b421a06a8072164fd34bd",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.karma_knot_root_v0_2B.red_cord_guard"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.karma_knot_root_v0_2B.perfected_court_of_consequence": {
+   "text_sha256": "aa58c5399c91ae2b50ca7af9ffbdbd0cea07a0d8e70e1149e707f4c46e55cb2a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.karma_knot_root_v0_2B.knot_judgment",
+      "foundation.karma_knot_root_v0_2B.red_cord_guard"
+     ],
+     "plus": "pb"
+    }
+   ]
+  }
+ }
+}

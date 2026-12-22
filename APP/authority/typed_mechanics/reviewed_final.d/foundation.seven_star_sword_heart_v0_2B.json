@@ -1,0 +1,257 @@
+{
+ "mechanics": {
+  "foundation.seven_star_sword_heart_v0_2B.perfected_seven_star_sword_court": {
+   "text_sha256": "ac2741d988b6fa5c34f8f44552e8b9cf91b9390a00f3532d76c4a0f5a769ada0",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "Seven-Star Sword Court",
+     "label": "Seven-Star Sword Court",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "while": "Seven-Star Sword Court",
+     "by": "self",
+     "on": "enemy",
+     "subject": "marked",
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Once per long rest as a Bonus Action, you establish a Seven-Star Sword Court for 1 minute."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Once per long rest"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": {
+    "text": "Self and your Marked Star"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.seven_star_sword_heart_v0_2B.seven_star_correction": {
+   "text_sha256": "5312eb4b8ceacf7c35b40bc556ac6fa1a515942c468e561a5fcc161588ceba3e",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You miss your Marked Star with a qualifying attack roll from an attack or Foundation-aligned technique.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "special",
+    "feet": null,
+    "text": "Range of the triggering attack"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Star Intent"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "Your Marked Star"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.seven_star_sword_heart_v0_2B.generate_star_intent": {
+   "text_sha256": "7bd6d5214026e46aa558291f5dc1fd8b01323810c9d0ba5a1444ab25614fefe3",
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Marked Star",
+     "applies_to": "target",
+     "exclusive": true
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "button": true
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "kind": "creature",
+    "count": 1,
+    "relation": "enemy"
+   },
+   "automation_coverage": "FULL",
+   "free": null,
+   "after": null
+  },
+  "foundation.seven_star_sword_heart_v0_2B.sword_heart_line": {
+   "text_sha256": "40a32fbf853bc1edb8941360bc08b6b1d410a0340a9827a817ac1c16d32b53ee",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb+key",
+     "inherit_damage_type": true
+    },
+    {
+     "type": "deny_reactions_against",
+     "applies_to": "target",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "After hitting your Marked Star.",
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "requires_mark": "Marked Star"
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Star Intent"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.seven_star_sword_heart_v0_2B.star_refusal_guard": {
+   "text_sha256": "d479b9e4c712c6086c611286e273683b1bd8e5f9d5f0d173f33dbcacac976462",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "Your Marked Star hits you.",
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "damaged",
+     "requires_mark": "Marked Star"
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Star Intent"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.seven_star_sword_heart_v0_2B.refined_seven_star_alignment": {
+   "text_sha256": "df912f58b52f647297946e64b9ae56746681a1f0562a2d8ad8ece5d9963a9e2c",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.seven_star_sword_heart_v0_2B.sword_heart_line",
+      "foundation.seven_star_sword_heart_v0_2B.star_refusal_guard"
+     ],
+     "plus": "pb"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "features": {
+  "foundation.heavenly_body_v0_2F.generate_heavenly_integrity": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "on": [
+    {
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy"
+    }
+   ]
+  },
+  "foundation.heavenly_body_v0_2F.integrity_rejection": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Integrity Rejection",
+     "rolls": [
+      "save"
+     ],
+     "abilities": [
+      "STR",
+      "DEX",
+      "CON"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "heavenly_integrity": 1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -92,8 +92,7 @@
    "block": "resistance",
    "covers": [
     "Your flesh hardens past mortal frailty:",
-    "Gain Resistance to nonmagical Bludgeoning, Piercing, and Slashing damage (mundane weapons, falls, traps, rubble—not cultivation-powered attacks).",
-    "hold your breath 10× longer than normal."
+    "Gain Resistance to nonmagical Bludgeoning, Piercing, and Slashing damage (mundane weapons, falls, traps, rubble—not cultivation-powered attacks)."
    ],
    "damage_types": [
     "BLUDGEONING",
@@ -101,10 +100,6 @@
     "SLASHING"
    ],
    "mundane_only": true,
-   "covers": [
-    "Your flesh hardens past mortal frailty:",
-    "Gain Resistance to nonmagical Bludgeoning, Piercing, and Slashing damage (mundane weapons, falls, traps, rubble—not cultivation-powered attacks)."
-   ],
    "also": [
     {
      "block": "breath_multiplier",
@@ -520,37 +515,6 @@
      "min_ft": 20
     }
    ]
-  },
-  "foundation.ancient_desolate_sacred_body_v0_2C.generate_golden_sea_pulse": {
-   "block": "generate",
-   "resource": "foundation",
-   "on": [
-    "damaged",
-    "hit_aggressor",
-    "pressure_save"
-   ],
-   "max": 1,
-   "per_round": 1,
-   "expires": "end_of_next_turn"
-  },
-  "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_frame": {
-   "block": "save_bonus",
-   "abilities": [
-    "STR",
-    "CON"
-   ],
-   "against": [
-    "forced_movement",
-    "prone",
-    "grappled",
-    "restrained",
-    "poisoned",
-    "exhaustion",
-    "paralyzed",
-    "stunned",
-    "incapacitated"
-   ],
-   "bonus": "pb"
   },
   "TAL_IRON_FIST_IRON_FIST_TRAINING": {
    "block": "opening"

@@ -1,0 +1,153 @@
+{
+ "mechanics": {
+  "foundation.heavenly_body_v0_2F.integrity_guard": {
+   "text_sha256": "5196b796d3e28b0ccc288061283ad8e6c60c23e71360abd78e7535c38992a796",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You take damage while holding pre-existing Heavenly Integrity.",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "by": "enemy"
+     }
+    }
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Heavenly Integrity"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.heavenly_body_v0_2F.jade_gold_guard": {
+   "text_sha256": "2ee519c051b8b4358bb31f2c72254f4aed174de924ee98bd6b1f6ecd10a69981",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You use Integrity Guard and have selected Jade-Gold Guard as your Refined expression."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.heavenly_body_v0_2F.integrity_guard"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.heavenly_body_v0_2F.integrity_strike": {
+   "text_sha256": "7ea56ca58f880921352efbb9b18ed92f84b6432d72bceb80bfcf816cf1366ff3",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "inherit_damage_type": true
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Heavenly Integrity"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.heavenly_body_v0_2F.heaven_recognized_vessel": {
+   "text_sha256": "fc2be93187bd5b5ed314ea41e439730ed0a4f175e24cc80a52cc936d0a59fc5f",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.heavenly_body_v0_2F.integrity_guard",
+      "foundation.heavenly_body_v0_2F.integrity_strike",
+      "foundation.heavenly_body_v0_2F.integrity_rejection"
+     ],
+     "plus": "pb"
+    }
+   ]
+  }
+ }
+}

@@ -30,11 +30,28 @@
    "text_sha256": "2ba1dd5746e699d5c7a924db9da30f2297c55a04289910630cce728f8bb03015",
    "activation": {
     "economy": "passive",
-    "trigger": null,
+    "trigger": "You spend cultivation points on a Way of Music talent",
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "watcher": "self",
+     "cause": "music",
+     "once": "round",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "ally",
+       "formula": "pb",
+       "evidence": "one ally within 30 feet"
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "range": null,

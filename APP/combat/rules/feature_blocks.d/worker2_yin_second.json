@@ -21,22 +21,6 @@
         "cold",
         "necrotic"
       ]
-    },
-    "TAL_YIN_STILL_THE_BRIGHT_STRIKE": {
-      "block": "yin_still_bright_strike",
-      "name": "Still the Bright Strike",
-      "responses": [
-        "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force",
-        "TAL_YIN_SPENDING_A_WANING_MARK#diminish_aim"
-      ],
-      "effects": [
-        {
-          "type": "speed",
-          "applies_to": "target",
-          "flat": -10,
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
-        }
-      ]
     }
   }
 }

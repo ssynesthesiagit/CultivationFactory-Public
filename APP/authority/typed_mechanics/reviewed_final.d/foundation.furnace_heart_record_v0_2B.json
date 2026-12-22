@@ -1,0 +1,256 @@
+{
+ "mechanics": {
+  "foundation.furnace_heart_record_v0_2B.banked_coals": {
+   "text_sha256": "91d6174a09ee60a2e2b5dc6670a9101f6d5a1e2c68689c85785a3b1e972e7b5b",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null,
+    "button": true
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Furnace Heat"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.furnace_heart_record_v0_2B.heart_cauldron_body": {
+   "text_sha256": "c87445d08b3c7512004220c78848f8c477562b8707b5e9ac641557d8b406dcf3",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Perfected passive rider"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.furnace_heart_record_v0_2B.banked_coals",
+      "foundation.furnace_heart_record_v0_2B.furnace_guard",
+      "foundation.furnace_heart_record_v0_2B.venting_strike"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.furnace_heart_record_v0_2B.venting_strike": {
+   "text_sha256": "e52996259db773f00a0b6c7b2f73aa4a6101728eabe08b2796bfbb566c099952",
+   "modifier": null,
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "fire",
+      "poison",
+      "force"
+     ],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1997",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model_v2",
+     "type": "extra_damage"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you hit with qualifying attack or technique",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "scoped": true
+     }
+    }
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Furnace Heat"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One hit or damaging technique effect"
+   },
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.furnace_heart_record_v0_2B.furnace_guard": {
+   "text_sha256": "12ce5b8c702cd56ef665e8c74138d89580dcf30e9e55cc56bffd4d71d12c03ca",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Furnace Heat"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.furnace_heart_record_v0_2B.battle_furnace": {
+   "text_sha256": "5fad95f5b9882b02d33c9e6ce0b755f42dba326f0da854b3215ece8356f9a385",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.furnace_heart_record_v0_2B.venting_strike"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "fire",
+        "poison",
+        "force"
+       ],
+       "requires_self": "bloodied"
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.furnace_heart_record_v0_2B.alchemy_heart": {
+   "text_sha256": "590b0e20dd862fbb8e03d5d633e517109500588fe0ee2e023faf1372dd9c1ca1",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.furnace_heart_record_v0_2B.furnace_guard"
+     ],
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "formula": "pb",
+       "only_damage_types": [
+        "POISON",
+        "ACID"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "mechanics": {
+  "foundation.weak_reed_tendons_v0_2B.refined_wind_reed_body": {
+   "text_sha256": "48f3819b1b422cf63fca69684dac865692a78cd5cb59497c811dacf4c844977d",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.weak_reed_tendons_v0_2B.reed_slip"
+     ],
+     "plus_ft": 5
+    }
+   ]
+  },
+  "foundation.dragon_wind_vessel_v0_2E.wind_body_step": {
+   "text_sha256": "e7d3eb47e56eb4e3790c4464ba7a967d912fd4c8351b6d734abada19425702a5",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.dragon_wind_vessel_v0_2E.momentum_step"
+     ],
+     "plus_ft": 5
+    }
+   ]
+  }
+ }
+}

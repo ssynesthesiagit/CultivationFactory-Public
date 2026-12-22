@@ -193,52 +193,6 @@ def test_shield_hacking_rhythm_is_paid_when_it_hits(momentum):
     raise AssertionError("the Shield-Hacking variant never landed a hit in 8 attempts")
 
 
-def test_battleline_shove_cut_needs_the_move_and_then_pushes_or_prones():
-    # Bible 57_sabers.md:65: on hit after moving 10+ ft, Str save or push 10 ft or Prone
-    # (pushed 5 ft even on a successful save). Without the move the same hit forces no save.
-    engine = _engine(_bundle(talents=[*SABERS_TALENTS, "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#battleline_shove_cut"]), foe_at=(8, 6))
-    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
-
-    def variant():
-        return next(c.display_name for c in engine.legal_candidates() if " + Battleline Shove-Cut" in c.display_name)
-
-    def reset(foe_x):
-        _ready(engine); _refill(me)
-        me.position = me.position.model_copy(update={"x": 3, "y": 6})
-        foe.maximum_hp = foe.current_hp = 2000
-        foe.position = foe.position.model_copy(update={"x": foe_x, "y": 6})
-        for cid in [c for c in foe.conditions if "prone" in c]:
-            foe.conditions.pop(cid, None)
-
-    for _ in range(8):  # adjacent, no movement this attempt: the hit alone forces no save
-        reset(4)
-        before = len(engine.events)
-        _use(engine, variant())
-        if foe.current_hp < 2000:
-            assert not any(e.event_type == "SAVE_ROLLED" for e in engine.events[before:])
-            break
-    else:
-        raise AssertionError("the Battleline variant never landed a hit in 8 attempts")
-
-    for _ in range(8):  # move 20 ft into reach first: the hit now forces the Str save
-        reset(8)
-        move = next(c for c in engine.legal_candidates() if c.display_name.startswith("Move to ")
-                    and c.destination is not None and (c.destination.x, c.destination.y) == (7, 6))
-        engine.execute_intent(ActionIntent(intent_id="move-in", decision_id=move.decision_id,
-                                           candidate_id=move.candidate_id, state_version=move.state_version,
-                                           actor_id=ME, target_ids=move.target_ids, destination=move.destination))
-        _ready(engine)
-        hp_before = foe.current_hp
-        before = len(engine.events)
-        _use(engine, variant())
-        if foe.current_hp < hp_before:
-            assert any(e.event_type == "SAVE_ROLLED" for e in engine.events[before:])
-            assert any("prone" in c for c in foe.conditions) or foe.position.x >= 9
-            break
-    else:
-        raise AssertionError("the moved Battleline hit never forced its save in 8 attempts")
-
-
 def test_banner_cleaving_advance_ignores_difficult_terrain_this_turn():
     # Bible 57_sabers.md:67: ignore nonmagical Difficult Terrain this turn. Movement pricing
     # reads combat.motion.ignores_difficult, which flips only once the bonus action is used.

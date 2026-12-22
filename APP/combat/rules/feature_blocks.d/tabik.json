@@ -85,14 +85,6 @@
    "block": "ninpo",
    "kind": "hidden_strike"
   },
-  "tianxia.subpath.body.shinobi.feature.pressure_point_strike": {
-   "block": "ninpo",
-   "kind": "pressure_point"
-  },
-  "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_rebuke": {
-   "block": "sacred_body",
-   "kind": "rebuke"
-  },
   "tianxia.path.qi_cultivation.feature.golden_core_efficiency": {
    "block": "qi_path",
    "kind": "golden_core_efficiency"

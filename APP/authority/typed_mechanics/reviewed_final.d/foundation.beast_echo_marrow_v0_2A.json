@@ -1,0 +1,319 @@
+{
+ "mechanics": {
+  "foundation.beast_echo_marrow_v0_2A.beast_echo_marrow_state": {
+   "text_sha256": "b42cc6fd973fe012d468a841778d80f887c5f1f11dd2299742cc1a01a376d607",
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Pack Echo + 2 CP"
+     }
+    ]
+   ],
+   "use_limit": "once_per_combat",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": {
+    "text": "Yourself and one bonded companion or ally within 60 ft"
+   },
+   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "effects": [
+    {
+     "type": "state",
+     "name": "Beast-Echo Marrow State",
+     "label": "Beast-Echo Marrow State",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "while": "Beast-Echo Marrow State",
+     "by": "self",
+     "on": "enemy",
+     "kinds": [
+      "beast",
+      "monstrosity",
+      "spirit beast",
+      "demon beast"
+     ],
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "cl"
+      }
+     ]
+    }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "foundation.beast_echo_marrow_v0_2A.pack_marrow_strike"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "Beast-Echo Marrow State"
+       ],
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "inherit_damage_type": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "foundation.beast_echo_marrow_v0_2A.marrow_pack_guard"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "Beast-Echo Marrow State"
+       ],
+       "effects": [
+        {
+         "type": "damage_modifier",
+         "applies_to": "ally",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.beast_echo_marrow_v0_2A.pack_marrow_strike": {
+   "text_sha256": "d7fe004e040741c6abe31546be3f6de34e2da0082fc5e03253427cf9b15c83cf",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "inherit_damage_type": true
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "add PB damage to the hit",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Pack Echo"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.beast_echo_marrow_v0_2A.generate_pack_echo": {
+   "text_sha256": "6b1df419a2c83d04c9aa6eff1c18b609b4d005c8f9382fc6de23e58d1fa67e8e",
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2431",
+     "origin": "model_v2"
+    }
+   ],
+   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Once per round, after you hit a hostile creature with a Fixed Beast-Echo Scope attack or technique while an ally or bonded companion is within 30 ft of you or the target; or after you hit a hostile beast-aspected, predator-aspected, monstrosity, spirit beast, or demon beast."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.beast_echo_marrow_v0_2A.safe_beast_digestion": {
+   "text_sha256": "9d6af8d4a45a1c5b9d9e2e6f7532c7bdacf33673e590fd163e3a933f0e6c6df4",
+   "effects": [],
+   "automation_coverage": "RIDERS_ONLY",
+   "activation": {
+    "economy": "special",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "if the method is legal"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Downtime / Foundation scene"
+   },
+   "target": {
+    "text": "Self or Foundation patient"
+   }
+  },
+  "foundation.beast_echo_marrow_v0_2A.marrow_pack_guard": {
+   "text_sha256": "73efdfd84e501dbcc961b4e7af5828db8d9bd621155662249c9e5d5a2ae26fd9",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 30
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Pack Echo"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.beast_echo_marrow_v0_2A.companion_echo": {
+   "text_sha256": "0e5fc311a4c1c1f72c650abeb0eabea0e3e81036d8cf91943c5e813fe0cd2ade",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "foundation.beast_echo_marrow_v0_2A.marrow_pack_guard",
+      "foundation.beast_echo_marrow_v0_2A.beast_sense_witness"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.beast_echo_marrow_v0_2A.predator_answer": {
+   "text_sha256": "01a6df25490d083f974832ed8c861df674fefb40458afb8dee04b1e39e0d064f",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "scoped": true,
+     "self": "beside_ally",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

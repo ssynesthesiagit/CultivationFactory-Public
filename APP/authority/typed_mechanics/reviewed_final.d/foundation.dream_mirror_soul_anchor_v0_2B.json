@@ -1,0 +1,326 @@
+{
+ "mechanics": {
+  "foundation.dream_mirror_soul_anchor_v0_2B.false_image_guard": {
+   "text_sha256": "b125bd05365f927a6409070acfdf62fbb0a4625517bfb77c59d94b912daad9f5",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You take damage.",
+    "classification": {
+     "kinds": [
+      "damaged"
+     ]
+    }
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Mirror Trace"
+     }
+    ]
+   ],
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb+key",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2098"
+    }
+   ]
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.reflection_cut": {
+   "text_sha256": "6fc7a2fc866e077dd2b568b03ca144cb5a87a5d9fd35c974da14ad10d94c9f35",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "damage_types": [
+      "psychic",
+      "force"
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "that later hit or damaging effect",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
+   },
+   "range": {
+    "feet": null,
+    "kind": "special",
+    "text": "that later hit or damaging effect"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Mirror Trace"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "that later hit or damaging effect"
+   },
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.generate_mirror_trace": {
+   "text_sha256": "a2d76af1c629530f1df82673df341891180080403593a678d63b26ba318c81d3",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null,
+    "trigger_events": null,
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": "round",
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    },
+    "trigger_reading": null
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.mirror_step_reflex": {
+   "text_sha256": "cb636774f35b0387bd39a6a5b0c813a5b155bc1f41a5d6c954f51b697a7bac54",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you spend Mirror Trace on False-Image Guard."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.dream_mirror_soul_anchor_v0_2B.false_image_guard"
+     ],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true,
+       "formula": "none",
+       "flat": 0
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.dream_mirror_domain": {
+   "text_sha256": "f503635065b2fe1779edfaa40c180006bf182349d74b1e4a76e2abf6579b0a06",
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "effects": [
+    {
+     "type": "state",
+     "name": "Dream-Mirror Domain",
+     "label": "Dream-Mirror Domain",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": []
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Mirror Trace + 2 CP"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.dream_mirror_soul_anchor_v0_2B.reflection_cut"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "Dream-Mirror Domain"
+       ],
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "inherit_damage_type": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "foundation.dream_mirror_soul_anchor_v0_2B.false_image_guard"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "Dream-Mirror Domain"
+       ],
+       "effects": [
+        {
+         "type": "damage_modifier",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.truth_behind_the_mask": {
+   "text_sha256": "76ddcbdc3d1b8fbcb6ba350f527ee1b4c24269a6a26a1d67b3c332f2a0fd4deb",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "foundation.dream_mirror_soul_anchor_v0_2B.true_name_witness"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.stable_true_name": {
+   "text_sha256": "31c523e2962bb486e3996303241f273bf53c94252d412372cad8546819e7fa07",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "foundation.dream_mirror_soul_anchor_v0_2B.true_name_witness"
+     ],
+     "plus": "pb"
+    }
+   ]
+  }
+ }
+}

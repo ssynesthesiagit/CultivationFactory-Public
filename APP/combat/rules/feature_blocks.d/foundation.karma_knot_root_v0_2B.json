@@ -1,0 +1,22 @@
+{
+ "features": {
+  "foundation.karma_knot_root_v0_2B.generate_karmic_due": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "on": [
+    {
+     "event": "own_hit",
+     "by": "self",
+     "subject": "hurt_team"
+    },
+    {
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "subject": "hurt_team"
+    }
+   ]
+  }
+ }
+}

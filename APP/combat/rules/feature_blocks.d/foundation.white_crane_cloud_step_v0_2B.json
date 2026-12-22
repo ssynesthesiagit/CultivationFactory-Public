@@ -1,0 +1,55 @@
+{
+ "features": {
+  "foundation.white_crane_cloud_step_v0_2B.cloud_step_crane_vessel": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 5
+    }
+   ]
+  },
+  "foundation.white_crane_cloud_step_v0_2B.generate_crane_breath": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": false,
+   "on": [
+    {
+     "event": "moved",
+     "by": "self",
+     "own_turn": true,
+     "walked_ft": 15
+    },
+    {
+     "event": "missed",
+     "by": "enemy",
+     "on": "self",
+     "walked_ft": 5
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "self",
+     "abilities": [
+      "DEX"
+     ],
+     "against": [
+      "falling",
+      "prone",
+      "grappled",
+      "restrained",
+      "forced_movement"
+     ]
+    }
+   ]
+  },
+  "foundation.white_crane_cloud_step_v0_2B.refined_open_cloud_knees": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 5
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,374 @@
+{
+ "mechanics": {
+  "foundation.ash_born_remnant_core_v0_2B.perfected_true_ash_remnant_sovereignty": {
+   "text_sha256": "5d82f5d144db2ba4eb8e0b0f2830c6a215263cac6d16b96b1eea66434888e789",
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Once per long rest, spend 3 CP as a Bonus Action to manifest a 30-foot Emanation of ash, smoke, dim cinders, ghostly embers, or pale funeral light for 1 minute."
+   },
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "effects": [
+    {
+     "type": "state",
+     "name": "True Ash Remnant Sovereignty",
+     "label": "True Ash Remnant Sovereignty",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [],
+     "inside": [
+      {
+       "id": "true_ash_remnant_sovereignty",
+       "who": "ally",
+       "name": "True Ash Remnant Sovereignty",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened",
+          "despair",
+          "remnant_possession",
+          "possession",
+          "battlefield_horror",
+          "grief_control",
+          "ash_contamination",
+          "ruin_terror"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       },
+       "reading": "Advantage on saving throws against fear, despair, remnant possession, battlefield horror, grief-based control, ash contamination, and ruin-fed corruption"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "while": "True Ash Remnant Sovereignty",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true,
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "temp_hp_gained",
+     "while": "True Ash Remnant Sovereignty",
+     "by": "self",
+     "on": "team",
+     "scoped": true,
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true,
+    "follows_owner": true
+   }
+  },
+  "foundation.ash_born_remnant_core_v0_2B.refined_last_cinder_refusal": {
+   "text_sha256": "d14a7817bc4ca8f50c923853f805b781416aa85546bba14e54db2afda08102f9",
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you spend Remnant Cinder on Last Cinder Guard for yourself and the guarded damage would still reduce you to 0 HP, you may spend 1 CP to drop to 1 HP instead. This is not a second Reaction and cannot be used if you were already at 0 HP before the damage."
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "text:once per combat or major scene",
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.ash_born_remnant_core_v0_2B.last_cinder_guard": {
+   "text_sha256": "4fa8232bcb5b7522d92a59074d76667be053d7ae93fd385b02664201ae4d1868",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You or an ally within 30 feet takes hostile damage.",
+    "classification": {
+     "kinds": [
+      "ally_damaged"
+     ],
+     "includes_self": true
+    },
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "range_ft": 30,
+     "includes_self": true
+    }
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Remnant Cinder"
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb+key",
+     "hostile_source_only": true,
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2565"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb",
+     "hostile_source_only": true,
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2565",
+     "only_damage_types": [
+      "necrotic"
+     ]
+    }
+   ],
+   "automation_coverage": "FULL"
+  },
+  "foundation.ash_born_remnant_core_v0_2B.remnant_core_reserve": {
+   "text_sha256": "8a9797f8b4ace78bf5679e44c36bbe54b8b3e1d660bdd4664a73b67e4cc420a0",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Always active while this Foundation is installed."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "text:always active; no resource generated by this row.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.ash_born_remnant_core_v0_2B.survivor_cinder_breath": {
+   "text_sha256": "138ff0b7604d57b8542ca16581793c024ed92bb7e56d8bb33c4cce3f7712e040",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": "On your turn while you have Remnant Cinder.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "target": {
+    "text": "Self or one willing creature",
+    "kind": "any_creature"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Remnant Cinder"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "formula": "pb+key"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "target",
+     "duration": "until_start_of_your_next_turn",
+     "on": "the next saving throw against fear, despair, remnant possession, battlefield horror, grief-based control, ash contamination, death pressure, or fire-aftermath backlash",
+     "roll_target": {
+      "kind": "save",
+      "next": true,
+      "abilities": [],
+      "against": [
+       "fear",
+       "frightened",
+       "remnant_possession",
+       "possession",
+       "ruin_terror",
+       "grief_control",
+       "despair",
+       "battlefield_horror",
+       "ash_contamination",
+       "death_pressure",
+       "fire_aftermath_backlash"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "the next saving throw against fear, despair, remnant possession, battlefield horror, grief-based control, ash contamination, death pressure, or fire-aftermath backlash"
+      }
+     }
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "coverage": "FULL",
+   "automation_coverage": "FULL"
+  },
+  "foundation.ash_born_remnant_core_v0_2B.ash_remnant_strike": {
+   "text_sha256": "ee0c97dab75d67473348baaa72bd77b481603a81dbffcdadd79c71a174782de9",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb+key",
+     "damage_types": [
+      "fire",
+      "necrotic",
+      "radiant",
+      "psychic",
+      "force"
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "scoped": true
+     }
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Remnant Cinder"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.ash_born_remnant_core_v0_2B.refined_smothering_remnant": {
+   "text_sha256": "5f0082a6c44db5723cd6814e4c0a24b4328a407f831f352e8b63f50eef0c5921",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "foundation.ash_born_remnant_core_v0_2B.ash_remnant_strike"
+     ],
+     "effects": [
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "no_healing",
+       "duration": "until_start_of_your_next_turn",
+       "rule": {
+        "healing_denied": true
+       },
+       "turn_start_effects": []
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "features": {
+  "foundation.golden_mandate_seal_v0_2B.generate_edict_seal": {
+   "block": "generate",
+   "resource": "foundation",
+   "on": [
+    {
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "self",
+     "by": "enemy",
+     "against": [
+      "frightened",
+      "charmed"
+     ]
+    }
+   ]
+  },
+  "foundation.golden_mandate_seal_v0_2B.golden_mandate_vessel": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [],
+     "against": [
+      "frightened",
+      "charmed"
+     ]
+    }
+   ]
+  },
+  "foundation.golden_mandate_seal_v0_2B.seal_of_final_authority": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Seal of Final Authority",
+     "who": "enemy",
+     "see": true,
+     "op": "bonus",
+     "bonus": [
+      "pb",
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "edict_seal": 1
+      }
+     ],
+     "reaction": true,
+     "then": {
+      "failure": [
+       {
+        "type": "condition",
+        "condition": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_target_next_turn"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

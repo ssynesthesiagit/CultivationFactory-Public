@@ -1191,10 +1191,26 @@
   "tianxia.talent.disease.contaminated_wound_trigger_hit_with_weapon_or_fever_seed_1_turn_1_cp": {
    "text_sha256": "6ea91df302e5ae0395944338e7fc57bc1e822dc75b382559736c7792d4d9cc89",
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": "You damage a creature with Sow the Fever Seed or a weapon attack",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "weapon": true
+      }
+     },
+     {
+      "kind": "own_hit",
+      "where": {
+       "of": [
+        "DISEASE_BASE_SOW_THE_FEVER_SEED"
+       ]
+      }
+     }
+    ]
    },
    "cost": [
     [
@@ -1214,10 +1230,69 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "damage_types": [
+      "necrotic",
+      "poison"
+     ],
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       8
+      ],
+      [
+       5,
+       9,
+       2,
+       8
+      ],
+      [
+       10,
+       20,
+       3,
+       8
+      ]
+     ]
+    },
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Contagion Token",
+       "stacking": "PB",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "healing_reduction",
+       "applies_to": "target",
+       "formula": "pb",
+       "duration": "one_minute"
+      }
+     ],
+     "on_success": []
+    }
+   ],
    "options": null,
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.disease.malaise_symptom_1_cp_on_fever_seed_hit": {
    "text_sha256": "f8233c6158d0e98ef764e19580f530ab9dc0bd421b597e1f3f8cc34504a6276e",

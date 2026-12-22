@@ -318,14 +318,75 @@
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#part_breaker": {
    "text_sha256": "eea1e7b08325b4ab52053102cf29bea6086935478c004a1b67cca7b382581910",
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "rider_menu",
+       "id": "part_breaker",
+       "count": 1,
+       "label": "Part-Breaker",
+       "options": [
+        {
+         "id": "speed",
+         "label": "Halve its Speed",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "halved": true,
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "id": "reactions",
+         "label": "It loses its Reactions",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "id": "attack",
+         "label": "Disadvantage on its next attack",
+         "effects": [
+          {
+           "type": "next_d20_mode",
+           "applies_to": "target",
+           "mode": "DISADVANTAGE",
+           "kinds": [
+            "attack"
+           ],
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": []
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "On a hit against an Analyzed foe"
+    "trigger": "On a hit against an Analyzed foe",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "requires_mark": "Analyzed"
+    }
    },
    "cost": [
     [
@@ -340,7 +401,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.lightning.grounding_breath_reaction_0_cp": {
    "text_sha256": "fd4e115d89703de02a5fed3b583ceb2ac3d1712650b26e337e178605a3059496",

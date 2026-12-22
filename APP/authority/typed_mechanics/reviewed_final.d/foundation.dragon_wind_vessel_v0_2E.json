@@ -1,0 +1,398 @@
+{
+ "mechanics": {
+  "foundation.dragon_wind_vessel_v0_2E.generate_dragon_wind_momentum": {
+   "text_sha256": "ea9271c92c04394f8791fb4d250c9453d9e73da69c9de6140d151284f0401373",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After you move at least 20 ft with movement you control before hitting a creature with an attack or technique."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until end of your next turn."
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.dragon_wind_vessel_v0_2E.wind_opened_body": {
+   "text_sha256": "56d516a57563156179341afc03d547a489bc129139d28f188487f4e6efd12f18",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Foundation active."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Passive while the Foundation is active."
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.dragon_wind_vessel_v0_2E.momentum_step": {
+   "text_sha256": "3a9755aca9e5b4da254db2d30bdb76ee6de748875b1f687940353a3a2b98e3eb",
+   "effects": [
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 10,
+     "duration": "until_end_of_turn"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null,
+    "button": true
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Dragon-Wind Momentum"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until end of current turn."
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.dragon_wind_vessel_v0_2E.momentum_guard": {
+   "text_sha256": "e438a9c9654976ebd4714b767cb0cad9084d5cbfcb0b5a56c9a58bb9c69e3231",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:792",
+     "origin": "reviewed"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:792",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You take damage while holding pre-existing Dragon-Wind Momentum."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Reaction + spend 1 Dragon-Wind Momentum"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.dragon_wind_vessel_v0_2E.momentum_drive": {
+   "text_sha256": "237e820e97bd7b8b5f0c507513116bd63df57b168d11069727d7bacac28fcf1f",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "inherit_damage_type": true
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You hit with an attack or technique while holding pre-existing Dragon-Wind Momentum.",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Dragon-Wind Momentum"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One hit you just made after Momentum was already available"
+   },
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.dragon_wind_vessel_v0_2E.storm_marrow_guard": {
+   "text_sha256": "e3e37093bec9647a71002423761b322ae8b7a90a39041132b89905e19052d846",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Momentum Guard"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 5,
+      "distance_ft_by_cause": {
+       "thunder": 10,
+       "lightning": 10,
+       "system:combat.falling": 10
+      },
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:797",
+      "origin": "reviewed",
+      "source_modifier": "foundation.dragon_wind_vessel_v0_2E.storm_marrow_guard"
+     },
+     {
+      "type": "ignore_oa_from_target",
+      "applies_to": "target",
+      "source_modifier": "foundation.dragon_wind_vessel_v0_2E.storm_marrow_guard",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:797"
+     }
+    ]
+   },
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Momentum Guard resolves while this refinement is selected."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "No additional action; modifies Momentum Guard"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.dragon_wind_vessel_v0_2E.dragon_marrow_drive": {
+   "text_sha256": "e48a0608b27d9f8cae2c7f15301c322b7237528760d41073eae1ad94776167e2",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Momentum Drive resolves after you moved at least 20 ft this turn and this refinement is selected."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "No additional action; modifies Momentum Drive"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until end of current turn for opportunity-attack restriction."
+   },
+   "target": {
+    "text": "Target of the triggering hit"
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.dragon_wind_vessel_v0_2E.momentum_drive"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "inherit_damage_type": true
+       },
+       {
+        "type": "if_moved",
+        "min_ft": 20,
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "formula": "none",
+          "inherit_damage_type": true,
+          "dice": {
+           "count": 1,
+           "sides": 4
+          }
+         },
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "STR_OR_DEX",
+          "target_choice": true,
+          "basis": "cultivation",
+          "expires_on": "END_OF_CURRENT_TURN",
+          "on_fail": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "no_opportunity_attacks",
+            "expires_on": "END_OF_CURRENT_TURN"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "foundation.dragon_wind_vessel_v0_2E.sky_marrow_conversion": {
+   "text_sha256": "eacdd2d5f43250f1d81d6892b7d1745a1a7f1a8d330bbfa7b9fc86973677734e",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.dragon_wind_vessel_v0_2E.momentum_drive"
+     ],
+     "effects": [
+      {
+       "type": "if_moved",
+       "min_ft": 20,
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "formula": "none",
+         "inherit_damage_type": true,
+         "flat": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

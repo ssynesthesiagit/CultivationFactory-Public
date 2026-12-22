@@ -1,0 +1,63 @@
+{
+ "features": {
+  "foundation.moon_mirror_still_water_v0_2B.generate_mirror_stillness": {
+   "block": "generate",
+   "resource": "foundation",
+   "on": [
+    {
+     "event": "missed",
+     "by": "enemy",
+     "on": "team",
+     "within_ft": 30
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "team",
+     "by": "enemy",
+     "within_ft": 30
+    }
+   ]
+  },
+  "foundation.moon_mirror_still_water_v0_2B.moon_mirror_soul_vessel": {
+   "block": "foundations3_vessel",
+   "checks": true,
+   "abilities": [
+    "WIS"
+   ],
+   "against": [
+    "illusion",
+    "dream",
+    "false_images",
+    "charmed",
+    "frightened",
+    "curse_bait",
+    "decoy_source"
+   ]
+  },
+  "foundation.moon_mirror_still_water_v0_2B.still_water_reflection": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Still-Water Reflection",
+     "who": "team",
+     "rolls": [
+      "save"
+     ],
+     "op": "bonus",
+     "costs": [
+      {
+       "mirror_stillness": 1
+      }
+     ],
+     "reaction": true,
+     "bonus": [
+      "pb",
+      "key_mod"
+     ],
+     "range_ft": 30
+    }
+   ],
+   "keeps_compiling": true
+  }
+ }
+}
