@@ -1,32 +1,33 @@
 {
   "schema": "TianxiaCombatLightSources.v1",
-  "note": "The printed ability lights, read by combat/light_sources.py. 'follows' is where the printed text puts the light. 'state' is present only when the light rides a lasting condition or modifier on a creature (the condition id it is filed as, or 'modifier'); the creature holding that state sheds it, for exactly as long as that state lasts. A row without 'state' is carried by its own producer: a zone's visual.light, a summon's own light, or a condition that producer writes itself, so it must not be emitted twice. 'magical' is recorded for the darkness interaction and changes no arithmetic.",
+  "note": "The printed ability lights of docs/specs/LIGHTING_SPEC.md §8.2, read by combat/light_sources.py. 'follows' is where the printed text puts the light. 'state' is present only when the light rides a lasting condition or modifier on a creature (the condition id it is filed as, or 'modifier'); the creature holding that state sheds it, for exactly as long as that state lasts. A row without 'state' is carried by its own producer: a zone's visual.light, a summon's own light, or a condition that producer writes itself, so it must not be emitted twice. 'magical' is recorded for the darkness interaction of §2.7 and changes no arithmetic.",
   "sources": [
     {
       "mechanic": "tianxia.talent.radiance.heavenly_radiance",
       "name": "Heavenly Radiance",
-      "bright_ft": 30,
-      "dim_ft": 30,
+      "bright_ft": 120,
+      "dim_ft": 240,
       "follows": "self",
       "magical": true,
-      "state": "condition:typed.radiance_heavenly_flight"
+      "evidence": "shed Bright Light in a 120-foot radius and Dim Light for another 120 feet"
     },
     {
-      "mechanic": "tianxia.talent.yang.core_noon_supremacy#noon_reveals_the_hidden_work",
-      "name": "Noon Reveals the Hidden Work",
-      "bright_ft": 60,
-      "dim_ft": 60,
-      "follows": "zone",
-      "magical": true
-    },
-    {
-      "mechanic": "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_sovereign_s_wrath",
-      "name": "Cinder Sovereign’s Wrath",
-      "bright_ft": 30,
-      "dim_ft": 60,
+      "mechanic": "tianxia.talent.yang.sovereign_yang_incarnation_sovereign_form",
+      "name": "Sovereign Yang Incarnation",
+      "bright_ft": 20,
+      "dim_ft": 20,
       "follows": "self",
       "magical": true,
-      "state": "modifier"
+      "evidence": "emit bright light in a 20-foot radius until the start of your next turn"
+    },
+    {
+      "mechanic": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
+      "name": "The Action Cannot Stay Small",
+      "bright_ft": 20,
+      "dim_ft": 20,
+      "follows": "target",
+      "magical": true,
+      "evidence": "one created, summoned, or conjured effect from the action emits bright light in a 20-foot radius"
     },
     {
       "mechanic": "tianxia.talent.fire.banked_ember",
@@ -34,7 +35,8 @@
       "bright_ft": 20,
       "dim_ft": 40,
       "follows": "zone",
-      "magical": true
+      "magical": true,
+      "evidence": "create Bright Light in a 20-foot radius and Dim Light for another 20 feet for 1 minute"
     },
     {
       "mechanic": "tianxia.tradition.spirit.halo_eater.feature.crown_of_borrowed_light",
@@ -43,15 +45,17 @@
       "dim_ft": 40,
       "follows": "self",
       "magical": true,
-      "state": "condition:typed.crown_of_borrowed_light"
+      "state": "condition:typed.crown_of_borrowed_light",
+      "evidence": "It sheds bright spiritual light in a 20-foot radius and dim spiritual light for another 20 feet."
     },
     {
       "mechanic": "tianxia.talent.wax.guiding_candle_wick_talent",
       "name": "Guiding Candle",
       "bright_ft": 10,
-      "dim_ft": 10,
+      "dim_ft": 20,
       "follows": "zone",
-      "magical": false
+      "magical": false,
+      "evidence": "sheds bright light in a 10-foot radius and dim light for another 10 feet"
     },
     {
       "mechanic": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#radiant_overpressure",
@@ -59,15 +63,17 @@
       "bright_ft": 10,
       "dim_ft": 10,
       "follows": "target",
-      "magical": true
+      "magical": true,
+      "evidence": "Target glows with 10-ft Bright Light"
     },
     {
-      "mechanic": "tianxia.talent.yang.summer_pressure_no_shelter_for_stagnation",
-      "name": "Summer Pressure & No Shelter for Stagnation",
+      "mechanic": "TAL_YANG_SUMMER_PRESSURE",
+      "name": "Summer Pressure",
       "bright_ft": 10,
-      "dim_ft": 10,
+      "dim_ft": 20,
       "follows": "self",
-      "magical": true
+      "magical": true,
+      "evidence": "emit bright light in a 10-foot radius and dim light for an additional 10 feet until the start of your next turn"
     },
     {
       "mechanic": "tianxia.talent.fire.blazing_armor",
@@ -76,7 +82,26 @@
       "dim_ft": 20,
       "follows": "self",
       "magical": true,
-      "state": "modifier"
+      "state": "modifier",
+      "evidence": "the bearer sheds Bright Light in a 10-foot radius and Dim Light for another 10 feet"
+    },
+    {
+      "mechanic": "TAL_WAX_LIVING_WAX_FORM",
+      "name": "Living Wax Form",
+      "bright_ft": 10,
+      "dim_ft": 10,
+      "follows": "self",
+      "magical": false,
+      "evidence": "shed bright candlelight in a 10-foot radius until the start of your next turn"
+    },
+    {
+      "mechanic": "tianxia.talent.wax.candle_procession_wick_talent",
+      "name": "Candle Procession",
+      "bright_ft": 0,
+      "dim_ft": 10,
+      "follows": "targets",
+      "magical": false,
+      "evidence": "They shed dim light in a 10-foot radius"
     },
     {
       "mechanic": "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook",
@@ -84,7 +109,8 @@
       "bright_ft": 0,
       "dim_ft": 20,
       "follows": "summon",
-      "magical": true
+      "magical": true,
+      "evidence": "It emits Dim Light in a 20-foot radius"
     },
     {
       "mechanic": "tianxia.subpath.body.nine_star_meridian_body.feature.star_lit_acupoints",
@@ -93,7 +119,8 @@
       "dim_ft": 5,
       "follows": "self",
       "magical": true,
-      "toggle_resource": "resource:named.celestial_mark"
+      "toggle_resource": "resource:named.celestial_mark",
+      "evidence": "While you have at least 1 Mark, you may emit or suppress Dim Light in 5 feet"
     },
     {
       "mechanic": "tianxia.subpath.body.goruden.feature.radiant_fist",
@@ -101,7 +128,8 @@
       "bright_ft": 0,
       "dim_ft": 10,
       "follows": "target",
-      "magical": true
+      "magical": true,
+      "evidence": "Cause the target to shed Dim Light in a 10-foot radius until the start of your next turn"
     },
     {
       "mechanic": "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch",
@@ -109,7 +137,8 @@
       "bright_ft": 0,
       "dim_ft": 5,
       "follows": "target",
-      "magical": true
+      "magical": true,
+      "evidence": "It sheds Dim Light in a 5-foot radius"
     }
   ]
 }

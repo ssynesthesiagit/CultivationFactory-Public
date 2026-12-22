@@ -15,11 +15,11 @@ from tests.test_hunt5_player_choices import fixture, PLAYER, FOE
 from tests.seat_compact_support import large_fight
 
 
-def configure(runner, profile="choices", **settings):
+def configure(runner, profile="choices"):
     path = runner.registry.path
     config = json.loads(path.read_text())
     config["providers"][0].update(prompt_profile=profile, vision=True, max_plan_length=32,
-                                  request_options={"max_tokens": 8192}, **settings)
+                                  request_options={"max_tokens": 8192})
     path.write_text(json.dumps(config))
     assert runner.registry.load()["fake"]["prompt_profile"] == profile
 
@@ -422,20 +422,31 @@ def test_real_turn_repair_steps_commit_reload(tmp_path, mechanic):
 
 @pytest.mark.parametrize("automatic", [False, True])
 @pytest.mark.parametrize("repair", [False, True])
-def test_real_opponent_turn_reaction_commit_reload(tmp_path, automatic, repair):
-    from combat import factory_compiler
+def test_real_opponent_turn_reaction_commit_reload(tmp_path, monkeypatch, automatic, repair):
+    # Public exports scramble the printed trigger. Supply its attack event as a
+    # test-local reading keyed on the record's source text sha, retaining the
+    # actual reaction effects and table path.
+    from combat import factory_compiler, reaction_triggers
     mechanic_id = "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
     mechanic = json.loads(factory_compiler.TYPED_AUTHORITY.read_text())["mechanics"][mechanic_id]
+    rows = reaction_triggers.READINGS_PATH.read_text(encoding="utf-8")
+    reading = {"mechanic_id": mechanic_id,
+               "text_sha256": mechanic["source"]["text_sha256"],
+               "events": [{"kind": "attacked", "melee_only": True, "requires_sight": True}]}
+    path = tmp_path / "trigger-readings.jsonl"
+    path.write_text(rows + "\n" + json.dumps(reading) + "\n", encoding="utf-8")
+    monkeypatch.setattr(reaction_triggers, "READINGS_PATH", path)
+    monkeypatch.setattr(reaction_triggers, "_READINGS", {})
     # A typed Ask-me reaction on the opponent's attack (Flowing Response, asked at
-    # ATTACK_DECLARED).
+    # ATTACK_DECLARED). Footwork's off-turn prompt lived in the stripped
+    # needle_footwork add-on; its typed record is passive with no trigger.
     combat, table, mid, cid, _ = fixture(tmp_path, mechanic_id, melee_attack=True)
     prompts = []
     def model(config, prompt, png):
         prompts.append(prompt)
         return ("invalid" if repair and len(prompts) == 1 else "A"), None
     runner, _ = runner_for(tmp_path, table, model, timeout=10)
-    # Its whole printed rule must fit: the 800-byte default frame is too small for it.
-    configure(runner, choices_bytes=1200)
+    configure(runner)
     runner.set_seat(mid, PLAYER, "MODEL", "fake")
     if automatic:
         runner.set_seat(mid, FOE, "AI")

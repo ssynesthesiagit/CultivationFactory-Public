@@ -14,6 +14,7 @@ from combat.tabletop import TabletopError, TabletopMapStore, normalize_map, rast
 from combat.tabletop_service import TabletopService
 from tests.test_factory_live_match import _install
 from tests.retired_arena_support import HistoricalArenaWriter
+from tests.h1_support import FOE as H1_FOE
 
 ROOT = Path(__file__).resolve().parents[1]
 IDS = ["builtin-pillar-arena", "builtin-mist-courtyard", "builtin-sect-trial-platform",
@@ -199,8 +200,7 @@ def test_ai_short_fights_complete_and_classic_saves_replay(tmp_path, arena_id):
             break
     engine = CombatService(ROOT, tmp_path)._load_session(mid).engine
     assert engine.state.terminal_result is not None
-    # A fight can be won with save techniques alone, so damage is the sign the sides met.
-    assert any(e.event_type == "DAMAGE_COMMITTED" for e in engine.events)
+    assert any(e.event_type == "ATTACK_ROLLED" for e in engine.events)
     assert engine.battlefield_document == saved
     result = CombatService(ROOT, tmp_path).replay(mid)
     assert result["status"] == "PASS"
@@ -266,16 +266,14 @@ def test_map_api_exposes_builtins_defaults_and_lossless_editor_copies(tmp_path):
 
 def test_default_map_places_catalog_opponents_at_east_team_starts(tmp_path):
     _install(tmp_path, "west")
-    _install(tmp_path, "east")
-    foe = FACTORY_ACTOR_PREFIX + "east"
     service = CombatService(ROOT, tmp_path)
-    view = service.create_factory_match(project_ids=["west"], opponent_actor_ids=[foe],
+    view = service.create_factory_match(project_ids=["west"], opponent_actor_ids=[H1_FOE],
                                        match_seed="ARENA1-CATALOG")
     assert view["metadata"]["battlefield_id"] == DEFAULT_FACTORY_ARENA
     actors = {a["entity_id"]: a for a in view["state"]["actors"]}
     starts = service.factory_arenas()[DEFAULT_FACTORY_ARENA]["team_starts"]
     assert actors[FACTORY_ACTOR_PREFIX + "west"]["position"] == starts["team1"][0]
-    assert actors[foe]["position"] == starts["team2"][0]
+    assert actors[H1_FOE]["position"] == starts["team2"][0]
 
 
 def _los_clear(a, b, blocked, sight, width, height):

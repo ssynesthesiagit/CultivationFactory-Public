@@ -373,20 +373,24 @@
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:192",
        "origin": "model_v2"
-      },
-      {
-       "type": "mark",
-       "applies_to": "target",
-       "mark": "Ashen Brand",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:196",
-       "origin": "reviewed"
       }
      ],
      "on_miss": [],
      "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 15,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:192",
+     "origin": "model"
     }
    ],
    "activation": {
@@ -414,7 +418,7 @@
     "kind": "minutes"
    },
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ash.ash_form": {
    "text_sha256": "4147c415f5143db993c0edc08ccdecb7beac55c7a312689696fee1370cdd30b3",

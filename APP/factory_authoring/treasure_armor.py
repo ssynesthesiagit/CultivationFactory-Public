@@ -22,7 +22,7 @@ from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Armor_Authority_R1.json"
-AUTHORITY_SHA256 = "70456f1fc7683e84aa71968356a1c9d9f859b29cde12cda85f5fbe70de266462"
+AUTHORITY_SHA256 = "15243ea974bdbf028a8c966229546e1cc910ce537248355cd7215242f884fe7a"
 # Share of what the weapon leaves that the armour may take.
 ARMOR_BUDGET_SHARE = 0.6
 CATEGORY_ORDER = ("light", "medium", "heavy")

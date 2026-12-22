@@ -11,11 +11,11 @@ MECHANICS = json.loads((Path(__file__).resolve().parents[1] / "authority/Tianxia
 ERUPTION = next(key for key, row in MECHANICS.items() if row["name"] == "Volcanic Eruption")
 
 
-def test_every_printed_route_is_open():
-    assert can_learn("tianxia.aspect.ash", [BODY]), "Ashen Body is a printed route"
-    assert can_learn("tianxia.aspect.beauty", [BODY])  # Conditional: Body Refining, through Perfected Bearing
+def test_a_aspect_its_path_is_not_listed_for_is_closed():
+    assert can_learn("tianxia.aspect.ash", [BODY]), "Ashen Body is a printed route (compendium L4126; owner default 2026-10-22)"
+    assert not can_learn("tianxia.aspect.beauty", [BODY])  # No Body Refining version is printed.
     assert can_learn("tianxia.aspect.ash", [QI]) and can_learn("tianxia.aspect.axes", [BODY])
-    assert can_learn("tianxia.aspect.magma", [BODY])  # Conditional: through Volcanic Body
+    assert can_learn("tianxia.aspect.magma", [BODY])  # "through Volcanic Body scripture": allowed until the owner rules
 
 
 def test_body_refining_does_not_project_qi_without_an_exception():

@@ -1,18 +1,20 @@
-"""The printed ability lights, read from combat/rules/light_sources.json.
+"""The printed ability lights of docs/specs/LIGHTING_SPEC.md §8.2, read from combat/rules/light_sources.json.
 
-One table, so a printed light is named once and never guessed from prose. Two consumers read it:
+One table, so a printed light is named once and never guessed from prose. Three consumers read it:
 
     combat/factory_compiler.py::_zone_visual   the zone an ability leaves carries the row's printed radii; the
                                                radius the compiler used to read out of the rules text is kept only
-                                               for a mechanic this table does not name
+                                               for a mechanic this table does not name (§8.1)
     combat/ext/printed_light.py                a lasting condition or modifier the ability places makes its holder
                                                shed the row's light for exactly as long as that state lasts
+    tests/test_lighting_migration.py           the cross-check proving this table still matches the typed-mechanics
+                                               authority, so a new printed light cannot land silently
 
 A row is:
 
     {"mechanic": <typed-mechanics id>, "name": <printed name>, "bright_ft": N, "dim_ft": M,
      "follows": "self" | "zone" | "target" | "targets" | "summon", "magical": bool,
-     "state": <optional>}
+     "state": <optional>, "evidence": <the printed clause>}
 
 ``state`` is present only when the light rides a lasting state on a creature: the condition id it is filed as (a
 prefix match, e.g. "condition:typed.exposed") or "modifier" for a rider that lands as a modifier. The creature

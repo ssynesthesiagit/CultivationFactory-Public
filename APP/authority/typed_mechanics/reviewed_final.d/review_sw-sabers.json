@@ -193,7 +193,7 @@
     "family": "saber",
     "special_attack": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#rider_s_passing_cut": {
    "effects": [
@@ -638,25 +638,11 @@
       {
        "type": "condition",
        "applies_to": "target",
-       "condition_data": {
-        "escape_move": "half_speed",
-        "speed_delta": -10,
-        "rule": {
-         "save_against": {
-          "mode": "DISADVANTAGE",
-          "against": [
-           "forced_movement",
-           "prone"
-          ],
-          "abilities": [
-           "DEX"
-          ],
-          "next": false
-         }
-        }
-       },
        "condition": "buried",
        "duration": "concentration",
+       "condition_data": {
+        "escape_move": "half_speed"
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:111"
       },
       {
@@ -671,25 +657,11 @@
       {
        "type": "condition",
        "applies_to": "target",
-       "condition_data": {
-        "escape_move": "half_speed",
-        "speed_delta": -10,
-        "rule": {
-         "save_against": {
-          "mode": "DISADVANTAGE",
-          "against": [
-           "forced_movement",
-           "prone"
-          ],
-          "abilities": [
-           "DEX"
-          ],
-          "next": false
-         }
-        }
-       },
        "condition": "buried",
        "duration": "until_start_of_your_next_turn",
+       "condition_data": {
+        "escape_move": "half_speed"
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:111"
       }
      ],
@@ -1150,46 +1122,24 @@
            "type": "forced_movement"
           },
           {
-           "applies_to": "target",
-           "condition_data": {
-            "speed_delta": -10,
-            "rule": {
-             "save_against": {
-              "mode": "DISADVANTAGE",
-              "against": [
-               "forced_movement",
-               "prone"
-              ],
-              "abilities": [
-               "DEX"
-              ],
-              "next": false
-             }
+           "condition": "buried",
+           "effects": [
+            {
+             "applies_to": "target",
+             "condition": "restrained",
+             "duration": "concentration",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:92",
+             "type": "condition"
             }
-           },
+           ],
+           "type": "if_condition"
+          },
+          {
+           "applies_to": "target",
            "condition": "buried",
            "duration": "concentration",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:92",
            "type": "condition"
-          },
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 4,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "bludgeoning"
-           ],
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:92",
-           "origin": "reviewed"
           }
          ],
          "on_success": [],
@@ -1244,7 +1194,7 @@
    },
    "target": null,
    "text_sha256": "85e4b45e635e7c55a2c0505ddde0041c21b6890504e9ca5be194c1662b8be03e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.dune_heart_sand_quicksand_gate#dune_heart_sand": {
    "effects": [],
@@ -1276,26 +1226,6 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 3,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "bludgeoning",
-        "slashing"
-       ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:88",
-       "origin": "reviewed"
-      },
-      {
        "type": "forced_movement",
        "applies_to": "target",
        "flat": 0,
@@ -1316,22 +1246,6 @@
        "formula": "none",
        "damage_types": [],
        "ability": "none",
-       "condition_data": {
-        "speed_delta": -10,
-        "rule": {
-         "save_against": {
-          "mode": "DISADVANTAGE",
-          "against": [
-           "forced_movement",
-           "prone"
-          ],
-          "abilities": [
-           "DEX"
-          ],
-          "next": false
-         }
-        }
-       },
        "condition": "buried",
        "distance_ft": 0,
        "on": "",
@@ -1392,8 +1306,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "408f624fd348cd463c1b1b760f2bea9fb4efc00f933a7628e3b0ee03aa50165e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "408f624fd348cd463c1b1b760f2bea9fb4efc00f933a7628e3b0ee03aa50165e"
   },
   "tianxia.talent.sand.sand_step_dune_slide#dune_slide": {
    "effects": [
@@ -1547,7 +1460,7 @@
    "target": {
     "text": "Grind stone, armor, weapons, or Barriers"
    },
-   "text_sha256": "27b269601a4014dd330a75f4310edc0cffcbae749ea31026213fa7272ab2e136"
+   "text_sha256": "1a0fbe4329fbc1b22682e58a78350e1c2d1f1d0fdaa6012813a5fc15da45ef68"
   },
   "tianxia.talent.sand.sovereign_desert_cataclysms#glass_desert_judgment": {
    "effects": [
@@ -1614,12 +1527,29 @@
      "origin": "model_v2"
     },
     {
+     "type": "damage",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "cl",
+     "damage_types": [
+      "piercing"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:112",
+     "origin": "model_v2",
+     "deferred": true
+    },
+    {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "duration": "one_minute",
      "move_through": {
       "min_ft": 5,
-      "who": "hostile",
+      "who": "any",
       "effects": [
        {
         "type": "damage",
@@ -1694,32 +1624,24 @@
          "dc": "technique_save_dc",
          "on_fail": [
           {
+           "type": "if_condition",
+           "condition": "buried",
+           "effects": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "restrained",
+             "until_escape": true,
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:63"
+            }
+           ]
+          },
+          {
            "type": "condition",
            "applies_to": "target",
-           "condition_data": {
-            "speed_delta": -10,
-            "rule": {
-             "save_against": {
-              "mode": "DISADVANTAGE",
-              "against": [
-               "forced_movement",
-               "prone"
-              ],
-              "abilities": [
-               "DEX"
-              ],
-              "next": false
-             }
-            }
-           },
            "condition": "buried",
-           "duration": "one_minute",
-           "repeat_save": {
-            "ability": "STR",
-            "when": "end"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:63",
-           "origin": "reviewed"
+           "until_escape": true,
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:63"
           }
          ],
          "on_success": [],
@@ -2035,91 +1957,98 @@
     {
      "type": "speed",
      "applies_to": "self",
-     "flat": 20,
+     "flat": 60,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:103"
-    },
-    {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "flat": 3,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:103"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:100",
+     "origin": "model_v2",
+     "deferred": true
     },
     {
      "type": "resistance",
      "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
      "damage_types": [
       "bludgeoning",
       "piercing",
       "slashing",
       "fire"
      ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:103"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:100",
+     "origin": "model_v2"
     },
     {
-     "type": "zone",
-     "follows_owner": true,
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:105",
-     "triggers": [
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:100",
+     "origin": "model_v2",
+     "deferred": true
+    },
+    {
+     "type": "state",
+     "name": "sand_sovereign_incarnation",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "free_use": [
       {
-       "on": [
-        "start"
+       "of": [
+        "Gather Sand"
        ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "str",
-         "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 3,
-            "sides": 8
-           },
-           "damage_types": [
-            "slashing"
-           ]
-          },
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "condition_data": {
-            "speed_delta": -10,
-            "rule": {
-             "save_against": {
-              "mode": "DISADVANTAGE",
-              "against": [
-               "forced_movement",
-               "prone"
-              ],
-              "abilities": [
-               "DEX"
-              ],
-              "next": false
-             }
-            }
-           },
-           "condition": "buried",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:105"
-          }
-         ],
-         "on_success": []
-        }
-       ]
+       "once": "turn"
       }
-     ]
+     ],
+     "label": "Sand-Sovereign Incarnation: a melee miss against it lets it step 10 feet; a free Gather Sand each turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:100"
     }
    ],
    "options": null,
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_attack",
+    "when": "miss",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "when a creature misses you with a melee attack",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "flat": 10,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 10,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:100",
+      "origin": "model_v2",
+      "deferred": true
+     }
+    ]
+   },
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -2127,14 +2056,7 @@
     "source": "printed_action_type"
    },
    "range": null,
-   "area": {
-    "terrain": [
-     "storming sand terrain"
-    ],
-    "shape": "emanation",
-    "size_ft": 15,
-    "centered_on_self": true
-   },
+   "area": null,
    "cost": [
     [
      {
@@ -2151,8 +2073,7 @@
    },
    "target": null,
    "text_sha256": "ea7eb83a8697f261351f39f5d22d4b4c5ba67baf17fd9c5d04db2774e1970e21",
-   "name": "Sand-Sovereign Incarnation *(Desert Architect Apex — Dune Burrower)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "name": "Sand-Sovereign Incarnation *(Desert Architect Apex — Dune Burrower)*"
   },
   "TAL_SAND_THE_MOUNTAIN_REMEMBERS_IT_IS_DUST": {
    "effects": [
@@ -2437,7 +2358,37 @@
     }
    ],
    "options": null,
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_attack",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "ranged weapon attacks that pass through the area",
+    "area_size_ft": 30,
+    "area_shape": "emanation",
+    "effects": [
+     {
+      "roll_target": null,
+      "type": "disadvantage",
+      "applies_to": "attacker",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "ranged weapon attacks passing through the area",
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:110",
+      "origin": "model_v2",
+      "deferred": true
+     }
+    ]
+   },
    "activation": {
     "economy": "action",
     "trigger": null,

@@ -18,7 +18,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TRAP_BASE_TRIPWIRE": {
    "text_sha256": "0c80edd52ccc0324393aa256dcdeee0ab0a5acbc19fb86c674c3a3b11bf5adb5",
@@ -49,6 +49,24 @@
     "requirement": null,
     "source": "model_v2",
     "trigger": "When you set Dart Mechanism"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_TRAP_ALARM_TRAP": {
+   "text_sha256": "9bb2cfc21842d0df32d45246481d2fe4f165f7bece217a37f8a8518e50489fe5",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When triggered"
    },
    "cost": [],
    "duration": {
@@ -187,10 +205,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.sneaky_trapper_trap_expert_trapper_s_recovery_reaction": {
-   "text_sha256": "77d7d5d81e1b44c77f42c67f5dc2ddf0920293f9dde554de8e7dd585e23a446d",
+   "text_sha256": "86eedcc2ba4e78c815401b4b0820a649b94f5fd9436615f08a4fa0a955eeb271",
    "modifier": null,
    "effects": [],
    "activation": {
@@ -368,6 +386,25 @@
    },
    "automation_coverage": "FULL"
   },
+  "TAL_FLOWERS_UNWILLING_CREATURE": {
+   "text_sha256": "bbf5b1b988934d570a0b0b226c064fc1570a63d4d7b401a4fb49982e5bdecee3",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
   "TAL_FLOWERS_MEDICINAL_BLOSSOM": {
    "text_sha256": "1e757c1e4283e152b9d984193b4f1e050543dd4e8fbfe7361f02e88958491f91",
    "modifier": null,
@@ -393,88 +430,17 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
-  "tianxia.talent.flowers.thorned_bloom_conc_1_min_2_cp": {
+  "TAL_FLOWERS_THORNED_BLOOM": {
    "text_sha256": "d2c5c11a3eaf8cf6789539ea062424a2be469f858901690f64b68fdda5cd6ba3",
-   "effects": [
-    {
-     "type": "zone",
-     "difficult": "all",
-     "triggers": [
-      {
-       "on": [
-        "enter",
-        "start"
-       ],
-       "who": "hostile",
-       "per_round": false,
-       "effects": [
-        {
-         "type": "save",
-         "ability": "dex",
-         "dc": "technique_save_dc",
-         "applies_to": "creatures_in_area",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "piercing"
-           ],
-           "dice": {
-            "count": 3,
-            "sides": 6
-           },
-           "dice_by_cl": [
-            [
-             1,
-             4,
-             3,
-             6
-            ],
-            [
-             5,
-             9,
-             5,
-             6
-            ],
-            [
-             10,
-             14,
-             7,
-             6
-            ],
-            [
-             15,
-             20,
-             9,
-             6
-            ]
-           ],
-           "flat": 0,
-           "formula": "none",
-           "duration": "instant"
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage"
-          }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:53"
-        }
-       ]
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:53"
-    }
-   ],
+   "effects": [],
    "activation": {
-    "economy": "action",
+    "economy": "passive",
+    "modifies": null,
     "requirement": null,
-    "source": "reviewed",
-    "trigger": null
+    "source": "model_v2",
+    "trigger": "A hostile creature that enters the area for the first time on a turn or starts its turn inside"
    },
    "cost": [
     [
@@ -490,17 +456,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
-   "range": {
-    "feet": 60,
-    "kind": "feet"
-   },
-   "area": {
-    "shape": "sphere",
-    "size_ft": 10,
-    "centered_on_self": false,
-    "surface_bound": true
-   }
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowers.exploding_seed_blossom": {
    "text_sha256": "f9bc481d6fc98c905f3c4331b7d87ed5c5ca7e69c32b2407b5d5af1f9060f10e",
@@ -660,6 +616,36 @@
    "notes": [
     "Not typed in this row: Flower of False Death (Trigger: You or a bud-bearing ally within 30 ft drops to 0 HP, 6 CP, 1/LR per creature) (authority/bible/02_aspects_of_the_dao/26_flowers.md:108)."
    ]
+  },
+  "tianxia.talent.flowers.ten_thousand_bloom_scripture": {
+   "text_sha256": "0e71620fe8b3160a21c3951e6db3574ac09638dfea8f1c492d74e2536a40c43a",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "blossom_scripture"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 10,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
   },
   "PUPPETRY_BASE_RAISE_THE_VESSEL": {
    "text_sha256": "05aacfe6c6be6cdd1f7a45a3bda91f8a61e1e4aa5ad608df246ac10b13d7e66e",
@@ -905,18 +891,18 @@
      ],
      [
       5,
-      9,
+      10,
       15
      ],
      [
-      10,
-      14,
+      11,
+      16,
       20
      ],
      [
-      15,
+      17,
       20,
-      30
+      25
      ]
     ]
    },

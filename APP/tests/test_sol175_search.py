@@ -17,9 +17,19 @@ def context(engine):
 
 
 def _cast_at(combat, table, mid, name, at):
+    from tests.placement_support import PLACEMENT_SQUARE, square_of
     from tests.r10_fixup_support import cast_sender, commit
 
-    commit(cast_sender(combat, table, mid, name, at=at))
+    target = (at[0], at[1], at[2] if len(at) > 2 else 0)
+
+    def select(prompt):
+        if prompt["context"].get("reaction_source_id") == PLACEMENT_SQUARE:
+            option = next(o for o in prompt["choice"]["options"] if square_of(o) == target)
+            return option["id"], True
+        required = prompt.get("choice") and not prompt["choice"].get("allow_decline", True)
+        return None, bool(required)
+
+    commit(cast_sender(combat, table, mid, name), selections=select)
 
 
 def _hidden_move_fight(tmp_path, monkeypatch, *, right_at=(15, 11)):

@@ -652,7 +652,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 53,
     "end_line": 53,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "8f5cd097ba7425014e93fb16bc2a733cd09ef81062c79f3984eb89899ed3a145"
    },
    "activation": {
@@ -872,7 +872,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 54,
     "end_line": 54,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "15caabeda711de0531f03e9bfb759797774229cbc254b96d52056045791e28c9"
    },
    "activation": {
@@ -1020,7 +1020,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 56,
     "end_line": 56,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "d02f819a171da5e45f7831c18550e4381ae2ccfa3686f1ca94122e8a77df5f6f"
    },
    "activation": {
@@ -1542,7 +1542,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 52,
     "end_line": 52,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "7adf083cdbc772faa403dcfda635fa23d5217bbd0468370ec7a26cd435bfb0f4"
    },
    "activation": {
@@ -1661,7 +1661,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 48,
     "end_line": 48,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "c66fb95beef64ff11589b012cb10821d3a4e2b6909f49dcaafb7780e75ff6c87"
    },
    "activation": {
@@ -1880,8 +1880,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "c66fb95beef64ff11589b012cb10821d3a4e2b6909f49dcaafb7780e75ff6c87",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "c66fb95beef64ff11589b012cb10821d3a4e2b6909f49dcaafb7780e75ff6c87"
   },
   "tianxia.talent.imbuement.paired_mandate_families#lighten_and_burden": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1893,7 +1892,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 51,
     "end_line": 51,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "1bb6701c3945e0d495535e4f3df2343d9690dbed8e90b867b7a46c8199dfd38e"
    },
    "activation": {
@@ -1976,7 +1975,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 47,
     "end_line": 47,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "f8c1288d4fe89dde7d4e350099f5ba586af28143bcae028c0163a5adaa11abec"
    },
    "activation": {
@@ -2120,7 +2119,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 46,
     "end_line": 46,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "8eea69e2183eeb1d6d8501d2eb3b0b4cc5a0d1d99ffdcc09da4061481ce4dc49"
    },
    "activation": {
@@ -2232,7 +2231,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 71,
     "end_line": 71,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "c670a6a16f7034eacb88f51bf676ff896310fad424ea66d7fddbedce7e959fc6"
    },
    "activation": {
@@ -2287,7 +2286,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 55,
     "end_line": 55,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "dcbcc60e24f3949442986e29efe6f5490b741570046f5ea0e49eed3d5f1f46f7"
    },
    "activation": {
@@ -2345,7 +2344,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 50,
     "end_line": 50,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "3b1a69e3b8619daf2d6c187cd10916a96c0e7bbc99f48cf6f31adae8f141c2d4"
    },
    "activation": {
@@ -2423,8 +2422,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "3b1a69e3b8619daf2d6c187cd10916a96c0e7bbc99f48cf6f31adae8f141c2d4",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "3b1a69e3b8619daf2d6c187cd10916a96c0e7bbc99f48cf6f31adae8f141c2d4"
   },
   "tianxia.talent.imbuement.paired_mandate_families#suppress_function": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2436,7 +2434,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 57,
     "end_line": 57,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "d11b40e739896ecf94066f82c94959b4c9c15e1a036a07a1b6bdee9d64e497c1"
    },
    "activation": {
@@ -2527,7 +2525,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 76,
     "end_line": 76,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "43590ef7f66fd24a27c92edb2501185e69c150c9d2ce767d7ad814fe60bb816d"
    },
    "activation": {
@@ -2583,8 +2581,8 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 93,
     "end_line": 93,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
-    "text_sha256": "4e6e1c3063e5ce2337476dac67977942977bc94146fb7546a1740ad3627fadb2"
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
+    "text_sha256": "ec2f44b10b6cfc34b3defeae553d91fcfeef7de7c63223aecbc6d8d77e70f749"
    },
    "activation": {
     "economy": "passive",
@@ -2643,7 +2641,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "4e6e1c3063e5ce2337476dac67977942977bc94146fb7546a1740ad3627fadb2"
+   "text_sha256": "ec2f44b10b6cfc34b3defeae553d91fcfeef7de7c63223aecbc6d8d77e70f749"
   },
   "IMBUEMENT_BASE_PLACE_MANDATE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2654,7 +2652,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 30,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "c57e933c2cb86a083fc6e10fe455821fd48136f36344613f8cd2b514e58a9d9c"
    },
    "activation": {
@@ -2706,7 +2704,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 69,
     "end_line": 69,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "4af57fcd1f6db973655a420804d3769842893d7802f48831d67f9a1a78d383fe"
    },
    "activation": {
@@ -2747,7 +2745,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 63,
     "end_line": 65,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "4c35e8d5021da721dfc9911a559bfc1c31307d020a8474f633e54720878a33be"
    },
    "activation": {
@@ -2787,7 +2785,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 68,
     "end_line": 68,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "3a597ff9f063eff0d7562a2fd22b12b0d405aa90c2fca36320e8f6fe68e9a17b"
    },
    "activation": {
@@ -2827,7 +2825,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 38,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "1d900a33efc92de9a3bb62f9393d60e62f42e508272e0b3b5ac24a3f3212c6de"
    },
    "activation": {
@@ -2868,7 +2866,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "1d900a33efc92de9a3bb62f9393d60e62f42e508272e0b3b5ac24a3f3212c6de",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field#heavy_light_field": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2880,7 +2878,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
     "line": 94,
     "end_line": 94,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
     "text_sha256": "a7fa892e4f6f285ba526e9f02a9b9c31260734f93d402c2b6c3f6a34884aed74"
    },
    "activation": {
@@ -2940,13 +2938,13 @@
       {
        "type": "zone",
        "name": "Heavy Field",
-       "difficult": "hostile",
+       "difficult": true,
        "triggers": [
         {
          "on": [
           "start"
          ],
-         "who": "hostile",
+         "who": "any",
          "effects": [
           {
            "type": "save",
@@ -3721,7 +3719,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 29,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
     "text_sha256": "27ca961d665d339acd07c9e9399eab6c71b56479fede7d8ab139bf21155ab9de"
    },
    "activation": {
@@ -3818,7 +3816,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 29,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
     "text_sha256": "27ca961d665d339acd07c9e9399eab6c71b56479fede7d8ab139bf21155ab9de"
    },
    "activation": {
@@ -3864,7 +3862,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 23,
     "end_line": 23,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
     "text_sha256": "59dcb6b7c22015a11c328fe1d729b4bcb26e4c0f1b05c268376e451b3bc5eeec"
    },
    "activation": {
@@ -3911,7 +3909,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 58,
     "end_line": 58,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
     "text_sha256": "7b71404e043d0069ad2c156e29da48464dd801710546fea2084f2551e27766bd"
    },
    "activation": {
@@ -3993,7 +3991,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 89,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
     "text_sha256": "cfcd476c89c0c94be70392dc89c339161d007c47738ababca1d17fb870614a8c"
    },
    "activation": {
@@ -4126,7 +4124,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 59,
     "end_line": 59,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
     "text_sha256": "c82e8f65069a1aa42d6057fd3dc1f2df6da270ec708b4fdc5b93e6894bc441cc"
    },
    "activation": {
@@ -4192,7 +4190,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 97,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
     "text_sha256": "c0de747f0b847e5ba5a1318f3452ec44f8463c0c07d4d1dd7dc63258242b05fe"
    },
    "activation": {
@@ -4348,6 +4346,76 @@
    "text_sha256": "c0de747f0b847e5ba5a1318f3452ec44f8463c0c07d4d1dd7dc63258242b05fe",
    "min_cl": 10
   },
+  "tianxia.talent.dreams.dream_mirror_false_awakening": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.dreams.dream_mirror_false_awakening",
+   "kind": "talent",
+   "name": "Dream Mirror & False Awakening",
+   "aspect_id": "tianxia.aspect.dreams",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
+    "line": 85,
+    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
+    "text_sha256": "1589b84f6cf599220809d87b0e1c1dada3e15946f97f736e8b529997e0dd6b8b"
+   },
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_round",
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "drowsy",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "condition_data": {
+        "speed_delta": -10
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:85"
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "df96a33ce7cbd193d1ceee4d05e8af47a1f4cc02d7db1c554a6b1d3532a9b847",
+   "min_cl": 7,
+   "automation_coverage": "FULL",
+   "notes": [
+    "Not typed in this row: Dream Mirror (Reaction, 60 ft, 3 CP) (authority/bible/02_aspects_of_the_dao/19_dreams.md:84)."
+   ]
+  },
   "tianxia.talent.dreams.sleep_slumber": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.dreams.sleep_slumber",
@@ -4357,7 +4425,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 70,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
     "text_sha256": "af8d4e33c8c014ab596c4cdd30ed13d63eec0bfc789df53ba18d0a5b2f6f05ae"
    },
    "activation": {
@@ -4487,7 +4555,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 115,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
     "text_sha256": "d2017191cf1c676be42da3a5c73752e598d31b16b5c6123ec54ecc8ac63975c5"
    },
    "activation": {
@@ -4557,7 +4625,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 63,
     "end_line": 63,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
     "text_sha256": "f1fd5b660df56e0478c99227f4d229665c80839f8e1211c3b41027d35447f235"
    },
    "activation": {
@@ -4642,268 +4710,6 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "f1fd5b660df56e0478c99227f4d229665c80839f8e1211c3b41027d35447f235"
-  },
-  "tianxia.talent.fate.words_action_30_ft_unique#three_coins_in_the_sleeve": {
-   "text_sha256": "103c9aed37c691c3f19f0fdf91d1eaaaa2ad4304af67197a062ba96b5facc641",
-   "effects": [],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "reaction",
-    "trigger": "You roll your Fate Die for yourself or for a creature within 60 feet",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger_events": []
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 60
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "automation_coverage": "RIDERS_ONLY"
-  },
-  "tianxia.talent.dreams.dream_mirror_false_awakening#dream_mirror": {
-   "text_sha256": "b7a1a07dba8ebb27f065552bcd963f43b0eec17a36aa79e252ecb01b4b7acd64",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "choose_effects",
-       "name": "Dream Mirror",
-       "count": 1,
-       "result": "failed its Wisdom save",
-       "options": [
-        {
-         "label": "4d8 Psychic damage",
-         "effects": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "psychic"
-           ],
-           "dice": {
-            "count": 4,
-            "sides": 8
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:84"
-          }
-         ]
-        },
-        {
-         "label": "Drowsy",
-         "effects": [
-          {
-           "type": "condition",
-           "condition": "drowsy",
-           "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "condition_data": {
-            "speed_delta": -10
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:84"
-          }
-         ]
-        },
-        {
-         "label": "Disadvantage on its next attack",
-         "effects": [
-          {
-           "roll_target": {
-            "kind": "attack",
-            "next": true,
-            "preview": {
-             "kind": "attack",
-             "group": "attack"
-            }
-           },
-           "type": "disadvantage",
-           "applies_to": "target",
-           "on": "its next attack roll",
-           "duration": "until_removed",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:84"
-          }
-         ]
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:84"
-      }
-     ],
-     "on_success": [],
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:84"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "reaction",
-    "trigger": "A foe targets you with Charmed, Frightened, Psychic damage, Dream Sleep, or mental intrusion",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger_events": []
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 60
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 3,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
-  },
-  "tianxia.talent.dreams.dream_mirror_false_awakening#false_awakening": {
-   "text_sha256": "97050873cbfe3f7fecb23bd78e31901ad645907f360a85e4c5c799cc4cade6e7",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "condition": "drowsy",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "condition_data": {
-        "speed_delta": -10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:85"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:85"
-      }
-     ],
-     "on_success": [],
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:85"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "reaction",
-    "trigger": "A Seeded foe within 60 feet passes a save against your Dreams talent",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger_events": [
-     {
-      "kind": "creature_save_succeeded",
-      "range_ft": 60,
-      "requires_mark": "Dream Seed"
-     }
-    ]
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 60
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 2,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": "once_per_round",
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "min_cl": 7,
-   "automation_coverage": "CORE_WITH_RIDERS"
-  },
-  "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#resonance_mirror": {
-   "text_sha256": "b48e67c1fa9aadd4c250bb12e444793e8a6451e5152abd018d9b44943074ea64",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "negate_attack",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:95"
-      }
-     ],
-     "on_success": [],
-     "applies_to": "attacker",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:95"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "reaction",
-    "trigger": "A sound-tracking enemy within 60 feet of you or your decoy makes an attack",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger_events": []
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 60
-   },
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 4,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

@@ -90,9 +90,10 @@ def test_a_self_stance_is_a_self_form(key):
 
 
 def test_the_creature_of_your_choice_is_still_aimed_at():
-    # The 15-foot step targets its user and ignores Difficult Terrain.
+    # The speed/terrain stance targets its user. Its plug-in separately asks
+    # which creature's Opportunity Attacks this movement ignores.
     assert _target_kind(AUTH["tianxia.talent.magma.furnace_step_bonus_action_1_cp"]) == ("SELF", None)
-    assert any(row.get('type') == 'movement' and row.get('distance_ft') == 15 and row.get('ignore_difficult_terrain')
+    assert any(row.get('type') == 'magma_furnace_step'
                for row in AUTH["tianxia.talent.magma.furnace_step_bonus_action_1_cp"]['effects'])
 
 

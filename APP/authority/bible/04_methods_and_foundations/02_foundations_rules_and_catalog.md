@@ -527,7 +527,7 @@ Your soul remembers hunger. You can sense need in yourself and others. Hunger ma
 - **Refined:**
   - **Famine Saint Intercession:** Refined or higher. Use your Reaction and spend 1 Empty Bowl Mark to let the target reroll a failed saving throw against fear, despair, exhaustion, magical hunger, thirst, famine aura, deprivation, devouring, or spiritual consumption. The target uses the new result. If it succeeds, it gains temporary HP equal to your proficiency bonus + your cultivation ability modifier.
 - **Perfected:**
-  - **Empty Bowl Domain:** Perfected only. Spend 1 Empty Bowl Mark and 2 CP to manifest Empty Bowl Domain as a 30-foot Emanation centered on you for 1 minute. Allies of your choice in the Emanation have advantage on saving throws against hunger, deprivation, fear of scarcity, despair created by need, famine aura, devouring, and spiritual consumption. Non-forbidden nourishment inside the domain grants temporary HP equal to your proficiency bonus once per round to one protected creature.
+  - **Empty Bowl Domain:** Perfected only. Spend 1 Empty Bowl Mark and 2 CP to manifest Empty Bowl Domain for 1 minute. Allies of your choice in the Emanation have advantage on saving throws against hunger, deprivation, fear of scarcity, despair created by need, famine aura, devouring, and spiritual consumption. Non-forbidden nourishment inside the domain grants temporary HP equal to your proficiency bonus once per round to one protected creature.
   - **Domain Shelter Intercession:** Perfected Domain exception. Once per round while Empty Bowl Domain is active, spend 1 pre-existing Empty Bowl Mark to add your proficiency bonus + your cultivation ability modifier to one protected creature's failed qualifying check or save against hunger, deprivation, fear of scarcity, despair created by need, famine aura, devouring, or spiritual consumption. This is a printed Perfected Domain secondary effect, not a generic reaction bypass; it cannot stack with Anchor Answers Need or Famine Saint Intercession on the same roll.
 
 ### Compatibility
@@ -2687,18 +2687,12 @@ Your dantian responds to muddy water, lotus roots, medicinal ponds, wet earth, s
   - *Id:* comfort_in_the_mud · *Display Name:* Comfort in the Mud · *Text:* The cultivator begins to believe that not rising is safer than blooming. The Deviation offers endurance, stealth, ignored sickness, or low-status protection in exchange for accepting harmful conditions as identity.
   - *Id:* rot_lotus_deviation · *Display Name:* Rot Lotus Deviation · *Text:* A darker route where the cultivator confuses filtering poison with cultivating rot. It may become a dangerous Disease/Poison redirection only through explicit GM-approved challenge routes, never through casual use.
 
-### Repair Practices
-- **Repair — Cleanse the Pond Basin:** Flush sour sediment from the dantian using fresh living water, Life renewal, Alchemy purification, or lotus medicine. Covers dantian repair, deviation correction, hidden injury repair, and purification without denying the mud that fed the root.
-- **Repair — Stir the Living Root:** Open stagnant lower channels through steady Water circulation, Earth grounding, or gentle breathwork so Qi and water move freely again. Covers dantian repair, meridian repair, deviation correction, hidden injury repair, and purification.
-- **Repair — Humble Clinic Service:** Tend the sick, clear fouled wells, or share ordinary remedies without seeking rank or display. Covers dantian repair, deviation correction, hidden injury repair, and purification by putting recovery to work for others.
-
-### Foundation Challenges
-- **Challenge — Bloom Without Shame:** Step forward to heal, shelter, or mediate in a proud hall or crisis without hiding humble roots or retreating into low status as armor.
-- **Challenge — Filter Without Hoarding:** Cleanse a poisoned water source, lingering plague, or soured herb bed completely rather than keeping a measure of rot as leverage or fuel.
-- **Challenge — Rise When Needed:** Spend your recovery and shelter to carry others through active danger instead of using endless preparation to avoid decisive action.
-
 ### Lineage Hooks
 - **Lineage: Village Healer Method:** Create lesser Mud Lotus traces, village clinic rites, humble medicine manuals, pond recovery methods, or lotus-root diagnostics. This does not copy the full Foundation.
+
+### Source Gaps
+- No standalone structured repair-practice rows.
+- No standalone structured Foundation Challenge rows.
 
 ---
 
@@ -2739,7 +2733,7 @@ Your heart-meridians are clear, reflective, and fragile. Beauty, Glass, Illusion
   - **Refined — Beauty Without Lie:** The technique must actually risk or express vulnerability, truth, repair, or refusal of false image. Pure glamour, vanity, seduction, image management, or identity replacement does not qualify.
   - **Refined — Refracted Technique:** This is not a blanket crafting discount. It cannot apply to glamour without risk, false identities, beauty-as-worth, or emotionless glass armor.
 - **Perfected:**
-  - **Perfected — Glass Heart Refraction:** Perfected state, not a passive always-on aura (**Bonus Action**, **Range:** Self, **Cost:** 2 CP, **Duration:** 1 minute, **Use Limit:** Once per Long Rest; invoked on entering a major fight or an emotionally decisive scene). Gain 1 Glass Reflection if you have none (maximum stays 1, and same-event spending remains disallowed). While active, you have Advantage on saving throws against being Charmed or Frightened and against illusions, and once per round when you spend Glass Reflection, split light strikes one creature you can see within 30 feet for PB Radiant damage and prevents it from benefiting from Invisibility or an illusory disguise until the start of your next turn.
+  - **Perfected — Glass Heart Refraction:** Glass Heart Refraction is a Perfected state, not a passive always-on aura. It does not increase the maximum Glass Reflection above 1 and does not allow same-event spending.
 
 ### Compatibility
 - **Legal Aspects:**
@@ -2772,17 +2766,11 @@ Your heart-meridians are clear, reflective, and fragile. Beauty, Glass, Illusion
   - *Id:* perfect_reflection_deviation · *Display Name:* Perfect Reflection · *Severity:* 1-4 · *Text:* Temptation: reflect everything so nothing reaches you. Offered benefits may impose disadvantage on one attack/social pressure, grant advantage on one Beauty/Glass/Illusion/social-defense check, reflect PB psychic/radiant damage to an emotional aggressor, or suppress grief/shame/fear for one scene. Cost: Deviation progress +1; at Progress 3, Severity +1 and progress resets. Correction requires vulnerability, ugly truth, apology without image management, or stopping reflected harm.
   - *Id:* beauty_without_wound_deviation · *Display Name:* Beauty Without Wound · *Severity:* 1-3 · *Text:* Temptation: become a flawless image so no one can see the wound. Grants short scene social protection or beauty pressure at the cost of emotional numbness and Hairline Heart escalation. Correction requires allowing a trusted witness to see imperfection and choosing truth over image.
 
-### Repair Practices
-- **Repair — Warm the Mirror Channels:** Soothe cold, brittle heart-meridians with Life heart treatment, Water grief flow, or gentle Music resonance so cracked reflection channels warm and knit cleanly. Covers deviation correction, hidden injury repair, and meridian repair.
-- **Repair — Confession Before a Witness:** Speak an unvarnished truth, grief, or apology before a trusted witness without deflecting blame or hiding behind poise. Covers deviation correction and hidden injury repair.
-- **Repair — Shatter the False Image:** Deliberately break a flattering glamour, social mask, or defensive illusion used to conceal a wound, choosing reality over image. Covers deviation correction and hidden injury repair.
-
-### Foundation Challenges
-- **Challenge — Hold the Truth Without Turning It Into a Blade:** Expose a painful falsehood or manipulation cleanly without reflecting cruelty back onto allies or bystanders.
-- **Challenge — Be Seen Unpolished:** Allow an ally, teacher, or community to witness a real flaw, loss, or mistake without masking it behind glamour, illusion, or cold perfection.
-- **Challenge — Mend Broken Trust:** Repair a fractured bond through honest admission and sustained follow-through after a betrayal or deception has scarred the heart-meridians.
-
 ### Lineage Hooks
 - **Lineage Support — Mirror-Heart Diagnosis:** This is a lineage/downtime support row and is not exported to GM Screen combat/action tables by default.
+
+### Source Gaps
+- No standalone structured repair-practice rows.
+- No standalone structured Foundation Challenge rows.
 
 ---

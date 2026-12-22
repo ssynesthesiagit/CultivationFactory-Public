@@ -102,8 +102,7 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5963",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "model_v2"
           }
          ],
          "on_success": [

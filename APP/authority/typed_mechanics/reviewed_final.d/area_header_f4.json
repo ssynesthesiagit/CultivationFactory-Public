@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "TAL_AXES_WHEN_HEAVEN_CHOOSES_THE_ROOT": {
-   "text_sha256": "650a8496af94b5176e96ce46004339593a59c81e2053f35a01972988ca336ec2",
+   "text_sha256": "bae9cf482f8f909841feabc6b33625ac791d6d53c204babcf7ce27df2ad98dfe",
    "area": {
     "shape": "sphere",
     "size_ft": 120,
@@ -16,7 +16,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:192",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:189",
      "flat": 0,
      "formula": "none",
      "on": "",
@@ -38,7 +38,7 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:192",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:189",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -52,7 +52,7 @@
        "damage_types": [],
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:192",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:189",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -62,7 +62,7 @@
       {
        "applies_to": "target",
        "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:192",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:189",
        "formula": "none",
        "origin": "reviewed",
        "type": "healing_reduction",
@@ -79,13 +79,13 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:192",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:189",
        "origin": "reviewed"
       }
      ],
      "on_success": [
       {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:192",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:189",
        "origin": "reviewed",
        "type": "half_damage"
       }
@@ -632,8 +632,7 @@
        "formula": "none",
        "on": "",
        "origin": "model_v2",
-       "type": "reaction_denied",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "type": "reaction_denied"
       }
      ],
      "origin": "model_v2",
@@ -724,8 +723,7 @@
        "formula": "none",
        "on": "",
        "origin": "model_v2",
-       "type": "reaction_denied",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "type": "reaction_denied"
       },
       {
        "condition": "reaction_denied",
@@ -797,7 +795,22 @@
     "size_ft": 30,
     "centered_on_self": true
    },
-   "effects": [],
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:89",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "origin": "model",
+     "type": "damage"
+    }
+   ],
    "modifier": {
     "effects": [],
     "extra_cp": 3,
@@ -831,9 +844,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "min_cl": 15,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   }
  }
 }

@@ -291,7 +291,7 @@
    }
   },
   "AIR_BASE_WIND_LASH": {
-   "text_sha256": "542db593a2d446a344e379d7815ff115d570b7391fd2b3f255f5d1162207b4c2",
+   "text_sha256": "96de1ee1358f7a7f5cd3bd2befd304f2f574d7cf9b2e4d1eff53f5b315d3c13d",
    "options": [
     {
      "effects": [
@@ -549,163 +549,6 @@
       }
      ],
      "label": "Strip 5 ft of Speed"
-    },
-    {
-     "effects": [
-      {
-       "attack_kind": "cultivation_ranged",
-       "count": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:42",
-       "on_hit": [
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [
-          "bludgeoning",
-          "slashing"
-         ],
-         "dice": {
-          "bonus": null,
-          "bonus_formula": null,
-          "count": 1,
-          "count_formula": null,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           1,
-           4,
-           1,
-           8
-          ],
-          [
-           5,
-           9,
-           2,
-           8
-          ],
-          [
-           10,
-           14,
-           3,
-           8
-          ],
-          [
-           15,
-           19,
-           4,
-           8
-          ],
-          [
-           20,
-           20,
-           5,
-           8
-          ]
-         ],
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:43",
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "on": "",
-         "type": "damage"
-        },
-        {
-         "type": "prepare_next_jump",
-         "feet": 5,
-         "consent": true,
-         "label": "Wind Lash: Lift",
-         "effect_slot": "basic_vector",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:43"
-        }
-       ],
-       "on_miss": [],
-       "origin": "model_options",
-       "type": "attack"
-      }
-     ],
-     "label": "Lift"
-    },
-    {
-     "effects": [
-      {
-       "attack_kind": "cultivation_ranged",
-       "count": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:42",
-       "on_hit": [
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [
-          "bludgeoning",
-          "slashing"
-         ],
-         "dice": {
-          "bonus": null,
-          "bonus_formula": null,
-          "count": 1,
-          "count_formula": null,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           1,
-           4,
-           1,
-           8
-          ],
-          [
-           5,
-           9,
-           2,
-           8
-          ],
-          [
-           10,
-           14,
-           3,
-           8
-          ],
-          [
-           15,
-           19,
-           4,
-           8
-          ],
-          [
-           20,
-           20,
-           5,
-           8
-          ]
-         ],
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:43",
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "on": "",
-         "type": "damage"
-        },
-        {
-         "type": "displace_object",
-         "name": "Wind Lash: Scatter",
-         "distance_ft": 10,
-         "within_ft": 5,
-         "size": "tiny",
-         "effect_slot": "basic_vector",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:43"
-        }
-       ],
-       "on_miss": [],
-       "origin": "model_options",
-       "type": "attack"
-      }
-     ],
-     "label": "Scatter"
     }
    ],
    "effects": [
@@ -826,154 +669,57 @@
    "effects": [
     {
      "type": "save",
-     "applies_to": "enemies_in_area",
+     "recipient_text": "When the Cyclone appears, creatures in the area make a Strength saving throw.",
+     "applies_to": "creatures_in_area",
      "ability": "str",
      "dc": "technique_save_dc",
      "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 5,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "slashing"
-       ],
-       "duration": "instant",
-       "dice_by_cl": [
-        [
-         1,
-         14,
-         5,
-         8
-        ],
-        [
-         15,
-         20,
-         7,
-         8
-        ]
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:151",
-       "origin": "reviewed"
-      },
       {
        "type": "forced_movement",
        "applies_to": "target",
        "distance_ft": 15,
        "direction": "toward_center",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:151",
-       "origin": "reviewed"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:151"
       },
       {
        "type": "condition",
-       "applies_to": "target",
        "condition": "restrained",
+       "applies_to": "target",
        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:151",
-       "origin": "reviewed"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:151"
       }
      ],
      "on_success": [
       {
-       "type": "half_damage",
-       "origin": "reviewed"
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "direction": "toward_center",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:151"
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:151",
-     "origin": "reviewed"
+     "origin": "model_v2"
     },
     {
      "type": "zone",
-     "applies_to": "creatures_in_area",
+     "applies_to": "enemies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
      "distance_ft": 20,
+     "on": "",
      "duration": "concentration",
-     "triggers": [
-      {
-       "on": [
-        "enter",
-        "start"
-       ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "str",
-         "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 5,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "slashing"
-           ],
-           "duration": "instant",
-           "dice_by_cl": [
-            [
-             1,
-             14,
-             5,
-             8
-            ],
-            [
-             15,
-             20,
-             7,
-             8
-            ]
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:151",
-           "origin": "reviewed"
-          },
-          {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "distance_ft": 15,
-           "direction": "toward_center",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:151",
-           "origin": "reviewed"
-          },
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "condition": "restrained",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:151",
-           "origin": "reviewed"
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage",
-           "origin": "reviewed"
-          }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:151",
-         "origin": "reviewed"
-        }
-       ]
-      }
-     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:151",
-     "origin": "reviewed"
+     "origin": "model_v2",
+     "difficult": "hostile",
+     "air_ranged": {
+      "kind": "ranged_weapon",
+      "through": true
+     }
     }
    ],
    "activation": {
@@ -999,8 +745,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.air.downburst_seal_storm": {
    "text_sha256": "43366e2573d698042f0aefc20252e65defa660a3a8ccafa4213145471f09be0e",
@@ -1351,20 +1096,23 @@
          "slashing"
         ],
         "dice": {
-         "count": 3,
+         "bonus": null,
+         "bonus_formula": null,
+         "count": 1,
+         "count_formula": null,
          "sides": 8
         },
         "dice_by_cl": [
          [
-          5,
-          9,
-          3,
+          1,
+          10,
+          1,
           8
          ],
          [
-          10,
+          11,
           20,
-          5,
+          2,
           8
          ]
         ],
@@ -1376,7 +1124,7 @@
         "on": "",
         "on_hit_bonus": null,
         "origin": "model_v2",
-        "type": "damage"
+        "type": "extra_damage"
        },
        {
         "ability": "none",
@@ -1419,70 +1167,28 @@
    },
    "effects": [
     {
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:128",
-     "on_fail": [
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [
-        "slashing"
-       ],
-       "dice": {
-        "count": 3,
-        "sides": 8
-       },
-       "dice_by_cl": [
-        [
-         5,
-         9,
-         3,
-         8
-        ],
-        [
-         10,
-         20,
-         5,
-         8
-        ]
-       ],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:128",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_hit_bonus": null,
-       "origin": "model_v2",
-       "type": "damage"
-      },
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:128",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "healing_reduction",
-       "amount": "none"
-      }
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "slashing"
      ],
-     "on_success": [],
-     "origin": "model_v2",
-     "requires_physiology": {
-      "any": [
-       "breath_dependent",
-       "animating_current"
-      ]
+     "dice": {
+      "bonus": null,
+      "bonus_formula": null,
+      "count": 1,
+      "count_formula": null,
+      "sides": 8
      },
-     "type": "save"
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:128",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model_v2",
+     "type": "extra_damage"
     }
    ],
    "activation": {
@@ -1560,7 +1266,7 @@
       "duration": "until_start_of_next_turn",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:57",
       "origin": "model_v2",
-      "min_cl": 10
+      "min_cl": 11
      }
     ]
    },
@@ -1797,46 +1503,37 @@
          "dc": "technique_save_dc",
          "on_fail": [
           {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 4,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "force"
-           ],
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:160",
-           "origin": "reviewed"
-          },
-          {
            "type": "condition",
            "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
            "condition": "silenced",
+           "distance_ft": 0,
+           "on": "",
            "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:160",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:157",
            "origin": "reviewed"
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
            "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:160",
-           "origin": "reviewed"
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:157",
+           "origin": "model_v2"
           },
           {
-           "type": "disadvantage",
-           "applies_to": "target",
            "roll_target": {
             "kind": "concentration",
+            "next": false,
             "preview": {
              "kind": "save",
              "group": "constitution saving throws to maintain concentration"
@@ -1847,58 +1544,43 @@
              ]
             }
            },
-           "on": "Constitution saving throws to maintain Concentration",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:160",
-           "origin": "reviewed"
-          },
-          {
            "type": "disadvantage",
            "applies_to": "target",
-           "roll_target": {
-            "kind": "attack",
-            "preview": {
-             "kind": "attack",
-             "group": "attack"
-            }
-           },
-           "on": "attack rolls",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "con",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "Constitution saving throws to maintain Concentration",
            "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:160",
-           "origin": "reviewed"
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:157",
+           "origin": "model_v2"
           }
          ],
          "on_success": [
           {
-           "type": "half_damage",
-           "origin": "reviewed"
-          },
-          {
-           "type": "disadvantage",
+           "type": "condition",
            "applies_to": "target",
-           "roll_target": {
-            "kind": "concentration",
-            "preview": {
-             "kind": "save",
-             "group": "constitution saving throws to maintain concentration"
-            },
-            "inside": {
-             "saves": [
-              "CON"
-             ]
-            }
-           },
-           "on": "Constitution saving throws to maintain Concentration",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "silenced",
+           "distance_ft": 0,
+           "on": "",
            "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:160",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:157",
            "origin": "reviewed"
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:160",
-         "origin": "reviewed"
+         "origin": "model_v2",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:157",
+         "requires_physiology": {
+          "any": [
+           "breath_dependent"
+          ]
+         }
         }
        ]
       }
@@ -1949,7 +1631,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.air.wind_wall_guard_current": {
    "text_sha256": "1a09ad1bba4787690954b57df368023d5202d0080b0b02ff0a23d0917832ac18",
@@ -1971,7 +1653,80 @@
       {
        "on": [
         "enter",
-        "cross"
+        "start"
+       ],
+       "who": "any",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [],
+         "on_success": [],
+         "origin": "model_v2",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:108"
+        }
+       ]
+      }
+     ],
+     "air_ranged": {
+      "kind": "tiny",
+      "through": true
+     }
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.air.updraft_gate_current_sky_step": {
+   "area": {
+    "shape": "cylinder",
+    "size_ft": 15,
+    "height_ft": 40
+   },
+   "text_sha256": "5d2fea524e6df51e19320efac086f0159eea2918518d6a3c24854de7191cc416",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 15,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:120",
+     "origin": "model_v2",
+     "difficult": "marked:Updraft Gate",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
        ],
        "who": "hostile",
        "effects": [
@@ -1980,61 +1735,23 @@
          "applies_to": "enemies_in_area",
          "ability": "str",
          "dc": "technique_save_dc",
-         "on_fail": [
+         "on_fail": [],
+         "on_success": [
           {
-           "type": "damage",
+           "type": "mark",
+           "mark": "Updraft Gate",
            "applies_to": "target",
-           "dice": {
-            "count": 3,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
+           "duration": {
+            "kind": "concentration"
            },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "bludgeoning"
-           ],
-           "duration": "instant",
-           "dice_by_cl": [
-            [
-             1,
-             9,
-             3,
-             8
-            ],
-            [
-             10,
-             14,
-             5,
-             8
-            ],
-            [
-             15,
-             20,
-             7,
-             8
-            ]
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:108",
-           "origin": "reviewed"
-          },
-          {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "distance_ft": 15,
-           "direction": "away",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:108",
-           "origin": "reviewed"
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:120"
           }
          ],
-         "on_success": [],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:108",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:120",
          "origin": "reviewed"
         }
-       ]
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:120"
       }
      ]
     }
@@ -2062,92 +1779,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
-  },
-  "tianxia.talent.air.updraft_gate_current_sky_step": {
-   "area": {
-    "shape": "cylinder",
-    "size_ft": 15,
-    "height_ft": 40
-   },
-   "text_sha256": "5d2fea524e6df51e19320efac086f0159eea2918518d6a3c24854de7191cc416",
-   "effects": [
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "distance_ft": 15,
-     "duration": "concentration",
-     "triggers": [
-      {
-       "on": [
-        "enter",
-        "start"
-       ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "str",
-         "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 3,
-            "count_formula": null,
-            "sides": 6,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "bludgeoning"
-           ],
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:120",
-           "origin": "reviewed"
-          }
-         ],
-         "on_success": [],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:120",
-         "origin": "reviewed"
-        }
-       ]
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:120",
-     "origin": "reviewed"
-    }
-   ],
-   "activation": {
-    "economy": "action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
-   },
-   "range": {
-    "feet": 60,
-    "kind": "feet"
-   },
-   "cost": [
-    [
-     {
-      "amount": 1,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
-   "duration": {
-    "amount": 1,
-    "concentration": true,
-    "kind": "minutes"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.air.sky_road_wind_gate_geometry_current_sky_step#sky_road": {
    "text_sha256": "a8d912f85597ef6e4d032b885a3287a027defac11d493061efe8fd41f2ea5706",
@@ -2166,28 +1798,39 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166",
      "origin": "model",
      "difficult": {
-      "who": "hostile"
+      "who": "any",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166"
      },
      "triggers": [
       {
        "id": "tianxia.talent.air.sky_road_wind_gate_geometry_current_sky_step:crossing",
        "name": "Sky Road",
        "on": [
-        "enter",
-        "start"
+        "enter"
        ],
-       "who": "hostile",
+       "who": "any",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166",
        "effects": [
         {
          "type": "save",
-         "applies_to": "enemies_in_area",
+         "applies_to": "target",
          "ability": "dex",
          "dc": "technique_save_dc",
-         "on_fail": [],
-         "on_success": [],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166",
-         "origin": "reviewed"
+         "on_fail": [
+          {
+           "type": "air_road_fall",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "air_road_stand",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166"
         }
        ]
       }
@@ -2225,11 +1868,10 @@
     "amount": 10,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.air.storm_without_direction_storm": {
-   "text_sha256": "6984b53ecd0b3c1e990a07cb6d209ac91eaab386216c9c0305daa757fb4acd51",
+   "text_sha256": "f3c2603c75546daf6d31abee940843837fe336e34356b28dbff1107e8ad43cd6",
    "area": {
     "shape": "emanation",
     "size_ft": 60,
@@ -2360,7 +2002,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 46,
     "end_line": 53,
-    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
+    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
     "text_sha256": "cb28cc3441b093ad474dcbc2b3cf0d5b0d142187c727416d12bc5c8ede2994c8"
    },
    "activation": {
@@ -2961,7 +2603,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 116,
     "end_line": 116,
-    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
+    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
     "text_sha256": "e2ddfa062e1a5921047808b4631a40f04990aee9a581567669433d9b27131c5f"
    },
    "activation": {
@@ -3030,11 +2672,10 @@
        "ability": "none",
        "condition": "none",
        "distance_ft": 0,
-       "on": "its remaining attacks this turn",
-       "duration": "until_end_of_turn",
+       "on": "the next attack roll it makes before the start of its next turn",
+       "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:116",
-       "origin": "model_v2",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "origin": "model_v2"
       }
      ],
      "on_success": [
@@ -3172,7 +2813,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 59,
     "end_line": 59,
-    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
+    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
     "text_sha256": "060dc9f9af38d16c44aaa1d3709f1c281d3f0c71138ce9d429d4cabe17f7b4a4"
    },
    "activation": {
@@ -3229,7 +2870,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 133,
     "end_line": 136,
-    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
+    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
     "text_sha256": "05dd9c2af71b6eacd235bbfb171eea7b182306e2d4519c508804d4e71a40124c"
    },
    "activation": {
@@ -3272,7 +2913,7 @@
      "condition": "none",
      "distance_ft": 20,
      "on": "",
-     "duration": "concentration",
+     "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:133",
      "origin": "model_v2",
      "triggers": [
@@ -3302,40 +2943,25 @@
            "flat": 0,
            "formula": "none",
            "damage_types": [
-            "acid",
             "poison"
            ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:135",
-           "origin": "reviewed"
-          },
-          {
-           "type": "ac_bonus",
-           "applies_to": "target",
-           "flat": -2,
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:135",
-           "origin": "reviewed"
-          },
-          {
-           "type": "healing_reduction",
-           "applies_to": "target",
-           "amount": "none",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:135",
-           "origin": "reviewed"
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:133",
+           "origin": "model_v2"
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "origin": "reviewed"
+           "origin": "model_v2"
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:135",
-         "origin": "reviewed"
+         "origin": "model_v2",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:133"
         }
        ]
       }
@@ -3361,8 +2987,8 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 167,
     "end_line": 172,
-    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
-    "text_sha256": "d4284608431af773ae4ef0fe88a2df2443c1d9174cb90114cfb922bba56ccf37"
+    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
+    "text_sha256": "095ab7994389b944991b1ddfcdf5b1e3cf4897b91e2ee67f965a546ac004e007"
    },
    "activation": {
     "economy": "action",
@@ -3493,8 +3119,7 @@
            "applies_to": "target",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:171",
-           "origin": "reviewed",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "reviewed"
           }
          ],
          "on_success": [
@@ -3524,7 +3149,7 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "text_sha256": "d4284608431af773ae4ef0fe88a2df2443c1d9174cb90114cfb922bba56ccf37",
+   "text_sha256": "095ab7994389b944991b1ddfcdf5b1e3cf4897b91e2ee67f965a546ac004e007",
    "automation_coverage": "FULL",
    "prerequisite": "CL 15+"
   },
@@ -4138,8 +3763,7 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:199",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "model_v2"
           }
          ],
          "on_success": [
@@ -4281,8 +3905,7 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:249",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "model_v2"
           },
           {
            "type": "condition",
@@ -4334,8 +3957,7 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:249",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "model_v2"
           },
           {
            "type": "healing_reduction",
@@ -4569,8 +4191,7 @@
        "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:213",
-       "origin": "model_v2",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "origin": "model_v2"
       }
      ],
      "origin": "model_v2"
@@ -4623,8 +4244,7 @@
      "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:57",
-     "origin": "model_v2",
-     "no_opportunity_attacks": true
+     "origin": "model_v2"
     }
    ],
    "activation": {
@@ -4634,7 +4254,7 @@
     "trigger": null
    },
    "range": {
-    "feet": 30,
+    "feet": 20,
     "kind": "feet"
    },
    "cost": [
@@ -4650,191 +4270,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
-  },
-  "TAL_AIR_WHEN_HEAVEN_EXHALES": {
-   "text_sha256": "e9831126ebddb165c6b955c345c4e712b0d2da3bb8cb48db48f0db737aaeed17",
-   "effects": [
-    {
-     "type": "menu",
-     "id": "when_heaven_exhales",
-     "name": "When Heaven Exhales",
-     "label": "Choose up to three decrees",
-     "count": 3,
-     "cast_only": true,
-     "options": [
-      "Sky-Clearing Gust",
-      "Sovereign Squall",
-      "Uncontested Skies",
-      "Voice of Heaven",
-      "The Breath Returns",
-      "The Arrows Lose Their Road",
-      "The World Turns Sideways"
-     ],
-     "default": [
-      "The Breath Returns",
-      "Voice of Heaven",
-      "Sovereign Squall"
-     ],
-     "gm": {
-      "Sky-Clearing Gust": "Scour away all non-Secret storms, clouds, poison fogs, and Barriers of lower Source CL across the mile.",
-      "Uncontested Skies": "Hostile lower-CL flyers are grounded for 1 minute, and chosen allies gain Fly Speed 60 feet (Hover) for 1 minute.",
-      "The Arrows Lose Their Road": "Until the start of your next turn, mundane ranged weapon attacks, thrown weapons, volleys, and non-Secret physical projectile techniques in the area fail against targets you designate.",
-      "The World Turns Sideways": "Name one horizontal direction: hostile creatures and unanchored unattended objects in the area are driven 60 feet that way; a creature that succeeds on a Strength save is driven 30 feet."
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:223"
-    },
-    {
-     "type": "rider_targets",
-     "menu": "when_heaven_exhales",
-     "option": "Sovereign Squall",
-     "hostile_only": true,
-     "requires_visibility": true,
-     "range_ft": 120,
-     "effects": [
-      {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 18,
-          "sides": 10
-         },
-         "damage_types": [
-          "slashing"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:225"
-        },
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "distance_ft": 60,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:225"
-        },
-        {
-         "type": "condition",
-         "condition": "prone",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:225"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:225"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:225",
-       "applies_to": "target"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:225"
-    },
-    {
-     "type": "rider_targets",
-     "menu": "when_heaven_exhales",
-     "option": "Voice of Heaven",
-     "hostile_only": true,
-     "requires_visibility": false,
-     "range_ft": 5280,
-     "effects": [
-      {
-       "type": "save",
-       "ability": "wis",
-       "dc": "technique_save_dc",
-       "applies_to": "target",
-       "on_fail": [
-        {
-         "type": "condition",
-         "condition": "frightened",
-         "applies_to": "target",
-         "duration": "one_minute",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:227"
-        }
-       ],
-       "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:227"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:227"
-    },
-    {
-     "type": "rider_targets",
-     "menu": "when_heaven_exhales",
-     "option": "The Breath Returns",
-     "hostile_only": true,
-     "requires_visibility": false,
-     "range_ft": 5280,
-     "effects": [
-      {
-       "type": "save",
-       "ability": "con",
-       "dc": "technique_save_dc",
-       "applies_to": "target",
-       "on_fail": [
-        {
-         "type": "condition",
-         "condition": "silenced",
-         "applies_to": "target",
-         "duration": "until_end_of_your_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:228"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "duration": "until_start_of_your_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:228"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:228"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:228"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "self",
-    "feet": null
-   },
-   "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "1-mile radius centered on you"
-   },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 5,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": "text:once per week",
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   }
  }
 }

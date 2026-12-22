@@ -42,8 +42,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques": {
    "text_sha256": "df44f4aac7f39c970d1ba78ec7a6155d609468d155b773453fc72518b3937f74",
@@ -61,19 +60,26 @@
        "amount": "none",
        "applies_to": "target",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:133",
-       "origin": "needle-review",
-       "duration": "until_end_of_your_next_turn"
+       "origin": "needle-review"
       },
       {
        "type": "condition",
        "condition": "no_cp_regain",
        "applies_to": "target",
-       "duration": "until_end_of_your_next_turn",
+       "duration": "until_end_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:133",
        "origin": "needle-review"
       }
      ],
-     "on_success": [],
+     "on_success": [
+      {
+       "type": "healing_reduction",
+       "amount": "none",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:133",
+       "origin": "needle-review"
+      }
+     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:133",
      "origin": "needle-review"
     }
@@ -99,7 +105,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#heart_stopping_reversal": {
    "text_sha256": "9b6daa1ee57a4188e91eb84d6f89caf4b14760ba0a9e2998c7eea6c870945120",
@@ -178,8 +184,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#repositioning_strike": {
    "text_sha256": "ba738128070cb053ef373cb131d9479c2332467f71cf0a8d2e2be51176f827d8",

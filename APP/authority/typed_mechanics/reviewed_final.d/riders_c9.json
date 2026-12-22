@@ -326,8 +326,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "92494815c64c53482bd1c2b7448f4ee45dafdef3ccbc7c5cc1617533a598c9ac",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "92494815c64c53482bd1c2b7448f4ee45dafdef3ccbc7c5cc1617533a598c9ac"
   },
   "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#pact_brother_battle_rhythm": {
    "effects": [

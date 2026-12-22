@@ -119,6 +119,10 @@
       ],
       "label": "Heaven-Uprooting Staff"
     },
+    "tianxia.talent.disease.infection_of_the_cultivation_breath_quarantine_citadel#infection_of_the_cultivation_breath": {
+      "block": "disease",
+      "kind": "breath"
+    },
     "tianxia.talent.disease.spreading_infection_1_round_2_cp": {
       "block": "disease",
       "kind": "spreading"

@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.d",
  "mechanics": {
   "foundation.sword_bones_v0_2B.perfected_bone_deep_severance": {
-   "text_sha256": "2f20b6e4d4cb2c8fac879df467f55552075b8a996c59500e0935a2c8b7e9eb38",
+   "text_sha256": "3fbdac27faa6bfc67782b0b36a0e6641791ce13ab008ea249554690d4339ec16",
    "effects": [],
    "activation": {
     "economy": "passive",

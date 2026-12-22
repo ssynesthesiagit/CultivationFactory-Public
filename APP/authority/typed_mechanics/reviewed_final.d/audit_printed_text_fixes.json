@@ -100,8 +100,7 @@
          "applies_to": "target",
          "duration": "until_start_of_next_turn",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16555",
-         "origin": "reviewed",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "origin": "reviewed"
         }
        ]
       }
@@ -391,7 +390,7 @@
    }
   },
   "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying": {
-   "text_sha256": "04d0f1d953c564de30c9d45b362ecd705180c103a3e45a03b7bcd880bbdcd0e0",
+   "text_sha256": "e1239b4e6752d045289f9a709314ea4170efad46bc2284616cb5bab819c3697a",
    "use_limit": "text:One successful Heaven-Defying Pill per year per alchemist unless a Secret Inheritance says otherwise.",
    "cost": [
     [

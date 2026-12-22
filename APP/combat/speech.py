@@ -1,6 +1,6 @@
 """Silenced (owner 2026-09-29: silencing made real). A Silenced creature cannot speak clearly or provide Verbal components,
 so it cannot use an ability that needs its own voice -- a roar, kiai, shout, chant, song, spoken command or Verbal
-component. The abilities that do are listed in combat/rules/speech.json ("needs_voice": record id -> its name, and the
+component. The abilities that do are listed in combat/rules/speech.json ("needs_voice": record id -> why, and the
 options that need it when only some do); the Pressure Points talents that silence (Breath Seal, Locked Breath Method,
 The Point Between Heartbeats, Pressure-Point Strike's whisper) give the condition, and Speech-Knot Point makes the next
 voiced ability a saving throw (combat/ext/speech.py).

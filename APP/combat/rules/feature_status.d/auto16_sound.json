@@ -19,6 +19,9 @@
   "tianxia.talent.sound.tremor_listening_silent_step_between_notes#tremor_listening": {
    "status": "outside"
   },
+  "TAL_SOUND_SOUND_INITIATION": {
+   "status": "build"
+  },
   "TAL_SOUND_CARRYING_BELL": {
    "status": "build"
   },

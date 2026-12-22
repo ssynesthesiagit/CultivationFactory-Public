@@ -70,7 +70,7 @@ Pluck, strike, or sing a focused shard of harmonic force at one creature (ranged
 - **Healing Hymn (Action, 30-ft radius, 3 CP):** Up to **`PB` allies** regain **`3d8 + key mod` HP** (`5d8` CL 10, `7d8` CL 15) and end one Frightened, Charmed, or Deafened condition.
 - **Unbroken Rhythm (Passive):** Gain **Advantage on Concentration saves** to maintain Music talents; taking damage never stops your song unless you fail the save or are Incapacitated.
 - **Spirit-Calling Tune (Action, 60 ft, 2 CP):** Reveal invisible spirits, ghosts, and illusions within 60 feet (Wis save or forced visible and Vulnerable to your next *Resonant Note*).
-- **Echo Performer (Bonus Action, Conc 1 min, 2 CP):** Project a translucent musical echo (`AC 14`, `1 HP`, Speed 30 ft; cannot make attacks) up to 60 feet away—originate your Measure, *Resonant Notes*, and cones from either yourself or the echo.
+- **Echo Performer (Bonus Action, Conc 1 min, 2 CP):** Project a translucent musical echo up to 60 feet away—originate your Measure, *Resonant Notes*, and cones from either yourself or the echo.
 - **Silence-Breaking Note (Action or Reaction, 2 CP):** Shatter an area of magical Silence or Sound-suppression (Cultivation Check vs its DC) and restore clear speech/hearing in a 30-ft radius.
 - **Shared Measure & Lullaby of Settled Breath (2 CP):** Link two allies so they can swap positions (up to 30 ft) once on a Bonus Action, **or** lull enemies in a **15-ft radius** (Wis save or Speed halved, no Reactions, and Disadvantage on attacks for 1 round).
 

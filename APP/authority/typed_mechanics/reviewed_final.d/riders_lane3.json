@@ -11,7 +11,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 147,
     "end_line": 147,
-    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
+    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
     "text_sha256": "89cec56789c0e57ec337a8a593a14c4159bbe286b47ea35dc4714ebf9d544ae7"
    },
    "activation": {
@@ -104,7 +104,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 111,
     "end_line": 111,
-    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
+    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
     "text_sha256": "bb26eb43635053bfd7249c1179fbbce2a337ffba0838749cdc90b411aac003a4"
    },
    "activation": {
@@ -217,7 +217,7 @@
      "duration": {
       "kind": "until_start_of_next_turn"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:98"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:95"
     },
     {
      "type": "mark",
@@ -226,7 +226,7 @@
      "duration": {
       "kind": "until_start_of_next_turn"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:98"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:95"
     }
    ],
    "modifier": {
@@ -298,7 +298,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
        "origin": "model_v2"
       },
       {
@@ -312,7 +312,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "special",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
        "origin": "model_v2"
       },
       {
@@ -326,7 +326,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
        "origin": "model_v2"
       }
      ],
@@ -345,7 +345,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
        "origin": "model_v2"
       }
      ],
@@ -391,7 +391,7 @@
     {
      "area": {
       "centered_on_self": true,
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
       "printed_recipient_seal": {
        "chosen": true,
        "cues": {
@@ -439,7 +439,7 @@
          },
          "distance_ft": 0,
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
          "flat": 0,
          "formula": "none",
          "on": "",
@@ -453,7 +453,7 @@
          "damage_types": [],
          "distance_ft": 0,
          "duration": "special",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
          "flat": 0,
          "formula": "none",
          "on": "",
@@ -467,7 +467,7 @@
          "damage_types": [],
          "distance_ft": 0,
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
          "flat": 0,
          "formula": "none",
          "on": "",
@@ -486,7 +486,7 @@
          ],
          "distance_ft": 0,
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
          "flat": 0,
          "formula": "none",
          "on": "",
@@ -504,7 +504,7 @@
     {
      "area": {
       "centered_on_self": true,
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
       "printed_recipient_seal": {
        "chosen": true,
        "cues": {
@@ -553,7 +553,7 @@
          },
          "distance_ft": 0,
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
          "flat": 0,
          "formula": "none",
          "on": "",
@@ -567,7 +567,7 @@
          "damage_types": [],
          "distance_ft": 0,
          "duration": "special",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
          "flat": 0,
          "formula": "none",
          "on": "",
@@ -581,7 +581,7 @@
          "damage_types": [],
          "distance_ft": 0,
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
          "flat": 0,
          "formula": "none",
          "on": "",
@@ -600,7 +600,7 @@
          ],
          "distance_ft": 0,
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:173",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:170",
          "flat": 0,
          "formula": "none",
          "on": "",
@@ -628,7 +628,7 @@
      "duration": {
       "kind": "until_start_of_next_turn"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:147"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:144"
     },
     {
      "type": "if_condition",
@@ -645,14 +645,14 @@
          "applies_to": "target",
          "becomes": 0,
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:147"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:144"
         }
        ],
        "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:147"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:144"
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:147"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:144"
     }
    ],
    "activation": {
@@ -699,7 +699,7 @@
         "distance_ft": 10,
         "direction": "toward",
         "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:114"
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:111"
        }
       ]
      },
@@ -714,7 +714,7 @@
         "advantage_if_larger": 1,
         "on_fail": [],
         "on_success": [],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:114"
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:111"
        }
       ]
      },
@@ -726,7 +726,7 @@
         "applies_to": "target",
         "avoid": "source",
         "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:114"
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:111"
        }
       ]
      }
@@ -793,7 +793,7 @@
      "type": "second_attack",
      "of_first_ft": 5,
      "advantage_if_consumed": "Bite",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:91"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:88"
     }
    ],
    "modifier": {
@@ -815,7 +815,7 @@
       "type": "second_attack",
       "of_first_ft": 5,
       "advantage_if_consumed": "Bite",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:91"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:88"
      }
     ],
     "cost": [
@@ -858,7 +858,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "BEAUTY_BASE_TURN_THE_BLADE_ASIDE": {
    "text_sha256": "310e690536fa16fca670a7ff7f5a2022170cbf89eced7298286453660a0a4962",
@@ -930,7 +930,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.aura_of_unapproachable_elegance_jewel_mind_reflection#aura_of_unapproachable_elegance": {
    "text_sha256": "c64a1ae7b915292830d2fd497ff5addad12c4d5b6344cb6928aaad207990ecdf",
@@ -977,23 +977,11 @@
              "label": "Cannot willingly attack the one it fears to spoil",
              "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:145",
              "duration": "until_start_of_next_turn"
-            },
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "psychic"
-             ],
-             "dice": {
-              "count": 2,
-              "sides": 8
-             },
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:145",
-             "origin": "reviewed"
             }
            ],
            "on_success": [],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:145"
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:145",
+           "advantage_if_immune": "charmed"
           }
          ]
         }
@@ -1012,12 +1000,7 @@
     "kind": "self",
     "feet": 0
    },
-   "area": {
-    "shape": "emanation",
-    "size_ft": 10,
-    "centered_on_self": true,
-    "follows_owner": true
-   },
+   "area": null,
    "cost": [
     [
      {
@@ -1035,7 +1018,7 @@
    },
    "target": null,
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.beauty_beyond_form_court_authority_miracle": {
    "text_sha256": "196b4063ca875c124f1291cdf2b84bc2b5c1e623d5babb82fdea7647ba11d9aa",
@@ -1227,6 +1210,7 @@
          "type": "condition",
          "condition": "captivated",
          "applies_to": "target",
+         "expires_on": "END_OF_SOURCE_NEXT_TURN",
          "condition_data": {
           "bar": {
            "captivated": true
@@ -1234,10 +1218,7 @@
           "label": "Captivated"
          },
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:189",
-         "origin": "reviewed",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         }
+         "origin": "reviewed"
         }
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:187",
@@ -1341,8 +1322,7 @@
    },
    "target": {
     "text": "One creature that can perceive you"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.beauty.court_of_one_lotus_gaze_pacification#court_of_one": {
    "activation": {
@@ -1503,7 +1483,7 @@
     "text": "One creature bearing your Beauty Mark"
    },
    "text_sha256": "d601490cc6f531d44e8a1b323550a0dc606411852fcb9653a62daab9deb3f287",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.court_of_one_lotus_gaze_pacification#lotus_gaze_pacification": {
    "activation": {
@@ -1647,38 +1627,6 @@
        "dc": "technique_save_dc",
        "on_fail": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "psychic"
-         ],
-         "dice_by_cl": [
-          [
-           5,
-           9,
-           5,
-           6
-          ],
-          [
-           10,
-           14,
-           7,
-           6
-          ],
-          [
-           15,
-           20,
-           9,
-           6
-          ]
-         ],
-         "dice": {
-          "count": 5,
-          "sides": 6
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:92"
-        },
-        {
          "type": "condition",
          "condition": "captivated",
          "applies_to": "target",
@@ -1707,8 +1655,12 @@
        ],
        "on_success": [
         {
-         "type": "half_damage",
-         "applies_to": "target"
+         "type": "mark",
+         "mark": "Beauty Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_next_turn"
+         }
         }
        ],
        "advantage_if_immune": "charmed"
@@ -1738,7 +1690,7 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "until_end_of_your_next_turn",
+    "kind": "until_end_of_turn",
     "amount": null,
     "concentration": false
    },
@@ -1747,7 +1699,7 @@
    },
    "text_sha256": "86c64c5055b23aa8497bc92d741bb85e70a66102b5ea954a52c353159c74bd67",
    "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.face_that_halts_the_army": {
    "activation": {
@@ -1767,18 +1719,6 @@
        "ability": "wis",
        "dc": "technique_save_dc",
        "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "psychic"
-         ],
-         "dice": {
-          "count": 7,
-          "sides": 8
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:137"
-        },
         {
          "type": "condition",
          "condition": "captivated",
@@ -1801,19 +1741,26 @@
          "type": "reaction_denied",
          "applies_to": "target",
          "duration": "until_end_of_your_next_turn"
-        },
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "halved": true,
-         "duration": "until_end_of_your_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:137"
         }
        ],
        "on_success": [
         {
-         "type": "half_damage",
-         "applies_to": "target"
+         "type": "condition",
+         "condition": "captivated",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn",
+         "condition_data": {
+          "bar": {
+           "captivated": true,
+           "declare_save": {
+            "remedy": "choose",
+            "ability": "wis",
+            "vs": "others"
+           },
+           "fragile": "source_side"
+          }
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:137"
         }
        ],
        "advantage_if_immune": "charmed"
@@ -1837,7 +1784,7 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "until_end_of_your_next_turn",
+    "kind": "until_end_of_turn",
     "amount": null,
     "concentration": false
    },
@@ -1846,7 +1793,7 @@
    },
    "text_sha256": "61960fb90a8cc993d41f2d5fd546d18210e10405f958bba27a09e7804be4f5f7",
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.lotus_court_aura_beauty_domain": {
    "activation": {
@@ -1868,91 +1815,44 @@
        "who": "hostile",
        "effects": [
         {
-         "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "wis",
-         "dc": "technique_save_dc",
-         "on_fail": [
+         "type": "if_perceives",
+         "effects": [
           {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 3,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "psychic"
-           ],
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:127",
-           "origin": "reviewed"
-          },
-          {
-           "type": "mark",
-           "applies_to": "target",
-           "mark": "Beauty Mark",
-           "duration": {
-            "kind": "one_minute"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:127",
-           "origin": "reviewed"
-          },
-          {
-           "type": "creature_bar",
-           "applies_to": "target",
-           "bar": {
-            "penalty": {
-             "mode": "DISADVANTAGE",
-             "vs": "others",
-             "first": "once"
+           "type": "save",
+           "applies_to": "enemies_in_area",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "creature_bar",
+             "applies_to": "target",
+             "bar": {
+              "penalty": {
+               "mode": "DISADVANTAGE",
+               "vs": "others",
+               "first": "once"
+              }
+             },
+             "duration": "until_start_of_next_turn",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:125"
             }
-           },
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:127",
-           "origin": "reviewed"
+           ],
+           "on_success": [
+            {
+             "type": "resist_ability",
+             "applies_to": "target",
+             "mode": "immune",
+             "duration": "until_start_of_your_next_turn",
+             "name": "Lotus Court Aura"
+            }
+           ],
+           "advantage_if_immune": "charmed"
           }
-         ],
-         "on_success": [],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:127",
-         "origin": "reviewed"
+         ]
         }
        ]
       }
-     ],
-     "follows_owner": true,
-     "inside": [
-      {
-       "id": "lotus_court_allies",
-       "who": "ally",
-       "name": "Lotus Court Aura",
-       "rule": {
-        "check_mode": {
-         "Performance": "ADVANTAGE",
-         "Acrobatics": "ADVANTAGE",
-         "Persuasion": "ADVANTAGE"
-        }
-       }
-      }
      ]
-    },
-    {
-     "type": "save_bonus",
-     "applies_to": "ally",
-     "flat": 2,
-     "against": [
-      "charmed",
-      "frightened"
-     ],
-     "on": "saving throws against Charmed and Frightened",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:128",
-     "origin": "reviewed"
     }
    ],
    "range": {
@@ -1985,7 +1885,7 @@
    "target": null,
    "text_sha256": "f334e57150fe927f013376bb6fd332a900e034fc8fec74113563fa11c985be01",
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.domain_of_the_perfect_moment": {
    "activation": {
@@ -2002,33 +1902,15 @@
      "effects": [
       {
        "type": "save",
+       "recipient_text": "Each hostile target must make a Wisdom saving throw.",
        "applies_to": "enemies_in_area",
        "ability": "wis",
        "dc": "technique_save_dc",
        "on_fail": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 7,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "psychic"
-         ],
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:165",
-         "origin": "reviewed"
-        },
-        {
          "type": "condition",
-         "applies_to": "target",
          "condition": "captivated",
+         "applies_to": "target",
          "duration": "until_end_of_next_turn",
          "condition_data": {
           "bar": {
@@ -2036,29 +1918,19 @@
            "fragile": "source"
           }
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:165",
-         "origin": "reviewed"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:165"
         },
         {
          "type": "mark",
-         "applies_to": "target",
          "mark": "Beauty Mark",
+         "applies_to": "target",
          "duration": {
           "kind": "one_minute"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:165",
-         "origin": "reviewed"
+         }
         }
        ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "origin": "reviewed"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:165",
-       "origin": "reviewed",
-       "recipient_text": "Each hostile target must make a Wisdom saving throw."
+       "on_success": [],
+       "skip_if_immune": "charmed"
       }
      ],
      "cast_only": true,
@@ -2066,116 +1938,47 @@
     },
     {
      "type": "zone",
-     "applies_to": "creatures_in_area",
      "distance_ft": 60,
-     "duration": "concentration",
-     "follows_owner": true,
-     "inside": [
-      {
-       "id": "perfect_moment",
-       "who": "ally",
-       "name": "Domain of the Perfect Moment",
-       "rule": {
-        "save_against": {
-         "mode": "ADVANTAGE",
-         "against": [
-          "charmed",
-          "frightened"
-         ]
-        }
-       },
-       "reading": "Allies inside have Advantage on saves against mental effects."
-      }
-     ],
+     "difficult": false,
      "triggers": [
       {
        "on": [
         "start"
        ],
        "who": "hostile",
+       "once_per_creature": true,
+       "requires_mark": "Beauty Mark",
        "effects": [
         {
-         "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "wis",
-         "dc": "technique_save_dc",
-         "on_fail": [
+         "type": "if_marked",
+         "mark": "Beauty Mark",
+         "effects": [
           {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 7,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "psychic"
-           ],
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:165",
-           "origin": "reviewed"
-          },
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "condition": "captivated",
-           "duration": "until_end_of_next_turn",
-           "condition_data": {
-            "bar": {
-             "attack": "source",
-             "fragile": "source"
+           "type": "save",
+           "recipient_text": "Each hostile target must make a Wisdom saving throw.",
+           "applies_to": "enemies_in_area",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "creature_bar",
+             "applies_to": "target",
+             "bar": {
+              "attack": "source",
+              "fragile": "source"
+             },
+             "duration": "until_start_of_next_turn",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:165"
             }
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:165",
-           "origin": "reviewed"
-          },
-          {
-           "type": "mark",
-           "applies_to": "target",
-           "mark": "Beauty Mark",
-           "duration": {
-            "kind": "one_minute"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:165",
-           "origin": "reviewed"
+           ],
+           "on_success": [],
+           "skip_if_immune": "charmed"
           }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage",
-           "origin": "reviewed"
-          }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:165",
-         "origin": "reviewed",
-         "recipient_text": "Each hostile target must make a Wisdom saving throw."
-        }
-       ]
-      },
-      {
-       "on": [
-        "start"
-       ],
-       "who": "ally",
-       "effects": [
-        {
-         "type": "healing",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "pb",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:165",
-         "origin": "reviewed"
+         ]
         }
        ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:165",
-     "origin": "reviewed"
+     ]
     }
    ],
    "range": {
@@ -2208,7 +2011,7 @@
    "target": null,
    "text_sha256": "b76594255b1dc8a4fdebf9c02a1426c2e69f475cc09c4e6bd7fcb6a09f981d88",
    "min_cl": 15,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.red_lip_command": {
    "activation": {
@@ -2268,39 +2071,65 @@
    },
    "effects": [
     {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Acrobatics",
+       "Performance"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "charisma (performance) checks, dexterity (acrobatics) checks, and wisdom saving throws against frightened"
+      },
+      "inside": {
+       "saves": [
+        "DEX",
+        "WIS",
+        "CHA"
+       ]
+      }
+     },
+     "type": "advantage",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Charisma (Performance) checks, Dexterity (Acrobatics) checks, and Wisdom saving throws against Frightened",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:150",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Perception"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "wisdom (perception) checks to notice creatures other than you"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "enemies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Wisdom (Perception) checks to notice creatures other than you",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:150",
+     "origin": "model_v2"
+    },
+    {
      "type": "zone",
      "difficult": false,
-     "distance_ft": 20,
-     "inside": [
-      {
-       "id": "adorned_allies",
-       "who": "ally",
-       "name": "Adorned Terrain",
-       "rule": {
-        "check_mode": {
-         "Performance": "ADVANTAGE",
-         "Acrobatics": "ADVANTAGE"
-        },
-        "save_against": {
-         "mode": "ADVANTAGE",
-         "against": [
-          "frightened"
-         ],
-         "abilities": []
-        }
-       }
-      },
-      {
-       "id": "adorned_foes",
-       "who": "hostile",
-       "name": "Adorned Terrain",
-       "rule": {
-        "check_mode": {
-         "Stealth": "DISADVANTAGE"
-        }
-       }
-      }
-     ]
+     "distance_ft": 20
     }
    ],
    "range": {
@@ -2332,7 +2161,7 @@
    },
    "target": null,
    "text_sha256": "532a49b0a16ec5869477a780e5c44b5bf94088d12ab06d5e032fec95230540a4",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.grace_that_shames_the_cruel": {
    "activation": {
@@ -2505,7 +2334,7 @@
    "target": null,
    "text_sha256": "4df209f78e3e24c76300b37dc1baf66d1771f4035442fda9855a8cda69a80547",
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#radiant_rivalry": {
    "activation": {
@@ -2570,8 +2399,7 @@
     "source": "model_v2",
     "targets": [],
     "when": "use"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.beauty.awe_before_violence_beauty_in_motion#beauty_in_motion": {
    "activation": {
@@ -2678,7 +2506,7 @@
      "label": "Splitting Step",
      "after_bite_ft": 15,
      "after_attack": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:68"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65"
     }
    ],
    "cost": [],
@@ -2707,7 +2535,7 @@
       "label": "Splitting Step",
       "after_bite_ft": 15,
       "after_attack": true,
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:68"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65"
      }
     ]
    },

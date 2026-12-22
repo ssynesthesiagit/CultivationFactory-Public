@@ -436,8 +436,7 @@
        "kind": "check"
       }
      },
-     "type": "advantage",
-     "expires_on": "START_OF_TARGET_NEXT_TURN"
+     "type": "advantage"
     },
     {
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2969",
@@ -2504,7 +2503,7 @@
        "condition": "none",
        "distance_ft": 0,
        "on": "Concentration saving throws",
-       "duration": "until_end_of_your_next_turn",
+       "duration": "until_end_of_turn",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:400",
        "origin": "model_v2",
        "roll_target": {
@@ -2545,8 +2544,7 @@
        "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:400",
-       "origin": "model_v2",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "origin": "model_v2"
       },
       {
        "type": "half_damage",
@@ -2653,8 +2651,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809"
         }
        ]
       }
@@ -2721,8 +2718,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809"
           }
          ]
         },
@@ -2818,8 +2814,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809"
           }
          ]
         },
@@ -2900,8 +2895,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:809"
           }
          ]
         },
@@ -4368,8 +4362,7 @@
          "on": "",
          "duration": "until_start_of_next_turn",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5217",
-         "origin": "model_v2",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "origin": "model_v2"
         }
        ],
        "on_success": []

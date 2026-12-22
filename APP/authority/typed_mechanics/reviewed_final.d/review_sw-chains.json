@@ -94,10 +94,10 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.chains.chain_clone": {
-   "text_sha256": "1e0ac29569330aff22735e8a47d093afeb7956adde6661675ae4b7ec21f19846",
+   "text_sha256": "83cdf552737771f1b971059cb9202c1cfa38629e088569edc03f4f0967c9c5d5",
    "effects": [],
    "options": null,
    "modifier": null,
@@ -314,7 +314,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "name": "Chain-Warden Incarnation *(Chain-Sovereign Incarnation — Grounded Anchor Apex)*"
   },
   "tianxia.talent.chains.chain_prison_chain_web_prison#chain_web": {
@@ -673,8 +673,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "target": null
   },
   "tianxia.talent.chains.grappling_chain_chain_counter_lash#grappling_chain": {
    "text_sha256": "5253105a3922d73cce529bf84e8d0e8c4f976f8ddc478c6cde7c6ef179c3a9c1",
@@ -1144,7 +1143,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#world_bound_in_chains": {
    "text_sha256": "13ad99910bc9b824ae593cdc840ba66a390fb5b99943c593ab391d38e275cc3e",
@@ -1226,8 +1225,25 @@
          ],
          "on_success": [
           {
-           "type": "half_damage",
-           "origin": "reviewed"
+           "ability": "none",
+           "applies_to": "target",
+           "condition": "none",
+           "damage_types": [],
+           "distance_ft": 0,
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:143",
+           "flat": 0,
+           "formula": "none",
+           "on": "",
+           "origin": "model_v2",
+           "type": "half_damage"
+          },
+          {
+           "applies_to": "target",
+           "condition": "bound",
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:143",
+           "type": "condition"
           }
          ],
          "origin": "model_v2",
@@ -1243,17 +1259,7 @@
        "who": "hostile"
       }
      ],
-     "type": "zone",
-     "inside": [
-      {
-       "id": "bound_world_foes",
-       "who": "hostile",
-       "name": "World Bound in Chains",
-       "rule": {
-        "no_dash": true
-       }
-      }
-     ]
+     "type": "zone"
     }
    ],
    "options": null,
@@ -1288,8 +1294,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "target": null
   },
   "tianxia.talent.daemonic_cultivation.demon_emperor_incarnation_sovereign_form": {
    "text_sha256": "a6a1576344f216952499fdc046ffe6b73c21255088965dc95fc191c549a6e5b4",
@@ -1448,18 +1453,18 @@
           ],
           [
            5,
-           10,
+           9,
            1,
            6
           ],
           [
-           11,
-           16,
+           10,
+           14,
            1,
            8
           ],
           [
-           17,
+           15,
            20,
            1,
            10
@@ -1547,7 +1552,12 @@
   "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#world_devouring_maw": {
    "effects": [
     {
-     "type": "rider_choose_area_recipients"
+     "type": "rider_choose_area_recipients",
+     "glossary": [
+      "Demon Mark (Bonus Action, 60 ft, 1 min, 1 CP or 1 Essence): Charisma save: Fail = once per turn add +PB damage to hits against it, Disadvantage to Hide within 60 ft, and gain 1 Devoured Essence when it drops to 0 HP.",
+      "Devoured Essence is a stored resource you can spend instead of Cultivation Points.",
+      "Corruption tracks daemonic taint. This adds 1; some abilities turn Corruption above 10 into Demonic Debt, which the GM can use later to create story complications."
+     ]
     },
     {
      "type": "rider_defeats",
@@ -1629,24 +1639,16 @@
            "duration": "instant",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:145",
            "origin": "model_v2"
-          },
-          {
-           "type": "forced_movement",
-           "applies_to": "creatures_in_area",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 10,
-           "on": "toward the center",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:145",
-           "origin": "model_v2",
-           "direction": "toward_center"
           }
          ],
          "origin": "model_v2"
+        },
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.corruption",
+         "flat": 1,
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:145"
         }
        ]
       }
@@ -1686,45 +1688,52 @@
      }
     ]
    ],
-   "use_limit": "once_per_long_rest",
+   "use_limit": "none",
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "text_sha256": "db2af2418d9a288e3e889501ccec8df16145aefe09fbb0fc8010b7f0a9b4ef50"
+   "text_sha256": "d0de9066c4b5e73d58f7fb67fd70e89441c91767bb33070df7b0e02641fe98d5"
   },
   "tianxia.talent.daemonic_cultivation.demon_sovereign_aura_domain_tyrant": {
    "text_sha256": "a854113d7dc3844edf667bd65b693d2f9319b2bf3fc15980f84b51b0898aeef4",
    "effects": [
     {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "distance_ft": 30,
-     "duration": "concentration",
-     "follows_owner": true,
-     "inside": [
-      {
-       "id": "demon_sovereign",
-       "who": "ally",
-       "name": "Demon Sovereign Aura",
-       "rule": {
-        "save_against": {
-         "mode": "ADVANTAGE",
-         "against": [
-          "frightened"
-         ]
-        }
-       },
-       "reading": "Allies inside have Advantage on saves against Frightened."
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "frightened"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against frightened"
       }
-     ],
+     },
+     "type": "advantage",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against Frightened",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:109",
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
      "triggers": [
       {
+       "who": "hostile",
        "on": [
+        "enter",
         "start"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "save",
@@ -1732,6 +1741,20 @@
          "ability": "wis",
          "dc": "technique_save_dc",
          "on_fail": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "frightened",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:109",
+           "origin": "model_v2"
+          },
           {
            "type": "damage",
            "applies_to": "target",
@@ -1745,45 +1768,61 @@
            "flat": 0,
            "formula": "none",
            "damage_types": [
-            "necrotic",
-            "psychic"
+            "psychic",
+            "necrotic"
            ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
            "duration": "instant",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:109",
-           "origin": "reviewed"
-          }
-         ],
-         "on_success": [
+           "origin": "model_v2"
+          },
           {
-           "type": "half_damage",
-           "origin": "reviewed"
+           "type": "mark",
+           "mark": "Demon Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_next_turn"
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:109",
+           "origin": "structure"
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:109",
-         "origin": "reviewed"
+         "on_success": [],
+         "origin": "model_v2"
         }
        ]
-      },
+      }
+     ]
+    },
+    {
+     "type": "zone",
+     "triggers": [
       {
+       "who": "ally",
        "on": [
         "start"
        ],
-       "who": "ally",
        "effects": [
         {
          "type": "temp_hp",
          "applies_to": "target",
          "flat": 0,
          "formula": "pb",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
          "duration": "special",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:109",
-         "origin": "reviewed"
+         "origin": "model_v2"
         }
        ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:109",
-     "origin": "reviewed"
+     ]
     }
    ],
    "options": null,
@@ -1822,8 +1861,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "target": null
   },
   "tianxia.talent.daemonic_cultivation.steal_the_enemy_s_heaven_ten_thousand_demon_sutra#steal_the_enemy_s_heaven": {
    "text_sha256": "66206009cbdcffb8441d8c81446728da9b3ba2b46f5e42413abd72859554e646",
@@ -1860,8 +1898,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "target": null
   },
   "TAL_DARK_ONE_WITH_THE_NIGHT": {
    "text_sha256": "e3c9a3195858deb16e258b9ccb465f9b212f8d6998b1768fc240131409fee5cf",

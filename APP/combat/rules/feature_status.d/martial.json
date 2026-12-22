@@ -6,14 +6,29 @@
   "tianxia.talent.axes.axe_bites_the_formation_split": {
    "status": "table"
   },
+  "TAL_AXES_SPLIT_THE_CHAIN": {
+   "status": "applied"
+  },
   "tianxia.talent.axes.forest_of_falling_standards_authority_split_cl_15_prereq_sever_the_standard": {
    "status": "table"
   },
   "SPEAR_BASE_SPEAR_TRAINING": {
    "status": "build"
   },
+  "tianxia.talent.weapons.adaptive_arsenal": {
+   "status": "table"
+  },
+  "TAL_WEAPONS_ARMAMENT_CONDUIT_INITIATE": {
+   "status": "build"
+  },
+  "tianxia.talent.weapons.armory_of_the_road": {
+   "status": "outside"
+  },
   "tianxia.talent.weapons.arsenal_student_repeatable": {
    "status": "build"
+  },
+  "TAL_WEAPONS_CASTING_HAND_WEAPON_METHOD": {
+   "status": "applied"
   },
   "tianxia.talent.weapons.long_weapon_measure": {
    "status": "table"
@@ -66,10 +81,16 @@
   "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook": {
    "status": "table"
   },
+  "TAL_DEATH_GRAVE_MERIDIAN_AWAKENING": {
+   "status": "table"
+  },
   "tianxia.talent.death.court_of_the_ninth_grave_death_domain": {
    "status": "table"
   },
   "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#bone_bastion": {
+   "status": "table"
+  },
+  "tianxia.talent.disease.hidden_carrier": {
    "status": "table"
   },
   "tianxia.talent.disease.narrow_quarantine": {
@@ -77,6 +98,9 @@
   },
   "tianxia.talent.disease.physician_of_bad_signs": {
    "status": "outside"
+  },
+  "tianxia.talent.disease.plague_needle": {
+   "status": "table"
   },
   "SABERS_BASE_SABER_LINE_METHOD": {
    "status": "build"

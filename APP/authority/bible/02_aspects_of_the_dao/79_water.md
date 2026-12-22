@@ -27,7 +27,7 @@
 
 ### Water Initiation, Shape Current & Return the Flow
 - **Water Initiation:** Sense Water Sources within **60 feet**, gain **Water Lash**, **Shape Current**, **Return the Flow**, and **1 bonus Mortal Water talent**.
-- **Shape Current (Action, 60 ft, Conc 1 min, 0 CP from Water Source / 1 CP conjured):** Create a **10-ft Basin or 20-ft Current** (applies **Soaked**) in one form: **Flowing Current** (Difficult Terrain for enemies; on creation choose one creature inside to make a Strength save or be pushed or pulled **10 feet** along the Current), **Mist Basin** (Lightly Obscured; creatures inside may Hide normally with cover or concealment), **Cleansing Basin** (first time each round you or an ally enters or starts its turn there, it may end Soaked, extinguish ordinary flames on itself, or gain Advantage on its next save before the start of its next turn vs Poisoned, disease, smoke, heat, or mundane contamination), or **Pressure Basin** (first enemy each round entering or starting its turn inside must pass a Strength save or lose **10 feet of Speed** until the start of its next turn).
+- **Shape Current (Action, 60 ft, Conc 1 min, 0 CP from Water Source / 1 CP conjured):** Create a **10-ft Basin or 20-ft Current** (`Difficult Terrain` for enemies; pushes enemies **5 ft** along your chosen flow direction on failed Str save; applies **Soaked**).
 - **Return the Flow (Bonus Action, 60 ft, 0 CP):** Slide one of your Basins/Currents **10 feet** (`20 ft` with *Living Current*), **OR** glide 1 willing ally adjacent to your water **10 feet** along the flow without provoking Opportunity Attacks.
 
 ### Water Lash
@@ -116,14 +116,6 @@ Your robes turn to churning deep-sea silver and tidal dragons coil around your w
 Call the primordial sea across valley, fortress, or mountain pass (`300-ft radius` roaring ocean surge):
 - **Initial Deluge:** Every enemy in the area makes a Strength saving throw: **`16d10` Bludgeoning + Cold** (ignoring Resistance), hurled **60 feet**, knocked **Prone**, and **Restrained** in crushing undertow (repeat Str save at end of turn; half damage and pushed 20 ft on save). Non-Secret fortifications, fires, and Barriers collapse beneath the tide.
 - **Tidal Sovereignty:** For 1 minute, you and all chosen allies breathe underwater, gain **Swim/Surf Speed 80 ft**, **Resistance to all Fire/Bludgeoning/Slashing**, and heal **`15 HP`** at the start of every turn while touching the sea; while this lasts, your Water attacks deal **double damage** to mundane erodible objects, structures, and terrain.
-- **Tidal Laws:** While the tide endures, you may also enact up to **three** sovereign sea laws across the 300-ft area:
-  - **No Shore:** Hostile creatures treat the whole area as Difficult Terrain; chosen allies ignore it and gain Swim Speed equal to their Speed.
-  - **Every Path Returns:** Once per round when a hostile creature moves, teleports, flies, or is forced to move inside the area, shift it up to **30 feet** into an open space after that movement resolves.
-  - **All Fire Drowns:** Ordinary flames are quenched; Fire effects starting in or entering the area must win an opposed Cultivation Check or be suppressed until the start of the creator's next turn.
-  - **Pressure Has No Surface:** Up to three chosen enemies each round suffer **Drowning Pressure** until the start of your next turn.
-  - **The River Takes the Weapon:** Once per round when an enemy hits with a weapon attack inside the area, reduce the damage by **`4d10`** and move either the attacker or the target **30 feet** into an open space.
-  - **The Sea Gives Back:** Once per round, one chosen ally inside starting its turn Soaked or inside a Water effect regains **`4d8 + key mod` HP**.
-  - **Mountains Become Silt:** Objects, walls, gates, and unattended structures inside suffer **Scouring Erosion**, taking double damage from Water if mundane and erodible.
 
 ---
 

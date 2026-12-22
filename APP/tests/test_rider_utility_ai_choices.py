@@ -5,7 +5,8 @@ WHAT THIS PROVES
     character is compiled by the shipped compiler, the shipped controller is asked to
     choose, and for one fixture the action it picks is the action the hint promoted:
     the same sheet compiled with only the publication step replaced by the identity
-    ranks that ability below a punch, and the controller takes a different one. That is the paired trace for the decision, in both the duel the
+    leaves that ability tied with its printed siblings, and the controller takes a
+    different one. That is the paired trace for the decision, in both the duel the
     choice is measured in and a real saved AI-vs-AI fight.
 
     The promoted ability is then really executed, its printed rider really lands, and
@@ -33,7 +34,7 @@ from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate4_policy import PolicyLibrary
 from combat.gate5_service import CombatService
-from tests.h1_support import ROOT, sheet
+from tests.h1_support import ROOT, sheet, script
 from tests.generic_reactions_support import foe_bundle
 
 ME = "actor:factory.pro16f2"
@@ -45,10 +46,12 @@ FOE = "actor:factory.foe"
 POISON_MIDS = ["tianxia.talent.poison.bitter_trace"]
 #: A printed "Regain Martial Focus" action: a refill whose pool the compiler cannot read.
 REFILL_MIDS = ["tianxia.talent.beastmastery.focusing_connection_bonus_action"]
-#: A talisman crafter. "Binding Talisman" deals no damage: a failed save Restrains, a made
-#: save cuts Speed by 10 feet, so the published hint is all that puts it above a punch.
-BINDING_MIDS = ["tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae"]
-BINDING = "#binding_talisman"
+#: A Sand wielder. "Scouring Hand" is one printed action with two printed options and
+#: the same average damage each: deny Opportunity Attacks, or reduce the target's Speed
+#: by 5 feet. Only the Speed option's printed rider is a supported consequence, so only
+#: that option earns a published hint, and the hint is what puts it first.
+SAND_MIDS = ["tianxia.talent.sand.core_dune_glass_arts#glass_prison"]
+SPEED_HAND = "SCOURING_HAND#opt1"
 #: The three printed control actions every fighter owns, in the order they are listed here.
 LINE = ("unarmed.grapple", "unarmed.shove_prone", "unarmed.shove_push")
 
@@ -122,26 +125,52 @@ def _row(context, needle):
 
 
 def test_the_published_hint_is_the_ability_the_controller_takes_and_it_lands():
-    """The hint is what makes the choice, and the ability it promoted really lands."""
-    choice, context, picked = _decide(_duel(_bundle(BINDING_MIDS)))
-    _quiet_choice, quiet, quiet_picked = _decide(_duel(_bundle(BINDING_MIDS, hints=False)))
-    assert picked.source_definition_id.endswith(BINDING)
-    assert picked.metadata.get("rider_utility") == 3
-    assert not quiet_picked.source_definition_id.endswith(BINDING)
-    source = picked.source_definition_id
-    assert _scores(context)[source][0] - _scores(quiet)[source][0] == 30, (
+    """Review finding 2: the hint has to be what makes the choice, not a bystander.
+
+    "Scouring Hand" is one action with two printed options and the same average
+    damage each. The Speed option's printed rider is a 5-foot speed reduction, the one
+    consequence in the supported set, so it is the only option the estimator publishes;
+    with the hint it outscores its sibling and the controller takes it, and without the
+    hint both are worth the same and the controller takes the other. Then the ability
+    it really took is really run, and the speed reduction it was promoted for is really
+    on the creature it struck."""
+    _choice, context, picked = _decide(_duel(_bundle(SAND_MIDS)))
+    _quiet_choice, quiet, quiet_picked = _decide(_duel(_bundle(SAND_MIDS, hints=False)))
+    options = {row.source_definition_id: row for row in context.legal_candidates if "SCOURING_HAND#opt" in row.source_definition_id}
+    assert len(options) == 2, f"the fixture needs the two printed options, got {sorted(options)}"
+    assert SPEED_HAND in picked.source_definition_id, (
+        f"the published hint must be what the controller takes; it took {picked.source_definition_id}")
+    assert picked.metadata.get("rider_utility") == 1
+    assert SPEED_HAND not in quiet_picked.source_definition_id, (
+        f"without the published hint both options are worth the same, so the choice is the "
+        f"engine's own; it took {quiet_picked.source_definition_id}")
+    assert [quiet_picked.metadata.get("rider_utility")] == [None]
+    published_scores, quiet_scores = _scores(context), _scores(quiet)
+    ranked = sorted(options, key=lambda source: -published_scores[source][0])
+    assert ranked[0] == picked.source_definition_id
+    assert len({quiet_scores[source][0] for source in options}) == 1, (
+        "the paired ranking: with the hint one option leads, without it both tie")
+    assert published_scores[picked.source_definition_id][0] - max(
+        quiet_scores[source][0] for source in options) == 10, (
         "the generic policy weighs a published rider point as immediate effect")
 
-    engine = _duel(_bundle(BINDING_MIDS))
-    engine.state.actors[FOE].saving_throws["STR"] = -100
+    engine = _duel(_bundle(SAND_MIDS))
     choice, _context, again = _decide(engine)
-    assert again.source_definition_id == source
+    assert again.source_definition_id == picked.source_definition_id
+    script(engine, [1, 1])  # the target fails the save, so the printed rider is imposed
     before = len(engine.events)
     engine.execute_intent(choice.intent)
     written = [row.event_type for row in engine.events[before:]]
     assert "INTENT_ACCEPTED" in written and "SAVE_ROLLED" in written
-    held = [row.condition_id for row in engine.state.actors[FOE].conditions.values()]
-    assert any("restrained" in name for name in held), held
+    assert any(row.event_type == "DAMAGE_COMMITTED" for row in engine.events[before:])
+    imposed = [row for row in engine.state.actors[FOE].modifiers.values()
+               if row.target_field == "speed_ft" and row.value == -5]
+    assert imposed, (
+        "the promoted ability's printed rider, a 5-foot speed reduction on the creature it "
+        f"struck, must really be on that creature; its modifiers were "
+        f"{list(engine.state.actors[FOE].modifiers)}")
+    assert imposed[0].expires_on == "START_OF_SOURCE_NEXT_TURN", (
+        "and it must expire at the start of the target's next turn, as printed")
 
 
 def test_the_published_hint_reorders_the_real_abilities_the_ai_chooses_between():
@@ -249,12 +278,12 @@ def test_the_reliable_replacement_floor_survives_its_own_execution():
 def test_a_newly_published_hint_drives_a_saved_fight_through_a_commit_and_a_reopen(tmp_path):
     """Continuation at the service: the fight is really saved, dropped and reopened.
 
-    The talisman crafter really takes the ability this publisher promoted, and that ability's
+    The Sand wielder really takes the ability this publisher promoted, and that ability's
     hint is one the pre-publisher compilation does not carry, so the decision this fight
     made is one the published hint made."""
     combat = CombatService(ROOT, tmp_path)
     left, right = ME, "actor:factory.pro16f2-foe"
-    bundles = [compiler.compile_character(sheet(BINDING_MIDS, cl=12), actor_id=left),
+    bundles = [compiler.compile_character(sheet(SAND_MIDS, cl=12), actor_id=left),
                compiler.compile_character(sheet([], cl=12), actor_id=right)]
     match = combat._finish_factory_match(
         bundles, [left, right], {left: "team:a", right: "team:b"},
@@ -277,7 +306,7 @@ def test_a_newly_published_hint_drives_a_saved_fight_through_a_commit_and_a_reop
                        if item.candidate_id == choice.intent.candidate_id)
             taken.append((row.source_definition_id, row.metadata.get("rider_utility")))
             session.execute_controller_choice(choice, controller=controller, policy_library=policies)
-            if stop_after_promoted and BINDING in row.source_definition_id and row.metadata.get("rider_utility"):
+            if stop_after_promoted and SPEED_HAND in row.source_definition_id and row.metadata.get("rider_utility"):
                 break
         return session, taken
 
@@ -289,11 +318,11 @@ def test_a_newly_published_hint_drives_a_saved_fight_through_a_commit_and_a_reop
     assert session.engine.state.terminal_result is None, "the continuation cut must be inside the fight"
     assert taken, "the saved fight must actually reach AI decisions"
     promoted = [(source, hint) for source, hint in taken
-                if BINDING in source and hint]
+                if SPEED_HAND in source and hint]
     assert promoted, (
         f"the ability this publisher promoted must be one the AI really takes in a saved fight; "
         f"it took {taken}")
-    unvalued = _hints(BINDING_MIDS)
+    unvalued = _hints(SAND_MIDS)
     fresh = [(source, hint) for source, hint in taken
              if hint and unvalued.get(source) != hint]
     assert fresh, (

@@ -871,7 +871,7 @@ CONDITION_PREFIX = "condition:typed."
 CATEGORIES: dict[str, dict[str, tuple[str, ...]]] = {
     "cp": {"conditions": ("no_cp_regain", "hollowed"), "modifiers": ()},
     "talent": {"conditions": ("silenced", "speech_knot", "hollowed", "reaction_denied"), "modifiers": ()},
-    "concentration": {"conditions": ("sickened", "concentration_mode"), "modifiers": ()},
+    "concentration": {"conditions": ("sickened", "bell_rung", "concentration_mode"), "modifiers": ()},
     "speech": {"conditions": ("silenced", "speech_knot", "choke_hold"), "modifiers": ()},
     "breath": {"conditions": ("smothered", "choke_hold"), "modifiers": ()},
     "speed": {"conditions": ("held_fast", "no_dash"), "modifiers": ("speed_halved", "speed_ft")},

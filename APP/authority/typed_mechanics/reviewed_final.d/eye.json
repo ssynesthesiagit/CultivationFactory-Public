@@ -45,6 +45,9 @@
       "who": "hostile",
       "against": "ally"
      }
+    },
+    {
+     "type": "eye_domain"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",

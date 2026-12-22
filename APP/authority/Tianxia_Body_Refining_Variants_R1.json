@@ -1,19 +1,46 @@
 {
  "schema": "TianxiaBodyRefiningVariants.v1",
+ "compiler_version": "BRVAR-P1-R1.0",
+ "counts": {
+  "variants": 70,
+  "aspects": 67,
+  "clauses": 418,
+  "duplicate_headings": 3,
+  "canonical_versions": 72,
+  "designed_versions": 5,
+  "automated_riders": 68
+ },
+ "census": {
+  "compiled": 187,
+  "flavor": 61,
+  "restriction": 40,
+  "table": 150,
+  "unclassified": 0
+ },
  "variants": {
   "tianxia.brvariant.air.bellows-body": {
    "aspect_id": "tianxia.aspect.air",
    "aspect_name": "Air",
    "variant_name": "Bellows Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
-    "line": 245
-   },
+   "source_lines": [
+    [
+     1592,
+     1609
+    ]
+   ],
+   "printed_names": [
+    "Bellows Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.living-bellows-body",
+    "typed_gate": "needs_aspect",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 6
+    "printed_minimum_cl": 6,
+    "insight_source_lines": [
+     1660,
+     1669
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -22,25 +49,108 @@
     "alternatives": [],
     "if_higher": false
    },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
+   "payment": null,
+   "restrictions": [
+    5
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      1592,
+      1609
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      1592,
+      1609
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      1592,
+      1609
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "restriction",
+     "source_lines": [
+      1592,
+      1609
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      1592,
+      1609
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      1592,
+      1609
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      1592,
+      1609
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      1592,
+      1609
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.alchemy.body-as-cauldron": {
    "aspect_id": "tianxia.aspect.alchemy",
    "aspect_name": "Alchemy",
    "variant_name": "Body as Cauldron",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
-    "line": 203
-   },
+   "source_lines": [
+    [
+     3022,
+     3033
+    ]
+   ],
+   "printed_names": [
+    "Body as Cauldron"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.body-as-cauldron",
+    "typed_gate": "path_only",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     3036,
+     3045
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -53,21 +163,81 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [
+    3
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      3022,
+      3033
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      3022,
+      3033
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      3022,
+      3033
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      3022,
+      3033
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      3022,
+      3033
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.ash.ashen-body": {
    "aspect_id": "tianxia.aspect.ash",
    "aspect_name": "Ash",
    "variant_name": "Ashen Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
-    "line": 275
-   },
+   "source_lines": [
+    [
+     4126,
+     4143
+    ]
+   ],
+   "printed_names": [
+    "Ashen Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.ashen-body",
+    "typed_gate": "no_record",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     4146,
+     4155
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -80,42 +250,162 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      4126,
+      4143
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      4126,
+      4143
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      4126,
+      4143
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      4126,
+      4143
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      4126,
+      4143
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      4126,
+      4143
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      4126,
+      4143
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      4126,
+      4143
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.athletics.tempered-motion": {
    "aspect_id": "tianxia.aspect.athletics",
    "aspect_name": "Athletics",
    "variant_name": "Tempered Motion",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
-    "line": 177
-   },
+   "source_lines": [
+    [
+     5012,
+     5021
+    ]
+   ],
+   "printed_names": [
+    "Tempered Motion"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "save_dc_only",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": null
+   "key_ability": null,
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      5012,
+      5021
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      5012,
+      5021
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      5012,
+      5021
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      5012,
+      5021
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.axes.bone-axe-body": {
    "aspect_id": "tianxia.aspect.axes",
    "aspect_name": "Axes",
    "variant_name": "Bone-Axe Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/05_axes.md",
-    "line": 217
-   },
+   "source_lines": [
+    [
+     6091,
+     6103
+    ]
+   ],
+   "printed_names": [
+    "Bone-Axe Body"
+   ],
    "access": {
     "kind": "named_manual",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -123,51 +413,164 @@
     "ability": "path_key",
     "scope": "aspect_talents",
     "save_dc": true,
-    "alternatives": [],
+    "alternatives": [
+     "STR"
+    ],
     "if_higher": false
    },
    "payment": {
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [
+    6
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      6091,
+      6103
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      6091,
+      6103
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      6091,
+      6103
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "restriction",
+     "source_lines": [
+      6091,
+      6103
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      6091,
+      6103
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      6091,
+      6103
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      6091,
+      6103
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.barrage.iron-rain-body": {
    "aspect_id": "tianxia.aspect.barrage",
    "aspect_name": "Barrage",
    "variant_name": "Iron-Rain Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
-    "line": 177
-   },
+   "source_lines": [
+    [
+     7101,
+     7110
+    ]
+   ],
+   "printed_names": [
+    "Iron-Rain Body"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
-   "key_ability": {
-    "ability": "STR",
-    "scope": "save_dc_only",
-    "save_dc": true,
-    "alternatives": [
-     "DEX"
-    ],
-    "if_higher": false
-   },
-   "payment": null
+   "key_ability": null,
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      7101,
+      7110
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      7101,
+      7110
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      7101,
+      7110
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      7101,
+      7110
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.beastmastery.iron-saddle-body": {
    "aspect_id": "tianxia.aspect.beastmastery",
    "aspect_name": "Beastmastery",
    "variant_name": "Iron-Saddle Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
-    "line": 191
-   },
+   "source_lines": [
+    [
+     8241,
+     8252
+    ]
+   ],
+   "printed_names": [
+    "Iron-Saddle Body"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -178,44 +581,73 @@
     "alternatives": [],
     "if_higher": false
    },
-   "payment": null
-  },
-  "tianxia.brvariant.beauty.perfected-bearing": {
-   "aspect_id": "tianxia.aspect.beauty",
-   "aspect_name": "Beauty",
-   "variant_name": "Perfected Bearing",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
-    "line": 206
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [
-     "CHA"
-    ],
-    "if_higher": false
-   },
-   "payment": null
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      8241,
+      8252
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      8241,
+      8252
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      8241,
+      8252
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      8241,
+      8252
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      8241,
+      8252
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.berserker.unbreakable-frame": {
    "aspect_id": "tianxia.aspect.berserker",
    "aspect_name": "Berserker",
    "variant_name": "Unbreakable Frame",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
-    "line": 162
-   },
+   "source_lines": [
+    [
+     10215,
+     10232
+    ]
+   ],
+   "printed_names": [
+    "Unbreakable Frame"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -226,21 +658,106 @@
     "alternatives": [],
     "if_higher": false
    },
-   "payment": null
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      10215,
+      10232
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      10215,
+      10232
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      10215,
+      10232
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      10215,
+      10232
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      10215,
+      10232
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      10215,
+      10232
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      10215,
+      10232
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      10215,
+      10232
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.blacksmith.furnace-body-hammer-bone": {
    "aspect_id": "tianxia.aspect.blacksmith",
    "aspect_name": "Blacksmith",
    "variant_name": "Furnace Body Hammer Bone",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
-    "line": 197
-   },
+   "source_lines": [
+    [
+     11878,
+     11893
+    ]
+   ],
+   "printed_names": [
+    "Furnace Body Hammer Bone"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.external-hammer-breakthrough",
+    "typed_gate": "needs_aspect",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 8
+    "printed_minimum_cl": 8,
+    "insight_source_lines": [
+     11952,
+     11965
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -249,27 +766,105 @@
     "alternatives": [],
     "if_higher": false,
     "names": [
-     "Forge-Strike",
      "Hammer the Mark",
      "Quench in Breath",
      "Hammer Rebuke"
-    ]
+    ],
+    "source_ids": []
    },
-   "payment": null
+   "payment": null,
+   "restrictions": [
+    6
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      11878,
+      11893
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      11878,
+      11893
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      11878,
+      11893
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      11878,
+      11893
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      11878,
+      11893
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      11878,
+      11893
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      11878,
+      11893
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.blood.iron-blood": {
    "aspect_id": "tianxia.aspect.blood",
    "aspect_name": "Blood",
    "variant_name": "Iron Blood",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
-    "line": 171
-   },
+   "source_lines": [
+    [
+     13196,
+     13207
+    ]
+   ],
+   "printed_names": [
+    "Iron Blood"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.iron-blood-body",
+    "typed_gate": "no_record",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     13222,
+     13231
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -282,19 +877,75 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [
+    4
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      13196,
+      13207
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      13196,
+      13207
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      13196,
+      13207
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      13196,
+      13207
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "restriction",
+     "automation": "compiled",
+     "source_lines": [
+      13196,
+      13207
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.brute.mountain-rooted-frame": {
    "aspect_id": "tianxia.aspect.brute",
    "aspect_name": "Brute",
    "variant_name": "Mountain-Rooted Frame",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
-    "line": 160
-   },
+   "source_lines": [
+    [
+     14267,
+     14278
+    ]
+   ],
+   "printed_names": [
+    "Mountain-Rooted Frame"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -306,46 +957,73 @@
     "if_higher": true,
     "higher_than": "STR"
    },
-   "payment": null
-  },
-  "tianxia.brvariant.chains.iron-chain-body": {
-   "aspect_id": "tianxia.aspect.chains",
-   "aspect_name": "Chains",
-   "variant_name": "Iron-Chain Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
-    "line": 178
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      14267,
+      14278
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      14267,
+      14278
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      14267,
+      14278
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      14267,
+      14278
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      14267,
+      14278
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.daemonic_cultivation.demon-body-furnace": {
    "aspect_id": "tianxia.aspect.daemonic_cultivation",
    "aspect_name": "Daemonic Cultivation",
    "variant_name": "Demon Body Furnace",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
-    "line": 177
-   },
+   "source_lines": [
+    [
+     17702,
+     17719
+    ]
+   ],
+   "printed_names": [
+    "Demon Body Furnace"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -360,21 +1038,106 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      17702,
+      17719
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      17702,
+      17719
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      17702,
+      17719
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      17702,
+      17719
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      17702,
+      17719
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      17702,
+      17719
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      17702,
+      17719
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      17702,
+      17719
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.dark.night-bound-body": {
    "aspect_id": "tianxia.aspect.dark",
    "aspect_name": "Dark",
    "variant_name": "Night-Bound Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
-    "line": 171
-   },
+   "source_lines": [
+    [
+     18538,
+     18551
+    ]
+   ],
+   "printed_names": [
+    "Night-Bound Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.night-bound-body",
+    "typed_gate": "no_record",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     18554,
+     18563
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -387,21 +1150,88 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      18538,
+      18551
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      18538,
+      18551
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      18538,
+      18551
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      18538,
+      18551
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      18538,
+      18551
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      18538,
+      18551
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.death.corpse-tempered-body": {
    "aspect_id": "tianxia.aspect.death",
    "aspect_name": "Death",
    "variant_name": "Corpse-Tempered Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
-    "line": 181
-   },
+   "source_lines": [
+    [
+     20126,
+     20135
+    ]
+   ],
+   "printed_names": [
+    "Corpse-Tempered Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.corpse-tempered-body",
+    "typed_gate": "path_only",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     20138,
+     20147
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -414,48 +1244,70 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.destruction.ruin-impact-frame": {
-   "aspect_id": "tianxia.aspect.destruction",
-   "aspect_name": "Destruction",
-   "variant_name": "Ruin-Impact Frame",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
-    "line": 155
    },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      20126,
+      20135
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      20126,
+      20135
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      20126,
+      20135
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      20126,
+      20135
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.disease.plague-bearing-body": {
    "aspect_id": "tianxia.aspect.disease",
    "aspect_name": "Disease",
    "variant_name": "Plague-Bearing Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
-    "line": 154
-   },
+   "source_lines": [
+    [
+     22647,
+     22662
+    ]
+   ],
+   "printed_names": [
+    "Plague-Bearing Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.plague-bearing-body-insight",
+    "typed_gate": "path_only",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     22665,
+     22674
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -468,21 +1320,97 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      22647,
+      22662
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      22647,
+      22662
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      22647,
+      22662
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      22647,
+      22662
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      22647,
+      22662
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      22647,
+      22662
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "restriction",
+     "source_lines": [
+      22647,
+      22662
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.dreams.lucid-dream-body": {
    "aspect_id": "tianxia.aspect.dreams",
    "aspect_name": "Dreams",
    "variant_name": "Lucid-Dream Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
-    "line": 167
-   },
+   "source_lines": [
+    [
+     23968,
+     23981
+    ]
+   ],
+   "printed_names": [
+    "Lucid-Dream Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.lucid-dream-body",
+    "typed_gate": "no_record",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     23984,
+     23993
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -495,19 +1423,84 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [
+    5
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      23968,
+      23981
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      23968,
+      23981
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      23968,
+      23981
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      23968,
+      23981
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      23968,
+      23981
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "restriction",
+     "automation": "compiled",
+     "source_lines": [
+      23968,
+      23981
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.drunken_style.loose-body-unbroken-root": {
    "aspect_id": "tianxia.aspect.drunken_style",
    "aspect_name": "Drunken Style",
    "variant_name": "Loose Body, Unbroken Root",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
-    "line": 166
-   },
+   "source_lines": [
+    [
+     25017,
+     25028
+    ]
+   ],
+   "printed_names": [
+    "Loose Body, Unbroken Root"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -518,19 +1511,73 @@
     "alternatives": [],
     "if_higher": false
    },
-   "payment": null
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      25017,
+      25028
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      25017,
+      25028
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      25017,
+      25028
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      25017,
+      25028
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      25017,
+      25028
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.dual_wielding.split-meridian-coordination": {
    "aspect_id": "tianxia.aspect.dual_wielding",
    "aspect_name": "Dual Wielding",
    "variant_name": "Split-Meridian Coordination",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
-    "line": 140
-   },
+   "source_lines": [
+    [
+     25691,
+     25698
+    ]
+   ],
+   "printed_names": [
+    "Split-Meridian Coordination"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -541,19 +1588,55 @@
     "alternatives": [],
     "if_higher": false
    },
-   "payment": null
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      25691,
+      25698
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      25691,
+      25698
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      25691,
+      25698
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.earth.mountain-body-method": {
    "aspect_id": "tianxia.aspect.earth",
    "aspect_name": "Earth",
    "variant_name": "Mountain Body Method",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
-    "line": 162
-   },
+   "source_lines": [
+    [
+     26974,
+     26989
+    ]
+   ],
+   "printed_names": [
+    "Mountain Body Method"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -564,52 +1647,99 @@
     "alternatives": [],
     "if_higher": false
    },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.equipment.armor-as-burden-training": {
-   "aspect_id": "tianxia.aspect.equipment",
-   "aspect_name": "Equipment",
-   "variant_name": "Armor as Burden Training",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/23_equipment.md",
-    "line": 135
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
+   "payment": null,
+   "restrictions": [
+    5
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      26974,
+      26989
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      26974,
+      26989
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      26974,
+      26989
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      26974,
+      26989
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      26974,
+      26989
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      26974,
+      26989
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      26974,
+      26989
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.fate.fortune-tempered-body": {
    "aspect_id": "tianxia.aspect.fate",
    "aspect_name": "Fate",
    "variant_name": "Fortune-Tempered Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
-    "line": 170
-   },
+   "source_lines": [
+    [
+     29346,
+     29355
+    ]
+   ],
+   "printed_names": [
+    "Fortune-Tempered Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.fortune-tempered-body",
+    "typed_gate": "path_only",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     29358,
+     29367
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -622,21 +1752,70 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      29346,
+      29355
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      29346,
+      29355
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      29346,
+      29355
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      29346,
+      29355
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.fire.furnace-body": {
    "aspect_id": "tianxia.aspect.fire",
    "aspect_name": "Fire",
    "variant_name": "Furnace Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
-    "line": 252
-   },
+   "source_lines": [
+    [
+     30423,
+     30440
+    ]
+   ],
+   "printed_names": [
+    "Furnace Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.furnace-body",
+    "typed_gate": "no_record",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     30453,
+     30462
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -649,21 +1828,106 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      30423,
+      30440
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      30423,
+      30440
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      30423,
+      30440
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      30423,
+      30440
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      30423,
+      30440
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      30423,
+      30440
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      30423,
+      30440
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      30423,
+      30440
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.flowers.blooming-body": {
    "aspect_id": "tianxia.aspect.flowers",
    "aspect_name": "Flowers",
    "variant_name": "Blooming Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
-    "line": 150
-   },
+   "source_lines": [
+    [
+     31416,
+     31427
+    ]
+   ],
+   "printed_names": [
+    "Blooming Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.blooming-body",
+    "typed_gate": "no_record",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     31430,
+     31439
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -676,19 +1940,75 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [
+    3
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      31416,
+      31427
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      31416,
+      31427
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      31416,
+      31427
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      31416,
+      31427
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      31416,
+      31427
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.flowing_river.iron-reed-body": {
    "aspect_id": "tianxia.aspect.flowing_river",
    "aspect_name": "Flowing River",
    "variant_name": "Iron Reed Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/27_flowing_river.md",
-    "line": 140
-   },
+   "source_lines": [
+    [
+     32134,
+     32143
+    ]
+   ],
+   "printed_names": [
+    "Iron Reed Body"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -699,21 +2019,70 @@
     "alternatives": [],
     "if_higher": false
    },
-   "payment": null
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      32134,
+      32143
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      32134,
+      32143
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      32134,
+      32143
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      32134,
+      32143
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.force.force-tempered-body": {
    "aspect_id": "tianxia.aspect.force",
    "aspect_name": "Force",
    "variant_name": "Force-Tempered Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
-    "line": 153
-   },
+   "source_lines": [
+    [
+     33464,
+     33485
+    ]
+   ],
+   "printed_names": [
+    "Force-Tempered Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.force-tempered-body",
+    "typed_gate": "no_record",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     33488,
+     33497
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -726,46 +2095,120 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.formations.array-eye-body": {
-   "aspect_id": "tianxia.aspect.formations",
-   "aspect_name": "Formations",
-   "variant_name": "Array Eye Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
-    "line": 177
    },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
+   "restrictions": [
+    9
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      33464,
+      33485
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      33464,
+      33485
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      33464,
+      33485
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      33464,
+      33485
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      33464,
+      33485
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      33464,
+      33485
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      33464,
+      33485
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      33464,
+      33485
+     ]
+    },
+    {
+     "index": 8,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      33464,
+      33485
+     ]
+    },
+    {
+     "index": 9,
+     "kind": "restriction",
+     "automation": "table",
+     "source_lines": [
+      33464,
+      33485
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.glass.glass-bone-body": {
    "aspect_id": "tianxia.aspect.glass",
    "aspect_name": "Glass",
    "variant_name": "Glass-Bone Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
-    "line": 152
-   },
+   "source_lines": [
+    [
+     35837,
+     35852
+    ]
+   ],
+   "printed_names": [
+    "Glass-Bone Body"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -774,71 +2217,193 @@
     "scope": "aspect_talents",
     "save_dc": true,
     "alternatives": [],
-    "if_higher": false
+    "if_higher": true
    },
-   "payment": null
+   "payment": null,
+   "restrictions": [
+    6
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      35837,
+      35852
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      35837,
+      35852
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      35837,
+      35852
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      35837,
+      35852
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      35837,
+      35852
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      35837,
+      35852
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      35837,
+      35852
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.gravity.mountain-bearing-frame": {
    "aspect_id": "tianxia.aspect.gravity",
    "aspect_name": "Gravity",
    "variant_name": "Mountain-Bearing Frame",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
-    "line": 146
-   },
+   "source_lines": [
+    [
+     37035,
+     37052
+    ]
+   ],
+   "printed_names": [
+    "Mountain-Bearing Frame"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.guardian.adamant-frame": {
-   "aspect_id": "tianxia.aspect.guardian",
-   "aspect_name": "Guardian",
-   "variant_name": "Adamant Frame",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
-    "line": 144
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": null
+   "key_ability": null,
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      37035,
+      37052
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      37035,
+      37052
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      37035,
+      37052
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      37035,
+      37052
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      37035,
+      37052
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      37035,
+      37052
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      37035,
+      37052
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      37035,
+      37052
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.harvesting_gathering.hard-hand-gatherer": {
    "aspect_id": "tianxia.aspect.harvesting_gathering",
    "aspect_name": "Harvesting Gathering",
    "variant_name": "Hard-Hand Gatherer",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
-    "line": 149
-   },
+   "source_lines": [
+    [
+     39511,
+     39518
+    ]
+   ],
+   "printed_names": [
+    "Hard-Hand Gatherer"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -854,44 +2419,57 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.the_hidden_eye.predator-s-still-blood-discipline": {
-   "aspect_id": "tianxia.aspect.the_hidden_eye",
-   "aspect_name": "The Hidden Eye",
-   "variant_name": "Predator's Still-Blood Discipline",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
-    "line": 179
    },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [
-     "DEX"
-    ],
-    "if_higher": false
-   },
-   "payment": null
+   "restrictions": [
+    2
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      39511,
+      39518
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      39511,
+      39518
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      39511,
+      39518
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.hunger.stomach-furnace-body": {
    "aspect_id": "tianxia.aspect.hunger",
    "aspect_name": "Hunger",
    "variant_name": "Stomach Furnace Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/35_hunger.md",
-    "line": 137
-   },
+   "source_lines": [
+    [
+     41920,
+     41936
+    ]
+   ],
+   "printed_names": [
+    "Stomach Furnace Body"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -902,708 +2480,108 @@
     "alternatives": [],
     "if_higher": false
    },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      41920,
+      41936
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      41920,
+      41936
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      41920,
+      41936
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      41920,
+      41936
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      41920,
+      41936
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      41920,
+      41936
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      41920,
+      41936
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "restriction",
+     "source_lines": [
+      41920,
+      41936
+     ]
+    },
+    {
+     "index": 8,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      41920,
+      41936
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.ice.cold-marrow-body": {
    "aspect_id": "tianxia.aspect.ice",
    "aspect_name": "Ice",
    "variant_name": "Cold-Marrow Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
-    "line": 147
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.illusion.mirage-body": {
-   "aspect_id": "tianxia.aspect.illusion",
-   "aspect_name": "Illusion",
-   "variant_name": "Mirage Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
-    "line": 154
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.mirage-body",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.imbuement.vessel-body-imbuement": {
-   "aspect_id": "tianxia.aspect.imbuement",
-   "aspect_name": "Imbuement",
-   "variant_name": "Vessel-Body Imbuement",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
-    "line": 147
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.vessel-body-scripture",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 6
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.ink.inked-body": {
-   "aspect_id": "tianxia.aspect.ink",
-   "aspect_name": "Ink",
-   "variant_name": "Inked Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/39_ink.md",
-    "line": 146
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.inked-body",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
-   },
-   "key_ability": null,
-   "payment": null
-  },
-  "tianxia.brvariant.iron_fist.iron-body-scripture": {
-   "aspect_id": "tianxia.aspect.iron_fist",
-   "aspect_name": "Iron Fist",
-   "variant_name": "Iron Body Scripture",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 172
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": null
-  },
-  "tianxia.brvariant.jester.acrobat-of-the-crooked-step": {
-   "aspect_id": "tianxia.aspect.jester",
-   "aspect_name": "Jester",
-   "variant_name": "Acrobat of the Crooked Step",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
-    "line": 140
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": true,
-    "tags": [
-     "Pratfall"
+   "source_lines": [
+    [
+     115,
+     115
     ]
-   },
-   "payment": null
-  },
-  "tianxia.brvariant.karma.karmic-body": {
-   "aspect_id": "tianxia.aspect.karma",
-   "aspect_name": "Karma",
-   "variant_name": "Karmic Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
-    "line": 149
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.karmic-body",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.life.vitality-refining-body": {
-   "aspect_id": "tianxia.aspect.life",
-   "aspect_name": "Life",
-   "variant_name": "Vitality-Refining Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
-    "line": 149
-   },
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.lightning.nerve-thunder-body": {
-   "aspect_id": "tianxia.aspect.lightning",
-   "aspect_name": "Lightning",
-   "variant_name": "Nerve Thunder Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
-    "line": 162
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.magma.volcanic-body": {
-   "aspect_id": "tianxia.aspect.magma",
-   "aspect_name": "Magma",
-   "variant_name": "Volcanic Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
-    "line": 141
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.metal.iron-marrow-body": {
-   "aspect_id": "tianxia.aspect.metal",
-   "aspect_name": "Metal",
-   "variant_name": "Iron Marrow Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
-    "line": 141
-   },
-   "access": {
-    "kind": "named_manual",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.monkey_style.iron-ape-frame": {
-   "aspect_id": "tianxia.aspect.monkey_style",
-   "aspect_name": "Monkey Style",
-   "variant_name": "Iron Ape Frame",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
-    "line": 137
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.iron-ape-frame",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
-   },
-   "key_ability": null,
-   "payment": null
-  },
-  "tianxia.brvariant.music.battle-cadence-body": {
-   "aspect_id": "tianxia.aspect.music",
-   "aspect_name": "Music",
-   "variant_name": "Battle Cadence Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
-    "line": 144
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.battle-musician",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.the_piercing_needle.tendon-reading-footwork": {
-   "aspect_id": "tianxia.aspect.the_piercing_needle",
-   "aspect_name": "The Piercing Needle",
-   "variant_name": "Tendon-Reading Footwork",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md",
-    "line": 163
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": null,
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.poison.venom-body": {
-   "aspect_id": "tianxia.aspect.poison",
-   "aspect_name": "Poison",
-   "variant_name": "Venom Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
-    "line": 152
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.venom-body",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.protection.living-bulwark-body": {
-   "aspect_id": "tianxia.aspect.protection",
-   "aspect_name": "Protection",
-   "variant_name": "Living Bulwark Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
-    "line": 135
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.living-bulwark-body",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.puppetry.muscle-thread-body": {
-   "aspect_id": "tianxia.aspect.puppetry",
-   "aspect_name": "Puppetry",
-   "variant_name": "Muscle-Thread Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
-    "line": 155
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.external-thread-breakthrough",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 5
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false,
-    "names": [
-     "Self-Marionette Method"
-    ],
-    "tags": [
-     "Substitute"
-    ]
-   },
-   "payment": null
-  },
-  "tianxia.brvariant.radiance.diamond-light-body": {
-   "aspect_id": "tianxia.aspect.radiance",
-   "aspect_name": "Radiance",
-   "variant_name": "Diamond Light Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
-    "line": 144
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.diamond-light-body",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.retribution.rooted-answer-scripture": {
-   "aspect_id": "tianxia.aspect.retribution",
-   "aspect_name": "Retribution",
-   "variant_name": "Rooted Answer Scripture",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/56_retribution.md",
-    "line": 117
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": null,
-   "payment": null
-  },
-  "tianxia.brvariant.sabers.shoulder-and-bone-dao": {
-   "aspect_id": "tianxia.aspect.sabers",
-   "aspect_name": "Sabers",
-   "variant_name": "Heavy Dao Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
-    "line": 125
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": null,
-   "payment": null
-  },
-  "tianxia.brvariant.sand.desert-hardened-frame": {
-   "aspect_id": "tianxia.aspect.sand",
-   "aspect_name": "Sand",
-   "variant_name": "Desert-Hardened Frame",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/58_sand.md",
-    "line": 141
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": null,
-   "payment": null
-  },
-  "tianxia.brvariant.scoundrel.street-hardened-body": {
-   "aspect_id": "tianxia.aspect.scoundrel",
-   "aspect_name": "Scoundrel",
-   "variant_name": "Street-Hardened Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md",
-    "line": 139
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "save_dc_only",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": null
-  },
-  "tianxia.brvariant.sect_stewardship.labor-tempering": {
-   "aspect_id": "tianxia.aspect.sect_stewardship",
-   "aspect_name": "Sect Stewardship",
-   "variant_name": "Labor Tempering",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md",
-    "line": 125
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false,
-    "expression": "physical_work"
-   },
-   "payment": null
-  },
-  "tianxia.brvariant.shadow.shadow-bound-body": {
-   "aspect_id": "tianxia.aspect.shadow",
-   "aspect_name": "Shadow",
-   "variant_name": "Shadow-Bound Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
-    "line": 136
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.shadow-bound-body",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.shield.iron-rim-body": {
-   "aspect_id": "tianxia.aspect.shield",
-   "aspect_name": "Shield",
-   "variant_name": "Iron-Rim Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
-    "line": 143
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": null
-  },
-  "tianxia.brvariant.smoke.smoke-lung-body": {
-   "aspect_id": "tianxia.aspect.smoke",
-   "aspect_name": "Smoke",
-   "variant_name": "Smoke-Lung Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
-    "line": 145
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false,
-    "tags": [
-     "Breath"
-    ]
-   },
-   "payment": null
-  },
-  "tianxia.brvariant.sniper.bone-still-archer": {
-   "aspect_id": "tianxia.aspect.sniper",
-   "aspect_name": "Sniper",
-   "variant_name": "Bone-Still Archer",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
-    "line": 148
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "save_dc_only",
-    "save_dc": true,
-    "alternatives": [
-     "DEX"
-    ],
-    "if_higher": false
-   },
-   "payment": null
-  },
-  "tianxia.brvariant.sound.bell-bone-circulation": {
-   "aspect_id": "tianxia.aspect.sound",
-   "aspect_name": "Sound",
-   "variant_name": "Bell-Bone Circulation",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
-    "line": 144
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.bell-bone-adept",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
-  },
-  "tianxia.brvariant.source.stone-bone-source-body": {
-   "aspect_id": "tianxia.aspect.source",
-   "aspect_name": "Source",
-   "variant_name": "Stone-Bone Source Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 142
-   },
-   "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.stone-bone-source-body",
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
    },
    "key_ability": {
     "ability": "path_key",
@@ -1616,69 +2594,2631 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "body_bound"
-   }
+   },
+   "restrictions": [
+    3
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      115,
+      115
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      115,
+      115
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      115,
+      115
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      115,
+      115
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.imbuement.vessel-body-imbuement": {
+   "aspect_id": "tianxia.aspect.imbuement",
+   "aspect_name": "Imbuement",
+   "variant_name": "Vessel-Body Imbuement",
+   "source_lines": [
+    [
+     45354,
+     45371
+    ]
+   ],
+   "printed_names": [
+    "Vessel-Body Imbuement"
+   ],
+   "access": {
+    "kind": "insight_upgrade",
+    "insight_id": "insight.vessel-body-scripture",
+    "typed_gate": "needs_aspect",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": 6,
+    "insight_source_lines": [
+     45412,
+     45421
+    ]
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": null,
+   "restrictions": [
+    6
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      45354,
+      45371
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      45354,
+      45371
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      45354,
+      45371
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      45354,
+      45371
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      45354,
+      45371
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      45354,
+      45371
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      45354,
+      45371
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      45354,
+      45371
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.ink.inked-body": {
+   "aspect_id": "tianxia.aspect.ink",
+   "aspect_name": "Ink",
+   "variant_name": "Inked Body",
+   "source_lines": [
+    [
+     46540,
+     46561
+    ]
+   ],
+   "printed_names": [
+    "Inked Body"
+   ],
+   "access": {
+    "kind": "insight_upgrade",
+    "insight_id": "insight.inked-body",
+    "typed_gate": "path_only",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     46564,
+     46569
+    ]
+   },
+   "key_ability": null,
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      46540,
+      46561
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      46540,
+      46561
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      46540,
+      46561
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      46540,
+      46561
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      46540,
+      46561
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      46540,
+      46561
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      46540,
+      46561
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      46540,
+      46561
+     ]
+    },
+    {
+     "index": 8,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      46540,
+      46561
+     ]
+    },
+    {
+     "index": 9,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      46540,
+      46561
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.iron_fist.iron-body-scripture": {
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "aspect_name": "Iron Fist",
+   "variant_name": "Iron Body Scripture",
+   "source_lines": [
+    [
+     47868,
+     47881
+    ]
+   ],
+   "printed_names": [
+    "Iron Body Scripture"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      47868,
+      47881
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      47868,
+      47881
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      47868,
+      47881
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      47868,
+      47881
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      47868,
+      47881
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      47868,
+      47881
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.jester.acrobat-of-the-crooked-step": {
+   "aspect_id": "tianxia.aspect.jester",
+   "aspect_name": "Jester",
+   "variant_name": "Acrobat of the Crooked Step",
+   "source_lines": [
+    [
+     49056,
+     49067
+    ]
+   ],
+   "printed_names": [
+    "Acrobat of the Crooked Step"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": true,
+    "tags": [
+     "Pratfall"
+    ],
+    "source_ids": []
+   },
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      49056,
+      49067
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      49056,
+      49067
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      49056,
+      49067
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      49056,
+      49067
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      49056,
+      49067
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.karma.karmic-body": {
+   "aspect_id": "tianxia.aspect.karma",
+   "aspect_name": "Karma",
+   "variant_name": "Karmic Body",
+   "source_lines": [
+    [
+     50582,
+     50593
+    ]
+   ],
+   "printed_names": [
+    "Karmic Body"
+   ],
+   "access": {
+    "kind": "insight_upgrade",
+    "insight_id": "insight.karmic-body",
+    "typed_gate": "path_only",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     50620,
+     50631
+    ]
+   },
+   "key_ability": null,
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      50582,
+      50593
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      50582,
+      50593
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      50582,
+      50593
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      50582,
+      50593
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "restriction",
+     "source_lines": [
+      50582,
+      50593
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.life.vitality-refining-body": {
+   "aspect_id": "tianxia.aspect.life",
+   "aspect_name": "Life",
+   "variant_name": "Vitality-Refining Body",
+   "source_lines": [
+    [
+     118,
+     118
+    ]
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": {
+    "replace": "cp",
+    "with": "resource:core.stamina",
+    "scope": "body_bound"
+   },
+   "restrictions": [
+    3
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      118,
+      118
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      118,
+      118
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      118,
+      118
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      118,
+      118
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.lightning.nerve-thunder-body": {
+   "aspect_id": "tianxia.aspect.lightning",
+   "aspect_name": "Lightning",
+   "variant_name": "Nerve Thunder Body",
+   "source_lines": [
+    [
+     53220,
+     53234
+    ]
+   ],
+   "printed_names": [
+    "Nerve Thunder Body"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": null,
+   "restrictions": [
+    5
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      53220,
+      53234
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      53220,
+      53234
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      53220,
+      53234
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "restriction",
+     "source_lines": [
+      53220,
+      53234
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      53220,
+      53234
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      53220,
+      53234
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      53220,
+      53234
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      53220,
+      53234
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.magma.volcanic-body": {
+   "aspect_id": "tianxia.aspect.magma",
+   "aspect_name": "Magma",
+   "variant_name": "Volcanic Body",
+   "source_lines": [
+    [
+     54968,
+     54983
+    ]
+   ],
+   "printed_names": [
+    "Volcanic Body"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": {
+    "replace": "cp",
+    "with": "resource:core.stamina",
+    "scope": "aspect_talents"
+   },
+   "restrictions": [
+    6
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      54968,
+      54983
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      54968,
+      54983
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      54968,
+      54983
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      54968,
+      54983
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      54968,
+      54983
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      54968,
+      54983
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      54968,
+      54983
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.metal.iron-marrow-body": {
+   "aspect_id": "tianxia.aspect.metal",
+   "aspect_name": "Metal",
+   "variant_name": "Iron Marrow Body",
+   "source_lines": [
+    [
+     55350,
+     55366
+    ],
+    [
+     56597,
+     56609
+    ]
+   ],
+   "printed_names": [
+    "Iron Marrow Body"
+   ],
+   "access": {
+    "kind": "named_manual",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": {
+    "replace": "cp",
+    "with": "resource:core.stamina",
+    "scope": "aspect_talents"
+   },
+   "restrictions": [
+    15
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      55350,
+      55366
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      55350,
+      55366
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      55350,
+      55366
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      55350,
+      55366
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      55350,
+      55366
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      55350,
+      55366
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      55350,
+      55366
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "restriction",
+     "source_lines": [
+      55350,
+      55366
+     ]
+    },
+    {
+     "index": 8,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      55350,
+      55366
+     ]
+    },
+    {
+     "index": 9,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      56597,
+      56609
+     ]
+    },
+    {
+     "index": 10,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      56597,
+      56609
+     ]
+    },
+    {
+     "index": 11,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      56597,
+      56609
+     ]
+    },
+    {
+     "index": 12,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      56597,
+      56609
+     ]
+    },
+    {
+     "index": 13,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      56597,
+      56609
+     ]
+    },
+    {
+     "index": 14,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      56597,
+      56609
+     ]
+    },
+    {
+     "index": 15,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      56597,
+      56609
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.monkey_style.iron-ape-frame": {
+   "aspect_id": "tianxia.aspect.monkey_style",
+   "aspect_name": "Monkey Style",
+   "variant_name": "Iron Ape Frame",
+   "source_lines": [
+    [
+     58117,
+     58130
+    ]
+   ],
+   "printed_names": [
+    "Iron Ape Frame"
+   ],
+   "access": {
+    "kind": "insight_upgrade",
+    "insight_id": "insight.iron-ape-frame",
+    "typed_gate": "no_record",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     58173,
+     58182
+    ]
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      58117,
+      58130
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      58117,
+      58130
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      58117,
+      58130
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      58117,
+      58130
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      58117,
+      58130
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      58117,
+      58130
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.music.battle-cadence-body": {
+   "aspect_id": "tianxia.aspect.music",
+   "aspect_name": "Music",
+   "variant_name": "Battle Cadence Body",
+   "source_lines": [
+    [
+     59605,
+     59642
+    ]
+   ],
+   "printed_names": [
+    "Battle Cadence Body"
+   ],
+   "access": {
+    "kind": "insight_upgrade",
+    "insight_id": "insight.battle-musician",
+    "typed_gate": "needs_aspect",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     59679,
+     59694
+    ]
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false,
+    "tags": [
+     "Cadence",
+     "Phrase",
+     "Battle Cadence"
+    ],
+    "source_ids": []
+   },
+   "payment": {
+    "replace": "cp",
+    "with": "resource:core.stamina",
+    "scope": "aspect_talents"
+   },
+   "restrictions": [
+    14
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 8,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 9,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 10,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 11,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 12,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 13,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 14,
+     "kind": "restriction",
+     "automation": "table",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 15,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 16,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    },
+    {
+     "index": 17,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      59605,
+      59642
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.poison.venom-body": {
+   "aspect_id": "tianxia.aspect.poison",
+   "aspect_name": "Poison",
+   "variant_name": "Venom Body",
+   "source_lines": [
+    [
+     61886,
+     61897
+    ]
+   ],
+   "printed_names": [
+    "Venom Body"
+   ],
+   "access": {
+    "kind": "insight_upgrade",
+    "insight_id": "insight.venom-body",
+    "typed_gate": "no_record",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     61900,
+     61907
+    ]
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": {
+    "replace": "cp",
+    "with": "resource:core.stamina",
+    "scope": "aspect_talents"
+   },
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      61886,
+      61897
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      61886,
+      61897
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      61886,
+      61897
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      61886,
+      61897
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "restriction",
+     "source_lines": [
+      61886,
+      61897
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.protection.living-bulwark-body": {
+   "aspect_id": "tianxia.aspect.protection",
+   "aspect_name": "Protection",
+   "variant_name": "Living Bulwark Body",
+   "source_lines": [
+    [
+     64192,
+     64204
+    ]
+   ],
+   "printed_names": [
+    "Living Bulwark Body"
+   ],
+   "access": {
+    "kind": "insight_upgrade",
+    "insight_id": "insight.living-bulwark-body",
+    "typed_gate": "no_record",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     64206,
+     64215
+    ]
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": {
+    "replace": "cp",
+    "with": "resource:core.stamina",
+    "scope": "aspect_talents"
+   },
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      64192,
+      64204
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      64192,
+      64204
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      64192,
+      64204
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      64192,
+      64204
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      64192,
+      64204
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      64192,
+      64204
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.puppetry.muscle-thread-body": {
+   "aspect_id": "tianxia.aspect.puppetry",
+   "aspect_name": "Puppetry",
+   "variant_name": "Muscle-Thread Body",
+   "source_lines": [
+    [
+     65339,
+     65352
+    ]
+   ],
+   "printed_names": [
+    "Muscle-Thread Body"
+   ],
+   "access": {
+    "kind": "insight_upgrade",
+    "insight_id": "insight.external-thread-breakthrough",
+    "typed_gate": "needs_aspect",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": 5,
+    "insight_source_lines": [
+     65397,
+     65408
+    ]
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": true,
+    "names": [
+     "Self-Marionette Method"
+    ],
+    "tags": [
+     "Substitute"
+    ],
+    "source_ids": []
+   },
+   "payment": null,
+   "restrictions": [
+    4,
+    5
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      65339,
+      65352
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      65339,
+      65352
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      65339,
+      65352
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      65339,
+      65352
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "restriction",
+     "automation": "table",
+     "source_lines": [
+      65339,
+      65352
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      65339,
+      65352
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.radiance.diamond-light-body": {
+   "aspect_id": "tianxia.aspect.radiance",
+   "aspect_name": "Radiance",
+   "variant_name": "Diamond Light Body",
+   "source_lines": [
+    [
+     68132,
+     68145
+    ]
+   ],
+   "printed_names": [
+    "Diamond Light Body"
+   ],
+   "access": {
+    "kind": "insight_upgrade",
+    "insight_id": "insight.diamond-light-body",
+    "typed_gate": "path_only",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     68174,
+     68183
+    ]
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": {
+    "replace": "cp",
+    "with": "resource:core.stamina",
+    "scope": "aspect_talents"
+   },
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      68132,
+      68145
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      68132,
+      68145
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      68132,
+      68145
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      68132,
+      68145
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      68132,
+      68145
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      68132,
+      68145
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.retribution.rooted-answer-scripture": {
+   "aspect_id": "tianxia.aspect.retribution",
+   "aspect_name": "Retribution",
+   "variant_name": "Rooted Answer Scripture",
+   "source_lines": [
+    [
+     68944,
+     68957
+    ]
+   ],
+   "printed_names": [
+    "Rooted Answer Scripture"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": null,
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      68944,
+      68957
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      68944,
+      68957
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      68944,
+      68957
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      68944,
+      68957
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      68944,
+      68957
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      68944,
+      68957
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.sabers.shoulder-and-bone-dao": {
+   "aspect_id": "tianxia.aspect.sabers",
+   "aspect_name": "Sabers",
+   "variant_name": "Heavy Dao Body",
+   "source_lines": [
+    [
+     69276,
+     69288
+    ],
+    [
+     69887,
+     69892
+    ]
+   ],
+   "printed_names": [
+    "Heavy Dao Body"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": {
+    "replace": "cp",
+    "with": "resource:core.stamina",
+    "scope": "aspect_talents"
+   },
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      69276,
+      69288
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      69276,
+      69288
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      69276,
+      69288
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "restriction",
+     "source_lines": [
+      69276,
+      69288
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      69276,
+      69288
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      69276,
+      69288
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "restriction",
+     "source_lines": [
+      69276,
+      69288
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      69887,
+      69892
+     ]
+    },
+    {
+     "index": 8,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      69887,
+      69892
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.sand.desert-hardened-frame": {
+   "aspect_id": "tianxia.aspect.sand",
+   "aspect_name": "Sand",
+   "variant_name": "Desert-Hardened Frame",
+   "source_lines": [
+    [
+     71145,
+     71158
+    ]
+   ],
+   "printed_names": [
+    "Desert-Hardened Frame"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "save_dc_only",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": null,
+   "restrictions": [
+    2
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      71145,
+      71158
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      71145,
+      71158
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      71145,
+      71158
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      71145,
+      71158
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      71145,
+      71158
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      71145,
+      71158
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.sect_stewardship.labor-tempering": {
+   "aspect_id": "tianxia.aspect.sect_stewardship",
+   "aspect_name": "Sect Stewardship",
+   "variant_name": "Labor Tempering",
+   "source_lines": [
+    [
+     73845,
+     73852
+    ]
+   ],
+   "printed_names": [
+    "Labor Tempering"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false,
+    "expression": "physical_work"
+   },
+   "payment": null,
+   "restrictions": [
+    2
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      73845,
+      73852
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      73845,
+      73852
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      73845,
+      73852
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.shadow.shadow-bound-body": {
+   "aspect_id": "tianxia.aspect.shadow",
+   "aspect_name": "Shadow",
+   "variant_name": "Shadow-Bound Body",
+   "source_lines": [
+    [
+     74950,
+     74963
+    ]
+   ],
+   "printed_names": [
+    "Shadow-Bound Body"
+   ],
+   "access": {
+    "kind": "insight_upgrade",
+    "insight_id": "insight.shadow-bound-body",
+    "typed_gate": "no_record",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     74966,
+     74975
+    ]
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": {
+    "replace": "cp",
+    "with": "resource:core.stamina",
+    "scope": "aspect_talents"
+   },
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      74950,
+      74963
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      74950,
+      74963
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      74950,
+      74963
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      74950,
+      74963
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      74950,
+      74963
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      74950,
+      74963
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.smoke.smoke-lung-body": {
+   "aspect_id": "tianxia.aspect.smoke",
+   "aspect_name": "Smoke",
+   "variant_name": "Smoke-Lung Body",
+   "source_lines": [
+    [
+     77292,
+     77299
+    ]
+   ],
+   "printed_names": [
+    "Smoke-Lung Body"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": true,
+    "tags": [
+     "Breath"
+    ],
+    "source_ids": []
+   },
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      77292,
+      77299
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      77292,
+      77299
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      77292,
+      77299
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.sniper.bone-still-archer": {
+   "aspect_id": "tianxia.aspect.sniper",
+   "aspect_name": "Sniper",
+   "variant_name": "Bone-Still Archer",
+   "source_lines": [
+    [
+     78338,
+     78353
+    ]
+   ],
+   "printed_names": [
+    "Bone-Still Archer"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "save_dc_only",
+    "save_dc": true,
+    "alternatives": [
+     "DEX"
+    ],
+    "if_higher": false
+   },
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      78338,
+      78353
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      78338,
+      78353
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      78338,
+      78353
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      78338,
+      78353
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      78338,
+      78353
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      78338,
+      78353
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      78338,
+      78353
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.sound.bell-bone-circulation": {
+   "aspect_id": "tianxia.aspect.sound",
+   "aspect_name": "Sound",
+   "variant_name": "Bell-Bone Circulation",
+   "source_lines": [
+    [
+     79879,
+     79890
+    ]
+   ],
+   "printed_names": [
+    "Bell-Bone Circulation"
+   ],
+   "access": {
+    "kind": "insight_upgrade",
+    "insight_id": "insight.bell-bone-adept",
+    "typed_gate": "needs_aspect",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     79925,
+     79940
+    ]
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": {
+    "replace": "cp",
+    "with": "resource:core.stamina",
+    "scope": "aspect_talents"
+   },
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      79879,
+      79890
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      79879,
+      79890
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      79879,
+      79890
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      79879,
+      79890
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      79879,
+      79890
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.source.stone-bone-source-body": {
+   "aspect_id": "tianxia.aspect.source",
+   "aspect_name": "Source",
+   "variant_name": "Stone-Bone Source Body",
+   "source_lines": [
+    [
+     81080,
+     81093
+    ]
+   ],
+   "printed_names": [
+    "Stone-Bone Source Body"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": {
+    "replace": "cp",
+    "with": "resource:core.stamina",
+    "scope": "aspect_talents"
+   },
+   "restrictions": [
+    6
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      81080,
+      81093
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      81080,
+      81093
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      81080,
+      81093
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      81080,
+      81093
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      81080,
+      81093
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      81080,
+      81093
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      81080,
+      81093
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      81080,
+      81093
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.space.spatial-meridian-body": {
    "aspect_id": "tianxia.aspect.space",
    "aspect_name": "Space",
    "variant_name": "Spatial Meridian Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
-    "line": 146
-   },
+   "source_lines": [
+    [
+     82614,
+     82629
+    ]
+   ],
+   "printed_names": [
+    "Spatial Meridian Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.spatial-meridian-body",
+    "typed_gate": "path_only",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     82632,
+     82643
+    ]
    },
    "key_ability": null,
    "payment": {
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [
+    4
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      82614,
+      82629
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "access",
+     "automation": "compiled",
+     "source_lines": [
+      82614,
+      82629
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      82614,
+      82629
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      82614,
+      82629
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      82614,
+      82629
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      82614,
+      82629
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      82614,
+      82629
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.spear.spear-body-circulation": {
    "aspect_id": "tianxia.aspect.spear",
    "aspect_name": "Spear",
    "variant_name": "Spear-Body Circulation",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
-    "line": 127
-   },
+   "source_lines": [
+    [
+     83236,
+     83239
+    ]
+   ],
+   "printed_names": [
+    "Spear-Body Circulation"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.spear-body-adept",
+    "typed_gate": "path_only",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     83250,
+     83253
+    ]
    },
    "key_ability": {
     "ability": "path_key",
     "scope": "aspect_talents",
     "save_dc": true,
     "alternatives": [],
-    "if_higher": true
+    "if_higher": false
    },
    "payment": {
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [
+    0
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "restriction",
+     "automation": "table",
+     "source_lines": [
+      83236,
+      83239
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.stars.star-blooded-body": {
    "aspect_id": "tianxia.aspect.stars",
    "aspect_name": "Stars",
    "variant_name": "Star-Blooded Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
-    "line": 149
-   },
+   "source_lines": [
+    [
+     87004,
+     87023
+    ]
+   ],
+   "printed_names": [
+    "Star-Blooded Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.star-blooded-body",
+    "typed_gate": "path_only",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     87026,
+     87033
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -1691,48 +5231,226 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [
+    7
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      87004,
+      87023
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      87004,
+      87023
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      87004,
+      87023
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      87004,
+      87023
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      87004,
+      87023
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      87004,
+      87023
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "restriction",
+     "source_lines": [
+      87004,
+      87023
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      87004,
+      87023
+     ]
+    },
+    {
+     "index": 8,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      87004,
+      87023
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.sword.iron-sword-body": {
    "aspect_id": "tianxia.aspect.sword",
    "aspect_name": "Sword",
    "variant_name": "Iron Sword Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
-    "line": 134
-   },
+   "source_lines": [
+    [
+     88234,
+     88249
+    ]
+   ],
+   "printed_names": [
+    "Iron Sword Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.sword-body-adept",
+    "typed_gate": "no_record",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     88292,
+     88307
+    ]
    },
    "key_ability": {
     "ability": "path_key",
     "scope": "aspect_talents",
     "save_dc": true,
     "alternatives": [],
-    "if_higher": false
+    "if_higher": false,
+    "tags": [
+     "Hand"
+    ],
+    "source_ids": []
    },
    "payment": {
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [
+    6
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      88234,
+      88249
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      88234,
+      88249
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      88234,
+      88249
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      88234,
+      88249
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      88234,
+      88249
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      88234,
+      88249
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      88234,
+      88249
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.talismans.talisman-body-variant": {
    "aspect_id": "tianxia.aspect.talismans",
    "aspect_name": "Talismans",
    "variant_name": "Talisman Body Variant",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
-    "line": 142
-   },
+   "source_lines": [
+    [
+     89691,
+     89702
+    ]
+   ],
+   "printed_names": [
+    "Talisman Body Variant"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.talisman-body",
+    "typed_gate": "needs_aspect",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     89705,
+     89718
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -1746,19 +5464,280 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [
+    0,
+    4
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      89691,
+      89702
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      89691,
+      89702
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      89691,
+      89702
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      89691,
+      89702
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      89691,
+      89702
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.the_hidden_eye.predator-s-still-blood-discipline": {
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "aspect_name": "The Hidden Eye",
+   "variant_name": "Predator’s Still-Blood Discipline",
+   "source_lines": [
+    [
+     40658,
+     40665
+    ]
+   ],
+   "printed_names": [
+    "Predator’s Still-Blood Discipline"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": null,
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      40658,
+      40665
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      40658,
+      40665
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "restriction",
+     "source_lines": [
+      40658,
+      40665
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.the_piercing_needle.tendon-reading-footwork": {
+   "aspect_id": "tianxia.aspect.the_piercing_needle",
+   "aspect_name": "The Piercing Needle",
+   "variant_name": "Tendon-Reading Footwork",
+   "source_lines": [
+    [
+     60562,
+     60567
+    ]
+   ],
+   "printed_names": [
+    "Tendon-Reading Footwork"
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "save_dc_only",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      60562,
+      60567
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      60562,
+      60567
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.thread.tendon-silk-body": {
    "aspect_id": "tianxia.aspect.thread",
    "aspect_name": "Thread",
    "variant_name": "Tendon-Silk Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
-    "line": 135
-   },
+   "source_lines": [
+    [
+     90907,
+     90924
+    ]
+   ],
+   "printed_names": [
+    "Tendon-Silk Body"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "save_dc_only",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      90907,
+      90924
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      90907,
+      90924
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      90907,
+      90924
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      90907,
+      90924
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      90907,
+      90924
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      90907,
+      90924
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      90907,
+      90924
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      90907,
+      90924
+     ]
+    }
+   ]
+  },
+  "tianxia.brvariant.unmaking.black-vein-body": {
+   "aspect_id": "tianxia.aspect.unmaking",
+   "aspect_name": "Unmaking",
+   "variant_name": "Black-Vein Body",
+   "source_lines": [
+    [
+     129,
+     129
+    ]
+   ],
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -1773,67 +5752,72 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "body_bound"
-   }
-  },
-  "tianxia.brvariant.trap.muscle-memory-rigging": {
-   "aspect_id": "tianxia.aspect.trap",
-   "aspect_name": "Trap",
-   "variant_name": "Muscle-Memory Rigging",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/74_trap.md",
-    "line": 131
    },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": null
-  },
-  "tianxia.brvariant.unmaking.black-vein-tempering": {
-   "aspect_id": "tianxia.aspect.unmaking",
-   "aspect_name": "Unmaking",
-   "variant_name": "Black Vein Tempering",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
-    "line": 142
-   },
-   "access": {
-    "kind": "variant_is_access",
-    "insight_id": null,
-    "default_minimum_cl": 0,
-    "printed_minimum_cl": null
-   },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": null
+   "restrictions": [
+    3
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      129,
+      129
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      129,
+      129
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      129,
+      129
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      129,
+      129
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.verdant_growth.bark-bone-graft": {
    "aspect_id": "tianxia.aspect.verdant_growth",
    "aspect_name": "Verdant Growth",
    "variant_name": "Bark-Bone Graft",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
-    "line": 141
-   },
+   "source_lines": [
+    [
+     94144,
+     94167
+    ]
+   ],
+   "printed_names": [
+    "Bark-Bone Graft"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.graft-bodied-cultivator",
+    "typed_gate": "no_record",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 6
+    "printed_minimum_cl": 6,
+    "insight_source_lines": [
+     94230,
+     94237
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -1842,36 +5826,186 @@
     "alternatives": [],
     "if_higher": false
    },
-   "payment": null
+   "payment": null,
+   "restrictions": [
+    10
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      94144,
+      94167
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      94144,
+      94167
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      94144,
+      94167
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      94144,
+      94167
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      94144,
+      94167
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      94144,
+      94167
+     ]
+    },
+    {
+     "index": 6,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      94144,
+      94167
+     ]
+    },
+    {
+     "index": 7,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      94144,
+      94167
+     ]
+    },
+    {
+     "index": 8,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      94144,
+      94167
+     ]
+    },
+    {
+     "index": 9,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      94144,
+      94167
+     ]
+    },
+    {
+     "index": 10,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      94144,
+      94167
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.void.hollow-meridian-body": {
    "aspect_id": "tianxia.aspect.void",
    "aspect_name": "Void",
    "variant_name": "Hollow-Meridian Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/77_void.md",
-    "line": 139
-   },
+   "source_lines": [
+    [
+     95442,
+     95449
+    ]
+   ],
+   "printed_names": [
+    "Hollow-Meridian Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.void-body-initiate",
+    "typed_gate": "needs_aspect",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": null
+    "printed_minimum_cl": 1,
+    "insight_source_lines": [
+     95452,
+     95459
+    ]
    },
    "key_ability": null,
-   "payment": null
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      95442,
+      95449
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      95442,
+      95449
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      95442,
+      95449
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.warleader.frontline-banner-body": {
    "aspect_id": "tianxia.aspect.warleader",
    "aspect_name": "Warleader",
    "variant_name": "Frontline Banner Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
-    "line": 137
-   },
+   "source_lines": [
+    [
+     96485,
+     96492
+    ]
+   ],
+   "printed_names": [
+    "Frontline Banner Body"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -1883,21 +6017,61 @@
     "if_higher": false,
     "expression": "frontline"
    },
-   "payment": null
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      96485,
+      96492
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      96485,
+      96492
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      96485,
+      96492
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.water.tidal-body": {
    "aspect_id": "tianxia.aspect.water",
    "aspect_name": "Water",
    "variant_name": "Tidal Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
-    "line": 146
-   },
+   "source_lines": [
+    [
+     97365,
+     97376
+    ]
+   ],
+   "printed_names": [
+    "Tidal Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.tidal-body",
+    "typed_gate": "needs_aspect",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 4,
+    "insight_source_lines": [
+     97379,
+     97386
+    ]
    },
    "key_ability": {
     "ability": "path_key",
@@ -1907,67 +6081,205 @@
     "if_higher": false,
     "expression": "body_vessel_or_occupied_basin"
    },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "body_bound"
-   }
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      97365,
+      97376
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      97365,
+      97376
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      97365,
+      97376
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      97365,
+      97376
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      97365,
+      97376
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.wax.wax-tempered-body": {
    "aspect_id": "tianxia.aspect.wax",
    "aspect_name": "Wax",
    "variant_name": "Wax-Tempered Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
-    "line": 290
-   },
+   "source_lines": [
+    [
+     98228,
+     98235
+    ]
+   ],
+   "printed_names": [
+    "Wax-Tempered Body"
+   ],
    "access": {
     "kind": "insight_upgrade",
     "insight_id": "insight.wax-tempered-body",
+    "typed_gate": "path_only",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": 1,
+    "insight_source_lines": [
+     98238,
+     98245
+    ]
    },
-   "key_ability": {
-    "ability": "path_key",
-    "scope": "aspect_talents",
-    "save_dc": true,
-    "alternatives": [],
-    "if_higher": false
-   },
-   "payment": {
-    "replace": "cp",
-    "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
+   "key_ability": null,
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      98228,
+      98235
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      98228,
+      98235
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      98228,
+      98235
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.weapons.weapon-as-limb": {
    "aspect_id": "tianxia.aspect.weapons",
    "aspect_name": "Weapons",
    "variant_name": "Grip, Bone, Weight",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/81_weapons.md",
-    "line": 148
-   },
+   "source_lines": [
+    [
+     98684,
+     98691
+    ],
+    [
+     99006,
+     99011
+    ]
+   ],
+   "printed_names": [
+    "Grip, Bone, Weight"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
    "key_ability": null,
-   "payment": null
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      98684,
+      98691
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      98684,
+      98691
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      98684,
+      98691
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      99006,
+      99011
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      99006,
+      99011
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.weather.weathered-body-method": {
    "aspect_id": "tianxia.aspect.weather",
    "aspect_name": "Weather",
    "variant_name": "Weathered Body Method",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
-    "line": 130
-   },
+   "source_lines": [
+    [
+     100993,
+     101004
+    ]
+   ],
+   "printed_names": [
+    "Weathered Body Method"
+   ],
    "access": {
     "kind": "named_manual",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
@@ -1982,45 +6294,161 @@
     "replace": "cp",
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
-   }
+   },
+   "restrictions": [
+    4
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      100993,
+      101004
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      100993,
+      101004
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      100993,
+      101004
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      100993,
+      101004
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      100993,
+      101004
+     ]
+    }
+   ]
   },
   "tianxia.brvariant.wrestling.iron-clinch-body": {
    "aspect_id": "tianxia.aspect.wrestling",
    "aspect_name": "Wrestling",
    "variant_name": "Iron-Clinch Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
-    "line": 130
-   },
+   "source_lines": [
+    [
+     102057,
+     102070
+    ]
+   ],
+   "printed_names": [
+    "Iron-Clinch Body"
+   ],
    "access": {
     "kind": "variant_is_access",
     "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
     "printed_minimum_cl": null
    },
    "key_ability": {
     "ability": "path_key",
-    "scope": "save_dc_only",
+    "scope": "aspect_talents",
     "save_dc": true,
     "alternatives": [],
     "if_higher": true,
     "higher_than": "STR"
    },
-   "payment": null
+   "payment": null,
+   "restrictions": [],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      102057,
+      102070
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      102057,
+      102070
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      102057,
+      102070
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      102057,
+      102070
+     ]
+    },
+    {
+     "index": 4,
+     "kind": "rider",
+     "automation": "compiled",
+     "source_lines": [
+      102057,
+      102070
+     ]
+    },
+    {
+     "index": 5,
+     "kind": "rider",
+     "automation": "table",
+     "source_lines": [
+      102057,
+      102070
+     ]
+    }
+   ]
   },
-  "tianxia.brvariant.yang.overfull-vessel-body": {
+  "tianxia.brvariant.yang.inner-furnace-body": {
    "aspect_id": "tianxia.aspect.yang",
    "aspect_name": "Yang",
-   "variant_name": "Overfull Vessel Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
-    "line": 131
-   },
+   "variant_name": "Inner-Furnace Body",
+   "source_lines": [
+    [
+     135,
+     135
+    ]
+   ],
    "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.overfull-vessel-body",
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": null
    },
    "key_ability": {
     "ability": "path_key",
@@ -2032,22 +6460,66 @@
    "payment": {
     "replace": "cp",
     "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
+    "scope": "body_bound"
+   },
+   "restrictions": [
+    3
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      135,
+      135
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      135,
+      135
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      135,
+      135
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      135,
+      135
+     ]
+    }
+   ]
   },
-  "tianxia.brvariant.yin.still-vessel-body": {
+  "tianxia.brvariant.yin.still-marrow-body": {
    "aspect_id": "tianxia.aspect.yin",
    "aspect_name": "Yin",
-   "variant_name": "Still Vessel Body",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 134
-   },
+   "variant_name": "Still-Marrow Body",
+   "source_lines": [
+    [
+     136,
+     136
+    ]
+   ],
    "access": {
-    "kind": "insight_upgrade",
-    "insight_id": "insight.still-vessel-body",
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "typed_gate": "no_insight",
     "default_minimum_cl": 0,
-    "printed_minimum_cl": 4
+    "printed_minimum_cl": null
    },
    "key_ability": {
     "ability": "path_key",
@@ -2059,8 +6531,49 @@
    "payment": {
     "replace": "cp",
     "with": "resource:core.stamina",
-    "scope": "aspect_talents"
-   }
+    "scope": "body_bound"
+   },
+   "restrictions": [
+    3
+   ],
+   "clauses": [
+    {
+     "index": 0,
+     "kind": "rider",
+     "automation": "flavor",
+     "source_lines": [
+      136,
+      136
+     ]
+    },
+    {
+     "index": 1,
+     "kind": "key_ability",
+     "automation": "compiled",
+     "source_lines": [
+      136,
+      136
+     ]
+    },
+    {
+     "index": 2,
+     "kind": "payment",
+     "automation": "compiled",
+     "source_lines": [
+      136,
+      136
+     ]
+    },
+    {
+     "index": 3,
+     "kind": "restriction",
+     "automation": "restriction",
+     "source_lines": [
+      136,
+      136
+     ]
+    }
+   ]
   }
  },
  "authored_upgrade_insights": {
@@ -2195,7 +6708,7 @@
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
     "line": 159,
-    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a",
+    "file_sha256": "a606c4174772e7c8d56c6714e5fcc423e96ee6bfde9a661f078bccf5e7931e28",
     "printed_prerequisite": "Body Refining, Force, CL 4+"
    }
   },
@@ -2329,8 +6842,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
-    "line": 143,
-    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053",
+    "line": 142,
+    "file_sha256": "f3b3cfd74e921322d6d26f4e97f332ab5954d1b3a1738a36ee91d8aecebb5607",
     "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
@@ -2465,53 +6978,8 @@
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 173,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
     "printed_prerequisite": "Body Refining, Dreams, CL 4+"
-   }
-  },
-  "insight.mirage-body": {
-   "canonical_insight_id": "insight.mirage-body",
-   "record_id": "insight.mirage-body",
-   "display_name": "Mirage Body",
-   "selectable": true,
-   "minimum_cl": 4,
-   "owning_canonical_aspect_ids": [
-    "tianxia.aspect.illusion"
-   ],
-   "owning_canonical_aspect_id": "tianxia.aspect.illusion",
-   "insight_authority_type": "Aspect",
-   "insight_group": {
-    "type": "Aspect",
-    "facet_ids": [
-     "aspect:tianxia.aspect.illusion"
-    ],
-    "hierarchy_path": [
-     "Aspect"
-    ],
-    "leaf_label": "Aspect"
-   },
-   "prerequisites": [
-    {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
-    },
-    {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.illusion",
-     "display_name": "Illusion"
-    }
-   ],
-   "raw_source_record": {
-    "record_id": "insight.mirage-body",
-    "selectable": true,
-    "repeatable": "No"
-   },
-   "source_provenance": {
-    "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
-    "line": 160,
-    "file_sha256": "9c5609faa54a73f039dbc7de62911e78d11e03a99d60aa854ba483706f6cc3d2",
-    "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
   "insight.night-bound-body": {
@@ -2559,51 +7027,6 @@
     "printed_prerequisite": "Body Refining, Darkness, CL 4+"
    }
   },
-  "insight.overfull-vessel-body": {
-   "canonical_insight_id": "insight.overfull-vessel-body",
-   "record_id": "insight.overfull-vessel-body",
-   "display_name": "Overfull Vessel Body",
-   "selectable": true,
-   "minimum_cl": 4,
-   "owning_canonical_aspect_ids": [
-    "tianxia.aspect.yang"
-   ],
-   "owning_canonical_aspect_id": "tianxia.aspect.yang",
-   "insight_authority_type": "Aspect",
-   "insight_group": {
-    "type": "Aspect",
-    "facet_ids": [
-     "aspect:tianxia.aspect.yang"
-    ],
-    "hierarchy_path": [
-     "Aspect"
-    ],
-    "leaf_label": "Aspect"
-   },
-   "prerequisites": [
-    {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
-    },
-    {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.yang",
-     "display_name": "Yang"
-    }
-   ],
-   "raw_source_record": {
-    "record_id": "insight.overfull-vessel-body",
-    "selectable": true,
-    "repeatable": "No"
-   },
-   "source_provenance": {
-    "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
-    "line": 132,
-    "file_sha256": "dfb1d4f9d9c7766c8cfadf1fd5a2d132d3a781b2c68777c3c86a5362fb7ae69b",
-    "printed_prerequisite": "Body Refining, CL 4+"
-   }
-  },
   "insight.shadow-bound-body": {
    "canonical_insight_id": "insight.shadow-bound-body",
    "record_id": "insight.shadow-bound-body",
@@ -2647,102 +7070,6 @@
     "line": 139,
     "file_sha256": "7cc5bf21339ccad664c2f8690360bd8c624f242a6f75c901fef7e3df98ff34c0",
     "printed_prerequisite": "Body Refining, CL 4+"
-   }
-  },
-  "insight.still-vessel-body": {
-   "canonical_insight_id": "insight.still-vessel-body",
-   "record_id": "insight.still-vessel-body",
-   "display_name": "Still Vessel Body",
-   "selectable": true,
-   "minimum_cl": 4,
-   "owning_canonical_aspect_ids": [
-    "tianxia.aspect.yin"
-   ],
-   "owning_canonical_aspect_id": "tianxia.aspect.yin",
-   "insight_authority_type": "Aspect",
-   "insight_group": {
-    "type": "Aspect",
-    "facet_ids": [
-     "aspect:tianxia.aspect.yin"
-    ],
-    "hierarchy_path": [
-     "Aspect"
-    ],
-    "leaf_label": "Aspect"
-   },
-   "prerequisites": [
-    {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
-    },
-    {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.yin",
-     "display_name": "Yin"
-    }
-   ],
-   "raw_source_record": {
-    "record_id": "insight.still-vessel-body",
-    "selectable": true,
-    "repeatable": "No"
-   },
-   "source_provenance": {
-    "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 137,
-    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8",
-    "printed_prerequisite": "Body Refining, CL 4+"
-   }
-  },
-  "insight.stone-bone-source-body": {
-   "canonical_insight_id": "insight.stone-bone-source-body",
-   "record_id": "insight.stone-bone-source-body",
-   "display_name": "Stone-Bone Source Body",
-   "selectable": true,
-   "minimum_cl": 4,
-   "owning_canonical_aspect_ids": [
-    "tianxia.aspect.source"
-   ],
-   "owning_canonical_aspect_id": "tianxia.aspect.source",
-   "insight_authority_type": "Aspect",
-   "insight_group": {
-    "type": "Aspect",
-    "facet_ids": [
-     "aspect:tianxia.aspect.source"
-    ],
-    "hierarchy_path": [
-     "Aspect"
-    ],
-    "leaf_label": "Aspect"
-   },
-   "prerequisites": [
-    {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
-    },
-    {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.source",
-     "display_name": "Source"
-    },
-    {
-     "kind": "narrative_condition",
-     "operator": "requires",
-     "target_id": "tianxia.condition.unverifiable.constitution_15",
-     "value": "Constitution 15+"
-    }
-   ],
-   "raw_source_record": {
-    "record_id": "insight.stone-bone-source-body",
-    "selectable": true,
-    "repeatable": "No"
-   },
-   "source_provenance": {
-    "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 147,
-    "file_sha256": "99724788c569acd4319ac2b9394fe08ae4998143909714ec07eb5c7ffcf71db9",
-    "printed_prerequisite": "Body Refining, CL 4+, CON 15+"
    }
   },
   "insight.sword-body-adept": {
@@ -2826,7 +7153,7 @@
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
     "line": 155,
-    "file_sha256": "831daaa8e08b3ca709e8cfdc89403be10a13af45e95974821990098bdd17b4d4",
+    "file_sha256": "8f7f44e145741040bd132ef893338c2a4a5894a700a87d20fe3177d1c31a7a1f",
     "printed_prerequisite": "Prerequisite: Body Refining, CL 4+"
    }
   }

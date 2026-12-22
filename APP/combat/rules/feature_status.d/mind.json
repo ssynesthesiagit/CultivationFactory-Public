@@ -4,6 +4,9 @@
   "TAL_THE_HIDDEN_EYE_SKILL_AFFINITY_STEALTH": {
    "status": "build"
   },
+  "TAL_THE_HIDDEN_EYE_EXPERT_SCOUT": {
+   "status": "build"
+  },
   "TAL_SCOUNDREL_SCOUNDREL_TRAINING": {
    "status": "build"
   },
@@ -24,6 +27,15 @@
   },
   "tianxia.talent.void.sovereign_erasure_arts#cause_emptying_reversal": {
    "status": "table"
+  },
+  "TAL_VOID_COST_DENYING_NEEDLE": {
+   "status": "table"
+  },
+  "tianxia.talent.beauty.admiring_crowd_method": {
+   "status": "outside"
+  },
+  "tianxia.talent.beauty.lovely_monster_bearing": {
+   "status": "applied"
   },
   "TAL_SCOUNDREL_CLEANED_OUT": {
    "status": "table"

@@ -17,7 +17,7 @@ from authority_records import Authority
 
 APP = Path(__file__).resolve().parent
 RULES = APP / "combat/rules/weapon_requirements.json"
-RULES_SHA256 = "45e2875e014db6cca8119e24ddd522e4c749c9583466ffa0894a971bdba411d1"
+RULES_SHA256 = "b70bd8430fd11ef338581fcf37a7720bcba05b382c616e013de51a43402437cc"
 WEAPON_SPECIALS = APP / "combat/rules/weapon_specials.json"
 
 

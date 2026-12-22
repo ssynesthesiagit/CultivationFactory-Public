@@ -142,7 +142,7 @@ Manifest the full sovereign demon court:
 
 ### World-Devouring Maw & Hell Opens Beneath the Sect Gate
 **Prerequisite:** CL 15+ | **Action** | **Use Limit:** Once per Long Rest
-- **World-Devouring Maw (*Thousand-Mouth Devouring Art*, 120 ft, 40-ft sphere, 12 CP/Essence):** Enemies save (Constitution): **Fail** = **`12d10` Necrotic, Psychic, or Force**, pulled **30 feet** to center, and **Demon Marked** (1 min); **Success** = half damage and pulled **10 feet** toward the center.
+- **World-Devouring Maw (*Thousand-Mouth Devouring Art*, 120 ft, 40-ft sphere, 12 CP/Essence):** Enemies save (Constitution): **Fail** = **`12d10` Necrotic, Psychic, or Force**, pulled **30 feet** to center, and **Demon Marked** (1 min); **Success** = half damage.
 - **Hell Opens Beneath the Sect Gate (*Demon Sovereign Aura*, 120-ft sphere, Conc 1 min, 15 CP/Essence):** Enemy difficult terrain; enemies entering/starting turn save (Wisdom): **Fail** = **`8d8` Necrotic, Psychic, Fire, or Force**, **Frightened**, and choose whether the target also **loses Resistance to one damage type of your choice** until the start of your next turn; **Success** = **`PB` damage**; fallen foes automatically feed you 1 Essence.
 
 ### Steal the Enemy's Heaven & Ten-Thousand Demon Sutra

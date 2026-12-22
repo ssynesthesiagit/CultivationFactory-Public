@@ -27,15 +27,14 @@
    "obscured": "light",
    "difficult": "hostile",
    "color": "#9a8f86",
-   "enter_start": {
-    "who": "hostile",
+   "move_through": {
+    "min_ft": 10,
     "ability": "CON",
     "on_fail": [
      {
       "type": "condition",
       "condition": "reaction_denied",
-      "applies_to": "target",
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "applies_to": "target"
      }
     ]
    },
@@ -81,31 +80,32 @@
    "color": "#d9481c",
    "material": "lava",
    "enter_start": {
-    "who": "hostile",
-    "yields_to_ability": true,
-    "effects": [
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "formula": "pb",
-      "damage_types": ["fire"],
-      "max_cl": 4
-     },
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "dice_by_cl": [[5, 9, 2, 6], [10, 14, 3, 6], [15, 20, 4, 6]],
-      "damage_types": ["fire"],
-      "min_cl": 5
-     }
-    ]
+    "who": "any",
+    "ability": "DEX",
+    "from_ability": true,
+    "half": true
    }
   },
   "obsidian terrain": {
    "aspect": "Magma",
    "difficult": "hostile",
    "color": "#2b2530",
-   "material": "rubble"
+   "material": "rubble",
+   "move_through": {
+    "min_ft": 10,
+    "ability": "DEX",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [
+       "slashing"
+      ]
+     }
+    ]
+   }
   },
   "sand terrain": {
    "aspect": "Sand",
@@ -187,17 +187,46 @@
   "lava wall": {
    "length_ft": 40,
    "thick_ft": 5,
-   "height_ft": 10,
-   "obscures": "all",
-   "material": "lava"
+   "blocks_movement": true,
+   "material": "lava",
+   "leaves": {
+    "terrain": "obsidian terrain",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   "object": {
+    "ac": "15",
+    "hp": "10*cl",
+    "scope": "wall",
+    "immune": [
+     "FIRE",
+     "POISON",
+     "PSYCHIC"
+    ],
+    "resist_mundane": [
+     "ALL"
+    ]
+   }
   },
   "dune wall": {
    "length_ft": 30,
    "thick_ft": 5,
-   "height_ft": 10,
    "cover": "three_quarters",
-   "difficult": "hostile",
-   "material": "sand"
+   "move_cost": 4,
+   "material": "sand",
+   "breach": {
+    "ability": "STR",
+    "skill": "Athletics",
+    "min_size": "LARGE",
+    "result": "collapse"
+   },
+   "object": {
+    "ac": null,
+    "hp": "10+cl",
+    "scope": "section"
+   }
   },
   "glacier wall": {
    "length_ft": 30,
@@ -207,11 +236,14 @@
    "see_through": true,
    "object": {
     "ac": "12+pb",
-    "hp": "15+2*cl",
+    "hp": "10+2*cl",
     "scope": "section",
     "immune": [
      "POISON",
      "PSYCHIC"
+    ],
+    "vulnerable": [
+     "FIRE"
     ]
    }
   },
@@ -219,55 +251,61 @@
    "length_ft": 20,
    "thick_ft": 1,
    "height_ft": 10,
-   "cover": "three_quarters",
+   "cover": true,
    "material": "obsidian",
+   "enter": {
+    "on": ["enter", "traverse"],
+    "who": "hostile"
+   },
    "object": {
     "ac": "16",
-    "hp": "12*cl",
-    "scope": "wall",
+    "hp": "5*cl",
+    "scope": "section",
+    "vulnerable": ["THUNDER"],
     "immune": ["POISON", "PSYCHIC"]
    }
   },
   "force wall": {
    "length_ft": 30,
    "thick_ft": 5,
-   "height_ft": 10,
    "blocks_movement": true,
    "material": "glass",
    "see_through": true,
    "object": {
     "ac": "15+pb",
-    "hp": "6*cl",
+    "hp": "3*cl",
     "scope": "section",
     "immune": [
      "POISON",
      "PSYCHIC"
+    ],
+    "resist": [
+     "BLUDGEONING",
+     "PIERCING",
+     "SLASHING"
     ]
    }
   },
   "wind wall": {
-   "length_ft": 40,
+   "length_ft": 30,
    "thick_ft": 5,
-   "height_ft": 15,
    "cover": "three_quarters",
    "material": "wind",
    "enter": {
     "on": [
      "enter"
     ],
-    "who": "hostile"
+    "who": "any"
    }
   },
   "monsoon wall": {
    "length_ft": 30,
    "thick_ft": 5,
-   "height_ft": 10,
    "obscures": "hostile",
    "difficult": "hostile",
    "enter": {
     "on": [
-     "enter",
-     "start"
+     "enter"
     ],
     "who": "hostile"
    },
@@ -276,13 +314,30 @@
   "humble wall": {
    "length_ft": 10,
    "thick_ft": 5,
-   "height_ft": 3,
    "cover": true,
    "move_cost": 2,
    "material": "stone",
+   "length_by_cl": [
+    [
+     1,
+     10
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     11,
+     20
+    ],
+    [
+     17,
+     25
+    ]
+   ],
    "object": {
-    "ac": "14",
-    "hp": "15+cl",
+    "ac": "12",
+    "hp": "10+cl",
     "scope": "section",
     "immune": [
      "POISON",
@@ -293,12 +348,11 @@
   "raise the load-bearing wall": {
    "length_ft": 30,
    "thick_ft": 5,
-   "height_ft": 10,
    "blocks_movement": true,
    "material": "stone",
    "object": {
-    "ac": "16",
-    "hp": "30+2*cl",
+    "ac": "15",
+    "hp": "20+2*cl",
     "scope": "section",
     "immune": [
      "POISON",
@@ -307,13 +361,14 @@
    }
   },
   "scripture wall": {
+   "placement": "surface_or_anchors",
    "length_ft": 20,
    "thick_ft": 5,
    "height_ft": 10,
    "blocks_movement": true,
    "material": "glyphs",
    "object": {
-    "ac": "14+pb",
+    "ac": "14",
     "hp": "10*pb",
     "scope": "wall",
     "immune": [
@@ -323,6 +378,7 @@
    }
   },
   "talisman wall": {
+   "placement": "surface_or_anchors",
    "height_ft": 10,
    "length_ft": 30,
    "thick_ft": 5,
@@ -336,8 +392,7 @@
   },
   "puzzle wall": {
    "length_ft": 30,
-   "thick_ft": 1,
-   "height_ft": 15,
+   "thick_ft": 5,
    "blocks_movement": true,
    "material": "stone",
    "breach": {
@@ -387,22 +442,22 @@
    "length_by_cl": [[1, 10], [5, 20], [10, 30], [15, 40]],
    "object": {
     "ac": "12+pb",
-    "hp": "10+5*cl",
+    "hp": "5+3*cl",
     "scope": "section",
     "immune": ["POISON", "PSYCHIC"],
     "vulnerable": ["FIRE"]
    }
   },
   "wax rampart: three-quarters cover": {
-   "length_ft": 10,
+   "length_ft": 5,
    "thick_ft": 5,
    "cover": "three_quarters",
    "move_cost": 2,
    "material": "wax",
-   "length_by_cl": [[1, 10], [5, 20], [10, 30], [15, 40]],
+   "length_by_cl": [[1, 5], [5, 10], [10, 15], [15, 20]],
    "object": {
     "ac": "12+pb",
-    "hp": "10+5*cl",
+    "hp": "5+3*cl",
     "scope": "section",
     "immune": ["POISON", "PSYCHIC"],
     "vulnerable": ["FIRE"]

@@ -6,16 +6,25 @@
   "TAL_FLOWING_RIVER_FLOWING_RIVER_TRAINING": {
    "status": "build"
   },
+  "tianxia.talent.music.song_carried_across_mountains": {
+   "status": "outside"
+  },
   "tianxia.talent.athletics.body_beyond_distance_travel": {
    "status": "outside"
   },
   "tianxia.talent.athletics.mighty_conditioning_strong_lungs_technique": {
    "status": "table"
   },
+  "TAL_ATHLETICS_AIR_STUNT": {
+   "status": "applied"
+  },
   "tianxia.talent.athletics.heaven_treading_body_sovereign_evolution": {
    "status": "table"
   },
   "tianxia.talent.athletics.air_stunt_sparrow_s_path_realm_evolution#sparrow_s_path": {
+   "status": "applied"
+  },
+  "TAL_ATHLETICS_SHARK_SWIM": {
    "status": "applied"
   },
   "tianxia.talent.athletics.spider_s_touch_shark_swim_realm_evolution#spider_s_touch": {

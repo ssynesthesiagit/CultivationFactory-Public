@@ -60,8 +60,6 @@ def _who(who: Any) -> str:
 
 def _amount(effect: dict[str, Any]) -> str:
     """The size of a damage effect, as a phrase that reads in front of the word 'damage'."""
-    if effect.get("dice_by_cl"):
-        return "equal to " + ", ".join(f"{count}d{sides} from Cultivation Level {low}" for low, _, count, sides in effect["dice_by_cl"])
     formula = str(effect.get("formula") or "")
     if formula == "pb":
         return "equal to its Proficiency Bonus"
@@ -133,14 +131,16 @@ def terrain_reading(name: str, rule: dict[str, Any]) -> dict[str, Any]:
         lines.append("Heavily obscured: you can see very little through it. It does not make creatures Hidden.")
     enter = rule.get("enter_start")
     if isinstance(enter, dict):
-        outcome = _effects(enter.get("on_fail"))
+        outcome = ("the damage of the ability that created it" if enter.get("from_ability")
+                   else (_effects(enter.get("on_fail")) if enter.get("on_fail") else "no effect"))
+        tail = "; half that damage on a success" if enter.get("half") else ""
         # What a creature that makes the save gets is part of what the ground does, so it is named
         # too (OC13: Fire Terrain's card said only what a failure did, and nothing at all about a
-        # success).
-        success = f"; on a success, {_effects(enter['on_success'])}" if enter.get("on_success") else ""
-        harm = ("; ".join(map(_effect, enter["effects"])) if enter.get("effects") else
-                f"makes a {_ability(enter.get('ability'))} save and, on a failure, {outcome}{success}")
-        lines.append(f"{_who(enter.get('who'))} {_ON_ENTER}{harm}.")
+        # success). A half-damage rule already states what a success gets.
+        success = ("" if enter.get("half") or not enter.get("on_success")
+                   else f"; on a success, {_effects(enter.get('on_success'))}")
+        lines.append(f"{_who(enter.get('who'))} {_ON_ENTER}makes a {_ability(enter.get('ability'))} save and, on a failure, "
+                     f"{outcome}{tail}{success}.")
     through = rule.get("move_through")
     if isinstance(through, dict):
         least = int(through.get("min_ft") or 0)

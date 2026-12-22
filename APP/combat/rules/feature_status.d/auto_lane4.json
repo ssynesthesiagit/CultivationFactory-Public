@@ -13,10 +13,16 @@
   "LIFE_BASE_LIFE_INITIATION": {
    "status": "outside"
   },
+  "tianxia.talent.beauty.unforgettable_face": {
+   "status": "outside"
+  },
   "TAL_THE_HIDDEN_EYE_SOMNAMBULANCE": {
    "status": "outside"
   },
   "tianxia.talent.verdant_growth.core_botanical_mastery": {
+   "status": "outside"
+  },
+  "tianxia.talent.talismans.heavenly_seal": {
    "status": "outside"
   }
  }

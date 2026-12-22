@@ -17,8 +17,12 @@ def test_blinding_flash_player_selects_area_recipients_through_table_reload(tmp_
     prompt = result["reaction"]
     assert "Blinding Flash" in prompt["moment"]
     assert "Left" in prompt["moment"] and "Ally" in prompt["moment"] and "Right" in prompt["moment"]
-    assert "Con save or Blinded until the end of your next turn" in prompt["moment"]
-    assert "2 CP" in prompt["moment"] and "CP means Cultivation Points" in prompt["moment"]
+    assert "Constitution saving throw" in prompt["moment"]
+    assert "Blinded until the end of your next turn" in prompt["moment"]
+    assert "Cannot take Reactions until the start of your next turn" in prompt["moment"]
+    assert "Cost: 2 Qi" in prompt["moment"]
+    assert "Qi means Cultivation Points, your technique resource" in prompt["moment"]
+    assert " CP" not in prompt["moment"]
     assert combat._load_session(mid).engine.state.model_dump(mode="json") == before
 
     answers = [{**prompt["context"], "selection": "USE", "option_ids": [RIGHT]}]

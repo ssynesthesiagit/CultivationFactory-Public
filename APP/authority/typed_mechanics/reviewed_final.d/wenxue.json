@@ -617,6 +617,15 @@
         "radiant"
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
+      },
+      {
+       "type": "mark",
+       "mark": "Dawnmark",
+       "applies_to": "enemies_in_area",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
       }
      ],
      "on_success": [
@@ -626,6 +635,15 @@
        "damage_types": [
         "radiant"
        ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
+      },
+      {
+       "type": "mark",
+       "mark": "Dawnmark",
+       "applies_to": "enemies_in_area",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
       }
      ]
@@ -638,7 +656,7 @@
     "trigger": null
    },
    "area": {
-    "centered_on_self": true,
+    "centered_on_self": false,
     "printed_recipient_seal": {
      "chosen": false,
      "cues": {
@@ -654,13 +672,13 @@
       "47efa4fbd01cbfc37219d4204996f1a89c84f385709369685875139d6eeb9420": "hostile"
      }
     },
-    "shape": "emanation",
+    "shape": "cone",
     "size_ft": 30
    },
    "cost": [
     [
      {
-      "amount": 5,
+      "amount": 6,
       "amount_formula": null,
       "resource": "cp"
      }
@@ -670,8 +688,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts": {
    "text_sha256": "341223fe062a91b23ba3d1aef5239fee3dbc75c32014783c94984aa1cc51689d",
@@ -831,8 +848,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#radiant_exorcism_palm": {
    "text_sha256": "35f540de69d78ff21ac19804bffcfa7642004476defd435a831746c5eceed092",
@@ -855,7 +871,7 @@
    "cost": [
     [
      {
-      "amount": 3,
+      "amount": 4,
       "amount_formula": null,
       "resource": "cp"
      }
@@ -865,8 +881,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.radiance.mercy_of_morning_ward_bonus_action_30_ft_1_cp": {
    "effects": [
@@ -1078,18 +1093,31 @@
    "effects": [
     {
      "type": "zone",
+     "distance_ft": 20,
      "duration": "concentration",
+     "difficult": {
+      "who": "any",
+      "requires_kind": [
+       "Unclean"
+      ]
+     },
      "inside": [
       {
-       "id": "attacks",
-       "name": "Consecrated Boundary",
-       "who": "hostile",
-       "requires_kind": [
-        "Unclean"
-       ],
+       "id": "save",
+       "who": "ally",
        "rule": {
-        "attacks_have": "DISADVANTAGE"
-       }
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "charmed",
+          "frightened",
+          "possession",
+          "corruption"
+         ],
+         "abilities": []
+        }
+       },
+       "modifiers": []
       }
      ],
      "triggers": [
@@ -1100,21 +1128,26 @@
         "enter",
         "start"
        ],
-       "who": "hostile",
+       "who": "any",
        "requires_kind": [
         "Unclean"
        ],
        "effects": [
         {
-         "type": "damage",
+         "type": "save",
+         "ability": "wis",
          "applies_to": "target",
-         "damage_types": [
-          "radiant"
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "none",
+           "damage_types": [
+            "radiant"
+           ]
+          }
          ],
-         "dice": {
-          "count": 2,
-          "sides": 8
-         }
+         "on_success": []
         }
        ]
       }
@@ -1129,11 +1162,14 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": {
     "shape": "sphere",
-    "size_ft": 20,
-    "centered_on_self": true
+    "size_ft": 15,
+    "centered_on_self": false
    },
    "cost": [
     [
@@ -1151,8 +1187,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "7b6a1d477f1f88696240c108135b3a61072093f20375ee87c31fa69edf5911f2",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "7b6a1d477f1f88696240c108135b3a61072093f20375ee87c31fa69edf5911f2"
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#mirror_of_clean_dawn": {
    "text_sha256": "f10ede1b7f2888d2494742e86d28b6caebfd4196bb23f4915aab1d872b98ea1c",
@@ -1222,7 +1257,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -59,6 +59,7 @@ EXECUTABLE_SUFFIXES = {
 KNOWN_CONTENT_TYPES = {
     "path",
     "path_feature",
+    "path_feature_component",
     "subpath",
     "subpath_feature",
     "tradition",

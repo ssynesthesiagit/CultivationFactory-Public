@@ -202,95 +202,91 @@ Starting coin scales by your Background's **Wealth Tier** (*Destitute / Humble /
 
 ### Tool (23)
 
-**Artisan's Tools:** Whenever a Background or feature grants proficiency with *"1 Artisan's Tool"*, choose from the **13 Artisan's Tools** marked below: *Alchemist's Supplies, Calligrapher's Supplies, Carpenter's Tools, Cartographer's Tools, Cook's Utensils, Jeweler's Tools, Leatherworker's Tools, Mason's Tools, Painter's Supplies, Smith's Tools, Tinker's Tools, Weaver's Tools, and Woodcarver's Tools*. Specialty kits (*Disguise Kit, Forgery Kit, Healer's Kit, Herbalism Kit, Poisoner's Kit, Thieves' Tools*) and general trades or vehicles (*Cleaning Tools, Farmer's Tools, Fisher's Tools, Land Vehicles, Merchant's Tools, Miner's Tools, Navigator's Tools, Performer's Tools, Trapper's Tools, Water Vehicles*) are non-artisan proficiencies unless a feature names them directly.
-
 | Item | Price | Weight | Notes / Tianxia Forms |
 |---|---|---|---|
-| **Alchemist’s Supplies** | 5 GT | 8 lb. | Artisan's Tool |
+| **Alchemist’s Supplies** | 5 GT | 8 lb. | — |
 | **Brewer’s Supplies** | 2 GT | 9 lb. | — |
-| **Calligrapher’s Supplies** | 1 GT | 5 lb. | Artisan's Tool |
-| **Carpenter’s Tools** | 8 ST | 6 lb. | Artisan's Tool |
-| **Cartographer’s Tools** | 1 GT 5 ST | 6 lb. | Artisan's Tool |
+| **Calligrapher’s Supplies** | 1 GT | 5 lb. | — |
+| **Carpenter’s Tools** | 8 ST | 6 lb. | — |
+| **Cartographer’s Tools** | 1 GT 5 ST | 6 lb. | — |
 | **Cobbler’s Tools** | 5 ST | 5 lb. | — |
-| **Cook’s Utensils** | 1 ST | 8 lb. | Artisan's Tool |
+| **Cook’s Utensils** | 1 ST | 8 lb. | — |
 | **Disguise Kit** | 2 GT 5 ST | 3 lb. | — |
 | **Forgery Kit** | 1 GT 5 ST | 5 lb. | — |
 | **Glassblower’s Tools** | 3 GT | 5 lb. | — |
 | **Herbalism Kit** | 5 ST | 3 lb. | — |
-| **Jeweler’s Tools** | 2 GT 5 ST | 2 lb. | Artisan's Tool |
-| **Leatherworker’s Tools** | 5 ST | 5 lb. | Artisan's Tool |
-| **Mason’s Tools** | 1 GT | 8 lb. | Artisan's Tool |
+| **Jeweler’s Tools** | 2 GT 5 ST | 2 lb. | — |
+| **Leatherworker’s Tools** | 5 ST | 5 lb. | — |
+| **Mason’s Tools** | 1 GT | 8 lb. | — |
 | **Navigator’s Tools** | 2 GT 5 ST | 2 lb. | — |
-| **Painter’s Supplies** | 1 GT | 5 lb. | Artisan's Tool |
+| **Painter’s Supplies** | 1 GT | 5 lb. | — |
 | **Poisoner’s Kit** | 5 GT | 2 lb. | — |
 | **Potter’s Tools** | 1 GT | 3 lb. | — |
-| **Smith’s Tools** | 2 GT | 8 lb. | Artisan's Tool |
+| **Smith’s Tools** | 2 GT | 8 lb. | — |
 | **Thieves’ Tools** | 2 GT 5 ST | 5 lb. | — |
-| **Tinker’s Tools** | 5 GT | 10 lb. | Artisan's Tool |
-| **Weaver’s Tools** | 1 ST | None | Artisan's Tool |
-| **Woodcarver’s Tools** | 1 ST | 5 lb. | Artisan's Tool |
+| **Tinker’s Tools** | 5 GT | 10 lb. | — |
+| **Weaver’s Tools** | 1 ST | None | — |
+| **Woodcarver’s Tools** | 1 ST | 5 lb. | — |
 
 ### Weapon (58)
 
 | Weapon | Price | Damage | Properties | Weight | Tianxia Forms |
 |---|---|---|---|---|---|
 | **Bang (Club)** | 1 CC | 1d4 Bludgeoning | Light | 2 lb. | — |
-| **Bi Shou (Dagger)** | 2 ST | 1d4 Piercing or Slashing | Finesse, Light, Thrown 20/60, Concealed Method | 1 lb. | — |
+| **Bi Shou (Dagger)** | 2 ST | 1d4 Piercing or Slashing | Finesse, Light, Thrown 20/60, Concealed Method | — | — |
 | **Bi Zhang Nu (Light Crossbow)** | 2 GT 5 ST | 1d8 Piercing | Ammunition (Range 80/320; Bolt), Loading, Two-Handed | 5 lb. | — |
 | **Biao Qiang (Javelin)** | 5 CC | 1d6 Piercing | Thrown (Range 30/120) | 2 lb. | — |
-| **Cha / Hu Cha (Fork / Tiger Fork)** | 5 ST | 1d8 Piercing | Reach, Two-Handed, Pinning Method | 4 lb. | — |
+| **Cha / Hu Cha (Fork / Tiger Fork)** | 5 ST | 1d8 Piercing | Reach, Two-Handed, Pinning Method | — | — |
 | **Chang Qiang (Pike)** | 5 ST | 1d10 Piercing | Heavy, Reach, Two-Handed | 18 lb. | — |
-| **Chui (Hammer)** | 1 GT 5 ST | 1d8 Bludgeoning | Heavy-Headed, Strength 13 Method | 5 lb. | — |
+| **Chui (Hammer)** | 1 GT 5 ST | 1d8 Bludgeoning | Heavy-Headed, Strength 13 Method | — | — |
 | **Chui Jian Tong (Blowgun)** | 1 GT | 1 Piercing | Ammunition (Range 25/100; Needle), Loading | 1 lb. | — |
 | **Da Chui (Maul)** | 1 GT | 2d6 Bludgeoning | Heavy, Two-Handed | 10 lb. | — |
-| **Dan Gong (Pellet Bow / Sling Bow)** | 1 CC | 1d4 Bludgeoning | Ammunition, Range 30/120, Quiet Method | 2 lb. | — |
-| **Dao (Saber / Broadsword)** | 1 GT 5 ST | 1d8 Slashing | Versatile 1d10, Chopping Edge Method | 3 lb. | — |
-| **Duan Cha (Short Trident)** | 5 ST | 1d6 Piercing | Light, Thrown 20/60, Pinning Method | 4 lb. | — |
-| **Duan Dao (Short Saber)** | 5 ST | 1d6 Slashing | Light, Thrown 20/60, Paired Method | 2 lb. | — |
+| **Dan Gong (Pellet Bow / Sling Bow)** | 1 CC | 1d4 Bludgeoning | Ammunition, Range 30/120, Quiet Method | — | — |
+| **Dao (Saber / Broadsword)** | 1 GT 5 ST | 1d8 Slashing | Versatile 1d10, Chopping Edge Method | — | — |
+| **Duan Cha (Short Trident)** | 5 ST | 1d6 Piercing | Light, Thrown 20/60, Pinning Method | — | — |
+| **Duan Dao (Short Saber)** | 5 ST | 1d6 Slashing | Light, Thrown 20/60, Paired Method | — | — |
 | **Duan Gong (Shortbow)** | 2 GT 5 ST | 1d6 Piercing | Ammunition (Range 80/320; Arrow), Two-Handed | 2 lb. | — |
-| **Duan Jian (Short Sword)** | 1 GT | 1d6 Piercing or Slashing | Finesse, Light, Concealed Method | 2 lb. | — |
+| **Duan Jian (Short Sword)** | 1 GT | 1d6 Piercing or Slashing | Finesse, Light, Concealed Method | — | — |
 | **Duan Qiang (Spear)** | 1 ST | 1d6 Piercing | Thrown (Range 20/60), Versatile (1d8) | 3 lb. | — |
-| **Emei Ci (Emei Piercers)** | 2 ST | 1d4 Piercing | Finesse, Light, Concealed, Paired, Spinning Method | 2 lb. | — |
-| **Fei Biao (Flying Dart)** | 1 CC | 1d4 Piercing | Finesse, Light, Thrown 20/60, Concealed, Poison-Ready Method | 1/4 lb. | — |
-| **Fu (Short Axe)** | 5 ST | 1d6 Slashing | Light, Thrown 20/60, Armor-Breaking Method | 2 lb. | — |
+| **Emei Ci (Emei Piercers)** | 2 ST | 1d4 Piercing | Finesse, Light, Concealed, Paired, Spinning Method | — | — |
+| **Fei Biao (Flying Dart)** | 1 CC | 1d4 Piercing | Thrown 20/60, Concealed, Poison-Ready Method | — | — |
+| **Fu (Short Axe)** | 5 ST | 1d6 Slashing | Light, Thrown 20/60, Armor-Breaking Method | — | — |
 | **Gan Bang (Greatclub)** | 2 CC | 1d8 Bludgeoning | Two-Handed | 10 lb. | — |
 | **Gang Cha (Trident)** | 5 ST | 1d8 Piercing | Thrown (Range 20/60), Versatile (1d10) | 4 lb. | — |
-| **Ge (Dagger-Axe)** | 2 GT | 1d8 Slashing | Reach, Two-Handed, Hooking, Pulling Method | 6 lb. | — |
-| **Gong Jian (Bow and Arrow)** | 5 GT | 1d8 Piercing | Ammunition, Range 150/600, Two-Handed Method | 2 lb. | — |
-| **Gou / Shuang Gou (Hook Sword / Double Hooks)** | 2 GT 5 ST | 1d6 Slashing | Finesse, Hooking, Paired, Special Method | 6 lb. | — |
+| **Ge (Dagger-Axe)** | 2 GT | 1d8 Slashing | Reach, Two-Handed, Hooking, Pulling Method | — | — |
+| **Gong Jian (Bow and Arrow)** | 5 GT | 1d8 Piercing | Ammunition, Range 150/600, Two-Handed Method | — | — |
+| **Gou / Shuang Gou (Hook Sword / Double Hooks)** | 2 GT 5 ST | 1d6 Slashing | Finesse, Hooking, Paired, Special Method | — | — |
 | **Gu Duo (Mace)** | 5 ST | 1d6 Bludgeoning | — | 4 lb. | — |
-| **Guandao / Yanyuedao (Reclining Moon Blade)** | 2 GT | 1d10 Slashing | Reach, Heavy, Two-Handed, Sweeping Method | 6 lb. | — |
-| **Gun (Staff)** | 2 CC | 1d8 Bludgeoning | Two-Handed, Reach, Nonlethal Method | 4 lb. | — |
-| **Hu Die Dao (Butterfly Sabers)** | 2 GT 5 ST | 1d6 Slashing | Finesse, Light, Paired, Guarding Hilt Method | 6 lb. | — |
-| **Ji (Halberd)** | 2 GT | 1d10 Piercing or Slashing | Reach, Heavy, Two-Handed, Hooking Method | 6 lb. | — |
-| **Jian (Straight Sword)** | 1 GT 5 ST | 1d8 Piercing or Slashing | Finesse, Versatile 1d10, Balanced Edge Method | 3 lb. | — |
-| **Jie Bian (Sectional Steel Whip / Chain Whip)** | 2 ST | 1d6 Bludgeoning or Slashing | Reach 10, Flexible, Finesse, Special Method | 3 lb. | — |
+| **Guandao / Yanyuedao (Reclining Moon Blade)** | 2 GT | 1d10 Slashing | Reach, Heavy, Two-Handed, Sweeping Method | — | — |
+| **Gun (Staff)** | 2 CC | 1d8 Bludgeoning | Two-Handed, Reach, Nonlethal Method | — | — |
+| **Hu Die Dao (Butterfly Sabers)** | 2 GT 5 ST | 1d6 Slashing | Finesse, Light, Paired, Guarding Hilt Method | — | — |
+| **Ji (Halberd)** | 2 GT | 1d10 Piercing or Slashing | Reach, Heavy, Two-Handed, Hooking Method | — | — |
+| **Jian (Straight Sword)** | 1 GT 5 ST | 1d8 Piercing or Slashing | Finesse, Versatile 1d10, Balanced Edge Method | — | — |
+| **Jie Bian (Sectional Steel Whip / Chain Whip)** | 2 ST | 1d6 Bludgeoning or Slashing | Reach 10, Flexible, Finesse, Special Method | — | — |
 | **Lang Ya Bang (Morningstar)** | 1 GT 5 ST | 1d8 Piercing | — | 4 lb. | — |
 | **Lian (Sickle)** | 1 ST | 1d4 Slashing | Light | 2 lb. | — |
 | **Lian Jia Bang (Flail)** | 1 GT | 1d8 Bludgeoning | — | 2 lb. | — |
-| **Liu Xing Chui (Meteor Hammer)** | 1 GT | 1d6 Bludgeoning | Reach 15, Two-Handed, Heavy-Headed, Flexible, Special Method | 2 lb. | — |
+| **Liu Xing Chui (Meteor Hammer)** | 1 GT | 1d6 Bludgeoning | Reach 15, Two-Handed, Heavy-Headed, Flexible, Special Method | — | — |
 | **Liu Ye Dao (Scimitar)** | 2 GT 5 ST | 1d6 Slashing | Finesse, Light | 3 lb. | — |
-| **Mao (Long Spear / Lance)** | 1 GT | 1d10 Piercing | Reach, Heavy, Two-Handed, Mounted Method | 6 lb. | — |
+| **Mao (Long Spear / Lance)** | 1 GT | 1d10 Piercing | Reach, Heavy, Two-Handed, Mounted Method | — | — |
 | **Mei Jian Dao (Glaive)** | 2 GT | 1d10 Slashing | Heavy, Reach, Two-Handed | 6 lb. | — |
-| **Nu Gong (Crossbow)** | 5 GT | 1d10 Piercing | Ammunition, Range 100/400, Loading, Two-Handed Method | 18 lb. | — |
-| **Qiang (Spear)** | 5 ST | 1d8 Piercing | Reach, Two-Handed, Tassel Method | 3 lb. | — |
+| **Nu Gong (Crossbow)** | 5 GT | 1d10 Piercing | Ammunition, Range 100/400, Loading, Two-Handed Method | — | — |
+| **Qiang (Spear)** | 5 ST | 1d8 Piercing | Reach, Two-Handed, Tassel Method | — | — |
 | **Ruan Bian (Whip)** | 2 ST | 1d4 Slashing | Finesse, Reach | 3 lb. | — |
-| **San Jie Gun (Three-Sectional Staff)** | 1 GT | 1d8 Bludgeoning | Two-Handed, Reach, Flexible, Special Method | 2 lb. | — |
-| **Sheng Biao (Rope Dart)** | 2 ST | 1d4 Piercing | Reach 15, Finesse, Two-Handed, Returning Line, Special Method | 1 lb. | — |
+| **San Jie Gun (Three-Sectional Staff)** | 1 GT | 1d8 Bludgeoning | Two-Handed, Flexible, Variable Reach, Special Method | — | — |
+| **Sheng Biao (Rope Dart)** | 2 ST | 1d4 Piercing | Reach 15, Finesse, Two-Handed, Returning Line, Special Method | — | — |
 | **Shou Chui (Light Hammer)** | 2 ST | 1d4 Bludgeoning | Light, Thrown (Range 20/60) | 2 lb. | — |
 | **Shou Fu (Handaxe)** | 5 ST | 1d6 Slashing | Light, Thrown (Range 20/60) | 2 lb. | — |
 | **Shou Nu (Hand Crossbow)** | 7 GT 5 ST | 1d6 Piercing | Ammunition (Range 30/120; Bolt), Light, Loading | 3 lb. | — |
-| **Tie Bian (Iron Whip / Sectioned Bar Mace)** | 1 GT | 1d8 Bludgeoning | Sword-Breaker, Heavy-Headed, Ribbed Method | 2 lb. | — |
-| **Tie Chi (Iron Ruler)** | 5 ST | 1d6 Bludgeoning | Finesse, Nonlethal, Disarming Method | 4 lb. | — |
-| **Tie Jian (Iron Rod / Sword Breaker)** | 1 GT 5 ST | 1d8 Bludgeoning | Sword-Breaker, Heavy-Headed Method | 5 lb. | — |
-| **Tong Zhu (Brass Chopsticks)** | 1 CC | 1d4 Piercing | Thrown 20/60, Concealed, Improvised-Familiar Method | 1/4 lb. | — |
+| **Tie Bian (Iron Whip / Sectioned Bar Mace)** | 1 GT | 1d8 Bludgeoning | Sword-Breaker, Heavy-Headed, Ribbed Method | — | — |
+| **Tie Chi (Iron Ruler)** | 5 ST | 1d6 Bludgeoning | Finesse, Nonlethal, Disarming Method | — | — |
+| **Tie Jian (Iron Rod / Sword Breaker)** | 1 GT 5 ST | 1d8 Bludgeoning | Sword-Breaker, Heavy-Headed Method | — | — |
+| **Tong Zhu (Brass Chopsticks)** | 1 CC | 1d4 Piercing | Thrown 20/60, Concealed, Improvised-Familiar Method | — | — |
 | **Xi Jian (Rapier)** | 2 GT 5 ST | 1d8 Piercing | Finesse | 2 lb. | — |
 | **Yue (Greataxe)** | 3 GT | 1d12 Slashing | Heavy, Two-Handed | 7 lb. | — |
-| **Yue Ya Chan (Crescent Moon Spade / Monk Spade)** | 2 GT | 1d8 Slashing or Bludgeoning | Reach, Two-Handed, Hooking, Sweeping Method | 6 lb. | — |
+| **Yue Ya Chan (Crescent Moon Spade / Monk Spade)** | 2 GT | 1d8 Slashing or Bludgeoning | Reach, Two-Handed, Hooking, Sweeping Method | — | — |
 | **Zhan Chui (Warhammer)** | 1 GT 5 ST | 1d8 Bludgeoning | Versatile (1d10) | 5 lb. | — |
 | **Zhan Fu (Battleaxe)** | 1 GT | 1d8 Slashing | Versatile (1d10) | 4 lb. | — |
 | **Zhan Gao (War Pick)** | 5 ST | 1d8 Piercing | Versatile (1d10) | 2 lb. | — |
 | **Zhan Ma Dao (Greatsword)** | 5 GT | 2d6 Slashing | Heavy, Two-Handed | 6 lb. | — |
-| **Zi-Wu (Deer Horn Knives)** | 2 ST | 1d4 Slashing | Finesse, Light, Paired, Disarming, Hooking Method | 2 lb. | — |
-
-**Improvised Thrown Weapons:** Throwing a melee weapon or improvised object that does not carry a printed thrown range uses a **20/60-foot** range (normal 20 feet, long 60 feet).
+| **Zi-Wu (Deer Horn Knives)** | 2 ST | 1d4 Slashing | Finesse, Light, Paired, Disarming, Hooking Method | — | — |

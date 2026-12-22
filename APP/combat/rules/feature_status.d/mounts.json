@@ -1,5 +1,6 @@
 {
   "features": {
-    "tianxia.talent.beastmastery.acrobatic_mount": {"status": "applied"}
+    "tianxia.talent.beastmastery.acrobatic_mount": {"status": "applied"},
+    "tianxia.talent.beastmastery.mount_training": {"status": "applied"}
   }
 }

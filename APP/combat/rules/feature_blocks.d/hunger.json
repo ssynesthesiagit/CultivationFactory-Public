@@ -34,6 +34,19 @@
       "required_benefits": false,
       "satiety_per_benefit": true
     },
+    "tianxia.talent.hunger.dragon_marrow_banquet_scripture": {
+      "block": "lane9_hunger",
+      "kind": "dragon",
+      "keeps_compiling": false,
+      "reads": [
+        "dragon_marrow"
+      ],
+      "second_pass": 1,
+      "benefits": 2,
+      "benefits_for": [
+        "dragon_marrow"
+      ]
+    },
     "tianxia.talent.hunger.predator_king_digestion_beast_course": {
       "block": "lane9_hunger",
       "kind": "predator_king",

@@ -19,7 +19,7 @@ def cold(c,m):
     assert session.engine.state.model_dump(mode='json')==expected
     assert session.verify()['status']=='PASS'
     assert session.mechanical.replay()['status']=='PASS'
-    assert not any(v.event_type=='GM_RIDER' and any(key in v.source_definition_id for key in [GROUND, FLOW]) for v in session.engine.events)
+    assert not any(v.event_type=='GM_RIDER' and any(key in v.source_definition_id for key in [SLAG,GROUND,FLOW]) for v in session.engine.events)
     return c,TabletopService(c,c.userdata_root),session.engine
 
 
@@ -27,12 +27,18 @@ def events(e,kind):
     return [v for v in e.events if v.event_type==kind]
 
 
+def choice(ability):
+    return lambda p: [ability] if p['context']['reaction_source_id']=='choice:needle.save_choice' else [p['choice']['options'][0]['id']]
+
+
+@pytest.mark.parametrize('ability',['STR','DEX'])
 @pytest.mark.parametrize('success',[False,True])
-def test_slag_str_save_outcomes_and_printed_expiry(tmp_path,success):
+def test_slag_target_choice_outcomes_and_printed_expiry(tmp_path,ability,success):
     c,t,m=fight(tmp_path,[SLAG],aspects=[MAGMA],left_save_dc=-100 if success else 100)
-    settle(lambda a:act(t,m,'Slag Grasp',a,target_id=RIGHT))
+    _,prompts=settle(lambda a:act(t,m,'Slag Grasp',a,target_id=RIGHT),choice(ability))
+    assert any(p['context']['reactor_id']==RIGHT for p in prompts if p['context']['reaction_source_id']=='choice:needle.save_choice')
     c,t,e=cold(c,m)
-    assert events(e,'SAVE_ROLLED')[-1].payload['reason'].endswith(':STR')
+    assert events(e,'SAVE_ROLLED')[-1].payload['reason'].endswith(':'+ability)
     owner,target=e.state.actors[LEFT],e.state.actors[RIGHT]
     assert owner.resources['resource:core.qi']==99 and not owner.action_available
     if success:
@@ -45,11 +51,8 @@ def test_slag_str_save_outcomes_and_printed_expiry(tmp_path,success):
     c,t,e=cold(c,m)
     if not success:
         assert any(x.condition_id=='condition:typed.restrained' for x in e.state.actors[RIGHT].conditions.values())
+        assert any(g['label']=='Break free' for g in t.state(m)['menu']['actions'])
     turn(t,m,LEFT)
-    c,t,e=cold(c,m)
-    if not success:
-        assert any(x.condition_id=='condition:typed.restrained' for x in e.state.actors[RIGHT].conditions.values())
-    turn(t,m,RIGHT)
     c,t,e=cold(c,m)
     assert not any(x.condition_id=='condition:typed.restrained' for x in e.state.actors[RIGHT].conditions.values())
     assert e._effective_speed(e.state.actors[RIGHT])==30

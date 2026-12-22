@@ -713,7 +713,7 @@ class BibleIndex:
                     break
                 end = i
             parent_ctx: list[str] = []
-            for j in range(ln - 1, 0, -1):
+            for j in range(ln - 1, max(0, ln - 10), -1):
                 l = lines[j - 1]
                 if l.strip() == "---" or re.match(r"^#{1,2}\s+", l):
                     break

@@ -112,7 +112,7 @@ BACKGROUND_KITS: dict[str, list[tuple[str, str]]] = {
     ],
     "tianxia.background.imperial_scholar": [
         ("scholar's robes", "Robe"), ("calligrapher's supplies", "Calligrapher’s Supplies"),
-        ("brush & ink", "Ink Pen + Ink"), ("school seal/token", "~"),
+        ("brush & ink", "Ink Pen"), ("ink", "Ink"), ("school seal/token", "~"),
         ("law/history copybook", "Book"), ("travel papers", "~"),
     ],
     "tianxia.background.jambudvipan_mystic": [
@@ -212,20 +212,20 @@ BACKGROUND_WEALTH = {
     "tianxia.background.criminal_runner": "poor", "tianxia.background.village_child": "poor",
     "tianxia.background.furnace_laborer": "poor", "tianxia.background.herb_gatherer": "poor",
     "tianxia.background.monastery_novice": "poor", "tianxia.background.forest_hermit": "poor",
-    "tianxia.background.beast_hunter": "poor", "tianxia.background.military_brat": "modest",
-    "tianxia.background.spirit_medium": "modest", "tianxia.background.dream_touched": "poor",
-    "tianxia.background.cursed_bloodline": "poor", "tianxia.background.puppeteer_s_child": "modest",
+    "tianxia.background.beast_hunter": "poor", "tianxia.background.military_brat": "poor",
+    "tianxia.background.spirit_medium": "poor", "tianxia.background.dream_touched": "poor",
+    "tianxia.background.cursed_bloodline": "poor", "tianxia.background.puppeteer_s_child": "poor",
     "tianxia.background.traveling_performer": "poor", "tianxia.background.wandering_healer": "poor",
     "tianxia.background.artisan_s_child": "modest", "tianxia.background.workshop_apprentice": "modest",
-    "tianxia.background.border_scout": "modest", "tianxia.background.northern_steppe_rider": "poor",
+    "tianxia.background.border_scout": "modest", "tianxia.background.northern_steppe_rider": "modest",
     "tianxia.background.talisman_apprentice": "modest", "tianxia.background.temple_initiate": "modest",
-    "tianxia.background.ancestral_shrine_keeper": "modest", "tianxia.background.jambudvipan_mystic": "poor",
+    "tianxia.background.ancestral_shrine_keeper": "modest", "tianxia.background.jambudvipan_mystic": "modest",
     "tianxia.background.shinobi_apprentice": "modest", "tianxia.background.imperial_scholar": "comfortable",
     "tianxia.background.exiled_noble": "wealthy", "tianxia.background.clan_heir": "rich",
     "tianxia.background.merchant_clan_scion": "rich",
 }
 
-# Path kits (Book 1 ch.12, Path Starting Kits).  Entries use the same specification language.
+# Path kits (draft §3).  Entries use the same specification language.
 PATH_KITS = {
     "tianxia.path.body_refining": {
         "model": "5.5e Fighter/Monk",

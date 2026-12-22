@@ -24,7 +24,7 @@
    "target": null,
    "effects": [],
    "automation_coverage": "RIDERS_ONLY",
-   "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:214",
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:210",
    "origin": "reviewed"
   },
   "tianxia.talent.air.breath_of_no_distance_world_wind_road_utility#world_wind_road": {
@@ -50,7 +50,7 @@
    "target": null,
    "effects": [],
    "automation_coverage": "RIDERS_ONLY",
-   "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:215",
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:211",
    "origin": "reviewed"
   },
   "tianxia.talent.air.clear_the_air_flowing_step#clear_the_air": {
@@ -1015,7 +1015,7 @@
    "origin": "reviewed"
   },
   "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact#dragon_bellows_method": {
-   "text_sha256": "9af42246ee2f443806ee486ff57cb5b10883d297ebe1ae0f90863557af523dfa",
+   "text_sha256": "ea3c4436935ed9ce16aa2ebbb1b044792a68e56399a6855d78ea0ffbb1fa8cd2",
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -1636,12 +1636,15 @@
      "type": "d20_floor",
      "applies_to": "target",
      "floor": 10,
+     "release": {
+      "range_ft": 30
+     },
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:122",
      "origin": "reviewed"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:122",
    "origin": "reviewed"
   },
@@ -2085,7 +2088,7 @@
      "formula": "pb",
      "cap_exempt": true,
      "duration": {
-      "kind": "until_end_of_your_next_turn"
+      "kind": "until_end_of_next_turn"
      },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:74",
      "origin": "charge-review"
@@ -2633,7 +2636,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:89",
    "origin": "reviewed"
   },
@@ -3010,7 +3013,7 @@
    "origin": "reviewed"
   },
   "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#echo_decoy": {
-   "text_sha256": "2043518f0a0ba137ca1f5eac9700935b6375f7921e9cc6ef5f7c9faf00688db4",
+   "text_sha256": "c2f60e3f88d06563baa64c47ad61251b5b2337fa75ab5f1ed3ea9b0b53888a23",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -3158,10 +3161,9 @@
        "condition": "none",
        "distance_ft": 0,
        "on": "next Charisma check, verbal command, or voice-based ability",
-       "duration": "until_end_of_next_turn",
+       "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:71",
-       "origin": "model_v2",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+       "origin": "model_v2"
       }
      ],
      "origin": "model_v2"
@@ -4053,7 +4055,7 @@
    "origin": "reviewed"
   },
   "tianxia.talent.stars.comets_anchors_seven_star_steps#star_anchor": {
-   "text_sha256": "9518450375949e9fd43a5c5521bee42ec52dd10acaccaedb742fb0e6afc4a30c",
+   "text_sha256": "2a8ebdbf2e33e22296340947cb0ed86b27ef453d2bba78c703be3976770ac2d1",
    "activation": {
     "economy": "ritual",
     "trigger": null,
@@ -4411,12 +4413,12 @@
      "on_success": []
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:95",
    "origin": "reviewed"
   },
   "tianxia.talent.stars.core_stellar_arts#star_shadow": {
-   "text_sha256": "b5f76f15adf1482619744566f1c0f0a0ceaaaf1e563ccb7d391b970fc30ae7c9",
+   "text_sha256": "9cd70c2fab726c7c85c8da3da62a2a8fd4f727712f3157e0313645d5e46cc634",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -4959,7 +4961,7 @@
    "target": null,
    "effects": [],
    "automation_coverage": "RIDERS_ONLY",
-   "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:63",
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:62",
    "origin": "reviewed"
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#silence_receives_the_name": {
@@ -4993,7 +4995,7 @@
    "target": null,
    "effects": [],
    "automation_coverage": "RIDERS_ONLY",
-   "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:65",
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:64",
    "origin": "reviewed"
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#yin_sinking_step": {
@@ -5033,12 +5035,12 @@
      "no_oa": "all",
      "duration": "until_end_of_turn",
      "expires_on": "END_OF_CURRENT_TURN",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:67",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:66",
      "origin": "elements-review"
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
-   "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:67",
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:66",
    "origin": "reviewed"
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#stillness_has_teeth": {
@@ -5071,8 +5073,8 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
-   "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:68",
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:67",
    "origin": "reviewed"
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#grave_quiet_archivist": {
@@ -5114,12 +5116,12 @@
      },
      "type": "advantage",
      "on": "one Investigation, Medicine, Nature, Arcana, Survival, or appropriate skill check related to that preserved evidence",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:68",
      "origin": "parser"
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
-   "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:68",
    "origin": "reviewed",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -5159,7 +5161,7 @@
       "distance_ft": 0,
       "on": "one Investigation, Medicine, Nature, Arcana, Survival, or appropriate skill check related to that preserved evidence",
       "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:68",
       "origin": "model_v2"
      }
     ]
@@ -5199,12 +5201,12 @@
      "type": "save",
      "ability": "con",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:70",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
      "on_fail": [
       {
        "type": "if_marked",
        "mark": "Waning Mark",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:70",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
        "effects": [
         {
          "type": "healing_reduction",
@@ -5212,7 +5214,7 @@
          "applies_to": "target",
          "duration": "concentration",
          "expires_on": "CONCENTRATION_END",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:70"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69"
         }
        ]
       }
@@ -5221,7 +5223,7 @@
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
-   "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:70",
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
    "origin": "reviewed"
   },
   "tianxia.talent.air.wind_sense_whisper_carrying_wind_breath_current#whisper_vector": {

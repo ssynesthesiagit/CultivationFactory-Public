@@ -318,7 +318,7 @@ def test_world_maw_mark_expires_and_nonlethal_use_does_not_award_kill_rewards():
     marks = [c for c in foe.conditions.values() if c.condition_id.startswith('condition:typed.mark.demon_mark')]
     assert marks and all(c.expires_on != 'UNTIL_REMOVED' for c in marks)
     assert me.resources['resource:named.devoured_essence'] == essence
-    assert me.resources.get('resource:named.corruption', 0) == corruption
+    assert me.resources['resource:named.corruption'] == corruption + 1
     assert not any(m.target_field == 'healing_reduction' for m in me.modifiers.values())
 
 

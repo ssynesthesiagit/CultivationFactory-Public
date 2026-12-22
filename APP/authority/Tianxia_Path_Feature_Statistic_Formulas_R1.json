@@ -48,7 +48,7 @@
         "heading": "CL6 - Tempered Flesh",
         "line": 120,
         "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-        "source_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae"
+        "source_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3"
       }
     },
     {
@@ -63,22 +63,7 @@
         "heading": "CL3 - Dragon Scales",
         "line": 1286,
         "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-        "source_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae"
-      }
-    },
-    {
-      "applicability": "While benefiting from Unarmored Defense.",
-      "bonus": 1,
-      "display_name": "Golden Sheen",
-      "feature_id": "tianxia.subpath.body.goruden.feature.golden_sheen",
-      "kind": "ac_bonus",
-      "requires_base_calculation_feature_id": "tianxia.path.body_refining.feature.unarmored_defense",
-      "rule_id": "tianxia.subpath.body.goruden.feature.golden_sheen.ac_bonus.r8",
-      "source": {
-        "heading": "CL3 - Golden Sheen",
-        "line": 1190,
-        "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-        "source_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae"
+        "source_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3"
       }
     },
     {
@@ -93,7 +78,7 @@
         "heading": "CL3 - Stone Skin",
         "line": 777,
         "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-        "source_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae"
+        "source_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3"
       }
     },
     {
@@ -107,7 +92,7 @@
         "heading": "CL14 - Staff of One",
         "line": 631,
         "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-        "source_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae"
+        "source_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3"
       }
     },
     {
@@ -121,7 +106,7 @@
         "heading": "CL10 - Flowing Blade Stance",
         "line": 1011,
         "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-        "source_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae"
+        "source_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3"
       }
     },
     {
@@ -138,6 +123,6 @@
   ],
   "schema_version": "TianxiaFoundry.PathFeatureStatisticFormulas.v1",
   "scope": "Passive statistics granted by acquired Path and Subpath features: base Armor Class calculations and always-on AC bonuses. Conditional, stance, wielded-item and triggered bonuses are listed only so the ledger can name them as pending execution.",
-  "seal_sha256": "5e632a3368af304b71d829ece55b0136db5cd68b81fc2961b79f771eab9ca39d",
+  "seal_sha256": "374e8b3ef05c49bf0db8061e10af1ea0e60c61e7861d6f202b256753ca93b39d",
   "version": "1.0.0"
 }

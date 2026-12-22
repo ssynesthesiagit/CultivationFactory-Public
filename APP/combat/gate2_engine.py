@@ -2102,8 +2102,6 @@ class Gate2Engine:
         for target in targets:
             if intent is not None and intent.target_ids != (target.entity_id,):
                 continue
-            if action.parameters.get("following_strike") and target.entity_id == actor.turn_flags.get("pair:paired_target"):
-                continue  # Following Strike goes at a different enemy than the Paired Strike
             if not allowed(self, actor, target, action, allow_remembered=True):
                 continue
             from .target_knowledge import Knowledge, knowledge
@@ -3500,7 +3498,7 @@ class Gate2Engine:
         from .damage_allocation import available_temporary_hp
         available_temp = available_temporary_hp(self, target, pending, source_actor_id,
                                                 source_id=source_definition_id, damage_type=damage_type)
-        bypass_temp = bypass_temp or (available_temp == 0 and target.temporary_hp > 0)
+        bypass_temp = available_temp == 0 and target.temporary_hp > 0
         # Final reductions after defenses: native attack reduction carried by the target, and no damage to or from a
         # creature that is away from the battlefield.
         from . import typed_executor as spatial_absence

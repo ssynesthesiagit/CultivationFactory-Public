@@ -99,7 +99,7 @@ def test_a_forged_burst_is_built_by_the_rules_and_fights_as_an_area_save(tmp_pat
                 if (row if isinstance(row, dict) else row.model_dump())["display_name"] == "Meteor Spit"]
     save = action["parameters"]["typed"]["effects"][0]
     damage = next(effect for effect in save["on_fail"] if effect.get("type") == "damage")
-    assert action["target_kind"] == "CELL" and action["radius_ft"] == 15 and action["costs"][0][1] == 5
+    assert action["target_kind"] == "CELL" and action["radius_ft"] == 15 and action["costs"][0][1] == 4
     # Lava Spit prints 2d8 / 4d8 / 6d8 / 7d8 by Cultivation Level (a CL-scaled row: dice_by_cl is what the executor rolls, "dice" is its
     # CL 1-4 tier); Increased Damage adds one die to each.  The sheet is CL 10: 6d8 printed, so 7d8 rolled.  Falling Star's element joins.
     from factory_authoring.typed_mechanics import dice_for_cl

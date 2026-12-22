@@ -4,6 +4,10 @@
    "block": "beastmastery_pack",
    "kind": "procession"
   },
+  "tianxia.talent.beastmastery.pack_encirclement_shared_guard": {
+   "block": "beastmastery_pack",
+   "kind": "encirclement"
+  },
   "tianxia.talent.beastmastery.call_across_the_wild_worlds_sovereign_pack_mind": {
    "block": "beastmastery_pack",
    "kind": "sovereign_pack_mind"

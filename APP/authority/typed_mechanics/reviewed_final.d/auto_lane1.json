@@ -241,7 +241,7 @@
     "trigger": null
    },
    "range": {
-    "feet": 30,
+    "feet": 90,
     "kind": "feet"
    },
    "cost": [
@@ -282,7 +282,8 @@
         "healing_reduction"
        ],
        "check": {
-        "name": "Cultivation Check"
+        "name": "Cultivation Check",
+        "default_dc": 15
        },
        "on_failure": "suppress"
       }
@@ -308,7 +309,8 @@
         "no_temp_hp"
        ],
        "check": {
-        "name": "Cultivation Check"
+        "name": "Cultivation Check",
+        "default_dc": 15
        },
        "on_failure": "suppress"
       }
@@ -334,7 +336,8 @@
         "bleeding"
        ],
        "check": {
-        "name": "Cultivation Check"
+        "name": "Cultivation Check",
+        "default_dc": 15
        },
        "on_failure": "suppress"
       }
@@ -371,7 +374,7 @@
    }
   },
   "tianxia.talent.wrestling.last_chance_grapple_expend_focus": {
-   "text_sha256": "bcd88e3fbd18b18996eefea7a9340079e831fe2731f96b65aef05de56c5cc247",
+   "text_sha256": "a237415e1f62518723e0d402b856f3336e96a0a493e2b35f6b7c25b06ac4cdb9",
    "cost": [
     [
      {

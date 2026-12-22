@@ -168,11 +168,11 @@ Open your dantian as a living sovereign pill furnace (grounded in swirling herba
 **Prerequisite:** CL 15+ | **Action** | **Range:** 120 ft | **Area:** 40-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 8 CP
 Trap the battlefield inside a living refinement chamber:
 - **Allies** regain **`3d8` HP** at the start of their turns and gain Advantage on all saving throws.
-- **Enemies** make a Constitution save on entry or turn start: **Fail** = **`8d8` Fire, Acid, or Poison damage** (ignores Resistance), **Poisoned**, and one furnace choke chosen when you manifest the chamber until the start of its next turn—**Burn Away Dross** (cannot regain HP), **Numb the Meridians** (cannot take Reactions), or **Clog the Breath** (cannot speak above a whisper or supply Verbal components); **Success** = half damage.
+- **Enemies** make a Constitution save on entry or turn start: **Fail** = **`8d8` Fire, Acid, or Poison damage** (ignores Resistance), **Poisoned**, and **cannot regain HP** until their next turn; **Success** = half damage.
 
 ### Heaven-Defying & Resurrection Pills *(Legendary Recipes)*
 **Prerequisite:** CL 15+
-- **Heaven-Defying Pill (Legendary, DC 28, 30 days, 1/year):** Craft legendary permanent-boon pills (Body Rebuilding, Meridian Rebirth, Tribulation Shield, or Great Breakthrough Pill granting `+5` + Advantage on a Realm breakthrough). Select one legendary formula each time you learn this talent: **Ability Formula** (permanently raise one ability score by **+2**, up to the campaign Realm cap; 1/lifetime per consumer), **Heavenly Purification Formula** (purge one major curse, severe poison, spiritual injury, alchemical corruption, or Pill Impurity crisis; Secret, divine, or artifact afflictions may require an opposed check), or **Heavenly Resistance Formula** (grant one daily use of **Legendary Resistance** per Long Rest; 1/lifetime per consumer).
+- **Heaven-Defying Pill (Legendary, DC 28, 30 days, 1/year):** Craft legendary permanent-boon pills (Body Rebuilding, Meridian Rebirth, Tribulation Shield, or Great Breakthrough Pill granting `+5` + Advantage on a Realm breakthrough).
 - **Resurrection Pill (Legendary, DC 30, 30 days, 1/lifetime):** Restore a dead creature whose soul is willing and reachable to full life with no Exhaustion.
 - **Nine-Revolution Refinement:** Roll Rare+ Alchemy Checks with Disadvantage for `×2` output & guaranteed Super-Refined quality (`+10` margin).
 

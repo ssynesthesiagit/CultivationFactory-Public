@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.d",
  "mechanics": {
   "foundation.beast_echo_marrow_v0_2A.safe_beast_digestion": {
-   "text_sha256": "9d6af8d4a45a1c5b9d9e2e6f7532c7bdacf33673e590fd163e3a933f0e6c6df4",
+   "text_sha256": "99cd025691071b2b9627b2951ba039ba82910017f040d36e7e39020546a96b13",
    "effects": [],
    "automation_coverage": "RIDERS_ONLY",
    "activation": {

@@ -291,8 +291,7 @@
        "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2748",
-       "origin": "model_v2",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "origin": "model_v2"
       }
      ],
      "on_success": [
@@ -420,8 +419,7 @@
        "formula": "none",
        "on": "",
        "origin": "model_v2",
-       "type": "reaction_denied",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "type": "reaction_denied"
       }
      ],
      "on_success": [

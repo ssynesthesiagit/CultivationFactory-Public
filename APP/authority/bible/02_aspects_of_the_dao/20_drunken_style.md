@@ -146,7 +146,7 @@ Sway half a heartbeat outside the world's predictability (impossible footwork an
 
 ### The Step Heaven Could Not Predict
 **Prerequisite:** CL 17+, *Sovereign Chaos-Step Grandmaster*, chaos-step scripture | **Reaction or Action** | **Range:** 120 ft | **Cost:** Expend Martial Focus | **Use Limit:** Once per week
-- **As a Reaction (Trigger: Any attack, targeted technique, movement, or save forced within 120 ft):** Choose **Wrong Target** (redirect a single-target attack or technique at full power into another legal target in range), **Wrong Place** (tumble yourself and up to `PB` willing allies 30 feet freely clear of any area/line with 0 damage), **Wrong Beat** (interrupt with a 4-hit drunken flurry dealing **`16d10` Force/weapon damage** total and **Stunning** the actor until end of its next turn on a failed Wisdom save), or **Wrong Certainty** (if the triggering effect would hit you or make you fail a saving throw, turn that hit into a miss or that failed save into a success).
+- **As a Reaction (Trigger: Any attack, targeted technique, movement, or save forced within 120 ft):** Choose **Wrong Target** (redirect a single-target attack or technique at full power into another legal target in range), **Wrong Place** (tumble yourself and up to `PB` willing allies 30 feet freely clear of any area/line with 0 damage), or **Wrong Beat** (interrupt with a 4-hit drunken flurry dealing **`16d10` Force/weapon damage** total and **Stunning** the actor until end of its next turn on a failed Wisdom save).
 - **As an Action:** Up to `PB` foes save (Wisdom): **Fail** = **`12d10` Psychic/Force** and **Off-Rhythm for 1 minute** (no Opportunity Attacks, no Advantage against you, and first miss each round knocks them Prone or stumbles them 15 feet).
 
 ---

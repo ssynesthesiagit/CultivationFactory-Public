@@ -10,118 +10,69 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "damage",
+       "type": "condition",
        "applies_to": "target",
-       "dice": {
-        "count": 11,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       },
        "flat": 0,
        "formula": "none",
-       "damage_types": [
-        "force",
-        "bludgeoning"
-       ],
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-       "origin": "reviewed"
+       "origin": "model_v2"
       },
       {
-       "type": "mark",
+       "type": "reaction_denied",
        "applies_to": "target",
-       "mark": "Off-Rhythm",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "one_round",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-       "origin": "reviewed"
+       "origin": "model_v2"
       },
       {
-       "type": "choose_effects",
-       "name": "Heaven Trips Over You",
-       "result": "failed its Wisdom saving throw",
-       "count": 3,
-       "options": [
-        {
-         "label": "Knocked Prone",
-         "effects": [
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "condition": "prone",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-           "origin": "reviewed"
-          }
-         ]
-        },
-        {
-         "label": "No Reactions",
-         "effects": [
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-           "origin": "reviewed"
-          }
-         ]
-        },
-        {
-         "label": "Speed halved",
-         "effects": [
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "halved": true,
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-           "origin": "reviewed"
-          }
-         ]
-        },
-        {
-         "label": "Disadvantage on its next turn's attacks",
-         "effects": [
-          {
-           "type": "disadvantage",
-           "applies_to": "target",
-           "roll_target": {
-            "kind": "attack",
-            "preview": {
-             "kind": "attack",
-             "group": "attack"
-            }
-           },
-           "on": "attack rolls",
-           "duration": "until_end_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-           "origin": "reviewed"
-          }
-         ]
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
         }
-       ]
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "attack rolls",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
+       "origin": "model_v2"
       }
      ],
      "on_success": [
       {
-       "type": "half_damage",
-       "origin": "reviewed"
-      },
-      {
-       "type": "mark",
+       "type": "reaction_denied",
        "applies_to": "target",
-       "mark": "Off-Rhythm",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-       "origin": "reviewed"
+       "origin": "model_v2"
       }
      ],
      "origin": "model_v2",
@@ -182,8 +133,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 15,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "min_cl": 15
   },
   "tianxia.subpath.qi.calamity_banner_cultivator.feature.calamity_court_field": {
    "text_sha256": "59182f665c730d84e0ec4cb8802a0d4e6310aff8ae32b2ecc5d40fbfb578c8d3",
@@ -1310,8 +1260,7 @@
        "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7678",
-       "origin": "model",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "origin": "model"
       }
      ],
      "on_success": [
@@ -1335,8 +1284,7 @@
      "on": "",
      "duration": "until_start_of_next_turn",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7678",
-     "origin": "model",
-     "expires_on": "START_OF_TARGET_NEXT_TURN"
+     "origin": "model"
     },
     {
      "type": "temp_hp",
@@ -1591,8 +1539,7 @@
        "origin": "model_options",
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "duration": "until_start_of_next_turn"
       }
      ]
     },
@@ -1633,8 +1580,7 @@
        "origin": "model_options",
        "type": "suppress_resistance",
        "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "duration": "until_start_of_next_turn"
       }
      ]
     }
@@ -1805,8 +1751,17 @@
    }
   },
   "tianxia.talent.space.spatial_domain.nascent_soul": {
-   "text_sha256": "2fc57c89be8f0d54035fb9d2b70d98130bd8ea6ea7710de6986ea15e7f44f6e7",
+   "text_sha256": "e4ae8fdb70be6dc7aba3d90cd643e337ffb8536a3a50ccac26c3adb524c74386",
    "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "model_v2",
+     "applies_to": "enemies_in_area"
+    },
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
@@ -1818,7 +1773,7 @@
      "distance_ft": 60,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:101",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
      "origin": "model_v2"
     },
     {
@@ -1832,8 +1787,37 @@
      "distance_ft": 30,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:102",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
      "origin": "model_v2"
+    },
+    {
+     "type": "movement",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
+     "origin": "model_v2",
+     "deferred": true
+    },
+    {
+     "type": "forced_movement",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
+     "origin": "model"
     }
    ],
    "activation": {
@@ -1844,6 +1828,22 @@
    },
    "area": {
     "centered_on_self": true,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": true,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "1e5f0d12e11e3630853f7a5087599c8eb619627dddb9204483a19995b745eea6": "allies",
+      "36cbe98e71103622330ca041e6f602b28ef8ac0fb8ba2753deeaf16fd08b3509": "hostile"
+     }
+    },
     "shape": "emanation",
     "size_ft": 60
    },
@@ -1860,8 +1860,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.scoundrel.core_conceptual_robberies#everything_in_the_wrong_place": {
    "text_sha256": "a7f81be1cc9ed1ae8ab5c63009d61adc83aa5baba549588005473d14d80882ac",
@@ -1870,7 +1869,12 @@
      "type": "rider_choose_area_recipients",
      "hostile_only": true,
      "perceived_only_for_automatic": true,
-     "count": "pb"
+     "count": "pb",
+     "summary": "Spend your Action and Martial Focus, once per short or long rest. Choose up to your Proficiency Bonus hostile creatures within 30 feet. Each makes a Dexterity save. On a failure, choose one: it loses one held item, slides 15 feet, falls Prone, or suffers an Exploited Opening and 4d8 Bludgeoning or Slashing damage.",
+     "glossary": [
+      "Proficiency Bonus is your level-based proficiency number.",
+      "Exploited Opening: the target cannot make Opportunity Attacks against you, and either the next attack roll or next Scoundrel Check against it has Advantage."
+     ]
     },
     {
      "type": "save",
@@ -2040,8 +2044,7 @@
        "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2989",
-       "origin": "model_v2",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "origin": "model_v2"
       }
      ],
      "on_success": [

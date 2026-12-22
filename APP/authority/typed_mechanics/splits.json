@@ -19,7 +19,7 @@
             "type": "mark",
             "mark": "Waning Mark",
             "applies_to": "target",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:34",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:33",
             "duration": {
               "kind": "until_end_of_your_next_turn"
             }
@@ -47,7 +47,7 @@
             "type": "mark",
             "mark": "Waning Mark",
             "applies_to": "attacker",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:35",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:34",
             "duration": {
               "kind": "until_end_of_your_next_turn"
             }
@@ -58,7 +58,7 @@
     ]
   },
   "TAL_YIN_SPENDING_A_WANING_MARK": {
-    "text_sha256": "b28307040742ca52663d66c1f4d24595f97a518d1287dd126784501022461298",
+    "text_sha256": "e404ebb8d13a8a46a857e8309788765689a9e58023d11bbf81475d2e99e515f7",
     "reviewer": "claude",
     "reviewed_on": "2026-09-26",
     "abilities": [
@@ -406,7 +406,7 @@
     ]
   },
   "TAL_YANG_OVERKINDLED_RESPONSES": {
-    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
+    "text_sha256": "a5451a6f47e0a9605c790190114fc0468fa94478e9b5a2a9c04185e088ab7963",
     "reviewer": "claude",
     "reviewed_on": "2026-09-26",
     "abilities": [
@@ -778,28 +778,39 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166",
             "origin": "model",
             "difficult": {
-              "who": "hostile"
+              "who": "any",
+              "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166"
             },
             "triggers": [
               {
                 "id": "tianxia.talent.air.sky_road_wind_gate_geometry_current_sky_step:crossing",
                 "name": "Sky Road",
                 "on": [
-                  "enter",
-                  "start"
+                  "enter"
                 ],
-                "who": "hostile",
+                "who": "any",
                 "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166",
                 "effects": [
                   {
                     "type": "save",
-                    "applies_to": "enemies_in_area",
+                    "applies_to": "target",
                     "ability": "dex",
                     "dc": "technique_save_dc",
-                    "on_fail": [],
-                    "on_success": [],
-                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166",
-                    "origin": "reviewed"
+                    "on_fail": [
+                      {
+                        "type": "air_road_fall",
+                        "applies_to": "target",
+                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166"
+                      }
+                    ],
+                    "on_success": [
+                      {
+                        "type": "air_road_stand",
+                        "applies_to": "target",
+                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166"
+                      }
+                    ],
+                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166"
                   }
                 ]
               }
@@ -852,56 +863,78 @@
         "economy": "action",
         "effects": [
           {
-            "type": "zone",
-            "triggers": [
+            "type": "rider_choose_area_recipients",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115",
+            "origin": "reviewed"
+          },
+          {
+            "type": "save",
+            "applies_to": "enemies_in_area",
+            "ability": "con",
+            "dc": "technique_save_dc",
+            "on_fail": [
               {
-                "on": [
-                  "enter",
-                  "start"
+                "type": "damage",
+                "applies_to": "enemies_in_area",
+                "dice": {
+                  "count": 4,
+                  "count_formula": null,
+                  "sides": 8,
+                  "bonus": null,
+                  "bonus_formula": null
+                },
+                "flat": 0,
+                "formula": "none",
+                "damage_types": [
+                  "poison"
                 ],
-                "who": "hostile",
-                "effects": [
-                  {
-                    "type": "save",
-                    "ability": "con",
-                    "dc": "technique_save_dc",
-                    "on_fail": [
-                      {
-                        "type": "damage",
-                        "applies_to": "target",
-                        "damage_types": [
-                          "poison"
-                        ],
-                        "dice": {
-                          "count": 4,
-                          "sides": 8
-                        },
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115"
-                      },
-                      {
-                        "type": "condition",
-                        "condition": "silenced",
-                        "applies_to": "target",
-                        "duration": "until_start_of_next_turn",
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115"
-                      }
-                    ],
-                    "on_success": [
-                      {
-                        "type": "half_damage",
-                        "applies_to": "target"
-                      }
-                    ],
-                    "applies_to": "enemies_in_area"
-                  }
-                ]
+                "ability": "none",
+                "condition": "none",
+                "distance_ft": 0,
+                "on": "",
+                "duration": "instant",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115",
+                "origin": "model_v2"
+              },
+              {
+                "type": "condition",
+                "condition": "silenced",
+                "applies_to": "target",
+                "duration": "until_start_of_next_turn",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115"
               }
             ],
-            "obscured": "heavy",
-            "visual": {
-              "obscured": "heavy"
-            },
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115"
+            "on_success": [
+              {
+                "type": "half_damage",
+                "applies_to": "enemies_in_area",
+                "flat": 0,
+                "formula": "none",
+                "damage_types": [],
+                "ability": "none",
+                "condition": "none",
+                "distance_ft": 0,
+                "on": "",
+                "duration": "instant",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115",
+                "origin": "model_v2"
+              }
+            ],
+            "origin": "model_v2"
+          },
+          {
+            "type": "zone",
+            "applies_to": "creatures_in_area",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 15,
+            "on": "",
+            "duration": "instant",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:115",
+            "origin": "model_v2"
           }
         ],
         "range_ft": 60,
@@ -961,11 +994,10 @@
                 "ability": "none",
                 "condition": "none",
                 "distance_ft": 0,
-                "on": "its remaining attacks this turn",
-                "duration": "until_end_of_turn",
+                "on": "the next attack roll it makes before the start of its next turn",
+                "duration": "until_start_of_next_turn",
                 "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:116",
-                "origin": "model_v2",
-                "expires_on": "END_OF_CURRENT_TURN"
+                "origin": "model_v2"
               }
             ],
             "on_success": [
@@ -1270,7 +1302,7 @@
                 "applies_to": "target",
                 "flat": -20,
                 "duration": "until_start_of_next_turn",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:110"
               }
             ],
             "on_success": [
@@ -1279,10 +1311,10 @@
                 "applies_to": "target",
                 "flat": -10,
                 "duration": "until_start_of_next_turn",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:110"
               }
             ],
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:110",
             "disadvantage_if_condition": "mounted"
           }
         ],
@@ -1324,7 +1356,7 @@
             "direction": "away",
             "distance_ft": 5,
             "duration": "instant",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:82",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:79",
             "flat": 0,
             "formula": "none",
             "on": "fails the save by 5 or more",
@@ -1349,12 +1381,12 @@
             "size_category_gate": true,
             "label": "Bearded Hook Method",
             "applies_to": "target",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:83",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:80",
             "on_blocked": [
               {
                 "type": "general_next_opportunity_penalty",
                 "duration": "until_start_of_next_turn",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:83"
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:80"
               }
             ]
           }
@@ -1385,7 +1417,7 @@
             "damage_types": [],
             "distance_ft": 0,
             "duration": "instant",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:97",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:94",
             "flat": 1,
             "formula": "none",
             "on": "",
@@ -1399,7 +1431,7 @@
             "damage_types": [],
             "distance_ft": 0,
             "duration": "instant",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:97",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:94",
             "flat": 0,
             "formula": "none",
             "on": "",
@@ -1415,7 +1447,7 @@
             "damage_types": [],
             "distance_ft": 0,
             "duration": "instant",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:97",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:94",
             "flat": 0,
             "formula": "none",
             "on": "",
@@ -1443,7 +1475,7 @@
             "duration": {
               "kind": "until_start_of_next_turn"
             },
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:98"
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:95"
           },
           {
             "type": "mark",
@@ -1452,7 +1484,7 @@
             "duration": {
               "kind": "until_start_of_next_turn"
             },
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:98"
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:95"
           }
         ],
         "text_sha256": "19456571885b72a1be7881fc4ee8df59259f88c6e926d8d524fd56719d2ab21f",
@@ -1484,7 +1516,7 @@
                 "on_fail": [
                   {
                     "type": "axes_knee_descent",
-                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146"
+                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:143"
                   },
                   {
                     "type": "speed",
@@ -1497,14 +1529,14 @@
                     "applies_to": "target",
                     "halved": true,
                     "duration": "until_end_of_next_turn",
-                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146"
+                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:143"
                   }
                 ],
                 "on_success": [],
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146"
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:143"
               }
             ],
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146"
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:143"
           }
         ],
         "text_sha256": "74f03ba19264b5ca1f1e3c30161d62fc81cd1fbe37c6fb0114b85003dd9b4daf",
@@ -1525,7 +1557,7 @@
             "duration": {
               "kind": "until_start_of_next_turn"
             },
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:147"
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:144"
           },
           {
             "type": "if_condition",
@@ -1542,14 +1574,14 @@
                     "applies_to": "target",
                     "becomes": 0,
                     "duration": "instant",
-                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:147"
+                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:144"
                   }
                 ],
                 "on_success": [],
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:147"
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:144"
               }
             ],
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:147"
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:144"
           }
         ],
         "text_sha256": "2756497f578f9d1f330c03c23a5352f03b6f2da959a112d01643bd1e09cf4a62",
@@ -1580,7 +1612,7 @@
                 "ability": "wis",
                 "dc": "technique_save_dc",
                 "on_fail": [],
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:151"
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:148"
               }
             ],
             "on_miss": [],
@@ -1610,7 +1642,7 @@
     "reviewed_on": "2026-12-16"
   },
   "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split": {
-    "text_sha256": "57885cfc6bd273a8549e19a80d4280eb882356f3e81f8c120a8855737ab2806c",
+    "text_sha256": "93eb07196ca0e15f8936b3849eaf99c749510d91d2507b41169cd87ca542092e",
     "abilities": [
       {
         "key": "shield_wall_splitter",
@@ -1618,7 +1650,7 @@
         "economy": "passive",
         "effects": [],
         "automation_coverage": "FULL",
-        "text_sha256": "58e3fa89b9e3881d44521a038e062f728e5a278dc18e2afc0c154ed6805f5daa",
+        "text_sha256": "8705329f9251c64d159efbd1d4b2d9b0bfc7acffdb942896624db2540c86a120",
         "text_lines": [
           0,
           2
@@ -1631,7 +1663,7 @@
         "effects": [
           {
             "type": "rider",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:108",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:105",
             "origin": "review sw-athletics"
           }
         ],
@@ -1661,7 +1693,7 @@
             "label": "Splitting Step",
             "after_bite_ft": 15,
             "after_attack": true,
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:68"
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65"
           }
         ],
         "text_sha256": "fcc272ec1a13784576641a2200e714809b49dff964402b2e404ef66dc624d6bd",
@@ -1680,7 +1712,7 @@
             "applies_to": "target",
             "flat": -5,
             "duration": "until_start_of_next_turn",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:69"
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:66"
           },
           {
             "type": "if_on_difficult_ground",
@@ -1696,14 +1728,14 @@
                     "applies_to": "target",
                     "condition": "prone",
                     "duration": "instant",
-                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:69"
+                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:66"
                   }
                 ],
                 "on_success": [],
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:69"
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:66"
               }
             ],
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:69"
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:66"
           }
         ],
         "text_sha256": "293b39f35aee76abb0e8ed4085d43685fdf9d79a94072f62b78491c6a4f3a86c",
@@ -1725,7 +1757,7 @@
         "economy": "passive",
         "effects": [
           {
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:64",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:61",
             "on": "the next Strength (Athletics) check you make before the start of your next turn to pull, shove, drag, climb, hold, or break an object connected to that Bite",
             "origin": "parser",
             "roll_target": {
@@ -1798,7 +1830,7 @@
                 ],
                 "distance_ft": 0,
                 "duration": "instant",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:62",
                 "flat": 0,
                 "formula": "attack_ability_modifier",
                 "on": "",
@@ -1813,7 +1845,7 @@
                 "direction": "away",
                 "distance_ft": 10,
                 "duration": "instant",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:62",
                 "flat": 0,
                 "formula": "none",
                 "on": "",
@@ -1827,7 +1859,7 @@
                 "damage_types": [],
                 "distance_ft": 0,
                 "duration": "until_start_of_next_turn",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:65",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:62",
                 "flat": 0,
                 "formula": "none",
                 "on": "if it keeps Bite",
@@ -2388,11 +2420,10 @@
               {
                 "applies_to": "self",
                 "deferred": true,
-                "evidence": "gain 1 Devoured Essence when it drops to 0 HP",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:71",
                 "flat": 1,
                 "formula": "none",
-                "type": "gain_resource",
-                "resource_id": "resource:named.devoured_essence"
+                "type": "gain_resource"
               },
               {
                 "applies_to": "target",
@@ -2779,7 +2810,7 @@
     "reviewed_on": "2026-12-16"
   },
   "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate": {
-    "text_sha256": "93b18ffb8077579c397c27aef92d32e636242e015b5efc025bbb134fe7be4888",
+    "text_sha256": "f19086ae0408e452841e74168f0a0f2da7e74651a22d39a25e30f6fdcc6fa91f",
     "abilities": [
       {
         "key": "world_devouring_maw",
@@ -2787,7 +2818,12 @@
         "economy": "action",
         "effects": [
           {
-            "type": "rider_choose_area_recipients"
+            "type": "rider_choose_area_recipients",
+            "glossary": [
+              "Demon Mark (Bonus Action, 60 ft, 1 min, 1 CP or 1 Essence): Charisma save: Fail = once per turn add +PB damage to hits against it, Disadvantage to Hide within 60 ft, and gain 1 Devoured Essence when it drops to 0 HP.",
+              "Devoured Essence is a stored resource you can spend instead of Cultivation Points.",
+              "Corruption tracks daemonic taint. This adds 1; some abilities turn Corruption above 10 into Demonic Debt, which the GM can use later to create story complications."
+            ]
           },
           {
             "type": "rider_defeats",
@@ -2888,7 +2924,7 @@
           }
         ],
         "range_ft": 120,
-        "text_sha256": "db2af2418d9a288e3e889501ccec8df16145aefe09fbb0fc8010b7f0a9b4ef50",
+        "text_sha256": "d0de9066c4b5e73d58f7fb67fd70e89441c91767bb33070df7b0e02641fe98d5",
         "text_lines": [
           0,
           2
@@ -3001,7 +3037,7 @@
     "reviewed_on": "2026-12-16"
   },
   "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook": {
-    "text_sha256": "95d659fb0c173dc623812fb7b851ac2f8788a3a0192a55bd2e2bb454150ee5a9",
+    "text_sha256": "72a67d04c563c95caae1da94e9238490e2bd6d333772825d9299700cc09c50fa",
     "abilities": [
       {
         "key": "bone_bastion",
@@ -3078,7 +3114,7 @@
           }
         ],
         "range_ft": 30,
-        "text_sha256": "67b0fba21f0f397b87d187a886811640b20ccb3d7b76f532df4c789b1c0b1484",
+        "text_sha256": "dbb97f085836c13bf40c2b5eec7f46fa2b9db2fa8fdebb9354a6e23168b8bc0c",
         "text_lines": [
           0,
           3
@@ -3861,118 +3897,69 @@
             "dc": "technique_save_dc",
             "on_fail": [
               {
-                "type": "damage",
+                "type": "condition",
                 "applies_to": "target",
-                "dice": {
-                  "count": 11,
-                  "count_formula": null,
-                  "sides": 10,
-                  "bonus": null,
-                  "bonus_formula": null
-                },
                 "flat": 0,
                 "formula": "none",
-                "damage_types": [
-                  "force",
-                  "bludgeoning"
-                ],
+                "damage_types": [],
+                "ability": "none",
+                "condition": "prone",
+                "distance_ft": 0,
+                "on": "",
                 "duration": "instant",
                 "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-                "origin": "reviewed"
+                "origin": "model_v2"
               },
               {
-                "type": "mark",
+                "type": "reaction_denied",
                 "applies_to": "target",
-                "mark": "Off-Rhythm",
-                "duration": {
-                  "kind": "until_start_of_your_next_turn"
-                },
+                "flat": 0,
+                "formula": "none",
+                "damage_types": [],
+                "ability": "none",
+                "condition": "none",
+                "distance_ft": 0,
+                "on": "",
+                "duration": "one_round",
                 "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-                "origin": "reviewed"
+                "origin": "model_v2"
               },
               {
-                "type": "choose_effects",
-                "name": "Heaven Trips Over You",
-                "result": "failed its Wisdom saving throw",
-                "count": 3,
-                "options": [
-                  {
-                    "label": "Knocked Prone",
-                    "effects": [
-                      {
-                        "type": "condition",
-                        "applies_to": "target",
-                        "condition": "prone",
-                        "duration": "instant",
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-                        "origin": "reviewed"
-                      }
-                    ]
-                  },
-                  {
-                    "label": "No Reactions",
-                    "effects": [
-                      {
-                        "type": "reaction_denied",
-                        "applies_to": "target",
-                        "duration": "until_start_of_next_turn",
-                        "expires_on": "START_OF_TARGET_NEXT_TURN",
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-                        "origin": "reviewed"
-                      }
-                    ]
-                  },
-                  {
-                    "label": "Speed halved",
-                    "effects": [
-                      {
-                        "type": "speed",
-                        "applies_to": "target",
-                        "halved": true,
-                        "duration": "until_start_of_next_turn",
-                        "expires_on": "START_OF_TARGET_NEXT_TURN",
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-                        "origin": "reviewed"
-                      }
-                    ]
-                  },
-                  {
-                    "label": "Disadvantage on its next turn's attacks",
-                    "effects": [
-                      {
-                        "type": "disadvantage",
-                        "applies_to": "target",
-                        "roll_target": {
-                          "kind": "attack",
-                          "preview": {
-                            "kind": "attack",
-                            "group": "attack"
-                          }
-                        },
-                        "on": "attack rolls",
-                        "duration": "until_end_of_next_turn",
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-                        "origin": "reviewed"
-                      }
-                    ]
+                "roll_target": {
+                  "kind": "attack",
+                  "preview": {
+                    "kind": "attack",
+                    "group": "attack"
                   }
-                ]
+                },
+                "type": "disadvantage",
+                "applies_to": "target",
+                "flat": 0,
+                "formula": "none",
+                "damage_types": [],
+                "ability": "none",
+                "condition": "none",
+                "distance_ft": 0,
+                "on": "attack rolls",
+                "duration": "until_start_of_next_turn",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
+                "origin": "model_v2"
               }
             ],
             "on_success": [
               {
-                "type": "half_damage",
-                "origin": "reviewed"
-              },
-              {
-                "type": "mark",
+                "type": "reaction_denied",
                 "applies_to": "target",
-                "mark": "Off-Rhythm",
-                "duration": {
-                  "kind": "until_start_of_your_next_turn"
-                },
+                "flat": 0,
+                "formula": "none",
+                "damage_types": [],
+                "ability": "none",
+                "condition": "none",
+                "distance_ft": 0,
+                "on": "",
+                "duration": "until_start_of_next_turn",
                 "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-                "origin": "reviewed"
+                "origin": "model_v2"
               }
             ],
             "origin": "model_v2",
@@ -4031,12 +4018,18 @@
                 "type": "extra_damage"
               },
               {
-                "type": "condition",
+                "ability": "none",
                 "applies_to": "target",
-                "condition": "prone",
-                "duration": "instant",
+                "condition": "none",
+                "damage_types": [],
+                "distance_ft": 0,
+                "duration": "until_end_of_turn",
                 "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:134",
-                "origin": "reviewed"
+                "flat": 0,
+                "formula": "none",
+                "on": "",
+                "origin": "model_v2",
+                "type": "reaction_denied"
               }
             ],
             "on_miss": [],
@@ -4224,25 +4217,6 @@
                     "dc": "technique_save_dc",
                     "on_fail": [
                       {
-                        "type": "damage",
-                        "applies_to": "target",
-                        "dice": {
-                          "count": 4,
-                          "count_formula": null,
-                          "sides": 6,
-                          "bonus": null,
-                          "bonus_formula": null
-                        },
-                        "flat": 0,
-                        "formula": "none",
-                        "damage_types": [
-                          "bludgeoning"
-                        ],
-                        "duration": "instant",
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:72",
-                        "origin": "reviewed"
-                      },
-                      {
                         "type": "speed",
                         "applies_to": "target",
                         "formula": "none",
@@ -4253,8 +4227,7 @@
                         "duration": "until_start_of_next_turn",
                         "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:72",
                         "origin": "model_v2",
-                        "halved": true,
-                        "expires_on": "START_OF_TARGET_NEXT_TURN"
+                        "halved": true
                       },
                       {
                         "type": "mark",
@@ -4268,8 +4241,8 @@
                     ],
                     "on_success": [
                       {
-                        "type": "half_damage",
-                        "origin": "reviewed"
+                        "type": "earth_rut_watch",
+                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:72"
                       }
                     ],
                     "origin": "model_v2"
@@ -4292,7 +4265,7 @@
     "reviewed_on": "2026-12-16"
   },
   "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step": {
-    "text_sha256": "55efc90879d26c3db8612725b78bc25f03dd25bc15939ded198cfac455dca360",
+    "text_sha256": "f2df99dba25b33d8f2ba4d02111c9d55889334933802bdf0b08793ec7045445c",
     "abilities": [
       {
         "key": "raise_the_load_bearing_wall",
@@ -4315,7 +4288,7 @@
           }
         ],
         "range_ft": 60,
-        "text_sha256": "09c8fd8f4e66d47b3a85755dd35c8c7e00ffcf825d098626d4551bd2dd748d87",
+        "text_sha256": "9791eda96bcc1c171edde8c2da05b3472fc1add18008fb3ed24733e05dcdd1e6",
         "text_lines": [
           0,
           2
@@ -4982,7 +4955,7 @@
     "reviewed_on": "2026-12-16"
   },
   "tianxia.talent.force.compression_field_pressure_pin_force_wall": {
-    "text_sha256": "cdfb46da356e1a6a8e35379045166b85989a042abd80e22ae1024fcb8fa91d30",
+    "text_sha256": "69ec07aa5a89d6c53720b40ef3bfa61fb1646c61bcde7eb0a23beded64cd9fc5",
     "abilities": [
       {
         "key": "compression_field",
@@ -4990,19 +4963,18 @@
         "economy": "action",
         "effects": [
           {
-            "type": "origin_choice",
-            "mark": "Pressure Anchor",
-            "reach_ft": 60,
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:81"
-          },
-          {
             "type": "zone",
             "applies_to": "enemies_in_area",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
             "distance_ft": 15,
+            "on": "",
             "duration": "concentration",
-            "difficult": "hostile",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:81",
-            "origin": "reviewed",
+            "origin": "model_v2",
             "triggers": [
               {
                 "on": [
@@ -5013,47 +4985,41 @@
                 "effects": [
                   {
                     "type": "save",
+                    "recipient_text": "When a hostile creature enters the area for the first time on a turn or starts its turn inside, it makes a Strength saving throw.",
+                    "applies_to": "enemies_in_area",
                     "ability": "str",
                     "dc": "technique_save_dc",
                     "on_fail": [
                       {
-                        "type": "damage",
+                        "type": "force_compression_prone",
                         "applies_to": "target",
-                        "damage_types": [
-                          "force"
-                        ],
-                        "dice": {
-                          "count": 3,
-                          "sides": 8
-                        },
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:81",
-                        "origin": "reviewed"
+                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:81"
                       },
                       {
                         "type": "speed",
                         "applies_to": "target",
                         "flat": -10,
+                        "formula": "none",
                         "damage_types": [],
+                        "ability": "none",
+                        "condition": "none",
+                        "distance_ft": 0,
+                        "on": "",
                         "duration": "until_start_of_next_turn",
                         "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:81",
-                        "origin": "reviewed"
+                        "origin": "model_v2",
+                        "expires_on": "START_OF_TARGET_NEXT_TURN"
                       }
                     ],
-                    "on_success": [
-                      {
-                        "type": "half_damage",
-                        "applies_to": "target"
-                      }
-                    ],
-                    "applies_to": "enemies_in_area",
-                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:81",
-                    "origin": "reviewed"
+                    "on_success": [],
+                    "origin": "model_v2"
                   }
                 ]
               }
             ]
           }
         ],
+        "range_ft": 60,
         "automation_coverage": "FULL",
         "text_sha256": "e74025bde4f4d236fb976efc6171cdb0fa7ee65678ef49a882930f5e58d4c7dd",
         "text_lines": [
@@ -5072,65 +5038,62 @@
             "dc": "technique_save_dc",
             "on_fail": [
               {
-                "type": "damage",
-                "applies_to": "target",
-                "damage_types": [
-                  "force"
-                ],
-                "dice": {
-                  "count": 4,
-                  "sides": 8
-                },
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:82",
-                "origin": "reviewed"
-              },
-              {
                 "type": "condition",
                 "applies_to": "target",
+                "flat": 0,
+                "formula": "none",
+                "damage_types": [],
+                "ability": "none",
                 "condition": "restrained",
+                "distance_ft": 0,
+                "on": "",
                 "duration": "concentration",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:82",
+                "origin": "model_v2",
                 "repeat_save": {
                   "ability": "STR",
                   "when": "end"
-                },
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:82",
-                "origin": "reviewed"
+                }
               }
             ],
             "on_success": [
               {
-                "type": "half_damage",
-                "applies_to": "target"
-              },
-              {
                 "type": "speed",
                 "applies_to": "target",
                 "flat": -10,
+                "formula": "none",
                 "damage_types": [],
+                "ability": "none",
+                "condition": "none",
+                "distance_ft": 10,
+                "on": "",
                 "duration": "until_start_of_next_turn",
                 "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:82",
-                "origin": "reviewed"
+                "origin": "model_v2"
               }
-            ]
+            ],
+            "origin": "model_v2"
           }
         ],
-        "range_ft": 10,
+        "range_ft": 70,
         "automation_coverage": "FULL",
         "text_sha256": "e8c2c77f613e1add26c16d06e87138c90124d1852b9c1281add46e3b0514a3b8",
         "text_lines": [
           0,
           3
-        ],
-        "range": {
-          "kind": "feet",
-          "feet": 10
-        }
+        ]
       },
       {
         "key": "force_wall",
         "name": "Force Wall",
         "economy": "action",
         "effects": [
+          {
+            "type": "force_geometry",
+            "feature": "tianxia.talent.force.compression_field_pressure_pin_force_wall",
+            "reach_ft": 60,
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:83"
+          },
           {
             "type": "zone",
             "applies_to": "self",
@@ -5146,12 +5109,11 @@
             "origin": "model_v2"
           }
         ],
-        "text_sha256": "59b64547c592050f304daec108dde9896a342977d6ca35b66cd8347769c751ab",
+        "text_sha256": "769542e7d9384d29818124b902fba0f59cb40c22e2387a6e34d09fa6305c5fbf",
         "text_lines": [
           0,
           4
-        ],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       }
     ],
     "reviewer": "muse-ember-1.1",
@@ -5276,8 +5238,8 @@
         "economy": "action",
         "effects": [
           {
-            "type": "origin_choice",
-            "mark": "Pressure Anchor",
+            "type": "force_geometry",
+            "feature": "tianxia.talent.force.ground_answering_palm_cascading_collision_impact",
             "reach_ft": 60,
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:76"
           },
@@ -5355,6 +5317,20 @@
             ],
             "origin": "model_v2",
             "all_creatures": true
+          },
+          {
+            "type": "zone",
+            "applies_to": "enemies_in_area",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 30,
+            "on": "",
+            "duration": "instant",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:76",
+            "origin": "model_v2"
           }
         ],
         "text_sha256": "487d10dbf63c7c573501443b0de66d76f98f6da249d60c66cf5555ce49ab0b5f",
@@ -5731,14 +5707,6 @@
                             8
                           ]
                         ]
-                      },
-                      {
-                        "type": "condition",
-                        "applies_to": "target",
-                        "condition": "prone",
-                        "duration": "instant",
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:103",
-                        "origin": "reviewed"
                       }
                     ],
                     "on_success": [
@@ -5755,7 +5723,7 @@
           }
         ],
         "range_ft": 90,
-        "automation_coverage": "CORE_WITH_RIDERS",
+        "automation_coverage": "FULL",
         "text_sha256": "b44f9414a69376fe2ce2454872105d98bc869860f834a1820da455f6d63c0fae",
         "text_lines": [
           0,
@@ -5794,6 +5762,12 @@
         "name": "Meridian of Impact",
         "economy": "action",
         "effects": [
+          {
+            "type": "force_geometry",
+            "feature": "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact",
+            "reach_ft": 120,
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:105"
+          },
           {
             "type": "save",
             "recipient_text": "Creatures standing on the affected route make Dexterity saving throws.",
@@ -5874,8 +5848,7 @@
         "text_lines": [
           0,
           4
-        ],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       }
     ],
     "reviewer": "muse-ember-1.1",
@@ -6144,7 +6117,7 @@
                     "result": "failed its saving throw",
                     "options": [
                       {
-                        "label": "Reduce the triggering effect's damage against all targets by 6d8",
+                        "label": "Reduce the triggering effect's damage against all targets by 4d8",
                         "effects": [
                           {
                             "type": "damage_modifier",
@@ -6170,19 +6143,15 @@
                         ]
                       },
                       {
-                        "label": "It takes 6d10 Slashing or Force damage",
+                        "label": "It cannot use the same feature again until the end of its next turn",
                         "effects": [
                           {
-                            "type": "damage",
+                            "type": "ability_lockout",
                             "applies_to": "target",
-                            "damage_types": [
-                              "slashing",
-                              "force"
-                            ],
-                            "dice": {
-                              "count": 6,
-                              "sides": 10
-                            }
+                            "pick": "triggering",
+                            "mode": "barred",
+                            "duration": "until_end_of_next_turn",
+                            "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:126"
                           }
                         ]
                       }
@@ -6235,33 +6204,43 @@
         "economy": "passive",
         "effects": [
           {
-            "type": "extra_damage",
-            "applies_to": "target",
-            "damage_types": [
-              "slashing"
-            ],
-            "on_hit_bonus": null,
+            "ability": "none",
+            "applies_to": "self",
+            "condition": "none",
+            "damage_types": [],
+            "deferred": true,
+            "distance_ft": 0,
+            "duration": "special",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:81",
-            "origin": "reviewed",
-            "dice_by_cl": [
-              [
-                5,
-                10,
-                1,
-                8
-              ],
-              [
-                11,
-                20,
-                2,
-                8
-              ]
-            ],
+            "flat": 0,
+            "formula": "pb",
+            "on": "",
+            "on_hit_bonus": null,
+            "origin": "model",
+            "type": "extra_damage"
+          },
+          {
+            "ability": "none",
+            "applies_to": "self",
+            "condition": "none",
+            "damage_types": [],
+            "deferred": true,
             "dice": {
+              "bonus": null,
+              "bonus_formula": null,
               "count": 1,
+              "count_formula": null,
               "sides": 8
             },
-            "formula": "pb"
+            "distance_ft": 0,
+            "duration": "special",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:81",
+            "flat": 0,
+            "formula": "pb",
+            "on": "",
+            "on_hit_bonus": null,
+            "origin": "model",
+            "type": "extra_damage"
           }
         ],
         "automation_coverage": "FULL",
@@ -6406,8 +6385,11 @@
         "economy": "action",
         "effects": [
           {
+            "type": "rider_choose_area_recipients"
+          },
+          {
             "ability": "str",
-            "applies_to": "enemies_in_area",
+            "applies_to": "creatures_in_area",
             "dc": "technique_save_dc",
             "on_fail": [
               {
@@ -6424,58 +6406,6 @@
                 "on": "",
                 "origin": "model_v2",
                 "type": "forced_movement"
-              },
-              {
-                "type": "damage",
-                "applies_to": "target",
-                "dice": {
-                  "count": 4,
-                  "count_formula": null,
-                  "sides": 6,
-                  "bonus": null,
-                  "bonus_formula": null
-                },
-                "flat": 0,
-                "formula": "none",
-                "damage_types": [
-                  "force"
-                ],
-                "duration": "instant",
-                "dice_by_cl": [
-                  [
-                    1,
-                    9,
-                    4,
-                    6
-                  ],
-                  [
-                    10,
-                    20,
-                    6,
-                    6
-                  ]
-                ],
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:72",
-                "origin": "reviewed"
-              },
-              {
-                "type": "save",
-                "applies_to": "target",
-                "ability": "dex",
-                "dc": "technique_save_dc",
-                "on_fail": [
-                  {
-                    "type": "condition",
-                    "applies_to": "target",
-                    "condition": "prone",
-                    "duration": "instant",
-                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:72",
-                    "origin": "reviewed"
-                  }
-                ],
-                "on_success": [],
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:72",
-                "origin": "reviewed"
               }
             ],
             "on_success": [
@@ -6493,14 +6423,16 @@
                 "on": "",
                 "origin": "model_v2",
                 "type": "forced_movement"
-              },
-              {
-                "type": "half_damage",
-                "origin": "reviewed"
               }
             ],
             "origin": "model_v2",
+            "recipient_text": "Creatures of your choice inside the area make Strength saving throws.",
             "type": "save"
+          },
+          {
+            "applies_to": "target",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:71",
+            "type": "gravity_center_prone"
           },
           {
             "ability": "none",
@@ -6762,7 +6694,7 @@
     "reviewed_on": "2026-12-16"
   },
   "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step": {
-    "text_sha256": "2c581e97ab5e2922d4bca3284e5ec3836dbec917bdc2a4c88355af185e54b8e8",
+    "text_sha256": "ce83e3f3b5508fe6cdf161ab0f89f61715c88b6104aad714b00a8574eaea0cb9",
     "abilities": [
       {
         "key": "glacier_wall",
@@ -6770,7 +6702,7 @@
         "economy": "action",
         "effects": [],
         "range_ft": 60,
-        "text_sha256": "c1b12f6d6a6e0ff34e95f54a002962fcc760713e70d6249a16db4ca664eff43d",
+        "text_sha256": "b123dc3d6c6106f0cd2c210389b2064780c604a0791b5d21f85558584834214d",
         "text_lines": [
           0,
           2
@@ -7095,12 +7027,7 @@
                         "origin": "structure"
                       }
                     ],
-                    "on_success": [
-                      {
-                        "type": "half_damage",
-                        "origin": "reviewed"
-                      }
-                    ],
+                    "on_success": [],
                     "origin": "model_v2"
                   }
                 ]
@@ -7224,7 +7151,7 @@
                   "lightning"
                 ],
                 "duration": "instant",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
                 "origin": "elements-review",
                 "dice": {
                   "count": 4,
@@ -7253,7 +7180,7 @@
               },
               {
                 "type": "arc_begin",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
                 "origin": "riders-lane1"
               },
               {
@@ -7263,7 +7190,7 @@
                 "duration": {
                   "kind": "until_start_of_your_next_turn"
                 },
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
                 "origin": "elements-review"
               },
               {
@@ -7278,11 +7205,11 @@
                     {
                       "type": "arc_damage",
                       "basis": "pb",
-                      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+                      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
                       "origin": "riders-lane1"
                     }
                   ],
-                  "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+                  "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
                   "origin": "riders-lane1"
                 },
                 "effects": [
@@ -7294,7 +7221,7 @@
                       {
                         "type": "arc_damage",
                         "basis": "primary_half",
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
                         "origin": "riders-lane1"
                       },
                       {
@@ -7304,7 +7231,7 @@
                         "duration": {
                           "kind": "until_start_of_your_next_turn"
                         },
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
                         "origin": "riders-lane1"
                       }
                     ],
@@ -7312,14 +7239,14 @@
                       {
                         "type": "arc_damage",
                         "basis": "pb",
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
                         "origin": "riders-lane1"
                       }
                     ],
-                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68"
+                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64"
                   }
                 ],
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:64",
                 "origin": "riders-lane1"
               }
             ],
@@ -7389,7 +7316,7 @@
             ],
             "deferred": true,
             "duration": "one_minute",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:72",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
             "flat": 0,
             "formula": "pb",
             "on": "unarmed strike, melee weapon attack, or Lightning Lash",
@@ -7407,14 +7334,14 @@
           {
             "duration": "one_minute",
             "ends_if_incapacitated": true,
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:72",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
             "name": "lightning_god_body",
             "origin": "riders-lane1",
             "type": "state"
           }
         ],
         "range_ft": 0,
-        "automation_coverage": "CORE_WITH_RIDERS",
+        "automation_coverage": "FULL",
         "text_sha256": "163bbae15f53808197e2f0baaf28bc50037760664fccb5cad955eca13f2127f6",
         "text_lines": [
           0,
@@ -7442,7 +7369,7 @@
             "distance_ft": 40,
             "on": "",
             "duration": "instant",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:73",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:69",
             "origin": "model_v2",
             "no_opportunity_attacks": true
           }
@@ -7519,17 +7446,16 @@
                 "distance_ft": 0,
                 "on": "",
                 "duration": "instant",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:62",
                 "origin": "model_v2"
               }
             ],
             "origin": "model_v2",
-            "all_creatures": true,
-            "cast_only": true
+            "all_creatures": true
           },
           {
             "type": "zone",
-            "applies_to": "creatures_in_area",
+            "applies_to": "target",
             "flat": 0,
             "formula": "none",
             "damage_types": [],
@@ -7537,8 +7463,8 @@
             "condition": "none",
             "distance_ft": 15,
             "on": "",
-            "duration": "one_minute",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
+            "duration": "until_start_of_next_turn",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:62",
             "origin": "model_v2"
           }
         ],
@@ -7603,7 +7529,7 @@
             "distance_ft": 0,
             "on": "",
             "duration": "concentration",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
             "origin": "model_v2"
           },
           {
@@ -7619,7 +7545,7 @@
             "distance_ft": 0,
             "on": "",
             "duration": "concentration",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
             "origin": "model_v2"
           },
           {
@@ -7646,7 +7572,7 @@
             ],
             "mode": "ADVANTAGE",
             "duration": "concentration",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64"
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63"
           },
           {
             "type": "rider_damage_state",
@@ -7675,7 +7601,7 @@
                 "distance_ft": 0,
                 "on": "",
                 "duration": "instant",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
                 "origin": "model_v2",
                 "dice_by_cl": [
                   [
@@ -7720,7 +7646,7 @@
                 "distance_ft": 0,
                 "on": "",
                 "duration": "instant",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
                 "origin": "model_v2",
                 "dice_by_cl": [
                   [
@@ -7848,7 +7774,7 @@
     "reviewed_on": "2026-12-16"
   },
   "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage": {
-    "text_sha256": "b9c69044ebfdedafb0df4b77a06231d1e3af4d5d3a223523f568d0dba70e8402",
+    "text_sha256": "93769c1f3f118712cc4b9bc35042c92d8d27d39ab018d843c8a189d1a440d050",
     "abilities": [
       {
         "key": "cloud_skipping_step",
@@ -7940,7 +7866,7 @@
           }
         ],
         "automation_coverage": "CORE_WITH_RIDERS",
-        "text_sha256": "4245e9eb9f86d345d4d7651a3bfbdd47d6c0813bd5eba70fb6529b9234225028",
+        "text_sha256": "84206c8ccd9f6b8298fe144fa8f99d7dacb4d6da3f43ee44b00b35ade042aef4",
         "text_lines": [
           0,
           3
@@ -8026,6 +7952,15 @@
                   "radiant"
                 ],
                 "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
+              },
+              {
+                "type": "mark",
+                "mark": "Dawnmark",
+                "applies_to": "enemies_in_area",
+                "duration": {
+                  "kind": "until_end_of_your_next_turn"
+                },
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
               }
             ],
             "on_success": [
@@ -8035,6 +7970,15 @@
                 "damage_types": [
                   "radiant"
                 ],
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
+              },
+              {
+                "type": "mark",
+                "mark": "Dawnmark",
+                "applies_to": "enemies_in_area",
+                "duration": {
+                  "kind": "until_start_of_your_next_turn"
+                },
                 "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
               }
             ]
@@ -8316,32 +8260,24 @@
                     "dc": "technique_save_dc",
                     "on_fail": [
                       {
+                        "type": "if_condition",
+                        "condition": "buried",
+                        "effects": [
+                          {
+                            "type": "condition",
+                            "applies_to": "target",
+                            "condition": "restrained",
+                            "until_escape": true,
+                            "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:63"
+                          }
+                        ]
+                      },
+                      {
                         "type": "condition",
                         "applies_to": "target",
-                        "condition_data": {
-                          "speed_delta": -10,
-                          "rule": {
-                            "save_against": {
-                              "mode": "DISADVANTAGE",
-                              "against": [
-                                "forced_movement",
-                                "prone"
-                              ],
-                              "abilities": [
-                                "DEX"
-                              ],
-                              "next": false
-                            }
-                          }
-                        },
                         "condition": "buried",
-                        "duration": "one_minute",
-                        "repeat_save": {
-                          "ability": "STR",
-                          "when": "end"
-                        },
-                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:63",
-                        "origin": "reviewed"
+                        "until_escape": true,
+                        "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:63"
                       }
                     ],
                     "on_success": [],
@@ -8396,7 +8332,7 @@
     "reviewed_on": "2026-12-16"
   },
   "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility": {
-    "text_sha256": "35b317b0e272a95b3a26ee1eab8af5844a8021011fb341ce755d4c80b4f30d99",
+    "text_sha256": "dd312fc3654835d3b3ff3fc47bbcd984c8342a775fb993c79c4c487c95c6febd",
     "abilities": [
       {
         "key": "resonant_shatter",
@@ -8508,30 +8444,54 @@
                   "silenced": true
                 },
                 "reading": "A creature entirely inside the field cannot use an ability that needs its own voice: a shout, chant, song, spoken command or Verbal component."
-              },
-              {
-                "id": "true_silence_deafened",
-                "who": "any",
-                "name": "True Silence",
-                "rule": {
-                  "cant_hear": true
-                },
-                "reading": "Creatures inside are Deafened: they cannot hear, and anything that needs hearing fails."
-              },
-              {
-                "id": "true_silence_thunder",
-                "who": "any",
-                "name": "True Silence",
-                "rule": {},
-                "modifiers": [
-                  {
-                    "field": "damage_resistance",
-                    "value": "THUNDER"
-                  }
-                ],
-                "reading": "Thunder damage dealt to creatures inside is halved."
               }
             ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "creatures_in_area",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "deafened",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "concentration",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:67",
+            "origin": "model_v2"
+          },
+          {
+            "type": "half_damage",
+            "applies_to": "creatures_in_area",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [
+              "thunder"
+            ],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "concentration",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:67",
+            "origin": "model_v2"
+          },
+          {
+            "type": "resistance",
+            "applies_to": "creatures_in_area",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [
+              "thunder"
+            ],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "concentration",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:67",
+            "origin": "model_v2"
           }
         ],
         "range_ft": 60,
@@ -8557,7 +8517,7 @@
         "text_lines": [
           5
         ],
-        "text_sha256": "2043518f0a0ba137ca1f5eac9700935b6375f7921e9cc6ef5f7c9faf00688db4"
+        "text_sha256": "c2f60e3f88d06563baa64c47ad61251b5b2337fa75ab5f1ed3ea9b0b53888a23"
       },
       {
         "key": "bell_of_clarity",
@@ -8627,7 +8587,7 @@
     "reviewed_on": "2026-12-16"
   },
   "tianxia.talent.stars.comets_anchors_seven_star_steps": {
-    "text_sha256": "3066e0247081c4cd16e5bbba4ddf145e0ae7df5e45739123f0552d1c2fbaae5c",
+    "text_sha256": "ab35a8638ef5fb641a368313582b891b8d036ad011ec0bbf40cd96798764bfd9",
     "abilities": [
       {
         "key": "comet_spear",
@@ -8858,7 +8818,7 @@
         "text_lines": [
           5
         ],
-        "text_sha256": "9518450375949e9fd43a5c5521bee42ec52dd10acaccaedb742fb0e6afc4a30c"
+        "text_sha256": "2a8ebdbf2e33e22296340947cb0ed86b27ef453d2bba78c703be3976770ac2d1"
       },
       {
         "key": "celestial_relay",
@@ -8910,7 +8870,7 @@
     "reviewed_on": "2026-12-16"
   },
   "tianxia.talent.stars.core_stellar_arts": {
-    "text_sha256": "ae8b176a07649708d260f62dcf2bd9e363f6561d236a80bccfb10c286914a330",
+    "text_sha256": "bd1a5924699aff00d72c9e1b0e166635eb2c05e9b973a88b9e985a9653beb507",
     "abilities": [
       {
         "key": "falling_star",
@@ -8995,10 +8955,13 @@
             ],
             "origin": "model_v2",
             "all_creatures": true
+          },
+          {
+            "type": "stars_impact_terrain"
           }
         ],
         "range_ft": 180,
-        "text_sha256": "bd60966c7876f2336a5c8199af2a37691539284767c5df523fd0a0b257d58aa2",
+        "text_sha256": "c721112884750db1edec00289db6dcd69b9aca07a6564cb04b1f5653b2f14c02",
         "text_lines": [
           0,
           2
@@ -9101,7 +9064,7 @@
         "text_lines": [
           5
         ],
-        "text_sha256": "b5f76f15adf1482619744566f1c0f0a0ceaaaf1e563ccb7d391b970fc30ae7c9"
+        "text_sha256": "9cd70c2fab726c7c85c8da3da62a2a8fd4f727712f3157e0313645d5e46cc634"
       },
       {
         "key": "astral_survey_constellation_road_heaven_mirror_star_map",
@@ -9123,8 +9086,14 @@
         "key": "foundation_weather_field",
         "name": "Foundation Weather Field",
         "economy": "passive",
-        "effects": [],
-        "automation_coverage": "RIDERS_ONLY",
+        "effects": [
+          {
+            "type": "weather_runtime",
+            "applies_to": "self",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:58"
+          }
+        ],
+        "automation_coverage": "FULL",
         "text_sha256": "fb6dea1b55016a0fd8a2536b608829f210935a97ef6cfbecc3d40df4e84e3246",
         "text_lines": [
           0,
@@ -9135,8 +9104,14 @@
         "key": "storm_birth",
         "name": "Storm Birth",
         "economy": "passive",
-        "effects": [],
-        "automation_coverage": "RIDERS_ONLY",
+        "effects": [
+          {
+            "type": "weather_runtime",
+            "applies_to": "self",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:59"
+          }
+        ],
+        "automation_coverage": "FULL",
         "text_sha256": "8bd6d65cd9875f22ef9edd5f824783028201057f92a886894b466b13f2cb72b6",
         "text_lines": [
           0,
@@ -9258,7 +9233,7 @@
                 "duration": {
                   "kind": "until_removed"
                 },
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:66",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:65",
                 "mark": "Waning Mark",
                 "origin": "structure",
                 "type": "mark"
@@ -9646,6 +9621,19 @@
           0,
           3
         ]
+      },
+      {
+        "key": "sky_step",
+        "name": "Sky-Step",
+        "economy": "passive",
+        "text_sha256": "c61fa2b985742137c594495f873c331856764709d859c29f3a08e87c9ab74b74",
+        "text_lines": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
       }
     ]
   },
@@ -9687,7 +9675,7 @@
     ]
   },
   "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes": {
-    "text_sha256": "219fd810eb061307654da49d7dbea5778b2a5a913db75954bb10a295cd51f397",
+    "text_sha256": "3c16db850ea230cdb22cdd069a46e3ea6721e20a59b71a71a222cf18e2480463",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -9695,7 +9683,7 @@
         "key": "heaven_defying_pill",
         "name": "Heaven-Defying Pill",
         "economy": "passive",
-        "text_sha256": "caa241b63d5c0ac21ce401773e2d1f9de07390b2301eb855d5185dca71926d3a",
+        "text_sha256": "6c6281baf72f9c160a0b05bf7629cb4811bd9809c1920550454aa71fe2b56b6e",
         "text_lines": [
           0,
           2
@@ -9726,7 +9714,7 @@
         "key": "heaven_defying",
         "name": "Heaven-Defying",
         "economy": "passive",
-        "text_sha256": "04d0f1d953c564de30c9d45b362ecd705180c103a3e45a03b7bcd880bbdcd0e0",
+        "text_sha256": "e1239b4e6752d045289f9a709314ea4170efad46bc2284616cb5bab819c3697a",
         "text_lines": [
           0,
           1,
@@ -11752,7 +11740,7 @@
     ]
   },
   "tianxia.talent.disease.infection_of_the_cultivation_breath_quarantine_citadel": {
-    "text_sha256": "bc69f33de3eab5e43a4b599534a84bb8a9bd4e8a3058c0d397aa84eed59a6f8e",
+    "text_sha256": "c1663108aede4efef9b615ef7126c5c1525835883cd3bcc152c0e2ba9a47241e",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -11760,7 +11748,7 @@
         "key": "infection_of_the_cultivation_breath",
         "name": "Infection of the Cultivation Breath",
         "economy": "reaction",
-        "text_sha256": "90570badf6cc8013935ebad3e6354d81a1eb352a8e048bf6af5b1fae1d8be35f",
+        "text_sha256": "6439e2556e0b0f13551a3b5c7bb4ae1d701fa0df8332fd9a94e57fa0d6beab29",
         "text_lines": [
           0,
           1,
@@ -11780,7 +11768,7 @@
     ]
   },
   "tianxia.talent.disease.living_plague_soul_plague_method": {
-    "text_sha256": "78ba3ad4e2504162c9462a3aa8bbe4e0e57f8175753bd668bec10753456018e3",
+    "text_sha256": "d13ffa5561c0778cef10c6f65cc85c940a23cfb1cf4bb2b93e466fbe025b2ef4",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -11788,7 +11776,7 @@
         "key": "living_plague",
         "name": "Living Plague",
         "economy": "action",
-        "text_sha256": "f1365f36c66e39585ef96d3332bd7b145ab58e1255b970c86c826589cf908379",
+        "text_sha256": "ed6815a66cd7ada3e6ff6805d73f7dfff7596dd58134b57d811dc89c3ba4d43e",
         "text_lines": [
           0,
           1,
@@ -12771,7 +12759,7 @@
     ]
   },
   "tianxia.talent.fate.words_action_30_ft_unique": {
-    "text_sha256": "d5eef79ebf6f105a7abcccc3bb81b4ff2ec8851fbfb159705c8f4a24d09c9ea9",
+    "text_sha256": "adb13b07fc2ddc22809ea5b01352f1beabfc629b69d1455ef9c9c74c9b43c007",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -12849,7 +12837,7 @@
         "key": "three_coins_in_the_sleeve",
         "name": "Three Coins in the Sleeve",
         "economy": "reaction",
-        "text_sha256": "103c9aed37c691c3f19f0fdf91d1eaaaa2ad4304af67197a062ba96b5facc641",
+        "text_sha256": "943f62d0f18d1143ee4f54b528be192a9bc5aabd7e51a759827ab54f3d83f917",
         "text_lines": [
           0,
           8
@@ -13173,7 +13161,7 @@
     ]
   },
   "tianxia.talent.formations.new_pattern_layers_layering": {
-    "text_sha256": "bc9c3fddf067384cf1407febfa6a81a3228cdaaac7e6d57973666437287a110c",
+    "text_sha256": "1e5277f771c7d95105b8b32d0a7796f55c879d6049708eb812cb4a5b54088495",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -13192,7 +13180,7 @@
         "key": "harmonized_pulse",
         "name": "Harmonized Pulse",
         "economy": "passive",
-        "text_sha256": "1836188c6ca2a83d8956ebd903acdfec511172ae9f4227ea15aec8680b36fe3d",
+        "text_sha256": "4e1ae6aa5fbb6d4ab53d4da13a4e20ee68977861be6fd399f32200cf03ca63eb",
         "text_lines": [
           0,
           1,
@@ -13225,7 +13213,7 @@
         "key": "elemental_killing_array",
         "name": "Elemental Killing Array",
         "economy": "passive",
-        "text_sha256": "3822de862ae10a85efda4eee013469138d23a1daccc55ca620989f367a19687c",
+        "text_sha256": "5b439f0503c39e77cbc26708f53fe7630811e9c2acf760506a81304d01c44c6b",
         "text_lines": [
           0,
           1,
@@ -14261,7 +14249,7 @@
     ]
   },
   "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles": {
-    "text_sha256": "dc611580ebf18de6056fb64eeddc9f2b120c2cf2f24c9fc6b5c1eff4ecee0f49",
+    "text_sha256": "89f35c80f9a805fb0a99c72cf0f0b6f08ebcc6817e4d115355c5c7667356abdb",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -14280,7 +14268,7 @@
         "key": "nine_beast_sovereign_course",
         "name": "Nine-Beast Sovereign Course",
         "economy": "passive",
-        "text_sha256": "c7abcc06a3fdf7ee49f43aef663d873ab263f9c5fd85a874780051b269c634a0",
+        "text_sha256": "41909579987092bb5ab9571cc4a1dbc5f6d252c86ea7abed35b36e0f9f979105",
         "text_lines": [
           0,
           1,
@@ -14635,7 +14623,7 @@
     ]
   },
   "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field": {
-    "text_sha256": "db66209b70206ad3247cc6e353a42e8d057f47d8ebd29275b02a1b78ae8d935e",
+    "text_sha256": "c77b014e10033e7fc3a9c9b65090f4ac02388388b7284beb1f1e35cceb951f4d",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -14663,7 +14651,7 @@
         "key": "true_tempering_command",
         "name": "True Tempering Command",
         "economy": "passive",
-        "text_sha256": "4e6e1c3063e5ce2337476dac67977942977bc94146fb7546a1740ad3627fadb2",
+        "text_sha256": "ec2f44b10b6cfc34b3defeae553d91fcfeef7de7c63223aecbc6d8d77e70f749",
         "text_lines": [
           0,
           1,
@@ -14953,14 +14941,22 @@
     "reviewed_on": "2026-12-16",
     "abilities": [
       {
-        "key": "ink_domain",
-        "name": "Ink Domain",
+        "key": "allies",
+        "name": "Allies",
         "economy": "action",
-        "text_sha256": "308619320e15974fee687dfda834559357fd8edb324d8bf52b37b0ad83a9157a",
+        "text_sha256": "6dec8eb27d4a4c322c112038eeab4f857ca4dbd3f55500744865f36795f4ee2b",
         "text_lines": [
           0,
-          1,
-          2,
+          2
+        ]
+      },
+      {
+        "key": "enemies",
+        "name": "Enemies",
+        "economy": "action",
+        "text_sha256": "aaf85b2f40f68d5e870c9685dcb921ce58fb2f9e65d33cb353aa5acb63abf9e2",
+        "text_lines": [
+          0,
           3
         ]
       },
@@ -14978,7 +14974,7 @@
     ]
   },
   "tianxia.talent.ink.marks_corrections": {
-    "text_sha256": "4b84005f1a40fa96f11c4241aacc91e4bf19ff3cdcbcd5d0ae09903718e65a87",
+    "text_sha256": "b2371607af4c95810cdd5605d6a946fa48d393dc865f8cb1dd6a325223cfe947",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -15006,7 +15002,7 @@
         "key": "wet_ink_warning",
         "name": "Wet Ink Warning",
         "economy": "passive",
-        "text_sha256": "219ec8ef450bc84b78b0918cabb5ca926aaada94eb6e9de84e3c8a5d31fb547b",
+        "text_sha256": "64c7d16aa3b1af147a78ee8973ef4ff10b8082c00ad6f97161fb4e464ee4af4c",
         "text_lines": [
           0,
           3
@@ -15025,7 +15021,7 @@
     ]
   },
   "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall": {
-    "text_sha256": "dbfd8dec429d06bfc142942cf06abdfba12a0b259e280be71c63f7d600819267",
+    "text_sha256": "5ff2f837499fb8522f28da9c89750c574440d6b38a572f2d4f61569fdd417546",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -15055,7 +15051,7 @@
         "key": "scripture_wall",
         "name": "Scripture Wall",
         "economy": "action",
-        "text_sha256": "c46d0a6bab3a1bea15a4e12f419350cfba2eb1e6d384fde9e0e824a1e9f6cd0d",
+        "text_sha256": "96ff9f421614ba48a2d916bd39f0dadf8aee7193350adf977aaeb5c64955aac3",
         "text_lines": [
           0,
           1,
@@ -15183,7 +15179,7 @@
     ]
   },
   "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures": {
-    "text_sha256": "ba52776d4296240e8832b211adc7ef5d81a4548f81d26a46454fb78f725178a9",
+    "text_sha256": "6dbcd8df1893dae86398dc709cbbee0ae64eb005e486f25d60c162b153434af2",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -15191,7 +15187,7 @@
         "key": "world_as_canvas",
         "name": "World as Canvas",
         "economy": "action",
-        "text_sha256": "bfcdfd1ad33bcefec00ae650d8347d80389d0ce773970d5d8768b5f76c7d7a63",
+        "text_sha256": "42f51a45c1501ae64769124e14295e127e1230154dd59690d435a49763537d4a",
         "text_lines": [
           0,
           1,
@@ -15213,7 +15209,7 @@
         "key": "ten_thousand_illustrated_soldiers",
         "name": "Ten Thousand Illustrated Soldiers",
         "economy": "ritual",
-        "text_sha256": "5654d6442dc933883a03f71efad82db5563f6ace8c692ace792fea3e99037fbf",
+        "text_sha256": "767d3a492f3d726faaabb8e135d9ca01b9d1399e8535dcb1d1b747e32b1da077",
         "text_lines": [
           0,
           4
@@ -15838,7 +15834,7 @@
     ]
   },
   "tianxia.talent.karma.grace_exchange_oathcraft": {
-    "text_sha256": "6813949182163cf1fc9130a0fc68ee4abacee8951787361e568548d188ef96f3",
+    "text_sha256": "cb88e6f8909570efcb62a5851a60cc441bca21e90cb9018f5f2778432a02b815",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -15857,7 +15853,7 @@
         "key": "grace_shelters_the_innocent",
         "name": "Grace Shelters the Innocent",
         "economy": "reaction",
-        "text_sha256": "261c0e1560fa78fced8c0f22a9ec89de402d3ad8761479baf6b7559f6c892572",
+        "text_sha256": "b3d4e6ed0ec96c09018fe2d1fbd85e73c2dc66a3f396222343e4dc8e7b6e3cfc",
         "text_lines": [
           0,
           1,
@@ -16325,7 +16321,7 @@
     ]
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques": {
-    "text_sha256": "a19653d94dfd9075488ac9490bb73f5dbb136cdc4ecb9729464e6f89597f19b2",
+    "text_sha256": "391a68212fe2a8461caddff182580b0a894fb492a07928825777d468c81d11f7",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -16397,8 +16393,8 @@
       {
         "key": "spirit_circuit_shock",
         "name": "Spirit-Circuit Shock",
-        "economy": "action",
-        "text_sha256": "8844996230f1b41b81f3236976c589b4430249b045359e0936377e7df6f59cf4",
+        "economy": "passive",
+        "text_sha256": "59a70659d61de3f21f0e2a811cc6c620857f939b58027aec68ca7afb417d770c",
         "text_lines": [
           0,
           1,
@@ -16677,7 +16673,7 @@
     ]
   },
   "tianxia.talent.magma.core_volcanic_cataclysms": {
-    "text_sha256": "fc9423f7466437992fd7eafffc3801cc52c38da00d5add9a7692c8672d022653",
+    "text_sha256": "e18ad89e145ebe6f54caa3dfca8e1edc09997ec006b477f8318311687a340a8f",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -16707,7 +16703,7 @@
         "key": "lava_beast",
         "name": "Lava Beast",
         "economy": "action",
-        "text_sha256": "2a74bf2bd7131f912e482af08d3fcb40fa30315214f373d7f1f7e6c94403f474",
+        "text_sha256": "7170d900b2c507cdc82cb96d731ccbbc14dae893821586122ea33336f619c533",
         "text_lines": [
           0,
           1,
@@ -16810,7 +16806,7 @@
     ]
   },
   "tianxia.talent.magma.volcanic_control_siege_arts": {
-    "text_sha256": "b0f20b791e1606e10f638441832ff2bfe96b7a7b03731f78848f11580c14b693",
+    "text_sha256": "f95a78a3d8750ec52195a63eb700c3abb6a7c93e5e21bf275ea36b44370e2404",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -16818,7 +16814,7 @@
         "key": "lava_wall",
         "name": "Lava Wall",
         "economy": "action",
-        "text_sha256": "a4544235f634b503afcf7ceba0a5eca1c9b9a3873c79749a774573a3d89fd9fb",
+        "text_sha256": "c83fbdb7b4a37a2ceb9592f4d50e9c8b59a806df3f987dc61851b49621e09c0d",
         "text_lines": [
           0,
           1,
@@ -16873,7 +16869,7 @@
         "key": "blackglass_rampart",
         "name": "Blackglass Rampart",
         "economy": "action",
-        "text_sha256": "1be093e8ed733cb56ad6439c1a46b4a2f9eb3e5d30308cf0f808b0219fad8925",
+        "text_sha256": "373001efbb06a92f9bfff80e27c0b73eb36ec054d577f71d64035f3fc1febd69",
         "text_lines": [
           0,
           1,
@@ -17202,7 +17198,7 @@
     ]
   },
   "tianxia.talent.monkey_style.trickster_reversals_stances": {
-    "text_sha256": "388d1f1b558b2d52d1b119b3b85ff78cff3a55d5a97028cf05506a6900f3f935",
+    "text_sha256": "22b0d139bf766cbffb8080e92f67a1b0034651f90ec1b320dcaabba7b734bd66",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -17242,7 +17238,7 @@
         "key": "mirror_monkey_technique",
         "name": "Mirror-Monkey Technique",
         "economy": "action",
-        "text_sha256": "dec08f932c32e61175f53176cca6c2859ae931ca1bb26bea38f5ed9863524963",
+        "text_sha256": "4fff8c6e110d92cccced9076498d747419697b598c8f3e4218e966e225fb5572",
         "text_lines": [
           0,
           1,
@@ -17252,7 +17248,7 @@
     ]
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies": {
-    "text_sha256": "97c315cbe652dcdd34f51564ef3f4821ff9d88538a58e3c6212a014298a53461",
+    "text_sha256": "67c0340b6226f211a1f02b7c4f8be1a2d7c392ecc37cf3b79153957f15ca6829",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -17314,7 +17310,7 @@
         "key": "echo_performer",
         "name": "Echo Performer",
         "economy": "bonus_action",
-        "text_sha256": "dc87486542e9ad1ec47dfc97618393e0b704feaead6dddb5ce4f78201d248835",
+        "text_sha256": "7eb36d5dd7e06482030953c96d0796e46111a804cc969761524a24074a3e5818",
         "text_lines": [
           0,
           1,
@@ -17607,7 +17603,7 @@
     ]
   },
   "tianxia.talent.poison.delayed_lingering_venom_body_arts": {
-    "text_sha256": "f84207f1b52f74ec5807913ac0ac38ca8f20893943f2fc0108c0ad0ce5fb7e80",
+    "text_sha256": "20ed392a73abfc168340d73fc84f4ad04ff6d89a631e7e8b425bb8942bb8677e",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -17636,7 +17632,7 @@
         "key": "lingering_meridian_venom",
         "name": "Lingering Meridian Venom",
         "economy": "special",
-        "text_sha256": "565a185a7595d1e9d43035c27639a60aa2258afbafa31555b28b0fde1f86ec45",
+        "text_sha256": "8b763d9d35b3ecb8df8c69afd6fb07ce702fca9f788eac2f1517c0842cacbfef",
         "text_lines": [
           0,
           1,
@@ -17677,7 +17673,7 @@
     ]
   },
   "tianxia.talent.poison.sovereign_venom_arts": {
-    "text_sha256": "2069f149f364efe99708142062d1f5d302a0b022c9ef3fffcca96e78e12840b3",
+    "text_sha256": "ac2133cc56f5420c8a948264af009d95f578b11e8d0943f6f99f2801e39ba22a",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -17716,7 +17712,7 @@
         "key": "thousand_day_dao_venom",
         "name": "Thousand-Day Dao Venom",
         "economy": "passive",
-        "text_sha256": "a109b429f11c0cb926d1b40dfe7250d780f0dddef872836f6f9128836a07fac4",
+        "text_sha256": "b0fb8db0c29f6c5a29bffce385474e7591c959082fd537a2fd26e1a40c55a6b6",
         "text_lines": [
           0,
           5
@@ -18494,7 +18490,7 @@
     ]
   },
   "tianxia.talent.puppetry.sovereign_marionette_arts": {
-    "text_sha256": "af5681828f78a25f7544a51e01585714aaee3732990a6b3b236f6dbf3e8138c9",
+    "text_sha256": "edd036996697ecbcb8720c9e193c3b7cd0434d5c355d5eb580ecdb083b1a7cd5",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -18533,7 +18529,7 @@
         "key": "forbidden_corpse_puppet_method",
         "name": "Forbidden Corpse-Puppet Method",
         "economy": "passive",
-        "text_sha256": "b265c2243962208ab2bbd9324d912098a417cd93aa700f24858bb3df73a11ca6",
+        "text_sha256": "8552a088c664558fc8553f0938bfdceb3ef64492987270c5cb16f6277b99957c",
         "text_lines": [
           0,
           1,
@@ -19306,7 +19302,7 @@
     ]
   },
   "tianxia.talent.sand.core_dune_glass_arts": {
-    "text_sha256": "85f3364ef37f08caed2cb2b05abb4d91159a551b56ac6731227d651ff4f7d6be",
+    "text_sha256": "7f55a27c7a0919e7d917d6261252e0215634dc1a8f5249c670d45ae9b818a45c",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -19336,7 +19332,7 @@
         "key": "erosion_scripture",
         "name": "Erosion Scripture",
         "economy": "action",
-        "text_sha256": "27b269601a4014dd330a75f4310edc0cffcbae749ea31026213fa7272ab2e136",
+        "text_sha256": "1a0fbe4329fbc1b22682e58a78350e1c2d1f1d0fdaa6012813a5fc15da45ef68",
         "text_lines": [
           0,
           1,
@@ -19911,7 +19907,7 @@
     ]
   },
   "tianxia.talent.sect_stewardship.hall_access_audits_arbitration": {
-    "text_sha256": "b16840268e3b14d4bd5ca513b714e8b883d909752a2caeaf69c2baf8e6cb75c9",
+    "text_sha256": "49d35936d95047aa187ca3079e9e4813dd674c7c5c1807addad7ef252efdd2ab",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -19940,7 +19936,7 @@
         "key": "mission_team_organizer",
         "name": "Mission Team Organizer",
         "economy": "passive",
-        "text_sha256": "288792d851add05f03ba7d122353794f35d2146319f2da23e44356d3b0f73b3f",
+        "text_sha256": "3a4a2e0de3de3eb105960da4590489db8b220f0d649bd134c499b0bae8b34dc3",
         "text_lines": [
           0,
           4
@@ -21053,7 +21049,7 @@
     ]
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence": {
-    "text_sha256": "f46fad697a1f798e909ee667b0eb3359f934081260b8e2d781ef9e274fa62f53",
+    "text_sha256": "de76ccf86e31d1fee2ef07d8e79f155cdc679cf3a44a32cb0d02d0d6e9a8e013",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -21116,7 +21112,7 @@
         "key": "resonance_mirror",
         "name": "Resonance Mirror",
         "economy": "reaction",
-        "text_sha256": "b48e67c1fa9aadd4c250bb12e444793e8a6451e5152abd018d9b44943074ea64",
+        "text_sha256": "309d20e98fa71542156a0f10efafe51650aea8419dda986b4c87cda01bd8e353",
         "text_lines": [
           0,
           7
@@ -22222,7 +22218,7 @@
     ]
   },
   "tianxia.talent.stars.sovereign_celestial_arts": {
-    "text_sha256": "c37878d321df59d93d18af0691e7d5e8ec2b9afd314e8f0b3a5b5916f51c8a16",
+    "text_sha256": "61a1e1e910a99fed825b2909477e445c745b7932c3d12f1acd9d25a1b367d211",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -22241,7 +22237,7 @@
         "key": "heaven_falling_star",
         "name": "Heaven-Falling Star",
         "economy": "action",
-        "text_sha256": "312e41bdf5d445003981fc49d0e05ec2db5eaca689093acbfc65f174145b98d8",
+        "text_sha256": "0bef49ded5d19d665ebf3201486cf386c7d78682952887ad9bbfda8220b571c1",
         "text_lines": [
           0,
           1,
@@ -22282,7 +22278,7 @@
     ]
   },
   "tianxia.talent.stars.star_palace_seed_realm_feature_cl_10_court_of_the_celestial_compass_domain": {
-    "text_sha256": "e0581cb136d419e4dea1fef1834d4fc72f0241c5149feaf2e44220780517f83d",
+    "text_sha256": "2e981fb83af3e30ce7a1263dfc237c60b9e3f94b442d8fa8c2a5e3faa0fa7001",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -22290,7 +22286,7 @@
         "key": "court_of_the_celestial_compass",
         "name": "Court of the Celestial Compass",
         "economy": "action",
-        "text_sha256": "a52f2ef7bfec60eb2b6100b007e7f2bd2f5fc67893a423e55a31d8d3a46f70f6",
+        "text_sha256": "cb63a8873167d82abc92d2fb767d043a89385e2325754e041ca157b6b80684aa",
         "text_lines": [
           0,
           1,
@@ -22491,7 +22487,7 @@
     ]
   },
   "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae": {
-    "text_sha256": "0bfd01773c21cd75d3aab219047615c00511f0095353764307c8ea746b6dec28",
+    "text_sha256": "25c35fb0b2152160c5bcb5dd06e06e644d32d399372cf5c4331e392335462384",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -22584,7 +22580,7 @@
         "key": "talisman_array",
         "name": "Talisman Array",
         "economy": "bonus_action",
-        "text_sha256": "c4640967fa779524dec2d4c2f106a1c9a97cc9f3c69ed48952da88731d42f5a4",
+        "text_sha256": "c427d6e9bc8c1c0178e1e134393e445e3ffb7041a219863f0fb0c613300293a8",
         "text_lines": [
           0,
           10
@@ -22690,7 +22686,7 @@
     ]
   },
   "tianxia.talent.talismans.talisman_god_body_heavenly_seals": {
-    "text_sha256": "5cc47351e3a617ec4e30ecea06f97f3d8632d669984c3edd50c0c439096064be",
+    "text_sha256": "00ea5971693079b7d0ee1457c24079b40a86b88e3275e4eaee01ce29e34f859e",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -22719,7 +22715,7 @@
         "key": "talisman_reflection",
         "name": "Talisman Reflection",
         "economy": "reaction",
-        "text_sha256": "c05f4c5b0a63407b5b5f77c30c3c8930c6b4c2e82f02e472cae623afb4774bb8",
+        "text_sha256": "d305271573daab05f6bd43c5d6ae213523f7cf4a9be875e0d9c5cf02c9ab454b",
         "text_lines": [
           0,
           1,
@@ -22760,7 +22756,7 @@
     ]
   },
   "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade": {
-    "text_sha256": "bd7ec6cd3d889677c97ac742acccd3790aed34c8a7615b2db39ff79a19260ea5",
+    "text_sha256": "521e83136f6200021378d5089b6281418175ac6383aa02a36e6fa63418bf04d4",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -22779,7 +22775,7 @@
         "key": "talisman_bomb",
         "name": "Talisman Bomb",
         "economy": "action",
-        "text_sha256": "1f4106824d4c1f52601db2ce5a64f9e6b7b5a20e3a1dce7fb825272675db8186",
+        "text_sha256": "9d438c51826b041c8b7fe24152a5cbd76b54a7a8d459c5e6cdbdc581727f6ad5",
         "text_lines": [
           0,
           1,
@@ -23757,7 +23753,7 @@
     ]
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms": {
-    "text_sha256": "889872af908e30f0f203754cca33e3f0671777ed6957901aca8613d17bab4a61",
+    "text_sha256": "72928de637b12486334a7678b5d4b2d9d9db729f7438d82141107a14e7f89a02",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -23818,7 +23814,7 @@
         "key": "loom_of_the_narrow_gate",
         "name": "Loom of the Narrow Gate",
         "economy": "action",
-        "text_sha256": "1336f33c74c6b9ed26b3bc0f683aba66572cb367cf11895e6612908f6022b91e",
+        "text_sha256": "985e622b0967994bad346b9b73afcd5c6d1c113f5843cfbc4afd87ec87c49335",
         "text_lines": [
           0,
           1,
@@ -23868,7 +23864,7 @@
     ]
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs": {
-    "text_sha256": "60a0990876dd1835b9d20270b59da337ae2162958031ac69435dff9da68d90a6",
+    "text_sha256": "d61ae4e8f6937f54832bf25589ca025caf4a13cecb3021de3606a1c5d93b89b6",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -23920,7 +23916,7 @@
         "key": "silk_web_field",
         "name": "Silk Web Field",
         "economy": "action",
-        "text_sha256": "d88a6842938c82b67abc902a144525a14f3f6426b12b718db6d786e32200a725",
+        "text_sha256": "68c41b7342083e7a7c430c879c448fdb2e03640f55e851fae47fc7dfacae9f10",
         "text_lines": [
           0,
           1,
@@ -23964,7 +23960,7 @@
         "key": "binding_sleeve_method",
         "name": "Binding Sleeve Method",
         "economy": "passive",
-        "text_sha256": "0bf65f755865dc26807eacc1dcafb55e26d3e66094f413f4ab9d1511abd2def7",
+        "text_sha256": "6ea78c984237751a9e164f3a6ca105a0f63b0fe073c1e68cf236ac135815f3af",
         "text_lines": [
           10
         ]
@@ -23991,7 +23987,7 @@
     ]
   },
   "tianxia.talent.thread.sovereign_thread_arts": {
-    "text_sha256": "58bcdab2ade8213f73e5e41ceb8e48fb67e1e942b1779fc8e9612315ad6668b1",
+    "text_sha256": "c12eda834313b912c082c9c0dd2d02c7d5a87ce0aea03034aeeea1226f0f5d9b",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -24041,7 +24037,7 @@
         "key": "heaven_net_casting",
         "name": "Heaven-Net Casting",
         "economy": "action",
-        "text_sha256": "67cc61352f92a00e3bc5a2d6fdbe613f7a4ffcf793849784b4b1e9d994c351c4",
+        "text_sha256": "a7d562453d0dfcce16b7cc5fe3d07792f9f8bd6a7c23a1dc87074d4eb92fa01c",
         "text_lines": [
           0,
           1,
@@ -25940,7 +25936,7 @@
     ]
   },
   "tianxia.talent.weather.nascent_weather_mandate_calamity_gates": {
-    "text_sha256": "08411f9c37591b7d03dc9656e952cffe0af044cacbb8da2510fb9474b22c7663",
+    "text_sha256": "d2c631308eba787527c31440d57eeb4fb51b1e4d9df7ef9af19047cdb615a9d4",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -25968,7 +25964,7 @@
         "key": "blizzard_sun_furnace_mandate",
         "name": "Blizzard-Sun Furnace Mandate",
         "economy": "reaction",
-        "text_sha256": "7639f57d966009008187d069a4e9555567d0656667be4c9f617bb78eb1c4871b",
+        "text_sha256": "48ac6d38e9a7fc3f20d39970ffc168634132ba06f6db8bff4f44734edc1149a2",
         "text_lines": [
           0,
           4
@@ -27004,7 +27000,7 @@
     ]
   },
   "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact": {
-    "text_sha256": "19f9add175eeac0b4ef5b521a2b71deea43aee64af5f570177dc684d404034f9",
+    "text_sha256": "b75f4ecf2d90d3920d6866df61ccebedfa486ad345a3ccfa997dc6fd1eaa344e",
     "reviewer": "Ino",
     "reviewed_on": "2026-12-22",
     "abilities": [
@@ -27033,7 +27029,7 @@
         "text_lines": [
           4
         ],
-        "text_sha256": "9af42246ee2f443806ee486ff57cb5b10883d297ebe1ae0f90863557af523dfa"
+        "text_sha256": "ea3c4436935ed9ce16aa2ebbb1b044792a68e56399a6855d78ea0ffbb1fa8cd2"
       },
       {
         "key": "anvil_remembers_the_disciple",
@@ -27661,120 +27657,6 @@
           5
         ],
         "text_sha256": "8ffcce0e82d4a9de9fc8bdabcc12b098fc96a5ed3f2a9af31cdb75f6947575f0"
-      }
-    ]
-  },
-  "tianxia.talent.space.void_between_worlds": {
-    "text_sha256": "6bade3375c49487fd58bb0d1a2d06011d224905414fba78c42875a952c74bdd1",
-    "reviewer": "claude",
-    "reviewed_on": "2026-12-22",
-    "abilities": [
-      {
-        "key": "vanish_between_worlds",
-        "name": "Vanish Between Worlds",
-        "economy": "reaction",
-        "text_lines": [
-          0,
-          1,
-          2,
-          3
-        ],
-        "text_sha256": "f2047dd85f360a1e9755448c5ebed6a32b211b51bc79180b6670650f070cad0e"
-      },
-      {
-        "key": "open_the_void_between_worlds",
-        "name": "Open the Void Between Worlds",
-        "economy": "action",
-        "text_lines": [
-          0,
-          1,
-          2,
-          4
-        ],
-        "text_sha256": "fc1fb43fd204302ad2678ffb7896323581e612df9daeec95d78aa4219625ebaf",
-        "range_ft": 90
-      },
-      {
-        "key": "cast_beyond_the_threshold",
-        "name": "Cast Beyond the Threshold",
-        "economy": "action",
-        "text_lines": [
-          0,
-          1,
-          2,
-          5
-        ],
-        "text_sha256": "8a4039c4bc7e703d685e483a90815e6cb1531aa1e4a0a9cb95da4b4d1628da3a",
-        "range_ft": 60
-      }
-    ]
-  },
-  "tianxia.talent.dreams.dream_mirror_false_awakening": {
-    "text_sha256": "c4d4739389651c26018dbf123baa33e8979267c9c3bcc5508dded8d83a72165a",
-    "reviewer": "claude",
-    "reviewed_on": "2026-12-22",
-    "abilities": [
-      {
-        "key": "dream_mirror",
-        "name": "Dream Mirror",
-        "economy": "reaction",
-        "text_sha256": "b7a1a07dba8ebb27f065552bcd963f43b0eec17a36aa79e252ecb01b4b7acd64",
-        "text_lines": [
-          0,
-          1,
-          2
-        ]
-      },
-      {
-        "key": "false_awakening",
-        "name": "False Awakening",
-        "economy": "reaction",
-        "text_sha256": "97050873cbfe3f7fecb23bd78e31901ad645907f360a85e4c5c799cc4cade6e7",
-        "text_lines": [
-          0,
-          1,
-          3
-        ]
-      }
-    ]
-  },
-  "tianxia.talent.glass.living_pane_sutra_spell_line_crack": {
-    "text_sha256": "01aaff9fdeef81551873df3a8b778e621fdfdec20ee70b229e380fc35c571af2",
-    "reviewer": "claude",
-    "reviewed_on": "2026-12-22",
-    "abilities": [
-      {
-        "key": "living_pane_sutra",
-        "name": "Living Pane Sutra",
-        "economy": "passive",
-        "text_sha256": "de67afb7b0ceaccfb9650870b0505b8043db4982b602310ef57d74ba826caa71",
-        "text_lines": [
-          0,
-          1,
-          2
-        ]
-      },
-      {
-        "key": "critical_cracks",
-        "name": "Living Pane Sutra: Critical Cracks",
-        "economy": "no_action",
-        "text_sha256": "de67afb7b0ceaccfb9650870b0505b8043db4982b602310ef57d74ba826caa71",
-        "text_lines": [
-          0,
-          1,
-          2
-        ]
-      },
-      {
-        "key": "spell_line_crack",
-        "name": "Spell-Line Crack",
-        "economy": "reaction",
-        "text_sha256": "446b35d5b856911bf41cd83fcb6c11067e2d18d1454984b6451b91404db74dc4",
-        "text_lines": [
-          0,
-          1,
-          3
-        ]
       }
     ]
   }

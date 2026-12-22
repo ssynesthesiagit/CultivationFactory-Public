@@ -95,8 +95,7 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:12606",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "model_v2"
           }
          ],
          "on_success": [
@@ -2034,9 +2033,26 @@
    "text_sha256": "501363af46baf7372c1e928908804d174452f5f021375ec67d595a6c0f788578",
    "effects": [
     {
+     "type": "qi_cycle_start",
+     "cast_only": true,
+     "dice": {
+      "count": 5,
+      "sides": 8
+     },
+     "damage_types": [
+      "fire",
+      "slashing"
+     ],
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:121",
+     "origin": "reviewed"
+    },
+    {
      "type": "zone",
      "difficult": false,
      "obscured": false,
+     "profile": {
+      "qi_world_cycle": 1
+     },
      "triggers": [
       {
        "on": [
@@ -2067,8 +2083,7 @@
            "type": "condition",
            "condition": "restrained",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "duration": "until_start_of_next_turn"
           }
          ],
          "on_success": [
@@ -2079,8 +2094,7 @@
            "type": "speed",
            "flat": -10,
            "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "duration": "until_start_of_next_turn"
           }
          ]
         }
@@ -2119,7 +2133,7 @@
    "use_limit": "once_per_scene",
    "target": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.formation_breaking_halberd_cultivator.feature.field_of_the_broken_array": {
    "text_sha256": "6b3a8a752459238453326f2faf62edb4ebb1e3c3518d595f61bee7592ab2da6a",
@@ -2272,8 +2286,7 @@
        "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16032",
-       "origin": "model_v2",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "origin": "model_v2"
       },
       {
        "type": "forced_movement",
@@ -2773,8 +2786,7 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2887",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "model_v2"
           }
          ],
          "on_success": [],
@@ -3581,8 +3593,7 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1038",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "model_v2"
           },
           {
            "type": "forced_movement",
@@ -3612,8 +3623,7 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1038",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "model_v2"
           },
           {
            "type": "half_damage",
@@ -6053,8 +6063,7 @@
        "formula": "none",
        "on": "",
        "origin": "model",
-       "type": "reaction_denied",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "type": "reaction_denied"
       }
      ],
      "on_miss": [],
@@ -6321,8 +6330,7 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6652",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "model_v2"
           },
           {
            "type": "ac_bonus",
@@ -6336,8 +6344,7 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6652",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "model_v2"
           }
          ],
          "on_success": [
@@ -7539,8 +7546,7 @@
        "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6564",
-       "origin": "model_v2",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "origin": "model_v2"
       }
      ],
      "origin": "model_v2"
@@ -7792,8 +7798,7 @@
              "on": "",
              "duration": "until_start_of_next_turn",
              "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:19982",
-             "origin": "model_options",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
+             "origin": "model_options"
             }
            ],
            "on_success": [

@@ -286,7 +286,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 657,
     "end_line": 677,
-    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
+    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
     "text_sha256": "3ad91eedec392371259d542950da55a6f942bce2ce1930f6cf155843b77edb15"
    },
    "activation": {
@@ -341,7 +341,7 @@
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
     "line": 615,
     "end_line": 629,
-    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
+    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
     "text_sha256": "61cdefd64d6e62e0df2ad86d33dfd436ef996f0124bb1f52c737815303471ab7"
    },
    "activation": {
@@ -929,8 +929,7 @@
        "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:4866",
-       "origin": "model_v2",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "origin": "model_v2"
       },
       {
        "type": "damage",
@@ -1110,8 +1109,7 @@
      "formula": "none",
      "on": "",
      "origin": "model",
-     "type": "reaction_denied",
-     "expires_on": "START_OF_TARGET_NEXT_TURN"
+     "type": "reaction_denied"
     },
     {
      "attack_kind": "saber",
@@ -1286,7 +1284,7 @@
      "flat": 1,
      "formula": "none",
      "resource_expires": "end_of_next_turn",
-     "evidence": "Gain 1 Moon-Sea Radiance.",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:346",
      "origin": "reviewed"
     }
    ],
@@ -1378,7 +1376,7 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "until_end_of_your_next_turn",
+    "kind": "until_end_of_next_turn",
     "amount": null,
     "concentration": false
    },
@@ -2005,8 +2003,7 @@
        "applies_to": "attacker",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9270",
-       "origin": "paths-review",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "origin": "paths-review"
       }
      ],
      "on_success": [
@@ -2362,8 +2359,7 @@
       "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1350",
       "on": "against you",
       "origin": "paths-review",
-      "type": "reaction_denied",
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "type": "reaction_denied"
      }
     ],
     "group": "",
@@ -2429,9 +2425,12 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A hostile creature you can perceive succeeds on a saving throw against your visible Foundation-aligned command, seal, talisman, formation, karma, fate, protection, or authority technique."
+    "trigger": "A hostile creature you can perceive within 60 feet succeeds on a saving throw against your visible Foundation-aligned command, seal, talisman, formation, karma, fate, protection, or authority technique."
    },
-   "range": null,
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
    "cost": [
     [
      {

@@ -145,8 +145,11 @@
    "text_sha256": "73006fc2c7cb9d24ca98e2c277ca44ca62ad45d9846ad8a125736f418e72549d",
    "effects": [
     {
+     "type": "rider_choose_area_recipients"
+    },
+    {
      "ability": "str",
-     "applies_to": "enemies_in_area",
+     "applies_to": "creatures_in_area",
      "dc": "technique_save_dc",
      "on_fail": [
       {
@@ -163,58 +166,6 @@
        "on": "",
        "origin": "model_v2",
        "type": "forced_movement"
-      },
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 4,
-        "count_formula": null,
-        "sides": 6,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "force"
-       ],
-       "duration": "instant",
-       "dice_by_cl": [
-        [
-         1,
-         9,
-         4,
-         6
-        ],
-        [
-         10,
-         20,
-         6,
-         6
-        ]
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:72",
-       "origin": "reviewed"
-      },
-      {
-       "type": "save",
-       "applies_to": "target",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "condition",
-         "applies_to": "target",
-         "condition": "prone",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:72",
-         "origin": "reviewed"
-        }
-       ],
-       "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:72",
-       "origin": "reviewed"
       }
      ],
      "on_success": [
@@ -232,14 +183,16 @@
        "on": "",
        "origin": "model_v2",
        "type": "forced_movement"
-      },
-      {
-       "type": "half_damage",
-       "origin": "reviewed"
       }
      ],
      "origin": "model_v2",
+     "recipient_text": "Creatures of your choice inside the area make Strength saving throws.",
      "type": "save"
+    },
+    {
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:71",
+     "type": "gravity_center_prone"
     },
     {
      "ability": "none",
@@ -293,8 +246,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "target": null
   },
   "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#black_star_grip": {
    "text_sha256": "e3574521091f1a80187259c00c5dd215f9430e746434617f3dcbdc111077f0b9",
@@ -322,32 +274,21 @@
        }
       },
       {
-       "type": "ongoing",
-       "condition": "black_star_grip",
+       "type": "damage",
        "applies_to": "target",
-       "duration": "concentration",
-       "rule": {},
-       "turn_start_effects": [
-        {
-         "type": "if_condition",
-         "condition": "grappled",
-         "effects": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "force"
-           ],
-           "dice": {
-            "count": 3,
-            "sides": 8
-           },
-           "formula": "pb"
-          }
-         ]
-        }
+       "flat": 0,
+       "formula": "pb",
+       "damage_types": [
+        "force"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:97"
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:97",
+       "origin": "model_v2",
+       "deferred": true
       }
      ],
      "on_success": [],
@@ -382,7 +323,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#event_horizon_prison": {
    "text_sha256": "8ed34074c6f9c82dfecd837dcde8658bfce1bbb8c87349ea322dd2932e4c769d",
@@ -753,31 +694,6 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "ignore_resistance",
-       "applies_to": "target",
-       "damage_types": [
-        "force"
-       ]
-      },
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "force"
-       ],
-       "dice": {
-        "count": 19,
-        "sides": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127"
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "prone",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127"
-      },
-      {
        "type": "ongoing",
        "condition": "restrained",
        "base_condition": "restrained",
@@ -811,35 +727,28 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127"
       },
       {
-       "type": "speed",
+       "type": "gravity_no_flight",
        "applies_to": "target",
        "duration": "one_minute",
+       "label": "Heaven's Weight: its Fly Speed is 0 while the weight holds, so a creature that cannot Hover falls.",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127",
-       "origin": "reviewed",
-       "movement_mode": "fly",
-       "flat": -999
+       "origin": "reviewed"
       }
      ],
      "on_success": [
       {
-       "type": "half_damage",
-       "applies_to": "target"
+       "type": "gravity_no_flight",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn",
+       "label": "Heaven's Weight: its Fly Speed is 0 until the start of its next turn.",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127",
+       "origin": "reviewed"
       },
       {
        "type": "speed",
        "applies_to": "target",
-       "duration": "until_end_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127",
-       "origin": "reviewed",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN",
-       "movement_mode": "fly",
-       "flat": -999
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "prone",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN",
+       "becomes": 0,
+       "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127"
       }
      ],

@@ -24,7 +24,7 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:110",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:109",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -46,7 +46,7 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:110",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:109",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -67,7 +67,7 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:110",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:109",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -101,7 +101,7 @@
    "cost": [
     [
      {
-      "amount": 9,
+      "amount": 10,
       "amount_formula": null,
       "resource": "cp"
      }

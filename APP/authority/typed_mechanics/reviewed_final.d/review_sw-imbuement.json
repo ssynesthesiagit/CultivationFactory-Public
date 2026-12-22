@@ -75,6 +75,12 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:83",
      "origin": "model_v2"
+    },
+    {
+     "type": "mandate_load",
+     "temp_hp": "key",
+     "radius_ft": 30,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:83"
     }
    ],
    "options": null,
@@ -109,8 +115,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "4538fa40b75fbfd8102ec28c6618a0e67c899934632f78d64a871f85ea3f55cb",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "4538fa40b75fbfd8102ec28c6618a0e67c899934632f78d64a871f85ea3f55cb"
   },
   "tianxia.talent.imbuement.reverse_the_weight_of_heaven_unmake_the_king_s_armor_grand_awakening#reverse_the_weight_of_heaven": {
    "effects": [
@@ -156,8 +161,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "e3adde33912ac3b2c4eda4e70c45c09d19f430eea43ed84c32cea4a5f233bd43",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "e3adde33912ac3b2c4eda4e70c45c09d19f430eea43ed84c32cea4a5f233bd43"
   },
   "tianxia.talent.imbuement.reverse_the_weight_of_heaven_unmake_the_king_s_armor_grand_awakening#unmake_the_king_s_armor": {
    "effects": [
@@ -209,8 +213,7 @@
    "target": {
     "text": "One creature wearing, wielding, or carrying imbued, magical, spiritual, or artifact-like equipment"
    },
-   "text_sha256": "990a725bb4c61107688327bb9709e8a39ce1faaf05b5c0fb99b217bfbf269ae5",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "990a725bb4c61107688327bb9709e8a39ce1faaf05b5c0fb99b217bfbf269ae5"
   },
   "tianxia.talent.imbuement.sovereign_of_the_true_name_of_things_sovereign_realm_evolution_form": {
    "effects": [],
@@ -505,82 +508,67 @@
    "target": null,
    "text_sha256": "744c90d1a34ffc2d37c3a0d5c7cfb7e412cbde966313028100be0ad71e75f494"
   },
-  "tianxia.talent.ink.ink_domain#ink_domain": {
+  "tianxia.talent.ink.ink_domain": {
    "effects": [
     {
-     "type": "zone",
+     "roll_target": {
+      "kind": null,
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "disadvantage",
      "applies_to": "enemies_in_area",
-     "distance_ft": 30,
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "checks made to detect illusions, traps, and Ink Marks inside the Domain",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:85",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": null,
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "advantage",
+     "applies_to": "ally",
+     "flat": 2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "checks made to escape Grappled or Restrained",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:85",
+     "origin": "model",
+     "deferred": true
+    },
+    {
+     "type": "state",
+     "name": "ink_domain",
+     "applies_to": "self",
      "duration": "concentration",
-     "follows_owner": true,
-     "difficult": "hostile",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:88",
-     "origin": "reviewed",
-     "triggers": [
+     "range_for": {
+      "INK_BASE_PRESS_MARK": 30
+     },
+     "free_use": [
       {
-       "on": [
-        "start"
+       "of": [
+        "Press Mark"
        ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "dex",
-         "dc": "technique_save_dc",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:88",
-         "origin": "reviewed",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 3,
-            "sides": 8
-           },
-           "damage_types": [
-            "slashing",
-            "psychic"
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:88",
-           "origin": "reviewed"
-          },
-          {
-           "type": "mark",
-           "mark": "Ink Mark",
-           "applies_to": "target",
-           "duration": {
-            "kind": "hours",
-            "amount": 1
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:88",
-           "origin": "reviewed"
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:88",
-           "origin": "reviewed"
-          }
-         ]
-        }
-       ]
+       "once": "turn"
       }
      ],
-     "inside": [
-      {
-       "id": "ink_domain_hide",
-       "name": "Ink Domain",
-       "who": "ally",
-       "rule": {
-        "hide_in_light_obscurement": true
-       },
-       "reading": "Allies inside may Hide while Lightly Obscured.",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:87"
-      }
-     ]
+     "label": "Ink Domain: one free Press Mark each turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:85"
     }
    ],
    "options": null,
@@ -614,9 +602,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "308619320e15974fee687dfda834559357fd8edb324d8bf52b37b0ad83a9157a",
-   "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "e6f2284b77eaa8e41a0e14882b24da63f571cffb612ec0e5c49d413ee81141c1",
+   "min_cl": 10
   },
   "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#ink_doppelganger": {
    "effects": [],
@@ -699,7 +686,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "c46d0a6bab3a1bea15a4e12f419350cfba2eb1e6d384fde9e0e824a1e9f6cd0d"
+   "text_sha256": "96ff9f421614ba48a2d916bd39f0dadf8aee7193350adf977aaeb5c64955aac3"
   },
   "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes#thousand_brushstrokes": {
    "effects": [
@@ -984,10 +971,25 @@
    },
    "text_sha256": "60e873d80b5454e3b05717b7e51be32771808588990d05dd2250cb6a44da4f84",
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_IRON_FIST_BREATH_EXTENDED_STRIKE": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 30,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:85",
+     "origin": "model"
+    }
+   ],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1001,24 +1003,13 @@
     "limit": "none",
     "group": "",
     "precondition": "",
+    "martial_focus": true,
     "add_range_ft": 25,
-    "effects": [],
-    "add_range_ft_by_cl": [
-     [
-      1,
-      9,
-      25
-     ],
-     [
-      10,
-      20,
-      55
-     ]
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
-    "trigger": null,
+    "trigger": "While holding Martial Focus",
     "requirement": null,
     "source": "model_v2"
    },
@@ -1042,7 +1033,7 @@
      "dc": "technique_save_dc",
      "on_fail": [],
      "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:123",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:119",
      "origin": "parser"
     },
     {
@@ -1051,7 +1042,7 @@
      "dc": "technique_save_dc",
      "on_fail": [],
      "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:123",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:119",
      "origin": "parser"
     }
    ],
@@ -1085,7 +1076,7 @@
         "distance_ft": 0,
         "on": "",
         "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:123",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:119",
         "origin": "model_v2",
         "on_fail": [
          {
@@ -1096,14 +1087,14 @@
           "choose_instance": true,
           "on_success": "suppress",
           "until": "holder",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:123",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:119",
           "origin": "model_v2"
          }
         ],
         "on_success": []
        }
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:123",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:119",
       "origin": "structure"
      }
     ]
@@ -1270,7 +1261,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:145",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:141",
        "origin": "model_v2"
       },
       {
@@ -1289,7 +1280,7 @@
          "distance_ft": 30,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:145",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:141",
          "origin": "model"
         }
        ],
@@ -1340,10 +1331,10 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 73,
-    "end_line": 73,
-    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
-    "text_sha256": "6f70c0a6398a4f5b8ca686543f3c7d2b1c383a5f339bddddaa971a9b6b9c7d87"
+    "line": 70,
+    "end_line": 70,
+    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "text_sha256": "cbd68b1c740a99bab64c06290041b96184bbf051ae93512b6a1ba89f55066dd2"
    },
    "activation": {
     "economy": "bonus_action",
@@ -1391,51 +1382,33 @@
      "distance_ft": 0,
      "on": "Strength and Dexterity saving throws against effects that would move you or knock you Prone",
      "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:73",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:70",
      "origin": "model_v2"
     },
     {
-     "type": "state",
-     "name": "rooting_stance",
-     "label": "Rooting Stance",
-     "effect_kind": "stance",
-     "applies_to": "self",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:73"
+     "type": "iron_rooting",
+     "reduction": 5,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:70"
     },
     {
-     "type": "condition",
-     "condition": "deep_root",
-     "applies_to": "self",
-     "duration": "until_start_of_next_turn",
-     "condition_data": {
-      "passive_traits": [
+     "type": "paid_option",
+     "talent": "tianxia.talent.iron_fist.rooting_stance_bonus_action_0_cp_until_start_of_next_turn",
+     "name": "Rooting Stance focus",
+     "ways": [
+      [
        {
-        "kind": "forced_movement_reduction",
-        "distance_ft": 5
+        "resource_id": "resource:core.martial_focus",
+        "amount": 1
        }
-      ],
-      "label": "Rooting Stance"
-     },
-     "max_cl": 9,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:73"
-    },
-    {
-     "type": "condition",
-     "condition": "deep_root",
-     "applies_to": "self",
-     "duration": "until_start_of_next_turn",
-     "condition_data": {
-      "passive_traits": [
-       {
-        "kind": "forced_movement_reduction",
-        "distance_ft": 10
-       }
-      ],
-      "label": "Rooting Stance"
-     },
-     "min_cl": 10,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:73"
+      ]
+     ],
+     "effects": [
+      {
+       "type": "iron_rooting",
+       "reduction": 10,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:70"
+      }
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -1444,8 +1417,8 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "text_sha256": "6f70c0a6398a4f5b8ca686543f3c7d2b1c383a5f339bddddaa971a9b6b9c7d87",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "cbd68b1c740a99bab64c06290041b96184bbf051ae93512b6a1ba89f55066dd2",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.sky_shattering_axe_kick_form_prereq_axe_kick_descent_action_expend_focus": {
    "effects": [
@@ -1454,7 +1427,7 @@
      "count": 1,
      "on_hit": [
       {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:119",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:115",
        "type": "damage",
        "weapon_damage": true
       },
@@ -1475,7 +1448,7 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:119",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:115",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -1491,7 +1464,7 @@
          "applies_to": "target",
          "condition": "prone",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:119",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:115",
          "type": "condition"
         },
         {
@@ -1499,7 +1472,7 @@
          "duration": {
           "kind": "until_end_of_your_next_turn"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:119",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:115",
          "mark": "Opened",
          "type": "mark"
         }
@@ -1575,7 +1548,7 @@
         "force"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:108"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105"
       },
       {
        "type": "forced_movement",
@@ -1583,7 +1556,7 @@
        "direction": "away",
        "distance_ft": 10,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:108"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105"
       },
       {
        "type": "mark",
@@ -1592,14 +1565,14 @@
        "duration": {
         "kind": "until_end_of_your_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:108"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105"
       }
      ],
      "on_success": [
       {
        "type": "half_damage",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:108"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105"
       }
      ]
     }
@@ -2003,7 +1976,7 @@
      },
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:142",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:138",
      "flat": 0,
      "formula": "none",
      "on": "",
@@ -2046,7 +2019,7 @@
       "distance_ft": 0,
       "on": "",
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:142",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:138",
       "origin": "model_v2"
      }
     ]
@@ -2069,79 +2042,6 @@
    },
    "target": null,
    "text_sha256": "2e27d722f464cca41060b7ee6f29c74a02dc910b78e5cc06d2fa9ab62951bab5"
-  },
-  "tianxia.talent.iron_fist.stance_of_the_rooted_bell_guard_prereq_rooting_stance_cl_10_passive": {
-   "text_sha256": "6c0e89a1146ce35f0e07d6d3a22bf84865e8f62b8632928e9bfc2cfddf09e198",
-   "effects": [
-    {
-     "type": "if_state",
-     "names": [
-      "rooting_stance"
-     ],
-     "effects": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "thunder"
-       ],
-       "formula": "pb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:117"
-      },
-      {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "flat": 10,
-         "distance_ft": 10,
-         "direction": "away",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:117"
-        }
-       ],
-       "on_success": [],
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:117"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:117"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "passive",
-    "trigger": "A melee attack misses you while Rooting Stance holds",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger_events": [
-     {
-      "kind": "missed",
-      "melee_only": true
-     }
-    ],
-    "trigger_qualifiers": {
-     "once": "round"
-    }
-   },
-   "range": {
-    "kind": "self"
-   },
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "free": true,
-   "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

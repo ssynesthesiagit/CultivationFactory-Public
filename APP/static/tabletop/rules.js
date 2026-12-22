@@ -1,7 +1,7 @@
 // Shared, read-only rule presentation for action help and the sheet library.
 // All content becomes text nodes; printed rules never become executable HTML.
 import {layoutText} from "./presentation.js?v=mmx104r2";
-import {RESOURCE_RULES} from "./newcomer-data.js?v=olddata1";
+import {RESOURCE_RULES} from "./newcomer-data.js?v=mfocustip1";
 import {variantActionLabel} from "./attack-groups.js?v=variants1";
 
 // The server's read-only history projection owns evidence-to-player wording.

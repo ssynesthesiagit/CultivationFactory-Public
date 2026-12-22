@@ -6,7 +6,13 @@
   "tianxia.talent.equipment.proficiencies_mobility#sleep_in_armor": {
    "status": "outside"
   },
+  "tianxia.talent.equipment.underplate_channels": {
+   "status": "build"
+  },
   "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness": {
+   "status": "table"
+  },
+  "tianxia.talent.equipment.armor_answers_the_soul": {
    "status": "table"
   },
   "tianxia.talent.equipment.proficiencies_mobility#proficiencies": {

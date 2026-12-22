@@ -28,7 +28,7 @@ def test_ai_wrong_place_affects_enemies_and_excludes_allies_in_range(tmp_path):
     assert not engine.state.actors[S.ALLY].conditions
     assert not engine.state.actors[S.THIEF].conditions
     # Both fail, and the AI's choice for a failed save is the held item, which the GM settles.
-    held = [e for e in engine.events if e.event_type == 'GM_RIDER' and 'everything_in_the_wrong_place' in e.source_definition_id]
+    held = [e for e in engine.events if e.event_type == 'GM_RIDER' and e.payload.get('rider') == 'scoundrel_area_object']
     assert len(held) == 2
     assert engine.state.model_dump(mode='json') == cold(combat, mid).state.model_dump(mode='json')
 

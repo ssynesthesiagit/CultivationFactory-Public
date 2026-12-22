@@ -144,7 +144,7 @@ def test_talisman_wall_maple_shrine_copy_commit_reload_and_fog(tmp_path):
     from combat.gate5_service import CombatService
     from combat.tabletop_service import TabletopService
     from tests.test_save_reload_equivalence import _install_factory
-    ids, bundles = _install_factory(tmp_path, 'portable-wall', ['tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#scripture_wall'], 'Qi')
+    ids, bundles = _install_factory(tmp_path, 'portable-wall', ['tianxia.talent.magma.volcanic_control_siege_arts#lava_wall'], 'Qi')
     arena = to_battlefield(normalize_map({'width_squares':12,'height_squares':12}))
     combat = CombatService(APP,tmp_path)
     mid = combat._finish_factory_match(bundles, ids, {ids[0]:'team:a',ids[1]:'team:b'},
@@ -159,13 +159,13 @@ def test_talisman_wall_maple_shrine_copy_commit_reload_and_fog(tmp_path):
             break
         assert table.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],state['last_sequence'])['status']=='COMMITTED'
     engine = combat._load_session(mid).engine
-    candidate = next(c for c in engine.legal_candidates() if c.display_name.startswith('Scripture Wall')
+    candidate = next(c for c in engine.legal_candidates() if c.display_name.startswith('Lava Wall')
                      and c.destination == Position(x=4,y=6))
     state = table.state(mid)
     assert table.act(mid,candidate.candidate_id,candidate.decision_id,candidate.state_version,state['last_sequence'])['status']=='COMMITTED'
     initial = table.state(mid,fog=True)
-    wall = next(row for row in initial['fog_geometry']['lines'] if row['name']=='Scripture Wall')
-    assert len(wall['cells']) == 4
+    wall = next(row for row in initial['fog_geometry']['lines'] if row['name']=='Lava Wall')
+    assert len(wall['cells']) == 8
     assert wall['segments'] == source(wall['cells'],'BLOCKED')['segments']
     result = node("""
 import {readFileSync} from 'node:fs';
@@ -179,8 +179,8 @@ console.log(JSON.stringify({near:fogPointVisible(4.25,6.5,12,12,[],polygons),
  far:fogPointVisible(4.75,6.5,12,12,[],polygons),names:strokes.map(s=>s.name),colors:strokes.map(s=>s.color)}));
 """, {'wall':wall,'zones':initial['presentation']['zones']})
     assert result['near'] and not result['far']
-    assert set(result['names']) == {'Scripture Wall'}
-    zone = next(z for z in initial['presentation']['zones'] if z['trigger_profile'].get('name')=='Scripture Wall')
+    assert set(result['names']) == {'Lava Wall'}
+    zone = next(z for z in initial['presentation']['zones'] if z['trigger_profile'].get('name')=='Lava Wall')
     assert set(result['colors']) == {zone['trigger_profile']['color']}
     menu = initial['menu']
     assert table.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],initial['last_sequence'])['status']=='COMMITTED'

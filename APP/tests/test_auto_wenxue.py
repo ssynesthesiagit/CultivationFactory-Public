@@ -137,7 +137,7 @@ def _refill(me):
 
 
 def _clear_mark(foe, name):
-    for cid in [c for c in foe.conditions if name.lower().replace(" ", "_") in c]:
+    for cid in [c for c in foe.conditions if name in c]:
         foe.conditions.pop(cid, None)
 
 
@@ -167,7 +167,6 @@ def test_beheading_line_extra_damage_reads_pre_damage_state_on_both_save_outcome
 
     def use(maximum, current, dex):
         _ready(engine); _refill(me)
-        foe.current_hp = 1
         foe.maximum_hp, foe.current_hp = maximum, current
         _clear_mark(foe, "Guard Pressured")
         foe.saving_throws["DEX"] = dex

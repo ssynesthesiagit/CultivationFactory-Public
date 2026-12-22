@@ -11,44 +11,63 @@ export const MARK_DURATIONS = {
 };
 
 export const CONDITION_READINGS = {
-  "bamboo thicket": [
-    "Difficult Terrain for all creatures and Lightly Obscured."
-  ],
   "battered": [
-    "A Special Attack made with a melee weapon, unarmed strike, natural weapon, or thrown weapon.",
-    "On a hit, the target becomes Battered until the end of your next turn."
+    "The Game Master resolves what this does"
   ],
   "battle_rhythm": [
     "Advantage on Dexterity saving throws."
   ],
+  "bell_rung": [
+    "Disadvantage on Intelligence saving throws."
+  ],
   "bitter_edge": [
-    "Coat a weapon/unarmed strike: +PB Cold/Piercing (1/turn) and places a Fracture Mark if target stands on your Lattice."
+    "The Game Master resolves what this does"
+  ],
+  "blacksmith_current_item": [
+    "The Game Master resolves what this does"
   ],
   "bleeding": [
-    "Ongoing damage taken at the start of the target's turn (amount listed by the talent).",
-    "Ends after its printed duration, whenever the target receives magical/alchemical healing, or when a creature spends an Action to stanch it (DC 10 Medicine check or automatic if unpressured)."
+    "The Game Master resolves what this does"
   ],
   "blinded": [
-    "The target cannot see (sight-dependent abilities fail and it cannot flank or provide flanking); its attack rolls have Disadvantage, and attack rolls against it have Advantage."
+    "Its attack rolls have Disadvantage.",
+    "Attack rolls against it have Advantage."
+  ],
+  "body_scene": [
+    "The Game Master resolves what this does"
   ],
   "bound": [
-    "Speed reduced by 10 feet, cannot Dash, Disadvantage on checks to escape Grappled/Restrained/Bound, and cannot willingly move past a Tether's maximum length."
+    "It can't benefit from the Dash action."
   ],
   "bound_balance": [
     "Disadvantage on Dexterity saving throws."
   ],
+  "bound_footwork": [
+    "The Game Master resolves what this does"
+  ],
   "bound_hand": [
     "Its attack rolls have Disadvantage."
+  ],
+  "bound_limb": [
+    "The Game Master resolves what this does"
   ],
   "brute_dazed": [
     "It can't take Reactions."
   ],
+  "burdened": [
+    "The Game Master resolves what this does"
+  ],
   "buried": [
-    "A Sand-specific state—target's Speed is reduced by 10 feet, it cannot benefit from invisibility against creatures seeing the clinging sand, and it has Disadvantage on Dexterity saves against being knocked Prone or moved.",
-    "(Some talents upgrade Buried to Restrained.)"
+    "The Game Master resolves what this does"
   ],
   "burning": [
-    "The target takes Fire damage equal to the creator's PB at the start of each of its turns until the start of the creator's next turn (or until extinguished as an Action/submersion if longer)."
+    "The Game Master resolves what this does"
+  ],
+  "calamity": [
+    "The Game Master resolves what this does"
+  ],
+  "cannot_advantage_con_saves": [
+    "The Game Master resolves what this does"
   ],
   "cannot_teleport": [
     "It can't teleport, and can't be teleported or summoned."
@@ -57,22 +76,52 @@ export const CONDITION_READINGS = {
     "It can't teleport willingly, but can be teleported against its will."
   ],
   "captivated": [
-    "A Captivated creature has Disadvantage on Perception checks to notice anyone other than you, cannot make Opportunity Attacks against anyone other than you, and takes 1d8 Psychic damage (2d8 CL 10, 3d8 CL 15) the first time each turn it targets anyone other than you."
+    "The Game Master resolves what this does"
+  ],
+  "carrying": [
+    "The Game Master resolves what this does"
+  ],
+  "chain_of_misfortune": [
+    "The Game Master resolves what this does"
+  ],
+  "chain_opening": [
+    "The Game Master resolves what this does"
+  ],
+  "chain_warning": [
+    "The Game Master resolves what this does"
   ],
   "charmed": [
-    "The target cannot willingly attack the charmer or target the charmer with harmful abilities or effects, and the charmer has Advantage on social checks against it.",
-    "Outside combat, harming a Charmed target ends the effect; in combat, damaging a Charmed target grants it a repeat Wisdom saving throw rather than breaking automatically unless the ability specifies peaceful pacification (see Way of Beauty)."
+    "The Game Master resolves what this does"
   ],
   "choke_hold": [
-    "Target cannot breathe, speak, or supply Verbal components; consecutive rounds choke it for +1 temporary Exhaustion per turn (clears once able to breathe)."
+    "The Game Master resolves what this does"
+  ],
+  "concentration_mode": [
+    "The Game Master resolves what this does"
+  ],
+  "conditioned": [
+    "The Game Master resolves what this does"
   ],
   "confession_crack": [
-    "While cracked: - it cannot benefit from ordinary spiritual disguise against you.",
-    "- it has Disadvantage on the first Charisma saving throw it makes against you each round.",
-    "- the first time each round it knowingly speaks a direct lie while you can hear it, it takes Psychic damage equal to 2 × Proficiency Bonus."
+    "The Game Master resolves what this does"
+  ],
+  "court_falling_stars_ally": [
+    "The Game Master resolves what this does"
+  ],
+  "court_falling_stars_target": [
+    "The Game Master resolves what this does"
+  ],
+  "court_of_falling_stars": [
+    "The Game Master resolves what this does"
+  ],
+  "court_of_steps": [
+    "The Game Master resolves what this does"
   ],
   "creeping_lethargy": [
-    "Foes entering or starting turn inside save (Wisdom) or may take only an Action or Bonus Action (not both) until leaving; failing a second consecutive turn puts them Unconscious (Asleep) until damaged or shaken awake."
+    "The Game Master resolves what this does"
+  ],
+  "crown_of_borrowed_light": [
+    "The Game Master resolves what this does"
   ],
   "cursed_sleep": [
     "It can't take actions.",
@@ -81,26 +130,29 @@ export const CONDITION_READINGS = {
     "Attack rolls against it have Advantage.",
     "It automatically fails Strength and Dexterity saving throws."
   ],
-  "dazed": [
-    "The target cannot take Reactions, and on its turn may choose only one of the following: move, take an Action, or take a Bonus Action (not more than one)."
-  ],
   "deafened": [
-    "The target cannot hear, and effects or abilities that depend on hearing do not reach it."
+    "It can't hear: effects that need hearing don't reach it."
   ],
-  "dense wax smoke": [
-    "Smoke zones created by Way of Wax: Wax Smoke is Lightly Obscured; Dense Wax Smoke is Heavily Obscured."
+  "death_finalized": [
+    "The Game Master resolves what this does"
+  ],
+  "deep_root": [
+    "The Game Master resolves what this does"
   ],
   "diamond_rime": [
-    "Resistance to Cold, +2 AC, Advantage vs Prone/forced movement, and melee attackers hitting you drop a free Lattice Space beneath them and gain a Fracture Mark."
+    "The Game Master resolves what this does"
+  ],
+  "digestive_mantle": [
+    "The Game Master resolves what this does"
   ],
   "disarmed": [
-    "The target drops one held weapon, shield, focus, or item (at its feet, knocked away, bound, or caught as specified by the disarming talent) and cannot attack with it or benefit from its held properties until it retrieves or draws it again."
+    "The Game Master resolves what this does"
   ],
   "dizzy": [
     "Its attack rolls have Disadvantage."
   ],
   "dizzying_combination": [
-    "Hitting with your Paired Strike forces a Dexterity save: Fail = halve all the target's Speeds for 1 minute (repeats save end of turn)."
+    "The Game Master resolves what this does"
   ],
   "dodge": [
     "Attack rolls against it have Disadvantage if it can see the attacker.",
@@ -108,33 +160,78 @@ export const CONDITION_READINGS = {
     "Advantage on Dexterity saving throws."
   ],
   "drowsy": [
-    "Aspect-specific state lasting until the start of your next turn: cannot take Reactions, Speed reduced by 10 feet, and Disadvantage on its next Perception check or Concentration save."
+    "It can't take Reactions.",
+    "Disadvantage on Perception checks.",
+    "Disadvantage on Concentration saving throws."
   ],
   "drunken_dazed": [
     "It can't take Reactions."
   ],
+  "dug_in": [
+    "The Game Master resolves what this does"
+  ],
   "exhaustion": [
-    "Tracked in cumulative levels.",
-    "Each level subtracts 2 from the target's attack rolls, ability checks, and saving throws and reduces its Speed by 5 feet; finishing a Long Rest removes 1 level, and reaching 6 levels is fatal."
+    "The Game Master resolves what this does"
+  ],
+  "extensive_defense": [
+    "The Game Master resolves what this does"
   ],
   "far_sided": [
-    "While Far-Sided: - every other creature is treated as 30 feet farther away from it for its attacks, hostile techniques, auras, commanded Assets, and voluntary movement toward them.",
-    "- it cannot take opportunity attacks.",
-    "- it cannot benefit from allied auras, Help, touch effects, or reactions originating from another creature unless the source wins a Cultivation Check against your Source Rule.",
-    "- teleportation and route effects it uses have their range halved.",
-    "- it remains visible, audible, damageable, and present in its actual space."
+    "The Game Master resolves what this does"
+  ],
+  "fate_auspice": [
+    "The Game Master resolves what this does"
+  ],
+  "fate_sovereign": [
+    "The Game Master resolves what this does"
   ],
   "flustered": [
-    "Aspect-specific state lasting until the start of your next turn: cannot take Reactions, and has Disadvantage on its next attack roll or ability check (Disadvantage ends after that roll, no-Reactions lasts the full round)."
+    "It can't take Reactions."
   ],
   "formation_cp_locked": [
     "It can't spend CP on Reactions, Counter effects or defensive Aspect effects."
   ],
+  "formation_cp_tax": [
+    "The Game Master resolves what this does"
+  ],
   "formation_dim": [
     "Disadvantage on Perception checks."
   ],
+  "formation_exit": [
+    "The Game Master resolves what this does"
+  ],
+  "formation_free_step": [
+    "The Game Master resolves what this does"
+  ],
+  "formation_half_cover": [
+    "The Game Master resolves what this does"
+  ],
+  "formation_keyed": [
+    "The Game Master resolves what this does"
+  ],
+  "formation_located": [
+    "The Game Master resolves what this does"
+  ],
+  "formation_marked": [
+    "The Game Master resolves what this does"
+  ],
+  "formation_maze_lost": [
+    "The Game Master resolves what this does"
+  ],
+  "formation_maze_slowed": [
+    "The Game Master resolves what this does"
+  ],
+  "formation_setup": [
+    "The Game Master resolves what this does"
+  ],
   "formation_spirit_locked": [
     "It can't teleport, and can't be teleported or summoned."
+  ],
+  "formation_teleport_dis": [
+    "The Game Master resolves what this does"
+  ],
+  "formation_unlit": [
+    "The Game Master resolves what this does"
   ],
   "formation_weak_con": [
     "Disadvantage on Constitution saving throws."
@@ -144,62 +241,181 @@ export const CONDITION_READINGS = {
     "Advantage on Acrobatics checks."
   ],
   "frightened": [
-    "While the source of its fear is within its line of sight, the target has Disadvantage on attack rolls and ability checks and cannot willingly move closer to that source."
+    "Its attack rolls have Disadvantage while it can see the source of its fear.",
+    "Disadvantage on ability checks while it can see the source of its fear."
+  ],
+  "frost_guard": [
+    "The Game Master resolves what this does"
+  ],
+  "glamer_muffled": [
+    "The Game Master resolves what this does"
+  ],
+  "glamer_unending": [
+    "The Game Master resolves what this does"
+  ],
+  "glass_incarnation": [
+    "The Game Master resolves what this does"
+  ],
+  "glass_lens": [
+    "The Game Master resolves what this does"
+  ],
+  "glass_revealed": [
+    "The Game Master resolves what this does"
+  ],
+  "glass_spared": [
+    "The Game Master resolves what this does"
+  ],
+  "glass_stored": [
+    "The Game Master resolves what this does"
+  ],
+  "glass_tempered": [
+    "The Game Master resolves what this does"
   ],
   "grappled": [
-    "The target's Speed becomes 0, and its attack rolls against any creature other than the grappler have Disadvantage.",
-    "It may spend an Action to make a Strength (Athletics) or Dexterity (Acrobatics) check against the grappler's Save DC to escape."
+    "Its Speed is 0.",
+    "Its attacks against anyone but its grappler have Disadvantage."
+  ],
+  "guarding": [
+    "The Game Master resolves what this does"
+  ],
+  "guiding_star_free": [
+    "The Game Master resolves what this does"
   ],
   "heat_pressure": [
-    "Each time you create or ignite Molten Terrain, you build Heat Pressure (lasts until the end of your next turn), empowering eruption talents with wider radii or extra Burning damage."
+    "The Game Master resolves what this does"
   ],
   "heaven_divided_stilled": [
     "It can't take Reactions.",
     "Its Speed is 0."
   ],
+  "held": [
+    "The Game Master resolves what this does"
+  ],
   "held_fast": [
     "Its Speed is 0."
   ],
+  "held_object": [
+    "The Game Master resolves what this does"
+  ],
   "hidden": [
-    "The target's attack rolls have Advantage, and attack rolls against it have Disadvantage."
+    "Its attack rolls have Advantage.",
+    "Attack rolls against it have Disadvantage."
   ],
   "hindered": [
     "Its attack rolls have Disadvantage."
   ],
   "hollowed": [
-    "Lasts until the start of your next turn unless extended.",
-    "A Hollowed creature: - Cannot reduce CP, Stamina, or technique costs below their printed cost.",
-    "- Cannot regain CP or Stamina from ordinary temporary effects.",
-    "- Cannot gain Temporary HP.",
-    "- Cannot turn Invisible through ordinary temporary effects."
+    "It can't regain CP (Qi, Stamina, Resonance).",
+    "It can't gain Temporary Hit Points.",
+    "It can't turn Invisible."
+  ],
+  "ignore_difficult": [
+    "The Game Master resolves what this does"
+  ],
+  "illusion_sovereign": [
+    "The Game Master resolves what this does"
+  ],
+  "improvised": [
+    "The Game Master resolves what this does"
   ],
   "incapacitated": [
-    "The target cannot take Actions, Bonus Actions, or Reactions; loses all active Concentration techniques; cannot flank or provide flanking; and immediately falls if flying without Hover or gripping a climb surface."
+    "It can't take actions.",
+    "It can't take Reactions."
+  ],
+  "infested": [
+    "The Game Master resolves what this does"
+  ],
+  "ink_edict": [
+    "The Game Master resolves what this does"
   ],
   "ink_true_name": [
     "It can't turn Invisible."
   ],
   "invisible": [
-    "The target cannot be seen by ordinary sight; its attack rolls have Advantage, and attack rolls against it have Disadvantage, though neither applies against a creature that can see it anyway."
+    "Its attack rolls have Advantage.",
+    "Attack rolls against it have Disadvantage."
+  ],
+  "jinxed_name": [
+    "The Game Master resolves what this does"
+  ],
+  "jinxed_once": [
+    "The Game Master resolves what this does"
+  ],
+  "karma_bone": [
+    "The Game Master resolves what this does"
+  ],
+  "karma_burden": [
+    "The Game Master resolves what this does"
+  ],
+  "karma_burden_check": [
+    "The Game Master resolves what this does"
+  ],
+  "karma_chain": [
+    "The Game Master resolves what this does"
+  ],
+  "karma_merit": [
+    "The Game Master resolves what this does"
+  ],
+  "karma_sovereign": [
+    "The Game Master resolves what this does"
+  ],
+  "karma_ten_thousand": [
+    "The Game Master resolves what this does"
+  ],
+  "karma_trial": [
+    "The Game Master resolves what this does"
+  ],
+  "karma_trial_once": [
+    "The Game Master resolves what this does"
+  ],
+  "karma_writ": [
+    "The Game Master resolves what this does"
   ],
   "kindled": [
-    "A creature, object, or space is Kindled if it is Burning, standing in Fire Terrain, coated in oil/flammables, or took Fire damage since the start of your last turn."
+    "The Game Master resolves what this does"
   ],
   "life_unconscious": [
-    "The target suffers every effect of Paralyzed and falls Prone."
+    "It can't take actions.",
+    "A hit by an attacker within 5 feet is a critical hit.",
+    "It can't take Reactions.",
+    "Its Speed is 0.",
+    "Attack rolls against it have Advantage.",
+    "Attacks against it from within 5 feet have Advantage.",
+    "Attacks against it from farther away have Disadvantage.",
+    "It automatically fails Strength and Dexterity saving throws."
   ],
-  "loose rubble": [
-    "Difficult Terrain for all creatures (costs 1 extra foot of movement per foot moved)."
+  "lock_grip": [
+    "The Game Master resolves what this does"
   ],
   "meat_shield": [
-    "Choose one edge of your space while riding a mount of your size or larger; it grants you Total Cover across that edge (optionally expend Martial Focus to trigger as a Reaction when attacked).",
-    "Cannot combine with Defensive Rider."
+    "The Game Master resolves what this does"
   ],
-  "mountain mist": [
-    "Lightly Obscured area."
+  "mirror_slick_immune": [
+    "The Game Master resolves what this does"
+  ],
+  "monkey_caper": [
+    "The Game Master resolves what this does"
+  ],
+  "mounted": [
+    "The Game Master resolves what this does"
   ],
   "mourning_weight": [
     "It can't take Reactions."
+  ],
+  "moving_star_ignore": [
+    "The Game Master resolves what this does"
+  ],
+  "needle_arm_strike": [
+    "The Game Master resolves what this does"
+  ],
+  "needle_shadow_strike": [
+    "The Game Master resolves what this does"
+  ],
+  "needle_soul_strike": [
+    "The Game Master resolves what this does"
+  ],
+  "no_approach": [
+    "The Game Master resolves what this does"
   ],
   "no_bonus_actions": [
     "It can't take Bonus Actions."
@@ -210,21 +426,43 @@ export const CONDITION_READINGS = {
   "no_dash": [
     "It can't benefit from the Dash action."
   ],
+  "no_death_prevention": [
+    "The Game Master resolves what this does"
+  ],
   "no_disengage": [
     "It can't take the Disengage action."
   ],
+  "no_invisible": [
+    "The Game Master resolves what this does"
+  ],
+  "no_opportunity_attacks": [
+    "The Game Master resolves what this does"
+  ],
+  "no_temp_hp": [
+    "The Game Master resolves what this does"
+  ],
   "paralyzed": [
-    "The target cannot take Actions, Bonus Actions, or Reactions; its Speed is 0; it automatically fails Strength and Dexterity saving throws; attack rolls against it have Advantage; and any attack roll that hits it from within 5 feet is a critical hit."
+    "It can't take actions.",
+    "A hit by an attacker within 5 feet is a critical hit.",
+    "It can't take Reactions.",
+    "Its Speed is 0.",
+    "Attack rolls against it have Advantage.",
+    "It automatically fails Strength and Dexterity saving throws."
+  ],
+  "patient_mountain": [
+    "The Game Master resolves what this does"
   ],
   "perfect_witness": [
-    "While under Perfect Witness, it cannot willingly: - speak a deliberate lie.",
-    "- benefit from ordinary invisibility, disguise, or illusion against creatures you designate.",
-    "- teleport, plane shift, project its soul, or cross a sealed threshold without first using its Action to declare the broad method and intended destination.",
-    "- target a creature other than you with an attack or hostile technique while you are a legal target, unless it first uses its Action to state one emotionally true reason it refuses your witness.",
-    "- conceal whether it is possessed, oath-bound, coerced, disguised, carrying a hidden spiritual Asset, or acting under a direct command, though exact details may remain protected."
+    "The Game Master resolves what this does"
   ],
   "petrified": [
-    "The target cannot take Actions, Bonus Actions, or Reactions; its Speed is 0; it automatically fails Strength and Dexterity saving throws; attack rolls against it have Advantage; it has Resistance to all damage (taking half damage from every type); and it cannot be Poisoned."
+    "It can't take actions.",
+    "It can't take Reactions.",
+    "Its Speed is 0.",
+    "Attack rolls against it have Advantage.",
+    "It automatically fails Strength and Dexterity saving throws.",
+    "It takes half damage from every damage type.",
+    "It can't become Poisoned."
   ],
   "pinned": [
     "Its Speed is 0.",
@@ -236,15 +474,17 @@ export const CONDITION_READINGS = {
     "Its Speed is 0."
   ],
   "poisoned": [
-    "The target has Disadvantage on attack rolls and ability checks."
+    "Its attack rolls have Disadvantage.",
+    "Disadvantage on ability checks."
   ],
   "pp_dazed": [
     "It can't take Reactions."
   ],
   "prone": [
-    "The target's attack rolls have Disadvantage; attack rolls against it have Advantage from within 5 feet and Disadvantage from farther away.",
-    "Crawling while Prone costs 1 extra foot of movement per foot moved, and a Prone creature cannot jump.",
-    "Standing up costs movement equal to half its Speed (rounded down) and is impossible while its Speed is 0; flying without Hover or climbing ends in a fall when knocked Prone."
+    "Its attack rolls have Disadvantage.",
+    "Attacks against it from within 5 feet have Advantage.",
+    "Attacks against it from farther away have Disadvantage.",
+    "Standing up ends it and costs half its Speed (round down); it can't stand with Speed 0."
   ],
   "reaction_denied": [
     "It can't take Reactions."
@@ -253,16 +493,45 @@ export const CONDITION_READINGS = {
     "Its Speed is 0."
   ],
   "restrained": [
-    "The target's Speed becomes 0, its attack rolls have Disadvantage, attack rolls against it have Advantage, and it has Disadvantage on Dexterity saving throws."
+    "Its Speed is 0.",
+    "Its attack rolls have Disadvantage.",
+    "Attack rolls against it have Advantage.",
+    "Disadvantage on Dexterity saving throws."
+  ],
+  "rooted_rim": [
+    "The Game Master resolves what this does"
+  ],
+  "second_answer": [
+    "The Game Master resolves what this does"
+  ],
+  "shadow_mantle": [
+    "The Game Master resolves what this does"
   ],
   "shadow_outlives_resistance": [
     "It takes half damage from Acid, Bludgeoning, Cold, Fire, Lightning, Necrotic, Piercing, Poison, Psychic, Slashing and Thunder damage."
   ],
+  "shared_occupancy": [
+    "The Game Master resolves what this does"
+  ],
+  "shield_broken": [
+    "The Game Master resolves what this does"
+  ],
+  "shield_equipped": [
+    "The Game Master resolves what this does"
+  ],
   "sickened": [
-    "Aspect-specific state lasting until the start of your next turn unless stated otherwise: Disadvantage on Constitution checks and Concentration saves, and all HP restored is halved (stacks cleanly with Poisoned)."
+    "Disadvantage on Constitution checks.",
+    "Disadvantage on Concentration saving throws.",
+    "Hit Points it regains are halved."
   ],
   "silenced": [
-    "The target cannot speak, use Verbal components, or activate voice, roar, song, or spoken-word abilities."
+    "The Game Master resolves what this does"
+  ],
+  "silken_whip": [
+    "The Game Master resolves what this does"
+  ],
+  "sinking_dex": [
+    "The Game Master resolves what this does"
   ],
   "sky_net_slow_down": [
     "It can't benefit from the Dash action."
@@ -270,12 +539,26 @@ export const CONDITION_READINGS = {
   "sky_pinned": [
     "Its Speed is 0."
   ],
+  "slowed": [
+    "The Game Master resolves what this does"
+  ],
   "smothered": [
-    "A Smothered creature cannot take Reactions, has Disadvantage on Concentration saves, cannot gain Temporary HP, and reduces all healing received by twice your PB.",
-    "Lasts until the start of your next turn unless stated otherwise."
+    "It can't take Reactions."
+  ],
+  "sovereign_boon": [
+    "The Game Master resolves what this does"
+  ],
+  "sovereign_iron_body": [
+    "The Game Master resolves what this does"
+  ],
+  "speech_damaged": [
+    "The Game Master resolves what this does"
+  ],
+  "speech_knot": [
+    "The Game Master resolves what this does"
   ],
   "starpath_step": [
-    "Glide rapidly along starlight (no Opportunity Attacks, ignores Difficult Terrain, climbs 10 ft vertically)."
+    "The Game Master resolves what this does"
   ],
   "still_aim": [
     "Its Speed is 0."
@@ -288,12 +571,51 @@ export const CONDITION_READINGS = {
     "Its Speed is 0."
   ],
   "stunned": [
-    "The target cannot take Actions, Bonus Actions, or Reactions; attack rolls against it have Advantage; and it automatically fails Strength and Dexterity saving throws."
+    "It can't take actions.",
+    "It can't take Reactions.",
+    "Attack rolls against it have Advantage.",
+    "It automatically fails Strength and Dexterity saving throws."
+  ],
+  "timed_trait": [
+    "The Game Master resolves what this does"
+  ],
+  "treasure_armor_element_choice": [
+    "The Game Master resolves what this does"
+  ],
+  "turbulent": [
+    "The Game Master resolves what this does"
+  ],
+  "turning_wheel": [
+    "The Game Master resolves what this does"
   ],
   "unconscious": [
-    "The target suffers every effect of Paralyzed and falls Prone."
+    "It can't take actions.",
+    "A hit by an attacker within 5 feet is a critical hit.",
+    "It can't take Reactions.",
+    "Its Speed is 0.",
+    "Attack rolls against it have Advantage.",
+    "Attacks against it from within 5 feet have Advantage.",
+    "Attacks against it from farther away have Disadvantage.",
+    "It automatically fails Strength and Dexterity saving throws."
+  ],
+  "unwritten": [
+    "The Game Master resolves what this does"
+  ],
+  "violence_word": [
+    "The Game Master resolves what this does"
   ],
   "void_prison": [
     "Its Speed is 0."
+  ],
+  "void_shell_hits": [
+    "The Game Master resolves what this does"
+  ],
+  "void_sovereign_flight": [
+    "The Game Master resolves what this does"
+  ],
+  "winter_crucible": [
+    "The Game Master resolves what this does"
   ]
 };
+
+export const GM_RESOLVES = "The Game Master resolves what this does";

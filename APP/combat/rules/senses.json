@@ -28,6 +28,12 @@
    ],
    "sees_hidden": true
   },
+  "truesight_darkness": {
+   "sight": true,
+   "through": [
+    "darkness"
+   ]
+  },
   "spiritual_sense": {
    "sight": true,
    "through": [
@@ -125,7 +131,18 @@
    "senses": [
     {
      "sense": "poison_sense",
-     "range_ft": 30
+     "range_by_cl": [
+      [
+       1,
+       9,
+       30
+      ],
+      [
+       10,
+       20,
+       60
+      ]
+     ]
     }
    ]
   },
@@ -173,7 +190,7 @@
    ]
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.crown_soul_gate": {
-   "when": "active",
+   "when": "always",
    "senses": [
     {
      "sense": "spiritual_truesight",
@@ -276,7 +293,7 @@
    "senses": [
     {
      "sense": "blindsight",
-     "range_ft": 90
+     "range_ft": 30
     }
    ]
   },
@@ -284,8 +301,21 @@
    "when": "active",
    "senses": [
     {
-     "sense": "truesight",
-     "range_ft": 120
+     "sense": "blindsight",
+     "range_ft": 30
+    }
+   ]
+  },
+  "tianxia.talent.source.dragon_vein_mantle_world_nailing_seals#dragon_vein_mantle": {
+   "when": "active",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1
+   },
+   "senses": [
+    {
+     "sense": "tremorsense",
+     "range_ft": 30
     }
    ]
   },
@@ -293,8 +323,8 @@
    "when": "active",
    "senses": [
     {
-     "sense": "truesight",
-     "range_ft": 120
+     "sense": "truesight_darkness",
+     "range_ft": 30
     }
    ]
   },
@@ -312,60 +342,19 @@
      ]
     }
    ]
-  },
-  "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#piercing_senses": {
-   "when": "martial_focus",
-   "senses": [
-    {
-     "sense": "darkvision",
-     "range_ft": 120
-    },
-    {
-     "sense": "blindsight",
-     "range_ft": 30
-    }
-   ]
-  },
-  "tianxia.talent.radiance.foundation_exorcism_dawn_arts#unhidden_stain_sight": {
-   "when": "always",
-   "senses": [
-    {
-     "sense": "darkvision",
-     "range_ft": 60
-    }
-   ]
-  },
-  "tianxia.talent.earth.incarnation_of_the_patient_mountain_sovereign_form": {
-   "when": "active",
-   "senses": [
-    {
-     "sense": "tremorsense",
-     "range_ft": 60
-    }
-   ]
-  },
-  "tianxia.talent.sand.sand_sovereign_incarnation_desert_architect_apex": {
-   "when": "active",
-   "senses": [
-    {
-     "sense": "tremorsense",
-     "range_ft": 90
-    }
-   ]
   }
  },
  "gm": {
   "tianxia.subpath.qi.abyssal_depths_cultivator.feature.tidal_resilience": "Deep-Sight Adaptation: while fully submerged or in an Abyssal environment, gain Darkvision 60 feet, or increase existing Darkvision by 30 feet. Ignore Lightly Obscured caused by ordinary water, silt, or depth. The table does not track full submersion or Abyssal environments; apply these conditional benefits by hand. This does not see through supernatural darkness, solid objects, or Heavily Obscured cultivated ink.",
   "tianxia.subpath.qi.black_sea_leviathan_womb.feature.inner_sea_awakening": "Darkvision 60 feet while submerged or inside an Abyssal field: the table has no water depth.",
-  "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile": "Night eyes (Darkvision 60 feet) is one borrowed trait chosen away from the fight.",
-  "tianxia.talent.blood.open_the_veins_bloodline_awakening#bloodline_awakening": "A sensory trait is one benefit chosen at a 1-hour ritual.",
-  "tianxia.talent.blood.heartblood_rebirth_bloodline_ascension#bloodline_ascension": "Darkvision 120 feet is one benefit chosen at a ritual.",
+  "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile": "Night eyes (Darkvision 60 feet or +30) is one borrowed trait chosen away from the fight.",
+  "tianxia.talent.blood.bloodline_awakening": "Darkvision 60 feet is one benefit chosen at a 1-hour ritual.",
+  "tianxia.talent.blood.bloodline_ascension": "Darkvision 120 feet is one benefit chosen at a ritual.",
   "tianxia.subpath.qi.shugenja.feature.elemental_form": "Earth form's Tremorsense 30 feet: one form chosen when it is used.",
   "tianxia.subpath.qi.onmyoji.feature.shikigami_companion": "The shikigami's senses, not its summoner's.",
   "tianxia.subpath.qi.onmyoji.feature.kami_invitation": "The invited kami's senses, not its summoner's.",
   "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster": "The shikigami's senses, not its summoner's.",
-  "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.nightmare_sovereign": "Truesight 60 feet only against Dream, Illusion and emotional concealment.",
-  "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex": "Truesight 60 feet only to read oaths, curses and blood-debts."
+  "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.nightmare_sovereign": "Truesight 60 feet only against Dream, Illusion and emotional concealment."
  },
  "melds": {
   "aspect": "tianxia.aspect.dark",

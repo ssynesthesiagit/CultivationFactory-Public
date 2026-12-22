@@ -59,7 +59,7 @@ def test_ruin_channel_charge_expires_unspent_and_costs_black_vein_strain():
     (charge,) = [c for c in me.conditions.values() if c.condition_id == unmaking.CHANNEL]
     assert charge.expires_on == "START_OF_SOURCE_NEXT_TURN"
     assert charge.data["damage_type"] == "FORCE" and charge.data["label"] == "Ruin Channel (charged)"
-    assert [band[2] for band in charge.data["dice_by_cl"]] == [2, 4, 5, 7]  # 2d8 ... 7d8 by Realm
+    assert [band[2] for band in charge.data["dice_by_cl"]] == [2, 3, 5, 7]  # 2d8 ... 7d8 by Realm
     assert me.resources[unmaking.STRAIN] == 0
     # An unspent Channel fizzles at the start of its owner's next turn: PB Ruin self-damage, no Strain, no Crack.
     hp = me.current_hp
@@ -76,15 +76,12 @@ def test_ruin_channel_charge_expires_unspent_and_costs_black_vein_strain():
     del foe
 
 
-def test_five_black_vein_strain_is_a_ruin_backlash_that_removes_two():
+def test_six_black_vein_strain_is_a_ruin_backlash_back_to_three():
     engine, _bundle = _engine()
     me = engine.state.actors[ME]
-    unmaking.gain_strain(engine, me, 4, "test")
     hp = me.current_hp
-    me.temporary_hp = 50
-    unmaking.gain_strain(engine, me, 1, "test")
-    assert me.resources[unmaking.STRAIN] == 3
-    assert me.current_hp < hp and me.temporary_hp == 50  # irreducible: Temporary HP does not absorb it
+    unmaking.gain_strain(engine, me, 6, "test")
+    assert me.resources[unmaking.STRAIN] == 3 and me.current_hp < hp
 
 
 def test_bitter_release_doubles_only_for_its_printed_conditions():

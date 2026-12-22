@@ -26,7 +26,7 @@ from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Aspect_Dao_Authority_R1.json"
-AUTHORITY_SHA256 = "ca4dacd5e961c9b809fee3c566355b99b053fa7e6b3ee9818456bd9046748497"
+AUTHORITY_SHA256 = "38ab1a318fa387f32277cb0884a08d29dd69a40e32abd34783e7dd33bfd131b0"
 SCHEMA = "TianxiaFoundry.CharacterDao.v1"
 
 

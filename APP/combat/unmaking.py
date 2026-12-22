@@ -4,11 +4,11 @@ against you" (Sting, Saint-Body Rebuke).
 
 mind wave-2 additions (owned characters other than Tabik Damu who also have Unmaking): Bitter Release (bigger Overdraw
 damage against an already-hurting target), Black-Vein Step (free movement after an Overdraw), Wound That Refuses (a
-healing lock on a Ruin Channel or Black Trace hit) and Last Inch Control (a save to trade a Black Vein Strain for
-self-damage).
+healing lock on a Ruin Channel or Black Trace hit), Last Inch Control (a save to trade a Black Vein Strain for
+self-damage) and Black Star Vessel (a bigger, riskier Ruin Backlash).
 
 Ruin damage is Force here (the Aspect's default choice when a talent is learned). Self-damage from Unmaking is its own
-type ("RUIN"), which nothing resists and Temporary HP does not absorb.
+type ("RUIN"), which nothing resists; the table does not let it bypass temporary hit points.
 """
 
 from __future__ import annotations
@@ -21,6 +21,8 @@ OVERDRAW = "condition:typed.overdraw_ready"
 NO_REACTIONS_AGAINST = "condition:typed.no_reactions_against"
 TRACE_MARK = "Black Trace Mark"
 UNMAKING = "tianxia.aspect.unmaking"
+BLACK_STAR_ARMED = "condition:typed.black_star_vessel_armed"
+BLACK_STAR_ACTIVE = "condition:typed.black_star_vessel_active"
 _BANDS = ((1, 4), (5, 9), (10, 14), (15, 20))
 _OVERDRAW_ADD = (3, 6, 10, 14)   # d6 of added Ruin damage by Realm
 _OVERDRAW_SELF = (1, 2, 4, 6)    # d6 of self-damage by Realm, + PB
@@ -38,8 +40,7 @@ def realm_index(cl: int) -> int:
 
 def self_damage(engine: Any, actor: Any, amount: int, source: str) -> None:
     if amount > 0 and actor.active:
-        engine._commit_damage(actor, int(amount), "RUIN", source, actor.entity_id, None, reaction_depth=0,
-                              source_flags=("bypass_temporary_hp",))
+        engine._commit_damage(actor, int(amount), "RUIN", source, actor.entity_id, None, reaction_depth=0)
 
 
 def cultivation_level(engine: Any, actor: Any) -> int:
@@ -102,7 +103,7 @@ def _last_inch_wanted(ctx: Any, amount: int, source: str) -> bool:
 
 
 def backlash(engine: Any, actor: Any, source: str) -> int:
-    """Ruin Backlash itself: 2d6 + Cultivation Level Ruin self-damage (the Strain reduction belongs to reaching 5 Strain)."""
+    """Ruin Backlash itself: 2d6 + Cultivation Level Ruin self-damage (the Strain reduction belongs to reaching 6 Strain)."""
     from .gate2_runtime_models import DiceSpec
 
     roll = engine.roller.roll(DiceSpec(count=2, sides=6, modifier=cultivation_level(engine, actor)), actor_id=actor.entity_id,
@@ -112,12 +113,74 @@ def backlash(engine: Any, actor: Any, source: str) -> int:
 
 
 def after_strain_gained(engine: Any, actor: Any, source: str) -> None:
-    """At 5 Black Vein Strain, from any source: Ruin Backlash, then 2 less Strain."""
-    if actor.resources.get(STRAIN, 0) < 5:
+    """At 6 Black Vein Strain -- from any source -- Ruin Backlash: 2d6 + CL self-damage, and the Strain falls back to 3.
+
+    Black Star Vessel (CL 15+, Fourth Ruin Form): armed ahead of time (a free toggle, combat/ext/mind_unmaking.py), a Backlash
+    instead makes the holder a Black Star Vessel until the end of its next turn: the triggering Backlash is suffered but the
+    Strain is not reduced after it, the next Unmaking hit before the state ends adds 8d10 Ruin damage once, the holder
+    cannot regain HP, its Ruin damage ignores Resistance (combat/ext/unmaking_forms.py) and it has Disadvantage on death
+    saving throws (combat/ext/life_state.py). When the state ends it suffers Ruin Backlash again (black_star_ends).
+    Setting the Strain to 6 when a player keeps 1 HP there (BLACK_STAR_REMAIN) is not a new Backlash."""
+    if actor.resources.get(STRAIN, 0) < 6 or source.endswith(BLACK_STAR_REMAIN):
+        return
+    armed = next((iid for iid, c in actor.conditions.items() if c.condition_id == BLACK_STAR_ARMED), None)
+    if armed is not None and "black_star_vessel" in _kinds(engine, actor) and not any(
+            c.condition_id == BLACK_STAR_ACTIVE for c in actor.conditions.values()):
+        _drop(engine, actor, armed, source)
+        until = f"END_OF_SOURCE_TURN_AT:{int(actor.turns_started) + 1}"
+        engine._apply_condition(actor, BLACK_STAR_ACTIVE, source, actor.entity_id, expires_on=until,
+                                data={"bonus_pending": True, "label": "Black Star Vessel: its Ruin damage ignores Resistance, +8d10 Ruin "
+                                                                       "damage once on an Unmaking hit, no healing, Disadvantage on death "
+                                                                       "saving throws; a second Ruin Backlash when it ends"})
+        engine._add_modifier(actor, f"{source}.black_star_vessel", "healing_reduction", "ADD", "none", "ALWAYS", expires_on=until)
+        self_damage(engine, actor, backlash(engine, actor, source), f"{source}.ruin_backlash")
+        return  # "you do not reduce Black Vein Strain after the triggering Ruin Backlash"
+    amount = backlash(engine, actor, source)
+    engine._spend_resource(actor, STRAIN, actor.resources[STRAIN] - 3, f"{source}.ruin_backlash")
+    self_damage(engine, actor, amount, f"{source}.ruin_backlash")
+
+
+BLACK_STAR_REMAIN = ".black_star_remain"
+
+
+def black_star_ends(engine: Any, actor: Any, source: str, intent: Any = None) -> None:
+    """"When the state ends, suffer Ruin Backlash again. If this second Backlash would reduce you to 0 HP, you may remain at 1 HP
+    instead, but your Black Vein Strain becomes 6 and you gain one level of Exhaustion." A player is asked; the AI keeps 1 HP."""
+    if not actor.active:
         return
     amount = backlash(engine, actor, source)
-    engine._spend_resource(actor, STRAIN, 2, f"{source}.ruin_backlash")
-    self_damage(engine, actor, amount, f"{source}.ruin_backlash")
+    if amount >= actor.current_hp + actor.temporary_hp and actor.current_hp > 0:
+        from .needle import CHOICE, ask, checkpoint_id
+
+        labels = {"remain": "Remain at 1 HP: your Black Vein Strain becomes 6 and you gain 1 level of Exhaustion",
+                  "fall": f"Take all {amount} Ruin damage"}
+        picked = ask(engine, intent, checkpoint_id(engine, "BLACK_STAR_ENDS", actor.entity_id), actor, CHOICE + "black_star_ends",
+                     ["remain", "fall"], labels=labels, name="Black Star Vessel",
+                     prompt=f"Black Star Vessel ends: its second Ruin Backlash ({amount} damage) would drop {actor.display_name} to 0 HP.")
+        if (picked or ["remain"])[0] == "remain":
+            self_damage(engine, actor, actor.current_hp + actor.temporary_hp - 1, f"{source}.black_star_second_backlash")
+            if actor.resources.get(STRAIN, 0) < 6:
+                engine._gain_resource(actor, STRAIN, 6 - actor.resources.get(STRAIN, 0), f"{source}{BLACK_STAR_REMAIN}")
+
+            from . import typed_executor
+
+            typed_executor.add(engine, actor, 1, f"{source}.black_star_vessel")
+            return
+    self_damage(engine, actor, amount, f"{source}.black_star_second_backlash")
+
+
+def _drop(engine: Any, actor: Any, instance_id: str, source: str) -> None:
+    condition = actor.conditions.pop(instance_id, None)
+    if condition is not None:
+        engine._append_event("CONDITION_REMOVED", source, actor_id=condition.source_actor_id, target_ids=(actor.entity_id,),
+                             payload={"condition_id": condition.condition_id, "instance_id": instance_id})
+
+
+def impaired_cost(engine: Any, actor: Any, pb: int, source: str) -> None:
+    """At 3 or more Black Vein Strain a channel is Impaired: the first Unmaking use each turn costs PB self-damage."""
+    if actor.resources.get(STRAIN, 0) >= 3 and not actor.turn_flags.get("unmaking_impaired_paid"):
+        actor.turn_flags["unmaking_impaired_paid"] = True
+        self_damage(engine, actor, pb, f"{source}.impaired_channel")
 
 
 def _roll(engine: Any, actor: Any, count: int, sides: int, bonus: int, reason: str) -> int:
@@ -259,6 +322,7 @@ def after_unmaking_damage(ctx: Any, target: Any) -> None:
     kinds = _kinds(ctx.engine, ctx.actor)
     if target.active:
         _wound_that_refuses(ctx, target, kinds)
+        _black_star_bonus(ctx, target)
     ready = any(c.condition_id == OVERDRAW for c in ctx.actor.conditions.values())
     bloodied = target.active and target.current_hp * 2 <= target.maximum_hp
     if ready and "execution" in kinds and bloodied and not ctx.actor.turn_flags.get("overdrawn") and _can_pay_cp(ctx.actor, 2) \
@@ -313,6 +377,22 @@ def after_unmaking_damage(ctx: Any, target: Any) -> None:
         for subject in overdraw_to:
             _devouring_dregs(ctx, subject, kinds)
         ctx.rider(f"Overdraw: +{added} Ruin damage, at its cost.")
+
+
+def _black_star_bonus(ctx: Any, target: Any) -> None:
+    """Black Star Vessel: once before the state ends, the next Unmaking hit adds 8d10 Ruin damage. Re-applies the
+    condition (remove, then apply) with the bonus consumed rather than mutating its data in place, so a replay sees
+    the same two events."""
+    active = next((c for c in ctx.actor.conditions.values() if c.condition_id == BLACK_STAR_ACTIVE), None)
+    if active is None or not (active.data or {}).get("bonus_pending"):
+        return
+    expires_on, data, source = active.expires_on, dict(active.data or {}), active.source_definition_id
+    ctx.engine._remove_condition(ctx.actor, BLACK_STAR_ACTIVE, ctx.source)
+    ctx.engine._apply_condition(ctx.actor, BLACK_STAR_ACTIVE, source, ctx.actor.entity_id, expires_on=expires_on,
+                                data={**data, "bonus_pending": False})
+    added = _roll(ctx.engine, ctx.actor, 8, 10, 0, f"BLACK_STAR_VESSEL:{ctx.source}")
+    ctx.engine._commit_damage(target, added, "FORCE", f"{ctx.source}.black_star_vessel", ctx.actor.entity_id, None, reaction_depth=0)
+    ctx.rider(f"Black Star Vessel: +{added} Ruin damage (once before the state ends).")
 
 
 def _devouring_dregs(ctx: Any, target: Any, kinds: set[Any]) -> None:

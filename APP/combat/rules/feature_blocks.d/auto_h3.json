@@ -1,5 +1,9 @@
 {
   "features": {
+    "tianxia.talent.beastmastery.meat_shield_bonus_action_0_cp": {
+      "block": "shield_face",
+      "kind": "meat_shield"
+    },
     "tianxia.talent.shield.projected_shield_face_returning_shield_disc#projected_shield_face": {
       "block": "shield_face",
       "kind": "projected"

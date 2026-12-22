@@ -11,9 +11,9 @@ APP/tests/test_a2_chains_fifth_pass.py	Chain Clone commands, Lash links and pris
 APP/tests/test_a2_foundations_moonspring.py	Refined Moonspring guard reaches sixty feet for visible allies	APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1724
 APP/tests/test_a2_group_body_subpaths_2.py	Elephant growth and defenses end when unconscious	APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3346
 APP/tests/test_a2_insights_four.py	Ranged hits neither take nor consume melee-only penalty	APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:2666
-APP/tests/test_a2_iron_fist.py	Palm push and Thousand-Hand recipients, step and costs	APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:108
+APP/tests/test_a2_iron_fist.py	Palm push and Thousand-Hand recipients, step and costs	APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105
 APP/tests/test_a2_life.py	Pulse Array excludes unsealed, hidden and full-HP patients	APP/authority/bible/02_aspects_of_the_dao/43_life.md:75
-APP/tests/test_a2_magma.py	Slag Grasp choice and Molten Ground begin-turn trigger	APP/authority/bible/02_aspects_of_the_dao/45_magma.md:54
+APP/tests/test_a2_magma.py	Slag Grasp choice and Molten Ground begin-turn trigger	APP/authority/bible/02_aspects_of_the_dao/45_magma.md:53
 APP/tests/test_a2_qi_subpaths_2_service.py	Explosive Pill formulas damage each creature and reload	APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083
 APP/tests/test_a2_qi_subpaths_3.py	Off-turn modifier lasts until reactor next turn start	APP/combat/effect_endings.py:token
 APP/tests/test_a2_qi_subpaths_four.py	Living Flame and Great Character scaling, saves and reminders	APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9641
@@ -138,7 +138,7 @@ APP/tests/test_final_character_workflow.py	final character preview approval mate
 APP/tests/test_final_compiler_v2.py	Bible character rules: immortal realm, CP minimum, level 1 bonus	APP/authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md:46
 APP/tests/test_final_immortal_art_translation.py	controller immortal arts translate to executable compiler rows	APP/factory_authoring/constructed_immortal_arts.py:translate_constructed_immortal_arts
 APP/tests/test_finalsafe1_restore_scope.py	failed finalize retry succeeds; second finalize is idempotent	APP/character_creation/service.py:finalize
-APP/tests/test_flanking.py	flanking grants advantage only with eligible melee reach allies	APP/authority/bible/01_cultivators_handbook/11_combat_and_cultivation_actions.md:135
+APP/tests/test_flanking.py	flanking grants advantage only with eligible melee reach allies	APP/authority/bible/01_cultivators_handbook/11_combat_and_cultivation_actions.md:126
 APP/tests/test_flightsight.py	flight descent and sight lines use real height	APP/combat/flight.py:reachable
 APP/tests/test_floorwall_map_regions.py	authored room floors survive map save and reload	APP/tools/map_floor_regions.py:confine_floor_to_rooms
 APP/tests/test_fog_altitude.py	Elevated sight and roofs shape fog correctly	APP/combat/terrain_occlusion.py:sight_geometry
@@ -151,7 +151,7 @@ APP/tests/test_forge_source_contract.py	Forged designs save, reload and compile 
 APP/tests/test_foundation_initial_mechanics.py	Foundations start empty with explicit printed stage	APP/non_aspect_authority/foundation_mechanics.py:resolve_initial_foundation_state
 APP/tests/test_foundation_passive_mechanics.py	Foundation passives use printed formulas and conditions	APP/non_aspect_authority/foundation_mechanics.py:resolve_initial_foundation_mechanics
 APP/tests/test_foundation_stages.py	Foundation stages grant cumulative printed features	APP/non_aspect_authority/foundation_features.py:features_for_stage
-APP/tests/test_friendly_fire_area_table.py	Area recipients follow printed friendly-fire scopes	APP/authority/bible/01_cultivators_handbook/11_combat_and_cultivation_actions.md:61
+APP/tests/test_friendly_fire_area_table.py	Area recipients follow printed friendly-fire scopes	APP/authority/bible/01_cultivators_handbook/11_combat_and_cultivation_actions.md:52
 APP/tests/test_general_rider_flight_skills.py	Flight shares movement and expires by source; expertise replaces only the proficiency component in checks and sheet projections	APP/authority/Tianxia_Typed_Mechanics_Authority_R1.json
 APP/tests/test_gravity_canvas.py	Gravity areas trigger at turn start; speed becomes ten	APP/combat/typed_executor.py:block_speed
 APP/tests/test_greater_invisibility_targets.py	Greater Invisibility targets willing ally and caster	APP/combat/gate2_engine.py:legal_candidates
@@ -193,7 +193,7 @@ APP/tests/test_iron_fist.py	Iron Fist die, Openings, Step Through Darkness work	
 APP/tests/test_journey_rolls.py	Journey after-roll decisions hide DCs per seat	APP/combat/gate5_service.py:journey_act
 APP/tests/test_l18_standard_conditions_table.py	Stunned speed and poisoned grapple escapes after reload	APP/combat/condition_text.py:all_conditions
 APP/tests/test_l21_spark_instrument_table.py	Uncharged Flash applies no spark; charged needle not double-ridden	APP/combat/factory_compiler.py:compile_character
-APP/tests/test_labelleak_player_evidence.py	A rider is explained by its printed rule, not a file path	APP/combat/loadout.py:rule_text
+APP/tests/test_labelleak_player_evidence.py	Reviewer notes never leak into player labels	APP/combat/loadout.py:effect_text
 APP/tests/test_lighting_ambient_event.py	Mid-fight light change is one recorded event	APP/combat/match_ambient.py:normalize_ambient
 APP/tests/test_lighting_model.py	Light levels and radii match the lighting spec	APP/combat/lighting.py:field
 APP/tests/test_local_provider_correction.py	Explicit owner correction of failed local AI creation response	APP/character_creation/service.py:_explicit_provider_correction_context
@@ -278,7 +278,7 @@ APP/tests/test_pln1_p1_path_method_authority.py	Builder and Stage1 share Path-Me
 APP/tests/test_powering_path.py	Generic CP paid from chosen or own Path pool	owner order 2026-09-25
 APP/tests/test_pr66run1_reaction_dice.py	Accepted reaction rolls full dice terms, reloads smaller	APP/combat/typed_reactions.py:_generic_amount
 APP/tests/test_prefight.py	Pre-fight buffs paid and cast at match creation	APP/combat/gate5_service.py:_with_prefight
-APP/tests/test_prereq_rider_admission.py	CL prerequisites enforced in data, not left riders	APP/combat/technique_interception.py:min_cl_ready
+APP/tests/test_prereq_rider_admission.py	CL prerequisites enforced in data, not left riders	APP/tools/build_typed_mechanics_authority.py:promote_enforced_cl_prerequisites
 APP/tests/test_pressure.py	Golden Sea Pulse generates under hostile pressure, expires	APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:85
 APP/tests/test_printed_headers_and_augment_labels.py	Fight text shows readable costs, clears augments plainly	APP/combat/display_text.py:printed_headers
 APP/tests/test_proficiency_bonus_bible.py	Proficiency Bonus matches printed Bible table CL0-40	APP/authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md:35
@@ -337,14 +337,14 @@ APP/tests/test_reviewed_command4_overlay.py	Reviewed Command 4 overlay validates
 APP/tests/test_review_sw-chains.py	Printed Chains corrections resolve in isolated fights	APP/authority/bible/02_aspects_of_the_dao/13_chains.md:96
 APP/tests/test_review_sw-death.py	Death, Destruction and Disease abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/16_death.md:93
 APP/tests/test_review_sw-dreams.py	Dreams, Drunken Style and Dual Wielding abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:102
-APP/tests/test_review_sw-lightning.py	Lightning, Magma and Metal abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:81
+APP/tests/test_review_sw-lightning.py	Lightning, Magma and Metal abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:77
 APP/tests/test_review_sw-water.py	Water, Wax and Weapons abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/79_water.md:84
 APP/tests/test_rider_names.py	Hard Draw Cut rider is worded for any character	APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:50
 APP/tests/test_rider_utility_ai_choices.py	Published rider hints change real AI choices in saved fights	APP/combat/factory_compiler.py:_with_rider_utility
 APP/tests/test_rider_value.py	AI rider scoring follows supported semantics and stays bounded	APP/combat/rider_value.py:estimate_rider_utility
 APP/tests/test_roll_target_contract.py	Roll selectors validate at build, load and run boundaries	APP/combat/roll_mode_semantics.py:require_roll_target
 APP/tests/test_roof_movement.py	Climbing and roof movement routes, costs and grips work	APP/combat/roof_movement.py:routes
-APP/tests/test_rw003_blackglass_traversal.py	Hostile crossing Blackglass panels takes proficiency bonus slashing once	APP/authority/bible/02_aspects_of_the_dao/45_magma.md:73
+APP/tests/test_rw003_blackglass_traversal.py	Hostile crossing Blackglass panels takes proficiency bonus slashing once	APP/authority/bible/02_aspects_of_the_dao/45_magma.md:72
 APP/tests/test_rw191_generated_riders.py	Foundation and retyped riders match Bible in real fights	APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2584
 APP/tests/test_same_technique_concentration.py	Same concentration technique can be held more than once	owner order 2026-09-29
 APP/tests/test_save_against.py	Advantage on saves against named effects applies only there	APP/combat/save_adjustments.py:save_against
@@ -435,6 +435,7 @@ APP/tests/test_typed_executor.py	typed abilities run from data in real fights	AP
 APP/tests/test_typed_mechanics.py	duplicate headings scoped to mapped book source	APP/tools/build_typed_mechanics_authority.py
 APP/tests/test_typed_riders_beastmastery.py	Distant Tamer sets Beast Tamer range 120 feet	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_typed_structure.py	modifying talents change abilities once saves gate effects	APP/factory_authoring/typed_structure.py:structure
+APP/tests/test_ueot_until_end_of_current_turn.py	current-turn riders expire at end of turn used	APP/combat/typed_executor.py:run_effects
 APP/tests/test_ui_themes.py	app styles define theme tokens readable text contrast	owner order 2026-10-04
 APP/tests/test_unarmed_strike_options.py	grapple shove replace attacks saves prone push	APP/combat/factory_compiler.py:_unarmed_options
 APP/tests/test_unmaking.py	Black Trace Ruin Channel strain backlash reaction denial	APP/combat/unmaking.py:after_strain_gained
@@ -653,4 +654,3 @@ APP/tests/zone_mask_board.test.mjs	zone mask fills adjacent squares and preserve
 APP/tests/zone_sight_text.test.mjs	zone sight and concealment text matches targeting policy	zones.js:zoneLook,zoneTooltip; combat/rules/targeting.json
 APP/tests/zone_visibility_board.test.mjs	cloud, darkness and fog layer order and masks render	board.js:createBoard; zones.js:zoneLook; zone_visibility_fixture; optional SOL144_BOARD_SOURCE counterfactual
 APP/tests/zone_visibility.browser.test.mjs	overlapping cloud and darkness order correctly in a real browser	playwright.mjs:launch; ephemeral static server; zone_visibility_fixture
-APP/tests/test_old_data.py	every sentence in the shipped data and every number typed in an ability is printed in the Bible or listed with a reason	APP/tests/printed_prose_allowlist.json

@@ -262,7 +262,7 @@
     "kind": "instant"
    },
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Unreliable Center Stance (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:116).",
     "Not typed in this row: Borrowed Misfortune (Reaction, 60 ft) (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:117).",

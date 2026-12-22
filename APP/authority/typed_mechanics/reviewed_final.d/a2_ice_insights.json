@@ -140,7 +140,7 @@
      "applies_to": "creatures_in_area",
      "duration": "one_minute",
      "move_through": {
-      "min_ft": 5,
+      "min_ft": 10,
       "inclusive": true,
       "who": "hostile",
       "effects": [

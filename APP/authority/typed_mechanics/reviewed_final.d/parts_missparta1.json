@@ -162,6 +162,35 @@
    ],
    "effects": [
     {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "creatures_in_area",
+     "deferred": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:73",
+     "on_fail": [
+      {
+       "type": "gravity_no_flight",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn",
+       "label": "Flight Suppression: its Fly Speed is 0 until the start of its next turn, so a creature that cannot Hover falls.",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:73",
+       "origin": "reviewed"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "gravity_half_flight",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn",
+       "label": "Flight Suppression: its Fly Speed is halved until the start of its next turn.",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:73",
+       "origin": "reviewed"
+      }
+     ],
+     "origin": "reviewed"
+    },
+    {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "flat": 0,
@@ -173,49 +202,7 @@
      "on": "",
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:73",
-     "origin": "reviewed",
-     "triggers": [
-      {
-       "on": [
-        "start"
-       ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "str",
-         "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "movement_mode": "fly",
-           "flat": -999,
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:74",
-           "origin": "reviewed"
-          }
-         ],
-         "on_success": [
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "movement_mode": "fly",
-           "halved": true,
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:74",
-           "origin": "reviewed"
-          }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:74",
-         "origin": "reviewed"
-        }
-       ]
-      }
-     ]
+     "origin": "reviewed"
     }
    ],
    "activation": {
@@ -230,6 +217,21 @@
    },
    "area": {
     "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "9277a84b82df47fbd2d702b924c1e471230fe49ee7fd638bfde5eee6b12bf2d8": "hostile"
+     }
+    },
     "shape": "sphere",
     "size_ft": 30
    },
@@ -238,7 +240,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#intense_conditioning": {
    "text_sha256": "bd036d57d49824622b49c0e5205daf79a3c6afae7d1e6113892511ef3c48f1b0",

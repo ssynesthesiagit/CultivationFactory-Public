@@ -159,6 +159,8 @@ def _modes(actor: Any, engine: Any | None = None) -> list[tuple[str, str | None]
     for iid, condition in actor.conditions.items():
         from .typed_executor import is_active_typed_condition
 
+        if condition.condition_id == "condition:typed.black_star_vessel_active":
+            found.append(("DISADVANTAGE", None))
         if not is_active_typed_condition(condition):
             continue
         rule = ((condition.data or {}).get("rule") or {}).get("death_save_mode")

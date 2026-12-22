@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.red_lotus_ash_returning_v0_2B.perfected_ninefold_red_lotus_ash_garden": {
-   "text_sha256": "75b8c3328c0719a2bb9631636cc8425a9463112520385a9f242d852cdaddf25f",
+   "text_sha256": "bbc4104dbffe0e708edbf328783641a619eca99be29d6283c67ff0d4fbb6f8eb",
    "duration": {
     "kind": "minutes",
     "amount": 1,

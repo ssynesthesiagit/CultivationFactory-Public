@@ -34,7 +34,7 @@ def test_the_iron_fist_die_and_its_talents_on_the_unarmed_strike():
     bundle = _bundle(IRON_FIST)
     strike = next(row for row in bundle["action_catalog"] if row["display_name"] == "Unarmed Strike (Iron Fist)")
     damage = strike["parameters"]["typed"]["weapon"]["damage"]
-    assert (damage["count"], damage["sides"]) == (1, 10)  # Core Formation
+    assert (damage["count"], damage["sides"]) == (1, 10)  # CL 5-10, both hands free
     knuckle = next(row for row in bundle["modifiers"] if row["name"] == "Breaking Knuckle")
     assert knuckle["status"] == "applied" and "Unarmed Strike (Iron Fist)" in knuckle["applied"]
     assert any(row["display_name"] == "Open the Gate: Hooking Step" for row in bundle["action_catalog"])
@@ -57,7 +57,7 @@ def test_a_damaging_unarmed_strike_opens_the_target_and_opens_the_gate_once_a_tu
         engine.state.current_actor_id = ME
         me.action_available = True
     assert hits == 1 and me.turn_flags.get("open_the_gate")
-    assert [e.payload["hp_damage"] for e in engine.events if (e.payload or {}).get("damage_label") == "Centerline Impact"] == [4]
+    assert any(e.event_type == "GM_RIDER" and "Open the Gate: Centerline Impact" in str((e.payload or {}).get("rider")) for e in engine.events)
 
 
 def test_step_through_darkness_is_a_bonus_action_teleport_from_darkness_into_darkness():

@@ -56,7 +56,7 @@ Claim solid/earthen ground as **Foundation Spaces** (difficult terrain for enemi
 - **Weight-Seal Strike:** Hitting with *Weight-Seeking Clod* or melee while sharing a surface cuts Speed by 5 ft, blocks Jump, or imposes Disadvantage on the foe's next Shove/Grapple.
 
 ### Terrain, Senses & Settlement Talents
-- **Humble Wall (Action, 30 ft, 1 min, 1 CP):** Raise two contiguous 5-ft × 3-ft stone berms (Half Cover, crossing costs 1 extra foot of movement per foot, AC 14, HP `15 + CL` each, Immune to Poison and Psychic damage).
+- **Humble Wall (Action, 30 ft, 1 min, 1 CP):** Raise two contiguous 5-ft × 3-ft stone berms (Half Cover, AC 14, HP `15 + CL` each).
 - **Packed Road Step:** Allies (`1` Mortal, `2` CL 5, `3` CL 11) ignore difficult terrain on your Foundation Spaces.
 - **Tremor-Listening Palm (Bonus Action):** Sense locations of all creatures touching the same continuous surface within **30 feet** (`60 ft` CL 10) until your next turn.
 - **Earthen Handhold (Bonus Action, 1 min):** Carve climbing ridges across a 10-ft square (Advantage to climb, halving fall damage).
@@ -101,7 +101,7 @@ Claim solid/earthen ground as **Foundation Spaces** (difficult terrain for enemi
 
 ### Raise the Load-Bearing Wall & The Grave Refuses the Step
 **Prerequisite:** CL 10+
-- **Raise the Load-Bearing Wall (*Humble Wall*, Action, 60 ft, 1 min, 3 CP):** Raise **six** connected 10-ft-high × 5-ft stone walls (AC 16, HP `30 + 2 × CL` each, Immune to Poison and Psychic damage).
+- **Raise the Load-Bearing Wall (*Humble Wall*, Action, 60 ft, 1 min, 3 CP):** Raise **six** connected 10-ft-high × 5-ft stone walls (AC 16, HP `30 + 2 × CL` each).
 - **The Grave Refuses the Step (Reaction, CL 12+, 2 CP):** When a foe on your Foundation tries to teleport, burrow, or phase out, force a Charisma save: **Fail** = movement fails (resource still spent) and target takes **`4d8` Force**.
 
 ### Mountain-Root Body, Province Road, Tremor Court & Buried Foundation

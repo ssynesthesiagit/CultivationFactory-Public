@@ -3,7 +3,7 @@
 From APP: python -m tools.rebuild_method_foundation_bible
 Typed structure (ids, AP routing, compatibility traits, shapes) stays. Prose that
 cited the pre-Bible readable copies (source_text.description, owner_readable
-descriptions, trait-provenance artifact hashes, foundation source
+descriptions, trait-provenance excerpts and artifact hashes, foundation source
 pointers and summaries, override evidence quotes) is replaced with the pinned
 Bible section through non_aspect_authority.subpath_excerpts.bible_section.
 Entries with no Bible heading are left out and printed as NO-BIBLE.
@@ -11,6 +11,7 @@ Entries with no Bible heading are left out and printed as NO-BIBLE.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -62,16 +63,93 @@ def _foundation_lead(section) -> str:
     return " ".join(body)
 
 
-def _walk_provenance(node, file_sha256: str) -> None:
-    """Point every provenance row at the pinned Bible file."""
+# Bible ### subsections behind each foundation provenance surface name.
+FOUNDATION_SURFACE_HEADINGS = {
+    "Resource": ("Resource",),
+    "Features": ("Features",),
+    "Compatibility": ("Compatibility",),
+    "Risks and Consequences": ("Risks",),
+    "Repair and Recovery": ("Repair Practices",),
+    "Advancement and Foundation Challenges": ("Foundation Challenges",),
+    "Lineage Hooks": ("Lineage Hooks",),
+    "compatibility_or_feature_surface": ("Compatibility", "Features"),
+    "ordinary_surface": ("Features",),
+}
+PROFILE_SURFACES = ("Foundation Profile", "heading_or_profile")
+# A surface the Bible states is absent is quoted from its own Source Gaps bullet.
+GAP_KEYWORDS = {"Repair and Recovery": "repair", "Advancement and Foundation Challenges": "foundation challenge"}
+# Method provenance rows whose source field is an AP grant or Path field.
+METHOD_PATH_SURFACES = ("explicit_ap_grants", "primary_cultivation_form", "secondary_form_tags")
+
+
+def _subsection(text: str, name: str) -> str:
+    """Body of one ### subsection of a Bible section, heading excluded."""
+    out, inside = [], False
+    for line in text.splitlines():
+        if line.startswith("### "):
+            if inside:
+                break
+            inside = line[4:].strip() == name
+            continue
+        if inside:
+            out.append(line)
+    return "\n".join(out).strip()
+
+
+def _gap_bullet(section, name: str) -> str:
+    """The Source Gaps bullet that states this surface is absent from the Bible."""
+    keyword = GAP_KEYWORDS.get(name)
+    gaps = _subsection(section.text, "Source Gaps")
+    for line in gaps.splitlines():
+        if keyword and keyword in line.lower() and line.startswith("- "):
+            return line[2:].strip()
+    return ""
+
+
+def _foundation_surface(section, path: str) -> str:
+    """Bible text named by a foundation provenance row's own source_field_path."""
+    match = re.fullmatch(r"markdown\.section\[\d+\](?:\.(.+))?", path)
+    if not match:
+        raise ValueError(f"{section.rel_path}: unmapped provenance path {path!r}")
+    name = match.group(1)
+    if name is None:
+        parts = [section.text.strip()]
+    elif name in PROFILE_SURFACES:
+        parts = [section.text.split("\n### ", 1)[0].strip()]
+    elif name in FOUNDATION_SURFACE_HEADINGS:
+        parts = [_subsection(section.text, heading) or _gap_bullet(section, name)
+                 for heading in FOUNDATION_SURFACE_HEADINGS[name]]
+    else:
+        raise ValueError(f"{section.rel_path}: unmapped foundation surface {name!r}")
+    if not all(parts) or not all(part in section.text for part in parts):
+        raise ValueError(f"{section.rel_path}: empty or missing foundation surface {name!r}")
+    return "\n\n".join(parts)
+
+
+def _method_surface(section, desc: str, path: str) -> str:
+    """Bible text for a method provenance row: its Granted Path line for AP/Path fields, else its description."""
+    if path.startswith(METHOD_PATH_SURFACES):
+        grant = next((line.strip() for line in section.text.splitlines() if line.startswith("**Granted Path")), "")
+        if grant:
+            return grant
+    return desc
+
+
+def _walk_provenance(node, surface, file_sha256: str) -> None:
+    """Point every provenance row at the Bible text its own source_field_path names."""
     if isinstance(node, dict):
+        if "exact_excerpt" in node:
+            path = node.get("source_field_path")
+            if not isinstance(path, str):
+                raise ValueError("provenance row has exact_excerpt without source_field_path")
+            node["exact_excerpt"] = surface(path)
         if isinstance(node.get("source_artifact_sha256"), str):
             node["source_artifact_sha256"] = file_sha256
         for value in node.values():
-            _walk_provenance(value, file_sha256)
+            _walk_provenance(value, surface, file_sha256)
     elif isinstance(node, list):
         for item in node:
-            _walk_provenance(item, file_sha256)
+            _walk_provenance(item, surface, file_sha256)
 
 
 def _bible_source(section) -> dict:
@@ -107,7 +185,7 @@ def rebuild(app: Path) -> list[str]:
         readable["short_description"] = desc.split(". ")[0] + "." if ". " in desc else desc
         method["owner_readable"] = readable
         method["provenance"] = _bible_source(section)
-        _walk_provenance(method, section.file_sha256)
+        _walk_provenance(method, lambda path: _method_surface(section, desc, path), section.file_sha256)
         kept.append(method)
     doc["methods"] = kept
     doc["status"] = "BIBLE_METHOD_AUTHORITY_READY"
@@ -122,7 +200,7 @@ def rebuild(app: Path) -> list[str]:
         record["source"] = source
         if "summary" in record:
             record["summary"] = lead
-        _walk_provenance(record, section.file_sha256)
+        _walk_provenance(record, lambda path: _foundation_surface(section, path), section.file_sha256)
         return record
 
     trait_doc = json.loads((authority / TRAIT_FILE).read_bytes())

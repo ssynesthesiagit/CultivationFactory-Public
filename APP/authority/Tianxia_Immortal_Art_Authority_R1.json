@@ -879,7 +879,7 @@
           "display_name": "Reveal Source",
           "factor_id": "reveal_source",
           "mandate_cost": 2,
-          "mechanical_chassis": "Identify source Aspect, Dao Divinity, item, caster, authority, or control point category.",
+          "mechanical_chassis": "Identify source aspect, Dao Divinity, item, caster, authority, or control point category.",
           "published_cost": {
             "cp": "+2 CP",
             "mandate": "+2"
@@ -1079,7 +1079,7 @@
             "cp": "+6 CP",
             "mandate": "+6"
           },
-          "requires_gm_review": true,
+          "requires_gm_review": false,
           "source_line": 872
         },
         {
@@ -1118,7 +1118,7 @@
             "cp": "+5 CP",
             "mandate": "+5"
           },
-          "requires_gm_review": true,
+          "requires_gm_review": false,
           "source_line": 875
         },
         {
@@ -2277,7 +2277,7 @@
           "display_name": "Greater Body Transformation",
           "factor_id": "greater_body_transformation",
           "mandate_cost": 5,
-          "mechanical_chassis": "### 5.6 Greater Body Transformation\n\n**Factor:** Greater Body Transformation  \n**Mandate / CP:** +5 / +5 CP\n\nMajor form change.\n\nDefault effect:\n\n- choose full form template;\n- record AC, temporary/form HP, Speed, movement modes, size, senses, speech, hands, equipment, attacks, traits, Aspect-use limits, and cleanup;\n- duration 1 minute;\n- unwilling target saves;\n- if form HP is used, damage beyond form HP carries to original HP unless Art says otherwise;\n- on end, target reverts and may suffer Reversion Shock if form was broken.\n",
+          "mechanical_chassis": "### 5.6 Greater Body Transformation\n\n**Factor:** Greater Body Transformation  \n**Mandate / CP:** +5 / +5 CP\n\nMajor form change.\n\nDefault effect:\n\n- choose full form template;\n- record AC, temporary/form HP, Speed, movement modes, size, senses, speech, hands, equipment, attacks, traits, aspect-use limits, and cleanup;\n- duration 1 minute;\n- unwilling target saves;\n- if form HP is used, damage beyond form HP carries to original HP unless Art says otherwise;\n- on end, target reverts and may suffer Reversion Shock if form was broken.\n",
           "published_cost": {
             "cp": "+5",
             "mandate": "+5"
@@ -2896,7 +2896,7 @@
           "display_name": "Commanded Aspect Use",
           "factor_id": "commanded_aspect_use",
           "mandate_cost": 5,
-          "mechanical_chassis": "### 5.18 Commanded Aspect Use\n\n**Factor:** Commanded Aspect Use  \n**Mandate / CP:** +5 / +5 CP\n\nDirects a named Aspect effect, technique, item action, or manual technique.\n\nDefault effect:\n\n- target must know/possess effect and have resources;\n- willing/subordinate target may use effect with its normal action economy, or as Reaction if Art pays;\n- unwilling target cannot be forced unless GM-reviewed and effect is simple/known/legal;\n- target pays its own CP unless Art states caster pays;\n- if resources unavailable, command fails without forcing payment.\n",
+          "mechanical_chassis": "### 5.18 Commanded Aspect Use\n\n**Factor:** Commanded Aspect Use  \n**Mandate / CP:** +5 / +5 CP\n\nDirects a named aspect effect, technique, item action, or manual technique.\n\nDefault effect:\n\n- target must know/possess effect and have resources;\n- willing/subordinate target may use effect with its normal action economy, or as Reaction if Art pays;\n- unwilling target cannot be forced unless GM-reviewed and effect is simple/known/legal;\n- target pays its own CP unless Art states caster pays;\n- if resources unavailable, command fails without forcing payment.\n",
           "published_cost": {
             "cp": "+5",
             "mandate": "+5"
@@ -2945,8 +2945,7 @@
           },
           "source_line": 653,
           "source_line_end": 671,
-          "source_section_sha256": "bf8d66ce2e0c5c3d1870c533b7e99a96e026341c127e206a0d4f5a4fb2ddc8df",
-          "requires_gm_review": true
+          "source_section_sha256": "bf8d66ce2e0c5c3d1870c533b7e99a96e026341c127e206a0d4f5a4fb2ddc8df"
         },
         {
           "cp_cost": 3,
@@ -3421,8 +3420,7 @@
           },
           "source_line": 612,
           "source_line_end": 626,
-          "source_section_sha256": "4e4a28ed8fd4aa5ce6fa2865cc7422488e8626d18f1318f13058682c10c55770",
-          "requires_gm_review": true
+          "source_section_sha256": "4e4a28ed8fd4aa5ce6fa2865cc7422488e8626d18f1318f13058682c10c55770"
         },
         {
           "cp_cost": 3,
@@ -3690,7 +3688,7 @@
           "display_name": "Attack Reflection",
           "factor_id": "attack_reflection",
           "mandate_cost": 3,
-          "mechanical_chassis": "### 5.2 Attack Reflection\n\n**Factor:** Attack Reflection  \n**Mandate / CP:** +3 / +3 CP\n\nReflects a weapon/ranged/melee/Aspect attack.\n\nDefault effect:\n\n- Reaction in Impact Window;\n- make Reflection Check against attack roll total;\n- on success, attack misses original target and is redirected to source or legal target within original range;\n- original attack roll is used against new target AC;\n- on success by 5+, add one Reflection Package to damage if hit or choose third target;\n- on failure, attack resolves normally.\n",
+          "mechanical_chassis": "### 5.2 Attack Reflection\n\n**Factor:** Attack Reflection  \n**Mandate / CP:** +3 / +3 CP\n\nReflects a weapon/ranged/melee/aspect attack.\n\nDefault effect:\n\n- Reaction in Impact Window;\n- make Reflection Check against attack roll total;\n- on success, attack misses original target and is redirected to source or legal target within original range;\n- original attack roll is used against new target AC;\n- on success by 5+, add one Reflection Package to damage if hit or choose third target;\n- on failure, attack resolves normally.\n",
           "published_cost": {
             "cp": "+3",
             "mandate": "+3"
@@ -4459,8 +4457,8 @@
             "cp": "+5 CP",
             "mandate": "+5"
           },
-          "source_line": 638,
-          "requires_gm_review": false
+          "requires_gm_review": false,
+          "source_line": 638
         },
         {
           "cp_cost": 2,
@@ -5544,8 +5542,7 @@
           },
           "source_line": 711,
           "source_line_end": 725,
-          "source_section_sha256": "18ed0e53a4937c8e0a682b2eb5e3a9ed85b66c0ffc6683544d837441ebf3797b",
-          "requires_gm_review": true
+          "source_section_sha256": "18ed0e53a4937c8e0a682b2eb5e3a9ed85b66c0ffc6683544d837441ebf3797b"
         }
       ],
       "function": "Omens, threads, fortune, doom, foretold events, branch selection, coincidence, karmic convergence, prophecy, survival conditions, doomed conditions, thread transfer, thread cutting, destiny inscription, and bounded control over legal future possibilities.",
@@ -6020,8 +6017,7 @@
           },
           "source_line": 701,
           "source_line_end": 714,
-          "source_section_sha256": "db1deb31f04052cff89dff2613d75b944414fc6314364a86ac098a590de7ba85",
-          "requires_gm_review": true
+          "source_section_sha256": "db1deb31f04052cff89dff2613d75b944414fc6314364a86ac098a590de7ba85"
         }
       ],
       "function": "Acceleration, slowing, initiative command, delayed effects, stored moments, repeated moments, narrow rewinds, temporal stasis, action borrowing, action theft, extra action windows, extra turns, time stop fields, temporal anchors, temporal severance, duration command, and causality debt.",
@@ -6954,7 +6950,7 @@
             "cp": "+8 CP",
             "mandate": "+8"
           },
-          "requires_gm_review": true,
+          "requires_gm_review": false,
           "source_line": 1622
         },
         {
@@ -7021,7 +7017,7 @@
   },
   "pack_id": "tianxia.immortal_art_authority.r1",
   "schema_version": "TianxiaFoundry.ImmortalArtAuthority.v1",
-  "seal_sha256": "c3c90832637d8d6db1564f96900dd681582ab374651e92938b6259322ac74ba7",
+  "seal_sha256": "bd5ba87214c34eed62febf3f937325ae1733c8c7bc3bf0f3e4138d4ed517d171",
   "shared_rules": {
     "action_surface_fields": [
       "action_type",
@@ -7103,38 +7099,24 @@
       },
       {
         "mandate_threshold": 9,
-        "realm": "Void Realm",
+        "realm": "Earth Immortal",
         "source": "opening:section:3:table:realm-thresholds"
       },
       {
         "mandate_threshold": 12,
-        "realm": "Dao Lord Realm",
+        "realm": "Heaven Immortal",
         "source": "opening:section:3:table:realm-thresholds"
       },
       {
         "mandate_threshold": 15,
-        "realm": "Heavenly Emperor Realm",
-        "source": "opening:section:3:table:realm-thresholds"
-      },
-      {
-        "mandate_threshold": 18,
-        "realm": "Primordial Realm",
-        "source": "opening:section:3:table:realm-thresholds"
-      },
-      {
-        "mandate_threshold": 21,
-        "realm": "Transcendence",
+        "realm": "True Immortal",
         "source": "opening:section:3:table:realm-thresholds"
       }
     ],
     "refinement_check": {
       "formula": "d20 + proficiency_bonus + path_ability_modifier",
       "path_abilities": {
-        "body_refining": [
-          "STR",
-          "DEX",
-          "CON"
-        ],
+        "body_refining": "CON",
         "qi_cultivation": [
           "INT",
           "CHA"
@@ -7148,7 +7130,7 @@
       "stability_floor": "10 + mandate_complexity + source_aspect_count + aspect_count"
     },
     "research_and_materials": {
-      "material_gt_per_complexity_squared": 25,
+      "material_gp_per_complexity_squared": 250,
       "research_days_per_complexity": 5
     },
     "source_package_modifier": {

@@ -97,7 +97,7 @@
    "target": null
   },
   "SOURCE_BASE_SOURCE_SEAL": {
-   "text_sha256": "7c99d9443e98f416c7929968ab956971ef21d204f2e0012abab78aa28d169c24",
+   "text_sha256": "af467ed0255f1381313b12fbfcb8bc6c7d7a3791ab2fcdf7ab579d4bdeae6f94",
    "effects": [
     {
      "type": "zone",
@@ -282,6 +282,27 @@
     "text": "One creature touching a mineral surface, or one unattended mineral object"
    }
   },
+  "BRUTE_BASE_SPECIAL_ATTACKS": {
+   "text_sha256": "3f1ace55881d79faa71b329fbb34b8e133c19a8b0f0aa45d0e91f9275f8bf7ed",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
   "WRESTLING_BASE_SPECIAL_ATTACKS": {
    "text_sha256": "82cbd6f7dcb51f151be7de68dd4de61745e1df6724269e3e07677f5d0ae024d1",
    "effects": [],
@@ -437,8 +458,7 @@
        "formula": "none",
        "on": "",
        "origin": "model_options",
-       "type": "condition",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "type": "condition"
       }
      ]
     }
@@ -449,10 +469,7 @@
     "requirement": null,
     "source": "printed_action_type",
     "classification": {
-     "kinds": [
-      "forced_moved",
-      "ally_forced_moved"
-     ],
+     "kinds": ["forced_moved", "ally_forced_moved"],
      "includes_self": true,
      "range_ft": 30
     }
@@ -480,7 +497,7 @@
    "target": null
   },
   "TAL_DEATH_LESSER_CORPSE_SERVANT_STAT_BLOCK": {
-   "text_sha256": "ecd8d9f4ac3ba2966657fea5170a8a34862cc2c115cd24f307eaa826d8786a84",
+   "text_sha256": "5b3aece013d0875fb78791c752032b7c5cb74015341071171fdf854eb7c3aee7",
    "effects": [
     {
      "type": "attack",
@@ -931,7 +948,7 @@
    "target": null
   },
   "TAL_YANG_OVERKINDLED_RESPONSES": {
-   "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
+   "text_sha256": "a5451a6f47e0a9605c790190114fc0468fa94478e9b5a2a9c04185e088ab7963",
    "effects": [
     {
      "type": "damage",
@@ -1046,6 +1063,34 @@
    "target": null,
    "automation_coverage": "FULL"
   },
+  "TAL_YANG_KINDLED_AND_OVERKINDLED_MARKS": {
+   "text_sha256": "67e180411baf2688097c5f80047f245e58ac2ac95f3f5b315c8bd265280a0595",
+   "effects": [
+    {
+     "type": "spend_mark",
+     "mark": "Kindled Mark",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:18",
+     "origin": "structure"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
   "WRESTLING_BASE_APPLYING_A_SLAM": {
    "text_sha256": "7085e19b6f76b439802d8b6ccdb87571392d5d0d40db31345fa99fd2b440c185",
    "effects": [],
@@ -1065,6 +1110,27 @@
     "concentration": false
    },
    "target": null
+  },
+  "TAL_YIN_YIN_SAVES": {
+   "text_sha256": "9dec6f45a7790d596cfc2e205c0afa0235aa0caaf6eabf528852d9e0d871e07a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "TAL_ILLUSION_APPLY_GLAMER": {
    "text_sha256": "8bf4db00f92092d5f7738cc940f9fc501d038103cfceddda2ee11f0eb1d69ce1",

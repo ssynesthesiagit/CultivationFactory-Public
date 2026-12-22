@@ -365,8 +365,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.flowing_river.draw_past_redirection": {
    "text_sha256": "cd1067a9bd746e94f4f994205996eb705bf160689c4b69d4a2c75659d52a77e9",
@@ -507,7 +506,7 @@
     ]
    },
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -790,7 +789,7 @@
          "type": "speed",
          "applies_to": "target",
          "becomes": 0,
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ]
       },
@@ -802,7 +801,7 @@
          "type": "condition",
          "condition": "no_dash",
          "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ]
       },
@@ -813,7 +812,7 @@
         {
          "type": "cannot_stand",
          "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
          "label": "Soft Body, Hard Floor: cannot stand until your next turn starts"
         }
        ]
@@ -1247,29 +1246,94 @@
     "amount": 1,
     "concentration": true
    },
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "distance_ft": 40,
-     "duration": "concentration",
-     "follows_owner": true,
-     "inside": [
+     "label": "Harmonious Court",
+     "effects": [
       {
-       "id": "resonant_measure",
-       "who": "hostile",
-       "name": "Court of Resonant Measure",
-       "rule": {
-        "concentration_mode": "DISADVANTAGE"
-       },
-       "reading": "Enemies inside have Disadvantage on Concentration saves."
+       "type": "zone",
+       "distance_ft": 30,
+       "duration": "concentration",
+       "follows_owner": true,
+       "inside": [
+        {
+         "id": "harmonious",
+         "who": "ally",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "charmed",
+            "frightened"
+           ]
+          },
+          "music_speed": 10
+         }
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:81"
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:81",
-     "origin": "reviewed"
+     ]
+    },
+    {
+     "label": "Dissonant Court",
+     "effects": [
+      {
+       "type": "zone",
+       "distance_ft": 30,
+       "duration": "concentration",
+       "follows_owner": true,
+       "difficult": true,
+       "inside": [
+        {
+         "id": "dissonant",
+         "who": "hostile",
+         "rule": {
+          "no_reactions": true,
+          "concentration_mode": "DISADVANTAGE"
+         }
+        }
+       ],
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "hostile",
+         "name": "Dissonant Court",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "enemies_in_area",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:81",
+           "on_fail": [
+            {
+             "roll_target": {
+              "kind": "attack",
+              "preview": {
+               "kind": "attack",
+               "group": "attack"
+              }
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "its next attack roll",
+             "expires_on": "START_OF_SELF_NEXT_TURN",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:81"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:81"
+      }
+     ]
     }
    ],
-   "options": null,
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1280,8 +1344,7 @@
     "shape": "emanation",
     "size_ft": 40,
     "centered_on_self": true
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#disruptive_harmony": {
    "effects": [],
@@ -1373,8 +1436,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "05ab29927438ed96ecc0c899a8a8541662510b7be3675869a5b60dc1867576a6",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "05ab29927438ed96ecc0c899a8a8541662510b7be3675869a5b60dc1867576a6"
   },
   "tianxia.talent.music.dissonant_note_action_60_ft_1_cp": {
    "text_sha256": "0f8c2275946c53a073d72439631f69994ab568a062787fc5b7392309ecd17c2c",
@@ -1492,7 +1554,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#echo_performer": {
-   "text_sha256": "dc87486542e9ad1ec47dfc97618393e0b704feaead6dddb5ce4f78201d248835",
+   "text_sha256": "7eb36d5dd7e06482030953c96d0796e46111a804cc969761524a24074a3e5818",
    "cost": [
     [
      {
@@ -1502,7 +1564,7 @@
     ]
    ],
    "duration": {
-    "kind": "minutes",
+    "kind": "concentration",
     "amount": 1,
     "concentration": true
    },
@@ -1514,10 +1576,9 @@
     "source": "printed_action_type"
    },
    "range": {
-    "feet": 60,
+    "feet": 30,
     "kind": "feet"
-   },
-   "automation_coverage": "RIDERS_ONLY"
+   }
   },
   "tianxia.talent.music.harmonizing_breath_action_or_short_rest": {
    "text_sha256": "ec7ed59e9ab4bfdceff9129478b082c5f18e0deb321a147466109596da75a26d",
@@ -1563,31 +1624,26 @@
    ],
    "effects": [
     {
-     "type": "damage",
+     "type": "save",
+     "ability": "wis",
      "applies_to": "target",
-     "damage_types": [
-      "psychic"
-     ],
-     "dice": {
-      "count": 1,
-      "sides": 8
-     },
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:55"
-    },
-    {
-     "roll_target": {
-      "kind": "attack",
-      "next": true,
-      "preview": {
-       "kind": "attack",
-       "group": "its next attack roll"
+     "on_fail": [
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "the first attack roll it makes against a creature other than you",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:55"
       }
-     },
-     "type": "disadvantage",
-     "applies_to": "target",
-     "on": "its next attack roll",
-     "expires_on": "END_OF_HOLDER_NEXT_TURN",
+     ],
+     "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:55"
     }
    ],
@@ -1722,7 +1778,7 @@
    "target": {
     "text": "One creature or unattended object that can be reached by your sound, rhythm, or spiritual resonance"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune": {
    "effects": [],
@@ -1825,133 +1881,135 @@
   "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex": {
    "effects": [
     {
-     "type": "speed",
-     "applies_to": "self",
-     "flat": 20,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:105"
-    },
-    {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "flat": 3,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:105"
-    },
-    {
-     "type": "immunity",
-     "applies_to": "self",
-     "damage_types": [
-      "thunder",
-      "psychic"
+     "type": "menu",
+     "id": "music_symphony",
+     "name": "Symphony of Heaven and Earth",
+     "label": "Choose two movements when activating the Symphony",
+     "count": 2,
+     "options": [
+      "Movement of War",
+      "Movement of Mercy",
+      "Movement of Ruin",
+      "Movement of Silence",
+      "Movement of Courage"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:105"
-    },
-    {
-     "type": "condition",
-     "condition": "living_celestial_instrument",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "rule": {
-      "condition_immunities": [
-       "deafened",
-       "charmed"
-      ]
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:105"
-    },
-    {
-     "type": "extra_damage",
-     "applies_to": "allies_in_area",
-     "dice": {
-      "count": 2,
-      "sides": 6
-     },
-     "damage_types": [
-      "thunder",
-      "psychic"
+     "default": [
+      "Movement of War",
+      "Movement of Ruin"
      ],
-     "deferred": true,
-     "duration": "one_minute",
-     "on_hit_bonus": {
-      "attach_to_attack": true,
-      "bound": false,
-      "clause": "",
-      "limit": "once_per_turn",
-      "named": false,
-      "trigger": "hit"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:105"
+     "cast_only": true
     },
     {
      "type": "zone",
      "distance_ft": 90,
      "follows_owner": true,
-     "inside": [
+     "inside": [],
+     "menu_parts": [
       {
-       "id": "symphony_allies",
-       "who": "ally",
-       "exclude_owner": true,
-       "name": "Symphony of Heaven and Earth",
-       "modifiers": [
+       "menu": "music_symphony",
+       "option": "Movement of War",
+       "inside": [
         {
-         "field": "armor_class",
-         "operation": "ADD",
-         "value": 2
-        },
-        {
-         "field": "speed_ft",
-         "operation": "ADD",
-         "value": 20
+         "id": "war",
+         "who": "ally",
+         "rule": {
+          "music_weapon_attack": 2,
+          "music_speed": 10,
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "frightened"
+           ]
+          }
+         }
         }
-       ],
-       "rule": {
-        "condition_immunities": [
-         "silenced"
-        ]
-       },
-       "reading": "Allies inside have +2 AC and +20 feet of Speed and cannot be Silenced."
-      }
-     ],
-     "triggers": [
+       ]
+      },
       {
-       "on": [
-        "start"
-       ],
-       "who": "hostile",
-       "name": "Movement of Ruin",
-       "effects": [
+       "menu": "music_symphony",
+       "option": "Movement of Mercy",
+       "inside": [
         {
-         "type": "save",
-         "ability": "con",
-         "dc": "technique_save_dc",
-         "on_fail": [
+         "id": "mercy",
+         "who": "ally",
+         "rule": {}
+        }
+       ]
+      },
+      {
+       "menu": "music_symphony",
+       "option": "Movement of Ruin",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "hostile",
+         "name": "Movement of Ruin",
+         "effects": [
           {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "thunder",
-            "psychic"
+           "type": "save",
+           "recipient_text": "When an enemy starts its turn inside, it makes a Constitution saving throw.",
+           "applies_to": "enemies_in_area",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 4,
+              "sides": 8
+             },
+             "damage_types": [
+              "thunder",
+              "psychic"
+             ],
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:102"
+            }
            ],
-           "dice": {
-            "count": 4,
-            "sides": 8
-           }
+           "on_success": [
+            {
+             "type": "half_damage"
+            }
+           ]
           }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage",
-           "applies_to": "target"
-          }
-         ],
-         "applies_to": "enemies_in_area"
+         ]
+        }
+       ]
+      },
+      {
+       "menu": "music_symphony",
+       "option": "Movement of Silence",
+       "inside": [
+        {
+         "id": "silence",
+         "who": "hostile",
+         "rule": {
+          "no_reactions": true,
+          "concentration_mode": "DISADVANTAGE"
+         }
+        }
+       ]
+      },
+      {
+       "menu": "music_symphony",
+       "option": "Movement of Courage",
+       "inside": [
+        {
+         "id": "courage",
+         "who": "ally",
+         "rule": {
+          "condition_immunities": [
+           "charmed",
+           "frightened"
+          ]
+         }
         }
        ]
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:105"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:102"
     }
    ],
    "options": null,
@@ -1965,9 +2023,8 @@
    "range": null,
    "area": {
     "shape": "emanation",
-    "size_ft": 90,
-    "centered_on_self": true,
-    "preserve_size": true
+    "size_ft": 60,
+    "centered_on_self": true
    },
    "cost": [
     [
@@ -1997,8 +2054,7 @@
    },
    "target": null,
    "text_sha256": "30c29f16f00d0b7664b0f229606b08406474d28f066ef08adc1389f07caad8af",
-   "name": "Symphony of Heaven and Earth *(Court Maestro Apex — Grounded)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "name": "Symphony of Heaven and Earth *(Court Maestro Apex — Grounded)*"
   },
   "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#wall_of_smoke": {
    "text_sha256": "ea90add858c2c180d4b07cd04537e14b2af5ae9c62830e96eb0d4ae32c55ec08",

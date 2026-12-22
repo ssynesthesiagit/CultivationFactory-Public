@@ -58,11 +58,11 @@ def test_a_foe_entering_or_starting_its_turn_inside_meets_soot_in_the_lungs_once
     [zone] = zones.typed_zones(engine)
     start, foe.position = Position(x=20, y=6), Position(x=13, y=6)
     soot = lambda: [e for e in engine.events if e.event_type == "PASSIVE_TRIGGERED" and e.payload.get("trigger") == "Soot in the Lungs"]  # noqa: E731
-    ash = lambda: [e for e in engine.events if e.event_type == "PASSIVE_TRIGGERED" and e.payload.get("trigger") != "Soot in the Lungs"]  # noqa: E731
-    zones.on_moved(engine, foe, start, foe.position)  # entering: Soot's CON save against DC 30, and Ash Terrain's own
-    assert len(soot()) == 1 and len(ash()) == 1
+    through = lambda: [e for e in engine.events if e.event_type == "PASSIVE_TRIGGERED" and e.payload.get("moment") == "move_through"]  # noqa: E731
+    zones.on_moved(engine, foe, start, foe.position)  # entering (a CON save against DC 30), and 35 feet through Ash Terrain
+    assert len(soot()) == 1 and len(through()) == 1
     zones.on_moved(engine, foe, Position(x=20, y=6), foe.position)  # again this turn: nothing more
-    assert len(soot()) == 1 and len(ash()) == 1
+    assert len(soot()) == 1 and len(through()) == 1
     assert any(c.condition_id.endswith(".smothered") for c in foe.conditions.values())  # DC 30 fails
     assert zone.active
 
@@ -80,8 +80,7 @@ def test_deferred_entry_is_opt_in_and_does_not_move_the_creature_back():
     zones.on_moved(engine, foe, start, endpoint, forced=True)
     def entries():
         return [e for e in engine.events if e.sequence > sequence
-                and e.event_type == "PASSIVE_TRIGGERED" and e.payload.get("moment") == "enter"
-                and e.payload.get("trigger") == "Soot in the Lungs"]
+                and e.event_type == "PASSIVE_TRIGGERED" and e.payload.get("moment") == "enter"]
 
     assert not entries(), "omitted entry_at must retain the existing live-position check"
     zones.on_moved(engine, foe, start, endpoint, forced=True, entry_at=endpoint)
@@ -254,7 +253,7 @@ def test_shatter_earth_options_leave_difficult_ground_that_can_be_cleared():
     # Shatter Earth's printed "The area becomes difficult terrain. Clear one 5-foot square as an Action"
     # is one zone per chosen area, lasting until cleared, with the table's Clear action on its profile.
     specs = _zone_specs("tianxia.aspect.berserker", ["tianxia.talent.berserker.shatter_earth_ruin"])
-    for label in ("Shatter Earth: Spaces within 5 feet", "Shatter Earth: 15-foot cone", "Shatter Earth: 20-foot line"):
+    for label in ("Shatter Earth: Spaces within 5 feet", "Shatter Earth: 10-foot cone", "Shatter Earth: 15-foot line"):
         spec = specs[label]
         assert spec["difficult"] == "all"
         assert spec["until_cleared"] == 1

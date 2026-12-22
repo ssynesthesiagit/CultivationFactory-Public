@@ -3168,6 +3168,24 @@
      "follows_owner": true,
      "triggers": [],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6695"
+    },
+    {
+     "type": "measure_court",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6695",
+     "dice": {
+      "count": 3,
+      "count_formula": null,
+      "sides": 8,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "damage_types": [
+      "psychic",
+      "force"
+     ],
+     "formula": "none",
+     "flat": 0
     }
    ],
    "options": null,
@@ -3202,8 +3220,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.exorcist.feature.ghost_sight_and_name_the_intruder": {
    "text_sha256": "c9a54cc3b1a0cee6abe7e9bb0ef1926c3a13e96c0afa64339924d36dfeef06b6",
@@ -3786,7 +3803,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "Cost: 6 Resonance and 1 Fate Tension"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3083"
     }
    ],
    "options": null,
@@ -4087,31 +4104,24 @@
      "type": "zone",
      "follows_owner": true,
      "triggers": [],
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3980"
+    },
+    {
+     "type": "grief_vessel",
+     "applies_to": "self",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3980",
-     "inside": [
-      {
-       "id": "mourning_field",
-       "who": "ally",
-       "name": "Mourning Field",
-       "rule": {
-        "save_against": {
-         "mode": "ADVANTAGE",
-         "against": [
-          "charmed",
-          "frightened"
-         ],
-         "abilities": []
-        }
-       },
-       "modifiers": [
-        {
-         "field": "damage_resistance",
-         "value": "PSYCHIC"
-        }
-       ],
-       "reading": "Resistance to Psychic damage and Advantage on saves against Charmed and Frightened."
-      }
-     ]
+     "dice": {
+      "count": 8,
+      "count_formula": null,
+      "sides": 10,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "damage_types": [
+      "psychic"
+     ],
+     "formula": "key_ability_modifier",
+     "flat": 0
     }
    ],
    "options": null,
@@ -4146,8 +4156,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.halo_eater.feature.bite_the_halo": {
    "text_sha256": "5f48b10f791ae32e51b2b44c91fc9cc8fad44275a193ab81691bf85ae5e81a78",
@@ -4285,15 +4294,9 @@
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2262"
     },
     {
-     "type": "resistance",
+     "type": "halo_crown",
      "applies_to": "self",
-     "damage_types": [
-      "radiant",
-      "psychic"
-     ],
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2272",
-     "origin": "reviewed"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2262"
     }
    ],
    "options": null,
@@ -4328,8 +4331,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.halo_eater.feature.empty_heaven_maw": {
    "text_sha256": "88ecf739e0f799b1984c13b0a2878a2892b7b44ae2082b4c39128a6c3c53dd87",
@@ -4600,7 +4602,8 @@
       "frightened"
      ],
      "check": {
-      "name": "Cultivation Check"
+      "name": "Cultivation Check",
+      "default_dc": 15
      },
      "on_success": "end",
      "failure_advantage": {
@@ -4764,6 +4767,42 @@
      "follows_owner": true,
      "triggers": [],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7222"
+    },
+    {
+     "type": "handspan_world",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7222",
+     "dice": {
+      "count": 1,
+      "count_formula": null,
+      "sides": 8,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "damage_types": [
+      "bludgeoning",
+      "psychic"
+     ],
+     "formula": "key_ability_modifier",
+     "flat": 0
+    },
+    {
+     "type": "handspan_world",
+     "applies_to": "self",
+     "dice": {
+      "count": 3,
+      "count_formula": null,
+      "sides": 8,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "damage_types": [
+      "bludgeoning",
+      "psychic"
+     ],
+     "formula": "key_ability_modifier",
+     "flat": 0,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7222"
     }
    ],
    "options": null,
@@ -4797,8 +4836,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.law_of_near_and_far.feature.name_what_is_near": {
    "text_sha256": "548db848ae86cfc37023dda8700e5c2b839f7bdffead4dfda7fa3403a23561f3",
@@ -5022,6 +5060,11 @@
      "type": "zone",
      "triggers": [],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6199"
+    },
+    {
+     "type": "near_world",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6199"
     }
    ],
    "options": null,
@@ -5060,8 +5103,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.mercy_flayer.feature.gentle_knife": {
    "text_sha256": "851d57b001d6c132e94d07b5e6bf7275c37942bbe87b995889f621e4cc5b29e8",
@@ -5169,7 +5211,8 @@
       "poisoned"
      ],
      "check": {
-      "name": "Cultivation Check"
+      "name": "Cultivation Check",
+      "default_dc": 15
      },
      "on_success": "end",
      "failure_advantage": {
@@ -5335,6 +5378,11 @@
      "applies_to": "creatures_in_area",
      "on": "death saving throws",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2690"
+    },
+    {
+     "type": "mercy_room",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2690"
     }
    ],
    "options": null,
@@ -5369,8 +5417,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.miko.feature.purification_dance": {
    "text_sha256": "ab4857d779e573de600a6db914985176cb8fc06cf070579a5b226f4eb0c2aa6b",
@@ -5534,6 +5581,11 @@
          }
         }
        ]
+      },
+      {
+       "type": "miko_ground",
+       "aspect": "purifying",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:853"
       }
      ]
     },
@@ -5544,15 +5596,10 @@
        "type": "zone",
        "triggers": [],
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:853"
-      }
-     ]
-    },
-    {
-     "label": "Restorative Ground",
-     "effects": [
+      },
       {
-       "type": "zone",
-       "triggers": [],
+       "type": "miko_ground",
+       "aspect": "welcoming",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:853"
       }
      ]
@@ -5597,8 +5644,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.miko.feature.kami_s_messenger": {
    "text_sha256": "74986dd515fc7dca62a3aec0ddd560fa084ddffab5c5b757af647b4a04a28ec3",
@@ -6694,93 +6740,14 @@
        "who": "hostile",
        "effects": [
         {
-         "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "wis",
-         "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "type": "choose_effects",
-           "name": "Hallucinogenic Bloom",
-           "count": 1,
-           "result": "failed its Wisdom saving throw",
-           "options": [
-            {
-             "label": "Lost Trail: no Reactions",
-             "effects": [
-              {
-               "type": "reaction_denied",
-               "applies_to": "target",
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN",
-               "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4430",
-               "origin": "reviewed"
-              },
-              {
-               "type": "movement_bar",
-               "applies_to": "target",
-               "avoid": "ally",
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ]
-            },
-            {
-             "label": "Borrowed Forest: Disadvantage on its first attack",
-             "effects": [
-              {
-               "type": "disadvantage",
-               "applies_to": "target",
-               "roll_target": {
-                "kind": "attack",
-                "next": true,
-                "preview": {
-                 "kind": "attack",
-                 "group": "its next attack roll"
-                }
-               },
-               "on": "its next attack roll",
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN",
-               "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4430",
-               "origin": "reviewed"
-              }
-             ]
-            },
-            {
-             "label": "Sleep Beneath the Roots: Speed 0",
-             "effects": [
-              {
-               "applies_to": "target",
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN",
-               "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4430",
-               "origin": "reviewed",
-               "type": "speed",
-               "becomes": 0
-              }
-             ]
-            },
-            {
-             "label": "Spore Communion: its mood, intent and direction are known",
-             "effects": [
-              {
-               "type": "rider"
-              }
-             ]
-            }
-           ]
-          }
-         ],
-         "on_success": [],
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4430",
-         "origin": "reviewed"
+         "type": "dream_bloom",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4417"
         }
-       ],
-       "choice_owner": "source"
+       ]
       }
      ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4417",
-     "obscured": "light"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4417"
     }
    ],
    "options": null,
@@ -6818,8 +6785,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.mushroom_dreamwalker.feature.fruiting_body_of_the_dream": {
    "text_sha256": "53eccf4d975052d95d772834fa770a20944fc9050039541b528838def19b644d",
@@ -6957,7 +6923,7 @@
        "flat": -10,
        "formula": "none",
        "on": "walk",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "option": "Heavy Soul",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6822",
        "menu": "spiritual_pressure"
@@ -6965,7 +6931,7 @@
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "option": "Stilled Intent",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6822",
        "menu": "spiritual_pressure"
@@ -6981,7 +6947,7 @@
        "type": "disadvantage",
        "applies_to": "target",
        "on": "its next attack roll",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "option": "Shaken Purpose",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6822",
        "menu": "spiritual_pressure"
@@ -6990,7 +6956,7 @@
        "type": "held_at_distance",
        "applies_to": "target",
        "mode": "closer",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "option": "Repelled Heart",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6822",
        "menu": "spiritual_pressure"
@@ -7234,6 +7200,11 @@
      "type": "zone",
      "triggers": [],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6967"
+    },
+    {
+     "type": "truth_hall",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6967"
     }
    ],
    "options": null,
@@ -7271,8 +7242,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.seraphic_molter.feature.first_molt": {
    "text_sha256": "0abd6e67cd75114a9af89d3393146e36a637478c7388993456063747fbcd55b3",
@@ -7494,7 +7464,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "Cost: 10 Resonance and 1 Molt Debt"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2897"
     }
    ],
    "options": null,
@@ -8130,6 +8100,11 @@
      "follows_owner": true,
      "triggers": [],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3822"
+    },
+    {
+     "type": "string_theater",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3822"
     }
    ],
    "options": null,
@@ -8164,8 +8139,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.sovereign_will.feature.commanding_voice": {
    "text_sha256": "9284046ec8d6996e2cc34778d17e45a50d0c3d78bc8e08fe35517faeed911516",
@@ -9132,6 +9106,11 @@
      "type": "zone",
      "triggers": [],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5366"
+    },
+    {
+     "type": "well_field",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5366"
     }
    ],
    "options": null,
@@ -9169,8 +9148,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.yokai_channeler.feature.true_yokai_form": {
    "text_sha256": "567b3abd2f6ce2c2a0b423aeaa868115428a93483c7507bc5c8d99928886d97a",

@@ -28,6 +28,9 @@
     "tianxia.talent.void.sovereign_erasure_arts#cause_emptying_reversal": {
       "block": "void_cause_emptying"
     },
+    "TAL_BRUTE_HAMMER": {
+      "block": "brute_hammer_owned"
+    },
     "TAL_BRUTE_BREAK_DEFENSES": {
       "block": "brute_break_defenses",
       "keeps_compiling": true

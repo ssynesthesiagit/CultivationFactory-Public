@@ -113,17 +113,15 @@ def test_grace_range_measures_marked_attacker_at_table(tmp_path, attacker_ft, vi
     from combat.typed_executor import bears_mark
     from combat.gate3_storage import TYPED_BUNDLES_FILE
 
-    # Only a failed Catch the Eye save gives the Beauty Mark (1 minute). It also
-    # Captivates until the end of the Protector's next turn, so the attack
-    # against the ally waits for the round after that.
-    service, table, mid = _table(tmp_path, GRACE, victim_ft=victim_ft, attacker_ft=min(attacker_ft, 60))
+    # A successful Catch the Eye save still allows a Beauty Mark, without
+    # Captivated forcing the next attack to target the Protector instead.
+    service, table, mid = _table(tmp_path, GRACE, victim_ft=victim_ft, attacker_ft=min(attacker_ft, 60), dc=1)
     sealed = (service._match_dir(mid) / TYPED_BUNDLES_FILE).read_bytes()
     _advance(table, mid, ME)
     _accept(service, table, mid, lambda c: "Catch the Eye" in c.display_name and c.target_ids == (FOE,))
     assert bears_mark(service._load_session(mid).engine.state.actors[FOE], ME, "Beauty Mark")
-    for actor in (FOE, ME, FOE):
-        assert act(table, mid, "end")["status"] == "COMMITTED"
-        _advance(table, mid, actor)
+    assert act(table, mid, "end")["status"] == "COMMITTED"
+    _advance(table, mid, FOE)
     if attacker_ft > 60:
         # A real accepted move carries the marked attacker beyond 60 feet.
         _accept(service, table, mid, lambda c: c.kind.value == "MOVE" and c.destination == Position(x=3 + attacker_ft // 5, y=4))

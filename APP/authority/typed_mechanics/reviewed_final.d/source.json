@@ -18,7 +18,10 @@
       "amount": 1,
       "concentration": true
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:84",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:84"
+    },
+    {
+     "type": "zone",
      "triggers": [
       {
        "on": [
@@ -61,15 +64,6 @@
            "on": "",
            "duration": "instant",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:84"
-          },
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "becomes": 0,
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:84",
-           "origin": "reviewed"
           }
          ],
          "on_success": []
@@ -623,7 +617,7 @@
     "group": "",
     "limit": "once_per_turn",
     "optional": true,
-    "precondition": "melee or touch Source Pulse",
+    "precondition": "you use Source Pulse through a melee attack, unarmed strike, held weapon, armor plate, or touched mineral surface",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "reviewed",
@@ -702,10 +696,10 @@
     "concentration": false
    },
    "target": {
-    "text": "One adjacent ally touching the same stone"
+    "text": "One willing creature within 5 feet of you, touching the same connected stone, earth, or mineral surface"
    },
    "text_sha256": "bbde2b581c03b893e47763fd2d99045d98efef24721a30f5ee0aedee2fea0d39",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

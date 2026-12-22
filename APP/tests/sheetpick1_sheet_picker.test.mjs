@@ -82,11 +82,6 @@ test("the sheet's not-installed answer gets the sheet line, not the fight wordin
   assert.match(playerError({code: "COMBAT_CONTENT_NOT_READY"}), /still being saved/);
 });
 
-test("a character from an older version gets one plain line", () => {
-  const error = Object.assign(new Error("x"), {body: {error: {code: "CHARACTER_OLDER_VERSION"}}});
-  assert.equal(sheetLoadMessage(error), "That character was made with an older version. Choose another:");
-});
-
 test("other sheet load failures keep the generic line", () => {
   const error = Object.assign(new Error("The table could not connect."), {body: null});
   assert.equal(sheetLoadMessage(error), "Could not load this character (The table could not connect.). Choose another:");

@@ -35,39 +35,26 @@
        "effects": [
         {
          "type": "save",
+         "applies_to": "enemies_in_area",
          "ability": "str",
          "dc": "technique_save_dc",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88",
          "on_fail": [
           {
-           "type": "damage",
+           "type": "speed",
            "applies_to": "target",
-           "damage_types": [
-            "force"
-           ],
-           "dice": {
-            "count": 3,
-            "sides": 8
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88",
-           "origin": "reviewed"
-          },
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "condition": "prone",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88",
-           "origin": "reviewed"
+           "becomes": 10,
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88"
           }
          ],
          "on_success": [
           {
-           "type": "half_damage",
-           "applies_to": "target"
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88"
           }
-         ],
-         "applies_to": "enemies_in_area",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88",
-         "origin": "reviewed"
+         ]
         }
        ]
       }
@@ -84,24 +71,47 @@
        },
        "reading": "Hostile creatures cannot fly unless they can Hover.",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88"
-      },
-      {
-       "id": "lightened_step",
-       "name": "Gravity Domain",
-       "who": "ally",
-       "rule": {},
-       "modifiers": [
-        {
-         "field": "speed_ft",
-         "operation": "ADD",
-         "value": 10
-        }
-       ],
-       "reading": "Allies inside have +10 ft Speed.",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:89"
       }
-     ],
-     "difficult": "hostile"
+     ]
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Acrobatics",
+       "Athletics"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "strength (athletics) and dexterity (acrobatics) checks"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "enemies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Strength (Athletics) and Dexterity (Acrobatics) checks",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88",
+     "origin": "model_v2"
+    },
+    {
+     "type": "forced_movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88",
+     "origin": "model"
     }
    ],
    "activation": {
@@ -136,10 +146,10 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas": {
-   "text_sha256": "bfcdfd1ad33bcefec00ae650d8347d80389d0ce773970d5d8768b5f76c7d7a63",
+   "text_sha256": "42f51a45c1501ae64769124e14295e127e1230154dd59690d435a49763537d4a",
    "duration": {
     "kind": "minutes",
     "amount": 1,
@@ -206,8 +216,7 @@
       "Raise up to three Scripture Walls",
       "Cover the ground in difficult terrain for enemies that cuts them",
       "Summon two Living Illustrations",
-      "Put your Ink Mark on every foe inside",
-      "Raise a 20-foot-radius Binding Zone"
+      "Put your Ink Mark on every foe inside"
      ],
      "default": [
       "Cover the ground in difficult terrain for enemies that cuts them",
@@ -217,8 +226,7 @@
      "gm": {
       "Raise up to three Scripture Walls": "The Game Master raises up to three Scripture Walls inside the area, with the Scripture Wall statistics.",
       "Summon two Living Illustrations": "The Game Master places two Living Illustrations inside the area.",
-      "Put your Ink Mark on every foe inside": "The Game Master puts your Ink Mark on every foe inside the area.",
-      "Raise a 20-foot-radius Binding Zone": "The Game Master places a 20-foot-radius Binding Zone inside the area: a foe entering it or starting its turn there makes a Strength save or is Restrained until the start of its next turn; on a success its Speed drops by 10 feet."
+      "Put your Ink Mark on every foe inside": "The Game Master puts your Ink Mark on every foe inside the area."
      }
     }
    ],
@@ -242,7 +250,7 @@
     ]
    ],
    "use_limit": "once_per_long_rest",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.calamity_banner_cultivator.feature.procession_of_ten_thousand_demons": {
    "text_sha256": "c00b03960ac97c3997105b4fe42f716b0a149833513875ab0777a62c110314af",
@@ -300,8 +308,7 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25045",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "model_v2"
           },
           {
            "type": "reaction_denied",
@@ -315,8 +322,7 @@
            "on": "",
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25045",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "origin": "model_v2"
           }
          ],
          "on_success": [

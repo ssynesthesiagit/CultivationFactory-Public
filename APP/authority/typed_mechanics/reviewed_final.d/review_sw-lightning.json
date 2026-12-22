@@ -8,6 +8,7 @@
      "triggers": [
       {
        "on": [
+        "enter",
         "start"
        ],
        "who": "hostile",
@@ -38,16 +39,15 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:79",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:75",
            "origin": "model_v2"
           },
           {
            "type": "mark",
-           "mark": "Conductive",
+           "mark": "Charged",
            "applies_to": "target",
            "duration": {
-            "kind": "minutes",
-            "amount": 1
+            "kind": "until_start_of_your_next_turn"
            }
           }
          ],
@@ -65,7 +65,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:79",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:75",
            "origin": "model_v2"
           }
          ],
@@ -90,7 +90,7 @@
    },
    "area": {
     "shape": "sphere",
-    "size_ft": 20,
+    "size_ft": 10,
     "centered_on_self": false
    },
    "cost": [
@@ -119,7 +119,7 @@
      "ability": "con",
      "dc": "technique_save_dc",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:51",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:47",
      "on_fail": [],
      "on_success": []
     }
@@ -149,7 +149,7 @@
    "effects": [
     {
      "type": "arc_begin",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:93",
      "origin": "riders-lane1"
     },
     {
@@ -159,7 +159,7 @@
      "on_fail": [
       {
        "type": "arc_tally",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:93",
        "origin": "riders-lane1"
       },
       {
@@ -182,7 +182,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:93",
        "origin": "model_v2"
       },
       {
@@ -208,7 +208,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:93",
        "origin": "model_v2"
       }
      ],
@@ -231,7 +231,7 @@
        "on_fail": [
         {
          "type": "arc_tally",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:93",
          "origin": "riders-lane1"
         },
         {
@@ -254,7 +254,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:93",
          "origin": "model_v2"
         },
         {
@@ -280,14 +280,14 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:93",
          "origin": "model_v2"
         }
        ],
        "origin": "model_v2"
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:93",
      "origin": "riders-lane1"
     }
    ],
@@ -335,7 +335,7 @@
      "distance_ft": 40,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:73",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:69",
      "origin": "model_v2",
      "no_opportunity_attacks": true
     }
@@ -369,8 +369,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "29255611645fab755c88427058af10a7a249f3335a0683691ef9a57190ccbea8",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "29255611645fab755c88427058af10a7a249f3335a0683691ef9a57190ccbea8"
   },
   "tianxia.talent.lightning.sovereign_thunder_techniques#formation_extinguishing_edict": {
    "effects": [
@@ -381,7 +380,7 @@
      },
      "section": "all",
      "until": "end_of_your_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:124"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:120"
     }
    ],
    "options": null,
@@ -399,7 +398,7 @@
    "area": {
     "shape": "square",
     "size_ft": 5,
-    "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:124",
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:120",
     "source": "ENGPUSH240"
    },
    "cost": [
@@ -420,8 +419,7 @@
    "target": {
     "text": "One visible formation node, domain anchor, ward engine, talisman array, qi construct, or summoned asset anchor"
    },
-   "text_sha256": "342fb7e229da8c1f1de320764316ce9f5cd0237fbb7b73f5d90963332d4bc625",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "342fb7e229da8c1f1de320764316ce9f5cd0237fbb7b73f5d90963332d4bc625"
   },
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_chains": {
    "effects": [
@@ -578,61 +576,70 @@
    "text_sha256": "8faef148542ef71352b5ecc7950726809a0dc687d6bf2491a9632e6d0771362c"
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#spirit_circuit_shock": {
-   "text_sha256": "8844996230f1b41b81f3236976c589b4430249b045359e0936377e7df6f59cf4",
-   "effects": [
-    {
-     "type": "damage",
-     "applies_to": "target",
-     "damage_types": [
-      "psychic",
-      "lightning"
-     ],
-     "dice": {
-      "count": 6,
-      "sides": 8
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:103"
-    },
-    {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "condition": "stunned",
-       "applies_to": "target",
-       "duration": "one_round",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:103"
-      }
-     ],
-     "on_success": [],
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:103"
-    }
-   ],
+   "effects": [],
    "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 60
-   },
-   "area": null,
-   "cost": [
-    [
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Lightning Lash"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "hit a spirit, ghost, possessed creature, spiritual projection, dream-body, or summoned spirit asset with Lightning Lash",
+    "extra_cp": 1,
+    "effects": [
      {
-      "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "wis",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:99",
+      "origin": "model_v2",
+      "on_fail": [
+       {
+        "type": "exposed",
+        "applies_to": "target",
+        "benefits": "hidden_or_invisible",
+        "against": "you",
+        "duration": "until_end_of_your_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:99",
+        "origin": "engpush302"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "mark",
+        "mark": "Charged",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        },
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:99"
+       }
+      ]
      }
     ]
-   ],
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you hit a spirit, ghost, possessed creature, spiritual projection, dream-body, or summoned spirit asset with Lightning Lash",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Lightning Lash"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -640,7 +647,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "59a70659d61de3f21f0e2a811cc6c620857f939b58027aec68ca7afb417d770c"
   },
   "tianxia.talent.lightning.thunderclap_palm_action_15_ft_cone_0_cp": {
    "effects": [
@@ -691,7 +698,7 @@
        ],
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:52",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:48",
        "flat": 0,
        "formula": "key_ability_modifier",
        "on": "",
@@ -706,7 +713,7 @@
        "direction": "away",
        "distance_ft": 10,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:52",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:48",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -720,7 +727,7 @@
        "damage_types": [],
        "distance_ft": 0,
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:52",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:48",
        "flat": 0,
        "formula": "none",
        "min_cl": 5,
@@ -737,7 +744,7 @@
        "damage_types": [],
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:52",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:48",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -929,7 +936,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:93",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:92",
            "origin": "model_v2"
           },
           {
@@ -952,7 +959,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:93",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:92",
            "origin": "model_v2"
           },
           {
@@ -966,9 +973,8 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:93",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:92",
+           "origin": "model_v2"
           },
           {
            "type": "condition",
@@ -989,7 +995,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:93",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:92",
            "origin": "model_v2"
           }
          ],
@@ -1022,7 +1028,7 @@
     "trigger": null
    },
    "range": {
-    "feet": 60,
+    "feet": 90,
     "kind": "feet"
    },
    "cost": [
@@ -1046,28 +1052,46 @@
      "type": "zone",
      "inside": [
       {
-       "id": "volcano_plates",
+       "id": "volcano_molten_shelter",
        "who": "ally",
-       "name": "Court of the Living Volcano: blackglass plates",
-       "modifiers": [
-        {
-         "field": "armor_class",
-         "operation": "ADD",
-         "value": 2
-        }
-       ],
+       "name": "Court of the Living Volcano: Molten Terrain shelter",
+       "reading": "You and allies inside ignore damage from the caster’s Molten Terrain while this Court lasts.",
        "rule": {
-        "damage_resistances": [
-         "FIRE"
-        ]
-       },
-       "reading": "You and allies inside have +2 AC and Resistance to Fire damage."
+        "terrain_immunity": {
+         "names": [
+          "molten terrain"
+         ],
+         "owner": "source",
+         "parts": [
+          "damage"
+         ]
+        }
+       }
+      },
+      {
+       "id": "volcano_ground_shelter",
+       "who": "ally",
+       "name": "Court of the Living Volcano: volcanic ground",
+       "reading": "You and allies inside ignore difficult ash, rubble, magma and obsidian terrain while this Court lasts.",
+       "rule": {
+        "terrain_immunity": {
+         "names": [
+          "ash terrain",
+          "loose rubble",
+          "molten terrain",
+          "obsidian terrain"
+         ],
+         "owner": "any",
+         "parts": [
+          "difficult"
+         ]
+        }
+       }
       }
      ],
      "triggers": [
       {
        "on": [
-        "enter",
         "start"
        ],
        "who": "hostile",
@@ -1075,7 +1099,7 @@
         {
          "type": "save",
          "applies_to": "enemies_in_area",
-         "ability": "con",
+         "ability": "dex",
          "dc": "technique_save_dc",
          "on_fail": [
           {
@@ -1099,7 +1123,21 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:79",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:78",
+           "origin": "model_v2"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "prone",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:78",
            "origin": "model_v2"
           },
           {
@@ -1112,7 +1150,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_end_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:79",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:78",
            "origin": "model_v2",
            "turn_start_effects": [
             {
@@ -1128,6 +1166,12 @@
              "duration": "instant"
             }
            ]
+          },
+          {
+           "type": "state",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "name": "heat_pressure"
           }
          ],
          "on_success": [
@@ -1142,7 +1186,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:79",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:78",
            "origin": "model_v2"
           }
          ],
@@ -1150,8 +1194,43 @@
         }
        ]
       }
+     ]
+    },
+    {
+     "type": "resistance",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "fire"
      ],
-     "difficult": "hostile"
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:78",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": null,
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "enemies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "checks made to maintain footing",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:78",
+     "origin": "model_v2"
     }
    ],
    "options": null,
@@ -1184,8 +1263,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "c700edc419b7988e505ee298821e1266a993466a27b2394cbc7a9a673194fee2",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "c700edc419b7988e505ee298821e1266a993466a27b2394cbc7a9a673194fee2"
   },
   "tianxia.talent.magma.volcanic_control_siege_arts#lava_flow": {
    "effects": [
@@ -1243,9 +1321,8 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:71",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:70",
+           "origin": "model_v2"
           }
          ],
          "on_success": [
@@ -1260,7 +1337,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:71",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:70",
            "origin": "model_v2"
           }
          ],
@@ -1353,7 +1430,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:68",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:67",
            "origin": "model_v2"
           },
           {
@@ -1376,7 +1453,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:68",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:67",
            "origin": "model_v2"
           }
          ],
@@ -1392,7 +1469,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:68",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:67",
            "origin": "model_v2"
           }
          ],
@@ -1432,7 +1509,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "a4544235f634b503afcf7ceba0a5eca1c9b9a3873c79749a774573a3d89fd9fb"
+   "text_sha256": "c83fbdb7b4a37a2ceb9592f4d50e9c8b59a806df3f987dc61851b49621e09c0d"
   },
   "tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp": {
    "effects": [
@@ -1487,7 +1564,7 @@
            ],
            "distance_ft": 0,
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:49",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:48",
            "flat": 0,
            "formula": "none",
            "on": "",
@@ -1503,7 +1580,7 @@
            "damage_types": [],
            "distance_ft": 0,
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:49",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:48",
            "flat": 0,
            "formula": "none",
            "on": "",
@@ -1530,9 +1607,6 @@
     }
    ],
    "area": {
-    "terrain": [
-     "molten terrain"
-    ],
     "shape": "sphere",
     "size_ft": 15,
     "centered_on_self": false,
@@ -1575,17 +1649,18 @@
         "enter",
         "start"
        ],
-       "who": "hostile",
+       "who": "any",
        "effects": [
         {
          "type": "save",
-         "applies_to": "enemies_in_area",
+         "recipient_text": "When a creature enters for the first time on a turn or starts its turn inside, it makes a Dexterity saving throw.",
+         "applies_to": "creatures_in_area",
          "ability": "dex",
          "dc": "technique_save_dc",
          "on_fail": [
           {
            "type": "damage",
-           "applies_to": "target",
+           "applies_to": "creatures_in_area",
            "dice": {
             "count": 6,
             "count_formula": null,
@@ -1603,7 +1678,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:88",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:87",
            "origin": "model_v2",
            "dice_by_cl": [
             [
@@ -1622,7 +1697,7 @@
           },
           {
            "type": "damage",
-           "applies_to": "target",
+           "applies_to": "creatures_in_area",
            "dice": {
             "count": 3,
             "count_formula": null,
@@ -1640,7 +1715,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:88",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:87",
            "origin": "model_v2",
            "dice_by_cl": [
             [
@@ -1659,7 +1734,7 @@
           },
           {
            "type": "condition",
-           "applies_to": "target",
+           "applies_to": "creatures_in_area",
            "flat": 0,
            "formula": "none",
            "damage_types": [],
@@ -1668,12 +1743,12 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:88",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:87",
            "origin": "model_v2"
           },
           {
            "type": "reaction_denied",
-           "applies_to": "target",
+           "applies_to": "creatures_in_area",
            "flat": 0,
            "formula": "none",
            "damage_types": [],
@@ -1682,15 +1757,14 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:88",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:87",
+           "origin": "model_v2"
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "applies_to": "target",
+           "applies_to": "creatures_in_area",
            "flat": 0,
            "formula": "none",
            "damage_types": [],
@@ -1699,7 +1773,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:88",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:87",
            "origin": "model_v2"
           }
          ],
@@ -1751,50 +1825,6 @@
   "tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption": {
    "effects": [
     {
-     "type": "save",
-     "applies_to": "enemies_in_area",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 15,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "fire",
-        "bludgeoning"
-       ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
-       "origin": "reviewed"
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "prone",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
-       "origin": "reviewed"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "origin": "reviewed"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
-     "origin": "reviewed"
-    },
-    {
      "triggers": [
       {
        "effects": [
@@ -1819,7 +1849,7 @@
            },
            "distance_ft": 0,
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:108",
            "flat": 0,
            "formula": "none",
            "on": "",
@@ -1842,7 +1872,7 @@
            },
            "distance_ft": 0,
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:108",
            "flat": 0,
            "formula": "none",
            "on": "",
@@ -1856,7 +1886,7 @@
            "damage_types": [],
            "distance_ft": 0,
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:108",
            "flat": 0,
            "formula": "none",
            "on": "",
@@ -1870,13 +1900,12 @@
            "damage_types": [],
            "distance_ft": 0,
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:108",
            "flat": 0,
            "formula": "none",
            "on": "",
            "origin": "model_v2",
-           "type": "reaction_denied",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "type": "reaction_denied"
           }
          ],
          "on_success": [
@@ -1887,7 +1916,7 @@
            "damage_types": [],
            "distance_ft": 0,
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:108",
            "flat": 0,
            "formula": "none",
            "on": "",
@@ -1901,13 +1930,12 @@
            "damage_types": [],
            "distance_ft": 0,
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:108",
            "flat": -10,
            "formula": "none",
            "on": "",
            "origin": "model_v2",
-           "type": "speed",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "type": "speed"
           }
          ],
          "origin": "model_v2",
@@ -1920,11 +1948,10 @@
         "start"
        ],
        "per_round": false,
-       "who": "hostile"
+       "who": "any"
       }
      ],
-     "type": "zone",
-     "difficult": false
+     "type": "zone"
     }
    ],
    "options": null,
@@ -1940,6 +1967,9 @@
     "feet": 150
    },
    "area": {
+    "terrain": [
+     "molten terrain"
+    ],
     "shape": "sphere",
     "size_ft": 40,
     "centered_on_self": false
@@ -1960,8 +1990,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "ba67f0f3b0ff3c7a350c00e387dfbb7013073bce3e23660096f2d2d6665165f5",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "ba67f0f3b0ff3c7a350c00e387dfbb7013073bce3e23660096f2d2d6665165f5"
   },
   "tianxia.talent.magma.sea_of_molten_heaven": {
    "effects": [
@@ -2002,7 +2031,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:118",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:117",
            "origin": "model_v2"
           },
           {
@@ -2025,7 +2054,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:118",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:117",
            "origin": "model_v2"
           },
           {
@@ -2039,7 +2068,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:118",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:117",
            "origin": "model_v2"
           },
           {
@@ -2052,7 +2081,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_end_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:118",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:117",
            "origin": "model_v2",
            "turn_start_effects": [
             {
@@ -2080,7 +2109,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:118",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:117",
            "origin": "model_v2"
           }
          ],
@@ -2096,7 +2125,7 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:118",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:117",
            "origin": "model_v2"
           },
           {
@@ -2110,8 +2139,14 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:118",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:117",
            "origin": "model_v2"
+          },
+          {
+           "type": "state",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "name": "heat_pressure"
           }
          ],
          "origin": "model_v2"
@@ -2169,7 +2204,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "minutes",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:90",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:89",
      "origin": "reviewed",
      "group": "lava_beast"
     }
@@ -2203,11 +2238,46 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "2a74bf2bd7131f912e482af08d3fcb40fa30315214f373d7f1f7e6c94403f474",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "7170d900b2c507cdc82cb96d731ccbbc14dae893821586122ea33336f619c533"
   },
   "tianxia.talent.magma.sovereign_mantle_techniques#mantle_dragon_emerges": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "fire",
+        "bludgeoning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:110",
+       "origin": "model"
+      }
+     ],
+     "on_miss": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:110",
+     "origin": "structure",
+     "deferred": true
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -2237,8 +2307,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "546c046a7a6b5af860c6889d74f62ea6438722ba077164e93b3a6f1cbc39629d",
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "546c046a7a6b5af860c6889d74f62ea6438722ba077164e93b3a6f1cbc39629d"
   },
   "tianxia.talent.magma.lava_burst_magma_armor#lava_burst": {
    "effects": [
@@ -2295,17 +2364,16 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:62",
        "origin": "model_v2"
       }
      ],
      "origin": "model_v2",
-     "all_creatures": true,
-     "cast_only": true
+     "all_creatures": true
     },
     {
      "type": "zone",
-     "applies_to": "creatures_in_area",
+     "applies_to": "target",
      "flat": 0,
      "formula": "none",
      "damage_types": [],
@@ -2313,8 +2381,8 @@
      "condition": "none",
      "distance_ft": 15,
      "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:62",
      "origin": "model_v2"
     }
    ],
@@ -2451,13 +2519,7 @@
        "duration": "instant"
       }
      ],
-     "applies_to": "creatures_in_area",
-     "cast_only": true
-    },
-    {
-     "type": "zone",
-     "duration": "until_end_of_your_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:48"
+     "applies_to": "creatures_in_area"
     }
    ],
    "options": null,
@@ -2473,12 +2535,9 @@
     "feet": 0
    },
    "area": {
-    "terrain": [
-     "molten terrain"
-    ],
     "shape": "cone",
     "size_ft": 15,
-    "centered_on_self": false
+    "centered_on_self": true
    },
    "cost": [
     [
@@ -2532,7 +2591,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
      "origin": "model_v2"
     },
     {
@@ -2548,7 +2607,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
      "origin": "model_v2"
     },
     {
@@ -2575,7 +2634,7 @@
      ],
      "mode": "ADVANTAGE",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63"
     },
     {
      "type": "rider_damage_state",
@@ -2604,7 +2663,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
        "origin": "model_v2",
        "dice_by_cl": [
         [
@@ -2649,7 +2708,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
        "origin": "model_v2",
        "dice_by_cl": [
         [
@@ -2718,7 +2777,7 @@
       "distance_ft": 0,
       "on": "",
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:63",
       "origin": "model_v2",
       "deferred": true,
       "dice_by_cl": [
@@ -2823,7 +2882,7 @@
         ],
         [
          15,
-         20,
+         19,
          4,
          10
         ]
@@ -2832,10 +2891,11 @@
       {
        "type": "terrain_patch",
        "terrain": "molten terrain",
+       "radius_ft": 5,
        "duration": {
         "kind": "until_end_of_your_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:42",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:41",
        "origin": "reviewed"
       }
      ],
@@ -2864,10 +2924,9 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "9b86067240553e58c64f50d8f1ecfe5e83d5934c92f0a4bcc6bfc74490eeeaf2",
+   "text_sha256": "deedffb6393526dcb312fce0ea829e3464dbc406dc488426ac44257af6ea02f6",
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "min_cp_cost": null
   },
   "tianxia.talent.magma.core_volcanic_cataclysms#magma_prison": {
    "effects": [
@@ -2965,7 +3024,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:69",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:68",
        "origin": "model_v2",
        "repeat_save": {
         "ability": "DEX",
@@ -2992,7 +3051,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:69",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:68",
          "origin": "model_v2"
         }
        ]
@@ -3063,7 +3122,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:91",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:90",
        "origin": "model_v2"
       }
      ],
@@ -3079,7 +3138,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:91",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:90",
        "origin": "model_v2"
       }
      ],
@@ -3096,7 +3155,7 @@
      "distance_ft": 20,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:91",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:90",
      "origin": "model_v2"
     }
    ],
@@ -3143,7 +3202,7 @@
    "effects": [
     {
      "type": "save",
-     "ability": "str",
+     "ability": "str_or_dex",
      "dc": "technique_save_dc",
      "on_fail": [
       {
@@ -3156,8 +3215,8 @@
        "condition": "restrained",
        "distance_ft": 0,
        "on": "",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:54",
+       "duration": "until_end_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:53",
        "origin": "model_v2"
       },
       {
@@ -3180,14 +3239,28 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:54",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:53",
        "origin": "model_v2"
+      },
+      {
+       "type": "escape_option",
+       "guards": [
+        "restrained"
+       ],
+       "kind": "check",
+       "abilities": [
+        "STR"
+       ],
+       "name": "Slag Grasp",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:53"
       }
      ],
      "on_success": [],
      "origin": "model_v2",
+     "target_choice": true,
      "surface_bound": true,
-     "name": "Slag Grasp"
+     "name": "Slag Grasp",
+     "choice_text": "On failure you are Restrained until the end of your next turn and take 1d8 + the caster’s key ability modifier Fire damage. On success your Speed is reduced by 10 feet until the start of the caster’s next turn."
     }
    ],
    "text_sha256": "a25d96810f3ace53b3b0c556cd67866408950ebda859853fc409acbe3dbcd39f",
@@ -3215,7 +3288,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.metal.control_magnetism_resonance_arts#bell_metal_counter": {
    "effects": [
@@ -3900,12 +3973,25 @@
         }
        ]
       }
-     ],
-     "duration": "concentration"
+     ]
     }
    ],
    "options": null,
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Weight",
+     "Sharpen"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "when you damage a creature inside the aura with a Metal talent",
+    "effects": []
+   },
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -3937,8 +4023,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "e491050978eae9418aef7d2c77cd9dc3acc6eebe8877690b17650bff2dffb15e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "e491050978eae9418aef7d2c77cd9dc3acc6eebe8877690b17650bff2dffb15e"
   },
   "tianxia.talent.lightning.lightning_sovereign_incarnation_sovereign_form": {
    "effects": [
@@ -3955,7 +4040,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:112",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:108",
      "origin": "model_v2"
     },
     {
@@ -3971,48 +4056,47 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:112",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:108",
      "origin": "model_v2"
-    },
-    {
-     "type": "general_flight",
-     "applies_to": "self",
-     "speed_ft": 60,
-     "hover": true,
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:115"
-    },
-    {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "flat": 3,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:115"
-    },
-    {
-     "type": "resistance",
-     "applies_to": "self",
-     "damage_types": [
-      "bludgeoning",
-      "piercing",
-      "slashing"
-     ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:115"
     },
     {
      "type": "state",
      "name": "lightning_sovereign_incarnation",
+     "ends_if_incapacitated": true,
+     "range_for": {
+      "TAL_LIGHTNING_LIGHTNING_LASH": 300
+     },
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:112",
-     "origin": "riders-lane1"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:108",
+     "origin": "riders-lane1",
+     "free_use": [
+      {
+       "of": [
+        "Lightning Lash",
+        "Gather Charge"
+       ],
+       "once": "turn"
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Lightning Lash",
+     "Gather Charge",
+     "Static Guard"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -4040,8 +4124,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "9c5ce9a0940b052fa9c8e44378278459aeec50c916d128d23cc592317a84c041",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "9c5ce9a0940b052fa9c8e44378278459aeec50c916d128d23cc592317a84c041"
   }
  }
 }

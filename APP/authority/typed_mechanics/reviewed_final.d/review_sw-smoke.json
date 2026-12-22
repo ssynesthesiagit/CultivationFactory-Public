@@ -166,7 +166,7 @@
             "applies_to": "target",
             "condition": "poisoned",
             "duration": "until_start_of_next_turn",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "expires_on": "START_OF_SELF_NEXT_TURN",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:67"
            }
           ],
@@ -176,7 +176,7 @@
             "applies_to": "target",
             "flat": -10,
             "duration": "until_start_of_next_turn",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "expires_on": "START_OF_SELF_NEXT_TURN",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:67"
            }
           ]
@@ -204,7 +204,7 @@
    },
    "target": null,
    "text_sha256": "22c5d905ad32df4f9e3c330a054fb85f75debb907bca7777302578e683621cfc",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.smoke.smoke_domain_court_of_hidden_witnesses_domain": {
    "effects": [
@@ -262,44 +262,81 @@
   "tianxia.talent.smoke.incense_body_of_the_vanishing_witness_subterfuge_mist_apex": {
    "effects": [
     {
-     "type": "ac_bonus",
+     "type": "zone",
      "applies_to": "self",
-     "flat": 3,
+     "flat": 0,
+     "formula": "none",
      "damage_types": [],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:103",
-     "origin": "reviewed"
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:101",
+     "origin": "model_v2",
+     "deferred": true
     },
     {
      "type": "resistance",
      "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
      "damage_types": [
       "fire",
-      "poison",
-      "bludgeoning",
-      "piercing",
-      "slashing"
+      "poison"
      ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:103",
-     "origin": "reviewed"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:101",
+     "origin": "model_v2"
     },
     {
-     "type": "immunity",
+     "type": "movement",
      "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
      "damage_types": [],
-     "conditions": [
-      "grappled",
-      "restrained",
-      "poisoned"
-     ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:103",
-     "origin": "reviewed"
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:101",
+     "origin": "model",
+     "deferred": true
     }
    ],
    "options": null,
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_attack",
+    "when": "miss",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "a hostile creature with your Smoke Trace misses you with an attack",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 10,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:101",
+      "origin": "model_v2"
+     }
+    ]
+   },
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -324,8 +361,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "06ae54b819e218a7660c679190634a3b9420289c22eea33722e475bf481d505b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "06ae54b819e218a7660c679190634a3b9420289c22eea33722e475bf481d505b"
   },
   "tianxia.talent.smoke.sovereign_smoke_arts#ashen_lung_seals_the_dragon_cry": {
    "effects": [
@@ -376,8 +412,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "4870fe357fe80e1c7bb870fe5c8d9244e38b6f6979d8f287c6595307ce4ae46a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "4870fe357fe80e1c7bb870fe5c8d9244e38b6f6979d8f287c6595307ce4ae46a"
   },
   "tianxia.talent.sniper.perfect_shot_bonus_action_expend_focus": {
    "effects": [
@@ -686,7 +721,7 @@
    "target": {
     "text": "One target whose exact location you know"
    },
-   "text_sha256": "cfdac241ae087e41eeeed97b49364e3032b9cf52ce609c5ed25d27a7ccea77ae",
+   "text_sha256": "f369a6e565dcdd709e9b19d116cc1b007e9457c7a51ea821caf5e1a4edc69139",
    "weapon_delivery": {
     "family": null,
     "kind": "ranged",
@@ -821,13 +856,19 @@
      "name": "Shatter Vessel",
      "count": 1,
      "options": [
-      "Shrapnel",
-      "Deafened"
+      "Burst",
+      "Loud Report",
+      "Suppress Alarm",
+      "Harmonic Weakness"
      ],
      "default": [
-      "Shrapnel"
+      "Burst"
      ],
-     "label": "If destroyed: choose one"
+     "gm": {
+      "Loud Report": "Create a loud report audible up to 300 feet if this damage destroys the object.",
+      "Suppress Alarm": "If this damage destroys the object, suppress one mundane alarm, bell, chime, or sound trap attached to it.",
+      "Harmonic Weakness": "If this damage destroys the object, apply Harmonic Weakness to one connected object or barrier section."
+     }
     },
     {
      "type": "object_damage",
@@ -853,25 +894,30 @@
       "radius_ft": 5,
       "effects": [
        {
-        "type": "damage",
-        "applies_to": "target",
-        "damage_types": [
-         "thunder"
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "damage_types": [
+           "thunder"
+          ],
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:54"
+         }
         ],
-        "dice": {
-         "count": 1,
-         "sides": 8
-        },
+        "on_success": [],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:54",
         "menu": "sound_shatter_vessel",
-        "option": "Shrapnel"
-       },
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "condition": "deafened",
-        "duration": "until_end_of_your_next_turn",
-        "menu": "sound_shatter_vessel",
-        "option": "Deafened"
+        "option": "Burst"
        }
       ]
      },
@@ -907,9 +953,9 @@
     "concentration": false
    },
    "target": {
-    "text": "One fragile object, lock, bottle, bell, or brittle barrier section"
+    "text": "One unattended object, fragile vessel, crystal, glass, bell, bottle, lock, chime, arrow, small barrier section, or brittle structure"
    },
-   "text_sha256": "2172422a9419cffec58479c0f7f97cff527ab9d91ff930383833560d550df1a7"
+   "text_sha256": "1c93137745841756c0523e63d889a3a593be842cb72fd4a2cc3efee1a03dc3c2"
   },
   "TAL_SOUND_RESONANT_NOTE": {
    "effects": [
@@ -1680,44 +1726,48 @@
   "tianxia.talent.sound.sound_sovereign_incarnation_resonance_apex": {
    "effects": [
     {
-     "type": "speed",
-     "applies_to": "self",
-     "flat": 20,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:106"
-    },
-    {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "flat": 3,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:106"
-    },
-    {
-     "type": "immunity",
-     "applies_to": "self",
-     "damage_types": [
-      "thunder"
-     ],
-     "conditions": [
-      "deafened"
-     ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:106"
-    },
-    {
      "type": "resistance",
      "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
      "damage_types": [
-      "psychic",
-      "force"
+      "thunder",
+      "psychic"
      ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:106"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:103",
+     "origin": "model_v2"
+    },
+    {
+     "type": "mark",
+     "mark": "Sound-Sovereign Incarnation",
+     "applies_to": "self",
+     "duration": {
+      "kind": "one_minute"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:103"
     }
    ],
    "options": null,
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Soundwalk Step"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "add_range_ft": 30,
+    "effects": []
+   },
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -1743,8 +1793,7 @@
    },
    "target": null,
    "text_sha256": "6178daa73ac8a9a765eac9008731ec91462d1b863fbf525fc2047d81abd7ce71",
-   "name": "Sound-Sovereign Incarnation *(Resonance Apex — Grounded Bell)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "name": "Sound-Sovereign Incarnation *(Resonance Apex — Grounded Bell)*"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note": {
    "effects": [
@@ -1910,31 +1959,73 @@
       {
        "type": "condition",
        "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
        "condition": "deafened",
+       "distance_ft": 0,
+       "on": "",
        "duration": "one_minute",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:115",
-       "origin": "reviewed"
+       "origin": "model_v2",
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end"
+       }
       },
       {
-       "type": "condition",
+       "type": "reaction_denied",
        "applies_to": "target",
-       "condition": "stunned",
-       "duration": "until_start_of_your_next_turn",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:115",
-       "origin": "reviewed"
+       "origin": "model_v2"
       }
      ],
      "on_success": [
       {
        "type": "half_damage",
-       "origin": "reviewed"
+       "applies_to": "target",
+       "dice": {
+        "count": 13,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "thunder"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:115",
+       "origin": "model_v2"
       },
       {
-       "type": "reaction_denied",
+       "type": "condition",
        "applies_to": "target",
-       "duration": "until_start_of_your_next_turn",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "deafened",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:115",
-       "origin": "reviewed"
+       "origin": "model_v2"
       }
      ],
      "origin": "model_v2"
@@ -1952,22 +2043,6 @@
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:115",
      "origin": "model_v2"
-    },
-    {
-     "type": "object_damage",
-     "dice": {
-      "count": 13,
-      "sides": 10
-     },
-     "damage_types": [
-      "thunder"
-     ],
-     "multiplier": 2,
-     "needs": [
-      "unattended"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:115",
-     "origin": "reviewed"
     }
    ],
    "options": null,

@@ -2,17 +2,47 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "note": "A2GLASS (Glass aspect automation second pass, 2026-10-10): the three printed Faultline Mark reactions now resolve at the table (combat/ext/glass_faults.py). A rider names only the part that is still the GM's. Break the Proud Weapon and Flaw Within the Golden Technique are owned by review_sw-force.json and riders_c14.json respectively; their riders were extended there instead of duplicating the record here (GLASSR6).",
  "mechanics": {
-  "tianxia.talent.glass.living_pane_sutra_spell_line_crack#living_pane_sutra": {
-   "text_sha256": "de67afb7b0ceaccfb9650870b0505b8043db4982b602310ef57d74ba826caa71",
+  "tianxia.talent.glass.living_pane_sutra_spell_line_crack": {
+   "text_sha256": "e26e37de145a4a078b951a4c86b8c75892c21defe41eb5b06234b5a36373096c",
    "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:103",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
     {
      "type": "resistance",
      "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
      "damage_types": [
       "slashing"
      ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:102"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:102",
+     "origin": "model_v2"
     },
     {
      "roll_target": {
@@ -41,146 +71,37 @@
      "origin": "model_v2"
     }
    ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "self"
-   },
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
-  },
-  "tianxia.talent.glass.living_pane_sutra_spell_line_crack#critical_cracks": {
-   "text_sha256": "de67afb7b0ceaccfb9650870b0505b8043db4982b602310ef57d74ba826caa71",
-   "effects": [
-    {
-     "type": "mark",
-     "mark": "Faultline Mark",
-     "stacking": 2,
-     "applies_to": "attacker",
-     "duration": {
-      "kind": "until_end_of_your_next_turn"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:102"
-    },
-    {
-     "type": "mark",
-     "mark": "Faultline Mark",
-     "stacking": 2,
-     "applies_to": "attacker",
-     "duration": {
-      "kind": "until_end_of_your_next_turn"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:102"
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "no_action",
-    "trigger": "A foe scores a critical hit on you",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger_events": [
-     {
-      "kind": "critical_hit"
-     }
-    ]
-   },
-   "range": {
-    "kind": "self"
-   },
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "free": true,
-   "min_cl": 10,
-   "automation_coverage": "FULL"
-  },
-  "tianxia.talent.glass.living_pane_sutra_spell_line_crack#spell_line_crack": {
-   "text_sha256": "446b35d5b856911bf41cd83fcb6c11067e2d18d1454984b6451b91404db74dc4",
-   "effects": [
-    {
-     "type": "spend_mark",
-     "mark": "Faultline Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:103"
-    },
-    {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "psychic",
-        "slashing"
-       ],
-       "dice": {
-        "count": 4,
-        "sides": 8
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:103"
-      }
-     ],
-     "on_success": [],
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:103"
-    }
-   ],
-   "options": null,
-   "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature within 60 feet bearing your Faultline Mark casts or spends CP",
+    "modifies": null,
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger_events": [
-     {
-      "kind": "technique_used",
-      "range_ft": 60,
-      "requires_mark": "Faultline Mark"
-     }
-    ]
+    "source": "model_v2",
+    "trigger_events": [],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    },
+    "trigger": "When your body is a tempered Glass Surface"
    },
-   "range": {
-    "kind": "feet",
-    "feet": 60
-   },
-   "area": null,
    "cost": [],
-   "use_limit": null,
    "duration": {
-    "kind": "instant",
     "amount": null,
-    "concentration": false
+    "concentration": false,
+    "kind": "instant"
    },
+   "automation_coverage": "FULL",
    "target": null,
-   "min_cp_cost": 1,
-   "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "notes": [
+    "Merged from sub-bullet rows (one key per pin card)."
+   ]
   }
  }
 }

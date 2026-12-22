@@ -1,6 +1,9 @@
 {
   "schema": "TianxiaFoundry.FeatureStatus.v1",
   "features": {
+    "tianxia.talent.shadow.shadow_signal": {
+      "status": "outside"
+    },
     "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#physician_s_pulse": {
       "status": "outside"
     },

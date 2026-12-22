@@ -170,18 +170,19 @@ def test_engpush71_grave_sense_range_scales_by_cl_as_a_general_sense_grant():
         assert len(rows) == 1 and rows[0]["range_ft"] == feet and rows[0]["when"] == "always"
 
 
-def test_poison_sense_is_a_passive_information_sense_30_feet_at_every_level():
-    # 50_poison.md, Poison Sense: passively detects obvious poison within 30 feet, with no growth by Realm.
+def test_poison_sense_is_a_passive_information_sense_30_feet_and_60_at_core_formation():
+    # ENGPUSH111: Bible 50_poison.md Poison Sense passively detects obvious poison within
+    # 30 feet; the rules text raises the range to 60 feet at Core Formation Realm (CL 10+).
     # Like Bloodsense, the sense is the senses.json always grant: sight false, so it grants
     # no targeting sight and pinpoints nobody; the know-whether facts stay riders.
     talent = "tianxia.talent.poison.poison_sense"
-    for cl, feet in ((1, 30), (10, 30), (20, 30)):
+    for cl, feet in ((1, 30), (9, 30), (10, 60), (20, 60)):
         assert senses.compile_grants([talent], cl)["rows"] == [
             {"feature_id": talent, "sense": "poison_sense", "range_ft": feet, "when": "always"}]
     assert senses.rules()["kinds"]["poison_sense"]["sight"] is False
     engine = _fight(_sheet([talent], ["tianxia.aspect.poison"]))
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
-    assert senses.of(engine, me) == {"poison_sense": {"range_ft": 30}}  # _sheet is CL 10
+    assert senses.of(engine, me) == {"poison_sense": {"range_ft": 60}}  # _sheet is CL 10
     assert senses.of(engine, foe) == {}
     assert not senses.pinpoints(engine, me, foe)
 
@@ -244,13 +245,13 @@ def test_a_wall_section_has_the_texts_ac_and_hit_points_and_breaks_open():
     me = engine.state.actors[ME]
     zone = _cast_wall(engine, "Raise the Load-Bearing Wall", (4, 6))  # its range is 5 feet
     row = docket_walls.stats(zone)
-    assert row == {"ac": 16, "hp": 50, "scope": "section", "immune": ["POISON", "PSYCHIC"], "vulnerable": [], "resist_mundane": []}  # 30 + 2 x CL 10
+    assert row == {"ac": 15, "hp": 40, "scope": "section", "immune": ["POISON", "PSYCHIC"], "vulnerable": [], "resist_mundane": []}  # 20 + 2 x CL 10
     section = next(cell for cell in zone.affected_cells if (cell.x, cell.y) == (4, 6))
     engine.state.round_number += 1
     _my_turn(engine)
     names = [c.display_name for c in engine.legal_candidates() if c.display_name.startswith("Attack a wall section")]
     assert names and all(" at 4," in name for name in names)  # only the sections within its reach
-    docket_walls._damage(engine, zone, section, 49, "test", "SLASHING")
+    docket_walls._damage(engine, zone, section, 39, "test", "SLASHING")
     assert docket_walls.hit_points_left(zone, section) == 1 and (4, 6) in engine.grid.blocked
     docket_walls._damage(engine, zone, section, 1, "test", "SLASHING")
     assert (4, 6) not in {(cell.x, cell.y) for cell in zone.affected_cells} and (4, 6) not in engine.grid.blocked  # broken open
@@ -260,23 +261,23 @@ def test_a_wall_section_has_the_texts_ac_and_hit_points_and_breaks_open():
 def test_attacking_a_wall_rolls_against_its_ac_and_a_whole_wall_ends_at_zero():
     from combat import effect_cover as docket_walls
 
-    engine = _fight(_sheet(["tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#scripture_wall"], ["tianxia.aspect.ink"], **WEAPON), me_at=(3, 6), foe_at=(14, 6))
-    zone = _cast_wall(engine, "Scripture Wall", (5, 6))
+    engine = _fight(_sheet(["tianxia.talent.magma.volcanic_control_siege_arts#lava_wall"], ["tianxia.aspect.magma"], **WEAPON), me_at=(3, 6), foe_at=(14, 6))
+    zone = _cast_wall(engine, "Lava Wall", (5, 6))
     row = docket_walls.stats(zone)
-    pb = engine.state.actors[ME].proficiency_bonus
-    assert (row["ac"], row["hp"], row["scope"]) == (14 + pb, 10 * pb, "wall")
+    assert (row["ac"], row["hp"], row["scope"]) == (15, 100, "wall") and "FIRE" in row["immune"]
     engine.state.round_number += 1
     _my_turn(engine)
     engine.state.actors[ME].position = Position(x=4, y=6)
     before = len(engine.events)
     _do(engine, "Attack a wall section", at=(5, 6))
     rolled = [event for event in engine.events[before:] if event.event_type == "CHECK_ROLLED"]
-    assert rolled and rolled[0].payload["check"] == "Attack on a wall section" and rolled[0].payload["dc"] == 14 + pb
+    assert rolled and rolled[0].payload["check"] == "Attack on a wall section" and rolled[0].payload["dc"] == 15
     taken = int(zone.trigger_profile.get("wall_damage") or 0)
     if rolled[0].payload["success"]:
-        assert taken > 0
+        assert taken > 0  # halved: "Resistance to nonmagical damage" (a mundane dao)
     docket_walls._damage(engine, zone, zone.affected_cells[0], 100, "test", "BLUDGEONING")
-    assert not zone.active  # the wall is destroyed: it ends
+    assert not zone.active  # the wall is destroyed: it ends (and leaves Obsidian Terrain)
+    assert any(row_.trigger_profile.get("name") == "Obsidian Terrain" for row_ in zones.typed_zones(engine))
 
 
 def test_three_quarters_cover_behind_a_dune_wall_and_half_behind_a_humble_wall():

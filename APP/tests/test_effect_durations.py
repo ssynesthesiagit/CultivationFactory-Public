@@ -49,6 +49,7 @@ MECH = json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"]
 from combat.status_text import printed_rules as _printed_rules
 
 RULES_TEXT = _printed_rules()
+THUNDER = MECH["tianxia.talent.lightning.sovereign_thunder_techniques#thunder_that_answers_first"]["effects"][0]
 CANVAS = MECH["tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas"]["effects"]
 ASH = MECH["tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky"]["effects"]
 # The cloud is a zone whose "starts its turn inside" trigger holds the Constitution save (typed so since the sw-lightning review;

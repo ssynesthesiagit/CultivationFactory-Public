@@ -252,33 +252,57 @@
    ],
    "effects": [
     {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "distance_ft": 20,
-     "duration": "concentration",
-     "triggers": [
-      {
-       "on": [
-        "enter",
-        "start"
-       ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "str",
-         "dc": "technique_save_dc",
-         "on_fail": [],
-         "on_success": [],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:96",
-         "origin": "reviewed"
-        }
-       ]
-      }
-     ],
+     "type": "rider_choose_area_recipients",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:96",
      "origin": "reviewed"
+    },
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 60,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:96",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "terrain_patch",
+       "difficult": "all",
+       "duration": {
+        "kind": "until_start_of_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:96"
+      }
+     ],
+     "origin": "model_v2",
+     "recipient_text": "chosen targets entering/starting turn save (Strength) or fall in that direction (taking collision/fall damage)",
+     "all_creatures": true
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 20,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:96",
+     "origin": "model_v2"
     }
    ],
    "activation": {
@@ -315,8 +339,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#falling_star_calamity": {
    "text_sha256": "fe08d36f23ff675154d7480f6de5a29c142395b8cc246cfc82f61413dc320379",
@@ -343,7 +366,7 @@
        "dice": {
         "bonus": null,
         "bonus_formula": null,
-        "count": 8,
+        "count": 16,
         "count_formula": null,
         "sides": 10
        },
@@ -366,7 +389,7 @@
        "dice": {
         "bonus": null,
         "bonus_formula": null,
-        "count": 8,
+        "count": 16,
         "count_formula": null,
         "sides": 10
        },
@@ -378,14 +401,6 @@
        "on": "",
        "origin": "model_v2",
        "type": "damage"
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "prone",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:119",
-       "origin": "reviewed"
       }
      ],
      "on_success": [
@@ -459,8 +474,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "preparation_time": "1 minute.",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "preparation_time": "1 minute."
   },
   "tianxia.talent.gravity.field_arts#gravity_sense": {
    "text_sha256": "29b3cb52afc420da2bf303a9b823a4587550491ac3e622b855d16be01733ad0d",

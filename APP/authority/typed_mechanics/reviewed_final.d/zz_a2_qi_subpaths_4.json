@@ -20,7 +20,8 @@
    "effects": [
     {
      "type": "rider_choose_area_recipients",
-     "automatic_side": "ENEMY"
+     "automatic_side": "ENEMY",
+     "summary": "Strength save: failure deals Thunder or Force damage, pushes 15 feet and knocks Prone; success halves damage and pushes 5 feet."
     },
     {
      "type": "save",

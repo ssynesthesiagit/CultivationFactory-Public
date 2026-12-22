@@ -644,8 +644,8 @@ _MANEUVER_ENDS = {"start_of_your_next_turn": "START_OF_SOURCE_NEXT_TURN", "end_o
 
 
 def _melee_reach(properties: str) -> int:
-    """Reach adds 5 feet (10 ft); "Reach 15" prints its own distance."""
-    match = re.search(r"\bReach\b(?: (\d+))?", properties)
+    """Reach adds 5 feet (10 ft); "Reach 15" prints its own distance. Variable Reach is a handling tag, not Reach."""
+    match = re.search(r"(?<!Variable )\bReach\b(?: (\d+))?", properties)
     return (int(match.group(1)) if match and match.group(1) else 10) if match else 5
 
 
@@ -2558,7 +2558,7 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
         if also_thrown:
             variants.append((f"{action_id}#thrown", f"{weapon['name']} thrown", [], {"option_of": action_id, "option_label": "Thrown"},
                              EconomyKind.ACTION, {}))
-        # An Aspect's own maneuver for every melee weapon (Brute's Disarm).
+        # An Aspect's own maneuver for every melee weapon (e.g. the Piercing Needle's Disarming Technique).
         granted = [name for aspect, names in (rules.get("aspect_maneuvers") or {}).items() if aspect in aspects for name in names] \
             if (not thrown or also_thrown) else []
         for name in dict.fromkeys([*(special.get("maneuvers") or []), *granted]):
@@ -2568,9 +2568,11 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
             variants.append((f"{action_id}#{re.sub(r'[^a-z0-9]+', '_', name.lower())}", f"{weapon['name']} attack: {name}",
                              [_maneuver_effect(maneuver)], {"option_of": action_id, "option_label": name}, EconomyKind.ACTION, {}))
         if "tianxia.talent.the_piercing_needle.lunge_thrust_1_turn" in owned_ids and (not thrown or also_thrown):
-            # Lunge Thrust, once a turn: 5 feet more reach for this attack.
+            # Lunge (Piercing Needle text): "While holding Martial Focus, ... increase your reach for melee attacks by 5 feet
+            # until the end of the current turn. If you use Lunge, take a -2 penalty to attack rolls against targets within 5 feet
+            # of you until the start of your next turn." The reach is this attack's; the penalty is combat/ext/needle_footwork.py.
             variants.append((f"{action_id}#lunge", f"{weapon['name']} attack: Lunge", [], {"option_of": action_id, "option_label": "Lunge"},
-                             EconomyKind.ACTION, {"blocked_by_turn_flag": "lunge", "marks_used": ["lunge"], "lunge": True}))
+                             EconomyKind.ACTION, {"requires_resource": {RESOURCE_IDS["martial_focus"]: 1}, "lunge": True}))
         if "tianxia.aspect.weapons" in aspects:
             # Way of Weapons, Apply Weapon Method: one method per turn that fits the weapon's tags (major: Martial Focus).
             for name, method in _weapon_methods(rules, weapon["item_id"], properties):
@@ -2584,7 +2586,7 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
             answer_name = f"{weapon['name']} {'Paired Strike' if 'tianxia.aspect.dual_wielding' in aspects else 'off-hand attack'}"
             variants.append((f"{action_id}#offhand", answer_name, [], {},
                              EconomyKind.NONE if mastery == "Nick" else EconomyKind.BONUS_ACTION, {}))
-            if ambidexterity:  # Martial Focus moves it into the Attack action and adds the ability modifier to its damage
+            if ambidexterity and mastery != "Nick":  # Martial Focus moves it into the Attack action (no extra attack)
                 variants.append((f"{action_id}#offhand_ambidexterity", f"{answer_name} (Ambidexterity)", [], {},
                                  EconomyKind.NONE, {"requires_resource": {RESOURCE_IDS["martial_focus"]: 1}, "spend_focus": True}))
             if synchronous:
@@ -2596,18 +2598,18 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
                                   "requires_turn_flags": ["pair:lead_missed"], "blocked_by_turn_flag": "pair:synchronous_used",
                                   "marks_used": ["pair:synchronous_used"]}))
             if following:
-                # Following Strike: one more Answering Weapon attack after the Paired Strike, at a different enemy, once a
-                # Lead Weapon has hit this turn. It is not itself a Paired Strike.
+                # Following Strike: one more Answering Weapon attack in the same Bonus Action after the Paired Strike, at a
+                # creature other than the Paired Strike's, while a Lead attack went to a third one; once per turn. It is not
+                # itself a Paired Strike.
                 variants.append((f"{action_id}#following", f"{weapon['name']} Following Strike", [], {}, EconomyKind.NONE,
-                                 {"requires_turn_flags": ["pair:paired_target", "pair:lead_hit"], "blocked_by_turn_flag": "pair:following_used",
+                                 {"requires_turn_flag": "pair:paired_strike_done", "blocked_by_turn_flag": "pair:following_used",
                                   "following_strike": True, "marks_used": ["pair:following_used"], "answer_damage": True}))
         for variant_id, display_name, maneuver, labels, economy, extra in variants:
             offhand = "#offhand" in variant_id
             answering = offhand or bool(extra.get("answer_damage"))
             ranged = bool(thrown) and (not also_thrown or variant_id.endswith("#thrown"))
-            # The off-hand attack adds no ability modifier to its damage unless it is negative (2024 Light) or Ambidexterity adds it.
-            unmodified = answering and not variant_id.endswith("#offhand_ambidexterity")
-            damage_bonus = (min(0, mods.get(ability, 0)) + weapon["refinement"]) if unmodified else bonus
+            # The off-hand attack adds no ability modifier to its damage unless it is negative (2024 Light).
+            damage_bonus = (min(0, mods.get(ability, 0)) + weapon["refinement"]) if answering else bonus
             attack = {"type": "attack", "attack_kind": "weapon", "count": int(extra.get("attack_count") or (1 if answering else count)),
                       "on_hit": [*copy.deepcopy(on_hit), *maneuver], **({"on_miss": copy.deepcopy(mastery_misses)} if mastery_misses else {})}
             typed = {
@@ -2620,7 +2622,7 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
                            # Delivery is per compiled variant: a thrown melee
                            # weapon has both a melee attack and a ranged throw.
                            "attack_delivery": "ranged" if ranged else "melee",
-                           "omits_ability_damage": unmodified},
+                           "omits_ability_damage": answering},
                 "duration": {"kind": "instant"}, "range_ft": normal_ft if ranged else None, "long_range_ft": long_ft if ranged else None,
                 "riders": [], "source": weapon["item_id"], **labels, "proficient": proficient[index], "mastery": mastery,
                 **({"disadvantage": "Heavy"} if clumsy else {}), **({"opens": opens} if opens and not offhand else {}),
@@ -2897,8 +2899,7 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
     # apply_exploit), with a free pick among the ones it knows.
     if "tianxia.aspect.the_piercing_needle" in aspects:
         actions.append(ActionDefinition(
-            source_definition_id=f"action:typed.{short}.feint", display_name="Feint", owner_id=actor_id,
-            economy=EconomyKind.BONUS_ACTION if int(numbers.get("cl") or 1) >= 5 else EconomyKind.ACTION,
+            source_definition_id=f"action:typed.{short}.feint", display_name="Feint", owner_id=actor_id, economy=EconomyKind.ACTION,
             resolution_kind="TYPED", target_kind="HOSTILE_ENTITY", range_ft=5,
             parameters={"typed": {"effects": [{"type": "needle_feint"}],  # combat/ext/needle_feint.py: Help, aimed at an enemy within 5 feet
                                   "numbers": numbers, "duration": {"kind": "instant"}, "riders": [], "feint": True}, "expected_damage": 0}))
@@ -3061,12 +3062,16 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
             parameters={"typed": typed, "expected_damage": attacks * ((dice.count * (dice.sides + 1)) // 2 + bonus) + on_hit_average(extra_hits)},
         ))
 
-    # The Way of the Iron Fist's Unarmed Strike: the Iron Fist Die by Realm with the best of Strength, Dexterity and
-    # Constitution. A Body Refining natural weapon keeps its own attack and takes the larger die.
+    # The Way of the Iron Fist's Unarmed Strike (owner 2026-09-28): the Iron Fist Die by Cultivation Level -- the larger die when
+    # both hands are free and no shield is carried -- with Strength or Dexterity, whichever is higher. A Body Refining
+    # natural weapon keeps its own attack and takes the larger die ("use the larger die").
     if any(row.get("block") == "opening" for row in blocks["passives"]):
         cl = int(numbers.get("cl") or 1)
-        count, sides = 1, next(die for top, die in ((4, 6), (9, 8), (14, 10), (99, 12)) if cl <= top)
-        ability = _attack_ability(("STR", "DEX", "CON"), sheet=owner_sheet, owned_ids=owned_ids, mods=mods,
+        occupied, free = next(((one, two) for top, one, two in ((4, (1, 6), (1, 8)), (10, (1, 8), (1, 10)), (16, (1, 10), (1, 12)), (99, (1, 12), (2, 6)))
+                               if cl <= top))
+        armed = _carries_shield(kit, owner_items) or bool(weapon_kinds)
+        count, sides = occupied if armed else free
+        ability = _attack_ability(("STR", "DEX"), sheet=owner_sheet, owned_ids=owned_ids, mods=mods,
                                   source="tianxia.aspect.iron_fist", kind="unarmed")
         natural = next((row for row in actions if ".natural." in row.source_definition_id and row.owner_id == actor_id), None)
         if natural is not None:
@@ -3479,9 +3484,9 @@ def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_autho
         entity_id=actor_id, display_name=str(identity.get("name") or identity.get("display_name") or "Factory character"),
         creature_types=printed_creature_types(identity),
         team_id="team:factory", primary_combatant=True,
-        # Dual Wielding's Twin-Weapon Training, Balanced Defense: +1 AC (+2 at CL 10) with a pair of one-handed melee weapons, no shield.
+        # Dual Wielding's Twin-Weapon Training, Balanced Defense: +1 AC with a pair of one-handed melee weapons, no shield.
         armor_class=armour.armor_class(base_ac, kit, mods, diagnostics=diagnostics, owner_items=owner_items,
-                                      always_on=always_on_ac, choice_ac=armor_choice_ac, calculations=alternate_ac, breakdown=armor_terms, shield_override=shield_ac, magic_bonuses=equipment_magic) + ((2 if int(numbers.get("cl") or 1) >= 10 else 1) if "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING" in ids
+                                      always_on=always_on_ac, choice_ac=armor_choice_ac, calculations=alternate_ac, breakdown=armor_terms, shield_override=shield_ac, magic_bonuses=equipment_magic) + (1 if "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING" in ids
                                                                    and _qualifying_pair(weapons[:own_count], pairable) and not _carries_shield(kit, owner_items) else 0),
         maximum_hp=hp_maximum, speed_ft=speed_ft,
         initial_hp=initial_hp if initial_hp != hp_maximum else None,
@@ -4174,8 +4179,8 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
     typed = row.parameters.get("typed") or {}
     effects = list(_walk(typed.get("effects") or []))
     has_zone = any(effect.get("type") == "zone" for effect in effects)
-    # An effect operating on an existing zone, or laying its own ground patch, does not itself create another.
-    if not has_zone and any(effect.get("type") in ("move_zone", "terrain_patch") or effect.get("zone_of") for effect in effects):
+    # An effect operating on an existing zone does not itself create another.
+    if not has_zone and any(effect.get("type") == "move_zone" or effect.get("zone_of") for effect in effects):
         return None
     local_area = next((effect["area"] for effect in effects
                        if effect.get("type") == "zone" and effect.get("area")), None)
@@ -4279,18 +4284,14 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
                          "who": "hostile" if re.search(r"\bhostile\b|\benem(?:y|ies)\b|\bunwilling\b", text, re.I)
                          else "ally" if re.search(r"\ball(?:y|ies)\b|\bwilling\b", text, re.I) else "any",
                          "effects": copy.deepcopy(effects)})
-    # A reviewed typing's own triggers for the zone it makes ("triggers" on the zone effect): Gravity Domain's and World as
-    # Canvas's Strength saves belong to a creature starting its turn in (or entering) the area, not to the moment of casting,
-    # which is when the ability's top-level effects run (fight audit 2026-09-29).
-    made = [trigger for effect in typed.get("effects") or [] if isinstance(effect, dict) and effect.get("type") == "zone"
-            for trigger in effect.get("triggers") or [] if isinstance(trigger, dict)]
     from .terrain_patches import terrain_triggers
 
-    own_harm = any({"enter", "start"} & set(trigger.get("on") or ("enter", "start")) for trigger in (*triggers, *made))
     for terrain_rule in terrain:
-        if own_harm and (terrain_rule.get("enter_start") or {}).get("yields_to_ability"):
-            continue  # Molten Terrain: a talent's own terrain damage or save replaces the base tick (45_magma.md)
-        triggers.extend(terrain_triggers(row.source_definition_id, " / ".join(name.title() for name in names), terrain_rule))
+        built = terrain_triggers(row.source_definition_id, " / ".join(name.title() for name in names),
+                                 terrain_rule, effects)
+        if built and (terrain_rule.get("enter_start") or {}).get("from_ability"):
+            triggers = [trigger for trigger in triggers if not trigger["id"].endswith(":own")]
+        triggers.extend(built)
     if wall:  # a wall hides or blocks by its own rule (combat/zones.py sync_walls, attack_mode)
         difficult, obscured = wall.get("difficult"), None
         terrain, names = [], []
@@ -4305,6 +4306,11 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
                          "who": wall["enter"].get("who") or "any",
                          **({"roster": str(wall["enter"]["who"]).strip().lower()} if wall["enter"].get("who") else {}),
                          "effects": [{**effect, "deferred": False} for effect in copy.deepcopy(effects)]}]
+    # A reviewed typing's own triggers for the zone it makes ("triggers" on the zone effect): Gravity Domain's and World as
+    # Canvas's Strength saves belong to a creature starting its turn in (or entering) the area, not to the moment of casting,
+    # which is when the ability's top-level effects run (fight audit 2026-09-29).
+    made = [trigger for effect in typed.get("effects") or [] if isinstance(effect, dict) and effect.get("type") == "zone"
+            for trigger in effect.get("triggers") or [] if isinstance(trigger, dict)]
     keep = any(isinstance(effect, dict) and effect.get("type") == "zone" and effect.get("keep_inferred_triggers") for effect in typed.get("effects") or [])
     if made and not keep:  # Explicit timing replaces the source-text inference, which may also collect creation-time buffs
         # (ally buffs are not hostile turn-start payloads). A zone marked keep_inferred_triggers holds its own payload in its
@@ -4746,15 +4752,16 @@ def _talent_tags(mechanic_id: str, mechanic: dict[str, Any] | None = None) -> li
     return [tag.strip() for tag in match.group(2).split(",")] if match else []
 
 
-def _one_per(mechanic_id: str, mechanic: dict[str, Any]) -> bool:
-    """Whether this talent's printed heading puts it in a category of which only one applies to one use (Flowing River's
-    Response talents; combat/rules/talent_categories.json)."""
+def _one_per(mechanic_id: str, mechanic: dict[str, Any]) -> dict[str, Any] | None:
+    """The rule of a talent category of which only one applies to one use ("apply only one Response talent to one successful
+    Flowing Response"; combat/rules/talent_categories.json), when this talent's printed heading puts it in one."""
     table = globals().get("_TALENT_CATEGORIES")
     if table is None:
         path = Path(__file__).resolve().parent / "rules" / "talent_categories.json"
-        table = globals()["_TALENT_CATEGORIES"] = json.loads(path.read_text(encoding="utf-8"))["one_per"]
-    tags = {tag.lower() for tag in table.get(str(mechanic.get("aspect_id") or "")) or []}
-    return bool(tags) and any(tag.lower() in tags for tag in _talent_tags(mechanic_id, mechanic))
+        table = json.loads(path.read_text(encoding="utf-8")).get("one_per") or {} if path.is_file() else {}
+        globals()["_TALENT_CATEGORIES"] = table
+    rules_ = {tag.lower(): rule for tag, rule in (table.get(str(mechanic.get("aspect_id") or "")) or {}).items()}
+    return next((rules_[tag.lower()] for tag in _talent_tags(mechanic_id, mechanic) if tag.lower() in rules_), None) if rules_ else None
 
 
 def _inside_rules(linked_id: str, linked: dict[str, Any]) -> list[dict[str, Any]]:

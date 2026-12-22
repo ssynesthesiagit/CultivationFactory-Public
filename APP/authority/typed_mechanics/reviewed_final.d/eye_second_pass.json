@@ -28,7 +28,7 @@
   "TAL_THE_HIDDEN_EYE_WIND_READER": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "TAL_THE_HIDDEN_EYE_WIND_READER",
-   "text_sha256": "a19e0488268b3b198627932c4f71a754e771517c53bb4eda506c43895920d759",
+   "text_sha256": "2d89d65e258ded73b8b6172d9d382a6fd9b0d6ecb115204045aedcc035f9d6bc",
    "activation": {
     "economy": "passive",
     "trigger": null,

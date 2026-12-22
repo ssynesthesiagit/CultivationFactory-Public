@@ -181,7 +181,7 @@ test('glossary enriches the one native tooltip instead of opening its own popup'
   assert.deepEqual([...events.keys()].sort(), ['focusin', 'pointerover']);
   const button = element('Spend 2 CP', 'Existing cost explanation');
   events.get('pointerover')({target: button});
-  assert.match(button.getAttribute('title'), /^Existing cost explanation\n\nCP \(Cultivation Points\):/);
+  assert.match(button.getAttribute('title'), /^Existing cost explanation\n\nCultivation Points:/);
   assert.equal(button.textContent, 'Spend 2 CP');
   // Hovering again (or focusing) does not append twice.
   const once = button.getAttribute('title');
@@ -191,7 +191,7 @@ test('glossary enriches the one native tooltip instead of opening its own popup'
   // A re-render that replaces the title is enriched again from the new text.
   button.setAttribute('title', 'New cost text');
   events.get('pointerover')({target: button});
-  assert.match(button.getAttribute('title'), /^New cost text\n\nCP \(Cultivation Points\):/);
+  assert.match(button.getAttribute('title'), /^New cost text\n\nCultivation Points:/);
   // Plain text with a term gets a title; text without one is left alone.
   const pill = element('Martial Focus');
   events.get('pointerover')({target: pill});

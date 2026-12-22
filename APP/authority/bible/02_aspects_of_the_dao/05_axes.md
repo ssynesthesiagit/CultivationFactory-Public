@@ -37,7 +37,6 @@ Make a melee axe attack. On a hit, deal normal weapon damage and choose **one He
 - **Drive:** Push a target (up to 1 size larger) **10 feet** away.
 - **Hamper:** Reduce the target's Speed by **10 feet** until the start of its next turn.
 - **Hook:** Pull a target (up to 1 size larger) **5 feet** or force a Strength save to drop **Prone**.
-- **Split Guard:** Until the end of your current turn, the target loses any **Shield AC** bonus against your next axe attack against it.
 
 ### Cast Axe *(Cast)*
 **Action (Replaces 1 Attack)** | **Range:** Thrown range (min 20/60 ft) | **Requirement:** Throwing an axe
@@ -45,8 +44,6 @@ Make a thrown axe attack. On a hit, deal normal weapon damage and choose **one C
 - **Lodge (Bite):** Apply **Bite** to the target (axe lodges until retrieved or pulled).
 - **Shock Cast:** Target **cannot take Reactions** until the start of its next turn.
 - **Halt Cast:** Target's Speed drops by **10 feet** until the start of its next turn.
-- **Turning Cast:** A target up to one size larger than you must choose either to be pushed **5 feet** or to lose **5 feet of Speed** until the start of your next turn.
-- **Splinter Cast:** Against an unattended object, wooden barrier, fragile cover, shield, banner pole, rope, vine, or comparable object, add **`+PB`** to the damage roll.
 
 ---
 
@@ -104,7 +101,7 @@ When *Hewing Strike* hits, sweep through up to **two additional enemies** within
 
 ### Shield-Wall Splitter & Gate-Splitting Blow *(Split)*
 **Prerequisite:** CL 5+
-- **Shield-Wall Splitter (1 CP or Focus):** Shatter guard against shielded/covered foes: ignore Half/Three-Quarters Cover and Shield AC for the turn, deal **`+2d8` bonus damage** against Barriers or shields, and choose one follow-through: **Split the Cover** (if the cover is a breakable or carried defensive object, deal your weapon damage to that cover too, removing cover if destroyed or shifted) or **Split the Line** (one ally within 5 feet of you may shift **5 feet** without provoking Opportunity Attacks from the target).
+- **Shield-Wall Splitter (1 CP or Focus):** Shatter guard against shielded/covered foes: ignore Half/Three-Quarters Cover and Shield AC for the turn, and deal **`+2d8` bonus damage** against Barriers or shields.
 - **Gate-Splitting Blow (1 CP or Focus):** Against objects, doors, constructs, or Barriers, deal **`+4d8` Slashing or Bludgeoning damage** (`+6d8` CL 10) and ignore Damage Threshold. **Split the Chain:** Immediately sever mundane physical restraints; against cultivated restraints, chains, or binding seals, roll a **Way of the Axe Cultivation Check** vs the binder's Save DC (success breaks or permanently severs temporary restraints; on a permanent or Secret binding, suppresses its restraint until the end of your next turn).
 
 ### Armor Joint Hook & Dragon-Felling Chop *(Hook)*
@@ -194,13 +191,6 @@ Send hewing intent through up to **six** visible banners, command standards, for
 Raise your axe and sever the root holding an army or fortress together:
 - **Hostile Creatures:** Strength save: **Fail** = **`19d10` Slashing or Force damage**, knocked **Prone**, stripped of all Shield/Barrier/Temporary HP bonuses, and **cannot regain HP** until the end of your next turn; **Success** = half damage.
 - **Structures & Formations:** Every hostile Barrier, wall section, war engine, or Formation node of lower Source CL in range takes **`20d10` damage** and cracks open immediately.
-- **Root-Severing Decrees:** You may also enforce up to three of the following within the area:
-  - **The Guard Was a Branch:** Chosen enemies holding shields, defensive stances, Half or Three-Quarters Cover, or non-Secret guard effects make a Strength save (**Fail** = one such benefit is suppressed until the end of your next turn; **Success** = suppressed until the start of your next turn).
-  - **The Gate Had a Grain:** Pick one visible barrier, gate, ward panel, wall section, formation node, or conjured shell and roll a Way of the Axe Check against its DC (**Success** = cleave a 15-foot passage open until the end of your next turn; **Fail** = expose its weak seam so the next attack or check against it by you or an ally before the end of your next turn has **Advantage**).
-  - **The Oath Had a Neck:** Pick one visible command standard, oath banner, officer focus, talisman standard, summoner control mark, or spirit-binding token; its controller makes a Wisdom save (**Fail** = the item cannot issue commands, sustain morale bonuses, or direct summons until the end of your next turn; **Success** = its next such use before the end of your next turn suffers Disadvantage or grants targets Advantage on their first save).
-  - **The Giant Had a Knee:** Pick up to three creatures larger than you; each makes a Strength save (**Fail** = Speed halved, no Reactions, and non-hovering flyers within 60 feet of a surface descend and fall **Prone**; **Success** = Speed −10 feet until the end of its next turn).
-  - **The Blood Had a Door:** Pick one visible Bloodied creature; it makes a Constitution save (**Fail** = cannot regain HP, gain Temporary HP, teleport, or turn Invisible until the end of your next turn; **Success** = cannot regain HP until the start of your next turn).
-  - **The Forest Fell Away:** Along a 120-foot line or 60-foot cone inside the area, cut through mundane roots, brambles, barricades, rope fields, deadwood, bone thickets, and fragile cover to remove difficult terrain and open a 10-foot-wide lane until the end of your next turn (cultivated obstacles require a Way of the Axe Check against their DC).
 
 ---
 

@@ -183,7 +183,7 @@
    }
   },
   "tianxia.talent.brute.muscular_surge_bonus_action_1_min_not_exhausted": {
-   "text_sha256": "59a7f6afec00a5520ed8794c953a42036df1e4caeca91d4db161cbb6ff7a92fe",
+   "text_sha256": "dd9411491bf9cedab5f26cafdfa80981f6464aad8ba4a49a8848488284904f80",
    "effects": [
     {
      "type": "state",
@@ -290,7 +290,35 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:50"
     }
    ],
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_attack",
+    "when": "hit",
+    "optional": false,
+    "limit": "once_per_round",
+    "group": "",
+    "precondition": "the first creature that hits you with a melee attack on each round",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "attacker",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [
+       "slashing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:50",
+      "origin": "model_v2"
+     }
+    ]
+   },
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -327,17 +355,6 @@
      "ability": "str_or_con",
      "dc": "technique_save_dc",
      "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "bludgeoning"
-       ],
-       "dice": {
-        "count": 2,
-        "sides": 8
-       }
-      },
       {
        "type": "condition",
        "applies_to": "target",
@@ -385,14 +402,14 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "until_end_of_your_next_turn",
+    "kind": "until_end_of_turn",
     "amount": null,
     "concentration": false
    },
    "target": {
     "text": "One Buried creature in Sand Terrain you control"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#mountain_crashing_suplex": {
    "text_sha256": "a36b8f536a658bd4a6e9d3e3abb377baf3919eeb2b0adddedba3f8a80103385e",
@@ -592,40 +609,168 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28",
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         6
-        ],
-        [
-         5,
-         9,
-         2,
-         6
-        ],
-        [
-         10,
-         14,
-         3,
-         6
-        ],
-        [
-         15,
-         20,
-         4,
-         6
-        ]
-       ],
-       "dice": {
-        "count": 1,
-        "sides": 6
-       }
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
       }
      ],
      "on_fail": [],
+     "success_by": [
+      {
+       "margin": 5,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
+        }
+       ]
+      },
+      {
+       "margin": 10,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
+        }
+       ]
+      },
+      {
+       "margin": 15,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
+        }
+       ]
+      },
+      {
+       "margin": 20,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
+        }
+       ]
+      },
+      {
+       "margin": 25,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
+        }
+       ]
+      },
+      {
+       "margin": 30,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
+        }
+       ]
+      },
+      {
+       "margin": 35,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
+        }
+       ]
+      },
+      {
+       "margin": 40,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
+        }
+       ]
+      },
+      {
+       "margin": 45,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
+        }
+       ]
+      },
+      {
+       "margin": 50,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
+        }
+       ]
+      },
+      {
+       "margin": 55,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
+        }
+       ]
+      },
+      {
+       "margin": 60,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
+        }
+       ]
+      }
+     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:28"
     }
    ],
@@ -779,6 +924,7 @@
      "damage_types": [],
      "ability": "none",
      "condition": "none",
+     "distance_ft": 10,
      "on": "",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:28",
@@ -1073,6 +1219,24 @@
    "min_cl": 6,
    "automation_coverage": "FULL"
   },
+  "TAL_BRUTE_HAMMER": {
+   "text_sha256": "d44748eb3f89b8e7fecbe4698d0448889560dd53fd517bb6ace9beac529316d4",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "While holding Martial Focus, when a shove would move a creature into a wall, creature, or solid object no more than one size smaller than the shoved creature"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
   "tianxia.talent.berserker.shatter_earth_ruin": {
    "text_sha256": "e02d048da7b1139b1573dd5cead8bc91756eb16bf1784bdf71a9ccd25e36b66b",
    "activation": {
@@ -1157,6 +1321,56 @@
        }
       },
       "shape": "cone",
+      "size_ft": 10
+     },
+     "effects": [
+      {
+       "ability": "STR_OR_DEX",
+       "applies_to": "creatures_in_area",
+       "dc": "technique_save_dc",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:49",
+       "on_fail": [
+        {
+         "applies_to": "creatures_in_area",
+         "condition": "prone",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:49",
+         "type": "condition"
+        }
+       ],
+       "on_success": [],
+       "type": "save"
+      },
+      {
+       "difficult": "all",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:49",
+       "profile": {
+        "clear_square_action": 1
+       },
+       "type": "zone",
+       "until_cleared": 1
+      }
+     ],
+     "label": "10-foot cone"
+    },
+    {
+     "area": {
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:49",
+      "printed_recipient_seal": {
+       "chosen": false,
+       "cues": {
+        "allies": false,
+        "choice": false,
+        "enemy": false,
+        "in_area": false,
+        "self": false
+       },
+       "inclusive": false,
+       "other_creatures": false,
+       "payload_scopes": {
+        "106960131147ada0f7842b6446a8edbbf4eba83b46af7568116aa7c8188d4fdd": "hostile"
+       }
+      },
+      "shape": "line",
       "size_ft": 15
      },
      "effects": [
@@ -1186,63 +1400,13 @@
        "until_cleared": 1
       }
      ],
-     "label": "15-foot cone"
-    },
-    {
-     "area": {
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:49",
-      "printed_recipient_seal": {
-       "chosen": false,
-       "cues": {
-        "allies": false,
-        "choice": false,
-        "enemy": false,
-        "in_area": false,
-        "self": false
-       },
-       "inclusive": false,
-       "other_creatures": false,
-       "payload_scopes": {
-        "106960131147ada0f7842b6446a8edbbf4eba83b46af7568116aa7c8188d4fdd": "hostile"
-       }
-      },
-      "shape": "line",
-      "size_ft": 20
-     },
-     "effects": [
-      {
-       "ability": "STR_OR_DEX",
-       "applies_to": "creatures_in_area",
-       "dc": "technique_save_dc",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:49",
-       "on_fail": [
-        {
-         "applies_to": "creatures_in_area",
-         "condition": "prone",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:49",
-         "type": "condition"
-        }
-       ],
-       "on_success": [],
-       "type": "save"
-      },
-      {
-       "difficult": "all",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:49",
-       "profile": {
-        "clear_square_action": 1
-       },
-       "type": "zone",
-       "until_cleared": 1
-      }
-     ],
-     "label": "20-foot line"
+     "label": "15-foot line"
     }
    ],
    "area": {
     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:49",
     "shape": "line",
-    "size_ft": 20,
+    "size_ft": 15,
     "source": "text"
    },
    "duration": {
@@ -1252,7 +1416,7 @@
    }
   },
   "HUNGER_BASE_DIGESTIVE_MANTLE": {
-   "text_sha256": "948b0b546a10abe2110a1fca78b7355433794ad9888f5012b1949d17678a0fc7",
+   "text_sha256": "e37b7640d7c08c98354a1567505024c6c8def2511dc33181001267aaa2250a80",
    "effects": [
     {
      "type": "temp_hp",
@@ -1288,75 +1452,6 @@
        "name": "digestive_mantle",
        "applies_to": "self",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "advantage",
-       "applies_to": "self",
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "Athletics",
-         "STR"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "athletics and strength checks"
-        }
-       },
-       "on": "Athletics and Strength checks",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:45"
-      },
-      {
-       "type": "stance",
-       "name": "Beast Strength",
-       "rounds": 10,
-       "hit_riders": [
-        {
-         "attack_kinds": [
-          "weapon",
-          "unarmed"
-         ],
-         "melee_only": true,
-         "once_per_turn": true,
-         "label": "the first melee or unarmed hit each turn deals bonus damage",
-         "effects": [
-          {
-           "type": "extra_damage",
-           "applies_to": "target",
-           "damage_types": [],
-           "on_hit_bonus": null,
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:45",
-           "dice": {
-            "count": 1,
-            "sides": 6
-           },
-           "dice_by_cl": [
-            [
-             1,
-             9,
-             1,
-             6
-            ],
-            [
-             10,
-             14,
-             2,
-             6
-            ],
-            [
-             15,
-             20,
-             3,
-             6
-            ]
-           ]
-          }
-         ]
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:45"
       }
      ]
     },
@@ -1380,53 +1475,6 @@
        "name": "digestive_mantle",
        "applies_to": "self",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "speed",
-       "applies_to": "self",
-       "flat": 10,
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:47"
-      },
-      {
-       "type": "condition",
-       "condition": "ignore_difficult",
-       "applies_to": "self",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:47"
-      },
-      {
-       "type": "stance",
-       "name": "Predator Step",
-       "rounds": 10,
-       "hit_riders": [
-        {
-         "attack_kinds": [
-          "any"
-         ],
-         "once_per_turn": true,
-         "label": "after moving at least 10 feet toward the target, one hit each turn adds your Proficiency Bonus",
-         "effects": [
-          {
-           "type": "if_approached",
-           "min_ft": 10,
-           "effects": [
-            {
-             "type": "extra_damage",
-             "applies_to": "target",
-             "damage_types": [],
-             "on_hit_bonus": null,
-             "duration": "instant",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:47",
-             "formula": "pb"
-            }
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:47"
-          }
-         ]
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:47"
       }
      ]
     },
@@ -1450,25 +1498,6 @@
        "name": "digestive_mantle",
        "applies_to": "self",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "advantage",
-       "applies_to": "self",
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [
-         "poisoned"
-        ],
-        "abilities": [],
-        "preview": {
-         "kind": "save",
-         "group": "saving throws against poison"
-        }
-       },
-       "on": "saving throws against poison",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:50"
       }
      ]
     },
@@ -1492,20 +1521,6 @@
        "name": "digestive_mantle",
        "applies_to": "self",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "damage_reduction",
-       "applies_to": "self",
-       "flat": 0,
-       "formula": "pb",
-       "damage_types": [
-        "bludgeoning",
-        "piercing",
-        "slashing"
-       ],
-       "once_per_round": true,
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:46"
       }
      ]
     },
@@ -1529,59 +1544,6 @@
        "name": "digestive_mantle",
        "applies_to": "self",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "advantage",
-       "applies_to": "self",
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [
-         "poisoned"
-        ],
-        "abilities": [],
-        "preview": {
-         "kind": "save",
-         "group": "saving throws against poison"
-        }
-       },
-       "on": "saving throws against poison",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:48"
-      },
-      {
-       "type": "stance",
-       "name": "Venom Belly",
-       "rounds": 10,
-       "hit_riders": [
-        {
-         "attack_kinds": [
-          "any"
-         ],
-         "once_per_turn": true,
-         "label": "the first hit each turn adds Poison or Acid damage",
-         "effects": [
-          {
-           "type": "extra_damage",
-           "applies_to": "target",
-           "damage_types": [
-            "poison",
-            "acid"
-           ],
-           "on_hit_bonus": null,
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:48",
-           "formula": "pb",
-           "dice": {
-            "count": 0,
-            "sides": 0,
-            "bonus_formula": "key_ability_modifier"
-           }
-          }
-         ]
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:48"
       }
      ]
     },
@@ -1605,45 +1567,11 @@
        "name": "digestive_mantle",
        "applies_to": "self",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "stance",
-       "name": "Furnace Belly",
-       "rounds": 10,
-       "hit_riders": [
-        {
-         "attack_kinds": [
-          "any"
-         ],
-         "once_per_turn": true,
-         "label": "the first hit each turn adds Fire or Acid damage",
-         "effects": [
-          {
-           "type": "extra_damage",
-           "applies_to": "target",
-           "damage_types": [
-            "fire",
-            "acid"
-           ],
-           "on_hit_bonus": null,
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:49",
-           "formula": "pb",
-           "dice": {
-            "count": 0,
-            "sides": 0,
-            "bonus_formula": "key_ability_modifier"
-           }
-          }
-         ]
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:49"
       }
      ]
     },
     {
-     "label": "Elemental Gut: Acid",
+     "label": "Elemental Gut",
      "effects": [
       {
        "type": "temp_hp",
@@ -1662,207 +1590,6 @@
        "name": "digestive_mantle",
        "applies_to": "self",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "acid"
-       ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
-      }
-     ]
-    },
-    {
-     "label": "Elemental Gut: Cold",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "dice": {
-        "count": 0,
-        "sides": 0,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "state",
-       "name": "digestive_mantle",
-       "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "cold"
-       ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
-      }
-     ]
-    },
-    {
-     "label": "Elemental Gut: Fire",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "dice": {
-        "count": 0,
-        "sides": 0,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "state",
-       "name": "digestive_mantle",
-       "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "fire"
-       ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
-      }
-     ]
-    },
-    {
-     "label": "Elemental Gut: Lightning",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "dice": {
-        "count": 0,
-        "sides": 0,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "state",
-       "name": "digestive_mantle",
-       "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "lightning"
-       ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
-      }
-     ]
-    },
-    {
-     "label": "Elemental Gut: Necrotic",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "dice": {
-        "count": 0,
-        "sides": 0,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "state",
-       "name": "digestive_mantle",
-       "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "necrotic"
-       ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
-      }
-     ]
-    },
-    {
-     "label": "Elemental Gut: Poison",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "dice": {
-        "count": 0,
-        "sides": 0,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "state",
-       "name": "digestive_mantle",
-       "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "poison"
-       ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
-      }
-     ]
-    },
-    {
-     "label": "Elemental Gut: Thunder",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "dice": {
-        "count": 0,
-        "sides": 0,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "state",
-       "name": "digestive_mantle",
-       "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "thunder"
-       ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
       }
      ]
     },
@@ -1886,27 +1613,6 @@
        "name": "digestive_mantle",
        "applies_to": "self",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "advantage",
-       "applies_to": "self",
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [
-         "exhaustion"
-        ],
-        "abilities": [
-         "CON"
-        ],
-        "preview": {
-         "kind": "save",
-         "group": "Constitution saving throws against exhaustion"
-        }
-       },
-       "on": "Constitution saving throws against exhaustion",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:52"
       }
      ]
     },
@@ -1960,7 +1666,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

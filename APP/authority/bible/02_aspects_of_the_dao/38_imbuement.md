@@ -90,7 +90,7 @@ Choose one Mandate family when activating:
 **Prerequisite:** CL 10+
 - **Referential Mandate (*Court of Ten Thousand Mandates*):** Designate up to **3 Vessels** at once by a visible criterion (such as "all swords" or "all red robes") when applying your Court's free Mandate or targeting Imbue/Fray.
 - **Mass Mandate (+2 CP):** Apply one Imbue or Fray to up to **`PB` targets** at once (uses half Load, rounded up).
-- **True Tempering Command (*Tempered Equipment*):** Add a signature upgrade to *Temper*: **Hungry Edge** (`+key mod` damage 1/turn), **Guardian Shell** (`−PB` damage 1/round), **Steady Tool** (floor 10 on checks), **Hidden Quality** (concealed Mandate), or **Sect Mark** (the Vessel displays your sect, clan, personal, or scripture mark and grants Advantage on checks to be recognized as legitimate by allies who know it).
+- **True Tempering Command (*Tempered Equipment*):** Add a signature upgrade to *Temper*: **Hungry Edge** (`+key mod` damage 1/turn), **Guardian Shell** (`−PB` damage 1/round), **Steady Tool** (floor 10 on checks), or **Hidden Quality** (concealed Mandate).
 - **Heavy-Light Field (*Lighten and Burden*, Action, 60 ft, 20-ft sphere, Conc 1 min, 3 CP):** **Light Field** (half weight, Advantage jumping, safe slow fall) or **Heavy Field** (enemy difficult terrain, `4d8` Force and **Prone** on failed Strength save).
 - **Suppress Item Spirit (*Counter-Mandate*, +1 CP) & Awaken Vessel Spirit (3 CP, 24 hours):** Suppress a magic item property, construct action, or item bonus for 2 rounds (*Suppress*); awaken a 24-hour autonomous vessel spirit (*Awaken*).
 
@@ -119,14 +119,6 @@ Choose one Mandate family when activating:
 **Prerequisite:** CL 17+, *Sovereign of the True Name of Things*, naming scripture | **Action** | **Range:** 300 ft | **Area:** 120-ft sphere or 1 colossal Vessel | **Duration:** 1 minute | **Cost:** 10 CP | **Use Limit:** Once per week
 Speak an absolute renaming edict across the battlefield—enemies save (Wisdom) or suffer **`15d10` Force shock** (half on success) as reality obeys **two** declared laws simultaneously for 1 minute:
 - **All Steel Forgets Its Edge** (enemy weapons deal half damage and cannot crit); **All Walls Forget Their Hardness** (enemy Barriers/structures lose Resistance and Immunity); **All Footsteps Become Lead** (enemies cannot fly/Dash and Speed is halved); **All Allied Gear Becomes Sovereign** (every ally's weapon and armor gains `+3` hit/damage/AC, ignores non-Secret Resistance, and deals **`+CL` bonus damage** once before the duration ends).
-- You may instead declare one of the following **Renaming Edicts** across the area until the end of your next turn:
-  - **All Blades Remember Hunger:** Willing allies' weapons count as magical, bypass Resistance to Bludgeoning, Piercing, and Slashing damage, and add **`+CL` bonus damage** once before the edict ends; hostile weapons must save or become **Dull**.
-  - **All Armor Forgets Mercy:** Willing allies' armor and shields reduce incoming damage by **`PB + key mod`**; hostile armor and shields must save or lose magical AC bonuses until the end of your next turn.
-  - **All Weight Obeys My Palm:** Pick up, down, inward, outward, or toward a visible point; unsecured objects and creatures failing a Strength save fall or slide up to **60 feet** that way, taking collision damage as appropriate.
-  - **All Voices Are Mine to Permit:** Willing allies speak, issue commands, and use verbal techniques across noise, silence, or distance inside the area; hostile creatures must save or be unable to speak clearly, supply Verbal components, or speak command words until the end of your next turn.
-  - **All Vessels Wake and Bow:** Unattended objects up to Large size animate until the end of your next turn to carry out one simple order (attended items save through their bearer; magic items and artifacts resist via opposed Cultivation Checks).
-  - **All Weakness Becomes Obvious:** Until the end of your next turn, you and allies inside know each perceivable enemy's lowest ability score, and its first saving throw with that ability before the edict ends suffers **Disadvantage**.
-  - **All False Nature Is Denied:** Pick one ongoing enhancement, degradation, polymorph, item buff, weight change, speed alteration, false vigor, or animated-object effect on each enemy in the area and roll one Imbuement Check against the highest relevant DC to suppress all chosen effects until the end of your next turn.
 
 ---
 

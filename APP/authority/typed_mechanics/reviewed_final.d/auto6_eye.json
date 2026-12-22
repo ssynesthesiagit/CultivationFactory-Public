@@ -124,7 +124,7 @@
   "tianxia.talent.the_hidden_eye.stealth_surge_research_stalker": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.the_hidden_eye.stealth_surge_research_stalker",
-   "text_sha256": "0f052ab24ead57c9e63fdaf3c12184ad2e4dc33cdb30b70d22e19f8093bbd193",
+   "text_sha256": "e10346e9649509c254bfb99b8b94b5ea6bde48fe5cece23a5bd26fdb24c65e3e",
    "effects": [
     {
      "ability": "none",

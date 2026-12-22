@@ -128,6 +128,46 @@
    "text_sha256": "59904cceac2336cd046e968618bed23d16dd5ea010d702bc16904bbd3542c0be",
    "automation_coverage": "FULL"
   },
+  "SMOKE_BASE_DENSE_SMOKE": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "SMOKE_BASE_DENSE_SMOKE",
+   "kind": "base_ability",
+   "name": "Dense Smoke",
+   "aspect_id": "tianxia.aspect.smoke",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
+    "line": 21,
+    "end_line": 21,
+    "file_sha256": "57eef6e8dcd08afad3460dea4c3504e8c87a287d80bdb79dff87ca4b9dcc5d14",
+    "text_sha256": "0b6bd9b22d11fcc2136b916d5ea2e92599fac235d20b4b3a3543d0e4c6d7ff71"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "0b6bd9b22d11fcc2136b916d5ea2e92599fac235d20b4b3a3543d0e4c6d7ff71",
+   "automation_coverage": "FULL"
+  },
   "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#bouncing_shot": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#bouncing_shot",
@@ -138,7 +178,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
     "line": 40,
     "end_line": 40,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2",
+    "file_sha256": "8bc20729159308d3f308f3e7430057b6418c8f7104625aef59d31b17ee915acc",
     "text_sha256": "4a822ec82bef36372dc4b3dc2f8534f73a2aae44fd0f95637da975c8da3f75cf"
    },
    "activation": {
@@ -210,7 +250,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
     "line": 67,
     "end_line": 67,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2",
+    "file_sha256": "8bc20729159308d3f308f3e7430057b6418c8f7104625aef59d31b17ee915acc",
     "text_sha256": "1d4ac9c10b394e600055265b7e2ebd2df60a3e43346a2e52460c1f27e30e8f75"
    },
    "activation": {
@@ -264,7 +304,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
     "line": 87,
     "end_line": 87,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2",
+    "file_sha256": "8bc20729159308d3f308f3e7430057b6418c8f7104625aef59d31b17ee915acc",
     "text_sha256": "7b72e3bc6e7497673571a6d96ccefed98b874af952f9ddc0381c2538c366a277"
    },
    "activation": {
@@ -317,7 +357,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
     "line": 105,
     "end_line": 105,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2",
+    "file_sha256": "8bc20729159308d3f308f3e7430057b6418c8f7104625aef59d31b17ee915acc",
     "text_sha256": "a5b81f5d37641e399c0e4edd824b918b936964b4d3fc6ae2513d57a7e24759b1"
    },
    "activation": {
@@ -372,7 +412,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
     "line": 50,
     "end_line": 50,
-    "file_sha256": "53f03536af01300ce078e5f60b6c72c9f32f6b544e112cf3e7eae31fe0e5a7a8",
+    "file_sha256": "68109358651972f99eaf4a656be69aeb61adc09bcd0220a13a833b98775e596c",
     "text_sha256": "0833849d5cd9c2088058d53aee993cc1161b7ef446bc68e9ec49178231ff3cda"
    },
    "activation": {
@@ -423,7 +463,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
     "line": 58,
     "end_line": 58,
-    "file_sha256": "aa176fd9caf3e79830bf4425f636d2f2d43d5616602754708949d87579da8901",
+    "file_sha256": "9e8549ee2290e5d1e02d29dd8a0975b0399254a8308a4c099923e0fbfe663ba7",
     "text_sha256": "adc5374268d311cfc908bb990847cd1bcfdcc8f65e7d08bcef4d9042132dbf52"
    },
    "activation": {
@@ -716,7 +756,7 @@
      }
     ]
    ],
-   "use_limit": "text:once per week",
+   "use_limit": "text:once per week choose one creature, unattended object, temporary barrier, or ordinary ongoing supernatural effect.",
    "range": {
     "kind": "feet",
     "feet": 5,
@@ -745,26 +785,20 @@
        "id": "spear_pinned_heaven",
        "name": "The Point That Pinned Heaven to Earth",
        "count": 3,
-       "label": "Failed Save: choose three (Successful Save: one other than Stunned)",
+       "label": "Failed Save: choose three (Successful Save: the first of them)",
        "options": [
         "Stunned",
         "Speed 0",
         "No Reactions",
         "Held at Distance",
         "Defense Suppressed",
-        "Spear Intent"
+        "Spear Intent",
+        "Pushed 30 Feet"
        ],
        "default": [
         "Stunned",
         "No Reactions",
         "Speed 0"
-       ],
-       "success_options": [
-        "Speed 0",
-        "No Reactions",
-        "Held at Distance",
-        "Defense Suppressed",
-        "Spear Intent"
        ]
       },
       {
@@ -884,6 +918,16 @@
          "on_success": [
           {
            "type": "condition",
+           "condition": "stunned",
+           "applies_to": "target",
+           "duration": "until_end_of_your_next_turn",
+           "menu": "spear_pinned_heaven",
+           "option": "Stunned",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
+           "menu_success": true
+          },
+          {
+           "type": "condition",
            "condition": "held_fast",
            "applies_to": "target",
            "duration": "until_end_of_your_next_turn",
@@ -963,26 +1007,20 @@
        "id": "spear_pinned_heaven",
        "name": "The Point That Pinned Heaven to Earth",
        "count": 3,
-       "label": "Failed Save: choose three (Successful Save: one other than Stunned)",
+       "label": "Failed Save: choose three (Successful Save: the first of them)",
        "options": [
         "Stunned",
         "Speed 0",
         "No Reactions",
         "Held at Distance",
         "Defense Suppressed",
-        "Spear Intent"
+        "Spear Intent",
+        "Pushed 30 Feet"
        ],
        "default": [
         "Stunned",
         "No Reactions",
         "Speed 0"
-       ],
-       "success_options": [
-        "Speed 0",
-        "No Reactions",
-        "Held at Distance",
-        "Defense Suppressed",
-        "Spear Intent"
        ]
       },
       {
@@ -1102,6 +1140,16 @@
          "on_success": [
           {
            "type": "condition",
+           "condition": "stunned",
+           "applies_to": "target",
+           "duration": "until_end_of_your_next_turn",
+           "menu": "spear_pinned_heaven",
+           "option": "Stunned",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
+           "menu_success": true
+          },
+          {
+           "type": "condition",
            "condition": "held_fast",
            "applies_to": "target",
            "duration": "until_end_of_your_next_turn",
@@ -1182,7 +1230,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
     "line": 29,
     "end_line": 29,
-    "file_sha256": "1a81d1facea7a94eed60b7a2cabd07875f36623b2683e5d3a9c73f24e16cde69",
+    "file_sha256": "71c47f5ebba1ffbbb22b50add1300a07a9a1e5713e42658bcbcb1537611630b6",
     "text_sha256": "c10c352c6913988b08dce0c96c0e555071f8a26324b18b2a9d4f9e5c3b91a46a"
    },
    "activation": {
@@ -1232,7 +1280,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
     "line": 61,
     "end_line": 61,
-    "file_sha256": "1a81d1facea7a94eed60b7a2cabd07875f36623b2683e5d3a9c73f24e16cde69",
+    "file_sha256": "71c47f5ebba1ffbbb22b50add1300a07a9a1e5713e42658bcbcb1537611630b6",
     "text_sha256": "a1991370085e39c5114c913f87aed72541d26c2ab6c3877a8ef3c411414b3739"
    },
    "activation": {
@@ -1285,7 +1333,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
     "line": 79,
     "end_line": 79,
-    "file_sha256": "1a81d1facea7a94eed60b7a2cabd07875f36623b2683e5d3a9c73f24e16cde69",
+    "file_sha256": "71c47f5ebba1ffbbb22b50add1300a07a9a1e5713e42658bcbcb1537611630b6",
     "text_sha256": "bfba177a97593219c50e9475accff6d09def3f6815bb581985376f0259f6f822"
    },
    "activation": {
@@ -1338,8 +1386,8 @@
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
     "line": 84,
     "end_line": 84,
-    "file_sha256": "1a81d1facea7a94eed60b7a2cabd07875f36623b2683e5d3a9c73f24e16cde69",
-    "text_sha256": "1336f33c74c6b9ed26b3bc0f683aba66572cb367cf11895e6612908f6022b91e"
+    "file_sha256": "71c47f5ebba1ffbbb22b50add1300a07a9a1e5713e42658bcbcb1537611630b6",
+    "text_sha256": "985e622b0967994bad346b9b73afcd5c6d1c113f5843cfbc4afd87ec87c49335"
    },
    "activation": {
     "economy": "action",
@@ -1391,8 +1439,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "1336f33c74c6b9ed26b3bc0f683aba66572cb367cf11895e6612908f6022b91e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "985e622b0967994bad346b9b73afcd5c6d1c113f5843cfbc4afd87ec87c49335"
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#deadly_herdsman": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1464,7 +1511,7 @@
     "line": 58,
     "end_line": 58,
     "file_sha256": "fdf64e1d6cfc65ed0a70920ec378ee10136d5127d56040e2f2e21afe5b98fa69",
-    "text_sha256": "afc6fdab70f67427b51a99977cf905f0101e2ea454312ef70535225be911b62b"
+    "text_sha256": "3cfee76007cb534f52a018ce34b2cacd3cc8c7ca410456601ad5f989aecbc897"
    },
    "activation": {
     "economy": "special",
@@ -1490,7 +1537,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "afc6fdab70f67427b51a99977cf905f0101e2ea454312ef70535225be911b62b",
+   "text_sha256": "3cfee76007cb534f52a018ce34b2cacd3cc8c7ca410456601ad5f989aecbc897",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.water.mist_veil_action_60_ft_15_ft_radius_conc_1_min_1_cp": {
@@ -1503,7 +1550,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
     "line": 49,
     "end_line": 49,
-    "file_sha256": "c6a5954988fdad3e7714e04b819796fbdbabd7abc1dbc86bee28e7fc874c200b",
+    "file_sha256": "0efa08fc4d2f592907be0c303bd99d7450560720db361ff05fd952c512b62620",
     "text_sha256": "777c88cb47c40aa3c04027436540c5c2e6751e2b3a5ab4e7236d3fd028b13452"
    },
    "activation": {
@@ -1578,8 +1625,8 @@
     "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
     "line": 79,
     "end_line": 81,
-    "file_sha256": "ea1a326f8cdf4b7ce137dfb63afb2579964d73a1af7302b26c536010c6934d81",
-    "text_sha256": "cc0d7e5ca0e63535a71d98b55aafed9b7c99be75727494f985bc55ff8b140da5"
+    "file_sha256": "2d16476c3c732873e3d5fa5f2a130297be708455a290da127412fc1e577d44e5",
+    "text_sha256": "067e911e900403fa63321f05de3dfdf3b46731366fa06fccd1fbe43a60a2b4d9"
    },
    "activation": {
     "economy": "passive",
@@ -1642,8 +1689,8 @@
      }
     ]
    },
-   "text_sha256": "cc0d7e5ca0e63535a71d98b55aafed9b7c99be75727494f985bc55ff8b140da5",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "067e911e900403fa63321f05de3dfdf3b46731366fa06fccd1fbe43a60a2b4d9",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wax.sovereign_tracking_shelter_procession_rites#funeral_candle_shelter": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1655,7 +1702,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
     "line": 252,
     "end_line": 252,
-    "file_sha256": "ea1a326f8cdf4b7ce137dfb63afb2579964d73a1af7302b26c536010c6934d81",
+    "file_sha256": "2d16476c3c732873e3d5fa5f2a130297be708455a290da127412fc1e577d44e5",
     "text_sha256": "8d95d5abb672e098986a617cdf3eac5a049d8e8eb39f66b4f07c71e443658355"
    },
    "activation": {
@@ -1692,6 +1739,46 @@
    "structure_source": "reviewed",
    "text_sha256": "8d95d5abb672e098986a617cdf3eac5a049d8e8eb39f66b4f07c71e443658355"
   },
+  "TAL_YANG_MARK_LIMIT": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_YANG_MARK_LIMIT",
+   "kind": "base_ability",
+   "name": "Mark Limit",
+   "aspect_id": "tianxia.aspect.yang",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
+    "line": 18,
+    "end_line": 23,
+    "file_sha256": "3b2984f7282dfaee6e37a5edaf0c567eab0eef9dc0ca0e0f973cbda2ea03f199",
+    "text_sha256": "67e180411baf2688097c5f80047f245e58ac2ac95f3f5b315c8bd265280a0595"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "67e180411baf2688097c5f80047f245e58ac2ac95f3f5b315c8bd265280a0595",
+   "automation_coverage": "FULL"
+  },
   "TAL_YANG_SPENDING_A_RISING_MARK": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "TAL_YANG_SPENDING_A_RISING_MARK",
@@ -1701,9 +1788,9 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
     "line": 38,
-    "end_line": 52,
-    "file_sha256": "dfb1d4f9d9c7766c8cfadf1fd5a2d132d3a781b2c68777c3c86a5362fb7ae69b",
-    "text_sha256": "63461d1958b3e470d354629a40eae4e0156ff26970d37adcc3698932fff6109f"
+    "end_line": 51,
+    "file_sha256": "3b2984f7282dfaee6e37a5edaf0c567eab0eef9dc0ca0e0f973cbda2ea03f199",
+    "text_sha256": "8218cf6052d1069c0951da37ace2c1917d1e38a5db608d6aa45129ef35e1bcd4"
    },
    "activation": {
     "economy": "no_action",
@@ -1729,8 +1816,48 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "63461d1958b3e470d354629a40eae4e0156ff26970d37adcc3698932fff6109f",
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "8218cf6052d1069c0951da37ace2c1917d1e38a5db608d6aa45129ef35e1bcd4",
+   "automation_coverage": "FULL"
+  },
+  "TAL_YANG_YANG_SAVES": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_YANG_YANG_SAVES",
+   "kind": "base_ability",
+   "name": "Yang Saves",
+   "aspect_id": "tianxia.aspect.yang",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
+    "line": 18,
+    "end_line": 23,
+    "file_sha256": "3b2984f7282dfaee6e37a5edaf0c567eab0eef9dc0ca0e0f973cbda2ea03f199",
+    "text_sha256": "67e180411baf2688097c5f80047f245e58ac2ac95f3f5b315c8bd265280a0595"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "67e180411baf2688097c5f80047f245e58ac2ac95f3f5b315c8bd265280a0595",
+   "automation_coverage": "FULL"
   },
   "TAL_QIWEAVING_UNWEAVE_PATTERN": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

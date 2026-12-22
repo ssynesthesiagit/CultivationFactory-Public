@@ -70,7 +70,7 @@ Place **1 Debt Imprint** (harm, betrayal, oath-breaking, theft, cruelty) or **1 
 ### Grace, Exchange & Oathcraft
 **Prerequisite:** CL 5+
 - **Karmic Exchange (Reaction, 60 ft, 3 CP + 1 Imprint):** After seeing a d20 roll, spend Debt for **`−1d6`** (`−1d8` CL 15) or Grace for **`+1d6`** (`+1d8` CL 15).
-- **Grace Shelters the Innocent (Reaction, 60 ft, 2 CP + 1 Grace):** Add **`+1d6`** to a failed save by an ally you can see within 60 feet (turning it into a pass grants `PB` Temp HP to them and *Red Thread* allies).
+- **Grace Shelters the Innocent (Reaction, 2 CP + 1 Grace):** Add **`+1d6`** to an ally's failed save (turning it into a pass grants `PB` Temp HP to them and *Red Thread* allies).
 - **Merit Becomes Armor (Bonus Action, 60 ft, 1 min, 3 CP + 1 Grace):** Ally gains **`+2 AC`**, Advantage vs Frightened, and **`PB` Temp HP** whenever protecting/healing another (1/round).
 - **Oath of Mutual Defense *(Rite, 10 min, 8 hrs, 3 CP)*:** Link up to `PB` allies—1/round a bound ally within 60 ft can Reaction-absorb half another's damage.
 - **Debt Follows the Hand (Reaction, 1 CP) & Break the Crooked Oath (Action, 60 ft, 3 CP):** Place Debt on the commander/summoner instead of the minion (*Follows the Hand*); Karma Check to diagnose or break a coerced/forged oath (*Break the Crooked Oath*).

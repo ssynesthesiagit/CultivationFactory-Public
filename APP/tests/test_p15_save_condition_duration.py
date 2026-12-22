@@ -345,6 +345,7 @@ def test_supported_counted_effect_duration_precedes_other_effects_turn_prose(dur
 
 
 @pytest.mark.parametrize("mechanic_id,effect_index", [
+    ("tianxia.talent.lightning.court_of_charged_paths_domain", 2),
     ("tianxia.talent.lightning.lightning_sovereign_incarnation_sovereign_form", 4),
     ("tianxia.talent.void.void_sovereign_incarnation_sovereign_form", 2),
 ])

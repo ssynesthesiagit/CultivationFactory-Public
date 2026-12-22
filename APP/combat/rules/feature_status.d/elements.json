@@ -6,6 +6,9 @@
     "TAL_MAGMA_MAGMA_INITIATION": {
       "status": "build"
     },
+    "TAL_YIN_YIN_SAVES": {
+      "status": "definition"
+    },
     "tianxia.talent.yin.core_receptive_suppression": {
       "status": "outside"
     },
@@ -21,6 +24,9 @@
     "tianxia.talent.wax.palace_raised_from_one_drip_effigy_of_the_absent_unmelting_scripture_sealed_archive#sealed_archive": {
       "status": "outside"
     },
+    "tianxia.talent.ash.read_the_ruins": {
+      "status": "outside"
+    },
     "tianxia.talent.yin.moonlit_preservation_10_min_ritual_touch_2_cp": {
       "status": "outside"
     },
@@ -29,6 +35,12 @@
     },
     "tianxia.talent.earth.patient_roadmaker_buried_trace_1_min_out_of_combat": {
       "status": "outside"
+    },
+    "TAL_EARTH_PATIENT_ROADMAKER": {
+      "status": "outside"
+    },
+    "EARTH_BASE_SPENDING_A_BURDEN_MARK": {
+      "status": "table"
     },
     "tianxia.talent.earth.sinking_foot_rebuke_earth_response": {
       "status": "table"
@@ -61,6 +73,9 @@
       "status": "table"
     },
     "GLASS_BASE_TEMPER_GLASS_SURFACE": {
+      "status": "applied"
+    },
+    "TAL_YIN_MARK_LIMIT": {
       "status": "applied"
     }
   }

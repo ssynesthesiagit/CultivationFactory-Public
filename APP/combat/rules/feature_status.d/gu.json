@@ -13,6 +13,12 @@
     "TAL_BRUTE_DROPKICK": {
       "status": "table"
     },
+    "BRUTE_BASE_IMPACT_COLLISION": {
+      "status": "definition"
+    },
+    "TAL_BRUTE_HAMMER": {
+      "status": "applied"
+    },
     "TAL_BRUTE_BREAK_DEFENSES": {
       "status": "applied"
     },
@@ -40,7 +46,22 @@
     "tianxia.talent.sand.dune_bank_reaction_when_you_ally_within_5_ft_of_sand_terrain_is_attacked_0_cp": {
       "status": "table"
     },
+    "TAL_SAND_LOOSE_FOOTING": {
+      "status": "table"
+    },
     "tianxia.talent.hunger.beast_bone_broth_predator_s_course": {
+      "status": "outside"
+    },
+    "tianxia.talent.hunger.trail_stomach_scripture": {
+      "status": "outside"
+    },
+    "tianxia.talent.hunger.famine_enduring_bowl": {
+      "status": "outside"
+    },
+    "tianxia.talent.hunger.wolfing_the_battlefield_scrap": {
+      "status": "outside"
+    },
+    "tianxia.talent.hunger.appetite_seal": {
       "status": "outside"
     },
     "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching": {

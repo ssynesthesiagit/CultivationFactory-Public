@@ -4,14 +4,14 @@ Cultivation treasures are crafted from spiritual ores, beast ivory, star-silver,
 
 ## 1. Treasure Grades & Refinement Ceilings
 
-| Treasure Grade | Typical Realm | Max Refinement Bonus | Enchantment Capacity | Standard Attunement | Appraisal Band (GT) |
-|---|---|---:|---:|---|---|
-| **Mortal Item** | CL 1–4 | `+0` | `0` | None | `1 CC – 10 GT` |
-| **Spiritual Treasure** | CL 5–9 (Foundation) | `+1` | `1` | 1 slot | `15 – 100 GT` |
-| **Saint Treasure** | CL 10–14 (Core Formation) | `+2` | `3` | 1 slot | `150 – 800 GT` |
-| **Sovereign Treasure** | CL 15–17 (Nascent Soul) | `+3` | `6` | 1 slot *(2 for Grand)* | `1,000 – 4,000 GT` (`10–40 LSS`) |
-| **Imperial Treasure** | CL 18–20 (Peak Nascent / Immortal) | `+4` | `10` | 1–2 slots | `5,000 – 20,000 GT` (`50–200 LSS`) |
-| **Immortal Artifact** | CL 20+ (Mythic) | `+5` / Unique | Unique | 2 slots / Bound | Priceless *(Campaign Legacy)* |
+| Treasure Grade | Typical Realm | Max Refinement Bonus | Standard Attunement | Appraisal Band (GT) |
+|---|---|---:|---|---|
+| **Mortal Item** | CL 1–4 | `+0` | None | `1 CC – 10 GT` |
+| **Spiritual Treasure** | CL 5–9 (Foundation) | `+1` | 1 slot | `15 – 100 GT` |
+| **Saint Treasure** | CL 10–14 (Core Formation) | `+2` | 1 slot | `150 – 800 GT` |
+| **Sovereign Treasure** | CL 15–17 (Nascent Soul) | `+3` | 1 slot *(2 for Grand)* | `1,000 – 4,000 GT` (`10–40 LSS`) |
+| **Imperial Treasure** | CL 18–20 (Peak Nascent / Immortal) | `+4` | 1–2 slots | `5,000 – 20,000 GT` (`50–200 LSS`) |
+| **Immortal Artifact** | CL 20+ (Mythic) | `+5` / Unique | 2 slots / Bound | Priceless *(Campaign Legacy)* |
 
 **Treasure Durability:** A treasure is an object. When a rule lets a creature attack or damage a treasure, it uses the Armor Class and Hit Points of its grade unless its own entry lists different values: **Spiritual** AC 15, 20 HP; **Saint** AC 17, 40 HP; **Sovereign** AC 19, 75 HP; **Imperial** AC 21, 150 HP; **Immortal** AC 23, 300 HP. A **Mortal Item** uses the standard object rules for its material and size.
 
@@ -43,7 +43,7 @@ Cultivation treasures are crafted from spiritual ores, beast ivory, star-silver,
 | **Duan Dao (Short Saber)** | Short / Thrown Blade Proficiency | 1d6 Slashing | Light, Thrown 20/60, Paired Method | Any, Concealable, Melee, Paired, Short, Thrown |
 | **Duan Jian (Short Sword)** | Short / Concealed Blade Proficiency | 1d6 Piercing or Slashing | Finesse, Light, Concealed Method | Any, Concealable, Melee, Paired, Short |
 | **Emei Ci (Emei Piercers)** | Short / Piercing Rods Proficiency | 1d4 Piercing | Finesse, Light, Concealed, Paired, Spinning Method | Any, Concealable, Melee, Paired, Short |
-| **Fei Biao (Flying Dart)** | Projectile / Throwing Dart Proficiency | 1d4 Piercing | Finesse, Light, Thrown 20/60, Concealed, Poison-Ready Method | Any, Concealable, Projectile, Ranged, Thrown |
+| **Fei Biao (Flying Dart)** | Projectile / Throwing Dart Proficiency | 1d4 Piercing | Thrown 20/60, Concealed, Poison-Ready Method | Any, Concealable, Projectile, Ranged, Thrown |
 | **Fu (Short Axe)** | Short / Axe Proficiency | 1d6 Slashing | Light, Thrown 20/60, Armor-Breaking Method | Any, Armor-Breaking, Melee, Paired, Short, Thrown |
 | **Ge (Dagger-Axe)** | Long / Hooking Polearm Proficiency | 1d8 Slashing | Reach, Two-Handed, Hooking, Pulling Method | Any, Long, Melee, Reach |
 | **Gong Jian (Bow and Arrow)** | Projectile / Bow Proficiency | 1d8 Piercing | Ammunition, Range 150/600, Two-Handed Method | Ammunition, Any, Projectile, Ranged |
@@ -58,7 +58,7 @@ Cultivation treasures are crafted from spiritual ores, beast ivory, star-silver,
 | **Mao (Long Spear / Lance)** | Long / Armor-Piercing Spear Proficiency | 1d10 Piercing | Reach, Heavy, Two-Handed, Mounted Method | Any, Heavy, Long, Melee, Reach |
 | **Nu Gong (Crossbow)** | Projectile / Crossbow Proficiency | 1d10 Piercing | Ammunition, Range 100/400, Loading, Two-Handed Method | Ammunition, Any, Projectile, Ranged |
 | **Qiang (Spear)** | Long / Spear Proficiency | 1d8 Piercing | Reach, Two-Handed, Tassel Method | Any, Long, Melee, Reach |
-| **San Jie Gun (Three-Sectional Staff)** | Soft / Sectional Staff Proficiency | 1d8 Bludgeoning | Two-Handed, Reach, Flexible, Special Method | Any, Armor-Breaking, Melee, Reach, Soft |
+| **San Jie Gun (Three-Sectional Staff)** | Soft / Sectional Staff Proficiency | 1d8 Bludgeoning | Two-Handed, Flexible, Variable Reach, Special Method | Any, Armor-Breaking, Melee, Reach, Soft |
 | **Sheng Biao (Rope Dart)** | Soft / Rope Projectile Proficiency | 1d4 Piercing | Reach 15, Finesse, Two-Handed, Returning Line, Special Method | Any, Melee, Reach, Soft |
 | **Tie Bian (Iron Whip / Sectioned Bar Mace)** | Short / Bar Mace Proficiency | 1d8 Bludgeoning | Sword-Breaker, Heavy-Headed, Ribbed Method | Any, Armor-Breaking, Heavy, Melee, Short |
 | **Tie Chi (Iron Ruler)** | Short / Officer Weapon Proficiency | 1d6 Bludgeoning | Finesse, Nonlethal, Disarming Method | Any, Melee, Short |

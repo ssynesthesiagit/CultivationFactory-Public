@@ -16,7 +16,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Wind-Borne Body (authority/bible/02_aspects_of_the_dao/01_air.md:105).",
     "Not typed in this row: Step Vector (authority/bible/02_aspects_of_the_dao/01_air.md:106)."
@@ -29,7 +29,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You or any creature within 60 ft starts falling",
+    "trigger": "You or a creature within 60 feet begins falling.",
     "trigger_events": [],
     "trigger_qualifiers": {
      "includes_self": true,
@@ -94,8 +94,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   }
  }
 }

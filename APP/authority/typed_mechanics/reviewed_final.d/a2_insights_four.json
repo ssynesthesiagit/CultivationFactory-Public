@@ -35,7 +35,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "text_sha256": "c6ed3711d7ff68d78c68d3a1ebf83b2d3528b88514d0fd62851b96ff37252e46"
   },
   "insight.legacy-distant-technique": {

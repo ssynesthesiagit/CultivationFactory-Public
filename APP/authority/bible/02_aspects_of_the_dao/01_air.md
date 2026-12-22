@@ -40,7 +40,7 @@ Stir a controlled Air Current and pick one **Vector**:
 ### Wind Lash
 **Action** | **Range:** 60 ft
 Cut or batter one creature or object with compressed wind. Make a ranged Cultivation Attack.
-- **Hit:** Deal **Slashing or Bludgeoning** damage equal to the dice below **+ your Path Key Ability Modifier**, and apply one basic Vector: **Push 5 ft**, **Pull 5 ft**, **strip 5 ft of Speed** until the start of its next turn, **Lift** (a willing target adds **5 feet** to its next jump made before the start of your next turn), or **Scatter** (shift one Tiny unattended object within 5 feet of the target up to **10 feet** in a direction you choose).
+- **Hit:** Deal **Slashing or Bludgeoning** damage equal to the dice below **+ your Path Key Ability Modifier**, and apply one basic Vector: **Push 5 ft**, **Pull 5 ft**, or **strip 5 ft of Speed** until the start of its next turn.
 
 | Realm (CL) | Damage |
 |---|---|
@@ -198,11 +198,7 @@ Cleaves the sky in a razor-edged storm. Creatures in the line make a Dexterity s
 
 ### Storm Without Direction *(Storm)*
 **Prerequisite:** CL 15+ | **Action** | **Area:** 60-ft aura centered on you | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
-Unleash chaotic crosswinds across the battlefield. Enemies cannot gain Advantage on ranged attacks, flying enemies treat the entire area as difficult terrain, and once per turn on entry/turn start enemies make a Strength save: **Fail** = **`8d8` Slashing/Bludgeoning damage** and hurled 20 feet; **Success** = half damage. At the start of each of your turns, also pick one shifting wind law until the start of your next turn:
-- **No Straight Line:** Ranged attacks passing through the area suffer **Disadvantage**.
-- **No Steady Foot:** Hostile creatures moving more than half their Speed must pass a Dexterity save or fall **Prone** when that movement finishes.
-- **No Safe Breath:** Breath-dependent enemies have **Disadvantage** on Constitution saves made to keep Concentration.
-- **No Fixed Direction:** Any push or pull inflicted on an enemy inside the area increases by **`+10 feet`**.
+Unleash chaotic crosswinds across the battlefield. Enemies cannot gain Advantage on ranged attacks, flying enemies treat the entire sphere as difficult terrain, and once per turn on entry/turn start enemies make a Strength save: **Fail** = **`8d8` Slashing/Bludgeoning damage** and hurled 20 feet; **Success** = half damage.
 
 ### Empty-Lung Edict & Ten-Thousand Arrow Reversal
 **Prerequisite:** CL 15+
@@ -225,9 +221,6 @@ Command the atmosphere across an entire valley or city. Choose up to **three dec
 - **Sovereign Squall:** Enemies of your choice within 120 feet make a Strength save or take **`18d10` Slashing damage**, are hurled **60 feet**, and fall **Prone** (half damage on success).
 - **Uncontested Skies:** Ground all hostile lower-CL flyers for 1 minute while granting all chosen allies **Fly Speed 60 feet (Hover)** for 1 minute.
 - **Voice of Heaven:** Speak one decree heard clearly by every creature within the mile (enemies must make a Wisdom save or become **Frightened** for 1 minute).
-- **The Breath Returns:** Breath-dependent enemies in the area make a Constitution save: **Fail** = unable to speak, shout, chant, issue commands, or activate breath-dependent techniques until the end of your next turn; **Success** = unable to take **Reactions** until the start of your next turn.
-- **The Arrows Lose Their Road:** Until the start of your next turn, mundane ranged weapon attacks, thrown weapons, volleys, and non-Secret physical projectile techniques within the area fail against targets you designate.
-- **The World Turns Sideways:** Name one horizontal direction; hostile creatures and unanchored unattended objects in the area are driven **60 feet** that way (a creature may make a Strength save to cut the push to **30 feet**).
 
 ---
 

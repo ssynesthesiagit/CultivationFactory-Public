@@ -259,8 +259,7 @@
    "target": {
     "text": "One Buried creature or one creature standing in Deep Sand Terrain you control"
    },
-   "text_sha256": "4260be51897e5c732c47cfd3a2fe1d500a4578ea4ba71d9ef43d5fbda3c794ed",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "4260be51897e5c732c47cfd3a2fe1d500a4578ea4ba71d9ef43d5fbda3c794ed"
   },
   "LIFE_BASE_MEND_THE_PULSE": {
    "text_sha256": "eeb047261b776d6ccccf6cb33a696f2b4a194eaeb5e96583d141e11ed55bc836",
@@ -477,7 +476,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.dawnlit_rebuke_mark_reaction_1_cp": {
    "text_sha256": "1dbb0424bce09f6888b37336083b0635fdb2e4b0385757a832fab09f45bdee4f",
@@ -649,8 +648,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "025b831c92cf1da68ed1dbbb6d60c1dabb43c2f38d981a15961be14194985b1f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "025b831c92cf1da68ed1dbbb6d60c1dabb43c2f38d981a15961be14194985b1f"
   },
   "tianxia.talent.radiance.first_dawn_before_falsehood": {
    "text_sha256": "f61519c6e05a60946f771403234f20c197044d5cc1dee838f8285c8119a6b6d9",
@@ -1524,6 +1522,21 @@
       "kind": null
      },
      "type": "advantage"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:52",
+     "flat": 0,
+     "formula": "pb",
+     "on": "first successful Grapple-related Slam, Shove, or Unarmed Strike each turn",
+     "on_hit_bonus": null,
+     "origin": "model",
+     "type": "extra_damage"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -1536,34 +1549,48 @@
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
     "targets": [
-     "Unarmed Strike"
+     "Body Heavying"
     ],
     "scope": "named",
-    "when": "hit",
+    "when": "use",
     "optional": false,
-    "limit": "once_per_turn",
+    "limit": "none",
     "group": "",
-    "precondition": "",
+    "precondition": "Body Heavying is active",
     "effects": [
      {
-      "type": "if_state",
-      "names": [
-       "body_heavying"
-      ],
+      "type": "damage",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:52",
-      "origin": "reviewed",
-      "effects": [
-       {
-        "type": "extra_damage",
-        "applies_to": "target",
-        "damage_types": [],
-        "on_hit_bonus": null,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:52",
-        "origin": "reviewed",
-        "formula": "pb",
-        "inherit_damage_type": true
+      "origin": "model_v2"
+     },
+     {
+      "roll_target": {
+       "kind": null,
+       "inside": {
+        "exclude": true
        }
-      ]
+      },
+      "type": "advantage",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "checks made to hold a door, brace a barrier, resist a charging creature, or remain standing on unstable terrain",
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:52",
+      "origin": "model_v2"
      }
     ]
    },
@@ -1633,7 +1660,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -235,7 +235,7 @@
    }
   },
   "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_bomb": {
-   "text_sha256": "1f4106824d4c1f52601db2ce5a64f9e6b7b5a20e3a1dce7fb825272675db8186",
+   "text_sha256": "9d438c51826b041c8b7fe24152a5cbd76b54a7a8d459c5e6cdbdc581727f6ad5",
    "cost": [
     [
      {
@@ -281,8 +281,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "preparation_time": "10 minutes",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "preparation_time": "10 minutes"
   },
   "TALISMANS_BASE_READ_THE_SCRIPT": {
    "text_sha256": "960435d7437e430522393a1d3e56adfd9a94d6f8471540c8d088fd35b7708903",

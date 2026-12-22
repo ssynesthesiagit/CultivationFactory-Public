@@ -70,7 +70,7 @@ Learn **1 additional Fate Method** (*Edict*, *Auspice*, or *Word*) and **1 Morta
 - **Soothe Word (1 CP):** Next healing before your next turn adds **`+PB` HP**.
 - **Harm Word *(Curse, 1 CP)*:** Charisma save: **Fail** = next damage taken before your next turn adds **`+PB` Psychic**.
 - **Open-Close Word *(Curse, 2 CP)*:** Force eyes/mouth/door/chest open or shut for 1 round (Strength save; closed eyes = Blinded, closed mouth = no speech).
-- **Three Coins in the Sleeve *(Unique, Reaction, 60 ft, 1 CP)*:** When you roll your Fate Die for yourself or for a creature within 60 feet, roll it twice and choose either result (cannot alter a nat 1 or 20).
+- **Three Coins in the Sleeve *(Unique, Reaction, 1 CP)*:** Roll your Fate Die twice and choose either result (cannot alter a nat 1 or 20).
 
 ---
 

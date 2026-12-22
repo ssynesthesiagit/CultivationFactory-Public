@@ -47,11 +47,6 @@ Ignite stored Satiety into a tailored combat state: gain **`2 × PB + key mod` T
 - **Predator Step:** **`+10 ft` Speed**, ignore nonmagical difficult terrain, and add **`+PB` damage** once per turn after moving at least 10 feet toward a target.
 - **Venom Belly:** Advantage vs Poison/Disease and add **`+PB + key mod` Poison/Acid** (minimum **`+1d6`** Mortal, **`+2d6`** Core) to your first hit each turn.
 - **Furnace Breath / Furnace Belly:** Add **`+PB + key mod` Fire or Acid** to your first hit each turn, or release a 15-ft cone / 30-ft ranged **Hunger Attack** (Action) dealing **`1d10 + key mod`** Fire/Acid/Force (`2d10` CL 5, `3d10` CL 10, `4d10` CL 15).
-- **Iron Stomach:** Advantage on saving throws against Poisoned and Disease; passing such a save while the Mantle holds grants **`PB` Temporary HP**.
-- **Elemental Gut:** Pick Acid, Cold, Fire, Lightning, Necrotic, Poison, or Thunder matching the Satiety source to gain **Resistance** to that type while the Mantle holds (limited to the first matching hit each round at GM discretion if the source's link is faint).
-- **Deep Nourishment:** On activation, clear one nonmagical hunger, thirst, forced-march, or travel-fatigue penalty short of Exhaustion; while active, gain **Advantage** on Constitution saves against Exhaustion from travel, starvation, thirst, exposure, disease, or hostile terrain.
-- **Demon-Beast Course:** When fueling the Mantle with demon-beast Satiety, pick **two** basic Mantle benefits suited to the beast instead of one, and gain **1 Impurity** when the Mantle ends unless another talent alters it.
-- **Cultivator Course:** When fueling the Mantle with Forbidden Satiety from a Forbidden Hunger talent, choose **one** basic Mantle benefit fitting the consumed cultivator's Path or known Aspect (further enhanced by Forbidden Hunger talents).
 
 ---
 
@@ -89,7 +84,7 @@ Ignite stored Satiety into a tailored combat state: gain **`2 × PB + key mod` T
 ### Maw of Ten Thousand Courses & Nine-Beast Sovereign Course *(Sovereign Mantles)*
 **Prerequisite:** CL 15+
 - **Maw of Ten Thousand Courses:** Spend up to **3 Satiety** on one *Digestive Mantle* to run **three Mantle benefits at once** (clears 1 Impurity on end if all 3 were clean/non-corrupted).
-- **Nine-Beast Sovereign Course:** Spending 2+ beast Satiety grants a sovereign adaptation: **Winged Hunger** (Fly Speed 60 ft), **Burrowing Hunger** (Burrow 30 ft), **Abyssal Hunger** (Swim 60 ft + water breathing), **Armored Hunger** (*Thick Hide* reduces damage by **`3 × PB`** instead of `PB`), or **Colossus Hide** (Resistance to B/P/S).
+- **Nine-Beast Sovereign Course:** Spending 2+ beast Satiety grants a sovereign adaptation: **Winged Hunger** (Fly Speed 60 ft), **Burrowing Hunger** (Burrow 30 ft), **Abyssal Hunger** (Swim 60 ft + water breathing), or **Colossus Hide** (Resistance to B/P/S).
 - **Demon-King Roast Method (*Demon-Beast Digestion*):** Mighty demon-beast meals create **Demon-King Satiety**: 2 Mantle benefits + elemental Resistance or **`+4d8`** burst damage (+1 Impurity).
 
 ### Imperial Banquets & Soul Appetite
@@ -106,7 +101,7 @@ Ignite stored Satiety into a tailored combat state: gain **`2 × PB + key mod` T
 ### Orthodox Secret Inheritances *(GM / Lineage Gated)*
 - **Scripture of the Empty Bowl *(CL 5+)*:** Starting combat at 0 Satiety triggers free *Taste the Qi* (+`PB` Temp HP and Advantage on next Hunger Check).
 - **Heavenly Gourmand's Thousand-Flavour Canon *(CL 10+)*:** Name a flavor principle (Bitter, Sweet, Spicy, Smoky, etc.) during *Refine the Meal* for a matching Mantle bonus.
-- **Dragon-Marrow Banquet Scripture *(CL 15+)*:** Mighty dragon/sky-beast meals grant **Dragon-Marrow Satiety** (2 Mantle benefits + breath weapon `10d10` Acid, Cold, Fire, Lightning, Poison, or Thunder damage, plus one dragon-marrow sign while the Mantle lasts: **Flood Sign** [Swim Speed equal to your Speed], **Sky Sign** [Fly Speed equal to your Speed until the end of your next turn], **Scale Sign** [*Thick Hide* cuts damage by **`3 × PB`** on its first trigger], **Breath Sign** [once before the Mantle ends, add **`+2d8`** matching damage when dealing Acid, Cold, Fire, Lightning, Poison, or Thunder damage with a Hunger or compatible Aspect talent], or **Majesty Sign** [Advantage on your next Intimidation or Persuasion check before your next Long Rest against a creature honoring draconic, imperial, or beast-sovereign authority]).
+- **Dragon-Marrow Banquet Scripture *(CL 15+)*:** Mighty dragon/sky-beast meals grant **Dragon-Marrow Satiety** (2 Mantle benefits + breath weapon `10d10` Acid, Cold, Fire, Lightning, Poison, or Thunder damage [plus once per Mantle add **`+2d8` bonus damage** of the same type on a Hunger/Aspect hit] or flight/scale Resistance).
 - **Famine-Surviving Saint Method *(CL 10+)*:** Short Rest famine bowl shields `PB` allies from hunger/thirst/forced march for 24 hours.
 - **Old Monster Kitchen Manual *(CL 5+)*:** *Taste the Qi* reveals "what part must not be eaten" (`+2 / +3 / +4` Hunger Check when avoiding it).
 - **The Last Meal Before Immortality *(CL 15+, 1 hour, 8 CP)*:** Grant one ally sharing a threshold meal a **`1d10` Last Meal Die** usable on any breakthrough, duel, or tribulation roll.

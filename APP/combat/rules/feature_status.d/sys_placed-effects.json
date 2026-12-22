@@ -10,6 +10,9 @@
     "TAL_TRAP_AIMED_SHOT": {
       "status": "applied"
     },
+    "TAL_TRAP_ALARM_TRAP": {
+      "status": "applied"
+    },
     "TAL_TRAP_BLUNT_DART": {
       "status": "applied"
     },
@@ -43,6 +46,9 @@
     "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trapped_shield": {
       "status": "applied"
     },
+    "TAL_TRAP_TRAPPER_S_RECOVERY": {
+      "status": "applied"
+    },
     "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trap_wielder": {
       "status": "applied"
     },
@@ -50,6 +56,9 @@
       "status": "applied"
     },
     "tianxia.talent.trap.net_dart_or_snare": {
+      "status": "applied"
+    },
+    "tianxia.talent.trap.trap_expert": {
       "status": "applied"
     },
     "TAL_FLOWERS_CULTIVATE_BLOSSOM": {
@@ -61,7 +70,13 @@
     "TAL_FLOWERS_IMMEDIATE_BLOOM": {
       "status": "applied"
     },
+    "TAL_FLOWERS_UNWILLING_CREATURE": {
+      "status": "applied"
+    },
     "TAL_FLOWERS_MEDICINAL_BLOSSOM": {
+      "status": "applied"
+    },
+    "TAL_FLOWERS_THORNED_BLOOM": {
       "status": "applied"
     },
     "tianxia.talent.flowers.exploding_seed_blossom": {
@@ -79,10 +94,19 @@
     "tianxia.talent.flowers.flower_of_false_death_corpse_blooming_flower_blossoms": {
       "status": "applied"
     },
+    "tianxia.talent.flowers.corpse_blooming_flower": {
+      "status": "applied"
+    },
+    "tianxia.talent.flowers.ten_thousand_bloom_scripture": {
+      "status": "applied"
+    },
     "TAL_ILLUSION_CREATE_FIGMENT": {
       "status": "applied"
     },
     "tianxia.talent.illusion.sensory_aura_tactical_illusions#control_figment": {
+      "status": "applied"
+    },
+    "TAL_ILLUSION_SELECTIVE_PREMISE": {
       "status": "applied"
     },
     "tianxia.talent.illusion.potent_phantasm_phantasm": {

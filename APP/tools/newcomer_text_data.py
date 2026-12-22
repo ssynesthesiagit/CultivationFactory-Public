@@ -105,6 +105,14 @@ def build_data():
             raise ValueError(f"Missing printed resource rule: {name}")
         lines = [bible_line_span(rel, no, no).text for no in found]
         result[name] = [{"source": source, "name": name, "text": plain("\n".join(lines))}]
+    # The generic CP row and the two printed entries the glossary defines by name, through
+    # the same Bible readers (OLDDATAALL5): no hand-written glossary prose is generated.
+    cp_lines = [bible_line_span("01_cultivators_handbook/04_body_refining.md", no, no).text
+                for no, line in enumerate((APP / "authority/bible/01_cultivators_handbook/04_body_refining.md").read_text().splitlines(), 1)
+                if line.startswith("| **Cultivation Points**")]
+    if len(cp_lines) == 1:
+        result["CP"] = [{"source": "authority/bible/01_cultivators_handbook/04_body_refining.md",
+                         "name": "CP", "text": plain(cp_lines[0])}]
     # Heaven's Notice definition: the one Core Fate Rules bullet that defines
     # the counter (24_fate.md, Core Fate Rules), through bible_line_span.
     notice_lines = [bible_line_span("02_aspects_of_the_dao/24_fate.md", no, no).text
@@ -113,18 +121,22 @@ def build_data():
     if len(notice_lines) == 1:
         result["Heaven's Notice"] = [{"source": "authority/bible/02_aspects_of_the_dao/24_fate.md",
                                       "name": "Heaven's Notice", "text": plain(notice_lines[0])}]
-    # CL and CP: the Core Cultivation Vocabulary rows that define the terms.
-    welcome = "01_cultivators_handbook/01_welcome_and_core_rules.md"
-    for no, line in enumerate((APP / "authority/bible" / welcome).read_text().splitlines(), 1):
-        if term := re.match(r"\| \*\*(CL|CP) \(", line):
-            result[term[1]] = [{"source": f"authority/bible/{welcome}", "name": term[1],
-                                "text": plain(bible_line_span(welcome, no, no).text)}]
-    # Martial Focus: the general rule bullet in the Aspects of the Dao, not one Aspect's printed ability.
-    aspects = "02_aspects_of_the_dao/00_how_aspects_work.md"
-    for no, line in enumerate((APP / "authority/bible" / aspects).read_text().splitlines(), 1):
-        if line.startswith("- **Martial Focus:**"):
-            result["Martial Focus"] = [{"source": f"authority/bible/{aspects}", "name": "Martial Focus",
-                                        "text": plain(bible_line_span(aspects, no, no).text)}]
+    # Martial Focus definition: the general rule bullet in the Aspects of the Dao
+    # (00_how_aspects_work.md, Shared World Terms), not one Aspect's printed ability.
+    mf_lines = [bible_line_span("02_aspects_of_the_dao/00_how_aspects_work.md", no, no).text
+                for no, line in enumerate((APP / "authority/bible/02_aspects_of_the_dao/00_how_aspects_work.md").read_text().splitlines(), 1)
+                if line.startswith("- **Martial Focus:**")]
+    if len(mf_lines) == 1:
+        result["Martial Focus"] = [{"source": "authority/bible/02_aspects_of_the_dao/00_how_aspects_work.md",
+                                    "name": "Martial Focus", "text": plain(mf_lines[0])}]
+    # CL definition: the Core Cultivation Vocabulary row that defines the term
+    # (01_welcome_and_core_rules.md), through bible_line_span.
+    cl_lines = [bible_line_span("01_cultivators_handbook/01_welcome_and_core_rules.md", no, no).text
+                for no, line in enumerate((APP / "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md").read_text().splitlines(), 1)
+                if line.startswith("| **CL (Cultivation Level)**")]
+    if len(cl_lines) == 1:
+        result["CL"] = [{"source": "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md",
+                         "name": "CL", "text": plain(cl_lines[0])}]
     gather = rules.get("TAL_LIGHTNING_GATHER_CHARGE")
     if gather:
         result["Charge"] = [{"source": "TAL_LIGHTNING_GATHER_CHARGE", "name": "Charge", "text": plain(gather)}]
@@ -152,6 +164,13 @@ def build_condition_readings():
             for key, text in zone_readings().items()}
 
 
+def build_gm_resolves():
+    """The line the area reader shows for a condition nothing else can explain. From the same place
+    as the readings, so the two languages cannot say it differently."""
+    from combat.condition_text import GM_FALLBACK
+    return GM_FALLBACK
+
+
 def write_resource_text_data(path: Path | None = None) -> Path:
     """Rebuild the sheet's resource help from build_data(), alongside zone help."""
     target = path or (APP / "static/tabletop/newcomer-data.js")
@@ -165,7 +184,8 @@ def write_resource_text_data(path: Path | None = None) -> Path:
 def write_zone_text_data(path: Path | None = None) -> Path:
     """Write static/tabletop/zone-text-data.js. Presentation data only; never hand-edited."""
     target = path or (APP / "static/tabletop/zone-text-data.js")
-    parts = [("MARK_DURATIONS", build_mark_durations()), ("CONDITION_READINGS", build_condition_readings())]
+    parts = [("MARK_DURATIONS", build_mark_durations()), ("CONDITION_READINGS", build_condition_readings()),
+             ("GM_RESOLVES", build_gm_resolves())]
     body = [f"export const {name} = {json.dumps(value, indent=2, ensure_ascii=False)};" for name, value in parts]
     target.write_text(
         "// Generated presentation data by tools/newcomer_text_data.py (build_mark_durations and\n"

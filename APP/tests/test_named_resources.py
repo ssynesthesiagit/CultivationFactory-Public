@@ -156,7 +156,6 @@ def test_yang_kindled_mark_completes_your_force_and_overkindled_mark_overheats_a
 
     bundle, engine = _yin_yang_engine()
     actor, foe = engine.state.actors[ACTOR], engine.state.actors[FOE]
-    foe.maximum_hp = foe.current_hp = 60  # outlives both bursts, so the fight goes on
     _use(engine, bundle, "Kindle the Rising", actor)
     assert bears_mark(actor, ACTOR, "Kindled Mark")
     hp = foe.current_hp

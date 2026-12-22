@@ -4252,6 +4252,9 @@ def open_guard(ctx: Context, target: ActorState, *, damaged: bool) -> None:
             provenance = replace_packet(provenance, source_id=source, component="rider")
         ctx.engine._commit_damage(target, amount, "BLUDGEONING", source, ctx.actor.entity_id, None,
                                   reaction_depth=0, attack_context=provenance, damage_label=GATE_CHOICES[choice])
+        choice_log = lambda: ctx.rider(f"Open the Gate: {GATE_CHOICES[choice]}")
+        from .hit_settlement import consequence
+        consequence(ctx, choice_log)
         return
     def settled():
         if choice == "hooking":
@@ -4261,6 +4264,7 @@ def open_guard(ctx: Context, target: ActorState, *, damaged: bool) -> None:
         else:
             ctx.engine._apply_condition(target, NO_OPPORTUNITY, source, ctx.actor.entity_id, expires_on="START_OF_SOURCE_NEXT_TURN",
                                         data={"label": "No opportunity attacks (Breath-Checking Strike)"})
+        ctx.rider(f"Open the Gate: {GATE_CHOICES[choice]}")
 
     from .hit_settlement import consequence
     consequence(ctx, settled)
@@ -5084,14 +5088,17 @@ def _escaped(ctx: Context, grips: list[Any], ability: str, way: str) -> None:
 
 def _pair_turn(ctx: Context, target_id: str, hit: bool) -> None:
     """Dual Wielding Pair/Rhythm talents (owner 2026-09-26): what this turn's Lead and Answering Weapon attacks leave for
-    Synchronous Accuracy, Following Strike and Tandem Offensive -- whether a Lead attack missed or hit, who the Paired
-    Strike went at, and the Lead's numeric bonus."""
+    Synchronous Accuracy, Following Strike and Tandem Offensive -- whether a Lead attack missed, who the Lead attacks and
+    the Paired Strike went at, and the Lead's numeric bonus."""
     role, flags = ctx.typed.get("pair_role"), ctx.actor.turn_flags
     if role == "lead":
-        flags["pair:lead_hit" if hit else "pair:lead_missed"] = True
-        if hit and ctx.typed.get("tandem") and ctx.actor.resources.get("resource:core.martial_focus", 0) >= 1:
+        flags["pair:lead_targets"] = sorted({*(flags.get("pair:lead_targets") or []), target_id})
+        if not hit:
+            flags["pair:lead_missed"] = True
+        elif ctx.typed.get("tandem") and ctx.actor.resources.get("resource:core.martial_focus", 0) >= 1:
             flags["pair:tandem_magic"] = max(int(flags.get("pair:tandem_magic") or 0), int(ctx.typed.get("magic_bonus") or 0))
     elif role == "answer":
+        flags["pair:paired_strike_done"] = True
         flags["pair:paired_target"] = target_id
 
 
@@ -5351,13 +5358,7 @@ from factory_authoring.roll_targets import _SKILLS, _save_against_keys
 
 
 def block_rider(ctx: Context, effect: dict[str, Any]) -> None:
-    """An effect with no engine code yet: the GM gets its own words, else the ability's printed rule."""
-    from .history_text import history_name
-    from .loadout import rule_text
-    from .observer_information import source_of
-
-    source = ctx.effect_source.removeprefix("passive:") if ctx.effect_source else source_of(ctx.action)
-    ctx.rider(str(effect.get("evidence") or rule_text(source) or history_name(source, {})))
+    ctx.rider(str(effect.get("evidence") or effect.get("type")))
 
 
 def block_dice_delivery(ctx: Context, effect: dict[str, Any]) -> None:
@@ -6592,6 +6593,10 @@ def resolve_typed(engine: Any, actor: ActorState, target: ActorState | None, act
 
         zones.create(ctx, typed["zone_spec"])  # e.g. Ashfall, whose text is all area: "The area becomes Ash Terrain"
     unmaking_use = typed.get("aspect") == "tianxia.aspect.unmaking"
+    if unmaking_use:
+        from . import unmaking
+
+        unmaking.impaired_cost(engine, actor, published_total(typed["numbers"].get("pb"), default=2), action.source_definition_id)
     # The journal index where this use's own effects begin, so a rule whose printed trigger names
     # something the effect did to several creatures at once (a cone hurting more than one recipient)
     # reads this window instead of guessing which packet came first. It is set for the whole
@@ -6606,8 +6611,6 @@ def resolve_typed(engine: Any, actor: ActorState, target: ActorState | None, act
                         and int((event.payload or {}).get("hp_damage") or 0) + int((event.payload or {}).get("temporary_hp_absorbed") or 0) > 0
                         for target_id in event.target_ids if target_id != actor.entity_id), None)
         if damaged is not None:
-            from . import unmaking
-
             unmaking.after_unmaking_damage(ctx, damaged)  # Black Trace's Mark, Overdraw
     if typed.get("weapon") is None:
         from . import typed_reactions

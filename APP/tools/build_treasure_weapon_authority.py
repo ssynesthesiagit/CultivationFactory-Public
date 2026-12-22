@@ -42,10 +42,10 @@ from factory_authoring.treasure_grades import GRADES, treasure_grade_table  # no
 # and Commercial Appraisal base values kept in the one shared table.
 GRADE_TABLE = treasure_grade_table()
 MATERIAL_CEILING = {"Mortal": "Spiritual", "Spiritual": "Saint", "Saint": "Sovereign", "Sovereign": "Imperial", "Imperial": "Immortal", "Immortal": "Bespoke"}
-# Realm signature grade caps (Book 1 ch.12, Permitted Starting Realm).  Immortal Artifacts have no market.
-REALM_CAP_BY_CL = [(1, "Spiritual"), (5, "Saint"), (10, "Sovereign"), (15, "Imperial")]
-# Baseline treasure budget in Gold Taels (Book 1 ch.12, Starting Treasure Budgets by CL).
-BUDGET_BY_CL = [(1, 200), (3, 400), (5, 2400), (8, 4400), (10, 4200), (13, 24200), (15, 24200), (18, 142000), (20, 160000)]
+# Realm signature grade caps (draft EQUIPMENT_AND_TREASURE_DRAFT_2026-09-22 §4).
+REALM_CAP_BY_CL = [(1, None), (5, "Saint"), (10, "Sovereign"), (15, "Imperial")]
+# Draft §4 centre-line treasure budget in Gold Taels.
+BUDGET_BY_CL = [(1, 0), (5, 2400), (8, 4400), (10, 4200), (13, 24200), (15, 24200), (18, 142000), (20, 142000)]
 
 # Enchantments whose printed Chassis clause limits the chassis (quoted phrase must appear).
 CHASSIS_REQUIREMENTS = {

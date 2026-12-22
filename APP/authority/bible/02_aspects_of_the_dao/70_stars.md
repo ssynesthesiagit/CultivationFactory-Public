@@ -71,7 +71,7 @@ After a Long Rest beneath Open Sky or near a Star Anchor, choose 1 daily blessin
 - **Comet Spear *(Action, 150 ft, 4 CP)*:** Ranged Cultivation Attack (`5d8 + key mod` Radiant/Force/Cold, `7d8` CL 11, `9d8` CL 17; ignores Half/Three-Quarters Cover vs Marked foes) + Str save or pushed **15 ft** and knocked **Prone** (pushed 5 ft on save).
 - **Stable Stellar Mark *(Bonus Action, 120 ft, 2 CP)*:** Long-range 1-minute Stellar Mark (Cha save; even on save lasts 1 round) granting **`+1d6` bonus starlight damage** on your first hit each turn.
 - **Constellation Guard *(Bonus Action, Conc 1 min, 3 CP)*:** Seven orbiting stars grant **`+2 AC`**, **Resistance to Radiant and Force**, and Advantage vs involuntary teleportation/displacement (taking hits extinguishes stars; spend the last star as a Reaction to burst for `3d8` Radiant in 10 ft).
-- **Star Anchor *(10-min Ritual, 24 hours, 2 CP)*:** Plant a tuned Anchor: **Wayfinding Anchor** (designated creatures within 1 mile sense its direction), **Warning Anchor** (10-mile same-plane ping when a creature crosses within 30 ft), **Observation Anchor** (Action from within 1 mile to glimpse its immediate 30-ft surroundings as a starlit image until the end of your next turn), or **Technique Anchor** (once per turn, one Stars talent used within 30 feet of the anchor costs **1 fewer CP**, minimum 1).
+- **Star Anchor *(10-min Ritual, 24 hours, 2 CP)*:** Plant a tuned Anchor: **Wayfinding** (allies sense within 1 mile), **Warning** (10-mile intruder ping), or **Observation** (Action to glimpse 30 ft around it from 1 mile).
 - **Celestial Relay *(10-min Ritual, 2 CP)*:** Exchange brief starlight messages with willing allies near any of your Star Anchors on the same plane.
 - **Meteor Shower *(Action, 90 ft, 15-ft radius, 4 CP)*:** Dex save (`5d6` Radiant/Force, `7d6` CL 11, `9d6` CL 17; half on save) + **no Reactions** (`+1d6` if Aligned).
 - **Seven-Star Step *(Bonus Action, 30 ft, 3 CP)*:** Zigzag through **3 starlight points** cleanly (even vertically, no Opportunity Attacks)—passing within 5 ft of a Marked foe slices it for **`2d6` Radiant/Force**.
@@ -87,14 +87,14 @@ After a Long Rest beneath Open Sky or near a Star Anchor, choose 1 daily blessin
 Name your personal Constellation Title (*Northern Dipper, White Crane, Azure Dragon, Broken Sword*, etc.).
 - **Court of the Celestial Compass *(Action, 30-ft Emanation, Conc 1 min, 6 CP)*:**
   - **You & Allies:** `+1 AC`, Advantage on Perception, clear sight in ordinary Darkness, Immunity to getting lost/forced teleportation, and count as **Aligned**.
-  - **Enemies:** Cannot turn Invisible, and on turn start face **Compass Pulse** (Charisma save): automatically take **`2d8` Radiant, Force, or Cold** (half on save) and receive your **Stellar Mark** until the start of their next turn; on a failed save, also pick one pulse effect until the start of their next turn—cannot take Reactions, pulled **10 feet** toward a Star Anchor or point you choose, or Speed reduced by **10 feet**.
+  - **Enemies:** Cannot turn Invisible, automatically take **`2d8` Radiant, Force, or Cold** on turn start (Cha save for half), and receive your **Stellar Mark** on a fail.
 
 ### Core Stellar Arts
 **Prerequisite:** CL 10+
-- **Falling Star *(Action, 180 ft, 20-ft radius, 6 CP)*:** Dex save (`6d8` Radiant/Force, `8d8` CL 17; half on save) + knocked **Prone**; **double damage** to structures, Barriers, and unattended objects (`+2d8` if Aligned, and if Aligned the impact area becomes Difficult Terrain until cleared).
+- **Falling Star *(Action, 180 ft, 20-ft radius, 6 CP)*:** Dex save (`6d8` Radiant/Force, `8d8` CL 17; half on save) + knocked **Prone**; **double damage** to structures, Barriers, and unattended objects (`+2d8` if Aligned).
 - **Constellation Prison *(Action, 90 ft, Conc 1 min, 6 CP)*:** Cha save or target is **Restrained**, cannot teleport, cannot turn Invisible, and loses Reactions (repeat Cha save at end of turn; takes `3d8` Force each turn inside).
 - **Star-Piercing Line *(Action, 300 ft, 6 CP)*:** Ranged Cultivation Attack vs a Marked foe or enemy within 30 ft of your Star Anchor: **`8d8 + key mod` Radiant/Force/Cold** + Cha save or **cannot teleport** until end of next turn.
-- **Star Shadow *(Action, 30 ft, Conc 1 min, 5 CP)*:** Summon a hovering humanoid constellation (`AC 13 + PB`, `5 × CL` HP, Speed 30 ft, Fly 30 ft Hover; Bonus Action *Star Strike* reach 5 ft, `2d8 + key mod` Radiant, Force, or Cold + Stellar Mark).
+- **Star Shadow *(Action, 30 ft, Conc 1 min, 5 CP)*:** Summon a hovering humanoid constellation (`AC 13 + PB`, `5 × CL` HP, Fly 30 ft Hover; Bonus Action *Star Strike* `2d8 + key mod` Radiant, Force, or Cold + Stellar Mark).
 - **Astral Survey, Constellation Road & Heaven-Mirror Star Map:** Scry 60 ft around any Star Anchor within **10 miles**; link Anchors up to **20 miles** for **3× overland travel speed**; query your entire Anchor Network hourly.
 
 ---
@@ -113,7 +113,7 @@ Name your personal Constellation Title (*Northern Dipper, White Crane, Azure Dra
 ### Sovereign Celestial Arts
 **Prerequisite:** CL 15+
 - **World Beneath the Constellations *(Action, 120 ft, 60-ft radius, Conc 1 min, 10 CP, 1/LR)*:** Project a complete night sky overhead—allies gain `+2 AC`, Perception Advantage, and teleport/displacement save Advantage; enemies cannot turn Invisible, take **`5d8` Radiant, Force, or Cold** on entry/turn start (Cha save for half), and are automatically **Stellar Marked**.
-- **Heaven-Falling Star *(Action, 240 ft, 30-ft radius, 11 CP, 1/LR)*:** Dex save (`14d10` Radiant, Force, or Fire, half on save) + knocked **Prone** + **double damage** to structures, Barriers, and unattended objects + leaves a **permanent** 30-ft-radius crater (10 ft deep, Difficult Terrain until cleared).
+- **Heaven-Falling Star *(Action, 240 ft, 30-ft radius, 11 CP, 1/LR)*:** Dex save (`14d10` Radiant, Force, or Fire, half on save) + knocked **Prone** + **double damage** to structures, Barriers, and unattended objects + leaves a 30-ft-radius crater (10 ft deep, Difficult Terrain).
 - **Star Name Seal *(Action, 120 ft, Conc 1 min, 9 CP)*:** Target 1 Marked creature—Cha save or for 1 minute it **cannot teleport, cannot turn Invisible, cannot leave the plane, and cannot move >30 ft from its spot** (repeat Cha save at end of turn).
 - **Astral Body Beyond the Sky *(10-min Ritual, Conc 1 hour, 8 CP, 1/LR)*:** Project an astral star-form up to **100 miles** to any active Star Anchor to speak, scout, and cast Stars support/marking talents.
 - **Celestial Observatory *(Strategic Project, 30 days, 15 CP + 2,500 GT [25 LSS])*:** Build a permanent observatory—Anchors within 10 miles last indefinitely, nearby Stars talents cost -1 CP (1/turn, min 1), and sect Divination/Space/Formations/Stars projects gain Advantage.

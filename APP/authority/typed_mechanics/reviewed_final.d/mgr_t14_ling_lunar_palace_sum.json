@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.taiyin_lunar_body_v0_2B.perfected_true_moon_yin_palace": {
-   "text_sha256": "a8ad85ab769267999b9f06eba634f355d37b6ba5a5b8f79040dd10d78e8965c4",
+   "text_sha256": "d9348dc781b9a703dbb4b7d5593a6e02545b981061c72e6b5f120cda3d5b071f",
    "modifier": null,
    "effects": [
     {

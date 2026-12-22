@@ -146,7 +146,7 @@ Strip away every wasted inch of movement until your stance itself cuts the air (
 **Prerequisite:** CL 17+, *Zero-Motion Duelist Zenith*, GM approval | **Action** | **Range:** Your full Speed (up to 120 ft) | **Cost:** Expend Martial Focus | **1/Week**
 You see the single structural flaw uniting an enemy's stance, armor, Qi, and destiny—and pass through it in one heartbeat:
 - Surge up to your **full Speed** (ignoring Difficult Terrain, Barriers, and Opportunity Attacks) to end adjacent to one target, then deliver **one supreme thrust** (automatic **Critical Hit on 15–20**, automatic **Advantage**, ignoring shields, Cover, AC reactions, and Piercing/Force Resistance).
-- **Hit:** Deal **`16d10 + key mod` Piercing + Force** (strictly single-target lethal precision), apply **three different Exploits you know** simultaneously at no cost (each uses its own printed effect, and any save it calls for is still rolled), strip all non-Secret defensive buffs, and force a Constitution save or **Stun** the target until the end of your next turn (and inflict *Empty Hand, Open Meridian* for 2 rounds).
+- **Hit:** Deal **`16d10 + key mod` Piercing + Force** (strictly single-target lethal precision), apply **three Exploits** simultaneously, strip all non-Secret defensive buffs, and force a Constitution save or **Stun** the target until the end of your next turn (and inflict *Empty Hand, Open Meridian* for 2 rounds).
 - **Miss:** Still slices through the target's balance—dealing **half of the hit damage** (`16d10 + key mod` halved, rounded down) and stripping its Reactions, Shields, and Guard stances until the start of your next turn.
 
 ---

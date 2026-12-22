@@ -48,7 +48,7 @@
        "condition": "frightened",
        "damage_types": [],
        "distance_ft": 30,
-       "duration": "until_end_of_your_next_turn",
+       "duration": "until_end_of_turn",
        "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:89",
        "flat": 0,
        "formula": "none",
@@ -112,8 +112,7 @@
        "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:62",
-       "origin": "model",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "origin": "model"
       }
      ],
      "on_success": [],
@@ -137,8 +136,7 @@
        "on": "",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:62",
-       "origin": "model_v2",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "origin": "model_v2"
       }
      ],
      "on_success": [],
@@ -788,7 +786,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#devouring_dregs": {
    "text_sha256": "66e948f2cb276a8cca6af8117a2dce12198ad06814ed20c6956860285d425d90",
@@ -1142,7 +1140,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: River That Carries Armies (authority/bible/02_aspects_of_the_dao/27_flowing_river.md:116).",
     "Not typed in this row: Drown the Killing Intent (CL 17+) (authority/bible/02_aspects_of_the_dao/27_flowing_river.md:117)."

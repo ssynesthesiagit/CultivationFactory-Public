@@ -90,21 +90,12 @@
   },
   "tianxia.path.body_refining.feature.body_tempering": {
    "block": "resistance",
-   "covers": [
-    "Your flesh hardens past mortal frailty:",
-    "Gain Resistance to nonmagical Bludgeoning, Piercing, and Slashing damage (mundane weapons, falls, traps, rubble—not cultivation-powered attacks).",
-    "hold your breath 10× longer than normal."
-   ],
    "damage_types": [
     "BLUDGEONING",
     "PIERCING",
     "SLASHING"
    ],
    "mundane_only": true,
-   "covers": [
-    "Your flesh hardens past mortal frailty:",
-    "Gain Resistance to nonmagical Bludgeoning, Piercing, and Slashing damage (mundane weapons, falls, traps, rubble—not cultivation-powered attacks)."
-   ],
    "also": [
     {
      "block": "breath_multiplier",
@@ -245,6 +236,27 @@
      "kind": "resistance",
      "damage_types": [
       "NECROTIC"
+     ]
+    }
+   ]
+  },
+  "tianxia.subpath.body.yamabushi.feature.stone_skin": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "ac",
+     "amount": 1,
+     "requires": [
+      "unarmored"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "COLD"
+     ],
+     "requires": [
+      "unarmored"
      ]
     }
    ]
@@ -427,6 +439,17 @@
     }
    ]
   },
+  "tianxia.subpath.qi.black_sea_leviathan_womb.feature.inner_sea_awakening": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "COLD"
+     ]
+    }
+   ]
+  },
   "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch": {
    "block": "defense",
    "defenses": [
@@ -494,6 +517,14 @@
     {
      "kind": "ignore_difficult",
      "while": "martial_focus"
+    }
+   ]
+  },
+  "tianxia.talent.athletics.rapid_motion_mobility_technique_motion": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "oa_disadvantage"
     }
    ]
   },

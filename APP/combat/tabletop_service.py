@@ -2655,7 +2655,7 @@ class TabletopService:
         import io
         import zipfile
 
-        from character_creation.constructed_arts.records import constructed_art_contract, render_constructed_art_display
+        from character_creation.constructed_arts.records import render_constructed_art_display
         from contracts.canonical import canonical_record_hash
         from portable_character.service import PROJECT_MEMBER
 
@@ -2671,9 +2671,6 @@ class TabletopService:
             # The projection commits to the full record, including the typed
             # design policy. Never read that policy from another revision.
             if record_id in hashes and canonical_record_hash(record) == record.get("record_hash") == hashes[record_id]:
-                technique = (constructed_art_contract(record) or {}).get("technique")
-                if technique and "primary_aspect_effect" not in technique:
-                    raise TabletopError("CHARACTER_OLDER_VERSION", "That character was made with an older version.", 409)
                 display = render_constructed_art_display(record)
                 if display is not None:
                     displays[record_id] = display["display_projection"]

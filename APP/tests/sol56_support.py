@@ -14,9 +14,9 @@ from combat.tabletop_service import TabletopService
 from tests.h1_support import sheet
 IDS = ['actor:factory.h56_owner', 'actor:factory.h56_ally', 'actor:factory.h56_attacker', 'actor:factory.h56_other']
 KIT = {'starting_kit': {'items': [{'item_id': 'tianxia.mortal.weapon.dao'}, {'item_id': 'tianxia.mortal.weapon.gong_jian'}, {'item_id': 'tianxia.mortal.weapon.bi_shou'}]}}
-CASES = {'guard_opportunity': ([], [], ['tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge'], 'move'), 'arrow': (['tianxia.talent.barrage.intercepting_shot_guard', 'tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal'], [], [], 'Gong Jian')}
+CASES = {'chain': (['TAL_FLOWING_RIVER_FLOWING_RESPONSE', 'TAL_LIGHTNING_GATHER_CHARGE'], ['tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure', 'TAL_LIGHTNING_GATHER_CHARGE'], ['tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure', 'TAL_LIGHTNING_GATHER_CHARGE'], 'Dao'), 'chain_opportunity': (['TAL_LIGHTNING_GATHER_CHARGE'], [], ['tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure', 'TAL_LIGHTNING_GATHER_CHARGE'], 'move'), 'chain_player': (['tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure', 'TAL_LIGHTNING_GATHER_CHARGE'], [], [], 'Dao'), 'arrow': (['tianxia.talent.barrage.intercepting_shot_guard', 'tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal'], [], [], 'Gong Jian')}
 CASES['blood_opportunity'] = (['tianxia.talent.blood.bloodletting_strike_thread_augment'], [], [], 'move')
-CASES['guard_player'] = (['tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge'], [], [], 'Dao')
+CASES['chain_player'] = (['tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure', 'TAL_LIGHTNING_GATHER_CHARGE'], [], ['TAL_LIGHTNING_GATHER_CHARGE'], 'Dao')
 
 def run(tmp_path, kind, auto=False, use=True, seednum=0):
     label = f'F-{kind}-{int(auto)}-{int(use)}-{seednum}'
@@ -41,9 +41,9 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
         table = TabletopService(svc, scratch)
         arena = svc.tabletop_maps.save({'display_name': 'Focused open yard', 'width_squares': 12, 'height_squares': 10, 'walls': [], 'starts': {'team1': [[4, 3], [4, 4]], 'team2': [[3, 3], [10, 7]]}})
         positions = [{'x': 4, 'y': 3}, {'x': 4, 'y': 4}, {'x': 3, 'y': 3}, {'x': 10, 'y': 7}]
-        mid = svc._finish_factory_match(bundles, IDS, dict(zip(IDS, ['team:factory'] * 2 + ['team:opponents'] * 2)), dict(zip(IDS, positions)), svc.factory_arenas()['battlefield:map.' + arena['map_id']], IDS[:2], IDS[2:], control_modes={aid: 'LOCAL_AUTO' if kind == 'guard_player' and n != 0 or (auto and n == 2) else 'MANUAL' for n, aid in enumerate(IDS)}, match_seed=os.environ.get('H56_FOCUSED_SEED', label), maximum_rounds=3, display_name=label)['match_id']
+        mid = svc._finish_factory_match(bundles, IDS, dict(zip(IDS, ['team:factory'] * 2 + ['team:opponents'] * 2)), dict(zip(IDS, positions)), svc.factory_arenas()['battlefield:map.' + arena['map_id']], IDS[:2], IDS[2:], control_modes={aid: 'LOCAL_AUTO' if kind == 'chain_player' and n != 0 or (auto and n == 2) else 'MANUAL' for n, aid in enumerate(IDS)}, match_seed=os.environ.get('H56_FOCUSED_SEED', label), maximum_rounds=3, display_name=label)['match_id']
         result['seed'] = os.environ.get('H56_FOCUSED_SEED', label)
-        if (auto and os.environ.get('H56_FOCUSED_FORCE_TRIGGER') == '1') or kind == 'guard_player':
+        if (auto and os.environ.get('H56_FOCUSED_FORCE_TRIGGER') == '1') or kind == 'chain_player':
             from combat.gate4_adapters import ManualControllerAdapter
             production = svc.controller
 
@@ -53,9 +53,13 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
                     cs = list(context.legal_candidates)
                     target = IDS[0]
                     selected = next((c for c in cs if trigger.lower() in c.display_name.lower() and target in c.target_ids), None)
-                    if kind == 'guard_player':
+                    if kind.startswith('chain'):
+                        charge = next((c for c in cs if 'gather_charge' in c.source_definition_id.lower() and 'Charge Yourself' in c.display_name), None)
+                        if charge is not None:
+                            selected = charge
+                    if kind == 'chain_player' and charge is None:
                         selected = next((c for c in cs if c.kind == 'END_TURN'))
-                    if trigger == 'move':
+                    if trigger == 'move' and not (kind.startswith('chain') and charge is not None):
                         moves = [c for c in cs if c.kind == 'MOVE' and c.destination]
                         selected = max(moves, key=lambda c: abs(c.destination.x - 4) + abs(c.destination.y - 3), default=None)
                     if selected is None:
@@ -66,8 +70,9 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
                     return getattr(production, name)
             svc.controller = TriggerController()
             result['driver'] = 'scripted legal-action controller; production reaction controller'
+        charged = set()
         blood_hit_turns = None
-        for step in range(20 if kind == 'guard_player' else 90):
+        for step in range(20 if kind == 'chain_player' else 90):
             state = table.state(mid)
             if state['presentation'].get('terminal'):
                 break
@@ -84,13 +89,20 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
                 break  # Attacker's next turn has started (its start-of-turn burn ticked); stop before it acts again
             if menu.get('manual'):
                 actions = menu.get('actions', [])
+                charge_key = (aid, engine.state.actors[aid].turns_started)
+                if kind.startswith('chain') and charge_key not in charged:
+                    chosen = next((o for g in actions if 'gather_charge' in g['source_definition_id'].lower() and 'Charge Yourself' in g.get('label', '') for o in g['options'] if aid in o['target_ids']), None)
+                    if chosen:
+                        charged.add(charge_key)
                 if aid == IDS[0]:
-                    if kind == 'guard_player':
-                        chosen = max(menu.get('moves', []), key=lambda m: abs(m['destination']['x'] - 3) + abs(m['destination']['y'] - 3), default=None)
+                    if kind == 'chain_player' and (not chosen):
+                        if any(c.condition_id.startswith('condition:typed.mark.charged.') for c in engine.state.actors[IDS[2]].conditions.values()):
+                            chosen = max(menu.get('moves', []), key=lambda m: abs(m['destination']['x'] - 3) + abs(m['destination']['y'] - 3), default=None)
                 if aid == IDS[2] and (not chosen):
                     if trigger == 'move':
                         moves = menu.get('moves', [])
-                        chosen = max(moves, key=lambda m: abs(m['destination']['x'] - 4) + abs(m['destination']['y'] - 3), default=None)
+                        if not kind.startswith('chain') or any(c.condition_id.startswith('condition:typed.mark.charged.') for c in engine.state.actors[IDS[0]].conditions.values()):
+                            chosen = max(moves, key=lambda m: abs(m['destination']['x'] - 4) + abs(m['destination']['y'] - 3), default=None)
                     else:
                         chosen = next((o for g in actions if trigger.lower() in g.get('label', '').lower() for o in g['options'] if IDS[0] in o['target_ids']), None)
                 cid = chosen['candidate_id'] if chosen else menu['end_turn']

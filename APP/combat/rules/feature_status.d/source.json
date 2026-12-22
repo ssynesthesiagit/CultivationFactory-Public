@@ -6,10 +6,46 @@
     "SOURCE_BASE_SOURCE_TRAINING": {
       "status": "build"
     },
+    "tianxia.talent.source.dragon_vein_glimpse": {
+      "status": "outside"
+    },
+    "tianxia.talent.source.earth_remembers_the_cut": {
+      "status": "outside"
+    },
+    "tianxia.talent.source.northern_stone_gambler_hand": {
+      "status": "outside"
+    },
+    "tianxia.talent.source.safe_cut": {
+      "status": "outside"
+    },
+    "tianxia.talent.source.source_appraiser": {
+      "status": "outside"
+    },
+    "tianxia.talent.source.stone_ear": {
+      "status": "outside"
+    },
+    "tianxia.talent.source.stone_within_stone": {
+      "status": "outside"
+    },
+    "tianxia.talent.source.closing_the_forbidden_door": {
+      "status": "outside"
+    },
+    "tianxia.talent.source.seal_holding_breath": {
+      "status": "outside"
+    },
+    "tianxia.talent.source.seal_patch": {
+      "status": "outside"
+    },
     "tianxia.talent.source.stone_cover_pulse": {
       "status": "outside"
     },
+    "tianxia.talent.source.buried_light_lantern": {
+      "status": "outside"
+    },
     "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#source_circuit": {
+      "status": "core"
+    },
+    "tianxia.talent.source.old_mine_shelter_scripture": {
       "status": "core"
     }
   }

@@ -338,7 +338,7 @@ def test_judges_only_own_mark_after_table_commit_reload(tmp_path, auto, marker):
         if table.state(mid)['menu']['actor_id'] == marker:
             break
         assert act(table, mid, table.state(mid)['menu']['end_turn'])['status'] == 'COMMITTED'
-    cid = next(o['candidate_id'] for o in options(table, mid, 'Catch the Eye: Beauty Mark and Captivated') if o['target_ids'] == [BEAUTY_FOE])
+    cid = next(o['candidate_id'] for o in options(table, mid, 'Catch the Eye') if o['target_ids'] == [BEAUTY_FOE])
     assert act(table, mid, cid)['status'] == 'COMMITTED'
     beauty_reload(combat, mid)
     owner_turn(table, mid, next_turn=True)

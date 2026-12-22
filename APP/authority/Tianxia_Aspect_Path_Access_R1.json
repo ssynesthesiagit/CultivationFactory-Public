@@ -10,18 +10,21 @@
     "tianxia.path.body_refining",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
-    "line": 7,
-    "file_sha256": "fad62562d5e7a1378e07bdbfc750b3c83702210f59b68116c2e3cc3f3b11b0a7",
+    "primary": "Qi Cultivation",
+    "secondary": "Body Refining, and Spirit Awakening",
     "body_refining_variant": {
-     "line": 245,
+     "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
+     "line": 238,
+     "file_sha256": "be82d6836b443460c464c3eabfbe71b293f03974ff71e35f5b6a4d12277968d5",
      "variant_id": "tianxia.brvariant.air.bellows-body",
      "heading": "Body Refining - Bellows Body"
     }
    },
-   "type": "Power / Elemental / Mobility & Control Aspect",
+   "type": "Power Aspect; Elemental Aspect; Mobility and Battlefield-Control Aspect",
    "power": true
   },
   "tianxia.aspect.alchemy": {
@@ -36,16 +39,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
-    "line": 7,
-    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
-     "line": 203,
+     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
+     "line": 20,
+     "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
      "variant_id": "tianxia.brvariant.alchemy.body-as-cauldron",
      "heading": "Body Refining - Body as Cauldron"
     }
    },
-   "type": "Restricted Power / Refinement & Volatile Combat Aspect",
+   "type": "Restricted Power Aspect",
    "power": true
   },
   "tianxia.aspect.ash": {
@@ -60,11 +64,12 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
-    "line": 7,
-    "file_sha256": "fa8263addd53a79c79c67034701af12add832dabf4842ccfd0df7feeeeec21b7",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
      "line": 275,
+     "file_sha256": "fa8263addd53a79c79c67034701af12add832dabf4842ccfd0df7feeeeec21b7",
      "variant_id": "tianxia.brvariant.ash.ashen-body",
      "heading": "Body Refining - Ashen Body"
     }
@@ -81,18 +86,21 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
-    "line": 7,
-    "file_sha256": "c8557e9bd65351ea8204dbf3aea5f101400b7ea9e938eb84ecc53f56e3581500",
+    "primary": "Body Refining",
+    "secondary": "Qi Cultivation, and Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
      "line": 177,
+     "file_sha256": "c8557e9bd65351ea8204dbf3aea5f101400b7ea9e938eb84ecc53f56e3581500",
      "variant_id": "tianxia.brvariant.athletics.tempered-motion",
      "heading": "Body Refining - Tempered Motion"
     }
    },
-   "type": "Martial Aspect (Mobility, Acrobatic Combat & Wuxia Footwork)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.axes": {
@@ -104,18 +112,21 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/05_axes.md",
-    "line": 7,
-    "file_sha256": "5b85ba5c326fcf8dea7c0177afb258fc19a9df85e006e5393b83e2ff15343319",
+    "primary": "Body Refining",
+    "secondary": "Qi Cultivation, and Spirit Awakening",
     "body_refining_variant": {
-     "line": 217,
+     "path": "authority/bible/02_aspects_of_the_dao/05_axes.md",
+     "line": 207,
+     "file_sha256": "a559646844a3c71b0ddfd1678e11718d0bc0d5057aca7ae4df1ef2c295a79416",
      "variant_id": "tianxia.brvariant.axes.bone-axe-body",
      "heading": "Body Refining - Bone-Axe Body"
     }
    },
-   "type": "Martial Aspect (Hewing, Hooking, Guard-Breaking & Execution)",
+   "type": "Martial Aspect; Weapon-Intent Aspect; Hewing, Hooking, Guard-Breaking, and Execution Aspect",
    "power": false
   },
   "tianxia.aspect.barrage": {
@@ -127,18 +138,21 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
-    "line": 7,
-    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7",
+    "primary": "Body Refining and Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
      "line": 177,
+     "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7",
      "variant_id": "tianxia.brvariant.barrage.iron-rain-body",
      "heading": "Body Refining - Iron-Rain Body"
     }
    },
-   "type": "Martial Aspect (Sustained Ranged Pressure, Hidden Weapons & Volleys)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.beastmastery": {
@@ -150,18 +164,21 @@
     "tianxia.path.body_refining",
     "tianxia.path.qi_cultivation"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
-    "line": 7,
-    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
+    "primary": "Spirit Awakening",
+    "secondary": "Body Refining and Qi Cultivation",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
      "line": 174,
+     "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
      "variant_id": "tianxia.brvariant.beastmastery.iron-saddle-body",
      "heading": "Body Refining - Iron-Saddle Body"
     }
    },
-   "type": "Martial Aspect (Mounts, Packs, Spirit Beasts & Coordinated Battle)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.beauty": {
@@ -172,20 +189,12 @@
    "open": [
     "tianxia.path.qi_cultivation"
    ],
-   "conditional": {
-    "tianxia.path.body_refining": true
-   },
+   "conditional": {},
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
-    "line": 7,
-    "file_sha256": "b58523322559fb6bef4cffb6eabc026f21c418118e88b2524c6b395c084d6e2a",
-    "body_refining_variant": {
-     "line": 206,
-     "variant_id": "tianxia.brvariant.beauty.perfected-bearing",
-     "heading": "Body Refining - Perfected Bearing"
-    }
+    "primary": "Spirit Awakening",
+    "secondary": "Qi Cultivation"
    },
-   "type": "Power / Spirit-Social / Presence Aspect (Captivation, Poise, Awe & Psychic Judgment)",
+   "type": "Power / Spirit-Social / Influence Aspect",
    "power": true
   },
   "tianxia.aspect.berserker": {
@@ -196,19 +205,20 @@
    "open": [],
    "conditional": {
     "tianxia.path.qi_cultivation": true,
-    "tianxia.path.spirit_awakening": true
+    "tianxia.path.spirit_awakening": true,
+    "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
-    "line": 7,
-    "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e",
+    "primary": "Body Refining",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
      "line": 162,
+     "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e",
      "variant_id": "tianxia.brvariant.berserker.unbreakable-frame",
      "heading": "Body Refining - Unbreakable Frame"
     }
    },
-   "type": "Martial / Body-Commitment Aspect (Adrenaline, Heavy Strikes, Ruin & Unstoppable Momentum)",
+   "type": "Martial / Body-Commitment Aspect",
    "power": false
   },
   "tianxia.aspect.blacksmith": {
@@ -220,18 +230,20 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
-    "line": 7,
-    "file_sha256": "c36d970bbf9609cad1454ffa293246021648090a48ce8466e83b9705619773a7",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
      "line": 197,
+     "file_sha256": "791b81e1f229ef975472f5d48533fe90fdfaef944f6068867476d268f026a914",
      "variant_id": "tianxia.brvariant.blacksmith.furnace-body-hammer-bone",
      "heading": "Body Refining - Furnace Body Hammer Bone"
     }
    },
-   "type": "Crafting, Combat-Support & Flaw-Breaking Aspect (Workpieces, Forge Marks, Tempering & Item Spirits)",
+   "type": "Crafting, Strategic, and Support Aspect",
    "power": false
   },
   "tianxia.aspect.blood": {
@@ -243,18 +255,20 @@
    "open": [
     "tianxia.path.qi_cultivation"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
-    "line": 7,
-    "file_sha256": "9eede55c217f798b6939c0095680233bbc30e777d4983ded8faf6369fa064c48",
+    "secondary": "Qi Cultivation",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
      "line": 171,
+     "file_sha256": "9eede55c217f798b6939c0095680233bbc30e777d4983ded8faf6369fa064c48",
      "variant_id": "tianxia.brvariant.blood.iron-blood",
      "heading": "Body Refining - Iron Blood"
     }
    },
-   "type": "Power Aspect (Vitality Manipulation, Crimson Threads, Sacrifice, Healing & Bloodlines)",
+   "type": "Power Aspect",
    "power": true
   },
   "tianxia.aspect.brute": {
@@ -265,19 +279,20 @@
    "open": [],
    "conditional": {
     "tianxia.path.qi_cultivation": true,
-    "tianxia.path.spirit_awakening": true
+    "tianxia.path.spirit_awakening": true,
+    "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
-    "line": 7,
-    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
+    "primary": "Body Refining",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
      "line": 160,
+     "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
      "variant_id": "tianxia.brvariant.brute.mountain-rooted-frame",
      "heading": "Body Refining - Mountain-Rooted Frame"
     }
    },
-   "type": "Martial / Body-Leverage Aspect (Shoves, Throws, Collisions, Terrain Wrecking & Tremors)",
+   "type": "Martial / Body-Leverage Aspect",
    "power": false
   },
   "tianxia.aspect.chains": {
@@ -291,16 +306,10 @@
    ],
    "conditional": {},
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
-    "line": 7,
-    "file_sha256": "a0ad7ced157b2ac4ceaf5cf4bd8ee95065b0f41b94c5ce9c1169819a1e1d52b9",
-    "body_refining_variant": {
-     "line": 178,
-     "variant_id": "tianxia.brvariant.chains.iron-chain-body",
-     "heading": "Body Refining - Iron-Chain Body"
-    }
+    "primary": "Body Refining, Qi Cultivation",
+    "secondary": "Spirit Awakening"
    },
-   "type": "Hybrid Martial / Power Control Aspect (Links, Tethers, Prisons, Rescue Lines & Anchors)",
+   "type": "Hybrid Martial / Power Control Aspect",
    "power": true
   },
   "tianxia.aspect.daemonic_cultivation": {
@@ -311,18 +320,19 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
-    "line": 7,
-    "file_sha256": "db5405e46c2fd31b84d9edf3531665d6131a1688113c83c11378f03e81358d4b",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
      "line": 177,
+     "file_sha256": "38c83233df913a4228ca66876103b9fe1557768f70e1d24549f296d23db40fce",
      "variant_id": "tianxia.brvariant.daemonic_cultivation.demon-body-furnace",
      "heading": "Body Refining - Demon Body Furnace"
     }
    },
-   "type": "Forbidden Restricted Power Aspect (Predatory Devouring, Overdraw, Corruption & Stolen Power)",
+   "type": "Forbidden Secret Restricted Power Aspect",
    "power": true
   },
   "tianxia.aspect.dark": {
@@ -337,16 +347,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
-    "line": 7,
-    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
      "line": 171,
+     "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e",
      "variant_id": "tianxia.brvariant.dark.night-bound-body",
      "heading": "Body Refining - Night-Bound Body"
     }
    },
-   "type": "Power Aspect (Supernatural Darkness, Sensory Control, Shadow Melds & Night Mobility)",
+   "type": "Power Aspect",
    "power": true
   },
   "tianxia.aspect.death": {
@@ -361,16 +372,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
-    "line": 7,
-    "file_sha256": "c5c6af29a12141bb0974b671d0d4f4ca1e333aad33f01b64cf359ab59e90d9c4",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
      "line": 181,
+     "file_sha256": "296bc7e18c74441938f298cdeaebb39ca6942f0e7b9c2abbac076e97bf71163d",
      "variant_id": "tianxia.brvariant.death.corpse-tempered-body",
      "heading": "Body Refining - Corpse-Tempered Body"
     }
    },
-   "type": "Power Aspect (Grave Qi, Anti-Healing, Funerary Rites, Ghosts & Undead Command)",
+   "type": "Power Aspect",
    "power": true
   },
   "tianxia.aspect.destruction": {
@@ -384,16 +396,10 @@
    ],
    "conditional": {},
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
-    "line": 7,
-    "file_sha256": "0fe31f561668bf3fed0f921f7699d149e633e533097ca502139b894de45fa1d6",
-    "body_refining_variant": {
-     "line": 155,
-     "variant_id": "tianxia.brvariant.destruction.ruin-impact-frame",
-     "heading": "Body Refining - Ruin-Impact Frame"
-    }
+    "primary": "Qi Cultivation, Body Refining",
+    "secondary": "Spirit Awakening"
    },
-   "type": "Direct Calamity / Blast-Shaping Aspect (Customizable Blasts, Shapes, Secondary Effects & Siege Ruin)",
+   "type": "Direct Calamity / Blast Modification Aspect",
    "power": false
   },
   "tianxia.aspect.disease": {
@@ -408,16 +414,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
-    "line": 7,
-    "file_sha256": "ff0080b99ef231d195185e3739ae999673e24d0431232dadc5dc69b483869985",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
      "line": 154,
+     "file_sha256": "5ec0b9a03a2af4b80a7b37668a9ef1f290a72c5abd0f6d4063a827bbd36c30e7",
      "variant_id": "tianxia.brvariant.disease.plague-bearing-body",
      "heading": "Body Refining - Plague-Bearing Body"
     }
    },
-   "type": "Restricted Biological / Spiritual Affliction Aspect (Contagion, Symptoms, Quarantine & Purge)",
+   "type": "Restricted Biological / Spiritual Affliction Aspect",
    "power": false
   },
   "tianxia.aspect.dreams": {
@@ -432,16 +439,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
-    "line": 7,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "primary": "Spirit Awakening",
+    "secondary": "Qi Cultivation",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
      "line": 167,
+     "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
      "variant_id": "tianxia.brvariant.dreams.lucid-dream-body",
      "heading": "Body Refining - Lucid-Dream Body"
     }
    },
-   "type": "Restricted Power Aspect (Dream Seeds, Slumber, Nightmares, Lucid Wards & Dreamscapes)",
+   "type": "Restricted Power Aspect",
    "power": true
   },
   "tianxia.aspect.drunken_style": {
@@ -453,18 +461,21 @@
    "open": [
     "tianxia.path.qi_cultivation"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
-    "line": 7,
-    "file_sha256": "eefea7d1d5c994bca9ff82ee8e57b30f9425f8685890ec2399800d06c90c5ef1",
+    "primary": "Body Refining, and Spirit Awakening",
+    "secondary": "Qi Cultivation",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
      "line": 166,
+     "file_sha256": "0d0c717d6a2549dac4790570a140bee98121e3860fcb2f96f05285232d33e241",
      "variant_id": "tianxia.brvariant.drunken_style.loose-body-unbroken-root",
      "heading": "Body Refining - Loose Body, Unbroken Root"
     }
    },
-   "type": "Martial Aspect (Broken Rhythm, Swaying Defense, Misdirection & Impossible Counters)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.dual_wielding": {
@@ -476,18 +487,21 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
-    "line": 7,
-    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "primary": "Body Refining",
+    "secondary": "Qi Cultivation, and Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
      "line": 140,
+     "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
      "variant_id": "tianxia.brvariant.dual_wielding.split-meridian-coordination",
      "heading": "Body Refining - Split-Meridian Coordination"
     }
    },
-   "type": "Martial Aspect (Paired Weapons, Alternating Pressure, Twin Guards & Blade Cyclones)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.earth": {
@@ -499,18 +513,21 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
-    "line": 7,
-    "file_sha256": "2fce4150b4bd6e1055b910e3f7692618bbeb6ee0e669a98d1db43fc274620252",
+    "primary": "Body Refining and Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
      "line": 162,
+     "file_sha256": "fe1e87dd5fcdbc5c7ae295d2ea7f657f5994d2a94dd379705add3b7f4f738ce7",
      "variant_id": "tianxia.brvariant.earth.mountain-body-method",
      "heading": "Body Refining - Mountain Body Method"
     }
    },
-   "type": "Elemental Terrain / Foundation Aspect (Foundations, Burden Marks, Walls, Tremors & Mountain Sovereignty)",
+   "type": "Elemental Terrain / Foundation Aspect",
    "power": true
   },
   "tianxia.aspect.equipment": {
@@ -524,16 +541,10 @@
    ],
    "conditional": {},
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/23_equipment.md",
-    "line": 7,
-    "file_sha256": "49234ce77f3482b27132d7178d5720c44f3821b36ff68473da42273a4d76098d",
-    "body_refining_variant": {
-     "line": 135,
-     "variant_id": "tianxia.brvariant.equipment.armor-as-burden-training",
-     "heading": "Body Refining - Armor as Burden Training"
-    }
+    "primary": "Body Refining and Qi Cultivation",
+    "secondary": "Spirit Awakening"
    },
-   "type": "Martial / Battle-Dress Aspect (Armor Mastery, Fitted Suits, Concealed Plates & Reactive Defenses)",
+   "type": "Martial Utility Aspect; Armor and Battle-Dress Aspect",
    "power": false
   },
   "tianxia.aspect.fate": {
@@ -548,16 +559,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
-    "line": 7,
-    "file_sha256": "044a17d775cbdc1477c8ad5442a2670d10441852b9ca916656782cf3b7d9dc54",
+    "primary": "Spirit Awakening",
+    "secondary": "Qi Cultivation",
     "body_refining_variant": {
-     "line": 170,
+     "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
+     "line": 160,
+     "file_sha256": "8ff4d8c3dd77ab9d17d3022e7355f3d1170c06339726b943f337b88a64c2eca2",
      "variant_id": "tianxia.brvariant.fate.fortune-tempered-body",
      "heading": "Body Refining - Fortune-Tempered Body"
     }
    },
-   "type": "Forbidden Restricted Power Aspect (Probability, Omens, Edicts, Auspices & Spoken Mandates)",
+   "type": "Forbidden Restricted Power Aspect",
    "power": true
   },
   "tianxia.aspect.fire": {
@@ -571,11 +583,11 @@
     "tianxia.path.spirit_awakening": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
-    "line": 7,
-    "file_sha256": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c",
+    "primary": "Qi Cultivation",
     "body_refining_variant": {
-     "line": 252,
+     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
+     "line": 197,
+     "file_sha256": "791b81e1f229ef975472f5d48533fe90fdfaef944f6068867476d268f026a914",
      "variant_id": "tianxia.brvariant.fire.furnace-body",
      "heading": "Body Refining - Furnace Body"
     }
@@ -594,16 +606,16 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
-    "line": 7,
-    "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5",
+    "primary": "Spirit Awakening or Qi Cultivation",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
      "line": 150,
+     "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5",
      "variant_id": "tianxia.brvariant.flowers.blooming-body",
      "heading": "Body Refining - Blooming Body"
     }
    },
-   "type": "Power / Nature / Fragrance Aspect (Blossoms, Fragrances, Petals, Toxins & Restoration)",
+   "type": "Power / Nature / Fragrance / Influence Aspect",
    "power": true
   },
   "tianxia.aspect.flowing_river": {
@@ -615,18 +627,21 @@
    "open": [
     "tianxia.path.qi_cultivation"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/27_flowing_river.md",
-    "line": 7,
-    "file_sha256": "e6ff1171c4d01694e331628ff4e071ead24a252a6d9c8395fc62a46db325c510",
+    "primary": "Body Refining, and Spirit Awakening",
+    "secondary": "Qi Cultivation",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/27_flowing_river.md",
      "line": 140,
+     "file_sha256": "e6ff1171c4d01694e331628ff4e071ead24a252a6d9c8395fc62a46db325c510",
      "variant_id": "tianxia.brvariant.flowing_river.iron-reed-body",
      "heading": "Body Refining - Iron Reed Body"
     }
    },
-   "type": "Martial Aspect (Yielding Defense, Attack Redirection, Throws & Defensive Footwork)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.force": {
@@ -641,16 +656,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
-    "line": 7,
-    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
      "line": 153,
+     "file_sha256": "a606c4174772e7c8d56c6714e5fcc423e96ee6bfde9a661f078bccf5e7931e28",
      "variant_id": "tianxia.brvariant.force.force-tempered-body",
      "heading": "Body Refining - Force-Tempered Body"
     }
    },
-   "type": "Power Aspect (Pressure Anchors, Transmitted Impact, Barriers & Kinetic Counterpressure)",
+   "type": "Power Aspect",
    "power": true
   },
   "tianxia.aspect.formations": {
@@ -664,16 +680,9 @@
     "tianxia.path.spirit_awakening": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
-    "line": 7,
-    "file_sha256": "bca3e6e15effbdcfecbdb66ff8291b4b60fa9f94e7b269f20e141548be52d5ee",
-    "body_refining_variant": {
-     "line": 177,
-     "variant_id": "tianxia.brvariant.formations.array-eye-body",
-     "heading": "Body Refining - Array Eye Body"
-    }
+    "primary": "Qi Cultivation"
    },
-   "type": "Restricted Power / Strategic Infrastructure Aspect (Combat Arrays, Prepared Diagrams, Gates & Grand Formations)",
+   "type": "Restricted Power Aspect / Strategic Infrastructure Aspect",
    "power": true
   },
   "tianxia.aspect.glass": {
@@ -684,18 +693,20 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
-    "line": 7,
-    "file_sha256": "ee464299b09700378a87876c818cce5a0045ff4c8423f4192b4bd36b14c2a5d0",
+    "primary": "Body Refining, Qi Cultivation, and Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
      "line": 152,
+     "file_sha256": "6f1993a3d4cc12dffd504cb91192d020bf43e2bef96e41d33908fd4f71597672",
      "variant_id": "tianxia.brvariant.glass.glass-bone-body",
      "heading": "Body Refining - Glass-Bone Body"
     }
    },
-   "type": "Power / Boundary Aspect (Glass Surfaces, Faultline Marks, Refraction & Razor Shards)",
+   "type": "Power Aspect / Boundary Aspect",
    "power": true
   },
   "tianxia.aspect.gravity": {
@@ -706,19 +717,20 @@
    ],
    "open": [],
    "conditional": {
-    "tianxia.path.spirit_awakening": true
+    "tianxia.path.spirit_awakening": true,
+    "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
-    "line": 7,
-    "file_sha256": "6f911d0bd12d47749bf87205e516d478dcabc0b0fe1422339a7232b6794018c5",
+    "primary": "Body Refining or Qi Cultivation",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
      "line": 146,
+     "file_sha256": "6f911d0bd12d47749bf87205e516d478dcabc0b0fe1422339a7232b6794018c5",
      "variant_id": "tianxia.brvariant.gravity.mountain-bearing-frame",
      "heading": "Body Refining - Mountain-Bearing Frame"
     }
    },
-   "type": "True Hybrid Aspect (Body Lightening/Heavying, Weight Shifts, Crushing Fields & Local Down)",
+   "type": "True Hybrid Aspect",
    "power": false
   },
   "tianxia.aspect.guardian": {
@@ -732,16 +744,10 @@
    ],
    "conditional": {},
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
-    "line": 7,
-    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
-    "body_refining_variant": {
-     "line": 144,
-     "variant_id": "tianxia.brvariant.guardian.adamant-frame",
-     "heading": "Body Refining - Adamant Frame"
-    }
+    "primary": "Body Refining",
+    "secondary": "Qi Cultivation, and Spirit Awakening"
    },
-   "type": "Martial Aspect (Delayed Damage, Interception, Challenges, Patrol Zones & Unbreakable Defense)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.harvesting_gathering": {
@@ -752,18 +758,19 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
-    "line": 7,
-    "file_sha256": "2d8e5e59b2b1cd7168d0837dd76ae9fab61f6a2509437de6e6f40801893edeb0",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
      "line": 149,
+     "file_sha256": "2d8e5e59b2b1cd7168d0837dd76ae9fab61f6a2509437de6e6f40801893edeb0",
      "variant_id": "tianxia.brvariant.harvesting_gathering.hard-hand-gatherer",
      "heading": "Body Refining - Hard-Hand Gatherer"
     }
    },
-   "type": "Utility, Fieldcraft & Monster-Harvesting Aspect (Herbs, Spirit Materials, Beast Cores & Preservation)",
+   "type": "Mortal Utility Aspect with Cultivation Evolutions",
    "power": false
   },
   "tianxia.aspect.the_hidden_eye": {
@@ -774,18 +781,20 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
-    "line": 7,
-    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "primary": "All Paths",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
      "line": 179,
+     "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
      "variant_id": "tianxia.brvariant.the_hidden_eye.predator-s-still-blood-discipline",
-     "heading": "Body Refining - Predator's Still-Blood Discipline"
+     "heading": "Body Refining - Predator’s Still-Blood Discipline"
     }
    },
-   "type": "Martial Aspect (Stealth, Reconnaissance, Threat Analysis, Precision Strikes & Omniscient Perception)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.hunger": {
@@ -797,18 +806,21 @@
     "tianxia.path.body_refining",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/35_hunger.md",
-    "line": 7,
-    "file_sha256": "c23778a2ff1cd2e95c2c71863f537df12cef6a675123e63b56732305036a9734",
+    "primary": "Qi Cultivation",
+    "secondary": "Body Refining, and Spirit Awakening",
     "body_refining_variant": {
-     "line": 137,
+     "path": "authority/bible/02_aspects_of_the_dao/35_hunger.md",
+     "line": 132,
+     "file_sha256": "0fab68cc32e4f07522655a6c5625d55061a9232436898243dea2eb52b5cee7e6",
      "variant_id": "tianxia.brvariant.hunger.stomach-furnace-body",
      "heading": "Body Refining - Stomach Furnace Body"
     }
    },
-   "type": "Restricted Power / Gourmand Aspect (Essence Digestion, Satiety Mantles, Banquets & Forbidden Consumption)",
+   "type": "Restricted Power Aspect; Gourmand Aspect; Beast-Consumption and Self-Temperance Aspect; Secret and Forbidden Inheritance",
    "power": true
   },
   "tianxia.aspect.ice": {
@@ -820,19 +832,20 @@
     "tianxia.path.body_refining"
    ],
    "conditional": {
-    "tianxia.path.spirit_awakening": true
+    "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
-    "line": 7,
-    "file_sha256": "f0f89c7dbedafcbc10c6981809aceae68eacc3451417e92adcc1badf280c6d40",
+    "primary": "Qi Cultivation",
+    "secondary": "Body Refining",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
      "line": 147,
+     "file_sha256": "278ed8b5f0d9557533c4fd94f2199ab85b2e5b6cd196ab4f533bfc79f93465f4",
      "variant_id": "tianxia.brvariant.ice.cold-marrow-body",
      "heading": "Body Refining - Cold-Marrow Body"
     }
    },
-   "type": "Elemental Terrain / Control Aspect (Frost Lattice, Fracture Marks, Mirrors, Prisons & Shatter Bursts)",
+   "type": "Elemental Terrain / Control Aspect",
    "power": true
   },
   "tianxia.aspect.illusion": {
@@ -843,20 +856,12 @@
    "open": [
     "tianxia.path.qi_cultivation"
    ],
-   "conditional": {
-    "tianxia.path.body_refining": true
-   },
+   "conditional": {},
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
-    "line": 7,
-    "file_sha256": "9c5609faa54a73f039dbc7de62911e78d11e03a99d60aa854ba483706f6cc3d2",
-    "body_refining_variant": {
-     "line": 154,
-     "variant_id": "tianxia.brvariant.illusion.mirage-body",
-     "heading": "Body Refining - Mirage Body"
-    }
+    "primary": "Spirit Awakening",
+    "secondary": "Qi Cultivation"
    },
-   "type": "Power Aspect (False Premises, Figments, Glamers, Invisibility & Psychic Phantasms)",
+   "type": "Power Aspect",
    "power": true
   },
   "tianxia.aspect.imbuement": {
@@ -871,16 +876,16 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
-    "line": 7,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415",
+    "primary": "Qi Cultivation",
     "body_refining_variant": {
-     "line": 147,
+     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
+     "line": 139,
+     "file_sha256": "bf697973e1bc7e7dffe9bef075fc051c69572207757c3175c1684c0f809e0b56",
      "variant_id": "tianxia.brvariant.imbuement.vessel-body-imbuement",
      "heading": "Body Refining - Vessel-Body Imbuement"
     }
    },
-   "type": "Power / Utility-Control Aspect (Temporary Mandates, Equipment Enhancement, Degradation & Vessel Awakening)",
+   "type": "Power Aspect / Utility-Control Aspect",
    "power": true
   },
   "tianxia.aspect.ink": {
@@ -895,16 +900,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/39_ink.md",
-    "line": 7,
-    "file_sha256": "590dd98910eb56cca62b5922426a3c16dc1bc3c32b9c36de70645d090b33d34d",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
-     "line": 146,
+     "path": "authority/bible/02_aspects_of_the_dao/39_ink.md",
+     "line": 20,
+     "file_sha256": "0b18bb556a3d5dfe977cc85c78577fef7d55e8ef12f5633d62d7f04e80f3a80e",
      "variant_id": "tianxia.brvariant.ink.inked-body",
      "heading": "Body Refining - Inked Body"
     }
    },
-   "type": "Restricted Power / Script & Illustration Aspect (Living Ink, Marks, Seals, Painted Beasts & True Names)",
+   "type": "Power / Script / Record / Mark Aspect",
    "power": true
   },
   "tianxia.aspect.iron_fist": {
@@ -916,18 +922,21 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 7,
-    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
+    "primary": "Body Refining",
+    "secondary": "Qi Cultivation, and Spirit Awakening",
     "body_refining_variant": {
-     "line": 172,
+     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+     "line": 168,
+     "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
      "variant_id": "tianxia.brvariant.iron_fist.iron-body-scripture",
      "heading": "Body Refining - Iron Body Scripture"
     }
    },
-   "type": "Martial Aspect (Unarmed Combat, Stance Forms, Meridian Strikes & Grounded War-Body Zenith)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.jester": {
@@ -939,18 +948,20 @@
     "tianxia.path.body_refining",
     "tianxia.path.qi_cultivation"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
-    "line": 7,
-    "file_sha256": "47a0be508ca6696a7ab4f9484a3cf736390fb52aca827164d9bbd76443df4202",
+    "primary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
      "line": 140,
+     "file_sha256": "47a0be508ca6696a7ab4f9484a3cf736390fb52aca827164d9bbd76443df4202",
      "variant_id": "tianxia.brvariant.jester.acrobat-of-the-crooked-step",
      "heading": "Body Refining - Acrobat of the Crooked Step"
     }
    },
-   "type": "Martial Aspect (Public Bait, Propositions & Punchlines, Pratfalls, Borrowed Roles & Absurd Counters)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.karma": {
@@ -965,16 +976,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
-    "line": 7,
-    "file_sha256": "633308d1da80e6d4cc6bf0a970d50d0aa8c7650c3e66f50fe073a9afcd634aeb",
+    "primary": "Spirit Awakening",
+    "secondary": "Qi Cultivation",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
      "line": 149,
+     "file_sha256": "53a1bf373fcd28eb38bcb8b65a6a35661de4bddac22a2904cd9d3c6bc503a276",
      "variant_id": "tianxia.brvariant.karma.karmic-body",
      "heading": "Body Refining - Karmic Body"
     }
    },
-   "type": "Secret Power Aspect (Debt & Grace Imprints, Oaths, Red Threads & Karmic Retribution)",
+   "type": "Secret Power Aspect / Consequence and Oath Aspect",
    "power": true
   },
   "tianxia.aspect.life": {
@@ -988,16 +1000,16 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
-    "line": 7,
-    "file_sha256": "41f0a21deb76a7393b4c61700bc5ab9cf34912a238e7c44b5ad6dd7a17f6cb7b",
+    "primary": "Qi Cultivation, and Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
      "line": 149,
+     "file_sha256": "41f0a21deb76a7393b4c61700bc5ab9cf34912a238e7c44b5ad6dd7a17f6cb7b",
      "variant_id": "tianxia.brvariant.life.vitality-refining-body",
      "heading": "Body Refining - Vitality-Refining Body"
     }
    },
-   "type": "Vital Restoration Aspect (Pulse Seals, Healing, Purification, Regeneration & Soul-Return)",
+   "type": "Vital Restoration Aspect",
    "power": false
   },
   "tianxia.aspect.lightning": {
@@ -1009,18 +1021,21 @@
     "tianxia.path.body_refining",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
-    "line": 7,
-    "file_sha256": "e0f6d5f3da787f0f3a7bbb5b6a0ac836d7e95afb448db9b614a97a5b0fac3fbe",
+    "primary": "Qi Cultivation",
+    "secondary": "Body Refining, and Spirit Awakening",
     "body_refining_variant": {
-     "line": 162,
+     "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
+     "line": 152,
+     "file_sha256": "8130114a7297e74001b03f5e16d211f2d4254dbc5b92fbb910403317e19648aa",
      "variant_id": "tianxia.brvariant.lightning.nerve-thunder-body",
      "heading": "Body Refining - Nerve Thunder Body"
     }
    },
-   "type": "Elemental Power Aspect (Charge, Arcing Chains, Instant Speed & Formation-Splitting Thunder)",
+   "type": "Power Aspect; Elemental Aspect; Shock, Arc, Interruption, and Conductive-Force Aspect",
    "power": true
   },
   "tianxia.aspect.magma": {
@@ -1034,16 +1049,16 @@
     "tianxia.path.spirit_awakening": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
-    "line": 7,
-    "file_sha256": "4c8c95f636a24d1105ef88e38db0b8816c6d0885ac09ec69de6d65ddfd8e81f1",
+    "primary": "Qi Cultivation",
     "body_refining_variant": {
-     "line": 141,
+     "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
+     "line": 128,
+     "file_sha256": "fbe5892a0cc2e0597a752ff522f08d815a7dff9f1af28964d77f46105afa1c9c",
      "variant_id": "tianxia.brvariant.magma.volcanic-body",
      "heading": "Body Refining - Volcanic Body"
     }
    },
-   "type": "Restricted Elemental Power Aspect (Molten Terrain, Obsidian Armor, Volcanic Siege & Mantle Eruptions)",
+   "type": "Restricted Power Aspect",
    "power": true
   },
   "tianxia.aspect.metal": {
@@ -1052,22 +1067,24 @@
     "tianxia.path.qi_cultivation"
    ],
    "open": [
+    "tianxia.path.body_refining",
     "tianxia.path.spirit_awakening"
    ],
    "conditional": {
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
-    "line": 7,
-    "file_sha256": "fd79b035273fdf71edc6cfcbf7b228c7ac1651630092e279ed5f474cb69f21c9",
+    "primary": "Qi Cultivation",
+    "secondary": "Body Refining, and Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
      "line": 141,
+     "file_sha256": "7c35a68cedebad0a8f485184683c458df3f1235bcfdbbebb32e39a6bfca25f01",
      "variant_id": "tianxia.brvariant.metal.iron-marrow-body",
      "heading": "Body Refining - Iron Marrow Body"
     }
    },
-   "type": "Elemental Power Aspect (Refined Edges, Needles, Loadstone Magnetism, Bell Resonance & White Tiger Slaughter)",
+   "type": "Elemental Power Aspect; Five-Phase Metal Aspect; Metal-Qi Combat Aspect; Mineral, Magnetism, Hardening, Edge, Needle, an",
    "power": true
   },
   "tianxia.aspect.monkey_style": {
@@ -1078,19 +1095,20 @@
    "open": [],
    "conditional": {
     "tianxia.path.qi_cultivation": true,
-    "tianxia.path.spirit_awakening": true
+    "tianxia.path.spirit_awakening": true,
+    "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
-    "line": 7,
-    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053",
+    "primary": "Body Refining",
     "body_refining_variant": {
-     "line": 137,
+     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
+     "line": 136,
+     "file_sha256": "f3b3cfd74e921322d6d26f4e97f332ab5954d1b3a1738a36ee91d8aecebb5607",
      "variant_id": "tianxia.brvariant.monkey_style.iron-ape-frame",
      "heading": "Body Refining - Iron Ape Frame"
     }
    },
-   "type": "Martial Aspect (Acrobatic Chains, Staff Mastery, Borrowed Weapons, Cloud-Leaping & Seventy-Two Tricks)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.music": {
@@ -1104,16 +1122,15 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
-    "line": 7,
-    "file_sha256": "2b11fdb523e775dec7a8b288cc32e8b49235fe8e0f82ad771e037d258bc8400d",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
      "line": 144,
+     "file_sha256": "24cc6c4b9c3e025ec03df7c898a5e48c79312553ff26d22b25bf79d1a3965ae9",
      "variant_id": "tianxia.brvariant.music.battle-cadence-body",
      "heading": "Body Refining - Battle Cadence Body"
     }
    },
-   "type": "Sonic & Mind-Resonance Power Aspect (Measures, Battle Hymns, Harmonic Buffs, Dissonance & Soul-Sound)",
+   "type": "Hybrid Martial / Power Aspect of Resonance, Rhythm, Heart-Sound, and Coordinated Performance",
    "power": true
   },
   "tianxia.aspect.the_piercing_needle": {
@@ -1124,18 +1141,20 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md",
-    "line": 7,
-    "file_sha256": "f1770fffeab3850c6e7e2fd5a7f0da1b4a474e4732a085ceafe0de5e37f81141",
+    "primary": "Body Refining, Qi Cultivation, or Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md",
      "line": 163,
+     "file_sha256": "a912afe7d7340bc32a639c298903ebc68a53e41e6417f8892d7da9ad9adad8c0",
      "variant_id": "tianxia.brvariant.the_piercing_needle.tendon-reading-footwork",
      "heading": "Body Refining - Tendon-Reading Footwork"
     }
    },
-   "type": "Martial Duelist Aspect (Feints, Precision Thrusts, Vital Exploits, Weapon Binds, Parries & Vacuum Cuts)",
+   "type": "Martial / Precision / Duelist Aspect",
    "power": false
   },
   "tianxia.aspect.poison": {
@@ -1147,20 +1166,26 @@
     "tianxia.path.spirit_awakening"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": {
+     "any_owned_record_ids": [
+      "tianxia.talent.poison.venom_body_method",
+      "tianxia.scripture.poison.venom_body_scripture"
+     ]
+    }
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
-    "line": 7,
-    "file_sha256": "831daaa8e08b3ca709e8cfdc89403be10a13af45e95974821990098bdd17b4d4",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
-     "line": 152,
+     "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
+     "line": 76,
+     "file_sha256": "8f7f44e145741040bd132ef893338c2a4a5894a700a87d20fe3177d1c31a7a1f",
      "variant_id": "tianxia.brvariant.poison.venom-body",
      "heading": "Body Refining - Venom Body"
     }
    },
-   "type": "Restricted Toxin & Attrition Power Aspect (Venoms, Acid Corrosion, Antidotes, Delayed Marks & Cultivation-Severing Poisons)",
-   "power": true
+   "type": "Restricted Toxin / Venom / Attrition Aspect",
+   "power": false
   },
   "tianxia.aspect.pressure_points": {
    "name": "Pressure Points",
@@ -1173,11 +1198,10 @@
    ],
    "conditional": {},
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
-    "line": 7,
-    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34"
+    "primary": "Body Refining, and Spirit Awakening",
+    "secondary": "Qi Cultivation"
    },
-   "type": "Martial Precision Aspect (Acupuncture Gates, Nerve Locks, Meridian Seals, Interrupts & Pulse-Reading)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.protection": {
@@ -1192,16 +1216,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
-    "line": 7,
-    "file_sha256": "19476b55776fcde75af2bc7915e9e76d57c377cc68b753ec0bd8a410c5258b80",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
      "line": 135,
+     "file_sha256": "19476b55776fcde75af2bc7915e9e76d57c377cc68b753ec0bd8a410c5258b80",
      "variant_id": "tianxia.brvariant.protection.living-bulwark-body",
      "heading": "Body Refining - Living Bulwark Body"
     }
    },
-   "type": "Abjuration & Defensive Power Aspect (Aegises, Sacrificial Succors, Wards, Solid Barriers & Anti-Magic)",
+   "type": "Power Aspect",
    "power": true
   },
   "tianxia.aspect.puppetry": {
@@ -1213,19 +1238,20 @@
    "open": [
     "tianxia.path.body_refining"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
-    "line": 7,
-    "file_sha256": "e1d7efa3e0ffe3d458a490257a0949bda346b8007d3f061ae7e26918a5e0d5d2",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
      "line": 155,
+     "file_sha256": "b77d171bbf97e46817efcb641dd52d58f4573889c81b4b1f32f1dfe10203f07b",
      "variant_id": "tianxia.brvariant.puppetry.muscle-thread-body",
      "heading": "Body Refining - Muscle-Thread Body"
     }
    },
-   "type": "Construct & Control Power Aspect (Articulated Vessels, Control Threads, Tension Marks, Substitutions & Marionette Theaters)",
-   "power": true
+   "type": "Cultivation Aspect",
+   "power": false
   },
   "tianxia.aspect.qiweaving": {
    "name": "Qiweaving",
@@ -1235,15 +1261,12 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {
-    "tianxia.path.body_refining": true
-   },
+   "conditional": {},
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
-    "line": 7,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d"
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening"
    },
-   "type": "Meta-Cultivation Power Aspect (Dispelling, Countering, Qi Bonds, Technique Modulation, Multi-Aspect Harmonics & Wild-Qi Control)",
+   "type": "Utility Power Aspect",
    "power": true
   },
   "tianxia.aspect.radiance": {
@@ -1257,16 +1280,16 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
-    "line": 7,
-    "file_sha256": "5e5cc23f93a103afc06ce159fec0f36bdb69cca0f59c63875921cd755afba689",
+    "primary": "Qi Cultivation, and Spirit Awakening",
     "body_refining_variant": {
-     "line": 144,
+     "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
+     "line": 29,
+     "file_sha256": "5e5cc23f93a103afc06ce159fec0f36bdb69cca0f59c63875921cd755afba689",
      "variant_id": "tianxia.brvariant.radiance.diamond-light-body",
      "heading": "Body Refining - Diamond Light Body"
     }
    },
-   "type": "Sacred Brilliance & Purification Power Aspect (Dawnmarks, Exorcism, Revealing Light, Radiant Wards & Solar Judgment)",
+   "type": "Power Aspect",
    "power": true
   },
   "tianxia.aspect.retribution": {
@@ -1278,18 +1301,21 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/56_retribution.md",
-    "line": 7,
-    "file_sha256": "edc6daa91d7b716ff4506c3f9fb86d6a25fd29bca00f5c769f944c53b5d7d4d2",
+    "primary": "Body Refining and Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/56_retribution.md",
      "line": 117,
+     "file_sha256": "eabe209cfb187fa50f57241a7e89217a6d38c24d4d0c65fea8111181d783be00",
      "variant_id": "tianxia.brvariant.retribution.rooted-answer-scripture",
      "heading": "Body Refining - Rooted Answer Scripture"
     }
    },
-   "type": "Martial Counterattack Aspect (Prepared Counterstrikes, Interceptions, Launches, Spell-Breaking & Timing Mastery)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.sabers": {
@@ -1301,19 +1327,18 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
-    "line": 7,
-    "file_sha256": "0c09c34e77d2e3da37cb67f9afdf319117753d9a0e50aa056388b95d60832f5e",
+    "primary": "Body Refining and Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
-     "line": 125,
-     "variant_id": "tianxia.brvariant.sabers.shoulder-and-bone-dao",
-     "heading": "Body Refining - Heavy Dao Body"
+     "variant_id": "tianxia.brvariant.sabers.shoulder-and-bone-dao"
     }
    },
-   "type": "Martial Curved-Blade Aspect (Forward Entries, Wrapping Parries, Guard-Breaking Cleaves, Relentless Pursuit & Execution Cuts)",
-   "power": false
+   "type": "Martial Power Aspect; Curved-Blade, Dao, Chopping, Pursuit, and Offensive Pressure Aspect",
+   "power": true
   },
   "tianxia.aspect.sand": {
    "name": "Sand",
@@ -1324,18 +1349,21 @@
     "tianxia.path.body_refining",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/58_sand.md",
-    "line": 7,
-    "file_sha256": "d65e7bb1e874920ed76f1ee7380e93ace7caf37c4c6f72893acbec48f4c706a8",
+    "primary": "Qi Cultivation",
+    "secondary": "Body Refining, and Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/58_sand.md",
      "line": 141,
+     "file_sha256": "f8f9898dff54cbbe5ae255e689cf6ca8fdcccec73316eff4d21277eca62f3d9e",
      "variant_id": "tianxia.brvariant.sand.desert-hardened-frame",
      "heading": "Body Refining - Desert-Hardened Frame"
     }
    },
-   "type": "Elemental Terrain Power Aspect (Shifting Dunes, Scouring Grit, Quicksand Burial, Heat Mirages & Fused Glass)",
+   "type": "Power Aspect / Elemental Terrain Aspect",
    "power": true
   },
   "tianxia.aspect.scoundrel": {
@@ -1349,16 +1377,10 @@
    ],
    "conditional": {},
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md",
-    "line": 7,
-    "file_sha256": "8d8bee7d58ae561d6b0656105a133e1b0bd00e263f8f9c685843e77d0099c69b",
-    "body_refining_variant": {
-     "line": 139,
-     "variant_id": "tianxia.brvariant.scoundrel.street-hardened-body",
-     "heading": "Body Refining - Street-Hardened Body"
-    }
+    "primary": "Body Refining",
+    "secondary": "Qi Cultivation, and Spirit Awakening"
    },
-   "type": "Martial Trickery & Conceptual-Theft Aspect (Dirty Tricks, Pickpocketing, Mid-Swing Disarms, Empty-Sleeve Hand & Stealing Reliances)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.sect_stewardship": {
@@ -1369,18 +1391,19 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md",
-    "line": 7,
-    "file_sha256": "8df8b58689b2c65306820a2682432478e5dc1fd49e221015cbc7f5328e70745d",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md",
      "line": 125,
+     "file_sha256": "650da78b59b8d4bd05ae66242898e1a45f73f7b9a85b1f7332f2c8d5c45e1fe5",
      "variant_id": "tianxia.brvariant.sect_stewardship.labor-tempering",
      "heading": "Body Refining - Labor Tempering"
     }
    },
-   "type": "Non-Combat Institutional & Downtime Aspect (Sect Standing, Merit Dice, Duties, Archives, Logistics, Mediation & Branch Founding)",
+   "type": "Non-Combat Civic Aspect",
    "power": false
   },
   "tianxia.aspect.shadow": {
@@ -1395,16 +1418,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
-    "line": 7,
-    "file_sha256": "7cc5bf21339ccad664c2f8690360bd8c624f242a6f75c901fef7e3df98ff34c0",
+    "primary": "Spirit Awakening",
+    "secondary": "Qi Cultivation",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
      "line": 136,
+     "file_sha256": "7cc5bf21339ccad664c2f8690360bd8c624f242a6f75c901fef7e3df98ff34c0",
      "variant_id": "tianxia.brvariant.shadow.shadow-bound-body",
      "heading": "Body Refining - Shadow-Bound Body"
     }
    },
-   "type": "Silhouette & Ambush Power Aspect (Cast Shadows, Shadow Anchors, Shadow Marks, Shadow Step Teleports & Living Shadow Doubles)",
+   "type": "Power Aspect",
    "power": true
   },
   "tianxia.aspect.shield": {
@@ -1418,16 +1442,10 @@
    ],
    "conditional": {},
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
-    "line": 7,
-    "file_sha256": "fa0d6f9199e4a7e665b76d0f78c04a14e8bbbe107b996c5961ef4e41b75656e4",
-    "body_refining_variant": {
-     "line": 143,
-     "variant_id": "tianxia.brvariant.shield.iron-rim-body",
-     "heading": "Body Refining - Iron-Rim Body"
-    }
+    "primary": "Body Refining",
+    "secondary": "Qi Cultivation, and Spirit Awakening"
    },
-   "type": "Martial Active-Defense Aspect (Active Defense, Deflections, Shield Faces, Redirected Blows & Throwing Discs)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.smoke": {
@@ -1439,18 +1457,21 @@
    "open": [
     "tianxia.path.body_refining"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
-    "line": 7,
-    "file_sha256": "57eef6e8dcd08afad3460dea4c3504e8c87a287d80bdb79dff87ca4b9dcc5d14",
+    "primary": "Qi Cultivation, and Spirit Awakening",
+    "secondary": "Body Refining",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
      "line": 145,
+     "file_sha256": "57eef6e8dcd08afad3460dea4c3504e8c87a287d80bdb79dff87ca4b9dcc5d14",
      "variant_id": "tianxia.brvariant.smoke.smoke-lung-body",
      "heading": "Body Refining - Smoke-Lung Body"
     }
    },
-   "type": "Elemental Terrain & Subterfuge Power Aspect (Real Smoke Veils, Smoke Traces, Breath-Smothering, Ember Cinders & Chimney Escapes)",
+   "type": "Power Aspect / Elemental Terrain Aspect",
    "power": true
   },
   "tianxia.aspect.sniper": {
@@ -1462,18 +1483,21 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
-    "line": 7,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2",
+    "primary": "Body Refining and Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
-     "line": 148,
+     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
+     "line": 138,
+     "file_sha256": "8bc20729159308d3f308f3e7430057b6418c8f7104625aef59d31b17ee915acc",
      "variant_id": "tianxia.brvariant.sniper.bone-still-archer",
      "heading": "Body Refining - Bone-Still Archer"
     }
    },
-   "type": "Martial Precision Ranged Aspect (Deadly Aim, Snipe Shots, Ricochets, Pinning/Disarming, Counter-Shots & Mile-Long Kill Lines)",
+   "type": "Martial Aspect / Precision Ranged Aspect",
    "power": false
   },
   "tianxia.aspect.sound": {
@@ -1488,16 +1512,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
-    "line": 7,
-    "file_sha256": "53f03536af01300ce078e5f60b6c72c9f32f6b544e112cf3e7eae31fe0e5a7a8",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
      "line": 144,
+     "file_sha256": "68109358651972f99eaf4a656be69aeb61adc09bcd0220a13a833b98775e596c",
      "variant_id": "tianxia.brvariant.sound.bell-bone-circulation",
      "heading": "Body Refining - Bell-Bone Circulation"
     }
    },
-   "type": "Sonic & Resonance Power Aspect (Thunder Blasts, Structural Shattering, Absolute Silence, Echo Decoys & World-Ringing Bells)",
+   "type": "Power Aspect with Martial Expressions",
    "power": true
   },
   "tianxia.aspect.source": {
@@ -1511,16 +1536,16 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 7,
-    "file_sha256": "99724788c569acd4319ac2b9394fe08ae4998143909714ec07eb5c7ffcf71db9",
+    "primary": "Qi Cultivation, and Spirit Awakening",
     "body_refining_variant": {
-     "line": 142,
+     "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
+     "line": 128,
+     "file_sha256": "d696a80f92367673d3d72c1035b93fea0942976b700facfc089c7b57e13a65e9",
      "variant_id": "tianxia.brvariant.source.stone-bone-source-body",
      "heading": "Body Refining - Stone-Bone Source Body"
     }
    },
-   "type": "Geomantic Vein & Sealing Power Aspect (Mineral Reading, Vein Pulses, Dragon-Veins, Source Seals & Stone-Womb Preservation)",
+   "type": "Restricted Power Aspect; Geomantic Reading, Source-Sealing, Buried-Vein, and Optional Scripture Aspect",
    "power": true
   },
   "tianxia.aspect.space": {
@@ -1535,16 +1560,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
-    "line": 7,
-    "file_sha256": "aa176fd9caf3e79830bf4425f636d2f2d43d5616602754708949d87579da8901",
+    "primary": "Qi Cultivation.",
+    "secondary": "Spirit Awakening.",
     "body_refining_variant": {
-     "line": 146,
+     "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
+     "line": 132,
+     "file_sha256": "9e8549ee2290e5d1e02d29dd8a0975b0399254a8308a4c099923e0fbfe663ba7",
      "variant_id": "tianxia.brvariant.space.spatial-meridian-body",
      "heading": "Body Refining - Spatial Meridian Body"
     }
    },
-   "type": "Restricted Dimensional Power Aspect (Short Teleports, Linked Gates, Spatial Storage, Dimensional Locks & Folded Battlefields)",
+   "type": "Restricted Power Aspect.",
    "power": true
   },
   "tianxia.aspect.spear": {
@@ -1556,18 +1582,21 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
-    "line": 7,
-    "file_sha256": "3167c75597dd30b89579d10adc51051338f90fabf1b44b608b9a1e4c9f2c1f11",
+    "primary": "Body Refining",
+    "secondary": "Qi Cultivation, and Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
      "line": 127,
+     "file_sha256": "3167c75597dd30b89579d10adc51051338f90fabf1b44b608b9a1e4c9f2c1f11",
      "variant_id": "tianxia.brvariant.spear.spear-body-circulation",
      "heading": "Body Refining - Spear-Body Circulation"
     }
    },
-   "type": "Martial & Spear-Qi Line Aspect (Spear Intent, Approach Interception, Reaching Thrusts, Spear Light & Army-Breaking Charges)",
+   "type": "Martial Aspect with Projected Spear-Qi Evolutions",
    "power": false
   },
   "tianxia.aspect.spirit_companions": {
@@ -1581,12 +1610,10 @@
     "tianxia.path.qi_cultivation": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/69_spirit_companions.md",
-    "line": 7,
-    "file_sha256": "9a6e777f020e87601a95200564f93e7aa480c189fd720f76c6124ed0c9c483bf"
+    "primary": "Spirit Awakening"
    },
-   "type": "Spirit-Bonding & Patronage Power Aspect (Covenant Spirits, Hosting Vessels, Binding Seals, Spirit Natures & Avatar Hosting)",
-   "power": true
+   "type": "Companion / Pact / Spirit-Bond Aspect",
+   "power": false
   },
   "tianxia.aspect.stars": {
    "name": "Stars",
@@ -1600,16 +1627,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
-    "line": 7,
-    "file_sha256": "9b1e25485ce1aba1d20f4ca0b34f2b23efef13e7d10a51e887e0b9adedd729a9",
+    "primary": "Spirit Awakening",
+    "secondary": "Qi Cultivation",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
      "line": 149,
+     "file_sha256": "4230de20c982adeff16f4510268501bfb98b8029704e1e4bf34b1e3d7e5a6e47",
      "variant_id": "tianxia.brvariant.stars.star-blooded-body",
      "heading": "Body Refining - Star-Blooded Body"
     }
    },
-   "type": "Restricted Celestial Power Aspect (Star Anchors, Stellar Marks, Starlight Strikes, Astral Navigation & Falling Stars)",
+   "type": "Restricted Power Aspect / Celestial Orientation, Starlight, and Astral-Positioning Aspect",
    "power": true
   },
   "tianxia.aspect.sword": {
@@ -1620,19 +1648,20 @@
    "open": [],
    "conditional": {
     "tianxia.path.qi_cultivation": true,
-    "tianxia.path.spirit_awakening": true
+    "tianxia.path.spirit_awakening": true,
+    "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
-    "line": 7,
-    "file_sha256": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7",
+    "primary": "Body Refining",
     "body_refining_variant": {
-     "line": 134,
+     "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
+     "line": 73,
+     "file_sha256": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7",
      "variant_id": "tianxia.brvariant.sword.iron-sword-body",
      "heading": "Body Refining - Iron Sword Body"
     }
    },
-   "type": "Martial & Sword-Qi Weapon-Intent Aspect (Sword Intent, Sword Qi Waves, Flying Swords, Heart of the Sword & Fate Severance)",
+   "type": "Martial / Weapon-Intent Aspect",
    "power": false
   },
   "tianxia.aspect.talismans": {
@@ -1647,16 +1676,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
-    "line": 7,
-    "file_sha256": "67fa41b7d333a9a593b82155141c0de6e2d418e2f4318f0346147d61ade0da5c",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
      "line": 142,
+     "file_sha256": "d90d6d229e274bcd1747bca6297788af1f53228a5d5b11e73416b87dad3b980d",
      "variant_id": "tianxia.brvariant.talismans.talisman-body-variant",
      "heading": "Body Refining - Talisman Body Variant"
     }
    },
-   "type": "Restricted Inscribed-Command Power Aspect (Prepared Formulae, Emergency Strokes, Triggered Seals, Jade Talismans, Talisman Spirits & Dao-Sealing Tags)",
+   "type": "Restricted Power Aspect; Crafting, Sealing, and Stored-Technique Aspect",
    "power": true
   },
   "tianxia.aspect.thread": {
@@ -1667,18 +1697,20 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
-    "line": 7,
-    "file_sha256": "1a81d1facea7a94eed60b7a2cabd07875f36623b2683e5d3a9c73f24e16cde69",
+    "primary": "Body Refining, Qi Cultivation, or Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
      "line": 135,
+     "file_sha256": "71c47f5ebba1ffbbb22b50add1300a07a9a1e5713e42658bcbcb1537611630b6",
      "variant_id": "tianxia.brvariant.thread.tendon-silk-body",
      "heading": "Body Refining - Tendon-Silk Body"
     }
    },
-   "type": "Hybrid Martial-Power Line & Stitching Aspect (Razor Silk, Binding Knots, Weapon Tethers, Meridian Sutures & Ten-Thousand-Thread Looms)",
+   "type": "Hybrid Martial-Power / Line / Binding / Stitching Aspect",
    "power": true
   },
   "tianxia.aspect.trap": {
@@ -1692,16 +1724,9 @@
    ],
    "conditional": {},
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/74_trap.md",
-    "line": 7,
-    "file_sha256": "e1e79f5c85f6208026e56482a11e41710f0c51bcc25d662f90e81df0032694a7",
-    "body_refining_variant": {
-     "line": 131,
-     "variant_id": "tianxia.brvariant.trap.muscle-memory-rigging",
-     "heading": "Body Refining - Muscle-Memory Rigging"
-    }
+    "primary": "Body Refining and Qi Cultivation"
    },
-   "type": "Martial Rigging & Prepared-Consequence Aspect (Dart Mechanisms, Tripwires, Nets, Trigger Chains & Optional Script-Sealed Traps)",
+   "type": "Martial Aspect",
    "power": false
   },
   "tianxia.aspect.unmaking": {
@@ -1713,18 +1738,18 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
-    "line": 7,
-    "file_sha256": "ce0375f56a22e39f14c5f43e1ddd20a3d5f1727b437d2ca6a82f72275c22da28",
+    "primary": "Body Refining or Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
-     "line": 142,
-     "variant_id": "tianxia.brvariant.unmaking.black-vein-tempering",
-     "heading": "Body Refining - Black Vein Tempering"
+     "variant_id": "tianxia.brvariant.unmaking.black-vein-body",
+     "heading": "Body Refining - Black-Vein Body"
     }
    },
-   "type": "Restricted High-Risk Power Aspect (Ruin Channels, Self-Damaging Overdraw, Anti-Structure Erasure & Six Ruin Forms)",
+   "type": "Restricted Power Aspect; High-Risk Damage Aspect; Self-Damaging Cultivation Aspect; Anti-Structure Aspect",
    "power": true
   },
   "tianxia.aspect.verdant_growth": {
@@ -1736,19 +1761,22 @@
    "open": [
     "tianxia.path.body_refining"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
-    "line": 7,
-    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "primary": "Qi Cultivation, and Spirit Awakening",
+    "secondary": "Body Refining",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
      "line": 141,
+     "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
      "variant_id": "tianxia.brvariant.verdant_growth.bark-bone-graft",
      "heading": "Body Refining - Bark-Bone Graft"
     }
    },
-   "type": "Living-Terrain & Botanical Power Aspect (Living Claims, Growth Marks, Binding Roots, Living Shelter, Medicinal Grafts & Ancient Groves)",
-   "power": true
+   "type": "Living Terrain / Cultivation Aspect",
+   "power": false
   },
   "tianxia.aspect.void": {
    "name": "Void",
@@ -1762,16 +1790,17 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/77_void.md",
-    "line": 7,
-    "file_sha256": "6259df1b477422f3c13b9741753fad31d9927e78525f2d9f4240190ad3f4e963",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
-     "line": 139,
+     "path": "authority/bible/02_aspects_of_the_dao/77_void.md",
+     "line": 128,
+     "file_sha256": "6259df1b477422f3c13b9741753fad31d9927e78525f2d9f4240190ad3f4e963",
      "variant_id": "tianxia.brvariant.void.hollow-meridian-body",
      "heading": "Body Refining - Hollow-Meridian Body"
     }
    },
-   "type": "Secret Nullification Power Aspect (Hollowed State, Barrier/Buff Erosion, Empty Steps, Technique Refusal & Void Domains)",
+   "type": "Secret Power Aspect",
    "power": true
   },
   "tianxia.aspect.warleader": {
@@ -1783,18 +1812,20 @@
     "tianxia.path.body_refining",
     "tianxia.path.qi_cultivation"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
-    "line": 7,
-    "file_sha256": "fdf64e1d6cfc65ed0a70920ec378ee10136d5127d56040e2f2e21afe5b98fa69",
+    "primary": "Spirit Awakening",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
      "line": 137,
+     "file_sha256": "fdf64e1d6cfc65ed0a70920ec378ee10136d5127d56040e2f2e21afe5b98fa69",
      "variant_id": "tianxia.brvariant.warleader.frontline-banner-body",
      "heading": "Body Refining - Frontline Banner Body"
     }
    },
-   "type": "Martial Command & Battlefield-Order Aspect (Battle Standards, Momentum Marks, Command Responses, War Shouts & Army Choreography)",
+   "type": "Martial / Command Aspect",
    "power": false
   },
   "tianxia.aspect.water": {
@@ -1809,16 +1840,16 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
-    "line": 7,
-    "file_sha256": "c6a5954988fdad3e7714e04b819796fbdbabd7abc1dbc86bee28e7fc874c200b",
+    "primary": "Qi Cultivation",
     "body_refining_variant": {
-     "line": 146,
+     "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
+     "line": 138,
+     "file_sha256": "0efa08fc4d2f592907be0c303bd99d7450560720db361ff05fd952c512b62620",
      "variant_id": "tianxia.brvariant.water.tidal-body",
      "heading": "Body Refining - Tidal Body"
     }
    },
-   "type": "Elemental Terrain & Adaptation Power Aspect (Water Basins, Currents, Soaked States, Cleansing, Crushing Depth & Tidal Tsunamis)",
+   "type": "Power Aspect / Elemental Terrain Aspect",
    "power": true
   },
   "tianxia.aspect.wax": {
@@ -1833,11 +1864,12 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
-    "line": 7,
-    "file_sha256": "ea1a326f8cdf4b7ce137dfb63afb2579964d73a1af7302b26c536010c6934d81",
+    "primary": "Qi Cultivation",
+    "secondary": "Spirit Awakening",
     "body_refining_variant": {
-     "line": 290,
+     "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
+     "line": 289,
+     "file_sha256": "2d16476c3c732873e3d5fa5f2a130297be708455a290da127412fc1e577d44e5",
      "variant_id": "tianxia.brvariant.wax.wax-tempered-body",
      "heading": "Body Refining - Wax-Tempered Body"
     }
@@ -1854,18 +1886,17 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/81_weapons.md",
-    "line": 7,
-    "file_sha256": "f12432a3d9bf8c31f4dd0deb70e9f51c4edf71d3b6f80ffb85a825c16ad790fc",
+    "primary": "Body Refining",
+    "secondary": "Qi Cultivation, and Spirit Awakening",
     "body_refining_variant": {
-     "line": 138,
-     "variant_id": "tianxia.brvariant.weapons.weapon-as-limb",
-     "heading": "Body Refining - Grip, Bone, Weight"
+     "variant_id": "tianxia.brvariant.weapons.weapon-as-limb"
     }
    },
-   "type": "Martial Universal-Arsenal Aspect (Weapon Methods, Rapid Arsenal Switching, Cultivation Conduit Weapons & 32 Classic Wuxia Weapon Profiles)",
+   "type": "Martial / Universal Weapon Aspect",
    "power": false
   },
   "tianxia.aspect.weather": {
@@ -1879,16 +1910,16 @@
     "tianxia.path.spirit_awakening": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
-    "line": 7,
-    "file_sha256": "fce3b6069aeb8b6f8d2c61265bfbc0633cfb9ece60d81934958a41a12cd1aa83",
+    "primary": "Qi Cultivation",
     "body_refining_variant": {
+     "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
      "line": 130,
+     "file_sha256": "ca8dc641a2a0ced85caed6d190b893f602be0d9833212e99b0d3f590c17cc6ba",
      "variant_id": "tianxia.brvariant.weather.weathered-body-method",
      "heading": "Body Refining - Weathered Body Method"
     }
    },
-   "type": "Elemental & Environmental Power Aspect (Six Weather Signs, Sky Mantles, Cloud Shrouds, Storm Fields & Four-Season Reversals)",
+   "type": "Elemental / Environmental Aspect",
    "power": true
   },
   "tianxia.aspect.wrestling": {
@@ -1899,19 +1930,20 @@
    "open": [],
    "conditional": {
     "tianxia.path.qi_cultivation": true,
-    "tianxia.path.spirit_awakening": true
+    "tianxia.path.spirit_awakening": true,
+    "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
-    "line": 7,
-    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63",
+    "primary": "Body Refining",
     "body_refining_variant": {
-     "line": 130,
+     "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
+     "line": 20,
+     "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63",
      "variant_id": "tianxia.brvariant.wrestling.iron-clinch-body",
      "heading": "Body Refining - Iron-Clinch Body"
     }
    },
-   "type": "Martial Grappling & Clinch Aspect (Slams, Choke Holds, Living Weapons, Pins, Suplexes, Soul-Clinches & Titan-Grappling)",
+   "type": "Martial / Grapple / Closed-Distance Aspect",
    "power": false
   },
   "tianxia.aspect.yang": {
@@ -1923,19 +1955,16 @@
     "tianxia.path.body_refining"
    ],
    "conditional": {
-    "tianxia.path.spirit_awakening": true
+    "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
-    "line": 7,
-    "file_sha256": "dfb1d4f9d9c7766c8cfadf1fd5a2d132d3a781b2c68777c3c86a5362fb7ae69b",
+    "primary": "Qi Cultivation",
+    "secondary": "Body Refining",
     "body_refining_variant": {
-     "line": 131,
-     "variant_id": "tianxia.brvariant.yang.overfull-vessel-body",
-     "heading": "Body Refining - Overfull Vessel Body"
+     "variant_id": "tianxia.brvariant.yang.inner-furnace-body"
     }
    },
-   "type": "Metaphysical Power Aspect (Rising Marks, Kindled Completion, Overkindled Backlash, Noon Revelation & Unstoppable Vitality)",
+   "type": "Metaphysical Power Aspect",
    "power": true
   },
   "tianxia.aspect.yin": {
@@ -1950,16 +1979,13 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 7,
-    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8",
+    "primary": "Spirit Awakening",
+    "secondary": "Qi Cultivation",
     "body_refining_variant": {
-     "line": 134,
-     "variant_id": "tianxia.brvariant.yin.still-vessel-body",
-     "heading": "Body Refining - Still Vessel Body"
+     "variant_id": "tianxia.brvariant.yin.still-marrow-body"
     }
    },
-   "type": "Forbidden Metaphysical Power Aspect (Waning Marks, Diminishing Responses, Preservation, Anti-Repetition & Receptive Stillness)",
+   "type": "Forbidden Power Aspect",
    "power": true
   }
  }

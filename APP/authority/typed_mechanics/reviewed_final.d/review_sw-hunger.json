@@ -14,7 +14,7 @@
      },
      "distance_ft": 0,
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:82",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:77",
      "on": "once before the Mantle ends, when you hit a Bloodied creature with an attack",
      "on_hit_bonus": null,
      "origin": "reviewed",
@@ -72,7 +72,7 @@
      "distance_ft": 0,
      "on": "once per round while a Digestive Mantle made from Bone Satiety lasts",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:61",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:56",
      "origin": "reviewed"
     }
    ],
@@ -161,7 +161,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "c7abcc06a3fdf7ee49f43aef663d873ab263f9c5fd85a874780051b269c634a0"
+   "text_sha256": "41909579987092bb5ab9571cc4a1dbc5f6d252c86ea7abed35b36e0f9f979105"
   },
   "tianxia.talent.hunger.hundred_flavour_mantle_three_course_battle_body_mantle#three_course_battle_body": {
    "effects": [
@@ -176,7 +176,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:80",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:75",
      "origin": "model_v2"
     }
    ],
@@ -251,7 +251,7 @@
      "type": "state",
      "name": "devour_the_venom_keep_the_fang",
      "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:81"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:76"
     }
    ],
    "options": null,
@@ -547,12 +547,7 @@
            "origin": "structure"
           }
          ],
-         "on_success": [
-          {
-           "type": "half_damage",
-           "origin": "reviewed"
-          }
-         ],
+         "on_success": [],
          "origin": "model_v2"
         }
        ]
@@ -843,7 +838,7 @@
    },
    "target": null,
    "text_sha256": "1413c30fd3581a4d321a89f63266e92597aeb3019792d9e29ac5c4504f498575",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_ICE_THE_WORLD_BECOMES_A_SINGLE_CRYSTAL": {
    "effects": [
@@ -1500,47 +1495,15 @@
          "dc": "technique_save_dc",
          "on_fail": [
           {
-           "type": "damage",
+           "type": "mark",
+           "mark": "False Premise",
            "applies_to": "target",
-           "dice": {
-            "count": 4,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "psychic"
-           ],
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:97",
-           "origin": "reviewed"
-          },
-          {
-           "type": "disadvantage",
-           "applies_to": "target",
-           "roll_target": {
-            "kind": "attack",
-            "preview": {
-             "kind": "attack",
-             "group": "attack"
-            }
-           },
-           "on": "attack rolls",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:97",
-           "origin": "reviewed"
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
           }
          ],
-         "on_success": [
-          {
-           "type": "half_damage",
-           "origin": "reviewed"
-          }
-         ],
+         "on_success": [],
          "origin": "model_v2"
         }
        ]
@@ -1549,7 +1512,20 @@
     }
    ],
    "options": null,
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Misdirection Response"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "once_per_round",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1581,8 +1557,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "61385b42958160ccd3bfa8a47993ec3fe5e6909640b9f58d875f18c414df7c20",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "61385b42958160ccd3bfa8a47993ec3fe5e6909640b9f58d875f18c414df7c20"
   },
   "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#impossible_premise": {
    "effects": [
@@ -1664,8 +1639,7 @@
    "target": {
     "text": "One creature"
    },
-   "text_sha256": "21365214462a01e83ab4d1e41ed60f5efee49a31e2e2e92b9012a29e2630b3d7",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "21365214462a01e83ab4d1e41ed60f5efee49a31e2e2e92b9012a29e2630b3d7"
   },
   "tianxia.talent.illusion.sovereign_illusion_incarnation_phantom_subterfuge_apex": {
    "effects": [
@@ -1767,62 +1741,7 @@
      "on": "",
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:121",
-     "origin": "model_v2",
-     "triggers": [
-      {
-       "on": [
-        "start"
-       ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "wis",
-         "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 7,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "psychic"
-           ],
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:121",
-           "origin": "reviewed"
-          },
-          {
-           "type": "mark",
-           "applies_to": "target",
-           "mark": "False Premise",
-           "duration": {
-            "kind": "until_start_of_your_next_turn"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:121",
-           "origin": "reviewed"
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage",
-           "origin": "reviewed"
-          }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:121",
-         "origin": "reviewed"
-        }
-       ]
-      }
-     ]
+     "origin": "model_v2"
     },
     {
      "roll_target": null,
@@ -1834,8 +1753,8 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "Study checks against your illusions",
-     "duration": "concentration",
+     "on": "the first Study check they make each round against your Illusion talents",
+     "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:121",
      "origin": "model_v2"
     }
@@ -1873,8 +1792,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "d2c62c7d4a946c03c37720db4c0bf8b24526b4ff0414d40cdcf6ce3f9b7f5b7d",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "d2c62c7d4a946c03c37720db4c0bf8b24526b4ff0414d40cdcf6ce3f9b7f5b7d"
   },
   "tianxia.talent.illusion.high_tier_glamers_control#mirage": {
    "effects": [],
@@ -1963,7 +1881,7 @@
    "target": {
     "text": "One creature"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#permanent_illusion": {
    "text_sha256": "630dc7be61132d55e5beac6bc1b4ef176b3ad8cba698e6d7fd290e3598d1fa83",

@@ -1,5 +1,14 @@
 {
   "features": {
+    "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#piercing_senses": {
+      "block": "attack_mode_removal",
+      "remove": [
+        "DISADVANTAGE:invisible",
+        "DISADVANTAGE:blinded",
+        "DISADVANTAGE:obscured"
+      ],
+      "range_ft": 30
+    },
     "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#discern_tells": {
       "block": "attack_mode_removal",
       "remove": [

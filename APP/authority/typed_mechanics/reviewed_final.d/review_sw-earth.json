@@ -264,7 +264,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "09c8fd8f4e66d47b3a85755dd35c8c7e00ffcf825d098626d4551bd2dd748d87"
+   "text_sha256": "9791eda96bcc1c171edde8c2da05b3472fc1add18008fb3ed24733e05dcdd1e6"
   },
   "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#seal_the_fault_below": {
    "effects": [],
@@ -319,25 +319,6 @@
          "dc": "technique_save_dc",
          "on_fail": [
           {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 4,
-            "count_formula": null,
-            "sides": 6,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "bludgeoning"
-           ],
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:72",
-           "origin": "reviewed"
-          },
-          {
            "type": "speed",
            "applies_to": "target",
            "formula": "none",
@@ -348,8 +329,7 @@
            "duration": "until_start_of_next_turn",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:72",
            "origin": "model_v2",
-           "halved": true,
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "halved": true
           },
           {
            "type": "mark",
@@ -363,8 +343,8 @@
          ],
          "on_success": [
           {
-           "type": "half_damage",
-           "origin": "reviewed"
+           "type": "earth_rut_watch",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:72"
           }
          ],
          "origin": "model_v2"
@@ -408,7 +388,7 @@
    },
    "target": null,
    "text_sha256": "d6c06883732d7e1c312b9e40c1a57b4150834edde1af55af9f7fff7ec753f26a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#terraced_ascent": {
    "effects": [
@@ -963,7 +943,7 @@
    },
    "target": null,
    "text_sha256": "2bb9d1431421c80ac6b2b61e410110a3254552a3f6dee0607eba1cb2eb4af25f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form": {
    "effects": [
@@ -1026,7 +1006,7 @@
    },
    "target": null,
    "text_sha256": "8c20ef4729b3d131389c742877bbb431d84793d8cdbbab01b46c8b4c2c9afa72",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.equipment.circuit_armor_guard": {
    "effects": [
@@ -1058,7 +1038,7 @@
    },
    "target": null,
    "text_sha256": "b0af307a525c3c4afcdc557b8a08e5fcab04d6aff32cb039ae97092d430cf262",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#chain_of_misfortune": {
    "effects": [
@@ -1125,8 +1105,7 @@
    "target": {
     "text": "One creature"
    },
-   "text_sha256": "a7cda7f5b918b584504e4b47a6dc98f9c1aa0b15e3329b3124a68f279af7cb62",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "a7cda7f5b918b584504e4b47a6dc98f9c1aa0b15e3329b3124a68f279af7cb62"
   },
   "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#consequence_edict": {
    "effects": [
@@ -1401,8 +1380,7 @@
    "target": {
     "text": "One creature or object affected by possession, domination, body theft, or a comparable controlling effect"
    },
-   "text_sha256": "cf192a40066a2144cc87bc528cc40e30a9750cf87ce3d21c57dfc3daeed333bd",
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "cf192a40066a2144cc87bc528cc40e30a9750cf87ce3d21c57dfc3daeed333bd"
   },
   "tianxia.talent.fate.fate_sovereign_incarnation_court_authority_apex": {
    "effects": [
@@ -1829,7 +1807,7 @@
    },
    "target": null,
    "text_sha256": "a662e68120fb1e0f7ec658cf883ec551bedcdf733b7ab08bc43cc4dd4f44a744",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#red_thread_auspice": {
    "effects": [

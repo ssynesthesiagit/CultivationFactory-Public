@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.empty_bowl_domain": {
-   "text_sha256": "b10ded92e05592715f907ee587a67faa7da1d56d7f0fe8fb92809a146eb1727a",
+   "text_sha256": "04bcc7416a6e36d523f3b442706073af1543b7186fd17ad61368758a448f5fb1",
    "area": {
     "shape": "emanation",
     "size_ft": null,
@@ -84,7 +84,7 @@
    }
   },
   "foundation.dream_mirror_soul_anchor_v0_2B.dream_mirror_domain": {
-   "text_sha256": "a19bccb038afb03fb05c62afe865971ee1b95f350872b0e4550357fb96fe4615",
+   "text_sha256": "0c2776260e5ece085be8f5164bb66b263c6f1753ec811f0b30e843fdb2a2eb28",
    "area": {
     "shape": "emanation",
     "size_ft": 30,

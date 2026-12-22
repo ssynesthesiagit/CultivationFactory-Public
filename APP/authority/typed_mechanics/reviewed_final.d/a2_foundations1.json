@@ -215,7 +215,7 @@
    }
   },
   "foundation.dragon_wind_vessel_v0_2E.storm_marrow_guard": {
-   "text_sha256": "e3e37093bec9647a71002423761b322ae8b7a90a39041132b89905e19052d846",
+   "text_sha256": "3f75aac8eb3cf247a7432a78e44f7fc3d77717408302b3ad725203b561845e99",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
@@ -314,7 +314,7 @@
    "automation_coverage": "FULL"
   },
   "foundation.furnace_heart_record_v0_2B.heart_cauldron_body": {
-   "text_sha256": "c87445d08b3c7512004220c78848f8c477562b8707b5e9ac641557d8b406dcf3",
+   "text_sha256": "824dbf517ad6c43ec7c9f2c9f286a4dbbc245673f0882ac18458dbc9e629e260",
    "effects": [],
    "modifier": {
     "effects": [

@@ -372,7 +372,7 @@ def test_the_printed_fragrance_options_are_buttons_not_reminder_lines():
                                        primary="Stamina", score=18), actor_id=ME)
     names = [a["display_name"] for a in document["action_catalog"]]
     assert "Fragrance + Lingering Fragrance" in names
-    for option in (DART, f"{MIRAGE}#fragrant_mirage"):
+    for option in (DART, MIRAGE):
         label = all_mechanics()[option]["name"].split(":", 1)[0]
         assert any(label in name for name in names), f"{option}: no button carries {label!r}: {names}"
 

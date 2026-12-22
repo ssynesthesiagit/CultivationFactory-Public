@@ -1,11 +1,23 @@
 {
  "schema": "TianxiaFoundry.FeatureStatus.v1",
- "note": "Owner-editable. Features that are not fight mechanics, so the sheet does not list them as 'not automated yet': build (a choice made when the character is built; its result is already in the build), outside (used away from the table's fights: rituals, relationships, investigation, crafting, travel), definition (a rules definition other features use; nothing of its own to run), applied (the fight already does what it says, in the build or the table's own handling), table (needs something the table does not model yet). Keys are typed-mechanic ids; 'why' is shown on the sheet. Anything not listed here and not automated stays in 'not automated yet'.",
+ "note": "Owner-editable. Features that are not fight mechanics, so the sheet does not list them as 'not automated yet': build (a choice made when the character is built; its result is already in the build), outside (used away from the table's fights: rituals, relationships, investigation, crafting, travel), definition (a rules definition other features use; nothing of its own to run), applied (the fight already does what it says, in the build or the table's own handling), table (needs something the table does not model yet: climbing, elevation, falling, mounts). Keys are typed-mechanic ids; 'why' is shown on the sheet. Anything not listed here and not automated stays in 'not automated yet'.",
  "features": {
   "SABERS_BASE_SABER_LINE_METHOD": {
    "status": "build"
   },
+  "EQUIPMENT_BASE_EQUIPMENT_TRAINING": {
+   "status": "build"
+  },
+  "EQUIPMENT_BASE_ONE_FREE_EQUIPMENT_TALENT": {
+   "status": "build"
+  },
+  "TAL_WEAPONS_PROFILE_LESSON": {
+   "status": "build"
+  },
   "TAL_GUARDIAN_EXPANDED_GUARDIAN": {
+   "status": "build"
+  },
+  "tianxia.talent.weapons.qi_conduit_method": {
    "status": "build"
   },
   "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#body_armament_method": {
@@ -29,25 +41,52 @@
   "tianxia.talent.spirit_companions.host_the_small_god": {
    "status": "outside"
   },
+  "tianxia.talent.spirit_companions.oath_written_in_incense": {
+   "status": "outside"
+  },
+  "tianxia.talent.spirit_companions.spirit_speech": {
+   "status": "outside"
+  },
+  "tianxia.talent.spirit_companions.vessel_mark": {
+   "status": "outside"
+  },
+  "TAL_SPIRIT_COMPANIONS_TEMPORARY_SCENE_BOND": {
+   "status": "outside"
+  },
   "TAL_SPIRIT_COMPANIONS_MANIFESTATION_LIMITS": {
    "status": "definition"
   },
   "BEASTMASTERY_BASE_TAMER_PACKAGE": {
-   "status": "applied"
+   "status": "outside"
   },
   "TAL_BEASTMASTERY_CALL_BEAST": {
+   "status": "outside"
+  },
+  "tianxia.talent.disease.hidden_carrier": {
    "status": "outside"
   },
   "DISEASE_BASE_DIAGNOSE_THE_SICKNESS": {
    "status": "outside"
   },
+  "TAL_DARK_SHADOW_TAG": {
+   "status": "outside"
+  },
   "TAL_DEATH_GRAVE_SENSE": {
    "status": "applied"
+  },
+  "tianxia.talent.protection.impartiality": {
+   "status": "outside"
   },
   "tianxia.talent.blacksmith.field_repair_portable_forge_kit#portable_forge_kit": {
    "status": "applied"
   },
+  "tianxia.talent.blacksmith.field_repair": {
+   "status": "outside"
+  },
   "HUNGER_BASE_REFINE_THE_MEAL": {
+   "status": "outside"
+  },
+  "tianxia.talent.hunger.cauldron_stomach": {
    "status": "outside"
   },
   "HUNGER_BASE_TASTE_THE_QI": {
@@ -71,8 +110,26 @@
   "PROTECTION_BASE_SUCCOR": {
    "status": "definition"
   },
+  "BRUTE_BASE_SPECIAL_ATTACKS": {
+   "status": "definition"
+  },
   "WRESTLING_BASE_SPECIAL_ATTACKS": {
    "status": "definition"
+  },
+  "WRESTLING_BASE_WRESTLING_SAVE_DC_AND_ESCAPE_DC": {
+   "status": "definition"
+  },
+  "WRESTLING_BASE_ONE_GRAPPLE_PER_HAND_OR_BODY_PART": {
+   "status": "definition"
+  },
+  "WRESTLING_BASE_RESTRAINTS_AND_UTILIZE": {
+   "status": "table"
+  },
+  "WRESTLING_BASE_SPECIAL_ATTACKS": {
+   "status": "definition"
+  },
+  "EQUIPMENT_BASE_FITTED_ARMOR_DESIGNATION": {
+   "status": "applied"
   },
   "TAL_DUAL_WIELDING_DUAL_DRAW": {
    "status": "applied"
@@ -82,6 +139,9 @@
   },
   "tianxia.talent.athletics.wall_stunt_sure_grip_technique": {
    "status": "applied"
+  },
+  "tianxia.talent.monkey_style.high_branch_guard_reaction": {
+   "status": "table"
   },
   "TAL_BEASTMASTERY_DEFENSIVE_RIDER": {
    "status": "table"

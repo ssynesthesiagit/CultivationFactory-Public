@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.nine_bitter_heartfire_v0_2B.perfected_nine_bitter_heartfire_mandala": {
-   "text_sha256": "a1b98e1c2ddccd06152ea7478b6b6184dd5cfb4e48f5f31c8094f67696c4c2ee",
+   "text_sha256": "12da9589e7637b44855be9128b2a26112c2ddda6dfec9239b6f0dcf4a316e5d5",
    "effects": [
     {
      "ability": "none",

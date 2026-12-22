@@ -63,51 +63,29 @@
   "tianxia.talent.monkey_style.core_monkey_mastery#laughing_theft_of_timing": {
    "effects": [
     {
-     "type": "save",
+     "roll_target": null,
+     "type": "attack_modifier",
      "applies_to": "target",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:88",
-     "on_fail": [
-      {
-       "type": "choose_effects",
-       "name": "Laughing Theft of Timing",
-       "count": 1,
-       "result": "failed the Wisdom saving throw",
-       "options": [
-        {
-         "label": "Extra Attack",
-         "effects": [
-          {
-           "type": "attack",
-           "attack_kind": "weapon",
-           "count": 1,
-           "on_hit": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "weapon_damage": true
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "30-foot leap",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "self",
-           "distance_ft": 30,
-           "duration": "instant"
-          }
-         ]
-        }
-       ]
-      }
-     ],
-     "strike_with": "weapon"
+     "dice": {
+      "count": 1,
+      "sides": 6
+     },
+     "flat": 0,
+     "formula": "none",
+     "on": "the triggering d20 roll",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:88"
+    },
+    {
+     "type": "monkey_theft",
+     "menu": "monkey_theft_of_timing",
+     "name": "Laughing Theft of Timing",
+     "trigger": "a creature you affected with a Monkey Style Trick, Finish, or feint this turn is about to roll",
+     "effects_by_option": {},
+     "gm": {
+      "steal one accessible unattended object within 5 feet of you": "The player takes the object; the table does not track loose objects lying on the map."
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:88"
     }
    ],
    "text_sha256": "34d0b87880d059c5d2cbf7ca4f0eec7641adfcd4cdb85f9013c8e5e59a3c4fe6",
@@ -117,13 +95,23 @@
     "source": "printed_action_type",
     "trigger_events": [
      {
-      "kind": "creature_acted",
-      "economies": [
-       "BONUS_ACTION"
-      ],
-      "range_ft": 30
+      "kind": "creature_d20",
+      "requires_mark": null,
+      "rolls": [
+       "attack",
+       "save"
+      ]
      }
-    ]
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
    },
    "cost": [
     [
@@ -146,7 +134,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.monkey_style.core_monkey_mastery#monkey_catches_the_moon": {
    "effects": [
@@ -190,8 +178,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   },
   "TAL_MONKEY_STYLE_IMPROVISED_MASTER": {
    "effects": [

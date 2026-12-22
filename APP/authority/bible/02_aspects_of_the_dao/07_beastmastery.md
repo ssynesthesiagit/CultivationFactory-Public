@@ -159,23 +159,6 @@ Manifest a roaring stampede of spiritual beast silhouettes around you:
 
 ---
 
-## Reference Beast Stat Blocks
-
-Use the following statistics for common mounts, hunting beasts, and Tame Creatures unless a template, Bonded Companion rule, or specific encounter entry modifies them. All listed attacks have a **5-foot reach**.
-
-| Beast | Size | CR | AC | HP | Speed | STR / DEX / CON / INT / WIS / CHA | Attacks & Traits |
-|---|---|---:|---:|---:|---|---|---|
-| **Hawk** | Tiny | 0 | 13 | 1 | 10 ft, Fly 60 ft | 5 / 16 / 8 / 2 / 14 / 6 | **Talons:** `+5` to hit, `1` Slashing |
-| **Mastiff** | Medium | 1/8 | 12 | 5 | 40 ft | 13 / 14 / 12 / 3 / 12 / 7 | **Bite:** `+3` to hit, `1d6 + 1` Piercing; target makes a **DC 11 Strength save** or falls **Prone** |
-| **Wolf** | Medium | 1/4 | 13 | 11 | 40 ft | 12 / 15 / 12 / 3 / 12 / 6 | **Bite:** `+4` to hit, `2d4 + 2` Piercing; target makes a **DC 11 Strength save** or falls **Prone** |
-| **Panther** | Medium | 1/4 | 12 | 13 | 50 ft | 14 / 15 / 10 / 3 / 14 / 7 | **Bite:** `+4` to hit, `1d6 + 2` Piercing · **Claw:** `+4` to hit, `1d4 + 2` Slashing |
-| **Warhorse** | Large *(Mount)* | 1/2 | 11 | 19 | 60 ft | 18 / 12 / 13 / 2 / 12 / 7 | **Hooves:** `+6` to hit, `2d6 + 4` Bludgeoning |
-| **Brown Bear** | Large *(Mount)* | 1 | 11 | 34 | 40 ft | 19 / 10 / 16 / 2 / 13 / 7 | **Claws:** `+6` to hit, `2d6 + 4` Slashing · **Bite:** `+6` to hit, `1d8 + 4` Piercing |
-| **Dire Wolf** | Large *(Mount)* | 1 | 14 | 37 | 50 ft | 17 / 15 / 15 / 3 / 12 / 7 | **Bite:** `+5` to hit, `2d6 + 3` Piercing; target makes a **DC 13 Strength save** or falls **Prone** |
-| **Tiger** | Large *(Mount)* | 1 | 12 | 37 | 40 ft | 17 / 15 / 14 / 3 / 12 / 8 | **Bite:** `+5` to hit, `1d10 + 3` Piercing · **Claw:** `+5` to hit, `1d8 + 3` Slashing |
-
----
-
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Beast Companion *(Tamer)*:** Maintain only **one** Tame Creature (Medium or smaller, CR 1/4 or lower), which becomes a scaling **Bonded Companion** with Beast Nature and automatic Realm Evolutions (see Book 3: *Bonded Companions*).

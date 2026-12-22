@@ -77,7 +77,7 @@ Ignite and consume **one** of your Wax forms, Wax Seals, or candles within range
 Enemies entering or starting their turn in your **Soft Spread** make a Strength save or have their **Speed reduced to 0** until the start of their next turn (and become **Impressed**).
 
 ### Wax Rampart *(Mold Talent)*
-Your **Set Shape** walls gain extra HP equal to **`2 × CL`**, provide **Half Cover** (or **Three-Quarters Cover** at Foundation Realm+), and crossing a rampart costs **1 extra foot of movement per foot** (Difficult Terrain).
+Your **Set Shape** walls gain extra HP equal to **`2 × CL`** and provide **Half Cover** (or **Three-Quarters Cover** at Foundation Realm+).
 
 ### Melting Rebuke *(Wick Talent)*
 **Reaction** | **Trigger:** A creature within 10 ft of your Wax damages it, touches a Witness Seal, or attempts to remove a Wax Seal | **Cost:** 0 CP
@@ -263,7 +263,6 @@ Light a candle forged from memory and refusal. Choose one effect:
 - **Name Preserved:** Restore a name that was magically erased, cursed, or suppressed, opening a foothold for resurrection or restoration.
 - **Trace Sheltered:** Hold a departing soul-trace or oath-echo safe from scattering for 24 hours even against hostile suppression.
 - **Evidence Refuses Fire:** Recreate a physical record, body, seal, or hidden doorway destroyed within the last 24 hours as a clear, inspectable wax cast for 10 minutes.
-- **Door Remembered:** Outline any sealed, hidden, burned, moved, or forgotten threshold in pale wax for **1 minute**, showing everyone present where the passage stood, what opened it, and what kind of seal closed it.
 
 ---
 

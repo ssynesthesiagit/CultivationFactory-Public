@@ -3,6 +3,7 @@
   "release": "Phase 2A — Machine-Readable Path Indexes",
   "canonical_path_count": 3,
   "canonical_feature_count": 56,
+  "canonical_component_count": 89,
   "paths": [
     {
       "canonical_id": "tianxia.path.body_refining",
@@ -827,6 +828,542 @@
       "source_line_end": 881
     }
   },
+  "component_lookup": {
+    "tianxia.path.body_refining.feature.tempered_response.component.rooted_frame": {
+      "feature_id": "tianxia.path.body_refining.feature.tempered_response",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Rooted Frame",
+      "source_line": 213
+    },
+    "tianxia.path.body_refining.feature.tempered_response.component.flowing_frame": {
+      "feature_id": "tianxia.path.body_refining.feature.tempered_response",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Flowing Frame",
+      "source_line": 217
+    },
+    "tianxia.path.body_refining.feature.tempered_response.component.enduring_frame": {
+      "feature_id": "tianxia.path.body_refining.feature.tempered_response",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Enduring Frame",
+      "source_line": 221
+    },
+    "tianxia.path.body_refining.feature.stamina_guard.component.damage_procedure": {
+      "feature_id": "tianxia.path.body_refining.feature.stamina_guard",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Damage Procedure",
+      "source_line": 286
+    },
+    "tianxia.path.body_refining.feature.core_tempering_expression.component.golden_bell_circulation": {
+      "feature_id": "tianxia.path.body_refining.feature.core_tempering_expression",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Golden Bell Circulation",
+      "source_line": 409
+    },
+    "tianxia.path.body_refining.feature.core_tempering_expression.component.perfected_golden_bell": {
+      "feature_id": "tianxia.path.body_refining.feature.core_tempering_expression",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Perfected Golden Bell - CL17",
+      "source_line": 423
+    },
+    "tianxia.path.body_refining.feature.core_tempering_expression.component.blood_furnace_circulation": {
+      "feature_id": "tianxia.path.body_refining.feature.core_tempering_expression",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Blood-Furnace Circulation",
+      "source_line": 433
+    },
+    "tianxia.path.body_refining.feature.core_tempering_expression.component.perfected_blood_furnace": {
+      "feature_id": "tianxia.path.body_refining.feature.core_tempering_expression",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Perfected Blood Furnace - CL17",
+      "source_line": 441
+    },
+    "tianxia.path.body_refining.feature.core_tempering_expression.component.mountain_rending_pulse": {
+      "feature_id": "tianxia.path.body_refining.feature.core_tempering_expression",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Mountain-Rending Pulse",
+      "source_line": 447
+    },
+    "tianxia.path.body_refining.feature.core_tempering_expression.component.perfected_mountain_rending_pulse": {
+      "feature_id": "tianxia.path.body_refining.feature.core_tempering_expression",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Perfected Mountain-Rending Pulse - CL17",
+      "source_line": 460
+    },
+    "tianxia.path.body_refining.feature.immortal_body.component.immortal_regeneration": {
+      "feature_id": "tianxia.path.body_refining.feature.immortal_body",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Immortal Regeneration",
+      "source_line": 537
+    },
+    "tianxia.path.body_refining.feature.immortal_body.component.body_recalls_life": {
+      "feature_id": "tianxia.path.body_refining.feature.immortal_body",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Body Recalls Life",
+      "source_line": 541
+    },
+    "tianxia.path.body_refining.feature.immortal_body.component.immortal_reconstruction": {
+      "feature_id": "tianxia.path.body_refining.feature.immortal_body",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Immortal Reconstruction",
+      "source_line": 554
+    },
+    "tianxia.path.body_refining.feature.immortal_body.component.transcended_mortal_needs": {
+      "feature_id": "tianxia.path.body_refining.feature.immortal_body",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Transcended Mortal Needs",
+      "source_line": 562
+    },
+    "tianxia.path.body_refining.feature.immortal_body.component.complete_defensive_tempering": {
+      "feature_id": "tianxia.path.body_refining.feature.immortal_body",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Complete Defensive Tempering",
+      "source_line": 570
+    },
+    "tianxia.path.body_refining.feature.immortal_body.component.second_core_tempering_expression": {
+      "feature_id": "tianxia.path.body_refining.feature.immortal_body",
+      "path_id": "tianxia.path.body_refining",
+      "title": "Second Core Tempering Expression",
+      "source_line": 574
+    },
+    "tianxia.path.qi_cultivation.feature.cultivated_response.component.reflexive_circulation": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.cultivated_response",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Reflexive Circulation",
+      "source_line": 185
+    },
+    "tianxia.path.qi_cultivation.feature.cultivated_response.component.calculated_circulation": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.cultivated_response",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Calculated Circulation",
+      "source_line": 189
+    },
+    "tianxia.path.qi_cultivation.feature.cultivated_response.component.imperious_circulation": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.cultivated_response",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Imperious Circulation",
+      "source_line": 193
+    },
+    "tianxia.path.qi_cultivation.feature.cultivated_response.component.response_procedure": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.cultivated_response",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Response Procedure",
+      "source_line": 197
+    },
+    "tianxia.path.qi_cultivation.feature.qi_sensing.component.passive_sensing": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.qi_sensing",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Passive Sensing",
+      "source_line": 225
+    },
+    "tianxia.path.qi_cultivation.feature.qi_sensing.component.analyze_qi": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.qi_sensing",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Analyze Qi",
+      "source_line": 260
+    },
+    "tianxia.path.qi_cultivation.feature.meridian_regulation.component.effect_with_repeat_saves": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.meridian_regulation",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Effect with Repeat Saves",
+      "source_line": 359
+    },
+    "tianxia.path.qi_cultivation.feature.meridian_regulation.component.effect_without_repeat_saves": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.meridian_regulation",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Effect without Repeat Saves",
+      "source_line": 365
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament.component.manifest_domain_armament": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.domain_armament",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Manifest Domain Armament",
+      "source_line": 473
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament.component.binding_a_real_weapon_or_shield": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.domain_armament",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Binding a Real Weapon or Shield",
+      "source_line": 502
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament.component.call_or_release_bound_item": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.domain_armament",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Call or Release Bound Item",
+      "source_line": 533
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament.component.domain_armament_modes": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.domain_armament",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Domain Armament Modes",
+      "source_line": 550
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament.component.assault_mode_domain_armament_attack": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.domain_armament",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Assault Mode — Domain Armament Attack",
+      "source_line": 558
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament.component.bound_weapon_attack": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.domain_armament",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Bound Weapon Attack",
+      "source_line": 572
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament.component.guard_mode_projected_shield": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.domain_armament",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Guard Mode — Projected Shield",
+      "source_line": 600
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament.component.guard_mode_bound_shield": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.domain_armament",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Guard Mode — Bound Shield",
+      "source_line": 624
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament.component.bound_shield_assault": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.domain_armament",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Bound Shield Assault",
+      "source_line": 637
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament.component.bound_item_vulnerability": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.domain_armament",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Bound Item Vulnerability",
+      "source_line": 645
+    },
+    "tianxia.path.qi_cultivation.feature.golden_core_form.component.stable_golden_core": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.golden_core_form",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Stable Golden Core",
+      "source_line": 675
+    },
+    "tianxia.path.qi_cultivation.feature.golden_core_form.component.perfected_stable_golden_core": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.golden_core_form",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Perfected Stable Golden Core",
+      "source_line": 685
+    },
+    "tianxia.path.qi_cultivation.feature.golden_core_form.component.circulating_golden_core": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.golden_core_form",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Circulating Golden Core",
+      "source_line": 691
+    },
+    "tianxia.path.qi_cultivation.feature.golden_core_form.component.perfected_circulating_golden_core": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.golden_core_form",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Perfected Circulating Golden Core",
+      "source_line": 706
+    },
+    "tianxia.path.qi_cultivation.feature.golden_core_form.component.golden_core_reservoir": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.golden_core_form",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Golden Core Reservoir",
+      "source_line": 714
+    },
+    "tianxia.path.qi_cultivation.feature.golden_core_form.component.perfected_golden_core_reservoir": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.golden_core_form",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Perfected Golden Core Reservoir",
+      "source_line": 723
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament_link.component.remote_technique_origin": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.domain_armament_link",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Remote Technique Origin",
+      "source_line": 769
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament_link.component.weapon_delivered_remote_technique": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.domain_armament_link",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Weapon-Delivered Remote Technique",
+      "source_line": 804
+    },
+    "tianxia.path.qi_cultivation.feature.nascent_soul.component.second_defensive_discipline": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.nascent_soul",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Second Defensive Discipline",
+      "source_line": 826
+    },
+    "tianxia.path.qi_cultivation.feature.nascent_soul.component.nascent_continuity": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.nascent_soul",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Nascent Continuity",
+      "source_line": 830
+    },
+    "tianxia.path.qi_cultivation.feature.nascent_soul.component.independent_concentration": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.nascent_soul",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Independent Concentration",
+      "source_line": 839
+    },
+    "tianxia.path.qi_cultivation.feature.nascent_soul.component.nascent_armament_conduction": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.nascent_soul",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Nascent Armament Conduction",
+      "source_line": 850
+    },
+    "tianxia.path.qi_cultivation.feature.nine_heavens_gaze.component.heavenly_analysis": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.nine_heavens_gaze",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Heavenly Analysis",
+      "source_line": 872
+    },
+    "tianxia.path.qi_cultivation.feature.nine_heavens_gaze.component.perfected_golden_core": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.nine_heavens_gaze",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Perfected Golden Core",
+      "source_line": 906
+    },
+    "tianxia.path.qi_cultivation.feature.nine_heavens_gaze.component.domain_armament_damage": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.nine_heavens_gaze",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Domain Armament Damage",
+      "source_line": 910
+    },
+    "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.immortal_circulation": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Immortal Circulation",
+      "source_line": 918
+    },
+    "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.permanent_nine_heavens_gaze": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Permanent Nine Heavens Gaze",
+      "source_line": 924
+    },
+    "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.twin_domain_armaments": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Twin Domain Armaments",
+      "source_line": 932
+    },
+    "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.twin_assault": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Twin Assault",
+      "source_line": 947
+    },
+    "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.twin_guard": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Twin Guard",
+      "source_line": 957
+    },
+    "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.remote_origins": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Remote Origins",
+      "source_line": 963
+    },
+    "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.complete_cultivated_response": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Complete Cultivated Response",
+      "source_line": 967
+    },
+    "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.second_golden_core_form": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Second Golden Core Form",
+      "source_line": 971
+    },
+    "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.immortal_physiology": {
+      "feature_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi",
+      "path_id": "tianxia.path.qi_cultivation",
+      "title": "Immortal Physiology",
+      "source_line": 977
+    },
+    "tianxia.path.spirit_awakening.feature.spiritual_sense.component.range": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.spiritual_sense",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Range",
+      "source_line": 305
+    },
+    "tianxia.path.spirit_awakening.feature.spiritual_sense.component.read_the_spirit": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.spiritual_sense",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Read the Spirit",
+      "source_line": 332
+    },
+    "tianxia.path.spirit_awakening.feature.mind_spike.component.martial_and_weapon_interface": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.mind_spike",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Martial and Weapon Interface",
+      "source_line": 374
+    },
+    "tianxia.path.spirit_awakening.feature.astral_projection.component.body_and_range": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.astral_projection",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Body and Range",
+      "source_line": 447
+    },
+    "tianxia.path.spirit_awakening.feature.astral_projection.component.one_creature_two_positions": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.astral_projection",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "One Creature, Two Positions",
+      "source_line": 464
+    },
+    "tianxia.path.spirit_awakening.feature.astral_projection.component.projected_spirit": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.astral_projection",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Projected Spirit",
+      "source_line": 474
+    },
+    "tianxia.path.spirit_awakening.feature.soul_vessel.component.create_or_replace_the_vessel": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.soul_vessel",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Create or Replace the Vessel",
+      "source_line": 497
+    },
+    "tianxia.path.spirit_awakening.feature.soul_vessel.component.create_a_vessel_imprint": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.soul_vessel",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Create a Vessel Imprint",
+      "source_line": 516
+    },
+    "tianxia.path.spirit_awakening.feature.soul_vessel.component.duration": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.soul_vessel",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Duration",
+      "source_line": 530
+    },
+    "tianxia.path.spirit_awakening.feature.soul_vessel.component.imprint_benefits": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.soul_vessel",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Imprint Benefits",
+      "source_line": 537
+    },
+    "tianxia.path.spirit_awakening.feature.soul_vessel.component.vessel_ward": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.soul_vessel",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Vessel Ward",
+      "source_line": 546
+    },
+    "tianxia.path.spirit_awakening.feature.soul_vessel.component.sympathetic_rite_at": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.soul_vessel",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Sympathetic Rite at CL13",
+      "source_line": 557
+    },
+    "tianxia.path.spirit_awakening.feature.spiritual_exorcism.component.exorcism_dc": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.spiritual_exorcism",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Exorcism DC",
+      "source_line": 601
+    },
+    "tianxia.path.spirit_awakening.feature.spiritual_exorcism.component.battlefield_exorcism": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.spiritual_exorcism",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Battlefield Exorcism",
+      "source_line": 613
+    },
+    "tianxia.path.spirit_awakening.feature.spiritual_exorcism.component.deep_exorcism_rite": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.spiritual_exorcism",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Deep Exorcism Rite",
+      "source_line": 635
+    },
+    "tianxia.path.spirit_awakening.feature.domain_manifestation.component.anchored_allies": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.domain_manifestation",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Anchored Allies",
+      "source_line": 688
+    },
+    "tianxia.path.spirit_awakening.feature.domain_manifestation.component.unfading_marks": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.domain_manifestation",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Unfading Marks",
+      "source_line": 701
+    },
+    "tianxia.path.spirit_awakening.feature.domain_manifestation.component.domain_pressure": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.domain_manifestation",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Domain Pressure",
+      "source_line": 705
+    },
+    "tianxia.path.spirit_awakening.feature.domain_manifestation.component.revealed_spirits": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.domain_manifestation",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Revealed Spirits",
+      "source_line": 711
+    },
+    "tianxia.path.spirit_awakening.feature.domain_manifestation.component.subpath_domain_expression": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.domain_manifestation",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Subpath Domain Expression",
+      "source_line": 715
+    },
+    "tianxia.path.spirit_awakening.feature.domain_manifestation.component.domain_collision": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.domain_manifestation",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Domain Collision",
+      "source_line": 719
+    },
+    "tianxia.path.spirit_awakening.feature.soul_splitting.component.soul_fragment_profile": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.soul_splitting",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Soul Fragment Profile",
+      "source_line": 738
+    },
+    "tianxia.path.spirit_awakening.feature.soul_splitting.component.second_origin": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.soul_splitting",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Second Origin",
+      "source_line": 754
+    },
+    "tianxia.path.spirit_awakening.feature.soul_splitting.component.fragment_expression": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.soul_splitting",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Fragment Expression",
+      "source_line": 762
+    },
+    "tianxia.path.spirit_awakening.feature.soul_splitting.component.ending_severance_and_destruction": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.soul_splitting",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Ending, Severance, and Destruction",
+      "source_line": 773
+    },
+    "tianxia.path.spirit_awakening.feature.immortal_spirit.component.ageless_soul": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.immortal_spirit",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Ageless Soul",
+      "source_line": 795
+    },
+    "tianxia.path.spirit_awakening.feature.immortal_spirit.component.sovereign_identity": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.immortal_spirit",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Sovereign Identity",
+      "source_line": 801
+    },
+    "tianxia.path.spirit_awakening.feature.immortal_spirit.component.continue_without_the_body": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.immortal_spirit",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Continue Without the Body",
+      "source_line": 816
+    },
+    "tianxia.path.spirit_awakening.feature.immortal_spirit.component.immortal_restoration_capacity": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.immortal_spirit",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Immortal Restoration Capacity",
+      "source_line": 830
+    },
+    "tianxia.path.spirit_awakening.feature.immortal_spirit.component.return_to_the_anchor": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.immortal_spirit",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Return to the Anchor",
+      "source_line": 836
+    },
+    "tianxia.path.spirit_awakening.feature.immortal_spirit.component.call_back_the_departed": {
+      "feature_id": "tianxia.path.spirit_awakening.feature.immortal_spirit",
+      "path_id": "tianxia.path.spirit_awakening",
+      "title": "Call Back the Departed",
+      "source_line": 856
+    }
+  },
   "canonical_ids": {
     "paths": [
       "tianxia.path.body_refining",
@@ -890,6 +1427,97 @@
       "tianxia.path.spirit_awakening.feature.spiritual_exorcism",
       "tianxia.path.spirit_awakening.feature.spiritual_sense",
       "tianxia.path.spirit_awakening.feature.subpath_feature"
+    ],
+    "components": [
+      "tianxia.path.body_refining.feature.core_tempering_expression.component.blood_furnace_circulation",
+      "tianxia.path.body_refining.feature.core_tempering_expression.component.golden_bell_circulation",
+      "tianxia.path.body_refining.feature.core_tempering_expression.component.mountain_rending_pulse",
+      "tianxia.path.body_refining.feature.core_tempering_expression.component.perfected_blood_furnace",
+      "tianxia.path.body_refining.feature.core_tempering_expression.component.perfected_golden_bell",
+      "tianxia.path.body_refining.feature.core_tempering_expression.component.perfected_mountain_rending_pulse",
+      "tianxia.path.body_refining.feature.immortal_body.component.body_recalls_life",
+      "tianxia.path.body_refining.feature.immortal_body.component.complete_defensive_tempering",
+      "tianxia.path.body_refining.feature.immortal_body.component.immortal_reconstruction",
+      "tianxia.path.body_refining.feature.immortal_body.component.immortal_regeneration",
+      "tianxia.path.body_refining.feature.immortal_body.component.second_core_tempering_expression",
+      "tianxia.path.body_refining.feature.immortal_body.component.transcended_mortal_needs",
+      "tianxia.path.body_refining.feature.stamina_guard.component.damage_procedure",
+      "tianxia.path.body_refining.feature.tempered_response.component.enduring_frame",
+      "tianxia.path.body_refining.feature.tempered_response.component.flowing_frame",
+      "tianxia.path.body_refining.feature.tempered_response.component.rooted_frame",
+      "tianxia.path.qi_cultivation.feature.cultivated_response.component.calculated_circulation",
+      "tianxia.path.qi_cultivation.feature.cultivated_response.component.imperious_circulation",
+      "tianxia.path.qi_cultivation.feature.cultivated_response.component.reflexive_circulation",
+      "tianxia.path.qi_cultivation.feature.cultivated_response.component.response_procedure",
+      "tianxia.path.qi_cultivation.feature.domain_armament.component.assault_mode_domain_armament_attack",
+      "tianxia.path.qi_cultivation.feature.domain_armament.component.binding_a_real_weapon_or_shield",
+      "tianxia.path.qi_cultivation.feature.domain_armament.component.bound_item_vulnerability",
+      "tianxia.path.qi_cultivation.feature.domain_armament.component.bound_shield_assault",
+      "tianxia.path.qi_cultivation.feature.domain_armament.component.bound_weapon_attack",
+      "tianxia.path.qi_cultivation.feature.domain_armament.component.call_or_release_bound_item",
+      "tianxia.path.qi_cultivation.feature.domain_armament.component.domain_armament_modes",
+      "tianxia.path.qi_cultivation.feature.domain_armament.component.guard_mode_bound_shield",
+      "tianxia.path.qi_cultivation.feature.domain_armament.component.guard_mode_projected_shield",
+      "tianxia.path.qi_cultivation.feature.domain_armament.component.manifest_domain_armament",
+      "tianxia.path.qi_cultivation.feature.domain_armament_link.component.remote_technique_origin",
+      "tianxia.path.qi_cultivation.feature.domain_armament_link.component.weapon_delivered_remote_technique",
+      "tianxia.path.qi_cultivation.feature.golden_core_form.component.circulating_golden_core",
+      "tianxia.path.qi_cultivation.feature.golden_core_form.component.golden_core_reservoir",
+      "tianxia.path.qi_cultivation.feature.golden_core_form.component.perfected_circulating_golden_core",
+      "tianxia.path.qi_cultivation.feature.golden_core_form.component.perfected_golden_core_reservoir",
+      "tianxia.path.qi_cultivation.feature.golden_core_form.component.perfected_stable_golden_core",
+      "tianxia.path.qi_cultivation.feature.golden_core_form.component.stable_golden_core",
+      "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.complete_cultivated_response",
+      "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.immortal_circulation",
+      "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.immortal_physiology",
+      "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.permanent_nine_heavens_gaze",
+      "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.remote_origins",
+      "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.second_golden_core_form",
+      "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.twin_assault",
+      "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.twin_domain_armaments",
+      "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.twin_guard",
+      "tianxia.path.qi_cultivation.feature.meridian_regulation.component.effect_with_repeat_saves",
+      "tianxia.path.qi_cultivation.feature.meridian_regulation.component.effect_without_repeat_saves",
+      "tianxia.path.qi_cultivation.feature.nascent_soul.component.independent_concentration",
+      "tianxia.path.qi_cultivation.feature.nascent_soul.component.nascent_armament_conduction",
+      "tianxia.path.qi_cultivation.feature.nascent_soul.component.nascent_continuity",
+      "tianxia.path.qi_cultivation.feature.nascent_soul.component.second_defensive_discipline",
+      "tianxia.path.qi_cultivation.feature.nine_heavens_gaze.component.domain_armament_damage",
+      "tianxia.path.qi_cultivation.feature.nine_heavens_gaze.component.heavenly_analysis",
+      "tianxia.path.qi_cultivation.feature.nine_heavens_gaze.component.perfected_golden_core",
+      "tianxia.path.qi_cultivation.feature.qi_sensing.component.analyze_qi",
+      "tianxia.path.qi_cultivation.feature.qi_sensing.component.passive_sensing",
+      "tianxia.path.spirit_awakening.feature.astral_projection.component.body_and_range",
+      "tianxia.path.spirit_awakening.feature.astral_projection.component.one_creature_two_positions",
+      "tianxia.path.spirit_awakening.feature.astral_projection.component.projected_spirit",
+      "tianxia.path.spirit_awakening.feature.domain_manifestation.component.anchored_allies",
+      "tianxia.path.spirit_awakening.feature.domain_manifestation.component.domain_collision",
+      "tianxia.path.spirit_awakening.feature.domain_manifestation.component.domain_pressure",
+      "tianxia.path.spirit_awakening.feature.domain_manifestation.component.revealed_spirits",
+      "tianxia.path.spirit_awakening.feature.domain_manifestation.component.subpath_domain_expression",
+      "tianxia.path.spirit_awakening.feature.domain_manifestation.component.unfading_marks",
+      "tianxia.path.spirit_awakening.feature.immortal_spirit.component.ageless_soul",
+      "tianxia.path.spirit_awakening.feature.immortal_spirit.component.call_back_the_departed",
+      "tianxia.path.spirit_awakening.feature.immortal_spirit.component.continue_without_the_body",
+      "tianxia.path.spirit_awakening.feature.immortal_spirit.component.immortal_restoration_capacity",
+      "tianxia.path.spirit_awakening.feature.immortal_spirit.component.return_to_the_anchor",
+      "tianxia.path.spirit_awakening.feature.immortal_spirit.component.sovereign_identity",
+      "tianxia.path.spirit_awakening.feature.mind_spike.component.martial_and_weapon_interface",
+      "tianxia.path.spirit_awakening.feature.soul_splitting.component.ending_severance_and_destruction",
+      "tianxia.path.spirit_awakening.feature.soul_splitting.component.fragment_expression",
+      "tianxia.path.spirit_awakening.feature.soul_splitting.component.second_origin",
+      "tianxia.path.spirit_awakening.feature.soul_splitting.component.soul_fragment_profile",
+      "tianxia.path.spirit_awakening.feature.soul_vessel.component.create_a_vessel_imprint",
+      "tianxia.path.spirit_awakening.feature.soul_vessel.component.create_or_replace_the_vessel",
+      "tianxia.path.spirit_awakening.feature.soul_vessel.component.duration",
+      "tianxia.path.spirit_awakening.feature.soul_vessel.component.imprint_benefits",
+      "tianxia.path.spirit_awakening.feature.soul_vessel.component.sympathetic_rite_at",
+      "tianxia.path.spirit_awakening.feature.soul_vessel.component.vessel_ward",
+      "tianxia.path.spirit_awakening.feature.spiritual_exorcism.component.battlefield_exorcism",
+      "tianxia.path.spirit_awakening.feature.spiritual_exorcism.component.deep_exorcism_rite",
+      "tianxia.path.spirit_awakening.feature.spiritual_exorcism.component.exorcism_dc",
+      "tianxia.path.spirit_awakening.feature.spiritual_sense.component.range",
+      "tianxia.path.spirit_awakening.feature.spiritual_sense.component.read_the_spirit"
     ]
   },
   "authority": "Individual Path index records are machine-readable projections of the active canonical player Path chapters. The source chapters and authority manifest remain controlling."

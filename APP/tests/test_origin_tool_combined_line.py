@@ -161,16 +161,16 @@ def test_shinobi_quick_hands_tool_validates_and_projects_expertise():
     )
     assert validated["valid"], validated["blockers"]
     normalized = validated["normalized_mechanics"]
-    tools = ["Poisoner's Kit", "Thieves' Tools"]
+    line = "Poisoner's Kit, Thieves' Tools"
     assert normalized["origin"]["result"] == "expertise"
-    assert normalized["proficiencies"]["tools"] == tools
+    assert normalized["proficiencies"]["tools"] == [line]
     assert normalized["proficiencies"]["tool_expertise"] == ["thieves' tools"]
     projected = _project_starting_proficiency_skills(
         normalized, path_ids=[path_id], background_id=SHINOBI_ID,
         origin_id=origin_id, final_mods=MODS, final_pb=2,
     )
     assert projected["origin_result"] == "expertise"
-    assert projected["tool_proficiencies"] == tools
+    assert projected["tool_proficiencies"] == [line, "thieves' tools"]
     assert projected["tool_expertise"] == ["thieves' tools"]
 
 

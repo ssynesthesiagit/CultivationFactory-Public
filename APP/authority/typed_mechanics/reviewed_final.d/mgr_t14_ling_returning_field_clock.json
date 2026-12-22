@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.origin_spirit_body_v0_2B.perfected_origin_spirit_returning_field": {
-   "text_sha256": "1dc32847d67d4c0f405e4fdb3ce32680b5366f6f4b92e1e8f8ce7bdfebdb5527",
+   "text_sha256": "cef94a4544d5fc84ac4a33bd7bf89eaeb2de65066ff0480ed8a470606de73eec",
    "effects": [
     {
      "type": "zone",

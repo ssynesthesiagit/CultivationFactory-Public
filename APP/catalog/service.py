@@ -389,6 +389,7 @@ def _normalize_record(
         "execution_records": raw.get("execution_templates")
         or raw.get("execution_records")
         or raw.get("mechanics")
+        or raw.get("components")
         or [],
         "compatibility": raw.get("compatibility", {}),
         "dependencies": deps,
@@ -1100,6 +1101,23 @@ class CoreCatalogImporter:
                     + _string_list(raw.get("dependencies")),
                     acquisition_channels=["path-progression"],
                 )
+                for component in raw.get("components", []) if isinstance(raw.get("components"), list) else []:
+                    if not isinstance(component, dict):
+                        continue
+                    cid = component.get("canonical_id") or component.get("component_id")
+                    if not isinstance(cid, str):
+                        continue
+                    yield _normalize_record(
+                        record_id=cid,
+                        content_type="path_feature_component",
+                        display_name=component.get("display_name") or component.get("name") or cid,
+                        source_path=relp,
+                        source_hash=h,
+                        raw=component,
+                        summary=_summary(component, ("rules_text", "effect")),
+                        dependencies=[rid],
+                        acquisition_channels=["path-feature-component"],
+                    )
 
     def _subpaths(self) -> Iterable[dict[str, Any]]:
         path = APP_ROOT / "non_aspect_authority/authority/Tianxia_Subpath_Tradition_Index_Master_P2B.json"

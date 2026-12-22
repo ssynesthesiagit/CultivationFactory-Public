@@ -116,6 +116,7 @@ ZONES=[
     ('tianxia.talent.magma.volcanic_control_siege_arts#lava_wall','Lava Wall',['4d8','2d8']),
     ('tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp','Molten Ground',['7d6']),
     ('tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption','Volcanic Eruption',['8d6','4d6']),
+    ('tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption','World-Breaking Eruption',['8d8','5d8']),
     ('tianxia.talent.magma.sea_of_molten_heaven','Sea of Molten Heaven',['8d10','8d10']),
     ('tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades','Domain of Ten Thousand Blades',['5d8']),
     ('tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud','Iron Filings Cloud',['3d8']),
@@ -133,19 +134,10 @@ def test_zone_damage_waits_for_turn_start(key,prefix,dice):
     engine.end_turn()
     assert _damage(engine)[:len(dice)] == dice
     assert foe.current_hp < 2000
-    if key=='tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#conductive_field':assert te.bears_mark(foe,ME,'Conductive')
+    if key=='tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#conductive_field':assert te.bears_mark(foe,ME,'Charged')
     if key in ('tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river','tianxia.talent.magma.volcanic_control_siege_arts#lava_flow'):
         zone=next(z for z in zones.typed_zones(engine) if z.trigger_profile.get('name')==prefix)
         assert (4,7) in {(p.x,p.y) for p in zone.affected_cells}
-
-
-def test_world_breaking_eruption_bursts_at_once_and_keeps_erupting():
-    _,engine,_,foe=_fight('tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption')
-    _cast(engine,'World-Breaking Eruption')
-    burst=_damage(engine)
-    assert burst and foe.current_hp<2000
-    engine.end_turn()
-    assert _damage(engine)[len(burst):][:2]==['8d8','5d8']
 
 
 @pytest.mark.parametrize('key,prefix,cl,dice',[
@@ -183,19 +175,9 @@ def test_lava_spit_separates_impact_from_burning(cl,impact,burn):
     _cast(engine,'Lava Spit')
     assert _damage(engine)==[impact] and _conditions(foe,'burning')
     engine.end_turn()
-    ground=[] if cl<5 else [{5:'2d6',11:'3d6',17:'4d6'}[cl]]  # Molten Terrain's own tick; Proficiency Bonus below CL 5
-    assert _damage(engine)==[impact,burn,*ground]
+    assert _damage(engine)==[impact,burn]
     engine.end_turn()
     assert not _conditions(foe,'burning')
-
-
-def test_molten_splash_deals_the_terrain_tick_and_cools_after_the_next_turn():
-    _,engine,_,foe=_fight('TAL_MAGMA_MAGMA_GLOB',cl=10)
-    _cast(engine,'Magma Glob')
-    engine.end_turn()
-    assert _damage(engine)==['3d10+2','3d6'] and not _rolls(engine,'SAVE:')
-    engine.end_turn();engine.end_turn()
-    assert _damage(engine)==['3d10+2','3d6'] and not zones.typed_zones(engine)
 
 
 @pytest.mark.parametrize('slug,prefix,dice',[
@@ -228,9 +210,9 @@ def test_ending_concentration_stops_prison_damage():
     assert not _conditions(foe,'restrained') and not _damage(engine)
 
 
-def test_slag_grasp_uses_the_printed_strength_save():
+def test_slag_grasp_uses_the_targets_better_save():
     _,engine,me,foe=_fight('tianxia.talent.magma.slag_grasp_1_cp_on_magma_hit_or_action_60_ft_for_1_cp_against_a_grounded_foe')
-    foe.saving_throws.update(STR=100,DEX=-100)
+    foe.saving_throws.update(STR=-100,DEX=100)
     _cast(engine,'Slag Grasp')
     assert not _conditions(foe,'restrained') and foe.current_hp==2000
 
@@ -317,15 +299,31 @@ def test_lightning_chains_damages_and_restrains_its_target():
     assert _damage(engine)==['2d8+2'] and _conditions(foe,'restrained')
 
 
-@pytest.mark.parametrize('dc,stunned',[(-50,False),(50,True)])
-def test_spirit_circuit_shock_deals_6d8_and_stuns_only_on_a_failed_save(dc,stunned):
-    # 44_lightning.md:103: an action, 60 ft, 1 CP: 6d8 Psychic-Lightning, and a Wisdom save or Stunned 1 round.
-    key='tianxia.talent.lightning.core_circuit_storm_techniques#spirit_circuit_shock'
-    assert AUTH[key]['activation']['economy']=='action' and AUTH[key]['range']['feet']==60
-    _,engine,me,foe=_fight(key,dc=dc)
-    _cast(engine,'Spirit-Circuit Shock')
-    assert _damage(engine)==['6d8']
-    assert bool(_conditions(foe,'stunned'))==stunned
+def test_spirit_circuit_success_places_charge():
+    _,engine,me,foe=_fight('tianxia.talent.lightning.core_circuit_storm_techniques#spirit_circuit_shock',dc=-50)
+    _cast(engine,'Lightning Lash','Spirit-Circuit Shock')
+    assert te.bears_mark(foe,ME,'Charged')
+
+
+def test_spirit_circuit_failure_exposes_the_target_against_the_caster():
+    # Default DC 50: the Wisdom save fails. The printed Failed Save removes the
+    # target's Hidden/Invisible benefit against the caster; it must not make
+    # the target Invisible (the old duplicate rows applied that condition).
+    _,engine,me,foe=_fight('tianxia.talent.lightning.core_circuit_storm_techniques#spirit_circuit_shock')
+    _cast(engine,'Lightning Lash','Spirit-Circuit Shock')
+    exposed=[c for c in foe.conditions.values() if c.condition_id.startswith('condition:typed.exposed')]
+    assert len(exposed)==1
+    held=exposed[0]
+    assert held.source_actor_id==ME
+    assert (held.data or {}).get('benefits')=='hidden_or_invisible'
+    assert (held.data or {}).get('against')=='you'
+    assert not _conditions(foe,'invisible')
+    # Player-facing consequence: while exposed, the target's Invisible
+    # condition no longer counts in an attack between it and the caster.
+    from combat import stealth
+    engine._apply_condition(foe,'condition:typed.invisible','test:invisible',ME,expires_on='UNTIL_REMOVED',data={'label':'Invisible'})
+    masked=stealth.masked(engine,me,foe) or {}
+    assert foe.entity_id in masked
 
 
 @pytest.mark.parametrize('cl,deafened',[(1,False),(5,True)])

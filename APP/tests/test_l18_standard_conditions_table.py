@@ -63,7 +63,7 @@ def test_stunned_keeps_speed_and_movement_in_a_saved_table(tmp_path):
 
 
 def test_poisoned_grapple_escape_check_is_disadvantaged_after_reload(tmp_path):
-    assert "ability checks" in all_conditions()["poisoned"]["reading"]
+    assert "Disadvantage on ability checks" in all_conditions()["poisoned"]["mechanics"]
     grappler = "actor:factory.grappler"
     foe = "actor:factory.foe"
     ids = [LEFT, grappler, RIGHT, foe]

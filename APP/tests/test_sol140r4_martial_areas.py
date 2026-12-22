@@ -17,10 +17,10 @@ ARMY = 'tianxia.talent.sabers.battleline_arcs_execution_presence#army_line_chopp
 
 def test_catalogue_types_aliases_and_unambiguous_tradition_not_ability_names():
     aspects, _, features, uncertain = area_recipient_rules.martial_catalogue()
-    assert len([s for s in aspects.values() if s['martial']]) == 30
-    for aspect in ['iron_fist', 'fencing', 'sabers', 'beastmastery', 'chains', 'thread']:
+    assert len([s for s in aspects.values() if s['martial']]) == 31
+    for aspect in ['iron_fist', 'fencing', 'sabers', 'beastmastery', 'chains', 'music', 'thread']:
         assert area_recipient_rules.is_martial({'aspect': 'tianxia.aspect.' + aspect})
-    for aspect in ['formations', 'sound', 'fire', 'music']:
+    for aspect in ['formations', 'sound', 'fire']:
         assert not area_recipient_rules.is_martial({'aspect': 'tianxia.aspect.' + aspect,
                                                   'name': 'Martial Iron Fist'})
     fid = 'tianxia.subpath.body.heaven_binding_chain_body.feature.heaven_binding_prison'

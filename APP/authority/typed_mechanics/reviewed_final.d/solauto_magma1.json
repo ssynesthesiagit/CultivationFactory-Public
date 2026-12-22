@@ -29,7 +29,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:110",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
        "origin": "model_v2"
       },
       {
@@ -51,7 +51,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:110",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
        "origin": "model_v2"
       }
      ],
@@ -119,7 +119,7 @@
      "distance_ft": 0,
      "on": "checks relying on sight",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:52",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:51",
      "origin": "model_v2"
     },
     {

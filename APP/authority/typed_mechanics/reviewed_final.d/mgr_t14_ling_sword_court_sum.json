@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.seven_star_sword_heart_v0_2B.perfected_seven_star_sword_court": {
-   "text_sha256": "ac2741d988b6fa5c34f8f44552e8b9cf91b9390a00f3532d76c4a0f5a769ada0",
+   "text_sha256": "46450a6ed4bb056c31b7bc5dc64c1afa7dc80ec7cbb88624b94b398cdc10f7b3",
    "effects": [
     {
      "type": "temp_hp",

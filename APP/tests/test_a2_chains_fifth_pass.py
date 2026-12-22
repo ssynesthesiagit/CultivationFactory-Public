@@ -199,7 +199,7 @@ def test_clone_help_manual_prompt_names_benefit_and_deadline(tmp_path):
 # STRIPALL accepted debt (see the MAINREDMUSE140F1 report).
 @pytest.mark.parametrize('talent,ac,hp', [
     ('tianxia.talent.chains.shackling_chain_tether_prison', 17, 75),
-    ('tianxia.talent.chains.chain_prison_chain_web_prison#chain_prison', 17, 75)])
+    ('tianxia.talent.chains.chain_prison_chain_web_prison#chain_prison', 17, 120)])
 def test_prison_statistics_persist(tmp_path, talent, ac, hp):
     combat, table, mid = fight(tmp_path, [talent])
     name = 'Shackling Chain' if talent.endswith('shackling_chain_tether_prison') else 'Chain Prison'

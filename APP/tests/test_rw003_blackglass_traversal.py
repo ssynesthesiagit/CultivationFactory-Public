@@ -1,7 +1,13 @@
-"""Blackglass Rampart: a 20-foot obsidian wall that grants Three-Quarters Cover and has 12 x CL Hit Points.
+"""RW003 packet P3: Blackglass Rampart panels hurt a hostile that climbs or moves across them.
 
-The print slashes melee attackers for the Proficiency Bonus; a creature that climbs or crosses the wall
-takes nothing.
+Printed text (rules_text.json tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart): "A hostile creature that climbs or
+moves across a panel takes Slashing damage equal to your Proficiency Bonus once per turn", and
+"not when panels are raised". The row's typed effect is a *deferred* damage row
+(combat/rules/terrain.json "blackglass rampart" carries the wall's own "enter" trigger): the
+compiler builds that trigger (combat/factory_compiler.py _zone_spec) and removes the deferral
+there, because the enter moment is the later trigger the row was waiting for. combat/zones.py
+_run_trigger already limits a zone trigger to once per turn per zone and trigger, and on_moved
+only fires "enter" on movement -- creating the wall is not a move.
 
 The rest of the record (height 10 ft, panel object AC/HP, Cover) is packet P2's test,
 tests/test_rw003_wall_height_and_object.py.
@@ -69,10 +75,10 @@ def _blackglass(**kw) -> Gate4ControllerEngine:
     return _fight(_sheet(["tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart"], "tianxia.aspect.magma"), **kw)
 
 
-def test_a_hostile_crossing_the_rampart_takes_no_damage():
+def test_a_hostile_entering_a_panel_takes_pb_slashing_once():
     engine = _blackglass()
     zone = _cast_wall(engine, "Blackglass Rampart", (6, 6))
-    foe = engine.state.actors[FOE]
+    foe, pb = engine.state.actors[FOE], int(zone.trigger_profile["numbers"]["pb"])
     panel = {(cell.x, cell.y) for cell in zone.affected_cells}
     assert panel == {(6, 4), (6, 5), (6, 6), (6, 7)} and (foe.position.x, foe.position.y) not in panel
     # Cover only: the printed panels are climbable, so their squares stay walkable (no blocks_movement).
@@ -82,6 +88,8 @@ def test_a_hostile_crossing_the_rampart_takes_no_damage():
     before, events = foe.current_hp, len(engine.events)
     _move(engine, foe, (6, 6))
 
-    assert foe.current_hp == before
-    assert not [event for event in engine.events[events:] if event.event_type == "DAMAGE_COMMITTED"]
-    assert zone.trigger_profile["wall"]["cover"] == "three_quarters" and zone.trigger_profile["wall"]["object"]["hp"] == "12*cl"
+    assert foe.current_hp == before - pb  # "Slashing damage equal to your Proficiency Bonus"
+    dealt = [event for event in engine.events[events:] if event.event_type == "DAMAGE_COMMITTED"]
+    assert len(dealt) == 1 and dealt[0].payload["hp_damage"] == pb and dealt[0].payload["damage_type"] == "SLASHING"
+    entered = [event for event in engine.events[events:] if event.event_type == "PASSIVE_TRIGGERED"]
+    assert [event.payload.get("moment") for event in entered] == ["enter"]

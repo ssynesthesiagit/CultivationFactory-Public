@@ -2,7 +2,13 @@
  "schema": "TianxiaFoundry.AspectDaoAuthority.v1",
  "release": "R1",
  "weighting": {
-  "formula": "sqrt(talents_in_aspect + 1)"
+  "formula": "sqrt(talents_in_aspect + 1)",
+  "mark_scale": {
+   "1": "hint",
+   "2": "tendency",
+   "3": "trail",
+   "5": "strong resonance"
+  }
  },
  "sources": [],
  "framework_doc_id": "1f1dSDdJe96j8sAMa74z06jOSKebZtTE_Tq6tzg4wfug",
@@ -553,15 +559,15 @@
    "shadow": "Bitterness, spite, clinging to ruin, or refusing renewal after loss.",
    "natural_trigrams": [
     {
-     "trigram": "kun",
-     "line": null
-    },
-    {
      "trigram": "li",
      "line": null
     },
     {
      "trigram": "gen",
+     "line": null
+    },
+    {
+     "trigram": "kun",
      "line": null
     }
    ],
@@ -585,11 +591,11 @@
      "line": 6
     },
     {
-     "trigram": "li",
+     "trigram": "kun",
      "line": 6
     },
     {
-     "trigram": "kun",
+     "trigram": "li",
      "line": 6
     }
    ],
@@ -1883,11 +1889,11 @@
      "line": null
     },
     {
-     "trigram": "kun",
+     "trigram": "gen",
      "line": null
     },
     {
-     "trigram": "gen",
+     "trigram": "kun",
      "line": null
     }
    ],
@@ -5149,7 +5155,7 @@
      "line": null
     },
     {
-     "trigram": "dui",
+     "trigram": "gen",
      "line": null
     },
     {
@@ -5159,11 +5165,11 @@
    ],
    "testing_trigrams": [
     {
-     "trigram": "qian",
+     "trigram": "zhen",
      "line": null
     },
     {
-     "trigram": "zhen",
+     "trigram": "qian",
      "line": null
     },
     {
@@ -5173,7 +5179,7 @@
    ],
    "shadow_trigrams": [
     {
-     "trigram": "dui",
+     "trigram": "li",
      "line": 6
     },
     {
@@ -5181,7 +5187,7 @@
      "line": 6
     },
     {
-     "trigram": "li",
+     "trigram": "gen",
      "line": 6
     }
    ],

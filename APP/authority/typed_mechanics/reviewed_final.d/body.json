@@ -9,9 +9,9 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 85,
-    "end_line": 85,
-    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
+    "line": 82,
+    "end_line": 82,
+    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
     "text_sha256": "7ff8d32abf6d51fe219859c06abaf37406bd1b9186d4d6f9fef20bc0cc00b4fa"
    },
    "activation": {
@@ -37,7 +37,7 @@
      "watcher": "target",
      "condition": "prone",
      "cause": "unarmed.shove_prone",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:85",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:82",
      "effects": [
       {
        "type": "extra_targets",
@@ -57,13 +57,13 @@
           {
            "type": "condition",
            "condition": "prone",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:85"
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:82"
           }
          ],
          "on_success": []
         }
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:85"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:82"
       }
      ]
     }
@@ -107,7 +107,7 @@
          "blindsight",
          "truesight"
         ],
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:73"
        }
       ],

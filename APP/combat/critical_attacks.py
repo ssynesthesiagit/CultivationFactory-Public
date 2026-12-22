@@ -309,9 +309,9 @@ def payment_choices(group: dict) -> dict[str, list]:
     return {str(i): payment for i, payment in enumerate(payments)}
 
 
-def description(group: dict) -> str:
-    """The rider's printed rule and what each condition it names does."""
-    from .loadout import rule_text
+def description(options: list[dict]) -> str:
+    """Printed effects, named conditions and plug-in explanations of custom rows."""
+    from .loadout import effect_text
     from .condition_text import condition_reading
     from .display_text import one_paragraph
     notes = []
@@ -327,14 +327,17 @@ def description(group: dict) -> str:
                 nested = row.get(field)
                 if isinstance(nested, list):
                     visit(nested)
-    for option in group["options"]:
+    for option in options:
         visit(option["effects"])
-    return one_paragraph("\n".join([rule_text(group["id"]), *dict.fromkeys(notes)]))
+    readings = [effect_text(option["effects"]) for option in options]
+    readings.extend(dict.fromkeys(notes))
+    return one_paragraph("\n".join(readings))
 
 
 def settings(actions: list[Any]) -> list[Any]:
     """Add free settings once per parent/talent, never one per payment variant."""
     from .gate2_runtime_models import ActionDefinition, EconomyKind
+    from .loadout import effect_text
     added = []
     actions = list(actions)
     parents = {a.source_definition_id: a for a in actions}
@@ -399,7 +402,8 @@ def settings(actions: list[Any]) -> list[Any]:
         for group in groups:
             stem = item + ".rider." + hashlib.sha256(group["id"].encode()).hexdigest()[:8]
             payments = payment_choices(group)
-            fields = {"option": [(o["id"], o["label"]) for o in group["options"]],
+            fields = {"option": [(o["id"], o["label"] + (" — " + effect_text([e for row in o["effects"] for e in row.get("on_fail") or []])
+                          if any(row.get("on_fail") for row in o["effects"]) else "")) for o in group["options"]],
                       "payment": [(key, price(p)) for key, p in payments.items()],
                       "damage": [(kind, kind.title()) for kind in damage_types([row for option in group["options"] for row in option["effects"]])]}
             for field, values in {"on": [("toggle", group["name"])], **fields}.items():
@@ -410,7 +414,7 @@ def settings(actions: list[Any]) -> list[Any]:
                     setting_text = (f"Turn {group['name']} on or off for {action.display_name}. Choosing is free and stays until changed. "
                                    "It applies only on a qualifying hit; pay the chosen cost for each use. A miss costs nothing. "
                                    "CP means Cultivation Points, paid from your Path resource. "
-                                   + description(group))
+                                   + description(group["options"]))
                     added.append(ActionDefinition(source_definition_id=f"{stem}.{field}.{value}", display_name=f"{group['name']}: {label}",
                         owner_id=action.owner_id, economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
                         parameters={"typed": {"effects": [{"type": "attack_modifier_setting", **spec}], "numbers": typed.get("numbers") or {},
@@ -573,7 +577,7 @@ def select(ctx, target, group, field, values, saved, *, allow_decline=True):
         prompt=f"{group['name']}: {ctx.action.display_name} hit {target.display_name}. Choose {field}. "
                + ("You may decline this rider. " if allow_decline else "The target failed its saving throw. ")
                + "This rider is paid once per qualifying hit. CP means Cultivation Points, paid from your Path resource. "
-               + description(group))
+               + description(group.get("options") or []))
     return next((key for key in values if key in picked), None)
 
 
@@ -606,8 +610,8 @@ def failed_save_menu(group: dict, options: dict) -> list | None:
 def failed_choice(ctx: Any, row: dict) -> None:
     from .typed_executor import run_effects
     options = {o['id']: o for o in row['options']}
-    picked = select(ctx, ctx.target, {**row['group'], 'options': row['options']}, 'failed-save effect',
-                    {key: o['label'] for key, o in options.items()}, 'ask', allow_decline=False)
+    picked = select(ctx, ctx.target, row['group'], 'failed-save effect',
+                    {key: f"{o['label']}. {description([o])}" for key, o in options.items()}, 'ask', allow_decline=False)
     if picked is not None:
         run_effects(ctx, options[picked]['effects'])
 
@@ -683,7 +687,7 @@ def apply_selected(ctx: Any, target: Any, kind: str, *, roll_groups=None, _group
             continue
         deferred = failed_save_menu(group, options) if saved['option'] == 'ask' else None
         oid = (next(iter(options)) if deferred is not None else select(ctx, target, group, "effect",
-                {k: o['label'] for k, o in options.items()}, saved["option"]))
+                {k: f"{o['label']}. {description([o])}" for k, o in options.items()}, saved["option"]))
         if oid is None:
             continue
         option = options[oid]
@@ -763,6 +767,7 @@ def batch_rows(engine: Any, actor_id: str, sources: list[str]) -> list[dict]:
 
 def presentation(menu: dict | None, engine: Any, out: dict, *, families: set[str] | None = None) -> None:
     """Add modifier rows/selectors to the existing Darkness Options transport."""
+    from .loadout import effect_text
     # Settings select future on-hit behaviour, not the exact legal variant
     # candidate (including its targets, destination and options). Keep each
     # issued action group admitted by the human loadout gate so human and
@@ -827,5 +832,5 @@ def presentation(menu: dict | None, engine: Any, out: dict, *, families: set[str
                                       "all_options": all_options, "allowed_by_effect": allowed})
             entry.setdefault("modifiers", []).append({"name": modifier["name"], "on": bool(saved["on"]), "selectors": selectors,
                 "button_id": f"act:{toggle.source_definition_id}", "candidate_id": choices.get(toggle.source_definition_id),
-                "description": description(modifier),
+                "description": description(modifier["options"]),
                 "cost": " or ".join(price(p) for p in payment_choices(modifier).values())})

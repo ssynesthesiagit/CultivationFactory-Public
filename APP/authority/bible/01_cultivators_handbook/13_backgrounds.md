@@ -79,7 +79,7 @@ Every cultivator chooses **one Background** representing their mortal life befor
 
 ### 12. Temple Initiate *(Modest ×1)*
 - **Abilities:** WIS, INT, CHA | **Skills:** Religion, Insight | **Tools/Languages:** Calligrapher's Supplies, Classical or 1 sacred language
-- **Aspect & Talent (choose 1):** Talismans (*Warding Talisman*) · Protection (*Protected Health*) · Radiance (*Consecrated Lantern*) · Spirit Companions (*Minor Spirit Agreements*)
+- **Aspect & Talent (choose 1):** Talismans (*Warding Talisman*) · Protection (*Ward*) · Radiance (*Consecrated Lantern*) · Spirit Companions (*Minor Spirit Agreements*)
 - **Equipment:** Simple robes, prayer beads, Calligrapher's Supplies, incense, temple token, ritual text, ward charm
 - **Suggested Origins:** Shrine Child, Sincere Offering, Scripture Memory, Breath Before Thought
 

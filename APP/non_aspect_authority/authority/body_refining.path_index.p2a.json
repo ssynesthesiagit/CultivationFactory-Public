@@ -323,6 +323,29 @@
           "source_line_end": 51
         }
       ],
+      "components": [
+        {
+          "title": "Rooted Frame",
+          "slug": "rooted_frame",
+          "heading_level": 3,
+          "source_line": 213,
+          "canonical_id": "tianxia.path.body_refining.feature.tempered_response.component.rooted_frame"
+        },
+        {
+          "title": "Flowing Frame",
+          "slug": "flowing_frame",
+          "heading_level": 3,
+          "source_line": 217,
+          "canonical_id": "tianxia.path.body_refining.feature.tempered_response.component.flowing_frame"
+        },
+        {
+          "title": "Enduring Frame",
+          "slug": "enduring_frame",
+          "heading_level": 3,
+          "source_line": 221,
+          "canonical_id": "tianxia.path.body_refining.feature.tempered_response.component.enduring_frame"
+        }
+      ],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -344,6 +367,7 @@
           "source_line_end": 54
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -365,6 +389,7 @@
           "source_line_end": 57
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -386,6 +411,7 @@
           "source_line_end": 61
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -405,6 +431,15 @@
           "source_heading": "CL 2 — Stamina Guard",
           "source_line_start": 63,
           "source_line_end": 67
+        }
+      ],
+      "components": [
+        {
+          "title": "Damage Procedure",
+          "slug": "damage_procedure",
+          "heading_level": 3,
+          "source_line": 286,
+          "canonical_id": "tianxia.path.body_refining.feature.stamina_guard.component.damage_procedure"
         }
       ],
       "shared_rule_id": null,
@@ -428,6 +463,7 @@
           "source_line_end": 70
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -453,6 +489,7 @@
           "source_line_end": 41
         }
       ],
+      "components": [],
       "shared_rule_id": "tianxia.shared.advancement.ability_score_improvement_or_cultivation_insight",
       "authority_resolution": {
         "status": "authority_overlay_applied",
@@ -482,6 +519,7 @@
           "source_line_end": 73
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -503,6 +541,7 @@
           "source_line_end": 79
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -524,6 +563,7 @@
           "source_line_end": 82
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -548,6 +588,7 @@
           "source_line_end": 70
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -569,6 +610,7 @@
           "source_line_end": 87
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -590,6 +632,7 @@
           "source_line_end": 91
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -609,6 +652,48 @@
           "source_heading": "CL 10 — Core Tempering Expression",
           "source_line_start": 93,
           "source_line_end": 101
+        }
+      ],
+      "components": [
+        {
+          "title": "Golden Bell Circulation",
+          "slug": "golden_bell_circulation",
+          "heading_level": 3,
+          "source_line": 409,
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.golden_bell_circulation"
+        },
+        {
+          "slug": "perfected_golden_bell",
+          "heading_level": 4,
+          "source_line": 423,
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.perfected_golden_bell"
+        },
+        {
+          "title": "Blood-Furnace Circulation",
+          "slug": "blood_furnace_circulation",
+          "heading_level": 3,
+          "source_line": 433,
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.blood_furnace_circulation"
+        },
+        {
+          "slug": "perfected_blood_furnace",
+          "heading_level": 4,
+          "source_line": 441,
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.perfected_blood_furnace"
+        },
+        {
+          "title": "Mountain-Rending Pulse",
+          "slug": "mountain_rending_pulse",
+          "heading_level": 3,
+          "source_line": 447,
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.mountain_rending_pulse"
+        },
+        {
+          "title": "Perfected Mountain-Rending Pulse - CL17",
+          "slug": "perfected_mountain_rending_pulse",
+          "heading_level": 4,
+          "source_line": 460,
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.perfected_mountain_rending_pulse"
         }
       ],
       "shared_rule_id": null,
@@ -638,6 +723,7 @@
           "source_line_end": 73
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -659,6 +745,7 @@
           "source_line_end": 104
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -680,6 +767,7 @@
           "source_line_end": 108
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -701,6 +789,7 @@
           "source_line_end": 113
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -722,6 +811,7 @@
           "source_line_end": 113
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -741,6 +831,49 @@
           "source_heading": "CL 20 — Immortal Body",
           "source_line_start": 115,
           "source_line_end": 121
+        }
+      ],
+      "components": [
+        {
+          "title": "Immortal Regeneration",
+          "slug": "immortal_regeneration",
+          "heading_level": 3,
+          "source_line": 537,
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.immortal_regeneration"
+        },
+        {
+          "title": "Body Recalls Life",
+          "slug": "body_recalls_life",
+          "heading_level": 3,
+          "source_line": 541,
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.body_recalls_life"
+        },
+        {
+          "title": "Immortal Reconstruction",
+          "slug": "immortal_reconstruction",
+          "heading_level": 3,
+          "source_line": 554,
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.immortal_reconstruction"
+        },
+        {
+          "title": "Transcended Mortal Needs",
+          "slug": "transcended_mortal_needs",
+          "heading_level": 3,
+          "source_line": 562,
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.transcended_mortal_needs"
+        },
+        {
+          "slug": "complete_defensive_tempering",
+          "heading_level": 3,
+          "source_line": 570,
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.complete_defensive_tempering"
+        },
+        {
+          "title": "Second Core Tempering Expression",
+          "slug": "second_core_tempering_expression",
+          "heading_level": 3,
+          "source_line": 574,
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.second_core_tempering_expression"
         }
       ],
       "shared_rule_id": null,
@@ -764,6 +897,7 @@
           "source_line_end": 101
         }
       ],
+      "components": [],
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
@@ -771,7 +905,8 @@
   ],
   "counts": {
     "progression_levels": 20,
-    "unique_feature_records": 21
+    "unique_feature_records": 21,
+    "feature_components": 16
   },
   "authority_notes": [
     "The player Path chapter is the controlling source for the Path chassis and features.",

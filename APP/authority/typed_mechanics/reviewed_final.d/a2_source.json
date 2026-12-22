@@ -21,6 +21,22 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:98"
     },
     {
+     "type": "heaven_sealing_teleport_save",
+     "applies_to": "creatures_in_area",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": "teleport_fails",
+     "once_per_turn": true,
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:98"
+    },
+    {
      "type": "ends_if_incapacitated",
      "applies_to": "self",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:98"
@@ -58,8 +74,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "143567f4c676d83249371165bdc850df1fc7f5311e66f8592235b912621860af",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "143567f4c676d83249371165bdc850df1fc7f5311e66f8592235b912621860af"
   }
  }
 }

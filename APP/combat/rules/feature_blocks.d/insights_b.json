@@ -15,33 +15,15 @@
       ],
       "text_sha256": "a04854d205a0ea99b9f42eb6332c4a63d88254a8b230291dc87d0f2ad3e569fd"
     },
+    "insight.legacy-iron-bones": {
+      "block": "insights_five",
+      "text_sha256": "42aad8e33bc0d9b1245e41cea34595c53f8777c9598864831819e65a087db228",
+      "outcome": "Resistance to Bludgeoning damage; when another source also gives you Bludgeoning Resistance, each time you take Bludgeoning damage reduce it by your Proficiency Bonus"
+    },
     "insight.lava-walking-immortal": {
       "block": "defense",
-      "defenses": [
-        {
-          "kind": "resistance",
-          "damage_types": [
-            "FIRE"
-          ]
-        }
-      ],
-      "also": [
-        {
-          "block": "motion",
-          "rules": [
-            {
-              "kind": "terrain_immunity",
-              "names": [
-                "molten terrain"
-              ],
-              "owner": "source",
-              "parts": [
-                "damage"
-              ]
-            }
-          ]
-        }
-      ],
+      "defenses": [{"kind": "resistance", "damage_types": ["FIRE"]}],
+      "also": [{"block": "motion", "rules": [{"kind": "terrain_immunity", "names": ["molten terrain"], "owner": "source", "parts": ["damage"]}]}],
       "text_sha256": "26c0f4b6c15fd1bd5d26a85ac434265a6a0b49f2de10b6465c11ce6ba04bdc0b"
     },
     "insight.legacy-soul-ward": {
@@ -55,6 +37,11 @@
         }
       ],
       "text_sha256": "d7111d345183c1587fac3ba4b6866ec5211e52c8ff3ded668c28cdb9a17caaf7"
+    },
+    "insight.lightning-scarred-meridians": {
+      "block": "insights_five",
+      "text_sha256": "b0769b718c02159d5629a6b0ce6f0948a4aff247974207f48df1ae9445424941",
+      "outcome": "Resistance to Lightning damage; once per round regain 1 Qi after hostile Lightning damage, or, when another source also gives you Lightning Resistance, reduce the first Lightning damage you take each round by your Proficiency Bonus instead"
     },
     "insight.legacy-tempered-organs": {
       "block": "defense",

@@ -325,6 +325,13 @@ class NonAspectAuthorityService:
             pointer = method.get("foundation_compatibility_authority", {}).get("exact_named_override_registry")
             if pointer != "AUTHORITY/Exact_Named_Method_Foundation_Overrides_v0_6.json":
                 raise FoundryError("NS1R_METHOD_AUTHORITY_POINTER_STALE", "A Method declares a stale exact-override authority pointer.", details={"method_id": method["method_id"], "pointer": pointer}, status_code=500)
+        expected_repairs = {
+            "mud_lotus_dantian_v0_2A": ["Clean-Water Lotus Bath", "Root-and-Silt Circulation", "Humble Bloom Service"],
+            "glass_heart_meridian_v0_2A": ["Warm Mirror-Meridian Treatment", "Trusted Witness Truth Rite", "Break the False Image"],
+        }
+        for foundation_id, expected in expected_repairs.items():
+            if self.foundations[foundation_id]["repair_practice_names"] != expected:
+                raise FoundryError("NS1R_REPAIR_NORMALIZATION_MISMATCH", "A required Foundation repair practice set is not normalized.", details={"foundation_id": foundation_id}, status_code=500)
 
     def _build_background_route_authority(self) -> dict[str, dict[str, Any]]:
         from canonical_catalog.service import CanonicalCatalogAuthorityService
@@ -1621,7 +1628,7 @@ class NonAspectAuthorityService:
                 "schema": "TianxiaFactory.AcquisitionProvenance.v1",
                 "canonical_content_id": selection_id,
                 "content_type": "Spirit Tradition" if choice.get("option_type") == "tradition" else f"{choice.get('owning_path_name') or 'Path'} Subpath",
-                "access_category": access.get("canonical_category") or access["tier"].capitalize(),
+                "access_category": access.get("canonical_category") or access.get("printed_category") or "Open",
                 "source": "initial-character-creation",
                 "recorded": True,
             }
@@ -3839,7 +3846,7 @@ class NonAspectAuthorityService:
             "schema": "TianxiaFactory.AcquisitionProvenance.v1",
             "canonical_content_id": selection_id,
             "content_type": "Spirit Tradition" if choice.get("option_type") == "tradition" else f"{choice.get('owning_path_name') or 'Path'} Subpath",
-            "access_category": access.get("canonical_category") or access["tier"].capitalize(),
+            "access_category": access.get("canonical_category") or access.get("printed_category") or "Open",
             "source": "post-creation-authority-selection",
             "recorded": True,
         }
@@ -3929,7 +3936,7 @@ class NonAspectAuthorityService:
             interface = self._matched_evidence_tag(result, "matched_repair_interface")
             foundation = self.foundations[foundation_id]
             interface_row = next((row for row in foundation["compatibility_traits"].get("repair_interfaces", []) if row.get("tag") == interface), None)
-            accepted_practices = {re.sub(r"^Repair(?: Practice)?(?: —|:) ", "", name) for name in (interface_row or {}).get("repair_practices", [])}
+            accepted_practices = {name.removeprefix("Repair Practice — ") for name in (interface_row or {}).get("repair_practices", [])}
             valid = any(row.get("authority_type") == "repair_completion" and row.get("method_id") == method_id and row.get("foundation_id") == foundation_id and row.get("repair_interface") == interface and row.get("repair_practice_name") in accepted_practices and row.get("source_record_id") for row in records)
             if not valid:
                 blockers.append({"code": "SPECIFIC_REPAIR_COMPLETION_REQUIRED", "method_id": method_id, "foundation_id": foundation_id, "repair_interface": interface, "accepted_repair_practices": sorted(accepted_practices)})

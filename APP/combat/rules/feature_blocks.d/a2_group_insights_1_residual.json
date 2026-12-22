@@ -1,5 +1,11 @@
 {
  "features": {
+  "insight.brutal-momentum": {
+   "block": "brutal_momentum",
+   "kind": "brutal_momentum",
+   "text_sha256": "65d150e196cf242114f573e1fc59e3a7c11d113960de91d0c0ca26e54e59a903",
+   "outcome": "Brutal Momentum: once per turn after your qualifying completed event, move up to 10 feet without provoking Opportunity Attacks, using a legal destination and route."
+  },
   "insight.alchemical-constitution": {
    "block": "defense",
    "text_sha256": "b5a9ce9e4860c56e57ee6d6a3dc23b3503512dd48160b12597028608ff6c9682",
@@ -18,6 +24,30 @@
      ]
     }
    ]
+  },
+  "insight.borrowed-golden-form": {
+   "block": "borrowed_golden_form",
+   "kind": "borrowed_golden_form",
+   "text_sha256": "c40575e1825a4e5ab62ad2deaec60a3806de26bbc46818f509570432cf9f5a7c",
+   "outcome": "Borrowed Golden Form: a Bonus Action that costs 4 Qi, once per scene, lets you choose one Golden Core Form you do not possess and gain its unperfected benefits until the scene ends."
+  },
+  "insight.bone-general": {
+   "block": "bone_general",
+   "kind": "bone_general",
+   "text_sha256": "124cccbc3234721d87f70e107919d0b035f4ada8fc46ed0af5c26884c64e8e73",
+   "outcome": "Bone General: your Death Control Limit is 1 higher for Corpse Servants and Lesser Corpse Servants only, and one commanded Death servant may move up to 10 feet before taking its action when you command Death servants."
+  },
+  "insight.battle-musician": {
+   "block": "battle_musician",
+   "kind": "battle_musician",
+   "text_sha256": "2712bfcce5c8637292c901b7e1084dd64c4f48aaca295811c5bb7ca8d50e92cc",
+   "outcome": "Battle Musician: Constitution is your Music key ability for Cadence talents; you may spend Stamina instead of Cultivation Points for Music talents performed entirely through voice, breath, heartbeat, footwork, weapon impact, body percussion or movement; and Opening Phrase is free once per turn after you take the Attack action while Keeping the Measure."
+  },
+  "insight.body-as-center": {
+   "block": "body_as_center",
+   "kind": "body_as_center",
+   "text_sha256": "cdb2445034963966ac5df9d0e07dc04e9259b43d61668c46f818f837c083b893",
+   "outcome": "Body as Center: when you use Gravitic Pull, Gravity Well, Crushing Field or Flight Suppression, you may center the effect on your body, reducing the Stamina actually paid by 1 (minimum 1); the area moves with you only until the start of your next turn, then remains at its current location for the rest of its duration."
   }
  }
 }

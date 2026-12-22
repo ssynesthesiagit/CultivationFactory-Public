@@ -28,7 +28,7 @@
       },
       "target": null,
       "effects": [],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:73",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:72",
       "origin": "reviewed",
       "modifier": {
         "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -53,7 +53,7 @@
             "applies_to": "target",
             "light": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#radiant_overpressure",
             "duration": "until_start_of_next_turn",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:73",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:72",
             "origin": "reviewed"
           },
           {
@@ -64,7 +64,7 @@
             "requires_visible_light": true,
             "light": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#radiant_overpressure",
             "duration": "until_start_of_next_turn",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:73",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:72",
             "origin": "reviewed"
           }
         ]
@@ -133,11 +133,11 @@
                     "distance_ft": 10,
                     "on": "",
                     "duration": "instant",
-                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
+                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:73",
                     "origin": "reviewed"
                   }
                 ],
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:73",
                 "origin": "reviewed"
               }
             ],
@@ -153,16 +153,16 @@
                 "distance_ft": 10,
                 "on": "",
                 "duration": "instant",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
+                "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:73",
                 "origin": "reviewed"
               }
             ],
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:73",
             "origin": "reviewed"
           }
         ]
       },
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:73",
       "origin": "reviewed",
       "automation_coverage": "CORE_WITH_RIDERS"
     },
@@ -214,7 +214,7 @@
             "Grasping Bloom"
           ],
           "cast_only": true,
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:75",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
           "origin": "reviewed"
         },
         {
@@ -248,7 +248,7 @@
                         "radiant",
                         "piercing"
                       ],
-                      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:75",
+                      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
                       "origin": "reviewed"
                     }
                   ]
@@ -270,7 +270,7 @@
                       "type": "temp_hp",
                       "applies_to": "target",
                       "formula": "pb",
-                      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:75",
+                      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
                       "origin": "reviewed"
                     },
                     {
@@ -278,7 +278,7 @@
                       "applies_to": "target",
                       "amount": 5,
                       "duration": "until_start_of_next_turn",
-                      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:75",
+                      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
                       "origin": "reviewed"
                     }
                   ]
@@ -286,11 +286,11 @@
               ]
             }
           ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:75",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
           "origin": "reviewed"
         }
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:75",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
       "origin": "reviewed"
     },
     "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#solar_pursuit": {
@@ -323,7 +323,7 @@
       },
       "target": null,
       "effects": [],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:76",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:75",
       "origin": "reviewed",
       "automation_coverage": "RIDERS_ONLY"
     },
@@ -382,7 +382,7 @@
                     "radiant"
                   ],
                   "duration": "concentration",
-                  "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:77",
+                  "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:76",
                   "origin": "reviewed",
                   "dice": {
                     "bonus_formula": "pb"
@@ -391,7 +391,7 @@
               ]
             }
           ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:77"
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:76"
         }
       ],
       "modifier": {
@@ -415,12 +415,12 @@
               "radiant",
               "force"
             ],
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:77",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:76",
             "origin": "reviewed"
           }
         ]
       },
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:77",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:76",
       "origin": "reviewed",
       "automation_coverage": "CORE_WITH_RIDERS"
     }

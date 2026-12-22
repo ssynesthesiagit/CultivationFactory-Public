@@ -19,7 +19,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "insight.severed-thread-recovery": {
    "text_sha256": "44effca7154d8e97ff21783c6fd7914b7d22b4c4a3856f419fecf93520401cb1",

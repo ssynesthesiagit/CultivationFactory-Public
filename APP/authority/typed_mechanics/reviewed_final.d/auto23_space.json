@@ -190,7 +190,7 @@
    },
    "automation_coverage": "FULL"
   },
-  "tianxia.talent.space.void_between_worlds#cast_beyond_the_threshold": {
+  "tianxia.talent.space.void_between_worlds": {
    "range": {
     "kind": "feet",
     "feet": 60
@@ -201,7 +201,7 @@
     "requirement": null,
     "source": "reviewed_final"
    },
-   "text_sha256": "8a4039c4bc7e703d685e483a90815e6cb1531aa1e4a0a9cb95da4b4d1628da3a",
+   "text_sha256": "e563caeef0eaa37848b54c16fac2fed90cd141f91ba3739bd9dfc89338d2fe87",
    "effects": [
     {
      "type": "save",
@@ -224,7 +224,7 @@
           "psychic"
          ],
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:124",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:119",
          "origin": "reviewed"
         },
         {
@@ -233,11 +233,11 @@
          "applies_to": "target",
          "duration": "minutes",
          "amount": 1,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:124",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:119",
          "origin": "reviewed"
         }
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:124"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:119"
       }
      ],
      "on_success": [
@@ -252,7 +252,7 @@
         "psychic"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:124",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:119",
        "origin": "reviewed"
       },
       {
@@ -260,7 +260,7 @@
        "condition": "cannot_teleport",
        "applies_to": "target",
        "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:124",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:119",
        "origin": "reviewed"
       }
      ],
@@ -281,8 +281,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.space.short_swap_action_30_ft_1_cp_bonus_action_for_2_cp_at_cl_10": {
    "text_sha256": "f879d7f0fa6110a0f40685b4ea1c74d6df75c61da7556e1ed573ee5cefdc2781",
@@ -590,8 +589,7 @@
     "concentration": false,
     "kind": "special",
     "text": "Until the end of your current turn."
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   }
   }
  }
 }
