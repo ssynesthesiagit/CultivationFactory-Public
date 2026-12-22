@@ -292,7 +292,7 @@
     "modifies": "Darkness",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "The first time on a turn that a creature attempts to enter, leave, or move through the area"
+    "trigger": "Foes entering or starting turn inside; First movement in/through the zone"
    },
    "cost": [],
    "duration": {
@@ -389,7 +389,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "A creature that enters the area for the first time on a turn or starts its turn inside"
+    "trigger": "Foes entering or starting turn inside"
    },
    "cost": [],
    "duration": {
@@ -679,7 +679,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "whenever you use your Action to succeed on Dirty Trick or Steal"
+    "trigger": "While holding Focus, succeeding on Dirty Trick or Steal"
    },
    "cost": [],
    "duration": {
@@ -698,7 +698,7 @@
     "modifies": "Ruin Channel",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Ruin Channel on an unarmed strike"
+    "trigger": "Internal Ruin Channel"
    },
    "cost": [],
    "duration": {
@@ -736,7 +736,7 @@
     "modifies": "Black Trace",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When Black Trace hits an object, construct, armor, shield, barrier, or temporary qi structure"
+    "trigger": "against objects, armor, shields, Barriers, and Constructs"
    },
    "cost": [],
    "duration": {
@@ -773,7 +773,7 @@
     "modifies": "Ruin Channel",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit a creature using a shield, armor, parrying weapon, warding bracer, or comparable defensive implement with a Ruin Channel attack"
+    "trigger": "on Ruin Channel hit"
    },
    "cost": [],
    "duration": {
@@ -1504,13 +1504,9 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "After you hit a hostile creature within 5 feet with an unarmed strike, natural weapon, melee weapon, Body Refining technique, Iron Fist method, Brute method, Athletics method, or other body-bound Saint-Body expression."
+    "trigger": "after you hit with a qualifying close-range or body-bound Saint-Body expression"
    },
-   "range": {
-    "feet": null,
-    "kind": "special",
-    "text": "Melee / 5 ft"
-   },
+   "range": null,
    "cost": [
     [
      {
@@ -1525,9 +1521,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "One hostile creature you hit"
-   }
+   "target": null
   },
   "tianxia.talent.disease.court_of_the_crawling_fever_disease_domain": {
    "text_sha256": "6b65fe640d0df863ce928aa38e00f2fc15024ab6bed61dc71c99a574d538b901",

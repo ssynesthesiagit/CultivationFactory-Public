@@ -281,7 +281,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "the attack is made with a melee weapon wielded in two hands or with an Unarmed Strike made while both feet are grounded",
+    "precondition": "with two-handed weapons or grounded Unarmed Strikes",
     "effects": [
      {
       "type": "damage_modifier",
@@ -3062,9 +3062,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a creature Challenged by you is reduced to 0 HP",
+    "trigger": "Dropping a Challenged meaningful threat to 0 HP",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "any_drop_to_zero"
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -3110,7 +3113,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a creature Challenged by you willingly attempts to move farther away from you",
+    "trigger": "A Challenged foe trying to willingly move or teleport farther away from you",
     "requirement": null,
     "source": "model_v2"
    },
@@ -3410,7 +3413,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you reduce an eligible creature to 0 HP with a melee or thrown weapon attack",
+    "trigger": "Dropping a meaningful enemy (CR ≥ ½ CL, or any real combatant) to 0 HP",
     "requirement": null,
     "source": "model_v2"
    },
@@ -3573,7 +3576,7 @@
    },
    "activation": {
     "economy": "bonus_action",
-    "trigger": "When you reduce an eligible creature to 0 HP with a melee or thrown weapon attack",
+    "trigger": "Dropping a meaningful enemy (CR ≥ ½ CL, or any real combatant) to 0 HP",
     "requirement": null,
     "source": "model_v2"
    },

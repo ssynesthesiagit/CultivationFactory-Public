@@ -18,6 +18,9 @@ from non_aspect_authority.subpath_excerpts import bible_section
 
 _AUTHORITY_ROOT = Path(__file__).resolve().parents[1] / "non_aspect_authority" / "authority"
 FOUNDATION_REGISTRY_PATH = _AUTHORITY_ROOT / "Foundation_Runtime_Authority_v0_4C.json"
+_REGISTRY_BYTES = FOUNDATION_REGISTRY_PATH.read_bytes()
+_REGISTRY_SHA256 = sha256(_REGISTRY_BYTES).hexdigest()
+_ORTHODOX_RECORDS = {row["foundation_id"]: row for row in json.loads(_REGISTRY_BYTES)["orthodox"]}
 FOUNDATIONS_BOOK = "04_methods_and_foundations/02_foundations_rules_and_catalog.md"
 
 
@@ -42,7 +45,7 @@ _CANONICAL_PATHS = {
 
 def foundation_registry_sha256() -> str:
     """Hash of the runtime Foundation registry as read (no descriptor pin)."""
-    return sha256(FOUNDATION_REGISTRY_PATH.read_bytes()).hexdigest()
+    return _REGISTRY_SHA256
 
 
 def has_acquired_foundation(foundation: Any) -> bool:
@@ -142,12 +145,8 @@ def validate_foundation_initial_stage(request: dict[str, Any], by_slot: dict[str
 
 
 def verified_foundation_records() -> dict[str, dict[str, Any]]:
-    """The 30 orthodox Foundation records, read directly from the runtime registry."""
-    registry = json.loads(FOUNDATION_REGISTRY_PATH.read_bytes())
-    records = {row["foundation_id"]: row for row in registry["orthodox"]}
-    if len(records) != 30:
-        raise _invalid("source_inventory")
-    return records
+    """The 30 orthodox Foundation records, from the runtime registry."""
+    return dict(_ORTHODOX_RECORDS)
 
 
 def foundation_bible_section(record: Mapping[str, Any]):

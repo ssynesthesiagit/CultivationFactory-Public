@@ -11,6 +11,7 @@ saved fight replays it; during the creature's own turn the movement it has left 
 from __future__ import annotations
 
 from typing import Any
+from .weapon_delivery import delivery_kind, weapon_identity
 
 PREFIX = "condition:typed."
 DROPPED = PREFIX + "dropped_item"
@@ -804,9 +805,7 @@ def free_hands(engine: Any, actor: Any, *, occupied: dict[str, tuple[str, ...]] 
 
 def weapon_requirement(engine: Any, action: Any, *, effect: dict[str, Any] | None = None) -> tuple[str, int] | None:
     """Resolve variants, weapon-delivered talents and opportunity copies, including legacy metadata."""
-    from .weapon_delivery import weapon_identity
     typed = (action.parameters or {}).get("typed") or {}
-    from .weapon_delivery import delivery_kind
     weapon_packet = effect is not None and delivery_kind(typed, effect, action.parameters) == 'weapon'
     if not weapon_packet and (typed.get('source') == 'unarmed_strike' or typed.get('unarmed_option')):
         return None  # Unarmed attacks/options do not need the maneuver's original ranged weapon held.

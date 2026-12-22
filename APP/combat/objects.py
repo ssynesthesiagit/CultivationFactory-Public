@@ -62,6 +62,7 @@ from factory_authoring.typed_mechanics import dice_for_cl
 from .gate2_runtime_models import Position, ZoneState
 from .read_queries import invariant_memo
 from .object_geometry import target_cells
+from .footprints import ActorFootprintDefinition
 
 
 BLOCK = "object_damage"
@@ -80,7 +81,6 @@ def rectangular_footprint(obj: Any, *, grid: Any = None) -> Any:
     the rectangle to the battlefield. Never infers dimensions from kind or size: no explicit
     ``width_cells``/``length_cells`` returns ``None`` and the caller keeps its own default.
     """
-    from .footprints import ActorFootprintDefinition
 
     component = obj.component or {}
     if "width_cells" not in component and "length_cells" not in component:

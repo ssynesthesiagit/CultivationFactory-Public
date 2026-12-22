@@ -33,6 +33,7 @@ from typing import Any
 from . import armour
 from . import light_sources
 from . import senses as _senses
+from .read_queries import file_snapshot_scope
 from .ability_scores import ABILITIES, ability_modifiers, base_scores
 from .sheet_fields import (
     armor_class_basis, decode as _json, initiative_ability, maximum_hp, overall_cl, published_total,
@@ -2266,6 +2267,7 @@ def prepare_fight_equipment(owner_sheet: dict[str, Any], *, actor_id: str,
     return FightEquipment(actor_key, kit, owner_items, attuning, weapons)
 
 
+@file_snapshot_scope()  # one compile reads each rules file once
 def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_authority: dict[str, Any] | None = None,
                       owner_items: list[dict[str, Any]] | None = None, powering: dict[str, str] | None = None,
                       reaction_plan: dict[str, Any] | None = None, reaction_hold: str | None = None,
@@ -3677,6 +3679,9 @@ def _deliver_with_weapons(actions: list[ActionDefinition], weapon_kinds: list[di
         thrown = delivery.get("kind") in ("thrown", "ranged")
         fitting = [by_id.get(f"{weapon['action_id']}#thrown") if thrown and weapon["melee"] and f"{weapon['action_id']}#thrown" in by_id
                    else by_id[weapon["action_id"]] for weapon in weapon_kinds if weapon["action_id"] in by_id and _fits(weapon, delivery)]
+        natural = _natural_strike(actions) if delivery.get("unarmed") else None
+        if natural is not None:  # "a tempered weapon, unarmed strike, or glass edge" (Faultline Strike)
+            fitting.append(natural)
         if not fitting and typed.get("unarmed_fallback"):
             fallback = typed["unarmed_fallback"]
             effects = [{**effect, "attack_kind": "unarmed", "on_hit": [{"type": "damage", "weapon_damage": True}, *(effect.get("on_hit") or [])]}
@@ -3712,7 +3717,7 @@ def _deliver_with_weapons(actions: list[ActionDefinition], weapon_kinds: list[di
                 weapon_hits = [hit for hit in weapon_hits if not (isinstance(hit, dict) and hit.get("type") == "damage" and hit.get("weapon_damage"))]
             if special:
                 own = [{**hit, "first_hit_only": True} for hit in own]
-            effects.append({**effect, "attack_kind": "weapon", "count": int(base_attack.get("count") or 1) if special else int(effect.get("count") or 1),
+            effects.append({**effect, "attack_kind": "unarmed" if base is natural else "weapon", "count": int(base_attack.get("count") or 1) if special else int(effect.get("count") or 1),
                             "on_hit": [*copy.deepcopy(weapon_hits), *own],
                             **({"on_miss": copy.deepcopy(base_attack["on_miss"])} if base_attack.get("on_miss") else {})})
         new_typed = {**typed, "effects": effects, "weapon": copy.deepcopy(base_typed["weapon"]),
@@ -3735,15 +3740,20 @@ def _deliver_with_weapons(actions: list[ActionDefinition], weapon_kinds: list[di
     return out
 
 
+def _natural_strike(actions: list[ActionDefinition]) -> ActionDefinition | None:
+    """The fighter's own unarmed or natural attack, without a modifier's variants."""
+    return next((row for row in actions if ".natural." in row.source_definition_id
+                 and (row.parameters.get("typed") or {}).get("weapon")
+                 and not (row.parameters["typed"].get("modifier") or row.parameters["typed"].get("variant_of"))), None)
+
+
 def _bind_unarmed_strikes(actions: list[ActionDefinition]) -> list[ActionDefinition]:
     """Explicitly reviewed special Unarmed Strikes use the fighter's own natural attack.
 
     The ordinary weapon-delivery pass cannot select a natural attack. Reuse its compiled
     dice and attack bonus, including Iron Fist's level and occupied-hand rules.
     """
-    natural = next((row for row in actions if ".natural." in row.source_definition_id
-                    and (row.parameters.get("typed") or {}).get("weapon")
-                    and not (row.parameters["typed"].get("modifier") or row.parameters["typed"].get("variant_of"))), None)
+    natural = _natural_strike(actions)
     if natural is None:
         return actions
     base = natural.parameters["typed"]

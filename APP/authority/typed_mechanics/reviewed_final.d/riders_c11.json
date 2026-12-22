@@ -322,7 +322,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When making a Snipe Shot through an Aimed Line",
+    "trigger": "on Aimed Line",
     "requirement": null,
     "source": "model_v2"
    },
@@ -347,15 +347,13 @@
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
-    "targets": [
-     "Snipe Shot"
-    ],
-    "scope": "named",
+    "targets": [],
+    "scope": "any_attack",
     "when": "use",
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "through an Aimed Line",
+    "precondition": "on Aimed Line",
     "extra_cp": 2,
     "martial_focus": true,
     "effects": []
@@ -377,7 +375,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you damage an object, construct, barrier, or structure with Sound damage",
+    "trigger": "Damaging an object, Construct, Barrier, or structure",
     "requirement": null,
     "source": "model_v2"
    },
@@ -1622,7 +1620,7 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature you can see within 60 feet would die, have its corpse destroyed, or have its departing trace scattered.",
+    "trigger": "When a creature within 60 feet would die",
     "requirement": null,
     "source": "reviewed"
    },
@@ -1669,7 +1667,7 @@
    },
    "activation": {
     "economy": "no_action",
-    "trigger": "when a marked subject you can perceive performs a triggering act",
+    "trigger": "When a marked subject acts",
     "requirement": null,
     "source": "model_v2"
    },
@@ -1722,7 +1720,7 @@
    },
    "area": null,
    "target": {
-    "text": "One creature, object, location, or Active Qi Pattern"
+    "text": "One creature, object, or Active Qi Pattern"
    },
    "duration": {
     "kind": "instant",

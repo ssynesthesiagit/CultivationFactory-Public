@@ -7,6 +7,7 @@ effective_size.cells all see the same actual size. No active growth is inert.
 """
 from functools import lru_cache
 from .footprints import ActorFootprintDefinition
+from .source_compilation import size_steps
 
 CATEGORIES = ('Tiny', 'Small', 'Medium', 'Large', 'Huge', 'Gargantuan')
 WIDTHS = (1, 1, 1, 2, 3, 4)
@@ -203,7 +204,6 @@ def steps(engine, actor, role, purposes):
     if actor is None:
         return 0
     plain, extra = 0, 0
-    from .source_compilation import size_steps
 
     for answer in (size_steps(engine, actor, role, frozenset(purposes)),
                    functional_size(engine, actor, role, frozenset(purposes))):

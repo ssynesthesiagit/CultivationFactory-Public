@@ -42,7 +42,7 @@
    },
    "area": null,
    "target": {
-    "text": "One unattended ordinary mineral object or one 5-foot section of mineral surface"
+    "text": "A stone/metal door, coffin-stone, mineral chest, or 5-ft mineral surface"
    },
    "duration": {
     "kind": "minutes",
@@ -78,7 +78,7 @@
    },
    "area": null,
    "target": {
-    "text": "One unattended ordinary mineral object or one 5-foot section of mineral surface"
+    "text": "A stone gate, coffin-stone, or 5-ft mineral threshold"
    },
    "duration": {
     "kind": "minutes",

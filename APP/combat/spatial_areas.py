@@ -4,6 +4,8 @@ from itertools import product
 
 from .gate2_runtime_models import Position
 from .space import point, position
+from .read_queries import memo
+from .volume_queries import positions
 
 
 def reaches(engine, vertex, aim, destination, area):
@@ -60,7 +62,6 @@ def actor_in_area(engine, actor, vertex, aim, area, *, at=None):
     recycling. Recipient filters are applied by the caller, not by reaches.
     The pure-query contract forbids spec mutations during the frame.
     """
-    from .read_queries import memo
     from .area_projection import geometry_key
     geometry = memo(engine, ('area_signature', id(area)), lambda: (area, geometry_key(area)))[1]
     key = ('area_member', id(actor), point(actor.position), geometry, point(vertex), point(aim),
@@ -76,11 +77,9 @@ def actor_positions(engine, actor, *, at=None):
     origins stay separate; outside a read frame every call computes afresh.
     No Position or footprint is retained in saved state.
     """
-    from .read_queries import memo
     memo(engine, ('volume_actor', id(actor)), lambda: actor)
     key = ('volume_positions', id(actor), point(actor.position),
            point(at) if at is not None else None)
-    from .volume_queries import positions
     return memo(engine, key, lambda: positions(engine._actor_volume(actor, at), position))
 
 
@@ -276,7 +275,6 @@ def difficult_at(engine, actor, destination):
     read_queries.memo and by actor object, actual origin and destination here.
     Outside a read query (including execution), always compute afresh.
     """
-    from .read_queries import memo
     return memo(engine, ('area_difficult', id(actor), point(actor.position), point(destination)),
                 lambda: (actor, _difficult_at(engine, actor, destination)))[1]
 

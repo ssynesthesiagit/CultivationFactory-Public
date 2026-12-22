@@ -9,7 +9,7 @@
     "economy": "no_action",
     "requirement": null,
     "source": "split",
-    "trigger": "When the marked subject makes an attack roll",
+    "trigger": "When a marked subject acts",
     "trigger_events": [
      {
       "includes_self": false,
@@ -40,7 +40,7 @@
     "kind": "instant"
    },
    "free": true,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.yang.furnace_backlash_1_cp_on_overheat_force": {
    "text_sha256": "0d8ed37eed8e94a87afcd55fed2ce95e93f92ac955cbe812db2f1501bb9bb50b",

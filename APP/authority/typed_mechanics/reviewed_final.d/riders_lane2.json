@@ -74,7 +74,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When your Unarmed Strike deals damage to a creature within 5 feet",
+    "trigger": "On a melee Unarmed Strike hit",
     "requirement": null,
     "source": "model_v2"
    },
@@ -279,9 +279,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "Once per turn when you hit a creature you are Grappling or body-clinching with an Unarmed Strike",
+    "trigger": "Once per turn when hitting a Grappled/clinched foe",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -361,7 +364,7 @@
       "label": "Extra Bludgeoning"
      }
     ],
-    "precondition": "a creature you are Grappling or body-clinching",
+    "precondition": "a Grappled/clinched foe",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
@@ -551,7 +554,7 @@
     "group": "",
     "limit": "none",
     "optional": true,
-    "precondition": "fall at least 10 feet, jump down, or descend from a higher space",
+    "precondition": "fall, leap, or descend at least 10 feet",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
@@ -562,7 +565,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you fall at least 10 feet, jump down, or descend from a higher space and hit a creature with an Unarmed Strike before the end of the turn",
+    "trigger": "When you fall, leap, or descend at least 10 feet and hit with an Unarmed Strike that turn",
     "requirement": null,
     "source": "model_v2"
    },
@@ -1106,7 +1109,7 @@
    ],
    "activation": {
     "economy": "no_action",
-    "trigger": "When the marked subject becomes Hidden or Invisible",
+    "trigger": "When the foe tries to Hide, turn Invisible, or slip into shadow",
     "requirement": null,
     "source": "split"
    },
@@ -1142,7 +1145,7 @@
    ],
    "activation": {
     "economy": "no_action",
-    "trigger": "When the marked subject uses a technique",
+    "trigger": "When the marked foe spends CP, uses a spell slot, activates a limited-use feature, or uses a named cultivation technique",
     "requirement": null,
     "source": "split"
    },
@@ -1278,9 +1281,12 @@
    ],
    "activation": {
     "economy": "no_action",
-    "trigger": "When a creature bearing your Overkindled Mark makes an attack roll against you",
+    "trigger": "After the foe attacks, deals damage, or forces a save",
     "requirement": null,
-    "source": "split"
+    "source": "split",
+    "trigger_reading": {
+     "kind": "attacked"
+    }
    },
    "range": {
     "kind": "self"

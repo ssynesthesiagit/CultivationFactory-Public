@@ -375,7 +375,10 @@
    "activation": {
     "economy": "reaction",
     "source": "printed_action_type",
-    "trigger": "When you take damage from a trap, collapse, falling stone, burst crystal, mining hazard, or source-stone discharge while touching a mineral surface"
+    "trigger": "damage from traps, cave-ins, falling rock, or source-stone discharges",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
    },
    "range": null,
    "area": null,

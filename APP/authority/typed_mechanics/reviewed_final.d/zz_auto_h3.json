@@ -493,10 +493,31 @@
   },
   "tianxia.talent.death.orthodox_rites_utility#quiet_burial": {
    "text_sha256": "969f14f184d8239290fdc4cb8686dfa64ff45b1eee202e9490a0b79ace695678",
-   "effects": [],
-   "options": [],
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "radiant",
+      "necrotic"
+     ],
+     "dice": {
+      "count": 2,
+      "sides": 8
+     },
+     "formula": "key_ability_modifier"
+    }
+   ],
    "target": {
-    "text": "One dying creature within reach"
+    "text": "an undead/ghost disrupting a grave",
+    "creature_types_any": [
+     [
+      "undead"
+     ],
+     [
+      "ghost"
+     ]
+    ]
    },
    "activation": {
     "economy": "action",
@@ -523,7 +544,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#recall_spirit": {
    "text_sha256": "6e25b1aec8e2239d170a0b25bcaefb612cd0196e31aa0637c1e7482e0ca8ef87",
@@ -552,7 +573,7 @@
     ]
    ],
    "target": {
-    "text": "One creature within your Shout area that died since the end of your last turn"
+    "text": "an ally who died since last turn"
    },
    "effects": [
     {

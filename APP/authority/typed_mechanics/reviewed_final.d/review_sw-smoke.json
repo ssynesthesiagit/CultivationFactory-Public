@@ -346,7 +346,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature with your Smoke Trace uses a breath weapon, shout, roar, song, spoken command, verbal-component spell, or breath-based supernatural technique",
+    "trigger": "When a traced foe uses a breath weapon, roar, song, command, or Verbal spell",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -453,7 +453,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature you can perceive within your weapon's long range flies, teleports, dashes, charges, leaps, or uses a movement technique",
+    "trigger": "Shoot a flying, charging, or teleporting foe",
     "requirement": null,
     "source": "model_v2"
    },
@@ -508,7 +508,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature you can perceive within range begins casting a spell, activating a aspect technique, issuing a command through an implement, starting a chant, ringing a bell, raising a flag, or triggering a formation by gesture",
+    "trigger": "Interrupt a visible enemy casting a spell, chanting, or activating a technique",
     "requirement": null,
     "source": "model_v2"
    },
@@ -808,7 +808,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One visible barrier, Formation Anchor, ward node, gate-bell, seal-pillar, instrument array, or resonant structure"
+    "text": "One Barrier, Formation Anchor, or gate-bell"
    },
    "text_sha256": "0a1808f00b95e41a120e7a3daa27f83b262b504ef4c1a7e83a4bf3e5660b344e"
   },

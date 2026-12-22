@@ -725,7 +725,7 @@
    "activation": {
     "economy": "action",
     "trigger": null,
-    "requirement": "You moved at least 10 feet this turn before making the attack",
+    "requirement": "Move, jump, or vault at least 10 feet (or off an adjacent creature/pillar) before attacking",
     "source": "printed_action_type"
    },
    "range": {
@@ -1190,7 +1190,7 @@
    "range": {
     "kind": "feet",
     "feet": 30,
-    "text": "Touch, or 30 feet if you can clearly perceive the target"
+    "text": "Touch or 30 ft"
    },
    "area": null,
    "cost": [],
@@ -1761,8 +1761,8 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "When a creature enters the area for the first time on a turn or starts its turn there, it makes a Constitution saving throw.",
-         "applies_to": "creatures_in_area",
+         "recipient_text": "enemies entering or starting their turn inside make a Con save",
+         "applies_to": "enemies_in_area",
          "ability": "con",
          "dc": "technique_save_dc",
          "on_fail": [

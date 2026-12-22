@@ -969,7 +969,7 @@
             "applies_to": "target",
             "ability": "wis",
             "dc": "technique_save_dc",
-            "on": "you exit a space adjacent to that creature",
+            "on": "Spending 10 ft of movement as you leave an enemy's reach",
             "cost": "10 feet of movement",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:54",
             "on_fail": [
@@ -3614,13 +3614,13 @@
                   "enter",
                   "start"
                 ],
-                "who": "any",
+                "who": "hostile",
                 "effects": [
                   {
                     "type": "save",
-                    "recipient_text": "When a creature enters the area for the first time on a turn or starts its turn there, it makes a Constitution saving throw.",
+                    "recipient_text": "Enemies entering or starting turn inside save (Constitution)",
                     "ability": "con",
-                    "applies_to": "creatures_in_area",
+                    "applies_to": "enemies_in_area",
                     "on_fail": [
                       {
                         "type": "damage",
@@ -4160,7 +4160,7 @@
                 "effects": [
                   {
                     "type": "save",
-                    "recipient_text": "A hostile creature that enters the area for the first time on a turn or starts its turn there makes a Strength saving throw.",
+                    "recipient_text": "enemies entering or starting turn inside save (Strength)",
                     "applies_to": "enemies_in_area",
                     "ability": "str",
                     "dc": "technique_save_dc",
@@ -5147,7 +5147,6 @@
           },
           {
             "type": "save",
-            "recipient_text": "Creatures standing on the affected surface make Dexterity saving throws.",
             "applies_to": "creatures_in_area",
             "ability": "dex",
             "dc": "technique_save_dc",
@@ -5528,7 +5527,7 @@
                 "effects": [
                   {
                     "type": "save",
-                    "recipient_text": "A hostile creature entering the area for the first time on a turn or starting its turn inside makes a Strength saving throw.",
+                    "recipient_text": "enemies entering or starting turn inside save (Strength)",
                     "applies_to": "enemies_in_area",
                     "ability": "str",
                     "dc": "technique_save_dc",
@@ -5630,7 +5629,6 @@
         "effects": [
           {
             "type": "save",
-            "recipient_text": "Creatures standing on the affected route make Dexterity saving throws.",
             "applies_to": "creatures_in_area",
             "ability": "dex",
             "dc": "technique_save_dc",
@@ -7245,32 +7243,6 @@
             "origin": "model_v2"
           },
           {
-            "type": "check_against",
-            "applies_to": "self",
-            "flat": 0,
-            "formula": "none",
-            "damage_types": [],
-            "ability": "none",
-            "condition": "none",
-            "distance_ft": 0,
-            "on": "checks against forced movement and Prone",
-            "abilities": [
-              "STR",
-              "DEX",
-              "CON",
-              "INT",
-              "WIS",
-              "CHA"
-            ],
-            "against": [
-              "forced_movement",
-              "prone"
-            ],
-            "mode": "ADVANTAGE",
-            "duration": "concentration",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:64"
-          },
-          {
             "type": "rider_damage_state",
             "name": "Magma Armor",
             "applies_to": "self",
@@ -8052,7 +8024,7 @@
                 "rule": {
                   "silenced": true
                 },
-                "reading": "A creature entirely inside the field cannot use an ability that needs its own voice: a shout, chant, song, spoken command or Verbal component."
+                "reading": "audible sound and Verbal components fail"
               },
               {
                 "id": "true_silence_deafened",
@@ -8061,7 +8033,7 @@
                 "rule": {
                   "cant_hear": true
                 },
-                "reading": "Creatures inside are Deafened: they cannot hear, and anything that needs hearing fails."
+                "reading": "everyone inside is Deafened"
               },
               {
                 "id": "true_silence_thunder",
@@ -8074,7 +8046,7 @@
                     "value": "THUNDER"
                   }
                 ],
-                "reading": "Thunder damage dealt to creatures inside is halved."
+                "reading": "Thunder damage inside is halved"
               }
             ]
           }

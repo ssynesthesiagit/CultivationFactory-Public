@@ -1156,8 +1156,7 @@
     "economy": "passive",
     "modifies": "Destructive Blast",
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you release an unshaped Destructive Blast"
+    "source": "model_v2"
    },
    "cost": [],
    "duration": {

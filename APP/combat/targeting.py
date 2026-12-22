@@ -10,6 +10,8 @@ from functools import lru_cache
 import json
 from pathlib import Path
 from .read_queries import pure
+from .rule_help import printed_rule_text
+from .source_expressions import mechanic_of
 
 
 @lru_cache(maxsize=1)
@@ -159,7 +161,6 @@ def in_range(engine, actor, target, action, known=None):
 def required_mark(action):
     import re
 
-    from .source_expressions import mechanic_of
     parameters = getattr(action, 'parameters', None) or {}
     typed = parameters.get('typed') or {}
     if typed.get('target_requires_mark'):
@@ -169,7 +170,6 @@ def required_mark(action):
     source = mechanic_of(action)
     if not source:
         return None
-    from .rule_help import printed_rule_text
 
     match = re.search(r'^Target:\s*One creature(?: within range)? (?:bearing|with) your ([^\n.]+)\.?\s*$',
                       printed_rule_text(source), re.MULTILINE | re.IGNORECASE)

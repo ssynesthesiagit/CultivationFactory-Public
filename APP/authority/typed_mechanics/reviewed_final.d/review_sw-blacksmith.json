@@ -55,7 +55,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "checks made to repair, adjust, fit, or identify that workpiece",
+     "on": "checks to repair, fit, or inspect it",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:41",
      "origin": "model_v2"

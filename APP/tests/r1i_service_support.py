@@ -51,11 +51,11 @@ def fixture(tmp_path, talents, *, foe_ac=14, seed="R1I-SERVICE", owner_dc=50, ow
             bundle["bundle_sha256"] = canonical_sha256(bundle)
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
-    arena = combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"]
+    arena = combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True)
     if wide:
         saved = combat.tabletop_maps.save({"display_name": "R1i Wide", "width_squares": 40, "height_squares": 20,
             "walls": [], "terrain": map_terrain or [], "starts": {"team1": [[3, 6]], "team2": [[4, 6], [5, 6]]}})
-        arena = combat.factory_arenas()["battlefield:map." + saved["map_id"]]
+        arena = combat.factory_arena("battlefield:map." + saved["map_id"])
     if arena_edit is not None:
         arena = {**arena}
         arena_edit(arena)

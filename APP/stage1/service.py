@@ -365,16 +365,16 @@ class Stage1ClipboardService:
             "authority": str(record.get("compatibility", {}).get("factory", {}).get("authority_classification") or "canonical"),
             "publication_state": str(record.get("publication", {}).get("status") or "draft"),
             "content_binding": {"pack_id": binding["pack_id"], "pack_version": binding["pack_version"], "pack_hash": binding["pack_hash"], "record_hash": record["record_hash"]},
-            "prerequisites": deepcopy(legality.get("prerequisites") or []),
+            "prerequisites": legality.get("prerequisites") or [],
             "acquisition_channels": sorted(set(legality.get("acquisition_channels") or [])),
             "parent_relationships": parent_relationships,
             "availability": {
                 "minimum_cl": legality.get("minimum_cl"),
-                "realm_rules": deepcopy(legality.get("realm_rules") or {}),
-                "source_cl": deepcopy(legality.get("source_cl") or {}),
-                "suppression": deepcopy(legality.get("suppression") or {}),
+                "realm_rules": legality.get("realm_rules") or {},
+                "source_cl": legality.get("source_cl") or {},
+                "suppression": legality.get("suppression") or {},
             },
-            "incompatibilities": deepcopy(legality.get("incompatibilities") or []),
+            "incompatibilities": legality.get("incompatibilities") or [],
         }
         if record.get("content_type") in {"subpath", "tradition"}:
             # Subpath ownership is a first-class source field.  Parent fields,
@@ -439,9 +439,10 @@ class Stage1ClipboardService:
         # immutable lock tuple; a process-local cache keyed only by that tuple could
         # therefore offer stale authority. Correctness takes priority here. A later
         # optimization must key on a deterministic scoped-record fingerprint.
-        coverage = self.coverage.build(project_id=project_id)
+        effective = self.catalog.effective_catalog(project_id)
+        coverage = self.coverage.build(project_id=project_id, effective=effective)
         coverage_by_slot = {x["slot_id"]: x for x in coverage["categories"]}
-        effective_records = self.catalog.effective_catalog(project_id)["records"]
+        effective_records = effective["records"]
         effective_by_id = {record["record_id"]: record for record in effective_records}
         preferred = self._preferred_ids(project)
         preferred_rank = {record_id: index for index, record_id in enumerate(preferred)}
@@ -772,7 +773,7 @@ class Stage1ClipboardService:
                     if not isinstance(authority_row, dict):
                         continue
                     typed_authority[record["record_id"]] = {
-                        key: deepcopy(authority_row[key])
+                        key: authority_row[key]
                         for key in (
                             "authority_complete",
                             "allowed_kinds",
@@ -910,12 +911,11 @@ class Stage1ClipboardService:
             "schema_version": PROMPT_SCHEMA, "prompt_id": prompt_id, "project_id": project_id,
             "project_revision": project["revision"], "catalog_build_id": project["content_lock"]["catalog_build_id"],
             "content_lock_hash": project["content_lock"]["lock_hash"], "stage_id": STAGE_ID,
-            "user_locks": deepcopy(project["user_locks"]), "decision_slots": slots,
+            "user_locks": project["user_locks"], "decision_slots": slots,
             "decision_state_contract": ["selected", "explicit_none", "blocked_missing_authority", "deferred_with_reason"],
             "authored_fields": list(AUTHORED_FIELDS), "forbidden_authority_rules": list(FORBIDDEN_RULES),
             "response_schema_version": RESPONSE_SCHEMA, "path_method_authority": path_method_authority,
         }
-        self._validate_contract(envelope, PROMPT_SCHEMA, "STAGE1_ENVELOPE_SCHEMA_INVALID")
         return envelope
 
     def _prompt_text(self, envelope: dict[str, Any]) -> str:

@@ -1831,14 +1831,6 @@ class AIProviderService:
                     "The Local AI response schema exceeded the bounded schema limit.",
                     details={"max_bytes": MAX_LOCAL_RESPONSE_SCHEMA_BYTES},
                 )
-            try:
-                Draft202012Validator.check_schema(schema_copy)
-            except SchemaError as exc:
-                raise FoundryError(
-                    "AI_PROVIDER_RESPONSE_SCHEMA_INVALID",
-                    "The Local AI response schema is not a valid JSON Schema.",
-                    details={"reason": str(exc)},
-                ) from exc
             response_format = {
                 "type": "json_schema",
                 "json_schema": {

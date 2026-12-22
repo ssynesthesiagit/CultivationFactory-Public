@@ -4,6 +4,7 @@ Two-coordinate terrain/footprint cells remain valid ground projections. Callers
 needing reach, sight or occupancy use points/volumes, never infer altitude from
 the projection. No state or ability ownership is stored here.
 """
+from . import volume_queries
 from .gate2_runtime_models import Position
 from fractions import Fraction
 from typing import NamedTuple
@@ -47,8 +48,7 @@ def projection(cell):
 
 def volume(anchor, footprint=None):
     """Exact pure native footprint derivation, with bounded immutable reuse."""
-    from .volume_queries import volume as indexed_volume
-    return indexed_volume(point(anchor), footprint, _volume)
+    return volume_queries.volume(point(anchor), footprint, _volume)
 
 
 def _volume(anchor, footprint=None):

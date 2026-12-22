@@ -129,7 +129,11 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you are hit by a melee attack while wielding a proficient legal weapon"
+    "trigger": "when hit in melee",
+    "trigger_reading": {
+     "kind": "hit",
+     "melee_only": true
+    }
    },
    "cost": [],
    "duration": {

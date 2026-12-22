@@ -70,7 +70,7 @@ def option_match(tmp_path, locked_expression=False):
                 action["parameters"].pop("setting_lifetime")
     mid = combat._finish_factory_match([own, compile_character(sheet(), actor_id=FOE)], [OWNER, FOE],
         {OWNER: "team:a", FOE: "team:b"}, {OWNER: {"x": 3, "y": 6}, FOE: {"x": 5, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [OWNER], [FOE],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [OWNER], [FOE],
         control_modes={OWNER: "MANUAL", FOE: "MANUAL"}, match_seed="SOL155", display_name="SOL155",
         maximum_rounds=5)["match_id"]
     combat = CombatService(ROOT, tmp_path)

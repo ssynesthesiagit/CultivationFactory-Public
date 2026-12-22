@@ -7134,10 +7134,10 @@ function catalogRulesText(record) {
 
 // The rules text marks **bold** and *italic* words.
 function appendRulesInline(host, text) {
-  for (const part of text.split(/(\*\*.+?\*\*|\*[^*\s][^*]*\*)/)) {
+  for (const part of text.split(/(\*\*(?:[^*]|\*[^*]+\*)+\*\*|\*[^*\s][^*]*\*)/)) {
     const mark = part.match(/^(\*\*?)(.+?)\1$/);
     if (!mark) { host.append(part); continue; }
-    const node = document.createElement(mark[1] === "**" ? "strong" : "em"); node.textContent = mark[2]; host.appendChild(node);
+    const node = document.createElement(mark[1] === "**" ? "strong" : "em"); appendRulesInline(node, mark[2]); host.appendChild(node);
   }
 }
 

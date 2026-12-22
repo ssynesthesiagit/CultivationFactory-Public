@@ -1322,12 +1322,15 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "After you hit a creature or it fails a save against your later Fixed Dream-Mirror Scope attack/technique/effect."
+    "trigger": "that later hit or damaging effect",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
    },
    "range": {
     "feet": null,
     "kind": "special",
-    "text": "One target of triggering hit/effect"
+    "text": "that later hit or damaging effect"
    },
    "cost": [
     [
@@ -1344,7 +1347,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "One target of triggering hit/effect"
+    "text": "that later hit or damaging effect"
    }
   },
   "foundation.dream_mirror_soul_anchor_v0_2B.generate_mirror_trace": {
@@ -2163,7 +2166,7 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "After you, a bonded companion, or an ally within 30 ft hits a creature that qualifies for Fixed Beast-Echo Scope."
+    "trigger": "add PB damage to the hit"
    },
    "range": {
     "feet": 0,
@@ -2182,9 +2185,6 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "target": {
-    "text": "Self, bonded companion, or ally within 30 ft"
    }
   },
   "foundation.divine_king_body_v0_2B.divine_king_sea_moon_vessel": {

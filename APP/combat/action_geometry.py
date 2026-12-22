@@ -5,6 +5,7 @@ movement, auras or reaction reach. Candidate identity binds the selected record.
 """
 from contextlib import contextmanager
 from .gate2_runtime_models import Position
+from .space import point as coordinates
 
 
 @contextmanager
@@ -79,7 +80,6 @@ def distance(engine, actor, target):
 
 def volume(engine, actor):
     """Activation origin in three dimensions; an unshifted creature keeps its body."""
-    from .space import point as coordinates
     row = record_for(engine, actor)
     return {coordinates(point(engine, actor))} if row else engine._actor_volume(actor)
 

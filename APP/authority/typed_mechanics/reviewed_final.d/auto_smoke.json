@@ -162,7 +162,7 @@
        "type": "disadvantage",
        "applies_to": "target",
        "roll": "triggering_attack",
-       "on": "the triggering attack roll or ability check",
+       "on": "the triggering attack/check",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:55",
        "origin": "reviewed"
@@ -183,7 +183,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature with your Smoke Trace speaks, casts with a verbal component, uses a breath weapon, or begins a supernatural technique expressed through breath, voice, or exhalation",
+    "trigger": "when traced foe speaks, casts Verbal spell, or uses breath weapon",
     "trigger_events": [
      {
       "kind": "technique_used",

@@ -2,6 +2,10 @@
 from fractions import Fraction
 
 from .gate2_runtime_models import Position
+from .effect_cover import ray_bonus, rays
+from .read_queries import shared_query
+from .shot_geometry import source_cells
+from .space import SurfacePoint, point, surface_ray
 
 
 def crossed_edges(start, end):
@@ -40,8 +44,6 @@ def crossed_edges(start, end):
 
 def sight_rays(engine, attacker, target, *, tactical=False):
     """Clear rays retain altitude; horizontal shield edges use their projection."""
-    from .shot_geometry import source_cells
-    from .effect_cover import rays
     # A prospective query must not inherit the active actor's accepted route.
     starts = (engine._actor_volume(attacker) if attacker.position.z or target.position.z or engine.grid.finite_heights
                else engine._actor_cells(attacker)) if tactical else source_cells(engine, attacker, target)
@@ -62,10 +64,7 @@ def _terrain_cover(engine, a, b, ranged):
     """
     if not ranged:
         return 0
-    from .space import SurfacePoint, point, surface_ray
-    from .read_queries import shared_query
     if isinstance(a, SurfacePoint) or isinstance(b, SurfacePoint):
-        from .effect_cover import ray_bonus
         return shared_query(engine, ('cover.terrain.surface', id(engine.grid), point(a), point(b)),
                             lambda: ray_bonus(engine, surface_ray(a, b), deep=True))
     grid = engine.grid

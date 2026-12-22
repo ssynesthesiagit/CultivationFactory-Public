@@ -45,7 +45,7 @@ def _fight(tmp_path, source, *, battlefield=None):
                     resource["initial"] = 1
         from tests.test_r6_6_8_footprint_mechanics_e2 import _grid_document
         # Preserve the historical base geometry instead of depending on catalog order.
-        arena = {**combat.factory_arenas(include_retired=True)["battlefield:factory_mist_courtyard"], **(battlefield or _grid_document()),
+        arena = {**combat.factory_arena("battlefield:factory_mist_courtyard", include_retired=True), **(battlefield or _grid_document()),
                  "stable_id": "battlefield:summon-regression", "display_name": "Summon regression"}
         view = combat._finish_factory_match(bundles, [OWNER, FOE], {OWNER: "team:a", FOE: "team:b"},
             {OWNER: {"x": 0, "y": 0}, FOE: {"x": 6, "y": 6}}, arena, [OWNER], [FOE],

@@ -89,11 +89,12 @@
      "roll_target": {
       "kind": "check",
       "checks": [
-       "Athletics"
+       "Athletics",
+       "Acrobatics"
       ],
       "preview": {
        "kind": "check",
-       "group": "athletics checks made to climb or prevent falling"
+       "group": "climb/fall checks"
       },
       "inside": {
        "exclude": true
@@ -101,7 +102,7 @@
      },
      "type": "advantage",
      "applies_to": "self",
-     "on": "Athletics checks made to climb or prevent falling",
+     "on": "climb/fall checks",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:62"
     }
    ],
@@ -155,7 +156,7 @@
    "text_sha256": "d66a5486688fb30b8e0552283d319a020a124c6884fdedd5e0e168820c4c8392",
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature within your Speed moves willingly",
+    "trigger": "A hostile creature within your Speed moves",
     "requirement": null,
     "source": "reviewed",
     "trigger_reading": {
@@ -163,7 +164,6 @@
     }
    },
    "range_scale": "speed",
-   "subject_relation": "any",
    "cost": [
     [
      {
@@ -840,7 +840,7 @@
       "on_hit_bonus": {
        "attach_to_attack": true,
        "bound": false,
-       "clause": " with an approved weapon, unarmed strike, or natural weapon",
+       "clause": "",
        "limit": "once_per_turn",
        "named": false,
        "trigger": "hit"
@@ -859,7 +859,7 @@
     "group": "Cadence",
     "limit": "none",
     "optional": true,
-    "precondition": "When you Keep the Measure through breath, footwork, chant, weapon impacts, drum, bell, or another approved martial method",
+    "precondition": "While Keeping the Measure",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "bodyb 2026-09-29",
@@ -1542,7 +1542,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "One creature or unattended object that can be reached by your sound, rhythm, or spiritual resonance"
+    "text": "one creature"
    },
    "automation_coverage": "CORE_WITH_RIDERS"
   },

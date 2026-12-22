@@ -323,7 +323,7 @@ class CombatService:
 
     def create_journey(self, *, project_ids, arena_id, positions, base_paces, control_modes=None, loaded_paces=None):
         bundles = [self.compile_factory_actor(pid) for pid in project_ids]
-        return self.journeys.create(bundles, self.factory_arenas()[arena_id], positions, base_paces, control_modes, loaded_paces)
+        return self.journeys.create(bundles, self.factory_arena(arena_id), positions, base_paces, control_modes, loaded_paces)
 
     def journey_verify(self, journey_id):
         """Replay the journaled commands and confirm the saved scene matches."""
@@ -3038,7 +3038,7 @@ class CombatService:
         always use the default. Retirement metadata is never sealed as rules.
         Existing saves load their own sealed battlefield, not this catalog.
         """
-        arenas = self._rule_arenas(include_retired=include_retired)
+        arenas = self.rule_arenas(include_retired=include_retired)
         arenas.update(self.tabletop_maps.arenas())  # owner-drawn tabletop maps (combat/tabletop.py)
         return arenas
 
@@ -3050,9 +3050,9 @@ class CombatService:
         the same conversion as the catalog (tabletop maps win over rule arenas).
         """
         arena = self.tabletop_maps.arena(arena_id)
-        return arena if arena is not None else self._rule_arenas(include_retired=include_retired).get(arena_id)
+        return arena if arena is not None else self.rule_arenas(include_retired=include_retired).get(arena_id)
 
-    def _rule_arenas(self, *, include_retired: bool = False) -> dict[str, dict[str, Any]]:
+    def rule_arenas(self, *, include_retired: bool = False) -> dict[str, dict[str, Any]]:
         """Shipped rule arenas (combat/rules/arenas), read fresh; retired ones only on request."""
         arenas = {}
         for path in sorted((self.source_root / FACTORY_ARENA_DIR).glob("*.json")):
@@ -3667,8 +3667,9 @@ class CombatService:
         query the AI path does; a warm one reuses the already generated
         observed query without reopening it. The complete fingerprint
         invalidates on journal, geometry, catalog, control or unversioned state
-        changes. Returns a detached model; never accepts pre-commit choices as
-        authority.
+        changes. The returned model is shared: menu_rank.native_scores, its only
+        reader, narrows it with model_copy and scores it. Never accepts pre-commit
+        choices as authority.
 
         ``ai_veto=False``: this context orders a person's own menu, so the built-in AI's restraint
         (``ai_candidate_allowed``, combat/ext/ai_restraint.py) must not remove rows here. It removes rows
@@ -3683,7 +3684,7 @@ class CombatService:
         name = ('menu_ranking_context', canonical_sha256(policy.model_dump(mode='json')))
         hit = self._derived_get(key, name) if key is not None else None
         if hit is not None:
-            return hit.model_copy(deep=True)
+            return hit
         # A cold boundary is a human turn: rank the player menu's own cached candidates rather than a second,
         # cold generation of the same state. Hidden-view differences keep the observed scorer's result.
         prepared = self._derived_get(key, 'observed_query') if key is not None else None
@@ -3696,7 +3697,7 @@ class CombatService:
             context = build_decision_context(session.engine, policy, for_ai=True, ai_veto=False,
                                              prepared_candidates=candidates)
         if key is not None:
-            self._derived_put(key, name, context.model_copy(deep=True))
+            self._derived_put(key, name, context)
         return context
 
     def decision(self, match_id: str, *, session: Gate4PersistentSession | None = None,

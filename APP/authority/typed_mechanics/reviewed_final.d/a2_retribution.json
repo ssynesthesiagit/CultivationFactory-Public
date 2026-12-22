@@ -81,7 +81,7 @@
     "optional": true,
     "limit": "none",
     "group": "Counter",
-    "precondition": "You have Extra Attack or Multiattack",
+    "precondition": "Prereq: Extra Attack",
     "martial_focus": true,
     "effects": [
      {
@@ -94,7 +94,7 @@
       },
       "type": "advantage",
       "applies_to": "self",
-      "on": "that Counterstrike attack roll",
+      "on": "the Counterstrike",
       "duration": "until_start_of_your_next_turn",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:42",
       "origin": "reviewed"
@@ -103,7 +103,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you prepare Counterstrike by replacing one attack from your Attack Action or Multiattack",
+    "trigger": "when preparing Counterstrike",
     "requirement": null,
     "source": "reviewed"
    },

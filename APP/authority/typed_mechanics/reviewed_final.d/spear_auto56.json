@@ -110,7 +110,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "One creature bearing your Spear Intent moves willingly inside your Spear Line or attacks one ally adjacent to you",
+    "trigger": "when Spear-Intent foe moves in Spear Line or attacks adjacent ally",
     "trigger_events": [
      {
       "kind": "ally_attacked",
@@ -831,7 +831,7 @@
     "group": "",
     "limit": "once_per_turn",
     "optional": false,
-    "precondition": "a creature that moved into, out of, or through your Spear Line during that movement",
+    "precondition": "hitting a moving foe",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
@@ -845,7 +845,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When wielding a two-handed approved Spear weapon with Reach"
+    "trigger": "Two-handed Reach spears"
    },
    "cost": [],
    "duration": {

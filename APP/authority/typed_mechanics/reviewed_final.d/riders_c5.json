@@ -339,9 +339,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you hit a creature with an Internal Channel or Ruin Needle",
+    "trigger": "1 CP on hit",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -364,11 +367,8 @@
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
-    "targets": [
-     "Internal Channel",
-     "Ruin Needle"
-    ],
-    "scope": "named",
+    "targets": [],
+    "scope": "any_attack",
     "when": "hit",
     "optional": true,
     "limit": "none",
@@ -913,8 +913,7 @@
         ]
        }
       ]
-     },
-     "summary": "Advantage on checks with one of Strength, Dexterity or Constitution."
+     }
     },
     {
      "type": "mandate_option",
@@ -936,11 +935,10 @@
        },
        "type": "disadvantage",
        "applies_to": "target",
-       "on": "Strength, Dexterity, and Constitution checks",
+       "on": "STR, DEX, and CON checks",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:54"
       }
-     ],
-     "summary": "Disadvantage on Strength, Dexterity and Constitution checks."
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -1084,8 +1082,7 @@
         ]
        }
       ]
-     },
-     "summary": "Proficiency (your Proficiency Bonus) in one saving throw, or +2 if already proficient."
+     }
     },
     {
      "type": "mandate_option",
@@ -1354,8 +1351,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:52"
       }
      ],
-     "vessel": "creature",
-     "summary": "More Speed: +10 feet (+15 at CL 5, +20 at CL 11, +25 at CL 17)."
+     "vessel": "creature"
     },
     {
      "type": "mandate_option",
@@ -1398,8 +1394,7 @@
        "type": "reaction_denied",
        "applies_to": "target"
       }
-     ],
-     "summary": "Its Speed is halved."
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -1461,8 +1456,7 @@
        ]
       }
      ],
-     "vessel": "creature",
-     "summary": "The wearer gains Temporary HP equal to your Proficiency Bonus at the start of each of its turns."
+     "vessel": "creature"
     },
     {
      "type": "mandate_option",
@@ -1478,8 +1472,7 @@
         "slashing"
        ]
       }
-     ],
-     "summary": "It loses its Resistance to Bludgeoning, Piercing and Slashing damage."
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -1550,8 +1543,7 @@
        },
        "on": "Athletics and Acrobatics checks"
       }
-     ],
-     "summary": "Speed -10 feet and Disadvantage on Athletics and Acrobatics checks."
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -1675,8 +1667,7 @@
         ]
        }
       ]
-     },
-     "summary": "Choose one: critical hits on 19 or 20, extra damage equal to your Proficiency Bonus once per turn, or a common material for overcoming Resistance or Immunity."
+     }
     },
     {
      "type": "mandate_option",
@@ -1693,8 +1684,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:47"
       }
      ],
-     "vessel": "weapon",
-     "summary": "Attacks with the chosen weapon cannot score critical hits, and once per turn its damage is reduced by your Proficiency Bonus."
+     "vessel": "weapon"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -1754,8 +1744,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:46"
       }
      ],
-     "vessel": "weapon",
-     "summary": "+half your Proficiency Bonus to attack and damage rolls with the chosen weapon."
+     "vessel": "weapon"
     },
     {
      "type": "mandate_option",
@@ -1772,8 +1761,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:46"
       }
      ],
-     "vessel": "armor",
-     "summary": "+half your Proficiency Bonus to AC."
+     "vessel": "armor"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -1828,8 +1816,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:71"
       }
      ],
-     "vessel": "ranged_weapon",
-     "summary": "Attacks with the chosen ranged or thrown weapon have Disadvantage."
+     "vessel": "ranged_weapon"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -1881,8 +1868,7 @@
        "type": "reaction_denied",
        "applies_to": "target"
       }
-     ],
-     "summary": "It cannot take Reactions."
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -1947,8 +1933,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:50"
       }
      ],
-     "vessel": "creature",
-     "summary": "Advantage on Stealth checks."
+     "vessel": "creature"
     },
     {
      "type": "mandate_option",
@@ -1971,8 +1956,7 @@
        "on": "Dexterity (Stealth) checks",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:50"
       }
-     ],
-     "summary": "Disadvantage on Stealth checks."
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -2027,8 +2011,7 @@
        "applies_to": "target",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:57"
       }
-     ],
-     "summary": "It cannot speak clearly or use techniques that need speech."
+     ]
     },
     {
      "type": "mandate_option",
@@ -2063,8 +2046,7 @@
         ]
        }
       ]
-     },
-     "summary": "It is Blinded or Deafened."
+     }
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -2119,8 +2101,7 @@
       }
      ],
      "vessel": "weapon",
-     "save": "dex",
-     "summary": "The chosen weapon imposes Disadvantage on attacks made with it (Dexterity save)."
+     "save": "dex"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -2176,8 +2157,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:93"
       }
      ],
-     "vessel": "weapon",
-     "summary": "Tempered weapon (+half PB to attack and damage) that once per turn deals extra damage equal to your key ability modifier."
+     "vessel": "weapon"
     },
     {
      "type": "mandate_option",
@@ -2191,8 +2171,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:93"
       }
      ],
-     "vessel": "armor",
-     "summary": "Tempered armor (+half PB to AC) whose bearer reduces incoming damage by your Proficiency Bonus once per round."
+     "vessel": "armor"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",

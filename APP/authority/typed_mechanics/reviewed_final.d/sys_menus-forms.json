@@ -1590,7 +1590,7 @@
     "kind": "until_start_of_next_turn"
    },
    "target": {
-    "text": "One creature that can see or hear you"
+    "text": "one visible/audible creature"
    }
   },
   "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#excellent_idea": {

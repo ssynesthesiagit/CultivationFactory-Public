@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from .relations import relation, ALLY, ENEMY
-from .read_queries import candidate_pass
+from .read_queries import candidate_pass, read_frame
 
 import copy
 import json
@@ -41,6 +41,37 @@ from .gate2_runtime_models import (
     TerminalResult,
     ZoneState,
 )
+from . import candidate_knowledge, cell_placement, flight, lazy_menu, movement_menu, object_interaction
+from . import object_rules, objects, posture, typed_reactions
+from .action_geometry import record_for
+from .action_legality import deny
+from .area_knowledge import origin_allowed, preview_engine
+from .area_safety import preview
+from .attack_provenance import ranged_attacks
+from .attack_reach import maximum as attack_maximum
+from .candidate_knowledge import roster
+from .creature_passage import geometry
+from .directional_cover import tactical_cover
+from .dynamic_size import CATEGORIES, current_category, steps
+from .falling import supported
+from .mounts import shared_space
+from .movement_costs import surcharge, walk_edge_surcharge
+from .movement_routes import merge_modes, native_selector, threat_metadata, traversal_routes, validate_path
+from .movement_speeds import can_move, speed as mode_speed
+from .object_geometry import target_cells
+from .passage_routes import reachable as receipt_routes
+from .placement_menu import axes, representative
+from .recipients import allowed
+from .resource_labels import resource_name
+from .roof_movement import profile as climbing_profile, valid_drop
+from .shot_geometry import receipt as shot_receipt
+from .space import point, volume
+from .target_knowledge import Knowledge, actors_for, knowledge
+from .targeting import aim_requires_line_of_effect, line_of_effect, remembered_square_label
+from .typed_executor import _area_targets, presence
+from .voluntary_movement import edge_predicate, fear_sources, path_allowed
+from .weapon_delivery import weapon_disabled
+from .zones import hazard_test
 
 SYSTEM_MATCH = "system:combat.match"
 SYSTEM_INITIATIVE = "system:combat.initiative"
@@ -91,17 +122,13 @@ def turn_start_rules(engine, actor) -> None:
     checked before the first rule and after every rule that sets
     ``terminal_result``.
     """
-    from . import (
-        object_rules, senses, zones, condition_text, save_context, on_hit_data, terrain_materials, life_state,
-        relations, objects, effect_endings,
-    )
+    from . import senses, zones, condition_text, save_context, on_hit_data, terrain_materials, life_state, relations, effect_endings
     from . import typed_executor as spatial_absence
     from . import typed_executor
     from . import penalty_instances
     from . import area_safety
     from . import settings_service
     from . import terrain_patches
-    from . import object_interaction
     from . import item_uses
     from .typed_reactions import dispatch
 
@@ -184,11 +211,7 @@ def turn_end_rules(engine, actor) -> None:
 
     No terminal check: the ending turn's own cleanup runs to its end.
     """
-    from . import (
-        asset_anchor_runtime, object_rules, penalty_instances, save_context, typed_executor,
-        prefight as spirit_traditions, action_text as escape_options, condition_text, area_safety, on_hit_data,
-        effect_endings,
-    )
+    from . import asset_anchor_runtime, penalty_instances, save_context, typed_executor, prefight as spirit_traditions, action_text as escape_options, condition_text, area_safety, on_hit_data, effect_endings
     from .typed_reactions import dispatch
 
     dispatch(_turn_end_event, engine, actor)
@@ -586,7 +609,7 @@ class Gate2Engine:
         battlefield: dict[str, Any] | None = None,
         _binding_state: MatchState | None = None,
     ):
-        from . import object_interaction, settings_service, terrain_patches
+        from . import settings_service, terrain_patches
         self.source_root = Path(source_root)
         # A Factory test fight may use its own arena (saved with the match).
         self.battlefield_document = copy.deepcopy(battlefield) if battlefield else None
@@ -685,7 +708,7 @@ class Gate2Engine:
         # match_start hook ran its genesis providers: these write MatchState or
         # stamp MATCH_CREATED, so they must never run on a reload. Binding runs
         # on every engine build, a reload included, and writes no MatchState.
-        from . import area_knowledge, carry, knowledge_policy, objects, settings_service, terrain_occlusion
+        from . import area_knowledge, carry, knowledge_policy, settings_service, terrain_occlusion
         from .granted_movement import record_policy
         from .targeting import record_targeting_policy
 
@@ -727,7 +750,7 @@ class Gate2Engine:
         writes into MatchState or publishes an event, so binding a reloaded
         engine leaves its saved state and journal untouched.
         """
-        from . import object_interaction, terrain_patches
+        from . import terrain_patches
         from .prepared_actions import install_regain
         from . import action_text as escape_options
         from .terrain_occlusion import bind_roofs
@@ -788,7 +811,6 @@ class Gate2Engine:
 
     def _actor_volume(self, actor: ActorState, position: Position | None = None):
         """Occupied 3D cells; _actor_cells remains the documented map projection."""
-        from .space import volume
         return volume(position or actor.position, self._footprint(actor))
 
     def _vertical_overlap(self, actor: ActorState, other: ActorState, position: Position | None = None) -> bool:
@@ -800,8 +822,6 @@ class Gate2Engine:
 
     def _occupied_volumes_except(self, actor_id: str, *, observed: bool = False, ignore_actor_ids=()):
         """Occupancy for a native creature/object body; observed queries need a creature."""
-        from .target_knowledge import actors_for, knowledge
-        from .space import point
         actor = self.state.actors.get(actor_id)
         if actor is None and (observed or actor_id not in self.state.objects):
             raise ValueError("Observed occupancy requires a known creature; actual occupancy requires a native subject")
@@ -828,7 +848,6 @@ class Gate2Engine:
 
     def _on_battlefield(self, actor: ActorState) -> bool:
         """Pure opt-in spatial presence; life/initiative remain independent."""
-        from .typed_executor import presence
         return presence(self, actor) is not False
 
     def _occupied_cells_except(self, actor_id: str, *, observed: bool = False) -> set[tuple[int, int]]:
@@ -840,13 +859,11 @@ class Gate2Engine:
                             viewer.turn_flags.get('unseen_blockers', {}).values() if low <= position.get('z', 0) < high)
             occupied.update((position['x'], position['y']) for position in
                             viewer.turn_flags.get('unseen_contact_cells', []) if low <= position.get('z', 0) < high)
-        from .target_knowledge import actors_for
         actors = actors_for(self, self.state.actors[actor_id]) if observed else self.state.actors.values()
         for other in actors:
             if other.active and self._on_battlefield(other) and other.entity_id != actor_id and not self._shared_occupancy_pair(actor_id, other.entity_id):
                 if not self._vertical_overlap(self.state.actors[actor_id], other):
                     continue
-                from .target_knowledge import knowledge
                 known = knowledge(self, self.state.actors[actor_id], self.state.actors[other.entity_id]) if observed else None
                 if known is not None and known.mode == 'LAST_OBSERVED':
                     continue  # a remembered square is a guess, not confirmed occupancy
@@ -856,7 +873,6 @@ class Gate2Engine:
 
     def _shared_occupancy_pair(self, left_id: str, right_id: str):
         """A validated mount pair waives mutual collision."""
-        from .mounts import shared_space
 
         left, right = self.state.actors[left_id], self.state.actors[right_id]
         if not left.active or not right.active or left_id == right_id:
@@ -994,7 +1010,6 @@ class Gate2Engine:
         *,
         position: Position | None = None,
     ) -> bool:
-        from .space import point
         return bool(set(self._actor_volume(actor, position)) & {point(cell) for cell in cells})
 
     def _path_intersects_cells(
@@ -1403,7 +1418,6 @@ class Gate2Engine:
         if self.state.terminal_result is not None:
             return
         if getattr(self, "typed_actor_ids", None) and self.state.terminal_result is None:
-            from . import typed_reactions  # a turn begins: marked foes, allies in an aura, "initiative is rolled" (R5)
             typed_reactions.on_turn_start(self, actor)
         if self.summon_records and self.state.terminal_result is None:
             from . import summons  # an uncommanded or absent creature's turn passes by itself
@@ -1547,7 +1561,6 @@ class Gate2Engine:
         candidates: list[LegalCandidate] = []
         if sources is None and (intent is None or self._identity_matches(intent, CandidateKind.MOVE, actor, SYSTEM_MOVE)):
             candidates.extend(self._movement_candidates(actor, intent=intent))
-        from . import posture
         stand_cost = posture.standing_cost(self, actor)
         if sources is None and stand_cost is not None:
             ordinary_cost = posture.standing_cost(self, actor, include_offers=False, check_budget=False)
@@ -1644,8 +1657,6 @@ class Gate2Engine:
 
     def _drag_multiplier(self, actor: ActorState) -> int:
         """Each foot of movement costs 1 extra foot while dragging, unless the creature is two or more sizes smaller."""
-        from .dynamic_size import CATEGORIES, current_category
-        from .dynamic_size import steps
         rank = CATEGORIES.index(current_category(self, actor)) + steps(self, actor, "act", {"carrying"})
         return 2 if any(CATEGORIES.index(current_category(self, other)) > rank - 2
                         for other, _ in self._dragged_by(actor)) else 1
@@ -1718,18 +1729,13 @@ class Gate2Engine:
         ``movement_grant_ft`` replaces the ordinary movement pool only for this
         read-only enumeration; the commit still validates its own grant.
         """
-        from .read_queries import read_frame
         # Only route construction shares reads. Candidate annotations and real
         # movement retain their own scopes; no actor/map is edited in this one.
         with read_frame(self):
             recorded = recorded or getattr(self, '_recorded_route_candidate', None)
-            from . import flight, posture
-            from .movement_costs import surcharge, walk_edge_surcharge
             extra_cost = surcharge(self, actor)
             spatial = bool(actor.position.z or flight.profile(self, actor).speed_ft or actor.turn_flags.get("flight_movement_overrun_ft"))
-            from .movement_speeds import can_move, speed as mode_speed
             spatial |= any(mode_speed(self, actor, mode) for mode in ('swim', 'burrow'))
-            from .roof_movement import profile as climbing_profile
             if self.grid.roof_surfaces or self.grid.terrain_spans.get('WATER') or climbing_profile(self, actor).virtual_wall:
                 # Roof maps share one priced spatial route representation on the
                 # ground and above it, including drag and a remaining Climb Speed.
@@ -1737,19 +1743,14 @@ class Gate2Engine:
             query_budget_ft = flight.allowance(self, actor, 'walk', movement_grant_ft)
             if (query_budget_ft <= 0 and not spatial and not flight.mode_credit(self, actor, 'jump')) or not can_move(self, actor):
                 return []
-            from .creature_passage import geometry
             occupied_cells, end_blocked, extra_difficult, passage = geometry(self, actor, observed=True)
             difficult = self._hostile_difficult_cells(actor) | extra_difficult
-            from .voluntary_movement import edge_predicate
             restriction = edge_predicate(self, actor)
-            from .movement_routes import native_selector
-            from . import lazy_menu
             # Keep native path tie selection: jump run-up can depend on the route,
             # even when the table is only asking for endpoint prices.
             selector = None if recorded is not None else native_selector(self, actor)
             limited = None
             if not spatial:
-                from .passage_routes import reachable as receipt_routes
                 limited = receipt_routes(self, actor, query_budget_ft, path_selector=selector)
             reachable = flight.reachable(self, actor, grant_ft=movement_grant_ft, path_selector=selector) if spatial else limited if limited is not None else self.grid.reachable(
                 actor.position,
@@ -1764,7 +1765,6 @@ class Gate2Engine:
                 path_selector=selector,
                 **({'edge_allowed': restriction} if restriction is not None else {}),
             )
-            from .movement_routes import merge_modes, traversal_routes
             alternatives = list(getattr(reachable, 'alternatives', ()))
             for traversal in traversal_routes(self, actor, grant_ft=movement_grant_ft, path_selector=selector):
                 merge_modes(reachable, traversal, alternatives)
@@ -1779,23 +1779,18 @@ class Gate2Engine:
                                                    else None))
                 if (getattr(self, "typed_control_modes", {}).get(actor.entity_id) in {"LOCAL_AUTO", "API_AUTO"}
                         and not any(c.data.get('jump_allow_unsupported') for c in flight.credit_rows(self, actor, 'jump'))):
-                    from .falling import supported
                     jumps = {destination: route for destination, route in jumps.items()
                              if supported(self, actor, destination)}
                 merge_modes(reachable, jumps, alternatives)
         out = []
-        from . import movement_menu
         price_only = lazy_menu.active(self) and movement_menu.active()
         tactical = not price_only and actor.entity_id in getattr(self, "typed_actor_ids", set())
-        from .target_knowledge import actors_for
         observed = {} if price_only else {a.entity_id: a for a in actors_for(self, actor)}
         hostiles = [a for a in observed.values() if a.active and relation(self, a, actor) == ENEMY] if tactical else []
-        from .voluntary_movement import fear_sources, path_allowed
         fears = fear_sources(self, actor)
         reaction_cache = {}  # discarded after this one actor's movement query
         opportunity_cache = {}  # projected eligibility, one unchanged actor/menu only
         ranged_threats = {}  # immutable descriptors, scoped to this observed-actor query
-        from .zones import hazard_test
         zone_hazard = None if price_only else hazard_test(self, actor)
         hazard_by_cell = {}  # one movement query, shared path prefixes only
         def dangerous(position):
@@ -1814,7 +1809,6 @@ class Gate2Engine:
             if extra_cost and len(route) == 2:
                 cost *= self._drag_multiplier(actor)
             if recorded is not None and destination == recorded.destination:
-                from .movement_routes import validate_path
                 recorded_mode = recorded.metadata.get('movement_mode', 'walk')
                 recorded_cost = validate_path(self, actor, recorded.canonical_path, recorded_mode)
                 if recorded_cost != recorded.movement_cost_ft:
@@ -1822,7 +1816,6 @@ class Gate2Engine:
                 path, cost, mode = recorded.canonical_path, recorded_cost, recorded_mode
             can_jump_down = False
             if self.grid.roof_surfaces:
-                from .roof_movement import valid_drop
                 can_jump_down = valid_drop(self, actor, path)
                 if can_jump_down and mode == "walk" and not flight.profile(self, actor).speed_ft:
                     mode = "jump_down"
@@ -1858,7 +1851,6 @@ class Gate2Engine:
             if can_jump_down:
                 metadata['can_jump_down'] = True
             if recorded is None or 'expected_opportunity_attacks' in recorded.metadata:
-                from .movement_routes import threat_metadata
                 if actor.entity_id in getattr(self, 'typed_actor_ids', set()):
                     metadata.update(threat_metadata(self, actor, path, cache=opportunity_cache, reactors=tuple(observed.values())))
                     if 'expected_opportunity_attacks' in metadata:
@@ -1866,8 +1858,6 @@ class Gate2Engine:
             if tactical and hostiles:
                 # Factory fighters' AI weighs cover and being surrounded (fixture fights unchanged).
                 nearest = min(hostiles, key=lambda h: self.grid.distance_ft(destination, h.position))
-                from .directional_cover import tactical_cover
-                from .attack_provenance import ranged_attacks
                 if nearest.entity_id not in ranged_threats:
                     ranged_threats[nearest.entity_id] = tuple(ranged_attacks(self, nearest))
                 metadata["cover_from_nearest_hostile"] = tactical_cover(
@@ -1884,7 +1874,6 @@ class Gate2Engine:
         return out
 
     def _action_candidates(self, actor: ActorState, action: ActionDefinition, *, intent=None) -> list[LegalCandidate]:
-        from . import lazy_menu
         if intent is None and lazy_menu.active(self):
             return self._action_candidates_impl(actor, action)
         out = []
@@ -1912,8 +1901,6 @@ class Gate2Engine:
             return self._action_candidates_impl(actor, action, intent=intent)
 
     def _action_candidates_impl(self, actor: ActorState, action: ActionDefinition, *, intent=None) -> list[LegalCandidate]:
-        from . import lazy_menu, object_interaction, object_rules
-        from .action_legality import deny
         source = action.source_definition_id
         if action.economy == EconomyKind.ACTION and not actor.action_available:
             return deny(source, 'ACTION', 'Your action has already been used this turn.')
@@ -1949,7 +1936,6 @@ class Gate2Engine:
             return deny(source, 'REQUIRES_TURN_FLAGS', 'Complete the required earlier attacks or triggers this turn.')
         # A weapon knocked away by a typed Disarm (owner 2026-09-26): its attacks wait until it is picked up, and only
         # then is picking it up offered.
-        from .weapon_delivery import weapon_disabled
         if weapon_disabled(actor, action.source_definition_id):
             return deny(source, 'WEAPON_DISABLED', 'The weapon needed for this action is unavailable; recover it before attacking with it.')
         needs_disabled = action.parameters.get("requires_disabled_action")
@@ -1969,7 +1955,6 @@ class Gate2Engine:
         if blocked_flag and actor.turn_flags.get(blocked_flag):
             return deny(source, 'TURN_LIMIT', 'This action or its triggering benefit has already been used this turn.')
         if any(actor.resources.get(rid, 0) < int(amount) for rid, amount in (action.parameters.get("requires_resource") or {}).items()):
-            from .resource_labels import resource_name
             needs = ', '.join(f'{amount} {resource_name(rid)}' for rid, amount in action.parameters['requires_resource'].items()
                               if actor.resources.get(rid, 0) < int(amount))
             return deny(source, 'RESOURCE_PREREQUISITE', f'You must have {needs} available before using this action.')
@@ -1986,7 +1971,6 @@ class Gate2Engine:
         kind = CandidateKind.ACTION if action.economy == EconomyKind.ACTION else CandidateKind.BONUS_ACTION
         if intent is None and lazy_menu.active(self) and lazy_menu.defer(action):
             return [lazy_menu.header(self, actor, action, kind)]
-        from .recipients import allowed
         if action.target_kind in {"SELF", "SELF_OR_CELL"} and not allowed(self, actor, actor, action):
             return []
         if action.target_kind == "SELF":
@@ -2000,17 +1984,12 @@ class Gate2Engine:
             return [self._candidate(kind, actor, action.source_definition_id, action.display_name, option_ids=tuple(sorted(patterns)))] if patterns else deny(source, 'NO_PATTERN', 'There is no active enemy pattern to affect.')
         if action.target_kind == "CELL":
             out = []
-            from . import candidate_knowledge
-            from . import cell_placement
-            from .targeting import aim_requires_line_of_effect, line_of_effect
-            from .area_knowledge import enabled as area_knowledge_enabled, origin_allowed
+            from .area_knowledge import enabled as area_knowledge_enabled
             placement = cell_placement.profile(self, actor, action)
             max_cells = (action.range_ft or 0) // self.grid.square_size_ft
             radius_cells = (action.radius_ft or 0) // self.grid.square_size_ft
-            from .target_knowledge import actors_for
             from itertools import product
             levels = sorted({0, actor.position.z} | {other.position.z for other in actors_for(self, actor)})
-            from .placement_menu import axes
             xs, ys, zs = axes(self.grid, intent, levels)
             for y in ys:
                 for x, z in product(xs, zs):
@@ -2051,7 +2030,6 @@ class Gate2Engine:
                             if shape.get("size_ft"):
                                 # Counted in the shape it lands in (owner 2026-09-26, step 13): a line or cone
                                 # runs from the caster through this square, not a circle around it.
-                                from .area_safety import preview
 
                                 caught, safety, warning = preview(self, actor, action, pos,
                                                                   actors=candidate_knowledge.roster(self))
@@ -2083,7 +2061,6 @@ class Gate2Engine:
                             f"{action.display_name} at {x},{y}" + (f" — {warning}" if warning else ''),
                             destination=pos, area=area, metadata=metadata,
                         ))
-                        from .placement_menu import representative
                         root = representative(self, actor, action, out[-1], intent=intent)
                         if root is not None:
                             return [root]
@@ -2106,20 +2083,16 @@ class Gate2Engine:
                 continue  # Following Strike goes at a different enemy than the Paired Strike
             if not allowed(self, actor, target, action, allow_remembered=True):
                 continue
-            from .target_knowledge import Knowledge, knowledge
             # An owned visibility exception has already passed the shared
             # recipient contract; it may identify an otherwise unknown creature.
             known = knowledge(self, actor, target, action) or Knowledge('DIRECT', target.position)
             options = tuple(action.parameters.get("modes", action.parameters.get("options", ())))
-            from .shot_geometry import receipt as shot_receipt
             remembered = known.mode == 'LAST_OBSERVED'
-            from .targeting import remembered_square_label
             out.append(self._candidate(kind, actor, action.source_definition_id, action.display_name,
                 target_ids=(target.entity_id,), option_ids=options,
                 destination=known.position if remembered else None,
                 metadata={'target_knowledge': known.mode, 'expected_damage': 0,
                           'target_label': remembered_square_label(self, actor, target)} if remembered else shot_receipt(self, actor, target)))
-        from . import object_rules, objects
 
         object_ids = set()
         for ids in (object_interaction.door_targets(self, actor, action), object_interaction.targets(self, actor, action),
@@ -2136,9 +2109,7 @@ class Gate2Engine:
             # object (reviewed typed `object_recipient`) needs neither.
             if (obj.ac is None or obj.current_hp is None) and not (action.parameters.get("typed") or {}).get("object_recipient"):
                 continue
-            from .attack_reach import maximum as attack_maximum
             maximum = attack_maximum(self, actor, action)
-            from .object_geometry import target_cells
             # One occupied square must satisfy BOTH constraints. A near hidden
             # end cannot borrow sight from a visible end outside this action's range.
             if not any((maximum is None or self._effect_distance_to_cell(actor, cell) <= maximum)
@@ -2151,7 +2122,6 @@ class Gate2Engine:
         return out
 
     def _typed_hostiles_within(self, actor: ActorState, center: Position, radius_ft: int) -> int:
-        from .target_knowledge import actors_for
         return sum(1 for other in actors_for(self, actor)
                    if other.active and relation(self, other, actor) == ENEMY
                    and self.grid.distance_ft(center, other.position) <= radius_ft)
@@ -2173,7 +2143,6 @@ class Gate2Engine:
     ) -> LegalCandidate:
         # Query-only observed geometry. No view is active during execution or
         # historical/player menu generation (combat/candidate_knowledge.py).
-        from .candidate_knowledge import roster
         typed_action = self.action_catalog.get(source_definition_id)
         # Query-only structured identity travels to human and model/AI lists.
         # It is deliberately absent from _candidate_identity and all legality.
@@ -2193,15 +2162,12 @@ class Gate2Engine:
         if typed_action is not None and enabled(self) and int((metadata or {}).get('expected_damage') or 0) > 0:
             shape = (typed_action.parameters.get('typed') or {}).get('area') or {}
             if shape.get('size_ft'):
-                from .typed_executor import _area_targets
-                from .area_knowledge import preview_engine
                 view = preview_engine(self, actor)
                 caught = sum(relation(view, actor, other) != ENEMY for other in _area_targets(view, actor, destination, shape, actors=roster(self)))
                 if caught:
                     metadata = {**(metadata or {}), 'nonenemy_area_count': caught}
         if (typed_action is not None and typed_action.target_kind == 'SELF'
                 and ((typed_action.parameters.get('typed') or {}).get('area') or {}).get('size_ft')):
-            from .area_safety import preview
             safety = preview(self, actor, typed_action, destination, actors=roster(self))
             if safety is not None:
                 _, extra, warning = safety
@@ -2252,7 +2218,6 @@ class Gate2Engine:
             "destination": destination.model_dump(mode="json") if destination else None,
             "state_version": self.state.state_version,
         }
-        from .action_geometry import record_for
         origin = record_for(self, actor, source_definition_id)
         if origin:
             identity['effect_origin'] = origin
@@ -2376,7 +2341,6 @@ class Gate2Engine:
         return candidate
 
     def execute_intent(self, intent: ActionIntent) -> None:
-        from . import posture
         if self.state.terminal_result is not None:
             raise self._intent_error("GATE2_MATCH_TERMINAL", "The match is already terminal.", intent)
         self._prepared_candidates = None  # single use, including failures
@@ -2476,9 +2440,6 @@ class Gate2Engine:
                                 finally:
                                     self._activation_stored_intent = previous_mark
                     if completed and getattr(self, "typed_actor_ids", None) and self.state.terminal_result is None:
-                        from . import (
-                            typed_reactions  # "a marked creature completes an Action ..." (R3, owner 2026-09-26),
-                        )
                         typed_reactions.on_action_completed(self, actor, candidate.kind.value, candidate.source_definition_id)
                 elif candidate.kind == CandidateKind.HOLD_POSITION:
                     from .hold_position import claim
@@ -2580,7 +2541,6 @@ class Gate2Engine:
                           grant_source: str | None = None, interrupt_after: int | None = None) -> None:
         if granted_ft is not None and (type(granted_ft) is not int or granted_ft < 0):
             raise ValueError('granted movement requires nonnegative integer feet')
-        from .movement_speeds import can_move
         if granted_ft is not None and not can_move(self, actor):
             return
         if interrupt_after is not None and int(actor.turn_flags.get("movement_interrupted_sequence", 0)) > interrupt_after:
@@ -2592,7 +2552,6 @@ class Gate2Engine:
                          "path": [actor.position.model_dump(mode="json")], "cost_ft": 0,
                          "planned_cost_ft": candidate.movement_cost_ft, "interrupted": True})
             return
-        from . import flight
         mode = str(candidate.metadata.get("movement_mode") or ("fly" if any(p.z for p in candidate.canonical_path) and flight.profile(self, actor).speed_ft else "walk"))
         # A separate grant only constrains the creature whose grant is active.
         # Nested movement by a reaction target, and native grants made outside
@@ -2635,7 +2594,7 @@ class Gate2Engine:
                 raise self._intent_error("GATE2_MOVEMENT_BUDGET_EXCEEDED", "Movement exceeds the remaining movement budget.", intent)
         if mode == "jump" and not flight.valid_jump(self, actor, path, preview=True):
             raise self._intent_error("GATE2_MOVEMENT_PATH_INVALID", "That high jump exceeds this creature's jump height.", intent)
-        from .roof_movement import valid_climb, valid_drop
+        from .roof_movement import valid_climb
         if mode == "climb" and not valid_climb(self, actor, path):
             raise self._intent_error("GATE2_MOVEMENT_PATH_INVALID", "Start a climb from a supported space or your existing grip.", intent)
         if mode == "jump_down" and not valid_drop(self, actor, path):
@@ -2651,7 +2610,7 @@ class Gate2Engine:
         traversed = [path[0]]
         forced_steps = 0  # route squares at the end the mover did not choose (a Deny Passage separation)
         # A separation during this walk is recorded by this walk's receipt alone (boundary_passage.separate skips its own record).
-        from .creature_passage import geometry, finish, entered
+        from .creature_passage import finish, entered
         occupied_cells, end_blocked, extra_difficult, passage = geometry(self, actor)
         difficult = self._hostile_difficult_cells(actor) | extra_difficult
         drag = self._drag_multiplier(actor)
@@ -2757,7 +2716,6 @@ class Gate2Engine:
                 spent_ft += step_cost
                 actor.position = nxt
                 if mode == "climb" or self.grid.roof_surfaces or actor.climbing:
-                    from .falling import supported
                     actor.climbing = mode == "climb" and not supported(self, actor)
                 traversed.append(nxt)
                 entered(self, actor, previous, intent)
@@ -2827,7 +2785,6 @@ class Gate2Engine:
                 "destination": self.state.actors[other_id].position.model_dump(mode="json"),
                 "path": [p.model_dump(mode="json") for p in steps], "cost_ft": 0, "forced": True, "dragged_by": actor.entity_id})
         if getattr(self, "typed_actor_ids", None) and actor.active and self.state.terminal_result is None and willing_ft > 0:
-            from . import typed_reactions  # "when a creature within your Speed moves willingly" (owner 2026-09-26)
             typed_reactions.on_creature_event(self, actor, "moved", moved_ft=willing_ft)
             typed_reactions.on_moved_geometry(self, actor, traversed[0], traversed[-1], zones_handled=True)
 
@@ -2866,7 +2823,6 @@ class Gate2Engine:
 
     def _resolve_leave_reach(self, mover: ActorState, previous: Position, nxt: Position, intent: ActionIntent, *,
                              ignore_oa_from: tuple[str, ...] = ()) -> None:
-        from . import typed_reactions
         if mover.turn_flags.get("disengaged"):
             return
         # A separately exempt step cannot consume protection saved for a later
@@ -2996,7 +2952,6 @@ class Gate2Engine:
             return self._resolve_action_effect(actor, action, candidate, intent)
 
     def _resolve_action_effect(self, actor: ActorState, action: ActionDefinition, candidate: LegalCandidate, intent: ActionIntent) -> bool | None:
-        from . import object_interaction, object_rules
         self._consume_economy(actor, action)
         self._spend_costs(actor, action.costs, action.source_definition_id)
         # Payment can deliver damage or conditions through recorded event riders.
@@ -3018,7 +2973,6 @@ class Gate2Engine:
                     payload={'log': f'{action.display_name} cannot reach its chosen target after its range was reduced. Its activation cost is spent.'})
                 return
         if candidate.target_ids and candidate.target_ids[0] in self.state.objects:
-            from . import object_rules, objects
 
             obj = self.state.objects[candidate.target_ids[0]]
             if not obj.destroyed and any(result is True for result in (
@@ -3448,7 +3402,6 @@ class Gate2Engine:
         components=(),
         receipt: dict[str, int] | None = None,
     ) -> int:
-        from . import typed_reactions
         pending = max(0, amount)
         # A mixed hit's components must add up to the packet's value: an increase lands on the first
         # component, and a decrease is taken off the components in order so none goes negative.
@@ -3832,7 +3785,6 @@ class Gate2Engine:
         """
         if resource_id not in actor.resources or type(maximum) is not int or maximum < 0:
             raise ValueError("invalid resource maximum")
-        from .resource_labels import resource_name
         previous = actor.resource_maximums[resource_id]
         current = actor.resources[resource_id] if retain_excess else min(actor.resources[resource_id], maximum)
         if previous == maximum and actor.resources[resource_id] == current:
@@ -3856,7 +3808,6 @@ class Gate2Engine:
         from .typed_executor import CP_POOLS, condition_rules
         blocked_cp = amount > 0 and resource_id in CP_POOLS and any(row.get("no_cp_regain") for row in condition_rules(actor))
         if blocked_cp:
-            from .resource_labels import resource_name
             self._append_event("GM_RIDER", source_id, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
                                payload={"automated": True, "rider": f"{actor.display_name} cannot regain {resource_name(resource_id)} right now: {amount} not regained."})
             return
@@ -3969,7 +3920,6 @@ class Gate2Engine:
     def _seal_match(self,kind:TerminalKind,winning_team_id:str|None,reason:str) -> None:
         # Scene-bound object expressions and conditions end before MATCH_ENDED,
         # keeping that event terminal.
-        from . import object_rules
         from . import source_authority
         object_rules.scene_expiry(self)
         source_authority.scene_conditions_end(self)
@@ -4611,7 +4561,6 @@ class Gate2Engine:
         try:return self.state.initiative_order.index(actor.entity_id)
         except ValueError:return len(self.state.initiative_order)+1
     def _typed_opportunity_reach(self,actor:ActorState) -> int|None:
-        from . import typed_reactions
         return typed_reactions.opportunity_reach(self, actor)
     def opportunity_eligible(self, mover, previous, nxt, *, ignore_oa_from=(), free_ft=None, reactors=None, cache=None):
         """Pure shared leave-reach query at a projected mover position.
@@ -4624,7 +4573,6 @@ class Gate2Engine:
         All position-sensitive protection/ability queries still receive that
         deep copy; distant route edges never copy the mover's full runtime data.
         """
-        from . import typed_reactions
         if (int(mover.turn_flags.get('oa_free_ft') or 0) if free_ft is None else free_ft) > 0:
             return ()
         projected = None
@@ -4687,7 +4635,6 @@ class Gate2Engine:
     def _movement_reaction_exposure(self,actor:ActorState,path:tuple[Position,...],*,cache=None) -> list[str]:
         """Pure reach preview; an optional cache belongs to ONE actor/menu query."""
         exposed=[]
-        from .target_knowledge import actors_for
         if cache is None:
             cache = {}
         if 'reactors' not in cache:
@@ -4912,7 +4859,6 @@ def _beneficial(modifier: Any) -> bool:
 
 def _name(modifier: Any) -> str:
     """The plain-language name of one beneficial modifier, before "from <source>"."""
-    from .resource_labels import resource_name
 
     field, value = modifier.target_field, modifier.value
     if field.startswith(REDUCTION):

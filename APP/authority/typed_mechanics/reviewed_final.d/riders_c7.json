@@ -7628,7 +7628,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "the effect itself imposed one of those named conditions and its Source Rule permits a save reroll",
+    "precondition": "may also respond to Paralyzed, Petrified, or Stunned",
     "effects": []
    },
    "text_sha256": "7a6a67942416f2193b0edc9e0aea91b317c3ab679434d3fca5611640e7f73602",

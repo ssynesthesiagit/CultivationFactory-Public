@@ -1340,9 +1340,7 @@
    "text_sha256": "037e717dc56f04dd698e274ef3721524aef655c4150914e78052093bd6f690cb",
    "range": {
     "kind": "touch",
-    "feet": 5,
-    "text": "Touch, or 30 feet if Projected Earth is legal for you",
-    "gm_note": "The table currently offers touch only. The GM may resolve the longer range after checking the printed condition."
+    "feet": 5
    },
    "effects": [
     {
@@ -1353,7 +1351,7 @@
       ],
       "preview": {
        "kind": "check",
-       "group": "strength (athletics) checks made to climb"
+       "group": "to climb"
       },
       "inside": {
        "exclude": true
@@ -1362,7 +1360,7 @@
      "type": "advantage",
      "applies_to": "creatures_in_area",
      "ability": "str",
-     "on": "Strength (Athletics) checks made to climb",
+     "on": "to climb",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:62",
      "origin": "elements-review"
@@ -1916,9 +1914,7 @@
    "text_sha256": "2676dda6f2ada005399e385072b2468453aeb7af1e0a02cc2bb6bfb26f43bb30",
    "range": {
     "kind": "touch",
-    "feet": 5,
-    "text": "Touch, or 30 feet if Projected Earth is legal for you",
-    "gm_note": "The table currently offers touch only. The GM may resolve the longer range after checking the printed condition."
+    "feet": 5
    },
    "effects": [
     {
@@ -1977,6 +1973,52 @@
      "count": 1,
      "on_hit": [
       {
+       "type": "if_marked",
+       "mark": "Faultline Mark",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 6
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           6
+          ],
+          [
+           5,
+           9,
+           2,
+           6
+          ],
+          [
+           10,
+           14,
+           3,
+           6
+          ],
+          [
+           15,
+           20,
+           4,
+           6
+          ]
+         ],
+         "damage_types": [
+          "slashing"
+         ],
+         "duration": "instant"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:40"
+      },
+      {
        "type": "mark",
        "mark": "Faultline Mark",
        "applies_to": "target",
@@ -1999,9 +2041,12 @@
     "trigger": null
    },
    "range": {
-    "kind": "feet",
+    "kind": "reach",
     "feet": 5,
-    "text": "Natural reach"
+    "weapon_delivery": {
+     "kind": "melee",
+     "unarmed": true
+    }
    },
    "cost": [],
    "duration": {
@@ -2178,7 +2223,7 @@
      "Press Seal"
     ],
     "scope": "named",
-    "when": "failed_save",
+    "when": "use",
     "optional": true,
     "limit": "none",
     "group": "",
@@ -2190,8 +2235,7 @@
     "economy": "passive",
     "modifies": "Press Seal",
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When a creature fails its saving throw against Press Seal"
+    "source": "model_v2"
    },
    "cost": [],
    "duration": {
@@ -2551,16 +2595,11 @@
     "optional": true,
     "limit": "none",
     "group": "Vector",
-    "precondition": "When Wind Lash hits, choose Breath-Stealing",
+    "precondition": "Choose one when Wind Lash hits",
     "replaces_effect_slot": "basic_vector",
     "effects": [
      {
       "type": "save",
-      "requires_physiology": {
-       "any": [
-        "breath_dependent"
-       ]
-      },
       "ability": "con",
       "dc": "technique_save_dc",
       "applies_to": "target",
@@ -2619,11 +2658,6 @@
    "effects": [
     {
      "type": "save",
-     "requires_physiology": {
-      "any": [
-       "breath_dependent"
-      ]
-     },
      "ability": "con",
      "dc": "technique_save_dc",
      "applies_to": "target",
@@ -2683,7 +2717,7 @@
     "modifies": "Wind Lash",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When Wind Lash hits a breath-dependent creature"
+    "trigger": "when Wind Lash hits"
    },
    "cost": [],
    "duration": {
@@ -2838,7 +2872,12 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit a creature with Electric Fist Method, Charged Needle, or a melee Conductive Strike"
+    "trigger": "on Lightning hit",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     }
+    ]
    },
    "cost": [],
    "duration": {

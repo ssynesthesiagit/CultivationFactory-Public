@@ -124,7 +124,7 @@ def _start_factory(root, name, ids, bundles):
     match = combat._finish_factory_match(
         bundles, ids, {left: "team:a", right: "team:b"},
         {left: {"x": 3, "y": 6}, right: {"x": 4, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [left], [right],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [left], [right],
         control_modes={actor_id: "LOCAL_AUTO" for actor_id in ids},
         match_seed="MMX83-" + name.upper(), display_name="MMX83 " + name,
         maximum_rounds=FACTORY_ROUNDS)["match_id"]

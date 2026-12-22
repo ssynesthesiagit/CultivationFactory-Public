@@ -210,7 +210,7 @@ def test_binding_preserves_committed_fight_and_journal(tmp_path):
     character["ability_scores_and_statistics"]["initiative"] = {"bonus": 30}
     service = CombatService(ROOT, tmp_path)
     bundle = compile_character(character, actor_id=ME)
-    arena = service.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"]
+    arena = service.factory_arena("battlefield:factory_pillar_arena", include_retired=True)
     door = {"id": 1, "kind": "door", "x": 4, "y": 6, "interaction": "simple_door",
             "door_open": 0, "door_locked": 0, "door_jammed": 0}
     session = service.persistence.create_match(

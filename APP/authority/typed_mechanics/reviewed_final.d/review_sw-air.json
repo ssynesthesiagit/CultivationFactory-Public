@@ -2249,7 +2249,6 @@
    "activation": {
     "economy": "action",
     "trigger": null,
-    "requirement": "Alchemist’s supplies and a cauldron, portable furnace, crucible, medicine gourd, smoke tube, formula satchel, or Body as Cauldron access",
     "source": "printed_action_type"
    },
    "header_economy": true,

@@ -7,8 +7,7 @@
    "activation": {
     "economy": "no_action",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "During your movement while you already have Reed Flex."
+    "source": "printed_action_type"
    },
    "range": {
     "feet": 0,
@@ -372,7 +371,7 @@
     "group": "",
     "limit": "none",
     "optional": true,
-    "precondition": "holding Blackblood Pressure",
+    "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "any_save",
     "source": "model_v2",
@@ -383,7 +382,7 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "After you roll a Constitution save or a save/check against blood loss, poison, disease, corruption, forced body alteration, or internal-body disruption while holding Blackblood Pressure."
+    "trigger": "after rolling but before the outcome"
    },
    "range": {
     "feet": 0,

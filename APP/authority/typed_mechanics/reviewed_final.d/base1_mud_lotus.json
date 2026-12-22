@@ -164,7 +164,7 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You have chosen or unlocked Muddy Filter Dantian and a Minor scoped consequence would apply."
+    "trigger": "when a Poison, Disease, Hunger, Alchemy, Medicine, Impurity, Pill Impurity, Poisoned, or Disease consequence would affect you"
    },
    "range": {
     "feet": 0,

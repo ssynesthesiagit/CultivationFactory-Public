@@ -183,7 +183,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "If a Light-aspect effect is created inside your Darkness",
+    "trigger": "A Light/Radiance talent created inside your Darkness",
     "requirement": null,
     "source": "model_v2"
    },

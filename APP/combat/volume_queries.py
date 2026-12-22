@@ -10,7 +10,7 @@ from threading import RLock
 
 from .footprints import ActorFootprintDefinition
 from .gate2_runtime_models import Position
-from .space import position as _native_position
+from . import space
 
 MAX_ENTRIES = 1024
 MAX_VOLUME_CELLS = 65536
@@ -68,7 +68,7 @@ def positions(cells, native):
     Sharing these immutable values survives cloning safely and cannot change
     saved state; unusually large or non-native cell sequences compute afresh.
     """
-    if native is _native_position and type(cells) is tuple and len(cells) <= MAX_POSITION_VOLUME:
+    if native is space.position and type(cells) is tuple and len(cells) <= MAX_POSITION_VOLUME:
         with _lock:
             hit = _position_volumes.get(id(cells))
             if hit is not None:

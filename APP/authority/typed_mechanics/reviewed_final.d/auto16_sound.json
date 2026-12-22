@@ -382,7 +382,7 @@
        "rule": {
         "silenced": true
        },
-       "reading": "A creature entirely inside the field cannot use an ability that needs its own voice: a shout, chant, song, spoken command or Verbal component."
+       "reading": "audible sound and Verbal components fail"
       },
       {
        "id": "true_silence_deafened",
@@ -391,7 +391,7 @@
        "rule": {
         "cant_hear": true
        },
-       "reading": "Creatures inside are Deafened: they cannot hear, and anything that needs hearing fails."
+       "reading": "everyone inside is Deafened"
       },
       {
        "id": "true_silence_thunder",
@@ -404,7 +404,7 @@
          "value": "THUNDER"
         }
        ],
-       "reading": "Thunder damage dealt to creatures inside is halved."
+       "reading": "Thunder damage inside is halved"
       }
      ]
     }
@@ -476,15 +476,9 @@
        "who": "any",
        "name": "Forbidden Silence Field",
        "rule": {
-        "silenced": true,
-        "sound_talent_channels": [
-         "silent vibration",
-         "contact resonance",
-         "soul-sound",
-         "a special feature"
-        ]
+        "silenced": true
        },
-       "reading": "A creature entirely inside the Field cannot use an ability that needs its own voice: a shout, chant, song, spoken command or Verbal component. Sound talents are barred too, unless they explicitly function through silent vibration, contact resonance, soul-sound, or a special feature."
+       "reading": "all Verbal components and voice talents fail automatically"
       },
       {
        "id": "forbidden_silence_deafened",
@@ -493,7 +487,7 @@
        "rule": {
         "cant_hear": true
        },
-       "reading": "Creatures inside are Deafened: they cannot hear, and anything that needs hearing fails."
+       "reading": "Everyone inside is Deafened, all Verbal components and voice talents fail automatically, hearing-based Blindsight fails"
       },
       {
        "id": "forbidden_silence_thunder",
@@ -506,7 +500,7 @@
          "value": "THUNDER"
         }
        ],
-       "reading": "Thunder damage dealt to creatures inside is negated."
+       "reading": "all Thunder damage is negated"
       }
      ]
     }
@@ -560,7 +554,7 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "hostile creatures that start their turn inside make Constitution saving throws.",
+         "recipient_text": "hostile creatures starting their turn inside make a Con save",
          "applies_to": "enemies_in_area",
          "ability": "con",
          "dc": "technique_save_dc",
@@ -605,7 +599,7 @@
        "rule": {
         "silenced": true
        },
-       "reading": "A creature entirely inside the area cannot use an ability that needs its own voice: a shout, chant, song, spoken command or Verbal component."
+       "reading": "all Verbal/voice/Music/sonic abilities fail automatically"
       },
       {
        "id": "swallowed_deafened",
@@ -614,7 +608,7 @@
        "rule": {
         "cant_hear": true
        },
-       "reading": "Creatures are Deafened only while inside this area."
+       "reading": "everyone inside is Deafened"
       },
       {
        "id": "swallowed_hostile_thunder",
@@ -627,7 +621,7 @@
          "value": "THUNDER"
         }
        ],
-       "reading": "Hostile Thunder damage is reduced to 0."
+       "reading": "hostile Thunder damage becomes 0"
       }
      ]
     }

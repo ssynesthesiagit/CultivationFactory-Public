@@ -273,7 +273,7 @@ def test_default_map_places_catalog_opponents_at_east_team_starts(tmp_path):
                                        match_seed="ARENA1-CATALOG")
     assert view["metadata"]["battlefield_id"] == DEFAULT_FACTORY_ARENA
     actors = {a["entity_id"]: a for a in view["state"]["actors"]}
-    starts = service.factory_arenas()[DEFAULT_FACTORY_ARENA]["team_starts"]
+    starts = service.factory_arena(DEFAULT_FACTORY_ARENA)["team_starts"]
     assert actors[FACTORY_ACTOR_PREFIX + "west"]["position"] == starts["team1"][0]
     assert actors[foe]["position"] == starts["team2"][0]
 

@@ -34,7 +34,7 @@ def fixture(tmp_path, mids, *, seed, foe_score, configure):
     mid = combat._finish_factory_match(
         bundles, ids, {P: "team:a", F: "team:b"},
         {P: {"x": 3, "y": 6}, F: {"x": 6, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [P], [F],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [P], [F],
         control_modes={i: "MANUAL" for i in ids}, match_seed=seed,
         display_name="R4 integration", maximum_rounds=10)["match_id"]
     return combat, table, mid

@@ -52,7 +52,7 @@
       ],
       "preview": {
        "kind": "check",
-       "group": "one type of check tied to the spirit's nature"
+       "group": "1 Nature-linked check"
       }
      },
      "type": "advantage",
@@ -63,7 +63,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "one type of check tied to the spirit's Nature",
+     "on": "1 Nature-linked check",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:75",
      "origin": "model_v2"

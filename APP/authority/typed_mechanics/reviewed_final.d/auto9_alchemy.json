@@ -114,7 +114,7 @@
     "group": "Volatile",
     "limit": "none",
     "optional": true,
-    "precondition": "You must have ingredients, furnace fuel, or recipe logic that supports the selected damage types.",
+    "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "any_aspect_technique",
     "source": "model_v2",

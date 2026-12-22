@@ -476,7 +476,7 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "You or a creature within Thread range falls, is pushed, is pulled, or is knocked Prone.",
+    "trigger": "a falling/shoved/Prone ally within Thread range",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -968,7 +968,7 @@
     "kind": "hours"
    },
    "target": {
-    "text": "One object, doorway, container, written page, weapon, tool, corpse, or 5-foot section of wall, floor, or ceiling."
+    "text": "an object, door, page, or 5-ft wall section"
    }
   },
   "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#black_seal_edict": {

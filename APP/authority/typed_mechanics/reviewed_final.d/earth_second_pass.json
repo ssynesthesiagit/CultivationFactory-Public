@@ -126,7 +126,7 @@
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When a marked creature moves at least 10 feet downhill, across rubble, across your Foundation Spaces, or through terrain made difficult by your Earth features"
+    "trigger": "when a foe moves 10+ ft on your Foundation/rubble"
    },
    "cost": [],
    "duration": {

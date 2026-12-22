@@ -37,7 +37,7 @@
    "text_sha256": "6971605b56faad5c07af4ff8eef1803fd09dfd68a389d0787f2537425afb9661",
    "activation": {
     "economy": "passive",
-    "trigger": "When placing a Binding Seal on a spirit that has attacked you or your allies during the current scene",
+    "trigger": "binding spirits that attacked you unprovoked",
     "requirement": null,
     "source": "model_v2",
     "modifies": "Binding Seal"
@@ -53,7 +53,7 @@
       ],
       "preview": {
        "kind": "save",
-       "group": "the binding seal's wisdom saving throw"
+       "group": "binding spirits that attacked you unprovoked"
       },
       "inside": {
        "saves": [
@@ -69,7 +69,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "the Binding Seal's Wisdom saving throw",
+     "on": "binding spirits that attacked you unprovoked",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
      "origin": "reviewed"
@@ -86,7 +86,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "a spirit that has attacked you or your allies during the current scene",
+    "precondition": "spirits that attacked you unprovoked",
     "effects": [
      {
       "roll_target": {
@@ -98,7 +98,7 @@
        ],
        "preview": {
         "kind": "save",
-        "group": "the binding seal's wisdom saving throw"
+        "group": "binding spirits that attacked you unprovoked"
        },
        "inside": {
         "saves": [
@@ -114,7 +114,7 @@
       "ability": "none",
       "condition": "none",
       "distance_ft": 0,
-      "on": "the Binding Seal's Wisdom saving throw",
+      "on": "binding spirits that attacked you unprovoked",
       "duration": "instant",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
       "origin": "reviewed"
@@ -253,37 +253,6 @@
       "of": "seal_binder",
       "label": "the binder's Cultivation Save DC"
      },
-     "on_success": [
-      {
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [
-         "seal_command",
-         "possession",
-         "forced_manifestation",
-         "seal_punishment",
-         "category:seal_command",
-         "category:possession",
-         "category:forced_manifestation",
-         "category:seal_punishment"
-        ],
-        "abilities": []
-       },
-       "type": "advantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "saving throws to resist commands, possession, forced manifestation, or punishment through the seal",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
-       "origin": "reviewed"
-      }
-     ],
      "on_fail": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
      "origin": "reviewed"
@@ -296,7 +265,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#exorcist_s_mercy": {
    "text_sha256": "23f02be5b4ded5e5ff8eb07a1eff663da84c025e00fd057e87eebb8ca2755ba9",

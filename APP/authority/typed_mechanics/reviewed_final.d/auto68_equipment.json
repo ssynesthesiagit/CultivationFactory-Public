@@ -20,7 +20,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "checks made to clean, oil, relace, patch, seal, dry, or safely remove armor you are proficient with",
+     "on": "Advantage cleaning, oiling, patching, or relacing armor",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:49",
      "origin": "reviewed"

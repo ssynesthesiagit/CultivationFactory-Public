@@ -14,6 +14,9 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 
 from . import carry
+from .read_queries import shared_query
+from .space import point
+from .speed_contributions import composing
 
 MODES = ('walk', 'fly', 'climb', 'swim', 'burrow')
 _GRANT_BASIS = ContextVar('movement_grant_basis', default=frozenset())
@@ -73,7 +76,6 @@ def land_speed_grant(engine, actor, mode='fly', numerator=1, denominator=1):
 
 def _mapped_rows(engine, actor):
     from .read_queries import memo
-    from .space import point
 
     def collect():
         with grant_basis(engine, actor):
@@ -118,9 +120,6 @@ def speed(engine, actor, mode, *, native=None, rows=None, route_speed=0,
         rows = _mapped_rows(engine, actor)
         native = getattr(actor, mode + '_speed_ft', 0)
 
-    from .speed_contributions import composing
-    from .read_queries import shared_query
-    from .space import point
     apply_keyed = (id(engine), id(actor)) not in _GRANT_BASIS.get() or mode != 'walk'
     if mode != 'walk':
         return _compose(engine, actor, mode, native=native, rows=rows, route_speed=route_speed,
@@ -150,7 +149,7 @@ def _compose(engine, actor, mode, *, native=None, rows=None, route_speed=0,
     only their named mode.
     """
     from . import motion
-    from .speed_contributions import composing, SpeedReading
+    from .speed_contributions import SpeedReading
 
     key = (id(engine), actor.entity_id)
     entered = mode == 'walk' and key not in composing()

@@ -46,7 +46,7 @@
     "group": "",
     "limit": "none",
     "optional": true,
-    "precondition": "You must have observed the ability during the last 10 minutes or otherwise possess reliable knowledge that the target has it.",
+    "precondition": "1 observed Aspect talent or martial technique",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
@@ -60,7 +60,7 @@
     "modifies": "Steal Skill",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Steal Skill"
+    "trigger": "when using Steal Skill"
    },
    "cost": [],
    "duration": {

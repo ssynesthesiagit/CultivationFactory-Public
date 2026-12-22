@@ -36,7 +36,7 @@ def cast(tmp_path, monkeypatch, pressure, *, failed=True, hidden=False, cl=10, c
     mid = combat._finish_factory_match(
         bundles, [PLAYER, FOE], {PLAYER: "team:factory", FOE: "team:opponents"},
         {PLAYER: {"x": 3, "y": 6}, FOE: {"x": 4 if ruin else 6, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [PLAYER], [FOE],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [PLAYER], [FOE],
         control_modes={PLAYER: "MANUAL", FOE: "MANUAL"}, match_seed="P4",
         display_name="P4 regression", maximum_rounds=20)["match_id"]
     while table.state(mid)["menu"]["actor_id"] != PLAYER:

@@ -66,6 +66,7 @@ COMPILES_TO_AN_ACTION = {
     "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas",
     f"{SWORDS}.sword_array_field",
     "tianxia.talent.destruction.blast_shapes#ruin_tempered_armament",
+    f"{YINYANG}.balanced_flow",
 }
 
 # Why a row is only checkable as data: what the compiler does with it, observed
@@ -73,11 +74,10 @@ COMPILES_TO_AN_ACTION = {
 NOT_COMPILED_TO_AN_ACTION = {
     f"{GREATBOW}.celestial_firing_platform": "compiled as a generic reaction (creature_d20), so it has no "
                                              "action a Qi cost could be charged to",
-    f"{STORM}.lightning_reflexes": "skipped as a passive (no action economy, no modifier)",
+    f"{STORM}.lightning_reflexes": "compiled as a reaction, so the action catalog holds no action for it",
     f"{TEA}.grandmaster_infusion": "skipped as a passive; its printed 'Touch, or 30 feet' range is a "
                                    "conditional the compiler cannot reduce to a number, so the stored text "
                                    "is correct but no targeting changes",
-    f"{YINYANG}.balanced_flow": "compiled as a modifier with 'nothing typed to add'",
     "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying": "out of scope for a bare character sheet; the refinement "
                                                   "CP is cost text, shown and not enforced",
     "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#resurrection_pill": "same as Heaven-Defying Pill",
@@ -248,6 +248,8 @@ def test_printed_qi_cost_is_charged_on_the_compiled_action():
     charged = [amount for resource, amount in _compiled(record_id)["costs"]
                if resource == RESOURCE_IDS["qi"]]
     assert charged == [qi], f"expected the compiled action to charge {qi} Qi, got {charged}"
+    palm = _compiled(f"{YINYANG}.balanced_flow")  # Restorative Palm: "**Action**", "**Cost:** 2 Qi"
+    assert [amount for resource, amount in palm["costs"] if resource == RESOURCE_IDS["qi"]] == [2]
 
 
 @pytest.mark.parametrize(
@@ -259,7 +261,6 @@ def test_printed_qi_cost_is_charged_on_the_compiled_action():
         # whose Counter-Battery Shot cost is stored on its parent record below.
         (f"{TEA}.grandmaster_infusion", 5),   # Reverse the Decoction / Nine-Temperature Service: "**Cost:** 5 Qi"
         (f"{STORM}.lightning_reflexes", 2),   # Flash Between Heartbeats: "**Cost:** 2 Qi"
-        (f"{YINYANG}.balanced_flow", 2),      # Restorative Palm: "**Cost:** 2 Qi"
         (f"{GREATBOW}.celestial_firing_platform", 3),  # Counter-Battery Shot: "**Cost:** 3 Qi"
     ],
 )

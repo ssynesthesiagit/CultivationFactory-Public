@@ -224,7 +224,6 @@
   "tianxia.talent.hunger.devour_the_venom_keep_the_fang_mantle": {
    "activation": {
     "economy": "reaction",
-    "trigger": "When you take that damage type",
     "requirement": null,
     "source": "model_v2"
    },
@@ -257,7 +256,7 @@
    "options": null,
    "modifier": null,
    "text_sha256": "538c9102423cfcf32209828ee868b6a68c58c7debe420e3fbac256a1fffd24a5",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "ICE_BASE_SHARD_NEEDLE": {
    "effects": [
@@ -844,20 +843,7 @@
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Shatter Space"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "if that space is part of the Secret Inheritance's area rather than a separate Lattice Space you created",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -955,7 +941,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "a creature acts on the sound as if it were real",
+    "precondition": "",
     "effects": []
    },
    "activation": {
@@ -1852,7 +1838,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature within 60 feet succeeds on a Wisdom (Perception), Wisdom (Insight), or Intelligence (Investigation) check",
+    "trigger": "a foe that just succeeded on Perception, Insight, or Investigation",
     "trigger_events": [],
     "trigger_qualifiers": {
      "includes_self": false,

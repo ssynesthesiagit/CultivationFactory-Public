@@ -27,15 +27,21 @@ from contextlib import ExitStack, contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, NamedTuple
 
 from .effect_rows import walk_effects
 from .gate2_runtime_models import ActionDefinition, ActorState, DiceSpec, LegalCandidate, ActionIntent, Position, RollRecord
 from .temp_hp_terms import is_temp_hp_term as _is_temp_hp_term
-from .read_queries import file_snapshot
+from .read_queries import file_snapshot, shared_query
 from .on_hit_data import require_on_hit
 from .sheet_fields import published_total
 from . import damage_context
+from .action_geometry import point
+from .area_recipients import origin_shape_excludes_user, scoped_area
+from .creature_types import kind_subject_allowed
+from .physiology import physiology_subject_allowed
+from .spatial_areas import actor_in_area
+from .zones import wall_cells_for
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "typed_conditions.json"
 CONDITION_PREFIX = "condition:typed."
@@ -728,8 +734,6 @@ def _aimed_at_itself(ctx: Context, effect: dict[str, Any]) -> bool:
 def _scoped_area(engine: Any, area: dict[str, Any], effects: Any, typed: dict[str, Any]) -> dict[str, Any]:
     """``scoped_area`` for one action. It reads only that action's typed data and the owner rulings, so a candidate pass
     derives it once per action rather than once per square an area ability previews. Callers must not mutate the result."""
-    from .area_recipients import scoped_area
-    from .read_queries import shared_query
     return shared_query(engine, ("scoped_area", id(area), id(effects), id(typed)),
                         lambda: scoped_area(area, effects, typed=typed), refs=(area, effects, typed))
 
@@ -819,8 +823,6 @@ def _subject_refused(ctx: Context, effect: dict[str, Any], subject: ActorState) 
     requirement keeps ``subject`` from receiving ``effect`` (combat/creature_types, physiology,
     spatial_absence, _movement_requirement). Every check runs: the physiology and movement ones note the
     creature they refuse."""
-    from .creature_types import kind_subject_allowed
-    from .physiology import physiology_subject_allowed
     absence_allowed = subjects
 
     answers = (kind_subject_allowed(ctx, effect, subject), physiology_subject_allowed(ctx, effect, subject),
@@ -6217,11 +6219,9 @@ def _area_targets(engine: Any, actor: ActorState, center, area: dict[str, Any], 
     ``actors`` is an explicit query-only roster used by AI placement estimates.
     Execution omits it and always resolves against the real fight roster.
     """
-    from .action_geometry import point
     if typed is not None:
         area = _scoped_area(engine, area, typed.get("effects"), typed)
     include_self = include_self or bool(area.get("include_self"))
-    from .area_recipients import origin_shape_excludes_user
     exclude_origin_user = origin_shape_excludes_user(area)
     origin = point(engine, actor)
     size = int(area.get("size_ft") or 0)
@@ -6233,14 +6233,12 @@ def _area_targets(engine: Any, actor: ActorState, center, area: dict[str, Any], 
     recipients = area.get("recipients", rules()["defaults"].get("area_targets", "all"))
 
     if shape == "wall":  # a wall raised across the user's line through the aim point (combat/zones.py)
-        from .zones import wall_cells_for
 
         cells = set(wall_cells_for(engine, actor, aim, size, int(area.get("thick_ft") or 5)))  # the points its user laid out (docket)
         return [other for other in roster
                 if other.active and (other.entity_id != actor.entity_id or include_self or (recipients == "all" and not area.get("exclude_self"))) and _area_recipient_matches(actor, other, recipients, include_self=include_self)
                 and engine._footprint_intersects(other, cells)]
 
-    from .spatial_areas import actor_in_area
     return [
         other for other in roster
         if other.active and (other.entity_id != actor.entity_id or (not exclude_origin_user and
@@ -6321,6 +6319,20 @@ def in_area(engine: Any, vertex, aim, position, area: dict[str, Any]) -> bool:
     so the aim selects the positive-side middle square (the same tie-break as wall_cells).
     Odd square counts retain their symmetric footprint. This shared membership feeds targets,
     area_cells previews and persisted zones; radius and ray shapes keep their own geometry."""
+    origin = _shape_origin(engine, vertex, aim, position, area)
+    # Not through a wall (_clear_line); an area that spreads around corners is walked square by square in area_cells.
+    return origin is not None and (bool(area.get("spreads")) or _clear_line(engine, origin, position))
+
+
+class _Cell(NamedTuple):
+    """A map cell as plain numbers, for shape tests over a whole block of cells."""
+    x: int
+    y: int
+    z: int
+
+
+def _shape_origin(engine: Any, vertex, aim, position, area: dict[str, Any]):
+    """The point the shape starts from when ``position`` is inside it (walls aside; see in_area), otherwise None."""
     size = int(area.get("size_ft") or 0)
     shape = area.get("shape") or "sphere"
     square = engine.grid.square_size_ft
@@ -6337,7 +6349,7 @@ def in_area(engine: Any, vertex, aim, position, area: dict[str, Any]) -> bool:
     elif shape in ("line", "cone"):
         offsets = _ray_offsets(engine, vertex, aim, position, area)
         if offsets is None:
-            return False
+            return None
         along, perp = offsets
         origin = aim if placed_at_aim(area) else vertex
         # A cone begins beyond its point of origin; creature-wide recipient
@@ -6346,15 +6358,14 @@ def in_area(engine: Any, vertex, aim, position, area: dict[str, Any]) -> bool:
         # geometry choice can include it; broad include_self recipient metadata
         # is not that choice. Lines retain their existing origin behavior.
         if along < 0 or (shape == 'cone' and along == 0 and not area.get('include_origin')) or engine.grid.distance_ft(origin, position) > size:
-            return False
+            return None
         inside = perp <= (float(area.get("width_ft") or 5.0) / 2 if shape == "line" else along * 0.5)
         # Where the shape actually starts: the point it was laid down at, or its user.
         origin = aim if placed_at_aim(area) else vertex
     else:
         inside = math.hypot(position.x - aim.x, position.y - aim.y, position.z - aim.z) * square <= size + 1e-9
         origin = aim
-    # Not through a wall (_clear_line); an area that spreads around corners is walked square by square in area_cells.
-    return inside and (bool(area.get("spreads")) or _clear_line(engine, origin, position))
+    return origin if inside else None
 
 
 def area_cells(engine: Any, vertex, aim, area: dict[str, Any], *, include_altitude: bool = False) -> tuple[Position, ...]:
@@ -6370,8 +6381,9 @@ def area_cells(engine: Any, vertex, aim, area: dict[str, Any], *, include_altitu
     xs = range(max(0, origin.x - reach), min(engine.grid.width, origin.x + reach + 1))
     ys = range(max(0, origin.y - reach), min(engine.grid.height, origin.y + reach + 1))
     zs = range(max(0, origin.z - reach), origin.z + reach + 1) if include_altitude else (aim.z,)
-    cells = tuple(Position(x=x, y=y, z=z) for z in zs for y in ys for x in xs
-                  if in_area(engine, vertex, aim, Position(x=x, y=y, z=z), area))
+    inside = (Position(x=x, y=y, z=z) for z in zs for y in ys for x in xs
+              if _shape_origin(engine, vertex, aim, _Cell(x, y, z), area) is not None)
+    cells = tuple(inside if area.get("spreads") else (cell for cell in inside if _clear_line(engine, origin, cell)))
     if area.get('spreads'):
         grid=engine.grid
         if area.get('opening_width_milliinch') is not None:
@@ -6536,7 +6548,6 @@ def resolve_typed(engine: Any, actor: ActorState, target: ActorState | None, act
         targets = _area_targets(engine, actor, candidate.destination, area, typed=typed)
         if (area.get("shape") or "sphere") not in ("line", "cone", "wall"):
             # What a "toward the center" pull (or an "away from the center" push) is measured from: the point the area is aimed at.
-            from .action_geometry import point
             aim = candidate.destination if candidate.destination is not None else point(engine, actor)
             typed["_area_centre"] = (aim.x, aim.y)
         elif candidate.destination is not None:

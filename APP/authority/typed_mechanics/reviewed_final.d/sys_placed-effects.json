@@ -29,7 +29,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a creature enters one of those spaces for the first time on a turn"
+    "trigger": "creature entering"
    },
    "cost": [],
    "duration": {
@@ -66,7 +66,7 @@
     "modifies": "Dart Mechanism",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When this trap reduces a conscious and stable creature to 0 HP"
+    "trigger": "knock foes safely Unconscious at 0 HP"
    },
    "cost": [],
    "duration": {
@@ -327,7 +327,7 @@
     "kind": "hours"
    },
    "target": {
-    "text": "One creature, object, or unoccupied 5-foot space"
+    "text": "a willing creature, object, or space"
    },
    "automation_coverage": "FULL"
   },
@@ -1372,7 +1372,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When one of your traps is disarmed or destroyed"
+    "trigger": "disarming one trap"
    },
    "cost": [],
    "duration": {

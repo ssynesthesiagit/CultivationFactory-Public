@@ -444,7 +444,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you would be affected by a supernatural effect that does not merely deal damage",
+    "trigger": "a non-damaging supernatural effect",
     "requirement": null,
     "source": "model_v2"
    },
@@ -853,7 +853,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you create a Living Claim on your body, armor, held shield, or held wooden object",
+    "trigger": "Creating a Living Claim on yourself/armor/shield",
     "requirement": null,
     "source": "model_v2"
    },
@@ -975,7 +975,7 @@
    },
    "activation": {
     "economy": "no_action",
-    "trigger": "You place a Growth Mark on a creature, object, or space touching one of your Living Claims",
+    "trigger": "Placing a Growth Mark near a Living Claim",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -1051,9 +1051,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a creature within 60 feet regains HP while touching one of your Living Claims",
+    "trigger": "When a creature heals near your Living Claim",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "healed"
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -1371,9 +1374,13 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a marked enemy deals damage to one of your allies within 60 feet and either the enemy or ally is touching one of your Living Claims",
+    "trigger": "Reaction within 60 ft",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "range_ft": 60
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -1409,9 +1416,13 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you are pushed, pulled, knocked Prone, or moved against your will while touching a Living Medium",
+    "trigger": "cut forced movement by 10 feet while touching plants/soil",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "forced_moved",
+     "self_only": true
+    }
    },
    "header_economy": false,
    "cost": [],

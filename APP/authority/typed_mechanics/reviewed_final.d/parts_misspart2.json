@@ -497,7 +497,7 @@
    "text_sha256": "2da242a209166fb72a87f3c3338cd89f8851003fc10edf9cf060a43eac981a8e",
    "activation": {
     "economy": "passive",
-    "trigger": "When you score a critical hit with a melee weapon or reduce a creature to 0 HP with a melee weapon",
+    "trigger": "Scoring a critical hit or dropping an enemy to 0 HP in melee",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -536,7 +536,7 @@
     "optional": false,
     "limit": "none",
     "group": "",
-    "precondition": "with a melee weapon; score a critical hit or reduce a creature to 0 HP",
+    "precondition": "Scoring a critical hit or dropping an enemy to 0 HP in melee",
     "effects": []
    }
   },
@@ -1491,7 +1491,7 @@
    "text_sha256": "37ab5341340bfeb47e1eea08f6c13d1fd88883d50b7410127d3db1d95cb51516",
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature you can perceive within 120 feet moves at least 30 feet in one turn, teleports, Dashes, or crosses three or more of your Foundation Spaces",
+    "trigger": "Foe moves 30+ ft, Dashes, teleports, or crosses 3+ Foundations",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -2037,7 +2037,7 @@
    "text_sha256": "aeda8ee986205bf95b7e6000dadbfbb33a5c0d8fadf827b0d8b610534f001b1b",
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature falls Prone, is pushed, pulled, knocked back, or moved by one of your Ice features",
+    "trigger": "When a foe falls Prone or is moved by your Ice",
     "requirement": null,
     "source": "printed_action_type",
     "trigger_qualifiers": {
@@ -3991,7 +3991,16 @@
      "origin": "model_v2"
     },
     {
-     "roll_target": null,
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "unwilling_teleportation",
+       "unwilling_spatial_transport",
+       "category:unwilling_teleportation",
+       "category:unwilling_spatial_transport"
+      ]
+     },
      "type": "advantage",
      "applies_to": "self",
      "flat": 0,
@@ -4000,7 +4009,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "saving throws against being lost, teleported involuntarily, displaced between planes, or moved by a spatial effect",
+     "on": "involuntary teleportation/displacement",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:73",
      "origin": "model_v2"
@@ -5037,11 +5046,11 @@
       ],
       "preview": {
        "kind": "check",
-       "group": "one investigation, medicine, nature, arcana, survival, or appropriate skill check related to that preserved evidence"
+       "group": "examining it"
       }
      },
      "type": "advantage",
-     "on": "one Investigation, Medicine, Nature, Arcana, Survival, or appropriate skill check related to that preserved evidence",
+     "on": "examining it",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
      "origin": "parser"
     }
@@ -5074,7 +5083,7 @@
        ],
        "preview": {
         "kind": "check",
-        "group": "one investigation, medicine, nature, arcana, survival, or appropriate skill check related to that preserved evidence"
+        "group": "examining it"
        }
       },
       "type": "advantage",
@@ -5085,7 +5094,7 @@
       "ability": "none",
       "condition": "none",
       "distance_ft": 0,
-      "on": "one Investigation, Medicine, Nature, Arcana, Survival, or appropriate skill check related to that preserved evidence",
+      "on": "examining it",
       "duration": "special",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
       "origin": "model_v2"

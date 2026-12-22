@@ -43,7 +43,7 @@ def fixture(tmp_path, talents, *, seed, extra_foe=False, bundle_transform=None, 
     match_id = combat._finish_factory_match(
         bundles, ids,
         {actor_id: "team:a" if actor_id == OWNER else "team:b" for actor_id in ids},
-        positions, combat.factory_arenas(include_retired=True)[arena_id], [OWNER], ids[1:],
+        positions, combat.factory_arena(arena_id, include_retired=True), [OWNER], ids[1:],
         control_modes={actor_id: "MANUAL" for actor_id in ids}, match_seed=seed,
         display_name="H48 regression", maximum_rounds=15,
     )["match_id"]

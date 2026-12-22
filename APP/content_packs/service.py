@@ -102,7 +102,7 @@ class ContentPackManager:
         self.integrity = integrity or IntegrityService.for_database(db)
         self.principal_provider = principal_provider or ProcessPrincipalProvider()
         self.challenges = ApprovalChallengeService(db, self.principal_provider, self.integrity)
-        self.catalog = CatalogService(db, integrity=self.integrity)
+        self.catalog = CatalogService(db)
         self.registry = SchemaRegistry(db.settings.root_dir)
         self.manifest_schema = self.registry.schema("TianxiaFoundry.ContentPackManifest.v1")
         self.record_schema = self.registry.schema("TianxiaFoundry.RulesCatalogRecord.v1")

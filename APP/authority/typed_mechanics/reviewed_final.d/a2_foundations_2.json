@@ -481,12 +481,17 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You hit a meaningful hostile creature with a Foundation-aligned attack or technique that damages, drains, corrodes, devours, withers, unravels, or rebuilds through stolen hostile pressure."
+    "trigger": "after the hit resolves",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     }
+    ]
    },
    "range": {
     "feet": null,
     "kind": "special",
-    "text": "Attack or technique range"
+    "text": "the hit"
    },
    "cost": [
     [
@@ -514,7 +519,12 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You take hostile damage, or you are subjected to hostile drain, origin theft, possession pressure, anti-healing corruption, or source-corruption pressure."
+    "trigger": "the triggering hostile damage, drain value, origin-theft pressure, or anti-healing/source-corruption pressure",
+    "trigger_reading": [
+     {
+      "kind": "damaged"
+     }
+    ]
    },
    "range": {
     "feet": 0,
@@ -698,7 +708,12 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "When you take hostile fire, poison, acid, miasma, contaminated qi, furnace backlash, or technique-residue damage, or when such pressure would force a Constitution save."
+    "trigger": "the triggering damage, or an eligible Constitution save",
+    "trigger_reading": [
+     {
+      "kind": "damaged"
+     }
+    ]
    },
    "range": {
     "feet": 0,
@@ -721,7 +736,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.jade_furnace_meridian_v0_2B.jade_furnace_meridian_frame": {
    "text_sha256": "5a67264014b82a966fd18c58177bbe4fdb4b9aa60ec729b8ad902f20164fd770",
@@ -874,7 +889,13 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "When you or an ally within 5 feet of you takes damage while you are defending a declared protected subject."
+    "trigger": "the triggering damage while you are defending a declared protected subject",
+    "trigger_reading": [
+     {
+      "kind": "ally_damaged",
+      "includes_self": true
+     }
+    ]
    },
    "range": {
     "feet": 0,
@@ -895,7 +916,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "Self or ally within 5 ft"
+    "text": "declared protected subject"
    }
   },
   "foundation.iron_oath_skin_v0_2B.stand_fast_witness": {
@@ -905,8 +926,7 @@
    "activation": {
     "economy": "no_action",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "After you roll a Fixed Iron Oath Scope check or saving throw."
+    "source": "printed_action_type"
    },
    "range": {
     "feet": 0,

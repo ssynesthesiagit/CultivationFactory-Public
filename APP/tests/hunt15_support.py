@@ -46,7 +46,7 @@ def fight(tmp_path, left=(), right=(), *, effects=None, target="SELF", seed="HUN
     roster = [aid for aid, _ in actors]
     mid = combat._finish_factory_match(bundles, roster, {aid: "team:opponents" if aid == RIGHT else "team:factory" for aid in roster},
         positions or {LEFT: {"x": 3, "y": 6}, RIGHT: {"x": 4, "y": 6}, **({ALLY: {"x": 3, "y": 5}} if ally is not None else {})},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [aid for aid in roster if aid != RIGHT], [RIGHT],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [aid for aid in roster if aid != RIGHT], [RIGHT],
         control_modes={aid: "MANUAL" for aid in roster}, match_seed=seed,
         display_name="Hunt 15 regression", maximum_rounds=10)["match_id"]
     return combat, TabletopService(combat, tmp_path), mid

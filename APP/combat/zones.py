@@ -43,7 +43,7 @@ from . import senses
 from . import damage_context
 from .terrain_patches import create_patch, terrain_triggers as ground_triggers
 from .gate2_runtime_models import ActorState, Position, ZoneState
-from .read_queries import file_snapshot
+from .read_queries import file_snapshot, shared_query
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "terrain.json"
 KIND = "TYPED"
@@ -631,7 +631,6 @@ def current_inside_grants(engine: Any, actor: ActorState) -> dict[str, tuple[Zon
     their identity alive for the frame, so a recycled id cannot alias a stale
     answer. Outside a query frame every call computes afresh.
     """
-    from .read_queries import shared_query
     from .space import point
 
     key = ('zone_inside_grants', id(actor), point(actor.position), bool(actor.active))
@@ -751,7 +750,6 @@ def remove(engine: Any, zone: ZoneState, reason: str) -> None:
 
 
 def typed_zones(engine: Any) -> list[ZoneState]:
-    from .read_queries import shared_query
 
     def collect():
         return [zone for zone in sorted(engine.state.zones.values(), key=lambda row: row.zone_id)
@@ -778,7 +776,6 @@ def _inside(engine: Any, actor: ActorState, zone: ZoneState, position: Position 
     question (obscurement, continuous grants, terrain exemption). Both objects
     stay referenced for the frame; outside a frame every call computes afresh.
     """
-    from .read_queries import shared_query
     from .space import point
 
     key = ('zone_inside', id(actor), id(zone), point(actor.position),
@@ -1367,7 +1364,6 @@ def _heavy(engine: Any) -> list[ZoneState]:
     The list is fixed for one unchanged set of areas, so a read-only frame shares
     it between every observer/target pair it checks.
     """
-    from .read_queries import shared_query
 
     return list(shared_query(engine, ('zone_heavy',), lambda: [
         zone for zone in typed_zones(engine)
@@ -1413,7 +1409,6 @@ def hidden_from(engine: Any, viewer: ActorState, target: ActorState, *, sight_on
     policy. Ownership, direction, light suppression and observer restrictions
     are shared unchanged; the default retains combat sight permissions.
     """
-    from .read_queries import shared_query
     from .space import point
 
     # A scoped plug-in sight route can be action-specific, exactly as in

@@ -339,33 +339,11 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "the next attack roll against that creature",
+     "on": "the next attack vs that foe",
      "duration": "next_attack",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:94",
      "choice": "advantage",
      "label": "The next attack roll against {creature} has Advantage",
-     "origin": "reviewed"
-    },
-    {
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "kind": "attack",
-       "group": "attack"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "your next attack roll against that creature, which the spirit Helps you with",
-     "duration": "until_start_of_spirits_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:94",
-     "choice": "help",
      "origin": "reviewed"
     },
     {
@@ -404,7 +382,7 @@
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "Once per round, when you damage a creature that your spirit damaged since the start of your last turn, or when your spirit damages a creature you damaged since the start of your last turn",
+    "trigger": "1/round when you and a Covenant spirit both damage the same foe",
     "requirement": null,
     "source": "model_v2"
    },
@@ -450,7 +428,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature you can see targets your bonded spirit, hosted vessel, or spirit shrine with an attack",
+    "trigger": "Reaction within 30 ft, an attack targeting your spirit, vessel, or shrine",
     "requirement": null,
     "source": "model_v2"
    },

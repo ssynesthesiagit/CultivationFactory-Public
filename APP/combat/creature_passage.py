@@ -10,6 +10,9 @@ cover the whole footprint. Several grants union their volumes, an unrestricted
 grant covers the whole footprint outright, and a voxel several grants cover
 keeps the cheapest cost.
 """
+from .motion import passage
+from .movement_passage import passable
+from .movement_routes import route_permission
 
 
 def _cost(value):
@@ -24,10 +27,7 @@ def grants(engine, mover, occupant, *, preview=False):
     A None scope means the whole occupied footprint. Order carries no meaning:
     grants union rather than compete. ``preview`` no longer adds grants.
     """
-    from .motion import passage
-    from .movement_routes import route_permission
     out = []
-    from .movement_passage import passable
     if passable(engine, mover, occupant):
         out.append(('difficult', None))
     for reply in (named_through(engine, mover, occupant), through(engine, mover, occupant),

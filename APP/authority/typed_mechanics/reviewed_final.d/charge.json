@@ -420,7 +420,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you make a melee weapon attack, unarmed strike, or thrown weapon attack"
+    "trigger": "on weapon or unarmed hit"
    },
    "cost": [],
    "duration": {
@@ -533,8 +533,8 @@
      "weapon_families": [
       "Projectile / Throwing Dart Proficiency"
      ],
-     "aspect_ids": [
-      "tianxia.aspect.pressure_points"
+     "weapon_groups": [
+      "ranged_or_thrown"
      ]
     },
     "when": "hit",
@@ -608,7 +608,12 @@
     "modifies": "Gather Charge",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit with a needle attack or successfully apply a pressure-point technique"
+    "trigger": "Infuse a ranged weapon or thrown needle",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     }
+    ]
    },
    "cost": [],
    "duration": {
@@ -665,18 +670,19 @@
    "modifier": null,
    "effects": [],
    "activation": {
-    "economy": "passive",
-    "modifies": "Lightning Lash",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When Lightning Lash hits and you choose its Arc rider"
+    "economy": "bonus_action",
+    "source": "printed_action_type"
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "target": {
+    "text": "a Conductive target"
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.lightning.sovereign_thunder_techniques#one_circuit_under_heaven": {
    "text_sha256": "01fd669c7b6dd2bfb689130ec0b9721a7701b0a5ee0ab804b07bc5c2e01018e5",
@@ -693,14 +699,16 @@
         "count": 10,
         "sides": 8
        },
-       "flat": 0,
-       "formula": "none",
        "damage_types": [
         "lightning"
        ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:122",
-       "origin": "model_v2"
+       "duration": "instant"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "stunned",
+       "duration": "until_end_of_your_next_turn"
       }
      ],
      "on_success": [
@@ -711,22 +719,21 @@
         "count": 10,
         "sides": 8
        },
-       "flat": 0,
-       "formula": "none",
        "damage_types": [
         "lightning"
        ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:122",
-       "origin": "model_v2"
+       "duration": "instant"
       }
      ],
-     "origin": "model_v2"
+     "applies_to": "enemies_in_area",
+     "target_select": {
+      "who": "hostile",
+      "requires_mark": "Conductive"
+     }
     }
    ],
    "target": {
-    "text": "A Charged creature you can see within range",
-    "requires_mark": "Charged"
+    "text": "Every Conductive enemy within 120 feet"
    },
    "activation": {
     "economy": "action",
@@ -735,8 +742,8 @@
     "trigger": null
    },
    "range": {
-    "feet": 120,
-    "kind": "feet"
+    "kind": "self",
+    "feet": 0
    },
    "cost": [
     [
@@ -751,26 +758,36 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 120,
+    "centered_on_self": true
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#sky_fire_nerve_net": {
    "text_sha256": "37027dd2c24e59445e1fea1d40ddf86bbacddb510927108fb2c7d642b897571b",
    "modifier": null,
    "effects": [],
    "activation": {
-    "economy": "passive",
-    "modifies": "Meridian-Stopping Spark",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When a creature fails a saving throw against Meridian-Stopping Spark"
+    "economy": "bonus_action",
+    "source": "printed_action_type"
    },
    "cost": [],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "target": {
+    "text": "up to PB willing allies"
+   }
   },
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure": {
    "text_sha256": "8c8d3782655d0a22fbb7b7d829c2a41c66e76d6da55a0d015470f8ee77fc35c1",
@@ -824,8 +841,7 @@
     "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "Once per turn when you consume a Charge to empower a Lightning talent"
+    "source": "printed_action_type"
    },
    "cost": [],
    "duration": {

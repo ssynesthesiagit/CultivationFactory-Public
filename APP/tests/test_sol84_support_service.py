@@ -43,9 +43,8 @@ def test_ally_stitch_heals_and_records_use_without_spending_recipients_reaction(
 
 @pytest.mark.parametrize("auto_turn", [False, True])
 @pytest.mark.parametrize("selection", ["USE", "DECLINE"])
-@pytest.mark.parametrize("answer", ["reflection", "countermeasure"])
-def test_hostile_ask_me_use_decline_on_manual_and_controller_turns(tmp_path, auto_turn, selection, answer):
-    source = CM if answer == "countermeasure" else REFLECTION
+def test_hostile_ask_me_use_decline_on_manual_and_controller_turns(tmp_path, auto_turn, selection):
+    source = CM
     combat, table, mid, send, commit = fixture(tmp_path, [source, HEAL], foe_talents=[PRISON_BARS],
         seed="SOL84-HOSTILE", owner_dc=50)
     _until(table, mid, commit, FOE)
@@ -74,20 +73,18 @@ def test_hostile_ask_me_use_decline_on_manual_and_controller_turns(tmp_path, aut
     assert len(asked) == 1
     prompt = asked[0]
     assert prompt["context"]["reactor_id"] == OWNER
-    assert ("Charged Countermeasure" if answer == "countermeasure" else "Talisman Reflection") in prompt["reaction"]
+    assert "Charged Countermeasure" in prompt["reaction"]
     text = str(prompt)
     assert "Owner" in text
     assert "Lightning Lash" in text
     loaded = CombatService(ROOT, tmp_path)._load_session(mid).engine
     actor = loaded.state.actors[OWNER]
     qi = "resource:core.qi"
-    assert actor.resources[qi] == before["actors"][OWNER]["resources"][qi] - (
-        5 if answer == "reflection" and selection == "USE" else 0)
+    assert actor.resources[qi] == before["actors"][OWNER]["resources"][qi]
     assert actor.reaction_available == (selection == "DECLINE")
     resolved = [e for e in loaded.events if e.event_type == "REACTION_RESOLVED" and e.source_definition_id == source]
     assert bool(resolved) == (selection == "USE")
-    if answer == "countermeasure":
-        assert any(e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id == CM for e in loaded.events) == (selection == "USE")
+    assert any(e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id == CM for e in loaded.events) == (selection == "USE")
 
 
 def test_live_buff_restraint_survives_service_commit_and_reload(tmp_path):

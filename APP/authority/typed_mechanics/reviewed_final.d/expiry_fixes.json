@@ -6,12 +6,6 @@
    "effects": [
     {
      "type": "save",
-     "requires_physiology": {
-      "any": [
-       "breath_dependent",
-       "animating_current"
-      ]
-     },
      "ability": "con",
      "dc": "technique_save_dc",
      "on_fail": [
@@ -66,12 +60,6 @@
     {
      "type": "mark",
      "mark": "Empty-Lung Edict",
-     "requires_physiology": {
-      "any": [
-       "breath_dependent",
-       "animating_current"
-      ]
-     },
      "applies_to": "target",
      "once_per_caster": true,
      "duration": {
@@ -106,7 +94,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "One breath-dependent creature"
+    "text": "one creature"
    },
    "automation_coverage": "CORE_WITH_RIDERS"
   },

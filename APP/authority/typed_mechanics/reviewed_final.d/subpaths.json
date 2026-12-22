@@ -280,15 +280,14 @@
    },
    "effects": [
     {
-     "recipient_text": "Choose hostile creatures in the area or affect every hostile creature according to the campaign's area convention; record the selection consistently. Each target makes one Dexterity save once per activation.",
      "type": "save",
-     "applies_to": "enemies_in_area",
+     "applies_to": "creatures_in_area",
      "ability": "dex",
      "dc": "technique_save_dc",
      "on_fail": [
       {
        "type": "damage",
-       "applies_to": "enemies_in_area",
+       "applies_to": "creatures_in_area",
        "dice": {
         "count": 5,
         "sides": 8
@@ -302,7 +301,7 @@
       },
       {
        "type": "action_restraint",
-       "applies_to": "enemies_in_area",
+       "applies_to": "creatures_in_area",
        "condition": "restrained",
        "duration": {
         "kind": "until_start_of_next_turn"
@@ -312,7 +311,7 @@
       },
       {
        "type": "condition",
-       "applies_to": "enemies_in_area",
+       "applies_to": "creatures_in_area",
        "condition": "bleeding",
        "duration": {
         "kind": "until_start_of_next_turn"
@@ -323,7 +322,7 @@
      "on_success": [
       {
        "type": "half_damage",
-       "applies_to": "enemies_in_area",
+       "applies_to": "creatures_in_area",
        "damage_types": [
         "piercing"
        ],
@@ -331,7 +330,7 @@
       },
       {
        "type": "speed",
-       "applies_to": "enemies_in_area",
+       "applies_to": "creatures_in_area",
        "flat": -10,
        "duration": {
         "kind": "until_start_of_next_turn"
@@ -343,12 +342,13 @@
     },
     {
      "type": "zone",
-     "applies_to": "enemies_in_area",
+     "applies_to": "creatures_in_area",
      "distance_ft": 15,
      "duration": {
       "kind": "until_start_of_next_turn"
      },
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3656"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3656",
+     "difficult": "hostile"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",

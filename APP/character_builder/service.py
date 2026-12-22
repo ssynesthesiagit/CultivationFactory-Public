@@ -295,7 +295,8 @@ class CharacterBuilderService:
     planning boundary, while the local catalog remains the only source of IDs.
     """
 
-    _OPTIONS_CACHE: dict[tuple[str, str], dict[str, Any]] = {}
+    # The last built options with the catalog identity they were built from.
+    _OPTIONS: tuple[tuple[str, str], dict[str, Any]] | None = None
 
     def _options_identity(self) -> tuple[str, str]:
         from app.core import sha256_json
@@ -313,7 +314,7 @@ class CharacterBuilderService:
                 )
             ]
         identity = sha256_json({"build": dict(build) if build else None, "packs": packs})
-        return str(self.db.settings.db_path.resolve()), identity
+        return str(self.db.settings.root_dir), identity
 
     def __init__(self, db: Database):
         self.db = db
@@ -944,10 +945,14 @@ class CharacterBuilderService:
         return categories, authority.authority_status()
 
     def options(self) -> dict[str, Any]:
+        return deepcopy(self._shared_options())
+
+    def _shared_options(self) -> dict[str, Any]:
+        """The built options of the installed catalog, for readers that do not change them."""
         cache_key = self._options_identity()
-        cached = self._OPTIONS_CACHE.get(cache_key)
-        if cached is not None:
-            return deepcopy(cached)
+        built = CharacterBuilderService._OPTIONS
+        if built is not None and built[0] == cache_key:
+            return built[1]
         coverage = self.coverage.build()
         by_slot = {category["slot_id"]: category for category in coverage["categories"]}
         selectable_ids = {
@@ -1094,12 +1099,7 @@ class CharacterBuilderService:
             },
             "honest_limit": "Manual selections are hard locks. Aspect and talent priorities are non-authoritative planning preferences; canonical acquisitions are created only by validated Stage 2 authority.",
         }
-        # Remove stale entries for this database, then retain only the exact
-        # catalog/pack identity used to build these options.
-        for key in list(self._OPTIONS_CACHE):
-            if key[0] == cache_key[0] and key != cache_key:
-                self._OPTIONS_CACHE.pop(key, None)
-        self._OPTIONS_CACHE[cache_key] = deepcopy(result)
+        CharacterBuilderService._OPTIONS = (cache_key, result)
         return result
 
     def method_compatibility(self, selected_path_ids: list[str] | None = None) -> dict[str, Any]:
@@ -1255,7 +1255,7 @@ class CharacterBuilderService:
         access_source_records: list[dict[str, Any]] | None = None,
     ) -> tuple[dict[str, list[str]], dict[str, dict[str, Any]]]:
         submitted = submitted or {}
-        options = self.options()
+        options = self._shared_options()
         by_slot = {category["slot_id"]: category for category in options["categories"]}
         unknown_slots = sorted(set(submitted) - set(by_slot))
         if unknown_slots:
@@ -1476,7 +1476,7 @@ class CharacterBuilderService:
     def _validated_planning_preferences(
         self, aspect_priority_ids: list[str] | None, talent_priority_ids: list[str] | None,
     ) -> tuple[dict[str, list[str]], dict[str, dict[str, Any]]]:
-        options = self.options()
+        options = self._shared_options()
         by_slot = {row["slot_id"]: row for row in options["categories"]}
         aspects = {row["choice_id"]: row for row in by_slot["aspect_priorities"]["choices"]}
         talents = {row["choice_id"]: row for row in by_slot["advancement_skeleton"]["choices"]}
@@ -1537,7 +1537,7 @@ class CharacterBuilderService:
     def _validate_creator_ready_acquisitions(self, canonical_aspect_ids: list[str]) -> None:
         if not canonical_aspect_ids:
             return
-        aspect_choices = {row["choice_id"]: row for row in next(row for row in self.options()["categories"] if row["slot_id"] == "aspect_priorities")["choices"]}
+        aspect_choices = {row["choice_id"]: row for row in next(row for row in self._shared_options()["categories"] if row["slot_id"] == "aspect_priorities")["choices"]}
         blocked = [
             {"aspect_id": aspect_id, "name": aspect_choices.get(aspect_id, {}).get("name") or aspect_id, "reason": aspect_choices.get(aspect_id, {}).get("unavailable_reason") or "No legal free talent authority is available."}
             for aspect_id in canonical_aspect_ids
@@ -2084,7 +2084,7 @@ class CharacterBuilderService:
         )
         exact_method_access_plan = None
         if method_planning_mode in {"EXACT", "HARD_LOCK"} and not legacy_method_lock:
-            methods = {row["choice_id"]: row for row in next(row for row in self.options()["categories"] if row["slot_id"] == "method_choice")["choices"]}
+            methods = {row["choice_id"]: row for row in next(row for row in self._shared_options()["categories"] if row["slot_id"] == "method_choice")["choices"]}
             method_id = selected_method_ids[0]
             method = methods.get(method_id)
             if method is None:
@@ -2109,7 +2109,7 @@ class CharacterBuilderService:
             )
             planning_preferences["method_exact_choice_id"] = method_id
         if method_preference_id:
-            methods = {row["choice_id"]: row for row in next(row for row in self.options()["categories"] if row["slot_id"] == "method_choice")["choices"]}
+            methods = {row["choice_id"]: row for row in next(row for row in self._shared_options()["categories"] if row["slot_id"] == "method_choice")["choices"]}
             if method_preference_id not in methods:
                 raise FoundryError("NS1R_METHOD_ID_UNKNOWN", "The Method preference is not accepted authority.", details={"method_id": method_preference_id})
             planning_preferences["method_preference_id"] = method_preference_id

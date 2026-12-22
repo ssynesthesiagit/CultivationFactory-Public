@@ -24,7 +24,7 @@ def fight(tmp_path, mids=(), *, cl=18, dc=100, kit=None, foe_mids=(), training=N
     mid = combat._finish_factory_match(
         bundles, [ME, FOE], {ME: "team:factory", FOE: "team:opponents"},
         {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ME], [FOE],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ME], [FOE],
         control_modes={ME: "MANUAL", FOE: "MANUAL"}, match_seed="FIX12",
         display_name="Hunt 12 regression", maximum_rounds=20)["match_id"]
     while table.state(mid)["menu"]["actor_id"] != ME:

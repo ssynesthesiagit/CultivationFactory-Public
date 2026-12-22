@@ -4,6 +4,7 @@ The targeting cases exercise the saved-fight lock round's
 remembered-square candidate seam. They exercise real casts, moves and commits.
 """
 import json
+import shutil
 import zipfile
 
 import pytest
@@ -61,7 +62,32 @@ def move_to(table, mid, at):
                      state['last_sequence'])['status'] == 'COMMITTED'
 
 
-def hidden_fight(tmp_path, monkeypatch, *, move=False, right_at=(15, 11), greater_darkness=True, **setup):
+@pytest.fixture(scope='module')
+def saved_fights(tmp_path_factory):
+    """One saved user folder per setup: a test plays on in its own copy of it."""
+    return tmp_path_factory.mktemp('hidden-fights'), {}
+
+
+@pytest.fixture
+def hidden_fight(saved_fights):
+    folder, saved = saved_fights
+
+    def fight(tmp_path, monkeypatch, **setup):
+        key = repr(sorted(setup.items()))
+        if key not in saved:
+            root = folder / str(len(saved))
+            with pytest.MonkeyPatch.context() as patch:
+                saved[key] = root, hide_in_the_dark(root, patch, **setup)
+        root, mid = saved[key]
+        shutil.copytree(root, tmp_path, dirs_exist_ok=True)
+        fixed_dice(monkeypatch, [100] * 60)
+        combat = CombatService(ROOT, tmp_path)
+        return combat, TabletopService(combat, tmp_path), mid
+
+    return fight
+
+
+def hide_in_the_dark(tmp_path, monkeypatch, *, move=False, right_at=(15, 11), greater_darkness=True, **setup):
     combat, table, mid = table_fight(tmp_path, right_at=right_at, **setup)
     turn(table, mid, RIGHT)
     augments = ['Augment Darkness: Persistent Darkness', 'Shape Darkness: Pure Darkness']
@@ -93,12 +119,12 @@ def hidden_fight(tmp_path, monkeypatch, *, move=False, right_at=(15, 11), greate
     assert stealth.hidden(target)
     assert not stealth.sees(e, actor, target)
     assert not senses.sees_hidden(e, actor, target) and not senses.pinpoints(e, actor, target)
-    return combat, table, mid
+    return mid
 
 
 @pytest.mark.parametrize('for_ai', [False, True])
 def test_in_range_remembered_square_is_offered_when_hidden_creature_moves_out_of_range(
-        tmp_path, monkeypatch, for_ai):
+        hidden_fight, tmp_path, monkeypatch, for_ai):
     # Stone-Skipping Strike reaches 90 feet. Hidden movement puts Right 95 feet
     # away; the last observed square remains at 90 feet and must stay attackable.
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True,
@@ -116,7 +142,7 @@ def test_in_range_remembered_square_is_offered_when_hidden_creature_moves_out_of
     assert any(o['destination'] == {'x': 18, 'y': 11} for o in options)
 
 
-def test_ai_context_remembers_position_instead_of_exposing_hidden_movement(tmp_path, monkeypatch):
+def test_ai_context_remembers_position_instead_of_exposing_hidden_movement(hidden_fight, tmp_path, monkeypatch):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True)
     e = CombatService(ROOT, tmp_path)._load_session(mid).engine
     policy, _ = PolicyLibrary(ROOT).for_actor(LEFT)
@@ -127,7 +153,7 @@ def test_ai_context_remembers_position_instead_of_exposing_hidden_movement(tmp_p
         'AI must receive the observed square rather than the hidden creature position'
 
 
-def test_ai_recent_events_do_not_disclose_hidden_movement_after_reload(tmp_path, monkeypatch):
+def test_ai_recent_events_do_not_disclose_hidden_movement_after_reload(hidden_fight, tmp_path, monkeypatch):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True)
     e = CombatService(ROOT, tmp_path)._load_session(mid).engine
     policy, _ = PolicyLibrary(ROOT).for_actor(LEFT)
@@ -142,7 +168,7 @@ def test_ai_recent_events_do_not_disclose_hidden_movement_after_reload(tmp_path,
         'AI recent events must not reveal an unobserved destination or movement path'
 
 
-def test_ai_movement_adjacency_uses_last_observed_square_after_reload(tmp_path, monkeypatch):
+def test_ai_movement_adjacency_uses_last_observed_square_after_reload(hidden_fight, tmp_path, monkeypatch):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True, left_at=(10, 11))
     e = CombatService(ROOT, tmp_path)._load_session(mid).engine
     policy, _ = PolicyLibrary(ROOT).for_actor(LEFT)
@@ -155,7 +181,7 @@ def test_ai_movement_adjacency_uses_last_observed_square_after_reload(tmp_path, 
         'Movement scoring must use the last observed hostile square'
 
 
-def test_menu_and_ai_context_reads_preserve_hidden_table_journal(tmp_path, monkeypatch):
+def test_menu_and_ai_context_reads_preserve_hidden_table_journal(hidden_fight, tmp_path, monkeypatch):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True)
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
@@ -174,7 +200,7 @@ def test_menu_and_ai_context_reads_preserve_hidden_table_journal(tmp_path, monke
     assert reloaded.mechanical.replay()['status'] == 'PASS'
 
 
-def test_unseen_contact_commits_and_reloads_without_repeated_blocked_moves(tmp_path, monkeypatch):
+def test_unseen_contact_commits_and_reloads_without_repeated_blocked_moves(hidden_fight, tmp_path, monkeypatch):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True, left_at=(13, 11))
     move_to(table, mid, (16, 11))
     combat = CombatService(ROOT, tmp_path)
@@ -193,7 +219,7 @@ def test_unseen_contact_commits_and_reloads_without_repeated_blocked_moves(tmp_p
     ('tremorsense', 'Sight Beyond Sight: Tremorsense', False),
 ])
 def test_sense_activation_still_targets_moved_hidden_creature_after_table_reload(
-        tmp_path, monkeypatch, sense, ability, sees):
+        hidden_fight, tmp_path, monkeypatch, sense, ability, sees):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True, left_at=(13, 11),
                                      left_abilities=('tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn',))
     # The defender hid before this sense was activated. Pure Darkness halves
@@ -234,7 +260,7 @@ def test_sense_activation_still_targets_moved_hidden_creature_after_table_reload
     ('tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#true_sight', 'truesight', (0, 11), (13, 11), (6, 11), 60),
 ])
 def test_passive_sense_locates_hidden_creature_when_attacker_moves_into_range(
-        tmp_path, monkeypatch, feature, sense, left_at, right_at, approach, reach):
+        hidden_fight, tmp_path, monkeypatch, feature, sense, left_at, right_at, approach, reach):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True, left_at=left_at,
                                      right_at=right_at, left_abilities=(feature,))
     move_to(table, mid, approach)
@@ -261,7 +287,7 @@ def test_passive_sense_locates_hidden_creature_when_attacker_moves_into_range(
     ('blindsight', 'Sight Beyond Sight: Blindsight (expend Martial Focus)', True),
 ])
 def test_seen_target_attack_allows_known_square_under_owner_targeting_ruling(
-        tmp_path, monkeypatch, for_ai, sense, activation, can_see):
+        hidden_fight, tmp_path, monkeypatch, for_ai, sense, activation, can_see):
     # SOL132 owner ruling overrides seen-only printed targeting for attack rolls.
     # Tremorsense pinpoints the creature; without it an attack uses the last square.
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True, left_at=(13, 11),
@@ -305,7 +331,7 @@ def test_seen_target_attack_allows_known_square_under_owner_targeting_ruling(
         assert reloaded.mechanical.replay()['status'] == 'PASS'
 
 
-def test_manual_menu_offers_last_seen_square_after_hide_move_reload(tmp_path, monkeypatch):
+def test_manual_menu_offers_last_seen_square_after_hide_move_reload(hidden_fight, tmp_path, monkeypatch):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True)
     # A new service verifies this is the saved table state, not an in-memory menu.
     table = TabletopService(CombatService(ROOT, tmp_path), tmp_path)
@@ -315,7 +341,7 @@ def test_manual_menu_offers_last_seen_square_after_hide_move_reload(tmp_path, mo
 
 
 @pytest.mark.parametrize('auto', [False, True])
-def test_hidden_move_attack_misses_through_table_commit_reload(tmp_path, monkeypatch, auto):
+def test_hidden_move_attack_misses_through_table_commit_reload(hidden_fight, tmp_path, monkeypatch, auto):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True)
     prior = combat._load_session(mid).engine
     before = prior.state.actors[RIGHT].current_hp
@@ -356,7 +382,7 @@ def test_hidden_move_attack_misses_through_table_commit_reload(tmp_path, monkeyp
     assert CombatService(ROOT, tmp_path)._load_session(mid).verify()['status'] == 'PASS'
 
 
-def test_redundant_strike_disadvantage_is_narrated_once_after_table_reload(tmp_path, monkeypatch):
+def test_redundant_strike_disadvantage_is_narrated_once_after_table_reload(hidden_fight, tmp_path, monkeypatch):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch)
     hp = combat._load_session(mid).engine.state.actors[RIGHT].current_hp
     before = table.state(mid)['last_sequence']

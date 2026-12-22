@@ -46,7 +46,7 @@ def fight(tmp_path, talents=(), *, band=None, flight=False, foe_at=None, equal=F
             bundle["actor_template"].update(fly_speed_ft=30, hover=True)
         bundles.append(bundle)
     combat = CombatService(ROOT, tmp_path)
-    arena = combat.factory_arenas(include_retired=True)[arena_id]
+    arena = combat.factory_arena(arena_id, include_retired=True)
     positions = {OWNER: {"x": 3, "y": 6}, FOE: foe_at or {"x": 9, "y": 5}}
     if bench_starts:
         starts = list(arena["starting_positions"].values())

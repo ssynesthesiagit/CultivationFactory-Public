@@ -76,7 +76,7 @@ def fight(tmp_path, talents, *, victim_kit=PACK, thief_kit=PACK, seed="AUTO11F1-
                    "expires_on": "UNTIL_REMOVED"}], target="SELF")
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
-    arena = combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"]
+    arena = combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True)
     mid = combat._finish_factory_match(bundles, ids, team, where, arena, [THIEF], [aid for aid in ids if aid != THIEF],
                                        control_modes={aid: control for aid in ids}, match_seed=seed,
                                        display_name="AUTO11f1", maximum_rounds=10)["match_id"]

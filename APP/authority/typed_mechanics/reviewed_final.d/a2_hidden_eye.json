@@ -16,7 +16,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "whenever a creature within range uses Analyze or another feature that explicitly learns one of your Analyzable Characteristics",
+    "trigger": "While Focused, immediately know whenever a creature tries to Analyze or scan you",
     "requirement": null,
     "source": "model_v2"
    },

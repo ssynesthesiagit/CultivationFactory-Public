@@ -562,7 +562,6 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "that creature is touching a mineral surface",
     "extra_cp": 2,
     "effects": [
      {
@@ -593,9 +592,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you hit a creature with Source Pulse while that creature is touching a mineral surface",
+    "trigger": "2 CP on Source Pulse hit",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
    },
    "range": null,
    "area": null,
@@ -1188,7 +1190,7 @@
    "modifier": null,
    "activation": {
     "economy": "action",
-    "trigger": "When you hit with a ranged weapon attack using ammunition or a thrown weapon",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
@@ -1348,7 +1350,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One creature you can see that is Charged, Conductive, concentrating, possessing another creature, or maintaining an active technique-state"
+    "text": "Call a vertical heavenly pillar (20-ft radius, 120-ft tall)"
    }
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#lightning_prison_bars": {
@@ -1418,9 +1420,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": {
-    "text": "One Charged creature or one creature standing inside a Conductive Field"
-   },
+   "target": null,
    "automation_coverage": "FULL",
    "area": {
     "size_ft": 15,

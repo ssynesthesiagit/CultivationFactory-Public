@@ -481,7 +481,7 @@
     "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You draw a saber or begin your turn with a sheathed saber"
+    "trigger": "Bonus Action when drawing a sheathed saber"
    },
    "cost": [],
    "duration": {
@@ -501,7 +501,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "a creature bearing your Dawnmark",
+    "precondition": "on Dawnmark",
     "extra_cp": 2,
     "effects": [
      {
@@ -540,7 +540,7 @@
     "modifies": "Dawnmark",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you damage a creature bearing your Dawnmark"
+    "trigger": "2 CP on Dawnmark"
    },
    "cost": [],
    "duration": {

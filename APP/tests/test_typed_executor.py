@@ -986,20 +986,6 @@ def _space_between_blades_row(rows):
     return row
 
 
-def _cruel_seal_weaken_row(rows):
-    # RETYPE122: Break the Cruel Seal's weaken Advantage carried roll_target null, so
-    # block_advantage left it as GM text and granted nothing. The retyped row carries
-    # the save selector its printed text names (69_spirit_companions.md, Break the
-    # Cruel Seal: "the bound spirit has Advantage on saving throws to resist commands,
-    # possession, forced manifestation, or punishment through the seal" for 1 minute).
-    row = next(r for r in rows if r.get("type") == "advantage")
-    target = row.get("roll_target") or {}
-    assert target.get("kind") == "save" and target.get("next") is False
-    assert {"seal_command", "possession", "forced_manifestation", "seal_punishment"} <= set(target.get("against") or [])
-    assert row.get("duration") == "one_minute" and row.get("applies_to") == "target"
-    return row
-
-
 RETYPED_RIDER_ROWS14 = [
     ("Funeral Candle sustained Disadvantage", "tianxia.tradition.spirit.candlemaker.feature.funeral_light",
      lambda rows: next(r for r in rows if r.get("type") == "disadvantage"),
@@ -1039,13 +1025,6 @@ RETYPED_RIDER_ROWS14 = [
                                        and (((c.data or {}).get("rule") or {}).get("check_mode") or {}).get("Stealth") == "ADVANTAGE"
                                        and c.expires_on == "END_OF_CURRENT_TURN"
                                        for c in mover.conditions.values())),
-    ("Break the Cruel Seal weaken grants Advantage on saves against the seal", "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal",
-     _cruel_seal_weaken_row,
-     lambda engine, mover, target: any(
-         ((c.data or {}).get("rule") or {}).get("save_against", {}).get("mode") == "ADVANTAGE"
-         and ((c.data or {}).get("rule") or {}).get("save_against", {}).get("next") is False
-         and "seal_command" in (((c.data or {}).get("rule") or {}).get("save_against", {}).get("against") or [])
-         for c in target.conditions.values() if c.condition_id == "condition:typed.save_against")),
 ]
 
 
@@ -1076,6 +1055,9 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
     slip_rows = _move_rows("tianxia.tradition.spirit.unwritten_footprint.feature.step_no_record_keeps")
     assert not any(r.get("type") == "roll_modifier" for r in slip_rows), "Ambush Without Hatred armed again"
     assert any(r.get("type") == "unwritten_ambush" for r in slip_rows), "Ambush Without Hatred rider row missing"
+    # Break the Cruel Seal prints a Cultivation Check to loosen the seal and no saving-throw Advantage.
+    seal_rows = _move_rows("tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal")
+    assert not any(r.get("type") == "advantage" for r in seal_rows), "Break the Cruel Seal grants an unprinted Advantage"
     # Black-Seal Edict deny rows: each deny lands its stop condition only when its menu option is the
     # stored pick; another pick gates the same row out (combat/effect_eligibility.picked), so forbidding
     # Teleport cannot also forbid turning Invisible.
@@ -4099,7 +4081,7 @@ def test_listen_through_tension_headers_are_typed_fields_not_riders():
     record = mechanics["THREAD_BASE_LISTEN_THROUGH_TENSION"]
     assert record["activation"]["economy"] == "bonus_action"
     assert record["cost"] == []
-    assert record["range"] == {"kind": "special", "feet": None, "text": "One active Thread Line you maintain."}
+    assert record["range"] == {"kind": "special", "feet": None, "text": "any active Thread Line"}
     riders = record.get("riders") or []
     assert not [r for r in riders if r.lower().startswith(("range:", "cost:"))], riders
     advantage = [e for e in record["effects"] if e.get("type") == "advantage"]
@@ -6321,7 +6303,7 @@ def test_staggering_blow_pair_cost_prompts_commits_and_replays(tmp_path):
     match_id = combat._finish_factory_match(
         bundles, IDS, {actor_id: "team:a" if index < 2 else "team:b" for index, actor_id in enumerate(IDS)},
         dict(zip(IDS, [{"x": 3, "y": 6}, {"x": 3, "y": 8}, {"x": 4, "y": 6}, {"x": 5, "y": 8}])),
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], IDS[:2], IDS[2:],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), IDS[:2], IDS[2:],
         control_modes={actor_id: "MANUAL" for actor_id in IDS}, match_seed="L9-STAGGER-PAIR",
         display_name="Staggering Blow pair cost", maximum_rounds=3)["match_id"]
 
@@ -6407,7 +6389,7 @@ def test_needle_modifier_once_after_table_commit_reload(tmp_path, monkeypatch, c
     mid = combat._finish_factory_match(
         bundles, [PLAYER, _R22_FOE], {PLAYER: 'team:factory', _R22_FOE: 'team:opponents'},
         {PLAYER: {'x': 3, 'y': 6}, _R22_FOE: {'x': 6, 'y': 6}},
-        combat.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena'], [PLAYER], [_R22_FOE],
+        combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True), [PLAYER], [_R22_FOE],
         control_modes={PLAYER: 'MANUAL', _R22_FOE: 'MANUAL'}, match_seed='R22-Needle',
         display_name='Needle modifier regression', maximum_rounds=20)['match_id']
     while table.state(mid)['menu']['actor_id'] != PLAYER:
@@ -6891,30 +6873,18 @@ def test_riderret7_retyped_row_blocks_do_what_the_printed_clause_says():
 
 
 def test_retype111_roll_mode_rows_do_what_the_printed_clause_says():
-    # RETYPE111 (roll_modes_bonuses pattern): four rows retyped from GM rider text to
-    # existing engine kinds. Magma Armor's checks half becomes a scoped check_against
-    # row beside its save row; Venom Furnace's disease half joins its save_advantage
+    # RETYPE111 (roll_modes_bonuses pattern): rows retyped from GM rider text to
+    # existing engine kinds. Venom Furnace's disease half joins its save_advantage
     # passive as the sickened tag; Ruinous Interruption becomes the seal_burying_palm
     # failed_save modifier shape; Spirit-Lock Array's transport lock becomes the
     # formation_spirit_locked condition on its existing failed_save modifier.
     numbers = {"pb": 6, "key_mod": 4, "save_dc": 15, "cl": 5}
 
-    # Magma Armor (Bible 45_magma.md): "Advantage on checks and saving throws against
-    # forced movement and Prone" for the Concentration duration. The saves half was
-    # already a save_against row; the checks half is the check_against row.
+    # Magma Armor (Bible 45_magma.md) prints no benefit against forced movement or
+    # Prone, so its row carries no Advantage of that kind.
     mechanic = _rr7_mechanic("tianxia.talent.magma.lava_burst_magma_armor#magma_armor")
     assert mechanic["coverage"] == "FULL" and not mechanic.get("riders")
-    row = next(r for r in mechanic["effects"] if r["type"] == "check_against")
-    assert (row["against"], row["mode"], row["applies_to"]) == (["forced_movement", "prone"], "ADVANTAGE", "self")
-    engine, actor, foe, _, action, typed = _rr7_engine(numbers, "RETYPE111-MAGMA")
-    typed = {**typed, "source": "tianxia.talent.magma.lava_burst_magma_armor",
-             "duration": {"kind": "minutes", "amount": 1, "concentration": True}}
-    _rr7_run(engine, actor, action, typed, row, None)
-    assert _condition_held(actor, "condition:typed.check_against") is not None
-    assert typed_executor.check_modes(actor, "STR", "Athletics", engine=engine, hazards=("forced_movement",)) == {"ADVANTAGE"}
-    assert typed_executor.check_modes(actor, "DEX", "Acrobatics", engine=engine, hazards=("prone",)) == {"ADVANTAGE"}
-    assert typed_executor.check_modes(actor, "STR", "Athletics", engine=engine, hazards=("grappled",)) == set()
-    assert typed_executor.check_modes(actor, "WIS", "Perception", engine=engine) == set()
+    assert not [r for r in mechanic["effects"] if r["type"] == "check_against"]
 
     # Venom Furnace (Body Compendium, Hundred-Venom Body CL3): "Advantage on saving
     # throws against Poisoned and disease." Poisoned was typed; disease rides the
@@ -7432,7 +7402,9 @@ def test_retyped_rider13_data_rows():
         assert [row["type"] for row in jester["effects"]] == ["jester_passage_move"]
         premise = lane9["tianxia.talent.illusion.the_one_false_premise_beneath_heaven_supreme_narrative_illusion"]
         assert "illusion_two_responses" not in _types13(premise)
-        save = premise["effects"][0]
+        picked = premise["effects"][0]  # "up to PB enemies"
+        assert (picked["type"], picked["count"]) == ("rider_targets", "pb")
+        save = picked["effects"][0]
         assert save["ability"] == "wis"
         assert [row["dice"] for row in save["on_fail"]] == [{"count": 15, "sides": 10}]
         assert [row["dice"] for row in save["on_success"]] == [{"count": 4, "sides": 10}]
@@ -8089,8 +8061,8 @@ def test_weapon_guard_rider_keeps_only_the_grip_and_proficient_weapon_clauses():
     # feet or change grip on your weapon" was carried whole as a rider beside
     # the typed movement row, so the table both granted the shift and told
     # the GM to resolve it by hand. The shift is that row (only_if_miss,
-    # combat/typed_reactions); the rider keeps only change-grip and the
-    # proficient-legal-weapon confirmation, which have no typed form.
+    # combat/typed_reactions); the rider keeps only change-grip, which has no
+    # typed form.
     mechanics = _named_c_mechanics()
     record = mechanics["tianxia.talent.weapons.weapon_guard_reaction_when_hit_in_melee"]
     assert [row["flat"] for row in record["effects"] if row.get("type") == "ac_bonus"] == [2]
@@ -8098,7 +8070,7 @@ def test_weapon_guard_rider_keeps_only_the_grip_and_proficient_weapon_clauses():
     assert len(movement) == 1 and movement[0]["distance_ft"] == 5 and movement[0]["only_if_miss"] is True
     line = roll_clause("02_aspects_of_the_dao/81_weapons.md", "Weapon Guard")
     assert "change grip" in line and "shift 5 ft" in line
-    assert "proficient legal weapon" in record["activation"]["trigger"]
+    assert record["activation"]["trigger"] == "when hit in melee"
 
 
 # ---------------------------------------------------------------- DUETRT-ice retypes

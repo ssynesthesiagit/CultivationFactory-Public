@@ -54,7 +54,7 @@ def test_factory_fights_default_to_the_sect_trial_platform(tmp_path):
     assert view["metadata"]["battlefield_id"] == DEFAULT_FACTORY_ARENA
     # A resumed fight rebuilds the same arena from the copy saved with the match.
     engine = CombatService(ROOT, tmp_path)._load_session(match_id).engine
-    arena = service.factory_arenas()[DEFAULT_FACTORY_ARENA]
+    arena = service.factory_arena(DEFAULT_FACTORY_ARENA)
     pillars = {(c["x"], c["y"]) for region in arena["terrain_regions"] if region["terrain_type"] == "BLOCKED" for c in region["cells"]}
     assert pillars and engine.grid.blocked == pillars
     # Pillars break line of sight.

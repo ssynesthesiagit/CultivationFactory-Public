@@ -20,7 +20,7 @@
     "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "On your turn while you hold Old Light and are not under Distant Core Strain Severity 3."
+    "trigger": null
    },
    "range": {
     "feet": 0,
@@ -975,7 +975,7 @@
    "text_sha256": "0be38e48a0e3ad072ab949b33f061679ffc5bd4c6222c1d1b9c827c48ca2812a",
    "activation": {
     "economy": "passive",
-    "trigger": "Two Commanded allies are adjacent to one another, and one of them is targeted by an attack roll or forced movement",
+    "trigger": "when one is attacked or shoved",
     "requirement": null,
     "source": "reviewed"
    },
@@ -1564,7 +1564,7 @@
     "text": "Empty-Sleeve Hand range"
    },
    "target": {
-    "text": "One creature benefiting from a non-Secret ongoing effect"
+    "text": "an enemy"
    },
    "effects": [
     {
@@ -1683,7 +1683,7 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "When a willing creature inside your Turbulent Field would suffer a wild Qi or Qi-deviation complication",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
@@ -1858,14 +1858,14 @@
    "text_sha256": "a4773aa1caeaa92c29210bc88b5d13dae4f2c1363d24983b8ba86afefc6f08d7",
    "activation": {
     "economy": "reaction",
-    "trigger": "A hostile creature deals damage to you or a teammate within 60 feet",
+    "trigger": "Witness a meaningful Cause within range",
     "requirement": null,
     "source": "reviewed",
     "trigger_reading": {
      "kind": "ally_damaged",
      "includes_self": true,
      "range_ft": 60,
-     "reading": "A hostile creature deals damage to you or a teammate within 60 feet"
+     "reading": "Witness a meaningful Cause within range"
     }
    },
    "use_limit": "once_per_round",
@@ -2140,7 +2140,7 @@
     "concentration": false
    },
    "target": {
-    "text": "One creature carrying one of your Karmic Imprints"
+    "text": "a foe"
    }
   },
   "TAL_KARMA_SETTLE_MINOR_ACCOUNT": {
@@ -2405,7 +2405,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature carrying one of your Grace Imprints takes damage within 60 feet",
+    "trigger": "When a Grace-bearing ally takes damage",
     "requirement": null,
     "source": "printed_action_type",
     "trigger_reading": {
@@ -2414,7 +2414,7 @@
      "range_ft": 60,
      "mark_on": "subject",
      "requires_mark": "Grace Imprint",
-     "reading": "A creature bearing your Grace Imprint within 60 feet takes damage"
+     "reading": "A Grace-bearing ally takes damage"
     }
    },
    "range": {

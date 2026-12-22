@@ -112,7 +112,7 @@ def test_the_quiet_after_speech_keeps_one_disadvantage_that_ends_at_the_start_of
     disadvantages = [effect for effect in effects if effect['type'] == 'disadvantage']
     assert len(disadvantages) == 1, 'the disadvantage the parser restated must not run beside the typed one'
     assert disadvantages[0]['duration'] == 'until_start_of_next_turn'
-    assert disadvantages[0]['on'] == 'Charisma checks relying on speech'
+    assert disadvantages[0]['on'] == 'vocal Charisma checks'
     # The mark is still spent and nothing else was added or lost in the cleanup.
     assert [effect['type'] for effect in effects] == ['disadvantage', 'spend_mark']
 

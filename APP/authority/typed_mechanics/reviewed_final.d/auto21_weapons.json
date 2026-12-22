@@ -56,7 +56,7 @@
     "limit": "none",
     "martial_focus": true,
     "optional": true,
-    "precondition": "you hit a creature benefiting from a shield, parry, guard stance, weapon ward, or similar defensive state",
+    "precondition": "against Shields/Parries/Guard stances",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
@@ -70,7 +70,12 @@
     "modifies": "Breaking Method",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit a creature benefiting from a shield, parry, guard stance, weapon ward, or similar defensive state"
+    "trigger": "against Shields/Parries/Guard stances",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     }
+    ]
    },
    "cost": [],
    "duration": {

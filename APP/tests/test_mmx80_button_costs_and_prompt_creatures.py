@@ -82,7 +82,7 @@ def _match(tmp_path, *talents):
         [compile_character(_sheet(*talents), actor_id=ME, reaction_plan={"ask": False}),
          compile_character(_sheet(), actor_id=H1_FOE)], [ME, H1_FOE], {ME: "team:a", H1_FOE: "team:b"},
         {ME: {"x": 3, "y": 6}, H1_FOE: {"x": 4, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ME], [H1_FOE],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ME], [H1_FOE],
         control_modes={ME: "MANUAL", H1_FOE: "MANUAL"}, match_seed="MMX80", display_name="MMX80 costs",
         maximum_rounds=5)["match_id"]
     return combat, match_id
@@ -96,17 +96,19 @@ def _menu(tmp_path, *talents) -> dict:
 
 
 def _printed_cost(description: str) -> list[str]:
-    """Every cost the description states, one entry per cost header.
+    """Every cost the description states: the printed header, or for a base ability that prints none the
+    closing "This version costs 1 Qi in total."
 
     A compiled record arrives with its header block run together ("... Cost: 2 Qi Create a aspect of
     ..."), so the count of headers is read off the text itself rather than off line starts.
     """
-    return re.findall(r"\bCost:", str(description or ""))
+    text = str(description or "")
+    return re.findall(r"\bCost:", text) or re.findall(r"\bThis version costs\b", text)
 
 
 def _cost_figure(description: str):
     """(amount, pool name) as the button states them, or None when it states no figure."""
-    match = re.search(r"Cost:\s*(\d+)\s*([A-Za-z]+)", str(description or ""))
+    match = re.search(r"(?:Cost:|This version costs)\s*(\d+)\s*([A-Za-z]+)", str(description or ""))
     return (int(match.group(1)), match.group(2)) if match else None
 
 
@@ -283,7 +285,7 @@ def test_a_real_button_names_its_pool_the_way_the_log_does():
     row = next(row for row in _bundle("DARK_BASE_DARKNESS", *AUGMENTS)["action_catalog"]
                if " + " in row["display_name"] and row.get("costs"))
     description = engine_button_description(dict(row))
-    assert _printed_cost(description) == ["Cost:"], f"{row['display_name']} states its cost twice: {description[:200]!r}"
+    assert len(_printed_cost(description)) == 1, f"{row['display_name']} states its cost twice: {description[:200]!r}"
     stated = _cost_figure(description)
     assert stated, f"{row['display_name']} shows no figure: {description[:200]!r}"
     assert stated[1] == "Qi", f"{row['display_name']} still names the generic CP: {description[:200]!r}"

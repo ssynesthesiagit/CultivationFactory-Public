@@ -1,10 +1,6 @@
 from __future__ import annotations
 
-import hashlib
-import json
-
 import re
-from collections import OrderedDict
 from copy import deepcopy
 from typing import Any, Iterable
 
@@ -12,7 +8,6 @@ from app.core import (
     CANDIDATE_SCHEMA_VERSION,
     FACTORY_VERSION,
     CATALOG_GM_COMPATIBILITY_VERSION,
-    canonical_json,
     sha256_json,
 )
 
@@ -131,7 +126,7 @@ def _normalise_execution(raw: Any, record_id: str) -> list[dict[str, Any]]:
             row = {
                 "template_id": _identifier(template_id or f"{record_id}.execution.{index + 1}"),
                 "template_type": _execution_type(value),
-                "payload": deepcopy(payload),
+                "payload": payload,
             }
             if isinstance(value.get("created_record_id_pattern"), str):
                 row["created_record_id_pattern"] = value["created_record_id_pattern"]
@@ -145,59 +140,22 @@ def _normalise_execution(raw: Any, record_id: str) -> list[dict[str, Any]]:
     return result
 
 
-# (pack hash, SHA-256 of the canonical projection) -> canonical result text.
-# The conversion is a pure function of those inputs; every clean-import
-# catalog rebuild converted the same ~6.3k projections again. Entries hold
-# full record text, so the bound is one rebuild's working set: retaining
-# many packs in a long-lived process would grow without limit for a cache.
-_CORE_RECORD_MEMO: OrderedDict[tuple[str, bytes], str] = OrderedDict()
-_CORE_RECORD_MEMO_MAX = 8_000
-
-
-def _plain_json(value: Any) -> bool:
-    stack = [value]
-    while stack:
-        item = stack.pop()
-        kind = type(item)
-        if kind is dict:
-            for key, child in item.items():
-                if type(key) is not str:
-                    return False
-                stack.append(child)
-        elif kind is list:
-            stack.extend(item)
-        elif kind not in (str, int, float, bool) and item is not None:
-            return False
-    return True
-
-
 def normalize_core_catalog_record(projection: dict[str, Any], *, pack_hash: str) -> dict[str, Any]:
-    """Convert an HF05ZVK source projection into the Phase 1 canonical catalog contract.
-
-    Raw source material remains under compatibility.factory.raw_projection. It is never
-    treated as executable merely because it was structurally ingested.
-    """
-    try:
-        memo_key = (str(pack_hash), hashlib.sha256(canonical_json(projection).encode("utf-8")).digest())
-    except (TypeError, ValueError):
-        memo_key = None
-    if memo_key is not None and memo_key in _CORE_RECORD_MEMO:
-        _CORE_RECORD_MEMO.move_to_end(memo_key)
-        return json.loads(_CORE_RECORD_MEMO[memo_key])
-    record = _normalize_core_catalog_record(projection, pack_hash=pack_hash)
-    if memo_key is not None and _plain_json(record):
-        _CORE_RECORD_MEMO[memo_key] = json.dumps(record, ensure_ascii=False)
-        while len(_CORE_RECORD_MEMO) > _CORE_RECORD_MEMO_MAX:
-            _CORE_RECORD_MEMO.popitem(last=False)
+    """The catalog record for a source projection, sharing nothing with it, with its record hash."""
+    record = deepcopy(projection)
+    if projection.get("schema_version") != "TianxiaFoundry.RulesCatalogRecord.v1":
+        record = core_catalog_record(record, pack_hash=pack_hash)
+    record["record_hash"] = canonical_record_hash(record)
     return record
 
 
-def _normalize_core_catalog_record(projection: dict[str, Any], *, pack_hash: str) -> dict[str, Any]:
-    if projection.get("schema_version") == "TianxiaFoundry.RulesCatalogRecord.v1":
-        record = deepcopy(projection)
-        record["record_hash"] = canonical_record_hash(record)
-        return record
+def core_catalog_record(projection: dict[str, Any], *, pack_hash: str) -> dict[str, Any]:
+    """Convert a source projection into the canonical catalog contract, without its record hash.
 
+    Raw source material remains under compatibility.factory.raw_projection (shared with
+    the projection, not copied). It is never treated as executable merely because it
+    was structurally ingested.
+    """
     record_id = _identifier(projection["record_id"])
     content_type = _identifier(projection["content_type"])
     display_name = str(projection.get("display_name") or record_id)
@@ -275,9 +233,9 @@ def _normalize_core_catalog_record(projection: dict[str, Any], *, pack_hash: str
                 "unresolved_normalization_notes": notes,
                 "retained_prerequisites": retained_prereqs,
                 "retained_grants": retained_grants,
-                **({"stage2_authority": deepcopy(raw_compatibility.get("factory", {}).get("stage2_authority"))} if isinstance(raw_compatibility.get("factory"), dict) and isinstance(raw_compatibility.get("factory", {}).get("stage2_authority"), dict) else {}),
+                **({"stage2_authority": dict(raw_compatibility["factory"]["stage2_authority"])} if isinstance(raw_compatibility.get("factory"), dict) and isinstance(raw_compatibility.get("factory", {}).get("stage2_authority"), dict) else {}),
                 "raw_compatibility": raw_compatibility,
-                "raw_projection": deepcopy(projection),
+                "raw_projection": projection,
             },
             "gm_screen": {"consumer": CATALOG_GM_COMPATIBILITY_VERSION, "projection_status": "catalog-only-phase2r"},
         },
@@ -307,7 +265,6 @@ def _normalize_core_catalog_record(projection: dict[str, Any], *, pack_hash: str
             owner_value = raw_record.get("owning_path_id")
         if isinstance(owner_value, str) and owner_value:
             canonical[owner_field] = owner_value
-    canonical["record_hash"] = canonical_record_hash(canonical)
     return canonical
 
 

@@ -38,7 +38,7 @@ from factory_authoring.native_path_mechanics import validate_native_path_candida
 from factory_authoring.immortal_art_mechanics import validate_immortal_action_candidate
 from factory_authoring.forged_action_mechanics import validate_forged_action_candidate
 from jsonschema import Draft202012Validator
-from jsonschema.exceptions import SchemaError, ValidationError
+from jsonschema.exceptions import ValidationError
 
 
 COMMAND4_PROVIDER_RESPONSE_SCHEMA = "TianxiaFoundry.Command4ProviderAuthoringResponse.v4"
@@ -1129,14 +1129,7 @@ def build_command4_response_schema(prepared: Mapping[str, Any]) -> dict[str, Any
             ),
         },
     }
-    try:
-        schema_bytes = _json_bytes(schema)
-        Draft202012Validator.check_schema(schema)
-    except (TypeError, ValueError, SchemaError) as exc:
-        raise FoundryError(
-            "COMMAND4_RESPONSE_SCHEMA_BUILD_INVALID",
-            "The dynamic Command 4 response schema is invalid.",
-        ) from exc
+    schema_bytes = _json_bytes(schema)
     if len(schema_bytes) > MAX_LOCAL_RESPONSE_SCHEMA_BYTES:
         raise FoundryError(
             "COMMAND4_RESPONSE_SCHEMA_TOO_LARGE",

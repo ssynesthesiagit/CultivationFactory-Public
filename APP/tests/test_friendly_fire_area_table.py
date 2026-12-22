@@ -124,7 +124,7 @@ def test_enemies_only_plague_asks_no_recipients_and_spares_the_ally(tmp_path):
 def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, monkeypatch):
     from combat import typed_reactions
 
-    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.radiance.blinding_flash_aura_action_15_ft_cone_or_10_ft_emanation_2_cp"])
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.void.core_void_nullification#collapsing_gap"])
     seen = []
     original = typed_reactions.on_technique_start
 
@@ -133,7 +133,7 @@ def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, mon
         return original(engine, actor, targets, typed, intent)
 
     monkeypatch.setattr(typed_reactions, "on_technique_start", observe)
-    result, option = _commit_area_action(table, mid, "10-Foot Emanation", None)
+    result, option = _commit_area_action(table, mid, "Collapsing Gap", None)
     assert result["status"] == "REACTION_REQUIRED", result
     prompt = result["reaction"]
     assert any(row["id"] == ALLY for row in prompt["choice"]["options"])
@@ -151,7 +151,7 @@ def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, mon
 
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events
-             if event.event_type == "SAVE_ROLLED" and "blinding_flash" in (event.source_definition_id or "")]
+             if event.event_type == "SAVE_ROLLED" and "collapsing_gap" in (event.source_definition_id or "")]
     assert saves == [ALLY]
     assert loaded.mechanical.replay()["status"] == "PASS"
 

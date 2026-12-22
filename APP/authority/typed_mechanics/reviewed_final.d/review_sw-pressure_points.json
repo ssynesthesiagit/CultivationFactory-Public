@@ -599,9 +599,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you hit a creature with Puppet Strike or Needle Rain Marionette",
+    "trigger": "2 CP on hit",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
    },
    "range": null,
    "area": null,
@@ -800,9 +803,12 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature with your Tension Mark willingly moves at least 10 feet",
+    "trigger": "a marked foe moves 10+ feet",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "moved"
+    }
    },
    "range": null,
    "area": null,
@@ -1044,7 +1050,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature within your control range is about to take an Action that would directly harm you or one of your active puppet vessels",
+    "trigger": "before an enemy acts",
     "requirement": null,
     "source": "model_v2"
    },

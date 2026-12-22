@@ -246,10 +246,13 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "When you hit a Bloodied creature with Hewing Strike or Cast Axe",
+    "trigger": "Hitting a Bloodied foe",
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Hewing Strike"
+    "modifies": "Hewing Strike",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
    },
    "range": null,
    "area": null,
@@ -266,20 +269,15 @@
    "text_sha256": "b06346b891998f8a9dac57efa316903c73c09884768216eb19f9278d4313d590",
    "effects": [
     {
-     "type": "rider_choose_area_recipients",
-     "automatic_side": "ENEMY",
-     "automatic_perceived_only": true
-    },
-    {
      "type": "save",
-     "recipient_text": "Creatures of your choice in the area make a Dexterity saving throw.",
-     "applies_to": "creatures_in_area",
+     "recipient_text": "Enemies in the area make a Strength save",
+     "applies_to": "enemies_in_area",
      "ability": "str",
      "dc": "technique_save_dc",
      "on_fail": [
       {
        "type": "damage",
-       "applies_to": "creatures_in_area",
+       "applies_to": "enemies_in_area",
        "dice": {
         "count": 14,
         "count_formula": null,
@@ -303,7 +301,7 @@
       },
       {
        "type": "condition",
-       "applies_to": "creatures_in_area",
+       "applies_to": "enemies_in_area",
        "flat": 0,
        "formula": "none",
        "damage_types": [],
@@ -317,7 +315,7 @@
       },
       {
        "type": "reaction_denied",
-       "applies_to": "creatures_in_area",
+       "applies_to": "enemies_in_area",
        "flat": 0,
        "formula": "none",
        "damage_types": [],
@@ -333,7 +331,7 @@
      "on_success": [
       {
        "type": "half_damage",
-       "applies_to": "creatures_in_area",
+       "applies_to": "enemies_in_area",
        "flat": 0,
        "formula": "none",
        "damage_types": [
@@ -406,18 +404,13 @@
      },
      "effects": [
       {
-       "automatic_perceived_only": true,
-       "automatic_side": "ENEMY",
-       "type": "rider_choose_area_recipients"
-      },
-      {
        "ability": "str",
-       "applies_to": "creatures_in_area",
+       "applies_to": "enemies_in_area",
        "dc": "technique_save_dc",
        "on_fail": [
         {
          "ability": "none",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "condition": "none",
          "damage_types": [
           "bludgeoning",
@@ -441,7 +434,7 @@
         },
         {
          "ability": "none",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "condition": "prone",
          "damage_types": [],
          "distance_ft": 0,
@@ -455,7 +448,7 @@
         },
         {
          "ability": "none",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "condition": "none",
          "damage_types": [],
          "distance_ft": 0,
@@ -471,7 +464,7 @@
        "on_success": [
         {
          "ability": "none",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "condition": "none",
          "damage_types": [
           "bludgeoning",
@@ -488,7 +481,7 @@
         }
        ],
        "origin": "model_v2",
-       "recipient_text": "Creatures of your choice in the area make a Dexterity saving throw.",
+       "recipient_text": "Enemies in the area make a Strength save",
        "type": "save"
       }
      ],
@@ -520,18 +513,13 @@
      },
      "effects": [
       {
-       "automatic_perceived_only": true,
-       "automatic_side": "ENEMY",
-       "type": "rider_choose_area_recipients"
-      },
-      {
        "ability": "str",
-       "applies_to": "creatures_in_area",
+       "applies_to": "enemies_in_area",
        "dc": "technique_save_dc",
        "on_fail": [
         {
          "ability": "none",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "condition": "none",
          "damage_types": [
           "bludgeoning",
@@ -555,7 +543,7 @@
         },
         {
          "ability": "none",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "condition": "prone",
          "damage_types": [],
          "distance_ft": 0,
@@ -569,7 +557,7 @@
         },
         {
          "ability": "none",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "condition": "none",
          "damage_types": [],
          "distance_ft": 0,
@@ -585,7 +573,7 @@
        "on_success": [
         {
          "ability": "none",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "condition": "none",
          "damage_types": [
           "bludgeoning",
@@ -602,7 +590,7 @@
         }
        ],
        "origin": "model_v2",
-       "recipient_text": "Creatures of your choice in the area make a Dexterity saving throw.",
+       "recipient_text": "Enemies in the area make a Strength save",
        "type": "save"
       }
      ],
@@ -650,7 +638,7 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature inside your reach misses you with a melee attack",
+    "trigger": "When a melee attack misses you",
     "requirement": null,
     "source": "model_v2"
    },
@@ -679,7 +667,7 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "you choose Hook on Hewing Strike with a Poleaxe-profile weapon",
+    "precondition": "with poleaxes",
     "add_range_ft": 10,
     "effects": [],
     "options": [
@@ -727,7 +715,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you choose Hook on Hewing Strike with a Poleaxe-profile weapon",
+    "trigger": "Hewing Strike with poleaxes",
     "requirement": null,
     "source": "model_v2",
     "modifies": "Hewing Strike"
@@ -1816,7 +1804,7 @@
     "concentration": false
    },
    "target": {
-    "text": "Creatures of your choice up to your Proficiency Bonus"
+    "text": "Up to PB enemies"
    },
    "text_sha256": "61960fb90a8cc993d41f2d5fd546d18210e10405f958bba27a09e7804be4f5f7",
    "min_cl": 10,
@@ -2223,7 +2211,7 @@
     "text": "Until the end of the target's next turn"
    },
    "target": {
-    "text": "One creature Charmed by you or bearing your Beauty Mark"
+    "text": "One Charmed or marked creature"
    },
    "text_sha256": "d6f40cfc112934b41d15a11c8e4120849d6f1edff18b90c3dbe20907960edbe0",
    "automation_coverage": "CORE_WITH_RIDERS"
@@ -2524,7 +2512,7 @@
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:151",
       "flat": 0,
       "formula": "pb",
-      "on": "one Beauty-related attack roll or social check made against that creature",
+      "on": "add +PB to a roll against it or impose −1d6 on its next save against you",
       "origin": "model_v2",
       "roll_target": null,
       "type": "attack_modifier"
@@ -2533,7 +2521,7 @@
     "group": "Beauty",
     "limit": "none",
     "optional": true,
-    "precondition": "Spend a Rivalry Mark before the end of the scene against a creature bearing your Beauty Mark",
+    "precondition": "a Rivalry Mark",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "any_attack",
     "source": "model_v2",

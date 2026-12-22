@@ -1430,7 +1430,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "checks made to create, detect, or analyze physical disguises, false bodies, forged handprints, seals, and masks",
+     "on": "all disguise, seal-analysis, and identity checks",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:224",
      "origin": "model_v2"
@@ -1763,20 +1763,8 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
        "flat": 0,
        "formula": "none",
-       "on": "saving throws against effects that would push, pull, or knock you Prone",
+       "on": "",
        "origin": "model_options",
-       "roll_target": {
-        "abilities": [],
-        "against": [
-         "prone"
-        ],
-        "kind": "save",
-        "next": false,
-        "preview": {
-         "group": "saving throws against effects that would push, pull, or knock you prone",
-         "kind": "save"
-        }
-       },
        "type": "resistance"
       },
       {
@@ -1977,7 +1965,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "The first time each round a hostile creature attempts to teleport, become invisible, change shape, or pass through a sealed threshold inside the area"
+    "trigger": "Whenever an enemy inside attempts to teleport, turn Invisible, change shape, or use a Reaction"
    },
    "area": {
     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:245",
@@ -2064,7 +2052,6 @@
          "start"
         ],
         "who": "hostile",
-        "first_each_round": true,
         "effects": [
          {
           "type": "save",
@@ -2136,7 +2123,7 @@
     "modifies": "Soft Spread",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you create Soft Spread"
+    "trigger": "Enemies entering or starting their turn in your Soft Spread"
    },
    "cost": [],
    "duration": {

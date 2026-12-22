@@ -121,6 +121,7 @@
   "no_cp_regain": {"no_cp_regain": true},
   "cannot_advantage_con_saves": {"no_save_advantage": ["CON"]},
   "burdened": {},
+  "uplifted": {"pill_tone": "harmful"},
   "bound_hand": {"attacks_have": "DISADVANTAGE"},
   "bound_footwork": {},
   "bound_balance": {"save_mode": {"DEX": "DISADVANTAGE"}},

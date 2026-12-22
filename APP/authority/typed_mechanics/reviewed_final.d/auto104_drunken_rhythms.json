@@ -82,142 +82,172 @@
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
     "targets": [
-     "Broken-Rhythm Strike"
+     "Unarmed Strike",
+     "melee weapon attack"
     ],
-    "scope": "named",
+    "scope": "attack_or_aspect_technique",
     "when": "hit",
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "you hit an Off-Rhythm creature",
+    "precondition": "Off-Rhythm hit",
     "martial_focus": true,
     "effects": [
      {
-      "type": "save",
-      "applies_to": "target",
-      "ability": "dex",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
-      "on_fail": [
+      "type": "if_marked",
+      "mark": "Off-Rhythm",
+      "at": "hit",
+      "effects": [
        {
-        "type": "condition",
-        "condition": "prone",
+        "type": "save",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
-       },
-       {
-        "type": "condition",
-        "condition": "drunken_dazed",
-        "applies_to": "target",
-        "duration": "until_start_of_your_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
-       }
-      ],
-      "on_success": [
-       {
-        "type": "choose_effects",
-        "name": "The Floor Betrays You",
-        "count": 1,
-        "result": "succeeded on the Dexterity saving throw",
-        "options": [
+        "ability": "dex",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+        "on_fail": [
          {
-          "label": "Prone",
-          "effects": [
-           {
-            "type": "condition",
-            "condition": "prone",
-            "applies_to": "target",
-            "duration": "until_start_of_your_next_turn",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
-           }
-          ]
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
          },
          {
-          "label": "Dazed",
-          "effects": [
-           {
-            "type": "condition",
-            "condition": "drunken_dazed",
-            "applies_to": "target",
-            "duration": "until_start_of_your_next_turn",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
-           }
-          ]
+          "type": "condition",
+          "condition": "drunken_dazed",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
          }
         ],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+        "on_success": [
+         {
+          "type": "choose_effects",
+          "name": "The Floor Betrays You",
+          "count": 1,
+          "result": "succeeded on the Dexterity saving throw",
+          "options": [
+           {
+            "label": "Prone",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "prone",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn",
+              "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+             }
+            ]
+           },
+           {
+            "label": "Dazed",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "drunken_dazed",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn",
+              "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+             }
+            ]
+           }
+          ],
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+         }
+        ]
        }
       ]
      }
-    ]
+    ],
+    "scope_filter": {
+     "attack_flags": [
+      "weapon",
+      "unarmed",
+      "melee"
+     ],
+     "aspect_ids": [
+      "tianxia.aspect.drunken_style"
+     ],
+     "attacks_only": true
+    }
    },
    "effects": [
     {
-     "type": "save",
-     "applies_to": "target",
-     "ability": "dex",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
-     "on_fail": [
+     "type": "if_marked",
+     "mark": "Off-Rhythm",
+     "at": "hit",
+     "effects": [
       {
-       "type": "condition",
-       "condition": "prone",
+       "type": "save",
        "applies_to": "target",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
-      },
-      {
-       "type": "condition",
-       "condition": "drunken_dazed",
-       "applies_to": "target",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "choose_effects",
-       "name": "The Floor Betrays You",
-       "count": 1,
-       "result": "succeeded on the Dexterity saving throw",
-       "options": [
+       "ability": "dex",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+       "on_fail": [
         {
-         "label": "Prone",
-         "effects": [
-          {
-           "type": "condition",
-           "condition": "prone",
-           "applies_to": "target",
-           "duration": "until_start_of_your_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
-          }
-         ]
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
         },
         {
-         "label": "Dazed",
-         "effects": [
-          {
-           "type": "condition",
-           "condition": "drunken_dazed",
-           "applies_to": "target",
-           "duration": "until_start_of_your_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
-          }
-         ]
+         "type": "condition",
+         "condition": "drunken_dazed",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
         }
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+       "on_success": [
+        {
+         "type": "choose_effects",
+         "name": "The Floor Betrays You",
+         "count": 1,
+         "result": "succeeded on the Dexterity saving throw",
+         "options": [
+          {
+           "label": "Prone",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+            }
+           ]
+          },
+          {
+           "label": "Dazed",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "drunken_dazed",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+            }
+           ]
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+        }
+       ]
       }
      ]
     }
    ],
    "activation": {
     "economy": "passive",
-    "modifies": "Broken-Rhythm Strike",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit an Off-Rhythm creature with Broken-Rhythm Strike"
+    "trigger": "Off-Rhythm hit",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     }
+    ]
    },
    "cost": [],
    "duration": {

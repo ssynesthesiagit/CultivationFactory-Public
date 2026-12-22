@@ -7607,7 +7607,7 @@
        "ability": "none",
        "condition": "none",
        "distance_ft": 0,
-       "on": "saving throw against a cultivation feature",
+       "on": "makes a saving throw against a technique used by you or an ally",
        "duration": "special",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:260",
        "origin": "model"

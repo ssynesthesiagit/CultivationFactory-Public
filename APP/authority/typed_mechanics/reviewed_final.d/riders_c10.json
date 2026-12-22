@@ -10,7 +10,7 @@
     "modifies": "Cast Axe",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Cast Axe against an unattended object, wooden barrier, rope, vine, net, banner pole, wagon wheel, door latch, or similar target"
+    "trigger": "Cast Axe against a foe that hasn't acted yet or moved 10+ feet"
    },
    "cost": [],
    "duration": {
@@ -858,7 +858,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "when an attack made with your Lead Weapon as part of the Attack action hits a creature",
+    "trigger": "While Focused, hitting with your Lead Weapon",
     "requirement": null,
     "source": "model_v2"
    },

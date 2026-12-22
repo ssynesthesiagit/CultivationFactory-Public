@@ -15,7 +15,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "when you make attacks with both weapons from your Qualifying Pair during your turn",
+    "trigger": "While Focused",
     "requirement": null,
     "source": "model_v2"
    },
@@ -56,7 +56,7 @@
    },
    "activation": {
     "economy": "no_action",
-    "trigger": "During your turn, you hit the same creature with your Lead Weapon and your Answering Weapon.",
+    "trigger": "Hitting the same target with both weapons",
     "requirement": null,
     "source": "model_v2"
    },

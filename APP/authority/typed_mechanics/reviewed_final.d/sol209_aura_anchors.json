@@ -105,7 +105,7 @@
     "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "On your turn while holding Mirror Trace."
+    "trigger": null
    },
    "range": {
     "feet": 0,
