@@ -19,7 +19,6 @@ from jsonschema import Draft202012Validator, FormatChecker
 from app.core import (
     APP_VERSION,
     FACTORY_VERSION,
-    GM_SCREEN_VERSION,
     Database,
     FoundryError,
     canonical_json,
@@ -405,18 +404,11 @@ class ContentPackManager:
                     details={"field": field, "required": current, "declared": compatibility.get(field)},
                 )
         producers = compatibility.get("factory_producers") or []
-        consumers = compatibility.get("gm_screen_consumers") or []
         if producers and FACTORY_VERSION not in producers:
             raise FoundryError(
                 "PACK_SUPERSEDED_SUCCESSOR_INCOMPATIBLE",
                 "The named successor does not support the active Factory producer.",
                 details={"required": FACTORY_VERSION, "declared": producers},
-            )
-        if consumers and GM_SCREEN_VERSION not in consumers:
-            raise FoundryError(
-                "PACK_SUPERSEDED_SUCCESSOR_INCOMPATIBLE",
-                "The named successor does not support the active GM Screen consumer.",
-                details={"required": GM_SCREEN_VERSION, "declared": consumers},
             )
         foundry_range = compatibility.get("foundry")
         try:

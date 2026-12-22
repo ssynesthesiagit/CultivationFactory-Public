@@ -636,8 +636,8 @@
       </details>
 
       <details id="ownerExportSection" class="owner-advanced-disclosure owner-review-section">
-        <summary><span>Exports</span><small>Backup, Character ZIP and GM package</small></summary>
-        <div class="owner-export-grid"><button type="button" data-owner-export-kind="project_backup">Save project backup</button><button type="button" data-owner-export-kind="completed_character" disabled aria-describedby="ownerCompletedExportReason">Save completed Character ZIP</button><button type="button" data-owner-export-kind="gm_character" disabled aria-describedby="ownerGMExportReason">Save GM package</button><button type="button" data-owner-export-kind="chat_request">Save Chat request ZIP</button></div><p id="ownerCompletedExportReason" class="field-help">The Character ZIP is available once the character is finalized.</p><p id="ownerGMExportReason" class="field-help">The GM package is available once the Game Master notes are approved.</p><p id="ownerExportStatus" class="friendly-status" role="status"></p>
+        <summary><span>Exports</span><small>Backup and character file</small></summary>
+        <div class="owner-export-grid"><button type="button" data-owner-export-kind="project_backup">Save project backup</button><button type="button" data-owner-export-kind="completed_character" disabled aria-describedby="ownerCompletedExportReason">Save completed Character ZIP</button><button type="button" data-owner-export-kind="gm_character" disabled aria-describedby="ownerGMExportReason">Save character file</button><button type="button" data-owner-export-kind="chat_request">Save Chat request ZIP</button></div><p id="ownerCompletedExportReason" class="field-help">The Character ZIP is available once the character is finalized.</p><p id="ownerGMExportReason" class="field-help">The character file is available once the character is finished.</p><p id="ownerExportStatus" class="friendly-status" role="status"></p>
         <div class="button-row"><button id="ownerExportOpenSheets" type="button">Open Character Sheets</button></div>
       </details>
 
@@ -666,7 +666,7 @@
 
     <section class="builder-card" id="builderDone" hidden aria-labelledby="guidedDoneHeading">
       <h3 id="guidedDoneHeading">Character finalized</h3>
-      <p>Saved. The full sheet, Character ZIP and GM package are in Character Sheets.</p>
+      <p>Saved. The full sheet and the character file are in Character Sheets.</p>
       <div id="guidedFinalSummary" class="candidate-review-summary" aria-live="polite"></div>
       <div class="button-row"><button id="guidedOpenCharacter" class="primary-action" type="button">Open My Character</button>
       <button id="guidedNewCharacter" type="button">Create Another Character</button></div>
@@ -1267,7 +1267,7 @@
           <button type="button" data-artifact-kind="chat_request">Chat request ZIP</button>
           <button type="button" data-artifact-kind="project_backup">Backup</button>
           <button type="button" data-artifact-kind="completed_character">Character ZIP</button>
-          <button type="button" data-artifact-kind="gm_character">Character ZIP for the Game Master</button>
+          <button type="button" data-artifact-kind="gm_character">Save character file</button>
           <button type="button" data-artifact-kind="combat_package">Combat package</button>
         </div>
         <div class="save-as-row"><label>Save to<input id="ownerSaveAsPath" placeholder="Documents/Character.zip"></label><button id="ownerSaveAs" type="button" disabled>Save As</button></div>
@@ -1278,7 +1278,7 @@
           <button id="xiangPrepareAdvancement" type="button">Prepare Advancement Request</button>
           <p id="xiangContinuationStatus" class="friendly-status">Select a character first.</p>
         </section>
-        <section id="gmExportPanel" class="gm-export-panel" hidden><h3>Game Master package</h3><p id="factoryWorkspaceExplanation"></p><div class="button-row"><button id="prepareFactoryWorkspace" type="button">Prepare workspace</button><button id="authorGmTactical" type="button">Write Game Master notes with local AI</button><button id="issueGmRatificationChallenge" type="button">Start approval</button><button id="ratifyGmAuthoring" type="button" disabled>Approve these notes</button></div><pre id="factoryWorkspaceResult" class="compact-technical">Nothing prepared yet.</pre><h4>GM Screen export</h4><p id="gmExportExplanation"></p><div class="button-row"><button id="gmExportCharacter" class="primary-action" type="button">Export Character ZIP for GM Screen</button><a id="gmExportDownload" class="button-link" hidden>Download Exported ZIP</a></div><pre id="gmExportResult" class="compact-technical">Nothing exported yet.</pre></section>
+        <section id="gmExportPanel" class="gm-export-panel" hidden><h3>Game Master package</h3><p id="factoryWorkspaceExplanation"></p><div class="button-row"><button id="prepareFactoryWorkspace" type="button">Prepare workspace</button><button id="authorGmTactical" type="button">Write Game Master notes with local AI</button><button id="issueGmRatificationChallenge" type="button">Start approval</button><button id="ratifyGmAuthoring" type="button" disabled>Approve these notes</button></div><pre id="factoryWorkspaceResult" class="compact-technical">Nothing prepared yet.</pre><h4>Character file</h4><p id="gmExportExplanation"></p><div class="button-row"><button id="gmExportCharacter" class="primary-action" type="button">Save character file</button><a id="gmExportDownload" class="button-link" hidden>Download character file</a></div><pre id="gmExportResult" class="compact-technical">Nothing saved yet.</pre></section>
       </details>
     </section>
     </details>

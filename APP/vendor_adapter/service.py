@@ -32,8 +32,6 @@ REQUIRED_ENTRYPOINTS = [
     "validators/validate_item_integration_p2e.py",
     "validators/validate_semantic_requirements.py",
     "tools/seal_character_zip.py",
-    "tools/run_command5.py",
-    "tools/run_command6.py",
     "schemas/character_master_ledger.schema.json",
     "schemas/gm_character_view_model.schema.json",
 ]

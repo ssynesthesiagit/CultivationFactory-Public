@@ -111,7 +111,6 @@ GITLEAKS_REPORT.json
 # Private local coordination, retained acceptance evidence, and runtime captures
 # These must remain available to the owner but are not publication-safe inputs.
 APP/retained_evidence/
-.gm-screen-build*/
 docs/handoffs/private/
 
 # Owner-supplied Tianxia rules sources gathered for local work; copyright-controlled, never committed

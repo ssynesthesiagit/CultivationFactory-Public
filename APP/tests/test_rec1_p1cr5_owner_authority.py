@@ -209,7 +209,6 @@ def _finalized_creation_run(catalog_environment):
             "audit": {"sha256": package_sha256, "valid": True},
             "registration": {
                 "package_sha256": package_sha256,
-                "status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
             },
             "clean_import": {
                 "first": {
@@ -1431,7 +1430,6 @@ def test_bound_stage1_first_adapter_keeps_private_projection_in_stage2_scope_and
     release = {
         "factory_authoring": {"artifact": "factory"},
         "command5": {"artifact": "gm"},
-        "consumer": {"artifact": "consumer"},
         "portable_audit": {"sha256": "portable"},
         "clean_import": {"verified": True},
         "production_artifact_identity": {"identity": "release"},

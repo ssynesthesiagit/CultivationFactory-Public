@@ -58,10 +58,10 @@ def _insert_project(db) -> None:
         conn.execute(
             """INSERT INTO projects(
                project_id,working_name,status,revision,created_at,updated_at,
-               target_factory_version,target_candidate_schema_version,target_gm_screen_version,
+               target_factory_version,target_candidate_schema_version,
                catalog_build_hash,quality_target,project_json,
                compatibility_projection_status,compile_status,consumer_verification_status)
-               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (
                 "s4-project",
                 "S4",
@@ -69,7 +69,6 @@ def _insert_project(db) -> None:
                 0,
                 now,
                 now,
-                "x",
                 "x",
                 "x",
                 None,

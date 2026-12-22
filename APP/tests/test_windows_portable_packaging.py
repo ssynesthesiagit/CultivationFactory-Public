@@ -20,7 +20,6 @@ import pytest
 
 from app.core import FoundryError
 from app.runtime import PRIVATE_PYTHON_ENV, helper_python_executable
-from gm_export import exact_consumer_harness
 
 ROOT = Path(__file__).resolve().parents[1]
 _LAUNCHER_PATH = ROOT / "packaging/windows_portable/portable_launcher.py"
@@ -42,38 +41,6 @@ def test_owner_test_window_title_is_process_local_and_explicit(monkeypatch):
     assert launcher.owner_window_label() == "Tianxia Factory"
     monkeypatch.setenv("TIANXIA_WINDOW_TITLE", "Tianxia Current Owner Test")
     assert launcher.owner_window_label() == "Tianxia Current Owner Test"
-
-
-def test_exact_consumer_discovers_windows_browser_and_honors_override(monkeypatch, tmp_path):
-    monkeypatch.delenv("TIANXIA_BROWSER_EXECUTABLE", raising=False)
-    monkeypatch.setattr(exact_consumer_harness, "_is_windows", lambda: True)
-    program_files = tmp_path / "Program Files"
-    browser = program_files / "Microsoft/Edge/Application/msedge.exe"
-    browser.parent.mkdir(parents=True)
-    browser.write_bytes(b"bounded-test-browser")
-    monkeypatch.setenv("ProgramFiles(x86)", str(tmp_path / "missing-x86"))
-    monkeypatch.setenv("ProgramFiles", str(program_files))
-    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "missing-local"))
-    assert exact_consumer_harness._default_browser_executable() == str(browser)
-    monkeypatch.setenv("TIANXIA_BROWSER_EXECUTABLE", r"C:\Verified\chromium.exe")
-    assert exact_consumer_harness._default_browser_executable() == r"C:\Verified\chromium.exe"
-
-
-def test_exact_consumer_linux_browser_fallback_does_not_claim_missing_system_binary(monkeypatch):
-    monkeypatch.delenv("TIANXIA_BROWSER_EXECUTABLE", raising=False)
-    monkeypatch.setattr(exact_consumer_harness, "_is_windows", lambda: False)
-    discovered = exact_consumer_harness._default_browser_executable()
-    system_browser = Path("/usr/bin/chromium")
-    assert discovered == (str(system_browser) if system_browser.is_file() else None)
-
-
-def test_exact_consumer_browser_runtime_reports_invalid_explicit_override_fail_closed(monkeypatch, tmp_path):
-    missing = tmp_path / "missing-chromium"
-    monkeypatch.setenv("TIANXIA_BROWSER_EXECUTABLE", str(missing))
-    runtime = exact_consumer_harness._browser_runtime_descriptor(str(missing))
-    assert runtime["runtime_kind"] == "explicit_executable"
-    assert runtime["requested_executable"] == str(missing)
-    assert runtime["resolved_executable"] is None
 
 
 def test_portable_settings_keep_persistent_state_outside_runtime(tmp_path):

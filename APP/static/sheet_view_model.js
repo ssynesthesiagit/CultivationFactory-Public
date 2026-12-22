@@ -440,7 +440,7 @@
     const blockers = activeRun && Array.isArray(activeRun.blockers) ? activeRun.blockers : [];
     if (blockers.length) return {tone: "attention", label: "Needs attention"};
     if (activeRun) return {tone: "progress", label: "Build in progress"};
-    if (status === "CHARACTER_SHEET_READY" || status === "GM_READY") return {tone: "ready", label: "Ready"};
+    if (status === "CHARACTER_SHEET_READY") return {tone: "ready", label: "Ready"};
     if (status === "TEMPORARY" || status === "SAVED_DRAFT" || status === "BLUEPRINT" || status === "ADVANCEMENT_READY") {
       return {tone: "progress", label: "In progress"};
     }

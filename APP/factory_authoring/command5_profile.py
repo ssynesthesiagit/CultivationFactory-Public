@@ -111,7 +111,7 @@ R2K_REQUIRED_SIDECAR_NAMES = (
     "Signature_Loadout.json",
 )
 
-# The bundled HF05Z GM Screen is a fixed consumer contract.  Keep the
+# The character view model has a fixed set of tabs.  Keep the
 # machine-facing IDs here (rather than deriving them from display labels) so
 # a source projection cannot silently collapse the separate Insights and
 # Dao/I-Ching surfaces.
@@ -1420,30 +1420,6 @@ class CharacterGMCommand5Profile:
             projected.append(row)
         return projected
 
-    @staticmethod
-    def _reviewed_consumer_context(readiness: Any, gm_export: Any) -> str | None:
-        """Classify the only historical consumer states an overlay may reuse."""
-
-        if not isinstance(readiness, Mapping) or not isinstance(gm_export, Mapping):
-            return None
-        if (
-            readiness.get("gm_screen") == "NOT_ATTEMPTED"
-            and gm_export.get("available") is False
-            and gm_export.get("readiness") == "NOT_ATTEMPTED"
-            and gm_export.get("source_consumer_verified") is False
-            and isinstance(gm_export.get("blockers"), list)
-        ):
-            return "legacy_not_attempted"
-        if (
-            readiness.get("gm_screen") == "GM_READY_SOURCE_VERIFIED"
-            and gm_export.get("available") is True
-            and gm_export.get("readiness") == "GM_READY_SOURCE_VERIFIED"
-            and gm_export.get("source_consumer_verified") is True
-            and gm_export.get("blockers") == []
-        ):
-            return "prior_source_verified"
-        return None
-
     def validate_command4(
         self,
         project_id: str,
@@ -1496,19 +1472,8 @@ class CharacterGMCommand5Profile:
         if readiness.get("advancement") != "ADVANCEMENT_READY": diagnostics.append({"code":"CHARACTER_GM_ADVANCEMENT_NOT_READY"})
         if readiness.get("character_sheet") != "CHARACTER_SHEET_READY": diagnostics.append({"code":"CHARACTER_GM_SHEET_NOT_READY"})
         gm_export = sheet_response.get("gm_export")
-        if reviewed_overlay_root is None:
-            if readiness.get("gm_screen") != "NOT_ATTEMPTED": diagnostics.append({"code":"CHARACTER_GM_FALSE_CONSUMER_READINESS"})
-            if not isinstance(gm_export, Mapping) or gm_export.get("available") is not False:
-                diagnostics.append({"code":"CHARACTER_GM_EXPORT_MUST_REMAIN_BLOCKED"})
-        else:
-            # An explicit reviewed overlay may be released from a workspace
-            # that has already completed the historical GM consumer check.
-            # That check is context only: this validation still publishes the
-            # new candidate as NOT_ATTEMPTED below.  Require the complete
-            # prior-state shape so a partial or forged combination cannot
-            # bypass the default fail-closed consumer boundary.
-            if self._reviewed_consumer_context(readiness, gm_export) is None:
-                diagnostics.append({"code":"CHARACTER_GM_REVIEWED_OVERLAY_CONSUMER_STATE_INVALID"})
+        if reviewed_overlay_root is None and (not isinstance(gm_export, Mapping) or gm_export.get("available") is not False):
+            diagnostics.append({"code":"CHARACTER_GM_EXPORT_MUST_REMAIN_BLOCKED"})
         if manifest.get("project_id") != project_id or manifest.get("project_revision") != project.get("revision"):
             diagnostics.append({"code":"CHARACTER_GM_WORKSPACE_PROJECT_IDENTITY_MISMATCH"})
         if manifest.get("character_sheet_sha256") != sheet_response.get("sheet_artifact", {}).get("sha256"):
@@ -2578,7 +2543,6 @@ class CharacterGMCommand5Profile:
             "deep_audit_sha256": sha256_file(audit_path),
             "build_manifest_sha256": sha256_file(manifest_path),
             "command6_status": "NOT_RUN",
-            "gm_screen_consumer_verification": "NOT_ATTEMPTED",
             "gm_export_available": False,
             "combat_execution": "NOT_ATTEMPTED",
             "seal_run": {"exit_code": completed.returncode, "stdout": completed.stdout, "stderr": completed.stderr},

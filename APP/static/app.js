@@ -5308,7 +5308,8 @@ function renderOwnerExportAvailability(sheet = ownerCharacterSheet) {
   const gmAvailable = Boolean(sheet?.gm_export?.available);
   document.querySelectorAll("[data-owner-export-kind]").forEach(button => {
     const kind = button.dataset.ownerExportKind;
-    const serverKind = kind === "gm_character" ? "gm_package" : kind;
+    // Both character buttons save the same registered file.
+    const serverKind = kind === "gm_character" ? "completed_character" : kind;
     const available = serverAvailability[serverKind]
       ? serverAvailability[serverKind].available === true
       : kind === "project_backup" ? Boolean(guidedProjectId)
@@ -5320,7 +5321,7 @@ function renderOwnerExportAvailability(sheet = ownerCharacterSheet) {
   const completedReason = document.getElementById("ownerCompletedExportReason");
   if (completedReason) completedReason.textContent = serverAvailability.completed_character?.reason || (finalized && !gmAvailable ? "The character is saved. The export file is not ready yet." : finalized ? "Ready." : "Available after you finalize.");
   const gmReason = document.getElementById("ownerGMExportReason");
-  if (gmReason) gmReason.textContent = serverAvailability.gm_package?.reason || (gmAvailable ? "Ready." : "Available once the GM export is ready.");
+  if (gmReason) gmReason.textContent = serverAvailability.completed_character?.reason || (gmAvailable ? "Ready." : "Available once the character is finished.");
 }
 
 function currentOwnerReviewBlocker(run) {
@@ -5867,7 +5868,7 @@ function renderGuidedFinal(run) {
   const aiPerformance = guidedAIPerformanceSummary(run);
   if (aiPerformance) appendCandidateLine(host, "AI time & tokens", aiPerformance);
   appendCandidateLine(host, "Portable Character", run.outputs?.portable_character ? "Done and checked" : "See final output evidence");
-   appendCandidateLine(host, "GM output", run.outputs?.gm_model || run.outputs?.gm_consumer ? "Done and checked" : "See final output evidence");
+   appendCandidateLine(host, "GM output", run.outputs?.gm_model ? "Done and checked" : "See final output evidence");
    setGuidedStatus("Character finalized. The saved Character Sheet and its exports are on this page.");
     renderOwnerProductionSheet(run, false);
     if (ownerCharacterSheet) renderOwnerProductionSheet(null, true, ownerCharacterSheet);
@@ -7099,7 +7100,6 @@ async function loadStatus() {
       ["Read by", data.factory_adapter],
       ["Core catalog", data.catalog],
       ["Rules catalogue", data.canonical_catalog_authority || data.readiness?.canonical_catalog_authority],
-      ["GM consumer", data.gm_consumer || data.readiness?.gm_consumer],
       ["Combat runtime", data.combat_runtime || data.readiness?.combat_runtime],
       ["Combatant library", data.combatant_library],
       ["Native Windows acceptance", data.native_windows || {status: "NATIVE_WINDOWS_OWNER_ACCEPTANCE_DEFERRED"}],
@@ -7569,10 +7569,10 @@ function buildOwnerSheetTechnicalSummary(sheet) {
     combat_readiness: sheet?.combat_readiness,
     sheet_artifact: pickTechnicalFields(sheet?.sheet_artifact, ["sheet_id", "path", "sha256", "bytes", "display_contract_sha256", "readiness_profile_sha256"]),
     factory_workspace: pickTechnicalFields(sheet?.factory_workspace, [
-      "status", "gm_authoring", "gm_authorship_status", "gm_authoring_actual", "gm_authoring_profile_classification", "command5", "command6", "gm_screen_consumer_verification", "gm_export_available", "eligible_for_later_command5_checkpoint"
+      "status", "gm_authoring", "gm_authorship_status", "gm_authoring_actual", "gm_authoring_profile_classification", "command5", "command6", "gm_export_available", "eligible_for_later_command5_checkpoint"
     ]),
     gm_export: pickTechnicalFields(sheet?.gm_export, [
-      "available", "readiness", "source_consumer_verified", "native_or_interactive_acceptance", "combat", "blockers", "next_step"
+      "available", "combat", "blockers", "next_step"
     ]),
     snapshot: {
       authority_and_artifact_identity: pickTechnicalFields(snapshot?.authority_and_artifact_identity, [
@@ -8659,7 +8659,7 @@ function gmCompleteSurfaceContent(surface, {actionDocuments = [], pathDocuments 
 
 /* =====================================================================
  * 2026-09-13 owner request (plan Part B): the finalized Character Sheet is
- * laid out like the GM Screen character viewer.  Every tab gets the same
+ * laid out as a character viewer.  Every tab gets the same
  * skeleton -- a title, a one-line subtitle, human cards built from the
  * descriptive fields first, and exactly one collapsed "Technical" disclosure
  * holding ids, hashes, packet ids, and provenance.  Nothing technical appears
@@ -8725,7 +8725,7 @@ function ownerRailPortrait(model, sheet) {
   return portrait;
 }
 
-// Two-letter initials for the rail portrait, as in the GM Screen viewer.
+// Two-letter initials for the rail portrait.
 function ownerInitials(value) {
   const words = ownerSheetRunnableName(value).split(/\s+/).filter(Boolean);
   if (!words.length) return "TX";
@@ -9346,7 +9346,7 @@ function ownerOverviewContent(context) {
     content.appendChild(pair);
   }
 
-  // The summary strip: one tile per figure, as in the GM Screen viewer.
+  // The summary strip: one tile per figure.
   const aspectsurface = context.snapshot.aspects_and_talents || {};
   const effectiveCls = (Array.isArray(context.identity.paths) ? context.identity.paths : [])
     .map(path => path.effective_cl)
@@ -11398,7 +11398,7 @@ function renderOwnerSheet(sheet, targetHost = null) {
 
   const learningChoices = ownerLearningChoices(sheet);
 
-  // Left rail, as in the GM Screen viewer: the portrait, then the quick-stat tiles as a 2 x 3 block, with the tab list under
+  // Left rail: the portrait, then the quick-stat tiles as a 2 x 3 block, with the tab list under
   // them.  The rail is built here; renderOwnerSheet places it beside the panel
   // column once the tabs exist.
   const rail = gmEl("aside", "owner-sheet-rail");
@@ -11487,7 +11487,7 @@ function renderOwnerSheet(sheet, targetHost = null) {
 
   const column = gmEl("div", "owner-sheet-column");
   if (learningChoices) column.appendChild(learningChoices);
-  const unfinished = !["CHARACTER_SHEET_READY", "GM_READY"].includes(sheet.build_status);
+  const unfinished = sheet.build_status !== "CHARACTER_SHEET_READY";
   if (unfinished) {
     if (!model.blockers.length) column.append(
       gmEl("p", null, "This character is not finished yet, so there is no sheet to show."),
@@ -11573,7 +11573,7 @@ function renderOwnerSheet(sheet, targetHost = null) {
   const gmAuthoringActual = workspace.gm_authoring === "ACTUAL_GM_AUTHORING";
   const gmCandidateReady = workspace.command5 === "GM_MODEL_CANDIDATE_READY";
   document.getElementById("factoryWorkspaceExplanation").textContent = gmCandidateReady
-    ? "The GM notes are built. They still have to be checked against the GM Screen before you can export."
+    ? "The GM notes are built. Finish the character to save its file."
     : workspaceRebuildPending
     ? "The GM notes are written and saved. Prepare them again before you approve them."
     : gmAuthoringProvisional
@@ -11581,7 +11581,7 @@ function renderOwnerSheet(sheet, targetHost = null) {
     : gmAuthoringActual
     ? "The GM notes are written. They wait for your approval."
     : workspaceComplete
-    ? "The GM notes are written and prepared. They still have to be built for the GM Screen."
+    ? "The GM notes are written and prepared. They still have to be built."
     : workspace.status === "STALE"
       ? "The character changed since the GM notes were prepared. Prepare them again."
       : "Prepare the training sources, the Dao and I Ching reading, and a description of how this character behaves.";
@@ -11602,7 +11602,7 @@ function renderOwnerSheet(sheet, targetHost = null) {
   const ratifyButton = document.getElementById("ratifyGmAuthoring");
   if (ratifyButton) ratifyButton.disabled = !gmAuthoringRatificationChallenge || workspaceRebuildPending || workspace.gm_owner_ratified === true;
   document.getElementById("factoryWorkspaceResult").textContent = gmCandidateReady
-    ? "The sheet is ready and the GM notes are built. Not checked for the GM Screen yet, so there is no export."
+    ? "The sheet is ready and the GM notes are built. The character is not finished yet, so there is no character file."
     : workspaceRebuildPending
     ? "The sheet is ready and the GM notes are saved. Prepare them again before you approve them."
     : gmAuthoringProvisional
@@ -11610,12 +11610,12 @@ function renderOwnerSheet(sheet, targetHost = null) {
     : gmAuthoringActual
     ? "The sheet is ready. The GM notes wait for your approval, so there is no export yet."
     : workspaceComplete
-    ? "The sheet is ready and the GM notes are prepared. Not checked for the GM Screen yet."
+    ? "The sheet is ready and the GM notes are prepared. The character is not finished yet."
     : "GM tactical authoring has not been prepared.";
-  document.getElementById("gmExportExplanation").textContent = sheet.gm_export.available ? "Ready to export. The character ZIP opens in the Factory and in the GM Screen." : `${sheet.gm_export.blockers.join(" ")} ${sheet.gm_export.next_step || "GM authoring is the next step."}`;
+  document.getElementById("gmExportExplanation").textContent = sheet.gm_export.available ? "Ready to save." : `${sheet.gm_export.blockers.join(" ")} ${sheet.gm_export.next_step || "GM authoring is the next step."}`;
   const button = document.getElementById("gmExportCharacter"); button.disabled = !sheet.gm_export.available;
   document.getElementById("gmExportDownload").hidden = true;
-  document.getElementById("gmExportResult").textContent = sheet.gm_export.available ? "The sheet, the GM notes and the character ZIP are ready." : gmCandidateReady ? "The GM notes are built but not checked for the GM Screen, so there is no export yet." : gmAuthoringProvisional ? "The GM notes are a first draft. They have to be written and approved before you can export." : gmAuthoringActual ? "The GM notes wait for your approval, so there is no export yet." : workspaceComplete ? "Command 5 and Command 6 have not been run. GM export remains unavailable." : "Character Sheet complete; GM authoring and export have not been attempted.";
+  document.getElementById("gmExportResult").textContent = sheet.gm_export.available ? "The sheet, the GM notes and the character file are ready." : gmCandidateReady ? "The GM notes are built but the character is not finished, so there is no character file yet." : gmAuthoringProvisional ? "The GM notes are a first draft. They have to be written and approved before you can export." : gmAuthoringActual ? "The GM notes wait for your approval, so there is no export yet." : workspaceComplete ? "Command 5 and Command 6 have not been run, so there is no character file yet." : "The Character Sheet is complete. The GM notes have not been written yet.";
 }
 
 function setSelectedCharacterWorkspaceVisible(visible) {
@@ -13222,7 +13222,6 @@ function renderPortableCharacterPreview(preview) {
     ["File ID", preview.package?.sha256 || "Not recorded"],
     ["Advancement", friendlyLabel(readiness.advancement || "PENDING")],
     ["Character Sheet", friendlyLabel(readiness.character_sheet || "PENDING")],
-    ["GM Screen", friendlyLabel(readiness.gm_screen || "PENDING")],
     ["Combat Sheet", friendlyLabel(readiness.combat_sheet || "PENDING")],
     ["Combat runtime", friendlyLabel(readiness.combat_runtime || "PENDING")],
     ["Combat readiness", readiness.combat === "COMBAT_READY" ? "Combat Ready" : "Not Combat Ready"],
@@ -16341,6 +16340,20 @@ if (prepareFactoryWorkspaceButton) prepareFactoryWorkspaceButton.onclick = async
     result.textContent = `Prepared ${friendlyLabel(built.workspace_status)}. Command 5 and Command 6 were not run.`;
     await openOwnerCharacterSheet(selectedProject);
   } catch (error) { result.textContent = plainAPIError(error, "The GM notes could not be prepared."); }
+};
+
+const gmExportCharacterButton = document.getElementById("gmExportCharacter");
+if (gmExportCharacterButton) gmExportCharacterButton.onclick = async () => {
+  if (!selectedProject) return;
+  const result = document.getElementById("gmExportResult");
+  result.textContent = "Saving the character file…";
+  try {
+    const saved = await api(`/api/characters/${encodeURIComponent(selectedProject)}/gm-export`, {method: "POST", body: "{}"});
+    const download = document.getElementById("gmExportDownload");
+    download.href = saved.download_url;
+    download.hidden = false;
+    result.textContent = `${saved.owner_message}\n${saved.filename}`;
+  } catch (error) { result.textContent = plainAPIError(error, "The character file could not be saved."); }
 };
 
 const authorGmTacticalButton = document.getElementById("authorGmTactical");

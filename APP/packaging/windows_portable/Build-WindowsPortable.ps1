@@ -262,17 +262,13 @@ $CatalogAuthoritySource = Join-Path $SourceRoot "catalog_authority\cat3\generate
 $CatalogAuthorityRuntime = Join-Path $Portable "Runtime\catalog_authority\cat3\generated\catalog_authority.v1.json"
 $AspectTalentUiSource = Join-Path $SourceRoot "static\aspect_talent_logic.js"
 $AspectTalentUiRuntime = Join-Path $Portable "Runtime\static\aspect_talent_logic.js"
-$GmScreenSource = Join-Path $SourceRoot "gm_screen\HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip"
-$GmScreenRuntime = Join-Path $Portable "Runtime\gm_screen\HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip"
 Assert-Hash $CatalogAuthorityRuntime (Sha256 $CatalogAuthoritySource) "Packaged catalog authority"
 Assert-Hash $AspectTalentUiRuntime (Sha256 $AspectTalentUiSource) "Packaged UI logic"
-Assert-Hash $GmScreenRuntime (Sha256 $GmScreenSource) "Packaged GM Screen authority"
 [ordered]@{
   status = "PASS"
   mappings = @(
     [ordered]@{ source = "catalog_authority/cat3/generated/catalog_authority.v1.json"; runtime = "Runtime/catalog_authority/cat3/generated/catalog_authority.v1.json"; sha256 = Sha256 $CatalogAuthorityRuntime },
-    [ordered]@{ source = "static/aspect_talent_logic.js"; runtime = "Runtime/static/aspect_talent_logic.js"; sha256 = Sha256 $AspectTalentUiRuntime },
-    [ordered]@{ source = "gm_screen/HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip"; runtime = "Runtime/gm_screen/HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip"; sha256 = Sha256 $GmScreenRuntime }
+    [ordered]@{ source = "static/aspect_talent_logic.js"; runtime = "Runtime/static/aspect_talent_logic.js"; sha256 = Sha256 $AspectTalentUiRuntime }
   )
 } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $Evidence "runtime-data-packaging-assertions.json") -Encoding UTF8
 

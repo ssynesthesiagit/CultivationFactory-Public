@@ -1,7 +1,7 @@
 # CultivationFactory on Omarchy
 
 This is the native Linux/source installation route. Omarchy is Arch-based and
-normally includes Git and Chromium. The Factory binds only to `127.0.0.1`; it
+normally includes Git. The Factory binds only to `127.0.0.1`; it
 does not expose the application or the model server to the LAN.
 
 ## Fresh installation
@@ -16,21 +16,14 @@ cd CultivationFactory
 ```
 
 The installer uses `uv` to create a repository-local Python 3.12 environment,
-installs the pinned dependencies, verifies both bundled ZIP files by SHA-256,
-initializes the authenticated Factory/catalog in persistent owner state, and
-optionally installs a systemd user service. It never installs Lemonade, model
-weights, credentials, or a network-facing service.
+installs the pinned dependencies, initializes the authenticated
+Factory/catalog in persistent owner state, and optionally installs a
+systemd user service. It never installs Lemonade, model weights, credentials, or a network-facing service.
 
 If `uv` is absent, install it through Omarchy's package menu or:
 
 ```bash
 omarchy pkg add uv
-```
-
-Omarchy normally provides Chromium. If it was removed:
-
-```bash
-omarchy pkg add chromium
 ```
 
 The optional user service is installed but not started automatically:

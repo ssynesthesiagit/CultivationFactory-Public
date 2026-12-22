@@ -22,7 +22,6 @@ from creation_training_authority import OPEN_ACCESS_CATEGORIES, CREATION_TRAININ
 from app.core import (
     APP_VERSION,
     FACTORY_VERSION,
-    GM_SCREEN_VERSION,
     CORE_PACK_ID,
     CORE_PACK_VERSION,
     Database,
@@ -2375,13 +2374,6 @@ class CatalogService:
                         "PACK_LOCK_COMPATIBILITY_MISMATCH",
                         "A selected extension does not support the active Factory producer.",
                         details={**lock, "field": "factory_producers", "required": FACTORY_VERSION, "declared": producer_targets},
-                    )
-                consumer_targets = compatibility.get("gm_screen_consumers") or []
-                if consumer_targets and GM_SCREEN_VERSION not in consumer_targets:
-                    raise FoundryError(
-                        "PACK_LOCK_COMPATIBILITY_MISMATCH",
-                        "A selected extension does not support the active GM Screen consumer.",
-                        details={**lock, "field": "gm_screen_consumers", "required": GM_SCREEN_VERSION, "declared": consumer_targets},
                     )
                 foundry_range = compatibility.get("foundry")
                 if isinstance(foundry_range, str):

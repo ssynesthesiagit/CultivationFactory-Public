@@ -27,15 +27,15 @@ PATHS = (
 )
 
 ERROR_MESSAGES = {
-    "GM2_UNSUPPORTED_SCHEMA": "This character package uses a GM model schema this GM Screen does not support.",
+    "GM2_UNSUPPORTED_SCHEMA": "This character package uses a GM model schema this Factory does not support.",
     "GM2_UNSUPPORTED_PROFILE": "The GM model schema is recognized, but its structural profile is not supported.",
     "GM2_STRUCTURALLY_INVALID_MODEL": "The GM model is present but structurally invalid. No character was imported.",
     "GM2_CONFLICTING_IDENTITIES": "The package contains models that claim conflicting character or project identities.",
     "GM2_MISSING_REQUIRED_MODEL": "The package does not contain a supported GM Character Model.",
-    "GM2_INCOMPLETE_STAGE1_PROJECT": "This is an incomplete Stage 1 Factory project backup, not a completed Character Package. Complete and export the character before importing it into the GM Screen.",
+    "GM2_INCOMPLETE_STAGE1_PROJECT": "This is an incomplete Stage 1 Factory project backup, not a completed Character Package. Complete and export the character before importing it.",
     "GM2_UNSUPPORTED_FIELD": "The migration encountered a required field that cannot be represented without inventing mechanics.",
     "GM2_MODEL_NOT_GM_READY": "The model is valid but explicitly marked not ready for GM display.",
-    "GM2_CONSUMER_TOO_OLD": "This GM Character Model requires a newer GM Screen consumer.",
+    "GM2_CONSUMER_TOO_OLD": "This GM Character Model requires a newer Factory.",
     "GM2_AMBIGUOUS_MODEL_AUTHORITY": "The package contains multiple equally authoritative but incompatible GM models. No model was selected.",
     "GM2_PACKAGE_CHECKSUM_INVALID": "The package failed checksum verification and was not imported.",
     "GM2_PACKAGE_UNSAFE": "The package contains an unsafe, encrypted, linked, or colliding archive entry and was not imported.",

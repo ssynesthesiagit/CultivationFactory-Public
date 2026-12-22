@@ -18,10 +18,8 @@ if ($PortableRoot -notmatch ' ') { throw "Acceptance root must contain a space."
 if (-not (Test-Path -LiteralPath $Exe -PathType Leaf)) { throw "Tianxia Factory.exe is missing." }
 $CatalogAuthority = Join-Path $PortableRoot "Runtime\catalog_authority\cat3\generated\catalog_authority.v1.json"
 $AspectTalentUiLogic = Join-Path $PortableRoot "Runtime\static\aspect_talent_logic.js"
-$GmScreenAuthority = Join-Path $PortableRoot "Runtime\gm_screen\HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip"
 if (-not (Test-Path -LiteralPath $CatalogAuthority -PathType Leaf)) { throw "Required catalog authority data is missing: $CatalogAuthority" }
 if (-not (Test-Path -LiteralPath $AspectTalentUiLogic -PathType Leaf)) { throw "Required UI data is missing: $AspectTalentUiLogic" }
-if (-not (Test-Path -LiteralPath $GmScreenAuthority -PathType Leaf)) { throw "Required GM Screen authority is missing: $GmScreenAuthority" }
 
 function Get-NormalBrowserSnapshot {
   $items = @()

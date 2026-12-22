@@ -14,7 +14,6 @@
     "created_at",
     "updated_at",
     "factory_target",
-    "gm_screen_target",
     "content_lock",
     "user_locks",
     "source_inputs",

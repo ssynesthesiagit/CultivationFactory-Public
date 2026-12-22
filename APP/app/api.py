@@ -33,8 +33,6 @@ _COMBAT_AC_FAILURES_LOCK = threading.Lock()
 from app.core import (
     APP_STATUS,
     APP_VERSION,
-    EXPECTED_GM_SCREEN_HASH,
-    GM_SCREEN_VERSION,
     Database,
     FoundryError,
     Settings,
@@ -1966,7 +1964,6 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
     outputs = run.get("outputs") or {}
     outputs = outputs if isinstance(outputs, dict) else {}
     portable = outputs.get("portable_character") or {}
-    gm_consumer = outputs.get("gm_consumer") or {}
     portable_audit = portable.get("audit") if isinstance(portable, dict) else None
     portable_audit = portable_audit if isinstance(portable_audit, dict) else {}
     portable_clean_import = portable.get("clean_import") if isinstance(portable, dict) else None
@@ -1979,11 +1976,10 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
         and isinstance(portable_audit.get("bytes"), int)
         and portable_audit.get("crc_validation", {}).get("status") == "VALID"
         and portable_audit.get("checksum_manifest", {}).get("coverage_status") == "EXACT"
-        and portable_first_import.get("status") in {"IMPORTED", "ALREADY_INSTALLED_IDENTICAL", "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"}
-        and portable_second_import.get("status") in {"ALREADY_INSTALLED_IDENTICAL", "IMPORTED", "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"}
+        and portable_first_import.get("status") in {"IMPORTED", "ALREADY_INSTALLED_IDENTICAL"}
+        and portable_second_import.get("status") in {"ALREADY_INSTALLED_IDENTICAL", "IMPORTED"}
     )
     completed_available = status == "CLEAN_AND_FINALIZED" and portable_verified
-    gm_available = gm_consumer.get("status") in {"GM_SCREEN_SOURCE_CONSUMER_VERIFIED", "VERIFIED", "PASS"}
     selected_foundation_id = resolution.get("foundation_id") or (
         proposal_selected_by_slot.get("foundation_choice") or [None]
     )[0]
@@ -2117,7 +2113,6 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
             "project_backup": {"available": bool(run.get("project_id")), "reason": "Available for the current project." if run.get("project_id") else "Create a project first."},
             "chat_request": {"available": bool(request.get("request_sha256")), "reason": "Available while a sealed request exists." if request.get("request_sha256") else "Prepare the AI route first."},
             "completed_character": {"available": completed_available, "reason": "Validated completed Character ZIP is available." if completed_available else "Available only after the server records a verified Finalize package."},
-            "gm_package": {"available": gm_available, "reason": "GM package is separately verified." if gm_available else "GM-only verification remains a separate gate."},
         },
         "scratch_candidate": {
             "available": bool(scratch_sheet),
@@ -2210,7 +2205,6 @@ def _bounded_portable_output(portable: Any) -> dict[str, Any] | None:
             "second_status": second.get("status"),
             "character_sheet_semantic_equal": (clean.get("character_sheet") or {}).get("semantic_equal"),
             "gm_model_semantic_equal": (clean.get("gm_model") or {}).get("semantic_equal"),
-            "consumer_status": (clean.get("consumer") or {}).get("status"),
         } if clean else None,
         "gm_export": {
             key: gm_export.get(key)
@@ -2218,28 +2212,6 @@ def _bounded_portable_output(portable: Any) -> dict[str, Any] | None:
             if key in gm_export
         } if gm_export else None,
     }
-
-
-def _bounded_gm_consumer_output(consumer: Any) -> dict[str, Any] | None:
-    if not isinstance(consumer, dict):
-        return None
-    result = {
-        key: consumer.get(key)
-        for key in (
-            "status", "verdict", "consumer_status", "source_consumer_verified",
-            "save_reload_semantic_equivalence", "all_tabs_nonempty", "exact_tab_order",
-            "local_save_package_count", "selected_id", "semantic_hash", "console_or_page_errors",
-        )
-        if key in consumer
-    }
-    harness = consumer.get("browser_harness")
-    if isinstance(harness, dict):
-        result["browser_harness"] = {
-            key: harness.get(key)
-            for key in ("status", "runtime_kind", "requested_executable", "resolved_executable", "screenshot_count", "console_errors", "page_errors", "failed_requests")
-            if key in harness
-        }
-    return result
 
 
 def _character_creation_api_view(run: dict[str, Any]) -> dict[str, Any]:
@@ -2331,7 +2303,6 @@ def _character_creation_api_view(run: dict[str, Any]) -> dict[str, Any]:
         } if outputs.get("character_sheet") else None,
         "factory_authoring": {"produced": bool(outputs.get("factory_authoring"))},
         "gm_model": {"produced": bool(outputs.get("gm_model"))},
-        "gm_consumer": _bounded_gm_consumer_output(outputs.get("gm_consumer")),
         "portable_character": _bounded_portable_output(portable),
         "catalog_acquisition_evidence": {
             key: catalog_evidence.get(key)
@@ -2427,7 +2398,6 @@ def _request_timing_message(request: Request, status: int, elapsed_ms: float) ->
     )
 
 
-_COMPLETED_CHARACTER_VERIFIED_STATUS = "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"
 
 
 def _verified_completed_character_source(
@@ -2443,7 +2413,7 @@ def _verified_completed_character_source(
             "The verified completed Character package is unavailable or no longer current.",
             status_code=409,
         ) from exc
-    if not isinstance(result, dict) or result.get("status") != _COMPLETED_CHARACTER_VERIFIED_STATUS:
+    if not isinstance(result, dict) or result.get("status") == "STALE":
         raise FoundryError(
             "OWNER_ARTIFACT_COMPLETED_PACKAGE_NOT_CURRENT",
             "The verified completed Character package is unavailable or no longer current.",
@@ -2902,7 +2872,6 @@ def create_app(
             "canonical_catalog_ready": readiness.get("canonical_catalog_authority", {}).get("ready", False),
             "character_creation_ready": readiness["character_creation"]["ready"],
             "portable_import_ready": readiness["portable_import"]["ready"],
-            "gm_consumer_ready": readiness["gm_consumer"]["ready"],
             "combat_runtime_ready": readiness["combat_runtime"]["ready"],
             "native_windows_status": NATIVE_WINDOWS_STATUS,
             "blocking_reasons": readiness["blocking_reasons"],
@@ -2911,7 +2880,7 @@ def create_app(
 
     @app.get("/api/version")
     def version() -> dict[str, Any]:
-        return {"foundry_version": APP_VERSION, "gm_screen_target": GM_SCREEN_VERSION, "gm_screen_hash": EXPECTED_GM_SCREEN_HASH}
+        return {"foundry_version": APP_VERSION}
 
     # Per-project list caches (smoke test 2026-09-25: /api/characters took 151 s and
     # /api/character-library 25 s, re-reading every project's multi-megabyte records on each
@@ -3496,10 +3465,10 @@ def create_app(
         character_sheets.sheet(project_id, compact=True)
         if Path(filename).name != filename or not filename.lower().endswith(".zip"):
             raise FoundryError("GM_CHARACTER_EXPORT_FILENAME_INVALID", "Use a plain .zip filename.")
-        root = (settings.exports_dir / "CharacterBuilder" / "GM_Screen_Characters").resolve()
+        root = (settings.exports_dir / "CharacterBuilder" / "Character_Files").resolve()
         path = resolve_inside(root, filename)
         if not path.is_file():
-            raise FoundryError("GM_CHARACTER_EXPORT_NOT_FOUND", "That GM Screen export file was not found.", status_code=404)
+            raise FoundryError("GM_CHARACTER_EXPORT_NOT_FOUND", "That character file was not found.", status_code=404)
         return FileResponse(path, media_type="application/zip", filename=path.name)
 
     @app.get("/api/system/status")
@@ -3517,7 +3486,6 @@ def create_app(
             "factory_adapter": readiness["factory_adapter"],
             "catalog": readiness["catalog"],
             "canonical_catalog_authority": readiness.get("canonical_catalog_authority"),
-            "gm_consumer": readiness["gm_consumer"],
             "combat_runtime": readiness["combat_runtime"],
             "combatant_library": {
                 "status": inventory.get("status"),

@@ -11,12 +11,11 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
-from app.authorities import GM_SCREEN_SHA256
 from app.core import Database, FoundryError, Settings, canonical_json, sha256_bytes, sha256_file, sha256_json
 from catalog.service import CatalogService
 from character_sheet import CharacterSheetService
 from factory_authoring import FactoryAuthoringWorkspaceService
-from factory_authoring.command5_profile import CHARACTER_GM_PROFILE, CharacterGMCommand5Profile
+from factory_authoring.command5_profile import CharacterGMCommand5Profile
 from gm_export import GMCharacterExportService
 from portable_character import PortableCharacterPackageService
 from project_store.service import ProjectStore
@@ -265,13 +264,11 @@ class CharacterProductionReleaseAdapter:
         "build",
         "build_manifest_path",
         "candidate_zip",
-        "consumer_root",
         "deep_audit_path",
         "factory_root",
         "fixture_path",
         "gm_model_path",
         "gm_view_model_path",
-        "harness_package_path",
         "package_path",
         "portable_character_zip",
         "seal_path",
@@ -283,14 +280,9 @@ class CharacterProductionReleaseAdapter:
         ("command5", "gm_model_path"), ("command5", "gm_view_model_path"),
         ("command5", "deep_audit_path"), ("command5", "build_manifest_path"),
         ("command6", "candidate_zip"), ("command6", "portable_character_zip"),
-        ("command6", "workspace"), ("command6", "harness_package_path"),
-        ("command6", "consumer_report", "consumer_root"),
-        ("command6", "consumer_report", "harness_package_path"),
-        ("command6", "consumer_report", "package_path"),
         ("portable_audit", "path"), ("clean_import", "first", "package_path"),
         ("clean_import", "second", "package_path"), ("registration", "package_path"),
-        ("gm_export", "path"), ("consumer", "package_path"), ("consumer", "consumer_root"),
-        ("consumer", "harness_package_path"),
+        ("gm_export", "path"),
         ("clean_import", "first", "installed_audit", "path"),
         ("clean_import", "second", "installed_audit", "path"),
         ("clean_import", "gm_model", "installed_package_path"),
@@ -307,12 +299,9 @@ class CharacterProductionReleaseAdapter:
         ("portable_audit", "verified_at"), ("clean_import", "first", "verified_at"),
         ("clean_import", "second", "verified_at"), ("registration", "verified_at"),
     }
-    _EXECUTION_LOG_ROOT_FIELDS = {"harness_run", "seal_run", "stdout", "stderr"}
+    _EXECUTION_LOG_ROOT_FIELDS = {"seal_run", "stdout", "stderr"}
     _EXECUTION_LOG_PATHS = {
-        ("command5", "seal_run"), ("command6", "harness_run"),
-        ("consumer", "harness_run"), ("consumer", "stdout"), ("consumer", "stderr"),
-        ("command6", "consumer_report", "harness_run"),
-        ("command6", "consumer_report", "duration_seconds"),
+        ("command5", "seal_run"),
     }
 
     @classmethod
@@ -358,8 +347,6 @@ class CharacterProductionReleaseAdapter:
                 if cls._is_execution_log_path(context, key_text) and not semantic_context:
                     continue
                 if key_folded == "id" and "package_identity" in context:
-                    continue
-                if key_folded == "selected_id" and ("consumer" in context or "consumer_report" in context):
                     continue
                 if key_folded == "path" and not (set(context) & {"identity", "mechanics", "cultivation", "paths"}):
                     continue
@@ -421,15 +408,12 @@ class CharacterProductionReleaseAdapter:
         return [] if left == right else [{"path": ".".join(_path), "left": left, "right": right}]
 
     @classmethod
-    def _character_sheet_semantic_hash(cls, sheet: dict[str, Any], *, expected_gm_screen: str | None = None) -> str:
+    def _character_sheet_semantic_hash(cls, sheet: dict[str, Any]) -> str:
         """Hash owner-facing mechanical Sheet surfaces, not pipeline status."""
-        readiness = deepcopy(sheet.get("readiness") or {})
-        if expected_gm_screen is not None:
-            readiness["gm_screen"] = expected_gm_screen
         return cls._semantic_hash(
             {
                 "identity": sheet.get("identity"),
-                "readiness": readiness,
+                "readiness": sheet.get("readiness") or {},
                 "owner_character_sheet": sheet.get("owner_character_sheet"),
             }
         )
@@ -853,17 +837,13 @@ class CharacterProductionReleaseAdapter:
         producer_command5: dict[str, Any],
         producer_output_profile: dict[str, Any] | None,
         package_model: dict[str, Any],
-        consumer: dict[str, Any],
         audit: dict[str, Any],
         clean_import_root: Path | None = None,
         _character_creation_path_authority: Any | None = None,
         _timing_sink: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         phase_started = time.perf_counter()
-        producer_sheet_hash = self._character_sheet_semantic_hash(
-            producer_sheet,
-            expected_gm_screen="GM_READY_SOURCE_VERIFIED",
-        )
+        producer_sheet_hash = self._character_sheet_semantic_hash(producer_sheet)
         _record_timing(_timing_sink, "clean_import.producer_sheet_semantic_hash", phase_started)
 
         phase_started = time.perf_counter()
@@ -948,29 +928,20 @@ class CharacterProductionReleaseAdapter:
             _record_timing(_timing_sink, "clean_import.installed_package_hash_audit_model_proof", phase_started)
 
             phase_started = time.perf_counter()
-            reopened_sheet_hash = self._character_sheet_semantic_hash(
-                reopened_sheet,
-                expected_gm_screen="GM_READY_SOURCE_VERIFIED",
-            )
+            reopened_sheet_hash = self._character_sheet_semantic_hash(reopened_sheet)
             sheet_equality = producer_sheet_hash == reopened_sheet_hash
             if not sheet_equality:
                 producer_sheet_semantics = self._semantic_projection(
                     {
                         "identity": producer_sheet.get("identity"),
-                        "readiness": {
-                            **(producer_sheet.get("readiness") or {}),
-                            "gm_screen": "GM_READY_SOURCE_VERIFIED",
-                        },
+                        "readiness": producer_sheet.get("readiness") or {},
                         "owner_character_sheet": producer_sheet.get("owner_character_sheet"),
                     }
                 )
                 reopened_sheet_semantics = self._semantic_projection(
                     {
                         "identity": reopened_sheet.get("identity"),
-                        "readiness": {
-                            **(reopened_sheet.get("readiness") or {}),
-                            "gm_screen": "GM_READY_SOURCE_VERIFIED",
-                        },
+                        "readiness": reopened_sheet.get("readiness") or {},
                         "owner_character_sheet": reopened_sheet.get("owner_character_sheet"),
                     }
                 )
@@ -1205,27 +1176,18 @@ class CharacterProductionReleaseAdapter:
                     "installed_package_sha256": installed_sha256,
                     "installed_package_path": str(installed_path),
                 },
-                "consumer": {
-                    "status": consumer.get("status"),
-                    "semantic_hash": consumer.get("semantic_hash"),
-                    "status_equal": consumer.get("status") == "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
-                },
                 "combat": combat_evidence,
             }
 
     def readiness(self) -> dict[str, Any]:
         root = self.db.settings.root_dir
         catalog = CatalogService(self.db).status()
-        gm_archive = self.gm_export.bundled_gm_zip
-        gm_hash = sha256_file(gm_archive) if gm_archive.is_file() else None
         checks = {
             "repo_catalog_built": bool(
                 root.is_dir()
                 and int(catalog.get("record_count") or 0) > 0
                 and int(catalog.get("installed_pack_count") or 0) > 0
             ),
-            "physical_gm_screen": bool(gm_hash == GM_SCREEN_SHA256),
-            "exact_consumer_runtime": bool((self.db.settings.root_dir / "gm_export" / "exact_consumer_harness.py").is_file()),
             "command5_command6_route": bool(
                 callable(getattr(CharacterGMCommand5Profile, "command5", None))
                 and callable(getattr(ProjectionVerifier, "command6", None))
@@ -1242,7 +1204,6 @@ class CharacterProductionReleaseAdapter:
             # Downstream services still take a factory_root argument; it is
             # now the repo app root, never an extracted zip tree.
             "factory": {"factory_root": str(root)},
-            "gm_screen": {"expected_sha256": GM_SCREEN_SHA256, "actual_sha256": gm_hash},
         }
 
     @staticmethod
@@ -1251,7 +1212,6 @@ class CharacterProductionReleaseAdapter:
             "factory_authoring": "factory_authoring",
             "command5": "command5",
             "command6": "command6",
-            "gm_consumer": "exact_gm_consumer",
             "portable_audit": "package_audit",
             "clean_import": "first_clean_import",
             "identical_reimport": "identical_reimport",
@@ -1282,7 +1242,6 @@ class CharacterProductionReleaseAdapter:
             raise FoundryError("CG1_PRODUCTION_AUTHORITY_NOT_READY", "The production release authority is not ready.", details=readiness)
         vendor = readiness["factory"]
         factory_root = Path(vendor["factory_root"])
-        gm_root = self.gm_export._gm_screen_root()
         profile_service = CharacterGMCommand5Profile(self.db, factory_root=factory_root)
         phase_started = time.perf_counter()
         if reviewed_overlay_root is None:
@@ -1321,15 +1280,11 @@ class CharacterProductionReleaseAdapter:
         self._fail("command5", fail_after)
         _record_timing(_timing_sink, "command5", phase_started)
         phase_started = time.perf_counter()
-        verifier = ProjectionVerifier(self.db, factory_root=factory_root, gm_screen_root=gm_root)
-        command6 = verifier.command6(project_id, command5_report=command5, workspace=Path(command5["workspace"]), output_dir=output_root / "portable", build_profile=CHARACTER_GM_PROFILE)
+        verifier = ProjectionVerifier(self.db, factory_root=factory_root)
+        command6 = verifier.command6(project_id, command5_report=command5, output_dir=output_root / "portable")
         self._fail("command6", fail_after)
         package = Path(command6["portable_character_zip"])
-        consumer = command6.get("consumer_report") or {}
-        if consumer.get("status") != "GM_SCREEN_SOURCE_CONSUMER_VERIFIED":
-            raise FoundryError("CG1_EXACT_GM_CONSUMER_FAILED", "The exact bundled GM consumer did not verify the portable Character.", details=consumer)
-        self._fail("exact_gm_consumer", fail_after)
-        _record_timing(_timing_sink, "command6_consumer", phase_started)
+        _record_timing(_timing_sink, "command6", phase_started)
         phase_started = time.perf_counter()
         audit = self.portable.audit(package)
         self._fail("package_audit", fail_after)
@@ -1345,7 +1300,6 @@ class CharacterProductionReleaseAdapter:
             producer_command5=producer_command5,
             producer_output_profile=output_profile,
             package_model=package_model,
-            consumer=consumer,
             audit=audit,
             clean_import_root=clean_import_root,
             _character_creation_path_authority=_character_creation_path_authority,
@@ -1357,7 +1311,7 @@ class CharacterProductionReleaseAdapter:
         registration = None; gm_export = None
         if register:
             phase_started = time.perf_counter()
-            registration = self.portable.register_verified(project_id, package=package, command6_report=command6, consumer_report=consumer, factory_import_report=imports["first"])
+            registration = self.portable.register_verified(project_id, package=package, factory_import_report=imports["first"])
             self._fail("verified_registration", fail_after)
             gm_export = self.gm_export.export(project_id)
             self._fail("downstream_gm_export", fail_after)
@@ -1385,7 +1339,6 @@ class CharacterProductionReleaseAdapter:
                 "producer_command5_model_sha256": command5.get("gm_model_sha256"),
                 "source_package_sha256": package_sha256,
             },
-            "consumer": deepcopy(imports.get("consumer") or {}),
             "clean_import": {
                 "first_status": imports.get("first", {}).get("status"),
                 "second_status": imports.get("second", {}).get("status"),
@@ -1403,7 +1356,6 @@ class CharacterProductionReleaseAdapter:
             "command6": command6,
             "portable_zip_sha256": package_sha256,
             "portable_audit": audit,
-            "consumer": consumer,
             "clean_import": imports,
             "registration": registration,
             "gm_export": gm_export,
@@ -1415,7 +1367,7 @@ class CharacterProductionReleaseAdapter:
             for key in (
                 "project_id", "authority_readiness", "factory_authoring",
                 "command5", "gm_model_sha256", "command6",
-                "portable_zip_sha256", "portable_audit", "consumer",
+                "portable_zip_sha256", "portable_audit",
                 "clean_import", "combat_readiness",
             )
         }))

@@ -59,9 +59,6 @@ class Artifact:
         return {**out,'path':str(path),'sha256':sha256_json(out)}
     build=compile=current=sheet=export=build_for_project=build_verified=verified_status=_out
 
-class Consumer:
-    def verify(self,receipt): return {'verified':True,'source_sha256':receipt['sha256'],'service':'gm_consumer'}
-
 class Provider:
     def __init__(self,plan,ready=True): self.plan=plan; self.calls=[]; self.ready=ready
     def status(self): return {'ready':self.ready,'provider_id':'deepseek'}
@@ -199,7 +196,7 @@ def settings(root:Path):
     d=root/'data'; return Settings(root_dir=Path(__file__).parents[1],data_dir=d,db_path=d/'foundry.sqlite3',inbox_dir=d/'inbox',exports_dir=d/'exports',packs_dir=d/'content_packs',vendor_dir=_PINNED_VENDOR_DIR or d/'vendor',logs_dir=d/'logs',backups_dir=d/'backups',security_dir=d/'security')
 
 def pipeline(db):
-    return {'stage1':Stage1(db),'stage2':Stage2(db),'projections':Artifact(db,'projection'),'character_sheets':Artifact(db,'character_sheet'),'factory_authoring':Artifact(db,'factory_authoring'),'gm_exports':Artifact(db,'gm_model'),'gm_consumer':Consumer(),'portable_characters':Artifact(db,'portable_character'),'combat_readiness':Artifact(db,'combat')}
+    return {'stage1':Stage1(db),'stage2':Stage2(db),'projections':Artifact(db,'projection'),'character_sheets':Artifact(db,'character_sheet'),'factory_authoring':Artifact(db,'factory_authoring'),'gm_exports':Artifact(db,'gm_model'),'portable_characters':Artifact(db,'portable_character'),'combat_readiness':Artifact(db,'combat')}
 
 def plan(*,valid=True,combat=False):
     return {'schema':'TianxiaFoundry.CharacterCreationPlan.v2','stage1_response':{'path':'PATH-QI'},'target_cl':1,'stage2_proposal':{'project_id':'p','valid':valid,'choices':[{'target_cl':1,'kind':'qi'}]},'owner_descriptive_fields':{'identity':{'name':'Test'},'concept':'Qi'},'uncertainties':[],'fallbacks':[],'output_profile':{'combat_ready':combat}}
@@ -274,9 +271,9 @@ def test_materialize_constructed_arts_keeps_authority_lookup_for_source_access()
 def make(tmp:Path,p=None,ready=True):
     db=Database(settings(tmp)); db.migrate()
     with db.transaction() as c:
-        c.execute("INSERT INTO projects(project_id,working_name,status,revision,created_at,updated_at,target_factory_version,target_candidate_schema_version,target_gm_screen_version,catalog_build_hash,quality_target,project_json,compatibility_projection_status,compile_status,consumer_verification_status) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",('p','P','draft',0,'n','n','x','x','x',None,'x',canonical_json(stub_project_document()),'x','x','x'))
+        c.execute("INSERT INTO projects(project_id,working_name,status,revision,created_at,updated_at,target_factory_version,target_candidate_schema_version,catalog_build_hash,quality_target,project_json,compatibility_projection_status,compile_status,consumer_verification_status) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",('p','P','draft',0,'n','n','x','x',None,'x',canonical_json(stub_project_document()),'x','x','x'))
     live=pipeline(db); provider=Provider(p or plan(),ready)
-    svc=CharacterCreationExecutionService(db,stage1=live['stage1'],provider=provider,project_store=Projects(db),stage2=live['stage2'],character_sheets=live['character_sheets'],gm_exports=live['gm_exports'],portable_characters=live['portable_characters'],factory_authoring=live['factory_authoring'],projections=live['projections'],gm_consumer=live['gm_consumer'],combat_readiness=live['combat_readiness'],pipeline_factory=pipeline,owner_principal='owner')
+    svc=CharacterCreationExecutionService(db,stage1=live['stage1'],provider=provider,project_store=Projects(db),stage2=live['stage2'],character_sheets=live['character_sheets'],gm_exports=live['gm_exports'],portable_characters=live['portable_characters'],factory_authoring=live['factory_authoring'],projections=live['projections'],combat_readiness=live['combat_readiness'],pipeline_factory=pipeline,owner_principal='owner')
     return svc,provider,db
 
 def snapshot(db):
@@ -431,7 +428,7 @@ def test_owner_gear_warning_retry_local_build_recompiles_clean(tmp_path, factory
     monkeypatch.setattr(svc, "_compact_finalization_candidate", compact_without_release_identities)
     monkeypatch.setattr(svc, "_execute_live", lambda *args, **kwargs: {
         "_production_release": {"production_artifact_identity": "synthetic"}})
-    stable = {key: {} for key in ("factory_authoring", "command5", "consumer", "portable_audit", "clean_import")}
+    stable = {key: {} for key in ("factory_authoring", "command5", "portable_audit", "clean_import")}
     monkeypatch.setattr(svc, "production_release", SimpleNamespace(_stable=lambda release: stable))
     monkeypatch.setattr(svc, "_assert_completed_release_gate", lambda outputs: None)
     monkeypatch.setattr(auto_token, "start", lambda *args: None)
@@ -1149,13 +1146,13 @@ def test_preference_is_durable_per_server_principal_and_finalize_uses_server_pri
         db,stage1=svc.stage1,provider=svc.provider,project_store=svc.projects,
         stage2=svc.stage2,character_sheets=svc.character_sheets,gm_exports=svc.gm_exports,
         portable_characters=svc.portable_characters,factory_authoring=svc.factory_authoring,
-        projections=svc.projections,gm_consumer=svc.gm_consumer,
+        projections=svc.projections,
         combat_readiness=svc.combat_readiness,pipeline_factory=pipeline,owner_principal='owner')
     other_owner=CharacterCreationExecutionService(
         db,stage1=svc.stage1,provider=svc.provider,project_store=svc.projects,
         stage2=svc.stage2,character_sheets=svc.character_sheets,gm_exports=svc.gm_exports,
         portable_characters=svc.portable_characters,factory_authoring=svc.factory_authoring,
-        projections=svc.projections,gm_consumer=svc.gm_consumer,
+        projections=svc.projections,
         combat_readiness=svc.combat_readiness,pipeline_factory=pipeline,owner_principal='other-owner')
     assert same_owner.preference('p')['execution_mode']=='STANDARD_API'
     assert other_owner.preference('p')['execution_mode']=='MANUAL_CHAT'

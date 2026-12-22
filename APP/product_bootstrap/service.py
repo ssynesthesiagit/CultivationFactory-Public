@@ -10,18 +10,14 @@ from typing import Any, Iterator
 from app.core import (
     APP_STATUS,
     APP_VERSION,
-    EXPECTED_GM_SCREEN_HASH,
-    GM_SCREEN_VERSION,
     Database,
     FoundryError,
     Settings,
-    sha256_file_cached,
     utcnow,
 )
 from catalog.service import CatalogService
 from canonical_catalog import CanonicalCatalogAuthorityService
 
-GM_SCREEN_RELATIVE_PATH = Path("gm_screen") / "HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip"
 NATIVE_WINDOWS_STATUS = "NATIVE_WINDOWS_OWNER_ACCEPTANCE_DEFERRED"
 BOOTSTRAP_READY = "CANONICAL_CATALOG_PRODUCT_INTEGRATION_READY"
 CLEAN_ROOT_BOOTSTRAP_LINEAGE = "CLEAN_ROOT_PRODUCT_BOOTSTRAP_READY"
@@ -76,20 +72,6 @@ class ProductReadinessService:
         except Exception as exc:
             return {"ready": False, "project_count": None, "event_count": None, "reason": str(exc)}
 
-    def gm_consumer_status(self) -> dict[str, Any]:
-        path = (self.settings.root_dir / GM_SCREEN_RELATIVE_PATH).resolve()
-        exists = path.is_file()
-        actual = sha256_file_cached(path) if exists else None
-        return {
-            "ready": bool(exists and actual == EXPECTED_GM_SCREEN_HASH),
-            "name": "Tianxia GM Screen",
-            "version": GM_SCREEN_VERSION,
-            "path": str(path),
-            "expected_sha256": EXPECTED_GM_SCREEN_HASH,
-            "actual_sha256": actual,
-            "reason": None if exists and actual == EXPECTED_GM_SCREEN_HASH else "The exact bundled GM consumer is missing or altered.",
-        }
-
     def combat_runtime_status(self) -> dict[str, Any]:
         required = [
             self.settings.root_dir / "combat" / "pre_encounter.py",
@@ -125,7 +107,6 @@ class ProductReadinessService:
             "factory_root": str(self.settings.root_dir),
         }
         catalog = CatalogService(self.db).status()
-        gm = self.gm_consumer_status()
         combat = self.combat_runtime_status()
         canonical = CanonicalCatalogAuthorityService(self.settings.root_dir).status()
 
@@ -144,7 +125,7 @@ class ProductReadinessService:
         import_blockers = [row for row in blockers if row["code"] != "PRODUCT_CANONICAL_CATALOG_AUTHORITY_NOT_READY"]
         import_ready = not import_blockers
         creator_ready = not blockers
-        product_ready = import_ready and gm["ready"] and combat["ready"]
+        product_ready = import_ready and combat["ready"]
         status = BOOTSTRAP_READY if product_ready else BOOTSTRAP_BLOCKED
         return {
             "schema": "TianxiaFactory.ProductReadiness.v1",
@@ -166,7 +147,6 @@ class ProductReadinessService:
             "canonical_catalog_authority": canonical,
             "character_creation": self._capability(creator_ready, list(blockers)),
             "portable_import": self._capability(import_ready, list(import_blockers)),
-            "gm_consumer": gm,
             "combat_runtime": combat,
             "native_windows": {"status": NATIVE_WINDOWS_STATUS, "accepted": False},
             "blocking_reasons": blockers,

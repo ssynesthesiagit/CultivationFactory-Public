@@ -103,7 +103,7 @@ const fixture = {
   },
   advancement_history: {event_count: 1, levels: [{cl: 1, realm: "Mortal", pb: 2, hp: {max_after_level: 9}}]},
   capability_status: {summary: {advancement: "complete", character_sheet: "complete", combat_execution: "pending", gm_authoring: "pending"}},
-  readiness: {advancement: "ADVANCEMENT_READY", character_sheet: "CHARACTER_SHEET_READY", combat: "NOT_ATTEMPTED", gm_screen: "NOT_ATTEMPTED"},
+  readiness: {advancement: "ADVANCEMENT_READY", character_sheet: "CHARACTER_SHEET_READY", combat: "NOT_ATTEMPTED"},
 };
 const libraryRows = JSON.parse(fs.readFileSync(path.join(here, "fixtures/gm_sheet/scratch_library_rows.fixture.json"), "utf8"));
 const notesGearShapes = JSON.parse(fs.readFileSync(path.join(here, "fixtures/gm_sheet/notes_gear_shapes.fixture.json"), "utf8"));

@@ -304,10 +304,10 @@ def _canonicalize_projects(conn, registry: SchemaRegistry, inventory: dict[str, 
             converted += 1
         conn.execute(
             """UPDATE projects SET working_name=?,status=?,revision=?,created_at=?,updated_at=?,target_factory_version=?,
-            target_candidate_schema_version=?,target_gm_screen_version=?,catalog_build_hash=?,project_json=?,canonical_project_hash=?,
+            target_candidate_schema_version=?,catalog_build_hash=?,project_json=?,canonical_project_hash=?,
             canonical_schema_version=?,contract_status='valid',legacy_project_json=? WHERE project_id=?""",
             (project["name"], project["status"], project["revision"], project["created_at"], project["updated_at"],
-             project["factory_target"]["producer"], project["factory_target"]["candidate_schema"], project["gm_screen_target"]["consumer"],
+             project["factory_target"]["producer"], project["factory_target"]["candidate_schema"],
              project["content_lock"]["catalog_build_id"], canonical_json(project), canonical_project_hash(project), project["schema_version"], canonical_json(old) if not report["valid"] else row["legacy_project_json"], row["project_id"]),
         )
     inventory["projects_converted"] = converted
@@ -318,7 +318,6 @@ def _canonicalize_projects(conn, registry: SchemaRegistry, inventory: dict[str, 
         "working_name": "name",
         "target_factory_version": "factory_target.producer",
         "target_candidate_schema_version": "factory_target.candidate_schema",
-        "target_gm_screen_version": "gm_screen_target.consumer",
         "rules_catalog_snapshot_hash": "content_lock.catalog_build_id",
         "content_pack_locks": "content_lock.packs (from project_content_locks)",
         "source_evidence_records": "source_inputs when source hash is valid; original preserved in legacy_project_json",

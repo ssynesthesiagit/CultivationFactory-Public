@@ -944,8 +944,8 @@ def _assert_finalized(
     sheet_proof = clean_import.get("character_sheet") or {}
     gm_proof = clean_import.get("gm_model") or {}
     if (
-        first.get("status") not in {"IMPORTED", "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"}
-        or second.get("status") not in {"ALREADY_INSTALLED_IDENTICAL", "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"}
+        first.get("status") != "IMPORTED"
+        or second.get("status") != "ALREADY_INSTALLED_IDENTICAL"
         or sheet_proof.get("semantic_equal") is not True
         or gm_proof.get("semantic_equal") is not True
     ):

@@ -2078,14 +2078,14 @@ class ProjectStore:
             project_hash = canonical_project_hash(project)
             conn.execute(
                 """INSERT INTO projects(project_id,working_name,status,revision,created_at,updated_at,target_factory_version,
-                target_candidate_schema_version,target_gm_screen_version,catalog_build_hash,quality_target,project_json,
+                target_candidate_schema_version,catalog_build_hash,quality_target,project_json,
                 compatibility_projection_status,compile_status,consumer_verification_status,canonical_project_hash,
                 canonical_schema_version,contract_status)
-                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (
                     project_id, working_name, project["status"], 0, now, now,
                     project["factory_target"]["producer"], project["factory_target"]["candidate_schema"],
-                    project["gm_screen_target"]["consumer"], build_id, quality_target, canonical_json(project),
+                    build_id, quality_target, canonical_json(project),
                     "DRAFT_COMPATIBILITY_PROJECTION_NOT_FACTORY_COMPILABLE", "NOT_IMPLEMENTED_PHASE2R",
                     "NOT_RUN_NO_COMPILED_CHARACTER", project_hash, project["schema_version"], "valid",
                 ),
@@ -4148,7 +4148,7 @@ class ProjectStore:
             "current_selections": replay["state"]["selections"],
             "unresolved_questions": [f for f in findings if not f["resolved"]],
             "validation_findings": findings,
-            "compatibility_versions": {"factory": project["factory_target"]["producer"], "candidate_schema": project["factory_target"]["candidate_schema"], "gm_screen": project["gm_screen_target"]["consumer"]},
+            "compatibility_versions": {"factory": project["factory_target"]["producer"], "candidate_schema": project["factory_target"]["candidate_schema"]},
             "event_chain_health": self.verify_chain(project_id),
             "state_hash": replay["state_hash"],
         }
@@ -4355,11 +4355,11 @@ class ProjectStore:
                 raise FoundryError("PROJECT_ALREADY_EXISTS", "A project with this ID already exists.")
             conn.execute(
                 """INSERT INTO projects(project_id,working_name,status,revision,created_at,updated_at,target_factory_version,
-                target_candidate_schema_version,target_gm_screen_version,catalog_build_hash,quality_target,project_json,
+                target_candidate_schema_version,catalog_build_hash,quality_target,project_json,
                 compatibility_projection_status,compile_status,consumer_verification_status,canonical_project_hash,
-                canonical_schema_version,contract_status) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                canonical_schema_version,contract_status) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (project_id, project["name"], project["status"], project["revision"], project["created_at"], project["updated_at"],
-                 project["factory_target"]["producer"], project["factory_target"]["candidate_schema"], project["gm_screen_target"]["consumer"],
+                 project["factory_target"]["producer"], project["factory_target"]["candidate_schema"],
                  project["content_lock"]["catalog_build_id"], "imported", canonical_json(project),
                  canonical_json(compatibility_status), "NOT_IMPLEMENTED_PHASE2R", "NOT_RUN_NO_COMPILED_CHARACTER",
                  canonical_project_hash(project), project["schema_version"], "valid"),

@@ -1796,7 +1796,6 @@ class RulesCausalStage2Service:
                     audit.get("sha256") != package_sha256
                     or audit.get("valid") is not True
                     or registration.get("package_sha256") != package_sha256
-                    or registration.get("status") != "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"
                     or first.get("package_sha256") != package_sha256
                     or first.get("status") != "IMPORTED"
                     or first.get("imported") is not True

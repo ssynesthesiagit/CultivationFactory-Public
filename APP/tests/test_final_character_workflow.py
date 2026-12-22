@@ -532,7 +532,7 @@ def test_review_binding_carries_the_constructed_immortal_arts(
     assert error.value.code == "FINAL_CHARACTER_REVIEW_BINDING_MISMATCH"
 
 
-def test_gm_screen_export_status_export_and_download_end_to_end(
+def test_character_file_status_save_and_download_end_to_end(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Drive the real gm-export routes through TestClient.
@@ -594,14 +594,13 @@ def test_gm_screen_export_status_export_and_download_end_to_end(
     settings = Settings.from_env(ROOT, tmp_path / "data")
     portable_dir = settings.data_dir / "portable_characters" / PROJECT_ID
     portable_dir.mkdir(parents=True)
-    verified_package = portable_dir / "verified_GM_Screen.zip"
+    verified_package = portable_dir / "verified_character.zip"
     verified_package.write_bytes(package_bytes)
     (portable_dir / "current.json").write_text(
         canonical_json(
-            {"status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
-             "package_path": str(verified_package),
+            {"package_path": str(verified_package),
              "package_sha256": sha256_file(verified_package),
-             "native_or_interactive_acceptance": "NOT_RUN", "combat": "NOT_ATTEMPTED"}
+             "combat": "NOT_ATTEMPTED"}
         ),
         encoding="utf-8",
     )
@@ -611,7 +610,7 @@ def test_gm_screen_export_status_export_and_download_end_to_end(
         return {
             "name": "Synthetic Candidate",
             "build_status": "CHARACTER_SHEET_READY",
-            "gm_export": {"available": True, "blockers": []},
+            "gm_export": {"available": True, "label": "Save character file", "blockers": []},
         }
 
     monkeypatch.setattr(CharacterSheetService, "sheet", fake_sheet)
@@ -625,7 +624,7 @@ def test_gm_screen_export_status_export_and_download_end_to_end(
         "/api/characters/{project_id}/gm-export/download",
     } <= route_paths
 
-    filename = "covgmexp1_GM_Screen.zip"
+    filename = "covgmexp1_character.zip"
     with TestClient(app) as client:
         status_response = client.get(f"/api/characters/{PROJECT_ID}/gm-export/status")
         assert status_response.status_code == 200
@@ -633,8 +632,6 @@ def test_gm_screen_export_status_export_and_download_end_to_end(
         assert status["project_id"] == PROJECT_ID
         assert status["available"] is True
         assert status["blockers"] == []
-        assert status["readiness"] == "GM_READY_SOURCE_VERIFIED"
-        assert status["source_consumer_verified"] is True
         assert status["verified_package"]["sha256"] == sha256_file(verified_package)
 
         export_response = client.post(
@@ -651,12 +648,11 @@ def test_gm_screen_export_status_export_and_download_end_to_end(
         assert exported["bytes"] == len(package_bytes)
         assert exported["entry_count"] == len(members)
         assert exported["checksum_count"] == len(members) - 1
-        assert exported["readiness"] == "GM_READY_SOURCE_VERIFIED"
         assert exported["download_url"] == (
             f"/api/characters/{PROJECT_ID}/gm-export/download?filename={filename}"
         )
         exported_path = (
-            settings.exports_dir / "CharacterBuilder" / "GM_Screen_Characters" / filename
+            settings.exports_dir / "CharacterBuilder" / "Character_Files" / filename
         )
         assert exported_path.read_bytes() == package_bytes
 

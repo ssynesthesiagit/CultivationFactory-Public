@@ -23,7 +23,7 @@ class Pipeline:
         self.db = db
         self.fail_after = fail_after
         self.production_release = SimpleNamespace(_stable=lambda release: {
-            "factory_authoring": {}, "command5": {}, "consumer": {},
+            "factory_authoring": {}, "command5": {},
             "portable_audit": {}, "clean_import": {},
         })
 

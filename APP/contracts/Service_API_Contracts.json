@@ -387,20 +387,11 @@
     "VersionResponse": {
       "type": "object",
       "required": [
-        "foundry_version",
-        "gm_screen_target",
-        "gm_screen_hash"
+        "foundry_version"
       ],
       "properties": {
         "foundry_version": {
           "type": "string"
-        },
-        "gm_screen_target": {
-          "type": "string"
-        },
-        "gm_screen_hash": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
         }
       },
       "additionalProperties": false
@@ -1274,7 +1265,6 @@
         "created_at",
         "updated_at",
         "factory_target",
-        "gm_screen_target",
         "content_lock",
         "user_locks",
         "source_inputs",

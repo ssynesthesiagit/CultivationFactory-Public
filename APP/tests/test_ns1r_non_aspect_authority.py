@@ -38,13 +38,13 @@ def insert_project(db: Database, project_id: str, target_cl: int = 10) -> None:
     with db.transaction() as conn:
         conn.execute(
             """INSERT INTO projects(project_id,working_name,status,revision,created_at,updated_at,
-               target_factory_version,target_candidate_schema_version,target_gm_screen_version,catalog_build_hash,
+               target_factory_version,target_candidate_schema_version,catalog_build_hash,
                quality_target,project_json,compatibility_projection_status,compile_status,consumer_verification_status,
                legacy_project_json,canonical_project_hash,canonical_schema_version,contract_status)
-               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (
                 project_id, project_id, "DRAFT", 0, now, now,
-                "HF05ZVK-R1H", "HF05ZVK-R1F", "HF05ZUI-R2K.3-HF3-W1", None,
+                "HF05ZVK-R1H", "HF05ZVK-R1F", None,
                 "rival/boss", canonical_json(project_doc), "NOT_BUILT", "NOT_COMPILED", "NOT_VERIFIED",
                 None, "0" * 64, "Tianxia.CharacterProject.v3", "legacy-unverified",
             ),

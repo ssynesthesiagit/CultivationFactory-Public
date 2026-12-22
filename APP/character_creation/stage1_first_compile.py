@@ -266,7 +266,6 @@ def compile_once_stage1_first(
             finish_timing("production_release", phase_started)
             authoring = release["factory_authoring"]
             gm = release["command5"]
-            gm_result = release["consumer"]
             portable = {
                 "package_sha256": release["portable_audit"].get("sha256"),
                 "audit": release["portable_audit"],
@@ -284,11 +283,6 @@ def compile_once_stage1_first(
                 services["gm_exports"],
                 ("export",),
                 run["project_id"],
-            )
-            gm_result = self._invoke(
-                services["gm_consumer"],
-                ("verify", "consume", "import_package"),
-                gm,
             )
             portable = self._invoke(
                 services["portable_characters"],
@@ -319,7 +313,6 @@ def compile_once_stage1_first(
             "character_sheet": sheet,
             "factory_authoring": authoring,
             "gm_model": gm,
-            "gm_consumer": gm_result,
             "portable_character": portable,
             "combat": combat,
         }
@@ -329,7 +322,6 @@ def compile_once_stage1_first(
                 **artifacts,
                 "factory_authoring": stable_release["factory_authoring"],
                 "gm_model": stable_release["command5"],
-                "gm_consumer": stable_release["consumer"],
                 "portable_character": {
                     "package_sha256": stable_release["portable_audit"].get("sha256"),
                     "audit": stable_release["portable_audit"],

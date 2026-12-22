@@ -11,15 +11,12 @@ from typing import Any, Iterable
 from app.core import (
     CANDIDATE_SCHEMA_VERSION,
     FACTORY_VERSION,
-    GM_SCREEN_VERSION,
     CATALOG_GM_COMPATIBILITY_VERSION,
     canonical_json,
     sha256_json,
 )
 
 ZERO_HASH = "0" * 64
-GM_SCREEN_PATCH = "HF2"
-GM_SCREEN_SAVE_SCHEMA = "HF05ZUI-R2I.compact-save.v2"
 
 
 def _unique_strings(values: Iterable[Any]) -> list[str]:
@@ -388,11 +385,6 @@ def canonical_project_document(
         "factory_target": {
             "producer": FACTORY_VERSION,
             "candidate_schema": CANDIDATE_SCHEMA_VERSION,
-        },
-        "gm_screen_target": {
-            "consumer": GM_SCREEN_VERSION,
-            "patch": GM_SCREEN_PATCH,
-            "save_schema": GM_SCREEN_SAVE_SCHEMA,
         },
         "content_lock": {"catalog_build_id": _identifier(catalog_build_id or "catalog.unbuilt"), "lock_hash": lock_hash, "packs": packs},
         "user_locks": _normalise_user_locks(user_locks, revision),

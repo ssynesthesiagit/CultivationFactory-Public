@@ -368,7 +368,6 @@ def build_mortal_level0_package(
             candidate_zip=candidate_path,
             project_export=project_path,
             output_zip=output_zip,
-            consumer_identity={"id": "TianxiaFoundry.MortalLevel0PackageService", "route": "completed_level0_mortal"},
         )
     _require(report.get("valid") is True, "LEVEL0_PRODUCER_AUDIT_FAILED")
     _require(report.get("sha256") == sha256_file(output_zip), "LEVEL0_PRODUCER_AUDIT_HASH_MISMATCH")

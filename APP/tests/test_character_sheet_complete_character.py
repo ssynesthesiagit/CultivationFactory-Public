@@ -285,7 +285,7 @@ def test_compact_sheet_does_not_touch_candidate_or_portable_mechanics(tmp_path: 
     monkeypatch.setattr(
         PortableCharacterPackageService,
         "verified_status",
-        lambda _self, project_id: (portable_calls.append(project_id) or {"status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"}),
+        lambda _self, project_id: (portable_calls.append(project_id) or {"project_id": project_id}),
     )
 
     result = service.sheet(PROJECT_ID, compact=True)
@@ -306,7 +306,7 @@ def test_invalid_candidate_does_not_downgrade_verified_base_sheet_readiness(
     monkeypatch.setattr(
         PortableCharacterPackageService,
         "verified_status",
-        lambda _self, _project_id: {"status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"},
+        lambda _self, project_id: {"project_id": project_id},
     )
 
     result = service.sheet(PROJECT_ID)
@@ -314,8 +314,6 @@ def test_invalid_candidate_does_not_downgrade_verified_base_sheet_readiness(
     assert result["complete_character"]["available"] is False
     assert result["complete_character"]["reason_code"] == "COMPLETE_CHARACTER_CANDIDATE_HASH_MISMATCH"
     assert result["gm_export"]["available"] is True
-    assert result["gm_export"]["source_consumer_verified"] is True
-    assert result["readiness"]["gm_screen"] == "GM_READY_SOURCE_VERIFIED"
 
 
 def test_finalized_source_takes_precedence_only_when_linked_to_current_candidate(
@@ -327,7 +325,6 @@ def test_finalized_source_takes_precedence_only_when_linked_to_current_candidate
     package = service.db.settings.data_dir / "portable_characters" / PROJECT_ID / "current.zip"
     package_sha256 = _write_archive(package, display_name="Finalized")
     verified = {
-        "status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
         "project_id": PROJECT_ID,
         "package_path": str(package),
         "package_sha256": package_sha256,

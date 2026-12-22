@@ -42,8 +42,6 @@ fi
 
 required_files=(
   "${APP_ROOT}/requirements/requirements.txt"
-  "${APP_ROOT}/gm_screen/HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip"
-  "${APP_ROOT}/gm_screen/HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip.sha256"
   "${SCRIPT_DIR}/run-factory.sh"
   "${SCRIPT_DIR}/cultivation-factory.service.in"
 )
@@ -51,28 +49,13 @@ for path in "${required_files[@]}"; do
   [[ -f "${path}" ]] || { printf 'Required installation artifact is missing: %s\n' "${path}" >&2; exit 3; }
 done
 
-for command_name in git sha256sum; do
+for command_name in git; do
   command -v "${command_name}" >/dev/null 2>&1 || {
     printf 'Missing required host command: %s\n' "${command_name}" >&2
     printf 'On Omarchy, install packages with the Omarchy package menu or omarchy pkg add.\n' >&2
     exit 3
   }
 done
-
-(cd -- "${APP_ROOT}/gm_screen" && sha256sum --check --status HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip.sha256)
-
-browser=""
-for candidate in chromium google-chrome-stable google-chrome chrome; do
-  if command -v "${candidate}" >/dev/null 2>&1; then
-    browser="$(command -v "${candidate}")"
-    break
-  fi
-done
-if [[ -z "${browser}" ]]; then
-  printf 'Chromium/Chrome is required for exact Character Sheet consumer verification.\n' >&2
-  printf 'Omarchy normally includes Chromium; otherwise run: omarchy pkg add chromium\n' >&2
-  exit 3
-fi
 
 if ! command -v uv >/dev/null 2>&1; then
   printf 'uv is required to install the pinned private Python environment.\n' >&2
@@ -83,7 +66,6 @@ fi
 if ${CHECK_ONLY}; then
   printf 'Omarchy prerequisites: PASS\n'
   printf 'Repository artifacts: PASS\n'
-  printf 'Browser: %s\n' "${browser}"
   printf 'Persistent data root: %s\n' "${DATA_ROOT}"
   exit 0
 fi
@@ -101,7 +83,6 @@ if ! ${SKIP_BOOTSTRAP}; then
     cd -- "${APP_ROOT}"
     TIANXIA_FOUNDRY_DATA="${DATA_ROOT}" \
     TIANXIA_FOUNDRY_SECURITY_DIR="${SECURITY_ROOT}" \
-    TIANXIA_BROWSER_EXECUTABLE="${browser}" \
     "${VENV_DIR}/bin/python" -c \
       'import json; from pathlib import Path; from app.core import Settings; from product_bootstrap import ProductBootstrapService; result=ProductBootstrapService(Settings.from_env()).run(); Path("'"${report}"'").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8"); print(result["status"])'
   )

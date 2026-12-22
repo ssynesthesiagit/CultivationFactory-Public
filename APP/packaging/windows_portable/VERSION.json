@@ -10,8 +10,6 @@
   "combatant_library_status": "COMBATANT_LIBRARY_READY_PRE_ENCOUNTER_DRAFT",
   "foundation_handoff_sha256": "df80217c64c0808190c85531095e5e78aa96ff6808be369915f36fbb4189771c",
   "foundry_version": "0.6.6.9.2-C3B-R1",
-  "gm_screen_sha256": "44fed32e03375bcd81fef1d9c4d050894293f0de2c14f082fab6b7171b69a522",
-  "gm_screen_target": "HF05ZUI-R2K.3-HF3-W1",
   "native_windows_acceptance_status": "W5_P1R_R3_NATIVE_WINDOWS_BUILD_AND_AUTOMATED_ACCEPTANCE_PENDING",
   "owner_test_status": "W5_P1R_R3_NATIVE_WINDOWS_BUILD_AND_AUTOMATED_ACCEPTANCE_PENDING",
   "predecessor_checkpoint": "M1_C3AR_W1_BOUNDED_MERGE",

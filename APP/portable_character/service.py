@@ -447,28 +447,27 @@ def _normalise_display_container(model: dict[str, Any]) -> dict[str, Any]:
             "display_normalization_only": True,
             "source_model_path": f"source/C2B3_{source_name}",
             "combat_execution": "NOT_ATTEMPTED_OR_UNSUPPORTED",
-            "consumer_verification": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
-            "gm_export_available": True,
-            "command6_status": "COMMAND_6_CHARACTER_GM_SOURCE_CONSUMER_PASS",
             "native_or_interactive_acceptance": "NOT_RUN",
         }
     )
+    for field in ("consumer_verification", "gm_export_available", "command6_status"):
+        metadata.pop(field, None)
     capability = result.setdefault("capability_readiness", {})
     if isinstance(capability, dict):
-        capability["gm_screen_consumer"] = "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"
+        capability.pop("gm_screen_consumer", None)
         capability["combat"] = "NOT_ATTEMPTED"
     validation = result.get("validation")
     if isinstance(validation, dict):
-        validation["consumer_verification"] = "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"
-        validation["gm_export_available"] = True
+        validation.pop("consumer_verification", None)
+        validation.pop("gm_export_available", None)
     diagnostics = result.get("diagnostics")
     if isinstance(diagnostics, dict):
-        diagnostics["gm_screen_consumer_verification"] = "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"
+        diagnostics.pop("gm_screen_consumer_verification", None)
     elif isinstance(diagnostics, list):
         result["diagnostics"] = [
             row for row in diagnostics
             if not (isinstance(row, dict) and row.get("code") == "GM_SCREEN_CONSUMER_VERIFICATION_PENDING")
-        ] + [{"code": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED", "severity": "notice"}]
+        ]
     return result
 
 
@@ -669,7 +668,7 @@ class PortableCharacterPackageService:
         return {"path": str(target), "sha256": sha256_file(target), "bytes": target.stat().st_size, "created_at": manifest.get("created_at")}
 
     @staticmethod
-    def build(*, candidate_zip: Path, project_export: Path, output_zip: Path, consumer_identity: dict[str, Any], command6_identity: dict[str, Any] | None = None, projection_artifacts: dict[str, Path] | None = None, owner_sheet_path: Path | None = None) -> dict[str, Any]:
+    def build(*, candidate_zip: Path, project_export: Path, output_zip: Path, projection_artifacts: dict[str, Path] | None = None, owner_sheet_path: Path | None = None) -> dict[str, Any]:
         candidate_zip = candidate_zip.resolve(); project_export = project_export.resolve(); output_zip = output_zip.resolve()
         if not candidate_zip.is_file() or not project_export.is_file():
             raise FoundryError("PORTABLE_CHARACTER_SOURCE_MISSING", "The sealed Command 5 candidate or canonical project export is missing.")
@@ -728,7 +727,7 @@ class PortableCharacterPackageService:
         })
         # Keep the source model bytes separate from the two derived display
         # containers.  The portable root is the only place where the typed
-        # none/resource/state containers are normalized for the GM consumer.
+        # none/resource/state containers are normalized for display.
         source_model_bytes = _canon(gm2_model)
         if mortal_candidate:
             # The existing exporter owns archive assembly, while the mortal
@@ -797,18 +796,10 @@ class PortableCharacterPackageService:
             "schema_version": READINESS_SCHEMA,
             "advancement": "ADVANCEMENT_READY", "character_sheet": "CHARACTER_SHEET_READY",
             "gm_tactical_authoring": "COMPLETE", "character_gm_command4": "PASS", "character_gm_command5": "PASS",
-            "command6": "COMMAND_6_CHARACTER_GM_SOURCE_CONSUMER_PASS", "gm_screen": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
             "gm_export_available": True, "native_or_interactive_acceptance": "NOT_RUN",
             **copy.deepcopy(combat_fields), "cpk1_schemas_registered": False,
         }
         files["READINESS.json"] = _canon(readiness)
-        files["CONSUMER_VERIFICATION.json"] = _canon({
-            "schema_version": "TianxiaFoundry.C2C1ConsumerVerification.v1",
-            "status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
-            "consumer": consumer_identity,
-            "command6": command6_identity or {"status": "COMMAND_6_CHARACTER_GM_SOURCE_CONSUMER_PASS"},
-            "native_or_interactive_acceptance": "NOT_RUN",
-        })
         manifest = {
             "schema_version": PORTABLE_SCHEMA, "package_role": "portable_completed_character",
             "display_name": project_doc.get("name"), "project_id": project_manifest["project_id"],
@@ -818,7 +809,7 @@ class PortableCharacterPackageService:
             "source_command5_candidate_sha256": sha256_file(candidate_zip),
             "build_profile": "MORTAL_LEVEL0_SOURCE_VALIDATED" if mortal_candidate else "CHARACTER_GM_MODEL",
             "typed_choice_snapshot_sha256": (gm2_model.get("metadata") or {}).get("typed_choice_snapshot_sha256"),
-            "consumer": consumer_identity, "canonical_project_export": PROJECT_MEMBER,
+            "canonical_project_export": PROJECT_MEMBER,
             "canonical_project_export_sha256": sha256_file(project_export),
             "authoritative_mechanics": PROJECT_MEMBER,
             "gm_model": {"path": GM_MODEL_NAME, "schema": "Tianxia_GM_Character_Model_v2", "schema_version": "2.0.0", "profile": "canonical_v2", "authoritative": True},
@@ -964,7 +955,6 @@ class PortableCharacterPackageService:
             "readiness": {
                 "advancement": readiness.get("advancement"),
                 "character_sheet": readiness.get("character_sheet"),
-                "gm_screen": readiness.get("gm_screen"),
                 **combat_fields,
             },
             "product_readiness": environment,
@@ -1147,7 +1137,6 @@ class PortableCharacterPackageService:
                     "readiness": {
                         "advancement": package_readiness.get("advancement"),
                         "character_sheet": package_readiness.get("character_sheet"),
-                        "gm_screen": package_readiness.get("gm_screen"),
                         **combat_fields,
                     },
                     **combat_fields,
@@ -1221,11 +1210,10 @@ class PortableCharacterPackageService:
         combat_status = combat_fields["combat"]
         pointer = {
             "schema_version": "TianxiaFoundry.PortableCharacterVerificationPointer.v1",
-            "project_id": project_id, "status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
+            "project_id": project_id,
             "package_path": stored_data_path(installed.resolve(), self.db.settings.data_dir), "package_sha256": audit["sha256"],
             "manifest_identity": {key: manifest.get(key) for key in ("project_revision", "event_head_hash", "replay_state_hash", "content_lock_hash", "canonical_project_hash", "source_command5_candidate_sha256", "typed_choice_snapshot_sha256")},
-            "command6_status": "COMMAND_6_CHARACTER_GM_SOURCE_CONSUMER_PASS",
-            "consumer_status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED", "factory_import_status": "IMPORTED",
+            "factory_import_status": "IMPORTED",
             "projection_id": projection.get("projection_id"), "projection_hashes": rebuilt,
             "character_sheet_sha256": actual_sheet_sha, "native_or_interactive_acceptance": "NOT_RUN",
             **combat_fields,
@@ -1245,18 +1233,15 @@ class PortableCharacterPackageService:
             "readiness": {
                 "advancement": package_readiness.get("advancement"),
                 "character_sheet": package_readiness.get("character_sheet"),
-                "gm_screen": package_readiness.get("gm_screen"),
                 **combat_fields,
             },
             "native_or_interactive_acceptance": "NOT_RUN", **combat_fields,
         }
 
-    def register_verified(self, project_id: str, *, package: Path, command6_report: dict[str, Any], consumer_report: dict[str, Any], factory_import_report: dict[str, Any]) -> dict[str, Any]:
+    def register_verified(self, project_id: str, *, package: Path, factory_import_report: dict[str, Any]) -> dict[str, Any]:
         if not self.db:
             raise RuntimeError("A Database is required to register a verified package.")
         audit = self.audit(package)
-        if command6_report.get("status") != "COMMAND_6_CHARACTER_GM_SOURCE_CONSUMER_PASS" or consumer_report.get("status") != "GM_SCREEN_SOURCE_CONSUMER_VERIFIED":
-            raise FoundryError("PORTABLE_CHARACTER_VERIFICATION_INCOMPLETE", "The package has not passed Command 6 and exact consumer verification.")
         if factory_import_report.get("status") not in {"IMPORTED", "ALREADY_INSTALLED_IDENTICAL"}:
             raise FoundryError("PORTABLE_CHARACTER_FACTORY_IMPORT_REQUIRED", "The package has not passed clean Factory import verification.")
         root = self.db.settings.data_dir / "portable_characters" / project_id
@@ -1271,10 +1256,9 @@ class PortableCharacterPackageService:
         combat_fields = _package_combat_readiness(audit)
         pointer = {
             "schema_version": "TianxiaFoundry.PortableCharacterVerificationPointer.v1",
-            "project_id": project_id, "status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
+            "project_id": project_id,
             "package_path": stored_data_path(target.resolve(), self.db.settings.data_dir), "package_sha256": audit["sha256"],
             "manifest_identity": {key: manifest.get(key) for key in ("project_revision", "event_head_hash", "replay_state_hash", "content_lock_hash", "source_command5_candidate_sha256", "typed_choice_snapshot_sha256")},
-            "command6_status": command6_report.get("status"), "consumer_status": consumer_report.get("status"),
             "factory_import_status": factory_import_report.get("status"),
             "native_or_interactive_acceptance": "NOT_RUN", **combat_fields,
             "cpk1_schemas_registered": bool(package_readiness.get("cpk1_schemas_registered", manifest.get("cpk1_schemas_registered", False))),

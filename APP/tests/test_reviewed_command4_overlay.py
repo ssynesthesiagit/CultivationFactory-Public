@@ -289,7 +289,7 @@ def test_reviewed_overlay_accepts_exact_surface_and_preserves_mid_ledger_procedu
 
 
 def _state_validation_service(
-    tmp_path: Path, *, gm_screen: str, gm_export: object, gm_classification: str = "OWNER_RATIFIED_GM_AUTHORING",
+    tmp_path: Path, *, gm_export: object, gm_classification: str = "OWNER_RATIFIED_GM_AUTHORING",
 ) -> tuple[CharacterGMCommand5Profile, Path]:
     base = tmp_path / "state-base"
     (base / "Command_4").mkdir(parents=True)
@@ -331,7 +331,6 @@ def _state_validation_service(
         "readiness": {
             "advancement": "ADVANCEMENT_READY",
             "character_sheet": "CHARACTER_SHEET_READY",
-            "gm_screen": gm_screen,
             "combat": "NOT_ATTEMPTED",
         },
         "gm_export": gm_export,
@@ -357,9 +356,9 @@ def _state_validation_service(
 
 def test_provisional_gm_guidance_does_not_block_the_command4_profile(tmp_path: Path) -> None:
     """Owner ruling 2026-09-13: a build that passes the inner gates is not held for GM authoring."""
-    legacy_export = {"available": False, "readiness": "NOT_ATTEMPTED", "source_consumer_verified": False, "blockers": ["pending"]}
+    legacy_export = {"available": False, "blockers": ["pending"]}
     service, _overlay = _state_validation_service(
-        tmp_path, gm_screen="NOT_ATTEMPTED", gm_export=legacy_export, gm_classification="PROVISIONAL_GM_GUIDANCE",
+        tmp_path, gm_export=legacy_export, gm_classification="PROVISIONAL_GM_GUIDANCE",
     )
     result = service.validate_command4(PROJECT_ID)
     assert result["valid"] is True
@@ -367,7 +366,7 @@ def test_provisional_gm_guidance_does_not_block_the_command4_profile(tmp_path: P
     assert result["gm_guidance_status"] == "PROVISIONAL"
     assert result["gm_export_available"] is False
     # Ratified guidance keeps its own status; nothing else changes.
-    service, _overlay = _state_validation_service(tmp_path / "ratified", gm_screen="NOT_ATTEMPTED", gm_export=legacy_export)
+    service, _overlay = _state_validation_service(tmp_path / "ratified", gm_export=legacy_export)
     assert service.validate_command4(PROJECT_ID)["gm_guidance_status"] == "OWNER_RATIFIED"
 
 
@@ -427,7 +426,6 @@ def _production_compile_harness(
             calls["command6"] = int(calls["command6"]) + 1
             return {
                 "portable_character_zip": str(package),
-                "consumer_report": {"status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"},
             }
 
     class FakeSheet:
@@ -444,7 +442,6 @@ def _production_compile_harness(
 
     adapter = object.__new__(CharacterProductionReleaseAdapter)
     adapter.db = SimpleNamespace(settings=SimpleNamespace(root_dir=tmp_path))
-    adapter.gm_export = SimpleNamespace(_gm_screen_root=lambda: tmp_path / "gm-root")
     adapter.portable = SimpleNamespace(
         audit=lambda _package: {
             "sha256": "a" * 64,
@@ -462,7 +459,6 @@ def _production_compile_harness(
         "second": {},
         "character_sheet": {},
         "gm_model": {},
-        "consumer": {},
         "combat": {},
     }
     return adapter, calls, overlay

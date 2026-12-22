@@ -27,8 +27,8 @@ No credentials or live service tokens are required for local operation.
 The source product includes a native Linux bootstrap, persistent launcher, and
 optional user service. Omarchy installation and Windows-to-Linux migration are
 documented in [`APP/packaging/linux/README_OMARCHY.md`](APP/packaging/linux/README_OMARCHY.md).
-The Linux route uses the authenticated Factory and GM Screen artifacts already
-tracked in this repository. Runtime databases, characters, model weights, and
+The Linux route uses the authenticated Factory artifacts already tracked in this
+repository. Runtime databases, characters, model weights, and
 credentials remain outside Git.
 
 ## Tests and release gates

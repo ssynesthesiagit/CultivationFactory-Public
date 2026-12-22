@@ -35,17 +35,6 @@ _FORBIDDEN_DISPLAY_TOKENS = (
     "lorem ipsum",
 )
 
-_LEGACY_REQUIRED_GM_SECTIONS = (
-    "character",
-    "core_stats",
-    "background_origin",
-    "path_selections",
-    "aspects",
-    "talents",
-    "resources",
-    "actions",
-)
-
 _COMPLETE_CHARACTER_SCHEMA = "TianxiaFoundry.CompleteCharacterMechanicsEnvelope.v1"
 _COMPLETE_CHARACTER_SURFACE_IDS = (
     "overview_core_stats",
@@ -652,22 +641,6 @@ class CharacterSheetService:
         except (FoundryError, OSError, json.JSONDecodeError):
             return None, status
         return artifacts, status
-
-    @staticmethod
-    def _legacy_completed_gm_ready(ledger: dict[str, Any] | None, projection_status: dict[str, Any]) -> bool:
-        """Preserve genuinely complete historical v1 export behavior.
-
-        This is deliberately stricter than the legacy eligible_for_command5 bit:
-        a stage-aware ledger is never treated as GM-ready, and every historical
-        complete section must be materially populated.
-        """
-        if not ledger or ledger.get("readiness"):
-            return False
-        if not projection_status.get("eligible_for_command5"):
-            return False
-        if projection_status.get("command5_status") not in {None, "NOT_RUN", "COMMAND_5_GM_SCREEN_CANDIDATE_READY"}:
-            return False
-        return all(ledger.get(key) not in (None, "", [], {}) for key in _LEGACY_REQUIRED_GM_SECTIONS)
 
     @staticmethod
     def _record_ids_required(ledger: dict[str, Any], packets: dict[str, Any]) -> set[str]:
@@ -2040,7 +2013,6 @@ class CharacterSheetService:
                         "gm_owner_ratified": binding.get("owner_ratified") is True,
                         "command5": "NOT_RUN",
                         "command6": "NOT_RUN",
-                        "gm_screen_consumer_verification": "NOT_ATTEMPTED",
                         "gm_export_available": False,
                         "eligible_for_later_command5_checkpoint": binding.get("owner_ratified") is True,
                         "legacy_command5_eligible": False,
@@ -2097,7 +2069,6 @@ class CharacterSheetService:
                             "build_profile": (candidate.get("build_profile") or {}).get("profile_id"),
                             "candidate_sha256": candidate.get("candidate_sha256"),
                             "gm_model_sha256": candidate.get("gm_model_sha256"),
-                            "consumer_verification": "NOT_ATTEMPTED",
                         }
                     else:
                         candidate_status = "STALE"
@@ -2210,7 +2181,6 @@ class CharacterSheetService:
             "command5": candidate_status,
             "command5_candidate": candidate_details,
             "command6": "NOT_RUN",
-            "gm_screen_consumer_verification": "NOT_ATTEMPTED",
             "gm_export_available": False,
             "eligible_for_later_command5_checkpoint": eligible_for_command5,
             "legacy_command5_eligible": False,
@@ -2474,7 +2444,7 @@ class CharacterSheetService:
     ) -> dict[str, Any] | None:
         if verified is _COMPLETE_CHARACTER_UNSET:
             verified = self._portable_verified_status(project_id)
-        if not isinstance(verified, dict) or verified.get("status") != "GM_SCREEN_SOURCE_CONSUMER_VERIFIED":
+        if not isinstance(verified, dict) or verified.get("status") == "STALE":
             return None
         verified_projection_id = verified.get("projection_id")
         if verified.get("project_id") != project_id or (
@@ -2674,9 +2644,6 @@ class CharacterSheetService:
             "valid",
             "verdict",
             "release_ready",
-            "consumer_verification",
-            "command6_status",
-            "gm_screen_consumer_verification",
             "event_schema_version",
             "tab_count",
             "action_display_count",
@@ -3756,7 +3723,6 @@ class CharacterSheetService:
         snapshot: dict[str, Any] | None = None
         display_snapshot: dict[str, Any] | None = None
         sheet_artifact: dict[str, Any] | None = None
-        legacy_gm_ready = self._legacy_completed_gm_ready(ledger, projection_status)
         if ledger and (ledger.get("readiness") or {}).get("advancement") == "ADVANCEMENT_READY":
             cached = self._cached_snapshot(
                 project_id,
@@ -3798,8 +3764,6 @@ class CharacterSheetService:
                         if children:
                             row["recorded_arts"] = deepcopy(children)
             build_status = "CHARACTER_SHEET_READY"
-        elif legacy_gm_ready:
-            build_status = "GM_READY"
         elif ledger:
             build_status = "ADVANCEMENT_READY"
         elif blueprint:
@@ -3822,7 +3786,6 @@ class CharacterSheetService:
                 or factory_workspace.get("status") == "FACTORY_COMMAND_1_TO_4_WORKSPACE_COMPLETE"
                 else "The Character Sheet is ready. The GM notes come next."
             ),
-            "GM_READY": "This older character is finished and ready for the GM.",
         }[build_status]
 
         if snapshot:
@@ -3846,7 +3809,7 @@ class CharacterSheetService:
                 "size": snap_identity.get("size"),
                 "key_ability": snap_identity.get("key_ability"),
             }
-            readiness = deepcopy(snapshot["readiness"])
+            readiness = {key: value for key, value in snapshot["readiness"].items() if key != "gm_screen"}
         else:
             final_display_name = locks.get("character.identity.final_display_name")
             final_concept = locks.get("character.identity.final_concept")
@@ -3885,7 +3848,6 @@ class CharacterSheetService:
             readiness = {
                 "advancement": "ADVANCEMENT_READY" if ledger else "NOT_ATTEMPTED",
                 "character_sheet": "NOT_ATTEMPTED",
-                "gm_screen": "GM_READY" if legacy_gm_ready else "NOT_ATTEMPTED",
                 "combat": "NOT_ATTEMPTED",
             }
 
@@ -3912,16 +3874,10 @@ class CharacterSheetService:
                 recorded_art_rows=recorded_art_rows,
                 insight_text_lookup=insight_text_lookup,
             )
-        source_consumer_verified = bool(portable_verified and portable_verified.get("status") == "GM_SCREEN_SOURCE_CONSUMER_VERIFIED")
-        gm_available = source_consumer_verified or legacy_gm_ready or (
-            projection_status.get("command5_status") == "COMMAND_5_GM_SCREEN_CANDIDATE_READY"
-            and projection_status.get("command6_status") == "SIMULATED_CONSUMER_PASS_REAL_GMSCREEN_ACCEPTANCE_REQUIRED"
-        )
-        if source_consumer_verified:
-            readiness["gm_screen"] = "GM_READY_SOURCE_VERIFIED"
+        gm_available = bool(portable_verified and portable_verified.get("status") != "STALE")
+        if gm_available:
             readiness["combat"] = "NOT_ATTEMPTED"
             status_copy = "The Character Sheet, the GM notes and the character file are ready."
-        if gm_available:
             gm_blockers = []
         elif not ledger:
             gm_blockers = [
@@ -3942,12 +3898,12 @@ class CharacterSheetService:
             elif factory_workspace.get("command5") == "GM_MODEL_CANDIDATE_READY":
                 gm_blockers = [
                     "GM tactical authoring is complete, and the Character/GM Command 5 candidate and schema-valid GM model candidate are complete.",
-                    "GM Screen consumer verification has not been attempted, so export remains unavailable.",
+                    "The character file is not registered yet, so it cannot be saved.",
                 ]
             elif factory_workspace.get("status") == "FACTORY_COMMAND_1_TO_4_WORKSPACE_COMPLETE":
                 gm_blockers = [
                     "GM tactical authoring and the Factory Command 1–4 input workspace are complete, but Command 5 and Command 6 have not been run.",
-                    "The final GM Screen model and consumer verification do not exist yet.",
+                    "The final GM model does not exist yet.",
                 ]
             else:
                 gm_blockers = [
@@ -4048,12 +4004,9 @@ class CharacterSheetService:
             "factory_workspace": factory_workspace,
             "gm_export": {
                 "available": gm_available,
-                "label": "Export Character ZIP for GM Screen",
+                "label": "Save character file",
                 "blockers": gm_blockers,
-                "readiness": "GM_READY_SOURCE_VERIFIED" if source_consumer_verified else ("GM_READY" if legacy_gm_ready else "NOT_ATTEMPTED"),
-                "source_consumer_verified": source_consumer_verified,
-                "native_or_interactive_acceptance": (portable_verified or {}).get("native_or_interactive_acceptance", "NOT_RUN") if source_consumer_verified else "NOT_RUN",
-                "combat": (portable_verified or {}).get("combat", "NOT_ATTEMPTED") if source_consumer_verified else "NOT_ATTEMPTED",
+                "combat": (portable_verified or {}).get("combat", "NOT_ATTEMPTED") if gm_available else "NOT_ATTEMPTED",
                 "next_step": (
                     None
                     if gm_available
@@ -4061,7 +4014,7 @@ class CharacterSheetService:
                     if factory_workspace.get("gm_authoring") == "PROVISIONAL_GM_GUIDANCE_ONLY"
                     else "Obtain owner ratification for the bound GM authoring artifact before the separately authorized Command 5 checkpoint."
                     if factory_workspace.get("gm_authoring") == "ACTUAL_GM_AUTHORING" and not factory_workspace.get("eligible_for_later_command5_checkpoint")
-                    else "Proceed to the separately authorized Command 6 consumer-verification and portable-package checkpoint."
+                    else "Proceed to the separately authorized Command 6 portable-package checkpoint."
                     if factory_workspace.get("command5") == "GM_MODEL_CANDIDATE_READY"
                     else "Proceed to the separately authorized Command 5 candidate checkpoint."
                     if factory_workspace.get("status") == "FACTORY_COMMAND_1_TO_4_WORKSPACE_COMPLETE"
@@ -4071,7 +4024,6 @@ class CharacterSheetService:
             "advanced_details": {
                 "projection_status": projection_status,
                 "legacy_eligible_for_command5": bool(projection_status.get("eligible_for_command5")),
-                "legacy_completed_gm_compatibility": legacy_gm_ready,
                 "portable_character_verification": portable_verified,
             },
         }

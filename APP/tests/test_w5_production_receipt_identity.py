@@ -39,17 +39,17 @@ def test_stable_production_authority_ignores_isolated_copy_paths():
     ) != CharacterProductionReleaseAdapter._stable(nested_manual)
 
 
-def test_structure_aware_release_identity_retains_mechanics_but_ignores_consumer_runtime_ids():
+def test_structure_aware_release_identity_retains_mechanics_but_ignores_package_runtime_ids():
     first = {
         "mechanics": {"path": "tianxia.aspect.air", "selected_id": "talent-a", "id": "mechanic-a"},
-        "consumer": {"package_identity": {"id": "pkg-a"}, "selected_id": "pkg-a", "status": "VERIFIED"},
+        "portable_audit": {"package_identity": {"id": "pkg-a"}, "status": "VERIFIED"},
     }
     second = {
         "mechanics": {"path": "tianxia.aspect.dark", "selected_id": "talent-a", "id": "mechanic-a"},
-        "consumer": {"package_identity": {"id": "pkg-b"}, "selected_id": "pkg-b", "status": "VERIFIED"},
+        "portable_audit": {"package_identity": {"id": "pkg-b"}, "status": "VERIFIED"},
     }
     assert CharacterProductionReleaseAdapter._stable(first) != CharacterProductionReleaseAdapter._stable(second)
-    assert CharacterProductionReleaseAdapter._stable(first)["consumer"] == CharacterProductionReleaseAdapter._stable(second)["consumer"]
+    assert CharacterProductionReleaseAdapter._stable(first)["portable_audit"] == CharacterProductionReleaseAdapter._stable(second)["portable_audit"]
 
 
 def test_completed_release_gate_rejects_different_installed_gm_artifact(tmp_path: Path, monkeypatch):
@@ -74,9 +74,8 @@ def test_completed_release_gate_rejects_different_installed_gm_artifact(tmp_path
         "command6": {"portable_character_zip": str(package)},
         "portable_zip_sha256": package_sha,
         "portable_audit": audit,
-        "consumer": {"status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"},
         "clean_import": {"first": {"status": "IMPORTED"}, "second": {"status": "ALREADY_INSTALLED_IDENTICAL"}},
-        "registration": {"status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED"},
+        "registration": {"package_sha256": package_sha},
         "completion_proof": {
             "schema": "TianxiaFoundry.CharacterProductionCompletionProof.v1",
             "package": {"path": str(package), "filename": package.name, "bytes": package.stat().st_size, "sha256": package_sha, "member_inventory": [], "checksum_manifest": {}, "crc_validation": {}},
@@ -92,7 +91,6 @@ def test_completed_release_gate_rejects_different_installed_gm_artifact(tmp_path
                 "source_conversion": {"valid": True},
                 "equalities": {"package_installed_bytes_equal": True},
             },
-            "consumer": {"status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED", "status_equal": True},
             "combat": {"schema_version": "TianxiaFoundry.CharacterProductionCombatEvidence.v1", "equality": True, "raw_evidence_hashes": {"producer": "p"}, "equalities": {"x": True}},
         },
     }

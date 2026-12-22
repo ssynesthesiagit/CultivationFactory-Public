@@ -76,7 +76,6 @@ class CombatantLibraryEntry(StrictModel):
     augment_ids: tuple[str, ...]
     resource_maxima: dict[str, int]
     resource_initialization_requirements: tuple[ResourceInitializationRequirement, ...]
-    gm_readiness: Literal["GM_SCREEN_SOURCE_CONSUMER_VERIFIED"]
     combat_runtime_readiness: Literal["COMBAT_RUNTIME_READY"]
     combat_ready_semantics: Literal[RUNTIME_READY_SEMANTICS]
     encounter_status: Literal["NOT_ATTEMPTED"]
@@ -339,7 +338,6 @@ class CombatantLibraryService:
         expected_readiness = {
             "advancement": "ADVANCEMENT_READY",
             "character_sheet": "CHARACTER_SHEET_READY",
-            "gm_screen": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
             "combat": "COMBAT_READY",
             "combat_runtime": "COMBAT_RUNTIME_READY",
             "combat_ready_semantics": RUNTIME_READY_SEMANTICS,
@@ -474,14 +472,12 @@ class CombatantLibraryService:
             augment_ids=tuple(sorted(actor.augment_ids)),
             resource_maxima={row.resource_id: row.maximum for row in actor.resources},
             resource_initialization_requirements=requirements,
-            gm_readiness="GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
             combat_runtime_readiness="COMBAT_RUNTIME_READY",
             combat_ready_semantics=RUNTIME_READY_SEMANTICS,
             encounter_status="NOT_ATTEMPTED",
             controller_status="NOT_ATTEMPTED",
             provenance={
                 "installed_pointer_schema": pointer.get("schema_version"),
-                "installed_pointer_status": pointer.get("status"),
                 "portable_package_audit": "PASS",
                 "exact_checksum_coverage": "PASS",
                 "source_identity_validation": "PASS",

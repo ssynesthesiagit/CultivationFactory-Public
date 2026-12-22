@@ -208,7 +208,7 @@ FORBIDDEN_PLANNER_FIELDS = {
     "character_sheet_identity", "gm_model_identity", "portable_character_identity",
     "combat_identity", "ability_scores", "resources", "actions", "reactions",
 }
-REQUIRED_SURFACES = ("projection", "character_sheet", "factory_authoring", "gm_model", "gm_consumer", "portable_character")
+REQUIRED_SURFACES = ("projection", "character_sheet", "factory_authoring", "gm_model", "portable_character")
 COMPILED_SURFACES = (*REQUIRED_SURFACES, "stage1", "stage2_validation", "stage2", "method_access", "constructed_arts", "combat")
 _SCHEMA_MISSING = object()
 _REPAIR_TARGET_UNSET = object()
@@ -808,7 +808,6 @@ _IDENTITY_SURFACE_ROOT_FIELDS = {
         "gm_model_path",
         "gm_view_model_path",
     }),
-    "gm_consumer": frozenset({"selected_id"}),
 }
 _IDENTITY_RECEIPT_CONTEXT_NAMES = frozenset({
     "receipt",
@@ -861,8 +860,6 @@ _IDENTITY_RECEIPT_TRANSIENT_PATH_FIELDS = frozenset({
     "gm_model_path",
     "gm_view_model_path",
     "seal_path",
-    "consumer_root",
-    "harness_package_path",
     "terminal_projection_path",
 })
 RESPONSE_BINDING_ERROR = "CG1_COMPLETE_RESPONSE_REQUEST_HASH_MISMATCH"
@@ -1209,7 +1206,7 @@ _COMPILE_TIMING_PHASE_ALLOWLIST = frozenset({
     "production_release.readiness",
     "production_release.factory_authoring",
     "production_release.command5",
-    "production_release.command6_consumer",
+    "production_release.command6",
     "production_release.audit_model_proofs",
     "production_release.clean_import_proof",
     "production_release.clean_import.producer_sheet_semantic_hash",
@@ -5396,7 +5393,6 @@ class CharacterCreationExecutionService:
         portable_characters: Any | None = None,
         factory_authoring: Any | None = None,
         projections: Any | None = None,
-        gm_consumer: Any | None = None,
         combat_readiness: Any | None = None,
         pipeline_factory: Callable[[Database], dict[str, Any]] | None = None,
         production_release: Any | None = None,
@@ -5413,7 +5409,6 @@ class CharacterCreationExecutionService:
         self.portable_characters = portable_characters
         self.factory_authoring = factory_authoring
         self.projections = projections
-        self.gm_consumer = gm_consumer
         self.combat_readiness = combat_readiness
         self.pipeline_factory = pipeline_factory
         self.production_release = production_release
@@ -19810,7 +19805,7 @@ class CharacterCreationExecutionService:
             # combat cross-surface proof.  A separate combat collaborator is
             # only required on the legacy/non-production pipeline.
             return ["stage1", "stage2", "projections", "character_sheets", "factory_authoring"]
-        required = ["stage1", "stage2", "projections", "character_sheets", "factory_authoring", "gm_exports", "gm_consumer", "portable_characters"]
+        required = ["stage1", "stage2", "projections", "character_sheets", "factory_authoring", "gm_exports", "portable_characters"]
         if combat_requested:
             required.append("combat_readiness")
         return required
@@ -19950,7 +19945,7 @@ class CharacterCreationExecutionService:
             "stage1": Stage1ClipboardService(scratch_db), "stage2": Stage2AdvancementService(scratch_db),
             "projections": ProjectionService(scratch_db), "character_sheets": CharacterSheetService(scratch_db),
             "factory_authoring": FactoryAuthoringWorkspaceService(scratch_db), "gm_exports": GMCharacterExportService(scratch_db),
-            "portable_characters": PortableCharacterPackageService(scratch_db), "gm_consumer": self.gm_consumer,
+            "portable_characters": PortableCharacterPackageService(scratch_db),
             "combat_readiness": self.combat_readiness, "production_release": CharacterProductionReleaseAdapter(scratch_db),
         }
 
@@ -20183,9 +20178,6 @@ class CharacterCreationExecutionService:
                 "gm_model_path",
                 "gm_view_model_path",
                 "seal_run",
-                "harness_run",
-                "consumer_root",
-                "harness_package_path",
             }
             semantic_context_keys = {
                 "identity",
@@ -20238,8 +20230,6 @@ class CharacterCreationExecutionService:
                 if root_context and key_folded in _IDENTITY_SURFACE_ROOT_FIELDS.get(str(_surface or "").casefold(), ()):
                     continue
                 if key_folded == "id" and "package_identity" in context_keys:
-                    continue
-                if key_folded == "selected_id" and ({"consumer", "consumer_report"} & context_keys):
                     continue
                 if key_folded in {"created_at", "updated_at", "verified_at"} and root_context:
                     continue
@@ -20871,13 +20861,11 @@ class CharacterCreationExecutionService:
                 finish_timing("production_release", phase_started)
                 authoring=release["factory_authoring"]
                 gm=release["command5"]
-                gm_result=release["consumer"]
                 portable={"package_sha256": release["portable_audit"].get("sha256"), "audit": release["portable_audit"], "clean_import": release["clean_import"], "release_identity": release["production_artifact_identity"]}
                 stable_release=services["production_release"]._stable(release)
             else:
                 authoring=self._invoke(services["factory_authoring"],("build",),run["project_id"])
                 gm=self._invoke(services["gm_exports"],("export",),run["project_id"])
-                gm_result=self._invoke(services["gm_consumer"],("verify","consume","import_package"),gm)
                 portable=self._invoke(services["portable_characters"],("build_for_project","build_verified","export","verified_status"),run["project_id"])
             combat=None
             if bool((compile_plan.get("output_profile") or {}).get("combat_ready")):
@@ -20888,14 +20876,13 @@ class CharacterCreationExecutionService:
                     combat=self._invoke(services["combat_readiness"],("compile","build","verify"),run["project_id"])
                 finish_timing("optional_combat", phase_started)
             phase_started = time.perf_counter()
-            artifacts={"stage1":stage1_commit,"stage2_validation":stage2_validation,"stage2":stage2_commit,"method_access":method_access_receipt,"constructed_arts":constructed_arts_receipt,"projection":projection,"character_sheet":sheet,"factory_authoring":authoring,"gm_model":gm,"gm_consumer":gm_result,"portable_character":portable,"combat":combat}
+            artifacts={"stage1":stage1_commit,"stage2_validation":stage2_validation,"stage2":stage2_commit,"method_access":method_access_receipt,"constructed_arts":constructed_arts_receipt,"projection":projection,"character_sheet":sheet,"factory_authoring":authoring,"gm_model":gm,"portable_character":portable,"combat":combat}
             identity_artifacts=artifacts
             if services.get("production_release") is not None:
                 identity_artifacts={
                     **artifacts,
                     "factory_authoring":stable_release["factory_authoring"],
                     "gm_model":stable_release["command5"],
-                    "gm_consumer":stable_release["consumer"],
                     "portable_character":{
                         "package_sha256":stable_release["portable_audit"].get("sha256"),
                         "audit":stable_release["portable_audit"],
@@ -33311,7 +33298,7 @@ class CharacterCreationExecutionService:
         return self._record_provider_timing(first_result)
 
     def _live_pipeline(self) -> dict[str,Any]:
-        return {"stage1":self.stage1,"stage2":self.stage2,"projections":self.projections,"character_sheets":self.character_sheets,"factory_authoring":self.factory_authoring,"gm_exports":self.gm_exports,"gm_consumer":self.gm_consumer,"portable_characters":self.portable_characters,"combat_readiness":self.combat_readiness,"production_release":getattr(self,"production_release",None)}
+        return {"stage1":self.stage1,"stage2":self.stage2,"projections":self.projections,"character_sheets":self.character_sheets,"factory_authoring":self.factory_authoring,"gm_exports":self.gm_exports,"portable_characters":self.portable_characters,"combat_readiness":self.combat_readiness,"production_release":getattr(self,"production_release",None)}
 
     def _issue_initial_catalog_provenance(
         self,
@@ -33702,8 +33689,6 @@ class CharacterCreationExecutionService:
             outputs["factory_authoring"]=release["factory_authoring"]
             outputs["gm_model"]=release["command5"]
             if fail_after=="gm_export": raise RuntimeError("forced failure after gm_export")
-            outputs["gm_consumer"]=release["consumer"]
-            if fail_after=="gm_consumer": raise RuntimeError("forced failure after gm_consumer")
             outputs["portable_character"]={"package_sha256":release["portable_audit"].get("sha256"),"audit":release["portable_audit"],"clean_import":release["clean_import"],"registration":release["registration"],"gm_export":release["gm_export"],"release_identity":release["production_artifact_identity"]}
             outputs["_production_release"]=release
         else:
@@ -33711,8 +33696,6 @@ class CharacterCreationExecutionService:
             if fail_after=="factory_authoring": raise RuntimeError("forced failure after factory authoring")
             outputs["gm_model"]=self._invoke(svc["gm_exports"],("export",),run["project_id"])
             if fail_after=="gm_export": raise RuntimeError("forced failure after gm_export")
-            outputs["gm_consumer"]=self._invoke(svc["gm_consumer"],("verify","consume","import_package"),outputs["gm_model"])
-            if fail_after=="gm_consumer": raise RuntimeError("forced failure after gm_consumer")
             outputs["portable_character"]=self._invoke(svc["portable_characters"],("build_for_project","build_verified","export","verified_status"),run["project_id"])
         if fail_after in {"portable","portable_registration"}: raise RuntimeError("forced failure after portable")
         if bool((execute_plan.get("output_profile") or {}).get("combat_ready")):
@@ -33753,7 +33736,6 @@ class CharacterCreationExecutionService:
         clean_import = release.get("clean_import") or {}
         first = clean_import.get("first") or {}
         second = clean_import.get("second") or {}
-        consumer = release.get("consumer") or {}
         failures: dict[str, Any] = {}
         if proof.get("schema") != "TianxiaFoundry.CharacterProductionCompletionProof.v1":
             failures["completion_proof_schema"] = proof.get("schema")
@@ -33804,8 +33786,6 @@ class CharacterCreationExecutionService:
                     }
         if audit.get("valid") is not True:
             failures["audit"] = {"valid": audit.get("valid"), "audit": audit}
-        if consumer.get("status") != "GM_SCREEN_SOURCE_CONSUMER_VERIFIED":
-            failures["consumer"] = {"status": consumer.get("status")}
         if first.get("status") != "IMPORTED" or second.get("status") != "ALREADY_INSTALLED_IDENTICAL":
             failures["clean_import"] = {"first": first, "second": second}
         clean_proof = proof.get("clean_import") or {}
@@ -33846,9 +33826,6 @@ class CharacterCreationExecutionService:
             or not all(value is True for value in gm_equalities.values())
         ):
             failures["gm_semantics"] = gm_proof
-        consumer_proof = proof.get("consumer") or {}
-        if consumer_proof.get("status") != consumer.get("status") or consumer_proof.get("status_equal") is not True:
-            failures["consumer_proof"] = consumer_proof
         combat_proof = proof.get("combat") or {}
         raw_combat_hashes = combat_proof.get("raw_evidence_hashes") or {}
         raw_combat_sections = {
@@ -33997,7 +33974,7 @@ class CharacterCreationExecutionService:
         ):
             failures["combat_proof"] = combat_proof
         registration = release.get("registration")
-        if not isinstance(registration, dict) or registration.get("status") != "GM_SCREEN_SOURCE_CONSUMER_VERIFIED":
+        if not isinstance(registration, dict) or registration.get("package_sha256") != release.get("portable_zip_sha256"):
             failures["registration"] = registration
         if failures:
             raise FoundryError(
@@ -34319,7 +34296,6 @@ class CharacterCreationExecutionService:
                         **outputs,
                         "factory_authoring": stable_release["factory_authoring"],
                         "gm_model": stable_release["command5"],
-                        "gm_consumer": stable_release["consumer"],
                         "portable_character": {
                             "package_sha256": stable_release["portable_audit"].get("sha256"),
                             "audit": stable_release["portable_audit"],

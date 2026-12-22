@@ -179,7 +179,7 @@ def test_insight_menu_ranks_concept_fit_without_opening_an_ineligible_row():
 
 
 @pytest.mark.skipif(os.environ.get("SOL186_PORTABLE_E2E") != "1",
-                    reason="Lead must run portable finalization/browser consumers outside the sandbox")
+                    reason="Lead must run portable finalization outside the sandbox")
 @pytest.mark.parametrize("cl, expected", [(1, 0), (5, 1), (10, 2), (17, 4)])
 @pytest.mark.parametrize("route", ["quick", "guided"])
 def test_finalized_portable_sheet_has_eligible_insights(tmp_path, monkeypatch, cl, expected, route):
@@ -187,7 +187,6 @@ def test_finalized_portable_sheet_has_eligible_insights(tmp_path, monkeypatch, c
     from app.core import Settings
     from product_bootstrap.service import ProductBootstrapService
 
-    monkeypatch.setenv("TIANXIA_BROWSER_EXECUTABLE", "/usr/bin/chromium")
     settings = Settings.from_env(Path(__file__).resolve().parents[1], tmp_path / "userdata")
     ProductBootstrapService(settings).run()
     app = create_app(settings)

@@ -4314,10 +4314,10 @@ def test_local_correction_attempt_is_accepted_by_attempt_history_schema(fresh_db
         conn.execute(
             """INSERT INTO projects(
                 project_id,working_name,status,revision,created_at,updated_at,
-                target_factory_version,target_candidate_schema_version,target_gm_screen_version,
+                target_factory_version,target_candidate_schema_version,
                 catalog_build_hash,quality_target,project_json,compatibility_projection_status,
                 compile_status,consumer_verification_status
-            ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (
                 project_id,
                 "Local correction history",
@@ -4325,7 +4325,6 @@ def test_local_correction_attempt_is_accepted_by_attempt_history_schema(fresh_db
                 0,
                 "now",
                 "now",
-                "x",
                 "x",
                 "x",
                 None,

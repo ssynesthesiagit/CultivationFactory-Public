@@ -257,7 +257,7 @@ def run_finalize_chain(
     exported = _phase(
         receipt,
         "gm_export",
-        lambda: gm_exports.export(project_id, filename=f"ASTRA_{project_id}_GM_Screen.zip"),
+        lambda: gm_exports.export(project_id, filename=f"ASTRA_{project_id}.zip"),
         persist,
         redactions=redactions,
     )

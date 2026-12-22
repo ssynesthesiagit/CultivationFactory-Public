@@ -14,10 +14,7 @@ TYPED_AUTHORITY_SOURCE = Path("catalog/typed_authority/C1A_Canonical_Typed_Autho
 TYPED_AUTHORITY_RUNTIME = Path("Runtime/catalog/typed_authority/C1A_Canonical_Typed_Authority_Pack_v1.json")
 ASPECT_TALENT_UI_SOURCE = Path("static/aspect_talent_logic.js")
 ASPECT_TALENT_UI_RUNTIME = Path("Runtime/static/aspect_talent_logic.js")
-GM_SCREEN_SOURCE = Path("gm_screen/HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip")
-GM_SCREEN_RUNTIME = Path("Runtime/gm_screen/HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip")
 CATALOG_SPEC_MAPPING = '(str(ROOT / "catalog_authority" / "cat3" / "generated"), "catalog_authority/cat3/generated")'
-GM_SCREEN_SPEC_MAPPING = '(str(ROOT / "gm_screen"), "gm_screen")'
 
 
 def digest(path: Path) -> str:
@@ -56,7 +53,6 @@ def main() -> None:
         str(CATALOG_AUTHORITY_SOURCE),
         str(TYPED_AUTHORITY_SOURCE),
         str(ASPECT_TALENT_UI_SOURCE),
-        str(GM_SCREEN_SOURCE),
         "static/index.html",
         "static/app.js",
         "static/combat_visuals/manifest.json",
@@ -138,11 +134,8 @@ def main() -> None:
             portable / "Runtime" / "projector" / "contracts" / "C2AR1_Stage2_v3_Projection_Contract.json",
             portable / "Runtime" / "authority" / "Tianxia_Core_Character_Baseline_Authority_Pack_R1.json",
             portable / "Runtime" / "R6_6_9_2_C3B_STATUS.json",
-            portable / "Runtime" / "gm_export" / "exact_consumer_harness.py",
-            portable / "Runtime" / "app" / "authorities.py",
             portable / "Runtime" / "app" / "core.py",
             portable / ASPECT_TALENT_UI_RUNTIME,
-            portable / GM_SCREEN_RUNTIME,
             portable / "Runtime" / "static" / "combat_visuals" / "manifest.json",
             portable / "Runtime" / "combat_gate1" / "generated" / "Battlefield.json",
             portable / "Runtime" / "combat_gate1" / "generated" / "Encounter.json",
@@ -166,11 +159,6 @@ def main() -> None:
         source_ui_logic = root / ASPECT_TALENT_UI_SOURCE
         if digest(packaged_ui_logic) != digest(source_ui_logic):
             fail("packaged Aspect/Talent UI logic identity differs from the sealed source")
-
-        packaged_gm_screen = portable / GM_SCREEN_RUNTIME
-        source_gm_screen = root / GM_SCREEN_SOURCE
-        if digest(packaged_gm_screen) != digest(source_gm_screen):
-            fail("packaged GM Screen authority identity differs from the sealed source")
 
         names = {path.name.casefold() for path in portable.rglob("*") if path.is_file()}
         required_webview_files = {

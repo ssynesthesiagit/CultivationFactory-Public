@@ -2346,7 +2346,6 @@ def test_production_release_hands_off_the_single_factory_build_once(tmp_path: Pa
 
     release = object.__new__(production_release.CharacterProductionReleaseAdapter)
     release.db = object()
-    release.gm_export = SimpleNamespace(_gm_screen_root=lambda: tmp_path / "gm")
     release.readiness = lambda: {"ready": True, "factory": {"factory_root": str(tmp_path / "factory")}}
     monkeypatch.setattr(production_release, "FactoryAuthoringWorkspaceService", _Factory)
     monkeypatch.setattr(production_release, "CharacterGMCommand5Profile", _Profile)

@@ -25,9 +25,7 @@ export TIANXIA_FOUNDRY_SECURITY_DIR="${SECURITY_ROOT}"
 
 # Scratch compiles and the clean-import proof stage a copy of the data root
 # under TMPDIR.  The default /tmp is a RAM-backed tmpfs whose pages are
-# charged to this service's memory cgroup, so keep scratch on disk.  The path
-# must stay short: the GM Screen consumer's Chromium creates a Unix socket
-# under TMPDIR and Linux limits socket paths to 107 bytes.
+# charged to this service's memory cgroup, so keep scratch on disk.
 SCRATCH_ROOT="${TIANXIA_SCRATCH_TMPDIR:-/var/tmp/cf}"
 mkdir -p -- "${SCRATCH_ROOT}"
 chmod 700 -- "${SCRATCH_ROOT}"
@@ -36,15 +34,6 @@ export TMPDIR="${SCRATCH_ROOT}"
 # Fill the Character Sheets / character library list caches in the background at
 # startup (APP/app/api.py), so the first visit after a restart is not a long wait.
 export TIANXIA_WARM_LIST_CACHES="${TIANXIA_WARM_LIST_CACHES:-1}"
-
-if [[ -z "${TIANXIA_BROWSER_EXECUTABLE:-}" ]]; then
-  for browser in chromium google-chrome-stable google-chrome chrome; do
-    if command -v "${browser}" >/dev/null 2>&1; then
-      export TIANXIA_BROWSER_EXECUTABLE="$(command -v "${browser}")"
-      break
-    fi
-  done
-fi
 
 has_port=false
 has_data_root=false

@@ -38,13 +38,7 @@ def test_current_delegated_response_completes_provider_free_pipeline(tmp_path, m
     assert finalized["dry_run"]["deterministic"] is True
     assert finalized["dry_run"]["independent_compilations"] == 2
     assert finalized["package_members"]["checks"]["accepted_insights_survive_export"] is True
-    assert finalized["import_reimport"]["first_status"] in {
-        "IMPORTED",
-        "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
-    }
-    assert finalized["import_reimport"]["second_status"] in {
-        "ALREADY_INSTALLED_IDENTICAL",
-        "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
-    }
+    assert finalized["import_reimport"]["first_status"] == "IMPORTED"
+    assert finalized["import_reimport"]["second_status"] == "ALREADY_INSTALLED_IDENTICAL"
     assert finalized["import_reimport"]["character_sheet_semantic_equal"] is True
     assert finalized["import_reimport"]["gm_model_semantic_equal"] is True
