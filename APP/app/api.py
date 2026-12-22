@@ -3643,10 +3643,11 @@ def create_app(
     def combat_factory_arenas() -> list[dict[str, Any]]:
         from combat.tabletop import arena_picker_name, arena_picker_order
 
-        arenas = combat.factory_arenas()
-        return [{"arena_id": key, "display_name": arena_picker_name(arenas[key]),
-                 "description": arenas[key].get("description", "")}
-                for key in sorted(arenas, key=lambda key: arena_picker_order(arenas[key]))]
+        # The picker needs names, not battlefields: read the map list, convert nothing.
+        arenas = [{**arena, "arena_id": key} for key, arena in combat.rule_arenas().items()] + combat.tabletop_maps.list()
+        return [{"arena_id": arena["arena_id"], "display_name": arena_picker_name(arena),
+                 "description": arena.get("description", "")}
+                for arena in sorted(arenas, key=arena_picker_order)]
 
     @app.post("/api/combat/factory-matches")
     def combat_factory_match_create(body: CombatFactoryMatchRequest) -> dict[str, Any]:
@@ -5409,7 +5410,7 @@ def create_app(
         builtin = [row for row in maps if row["builtin"]]
         builtin += [{"map_id": None, "arena_id": arena_id, "display_name": arena_picker_name(arena),
                     "width_squares": arena["width_squares"], "height_squares": arena["height_squares"], "builtin": True}
-                   for arena_id, arena in combat.factory_arenas().items() if not arena_id.startswith("battlefield:map.")]
+                   for arena_id, arena in combat.rule_arenas().items()]
         return {"maps": [row for row in maps if not row["builtin"]], "builtin": builtin,
                 "default_arena_id": DEFAULT_FACTORY_ARENA, "object_defaults": editor_defaults()}
 
@@ -5430,7 +5431,7 @@ def create_app(
 
         if arena_id.startswith(MAP_PREFIX):
             return _tabletop(lambda: _checked_map(combat.tabletop_maps.get(arena_id[len(MAP_PREFIX):])))
-        arena = combat.factory_arenas().get(arena_id)
+        arena = combat.factory_arena(arena_id)
         if arena is None:
             raise FoundryError("MAP_NOT_FOUND", "Unknown arena.", status_code=404)
         return battlefield_as_map(arena)

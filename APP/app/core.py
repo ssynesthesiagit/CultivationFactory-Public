@@ -144,8 +144,11 @@ def utcnow() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+_CANONICAL_ENCODER = json.JSONEncoder(ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
 def canonical_json(value: Any) -> str:
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return _CANONICAL_ENCODER.encode(value)
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -614,70 +617,28 @@ class Database:
             script_hash = sha256_text(script)
             statements = self._split_sql_script(script)
             with self.connection() as conn:
-                self._ensure_migration_journal(conn)
                 applied = conn.execute("SELECT 1 FROM schema_migrations WHERE version=?", (path.name,)).fetchone()
                 journal = conn.execute("SELECT * FROM schema_migration_journal WHERE version=?", (path.name,)).fetchone()
-                if applied:
-                    # A crash after the atomic marker transaction may leave an old
-                    # journal view only on filesystems/backups restored at different
-                    # WAL boundaries.  Reconcile only when the complete script identity
-                    # and every statement boundary are already durable.
-                    if journal is not None:
-                        if journal["script_sha256"] != script_hash or int(journal["statement_count"]) != len(statements):
-                            raise FoundryError("MIGRATION_SCRIPT_CHANGED", "An applied migration marker disagrees with its durable journal.", details={"version": path.name}, status_code=500)
-                        if int(journal["next_statement_index"]) != len(statements):
-                            raise FoundryError("MIGRATION_MARKER_PREMATURE", "A migration is marked applied before every journaled statement boundary.", details={"version": path.name}, status_code=500)
-                        if journal["status"] != "applied":
-                            conn.execute(
-                                "UPDATE schema_migration_journal SET status='applied',updated_at=?,error_json=NULL WHERE version=?",
-                                (utcnow(), path.name),
-                            )
-                    continue
-                if journal and (journal["script_sha256"] != script_hash or int(journal["statement_count"]) != len(statements)):
-                    raise FoundryError("MIGRATION_SCRIPT_CHANGED", "A migration changed after an interrupted application.", details={"version": path.name}, status_code=500)
-                if journal is None:
-                    if has_applied_migrations and pre_migration_backup is None:
-                        pre_migration_backup = self.settings.backups_dir / f"pre_migration_{path.stem}_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.sqlite3"
-                        if self.settings.db_path.exists() and self.settings.db_path.stat().st_size:
-                            with closing(sqlite3.connect(self.settings.db_path)) as src, closing(sqlite3.connect(pre_migration_backup)) as dst:
-                                src.backup(dst)
-                    now = utcnow()
-                    conn.execute(
-                        "INSERT INTO schema_migration_journal(version,script_sha256,status,next_statement_index,statement_count,backup_path,started_at,updated_at,error_json) VALUES(?,?,?,?,?,?,?,?,NULL)",
-                        (path.name, script_hash, "in_progress", 0, len(statements), stored_data_path(pre_migration_backup, self.settings.data_dir) if pre_migration_backup is not None and pre_migration_backup.exists() else None, now, now),
-                    )
-                    next_index = 0
-                else:
-                    next_index = int(journal["next_statement_index"])
-            for index in range(next_index, len(statements)):
-                statement = statements[index]
-                try:
-                    with self.transaction() as conn:
-                        self._ensure_migration_journal(conn)
-                        journal = conn.execute("SELECT * FROM schema_migration_journal WHERE version=?", (path.name,)).fetchone()
-                        if not journal or int(journal["next_statement_index"]) != index:
-                            raise FoundryError("MIGRATION_JOURNAL_DIVERGED", "The migration journal does not match the next DDL boundary.", details={"version": path.name, "expected_index": index}, status_code=500)
-                        skipped = self._verify_or_skip_existing_column(conn, statement)
-                        if not skipped:
-                            conn.execute(statement)
-                        conn.execute(
-                            "UPDATE schema_migration_journal SET next_statement_index=?,updated_at=?,status='in_progress',error_json=NULL WHERE version=?",
-                            (index + 1, utcnow(), path.name),
-                        )
-                except Exception as exc:
-                    with self.connection() as conn:
-                        self._ensure_migration_journal(conn)
-                        conn.execute(
-                            "UPDATE schema_migration_journal SET status='failed',updated_at=?,error_json=? WHERE version=?",
-                            (utcnow(), canonical_json({"type": type(exc).__name__, "message": str(exc), "statement_index": index}), path.name),
-                        )
-                    raise
+            if applied:
+                if journal is not None and (journal["script_sha256"] != script_hash or int(journal["statement_count"]) != len(statements)):
+                    raise FoundryError("MIGRATION_SCRIPT_CHANGED", "An applied migration marker disagrees with its durable journal.", details={"version": path.name}, status_code=500)
+                continue
+            if has_applied_migrations and pre_migration_backup is None:
+                pre_migration_backup = self.settings.backups_dir / f"pre_migration_{path.stem}_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.sqlite3"
+                with closing(sqlite3.connect(self.settings.db_path)) as src, closing(sqlite3.connect(pre_migration_backup)) as dst:
+                    src.backup(dst)
+            started = utcnow()
+            # One transaction per file: a migration is applied whole or not at all.
             with self.transaction() as conn:
-                journal = conn.execute("SELECT * FROM schema_migration_journal WHERE version=?", (path.name,)).fetchone()
-                if not journal or int(journal["next_statement_index"]) != len(statements):
-                    raise FoundryError("MIGRATION_JOURNAL_INCOMPLETE", "A migration cannot be marked applied before every DDL boundary is durable.", details={"version": path.name}, status_code=500)
-                conn.execute("INSERT INTO schema_migrations(version,applied_at) VALUES(?,?)", (path.name, utcnow()))
-                conn.execute("UPDATE schema_migration_journal SET status='applied',updated_at=?,error_json=NULL WHERE version=?", (utcnow(), path.name))
+                for statement in statements:
+                    if not self._verify_or_skip_existing_column(conn, statement):
+                        conn.execute(statement)
+                now = utcnow()
+                conn.execute("INSERT INTO schema_migrations(version,applied_at) VALUES(?,?)", (path.name, now))
+                conn.execute(
+                    "INSERT OR REPLACE INTO schema_migration_journal(version,script_sha256,status,next_statement_index,statement_count,backup_path,started_at,updated_at,error_json) VALUES(?,?,'applied',?,?,?,?,?,NULL)",
+                    (path.name, script_hash, len(statements), len(statements), stored_data_path(pre_migration_backup, self.settings.data_dir) if pre_migration_backup is not None else None, started, now),
+                )
         from migration.service import reconcile_database
         reconcile_database(self)
 

@@ -44,6 +44,7 @@ from typing import Any, Sequence
 
 from .zones import notice, note
 from .speed_contributions import effective_speed
+from .gate2_runtime_models import CandidateKind
 
 MOUNTED = "condition:typed.mounted"  # on the rider; source_actor_id is the mount
 CARRYING = "condition:typed.carrying"  # on the mount; source_actor_id is the rider
@@ -530,7 +531,6 @@ DASH_ID, DISENGAGE_ID = "system:combat.dash", "system:combat.disengage"
 
 
 def offered(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    from .gate2_runtime_models import CandidateKind
 
     mount = mount_of(engine, actor)
     if candidate.kind == CandidateKind.MOVE:

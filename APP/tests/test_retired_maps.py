@@ -116,7 +116,7 @@ def test_rule_retirement_is_general_metadata_and_never_sealed(tmp_path):
     source = tmp_path / "source"
     rules = source / "combat/rules/arenas"
     rules.mkdir(parents=True)
-    document = CombatService(ROOT, tmp_path).factory_arenas(include_retired=True)[CLASSIC[0]]
+    document = CombatService(ROOT, tmp_path).factory_arena(CLASSIC[0], include_retired=True)
     for name, flag in (("old", True), ("new", False)):
         (rules / f"{name}.json").write_text(json.dumps({**document, "stable_id": "battlefield:" + name, "retired": flag}))
     service = CombatService(ROOT, tmp_path / "data")

@@ -47,7 +47,7 @@ def _setup_unseen_ally_search_state(tmp_path, monkeypatch):
     )
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
-    arena = combat.factory_arenas(include_retired=True)["battlefield:map.builtin-realm-maple-shrine"]
+    arena = combat.factory_arena("battlefield:map.builtin-realm-maple-shrine", include_retired=True)
     # Maple Shrine is 48x36 (centre (24, 18)) with a sight-blocking 5-ft lantern at (25, 18).
     # Placing AI_ACTOR at (26, 18), ALLY_ACTOR at (24, 18) and HUMAN_ACTOR at (23, 18) hides
     # both the ally and opponent behind the lantern from AI_ACTOR's personal senses.

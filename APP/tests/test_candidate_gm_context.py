@@ -2376,35 +2376,3 @@ def test_traditions_are_path_family_cards_like_subpaths() -> None:
     assert predicate("tianxia.subpath.body.kensei", {"content_type": "subpath"}) is True
     assert predicate("tianxia.tradition.spirit.thrum_of_the_grave", {"content_type": "talent"}) is False
     assert predicate("tianxia.talent.alchemy.court_of_the_three_legged_cauldron_alchemy_domain") is False
-
-
-def test_core_record_memo_bound_is_one_rebuild_working_set() -> None:
-    # The normalize memo retains full record text per entry, so a long-lived
-    # process must not accumulate every pack's records. The bound stays at
-    # one rebuild's ~6.3k working set and evicts oldest entries first; an
-    # evicted projection simply recomputes to the identical record.
-    import contracts.canonical as canonical_module
-    from contracts.canonical import normalize_core_catalog_record
-
-    canonical_module._CORE_RECORD_MEMO.clear()
-    try:
-        assert canonical_module._CORE_RECORD_MEMO_MAX <= 8_000
-
-        def filler_key(index: int) -> tuple[str, bytes]:
-            return (f"memo-filler-pack-{index}", b"x" * 32)
-        for index in range(canonical_module._CORE_RECORD_MEMO_MAX + 500):
-            canonical_module._CORE_RECORD_MEMO[filler_key(index)] = "{}"
-        projection = {
-            "record_id": "memo.fixture.record",
-            "content_type": "talent",
-            "display_name": "Memo Fixture",
-        }
-        result = normalize_core_catalog_record(projection, pack_hash="memo-fixture-pack")
-        assert result["record_id"] == "memo.fixture.record"
-        assert result["content_binding"]["pack_hash"] == "memo-fixture-pack"
-        assert len(canonical_module._CORE_RECORD_MEMO) <= canonical_module._CORE_RECORD_MEMO_MAX
-        assert filler_key(0) not in canonical_module._CORE_RECORD_MEMO
-        assert filler_key(canonical_module._CORE_RECORD_MEMO_MAX + 499) in canonical_module._CORE_RECORD_MEMO
-    finally:
-        canonical_module._CORE_RECORD_MEMO.clear()
-

@@ -87,7 +87,7 @@ def _table_match(tmp_path, bundle):
     mid = combat._finish_factory_match(
         [bundle, foe_bundle()], [ME, FOE], {ME: "team:a", FOE: "team:b"},
         {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ME], [FOE],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ME], [FOE],
         control_modes={ME: "MANUAL", FOE: "MANUAL"}, match_seed="EQUIPMENT-PERSISTENCE",
         display_name="Equipment regression", maximum_rounds=20)["match_id"]
     table = TabletopService(combat, tmp_path)

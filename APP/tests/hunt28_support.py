@@ -74,7 +74,7 @@ def fixture(tmp_path, talents, *, cp=30, borrowed=False, foe_kit=False, legacy_p
     mid = combat._finish_factory_match(
         bundles, [OWNER, ALLY, FOE], {OWNER: 'team:factory', ALLY: 'team:factory', FOE: 'team:opponents'},
         {OWNER: {'x': 3, 'y': 6}, ALLY: {'x': 3, 'y': 7}, FOE: {'x': 4, 'y': 6}},
-        combat.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena'], [OWNER, ALLY], [FOE],
+        combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True), [OWNER, ALLY], [FOE],
         control_modes={a: 'MANUAL' for a in (OWNER, ALLY, FOE)}, match_seed='hunt28',
         display_name='Hunt 28 regression', maximum_rounds=10)['match_id']
     table = TabletopService(combat, tmp_path)

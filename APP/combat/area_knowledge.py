@@ -8,6 +8,7 @@ from copy import copy
 import json
 from pathlib import Path
 import re
+from .read_queries import invariant_memo
 
 STAMP = 'area_knowledge_policy'
 ORIGIN_AUTHORITY = 'area_origin_permissions'
@@ -39,7 +40,6 @@ def _binding(engine, name, reader):
     ordinary reader runs every time. Retain the list to prevent identity reuse.
     Errors never cache, and cached permission dictionaries stay private here.
     """
-    from .read_queries import invariant_memo
     events = engine.events
     return invariant_memo(engine, ('area_binding', name, id(events), len(events)),
                           lambda: (events, reader(events)))[1]

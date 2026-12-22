@@ -20,7 +20,7 @@ def fight(tmp_path, *, distance=10, spare=False, weapon=QIANG):
     foe = sheet([], name="Target")
     foe["ability_scores_and_statistics"]["initiative"] = {"bonus": -100}
     combat = CombatService(ROOT, tmp_path)
-    arena = combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"]
+    arena = combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True)
     mid = combat._finish_factory_match(
         [compile_character(player, actor_id=ME), compile_character(foe, actor_id=FOE)],
         [ME, FOE], {ME: "team:factory", FOE: "team:opponents"},

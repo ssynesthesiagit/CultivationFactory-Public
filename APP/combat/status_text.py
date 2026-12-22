@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .condition_text import all_conditions, mechanics
+from .condition_text import condition_table, mechanics
 from .display_text import printed_headers
 from .display_text import one_paragraph, plain as _plain, source_plain as _source_plain
 from . import hover_text
@@ -491,7 +491,7 @@ def explain_presentation(presentation: dict[str, Any], engine: Any, actors: dict
     """Enrich copies of projected rows, matching repeated instances in order."""
     from .life_state import is_deceased
 
-    table = all_conditions()
+    table = condition_table()
     for actor_row in presentation.get("actors") or []:
         actor = engine.state.actors.get(actor_row.get("entity_id"))
         if actor is None:

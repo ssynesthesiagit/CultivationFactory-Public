@@ -7,6 +7,8 @@ and separate granted movement are never refunded by removing a condition.
 from typing import Any
 
 from .canonical import canonical_sha256
+from .hook_queries import actor_action
+from .read_queries import invariant_memo
 
 WITHHELD = 'movement_withheld_ft'
 FLAG = "movement_safety_blocked"
@@ -49,8 +51,6 @@ def movement_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bo
         return None
     # Speed has no destination/path dependency. Keep projected actors/origins
     # separate and reuse only inside the unchanged, pure candidate pass.
-    from .read_queries import invariant_memo
-    from .hook_queries import actor_action
     actor_key = actor_action(engine, actor, None, None)
     if invariant_memo(engine, ('movement_safety_speed', actor_key),
                       lambda: engine._effective_speed(actor)) <= 0:

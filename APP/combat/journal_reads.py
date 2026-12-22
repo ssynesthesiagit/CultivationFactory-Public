@@ -2,10 +2,10 @@
 
 All lines are validated on first read or any prefix edit. Only complete,
 previously validated prefixes are reused on append; no journal validation,
-commit, or replay path uses this presentation cache. Returned rows are copied.
+commit, or replay path uses this presentation cache. Returned rows are shared:
+readers do not change them.
 """
 from collections import OrderedDict, deque
-from copy import deepcopy
 import json
 from pathlib import Path
 from sys import getsizeof
@@ -49,4 +49,4 @@ def read_tail(path: Path, limit: int = 12):
                 _CACHE.popitem(last=False)
         else:
             _CACHE.pop(key, None)
-        return deepcopy(list(rows))
+        return list(rows)

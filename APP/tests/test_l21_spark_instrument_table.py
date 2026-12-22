@@ -47,7 +47,7 @@ def _fixture(tmp_path):
     table = TabletopService(combat, tmp_path)
     mid = combat._finish_factory_match(
         bundles, ids, {aid: "team:b" if aid in (LISTENER, TARGET) else "team:a" for aid in ids},
-        {aid: positions[aid] for aid in ids}, combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"],
+        {aid: positions[aid] for aid in ids}, combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True),
         ids, [], control_modes={aid: "MANUAL" for aid in ids}, match_seed="SOL21-SPARK",
         display_name="Spark table regression", maximum_rounds=10)["match_id"]
     for aid in reversed(HIDERS[:1]):

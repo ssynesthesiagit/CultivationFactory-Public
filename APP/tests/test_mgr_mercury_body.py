@@ -49,7 +49,7 @@ def installed(tmp_path, monkeypatch, *, cl=10):
     arena = {"stable_id": "battlefield:mercury-admission", "display_name": "Practice court",
              "width_squares": 10, "height_squares": 6, "square_size_ft": 5,
              "starting_positions": {}, "terrain_regions": []}
-    monkeypatch.setattr(CombatService, "factory_arenas", lambda self, **kw: {"court": arena})
+    monkeypatch.setattr(CombatService, "factory_arena", lambda self, arena_id, **kw: arena)
     return CombatService(ROOT, tmp_path)
 
 

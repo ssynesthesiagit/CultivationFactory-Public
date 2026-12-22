@@ -145,7 +145,7 @@ def footwork_fixture(tmp_path, *, owned=True, ally_start=(4,6), foe_start=(6,6),
         add_action(ally,'Fixture Liquid Body',[{'type':'creature_passage','applies_to':'self',
             'expires_on':'UNTIL_REMOVED'}],target='SELF')
         seal(ally)
-    arena=combat.factory_arenas(include_retired=True)['battlefield:map.water-footwork-hall']
+    arena=combat.factory_arena('battlefield:map.water-footwork-hall', include_retired=True)
     positions={OWNER:{'x':owner_start[0],'y':owner_start[1]},
                ALLY:{'x':ally_start[0],'y':ally_start[1]},
                FOE:{'x':foe_start[0],'y':foe_start[1]}}

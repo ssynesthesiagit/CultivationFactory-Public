@@ -82,7 +82,7 @@ def _match(tmp_path, *talents):
         [compile_character(_sheet(*talents), actor_id=ME, reaction_plan={"ask": False}),
          compile_character(_sheet(), actor_id=H1_FOE)], [ME, H1_FOE], {ME: "team:a", H1_FOE: "team:b"},
         {ME: {"x": 3, "y": 6}, H1_FOE: {"x": 4, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ME], [H1_FOE],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ME], [H1_FOE],
         control_modes={ME: "MANUAL", H1_FOE: "MANUAL"}, match_seed="MMX80", display_name="MMX80 costs",
         maximum_rounds=5)["match_id"]
     return combat, match_id

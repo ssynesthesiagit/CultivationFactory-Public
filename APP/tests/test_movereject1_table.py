@@ -38,7 +38,7 @@ def test_menu_move_commit_reload(tmp_path, kind, submission):
     # The shipped rule arenas are retired from new-fight listings (5d931ad4ab);
     # fixture writers opt into historical geometry, as the sibling table
     # harnesses do. The old 'ruined-spirit-shrine' key is not a shipped arena.
-    battlefield = combat.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena']
+    battlefield = combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
     talents = ['BEASTMASTERY_BASE_TAMER_PACKAGE'] if kind == 'summon' else []
     bundles = (compile_character(sheet(talents), actor_id=OWNER, summon_plan={'beasts': ['wolf']}), compile_character(sheet([]), actor_id=ENEMY))
     session = combat.persistence.create_match(match_seed='MOVEREJECT-TABLE-'+kind, typed_bundles=bundles,
@@ -93,7 +93,7 @@ def test_route_commit_rebuilds_quoted_route_without_regenerating_clicked_row(tmp
     row, which enumerates the whole movement space a second time per click
     (the preview already enumerated it once)."""
     combat = CombatService(ROOT, tmp_path)
-    battlefield = combat.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena']
+    battlefield = combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
     bundles = (compile_character(sheet([]), actor_id=OWNER), compile_character(sheet([]), actor_id=ENEMY))
     session = combat.persistence.create_match(match_seed='MOVECOMMIT-ROUTE-SKIP', typed_bundles=bundles,
         battlefield=battlefield, roster_setup={'primary_actor_ids': [OWNER, ENEMY],
@@ -157,7 +157,7 @@ def test_cold_load_replays_only_commits_after_latest_snapshot(tmp_path, monkeypa
     validated checkpoint; replaying from genesis re-hashes the whole state
     after every commit, so every table read slows as the fight grows."""
     combat = CombatService(ROOT, tmp_path)
-    battlefield = combat.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena']
+    battlefield = combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
     bundles = (compile_character(sheet([]), actor_id=OWNER), compile_character(sheet([]), actor_id=ENEMY))
     session = combat.persistence.create_match(match_seed='MOVECOMMIT-SNAPSHOT-LOAD', typed_bundles=bundles,
         battlefield=battlefield, roster_setup={'primary_actor_ids': [OWNER, ENEMY],
@@ -195,7 +195,7 @@ def test_deferred_commit_builds_acknowledgement_before_warming_next_menu(tmp_pat
     commit acknowledgement, so it starts only after that answer (and its fog
     projection) is built instead of contending with it."""
     combat = CombatService(ROOT, tmp_path)
-    battlefield = combat.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena']
+    battlefield = combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
     bundles = (compile_character(sheet([]), actor_id=OWNER), compile_character(sheet([]), actor_id=ENEMY))
     session = combat.persistence.create_match(match_seed='MOVECOMMIT-WARMORDER', typed_bundles=bundles,
         battlefield=battlefield, roster_setup={'primary_actor_ids': [OWNER, ENEMY],

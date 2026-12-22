@@ -49,7 +49,7 @@ def crowd(tmp_path):
             archive.writestr('Tianxia_Owner_Character_Sheet_v1.json',json.dumps(doc))
     bundles = [compile_character(docs[who],actor_id=who,reaction_plan={'ask':True} if who==S.THIEF else None) for who in ids]
     combat = CombatService(S.ROOT,tmp_path); table=TabletopService(combat,tmp_path)
-    arena=combat.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena']
+    arena=combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
     mid=combat._finish_factory_match(bundles,ids,
         {who:'team:a' if who in (S.THIEF,S.ALLY) else 'team:b' for who in ids},
         {who:{'x':x,'y':y} for who,(x,y) in zip(ids,positions)}, arena,

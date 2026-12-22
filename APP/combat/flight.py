@@ -10,8 +10,18 @@ from itertools import product, combinations
 
 from .gate2_runtime_models import Position
 from .space import point, volume
-from .read_queries import memo, pure
+from .read_queries import memo, pure, shared_query
 from .passage_routes import Reachability, Resources, extend_cost, path_cost, reachable as receipt_routes
+from .creature_passage import geometry
+from .motion import ignores_difficult
+from .movement_costs import elevation_surcharge, surcharge
+from .movement_speeds import grant_basis, has_swim_speed
+from .posture import walking_extra
+from .roof_movement import extra_multiplier, profile as climbing_profile, step_allowed as climb_step, step_mode
+from .spatial_areas import difficult_at
+from .swimming import in_water, surcharge as swimming_surcharge
+from .terrain_materials import difficult as material_difficult, profile as material_profile
+from .terrain_materials import step_allowed as material_step, supported as material_support
 
 
 @dataclass(frozen=True)
@@ -39,15 +49,12 @@ def profile(engine, actor, *, excluding_conditions=()):
     does not mutate the actor. Native flight, provider answers and
     effective-speed restrictions remain authoritative.
     """
-    from .read_queries import shared_query
-    from .space import point
 
     excluded = frozenset(excluding_conditions)
     # The grant rows come from this creature's recorded conditions and the
     # plug-in providers, plus any standing area's inside rule at its square.
     # Share the rows for one unchanged creature at one square, while the
     # effective Speed restriction below is re-read live.
-    from .movement_speeds import grant_basis
     with grant_basis(engine, actor):
         capability = shared_query(engine, ('flight_capability', id(actor), point(actor.position), excluded),
                                   lambda: _capability(engine, actor, excluded), refs=(actor,))
@@ -149,7 +156,7 @@ def _independent_speed(engine, actor, mode):
     """Return None when this mode uses the walking pool, 0 when it is stopped."""
     if mode not in {'fly', 'climb', 'swim', 'burrow'}:
         return None
-    from .movement_speeds import has_swim_speed, speed as mode_speed
+    from .movement_speeds import speed as mode_speed
     speed = mode_speed(engine, actor, mode)
     # An existing Swim Speed (even at zero) and Fly never borrow from Walk.
     # Ordinary climbing can borrow, but not past a keyed stop.
@@ -183,8 +190,6 @@ def route_limits(engine, actor, mode, grant_ft=None):
     edge. The edge limit is a read-only snapshot for one search; settlement
     rechecks the same paying mode with the mover's live allowance.
     """
-    from .movement_speeds import has_swim_speed
-    from .terrain_materials import profile as material_profile
     modes = {_medium_payer(engine, actor, mode)}
     if mode == 'climb' or (mode != 'walk' and material_profile(engine, actor, mode) is not None):
         modes.add('walk')
@@ -482,7 +487,6 @@ def dash_reach(engine, actor) -> int:
     Speed, or the Fly or Climb Speed when that is the mode it would move
     through (a flying creature's Dash moves it by its Fly Speed, not its
     walking one). Pure read: nothing is granted, spent or persisted."""
-    from .roof_movement import profile as climbing_profile
 
     best = engine._effective_speed(actor)
     flying = profile(engine, actor).speed_ft
@@ -520,11 +524,9 @@ def _travel_mode(engine, actor, previous, destination, mode):
     if (mode == "jump" and previous.z == destination.z) or mode == "jump_down":
         mode = "walk"
     elif mode == 'climb':
-        from .roof_movement import step_mode
         mode = step_mode(engine, actor, previous, destination)
     # Material routes may connect through dry supported surfaces at any height.
     # Those steps still walk (or crawl), without the medium's posture exemption.
-    from .terrain_materials import profile as material_profile, supported as material_support
     capability = material_profile(engine, actor, mode)
     if (capability is not None
             and not material_support(engine, actor, destination, capability)):
@@ -533,13 +535,11 @@ def _travel_mode(engine, actor, previous, destination, mode):
 
 
 def _medium_payer(engine, actor, mode):
-    from .movement_speeds import has_swim_speed
     return 'walk' if mode == 'swim' and not has_swim_speed(engine, actor) else mode
 
 
 def edge_mode(engine, actor, previous, destination, mode):
     """The mode whose Speed pays for this segment, not the route's label."""
-    from .swimming import in_water
     mode = _travel_mode(engine, actor, previous, destination, mode)
     if mode == 'walk' and in_water(engine, actor, destination):
         mode = 'swim'
@@ -547,11 +547,8 @@ def edge_mode(engine, actor, previous, destination, mode):
 
 
 def _step_cost(engine, actor, previous, destination, mode, difficult, passage_difficult, *, price_segment=True):
-    from .movement_costs import surcharge, elevation_surcharge
-    from .posture import walking_extra
     mode = _travel_mode(engine, actor, previous, destination, mode)
     if mode == "fly" or previous.z or destination.z:
-        from .spatial_areas import difficult_at
         from .creature_passage import volume_geometry
         if passage_difficult is None:
             passage_difficult = volume_geometry(engine, actor)[1]
@@ -560,9 +557,7 @@ def _step_cost(engine, actor, previous, destination, mode, difficult, passage_di
         multiplier = engine.grid.movement_step_multiplier(
             previous, destination, footprint=engine._footprint(actor), difficult_cells=difficult)
     if mode == 'climb':
-        from .roof_movement import extra_multiplier, profile as climbing_profile
         if climbing_profile(engine, actor).as_difficult_ground:
-            from .motion import ignores_difficult
             if not ignores_difficult(engine, actor):
                 multiplier = max(2, multiplier)
         else:
@@ -581,8 +576,6 @@ def _step_cost(engine, actor, previous, destination, mode, difficult, passage_di
             multiplier += extra_multiplier(engine, actor, previous, destination)
     elif mode == 'walk':
         multiplier += walking_extra(engine, actor)
-    from .swimming import surcharge as swimming_surcharge
-    from .terrain_materials import difficult as material_difficult
     if material_difficult(engine, actor, previous, destination, mode):
         multiplier = max(2, multiplier)
     return (engine.grid.square_size_ft * multiplier + surcharge(engine, actor, mode)
@@ -594,11 +587,9 @@ def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=
     movement_grid=engine.grid
     # Every per-edge gate passes here, so the search, the jump routes and the committed step (which recheck
     # each step) all honour a source-owned boundary, including a vertical jump ascent.
-    from .terrain_materials import profile as material_profile, step_allowed as material_step
     if material_profile(engine, actor, mode) is not None:
         return material_step(engine, actor, previous, destination, mode, observed=observed, occupied=occupied)
     if mode == "climb":
-        from .roof_movement import step_allowed as climb_step
         return climb_step(engine, actor, previous, destination, observed=observed, occupied=occupied)
     if mode == "jump_down":
         mode = "walk"
@@ -622,7 +613,6 @@ def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=
                         else passage(volume_geometry))[0]
         return movement_grid.volume_step_legal(previous, destination, footprint=engine._footprint(actor),
                                                occupied_cells=occupied)
-    from .creature_passage import geometry
     occupied = (geometry(engine, actor, observed=observed) if passage is None else passage(geometry))[0]
     return movement_grid.step_legal(previous, destination, footprint=engine._footprint(actor),
                                  occupied_cells=occupied)
@@ -679,9 +669,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
         return ((restriction is None or restriction(a, b))
                 and (edge_allowed is None or edge_allowed(a, b)))
     if not actor.position.z and walk_budget:
-        from .posture import walking_extra
-        from .creature_passage import geometry
-        from .movement_costs import surcharge, walk_edge_surcharge
+        from .movement_costs import walk_edge_surcharge
         occupied, end_blocked, extra_difficult, _ = geometry(engine, actor, observed=True)
         drag = engine._drag_multiplier(actor)
         walking = {destination: (path, cost * drag, "walk") for destination, (path, cost) in movement_grid.reachable(
@@ -743,7 +731,6 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     # only on its destination in this unchanged query. Reuse that base across
     # the up to 26 incoming edges; elevation providers still price each actual
     # segment. Execution continues through the unmodified per-step function.
-    from .movement_costs import elevation_surcharge
     fly_prices = {}
     flight_drag = engine._drag_multiplier(actor) if mode == 'fly' else 1
     def search_cost(previous, destination):

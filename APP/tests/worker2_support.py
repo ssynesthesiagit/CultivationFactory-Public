@@ -93,7 +93,7 @@ def fixture(tmp_path, talents, *, ally_talents=(), cl=15, seed="WORKER2", ask=Tr
     places = positions or {OWNER: {'x': 3, 'y': 6}, ALLY: ally_position or {'x': 4, 'y': 6}, FOE: foe_position or {'x': 6, 'y': 6}}
     for index, aid in enumerate(ids[3:]):
         places.setdefault(aid, {'x': 4 + (index % 3), 'y': 7 - (index // 3)})
-    arena = battlefield if battlefield is not None else combat.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena']
+    arena = battlefield if battlefield is not None else combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
     if battlefield_transform:
         import copy
         arena = copy.deepcopy(arena)

@@ -9,6 +9,13 @@ activation cost, separate from collateral harm caused by the chosen placement.
 from dataclasses import replace
 from .effect_harm import rows, classify_effect
 from .read_queries import pure
+from . import zones
+from .area_recipients import delayed_area_context, harmful_effect_scope
+from .factory_compiler import _expected_damage
+from .relations import ALLY, ENEMY, relation
+from .spatial_areas import zone_contains
+from .speech import can_hear_from
+from .typed_executor import Context, _area_targets, cant_hear, effect_subjects, save_subjects
 
 
 def harmful_effect(ctx, row, *, saving_throw=False):
@@ -27,9 +34,6 @@ def builtin_harmful_effect(row, *, saving_throw=False, source_id=None):
 
 
 def _risk(ctx, effects, *, self_only=False, saving_throw=False):
-    from .factory_compiler import _expected_damage
-    from .typed_executor import effect_subjects, save_subjects
-    from .area_recipients import harmful_effect_scope
     # Preserve self-cost provenance even if another area effect hits its user.
     result = {}
     def add(values):
@@ -98,23 +102,18 @@ def _preview(engine, actor, action, destination, *, actors=None):
     exceptions restore the enclosing frame and later placements compute anew.
     No hook replies or recipient decisions are reused across projections.
     """
-    from .typed_executor import Context, _area_targets, cant_hear
-    from .relations import relation, ALLY, ENEMY
     typed = action.parameters.get('typed') or {}
     area = typed.get('area') or {}
     by_id = engine.state.actors if actors is None else {other.entity_id: other for other in actors}
     roster = by_id.values()
     targets = _area_targets(engine, actor, destination, area, typed=typed, actors=roster)
     if typed.get('requires_hearing'):
-        from .speech import can_hear_from
         targets = [target for target in targets if can_hear_from(engine, actor, target, action.source_definition_id)]
     ctx = Context(engine, actor, action, None, typed, targets, targets[0] if len(targets) == 1 else None)
     risk = _risk(ctx, typed.get('effects'))
     direct_risk = dict(risk)
     spec = typed.get('zone_spec')
     if spec:
-        from . import zones
-        from .spatial_areas import zone_contains
         # Runtime pays activation costs before it chooses affordable shaping.
         funded = actor.model_copy(update={'resources': dict(actor.resources)})
         for resource, cost in action.costs:
@@ -126,7 +125,6 @@ def _preview(engine, actor, action, destination, *, actors=None):
         for subject in roster:
             if not subject.active or not zone_contains(engine, subject, zone):
                 continue
-            from .area_recipients import delayed_area_context
             groups = []
             # prospective_effects returns the rule that produced each group, so a
             # filtered trigger can never lend its roster to another trigger's
@@ -253,7 +251,6 @@ def magical(zone: Any) -> bool | None:
 
 def areas_at(engine: Any, cell: Any, excludes: Any = (), *, magical_only: bool = False) -> list[Any]:
     """The stored, active areas covering ``cell`` (a Position) that a suppressor may choose, oldest first."""
-    from . import zones
 
     found = []
     for zone in zones.typed_zones(engine):
@@ -297,7 +294,6 @@ def _until(engine: Any, by: Any, rule: Any) -> tuple[str, str]:
 
 
 def _save(engine: Any, zone: Any) -> None:
-    from . import zones
 
     engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
     if zone.trigger_profile.get("wall"):
@@ -387,7 +383,6 @@ def area_ended(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
 
 
 def _restore(engine: Any, zone: Any, record: dict[str, Any]) -> None:
-    from . import zones
     from .gate2_runtime_models import Position
 
     _drop_lent_patch(engine, record)

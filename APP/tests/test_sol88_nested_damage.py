@@ -43,7 +43,7 @@ def _table(tmp_path, initial_damage, periodic_damage):
     mid = combat._finish_factory_match(
         bundles, [SOURCE, TARGET, ALLY], {SOURCE: "team:b", TARGET: "team:a", ALLY: "team:a"},
         {SOURCE: {"x": 3, "y": 6}, TARGET: {"x": 4, "y": 6}, ALLY: {"x": 4, "y": 7}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [SOURCE, TARGET, ALLY], [],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [SOURCE, TARGET, ALLY], [],
         control_modes={aid: "MANUAL" for aid in (SOURCE, TARGET, ALLY)},
         match_seed="SOL88-NESTED", display_name="Nested damage regression", maximum_rounds=5,
     )["match_id"]

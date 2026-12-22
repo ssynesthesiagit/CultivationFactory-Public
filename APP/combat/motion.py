@@ -39,6 +39,9 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from itertools import combinations
 from typing import Any, Iterator, NamedTuple
+from . import typed_executor
+from .read_queries import memo
+from .space import point
 
 FOCUS = "resource:core.martial_focus"
 AFTERIMAGE = "condition:typed.afterimage"
@@ -232,7 +235,6 @@ def ignores_difficult(engine: Any, actor: Any) -> bool:
     # Echoing Step: "Until the end of your turn: ignore nonmagical difficult terrain" (combat/ext/echoing_step.py).
     if actor.turn_flags.get("echoing_step") and engine.state.current_actor_id == actor.entity_id:
         return True
-    from . import typed_executor
 
     # A temporary effect ("until the end of your turn, ignore nonmagical difficult terrain": Lotus Step) is a typed condition
     # whose rule carries ``ignore_difficult`` (combat/rules/typed_conditions.json).  The engine is passed so an ability
@@ -273,7 +275,6 @@ def ignores_area_difficult(engine: Any, actor: Any) -> bool:
         return True
     if not terrain_free_ft(actor):
         return False
-    from . import typed_executor
 
     return any(row.get("magical") and row.get("ignore_difficult")
                for row in typed_executor.condition_rules(actor, engine=engine))
@@ -320,8 +321,6 @@ def exempt_cells(engine: Any, actor: Any, terrain: str = "nonmagical") -> set[tu
     those two.  No subscriber, no squares, no change.
     """
     from .motion import terrain as move_attack_terrain
-    from .read_queries import memo
-    from .space import point
 
     def collect():
         published = move_attack_terrain(engine, actor)
@@ -629,7 +628,6 @@ def allowance(engine, actor, row):
 
 def routes(engine, actor, row, feet, used=()):
     """Share one immutable route search across weapon/target geometry queries."""
-    from .read_queries import memo
     used = frozenset(used)
     return dict(memo(engine, ("move_attack_routes", id(actor), id(row), feet, used),
                      lambda: (actor, row, search_routes(engine, actor, row, feet, used)))[2])

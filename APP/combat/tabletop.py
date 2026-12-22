@@ -1523,6 +1523,8 @@ class TabletopMapStore:
 
     def arena(self, arena_id: str) -> dict[str, Any] | None:
         """``arenas().get(arena_id)``, converting only that listed map (a fight uses one)."""
+        if not arena_id.startswith(MAP_PREFIX):
+            return None
         row = next((row for row in self.list() if row["arena_id"] == arena_id), None)
         return self._battlefield(row) if row is not None else None
 
@@ -2070,8 +2072,6 @@ def _variant_cost_sentence(row: dict[str, Any], typed: dict[str, Any]) -> str:
 def engine_button_description_for_name(name: str, source_definition_id: str = "",
                                        parameters: dict[str, Any] | None = None) -> str:
     """Resolve generated menu rows to printed rules or plain item handling without exposing IDs."""
-    import re
-
     label = " ".join(str(name or "").split())
     source = str(source_definition_id or "")
     basic_label = next((text for key, text in BASIC_DESCRIPTIONS.items() if key.lower() == label.lower()), None)
@@ -2083,7 +2083,6 @@ def engine_button_description_for_name(name: str, source_definition_id: str = ""
         return "Pick up this item from a nearby space to carry it again."
     feature, separator, mode = label.partition(":")
     setting_only = bool((parameters or {}).get("setting_only"))
-    names = _mechanic_names()
     mode_label = mode.strip().partition("(")[0].strip() if separator else ""
     mode_id = _mechanic_key(" ".join(mode_label.lower().split()))
     from factory_authoring.record_display import record_display
@@ -2102,20 +2101,13 @@ def engine_button_description_for_name(name: str, source_definition_id: str = ""
     wanted = " ".join(feature.lower().split()) if separator else " ".join(label.lower().split())
     mechanic_id = _mechanic_key(wanted)
     if mechanic_id is None:
-        def words(value: str) -> set[str]:
-            return {token[:6] if len(token) > 6 else token for token in re.findall(r"[a-z]+", value.lower())}
-
-        wanted_words = words(feature)
-        source_words = words(source.partition("typed.")[2])
-        candidates = []
-        for key, value in names.items():
-            authority_words = words(key.replace("_", " ") + " " + value)
-            score = len(wanted_words & authority_words)
-            if wanted_words and score == len(wanted_words):
-                candidates.append((len(source_words & authority_words), score, key))
+        wanted_words = _name_words(feature)
+        source_words = _name_words(source.partition("typed.")[2])
+        candidates = [(len(source_words & authority_words), key) for key, authority_words in _mechanic_words().items()
+                      if wanted_words <= authority_words] if wanted_words else []
         if candidates:
-            best = max((source_score, score) for source_score, score, _ in candidates)
-            matches = [key for source_score, score, key in candidates if (source_score, score) == best]
+            best = max(score for score, _ in candidates)
+            matches = [key for score, key in candidates if score == best]
             if len(matches) == 1:
                 mechanic_id = matches[0]
     display = record_display(mechanic_id, mode.strip())
@@ -2262,11 +2254,23 @@ def _load_mechanic_names(path: Path) -> dict[str, str]:
         first = {}
         for key, name in rows.items():
             first.setdefault(name, key)  # preserve the original first-match order
-        _MECHANIC_NAMES.update(mtime=mtime, rows=rows, first=first)
+        _MECHANIC_NAMES.update(mtime=mtime, rows=rows, first=first, words=None)
     return _MECHANIC_NAMES["rows"]
 
 
 _MECHANIC_NAMES: dict[str, Any] = {}
+
+
+def _name_words(value: str) -> set[str]:
+    return {token[:6] for token in re.findall(r"[a-z]+", value.lower())}
+
+
+def _mechanic_words() -> dict[str, set[str]]:
+    """mechanic id -> the words of its id and name, part of the name index."""
+    rows = _mechanic_names()
+    if _MECHANIC_NAMES.get("words") is None:
+        _MECHANIC_NAMES["words"] = {key: _name_words(key.replace("_", " ") + " " + name) for key, name in rows.items()}
+    return _MECHANIC_NAMES["words"]
 
 
 def _mechanic_key(name: str) -> str | None:

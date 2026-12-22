@@ -281,7 +281,9 @@ def _canonical_delegated_request_payload(request: dict[str, Any]) -> dict[str, A
     excluded because it necessarily points back to this digest; every other
     nested target value remains covered and therefore tamper-evident.
     """
-    payload = deepcopy(request)
+    # Copy only the path that changes: the caller serializes the result, and the
+    # request is a 10 MB document.
+    payload = dict(request)
     payload.pop("request_sha256", None)
     payload.pop("idempotency_binding_sha256", None)
     server_authority = payload.get("server_owned_authority")
@@ -295,8 +297,11 @@ def _canonical_delegated_request_payload(request: dict[str, Any]) -> dict[str, A
         and output_profile.get("schema") == _SERVER_OUTPUT_PROFILE_SCHEMA
     ):
         binding = output_profile.get("binding")
-        if isinstance(binding, dict):
-            binding.pop("request_sha256", None)
+        if isinstance(binding, dict) and "request_sha256" in binding:
+            binding = {key: value for key, value in binding.items() if key != "request_sha256"}
+            payload["server_owned_authority"] = {
+                **server_authority, "output_profile": {**output_profile, "binding": binding},
+            }
     return payload
 
 _COMMIT_DIAGNOSTIC_TRACEBACK_LIMIT = 8

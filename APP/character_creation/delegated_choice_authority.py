@@ -204,7 +204,7 @@ _SET_SHAPED_SELECTION_SLOTS = frozenset({_PATH_SLOT, "subpath_choice"})
 
 def _locks(project: dict[str, Any]) -> dict[str, Any]:
     return {
-        row.get("field"): deepcopy(row.get("value"))
+        row.get("field"): row.get("value")
         for row in project.get("user_locks") or []
         if isinstance(row, dict) and isinstance(row.get("field"), str)
     }
@@ -213,7 +213,7 @@ def _locks(project: dict[str, Any]) -> dict[str, Any]:
 def _owner_user_locks(project: dict[str, Any]) -> list[dict[str, Any]]:
     """Return only owner-choice locks covered by the frozen envelope."""
     return [
-        deepcopy(row)
+        row
         for row in project.get("user_locks") or []
         if isinstance(row, dict) and row.get("field") != DELEGATED_FINAL_CATALOG_GRANT_FIELD
     ]

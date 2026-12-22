@@ -37,6 +37,12 @@ from .resource_costs import as_dict as cost_dict
 from .effect_harm import classify_effect, children as effect_children
 from .typed_amounts import kept_hp, static_bonus
 from .read_queries import file_snapshot
+from . import motion, unmaking
+from .creature_passage import protection as passage_protection
+from .granted_movement import exempt as granted_movement_exempt
+from .item_uses import destroyed_opportunity
+from .relations import opportunity as charm_opportunity
+from .typed_executor import opportunity as absence_opportunity, passage_no_opportunity
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "feature_blocks.json"
 _CACHE: dict[str, Any] = {}
@@ -657,16 +663,9 @@ def opportunity_permitted_against(engine: Any, reactor: Any, mover: Any, *, uses
     if any(c.condition_id == "condition:typed.no_opportunity_attacks" and (c.data or {}).get("against") in (None, mover.entity_id)
            for c in reactor.conditions.values()):
         return False  # Breath-Checking Strike, Hammer Rebuke ("against you": only that mover, combat/ext/blacksmith_rebuke.py)
-    from . import unmaking
 
     if uses_reaction and unmaking.reactions_denied_against(reactor, mover):
         return False  # "cannot take Reactions against you"
-    from .relations import opportunity as charm_opportunity
-    from .creature_passage import protection as passage_protection
-    from .granted_movement import exempt as granted_movement_exempt
-    from .item_uses import destroyed_opportunity
-    from .typed_executor import passage_no_opportunity
-    from .typed_executor import opportunity as absence_opportunity
 
     if any(reply is False for reply in (
             charm_opportunity(engine, reactor, mover),
@@ -676,7 +675,6 @@ def opportunity_permitted_against(engine: Any, reactor: Any, mover: Any, *, uses
             passage_no_opportunity(engine, reactor, mover),
             absence_opportunity(engine, reactor, mover))):
         return False
-    from . import motion
 
     if not motion.allows_opportunity_attack(engine, reactor, mover):
         return False  # Silent Step: not while the mover is unseen by it
@@ -2592,7 +2590,6 @@ def reaction_permitted_against(engine: Any, reactor: Any, other: Any | None) -> 
     Used for both the trigger subject and explicitly selected reaction targets;
     row-specific trigger predicates remain in ``_subject_ok``.
     """
-    from . import unmaking
 
     if unmaking.reactions_denied_against(reactor, other):
         return False  # "cannot take Reactions against you" (Sting, Saint-Body Rebuke)
@@ -4567,7 +4564,6 @@ def on_creature_event(engine: Any, subject: Any, kind: str, *, moved_ft: int = 0
     if subject is None:
         return
     if kind == "moved":
-        from . import motion
 
         motion.after_move(engine, subject, moved_ft)  # Afterimage
     dispatch_creature_reactions(engine, subject, kind, moved_ft=moved_ft, accept=accept,
@@ -4759,7 +4755,6 @@ def on_action_completed(engine: Any, actor: Any, economy: str, source_definition
     if is_setting_action(engine.action_catalog.get(source_definition_id)):
         return  # the sealed caller transports free settings as ACTION candidates
     on_creature_event(engine, actor, "creature_acted", accept=lambda row, watcher: not row.get("economies") or economy in row["economies"])
-    from . import motion
 
     motion.after_action(engine, actor, economy, source_definition_id)  # Coordinated Movement, Gather the Current
     action = {"system:combat.dodge": "dodge"}.get(source_definition_id)

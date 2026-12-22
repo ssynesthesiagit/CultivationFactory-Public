@@ -66,7 +66,7 @@ def _table(tmp_path, *, owner_talents=(EMPTY_STEP,), owner_mode="MANUAL"):
     _unbind(bundles[0], EMPTY_STEP)
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
-    arena = combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"]
+    arena = combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True)
     mid = combat._finish_factory_match(
         bundles, [OWNER, FOE], {OWNER: "team:a", FOE: "team:b"},
         {OWNER: {"x": 3, "y": 6}, FOE: {"x": 14, "y": 6}}, arena, [OWNER], [FOE],

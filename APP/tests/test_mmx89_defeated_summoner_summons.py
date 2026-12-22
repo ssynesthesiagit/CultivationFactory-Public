@@ -69,7 +69,7 @@ def table_fixture(tmp_path, *, owner_hp=1, abilities=None, plan=None, seed="MMX8
     mid = combat._finish_factory_match(
         bundles, ids, {OWNER: "team:a", ALLY: "team:a", FOE: "team:b", SECOND: "team:b"},
         {OWNER: {"x": 3, "y": 6}, ALLY: {"x": 2, "y": 6}, FOE: {"x": 4, "y": 6}, SECOND: {"x": 5, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [OWNER, ALLY], [FOE, SECOND],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [OWNER, ALLY], [FOE, SECOND],
         control_modes={actor_id: "MANUAL" for actor_id in ids}, match_seed=seed,
         display_name=display_name, maximum_rounds=rounds)["match_id"]
 

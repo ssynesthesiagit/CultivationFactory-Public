@@ -2474,7 +2474,7 @@ def test_provider_prompt_keeps_degrading_until_target_size(monkeypatch):
         0: 64_572,
     }
 
-    def fake_payload(_run, *, cue_limit, display_limit):
+    def fake_payload(_run, *, cue_limit, display_limit, compact_model):
         calls.append((cue_limit, display_limit))
         return {"cue_limit": cue_limit}
 
@@ -2513,7 +2513,7 @@ def test_provider_prompt_uses_smallest_hard_fallback_when_target_unreachable(mon
         0: 64_025,
     }
 
-    def fake_payload(_run, *, cue_limit, display_limit):
+    def fake_payload(_run, *, cue_limit, display_limit, compact_model):
         calls.append((cue_limit, display_limit))
         return {"cue_limit": cue_limit}
 

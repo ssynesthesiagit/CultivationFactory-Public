@@ -6321,7 +6321,7 @@ def test_staggering_blow_pair_cost_prompts_commits_and_replays(tmp_path):
     match_id = combat._finish_factory_match(
         bundles, IDS, {actor_id: "team:a" if index < 2 else "team:b" for index, actor_id in enumerate(IDS)},
         dict(zip(IDS, [{"x": 3, "y": 6}, {"x": 3, "y": 8}, {"x": 4, "y": 6}, {"x": 5, "y": 8}])),
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], IDS[:2], IDS[2:],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), IDS[:2], IDS[2:],
         control_modes={actor_id: "MANUAL" for actor_id in IDS}, match_seed="L9-STAGGER-PAIR",
         display_name="Staggering Blow pair cost", maximum_rounds=3)["match_id"]
 
@@ -6407,7 +6407,7 @@ def test_needle_modifier_once_after_table_commit_reload(tmp_path, monkeypatch, c
     mid = combat._finish_factory_match(
         bundles, [PLAYER, _R22_FOE], {PLAYER: 'team:factory', _R22_FOE: 'team:opponents'},
         {PLAYER: {'x': 3, 'y': 6}, _R22_FOE: {'x': 6, 'y': 6}},
-        combat.factory_arenas(include_retired=True)['battlefield:factory_pillar_arena'], [PLAYER], [_R22_FOE],
+        combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True), [PLAYER], [_R22_FOE],
         control_modes={PLAYER: 'MANUAL', _R22_FOE: 'MANUAL'}, match_seed='R22-Needle',
         display_name='Needle modifier regression', maximum_rounds=20)['match_id']
     while table.state(mid)['menu']['actor_id'] != PLAYER:

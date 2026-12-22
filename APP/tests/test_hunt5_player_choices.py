@@ -28,7 +28,7 @@ def fixture(tmp_path, mechanic, *, melee_attack=False):
                compile_character(documents[1], actor_id=FOE)]
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
-    arena = combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"]
+    arena = combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True)
     mid = combat._finish_factory_match(
         bundles, [PLAYER, FOE], {PLAYER: "team:factory", FOE: "team:opponents"},
         {PLAYER: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}, arena, [PLAYER], [FOE],

@@ -43,7 +43,7 @@ def test_qi_armor_table_commit_reload_and_next_turn_expiry(tmp_path, monkeypatch
     mid = combat._finish_factory_match(
         bundles, [ATTACKER, DEFENDER], {ATTACKER: "team:a", DEFENDER: "team:b"},
         {ATTACKER: {"x": 2, "y": 6}, DEFENDER: {"x": 8, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ATTACKER], [DEFENDER],
+        combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ATTACKER], [DEFENDER],
         control_modes={ATTACKER: "MANUAL", DEFENDER: "MANUAL"},
         match_seed="QA5F-PERSISTENCE", display_name="Qi Armor regression", maximum_rounds=20,
     )["match_id"]

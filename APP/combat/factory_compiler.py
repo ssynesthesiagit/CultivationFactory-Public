@@ -33,6 +33,7 @@ from typing import Any
 from . import armour
 from . import light_sources
 from . import senses as _senses
+from .read_queries import file_snapshot_scope
 from .ability_scores import ABILITIES, ability_modifiers, base_scores
 from .sheet_fields import (
     armor_class_basis, decode as _json, initiative_ability, maximum_hp, overall_cl, published_total,
@@ -2266,6 +2267,7 @@ def prepare_fight_equipment(owner_sheet: dict[str, Any], *, actor_id: str,
     return FightEquipment(actor_key, kit, owner_items, attuning, weapons)
 
 
+@file_snapshot_scope()  # one compile reads each rules file once
 def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_authority: dict[str, Any] | None = None,
                       owner_items: list[dict[str, Any]] | None = None, powering: dict[str, str] | None = None,
                       reaction_plan: dict[str, Any] | None = None, reaction_hold: str | None = None,

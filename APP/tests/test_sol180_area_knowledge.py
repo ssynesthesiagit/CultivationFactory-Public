@@ -12,7 +12,7 @@ from combat.tabletop_service import TabletopService
 from tests.placement_support import PLACEMENT_SQUARE, square_of
 from tests.h1_support import ROOT
 from tests.r10_fixup_support import cast_sender, commit
-from tests.test_hidden_targeting import hidden_fight, LEFT, RIGHT
+from tests.test_hidden_targeting import hidden_fight, saved_fights, LEFT, RIGHT  # noqa: F401 (fixtures)
 
 FIRE = 'FIRE_TAL_FIREBALL_ART'
 
@@ -30,7 +30,7 @@ def action_of(engine, source=FIRE):
                 if a.owner_id == LEFT and (a.parameters.get('typed') or {}).get('source') == source)
 
 
-def test_unknown_occupancy_changes_neither_preview_nor_ai_metadata(tmp_path, monkeypatch):
+def test_unknown_occupancy_changes_neither_preview_nor_ai_metadata(hidden_fight, tmp_path, monkeypatch):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, left_abilities=(FIRE,), left_primary='Stamina', greater_darkness=False)
     engine = combat._load_session(mid).engine
     actor, target = engine.state.actors[LEFT], engine.state.actors[RIGHT]
@@ -60,7 +60,7 @@ def test_unknown_occupancy_changes_neither_preview_nor_ai_metadata(tmp_path, mon
     assert area_context(engine, FIRE) == before
 
 
-def test_player_origin_and_preview_use_square_sight_and_remembered_location(tmp_path, monkeypatch):
+def test_player_origin_and_preview_use_square_sight_and_remembered_location(hidden_fight, tmp_path, monkeypatch):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True, left_abilities=(FIRE,), left_primary='Stamina', greater_darkness=False)
     # A cold table read includes the remembered creature at (15,11), not its
     # hidden live (16,11). Center (11,11) catches only the remembered footprint.
@@ -98,7 +98,7 @@ def test_player_origin_and_preview_use_square_sight_and_remembered_location(tmp_
     assert not area_knowledge.origin_allowed(engine, actor, action_of(engine), Position(x=15, y=11))
 
 
-def test_legal_blast_hits_hidden_recipient_through_table_commit_and_reload(tmp_path, monkeypatch):
+def test_legal_blast_hits_hidden_recipient_through_table_commit_and_reload(hidden_fight, tmp_path, monkeypatch):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, left_abilities=(FIRE,), left_primary='Stamina', greater_darkness=False)
     engine = combat._load_session(mid).engine
     actor, target = engine.state.actors[LEFT], engine.state.actors[RIGHT]
@@ -139,7 +139,7 @@ def test_area_policy_survives_commit_and_cold_reload(tmp_path, monkeypatch):
     assert fresh.verify()['status'] == 'PASS'
 
 
-def test_source_change_cannot_change_saved_origins_through_table_commit_reload(tmp_path, monkeypatch):
+def test_source_change_cannot_change_saved_origins_through_table_commit_reload(hidden_fight, tmp_path, monkeypatch):
     # Only the mutable prose file is copied. Everything else stays symlinked to
     # the checkout; no private fixture or complete app copy is required.
     source = tmp_path / 'source'

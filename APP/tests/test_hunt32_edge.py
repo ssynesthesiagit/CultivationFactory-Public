@@ -75,7 +75,7 @@ def match(tmp_path, mids, *, cl=20, primary="Qi", mode="MANUAL", allies=False, a
     combat = CombatService(ROOT, tmp_path)
     friendly = [a for a in ids if a != FOE and a not in {f[0] for f in extra_foes}]
     hostile = [a for a in ids if a not in friendly]
-    arena = battlefield if battlefield is not None else combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"]
+    arena = battlefield if battlefield is not None else combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True)
     if map_terrain is not None:
         import copy
         arena = copy.deepcopy(arena)

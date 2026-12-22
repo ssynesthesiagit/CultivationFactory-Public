@@ -11,6 +11,13 @@ from typing import Any, Callable, Iterable
 
 from .gate2_runtime_models import Position
 from .space import point, position, projection, volume, ray as spatial_ray
+from .motion import terrain_cost
+from .resonance import normalize_media
+from .roof_geometry import RoofGeometry
+from .route_environment import normalize
+from .sight_lines import bind
+from .terrain_materials import material_tag
+from .terrain_occlusion import terrain_visible
 
 
 NEIGHBORS = tuple(
@@ -105,12 +112,10 @@ def radius_geometry(width: int, height: int, centers: Iterable[tuple[int, int]],
 
 class SquareGrid:
     def __init__(self, document: dict):
-        from .route_environment import normalize
         self.route_regions = normalize(document.get('route_regions', []), document['width_squares'], document['height_squares'])
         self.width = int(document["width_squares"])
         self.height = int(document["height_squares"])
         self.square_size_ft = int(document["square_size_ft"])
-        from .resonance import normalize_media
         self.resonant_media = normalize_media(document.get('resonant_media', []), self.width, self.height)
         self.catch_dc = document.get('catch_dc')
         if self.catch_dc is not None and (type(self.catch_dc) is not int or self.catch_dc < 0):
@@ -127,7 +132,6 @@ class SquareGrid:
         self.qi_hazard: set[tuple[int, int]] = set()
         self.base_movement_cost: dict[tuple[int, int], int] = {}
         self.material_regions: dict[tuple[int, int], list[dict]] = {}
-        from .roof_geometry import RoofGeometry
         self.roof_geometry = RoofGeometry(document.get('roof_surfaces', ()))
         self.roof_surfaces = self.roof_geometry.surfaces
         # Missing heights retain the historical infinite-column wall/cover rule.
@@ -150,7 +154,6 @@ class SquareGrid:
             if type(bottom) is not int or bottom < 0:
                 raise ValueError("terrain base altitude must be nonnegative integer feet")
             for cell in cells:
-                from .terrain_materials import material_tag
                 self.material_regions.setdefault(cell, []).append({
                     'material': material_tag(region.get('material')), 'terrain_type': terrain_type,
                     'sealed': bool(region.get('sealed')), 'bottom': bottom,
@@ -175,7 +178,6 @@ class SquareGrid:
             for cell in cells:
                 self.base_movement_cost[cell] = int(region["movement_cost"])
         self.finite_heights = bool(self.roof_surfaces) or any(height is not None for heights in self.terrain_heights.values() for height in heights.values())
-        from .sight_lines import bind
         bind(self)
 
     @classmethod
@@ -227,7 +229,6 @@ class SquareGrid:
             if screen:
                 self.walk_through_spans[cell] = screen
         if hasattr(self, 'sight_line_sources'):
-            from .sight_lines import bind
             bind(self)
 
     @staticmethod
@@ -461,7 +462,6 @@ class SquareGrid:
         difficult_cells: set[tuple[int, int]] | None = None,
         extra_step_multiplier: int = 0,
     ) -> int:
-        from .motion import terrain_cost
 
         current_cells = set(self.footprint_cells(current, footprint))
         next_cells = set(self.footprint_cells(nxt, footprint))
@@ -735,7 +735,6 @@ class SquareGrid:
         ray = spatial_ray(start, end) if start.z or end.z else self.ray_cells(start, end)
         # General terrain seam: finite spans use the actual segment height,
         # including dynamic object/wall spans; infinite cells keep their raster.
-        from .terrain_occlusion import terrain_visible
         if not terrain_visible(self, start, end, ray):
             return False
         if not obscured_cells:

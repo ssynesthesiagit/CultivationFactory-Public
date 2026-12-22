@@ -1658,7 +1658,7 @@ def _validated_constructed_art_record(
     if not isinstance(binding, dict) or binding.get("pack_id") not in CONSTRUCTED_ART_PACK_IDS:
         return None
     record_id = record.get("record_id")
-    snapshot = locked_records.get(record_id) if isinstance(locked_records, dict) and isinstance(record_id, str) else None
+    snapshot = locked_records.get(record_id) if locked_records is not None and isinstance(record_id, str) else None
     if not isinstance(snapshot, dict) or canonical_json(snapshot) != canonical_json(record):
         raise FoundryError(
             "PROJECTION_CONSTRUCTED_ART_INVALID",
@@ -1694,7 +1694,7 @@ def _validated_custom_training_source_record(
     if not isinstance(binding, dict) or binding.get("pack_id") != "tianxia.project.user_directive.training_source":
         return None
     record_id = record.get("record_id")
-    snapshot = locked_records.get(record_id) if isinstance(locked_records, dict) and isinstance(record_id, str) else None
+    snapshot = locked_records.get(record_id) if locked_records is not None and isinstance(record_id, str) else None
     try:
         from character_creation.custom_training_source_authority import (
             CUSTOM_TRAINING_SOURCE_PACK_ID,
@@ -1751,7 +1751,7 @@ def _validate_binding(
         # Installed derivations have an explicit source version, not the old
         # authority file paths. The upstream resolver must first prove the
         # immutable parent and reproduce this exact event-bound record.
-        snapshot = (locked_records or {}).get(record.get("record_id"))
+        snapshot = locked_records.get(record.get("record_id")) if locked_records is not None else None
         if not isinstance(snapshot, dict) or canonical_json(snapshot) != canonical_json(record):
             raise FoundryError("PROJECTION_FOUNDATION_MECHANICS_INVALID", "An installed Foundation must match its authenticated locked-record projection.")
         initial_foundation_source = verified_initial_foundation_record_source(record)

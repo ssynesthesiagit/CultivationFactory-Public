@@ -91,7 +91,7 @@ def triple_fight(tmp_path, talents, *, aspects=(), cause_stun=False, third_ally=
                                 {LEFT: "team:a", RIGHT: "team:b", OTHER: "team:a" if third_ally else "team:b"},
                                 {LEFT: {"x": 3, "y": 6}, RIGHT: {"x": 4, "y": 6},
                                  OTHER: {"x": 3 if third_ally else 4, "y": 5}},
-                                c.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"],
+                                c.factory_arena("battlefield:factory_pillar_arena", include_retired=True),
                                 [LEFT, OTHER] if third_ally else [LEFT],
                                 [RIGHT] if third_ally else [RIGHT, OTHER],
                                 control_modes={a: "MANUAL" for a in [LEFT, RIGHT, OTHER]}, match_seed="worker1",

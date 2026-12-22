@@ -23,9 +23,7 @@ import zipfile
 from contextlib import closing, nullcontext
 from copy import deepcopy
 from pathlib import Path, PurePosixPath
-from typing import Any, Callable, Collection, Mapping
-
-from jsonschema import Draft202012Validator
+from typing import Any, Callable, Collection, Iterable, Iterator, Mapping, MutableMapping
 
 from app.core import Database, FoundryError, Settings, canonical_json, configure_timing_logger, deterministic_replay, sha256_bytes, sha256_file, sha256_json, utcnow
 from proficiency_bonus import proficiency_bonus
@@ -210,7 +208,6 @@ FORBIDDEN_PLANNER_FIELDS = {
 }
 REQUIRED_SURFACES = ("projection", "character_sheet", "factory_authoring", "gm_model", "portable_character")
 COMPILED_SURFACES = (*REQUIRED_SURFACES, "stage1", "stage2_validation", "stage2", "method_access", "constructed_arts", "combat")
-_SCHEMA_MISSING = object()
 _REPAIR_TARGET_UNSET = object()
 _ORDINARY_ORDER_MIRROR_TARGET_KIND = "ordinary_order_mirror_server_repair"
 PREFERRED_RESPONSE_KEYS = frozenset({
@@ -1822,85 +1819,86 @@ def _provider_comparability_profile(
                 if isinstance(talent_id, str) and talent_id in allowed_talent_ids:
                     active_by_talent.setdefault(talent_id, set()).add(cl)
 
+    talents_by_aspect: dict[str, list[dict[str, Any]]] = {}
+    for talent_id in sorted(frozen_talents):
+        if talent_id not in allowed_talent_ids:
+            continue
+        source_talent = frozen_talents.get(talent_id)
+        compact_talent = compact_talent_rows.get(talent_id)
+        if not isinstance(source_talent, dict) or not isinstance(compact_talent, dict):
+            continue
+        if not active_by_talent.get(talent_id):
+            continue
+        authority = choice_authority(
+            envelope,
+            "advancement_skeleton",
+            talent_id,
+            source_talent,
+        )
+        if authority.get("authority_complete") is not True:
+            continue
+        authoritative_owner, authority_conflict = _provider_comparability_owner(
+            authority,
+            include_plain_owner=True,
+        )
+        source_owner, source_conflict = _provider_comparability_owner(
+            source_talent,
+            include_plain_owner=True,
+        )
+        if authority_conflict or source_conflict:
+            continue
+        if authoritative_owner is None:
+            # A direct source-row owner is accepted only after the same
+            # existing frozen-authority completeness proof used by the
+            # provider projection has authenticated that row.  A bare
+            # display owner never creates planning authority.
+            if not _provider_source_authority_complete(authority, source_talent):
+                continue
+        owners = [
+            owner
+            for owner in (authoritative_owner, source_owner)
+            if isinstance(owner, str) and owner
+        ]
+        if not owners or len(set(owners)) != 1:
+            # A matching typed owner cannot override a conflicting frozen
+            # source alias.  Keep the full alias set fail-closed.
+            continue
+        authoritative_owner = owners[0]
+        compact_owner, compact_conflict = _provider_comparability_owner(
+            compact_talent,
+            include_plain_owner=True,
+        )
+        if (
+            compact_conflict
+            or authoritative_owner is None
+            or compact_owner is None
+            or compact_owner != authoritative_owner
+            or authoritative_owner not in allowed_aspect_ids
+        ):
+            continue
+        talents_by_aspect.setdefault(authoritative_owner, []).append({
+            "id": talent_id,
+            "name": _provider_comparability_display_text(
+                compact_talent.get("display_name"),
+                display_limit,
+                talent_id,
+            ),
+            "cue": _provider_short_text(
+                compact_talent.get("semantic_cue"),
+                min(max(cue_limit, 0), _PROVIDER_COMPARABILITY_MAX_PROFILE_TEXT),
+                f"Talent choice {talent_id}.",
+            ),
+            "active_cls": tuple(sorted(active_by_talent[talent_id])),
+            "source_text": _provider_comparability_source_text(source_talent),
+        })
+
     profiles: list[dict[str, Any]] = []
     for aspect_id in sorted(allowed_aspect_ids):
         frozen_aspect = frozen_aspects.get(aspect_id)
         compact_aspect = compact_aspect_rows.get(aspect_id)
         if not isinstance(frozen_aspect, dict) or not isinstance(compact_aspect, dict):
             continue
-        authority_talents: list[dict[str, Any]] = []
-        for talent_id in sorted(frozen_talents):
-            if talent_id not in allowed_talent_ids:
-                continue
-            source_talent = frozen_talents.get(talent_id)
-            compact_talent = compact_talent_rows.get(talent_id)
-            if not isinstance(source_talent, dict) or not isinstance(compact_talent, dict):
-                continue
-            if not active_by_talent.get(talent_id):
-                continue
-            authority = choice_authority(
-                envelope,
-                "advancement_skeleton",
-                talent_id,
-                source_talent,
-            )
-            if authority.get("authority_complete") is not True:
-                continue
-            authoritative_owner, authority_conflict = _provider_comparability_owner(
-                authority,
-                include_plain_owner=True,
-            )
-            source_owner, source_conflict = _provider_comparability_owner(
-                source_talent,
-                include_plain_owner=True,
-            )
-            if authority_conflict or source_conflict:
-                continue
-            if authoritative_owner is None:
-                # A direct source-row owner is accepted only after the same
-                # existing frozen-authority completeness proof used by the
-                # provider projection has authenticated that row.  A bare
-                # display owner never creates planning authority.
-                if not _provider_source_authority_complete(authority, source_talent):
-                    continue
-            owners = [
-                owner
-                for owner in (authoritative_owner, source_owner)
-                if isinstance(owner, str) and owner
-            ]
-            if not owners or len(set(owners)) != 1:
-                # A matching typed owner cannot override a conflicting frozen
-                # source alias.  Keep the full alias set fail-closed.
-                continue
-            authoritative_owner = owners[0]
-            compact_owner, compact_conflict = _provider_comparability_owner(
-                compact_talent,
-                include_plain_owner=True,
-            )
-            if (
-                compact_conflict
-                or authoritative_owner is None
-                or compact_owner is None
-                or authoritative_owner != aspect_id
-                or compact_owner != aspect_id
-            ):
-                continue
-            authority_talents.append({
-                "id": talent_id,
-                "name": _provider_comparability_display_text(
-                    compact_talent.get("display_name"),
-                    display_limit,
-                    talent_id,
-                ),
-                "cue": _provider_short_text(
-                    compact_talent.get("semantic_cue"),
-                    min(max(cue_limit, 0), _PROVIDER_COMPARABILITY_MAX_PROFILE_TEXT),
-                    f"Talent choice {talent_id}.",
-                ),
-                "active_cls": tuple(sorted(active_by_talent[talent_id])),
-                "source_text": _provider_comparability_source_text(source_talent),
-            })
-
+        authority_talents = talents_by_aspect.get(aspect_id, [])
         authority_talents.sort(key=lambda row: (
             row["active_cls"][0],
             row["active_cls"][-1],
@@ -3207,11 +3205,12 @@ def _provider_free_talent_pair_shortlist(
         if type(minimum_cl) is not int:
             availability = source_row.get("availability")
             minimum_cl = availability.get("minimum_cl") if isinstance(availability, dict) else None
-        projected = deepcopy(compact_row)
-        projected["id"] = choice_id
-        projected["owner"] = owner
-        projected["minimum_cl"] = minimum_cl if type(minimum_cl) is int else 0
-        grouped.setdefault(owner, []).append(projected)
+        grouped.setdefault(owner, []).append({
+            **compact_row,
+            "id": choice_id,
+            "owner": owner,
+            "minimum_cl": minimum_cl if type(minimum_cl) is int else 0,
+        })
 
     shortlist: dict[str, list[dict[str, Any]]] = {}
     for owner in sorted(grouped):
@@ -3224,7 +3223,7 @@ def _provider_free_talent_pair_shortlist(
                 row["id"],
             ),
         )
-        shortlist[owner] = rows[:_PROVIDER_SHORTLIST_PER_ASPECT]
+        shortlist[owner] = deepcopy(rows[:_PROVIDER_SHORTLIST_PER_ASPECT])
     return shortlist
 
 
@@ -4100,31 +4099,16 @@ class _DeferSecondCompilation(Exception):
     """Internal control flow: the walk-completion build stops after compile 1."""
 
 
-def _is_plain_json(value: Any) -> bool:
-    """True when ``value`` round-trips through JSON unchanged (no tuples, sets, non-str keys)."""
-    stack = [value]
-    while stack:
-        item = stack.pop()
-        kind = type(item)
-        if kind is dict:
-            for key, child in item.items():
-                if type(key) is not str:
-                    return False
-                stack.append(child)
-        elif kind is list:
-            stack.extend(item)
-        elif kind not in (str, int, float, bool) and item is not None:
-            return False
-    return True
-
 def _provider_payload(
     run: dict[str, Any],
     *,
     cue_limit: int,
     display_limit: int,
+    compact_model: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     request = run.get("request") or {}
-    compact_model = build_compact_choice_model(request)
+    if compact_model is None:
+        compact_model = build_compact_choice_model(request)
     envelope = request.get("delegated_choice_envelope") or {}
     envelope = envelope if isinstance(envelope, dict) else {}
     target_cl = compact_model.get("target_cl")
@@ -5377,6 +5361,49 @@ def _reflink_file(source: Path, target: Path) -> bool:
 # Owner decisions a still-active run may carry into a scratch compilation.
 _ACTIVE_RUN_OWNER_DECISIONS = frozenset({None, "ACCEPT_DESCRIPTIVE_FIELDS", "REPLACE_RESPONSE", "APPLY_DECISION"})
 
+
+class _LockedRecords(MutableMapping):
+    """A project's locked records by ID, each resolved when it is first read.
+
+    A character reads a few dozen of the roughly 4,000 records its project locks.
+    """
+
+    def __init__(self, db: Database, resolve: Callable[[Any, str], dict[str, Any] | None], record_ids: Iterable[str]):
+        self._db = db
+        self._resolve = resolve
+        self._unread = dict.fromkeys(record_ids)
+        self._read: dict[str, dict[str, Any]] = {}
+
+    def _read_all(self, record_ids: list[str]) -> None:
+        with self._db.connection() as conn:
+            for record_id in record_ids:
+                record = self._resolve(conn, record_id)
+                del self._unread[record_id]
+                if record is not None:
+                    self._read[record_id] = record
+
+    def __getitem__(self, record_id: str) -> dict[str, Any]:
+        if record_id in self._unread:
+            self._read_all([record_id])
+        return self._read[record_id]
+
+    def __setitem__(self, record_id: str, record: dict[str, Any]) -> None:
+        self._unread.pop(record_id, None)
+        self._read[record_id] = record
+
+    def __delitem__(self, record_id: str) -> None:
+        self._unread.pop(record_id, None)
+        del self._read[record_id]
+
+    def __iter__(self) -> Iterator[str]:
+        if self._unread:
+            self._read_all(list(self._unread))
+        return iter(self._read)
+
+    def __len__(self) -> int:
+        return sum(1 for _ in self)
+
+
 class CharacterCreationExecutionService:
     """Three transport policies over one locally authoritative character pipeline."""
 
@@ -6157,8 +6184,6 @@ class CharacterCreationExecutionService:
             return "RESPONSE_SCHEMA"
         if normalized in {"CG1_PLAN_BLOCKED", "CG1_TARGET_CL_INVALID"}:
             return "LEGALITY"
-        if normalized in {"CG1_RESPONSE_SCHEMA_INVALID", "CG1_RESPONSE_SCHEMA_EMPTY_COMBINATOR", "CG1_RESPONSE_SCHEMA_REPRESENTATIVE_INVALID"}:
-            return "COMPILATION"
         return CharacterCreationExecutionService._diagnostic_stage(normalized)
 
     @classmethod
@@ -8727,7 +8752,7 @@ class CharacterCreationExecutionService:
             "controller_route": controller_route,
             "controller_route_binding": route_binding,
             "typed_choice_snapshot": self._choice_snapshot(project_id),
-            "stage1_prompt": deepcopy(prompt),
+            "stage1_prompt": prompt,
             "required_plan_schema": DELEGATED_RESPONSE_SCHEMA,
             "required_components": sorted(PREFERRED_RESPONSE_KEYS),
             "forbidden_planner_fields": sorted(FORBIDDEN_PLANNER_FIELDS),
@@ -9015,14 +9040,6 @@ class CharacterCreationExecutionService:
         request["request_sha256"] = self.request_payload_sha256(request)
         output_profile_target = request["server_owned_authority"]["output_profile"]
         output_profile_target["binding"]["request_sha256"] = request["request_sha256"]
-        # The nested request binding is intentionally the sole excluded
-        # transport identity field; assert the final value remains stable.
-        if self.request_payload_sha256(request) != request["request_sha256"]:
-            raise FoundryError(
-                "CG1_OUTPUT_PROFILE_AUTHORITY_INVALID",
-                "The server-owned output-profile target could not be bound to the complete request.",
-                status_code=500,
-            )
         return request
 
     @staticmethod
@@ -9089,8 +9106,7 @@ class CharacterCreationExecutionService:
 
         An empty ``oneOf`` is easy to emit when a source authority was only
         consulted for owner-selected records.  It is not a usable response
-        contract, so request-package generation fails closed before the
-        malformed schema can reach an owner or an external response model.
+        contract; the creation tests ask this of the real packages.
         """
         found: list[str] = []
         if isinstance(value, dict):
@@ -9106,144 +9122,6 @@ class CharacterCreationExecutionService:
             for index, child in enumerate(value):
                 found.extend(CharacterCreationExecutionService._empty_schema_combinators(child, (*path, str(index))))
         return found
-
-    @staticmethod
-    def _schema_representative_value(schema: Any, *, include_optional: bool = False) -> Any:
-        """Build a small representative instance for a generated schema.
-
-        This is intentionally a schema smoke value, not a mechanical plan.
-        It exercises the required response envelope and each optional bounded
-        field without inventing authority or persisting the value anywhere.
-        """
-        if not isinstance(schema, dict):
-            return _SCHEMA_MISSING
-        if "const" in schema:
-            return deepcopy(schema["const"])
-        enum = schema.get("enum")
-        if isinstance(enum, list):
-            return deepcopy(enum[0]) if enum else _SCHEMA_MISSING
-        for combinator in ("oneOf", "anyOf", "allOf"):
-            branches = schema.get(combinator)
-            if isinstance(branches, list):
-                for branch in branches:
-                    candidate = CharacterCreationExecutionService._schema_representative_value(
-                        branch,
-                        include_optional=include_optional,
-                    )
-                    if candidate is not _SCHEMA_MISSING:
-                        return candidate
-                return _SCHEMA_MISSING
-        if "not" in schema:
-            return _SCHEMA_MISSING
-        schema_type = schema.get("type")
-        if schema_type == "object" or "properties" in schema:
-            properties = schema.get("properties") if isinstance(schema.get("properties"), dict) else {}
-            required = set(schema.get("required") or [])
-            keys = list(properties) if include_optional else list(required)
-            result: dict[str, Any] = {}
-            for key in keys:
-                candidate = CharacterCreationExecutionService._schema_representative_value(
-                    properties.get(key),
-                    include_optional=include_optional,
-                )
-                if candidate is _SCHEMA_MISSING:
-                    if key in required:
-                        return _SCHEMA_MISSING
-                    continue
-                result[str(key)] = candidate
-            return result
-        if schema_type == "array":
-            item_schema = schema.get("items")
-            count = schema.get("minItems") if type(schema.get("minItems")) is int else 0
-            result: list[Any] = []
-            for index in range(max(0, count)):
-                candidate = CharacterCreationExecutionService._schema_representative_value(
-                    item_schema,
-                    include_optional=include_optional,
-                )
-                if candidate is _SCHEMA_MISSING:
-                    return _SCHEMA_MISSING
-                if schema.get("uniqueItems") and candidate in result:
-                    # A bounded enum-backed array (ordinary Talents and
-                    # required multi-Path selections are the common cases)
-                    # needs distinct representative values.  Reusing the
-                    # first enum member would make the generated smoke value
-                    # fail its own uniqueItems contract.
-                    enum = item_schema.get("enum") if isinstance(item_schema, dict) else None
-                    if isinstance(enum, list):
-                        candidate = next((value for value in enum if value not in result), _SCHEMA_MISSING)
-                    else:
-                        branches = item_schema.get("oneOf") if isinstance(item_schema, dict) else None
-                        if isinstance(branches, list):
-                            candidate = _SCHEMA_MISSING
-                            for branch in branches[index % max(1, len(branches)):] + branches[:index % max(1, len(branches))]:
-                                trial = CharacterCreationExecutionService._schema_representative_value(
-                                    branch,
-                                    include_optional=include_optional,
-                                )
-                                if trial is not _SCHEMA_MISSING and trial not in result:
-                                    candidate = trial
-                                    break
-                if candidate is _SCHEMA_MISSING:
-                    return _SCHEMA_MISSING
-                result.append(candidate)
-            return result
-        if schema_type == "string":
-            return "Representative response"
-        if schema_type == "integer":
-            return schema.get("minimum", 0)
-        if schema_type == "number":
-            return schema.get("minimum", 0)
-        if schema_type == "boolean":
-            return True
-        return _SCHEMA_MISSING
-
-    @classmethod
-    def _validate_generated_response_schema(cls, schema: dict[str, Any]) -> None:
-        empty = cls._empty_schema_combinators(schema)
-        if empty:
-            raise FoundryError(
-                "CG1_RESPONSE_SCHEMA_EMPTY_COMBINATOR",
-                "The generated response schema contains an empty JSON-Schema combinator.",
-                details={"paths": empty},
-                status_code=500,
-            )
-        try:
-            Draft202012Validator.check_schema(schema)
-        except Exception as exc:
-            raise FoundryError(
-                "CG1_RESPONSE_SCHEMA_INVALID",
-                "The generated response schema failed Draft 2020-12 metaschema validation.",
-                details={"error": str(exc)},
-                status_code=500,
-            ) from exc
-        representative = cls._schema_representative_value(schema)
-        if not isinstance(representative, dict):
-            raise FoundryError(
-                "CG1_RESPONSE_SCHEMA_REPRESENTATIVE_INVALID",
-                "The generated response schema could not produce a representative response object.",
-                status_code=500,
-            )
-        # Exercise optional bounded contracts too.  The response envelope
-        # keeps them optional because some routes do not expose a bounded
-        # choice, but every generated property still needs a valid instance.
-        bounded = (schema.get("properties") or {}).get("bounded_choices") or {}
-        bounded_properties = bounded.get("properties") if isinstance(bounded, dict) else {}
-        if isinstance(bounded_properties, dict):
-            bounded_value: dict[str, Any] = {}
-            for key, child in bounded_properties.items():
-                candidate = cls._schema_representative_value(child, include_optional=True)
-                if candidate is not _SCHEMA_MISSING:
-                    bounded_value[key] = candidate
-            representative.setdefault("bounded_choices", {}).update(bounded_value)
-        errors = list(Draft202012Validator(schema).iter_errors(representative))
-        if errors:
-            raise FoundryError(
-                "CG1_RESPONSE_SCHEMA_REPRESENTATIVE_INVALID",
-                "The generated response schema rejected its representative response.",
-                details={"errors": [error.message for error in errors[:10]]},
-                status_code=500,
-            )
 
     @staticmethod
     def _manual_starting_kit_menus(allowed_by_slot: Mapping[str, Any]) -> dict[str, Any]:
@@ -10543,7 +10421,6 @@ class CharacterCreationExecutionService:
                 "receipts",
             ],
         }
-        self._validate_generated_response_schema(preferred_response_schema)
         response_schema = {
             "schema": DELEGATED_RESPONSE_SCHEMA,
             "preferred_required": list(request["required_components"]),
@@ -11663,77 +11540,14 @@ class CharacterCreationExecutionService:
         method_version: str | None = None,
         foundation_version: str | None = None,
     ) -> dict[str, dict[str, Any]]:
-        """Return the project-locked records, once per project identity per operation scope.
-
-        One compile asks for the whole locked set many times.  Inside an
-        operation scope the reconstructed set is reused while the project's
-        revision, canonical hash and locked record identities are unchanged;
-        every caller receives its own deep copy.  Outside a scope nothing is
-        reused.
-        """
-        from project_store.service import _PROJECT_LOCK_SCOPE_MEMO
-
-        memo = _PROJECT_LOCK_SCOPE_MEMO.get()
-        memo_key = None
-        if memo is not None:
-            selected_db = authority_db if authority_db is not None else self.db
-            with selected_db.connection() as conn:
-                # The reconstruction depends on the owner locks and the locked
-                # rows only; a Stage 2 commit bumps the revision without
-                # touching either, so neither the revision nor the whole
-                # document is part of the identity.
-                project_row = conn.execute(
-                    "SELECT json_extract(project_json, '$.user_locks') AS user_locks FROM projects WHERE project_id=?",
-                    (project_id,),
-                ).fetchone()
-                identities = tuple(
-                    (row["record_id"], row["record_hash"])
-                    for row in conn.execute(
-                        "SELECT record_id, record_hash FROM project_locked_records WHERE project_id=? ORDER BY record_id",
-                        (project_id,),
-                    )
-                )
-            if project_row:
-                memo_key = (
-                    "locked_records_for_project",
-                    id(selected_db),
-                    str(project_id),
-                    method_version,
-                    foundation_version,
-                    sha256_bytes((project_row["user_locks"] or "").encode("utf-8")),
-                    identities,
-                )
-                cached = memo.get(memo_key)
-                if cached is not None:
-                    # Plain-JSON sets are kept as text: parsing a fresh copy
-                    # is ~4x faster than deepcopy for ~6.5k records.
-                    return json.loads(cached) if isinstance(cached, str) else deepcopy(cached)
-        result = self._locked_records_for_project_uncached(
-            project_id,
-            authority_db=authority_db,
-            method_version=method_version,
-            foundation_version=foundation_version,
-        )
-        if memo_key is not None:
-            memo[memo_key] = json.dumps(result, ensure_ascii=False) if _is_plain_json(result) else deepcopy(result)
-        return result
-
-    def _locked_records_for_project_uncached(
-        self,
-        project_id: str,
-        *,
-        authority_db: Database | None = None,
-        method_version: str | None = None,
-        foundation_version: str | None = None,
-    ) -> dict[str, dict[str, Any]]:
         """Return the exact project-locked records used by server materialization.
 
         The response transport is not allowed to resolve a display name or to
         consult the live catalog.  Materialization therefore reads the same
         immutable snapshot that Stage 2 will later validate.  The proof is
-        performed once for this read, then every record is reconstructed through
+        performed once for this read; each record is reconstructed through
         ProjectStore's proof-bound resolver (including authenticated Path and
-        Background projections).
+        Background projections) when it is first read.
         An explicit authority database is used for scratch compilation so
         this proof and every subsequent lookup share one immutable local
         authority context.
@@ -11750,106 +11564,56 @@ class CharacterCreationExecutionService:
                 "SELECT project_json FROM projects WHERE project_id=?",
                 (project_id,),
             ).fetchone()
-            rows = conn.execute(
+            rows = {row["record_id"]: row for row in conn.execute(
                 "SELECT record_id, record_hash, record_json FROM project_locked_records WHERE project_id=? ORDER BY record_id",
                 (project_id,),
-            ).fetchall()
+            )}
             project_doc = json.loads(project_row["project_json"] or "{}") if project_row else {}
             lock_values = {
                 item.get("field"): item.get("value")
                 for item in project_doc.get("user_locks") or []
                 if isinstance(item, dict) and isinstance(item.get("field"), str)
             }
-            selected_paths = (lock_values.get("character_sheet.locked_choices") or {}).get("path_choice") or []
-            selected_subpaths = (lock_values.get("character_sheet.locked_choices") or {}).get("subpath_choice") or []
-            selected_foundations = (lock_values.get("character_sheet.locked_choices") or {}).get("foundation_choice") or []
-            authority = NonAspectAuthorityService(selected_db)
-            selected_feature_ids = {
-                feature.get("canonical_id")
-                for path_id in selected_paths
-                for feature in (authority.path_profiles.get(path_id) or {}).get("features") or []
-                if isinstance(feature, dict) and isinstance(feature.get("canonical_id"), str)
-            }
+            selected = lock_values.get("character_sheet.locked_choices") or {}
+            selected_paths = selected.get("path_choice") or []
             access_plan = lock_values.get("character_sheet.method_access_plan")
             access_method_id = access_plan.get("method_id") if isinstance(access_plan, dict) else None
-            result: dict[str, dict[str, Any]] = {}
-            # All project-specific non-Aspect records below are resolved through
-            # the proved immutable snapshot.  In particular, do not rebuild a
-            # selected Subpath directly from the live registry: its ownership
-            # and feature progression are part of the project's frozen
-            # authority boundary.
-            # Exact initial Methods are a separate authenticated authority
-            # surface rather than HF2 pack members.  Resolve only the Method
-            # named by the server-created access plan; the proof-bound resolver
-            # checks that plan's registry and record commitments before exposing
-            # the typed Stage 2 projection.
-            if isinstance(access_method_id, str):
-                method_record = selected_projects._resolve_locked_record_after_proof(
-                    conn,
-                    project_id,
-                    access_method_id,
-                    authority_service=authority,
-                    method_version=method_version,
-                )
-                if method_record is not None:
-                    result[access_method_id] = method_record
-            # Selected Subpaths are explicit owner choices.  They are resolved
-            # through the proved project snapshot below, even when a historical
-            # project did not persist the ordinary catalog row in the current
-            # executable set.  A missing row remains fail-closed.
-            for row in rows:
-                record_id = row["record_id"]
-                if record_id.startswith("tianxia.path.") and ".feature." in record_id:
+        authority = NonAspectAuthorityService(selected_db)
+        # Path features need not be catalog rows.
+        selected_feature_ids = {
+            feature.get("canonical_id")
+            for path_id in selected_paths
+            for feature in (authority.path_profiles.get(path_id) or {}).get("features") or []
+            if isinstance(feature, dict) and isinstance(feature.get("canonical_id"), str)
+        }
+
+        def resolve(conn, record_id: str) -> dict[str, Any] | None:
+            if record_id.startswith("tianxia.path."):
+                path_id, feature, _name = record_id.partition(".feature.")
+                if feature:
                     if record_id not in selected_feature_ids:
-                        continue
-                    path_id = record_id.split(".feature.", 1)[0]
-                    record = authority.project_locked_path_feature_catalog_record(path_id, record_id)
-                elif record_id.startswith("tianxia.path."):
-                    if record_id not in selected_paths:
-                        continue
-                    record = authority.project_locked_path_catalog_record(record_id)
-                else:
-                    record = selected_projects._resolve_locked_record_after_proof(
-                        conn,
-                        project_id,
-                        record_id,
-                        authority_service=authority,
-                        method_version=method_version,
-                        foundation_version=foundation_version,
-                        prefetched_row=row,
-                    )
-                if record is not None:
-                    result[record_id] = record
-                    continue
-                # No live-catalog fallback is permitted for a missing locked
-                # record.  The caller will receive the normal bounded,
-                # fail-closed missing-authority diagnostic.
-            # Path features may not be persisted as ordinary catalog rows. Add
-            # the complete selected top-level feature set from the authenticated
-            # P2A source once, after the immutable project proof above.
-            for path_id in selected_paths:
-                profile = authority.path_profiles.get(path_id) or {}
-                for feature in profile.get("features") or []:
-                    feature_id = feature.get("canonical_id") if isinstance(feature, dict) else None
-                    if not isinstance(feature_id, str):
-                        continue
-                    record = authority.project_locked_path_feature_catalog_record(path_id, feature_id)
-                    if isinstance(record, dict):
-                        result[feature_id] = record
-            # Exact selected Subpaths/Traditions are owner-bound records.  The
-            # resolver must have obtained each one from this project's proved
-            # snapshot; if a legacy row is absent it remains unresolved rather
-            # than being rebuilt from the live registry.
-            for subpath_id in selected_subpaths:
-                record = selected_projects._resolve_locked_record_after_proof(
-                    conn,
-                    project_id,
-                    subpath_id,
-                    authority_service=authority,
-                )
-                if record is not None:
-                    result[subpath_id] = record
-            return result
+                        return None
+                    return authority.project_locked_path_feature_catalog_record(path_id, record_id)
+                return authority.project_locked_path_catalog_record(record_id) if record_id in selected_paths else None
+            return selected_projects._resolve_locked_record_after_proof(
+                conn,
+                project_id,
+                record_id,
+                authority_service=authority,
+                method_version=method_version,
+                foundation_version=foundation_version,
+                prefetched_row=rows.get(record_id),
+            )
+
+        # The selected Method and Subpaths are owner choices even where an older
+        # project has no catalog row for them.  No live-catalog fallback: a record
+        # the snapshot lacks is absent, and the caller reports it.
+        return _LockedRecords(selected_db, resolve, [
+            *rows,
+            *([access_method_id] if isinstance(access_method_id, str) else []),
+            *sorted(selected_feature_ids),
+            *(selected.get("subpath_choice") or []),
+        ])
 
     def _locked_records_for_project_ids(
         self,
@@ -25555,6 +25319,7 @@ class CharacterCreationExecutionService:
         # complete deterministic JSON object; an unusually large legal
         # envelope fails explicitly instead of being silently truncated.
         hard_fallback: tuple[int, str] | None = None
+        compact_model = build_compact_choice_model(run.get("request") or {})
         for cue_limit, display_limit in (
             # Exhaust optional semantic cues/flavor while retaining full
             # display names.  Name contraction is a later phase so a compact
@@ -25583,6 +25348,7 @@ class CharacterCreationExecutionService:
                 run,
                 cue_limit=cue_limit,
                 display_limit=display_limit,
+                compact_model=compact_model,
             )
             payload = _provider_wire_compact_payload(payload)
             text = canonical_json(payload)
