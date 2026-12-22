@@ -42,8 +42,14 @@
         ],
         [
          15,
-         20,
+         19,
          4,
+         8
+        ],
+        [
+         20,
+         20,
+         5,
          8
         ]
        ],
@@ -391,7 +397,7 @@
       ],
       "preview": {
        "kind": "save",
-       "group": "intelligence, wisdom, and charisma saving throws against charmed and frightened; possession and coercive hosting; dream intrusion; memory alteration; emotional domination; soul displacement"
+       "group": "intelligence, wisdom, and charisma saving throws against charmed and frightened; possession and coercive hosting; dream intrusion; memory tampering; soul displacement"
       },
       "inside": {
        "saves": [
@@ -405,7 +411,7 @@
      "applies_to": "ally",
      "distance_ft": 0,
      "duration": "special",
-     "on": "Intelligence, Wisdom, and Charisma saving throws against Charmed and Frightened; possession and coercive Hosting; dream intrusion; memory alteration; emotional domination; soul displacement",
+     "on": "Intelligence, Wisdom, and Charisma saving throws against Charmed and Frightened; possession and coercive Hosting; dream intrusion; memory tampering; soul displacement",
      "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:120"
     }
    ],
@@ -549,7 +555,7 @@
      "applies_to": "self",
      "duration": {
       "kind": "minutes",
-      "amount": 1
+      "amount": 10
      },
      "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:90"
     }
@@ -573,7 +579,8 @@
     "amount": 10,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.path.spirit_awakening.feature.soul_splitting": {
    "text_sha256": "334f03afcbd2b175a4f3f603e77e819470b5d63b43a54542983c9eb8af2cc9ee",

@@ -113,17 +113,7 @@
    "automation_coverage": "FULL"
   },
   "TAL_LIGHTNING_ELECTRIC_FIST_METHOD": {
-   "effects": [
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:51",
-     "on_fail": [],
-     "on_success": []
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -143,7 +133,7 @@
    },
    "target": null,
    "text_sha256": "927ad6fa6f6166f756f65217c0e49b53fc6d19236c33c214421498a41dbf62b4",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#fivefold_thunder_circuit": {
    "effects": [
@@ -184,14 +174,6 @@
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
        "origin": "model_v2"
-      },
-      {
-       "type": "mark",
-       "mark": "Charged",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
       }
      ],
      "on_success": [
@@ -256,14 +238,6 @@
          "duration": "instant",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
          "origin": "model_v2"
-        },
-        {
-         "type": "mark",
-         "mark": "Charged",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_start_of_your_next_turn"
-         }
         }
        ],
        "on_success": [
@@ -3620,10 +3594,11 @@
    "text_sha256": "1d683ff40c3eeab4572235d24f5c17a9e9e6752bf88132e578e608d628a0f363",
    "effects": [
     {
-     "type": "attack",
-     "attack_kind": "cultivation_ranged",
-     "count": 1,
-     "on_hit": [
+     "type": "save",
+     "applies_to": "creatures_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
       {
        "type": "damage",
        "dice": {
@@ -3638,22 +3613,18 @@
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:80",
        "origin": "parser",
-       "dice_by_cl": [
-        [
-         1,
-         20,
-         9,
-         8
-        ]
-       ]
+       "applies_to": "target"
       },
       {
        "type": "metal_severance",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:80"
       }
      ],
-     "on_miss": [],
-     "origin": "model_v2"
+     "on_success": [
+      {
+       "type": "half_damage"
+      }
+     ]
     }
    ],
    "options": null,
@@ -3664,11 +3635,12 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": {
-    "kind": "feet",
-    "feet": 60
+   "range": null,
+   "area": {
+    "shape": "line",
+    "size_ft": 60,
+    "width_ft": 5
    },
-   "area": null,
    "cost": [
     [
      {
@@ -3684,10 +3656,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": {
-    "text": "One creature"
-   },
-   "automation_coverage": "FULL"
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.metal.white_tiger_glance_bonus_action_30_ft_1_cp": {
    "effects": [
@@ -3934,7 +3904,7 @@
    "duration": {
     "kind": "minutes",
     "amount": 1,
-    "concentration": false
+    "concentration": true
    },
    "target": null,
    "text_sha256": "e491050978eae9418aef7d2c77cd9dc3acc6eebe8877690b17650bff2dffb15e",

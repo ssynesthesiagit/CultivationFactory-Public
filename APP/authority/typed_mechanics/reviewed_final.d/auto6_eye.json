@@ -289,33 +289,8 @@
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.the_hidden_eye.cooperative_stealth_60_ft",
    "text_sha256": "a6f10e207085da0410cb8406e9a653cae2a0a5a000ae007be87bf6de267ee287",
-   "automation_coverage": "FULL",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:67",
-     "flat": 0,
-     "formula": "none",
-     "on": "Dexterity (Stealth) checks, using your recorded check total",
-     "origin": "model",
-     "roll_target": {
-      "checks": [
-       "Stealth"
-      ],
-      "kind": "check",
-      "preview": {
-       "group": "dexterity (stealth) checks, using your recorded check total",
-       "kind": "check"
-      }
-     },
-     "type": "advantage"
-    }
-   ],
+   "automation_coverage": "RIDERS_ONLY",
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -338,21 +313,7 @@
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#meridian_seeking_ledger",
    "text_sha256": "6b6e878f4ac8e09d2651246029244f56943a593a54b008f303582cfb570d8e8d",
-   "effects": [
-    {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:104",
-     "on": "its next attack roll against the target",
-     "origin": "parser",
-     "roll_target": {
-      "kind": "incoming_attack",
-      "preview": {
-       "group": "attack",
-       "kind": "attack"
-      }
-     },
-     "type": "advantage"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "effects": [],
     "group": "",
@@ -379,7 +340,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

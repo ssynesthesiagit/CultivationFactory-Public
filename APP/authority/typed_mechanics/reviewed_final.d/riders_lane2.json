@@ -141,11 +141,14 @@
    "cost": [],
    "use_limit": null,
    "range": {
-    "kind": "special",
-    "text": "Choose one creature within 30 feet that you can perceive."
+    "kind": "feet",
+    "feet": 30
    },
    "area": null,
-   "target": null,
+   "target": {
+    "text": "One creature you can perceive",
+    "any_side": true
+   },
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -246,20 +249,6 @@
     "concentration": false
    },
    "effects": [
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:141",
-     "origin": "model_v2"
-    },
     {
      "type": "iron_fist_rider",
      "kind": "world_body",
@@ -747,26 +736,7 @@
   },
   "tianxia.talent.iron_fist.iron_shirt_practice_unique": {
    "text_sha256": "0c98ec7814b721e5bb6af934c6922a2c8a90fa930a79c587698dafa5b27517ea",
-   "effects": [
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "bludgeoning",
-      "piercing",
-      "slashing"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:66",
-     "origin": "model"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -934,71 +904,6 @@
    },
    "name": "Sovereign Iron-Body Zenith *(Sovereign Iron-Body Incarnation — Grounded Martial Mastery)*"
   },
-  "YANG_BASE_RISING_THREAD#kindle_the_rising": {
-   "text_sha256": "c6d7ce471de71d3c7bd5708d0b9cfab12d32586c92639667a5d759a7095588a7",
-   "effects": [
-    {
-     "type": "mark",
-     "mark": "Kindled Mark",
-     "applies_to": "ally",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:31",
-     "origin": "reviewed",
-     "duration": {
-      "kind": "until_end_of_your_next_turn"
-     }
-    }
-   ],
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "split"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 60
-   },
-   "area": null,
-   "cost": [],
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   }
-  },
-  "YANG_BASE_RISING_THREAD#force_the_rising": {
-   "text_sha256": "c6d7ce471de71d3c7bd5708d0b9cfab12d32586c92639667a5d759a7095588a7",
-   "effects": [
-    {
-     "type": "mark",
-     "mark": "Overkindled Mark",
-     "applies_to": "attacker",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:31",
-     "origin": "reviewed",
-     "duration": {
-      "kind": "until_end_of_your_next_turn"
-     }
-    }
-   ],
-   "activation": {
-    "economy": "reaction",
-    "requirement": null,
-    "source": "split"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 60
-   },
-   "area": null,
-   "cost": [],
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "after": "event",
-   "min_cp_cost": 1
-  },
   "TAL_YANG_KINDLED_RESPONSES#complete_breath": {
    "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",
    "effects": [
@@ -1006,9 +911,10 @@
      "type": "recovery_bonus",
      "applies_to": "target",
      "dice": {
+      "count": 1,
+      "sides": 6,
       "bonus_formula": "pb"
      },
-     "formula": "none",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
      "origin": "reviewed"
     },
@@ -1047,7 +953,7 @@
       "kind": "save"
      },
      "type": "attack_modifier",
-     "applies_to": "self",
+     "applies_to": "target",
      "dice": {
       "count": 1,
       "sides": 4
@@ -1082,7 +988,17 @@
     "economy": "no_action",
     "trigger": "When the marked subject makes a saving throw",
     "requirement": null,
-    "source": "split"
+    "source": "split",
+    "trigger_events": [
+     {
+      "kind": "creature_d20",
+      "requires_mark": "Kindled Mark",
+      "rolls": [
+       "save"
+      ],
+      "allies": true
+     }
+    ]
    },
    "range": {
     "kind": "self"
@@ -1399,7 +1315,8 @@
     "source": "split"
    },
    "range": {
-    "kind": "self"
+    "kind": "feet",
+    "feet": 60
    },
    "area": null,
    "cost": [],

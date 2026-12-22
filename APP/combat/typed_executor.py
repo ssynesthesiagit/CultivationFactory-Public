@@ -277,7 +277,7 @@ def condition_rule_instances(actor: ActorState, *, engine: Any = None) -> list[t
     return out
 
 
-from .typed_amounts import by_cl, effect_flat, formula_value, text_formula
+from .typed_amounts import by_cl, effect_flat, formula_value, kept_hp, text_formula
 
 
 def _condition_rule_amount(actor, field, numbers=None) -> int:
@@ -5948,8 +5948,8 @@ def block_wall_breach(ctx: Context, effect: dict[str, Any]) -> None:
 def _hold_above_current(ctx, effect):
     """"Drop to 50 Hit Points instead of 0" leaves the creature at 50 even when it stood below that before the blow.
     The reaction engine has already held the blow itself (typed_reactions._generic_damage_reduction)."""
-    who = ctx.actor
-    who.current_hp = max(who.current_hp, min(who.maximum_hp, int(effect.get("keep", 1))))
+    who = ctx.engine.state.actors.get(ctx.typed.get("protects")) or ctx.actor
+    who.current_hp = max(who.current_hp, min(who.maximum_hp, kept_hp(effect, ctx.numbers)))
 
 
 BLOCKS: dict[str, Callable[[Context, dict[str, Any]], None]] = {

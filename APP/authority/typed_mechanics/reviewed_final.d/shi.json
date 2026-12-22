@@ -66,7 +66,7 @@
      }
     ]
    ],
-   "use_limit": "text:spend 1 karmic due; roll must be inside fixed karma knot scope.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -200,11 +200,12 @@
          "preview": {
           "kind": "attack",
           "group": "attack"
-         }
+         },
+         "next": true
         },
         "type": "disadvantage",
         "applies_to": "target",
-        "on": "the next attack roll, ability check, or activation using that object",
+        "on": "the next attack roll with that object",
         "duration": "until_start_of_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:49"
        }
@@ -564,22 +565,7 @@
     "overrides_weapon": true
    },
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "stamina",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ],
-    [
-     {
-      "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -638,16 +624,15 @@
    "text_sha256": "586986f3c317b28838ee2b3d5de2019d40f4ffecc43721b3896514b569fb5474",
    "effects": [
     {
-     "type": "speed",
+     "type": "movement",
      "applies_to": "self",
-     "flat": 15,
      "formula": "none",
      "damage_types": [],
      "ability": "none",
      "condition": "none",
-     "distance_ft": 0,
+     "distance_ft": 15,
      "on": "",
-     "duration": "until_end_of_turn",
+     "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:35",
      "origin": "model_v2"
     },
@@ -677,7 +662,7 @@
     "kind": "special",
     "text": "Until the end of your current turn"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.last_inch_palm.feature.nothing_crosses_unanswered": {
    "text_sha256": "d81efae397a1e273244ded7f8ba08295290a4df1cb41206a8a02c2a41ecb0611",
@@ -1210,11 +1195,11 @@
     [
      {
       "resource": "text",
-      "text": "1 Karmic Due + Reaction"
+      "text": "1 Karmic Due"
      }
     ]
    ],
-   "use_limit": "text:spend 1 karmic due and reaction.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -1246,11 +1231,12 @@
         "preview": {
          "kind": "attack",
          "group": "attack"
-        }
+        },
+        "next": true
        },
        "type": "disadvantage",
        "applies_to": "target",
-       "on": "the next attack roll or ability check it makes with that object",
+       "on": "the next attack roll with that object",
        "duration": "until_start_of_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:59",
        "origin": "shi-review"

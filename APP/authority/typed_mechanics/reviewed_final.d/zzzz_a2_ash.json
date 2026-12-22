@@ -117,10 +117,7 @@
         "damage_resistances": [
          "FIRE",
          "NECROTIC"
-        ],
-        "check_mode": {
-         "Stealth": "ADVANTAGE"
-        }
+        ]
        },
        "exclude_owner": true
       },
@@ -345,48 +342,7 @@
    "text_sha256": "82496e14c7d1823f49d1b655849bf03b72a8f5ea71c6981f969ec19c129478c2",
    "effects": [
     {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 2,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "key_ability_modifier",
-       "damage_types": [
-        "fire",
-        "necrotic",
-        "psychic"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:192",
-       "origin": "model_v2"
-      },
-      {
-       "type": "mark",
-       "applies_to": "target",
-       "mark": "Ashen Brand",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:196",
-       "origin": "reviewed"
-      }
-     ],
-     "on_miss": [],
-     "origin": "model_v2"
+     "type": "summon"
     }
    ],
    "activation": {

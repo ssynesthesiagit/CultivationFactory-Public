@@ -82,23 +82,7 @@
   },
   "tianxia.talent.equipment.robes_concealment_reactive_guard#hidden_plates": {
    "text_sha256": "03719fa1415afb071f1fda6f19f0b2138729ebcd2496ef50e78bdebe41878883",
-   "effects": [
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "a physical search of you made by touch",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:46",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -114,7 +98,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.equipment.proficiencies_mobility#quick_harness": {
    "text_sha256": "9a071b82bbcffd41e0f54eddcff1b17960a44431aaae7727bdc4be7b25a0c6a7",

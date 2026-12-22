@@ -18,14 +18,6 @@
      "origin": "model_v2"
     },
     {
-     "type": "condition",
-     "condition": "charmed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:81",
-     "origin": "parser",
-     "deferred": true,
-     "recipient_text": "- Once per round when a Foil becomes **Flustered**, it takes **`3d8` Psychic damage** and you **regain Martial Focus**"
-    },
-    {
      "type": "state",
      "name": "court_of_words_without_offense",
      "duration": "one_minute",
@@ -75,7 +67,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "7440e358cbc68f190a21ac4da9e65a247138b410985cb67d35d25f39e4a6195e"
+   "text_sha256": "7440e358cbc68f190a21ac4da9e65a247138b410985cb67d35d25f39e4a6195e",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.setups_roles_acrobatics#painted_exit": {
    "effects": [],
@@ -379,39 +372,6 @@
      "on": "one Charisma (Deception) or Charisma (Performance) check consistent with the role",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:95",
      "origin": "parser"
-    },
-    {
-     "type": "attack",
-     "attack_kind": "weapon",
-     "count": 1,
-     "on_hit": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:95",
-     "origin": "parser",
-     "deferred": true
-    },
-    {
-     "type": "condition",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "invisible",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:95",
-     "origin": "model",
-     "deferred": true
-    },
-    {
-     "type": "attack",
-     "attack_kind": "weapon",
-     "count": 1,
-     "on_hit": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:95",
-     "origin": "parser",
-     "deferred": true
     }
    ],
    "options": null,
@@ -452,21 +412,6 @@
       "duration": "special",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:95",
       "origin": "model_v2"
-     },
-     {
-      "type": "condition",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "invisible",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_end_of_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:95",
-      "origin": "model_v2",
-      "deferred": true
      }
     ]
    },
@@ -486,7 +431,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "af71870a7fd5cc099deae39e132917c332e54ae94a44a7471748fa51f1daee80"
+   "text_sha256": "af71870a7fd5cc099deae39e132917c332e54ae94a44a7471748fa51f1daee80",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#chain_of_consequence": {
    "effects": [
@@ -642,25 +588,7 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "attacker",
-       "flat": 0,
-       "formula": "key_ability_modifier",
-       "damage_types": [
-        "psychic"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:66",
-       "origin": "model",
-       "deferred": true
-      }
-     ],
+     "on_fail": [],
      "on_success": [
       {
        "type": "damage",
@@ -676,7 +604,11 @@
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:66",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       }
       }
      ],
      "origin": "model_v2"
@@ -881,65 +813,6 @@
   "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#no_lie_before_the_ledger": {
    "effects": [
     {
-     "type": "save",
-     "applies_to": "creatures_in_area",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 6,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "psychic"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:118",
-       "origin": "model_v2"
-      },
-      {
-       "type": "mark",
-       "mark": "Imprint",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_removed"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:118",
-       "origin": "structure"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:118",
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "flat": 0,
@@ -984,7 +857,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "78b751faca74b0e6500071b98e9f96e9752f4f87b8f1135a3a23f83c233e9704"
+   "text_sha256": "78b751faca74b0e6500071b98e9f96e9752f4f87b8f1135a3a23f83c233e9704",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#trial_of_the_ledger": {
    "effects": [
@@ -1107,26 +981,7 @@
    "text_sha256": "28d22e9e86006bd7b94eaa2bd2ca22961c40287e7841b0357443faa8fc6d58d2"
   },
   "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex": {
-   "effects": [
-    {
-     "type": "damage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "psychic",
-      "radiant"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:103",
-     "origin": "model_v2",
-     "deferred": true
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1168,7 +1023,8 @@
    },
    "target": null,
    "text_sha256": "798ae0828968edbd641a0b83b122a092955c7f050461bd4d92a8c31c36bf696a",
-   "name": "Karma-Sovereign Incarnation *(Court Arbiter Apex — Grounded)*"
+   "name": "Karma-Sovereign Incarnation *(Court Arbiter Apex — Grounded)*",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.karma.karmic_sight_action_60_ft_conc_10_min_1_cp": {
    "effects": [
@@ -1400,55 +1256,53 @@
      "on": "",
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:110",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "death_save",
-      "first": false
-     },
-     "type": "advantage",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "death saving throws",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:110",
-     "origin": "model_v2"
-    },
-    {
-     "type": "healing",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "double_pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:110",
      "origin": "model_v2",
-     "deferred": true
-    },
-    {
-     "type": "healing",
-     "applies_to": "creatures_in_area",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:110",
-     "origin": "model_v2",
-     "deferred": true
+     "inside": [
+      {
+       "id": "hall_of_returning_breath",
+       "name": "Hall of Returning Breath",
+       "who": "ally",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [],
+         "abilities": [
+          "CON"
+         ],
+         "next": false
+        },
+        "death_save_mode": {
+         "mode": "ADVANTAGE",
+         "first": false
+        }
+       },
+       "reading": "Allies inside have Advantage on death saving throws and Constitution saving throws"
+      }
+     ],
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "double_pb",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:110",
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ]
     },
     {
      "type": "mark",
@@ -1496,7 +1350,8 @@
    "target": null,
    "text_sha256": "383ea22d8ba1c5c4e9f7eb3a5d5c641f2629a7bed092aca3e9c482c392789e98",
    "min_cl": 15,
-   "name": "Life Domain: Hall of Returning Breath *(Immortal Sanctuary Apex — Grounded)*"
+   "name": "Life Domain: Hall of Returning Breath *(Immortal Sanctuary Apex — Grounded)*",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.life.vital_court_field_life_domain": {
    "effects": [

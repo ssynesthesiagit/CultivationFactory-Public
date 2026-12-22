@@ -315,6 +315,21 @@ def test_a_header_after_an_intro_sentence_is_still_read():
     assert not any(line.startswith("Cost:") for line in body)
 
 
+def test_a_part_of_a_split_ability_reads_its_own_printed_header():
+    """Reason: every split part takes its cost, range and duration from here; read wrong, hundreds of abilities run free."""
+    from factory_authoring.typed_mechanics import header_mechanics, part_header
+
+    def part(line, heading="### Seals *(Action, 60 ft, Conc 1 min)*"):
+        header = header_mechanics(part_header([heading], [line]), line)
+        return (header["activation"]["economy"], header["cost"], (header["range"] or {}).get("feet"),
+                header["duration"]["kind"], header["duration"]["concentration"], header.get("preparation_time"))
+
+    qi = lambda amount: [[{"resource": "cp", "amount": amount, "amount_formula": None}]]
+    assert part("- **Own Header *(Reaction, 30 ft, 10 min, no Conc, 3 CP)*:** Text.") == ("reaction", qi(3), 30, "minutes", False, None)
+    assert part("- **Only A Price *(2 CP)*:** Text.") == ("action", qi(2), 60, "minutes", True, None)
+    assert part("- **Slow Work *(Rite, 10 min, Touch, 7 days, 2 CP)*:** Text.", "### Rites")[3:] == ("days", False, "10 minutes")
+
+
 def test_a_parser_bonus_restated_with_its_qualifier_runs_once():
     """Owner 2026-09-26 tournament: Domain Armament's "+2 AC" ran as an always-on self bonus beside the model's
     "+2 AC against ranged attack rolls" for the protected creature."""

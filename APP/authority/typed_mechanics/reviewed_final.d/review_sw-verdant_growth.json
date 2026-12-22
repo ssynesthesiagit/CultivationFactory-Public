@@ -116,17 +116,7 @@
     "centered_on_self": false
    },
    "text_sha256": "5e0c3783dd1cb1932eaf395140c4bd42912775da2d60abb1e60e667adc57e846",
-   "effects": [
-    {
-     "type": "mark",
-     "mark": "Growth Mark",
-     "applies_to": "creatures_in_area",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120",
-     "duration": {
-      "kind": "until_end_of_your_next_turn"
-     }
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -149,50 +139,53 @@
    "use_limit": "text:once per week",
    "duration": {
     "amount": 1,
-    "concentration": false,
+    "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.verdant_growth.verdant_incarnation_body_becomes_the_ancient_tree_sovereign_form": {
    "text_sha256": "a08fe2d3b7d09cb9c0c4f9c62d5ef2adeff982c6b53e41181161811046012a7a",
    "effects": [
     {
-     "type": "resistance",
+     "type": "ongoing",
+     "condition": "verdant_incarnation_immunity",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "poison"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
+     "duration": "one_minute",
+     "rule": {
+      "condition_immunities": [
+       "poisoned",
+       "prone"
+      ]
+     },
+     "origin": "reviewed",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101",
+     "turn_start_effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "double_pb",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101"
+      }
+     ]
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101"
     },
     {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "poisoned"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saving throws against poisoned"
-      }
-     },
-     "type": "advantage",
+     "type": "resistance",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throws against Poisoned",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing",
+      "cold",
+      "lightning"
+     ],
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101"
     },
@@ -201,28 +194,11 @@
      "name": "verdant_incarnation",
      "applies_to": "self",
      "duration": "one_minute",
-     "label": "Verdant Incarnation (1 minute): a free Living Claim on your body at the start of each turn; a creature hitting you in melee gains a Growth Mark; Bind costs one Growth Mark; you count as a Living Medium.",
+     "label": "Verdant Incarnation (1 minute): a free Living Claim on your body at the start of each turn; you count as a Living Medium.",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101"
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "once_per_turn",
-    "optional": false,
-    "precondition": "When you spend Growth Marks",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Root",
-     "Bind",
-     "Shelter",
-     "Bloom",
-     "Thorn"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -243,49 +219,62 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.verdant_growth.sovereign_grove_arts#spring_after_calamity": {
    "text_sha256": "039cf279d9d040c70cf52aba86d6d28f697329c93b131293be76b63c657cfc83",
-   "options": [
+   "options": [],
+   "effects": [
     {
-     "label": "End Poisoned",
-     "effects": [
-      {
-       "type": "remove_condition",
-       "applies_to": "ally",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "poisoned",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:112"
-      }
-     ]
+     "type": "remove_condition",
+     "applies_to": "allies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "poisoned",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:112",
+     "target_select": {
+      "count": 6
+     }
     },
     {
-     "label": "Temporary HP",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "ally",
-       "flat": 20,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:112"
-      }
-     ]
+     "type": "remove_condition",
+     "applies_to": "allies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "prone",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:112",
+     "target_select": {
+      "count": 6
+     }
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "allies_in_area",
+     "flat": 20,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:112",
+     "target_select": {
+      "count": 6
+     }
     }
    ],
-   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -315,60 +304,12 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.verdant_growth.core_botanical_mastery#orchard_of_bitter_medicine": {
    "text_sha256": "8289b65863c5046f2a2eadafe69425a9f3c8dc48a36b8f7a9c8de76f624b75ef",
-   "effects": [
-    {
-     "type": "remove_condition",
-     "applies_to": "target",
-     "condition": "poisoned",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:90"
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "target",
-     "dice": {
-      "count": 2,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "damage_types": [
-      "poison"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:90"
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "double_pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:90"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -429,7 +370,7 @@
       ]
      },
      {
-      "label": "Remove Growth Mark",
+      "label": "Temporary HP",
       "effects": [
        {
         "type": "temp_hp",
@@ -460,7 +401,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_VERDANT_GROWTH_SEED_THORN_STRIKE": {
    "text_sha256": "189a21895f2c32abe30a4b05da4de6c6ea17ba31242e7503935cc656a67597b6",
@@ -1048,11 +990,11 @@
         "enter",
         "start"
        ],
-       "who": "any",
+       "who": "hostile",
        "effects": [
         {
          "type": "save",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "recipient_text": "The creature makes a Constitution saving throw.",
          "ability": "con",
          "dc": "technique_save_dc",
@@ -1129,12 +1071,6 @@
            "on": "",
            "duration": "instant",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:67"
-          },
-          {
-           "type": "deny_temp_hp",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:67",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ]
         }
@@ -1251,7 +1187,12 @@
      "distance_ft": 0,
      "on": "triggering damage reduction",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:53"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:53",
+     "only_damage_types": [
+      "force",
+      "necrotic",
+      "psychic"
+     ]
     }
    ],
    "activation": {
@@ -1296,7 +1237,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.void.sovereign_erasure_arts#ten_thousand_empty_needles": {
    "text_sha256": "97a1fa2cbb47a61c810151ab5dcd9f85c9410f969434c9c223b87e84994e0fd0",
@@ -1351,7 +1293,8 @@
          "damage_types": [
           "force"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:109"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:109",
+         "formula": "key_ability_modifier"
         },
         {
          "type": "void_pressure",
@@ -1418,20 +1361,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:98"
     },
     {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:98",
-     "deferred": true
-    },
-    {
      "type": "state",
      "name": "void_sovereign_incarnation",
      "applies_to": "self",
@@ -1446,7 +1375,7 @@
        "keep_economy": true
       }
      ],
-     "label": "Void-Sovereign Incarnation: Void Needle hits Hollow; a Hollowed attacker's miss lets it Empty Step 10 feet; one Empty Step a turn costs nothing",
+     "label": "Void-Sovereign Incarnation: Void Needle strikes two creatures; one Empty Step a turn costs nothing",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:98"
     },
     {
@@ -1620,24 +1549,6 @@
      ]
     },
     {
-     "label": "Reduce Damage Reduction",
-     "effects": [
-      {
-       "type": "damage_modifier",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "pb",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:52"
-      }
-     ]
-    },
-    {
      "label": "Reduce AC Bonus",
      "effects": [
       {
@@ -1713,7 +1624,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#void_shell": {
    "text_sha256": "7a320439d0b5a5845bf9faadead8a61672e8fdc31cdb085617e4a63192ac03ba",

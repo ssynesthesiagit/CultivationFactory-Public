@@ -153,7 +153,7 @@ def test_transformation_sets_its_printed_speed_without_damage_or_enemy_saves_at_
     ('chains', 'tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#world_bound_in_chains', 'World Bound in Chains', ''),
     ('chains', 'tianxia.talent.chains.chains_domain_court_of_the_ten_thousand_links_chains_domain', 'Chains Domain', ''),
     ('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.demon_sovereign_aura_domain_tyrant', 'Demon Sovereign Aura', ''),
-    ('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#hell_opens_beneath_the_sect_gate', 'Hell Opens', 'Damage'),
+    ('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#hell_opens_beneath_the_sect_gate', 'Hell Opens', ''),
 ])
 def test_domains_resolve_saves_on_turn_start_not_on_creation(aspect, talent, name, option):
     _, engine = _fight(aspect, talent, dc=PASSES)
@@ -168,8 +168,8 @@ def test_domains_resolve_saves_on_turn_start_not_on_creation(aspect, talent, nam
     assert len(_events(engine, 'SAVE_ROLLED')) == 1
 
 
-@pytest.mark.parametrize('dc,condition', [(FAILS, 'restrained'), (PASSES, 'bound')])
-def test_chain_web_keeps_save_branches_distinct_and_scales_at_nascent_soul(dc, condition):
+@pytest.mark.parametrize('dc,held', [(FAILS, {'restrained'}), (PASSES, set())])
+def test_chain_web_keeps_save_branches_distinct_and_scales_at_nascent_soul(dc, held):
     _, engine = _fight('chains', CHAIN_WEB, dc=dc)
     foe = engine.state.actors[FOE]
     _cast(engine, 'Chain Web')
@@ -177,7 +177,7 @@ def test_chain_web_keeps_save_branches_distinct_and_scales_at_nascent_soul(dc, c
     roll = _events(engine, 'DAMAGE_ROLLED')[-1].payload
     assert roll['expression'].startswith('4d8')
     assert TOUGH - foe.current_hp == (roll['total'] if dc == FAILS else roll['total'] // 2)
-    assert _conditions(foe) & {'restrained', 'bound'} == {condition}
+    assert _conditions(foe) & {'restrained', 'bound'} == held
     assert (foe.position.x, foe.position.y) in zones.difficult_cells(engine, foe)
 
 
@@ -215,11 +215,11 @@ def test_heavenly_anchor_does_not_deny_reactions():
     assert 'reaction_denied' not in _conditions(engine.state.actors[FOE])
 
 
-@pytest.mark.parametrize('dc,distance', [(PASSES, 5), (FAILS, 15)])
-def test_hooked_step_grants_only_its_save_branch_movement(dc, distance):
+@pytest.mark.parametrize('dc', [PASSES, FAILS])
+def test_hooked_step_moves_its_user_fifteen_feet_whatever_the_foe_rolls(dc):
     _, engine = _fight('chains', 'tianxia.talent.chains.iron_link_guard_hooked_step#hooked_step', dc=dc)
     _cast(engine, 'Hooked Step')
-    assert sum(e.payload['distance_ft'] for e in _events(engine, 'MOVEMENT_GRANTED')) == distance
+    assert sum(e.payload['distance_ft'] for e in _events(engine, 'MOVEMENT_GRANTED')) == 15
 
 
 def test_lock_weapon_hand_does_not_add_a_blanket_unsaved_debuff():

@@ -213,22 +213,7 @@
        "origin": "reviewed"
       }
      ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "enemies_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:103",
-       "origin": "model_v2"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -459,7 +444,7 @@
        "condition": "grappled",
        "distance_ft": 0,
        "on": "",
-       "duration": "until_end_of_your_next_turn",
+       "duration": "one_minute",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:110",
        "origin": "model_v2",
        "repeat_save": {
@@ -477,7 +462,7 @@
        "condition": "restrained",
        "distance_ft": 0,
        "on": "",
-       "duration": "until_end_of_your_next_turn",
+       "duration": "one_minute",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:110",
        "origin": "model_v2",
        "repeat_save": {
@@ -501,35 +486,13 @@
        "condition": "none",
        "distance_ft": 0,
        "on": "saving throws and checks made to escape this hold",
-       "duration": "until_end_of_your_next_turn",
+       "duration": "one_minute",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:110",
        "origin": "model_v2"
-      },
-      {
-       "type": "condition",
-       "condition": "reaction_denied",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:110",
-       "origin": "parser",
-       "repeat_save": {
-        "ability": "STR",
-        "when": "end"
-       }
       }
      ],
      "on_success": [],
      "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": null,
-      "inside": {
-       "exclude": true
-      }
-     },
-     "type": "disadvantage",
-     "on": "saving throws and checks made to escape this hold",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:110",
-     "origin": "parser"
     }
    ],
    "activation": {
@@ -556,7 +519,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "prerequisite": "CL 17+, Court of the Closed Distance, World-Pinning Clinch, hidden restraint scripture"
+   "prerequisite": "CL 17+, Court of the Closed Distance, World-Pinning Clinch, hidden restraint scripture",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.hundred_venom_body.feature.three_sovereign_venoms": {
    "text_sha256": "5b5fe42338e7e2f481c5996092bd4f2b26476e2c307467fc14d8aff9eb42f04c",
@@ -1010,57 +974,154 @@
     ],
     "scope": "named",
     "when": "hit",
-    "optional": false,
+    "optional": true,
     "limit": "none",
     "group": "",
     "precondition": "",
     "effects": [
      {
-      "type": "speed",
-      "applies_to": "target",
-      "flat": -10,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_end_of_your_next_turn",
+      "type": "choose_effects",
+      "name": "Joint-Catching Needle",
+      "count": 1,
+      "options": [
+       {
+        "label": "Walking",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "walk",
+          "flat": -10,
+          "duration": "until_end_of_your_next_turn",
+          "origin": "reviewed",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
+          "max_cl": 4
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "walk",
+          "flat": -20,
+          "duration": "until_end_of_your_next_turn",
+          "origin": "reviewed",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
+          "min_cl": 5
+         }
+        ]
+       },
+       {
+        "label": "Flying",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "fly",
+          "flat": -10,
+          "duration": "until_end_of_your_next_turn",
+          "origin": "reviewed",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
+          "max_cl": 4
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "fly",
+          "flat": -20,
+          "duration": "until_end_of_your_next_turn",
+          "origin": "reviewed",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
+          "min_cl": 5
+         }
+        ]
+       },
+       {
+        "label": "Climbing",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "climb",
+          "flat": -10,
+          "duration": "until_end_of_your_next_turn",
+          "origin": "reviewed",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
+          "max_cl": 4
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "climb",
+          "flat": -20,
+          "duration": "until_end_of_your_next_turn",
+          "origin": "reviewed",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
+          "min_cl": 5
+         }
+        ]
+       },
+       {
+        "label": "Swimming",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "swim",
+          "flat": -10,
+          "duration": "until_end_of_your_next_turn",
+          "origin": "reviewed",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
+          "max_cl": 4
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "swim",
+          "flat": -20,
+          "duration": "until_end_of_your_next_turn",
+          "origin": "reviewed",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
+          "min_cl": 5
+         }
+        ]
+       },
+       {
+        "label": "Burrowing",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "burrow",
+          "flat": -10,
+          "duration": "until_end_of_your_next_turn",
+          "origin": "reviewed",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
+          "max_cl": 4
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "burrow",
+          "flat": -20,
+          "duration": "until_end_of_your_next_turn",
+          "origin": "reviewed",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
+          "min_cl": 5
+         }
+        ]
+       }
+      ],
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
-      "origin": "model_v2",
-      "deferred": true
+      "origin": "model_v2"
+     },
+     {
+      "type": "spend_mark",
+      "applies_to": "target",
+      "mark": "Tension Mark",
+      "origin": "structure"
      }
     ]
    },
    "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
-     "flat": -10,
-     "formula": "none",
-     "on": "that movement mode",
-     "origin": "model",
-     "type": "speed"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
-     "flat": -20,
-     "formula": "none",
-     "on": "that movement mode",
-     "origin": "model",
-     "type": "speed"
-    },
     {
      "applies_to": "target",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:60",
@@ -1335,40 +1396,6 @@
       }
      ],
      "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": true,
-      "against": [],
-      "abilities": [
-       "INT",
-       "WIS",
-       "CHA"
-      ],
-      "preview": {
-       "kind": "save",
-       "group": "the next intelligence, wisdom, or charisma saving throw it makes against the triggering creature"
-      },
-      "inside": {
-       "saves": [
-        "INT",
-        "WIS",
-        "CHA"
-       ]
-      }
-     },
-     "type": "advantage",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "the next Intelligence, Wisdom, or Charisma saving throw it makes against the triggering creature",
-     "duration": "until_end_of_next_turn",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4749"
     }
    ],
    "options": null,
@@ -1420,6 +1447,15 @@
       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4749",
       "origin": "model_v2"
      }
+    ],
+    "cost": [
+     [
+      {
+       "amount": 1,
+       "amount_formula": null,
+       "resource": "devotion"
+      }
+     ]
     ]
    },
    "activation": {
@@ -1638,7 +1674,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires refined or higher and dragon-marrow drive selected. the opportunity-attack restriction only affects the hit target and allows the listed save.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -1792,23 +1828,7 @@
        "origin": "model_v2"
       }
      ],
-     "on_success": [
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:15788",
-       "origin": "model_v2",
-       "expires_on": "END_OF_CURRENT_TURN"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -1862,7 +1882,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sword.sword_drawing_stance_hand_bonus_action": {
    "target": null,

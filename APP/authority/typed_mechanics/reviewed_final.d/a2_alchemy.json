@@ -12,15 +12,10 @@
     {
      "roll_target": {
       "kind": "save",
-      "next": true,
+      "next": false,
       "against": [
        "poisoned"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "the next saving throw it makes against poison before it finishes a short rest"
-      }
+      ]
      },
      "type": "advantage",
      "applies_to": "self",
@@ -30,11 +25,10 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "the next saving throw it makes against poison before it finishes a Short Rest",
-     "duration": "special",
+     "on": "saving throws against poison",
+     "duration": "one_hour",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:60",
-     "origin": "model_v2",
-     "expires_on": "UNTIL_REMOVED"
+     "origin": "model_v2"
     },
     {
      "type": "repeat_save",

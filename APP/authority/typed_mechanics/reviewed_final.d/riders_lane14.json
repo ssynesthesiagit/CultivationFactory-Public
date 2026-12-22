@@ -775,21 +775,6 @@
    },
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:84",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model_v2",
-     "type": "extra_damage"
-    },
-    {
      "kind": "deadly_timing",
      "type": "eye_rider_rule"
     }
@@ -802,7 +787,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c07484aa33af0edbc8d7477ebebf6c95bce57ea71e167872c4199a218c9e1bf8",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#vanish_between_heartbeats": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

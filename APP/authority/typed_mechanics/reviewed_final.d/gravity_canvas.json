@@ -339,6 +339,19 @@
         }
        ]
       }
+     ],
+     "inside": [
+      {
+       "id": "procession",
+       "who": "ally",
+       "name": "Procession of Ten Thousand Demons",
+       "modifiers": [
+        {
+         "field": "armor_class_vs_ranged",
+         "value": 2
+        }
+       ]
+      }
      ]
     },
     {
@@ -354,33 +367,6 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25045",
      "origin": "model_v2"
-    },
-    {
-     "type": "ac_bonus",
-     "amount": 2,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25045",
-     "origin": "parser"
-    },
-    {
-     "type": "healing",
-     "applies_to": "ally",
-     "dice": {
-      "count": 2,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25045",
-     "origin": "model"
     }
    ],
    "activation": {

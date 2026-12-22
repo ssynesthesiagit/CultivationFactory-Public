@@ -135,15 +135,6 @@
     "no_oa_from": "attacker"
    }
   },
-  "tianxia.talent.lightning.conductive_strike_0_cp_1_turn_on_weapon_or_unarmed_hit": {
-   "block": "on_hit_damage",
-   "attack_kinds": [
-    "weapon"
-   ],
-   "bonus": "pb",
-   "damage_type": "LIGHTNING",
-   "once_per_turn": true
-  },
   "tianxia.talent.iron_fist.body_conditioning_guard": {
    "block": "defense",
    "defenses": [
@@ -640,7 +631,7 @@
    "defenses": [
     {
      "kind": "ac",
-     "amount": 1,
+     "amount": 2,
      "requires": [
       "medium_or_heavy_armor"
      ]

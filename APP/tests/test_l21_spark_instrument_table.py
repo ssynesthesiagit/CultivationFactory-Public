@@ -121,4 +121,4 @@ def test_flash_advantage_is_applied_once_after_table_reload(tmp_path):
     assert loaded.mechanical.replay()["status"] == "PASS"
     modifiers = [e for e in loaded.engine.events if e.event_type == "MODIFIER_APPLIED" and FOE in e.target_ids
                  and e.payload.get("target_field") == "incoming_attack_mode" and e.payload.get("value") == "ADVANTAGE"]
-    assert len(modifiers) == 1
+    assert not modifiers  # neither Lightning Lash nor Flash Reveal prints Advantage

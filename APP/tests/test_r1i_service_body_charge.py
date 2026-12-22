@@ -1,8 +1,5 @@
 """Black-Claw rider answers at the table, and a paralyzed Storm-Heart owner makes no strike.
 
-riders/c13 (14cd285f, approved C13r3.review.md, merged 51edf97d)
-restricts Gather Charge to its printed willing recipients. Establish the hostile
-Charge with the shared native Lash setup; keep every cap/replacement assertion.
 lock7-punishment-aegis (e48f3767, L7aegis2.review.md) stops the Storm-Heart
 strike when a pre-effect paralyzes its attacker.
 
@@ -14,7 +11,7 @@ No engine code in APP/combat asks ``choice:needle.god_body_charge`` any more.
 import pytest
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
-from tests.r1i_service_support import fixture, candidate, charge_setup, commit_charge, immobilize_on_action, OWNER, FOE
+from tests.r1i_service_support import fixture, candidate, immobilize_on_action, OWNER, FOE
 
 STORM = "tianxia.talent.lightning.core_circuit_storm_techniques#storm_heart_engine"
 
@@ -136,12 +133,8 @@ def test_black_claw_step_climb_route_and_speed_cap(tmp_path, setup):
 
 def test_storm_step_paralyzed_during_triggering_action_commit_reload(tmp_path):
     """lock7-punishment-aegis, approved L7aegis2.review.md: no strike while Paralyzed."""
-    def setup(bundles):
-        charge_setup(bundles)
-        immobilize_on_action("Lightning Lash: Jolt", "paralyzed")(bundles)
     combat, table, mid, send, commit = fixture(tmp_path, [STORM, "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow"],
-        foe_ac=0, bundle_transform=setup)
-    commit_charge(table, mid, send, FOE)
+        foe_ac=0, bundle_transform=immobilize_on_action("Lightning Lash: Jolt", "paralyzed"))
     before = combat._load_session(mid).engine.state.actors[OWNER].model_copy(deep=True)
     sequence = combat._load_session(mid).engine.state.event_sequence
     cid = candidate(table, mid, "Lightning Lash: Jolt", FOE)

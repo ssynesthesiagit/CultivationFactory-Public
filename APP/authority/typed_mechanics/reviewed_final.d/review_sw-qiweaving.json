@@ -61,28 +61,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.qiweaving.meridian_grammar_counterweave": {
-   "effects": [
-    {
-     "roll_target": {
-      "kind": null,
-      "inside": {
-       "exclude": true
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Qiweaving Checks made to identify, study, or trace an Active Qi Pattern during exploration or downtime",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:70",
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -116,7 +95,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "6afa31f2972da57e2b9749dbdcce59f02c8565d8cf6c7cfc4b6feb8eccf306cd"
+   "text_sha256": "6afa31f2972da57e2b9749dbdcce59f02c8565d8cf6c7cfc4b6feb8eccf306cd",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.qiweaving.stable_modulation_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -128,7 +108,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 58,
     "end_line": 58,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "598c99833b24fc3802e92bcb581010c61a38305b44ddbcc693d937dd7cf1fe08"
    },
    "activation": {
@@ -270,7 +250,8 @@
        }
       },
       {
-       "type": "healing_reduction", "amount": "none",
+       "type": "healing_reduction",
+       "amount": "none",
        "applies_to": "target",
        "duration": "until_start_of_your_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:114"
@@ -292,14 +273,6 @@
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:114",
        "origin": "model_v2"
-      },
-      {
-       "type": "mark",
-       "mark": "Dawnmark",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
       }
      ],
      "origin": "model_v2",
@@ -540,13 +513,6 @@
      "type": "state",
      "name": "crown_of_the_unblinking_sun",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:115"
-    },
-    {
-     "type": "immunity",
-     "applies_to": "self",
-     "conditions": [
-      "blinded"
-     ]
     }
    ],
    "options": null,
@@ -575,7 +541,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "5fd71b62e54743824fb5aad19eba79a37aa20e70a821d97023cffb59fdb0b98e"
+   "text_sha256": "5fd71b62e54743824fb5aad19eba79a37aa20e70a821d97023cffb59fdb0b98e",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.gentle_dawn_purification_action_30_ft_1_cp": {
    "effects": [],
@@ -788,28 +755,42 @@
   "tianxia.talent.radiance.sovereign_dawn_arts#sever_the_possessing_shadow": {
    "effects": [
     {
-     "type": "damage",
-     "applies_to": "target",
-     "dice": {
-      "count": 10,
-      "count_formula": null,
-      "sides": 10,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "radiant"
+     "type": "save",
+     "only_kind": [
+      "intruder",
+      "curse source"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 60,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:113",
-     "origin": "model_v2",
-     "deferred": true
+     "applies_to": "target",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 10,
+        "sides": 10
+       },
+       "damage_types": [
+        "radiant"
+       ],
+       "duration": "instant"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 10,
+        "sides": 10
+       },
+       "damage_types": [
+        "radiant"
+       ],
+       "duration": "instant"
+      }
+     ]
     }
    ],
    "options": null,
@@ -834,14 +815,15 @@
      }
     ]
    ],
-   "use_limit": "once_per_long_rest",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
    "target": null,
-   "text_sha256": "c500b60ff82894374642a0d046f1c4f7ac2f6ffdf138b16e5feb76a62f4f3c1f"
+   "text_sha256": "c500b60ff82894374642a0d046f1c4f7ac2f6ffdf138b16e5feb76a62f4f3c1f",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.solar_flare_aura_action_60_ft_10_ft_radius_1_cp": {
    "effects": [
@@ -993,23 +975,9 @@
   "tianxia.talent.radiance.revealing_light_revelation_action_30_ft_emanation_1_cp": {
    "effects": [
     {
-     "type": "zone",
-     "distance_ft": 30,
-     "duration": "concentration",
-     "follows_owner": true,
-     "inside": [
-      {
-       "id": "stealth",
-       "who": "any",
-       "rule": {
-        "check_mode": {
-         "stealth": "DISADVANTAGE"
-        }
-       },
-       "modifiers": []
-      }
-     ],
-     "recipient_text": "- **Revealing Light *(Revelation, Action, 30-ft Emanation, 1 CP)*:** Expose invisible foes, magical disguises, and mundane illusions for 1 round (opposed Cultivation Check vs magical concealment)"
+     "type": "deny_invisible",
+     "applies_to": "enemies_in_area",
+     "duration": "until_start_of_your_next_turn"
     }
    ],
    "options": null,
@@ -1042,7 +1010,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "f855759692f2a8a98480896e2304726506c89ed2b696e795bfb3f7ee0d0d6227"
+   "text_sha256": "f855759692f2a8a98480896e2304726506c89ed2b696e795bfb3f7ee0d0d6227",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.sovereign_dawn_arts#world_of_revealed_morning": {
    "effects": [
@@ -1210,13 +1179,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:73",
      "origin": "parser",
      "deferred": true
-    },
-    {
-     "type": "condition",
-     "condition": "reaction_denied",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:73",
-     "origin": "parser",
-     "deferred": true
     }
    ],
    "options": null,
@@ -1292,7 +1254,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "8083c972e93095592a41cb88f31e7535c09de5f27c5fa518e455cfe7293b5f12"
+   "text_sha256": "8083c972e93095592a41cb88f31e7535c09de5f27c5fa518e455cfe7293b5f12",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#liver_shot": {
    "effects": [

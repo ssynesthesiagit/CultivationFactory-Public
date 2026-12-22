@@ -198,7 +198,7 @@
     {
      "type": "hold_at_1hp",
      "applies_to": "self",
-     "keep": 1,
+     "keep": "4*cl",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:101"
     }
    ],
@@ -216,7 +216,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method": {
    "text_sha256": "3a9fd562b0fc409773904b3c1019f7d4da846b1b5cb0ba5ba842e3cd1f4f3611",

@@ -38,10 +38,11 @@ def _do(engine, name):
 def test_black_trace_offers_its_trace_effects_each_with_realm_damage():
     _engine_, bundle = _engine()
     names = [row["display_name"] for row in bundle["action_catalog"]]
-    assert {"Black Trace: Fray", "Black Trace: Sting", "Black Trace: Mark", "Black Trace: Sting, Unbound Trace"} <= set(names)
-    sting = next(row for row in bundle["action_catalog"] if row["display_name"] == "Black Trace: Sting")
-    on_hit = sting["parameters"]["typed"]["effects"][0]["on_hit"]
-    assert on_hit[0]["type"] == "damage" and on_hit[0]["dice_by_cl"] and on_hit[1]["type"] == "deny_reactions_against"
+    assert {name for name in names if name.startswith("Black Trace")} == {
+        "Black Trace: Crack", "Black Trace: Mark", "Black Trace: Crack, Unbound Trace", "Black Trace: Mark, Unbound Trace"}
+    mark = next(row for row in bundle["action_catalog"] if row["display_name"] == "Black Trace: Mark")
+    on_hit = mark["parameters"]["typed"]["effects"][0]["on_hit"]
+    assert on_hit[0]["type"] == "damage" and on_hit[0]["dice_by_cl"] and on_hit[1]["type"] == "mark"
     assert "Overdraw: ready" in names
 
 

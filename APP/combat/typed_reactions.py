@@ -35,7 +35,7 @@ from typing import Any
 
 from .resource_costs import as_dict as cost_dict
 from .effect_harm import classify_effect, children as effect_children
-from .typed_amounts import static_bonus
+from .typed_amounts import kept_hp, static_bonus
 from .read_queries import file_snapshot
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "feature_blocks.json"
@@ -1918,7 +1918,7 @@ def reaction_damage_after_counters(engine: Any, actor: Any, row: dict[str, Any],
         from .damage_allocation import maximum_packet_before_hp_floor
         who = protected if protected is not None else actor
         result = min(result, maximum_packet_before_hp_floor(
-            engine, who, result, int(holds[0].get("keep", 1)), source_actor_id or getattr(actor, "entity_id", None)))
+            engine, who, result, kept_hp(holds[0], row.get("numbers")), source_actor_id or getattr(actor, "entity_id", None)))
     return result
 
 
@@ -3237,10 +3237,10 @@ def _generic_damage_reduction(engine: Any, actor: Any, row: dict[str, Any], pend
         who = protected if protected is not None else actor
         from .damage_allocation import maximum_packet_before_hp_floor
         source_id = source_actor_id or getattr(attacker, "entity_id", None)
-        keep = int(holds[0].get("keep", 1))
+        keep = kept_hp(holds[0], row.get("numbers"))
         cap = maximum_packet_before_hp_floor(engine, who, reduced, keep, source_id)
         reduced = min(reduced, cap)
-        if who is actor and keep > who.current_hp:
+        if keep > who.current_hp:
             rest = [*rest, holds[0]]  # already below the kept amount: the reaction itself lifts it there
     if reduced == 0:
         rest = [*rest, *zero_only]
@@ -3486,7 +3486,7 @@ def _offer_drop_to_zero_or_bloodied(engine: Any, target: Any, attacker: Any, pen
                             row, pending, reduced, budget, rest)
                         reduced = remember(engine, target, pending, reduced, budget, reactor_id=bystander.entity_id)
                         spend_reaction(engine, bystander, row)
-                        _run_generic_effects(engine, bystander, target, row, rest)
+                        _run_generic_effects(engine, bystander, target, row, rest, protects=target)
                         engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=bystander.entity_id, target_ids=(target.entity_id,),
                                              payload={"checkpoint": "DAMAGE_APPLICATION", "kind": "ally_drop_to_zero", "pending_before": pending,
                                                       "pending_after": reduced, "reaction_depth": reaction_depth})

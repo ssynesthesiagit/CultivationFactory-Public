@@ -162,66 +162,6 @@ def force_ai_candidate(combat, mid, actor, cid):
     force_primary(combat, mid, actor, cid)
 
 
-def charge_setup(bundles):
-    """Add a bare compiled Charge hit for setup, reserving the tested economy.
-
-    riders/c13 (14cd285f; approved C13r3.review.md, merged 51edf97d)
-    enforces Gather Charge's willing-creature target. These fixtures therefore
-    use Lightning Lash: Charge. Compile the setup action without optional
-    modifiers, so Crackling Arrow cannot consume the Charge we are establishing.
-    The tested owner's actions/effects are unchanged; only this extra setup
-    action waives its economy. Hit, mark, commit and reload use native paths.
-    """
-    from combat.canonical import canonical_sha256
-
-    owner = next(b for b in bundles if b["actor_id"] == OWNER)
-    bare = compile_character(sheet(["TAL_LIGHTNING_LIGHTNING_LASH"], cl=17, dc=50), actor_id=OWNER)
-    action = next(a for a in bare["action_catalog"] if a["display_name"] == "Lightning Lash: Charge")
-    original = next(a for a in owner["action_catalog"] if a["display_name"] == "Lightning Lash: Charge")
-    action["attack_bonus"] = original["attack_bonus"]
-    action["parameters"]["typed"]["numbers"]["attack_bonus"] = original["parameters"]["typed"]["numbers"]["attack_bonus"]
-    action["source_definition_id"] = "test:r1i.setup_charge"
-    action["display_name"] = "Setup Charge Hit"
-    action["economy"] = "NONE"
-    action["parameters"]["free_primary"] = True  # setup hit reserves the tested turn economy
-    owner["action_catalog"].append(action)
-    owner["actor_template"]["action_ids"].append(action["source_definition_id"])
-    owner.pop("bundle_sha256", None)
-    owner["bundle_sha256"] = canonical_sha256(owner)
-
-
-def commit_charge(table, mid, send, target):
-    """Charge through a hit, declining optional riders that could spend it.
-
-    Uses charge_setup's C13-reviewed targeting correction. The plain Lash is
-    selected exactly so a free-use alias or Chains variant cannot replace it.
-    """
-    from combat import typed_executor as te
-
-    cid = next(o["candidate_id"] for g in table.state(mid)["menu"]["actions"]
-               if g["label"] == "Setup Charge Hit" for o in g["options"]
-               if target in o.get("target_ids", []))
-    answers = []
-    for _ in range(16):
-        result = send(cid, answers)
-        if result["status"] == "COMMITTED":
-            # A natural 1 can miss even with a high attack bonus. A fixture must
-            # establish the precondition, rather than silently test no Charge.
-            engine = table.combat._load_session(mid).engine
-            assert te.bears_mark(engine.state.actors[target], OWNER, "Charged"), [
-                {k: e.payload[k] for k in ("reason", "natural_result", "provisional_hit")}
-                for e in engine.events if e.event_type == "ATTACK_ROLLED"]
-            return result
-        assert result["status"] == "REACTION_REQUIRED", result
-        p = result["reaction"]
-        a = {**p["context"], "selection": "DECLINE"}
-        if p.get("choice") and not p["choice"].get("allow_decline"):
-            minimum = p["choice"].get("minimum_selections", 1)
-            a.update(selection="USE", option_ids=[o["id"] for o in p["choice"]["options"]][:minimum])
-        answers.append(a)
-    raise AssertionError("too many setup Charge prompts")
-
-
 def immobilize_on_action(label, condition):
     """Persist a typed immobilization through a real action, before its rider.
 

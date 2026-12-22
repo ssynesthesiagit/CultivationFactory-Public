@@ -347,18 +347,18 @@
         "enter",
         "start"
        ],
-       "who": "any",
+       "who": "hostile",
        "effects": [
         {
          "type": "save",
-         "recipient_text": "When a creature enters the area for the first time on a turn or starts its turn there, it makes a Constitution saving throw.",
-         "applies_to": "creatures_in_area",
+         "recipient_text": "When an enemy enters the area for the first time on a turn or starts its turn there, it makes a Constitution saving throw.",
+         "applies_to": "enemies_in_area",
          "ability": "con",
          "dc": "technique_save_dc",
          "on_fail": [
           {
            "type": "damage",
-           "applies_to": "creatures_in_area",
+           "applies_to": "enemies_in_area",
            "dice": {
             "count": 3,
             "count_formula": null,
@@ -402,7 +402,7 @@
           },
           {
            "type": "condition",
-           "applies_to": "creatures_in_area",
+           "applies_to": "enemies_in_area",
            "flat": 0,
            "formula": "none",
            "damage_types": [],
@@ -419,7 +419,7 @@
          "on_success": [
           {
            "type": "half_damage",
-           "applies_to": "creatures_in_area",
+           "applies_to": "enemies_in_area",
            "dice": {
             "count": 3,
             "count_formula": null,
@@ -566,9 +566,10 @@
         "poison",
         "acid"
        ],
-       "deferred": true,
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:68",
-       "type": "suppress_resistance"
+       "type": "suppress_resistance",
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
      ],
      "on_success": [
@@ -646,9 +647,10 @@
          "poison",
          "acid"
         ],
-        "deferred": true,
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:68",
-        "type": "suppress_resistance"
+        "type": "suppress_resistance",
+        "duration": "until_start_of_your_next_turn",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
        }
       ],
       "on_success": [
@@ -923,6 +925,71 @@
          "direction": "away",
          "modifier_once": "TAL_CHAINS_CHAIN_LASH_BASE:minor_link",
          "modifier_once_period": "turn"
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    },
+    {
+     "label": "Strike only",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "origin": "model_options",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:33",
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "bludgeoning",
+          "slashing"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:34",
+         "origin": "model_options",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           19,
+           4,
+           8
+          ]
+         ]
         }
        ],
        "on_miss": []
@@ -1354,7 +1421,7 @@
       "abilities": [],
       "preview": {
        "kind": "save",
-       "group": "saving throws against forced movement caused by physical impacts"
+       "group": "saving throws against forced movement"
       }
      },
      "type": "advantage",
@@ -1365,7 +1432,7 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "saving throws against forced movement caused by physical impacts",
+     "on": "saving throws against forced movement",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:84",
      "origin": "claude"
@@ -1390,7 +1457,7 @@
       "resource": "cp"
      },
      {
-      "amount": 5,
+      "amount": 4,
       "amount_formula": null,
       "resource": "hp"
      }
@@ -1432,13 +1499,6 @@
      "type": "remove_condition",
      "condition": "bleeding",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:88"
-    },
-    {
-     "type": "mark",
-     "mark": "Blood Mending",
-     "applies_to": "target",
-     "once_per_creature": true,
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:88"
     }
    ],
@@ -1541,11 +1601,15 @@
          "duration": "instant",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:29",
          "flat": 0,
-         "formula": "pb",
+         "formula": "none",
          "on": "",
          "on_hit_bonus": null,
          "origin": "model_v2",
-         "type": "extra_damage"
+         "type": "extra_damage",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         }
         }
        ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:29",
@@ -2281,7 +2345,7 @@
         "bonus_formula": null
        },
        "flat": 0,
-       "formula": "key_ability_modifier",
+       "formula": "none",
        "damage_types": [
         "poison",
         "fire"
@@ -2322,32 +2386,18 @@
       },
       {
        "roll_target": {
-        "kind": "save",
+        "kind": "attack",
         "next": true,
-        "against": [],
-        "abilities": [
-         "CON"
-        ],
+        "abilities": [],
         "preview": {
-         "kind": "save",
-         "group": "the next constitution saving throw it makes"
-        },
-        "inside": {
-         "saves": [
-          "CON"
-         ]
+         "kind": "attack",
+         "group": "attack"
         }
        },
        "type": "disadvantage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "con",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "the next Constitution saving throw it makes",
-       "duration": "until_start_of_next_turn",
+       "on": "its next attack roll",
+       "duration": "until_removed",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:64",
        "origin": "model_v2"
       }
@@ -2656,9 +2706,13 @@
        "condition": "no_cp_regain",
        "distance_ft": 0,
        "on": "",
-       "duration": "target_next_turn",
+       "duration": "one_minute",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:102",
-       "origin": "claude"
+       "origin": "claude",
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end"
+       }
       }
      ],
      "on_success": [
@@ -3028,7 +3082,7 @@
     {
      "type": "speed",
      "applies_to": "self",
-     "flat": 10,
+     "flat": 15,
      "formula": "none",
      "damage_types": [],
      "ability": "none",
@@ -3089,10 +3143,9 @@
        "condition": "none",
        "distance_ft": 0,
        "on": "next saving throw against Poison",
-       "duration": "until_start_of_next_turn",
+       "duration": "until_removed",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:61",
-       "origin": "model_v2",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "origin": "model_v2"
       }
      ]
     },
@@ -3164,7 +3217,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   }
   },
   "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#burden_of_deeds": {
    "text_sha256": "a296f79a41d2ea101fb2859079074ec20e4adef8903be8a5540e4e030418e5ab",
@@ -3183,13 +3240,7 @@
        "applies_to": "target"
       }
      ],
-     "on_success": [
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:67"
-      }
-     ],
+     "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:67"
     }
    ],
@@ -3374,6 +3425,14 @@
         "Tendon-Rot": {
          "companions": [
           "no_dash"
+         ],
+         "start_effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "halved": true,
+           "duration": "until_end_of_turn"
+          }
          ]
         },
         "Eye-Haze": {
@@ -3404,7 +3463,7 @@
        "type": "speed",
        "applies_to": "target",
        "halved": true,
-       "duration": "until_end_of_next_turn",
+       "duration": "until_start_of_target_next_turn",
        "menu": "five_venom_formula",
        "option": "Tendon-Rot"
       }

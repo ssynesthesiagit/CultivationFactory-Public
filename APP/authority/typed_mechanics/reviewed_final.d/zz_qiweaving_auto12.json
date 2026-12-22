@@ -11,7 +11,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 52,
     "end_line": 52,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "31a870fdd3d2c29fb51202bd9f8921cd0382871ab15079aace721d5f19a5d2cb"
    },
    "activation": {
@@ -31,31 +31,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "spend_resource",
-       "applies_to": "target",
-       "flat": 1,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:52",
-       "origin": "model_v2"
-      }
-     ],
-     "on_success": [],
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -63,7 +39,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "31a870fdd3d2c29fb51202bd9f8921cd0382871ab15079aace721d5f19a5d2cb",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.qiweaving.core_unweaving_control#circuit_lock": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -75,7 +51,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 99,
     "end_line": 99,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "fa8211d5808f82d1b99e4cd61bc601a104dd335ee32c459b3369f65889970b11"
    },
    "activation": {
@@ -105,15 +81,6 @@
     "concentration": false
    },
    "effects": [
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:99",
-     "origin": "parser"
-    },
     {
      "type": "save",
      "ability": "con",
@@ -163,7 +130,7 @@
     ]
    },
    "text_sha256": "fa8211d5808f82d1b99e4cd61bc601a104dd335ee32c459b3369f65889970b11",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.qiweaving.core_unweaving_control#shared_reservoir": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -175,7 +142,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 98,
     "end_line": 98,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "79ce120b7c670b4e61c1945add64f16c2a32cbc1317d538d61fac3162ff7e179"
    },
    "activation": {
@@ -229,7 +196,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 46,
     "end_line": 46,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "5934463f7170350c279b98ad891638929656aeb1f66d707a7735eec14cc371bf"
    },
    "activation": {
@@ -261,18 +228,41 @@
     {
      "type": "damage",
      "applies_to": "target",
-     "flat": 0,
-     "formula": "cl",
+     "dice": {
+      "count": 1,
+      "sides": 10
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       10
+      ],
+      [
+       5,
+       10,
+       2,
+       10
+      ],
+      [
+       11,
+       16,
+       3,
+       10
+      ],
+      [
+       17,
+       20,
+       4,
+       10
+      ]
+     ],
+     "formula": "key_ability_modifier",
      "damage_types": [
       "force"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:46",
-     "origin": "model"
+     "duration": "instant"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -300,23 +290,39 @@
       "applies_to": "target",
       "dice": {
        "count": 1,
-       "count_formula": null,
-       "sides": 10,
-       "bonus": null,
-       "bonus_formula": null
+       "sides": 10
       },
-      "flat": 0,
-      "formula": "none",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        10
+       ],
+       [
+        5,
+        10,
+        2,
+        10
+       ],
+       [
+        11,
+        16,
+        3,
+        10
+       ],
+       [
+        17,
+        20,
+        4,
+        10
+       ]
+      ],
+      "formula": "key_ability_modifier",
       "damage_types": [
        "force"
       ],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:46",
-      "origin": "model_v2"
+      "duration": "instant"
      }
     ]
    },
@@ -333,7 +339,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 44,
     "end_line": 44,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "c9a631b325d82259df4193674c1d3cb9b8e493adb201c2a770699b51d6d2333f"
    },
    "activation": {
@@ -477,7 +483,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 45,
     "end_line": 45,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "ff930b41f347578c1372f5177243d8a10a025c4b4beb8972a1c524991ae839a2"
    },
    "activation": {
@@ -506,15 +512,6 @@
     "concentration": false
    },
    "effects": [
-    {
-     "type": "save",
-     "ability": "int",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:45",
-     "origin": "parser"
-    },
     {
      "type": "save",
      "ability": "int",
@@ -563,7 +560,8 @@
      }
     ]
    },
-   "text_sha256": "ff930b41f347578c1372f5177243d8a10a025c4b4beb8972a1c524991ae839a2"
+   "text_sha256": "ff930b41f347578c1372f5177243d8a10a025c4b4beb8972a1c524991ae839a2",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.qiweaving.sovereign_weave_arts#world_circuit_severance": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -575,7 +573,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 118,
     "end_line": 118,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "f46c9f8b374d550ad60b5296df618c571471555a0e8e12b9f0096077cd728eb6"
    },
    "activation": {

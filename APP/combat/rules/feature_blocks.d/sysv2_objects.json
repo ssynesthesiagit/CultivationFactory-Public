@@ -16,17 +16,27 @@
    "on": "attack",
    "weapon": "axe",
    "add_dice": {
-    "count": 2,
+    "count": 4,
     "sides": 8
    },
-   "reduce_threshold_pb": true,
+   "add_dice_by_cl": [
+    [
+     1,
+     9,
+     4,
+     8
+    ],
+    [
+     10,
+     20,
+     6,
+     8
+    ]
+   ],
+   "ignore_threshold": true,
    "ways": [
     [
      "cp",
-     1
-    ],
-    [
-     "stamina",
      1
     ],
     [
@@ -64,7 +74,7 @@
    "needs": [
     "unattended"
    ],
-   "add_pb": true,
+   "multiplier": 2,
    "label": "Iron Meridian Body"
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#world_tempering_body": {

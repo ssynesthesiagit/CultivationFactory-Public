@@ -339,19 +339,10 @@
      "count": 1,
      "on_hit": [
       {
-       "type": "save",
+       "type": "condition",
        "applies_to": "target",
-       "ability": "str",
-       "duration": "instant",
-       "on_fail": [
-        {
-         "type": "condition",
-         "applies_to": "target",
-         "condition": "silenced",
-         "duration": "until_start_of_your_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:50"
-        }
-       ],
+       "condition": "silenced",
+       "duration": "until_start_of_your_next_turn",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:50"
       }
      ],
@@ -433,31 +424,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:104",
      "origin": "model_v2",
      "stance": "helpful"
-    },
-    {
-     "type": "reaction_denied",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "target_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:104",
-     "origin": "model_v2",
-     "stance": "helpful"
-    },
-    {
-     "type": "mark",
-     "applies_to": "target",
-     "mark": "Life-Line Stitch",
-     "duration": {
-      "kind": "until_removed"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:104",
-     "once_per_creature": true
     }
    ],
    "activation": {
@@ -747,19 +713,6 @@
      "on": "",
      "origin": "model_v2",
      "type": "zone"
-    },
-    {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:78",
-     "on": "the next attack roll it makes before the end of its next turn",
-     "origin": "parser",
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "group": "attack",
-       "kind": "attack"
-      }
-     },
-     "type": "disadvantage"
     }
    ],
    "modifier": {
@@ -906,19 +859,13 @@
    "text_sha256": "f1e11eabc60060dc63670acae019045fd39da183660483437c9044a860f5f05a",
    "effects": [
     {
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:107",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
-    },
-    {
      "ability": "none",
-     "applies_to": "self",
+     "applies_to": "target",
      "condition": "none",
-     "damage_types": [],
+     "damage_types": [
+      "piercing",
+      "force"
+     ],
      "dice": {
       "bonus": null,
       "bonus_formula": null,
@@ -935,15 +882,6 @@
      "on_hit_bonus": null,
      "origin": "model",
      "type": "extra_damage"
-    },
-    {
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:107",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
     }
    ],
    "modifier": {
@@ -952,7 +890,10 @@
       "ability": "none",
       "applies_to": "target",
       "condition": "none",
-      "damage_types": [],
+      "damage_types": [
+       "piercing",
+       "force"
+      ],
       "dice": {
        "bonus": null,
        "bonus_formula": null,
@@ -1456,10 +1397,6 @@
        "applies_to": "target",
        "condition": "restrained",
        "duration": "concentration",
-       "repeat_save": {
-        "ability": "STR",
-        "when": "end"
-       },
        "turn_start_effects": [
         {
          "type": "damage",
@@ -1596,7 +1533,7 @@
    "effects": [],
    "options": [
     {
-     "label": "Pull 10 feet",
+     "label": "Pull 15 feet",
      "effects": [
       {
        "type": "save",
@@ -1614,20 +1551,12 @@
          "duration": "instant"
         }
        ],
-       "on_success": [
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "direction": "toward",
-         "distance_ft": 5,
-         "duration": "instant"
-        }
-       ]
+       "on_success": []
       }
      ]
     },
     {
-     "label": "Push 10 feet",
+     "label": "Push 15 feet",
      "effects": [
       {
        "type": "save",
@@ -1645,15 +1574,7 @@
          "duration": "instant"
         }
        ],
-       "on_success": [
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "direction": "away",
-         "distance_ft": 5,
-         "duration": "instant"
-        }
-       ]
+       "on_success": []
       }
      ]
     }
@@ -1968,84 +1889,7 @@
   "tianxia.talent.metal.ring_the_flaw_action_30_ft_0_cp": {
    "text_sha256": "8e0c6a2edb12ab84b0a60f366c5eb98f86bd95765e680b520513058b7ace52b2",
    "effects": [],
-   "options": [
-    {
-     "label": "Attack Advantage",
-     "effects": [
-      {
-       "type": "aspect_check",
-       "harmful": true,
-       "applies_to": "target",
-       "name": "Metal Check",
-       "dc": 15,
-       "on_success": [
-        {
-         "type": "mark",
-         "applies_to": "target",
-         "mark": "Ring the Flaw",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         }
-        }
-       ],
-       "on_failure": [
-        {
-         "type": "gm",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:49"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Ignore metal half cover",
-     "effects": [
-      {
-       "type": "aspect_check",
-       "harmful": true,
-       "applies_to": "target",
-       "name": "Metal Check",
-       "dc": 15,
-       "on_success": [
-        {
-         "type": "gm",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:49"
-        }
-       ],
-       "on_failure": [
-        {
-         "type": "gm",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:49"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Learn structural traits",
-     "effects": [
-      {
-       "type": "aspect_check",
-       "harmful": true,
-       "applies_to": "target",
-       "name": "Metal Check",
-       "dc": 15,
-       "on_success": [
-        {
-         "type": "gm",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:49"
-        }
-       ],
-       "on_failure": [
-        {
-         "type": "gm",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:49"
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "options": [],
    "modifier": null,
    "activation": {
     "economy": "action",

@@ -1,7 +1,6 @@
-"""Modifier cost alternatives (fix/cost-alternatives, from the sw-athletics report): a modifier printed "spend 2 CP,
-2 Stamina, or expend Martial Focus..." (Hook the Giant's Knee) is paid ONE of those ways.  The modifier record
-kept only two independent flags (``extra_cp``, ``martial_focus``) and the compiler charged both, so the printed choice cost
-2 Stamina *and* Martial Focus.  The record now carries ``cost`` -- a list of alternatives, like a mechanic's own ``cost`` --
+"""Modifier cost alternatives (fix/cost-alternatives, from the sw-athletics report): a modifier printed "1 CP or
+Focus" (Deep Bite) is paid ONE of those ways.  The modifier record kept only two independent flags (``extra_cp``,
+``martial_focus``) and the compiler charged both, so the printed choice cost 1 CP *and* Martial Focus.  The record now carries ``cost`` -- a list of alternatives, like a mechanic's own ``cost`` --
 and the compiler builds one row per printed way to pay. On-hit prices are sealed in the selected rider, not charged
 at declaration; the hit resolver pays exactly one printed way.
 
@@ -33,11 +32,11 @@ QI_ONLY, STAMINA_ONLY = {"name": "Qi", "maximum": 40}, {"name": "Stamina", "maxi
 HEWING, HOOK_KEY = "TAL_AXES_HEWING_STRIKE", "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard"
 STRIKE = "Fu (Short Axe) attack: Hewing Strike: "
 HOOK = STRIKE + "Drive + Hook the Giant's Knee"
-HOOK_ROWS = {  # display name -> costs, for a character with Qi and Stamina
-    HOOK: [["resource:core.qi", 2]],
-    HOOK + " (2 Stamina)": [["resource:core.stamina", 2]],
-    HOOK + " (Martial Focus + 1 Qi)": [["resource:core.martial_focus", 1], ["resource:core.qi", 1]],
-    HOOK + " (Martial Focus + 1 Stamina)": [["resource:core.martial_focus", 1], ["resource:core.stamina", 1]],
+DEEP_BITE_KEY = "tianxia.talent.axes.deep_bite_execution_mark_bite_execution"
+BITE = STRIKE + "Bite + Deep Bite"
+BITE_ROWS = {  # display name -> costs, for a character with Qi and Stamina: the printed "1 CP or Focus"
+    BITE: [["resource:core.qi", 1]],
+    BITE + " (Martial Focus)": [["resource:core.martial_focus", 1]],
 }
 
 
@@ -97,6 +96,10 @@ def _bundle(aspect, talents, kit, *, primary=QI_STAMINA, cl=10, dc=FAIL):
 
 def _hook_bundle(**kw):
     return _bundle(AXES, [HEWING, HOOK_KEY], AXE_KIT, **kw)
+
+
+def _bite_bundle(**kw):
+    return _bundle(AXES, [HEWING, DEEP_BITE_KEY], AXE_KIT, **kw)
 
 
 def _costs(bundle):
@@ -230,76 +233,64 @@ def test_hollow_path_step_reaction_keeps_both_printed_payment_ways():
 # ------------------------------------------------------------------------------------------- what the compiler builds
 
 
-def test_hook_the_giants_knee_is_one_row_per_printed_way_to_pay():
-    """The row used to cost Qi 2 (or Stamina 2) *and* Martial Focus."""
-    bundle = _hook_bundle()
-    costs = _costs(bundle)
-    assert {name: costs[name] for name in costs if name.startswith(HOOK)} == HOOK_ROWS
-    rows = [row for row in bundle["action_catalog"] if row["display_name"].startswith(HOOK)]
-    assert rows and all(not row["costs"] for row in rows), "a miss must not pay an on-hit price"
+def test_a_modifier_is_one_row_per_printed_way_to_pay():
+    """Hook the Giant's Knee prints "2 CP" only; Deep Bite prints "1 CP or Focus", and never costs both."""
+    for bundle, prefix, ways in ((_hook_bundle(), HOOK, {HOOK: [["resource:core.qi", 2]]}), (_bite_bundle(), BITE, BITE_ROWS)):
+        costs = _costs(bundle)
+        assert {name: costs[name] for name in costs if name.startswith(prefix)} == ways
+        rows = [row for row in bundle["action_catalog"] if row["display_name"].startswith(prefix)]
+        assert rows and all(not row["costs"] for row in rows), "a miss must not pay an on-hit price"
 
 
-@pytest.mark.parametrize("primary,ways", [
-    (QI_ONLY, {HOOK: [["resource:core.qi", 2]], HOOK + " (Martial Focus + 1 Qi)": [["resource:core.martial_focus", 1], ["resource:core.qi", 1]]}),
-    (STAMINA_ONLY, {HOOK: [["resource:core.stamina", 2]],
-                    HOOK + " (Martial Focus + 1 Stamina)": [["resource:core.martial_focus", 1], ["resource:core.stamina", 1]]}),
-], ids=["qi-only", "stamina-only"])
-def test_a_character_without_one_of_the_pools_gets_only_the_ways_it_can_pay(primary, ways):
-    """"CP" is whichever pool the character has; a way to pay in a pool it lacks is not offered."""
-    costs = _costs(_hook_bundle(primary=primary))
-    assert {name: costs[name] for name in costs if name.startswith(HOOK)} == ways
+@pytest.mark.parametrize("primary,pool", [(QI_ONLY, "qi"), (STAMINA_ONLY, "stamina")], ids=["qi-only", "stamina-only"])
+def test_cp_is_paid_from_the_pool_the_character_has(primary, pool):
+    """"CP" is whichever pool the character has."""
+    costs = _costs(_bite_bundle(primary=primary))
+    assert {name: costs[name] for name in costs if name.startswith(BITE)} == {**BITE_ROWS, BITE: [[f"resource:core.{pool}", 1]]}
 
 
 def test_the_alternatives_multiply_rows_not_the_choices_the_caps_count():
-    """Six Axes modifiers on one Qi + Stamina character: every one is applied, none reports being capped, and Hook's four ways are
-    four rows on each Hewing Strike option (the caps count a modifier's choices, not the rows a choice pays in)."""
+    """Six Axes modifiers on one Qi + Stamina character: every one is applied, none reports being capped, and Deep Bite's two ways are
+    two rows on each option it changes (the caps count a modifier's choices, not the rows a choice pays in)."""
     keys = ["tianxia.talent.axes.cleaving_arc_hew", "tianxia.talent.axes.deep_bite_execution_mark_bite_execution", "tianxia.talent.axes.headsman_s_red_line_execution_authority_cl_5_prereq_headsman_s_calm", HOOK_KEY, "tianxia.talent.axes.rending_hew_hew_bite",
             "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split"]
     bundle = _bundle(AXES, [HEWING, *keys], AXE_KIT)
     assert bundle["modifiers"] and all(row["status"] == "applied" and "capped" not in row for row in bundle["modifiers"])
-    hook_rows = [name for name in _costs(bundle) if " + Hook the Giant's Knee" in name]
-    assert len(hook_rows) == 6 * 4  # the six Hewing Strike options, four ways each
-    assert len({name.split(" + Hook")[0] for name in hook_rows}) == 6
+    names = _costs(bundle)
+    assert len([name for name in names if " + Hook the Giant's Knee" in name]) == 6  # the six Hewing Strike options, one printed way
+    assert {name for name in names if name.startswith(BITE)} == set(BITE_ROWS)
 
 
 # ------------------------------------------------------------------------------------------------ paying in the engine
 
 
-@pytest.mark.parametrize("name,spent", [
-    (HOOK, {"qi": 2}),
-    (HOOK + " (2 Stamina)", {"stamina": 2}),
-    (HOOK + " (Martial Focus + 1 Qi)", {"qi": 1, "martial_focus": 1}),
-    (HOOK + " (Martial Focus + 1 Stamina)", {"stamina": 1, "martial_focus": 1}),
-], ids=["2-qi", "2-stamina", "focus-and-qi", "focus-and-stamina"])
-def test_each_way_to_pay_hook_the_giants_knee_spends_that_way_only(name, spent):
-    """Whichever way is used, the actor loses exactly that and the effect lands: the Failed Save halves the target's movement mode."""
-    engine = _engine(_hook_bundle(dc=FAIL), foe_large=True)
-    lost, events, foe_modifiers = _pay(engine, name)
+@pytest.mark.parametrize("name,spent", [(BITE, {"qi": 1}), (BITE + " (Martial Focus)", {"martial_focus": 1})], ids=["1-qi", "focus"])
+def test_each_way_to_pay_deep_bite_spends_that_way_only(name, spent):
+    """Whichever way is used, the actor loses exactly that."""
+    lost, events, _ = _pay(_engine(_bite_bundle()), name)
     assert lost == spent
     assert len(events) == len(spent)  # one RESOURCE_SPENT per part of the way to pay
-    assert ("speed_halved", 1) in foe_modifiers
 
 
-def test_a_successful_save_takes_the_same_payment():
-    engine = _engine(_hook_bundle(dc=PASS), foe_large=True)
-    lost, _, foe_modifiers = _pay(engine, HOOK + " (2 Stamina)")
-    assert lost == {"stamina": 2} and not foe_modifiers
+@pytest.mark.parametrize("dc,halved", [(FAIL, True), (PASS, False)], ids=["failed-save", "successful-save"])
+def test_hook_the_giants_knee_takes_the_same_payment_whatever_the_save(dc, halved):
+    """The Failed Save halves the target's movement mode."""
+    lost, _, foe_modifiers = _pay(_engine(_hook_bundle(dc=dc), foe_large=True), HOOK)
+    assert lost == {"qi": 2} and (("speed_halved", 1) in foe_modifiers) == halved
 
 
 @pytest.mark.parametrize("held,legal", [
-    ({"stamina": 1}, {HOOK, HOOK + " (Martial Focus + 1 Qi)", HOOK + " (Martial Focus + 1 Stamina)"}),
-    ({"martial_focus": 0}, {HOOK, HOOK + " (2 Stamina)"}),
-    ({"qi": 1, "stamina": 1}, {HOOK + " (Martial Focus + 1 Qi)", HOOK + " (Martial Focus + 1 Stamina)"}),
-    ({"qi": 0, "stamina": 0}, set()),
-    ({"qi": 1, "stamina": 0}, {HOOK + " (Martial Focus + 1 Qi)"}),
-    ({"qi": 0, "stamina": 1, "martial_focus": 0}, set()),
-], ids=["one-stamina", "no-focus", "one-of-each", "nothing-but-focus", "one-qi", "one-stamina-no-focus"])
+    ({}, set(BITE_ROWS)),
+    ({"martial_focus": 0}, {BITE}),
+    ({"qi": 0}, {BITE + " (Martial Focus)"}),
+    ({"qi": 0, "martial_focus": 0}, set()),
+], ids=["both", "no-focus", "nothing-but-focus", "nothing"])
 def test_only_the_ways_the_actor_can_afford_are_legal(held, legal):
     """A miss is free: all attacks stay legal; the printed prices are checked only on a hit."""
-    engine = _engine(_hook_bundle(), **held)
-    assert {name for name in _legal(engine) if name.startswith(HOOK)} == set(HOOK_ROWS)
+    engine = _engine(_bite_bundle(), **held)
+    assert {name for name in _legal(engine) if name.startswith(BITE)} == set(BITE_ROWS)
     actor = engine.state.actors[ME]
-    rows = [a for a in engine.action_catalog.values() if a.display_name.startswith(HOOK)]
+    rows = [a for a in engine.action_catalog.values() if a.display_name.startswith(BITE)]
     assert all(not a.costs for a in rows)
     assert {a.display_name for a in rows if engine._can_pay(actor, [
         cost for selected in a.parameters["typed"]["attack_modifier_selected"].values()

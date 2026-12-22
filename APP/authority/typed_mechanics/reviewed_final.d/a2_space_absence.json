@@ -18,20 +18,12 @@
         "ability": "CHA",
         "when": "end"
        },
-       "expires_on": "END_OF_HOLDER_NEXT_TURN",
-       "label": "Fold Prison: Incapacitated and absent from the battlefield, with total cover from outside until the end of its next turn or concentration ends.",
-       "end_concentration_on_return": true
+       "end_concentration_on_return": true,
+       "duration": "minutes",
+       "amount": 1
       }
      ],
-     "on_success": [
-      {
-       "type": "spatial_absence",
-       "applies_to": "target",
-       "incapacitated": true,
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "end_concentration_on_return": true
-      }
-     ]
+     "on_success": []
     }
    ],
    "activation": {

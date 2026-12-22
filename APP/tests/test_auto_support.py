@@ -136,38 +136,29 @@ def test_meridian_snare_locks_exactly_the_chosen_channel():
         assert ("silenced" in landed) == (line == "Breath Line"), (line, sorted(landed))
 
 
-def test_qi_bond_marks_its_target_on_a_hit():
+def test_qi_bond_marks_a_willing_target_or_one_that_fails_its_save():
     bundle = _bundle(["TAL_QIWEAVING_QI_BOND"], "tianxia.aspect.qiweaving")
     bond = next(row for row in bundle["action_catalog"] if row["display_name"] == "Qi Bond")
-    on_hit = bond["parameters"]["typed"]["effects"][0]["on_hit"]
-    assert on_hit and on_hit[0]["type"] == "mark" and on_hit[0]["mark"] == "qi_bond"
+    offer = bond["parameters"]["typed"]["effects"][0]
+    assert offer["type"] == "choose_willing" and offer["unwilling_save"]["ability"] == "con"
+    assert offer["effects"][0]["type"] == "mark" and offer["effects"][0]["mark"] == "qi_bond"
 
 
-def test_beast_tamer_control_save_has_a_real_effect_on_both_branches():
-    # ENGPUSH140: the failed-save charmed sat inside a rider_break_on_allied_damage wrapper with no
-    # executor block (block_rider filed it as text only, so nothing landed in play), the success
-    # branch was empty, and nonbeast_bonus had no reader. The failure now lands charmed carrying
-    # the general charm bar whose fragile source_side rule ends it when the tamer's side damages
-    # it (combat/relations.py); success grants the general resist_ability immunity.
+def test_beast_tamer_failure_does_not_charm_and_success_grants_immunity():
+    # Bible 07_beastmastery.md Beast Tamer: a failed save makes the target a temporary Tame Creature (not typed: no
+    # effect hands over control), never Charmed; a success grants immunity to this tamer.
     bundle = _bundle(["tianxia.talent.beastmastery.beast_tamer_tamer_coercive"], "tianxia.aspect.beastmastery")
     tamer = next(row for row in bundle["action_catalog"] if row["display_name"] == "Beast Tamer")
     save = tamer["parameters"]["typed"]["effects"][0]
-    failed = save["on_fail"][0]
-    assert failed["type"] == "condition" and failed["condition"] == "charmed"
-    assert failed["condition_data"]["bar"] == {"fragile": "source_side"}
+    assert save["on_fail"] == []
     succeeded = save["on_success"][0]
     assert succeeded["type"] == "resist_ability" and succeeded["mode"] == "immune" and succeeded["name"] == "Beast Tamer"
-    # Live failure: the foe (+0 Charisma) cannot beat this sheet's DC 30, so the control lands.
     engine = _engine(bundle)
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     me.resources['resource:core.martial_focus'] = 1
     _do(engine, "Beast Tamer")
-    held = [c for c in foe.conditions.values() if c.condition_id == CONDITION_PREFIX + "charmed"]
-    assert held and (held[0].data or {}).get("bar") == {"fragile": "source_side"}, [c.condition_id for c in foe.conditions.values()]
-    # The fragile bar ends the control when the tamer's side damages it.
-    engine._append_event("DAMAGE_COMMITTED", "test:beast_tamer_break", actor_id=ME, target_ids=(FOE,), payload={"hp_damage": 1})
     assert not any(c.condition_id == CONDITION_PREFIX + "charmed" for c in foe.conditions.values())
-    # Live success: a Charisma save the tamer cannot beat leaves immunity instead of control.
+    # Live success: a Charisma save the tamer cannot beat leaves immunity.
     from combat.effect_eligibility import offered, resist_ability_CONDITION
     engine = _engine(bundle)
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
@@ -227,12 +218,14 @@ def test_demon_subduing_tag_is_one_action_with_outcomes_on_the_right_branch():
     names = [row["display_name"] for row in bundle["action_catalog"] if row["display_name"].startswith("Demon-Subduing Tag")]
     assert names == ["Demon-Subduing Tag"]  # not split into "...: Failed Save" / "...: Successful Save"
     tag = next(row for row in bundle["action_catalog"] if row["display_name"] == "Demon-Subduing Tag")
-    save = tag["parameters"]["typed"]["effects"][0]
-    assert [row["type"] for row in save["on_fail"]] == ["condition", "condition", "deny_invisible"]
-    held = save["on_fail"][0]
-    assert held["condition"] == "restrained"
-    assert held["duration"] == "until_end_of_your_next_turn"
-    assert save["on_fail"][1]["condition"] == "cannot_teleport"
+    gate = tag["parameters"]["typed"]["effects"][0]
+    assert gate["type"] == "if_creature_kind" and {"demon", "fiend", "undead"} <= set(gate["kinds"])
+    save = gate["effects"][0]
+    held = save["on_fail"][0]  # one group: the repeated save ends every part of it
+    assert [row["type"] for row in held["effects"]] == ["condition", "condition", "deny_invisible"]
+    assert held["effects"][0]["condition"] == "restrained"
+    assert held["effects"][0]["repeat_save"] == {"ability": "CHA", "when": "end"}
+    assert held["effects"][1]["condition"] == "cannot_teleport"
     assert not save.get("on_success")
 
 

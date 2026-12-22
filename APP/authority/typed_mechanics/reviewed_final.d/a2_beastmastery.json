@@ -72,7 +72,7 @@
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:100",
      "flat": 0,
-     "formula": "pb",
+     "formula": "double_pb",
      "on": "",
      "origin": "model",
      "type": "temp_hp"
@@ -114,7 +114,7 @@
         "duration": "instant",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:100",
         "flat": 0,
-        "formula": "pb",
+        "formula": "double_pb",
         "on": "",
         "origin": "model_options",
         "type": "temp_hp"
@@ -170,6 +170,39 @@
       "label": "Push 10 Feet",
       "effects": [
        {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          20,
+          4,
+          8
+         ]
+        ],
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:99"
+       },
+       {
         "type": "forced_movement",
         "applies_to": "target",
         "flat": 0,
@@ -189,6 +222,39 @@
       "label": "Knock Prone",
       "effects": [
        {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          20,
+          4,
+          8
+         ]
+        ],
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:99"
+       },
+       {
         "type": "condition",
         "applies_to": "target",
         "flat": 0,
@@ -204,28 +270,41 @@
       ]
      },
      {
-      "label": "Proficiency Bonus Damage",
+      "label": "Mount Moves 10 Feet",
       "effects": [
        {
         "type": "damage",
         "applies_to": "target",
-        "flat": 0,
-        "formula": "pb",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          20,
+          4,
+          8
+         ]
+        ],
         "damage_types": [
          "bludgeoning"
         ],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "",
         "duration": "instant",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:99"
-       }
-      ]
-     },
-     {
-      "label": "Mount Moves 10 Feet",
-      "effects": [
+       },
        {
         "type": "movement",
         "applies_to": "ally",

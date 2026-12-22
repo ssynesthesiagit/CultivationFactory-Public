@@ -106,7 +106,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.unmaking.last_inch_control_black_vein_1_turn",
       "name": "Last Inch Control",
-      "text": "- Last Inch Control (Black Vein, 1/turn): Con save vs your own Save DC when gaining Black Vein Strain—on success, take PB self-damage instead of gaining Strain."
+      "text": "- Last Inch Control (Black Vein, 1/turn): Con save vs your own Save DC when gaining Black Vein Strain—on success, take PB Ruin self-damage instead of gaining Strain."
     },
     {
       "source": "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#devouring_dregs",

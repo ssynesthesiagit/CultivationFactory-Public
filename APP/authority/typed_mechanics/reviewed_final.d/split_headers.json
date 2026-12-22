@@ -1,0 +1,95 @@
+{
+ "mechanics": {
+  "SPIRIT_COMPANIONS_BASE_FORGE_THE_BOND": {
+   "text_sha256": "c62a6340c1fa43e8add4cd7b777b66ab077a0390e9f7b011ce05df9db17580b6",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "automation_coverage": "RIDERS_ONLY"
+  },
+  "TRAP_BASE_SET_TRAP": {
+   "text_sha256": "18a3690372a3f132d46d7b157006807645885f141b31b986c302be7356c78f7a",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "preparation_time": null,
+   "automation_coverage": "RIDERS_ONLY"
+  },
+  "YANG_BASE_FORCE_THE_RISING": {
+   "text_sha256": "f04e7b4fe12a72a0107319b81f1c172f10caba0ed0bc16373514c13c6123e3f8",
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Overkindled Mark",
+     "applies_to": "attacker",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:30",
+     "origin": "reviewed",
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     }
+    }
+   ],
+   "after": "event",
+   "min_cp_cost": 1,
+   "automation_coverage": "FULL"
+  },
+  "YANG_BASE_KINDLE_THE_RISING": {
+   "text_sha256": "9f13101dd2feb37595a31b2e40a68de3aeccde3c8173068f2971344125cb7642",
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Kindled Mark",
+     "applies_to": "ally",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:29",
+     "origin": "reviewed",
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     }
+    }
+   ],
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#sky_shattering_hundred_strike_barrage": {
+   "text_sha256": "52622e11b7c390adc3e0de9e6cee18a6b51dd16723b01162f13e2b4c9aeb40d7",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "automation_coverage": "RIDERS_ONLY"
+  },
+  "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#deliver_the_dose": {
+   "text_sha256": "211f9a1500211382a2226df442d7a8305d932b883a9daa0c263878e9400a03cd",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "cost": [],
+   "use_limit": null,
+   "automation_coverage": "RIDERS_ONLY"
+  }
+ }
+}

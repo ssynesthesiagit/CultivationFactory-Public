@@ -457,19 +457,18 @@ def test_feature_blocks_compile_from_the_rules_file():
 
 
 def test_second_wave_blocks_compile_and_extra_attack_scales_with_cl():
-    """Owner 2026-09-25: Extra Attack, Body Tempering, Guard-Cutting Parry, Conductive Strike, Unarmored Defense."""
+    """Extra Attack, Body Tempering, Guard-Cutting Parry, Unarmored Defense."""
     from combat.factory_compiler import RESOURCE_IDS
     from combat.typed_reactions import compile_blocks
 
     ids = ["tianxia.path.body_refining.feature.extra_attack", "tianxia.path.body_refining.feature.body_tempering",
-           "tianxia.path.body_refining.feature.unarmored_defense", "tianxia.talent.sabers.guard_cutting_parry_parry_reaction_when_hit_in_melee_0_cp", "tianxia.talent.lightning.conductive_strike_0_cp_1_turn_on_weapon_or_unarmed_hit"]
+           "tianxia.path.body_refining.feature.unarmored_defense", "tianxia.talent.sabers.guard_cutting_parry_parry_reaction_when_hit_in_melee_0_cp"]
     for cl, attacks in ((5, 2), (11, 3), (20, 4)):
         blocks = compile_blocks(ids, pb=6, key_mod=0, cl=cl, saves={}, resource_ids=RESOURCE_IDS)
         assert next(row for row in blocks["passives"] if row["block"] == "extra_attack")["attacks"] == attacks
     by_block = {row["block"]: row for row in blocks["reactions"] + blocks["passives"]}
     assert by_block["resistance"]["mundane_only"] and "SLASHING" in by_block["resistance"]["damage_types"]
     assert by_block["damage_reduction"]["bonus"] == 6 and by_block["damage_reduction"]["dice"] == "1d8"
-    assert by_block["on_hit_damage"]["bonus_value"] == 6 and by_block["on_hit_damage"]["once_per_turn"]
     assert set(blocks["automated"]) == set(ids)  # Unarmored Defense is already in the sheet's AC
 
 
@@ -678,7 +677,7 @@ RETYPED_MOVES = [
     ("tianxia.subpath.body.still_water_draw_body.feature.empty_scabbard_step", MOVE_BODY, "#### CL6 - Empty-Scabbard Step", r"Move (\d+) feet before the attack roll", "movement", None),
     ("tianxia.subpath.body.stone_fist.feature.overwhelming_blow", MOVE_BODY, "#### CL6 - Overwhelming Blow", r"On a successful save, push the target (\d+) feet", "forced_movement", "away"),
     ("tianxia.subpath.body.sumo.feature.ring_breaker", MOVE_BODY, "#### CL10 - Ring Breaker", r"On a successful save, push it (\d+) feet", "forced_movement", "away"),
-    ("tianxia.talent.water.pull_of_the_river_current", MOVE_WATER, "- **Pull of the River", r"`(\d+) ft` vs Soaked targets", "forced_movement", "toward"),
+    ("tianxia.talent.water.pull_of_the_river_current", MOVE_WATER, "- **Pull of the River", r"push/pull distance to \*\*(\d+) feet\*\*", "forced_movement", "toward"),
     ("insight.silk-reeling-foundation", MOVE_THREAD, "- **Silk-Reeling Foundation (Thread):**", r"shift \*{0,2}(\d+) feet", "rider_step", None),
     # RETYPE98: printed sway scales at CL 5 (20_drunken_style.md:34, "`20 ft` at CL 5+");
     # the optional 7th field is (cl_threshold, scaled_ft) checked against distance_by_cl.
@@ -1200,9 +1199,8 @@ def test_qi_needle_tap_suppresses_chosen_bodily_effect_on_failed_save():
 
 # RIDERRET6: rider rows retyped as data into the general blocks, run through the same Gate 2 table harness as
 # RETYPED_MOVES above. One row per retyped kind checked here, each naming the mechanic that carries it for real:
-# Hollow Step's Invisible / creature passage / first-attack Advantage
-# ("Become Invisible"; "Move through creatures and nonartifact objects as difficult terrain";
-# "When the effect ends, gain Advantage on your first attack roll before the end of your next turn",
+# Hollow Step's Invisible / creature passage
+# ("Become Invisible"; "Move through creatures and nonartifact objects as difficult terrain",
 # 01_body_refining_subpaths.md:1403-1409), Sumo Strike's size-gated push ("Push the target 10 feet",
 # :296), Staggering Blow's Speed choice ("Reduce its Speed by 10 feet until the start of your next turn",
 # :386) and Radiant Fist's "Prevent the target from benefiting from Invisible until the start of your
@@ -1223,15 +1221,15 @@ def test_retyped_rider_rows_do_what_the_bible_prints_in_play():
     assert not _rider_rows(HOLLOW_STEP, "hollow_step")
     invisible = _rider_rows(HOLLOW_STEP, "condition", condition="invisible", applies_to="self")
     passage = _rider_rows(HOLLOW_STEP, "creature_passage", applies_to="self")
-    advantage = _rider_rows(HOLLOW_STEP, "advantage", applies_to="self")
-    assert len(invisible) == len(passage) == len(advantage) == 1
+    assert len(invisible) == len(passage) == 1
+    # The first-attack Advantage is printed for when the effect ends, so using the step grants none.
+    assert not _rider_rows(HOLLOW_STEP, "advantage", applies_to="self")
     engine = _move_engine()
     mover = engine.state.actors[MOVE_MOVER]
-    typed_executor.run_effects(_move_context(engine, mover), [*invisible, *passage, *advantage])
+    typed_executor.run_effects(_move_context(engine, mover), [*invisible, *passage])
     held = {c.condition_id for c in mover.conditions.values()}
     assert "condition:typed.invisible" in held
     assert "condition:typed.creature_passage" in held
-    assert any(m.target_field == "attack_mode" and m.value == "ADVANTAGE" for m in mover.modifiers.values())
 
     # One With The Night (ENGPUSH287): "You may move through creatures and objects as though they
     # were difficult terrain" rides the general creature_passage row for creatures (the engine
@@ -1916,7 +1914,7 @@ NAMED_STATES = [
         "also": "condition:typed.state.living_wax_form_set_body",
         "bible": ("02_aspects_of_the_dao/80_wax.md", "Duration:** 1 minute (no Concentration)"),
         "temporary_hp": 30,  # Set Body: 3 × your Cultivation Level at CL 10
-        "modifiers": [],
+        "modifiers": [("condition_immunity", "prone")],
     },
     {
         "talent": "tianxia.talent.blood.scarlet_mist_form_blood_river_passage#scarlet_mist_form",
@@ -2288,24 +2286,21 @@ def _probe_named_c_counterpoint_hit_attack_without_fake_point():
         assert not any("pressure_point" in c.condition_id for c in foe.conditions.values()), mid
 
 
-def _probe_retype3_face_strike_physiology_gate_and_darkness_zone_row():
-    # RETYPE3: Face Strike's printed face/eyes immunity is the general forbids_physiology gate
-    # (vulnerable_face trait); the dead needle_face_strike_mark row is gone and the Utilize
-    # clause stays a rider. Darkness states heavy obscurement and the supported area scope.
+def _probe_retype3_face_strike_and_darkness_zone_row():
+    # RETYPE3: Face Strike prints a Dexterity save or Blinded, with no creature exempt; the dead
+    # needle_face_strike_mark row is gone and the Utilize clause stays a rider. Darkness states heavy obscurement and the supported area scope.
     import copy
 
     mechanics = _named_c_mechanics()
     face = mechanics["tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#face_strike"]
     save = face["effects"][0]
     assert save["type"] == "save" and save["ability"] == "dex"
-    assert save["forbids_physiology"] == {"any": ["vulnerable_face"]}
+    assert "forbids_physiology" not in save
     assert "needle_face_strike_mark" not in json.dumps(face["effects"])
     assert [row["type"] for row in save["on_fail"]] == ["condition"]
     assert save["on_fail"][0]["condition"] == "blinded"
     line = roll_clause("02_aspects_of_the_dao/49_the_piercing_needle.md", "Face Strike")
     assert "Utilize" in line and "Blinded" in line
-    traits = json.loads((ROOT / "combat/rules/creature_physiology.json").read_text())["traits"]
-    assert "vulnerable_face" in traits
     zone = next(row for row in mechanics["DARK_BASE_DARKNESS"]["effects"] if row["type"] == "zone")
     assert zone["applies_to"] == "creatures_in_area" and zone["obscured"] == "heavy" and zone["mundane"] is False
     engine = duel(["tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#face_strike"], seed="RETYPE3-FACE")
@@ -2319,9 +2314,6 @@ def _probe_retype3_face_strike_physiology_gate_and_darkness_zone_row():
         typed_executor.run_effects(ctx, [copy.deepcopy(save)])
 
     foe_actor.creature_types = (*foe_actor.creature_types, "physiology:vulnerable_face:0")
-    run_face_strike()
-    assert not any("blinded" in c.condition_id for c in foe_actor.conditions.values())
-    foe_actor.creature_types = tuple(t for t in foe_actor.creature_types if not t.startswith("physiology:"))
     script(engine, [1])
     run_face_strike()
     assert any("blinded" in c.condition_id for c in foe_actor.conditions.values())
@@ -2390,7 +2382,7 @@ def _probe_retype256_awe_before_violence_declaration_bar():
 
 NAMED_STATE_C_PROBES = (
     ("retype256_awe_before_violence_declaration_bar", _probe_retype256_awe_before_violence_declaration_bar),
-    ("retype3_face_strike_physiology_gate_and_darkness_zone_row", _probe_retype3_face_strike_physiology_gate_and_darkness_zone_row),
+    ("retype3_face_strike_and_darkness_zone_row", _probe_retype3_face_strike_and_darkness_zone_row),
     ("a_state_is_set_read_by_if_state_and_ends_at_the_printed_time", _probe_named_c_state_pair_sets_reads_and_expires),
     ("calamity_mantle_state_ends_when_concentration_ends", _probe_named_c_mantle_state_ends_when_concentration_ends),
     ("joint_lock_restraint_keeps_its_printed_duration", _probe_named_c_joint_lock_restraint_keeps_its_duration),
@@ -2522,10 +2514,10 @@ def _probe_r15_karma_invoke_holds_next_roll_records():
     # throw": one record holding all three kinds, spent by whichever kind comes first.
     mechanics = _r15_mechanics()
     options = {o["label"]: o for o in mechanics["TAL_KARMA_INVOKE_THE_LEDGER"]["options"]}
-    for label, amount in (("Debt", "-1d4"), ("Grace", "1d4")):
+    for label, amounts in (("Debt", ["-1d4", "-1d8"]), ("Grace", ["1d4", "1d6"])):
         rows = [r for r in options[label]["effects"] if r["type"] == "roll_modifier"]
-        assert len(rows) == 1 and rows[0].get("rolls") == ["attack", "check", "save"], label
-        assert rows[0]["amount"] == amount and rows[0]["consume"] == "next", label  # Bible :39 base die
+        assert all(row.get("rolls") == ["attack", "check", "save"] and row["consume"] == "next" for row in rows), label
+        assert [row["amount"] for row in rows] == amounts, label  # Bible :39 base die, then the CL 10 die
     debt_rows = [r for r in options["Debt"]["effects"] if r["type"] == "roll_modifier"]
     engine = duel([])
     ctx, _me, foe = _named_c_ctx(engine, {"kind": "instant", "amount": None, "concentration": False})
@@ -2541,19 +2533,19 @@ def _probe_r15_karma_invoke_holds_next_roll_records():
     assert not [c for c in foe.conditions.values() if c.condition_id == ROLL_RECORD]
 
 
-def _probe_r15_karma_relief_ends_one_chosen_condition():
+def _probe_r15_karma_relief_ends_frightened():
     mechanics = _r15_mechanics()
     grace = next(o for o in mechanics["TAL_KARMA_SETTLE_MINOR_ACCOUNT"]["options"] if o["label"] == "Grace")
-    rows = [r for r in grace["effects"] if r["type"] == "end_effect"]
-    assert len(rows) == 1 and rows[0]["conditions"] == ["grappled", "prone"]
+    rows = [r for r in grace["effects"] if r["type"] == "remove_condition"]
+    assert [row["condition"] for row in rows] == ["frightened"]
     engine = duel([])
     ctx, me, foe = _named_c_ctx(engine, {"kind": "instant", "amount": None, "concentration": False})
-    for name in ("grappled", "prone"):
+    for name in ("frightened", "prone"):
         engine._apply_condition(foe, f"condition:typed.{name}", "test:r15", me.entity_id,
                                 expires_on="UNTIL_REMOVED", data={})
     typed_executor.run_effects(ctx, rows)
     held = {c.condition_id for c in foe.conditions.values()}
-    assert len({"condition:typed.grappled", "condition:typed.prone"} & held) == 1
+    assert "condition:typed.prone" in held and "condition:typed.frightened" not in held
 
 
 def test_reapply_ended_hands_the_removed_condition_to_self():
@@ -2669,7 +2661,7 @@ RIDERRET15_PROBES = (
     ("shieldbrothers_standard_state", _probe_r15_shieldbrothers_standard_state),
     ("focusing_cry_gains_martial_focus", _probe_r15_focusing_cry_gains_martial_focus),
     ("karma_invoke_next_roll_records", _probe_r15_karma_invoke_holds_next_roll_records),
-    ("karma_relief_ends_one_chosen_condition", _probe_r15_karma_relief_ends_one_chosen_condition),
+    ("karma_relief_ends_frightened", _probe_r15_karma_relief_ends_frightened),
     ("dust_erode_ac_bonus", _probe_r15_dust_erode_ac_bonus),
     ("regulated_and_steal_shapes", _probe_r15_regulated_and_steal_shapes),
 )
@@ -3358,16 +3350,16 @@ def test_sweeping_kick_deals_the_iron_fist_die_and_stops_opportunity_attacks():
 
 # RETYPE16 (attack_delivery): Crackling Arrow's dead arc/arc_damage plug-in rows become the general
 # extra_targets block, and Dancing Display's empty Paired Strike modifier becomes reaction_denied.
-# Printed rules text: Crackling Arrow "choose one creature within 5 feet of the target. That creature
-# takes lightning damage equal to your Proficiency Bonus" after consuming a Charge on a hit;
+# Printed rules text: Crackling Arrow "adds +1d8 Lightning, marks the target Conductive, and arcs
+# +PB Lightning damage to one creature within 5 feet (15 feet at CL 11)";
 # Dancing Display "your movement does not provoke Opportunity Attacks from that creature for the
 # rest of the current turn". The rows are read from the built authority and run through the live
 # blocks, so a dropped or mistyped retype fails here.
 def test_retype16_crackling_arrow_spends_charge_and_arcs_pb_lightning_to_second_creature():
     rows = _move_rows("tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow")
     assert not any(row.get("type") in ("arc", "arc_damage") for row in rows)
-    if_row = next(row for row in rows if row.get("type") == "if_marked" and row.get("mark") == "Charged")
-    extra = next(row for row in if_row["effects"] if row.get("type") == "extra_targets")
+    assert not any(row.get("type") in ("if_marked", "spend_mark") for row in rows)  # no mark is printed as a requirement
+    extra = next(row for row in rows if row.get("type") == "extra_targets")
     assert extra["count"] == 1 and extra["within_ft_of_first"] == 5 and extra["range_from_user"] is False
     # RETYPE16F1: the printed CL 11 widening is typed data (within_ft_of_first_by_cl), not a rider,
     # and the choice prompt names the triggering attack and the creature it hit.
@@ -3375,38 +3367,32 @@ def test_retype16_crackling_arrow_spends_charge_and_arcs_pb_lightning_to_second_
     assert "{action}" in extra["choice_prompt"] and "{first}" in extra["choice_prompt"]
     assert extra["effects"][0]["formula"] == "pb" and extra["effects"][0]["damage_types"] == ["lightning"]
 
-    def run(charged, cl=10, second_x=2):
+    def run(cl=10, second_x=2):
         engine, actor, others = _duetrt_arena("RETYPE16-CRACKLING")
         foe, second = others[0], others[1]
         actor.position = Position(x=0, y=0, z=0)
         foe.position = Position(x=1, y=0, z=0)
         second.position = Position(x=second_x, y=0, z=0)
-        if charged:
-            engine._apply_condition(foe, typed_executor.mark_condition_id("Charged", actor.entity_id),
-                                    "test", actor.entity_id, expires_on="UNTIL_REMOVED")
         ctx = _on_event_context(engine, actor, "action:typed.hero.crackling", [foe])
         ctx.typed["numbers"] = {"pb": 3, "save_dc": 15, "cl": cl}
         before = (foe.current_hp + foe.temporary_hp, second.current_hp + second.temporary_hp)
-        typed_executor.run_effects(ctx, [if_row])
+        typed_executor.run_effects(ctx, rows)
         after = (foe.current_hp + foe.temporary_hp, second.current_hp + second.temporary_hp)
         return engine, actor, foe, before, after
 
-    # Charged hit: the Charge is spent, the target takes the extra 1d8 lightning (at least 1), and
+    # Every hit: the target takes the extra 1d8 lightning (at least 1) and becomes Conductive, and
     # the creature within 5 feet of it takes exactly the Proficiency Bonus (3 here) as lightning.
-    engine, actor, foe, before, after = run(charged=True)
-    assert not typed_executor.bears_mark(foe, actor.entity_id, "Charged")
+    engine, actor, foe, before, after = run()
+    assert typed_executor.bears_mark(foe, actor.entity_id, "Conductive")
     assert before[0] - after[0] >= 1
     assert before[1] - after[1] == 3
-    # Uncharged hit: the whole clause is gated on the Charge, so nothing lands on either creature.
-    _, _, _, before, after = run(charged=False)
-    assert before == after
 
     # CL 11 widening (Bible: "within 5 feet (15 feet at CL 11)"): a second creature 10 feet from the
     # target is inside the arc at CL 11 but outside it at CL 10, so only the CL 11 run damages it.
     # Positions are grid squares (5 feet each): target x=1, second x=3 is 2 squares = 10 feet.
-    _, _, _, before, after = run(charged=True, cl=11, second_x=3)
+    _, _, _, before, after = run(cl=11, second_x=3)
     assert before[1] - after[1] == 3
-    _, _, _, before, after = run(charged=True, cl=10, second_x=3)
+    _, _, _, before, after = run(cl=10, second_x=3)
     assert before[1] - after[1] == 0
 
 
@@ -4421,10 +4407,11 @@ def _probe_art_rotation(tmp_path):
                        "Gain +1 to the next Cultivation Attack", after="Art Rotation")
     assert "next Cultivation Attack roll" in line and "start of your next turn" in line
     # Locate by structure, not evidence prose: the public copy scrambles the
-    # evidence sentence, and this mechanic carries exactly one roll_modifier row.
-    roll_rows = [row for row in _authority_effect_rows(
-        "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.art_rotation")
-        if row.get("type") == "roll_modifier"]
+    # evidence sentence, and exactly one of the printed Rotation Benefits carries a roll_modifier row.
+    mechanic = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))[
+        "mechanics"]["tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.art_rotation"]
+    roll_rows = [row for option in mechanic["modifier"]["options"] for row in option["effects"]
+                 if row.get("type") == "roll_modifier"]
     assert len(roll_rows) == 1
     row = roll_rows[0]
     assert row["applies_to"] == "self" and row["roll"] == "attack"
@@ -4528,25 +4515,13 @@ def test_retype21_proficiency_rows_stay_parked_until_a_form_exists(mechanic_id, 
 
 def _probe_patron_overwhelm_parked(tmp_path):
     # Parked (ATKRET3F1): the row rides the technique via _attach(when="use"), which appends it after
-    # the technique's own save, so a consume:"next" record would land on a later save. It stays an
-    # attack_modifier until a pre-save placement exists.
+    # the technique's own save, so a held record would land on a later save. Overwhelm is one choice of
+    # five and stays untyped until a pre-save placement exists: no loose -1d4 beside the other choices.
     line = roll_clause("03_paths_and_subpaths/02_qi_cultivation_subpaths.md",
                        "Subtract `1d4` from the first saving throw made against the technique")
     assert "Overwhelm" in line
     rows = _authority_effect_rows("tianxia.subpath.qi.shugenja.feature.patron_spirit_s_favor")
-    assert not [row for row in rows if row.get("type") == "roll_modifier"]
-    # The one parked attack_modifier, found by shape: the public mirror scrambles the long
-    # evidence/"on" prose, so wording filters cannot run there; the Bible line above pins
-    # the printed clause and the dice/applies_to shape pins the row.
-    found = [row for row in rows if row.get("type") == "attack_modifier"]
-    assert len(found) == 1
-    row = found[0]
-    # "on" is prose the public copy scrambles; roll_target carries the same pin.
-    assert row["applies_to"] == "target" and row["roll_target"] == {"kind": "save"}
-    assert row["on"]
-    if "saving throw" in row["on"]:  # readable (private) copy: pin the printed scope
-        assert row["on"] == "the first saving throw made against the technique"
-    assert row["dice"] == {"count": 1, "count_formula": None, "sides": 4, "bonus": None, "bonus_formula": None}
+    assert not [row for row in rows if row.get("type") in ("roll_modifier", "attack_modifier")]
 
 
 def _probe_court_alchemy_check_parked(tmp_path):
@@ -4612,41 +4587,27 @@ def _printed_roll_record(row):
 
 
 def _probe_fate_court_ally(tmp_path):
-    line = roll_clause("02_aspects_of_the_dao/24_fate.md", "once per round roll your Fate Die",
-                       after="Court of the Heavenly Ledger")
-    assert "Fate Die" in line and "ally's d20 roll" in line
+    line = roll_clause("02_aspects_of_the_dao/24_fate.md", "to saves", after="Court of the Heavenly Ledger")
+    assert "+1` to saves" in line
     engine = duel([])
     holder = engine.state.actors[ME]
-    court = "tianxia.talent.fate.court_of_the_heavenly_ledger_fate_domain"
-    for roll in ("attack", "check", "save"):
-        # The Fate Die is a d8 at Core Formation and a d10 at Nascent Soul.
-        assert _printed_row(court, type="roll_modifier", roll=roll, min_cl=15)["amount"] == "1d10"
-        row = _printed_row(court, type="roll_modifier", roll=roll, max_cl=14)
-        assert row["applies_to"] == "ally" and row["amount"] == "1d8" and row["consume"] == "held"
-        assert row["once_per_turn"] == "court_of_the_heavenly_ledger" and row["duration"] == "concentration"
-        hold_roll_record(engine, holder, _printed_roll_record(row), source=f"test:fate_{roll}")
-    attack = roll_modifiers(engine, holder, "attack")
-    assert len(attack) == 1 and 1 <= attack[0]["amount"] <= 8
-    assert roll_modifiers(engine, holder, "save") == []  # the round's one use is spent
-    holder.turn_flags.clear()
-    save = roll_modifiers(engine, holder, "save")
-    assert len(save) == 1 and 1 <= save[0]["amount"] <= 8
-    holder.turn_flags.clear()
-    check = roll_modifiers(engine, holder, "check")
-    assert len(check) == 1 and 1 <= check[0]["amount"] <= 8
-    assert len([record for record in holder.conditions.values() if record.condition_id == ROLL_RECORD]) == 3
+    row = _printed_row("tianxia.talent.fate.court_of_the_heavenly_ledger_fate_domain", type="roll_modifier")
+    assert row["applies_to"] == "ally" and row["roll"] == "save" and row["duration"] == "concentration"
+    hold_roll_record(engine, holder, _printed_roll_record(row))
+    for _ in range(2):  # held for the Domain, never spent
+        assert [found["amount"] for found in roll_modifiers(engine, holder, "save")] == [1]
+    assert roll_modifiers(engine, holder, "attack") == []
 
 
 def _probe_fate_court_enemy(tmp_path):
     line = roll_clause("02_aspects_of_the_dao/24_fate.md", "subtract your Fate Die from an enemy's roll",
                        after="Court of the Heavenly Ledger")
-    assert "subtract" in line.lower() and "enemy" in line.lower()
-    row = _printed_row("tianxia.talent.fate.court_of_the_heavenly_ledger_fate_domain", type="roll_modifier", amount="-1d8")
-    assert row["applies_to"] == "target" and row["roll"] == "attack" and row["consume"] == "next"
-    assert row["duration"] == "until_start_of_next_turn"
+    assert "Once per round" in line  # one enemy's roll a round, so no enemy carries a die of its own
+    court = _named_c_mechanics()["tianxia.talent.fate.court_of_the_heavenly_ledger_fate_domain"]
+    assert "-1d" not in json.dumps(court["effects"])
     engine = duel([])
     holder = engine.state.actors[ME]
-    hold_roll_record(engine, holder, _printed_roll_record(row))
+    hold_roll_record(engine, holder, {"roll": "attack", "amount": "-1d8", "consume": "next"})
     first = roll_modifiers(engine, holder, "attack")
     assert len(first) == 1 and -8 <= first[0]["amount"] <= -1
     assert roll_modifiers(engine, holder, "attack") == []
@@ -4656,26 +4617,17 @@ def _probe_fate_court_enemy(tmp_path):
 def _probe_palace_lens_array(tmp_path):
     line = roll_clause("02_aspects_of_the_dao/30_glass.md", "foes take", after="Palace Lens Array")
     assert "first attack" in line
-    rows = []
-    for applies_to in ("enemies_in_area", "attacker"):
-        row = _printed_row(
-            "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#palace_lens_array",
-            type="roll_modifier", applies_to=applies_to)
-        assert row["roll"] == "attack" and row["amount"] == -2 and row["consume"] == "held"
-        assert row["once_per_turn"] == "palace_lens_array"
-        rows.append(row)
-        engine = duel([])
-        holder = engine.state.actors[ME]
-        hold_roll_record(engine, holder, _printed_roll_record(row), source=f"test:lens_{applies_to}")
-        assert [held["amount"] for held in roll_modifiers(engine, holder, "attack")] == [-2]
-        assert roll_modifiers(engine, holder, "attack") == []  # first attack roll each turn only
-        holder.turn_flags.clear()
-        assert [held["amount"] for held in roll_modifiers(engine, holder, "attack")] == [-2]
-    # Both printed rows held on one creature still pay the -2 once per turn, never twice.
+    row = _printed_row(
+        "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#palace_lens_array",
+        type="roll_modifier", applies_to="attacker")
+    assert row["roll"] == "attack" and row["amount"] == -2 and row["consume"] == "held"
+    assert row["once_per_turn"] == "palace_lens_array"
     engine = duel([])
     holder = engine.state.actors[ME]
-    for index, row in enumerate(rows):
-        hold_roll_record(engine, holder, _printed_roll_record(row), source=f"test:lens_both_{index}")
+    hold_roll_record(engine, holder, _printed_roll_record(row), source="test:lens_attacker")
+    assert [held["amount"] for held in roll_modifiers(engine, holder, "attack")] == [-2]
+    assert roll_modifiers(engine, holder, "attack") == []  # first attack roll each turn only
+    holder.turn_flags.clear()
     assert [held["amount"] for held in roll_modifiers(engine, holder, "attack")] == [-2]
 
 
@@ -5556,13 +5508,16 @@ def test_an_action_with_other_effects_stays_offered_when_nothing_can_repeat():
 def test_bronco_buster_repeats_its_charisma_save_at_turn_start():
     # ENGPUSH169: printed "At the start of each turn, it repeats the saving throw"
     # (07_beastmastery.md:91; admitted text tianxia.talent.beastmastery.bronco_buster_rider_coercive). The
-    # failed-save mount condition carries the general repeat_save at start: it
-    # rolls at the start of the holder's turn, not at its end, and ends on a success.
+    # row holds the printed save only: a willing mount is not the Charmed condition.
+    # The general repeat_save at start rolls at the start of the holder's turn, not at
+    # its end, and ends on a success.
     import copy
 
     save_row = next(r for r in _move_rows("tianxia.talent.beastmastery.bronco_buster_rider_coercive") if r.get("type") == "save")
-    assert save_row["on_fail"][0]["repeat_save"] == {"ability": "CHA", "when": "start"}
-    typed = {"effects": [copy.deepcopy(save_row)], "numbers": {"save_dc": 30, "pb": 2},
+    assert save_row["ability"] == "cha" and not save_row["on_fail"]
+    held_row = {"type": "condition", "condition": "charmed", "applies_to": "target",
+                "expires_on": "START_OF_TARGET_NEXT_TURN", "repeat_save": {"ability": "CHA", "when": "start"}}
+    typed = {"effects": [{**copy.deepcopy(save_row), "on_fail": [held_row]}], "numbers": {"save_dc": 30, "pb": 2},
              "duration": {"kind": "instant"}}
     engine, actor, target = _run_typed(typed, "ENGPUSH169-BRONCO")
     held = _held(target, "condition:typed.charmed")
@@ -6115,17 +6070,15 @@ def _probe_drowsy(mechanic_id: str):
     assert _condition_held(target, "condition:typed.drowsy") is None
 
 
-def _probe_dizzying_tumble_immunity(mechanic_id: str):
-    """A failed save gives Dizzy; a successful one gives immunity to this ability only, not to Dizzy."""
+def _probe_dizzying_tumble_save(mechanic_id: str):
+    """A failed save gives Dizzy; a successful one gives nothing."""
     row = _printed_row(mechanic_id, type="save")
     engine, _, target, _ = _typed_condition_run(row, "COND-DIZZY-FAIL", save_bonus=-100)
     assert _condition_held(target, "condition:typed.dizzy") is not None
     assert not typed_executor.condition_immune(engine, target, "dizzy")
     engine, _, target, _ = _typed_condition_run(row, "COND-DIZZY-SAVED", save_bonus=100)
     assert _condition_held(target, "condition:typed.dizzy") is None
-    immunity = _condition_held(target, "condition:typed.resist_ability")
-    assert immunity is not None and immunity.data["mode"] == "immune"
-    assert not typed_executor.condition_immune(engine, target, "dizzy")
+    assert _condition_held(target, "condition:typed.resist_ability") is None
 
 
 def _probe_arm_strike(mechanic_id: str):
@@ -6162,7 +6115,7 @@ def _probe_arm_strike(mechanic_id: str):
 PRINTED_CONDITION_ROWS = (
     ("tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#ten_thousand_masks_procession", _probe_flustered),
     ("tianxia.talent.dreams.half_waking_haze_1_cp", _probe_drowsy),
-    ("tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion#dizzying_tumble", _probe_dizzying_tumble_immunity),
+    ("tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion#dizzying_tumble", _probe_dizzying_tumble_save),
     ("tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#arm_strike", _probe_arm_strike),
 )
 
@@ -6816,12 +6769,11 @@ def test_retype20_keep_the_measure_runs_as_the_general_state():
 
 # ENGPUSH196: Trampling Line's only riders were the census labels "choose one"
 # (branch_labels) and "Use Trampling Line once per turn" (duration_or_cadence).
-# Both are already typed fields: the four labelled modifier options below and
+# Both are already typed fields: the three labelled modifier options below and
 # modifier.limit once_per_turn, so the reviewed row carries no riders. Printed
 # (rules_text, tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider): "When your mount succeeds on
-# Overrun, choose one: push the target 10 feet; knock the target Prone; deal
-# Bludgeoning damage equal to your Proficiency Bonus; allow the mount to move
-# 10 additional feet. Use Trampling Line once per turn."
+# Overrun (1/turn), deal 2d8 + mount STR Bludgeoning (3d8 CL 10, 4d8 CL 15) and
+# either knock the foe Prone, push it 10 feet, or let the mount move 10 extra feet."
 def test_engpush196_trampling_line_options_and_limit_are_the_general_forms():
     mechanic = _rr7_mechanic(
         "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider#trampling_line")
@@ -6833,25 +6785,27 @@ def test_engpush196_trampling_line_options_and_limit_are_the_general_forms():
     assert modifier["limit"] == "once_per_turn"
     options = modifier["options"]
     assert [option["label"] for option in options] == [
-        "Push 10 Feet", "Knock Prone", "Proficiency Bonus Damage", "Mount Moves 10 Feet"]
-    assert [option["effects"][0]["type"] for option in options] == [
-        "forced_movement", "condition", "damage", "movement"]
-    assert options[0]["effects"][0]["distance_ft"] == 10
-    assert options[0]["effects"][0]["direction"] == "away"
-    assert options[1]["effects"][0]["condition"] == "prone"
-    assert options[2]["effects"][0]["formula"] == "pb"
-    assert options[2]["effects"][0]["damage_types"] == ["bludgeoning"]
-    assert options[3]["effects"][0]["distance_ft"] == 10
+        "Push 10 Feet", "Knock Prone", "Mount Moves 10 Feet"]
+    assert [[row["type"] for row in option["effects"]] for option in options] == [
+        ["damage", "forced_movement"], ["damage", "condition"], ["damage", "movement"]]
+    for option in options:
+        damage = option["effects"][0]
+        assert damage["dice_by_cl"] == [[1, 9, 2, 8], [10, 14, 3, 8], [15, 20, 4, 8]]
+        assert damage["damage_types"] == ["bludgeoning"]
+    assert options[0]["effects"][1]["distance_ft"] == 10
+    assert options[0]["effects"][1]["direction"] == "away"
+    assert options[1]["effects"][1]["condition"] == "prone"
+    assert options[2]["effects"][1]["distance_ft"] == 10
     # One choose-one menu, stored once: the record's own effects stay empty so
-    # the four benefits cannot be read as "every option at once" (ENGPUSH196F1).
+    # the three benefits cannot be read as "every option at once" (ENGPUSH196F1).
     assert mechanic["effects"] == []
 
     # In play the general damage and condition rows land on the target.
     numbers = {"pb": 6, "key_mod": 4, "save_dc": 15, "cl": 5}
     engine, actor, foe, _, action, typed = _rr7_engine(numbers, "ENGPUSH196-TRAMPLING")
-    _rr7_run(engine, actor, action, typed, options[2]["effects"][0], foe)
-    assert foe.current_hp == 494
     _rr7_run(engine, actor, action, typed, options[1]["effects"][0], foe)
+    assert 2 <= 500 - foe.current_hp <= 16
+    _rr7_run(engine, actor, action, typed, options[1]["effects"][1], foe)
     assert _condition_held(foe, "condition:typed.prone") is not None
 
 
@@ -7082,8 +7036,7 @@ def test_retype93_headsmans_red_line_modifier_reaches_only_axe_attacks():
 
 def test_retyped_rider12_rows_do_what_the_bible_prints():
     # RIDERRET12 synthetic rows mirror the retyped reviewed_final.d shapes.
-    # Soul-Stirring Refrain, Courage (rules_text: "The target is immune to Frightened and gains +1 AC"):
-    # the immunity rides the ongoing condition's rule, the AC is its own modifier.
+    # Immune to Frightened and +1 AC: the immunity rides the ongoing condition's rule, the AC is its own modifier.
     courage = {"effects": [
         {"type": "ongoing", "condition": "music_courage", "applies_to": "target", "duration": "concentration",
          "rule": {"condition_immunities": ["frightened"]},
@@ -7099,7 +7052,7 @@ def test_retyped_rider12_rows_do_what_the_bible_prints():
     assert typed_executor.condition_immune(engine, target, "frightened")
     assert engine._ac_modifier(target) == ac_before + 1
 
-    # Soul-Stirring Refrain, Calm ("grant Advantage on Concentration saving throws").
+    # Advantage on Concentration saving throws.
     calm = {"effects": [
         {"roll_target": {"kind": "concentration", "next": False,
                          "preview": {"kind": "save", "group": "saving throws made to maintain concentration"}},
@@ -7476,7 +7429,7 @@ def test_retyped_rider13_data_rows():
     lane9 = _lane13_mechanics()
     if lane9 is not None:
         jester = lane9["tianxia.talent.jester.heroic_buffs_masks_court_hermit_step#dongfang_shuo_s_court_hermit_step"]
-        assert [row["type"] for row in jester["effects"]] == ["jester_passage_move", "hide"]
+        assert [row["type"] for row in jester["effects"]] == ["jester_passage_move"]
         premise = lane9["tianxia.talent.illusion.the_one_false_premise_beneath_heaven_supreme_narrative_illusion"]
         assert "illusion_two_responses" not in _types13(premise)
         save = premise["effects"][0]
@@ -8188,17 +8141,15 @@ def test_icefall_leaves_lattice_ground_that_marks_a_crossing_enemy():
     assert save["on_fail"][0]["dice"] == {"count": 12, "sides": 10}
 
 
-def test_engpush117_court_of_bearing_ground_zone_is_difficult_and_marks_on_ten_foot_move():
-    # Court of Bearing Ground (rules_text): hostile creatures treat the nonmagical
-    # ground in the 30-foot emanation as difficult terrain, and a hostile creature
-    # that willingly moves at least 10 feet while touching the area gains a Burden Mark.
+def test_engpush117_court_of_bearing_ground_zone_is_difficult_and_marks_only_at_turn_start():
+    # Bible 22_earth.md:91-94: enemy difficult terrain in the 30-foot aura; an enemy starting its turn
+    # inside gains a Burden Mark on a failed save. No mark for moving inside is printed.
     spec, _row = _duetrt_ice_zone_spec(
         "tianxia.talent.earth.earth_domain_court_of_bearing_ground_earth_domain", "Earth Domain: Court of Bearing Ground")
     assert spec.get("difficult") == "hostile"
-    through = spec.get("move_through") or {}
-    assert (through.get("min_ft"), through.get("inclusive"), through.get("who")) == (10, True, "hostile")
-    assert [row.get("type") for row in through.get("effects") or []] == ["mark"]
-    assert through["effects"][0]["mark"] == "Burden Mark"
+    assert not spec.get("move_through")
+    failed = spec["triggers"][0]["effects"][0]["on_fail"]
+    assert [row["mark"] for row in failed if row["type"] == "mark"] == ["Burden Mark"]
 
 
 def test_duetrt_ice_coffins_restrained_with_repeat_strength_save():
@@ -8312,10 +8263,10 @@ def test_retyped_life_mind_cooling_ends_one_chosen_condition():
     assert len({"condition:typed.charmed", "condition:typed.frightened"} & held) == 1
 
 
-def test_retyped_life_meridian_unbinding_ends_petrified_and_reaction_lock():
+def test_retyped_life_meridian_unbinding_ends_petrified_and_restrained():
     row = _life_end_row("tianxia.talent.life.purification_mastery_resuscitation#meridian_unbinding")
-    assert row["conditions"] == ["petrified", "reaction_denied"] and row["categories"] == ["speed"]
-    for name in ("petrified", "reaction_denied"):
+    assert row["conditions"] == ["petrified", "restrained"] and row["categories"] == ["speed"]
+    for name in ("petrified", "restrained"):
         engine, ctx, me, foe = _life_ctx()
         _life_plant(engine, foe, me, (name,))
         typed_executor.run_effects(ctx, [row])
@@ -9373,15 +9324,15 @@ def test_sdmerge44_folded_probes(field, probe, tmp_path, monkeypatch, request):
 
 
 def test_retype95_objects_materials_rows_carry_their_data():
-    # RETYPE95 (objects_materials): the shield option rides the general
+    # RETYPE95 (objects_materials): the shield break rides the general
     # break_guard row; Starbolt's object sentence is carried by its attack's
     # object_target. Rows are found by id and shape, never by quoted prose.
     shield = _printed_row("tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#shield_wall_splitter", type="break_guard")
     assert shield["shield"] is True and shield["axe"] is True and not shield.get("next")
     splitter = _rr7_mechanic("tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#shield_wall_splitter")
-    break_options = [o for o in splitter["modifier"]["options"]
-                     if any(e.get("type") == "break_guard" for e in o.get("effects") or [])]
-    assert len(break_options) == 1 and shield in break_options[0]["effects"]
+    # The guard breaks whichever follow-through is chosen (05_axes.md Shield-Wall Splitter).
+    assert shield["cover"] is True and splitter["modifier"]["effects"] == [shield]
+    assert [o["label"] for o in splitter["modifier"]["options"]] == ["Split the Cover", "Split the Line"]
 
     attack = _printed_row("STARS_BASE_STARBOLT", type="attack")
     assert attack["object_target"] == "any"
@@ -9597,7 +9548,5 @@ def test_formation_maze_carries_typed_forms():
         "Formation Maze is a Reaction costing 2 CP"
     )
     save = next(e for e in maze["effects"] if e.get("type") == "save")
-    assert [e.get("type") for e in save["on_success"]] == ["condition"], (
-        "the successful-save tax is a condition, not a movement grant"
-    )
-    assert save["on_success"][0].get("condition") == "formation_maze_slowed"
+    assert [e.get("type") for e in save["on_fail"]] == ["movement_bar"]
+    assert not save["on_success"], "a successful save has no printed effect"

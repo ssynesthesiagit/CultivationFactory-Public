@@ -153,7 +153,7 @@ def test_flowing_current_pushes_when_it_is_made_not_again_at_the_foes_turn():
 def test_wave_burst_bursts_when_it_is_made_not_again_at_the_foes_turn():
     # "Each creature of your choice in the area must succeed on a Strength saving throw or be pushed 10 feet away from the center
     # and become Soaked": one burst, made with the Current.
-    _, engine = _fight("water", ["tianxia.talent.water.wave_burst_action_15_ft_cone_or_10_ft_radius_around_a_basin_0_cp"], foe_at=(7, 6), dc=PASSES)
+    _, engine = _fight("water", ["tianxia.talent.water.wave_burst_action_15_ft_cone_or_10_ft_radius_around_a_basin_0_cp"], foe_at=(7, 6), dc=FAILS)
     _cast(engine, "Shape Current: Flowing Current + Wave Burst")
     assert _soaked(engine.state.actors[FOE])
     since = len(engine.events)
@@ -173,6 +173,7 @@ def test_whirlpool_prison_drags_and_restrains_only_on_a_failed_save():
     for dc in (FAILS, PASSES):
         _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#whirlpool_prison"], foe_at=(7, 6), dc=dc)
         foe = engine.state.actors[FOE]
+        foe.maximum_hp = foe.current_hp = 200  # the hold ends with the whirlpool, so the fight must go on
         _cast(engine, "Whirlpool Prison")
         assert foe.current_hp == foe.maximum_hp
         _foes_turn(engine)
@@ -289,12 +290,12 @@ def test_press_seal_reaches_thirty_feet_costs_one_and_slows_only_on_a_failed_sav
     # success, the seal fails.  Clinging Seal. The sealed creature's Speed is reduced by 15 feet while the seal remains."
     _, engine = _fight("wax", foe_at=(9, 6))  # 30 feet
     foe, qi = engine.state.actors[FOE], _qi(engine)
-    _do(engine, "Press Seal", target=FOE)
+    _do(engine, "Press Seal: Clinging Seal", target=FOE)
     assert qi - _qi(engine) == 1 and [value for value, _ in _speed_modifiers(foe)] == [-15]
     _, engine = _fight("wax", foe_at=(10, 6))  # 35 feet
-    assert not _offered(engine, "Press Seal")
+    assert not _offered(engine, "Press Seal: Clinging Seal")
     _, engine = _fight("wax", foe_at=(9, 6), dc=PASSES)
-    _do(engine, "Press Seal", target=FOE)
+    _do(engine, "Press Seal: Clinging Seal", target=FOE)
     assert not _speed_modifiers(engine.state.actors[FOE])
 
 
@@ -331,9 +332,9 @@ def test_sovereign_seal_of_the_chosen_shape_reaches_sixty_feet_costs_four_and_ne
     assert qi - _qi(engine) == 4 and _focused(engine) and _kinds(engine, 0, "SAVE_ROLLED")
 
 
-def test_waxen_city_is_made_within_a_hundred_and_twenty_feet_costs_five_and_gives_its_temporary_hit_points_once():
-    # "Cost 5 CP ... a 60-foot radius centered on a point you can see within 120 feet ... alcoves where allies gain temporary hit points
-    # ... when they first enter": the alcove is not run again for every hostile creature that walks into the district.
+def test_waxen_city_is_made_within_a_hundred_and_twenty_feet_costs_five_and_gives_a_hostile_no_temporary_hit_points():
+    # 80_wax.md: Range 120 ft, 5 CP; the healing alcoves' Temp HP is for a creature that enters a chosen alcove, never for a
+    # hostile creature that walks into the district.
     _, engine = _fight("wax", ["tianxia.talent.wax.waxen_city_of_one_breath_sovereign_mold"], foe_at=(19, 12), cl=15)
     foe, qi = engine.state.actors[FOE], _qi(engine)
     _cast(engine, "Waxen City of One Breath", near=(3, 6))
@@ -374,7 +375,7 @@ def test_living_wax_form_set_body_gives_the_caster_three_times_their_cultivation
     # Bible (80_wax.md:203): "Set Body: Gain 3 × CL Temporary HP" at a cost of 2 CP. The amount was twice CL in the
     # pre-repin text this review quoted; NAMEDSTATE1DF5 corrected the typed row to 3 × CL and updated
     # test_typed_executor's named-state row, but missed this copy, so it still expected 20 at CL 10.
-    # The forced-movement reduction is not a push of the caster, so the form needs no foe within 5 feet to be used.
+    # The form needs no foe within 5 feet to be used.
     _, engine = _fight("wax", ["TAL_WAX_LIVING_WAX_FORM"], foe_at=(14, 6), cl=10)
     me, qi = engine.state.actors[ME], _qi(engine)
     _do(engine, "Living Wax Form: Set Body", target=ME)

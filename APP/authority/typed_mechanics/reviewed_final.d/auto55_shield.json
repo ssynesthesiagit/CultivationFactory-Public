@@ -91,35 +91,7 @@
    ],
    "cost": [],
    "use_limit": null,
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "self",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 10,
-      "duration": "one_minute",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:88",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "movement"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Returning Shield Disc"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,

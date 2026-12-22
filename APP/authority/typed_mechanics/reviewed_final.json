@@ -3,7 +3,7 @@
  "note": "Whole typed records checked by hand against their printed text (tools/build_typed_mechanics_authority.py applies them last, only while text_sha256 matches). Ruin damage is Force (the Unmaking default).",
  "mechanics": {
   "TAL_UNMAKING_RUIN_CHANNEL": {
-   "text_sha256": "112ac5d966cbe728cd476e3d236c757d4209929f90b8437aeb1cd637e1851490",
+   "text_sha256": "6abe4e5380c42ec71c692f6d93edb922a9cb1e94b59f4731061b0710c5e0ad3b",
    "reviewed_by": "claude 2026-09-28",
    "effects": [
     {
@@ -286,14 +286,6 @@
    "modifier": null,
    "effects": [
     {
-     "end_of_turn_if_damaged": [
-      {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:72",
-       "flat": 1,
-       "resource_id": "resource:named.black_vein_strain",
-       "type": "gain_resource"
-      }
-     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:72",
      "hit_riders": [
       {

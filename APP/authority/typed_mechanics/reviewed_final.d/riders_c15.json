@@ -93,16 +93,7 @@
        "repeat_save": {
         "ability": "STR",
         "when": "end"
-       },
-       "on_repeat_success": [
-        {
-         "type": "condition",
-         "condition": "bound",
-         "applies_to": "target",
-         "expires_on": "START_OF_TARGET_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:112"
-        }
-       ]
+       }
       },
       {
        "type": "reaction_denied",
@@ -164,8 +155,8 @@
        "type": "condition",
        "condition": "bound",
        "applies_to": "target",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:112"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:112",
+       "duration": "concentration"
       }
      ],
      "origin": "model_v2"
@@ -588,38 +579,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Flowing Response",
-     "River Crossing Step"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "Response",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "dex",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:107",
-      "origin": "model_v2",
-      "on_fail": [],
-      "on_success": []
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "20292c4620c683855cc658edf84def6e5066aa7a19b2c78c8f91ee3fe05fac0f"
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#piercing_senses": {
@@ -979,7 +939,19 @@
      "consume": "next",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:21",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "max_cl": 10
+    },
+    {
+     "type": "roll_modifier",
+     "applies_to": "target",
+     "roll": "attack",
+     "amount": "-1d6",
+     "consume": "next",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:21",
+     "origin": "model_v2",
+     "min_cl": 11
     },
     {
      "type": "speed",
@@ -993,21 +965,23 @@
      "on": "",
      "duration": "until_end_of_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:21",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "max_cl": 10
     },
     {
-     "type": "healing",
+     "type": "speed",
      "applies_to": "target",
-     "flat": 0,
-     "formula": "pb",
+     "flat": -15,
+     "formula": "none",
      "damage_types": [],
      "ability": "none",
      "condition": "none",
-     "distance_ft": 0,
+     "distance_ft": 15,
      "on": "",
-     "duration": "instant",
+     "duration": "until_end_of_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:21",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "min_cl": 11
     },
     {
      "type": "temp_hp",

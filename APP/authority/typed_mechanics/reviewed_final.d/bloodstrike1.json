@@ -13,12 +13,6 @@
    ],
    "effects": [
     {
-     "amount": 1,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
-     "origin": "parser",
-     "type": "ac_bonus"
-    },
-    {
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
      "on": "the attack",
      "origin": "parser",

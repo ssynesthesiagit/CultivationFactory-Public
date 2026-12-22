@@ -79,7 +79,7 @@
         ],
         "preview": {
          "kind": "save",
-         "group": "the next strength saving throw or constitution saving throw it makes before the start of your next turn"
+         "group": "the next strength saving throw or constitution saving throw it makes"
         },
         "inside": {
          "saves": [
@@ -91,7 +91,7 @@
        "type": "disadvantage",
        "applies_to": "target",
        "on": "the target's next Strength or Constitution save",
-       "duration": "until_start_of_next_turn",
+       "duration": "until_removed",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:59",
        "origin": "reviewed"
       }

@@ -6,7 +6,7 @@
    "effects": [],
    "options": [
     {
-     "label": "Fray",
+     "label": "Crack",
      "effects": [
       {
        "type": "attack",
@@ -17,7 +17,7 @@
          "type": "damage",
          "applies_to": "target",
          "dice": {
-          "count": 3,
+          "count": 1,
           "sides": 10
          },
          "dice_by_cl": [
@@ -50,68 +50,15 @@
          "damage_types": [
           "force"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
-        }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
-      }
-     ]
-    },
-    {
-     "label": "Sting",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_ranged",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 3,
-          "sides": 10
+         "bonus_if_kind": {
+          "kinds": [
+           "construct"
+          ],
+          "formula": "pb"
          },
-         "dice_by_cl": [
-          [
-           1,
-           4,
-           1,
-           10
-          ],
-          [
-           5,
-           9,
-           2,
-           10
-          ],
-          [
-           10,
-           14,
-           3,
-           10
-          ],
-          [
-           15,
-           20,
-           4,
-           10
-          ]
-         ],
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "force"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
-        },
-        {
-         "type": "deny_reactions_against",
-         "applies_to": "target",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
         }
        ],
-       "on_miss": [],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
       }
      ]
@@ -179,7 +126,7 @@
      ]
     },
     {
-     "label": "Fray, Unbound Trace",
+     "label": "Crack, Unbound Trace",
      "effects": [
       {
        "type": "attack",
@@ -223,72 +170,13 @@
          "damage_types": [
           "force"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
-        }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
-      },
-      {
-       "type": "gain_resource",
-       "applies_to": "self",
-       "resource_id": "resource:named.black_vein_strain",
-       "flat": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
-      }
-     ]
-    },
-    {
-     "label": "Sting, Unbound Trace",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_ranged",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 6,
-          "sides": 10
-         },
-         "dice_by_cl": [
-          [
-           1,
-           4,
-           2,
-           10
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43",
+         "bonus_if_kind": {
+          "kinds": [
+           "construct"
           ],
-          [
-           5,
-           9,
-           4,
-           10
-          ],
-          [
-           10,
-           14,
-           6,
-           10
-          ],
-          [
-           15,
-           20,
-           8,
-           10
-          ]
-         ],
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "force"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
-        },
-        {
-         "type": "deny_reactions_against",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+          "formula": "pb"
+         }
         }
        ],
        "on_miss": [],
@@ -371,64 +259,6 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
       }
      ]
-    },
-    {
-     "label": "Crack",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_ranged",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 1,
-          "sides": 10
-         },
-         "dice_by_cl": [
-          [
-           1,
-           4,
-           1,
-           10
-          ],
-          [
-           5,
-           9,
-           2,
-           10
-          ],
-          [
-           10,
-           14,
-           3,
-           10
-          ],
-          [
-           15,
-           20,
-           4,
-           10
-          ]
-         ],
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "force"
-         ],
-         "bonus_if_kind": {
-          "kinds": [
-           "construct"
-          ],
-          "formula": "pb"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
-      }
-     ]
     }
    ],
    "activation": {
@@ -450,7 +280,7 @@
    "target": {
     "text": "One creature or object you can see"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

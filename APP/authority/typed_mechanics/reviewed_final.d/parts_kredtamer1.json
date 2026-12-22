@@ -7,20 +7,7 @@
           "type": "save",
           "ability": "cha",
           "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "type": "condition",
-              "condition": "charmed",
-              "applies_to": "target",
-              "condition_data": {
-                "bar": {
-                  "fragile": "source_side"
-                }
-              },
-              "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:78",
-              "origin": "reviewed"
-            }
-          ],
+          "on_fail": [],
           "on_success": [
             {
               "type": "resist_ability",
@@ -63,7 +50,7 @@
       "target": null,
       "text_sha256": "9d4dfd631f3234e451684d9f64b57756d03cc2715a5dd6d589a1ca69a1c02de3",
       "options": [],
-      "automation_coverage": "FULL"
+      "automation_coverage": "CORE_WITH_RIDERS"
     }
   }
 }

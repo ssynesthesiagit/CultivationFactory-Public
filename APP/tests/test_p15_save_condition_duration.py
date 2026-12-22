@@ -483,62 +483,33 @@ def _foe_saves(engine):
 
 
 def test_creeping_lethargy_shipped_zone_save_is_the_single_start_of_turn_save():
-    # Creeping Lethargy printed text (rules_text tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness): a creature that
-    # enters or starts inside saves (WIS); a failed save takes the Action-or-Bonus-only penalty;
-    # a creature suffering that penalty repeats the save at its next start inside and a failure
-    # puts it Unconscious for 1 minute; "A sleeping creature repeats the saving throw at the
-    # start of each of its turns, waking on a success." That is ONE save per turn, and the zone
-    # save is it: the shipped row must carry no second start-of-turn roll on the sleeping
-    # condition, and a successful zone save must wake the sleeper (RIDERRET16F1 review finding 2:
-    # repeat_save beside the zone save needed both rolls to succeed and never woke on the
-    # zone save's success). The harness calls block_save where the zone trigger would fire it
-    # at the foe's turn start; turn transitions themselves must roll nothing for the foe.
+    # Creeping Lethargy: "Foes entering or starting turn inside save (Wisdom) or may take only an Action
+    # or Bonus Action (not both) until leaving". That is ONE save per turn, and the zone save is it. The
+    # sleep after a second failure lasts "until damaged or shaken awake": no save wakes the sleeper, and
+    # the engine has no such ending yet, so the row carries no sleep and no wake.
     engine = duel([])
     ctx, save = _shipped_save(engine, CREEPING_LETHARGY)
 
-    # First failed save: the Action-or-Bonus penalty only, not yet asleep.
     assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
     assert _has(engine, LETHARGIC) and not _has(engine, UNCONSCIOUS)
 
-    # Second consecutive failed save while suffering the penalty: falls asleep.
-    assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
-    asleep = next(c for c in engine.state.actors[FOE].conditions.values()
-                  if c.condition_id == UNCONSCIOUS)
-    assert "repeat_save" not in (asleep.data or {})
-
-    # The foe's turn starting rolls no second save beside the zone save. (The stage-1
-    # penalty's printed "until it starts a turn outside" lifetime has no expiry kind, so
-    # its default holder-next-turn expiry runs out across these transitions; the wake and
-    # re-escalation rolls below re-apply it through the shipped row itself.)
+    # The foe's turn starting rolls no second save beside the zone save.
     saves_before = len(_foe_saves(engine))
     script(engine, [1])
     engine.end_turn()  # our turn ends; the foe's turn starts
     engine.end_turn()  # the foe's turn ends; our next turn starts
     assert len(_foe_saves(engine)) == saves_before
-    assert _has(engine, UNCONSCIOUS)
 
-    # Re-apply the penalty through the shipped row (still asleep; no new sleep yet).
+    # A failed save puts the penalty back; a successful one inside does not lift it ("until leaving").
     assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
-    assert _has(engine, LETHARGIC) and _has(engine, UNCONSCIOUS)
-
-    # The next start-of-turn zone save succeeds: the sleeper wakes, penalty still on it.
+    assert _has(engine, LETHARGIC) and not _has(engine, UNCONSCIOUS)
     assert _roll_shipped_save(engine, ctx, save, 20).payload["success"] is True
-    assert not _has(engine, UNCONSCIOUS)
     assert _has(engine, LETHARGIC)
-
-    # A later failed save while still suffering the penalty puts it back to sleep.
-    assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
-    assert _has(engine, UNCONSCIOUS)
 
 
 def test_fearful_darkness_shipped_zone_save_ends_frightened_on_success():
-    # Fearful Darkness printed text (rules_text TAL_DARK_FEARFUL_DARKNESS): "Failed Save:
-    # Frightened until it ends its turn outside the Darkness. A creature that succeeds but
-    # remains inside may repeat the saving throw at the start of each subsequent turn, ending
-    # the Frightened condition on itself on a success." One start-of-turn save per turn (the
-    # zone save), not a zone save plus a repeat_save on the condition (RIDERRET16F1: same
-    # double roll as Creeping Lethargy). The "ends its turn outside" lifetime has no expiry
-    # kind and is unchanged (NEEDS-SYSTEM, prior lane report).
+    # Fearful Darkness: "Foes entering or starting turn inside save (Charisma) or become Frightened until
+    # ending a turn outside." One save per turn (the zone save), and a later success inside does not end it.
     engine = duel([])
     ctx, save = _shipped_save(engine, FEARFUL_DARKNESS)
 
@@ -553,22 +524,6 @@ def test_fearful_darkness_shipped_zone_save_ends_frightened_on_success():
     engine.end_turn()  # the foe's turn ends; our next turn starts
     assert len(_foe_saves(engine)) == saves_before
 
-    # Those transitions are not the wake. The printed "ends its turn outside
-    # the Darkness" lifetime has no expiry kind yet, so the shipped row's
-    # default holder-next-turn expiry can remove Frightened across them (the
-    # NEEDS-SYSTEM lifetime in the lane report). Re-apply Frightened through
-    # the shipped row and pin the wake non-vacuously: it is present
-    # immediately before the successful save and no turn transition
-    # intervenes, so only the save's on_success removal can take it off
-    # (RIDERRET16F1R optional: asserting absence only after those transitions
-    # passed on the expiry alone, even with the on_success row deleted).
     assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
-    assert _has(engine, FRIGHTENED)
-
-    # A successful start-of-turn save while inside ends the Frightened condition.
     assert _roll_shipped_save(engine, ctx, save, 20).payload["success"] is True
-    assert not _has(engine, FRIGHTENED)
-
-    # A later failed save frightens it again.
-    assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
     assert _has(engine, FRIGHTENED)

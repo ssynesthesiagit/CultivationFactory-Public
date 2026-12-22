@@ -6,24 +6,6 @@
    "modifier": null,
    "effects": [
     {
-     "type": "resistance",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "fire",
-      "cold",
-      "lightning",
-      "acid"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:67"
-    },
-    {
      "type": "damage_modifier",
      "applies_to": "self",
      "flat": 0,
@@ -76,20 +58,6 @@
     "group": "",
     "precondition": "",
     "effects": [
-     {
-      "type": "damage_modifier",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "pb",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:133",
-      "origin": "model_v2"
-     },
      {
       "type": "damage",
       "applies_to": "target",
@@ -148,7 +116,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

@@ -59,16 +59,9 @@
    "cost": [
     [
      {
+      "resource": "cp",
       "amount": 1,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ],
-    [
-     {
-      "amount": 1,
-      "amount_formula": null,
-      "resource": "stamina"
+      "amount_formula": null
      }
     ]
    ],

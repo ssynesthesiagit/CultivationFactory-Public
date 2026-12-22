@@ -325,15 +325,7 @@
   },
   "tianxia.talent.space.extended_fold_repeatable_twice": {
    "text_sha256": "360380829f7bd11e7df9e67506a8106076eb13c612d6b1f37e82fb0317fec261",
-   "effects": [
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": 15,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:51",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
@@ -391,12 +383,7 @@
         "expires_on": "START_OF_TARGET_NEXT_TURN"
        }
       ],
-      "on_miss": [
-       {
-        "type": "reveal_attack_direction",
-        "applies_to": "target"
-       }
-      ],
+      "on_miss": [],
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:73",
       "origin": "reviewed"
      }
@@ -443,7 +430,7 @@
       },
       "type": "advantage",
       "applies_to": "self",
-      "on": "the next Dexterity (Stealth) check or melee attack roll you make against that creature",
+      "on": "the next melee attack roll you make against that creature",
       "duration": "until_end_of_turn",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:52",
       "origin": "reviewed"
@@ -453,7 +440,7 @@
    "effects": [
     {
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:52",
-     "on": "the next Dexterity (Stealth) check or melee attack roll you make against that creature before the end of the turn",
+     "on": "the next melee attack roll you make against that creature before the end of the turn",
      "origin": "parser",
      "roll_target": {
       "kind": "attack",

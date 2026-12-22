@@ -119,30 +119,6 @@
      "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:62",
      "origin": "parser"
-    },
-    {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "restrained",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:62",
-       "origin": "model_v2",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
-      }
-     ],
-     "on_success": [],
-     "origin": "model_v2"
     }
    ],
    "activation": {
@@ -255,43 +231,12 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "if_condition",
-       "condition": "creeping_lethargy",
-       "effects": [
-        {
-         "type": "condition",
-         "condition": "unconscious",
-         "condition_label": "Asleep (Creeping Lethargy): wakes on a save at the start of its turn",
-         "duration": {
-          "kind": "minutes",
-          "amount": 1
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
-      },
-      {
        "type": "condition",
        "condition": "creeping_lethargy",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
       }
      ],
-     "on_success": [
-      {
-       "type": "if_condition",
-       "condition": "unconscious",
-       "effects": [
-        {
-         "type": "remove_condition",
-         "condition": "unconscious",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
-      }
-     ],
+     "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
     },
     {
@@ -435,21 +380,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:57"
       }
      ],
-     "on_success": [
-      {
-       "type": "if_condition",
-       "condition": "frightened",
-       "effects": [
-        {
-         "type": "remove_condition",
-         "condition": "frightened",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:57"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:57"
-      }
-     ],
+     "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:57"
     }
    ],
@@ -466,7 +397,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.dark.darkness_augments_utility#rolling_blackout": {
    "text_sha256": "e56db891e26b68cf5a9097c1a8dc5457f2f4de770142c685ee8e15a8cd9d5cdd",
@@ -562,7 +493,7 @@
      ]
     },
     {
-     "label": "Tangled Footwork",
+     "label": "Speed halved and no Reactions",
      "effects": [
       {
        "type": "scoundrel_check",
@@ -571,6 +502,13 @@
         {
          "type": "speed",
          "halved": true,
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
+        },
+        {
+         "type": "condition",
+         "condition": "reaction_denied",
          "applies_to": "target",
          "expires_on": "START_OF_SOURCE_NEXT_TURN",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
@@ -592,26 +530,6 @@
          "type": "condition",
          "condition": "prone",
          "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
-       "harmful": true
-      }
-     ]
-    },
-    {
-     "label": "Jammed Guard",
-     "effects": [
-      {
-       "type": "scoundrel_check",
-       "applies_to": "target",
-       "on_success": [
-        {
-         "type": "condition",
-         "condition": "reaction_denied",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
         }
        ],
@@ -1107,23 +1025,19 @@
      "type": "attack",
      "attack_kind": "cultivation_melee",
      "count": 1,
-     "on_hit": [],
-     "on_miss": [
+     "on_hit": [
       {
-       "type": "damage",
+       "type": "extra_damage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "pb",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
        "damage_types": [
+        "force",
         "bludgeoning"
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:115",
-       "origin": "model_v2"
+       "duration": "instant"
       }
      ],
      "origin": "model_v2"
@@ -1418,11 +1332,6 @@
      "applies_to": "area",
      "obscured": "heavy",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7144"
-    },
-    {
-     "type": "zone_sight",
-     "team": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7144"
     }
    ],
    "duration": {
@@ -1458,34 +1367,7 @@
   "tianxia.subpath.qi.ninpo_adept.feature.hidden_strike": {
    "text_sha256": "b7edadd32c135b78a1310698399db294d8b0ac60e9e3e5a6ceb8d7746cc99ea5",
    "modifier": null,
-   "effects": [
-    {
-     "applies_to": "target",
-     "damage_types": [],
-     "dice": {
-      "count": 2,
-      "sides": 6
-     },
-     "dice_by_cl": [
-      [
-       1,
-       16,
-       2,
-       6
-      ],
-      [
-       17,
-       20,
-       3,
-       6
-      ]
-     ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7161",
-     "on_hit_bonus": null,
-     "origin": "reviewed",
-     "type": "extra_damage"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -1562,7 +1444,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires reaction and 1 golden sea pulse from a prior event. does not permit same-event spending.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -1604,7 +1486,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires reaction and 1 golden sea pulse from a prior event; eligible strength/constitution body pressure only.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -1637,7 +1519,7 @@
      }
     ]
    ],
-   "use_limit": "text:once per triggering hit; requires 1 golden sea pulse from a prior event; no same-event spending.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,

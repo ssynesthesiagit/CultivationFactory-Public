@@ -487,112 +487,10 @@
   },
   "tianxia.talent.thread.cutting_thread_passive_0_cp_mundane_1_cp_qi": {
    "text_sha256": "c928183c379e80159931bb1dc5bd16f834d634a06cd463cc2462413540a9fda4",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [
-      "slashing"
-     ],
-     "dice": {
-      "count": 1,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "dice_by_cl": [
-      [
-       1,
-       4,
-       1,
-       8
-      ],
-      [
-       5,
-       10,
-       2,
-       8
-      ],
-      [
-       11,
-       16,
-       3,
-       8
-      ],
-      [
-       17,
-       20,
-       4,
-       8
-      ]
-     ],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:45",
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
-    }
-   ],
+   "effects": [],
    "modifier": {
-    "damage_type": "force",
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [
-       "slashing"
-      ],
-      "dice": {
-       "bonus": null,
-       "bonus_formula": null,
-       "count": 1,
-       "count_formula": null,
-       "sides": 8
-      },
-      "dice_by_cl": [
-       [
-        1,
-        4,
-        1,
-        8
-       ],
-       [
-        5,
-        10,
-        2,
-        8
-       ],
-       [
-        11,
-        16,
-        3,
-        8
-       ],
-       [
-        17,
-        20,
-        4,
-        8
-       ]
-      ],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:45",
-      "flat": 0,
-      "formula": "key_ability_modifier",
-      "on": "",
-      "on_hit_bonus": null,
-      "origin": "model_v2",
-      "type": "extra_damage"
-     }
-    ],
+    "damage_type": "slashing",
+    "effects": [],
     "extra_cp": 1,
     "group": "",
     "limit": "none",
@@ -626,7 +524,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.sovereign_thread_arts#heaven_net_casting": {
    "effects": [
@@ -726,10 +624,6 @@
        "applies_to": "target",
        "condition": "restrained",
        "duration": "until_end_of_your_next_turn",
-       "repeat_save": {
-        "ability": "CON",
-        "when": "end"
-       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:81"
       }
      ],
@@ -969,30 +863,17 @@
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#soul_silk_thread": {
    "effects": [
     {
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [
-        "psychic"
-       ],
-       "distance_ft": 0,
-       "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:87",
-       "flat": 0,
-       "formula": "pb",
-       "on": "",
-       "on_hit_bonus": null,
-       "origin": "model",
-       "type": "extra_damage"
-      }
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 2,
+      "sides": 6
+     },
+     "damage_types": [
+      "psychic"
      ],
-     "on_success": [],
-     "origin": "model_v2",
-     "type": "save"
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:87"
     }
    ],
    "options": null,
@@ -1016,7 +897,7 @@
         "type": "damage",
         "applies_to": "target",
         "flat": 0,
-        "formula": "pb",
+        "formula": "none",
         "damage_types": [
          "psychic"
         ],
@@ -1026,7 +907,11 @@
         "on": "",
         "duration": "instant",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:87",
-        "origin": "model_v2"
+        "origin": "model_v2",
+        "dice": {
+         "count": 2,
+         "sides": 6
+        }
        }
       ]
      }
@@ -1447,7 +1332,6 @@
      "name": "court_of_the_hidden_nail",
      "applies_to": "self",
      "duration": "one_minute",
-     "ends_if_incapacitated": true,
      "label": "Court of the Hidden Nail: trap limit +PB, one free trap a turn, Perception disadvantage, +2d8 shrapnel on trigger",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:79",
      "origin": "reviewed"
@@ -1569,7 +1453,7 @@
             "sides": 8
            },
            "damage_types": [
-            "ruin"
+            "force"
            ]
           },
           {
@@ -1589,7 +1473,7 @@
             "sides": 8
            },
            "damage_types": [
-            "ruin"
+            "force"
            ]
           }
          ]
@@ -1936,7 +1820,7 @@
         "sides": 10
        },
        "damage_types": [
-        "ruin"
+        "force"
        ]
       },
       {
@@ -1971,7 +1855,7 @@
           "sides": 10
          },
          "damage_types": [
-          "ruin"
+          "force"
          ],
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:108"
         }
@@ -1987,7 +1871,7 @@
         "sides": 10
        },
        "damage_types": [
-        "ruin"
+        "force"
        ]
       }
      ],
@@ -2332,21 +2216,65 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
     },
     {
-     "type": "ruin_backlash",
-     "times": 2,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
-    },
-    {
-     "type": "healing_reduction",
-     "amount": "none",
+     "type": "damage",
      "applies_to": "self",
-     "duration": "until_end_of_your_next_turn",
+     "dice": {
+      "count": 2,
+      "sides": 6
+     },
+     "formula": "cl",
+     "damage_types": [
+      "force"
+     ],
+     "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
     },
     {
-     "type": "unmaking_lockout",
-     "except": [
-      "TAL_UNMAKING_BLACK_TRACE"
+     "type": "choose_effects",
+     "name": "Ruin Backlash",
+     "count": 1,
+     "result": "is unmade",
+     "options": [
+      {
+       "label": "You cannot regain HP",
+       "effects": [
+        {
+         "type": "healing_reduction",
+         "applies_to": "self",
+         "duration": "until_start_of_your_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
+        }
+       ]
+      },
+      {
+       "label": "You have no Reactions",
+       "effects": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "self",
+         "duration": "until_start_of_your_next_turn",
+         "evidence": "You cannot take Reactions until your next turn (Ruin Backlash: \"no Reactions\"; APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:24)"
+        }
+       ]
+      },
+      {
+       "label": "Disadvantage on your next roll",
+       "effects": [
+        {
+         "type": "roll_modifier",
+         "applies_to": "self",
+         "rolls": [
+          "attack",
+          "check",
+          "save"
+         ],
+         "mode": "DISADVANTAGE",
+         "consume": "next",
+         "duration": "until_start_of_your_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:24"
+        }
+       ]
+      }
      ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
     }

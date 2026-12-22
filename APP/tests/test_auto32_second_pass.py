@@ -11,11 +11,11 @@ NIGHT = 'TAL_DARK_ONE_WITH_THE_NIGHT'
 
 
 @pytest.mark.parametrize('case,mundane,kind,expected', [
-    ('owned', True, 'bludgeoning', 4), ('owned', False, 'slashing', 8),
-    ('owned', None, 'piercing', 8), ('owned', True, 'radiant', 8),
+    ('owned', True, 'bludgeoning', 4), ('owned', False, 'slashing', 4),
+    ('owned', None, 'piercing', 4), ('owned', True, 'radiant', 8),
     ('unowned', True, 'bludgeoning', 8), ('legacy', False, 'piercing', 4),
     ('expired', True, 'bludgeoning', 8)])
-def test_night_resistance_matches_nonmagical_physical_packets(tmp_path, case, mundane, kind, expected):
+def test_night_resistance_covers_everything_but_radiant_and_force(tmp_path, case, mundane, kind, expected):
     def prepare(bundles):
         for bundle, initiative in zip(bundles, [100, -100, 0]):
             bundle['actor_template']['initiative_bonus'] = initiative

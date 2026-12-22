@@ -95,7 +95,7 @@
      }
     ]
    ],
-   "use_limit": "text:only applies to your marked star and cannot be used on an attack against another creature.",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,

@@ -38,7 +38,7 @@ Gain proficiency in one of: Intimidation, Medicine, Arcana, Martial Weapons, Smi
 
 ### Ruin Channel
 **Bonus Action** | **Range:** Self or Touch | **Duration:** Until start of your next turn | **Cost:** 0 CP
-Run crackling black-vein Unmaking Qi through 1 touched External or Internal Channel—your next hit before it fades adds **`+2d8` Ruin** (Mortal), **`+4d8` Ruin** (Foundation), **`+5d8` Ruin** (Core Formation), or **`+7d8` Ruin** (Nascent Soul), then inflicts **1 Crack** on an External Channel or **1 Black Vein Strain** on an Internal Channel.
+Run crackling black-vein Unmaking Qi through 1 touched External or Internal Channel—your next hit before it fades adds **`+2d8` Ruin** (Mortal), **`+4d8` Ruin** (Foundation), **`+5d8` Ruin** (Core Formation), or **`+7d8` Ruin** (Nascent Soul), then inflicts **1 Crack** on an External Channel or **1 Black Vein Strain** on an Internal Channel. If the duration ends without a hit, you take **Ruin self-damage equal to your Proficiency Bonus**.
 
 ### Black Trace
 **Action** | **Range:** 30 ft | **Cost:** 0 CP
@@ -57,10 +57,10 @@ Fire a thin black fault-line at one visible creature or object (ranged **Cultiva
 - **Splintering Trace *(Trace)*:** *Black Trace* adds **`+1d10` Ruin** (`+2d10` CL 11) against objects, armor, shields, Barriers, and Constructs (and lets you *Overdraw* a second time that turn for 2 Strain).
 - **Bitter Release *(Overdraw)*:** Add **`+PB`** to Overdraw bonus damage (**`+2 × PB`** against Bloodied, Restrained, Stunned, or Reaction-less targets).
 - **Wound That Refuses *(Execution)*:** Targets damaged by *Ruin Channel* or *Black Trace* **cannot regain HP** until the start of your next turn (extends through end of next turn on consecutive hits).
-- **Ruin Sheath Method *(Channel)*:** *Ruin Channel* lasts through the **end of your next turn**; if unused, pay 1 Crack or 1 Strain instead of self-damage.
+- **Ruin Sheath Method *(Channel)*:** *Ruin Channel* lasts through the **end of your next turn**; if unused when it expires, pay 1 Crack or 1 Strain instead of taking its unspent **Ruin self-damage (`PB`)**.
 - **Crack the Guard *(Crack)*:** Str/Con save on *Ruin Channel* hit or target loses Shield AC against you until next turn and its non-artifact shield/parry weapon gains **1 Crack**.
 - **Ruin Needle *(Channel)*:** Channel Way of Unmaking through thrown needles/darts—on hit, choose: **no Reactions**, **no CP recovery**, or **Disadvantage maintaining a stance/form** until your next turn.
-- **Last Inch Control *(Black Vein, 1/turn)*:** Con save vs your own Save DC when gaining Black Vein Strain—on success, take **`PB` self-damage** instead of gaining Strain.
+- **Last Inch Control *(Black Vein, 1/turn)*:** Con save vs your own Save DC when gaining Black Vein Strain—on success, take **`PB` Ruin self-damage** instead of gaining Strain.
 
 ---
 

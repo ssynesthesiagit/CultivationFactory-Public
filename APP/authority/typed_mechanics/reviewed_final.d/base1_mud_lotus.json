@@ -56,7 +56,7 @@
      }
     ]
    ],
-   "use_limit": "text:only if refined expression is unlocked; modifies one numeric value once per spend.",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -120,7 +120,7 @@
      }
     ]
    ],
-   "use_limit": "text:costs 1 lotus dew; cannot erase major injuries/deviations.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,

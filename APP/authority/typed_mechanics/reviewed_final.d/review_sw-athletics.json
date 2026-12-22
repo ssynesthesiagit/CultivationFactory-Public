@@ -293,57 +293,67 @@
     "precondition": "",
     "effects": [
      {
-      "type": "save",
-      "applies_to": "target",
-      "ability": "str",
-      "on_fail": [
+      "type": "if_size_larger",
+      "than": 0,
+      "effects": [
        {
-        "type": "speed",
+        "type": "save",
         "applies_to": "target",
-        "flat": -20,
-        "duration": "until_start_of_next_turn",
+        "ability": "str",
+        "on_fail": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -20,
+          "duration": "until_start_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "duration": "until_start_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
+         }
+        ],
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
        }
-      ],
-      "on_success": [
-       {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": -10,
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
-       }
-      ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113",
-      "disadvantage_if_condition": "mounted"
+      ]
      }
     ]
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "if_size_larger",
+     "than": 0,
+     "effects": [
       {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -20,
-       "duration": "until_start_of_next_turn",
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -20,
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
+        }
+       ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
       }
-     ],
-     "on_success": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -10,
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113",
-     "disadvantage_if_condition": "mounted"
+     ]
     }
    ],
    "activation": {
@@ -358,7 +368,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard#hook_the_giant_s_knee": {
    "text_sha256": "74f03ba19264b5ca1f1e3c30161d62fc81cd1fbe37c6fb0114b85003dd9b4daf",
@@ -366,38 +377,9 @@
     "cost": [
      [
       {
+       "resource": "cp",
        "amount": 2,
-       "amount_formula": null,
-       "resource": "cp"
-      }
-     ],
-     [
-      {
-       "amount": 2,
-       "amount_formula": null,
-       "resource": "stamina"
-      }
-     ],
-     [
-      {
-       "amount": 1,
-       "resource": "martial_focus"
-      },
-      {
-       "amount": 1,
-       "amount_formula": null,
-       "resource": "cp"
-      }
-     ],
-     [
-      {
-       "amount": 1,
-       "resource": "martial_focus"
-      },
-      {
-       "amount": 1,
-       "amount_formula": null,
-       "resource": "stamina"
+       "amount_formula": null
       }
      ]
     ],
@@ -415,15 +397,9 @@
          },
          {
           "applies_to": "target",
-          "choice_prompt": "A failed save halves that mode’s Speed; a successful save reduces it by 10 feet. This lasts until the end of the target’s next turn. This is part of the paid attack; no extra cost.",
           "duration": "until_end_of_next_turn",
           "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146",
           "halved": true,
-          "movement_mode": "choose",
-          "pre_save_choice": {
-           "chooser": "actor",
-           "key": "movement_mode"
-          },
           "type": "speed"
          }
         ],
@@ -439,7 +415,7 @@
     "extra_cp": 2,
     "group": "",
     "limit": "none",
-    "martial_focus": true,
+    "martial_focus": false,
     "optional": true,
     "precondition": "you hit a creature larger than you with Hewing Strike",
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -466,12 +442,6 @@
         },
         {
          "type": "speed",
-         "movement_mode": "choose",
-         "pre_save_choice": {
-          "key": "movement_mode",
-          "chooser": "actor"
-         },
-         "choice_prompt": "A failed save halves that mode’s Speed; a successful save reduces it by 10 feet. This lasts until the end of the target’s next turn. This is part of the paid attack; no extra cost.",
          "applies_to": "target",
          "halved": true,
          "duration": "until_end_of_next_turn",
@@ -523,26 +493,20 @@
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:69"
      },
      {
-      "type": "if_on_difficult_ground",
-      "effects": [
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
        {
-        "type": "save",
+        "type": "condition",
         "applies_to": "target",
-        "ability": "dex",
-        "dc": "technique_save_dc",
-        "on_fail": [
-         {
-          "type": "condition",
-          "applies_to": "target",
-          "condition": "prone",
-          "duration": "instant",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:69"
-         }
-        ],
-        "on_success": [],
+        "condition": "prone",
+        "duration": "instant",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:69"
        }
       ],
+      "on_success": [],
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:69"
      }
     ]
@@ -556,26 +520,20 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:69"
     },
     {
-     "type": "if_on_difficult_ground",
-     "effects": [
+     "type": "save",
+     "applies_to": "target",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
       {
-       "type": "save",
+       "type": "condition",
        "applies_to": "target",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "condition",
-         "applies_to": "target",
-         "condition": "prone",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:69"
-        }
-       ],
-       "on_success": [],
+       "condition": "prone",
+       "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:69"
       }
      ],
+     "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:69"
     }
    ],
@@ -666,12 +624,6 @@
     ],
     [
      {
-      "resource": "stamina",
-      "amount": 3
-     }
-    ],
-    [
-     {
       "resource": "martial_focus",
       "amount": 1
      },
@@ -713,72 +665,23 @@
        "type": "extra_damage"
       },
       {
-       "ability": "con_OR_wis",
-       "dc": "technique_save_dc",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:168",
-       "on_fail": [
-        {
-         "applies_to": "target",
-         "duration": "until_end_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:168",
-         "type": "healing_reduction",
-         "amount": "none"
-        },
-        {
-         "applies_to": "target",
-         "duration": "until_end_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:168",
-         "type": "deny_temp_hp"
-        },
-        {
-         "applies_to": "target",
-         "duration": "until_end_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:168",
-         "type": "deny_invisible"
-        },
-        {
-         "applies_to": "target",
-         "duration": "until_end_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:168",
-         "type": "deny_teleport"
-        }
-       ],
-       "on_success": [
-        {
-         "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:168",
-         "type": "healing_reduction",
-         "amount": "none"
-        }
-       ],
-       "type": "save"
+       "type": "ongoing",
+       "condition": "headsman_s_mandate",
+       "applies_to": "target",
+       "duration": "one_minute",
+       "rule": {
+        "healing_denied": true
+       },
+       "repeat_save": {
+        "ability": "CON",
+        "timing": "END_OF_TURN"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:168"
       }
      ],
      "on_miss": [],
      "origin": "model_v2",
      "type": "attack"
-    },
-    {
-     "effects": [
-      {
-       "effects": [
-        {
-         "ability": "wis",
-         "dc": "technique_save_dc",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:168",
-         "on_fail": [],
-         "type": "save"
-        }
-       ],
-       "from": "self",
-       "radius_ft": 30,
-       "sight": true,
-       "type": "hostiles_within"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:168",
-     "type": "if_dropped_by_attack"
     }
    ],
    "activation": {
@@ -799,7 +702,8 @@
     "family": "axe",
     "kind": "melee",
     "special_attack": true
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.axes.headsman_s_red_line_execution_authority_cl_5_prereq_headsman_s_calm": {
    "text_sha256": "27da2e2728654a70cf4bfceb5057075a908e7508b189ea5ad05202b3e7827d5e",
@@ -832,7 +736,6 @@
       "effects": [
        {
         "ability": "wis",
-        "advantage_if_immune": "frightened",
         "applies_to": "target",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:118",
         "on_fail": [
@@ -844,15 +747,7 @@
           "type": "movement_bar"
          }
         ],
-        "on_success": [
-         {
-          "applies_to": "target",
-          "avoid": "ally",
-          "duration": "until_start_of_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:118",
-          "type": "attack_bar"
-         }
-        ],
+        "on_success": [],
         "type": "save"
        }
       ],
@@ -882,17 +777,8 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
-     "on_success": [
-      {
-       "type": "attack_bar",
-       "applies_to": "target",
-       "avoid": "ally",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:118"
-      }
-     ],
+     "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:118",
-     "advantage_if_immune": "frightened",
      "on_fail": [
       {
        "type": "movement_bar",
@@ -987,12 +873,6 @@
     [
      {
       "resource": "cp",
-      "amount": 2
-     }
-    ],
-    [
-     {
-      "resource": "stamina",
       "amount": 2
      }
     ],
@@ -1363,29 +1243,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:181"
       }
      ],
-     "on_miss": [
-      {
-       "type": "if_missed_by",
-       "max": 5,
-       "effects": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "pb",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:181",
-         "origin": "model_v2"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:181"
-      }
-     ],
+     "on_miss": [],
      "origin": "model_v2"
     }
    ],
@@ -1405,13 +1263,6 @@
       "amount": 3,
       "amount_formula": null,
       "resource": "cp"
-     }
-    ],
-    [
-     {
-      "amount": 3,
-      "amount_formula": null,
-      "resource": "stamina"
      }
     ]
    ],
@@ -1435,13 +1286,6 @@
        "amount": 1,
        "amount_formula": null,
        "resource": "cp"
-      }
-     ],
-     [
-      {
-       "amount": 1,
-       "amount_formula": null,
-       "resource": "stamina"
       }
      ],
      [
@@ -1644,7 +1488,7 @@
     },
     {
      "roll_target": {
-      "kind": "incoming_attack",
+      "kind": "attack",
       "preview": {
        "kind": "attack",
        "group": "attack"
@@ -1658,8 +1502,8 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "next attack roll it makes against you",
-     "duration": "until_end_of_turn",
+     "on": "its next attack roll",
+     "duration": "until_start_of_your_next_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:76",
      "origin": "model_v2"
     }
@@ -1709,7 +1553,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.axes.forest_of_falling_standards_authority_split_cl_15_prereq_sever_the_standard": {
    "text_sha256": "fc8b021c07405b0c70c35c232f3f6a0956e46f505645d1b84b8f538750d0bd01",

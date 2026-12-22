@@ -11,7 +11,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
     "line": 58,
     "end_line": 58,
-    "file_sha256": "ce0375f56a22e39f14c5f43e1ddd20a3d5f1727b437d2ca6a82f72275c22da28",
+    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb",
     "text_sha256": "095add193fad18285f1b4a96ccb498c075620a8b71da4d5ba70808899cb2c1dd"
    },
    "activation": {
@@ -96,7 +96,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
     "line": 113,
     "end_line": 113,
-    "file_sha256": "ce0375f56a22e39f14c5f43e1ddd20a3d5f1727b437d2ca6a82f72275c22da28",
+    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb",
     "text_sha256": "dc9d67509474895956db13dcbd018dd029aa5e099b467be1ebff2bf91845ce96"
    },
    "activation": {
@@ -140,22 +140,22 @@
      "type": "extra_damage"
     },
     {
-     "ability": "none",
+     "type": "disadvantage",
      "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:113",
-     "flat": 0,
-     "formula": "none",
-     "on": "death saving throws",
-     "origin": "model_v2",
      "roll_target": {
-      "first": false,
-      "kind": "death_save"
+      "kind": "save",
+      "next": false,
+      "against": [],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "all saving throws"
+      }
      },
-     "type": "disadvantage"
+     "on": "all saving throws",
+     "duration": "until_end_of_your_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:113",
+     "origin": "reviewed"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -179,7 +179,7 @@
     "effects": []
    },
    "text_sha256": "dc9d67509474895956db13dcbd018dd029aa5e099b467be1ebff2bf91845ce96",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.unmaking.last_inch_control_black_vein_1_turn": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -190,8 +190,8 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
     "line": 63,
-    "file_sha256": "ce0375f56a22e39f14c5f43e1ddd20a3d5f1727b437d2ca6a82f72275c22da28",
-    "text_sha256": "8c6b17f7ad1b9f34a5e1d2fe92b29ab35af07916c8761fbce51c103e5316af2d"
+    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb",
+    "text_sha256": "de77858ee6d5557c3ad9a89570b03d3aeca4a70b1bfbc6b6b19b719520bd2a42"
    },
    "activation": {
     "economy": "passive",
@@ -224,7 +224,7 @@
        "flat": 0,
        "formula": "pb",
        "damage_types": [
-        "ruin"
+        "force"
        ],
        "ability": "none",
        "condition": "none",
@@ -244,7 +244,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "8c6b17f7ad1b9f34a5e1d2fe92b29ab35af07916c8761fbce51c103e5316af2d",
+   "text_sha256": "de77858ee6d5557c3ad9a89570b03d3aeca4a70b1bfbc6b6b19b719520bd2a42",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#black_vein_step": {
@@ -256,7 +256,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
     "line": 80,
-    "file_sha256": "ce0375f56a22e39f14c5f43e1ddd20a3d5f1727b437d2ca6a82f72275c22da28",
+    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb",
     "text_sha256": "76ee3607464aa60b53ec0010f004ed69ab40774b3dc242f4073accb8996b63f1"
    },
    "activation": {
@@ -334,7 +334,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
     "line": 78,
-    "file_sha256": "ce0375f56a22e39f14c5f43e1ddd20a3d5f1727b437d2ca6a82f72275c22da28",
+    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb",
     "text_sha256": "050a8a020c8bc4f37fbfe1ebfe6f0e3e2ac77634ce008eabfb6acec049f9dbef"
    },
    "activation": {
@@ -450,20 +450,6 @@
       ],
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:78",
       "origin": "model_v2"
-     },
-     {
-      "type": "gain_resource",
-      "applies_to": "self",
-      "flat": 1,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:78",
-      "origin": "model_v2"
      }
     ]
    },
@@ -481,8 +467,8 @@
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
     "line": 60,
     "end_line": 60,
-    "file_sha256": "ce0375f56a22e39f14c5f43e1ddd20a3d5f1727b437d2ca6a82f72275c22da28",
-    "text_sha256": "44cd8e225fcfe43fc61b4f132154310fe89738fc32211d9db8f59f91c8e67290"
+    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb",
+    "text_sha256": "9fa93676978169036a16d1fa0e8803070ec0e7864990766d70744d31d151bb61"
    },
    "activation": {
     "economy": "passive",
@@ -501,22 +487,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:60",
-     "origin": "model"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -537,8 +508,8 @@
     "precondition": "",
     "effects": []
    },
-   "text_sha256": "44cd8e225fcfe43fc61b4f132154310fe89738fc32211d9db8f59f91c8e67290",
-   "automation_coverage": "FULL"
+   "text_sha256": "9fa93676978169036a16d1fa0e8803070ec0e7864990766d70744d31d151bb61",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.unmaking.weapon_pays_first_channel_1_turn": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -550,7 +521,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
     "line": 56,
     "end_line": 56,
-    "file_sha256": "ce0375f56a22e39f14c5f43e1ddd20a3d5f1727b437d2ca6a82f72275c22da28",
+    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb",
     "text_sha256": "4ce51382f8cd7a77664f35e3f42725a39fb67567a71403162c6ad26727e07f7b"
    },
    "activation": {
@@ -590,7 +561,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
     "line": 59,
-    "file_sha256": "ce0375f56a22e39f14c5f43e1ddd20a3d5f1727b437d2ca6a82f72275c22da28",
+    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb",
     "text_sha256": "f6ebd69e9a03445de5a7c7a15be032dfd839b59ca65c32e7cf2a1448480e0171"
    },
    "activation": {
@@ -712,13 +683,6 @@
           "abilities": [
            "INT"
           ],
-          "keep": [
-           [
-            "cp",
-            1
-           ]
-          ],
-          "keep_payer": "caster",
           "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:53"
          }
         ]
@@ -752,13 +716,6 @@
           "abilities": [
            "WIS"
           ],
-          "keep": [
-           [
-            "cp",
-            1
-           ]
-          ],
-          "keep_payer": "caster",
           "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:53"
          }
         ]
@@ -792,13 +749,6 @@
           "abilities": [
            "CHA"
           ],
-          "keep": [
-           [
-            "cp",
-            1
-           ]
-          ],
-          "keep_payer": "caster",
           "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:53"
          }
         ]
@@ -830,24 +780,17 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:53"
       },
       {
-       "type": "if_concentrating",
-       "effects": [
-        {
-         "roll_target": {
-          "kind": "concentration",
-          "next": true,
-          "preview": {
-           "kind": "save",
-           "group": "its next concentration saving throw"
-          }
-         },
-         "type": "disadvantage",
-         "applies_to": "target",
-         "on": "its next Concentration saving throw",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:53",
-         "duration": "until_start_of_your_next_turn"
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "concentration",
+        "next": false,
+        "preview": {
+         "kind": "save",
+         "group": "concentration saving throws"
         }
-       ]
+       },
+       "on": "Concentration saving throws"
       }
      ]
     }
@@ -1057,7 +1000,7 @@
          {
           "type": "save_proficiency",
           "applies_to": "target",
-          "already_proficient": 1,
+          "already_proficient": 2,
           "abilities": [
            "STR"
           ],
@@ -1072,7 +1015,7 @@
          {
           "type": "save_proficiency",
           "applies_to": "target",
-          "already_proficient": 1,
+          "already_proficient": 2,
           "abilities": [
            "DEX"
           ],
@@ -1087,7 +1030,7 @@
          {
           "type": "save_proficiency",
           "applies_to": "target",
-          "already_proficient": 1,
+          "already_proficient": 2,
           "abilities": [
            "CON"
           ],
@@ -1102,7 +1045,7 @@
          {
           "type": "save_proficiency",
           "applies_to": "target",
-          "already_proficient": 1,
+          "already_proficient": 2,
           "abilities": [
            "INT"
           ],
@@ -1117,7 +1060,7 @@
          {
           "type": "save_proficiency",
           "applies_to": "target",
-          "already_proficient": 1,
+          "already_proficient": 2,
           "abilities": [
            "WIS"
           ],
@@ -1132,7 +1075,7 @@
          {
           "type": "save_proficiency",
           "applies_to": "target",
-          "already_proficient": 1,
+          "already_proficient": 2,
           "abilities": [
            "CHA"
           ],
@@ -1142,7 +1085,7 @@
        }
       ]
      },
-     "summary": "Proficiency (your Proficiency Bonus) in one saving throw."
+     "summary": "Proficiency (your Proficiency Bonus) in one saving throw, or +2 if already proficient."
     },
     {
      "type": "mandate_option",
@@ -1333,192 +1276,6 @@
         ]
        }
       ]
-     },
-     "augment": "Augment 2 CP",
-     "cost": [
-      [
-       "cp",
-       2
-      ]
-     ],
-     "augment_choose": {
-      "prompt": "choose the saving throw",
-      "choices": [
-       {
-        "id": "STR",
-        "label": "Strength",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "save",
-           "next": false,
-           "against": [],
-           "abilities": [
-            "STR"
-           ],
-           "preview": {
-            "kind": "save",
-            "group": "strength saving throws"
-           },
-           "inside": {
-            "saves": [
-             "STR"
-            ]
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "Strength saving throws",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56"
-         }
-        ]
-       },
-       {
-        "id": "DEX",
-        "label": "Dexterity",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "save",
-           "next": false,
-           "against": [],
-           "abilities": [
-            "DEX"
-           ],
-           "preview": {
-            "kind": "save",
-            "group": "dexterity saving throws"
-           },
-           "inside": {
-            "saves": [
-             "DEX"
-            ]
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "Dexterity saving throws",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56"
-         }
-        ]
-       },
-       {
-        "id": "CON",
-        "label": "Constitution",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "save",
-           "next": false,
-           "against": [],
-           "abilities": [
-            "CON"
-           ],
-           "preview": {
-            "kind": "save",
-            "group": "constitution saving throws"
-           },
-           "inside": {
-            "saves": [
-             "CON"
-            ]
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "Constitution saving throws",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56"
-         }
-        ]
-       },
-       {
-        "id": "INT",
-        "label": "Intelligence",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "save",
-           "next": false,
-           "against": [],
-           "abilities": [
-            "INT"
-           ],
-           "preview": {
-            "kind": "save",
-            "group": "intelligence saving throws"
-           },
-           "inside": {
-            "saves": [
-             "INT"
-            ]
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "Intelligence saving throws",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56"
-         }
-        ]
-       },
-       {
-        "id": "WIS",
-        "label": "Wisdom",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "save",
-           "next": false,
-           "against": [],
-           "abilities": [
-            "WIS"
-           ],
-           "preview": {
-            "kind": "save",
-            "group": "wisdom saving throws"
-           },
-           "inside": {
-            "saves": [
-             "WIS"
-            ]
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "Wisdom saving throws",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56"
-         }
-        ]
-       },
-       {
-        "id": "CHA",
-        "label": "Charisma",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "save",
-           "next": false,
-           "against": [],
-           "abilities": [
-            "CHA"
-           ],
-           "preview": {
-            "kind": "save",
-            "group": "charisma saving throws"
-           },
-           "inside": {
-            "saves": [
-             "CHA"
-            ]
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "Charisma saving throws",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56"
-         }
-        ]
-       }
-      ]
      }
     }
    ],
@@ -1628,15 +1385,18 @@
       },
       {
        "type": "condition",
-       "condition": "no_disengage",
+       "condition": "no_dash",
        "applies_to": "target",
        "condition_data": {
         "rule": {
-         "no_disengage": true
+         "no_dash": true
         },
-        "label": "Cannot take the Disengage action (Slow)"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:52"
+        "label": "Cannot take the Dash action (Slow)"
+       }
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target"
       }
      ],
      "summary": "Its Speed is halved."
@@ -1706,171 +1466,20 @@
     },
     {
      "type": "mandate_option",
-     "side": "imbue",
-     "label": "Harden (creature)",
-     "effects": [],
-     "vessel": "creature",
-     "cost": [
-      [
-       "cp",
-       2
-      ]
-     ],
-     "choose": {
-      "prompt": "choose the damage type",
-      "choices": [
-       {
-        "id": "bludgeoning",
-        "label": "Bludgeoning",
-        "effects": [
-         {
-          "type": "resistance",
-          "applies_to": "target",
-          "damage_types": [
-           "bludgeoning"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:48"
-         }
-        ]
-       },
-       {
-        "id": "piercing",
-        "label": "Piercing",
-        "effects": [
-         {
-          "type": "resistance",
-          "applies_to": "target",
-          "damage_types": [
-           "piercing"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:48"
-         }
-        ]
-       },
-       {
-        "id": "slashing",
-        "label": "Slashing",
-        "effects": [
-         {
-          "type": "resistance",
-          "applies_to": "target",
-          "damage_types": [
-           "slashing"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:48"
-         }
-        ]
-       }
-      ]
-     },
-     "summary": "Augment 2 CP: Resistance to Bludgeoning, Piercing or Slashing damage."
-    },
-    {
-     "type": "mandate_option",
      "side": "fray",
-     "label": "Brittle (creature)",
-     "effects": [],
-     "cost": [
-      [
-       "cp",
-       2
-      ]
+     "label": "Brittle (construct or armor)",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ]
+      }
      ],
-     "choose": {
-      "prompt": "choose the damage type and effect",
-      "choices": [
-       {
-        "id": "lose_bludgeoning",
-        "label": "Loses Resistance to Bludgeoning",
-        "effects": [
-         {
-          "type": "suppress_resistance",
-          "applies_to": "target",
-          "damage_types": [
-           "bludgeoning"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:48"
-         }
-        ]
-       },
-       {
-        "id": "lose_piercing",
-        "label": "Loses Resistance to Piercing",
-        "effects": [
-         {
-          "type": "suppress_resistance",
-          "applies_to": "target",
-          "damage_types": [
-           "piercing"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:48"
-         }
-        ]
-       },
-       {
-        "id": "lose_slashing",
-        "label": "Loses Resistance to Slashing",
-        "effects": [
-         {
-          "type": "suppress_resistance",
-          "applies_to": "target",
-          "damage_types": [
-           "slashing"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:48"
-         }
-        ]
-       },
-       {
-        "id": "extra_bludgeoning",
-        "label": "+PB the next time it takes Bludgeoning damage",
-        "effects": [
-         {
-          "type": "next_damage_taken_bonus",
-          "applies_to": "target",
-          "formula": "pb",
-          "damage_types": [
-           "bludgeoning"
-          ],
-          "duration": "until_start_of_your_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:48"
-         }
-        ]
-       },
-       {
-        "id": "extra_piercing",
-        "label": "+PB the next time it takes Piercing damage",
-        "effects": [
-         {
-          "type": "next_damage_taken_bonus",
-          "applies_to": "target",
-          "formula": "pb",
-          "damage_types": [
-           "piercing"
-          ],
-          "duration": "until_start_of_your_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:48"
-         }
-        ]
-       },
-       {
-        "id": "extra_slashing",
-        "label": "+PB the next time it takes Slashing damage",
-        "effects": [
-         {
-          "type": "next_damage_taken_bonus",
-          "applies_to": "target",
-          "formula": "pb",
-          "damage_types": [
-           "slashing"
-          ],
-          "duration": "until_start_of_your_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:48"
-         }
-        ]
-       }
-      ]
-     }
+     "summary": "It loses its Resistance to Bludgeoning, Piercing and Slashing damage."
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -1926,35 +1535,23 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:51"
       },
       {
-       "type": "condition",
-       "condition": "no_dash",
-       "applies_to": "target",
-       "condition_data": {
-        "label": "Cannot take the Dash action (Burden)"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:51"
-      },
-      {
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [
-         "forced_movement",
-         "prone"
-        ],
-        "abilities": [],
-        "preview": {
-         "kind": "save",
-         "group": "saving throws against being knocked prone, shoved, dragged, or pulled"
-        }
-       },
        "type": "disadvantage",
        "applies_to": "target",
-       "on": "saving throws against being knocked Prone, shoved, dragged, or pulled",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:51"
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "Athletics",
+         "Acrobatics"
+        ],
+        "preview": {
+         "kind": "check",
+         "group": "athletics and acrobatics checks"
+        }
+       },
+       "on": "Athletics and Acrobatics checks"
       }
      ],
-     "summary": "Speed -10 feet, no Dash, Disadvantage against being knocked Prone or moved."
+     "summary": "Speed -10 feet and Disadvantage on Athletics and Acrobatics checks."
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -2177,39 +1774,6 @@
      ],
      "vessel": "armor",
      "summary": "+half your Proficiency Bonus to AC."
-    },
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Suppress Temper (weapon)",
-     "vessel": "weapon",
-     "effects": [
-      {
-       "type": "vessel_rule",
-       "suppress_magic": true,
-       "magic_channels": [
-        "attack",
-        "damage"
-       ]
-      }
-     ],
-     "summary": "Suppress the chosen weapon's magical bonuses to attack and damage until this Mandate ends."
-    },
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Suppress Temper (armor)",
-     "vessel": "armor",
-     "effects": [
-      {
-       "type": "vessel_rule",
-       "suppress_magic": true,
-       "magic_channels": [
-        "ac"
-       ]
-      }
-     ],
-     "summary": "Suppress the chosen armor or shield's magical AC bonus until this Mandate ends."
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -2220,7 +1784,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "8eea69e2183eeb1d6d8501d2eb3b0b4cc5a0d1d99ffdcc09da4061481ce4dc49",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.imbuement.guided_vessel_venom_retuning": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2314,16 +1878,11 @@
      "label": "Lagging Reflex",
      "effects": [
       {
-       "type": "condition",
-       "condition": "no_opportunity_attacks",
-       "applies_to": "target",
-       "condition_data": {
-        "label": "Cannot make Opportunity Attacks (Lagging Reflex)"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:55"
+       "type": "reaction_denied",
+       "applies_to": "target"
       }
      ],
-     "summary": "It cannot make Opportunity Attacks."
+     "summary": "It cannot take Reactions."
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -3252,14 +2811,7 @@
        ]
       }
      ],
-     "on_success": [
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:92"
-      }
-     ]
+     "on_success": []
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -3401,21 +2953,27 @@
      "on": "",
      "on_hit_bonus": null,
      "origin": "model_v2",
-     "type": "extra_damage"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:80",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "origin": "model_v2",
-     "type": "healing"
+     "type": "extra_damage",
+     "dice_by_cl": [
+      [
+       5,
+       9,
+       3,
+       6
+      ],
+      [
+       10,
+       14,
+       4,
+       6
+      ],
+      [
+       15,
+       20,
+       5,
+       6
+      ]
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -3425,7 +2983,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "275bb1843c6f4ec97b23454ba1c2f08a1ffecd85739b2d9aca418366f69a3b6b",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3475,7 +3033,8 @@
        "mark": "Blood Thread",
        "applies_to": "target",
        "duration": {
-        "kind": "until_removed"
+        "kind": "hours",
+        "amount": 1
        },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:66",
        "origin": "structure"

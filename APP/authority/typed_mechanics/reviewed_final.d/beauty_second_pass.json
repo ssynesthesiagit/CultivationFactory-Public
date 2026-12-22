@@ -97,7 +97,15 @@
     }
    ],
    "modifier": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,

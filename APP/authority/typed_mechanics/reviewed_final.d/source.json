@@ -126,7 +126,8 @@
      "applies_to": "self",
      "condition": "none",
      "damage_types": [
-      "radiant"
+      "radiant",
+      "bludgeoning"
      ],
      "deferred": true,
      "dice": {
@@ -175,7 +176,7 @@
    },
    "target": null,
    "text_sha256": "13e5186dcccac19a6e1ab2ba541fc393eaf5fd8a05ed35dba0984eb41b0c2da1",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#earth_line_snare": {
    "effects": [
@@ -368,36 +369,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#mine_shelter_reflex": {
-   "effects": [
-    {
-     "type": "resistance",
-     "applies_to": "self",
-     "damage_types": [
-      "acid",
-      "bludgeoning",
-      "cold",
-      "fire",
-      "force",
-      "lightning",
-      "necrotic",
-      "piercing",
-      "poison",
-      "psychic",
-      "radiant",
-      "slashing",
-      "thunder",
-      "untyped"
-     ],
-     "flat": 0,
-     "formula": "none",
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "this_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:89"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -423,7 +395,7 @@
    },
    "target": null,
    "text_sha256": "9921981b1ae1646dd1d185dbb6ec67b9f106d6f27d9b7c464f1b575b51523bd2",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.source.quarry_walker": {
    "effects": [],
@@ -524,11 +496,6 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:83",
      "type": "source_circuit"
-    },
-    {
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:83",
-     "type": "ends_if_incapacitated"
     }
    ],
    "options": null,
@@ -555,24 +522,11 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "b0075d95175daf305d033e47e542169a9d26bd9234e8c43b14c08d915c6c91a3"
+   "text_sha256": "b0075d95175daf305d033e47e542169a9d26bd9234e8c43b14c08d915c6c91a3",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#source_skin": {
-   "effects": [
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:74"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -591,7 +545,7 @@
    },
    "target": null,
    "text_sha256": "3a19ba7d6abb7639e12d7823b8b67308fefd60390a8d20148bc8c3516c7a5c86",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.source.stone_bone_source_scripture": {
    "effects": [],
@@ -651,36 +605,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.source.old_mine_shelter_scripture": {
-   "effects": [
-    {
-     "type": "resistance",
-     "applies_to": "target",
-     "damage_types": [
-      "acid",
-      "bludgeoning",
-      "cold",
-      "fire",
-      "force",
-      "lightning",
-      "necrotic",
-      "piercing",
-      "poison",
-      "psychic",
-      "radiant",
-      "slashing",
-      "thunder",
-      "untyped"
-     ],
-     "flat": 0,
-     "formula": "none",
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "this_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:113"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -705,7 +630,7 @@
     "text": "One adjacent ally touching the same stone"
    },
    "text_sha256": "bbde2b581c03b893e47763fd2d99045d98efef24721a30f5ee0aedee2fea0d39",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

@@ -17,20 +17,6 @@
      "on": "",
      "origin": "model_v2",
      "type": "movement"
-    },
-    {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:82",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "reaction_denied"
     }
    ],
    "activation": {
@@ -46,51 +32,23 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.puppetry.sleeve_pulling_rebuke_tension_reaction": {
    "text_sha256": "87f76413a37f76a056ca1e0af90b039917de4a7df1d1c2ddeea8efd1fd37eddc",
    "effects": [
     {
+     "type": "spend_mark",
+     "mark": "Tension Mark",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:61"
+    },
+    {
      "ability": "dex",
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:61",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "reaction_denied"
-      }
-     ],
-     "on_success": [
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:61",
-       "flat": 0,
-       "formula": "none",
-       "on": "the attack roll",
-       "origin": "model_v2",
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "group": "attack",
-         "kind": "attack"
-        }
-       },
-       "type": "disadvantage"
+       "type": "negate_attack"
       }
      ],
      "origin": "model_v2",
@@ -98,11 +56,20 @@
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "reaction",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "A creature with your Tension Mark makes an Opportunity Attack."
+    "source": "printed_action_type",
+    "trigger": "A creature with your Tension Mark makes an Opportunity Attack.",
+    "trigger_events": [
+     {
+      "kind": "ally_attacked",
+      "any_subject": true,
+      "includes_self": true,
+      "opportunity_only": true,
+      "requires_mark": "Tension Mark"
+     }
+    ]
    },
    "cost": [],
    "duration": {
@@ -110,7 +77,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

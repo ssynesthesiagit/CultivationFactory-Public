@@ -437,7 +437,7 @@
     {
      "type": "object_damage_bonus",
      "applies_to": "object",
-     "count": 1,
+     "count": 2,
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:75"
     }
    ],
@@ -1030,7 +1030,15 @@
     "source": "model_v2",
     "trigger": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
    "automation_coverage": "FULL"
   },
   "tianxia.talent.destruction.persistent_blast_shapes#ruin_binding_tether": {
@@ -1099,7 +1107,15 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:85"
     }
    ],
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
    "duration": {
     "amount": 1,
     "concentration": true,

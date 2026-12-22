@@ -19,20 +19,6 @@
      "origin": "model"
     },
     {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5963",
-     "origin": "model"
-    },
-    {
      "type": "zone",
      "follows_owner": true,
      "profile": {
@@ -159,32 +145,12 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.shugenja.feature.avatar_of_the_element": {
    "text_sha256": "2001939f511c24362a75632811e2e06c2025317e0720f5790e516fb4bdcfd1e8",
    "effects": [
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "dice": {
-      "count": 6,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:550",
-     "origin": "model"
-    },
     {
      "type": "zone",
      "profile": {
@@ -255,7 +221,8 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

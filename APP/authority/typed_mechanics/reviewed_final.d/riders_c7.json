@@ -447,19 +447,6 @@
    },
    "effects": [
     {
-     "type": "hold_at_1hp",
-     "applies_to": "self",
-     "keep": 1,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:936"
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "cl_x5",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:936"
-    },
-    {
      "type": "bone_cocoon",
      "dice": {
       "count": 6,
@@ -477,7 +464,7 @@
    "subpath_id": "tianxia.subpath.body.bone_monarch",
    "structure_source": "model_v2",
    "text_sha256": "9a290ec37825238d16b0bda06729ce4de3ed754edb7cc2d682397eda691e56da",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.bone_monarch.feature.unbroken_bones": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -658,10 +645,38 @@
      "no_opportunity_attacks": true
     },
     {
-     "type": "condition",
-     "condition": "prone",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:390",
-     "origin": "parser"
+     "type": "choose_effects",
+     "name": "Empty Cup",
+     "count": 1,
+     "result": "is evaded",
+     "options": [
+      {
+       "label": "Keep your stance",
+       "effects": []
+      },
+      {
+       "label": "Fall Prone",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "self",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:390"
+        }
+       ]
+      },
+      {
+       "label": "Stand from Prone",
+       "effects": [
+        {
+         "type": "stand_up",
+         "applies_to": "self",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:390"
+        }
+       ]
+      }
+     ],
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:390"
     }
    ],
    "provenance": {
@@ -670,7 +685,7 @@
    "subpath_id": "tianxia.subpath.body.drunken_fist",
    "structure_source": "model_v2",
    "text_sha256": "44248daba44261a53aaa29645fb21d68e4b7775707ce6531284ab81a4cfb7d3a",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.drunken_fist.feature.falling_fist": {
    "after": "condition_applied",
@@ -1232,7 +1247,6 @@
      "name": "inner_cosmos_furnace",
      "label": "Inner Cosmos Furnace",
      "duration": "one_minute",
-     "ends_if_incapacitated": true,
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2692"
     }
    ],
@@ -2568,13 +2582,6 @@
         "ability": "STR",
         "when": "end"
        },
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2620"
-      },
-      {
-       "type": "condition",
-       "condition": "prison_tether",
-       "applies_to": "target",
-       "duration": "one_minute",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2620"
       }
      ],
@@ -4655,7 +4662,7 @@
            "type": "ongoing",
            "condition": "burning",
            "applies_to": "target",
-           "duration": "one_minute",
+           "duration": "instant",
            "repeat_save": {
             "ability": "CON",
             "when": "end"
@@ -4695,7 +4702,8 @@
              "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1632"
             }
            ],
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1632"
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1632",
+           "expires_on": "UNTIL_REMOVED"
           }
          ],
          "on_success": [
@@ -5895,15 +5903,11 @@
           {
            "roll_target": {
             "kind": "concentration",
-            "next": true,
-            "preview": {
-             "kind": "save",
-             "group": "its next concentration saving throw"
-            }
+            "next": false
            },
            "type": "disadvantage",
            "applies_to": "target",
-           "on": "its next Concentration saving throw",
+           "on": "Concentration saving throws",
            "duration": "until_end_of_your_next_turn",
            "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1415"
           }
@@ -6406,25 +6410,14 @@
         {
          "applies_to": "target",
          "duration": "until_end_of_your_next_turn",
-         "on": "its next Strength or Dexterity saving throw",
+         "on": "its next saving throw against being Grappled or Joint Lock",
          "roll_target": {
-          "abilities": [
-           "STR",
-           "DEX"
-          ],
-          "against": [],
-          "inside": {
-           "saves": [
-            "STR",
-            "DEX"
-           ]
-          },
           "kind": "save",
           "next": true,
-          "preview": {
-           "group": "its next strength or dexterity saving throw",
-           "kind": "save"
-          }
+          "against": [
+           "grappled"
+          ],
+          "abilities": []
          },
          "type": "disadvantage"
         }
@@ -7909,7 +7902,7 @@
          "type": "forced_movement",
          "applies_to": "target",
          "distance_ft": 20,
-         "direction": "away",
+         "direction": "perpendicular",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1841"
         },
         {
@@ -8729,30 +8722,6 @@
     "concentration": false
    },
    "effects": [
-    {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "reaction_denied",
-       "applies_to": "attacker",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "special",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1080",
-       "origin": "model_v2"
-      }
-     ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1080",
-     "origin": "structure"
-    },
     {
      "roll_target": null,
      "type": "advantage",
@@ -11526,8 +11495,7 @@
      "name": "world_bearing_elephant_king",
      "label": "World-Bearing Elephant King",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3346",
-     "ends_if_unconscious": true
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3346"
     },
     {
      "type": "size_change",
@@ -11588,7 +11556,7 @@
      ],
      "deferred": true,
      "duration": "one_minute",
-     "on": "unarmed strike",
+     "on": "a hit",
      "on_hit_bonus": {
       "attach_to_attack": true,
       "bound": false,

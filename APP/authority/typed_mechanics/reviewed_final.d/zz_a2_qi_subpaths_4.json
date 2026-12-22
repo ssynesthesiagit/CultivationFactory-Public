@@ -395,16 +395,100 @@
        "dc": "technique_save_dc",
        "on_fail": [
         {
-         "type": "qi_character_displacement",
-         "applies_to": "target",
-         "distance_ft": 10
+         "type": "choose_effects",
+         "name": "Character of Push",
+         "result": "is moved by the Character of Push",
+         "count": 1,
+         "options": [
+          {
+           "label": "Push",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "direction": "away",
+             "distance_ft": 10,
+             "distance_by_cl": [
+              [
+               1,
+               10,
+               10
+              ],
+              [
+               11,
+               16,
+               15
+              ],
+              [
+               17,
+               20,
+               20
+              ]
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Pull",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "direction": "toward",
+             "distance_ft": 10,
+             "distance_by_cl": [
+              [
+               1,
+               10,
+               10
+              ],
+              [
+               11,
+               16,
+               15
+              ],
+              [
+               17,
+               20,
+               20
+              ]
+             ]
+            }
+           ]
+          }
+         ]
         }
        ],
        "on_success": [
         {
-         "type": "qi_character_displacement",
-         "applies_to": "target",
-         "distance_ft": 5
+         "type": "choose_effects",
+         "name": "Character of Push",
+         "result": "is moved by the Character of Push",
+         "count": 1,
+         "options": [
+          {
+           "label": "Push",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "direction": "away",
+             "distance_ft": 5
+            }
+           ]
+          },
+          {
+           "label": "Pull",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "direction": "toward",
+             "distance_ft": 5
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -510,7 +594,7 @@
      }
     ]
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

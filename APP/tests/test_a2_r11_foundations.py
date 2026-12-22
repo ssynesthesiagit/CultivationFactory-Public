@@ -237,7 +237,7 @@ def test_momentum_guard_reduces_triggering_damage(tmp_path):
 
 def test_storm_marrow_guard_moves_after_the_guard(tmp_path):
     """Storm-Marrow Guard: after Momentum Guard reduces the triggering damage,
-    move 5 feet (10 for thunder damage) without provoking opportunity attacks."""
+    move 5 feet (10 for thunder damage) without provoking the damaging creature."""
     for damage_type, expected in (('FIRE', 5), ('THUNDER', 10)):
         combat, table, mid = _fight(tmp_path / damage_type.lower(), DRAGON, 'Dragon-Wind Momentum', stage='Refined',
                                      held=1, foe_actions=[_strike('Foe Strike', FOE, damage=20,
@@ -250,10 +250,10 @@ def test_storm_marrow_guard_moves_after_the_guard(tmp_path):
         owner = engine.state.actors[OWNER]
         assert owner.movement_remaining_ft == base + expected, (damage_type, owner.movement_remaining_ft)
         # The storm-marrow move is an ordinary movement grant the
-        # owner spends like any other, and it provokes no
-        # opportunity attacks from the damaging creature.
-        assert owner.turn_flags.get('oa_free_ft') == expected, \
-            (damage_type, owner.turn_flags.get('oa_free_ft'))
+        # owner spends like any other; only the damaging creature
+        # gets no opportunity attack from it.
+        assert not owner.turn_flags.get('oa_free_ft'), damage_type
+        assert owner.turn_flags.get('spark_step_ignore_oa_from') == FOE, damage_type
 
 
 # ==================================================================== Dream-Mirror

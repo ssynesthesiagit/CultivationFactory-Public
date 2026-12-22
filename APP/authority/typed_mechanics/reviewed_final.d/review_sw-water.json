@@ -169,7 +169,7 @@
            "type": "condition",
            "applies_to": "target",
            "condition": "restrained",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "duration": "concentration"
           },
           {
            "type": "damage",
@@ -327,14 +327,18 @@
      "duration": "instant"
     },
     {
-     "type": "remove_condition",
-     "applies_to": "ally",
-     "condition": "poisoned"
-    },
-    {
-     "type": "remove_condition",
-     "applies_to": "ally",
-     "condition": "blinded"
+     "type": "choose_effects",
+     "name": "Restorative Waters",
+     "count": 1,
+     "result": "is washed clean",
+     "options_from": {
+      "conditions": [
+       "poisoned",
+       "blinded",
+       "burning"
+      ],
+      "select": "any"
+     }
     }
    ],
    "activation": {
@@ -360,66 +364,41 @@
    "range": {
     "kind": "feet",
     "feet": 30
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.water.core_oceanic_arts#ten_thousand_returning_streams": {
    "text_sha256": "da9531bde548f0880bb7bec0345515531ef64260a38cf0575cbfc51515b4a27a",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Return the Flow"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "If at least two chosen effects end",
-    "effects": [
-     {
-      "type": "healing",
-      "applies_to": "ally",
-      "flat": 0,
-      "formula": "key_ability_modifier",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:87",
-      "origin": "model_v2",
-      "dice": {
-       "count": 0,
-       "sides": 0,
-       "bonus_formula": "pb"
-      }
-     }
-    ]
-   },
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 15,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:87",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "movement"
+     "type": "extra_targets",
+     "count": "pb",
+     "who": "ally",
+     "range_ft": 60,
+     "automatic_recipients": "allies",
+     "choice_name": "Ten Thousand Returning Streams",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "duration": "instant"
+      },
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 15,
+       "duration": "instant"
+      }
+     ]
     }
    ],
    "activation": {
-    "economy": "passive",
-    "modifies": "Return the Flow",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you use Return the Flow inside your Court of the Endless Tide"
+    "economy": "action"
    },
    "cost": [],
    "duration": {
@@ -427,74 +406,59 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   }
   },
   "tianxia.talent.water.sovereign_oceanic_cataclysms#flood_the_battlefield": {
    "effects": [
     {
-     "type": "rider_targets",
-     "area_only": true,
-     "hostile_only": true,
-     "count": "pb",
-     "effects": [
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "distance_ft": 60,
+     "duration": "concentration",
+     "triggers": [
       {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 20,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:104",
-         "origin": "model_v2"
-        },
-        {
-         "type": "mark",
-         "mark": "Drowning Pressure",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:104",
-         "origin": "reviewed"
-        }
+       "on": [
+        "enter",
+        "start"
        ],
-       "on_success": [
+       "who": "hostile",
+       "effects": [
         {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 10,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:104",
-         "origin": "model_v2"
-        },
-        {
-         "type": "mark",
-         "mark": "Soaked",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:104",
-         "origin": "reviewed"
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 6,
+            "sides": 8
+           },
+           "damage_types": [
+            "bludgeoning"
+           ],
+           "duration": "instant"
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 20,
+           "duration": "instant"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn"
+          }
+         ]
         }
-       ],
-       "origin": "model_v2",
-       "applies_to": "enemies_in_area"
+       ]
       }
      ]
     }
@@ -505,13 +469,13 @@
     "requirement": null,
     "source": "model_v2"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
    "area": {
-    "shape": "emanation",
-    "size_ft": 60,
-    "centered_on_self": true,
-    "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:104",
-    "source": "text"
+    "shape": "sphere",
+    "size_ft": 60
    },
    "cost": [
     [
@@ -524,8 +488,9 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "until_start_of_next_turn",
-    "concentration": false
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
    },
    "target": null,
    "text_sha256": "30f781afb1c6825f7d8ea3ce522d2572d142620836ded6cafb972c6f19feff90",
@@ -607,33 +572,10 @@
   "tianxia.talent.water.ocean_sovereign_incarnation_tidal_architect_apex": {
    "effects": [
     {
-     "type": "forced_movement",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:95",
-     "origin": "model",
-     "deferred": true
-    },
-    {
      "type": "state",
      "name": "ocean_sovereign_incarnation",
      "duration": "one_minute",
      "cast_only": true,
-     "free_use": [
-      {
-       "of": [
-        "Return the Flow"
-       ],
-       "once": "turn"
-      }
-     ],
      "range_for": {
       "WATER_BASE_WATER_LASH": 300
      }
@@ -681,7 +623,8 @@
    },
    "target": null,
    "text_sha256": "ea1d3a80344655c58d778a1e9198b7a264abd45378a8c93f35c3fd58218ba145",
-   "name": "Ocean-Sovereign Incarnation *(Tidal Architect Apex — Wave-Surf)*"
+   "name": "Ocean-Sovereign Incarnation *(Tidal Architect Apex — Wave-Surf)*",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_WATER_WHEN_THE_SEA_FORGETS_THE_SHORE": {
    "text_sha256": "ea5f6b6ecb961d100dd466bd8427103ecb64e0d01ef6b3712cc88a03a9189bd7",
@@ -1016,21 +959,9 @@
      "type": "save",
      "ability": "dex",
      "dc": "technique_save_dc",
+     "on_success": [],
+     "origin": "model_v2",
      "on_fail": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -15,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:56",
-       "origin": "model_v2"
-      },
       {
        "type": "mark",
        "mark": "Wax Seal",
@@ -1040,9 +971,7 @@
        },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:56"
       }
-     ],
-     "on_success": [],
-     "origin": "model_v2"
+     ]
     }
    ],
    "activation": {
@@ -1051,7 +980,70 @@
     "requirement": null,
     "source": "model_v2",
     "trigger": null
-   }
+   },
+   "options": [
+    {
+     "label": "Clinging Seal",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_success": [],
+       "origin": "model_v2",
+       "on_fail": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -15,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "one_minute",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:56",
+         "origin": "model_v2"
+        },
+        {
+         "type": "mark",
+         "mark": "Wax Seal",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:56"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Witness Seal",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_success": [],
+       "origin": "model_v2",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Wax Seal",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:56"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wax.wax_cage_mold_talent": {
    "text_sha256": "18e024b4320877ab5a9af9f37424ec2ea411aa16f2e1ccab4116ad2a715fa970",
@@ -1446,7 +1438,10 @@
     {
      "type": "state",
      "name": "thousand_faced_wax_sovereign",
-     "duration": "one_hour",
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
+     },
      "label": "Thousand-Faced Wax Sovereign: one wax false-face breaks when a creature hits you",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:224",
      "origin": "auto-wax"
@@ -1459,7 +1454,8 @@
     "source": "model_v2",
     "trigger": null
    },
-   "name": "Thousand-Faced Wax Sovereign *(Effigy & Sealing Apex — Grounded Architect)*"
+   "name": "Thousand-Faced Wax Sovereign *(Effigy & Sealing Apex — Grounded Architect)*",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wax.sovereign_seal_of_the_chosen_shape_seal_talent": {
    "text_sha256": "1a4dd655848949390f59c07a4fc8b3e9282dff39564d0eadd02f9de51006710e",
@@ -1529,19 +1525,17 @@
        "on": "",
        "on_fail": [
         {
-         "ability": "none",
-         "applies_to": "creatures_in_area",
-         "condition": "none",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "concentration",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:237",
-         "flat": 0,
-         "formula": "none",
-         "on": "checks to notice that something is being hidden",
-         "origin": "model_options",
-         "roll_target": null,
-         "type": "advantage"
+         "roll_target": {
+          "kind": "incoming_attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "attacks against the target",
+         "duration": "concentration"
         }
        ],
        "on_success": [],
@@ -1566,53 +1560,7 @@
      "label": "Shape of Truth"
     },
     {
-     "effects": [
-      {
-       "ability": "cha",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:237",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_fail": [
-        {
-         "ability": "none",
-         "applies_to": "self",
-         "condition": "none",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:237",
-         "flat": 0,
-         "formula": "pb",
-         "on": "",
-         "origin": "model_options",
-         "type": "spend_resource"
-        }
-       ],
-       "on_success": [],
-       "type": "save"
-      },
-      {
-       "ability": "cha",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:237",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_fail": [],
-       "on_success": [],
-       "type": "save"
-      }
-     ],
+     "effects": [],
      "label": "Shape of Preservation"
     }
    ],
@@ -1622,7 +1570,8 @@
     "requirement": null,
     "source": "model_v2",
     "trigger": null
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_WAX_SEAL_WOUND": {
    "activation": {
@@ -1748,12 +1697,14 @@
       "kind": "save",
       "next": false,
       "against": [
-       "forced_movement"
+       "forced_movement",
+       "grappled",
+       "prone"
       ],
       "abilities": [],
       "preview": {
        "kind": "save",
-       "group": "saving throws against being moved by wind, water, ordinary slippery terrain, or minor forced movement caused by unstable footing"
+       "group": "saving throws against forced movement, Grappled, and Prone"
       }
      },
      "type": "advantage",
@@ -1764,28 +1715,13 @@
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "saving throws against being moved by wind, water, ordinary slippery terrain, or minor forced movement caused by unstable footing",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:92",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": null,
-     "type": "disadvantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "checks requiring delicate touch",
+     "on": "saving throws against forced movement, Grappled, and Prone",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:92",
      "origin": "model_v2"
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_WAX_LIVING_WAX_FORM": {
    "text_sha256": "38b4b976e008556ac1a3b810133b4b1123906d7d60acc9a7315aee53a52f5c79",
@@ -1878,19 +1814,12 @@
        "type": "temp_hp"
       },
       {
-       "ability": "none",
+       "type": "immunity",
        "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "deferred": true,
-       "distance_ft": -10,
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-       "flat": -10,
-       "formula": "none",
-       "on": "",
-       "origin": "auto-wax",
-       "type": "forced_movement"
+       "conditions": [
+        "prone"
+       ],
+       "duration": "one_minute"
       },
       {
        "duration": "one_minute",
@@ -1904,27 +1833,6 @@
      "label": "Set Body"
     },
     {
-     "area": {
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-      "printed_recipient_seal": {
-       "chosen": false,
-       "cues": {
-        "allies": false,
-        "choice": false,
-        "enemy": false,
-        "in_area": false,
-        "self": false
-       },
-       "inclusive": false,
-       "other_creatures": false,
-       "payload_scopes": {
-        "aa01a07076603e72a4a38a578558070bc156007eb8a6018270d31e9f8716587e": "hostile"
-       }
-      },
-      "shape": "sphere",
-      "size_ft": 10,
-      "source": "text"
-     },
      "effects": [
       {
        "duration": "one_minute",
@@ -1932,23 +1840,6 @@
        "label": "Living Wax Form",
        "name": "living_wax_form",
        "type": "state"
-      },
-      {
-       "ability": "none",
-       "applies_to": "attacker",
-       "condition": "none",
-       "damage_types": [
-        "fire"
-       ],
-       "deferred": true,
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-       "flat": 0,
-       "formula": "key_ability_modifier",
-       "on": "",
-       "origin": "model_options",
-       "type": "damage"
       },
       {
        "duration": "one_minute",
@@ -1969,7 +1860,8 @@
     "source": "model_v2",
     "trigger": null
    },
-   "min_cl": 10
+   "min_cl": 10,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wax.candle_procession_wick_talent": {
    "text_sha256": "5aa30f043c8749e4f07b185a151f5e75d149856f3958840b925ceacf8c3f9705",
@@ -2129,21 +2021,6 @@
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:231",
      "origin": "model_v2"
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "triple_pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:231",
-     "origin": "model_v2",
-     "cast_only": true
     }
    ],
    "activation": {
@@ -2158,7 +2035,8 @@
     "shape": "sphere",
     "size_ft": 60,
     "source": "text"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wax.adhesive_pool_mold_talent": {
    "text_sha256": "777f465981c12eba7b2e8a82d1c299a1991c4f68233b1089463210c46fd3433d",

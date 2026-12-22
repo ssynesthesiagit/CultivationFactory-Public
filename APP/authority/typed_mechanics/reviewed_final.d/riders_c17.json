@@ -30,7 +30,6 @@
      "applies_to": "self",
      "name": "court_one_hundred_forms",
      "duration": "one_minute",
-     "ends_if_incapacitated": true,
      "label": "Court: your Unarmed Strikes reach 5 feet farther for up to 1 minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:102",
      "origin": "riders_c17"
@@ -58,11 +57,6 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:102",
      "origin": "model_v2"
-    },
-    {
-     "type": "ends_if_incapacitated",
-     "applies_to": "self",
-     "origin": "riders_lane2"
     },
     {
      "type": "extra_damage",

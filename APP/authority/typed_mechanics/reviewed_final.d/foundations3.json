@@ -19,7 +19,7 @@
    "effects": [],
    "modifier": null,
    "automation_coverage": "FULL",
-   "use_limit": "text:refined rider only.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -44,7 +44,7 @@
    },
    "area": null,
    "cost": [],
-   "use_limit": "text:rider only; modifies successful ally protection. no extra reaction/resource.",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -59,8 +59,72 @@
    "weapon_delivery": null,
    "coverage": "CORE_WITH_RIDERS"
   },
+  "foundation.moon_mirror_still_water_v0_2B.perfected_moon_mirror_lake": {
+   "text_sha256": "cb91897f756f5bd1650b96ed1b7d8c9df368b5b451bd7e97ef2bdd942900ead6",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "text:your cultivation level + your path key ability modifier",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:631"
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "triggers": [],
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:631",
+     "inside": [
+      {
+       "id": "moon_mirror_lake",
+       "who": "ally",
+       "name": "Moon-Mirror Lake",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened",
+          "charmed",
+          "illusion",
+          "dream",
+          "curse",
+          "forced_spiritual_movement"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       },
+       "reading": "Advantage on saving throws against fear, charm, illusion, dream, curse, and forced spiritual movement"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
   "foundation.moon_mirror_still_water_v0_2B.still_lake_breath": {
-   "text_sha256": "e6e58a51cbd43f13a02df7389653bc3859d5f52dbe04fd4093a8611fd655f30d",
+   "text_sha256": "b58245dc747b5dbe74505f5312428f0e3e5ff2a584338d377bf78f53d985ada4",
    "activation": {
     "economy": "bonus_action",
     "trigger": "On your turn while you have Mirror Stillness.",
@@ -123,7 +187,7 @@
    ],
    "coverage": "FULL",
    "modifier": null,
-   "use_limit": "text:one target; temporary hp does not stack with itself; no same-event spending.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -197,7 +261,7 @@
    ],
    "coverage": "FULL",
    "modifier": null,
-   "use_limit": "text:costs 1 lotus dew; temp hp does not stack with itself under ordinary temp hp rules.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -337,7 +401,7 @@
    ],
    "coverage": "FULL",
    "modifier": null,
-   "use_limit": "text:self only; temporary hp does not stack with itself; one advantage window.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -413,7 +477,7 @@
    ],
    "coverage": "FULL",
    "modifier": null,
-   "use_limit": "text:bonus action spend; one next-save advantage only; temp hp follows ordinary replacement rules.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -527,7 +591,7 @@
      }
     ]
    ],
-   "use_limit": "text:requires reaction and 1 spirit-source dew from a prior event. does not permit same-event spending.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -584,7 +648,7 @@
     "kind": "self"
    },
    "cost": [],
-   "use_limit": "text:rider only; no extra resource/reaction.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -675,7 +739,7 @@
     "kind": "self"
    },
    "cost": [],
-   "use_limit": "text:passive only; grants no automatic reaction, no invisibility, and no aspect access.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -725,7 +789,7 @@
     "kind": "self"
    },
    "cost": [],
-   "use_limit": "text:passive only; does not generate from voluntary failure and grants no free rerolls.",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,

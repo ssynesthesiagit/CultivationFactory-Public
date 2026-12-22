@@ -91,7 +91,7 @@ def test_close_haft_strike_does_not_double_the_axe_s_weapon_damage():
     """The talent's own flat 1d6+mod bludgeoning replaces normal weapon damage; the shared _deliver_with_weapons
     fix must drop the axe's own weapon_damage hit rather than stacking both (the free-power bug this fixed)."""
     bundle = _bundle("tianxia.aspect.axes", ["TAL_AXES_HEWING_STRIKE", "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew"], AXE_KIT)
-    row = next(row for row in bundle["action_catalog"] if row["display_name"] == "Close Haft Strike: Push (loses Bite)")
+    row = next(row for row in bundle["action_catalog"] if row["display_name"] == "Close Haft Strike: Push 10 feet")
     on_hit = row["parameters"]["typed"]["effects"][0]["on_hit"]
     damage_hits = [e for e in on_hit if e["type"] == "damage"]
     assert len(damage_hits) == 1  # not the axe's weapon_damage hit AND the talent's own 1d6 both landing
@@ -113,13 +113,13 @@ def test_spear_thrust_deals_the_qiang_s_own_damage_not_nothing():
     assert damage.get("weapon_damage") is True
 
 
-def test_spear_thrust_apply_spear_intent_option_marks_the_target():
+def test_spear_thrust_hit_marks_the_target_with_every_choice():
     bundle = _bundle("tianxia.aspect.spear", ["SPEAR_BASE_SPEAR_THRUST"], SPEAR_KIT)
     engine = _engine(bundle)
     foe = engine.state.actors[FOE]
     for _attempt in range(10):
         _ready(engine)
-        _use(engine, "Spear Thrust: Apply Spear Intent")
+        _use(engine, "Spear Thrust: Push Target")
         if bears_mark(foe, ME, "Spear Intent"):
             break
     assert bears_mark(foe, ME, "Spear Intent")
@@ -185,12 +185,14 @@ PINNING_INTENT = "Spear Thrust: Push Target + Pinning Strike: Apply Spear Intent
 PINNING_TALENTS = ["SPEAR_BASE_SPEAR_THRUST", "tianxia.talent.spear.pinning_strike_1_turn_on_spear_hit_1_resource_or_focus"]
 
 
-def test_pinning_strike_successful_save_applies_no_spear_intent():
-    """Bible 68_spear.md Pinning Strike: a successful Dexterity save negates (no Spear Intent)."""
+def test_pinning_strike_successful_save_leaves_only_the_thrusts_own_spear_intent():
+    """Bible 68_spear.md: the Spear Thrust hit itself marks until the start of your next turn; a successful Dexterity
+    save against Pinning Strike does not extend it."""
     engine = _engine(_spear_bundle(PINNING_TALENTS, dc=-50))
     foe = _stock_foe(engine)
     _use(engine, PINNING_INTENT)
-    assert not bears_mark(foe, ME, "Spear Intent")
+    assert bears_mark(foe, ME, "Spear Intent")
+    assert [c.expires_on for c in foe.conditions.values()] == ["START_OF_MARKER_NEXT_TURN"]
 
 
 def test_pinning_strike_failed_save_applies_intent_through_end_of_next_turn():

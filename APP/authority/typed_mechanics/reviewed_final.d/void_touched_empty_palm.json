@@ -29,8 +29,7 @@
          "flat": 0,
          "formula": "key_ability_modifier",
          "damage_types": [
-          "force",
-          "void"
+          "force"
          ],
          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
         },
@@ -73,8 +72,7 @@
          "flat": 0,
          "formula": "key_ability_modifier",
          "damage_types": [
-          "force",
-          "void"
+          "force"
          ],
          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
         },
@@ -133,8 +131,7 @@
          "flat": 0,
          "formula": "key_ability_modifier",
          "damage_types": [
-          "force",
-          "void"
+          "force"
          ],
          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
         },

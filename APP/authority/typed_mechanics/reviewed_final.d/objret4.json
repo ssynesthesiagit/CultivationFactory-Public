@@ -49,12 +49,16 @@
           "type": "damage",
           "applies_to": "target",
           "flat": 0,
-          "formula": "pb",
+          "formula": "none",
           "damage_types": [
            "fire"
           ],
           "duration": "instant",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:146"
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:146",
+          "dice": {
+           "count": 2,
+           "sides": 6
+          }
          },
          {
           "type": "condition",
@@ -146,7 +150,8 @@
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:115",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "direction": "toward"
       },
       {
        "type": "condition",
@@ -176,7 +181,8 @@
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:115",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "direction": "toward"
       },
       {
        "type": "half_damage",
@@ -271,7 +277,8 @@
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:144",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "direction": "toward"
       },
       {
        "type": "condition",
@@ -308,7 +315,8 @@
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:144",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "direction": "toward"
       },
       {
        "type": "half_damage",

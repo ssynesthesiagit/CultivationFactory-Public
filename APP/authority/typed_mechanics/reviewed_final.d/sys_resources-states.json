@@ -136,51 +136,7 @@
    ],
    "effects": [],
    "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:73",
-      "flat": 2,
-      "formula": "none",
-      "on": "triggering attack roll",
-      "origin": "model_v2",
-      "roll_target": null,
-      "type": "attack_modifier"
-     },
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "until_end_of_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:73",
-      "flat": 10,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "speed"
-     },
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:73",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "origin": "model_v2",
-      "type": "temp_hp"
-     }
-    ],
+    "effects": [],
     "group": "",
     "limit": "none",
     "optional": false,
@@ -191,14 +147,75 @@
     "targets": [
      "Set the Standard"
     ],
-    "when": "use"
+    "when": "use",
+    "options": [
+     {
+      "label": "+2 to the attack roll",
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:73",
+        "flat": 2,
+        "formula": "none",
+        "on": "triggering attack roll",
+        "origin": "model_v2",
+        "roll_target": null,
+        "type": "attack_modifier"
+       }
+      ]
+     },
+     {
+      "label": "+10 feet Speed",
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "until_end_of_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:73",
+        "flat": 10,
+        "formula": "none",
+        "on": "",
+        "origin": "model_v2",
+        "type": "speed"
+       }
+      ]
+     },
+     {
+      "label": "Temporary HP equal to PB",
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:73",
+        "flat": 0,
+        "formula": "pb",
+        "on": "",
+        "origin": "model_v2",
+        "type": "temp_hp"
+       }
+      ]
+     }
+    ]
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#layered_orders": {
    "text_sha256": "598118c0b156f4dd4ed309652131f4e84f27df82878136cde6f1db7d86bc4933",
@@ -496,7 +513,21 @@
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:92",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         14,
+         4,
+         8
+        ],
+        [
+         15,
+         20,
+         6,
+         8
+        ]
+       ]
       },
       {
        "type": "forced_movement",
@@ -525,11 +556,7 @@
        "on": "",
        "duration": "one_minute",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:92",
-       "origin": "model_v2",
-       "repeat_save": {
-        "ability": "CON",
-        "when": "end"
-       }
+       "origin": "model_v2"
       }
      ],
      "on_success": [
@@ -1080,22 +1107,6 @@
        "on": "",
        "origin": "model_options",
        "type": "half_damage"
-      },
-      {
-       "condition": "unconscious",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2664",
-       "origin": "parser",
-       "type": "condition"
-      },
-      {
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_removed"
-       },
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2664",
-       "mark": "Mercy Scar",
-       "origin": "structure",
-       "type": "mark"
       }
      ],
      "label": "Divide the Blow"
@@ -1103,27 +1114,7 @@
     {
      "effects": [
       {
-       "ability": "none",
        "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2664",
-       "flat": 1,
-       "formula": "none",
-       "on": "",
-       "origin": "model_options",
-       "type": "gain_resource"
-      },
-      {
-       "condition": "unconscious",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2664",
-       "origin": "parser",
-       "type": "condition"
-      },
-      {
-       "applies_to": "target",
        "duration": {
         "kind": "until_removed"
        },
@@ -1138,27 +1129,7 @@
     {
      "effects": [
       {
-       "ability": "none",
        "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2664",
-       "flat": 1,
-       "formula": "none",
-       "on": "",
-       "origin": "model_options",
-       "type": "gain_resource"
-      },
-      {
-       "condition": "unconscious",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2664",
-       "origin": "parser",
-       "type": "condition"
-      },
-      {
-       "applies_to": "target",
        "duration": {
         "kind": "until_removed"
        },
@@ -1190,7 +1161,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.grief_eater.feature.shared_burden": {
    "text_sha256": "26fef46eb42f4296c42f1d2118ac25018801c180a78cbb8d1de40de9b966ee33",
@@ -1456,7 +1428,7 @@
    "effects": [
     {
      "type": "hold_at_1hp",
-     "applies_to": "self",
+     "applies_to": "target",
      "flat": 0,
      "formula": "none",
      "damage_types": [],
@@ -1521,7 +1493,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#reopen_the_living_meridian": {
    "text_sha256": "8d86e7ad124e9d049b5689f2e4883ef7aa9963c38a5990b0897dc8bc730ac57f",
@@ -1549,9 +1522,8 @@
      "check": {
       "name": "Cultivation Check"
      },
-     "on_success": "suppress",
-     "success_rounds": 10,
-     "on_failure": "suppress",
+     "on_success": "end",
+     "on_failure": "none",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:103"
     }
    ],
@@ -1664,7 +1636,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 102,
     "end_line": 102,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "2d8a8aa9ebad28b7280b5bd452173e4fd13240d102915999bb1148dcf42eff8b"
    },
    "activation": {
@@ -1706,7 +1678,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 61,
     "end_line": 61,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "4cb6327037d508307fbf369f91a45e9a24b08d91c77d1f301259e62995ff0d4f"
    },
    "activation": {
@@ -1814,11 +1786,6 @@
      "on_success": "suppress",
      "success_rounds": 10,
      "on_failure": "none",
-     "failure_advantage": {
-      "against": [
-       "turbulent"
-      ]
-     },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:121"
     }
    ],
@@ -1857,7 +1824,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 49,
     "end_line": 49,
-    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce",
     "text_sha256": "80cf10f668833611c5be22486a12464706be3d9fc89ee13e5e1ac9f2b92d7904"
    },
    "activation": {
@@ -2029,7 +1996,10 @@
      "reading": "A creature bearing your Debt Imprint deals damage to you or an ally within 60 feet"
     }
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "use_limit": null,
    "duration": {
@@ -2079,7 +2049,26 @@
        },
        "kind": "debt",
        "harmful": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:39"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:39",
+       "max_cl": 9
+      },
+      {
+       "type": "roll_modifier",
+       "applies_to": "target",
+       "rolls": [
+        "attack",
+        "check",
+        "save"
+       ],
+       "amount": "-1d8",
+       "consume": "next",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       },
+       "kind": "debt",
+       "harmful": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:39",
+       "min_cl": 10
       }
      ]
     },
@@ -2108,7 +2097,26 @@
        },
        "kind": "grace",
        "harmful": false,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:39"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:39",
+       "max_cl": 9
+      },
+      {
+       "type": "roll_modifier",
+       "applies_to": "target",
+       "rolls": [
+        "attack",
+        "check",
+        "save"
+       ],
+       "amount": "1d6",
+       "consume": "next",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       },
+       "kind": "grace",
+       "harmful": false,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:39",
+       "min_cl": 10
       }
      ]
     }
@@ -2289,7 +2297,7 @@
        "type": "temp_hp",
        "applies_to": "target",
        "flat": 0,
-       "formula": "key_ability_modifier",
+       "formula": "double_pb",
        "damage_types": [],
        "ability": "none",
        "condition": "none",
@@ -2297,52 +2305,16 @@
        "on": "",
        "duration": "special",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:33",
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         8
-        ],
-        [
-         5,
-         9,
-         2,
-         8
-        ],
-        [
-         10,
-         14,
-         3,
-         8
-        ],
-        [
-         15,
-         20,
-         4,
-         8
-        ]
-       ]
+       "dice": {
+        "count": 0,
+        "sides": 0,
+        "bonus_formula": "key_ability_modifier"
+       }
       },
       {
-       "type": "end_effect",
+       "type": "remove_condition",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "conditions": [
-        "grappled",
-        "prone"
-       ],
-       "select": "any",
-       "on_success": "end",
-       "on_failure": "none",
-       "choose_instance": true,
+       "condition": "frightened",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:33"
       }
      ]
@@ -2445,7 +2417,10 @@
      "reading": "A creature bearing your Grace Imprint within 60 feet takes damage"
     }
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "use_limit": null,
    "duration": {
@@ -2574,14 +2549,14 @@
     {
      "roll_target": null,
      "type": "attack_modifier",
-     "applies_to": "self",
+     "applies_to": "target",
      "flat": 0,
      "formula": "none",
      "damage_types": [],
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
-     "on": "",
+     "on": "the triggering d20 roll",
      "duration": "instant",
      "dice_by_cl": [
       [
@@ -2601,19 +2576,37 @@
      "dice": {
       "count": 1,
       "sides": 6
-     }
+     },
+     "stance": "helpful"
     },
     {
-     "type": "karma_exchange",
+     "type": "if_marked",
+     "mark": "Debt Imprint",
      "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Debt Imprint",
+       "applies_to": "target",
+       "count": 1,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:72"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:72"
+    },
+    {
+     "type": "if_marked",
+     "mark": "Grace Imprint",
+     "applies_to": "target",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Grace Imprint",
+       "applies_to": "target",
+       "count": 1,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:72"
+      }
+     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:72"
     }
    ],
@@ -2623,9 +2616,45 @@
     "economy": "reaction",
     "trigger": "A creature within 60 feet rolls an attack roll, ability check, or saving throw",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "creature_d20",
+      "range_ft": 60,
+      "rolls": [
+       "attack",
+       "check",
+       "save"
+      ],
+      "requires_mark": "Debt Imprint"
+     },
+     {
+      "kind": "creature_d20",
+      "range_ft": 60,
+      "rolls": [
+       "attack",
+       "check",
+       "save"
+      ],
+      "includes_self": true,
+      "requires_mark": "Grace Imprint",
+      "allies": true
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "use_limit": null,
    "duration": {
@@ -2633,7 +2662,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.karma.reversal_of_due_fortune_fate_deferred_great_oath_red_thread_network#reversal_of_due_fortune": {
    "text_sha256": "e26f07c9a197334b11093389d9efcd1a8b2f2bdbbf607ec2510527de9af01bef",
@@ -2670,7 +2700,10 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "duration": {
     "kind": "instant",

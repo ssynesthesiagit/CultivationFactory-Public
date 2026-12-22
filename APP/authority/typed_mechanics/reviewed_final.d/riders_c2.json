@@ -914,37 +914,15 @@
   },
   "tianxia.talent.gravity.weight_arts#feather_body": {
    "text_sha256": "f698ca6f8bf5f8e82583782cdfc21aa4c5cea15fe6ccbb4634bb2dfe67c2c390",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:51",
-     "flat": 15,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "speed"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "effects": [
      {
-      "ability": "none",
+      "type": "speed",
       "applies_to": "self",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:51",
-      "flat": 15,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "speed"
+      "flat": 5,
+      "duration": "until_start_of_next_turn",
+      "on": "Body Lightening improves from +10 to +15 ft"
      }
     ],
     "group": "",
@@ -971,7 +949,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.gravity.weight_arts_counters#shared_weight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1090,8 +1069,7 @@
      "effects": [
       {
        "type": "save",
-       "applies_to": "creatures_in_area",
-       "recipient_text": "Create a brief point of extreme gravity. Creatures of your choice inside make Strength saving throws.",
+       "applies_to": "target",
        "ability": "str",
        "dc": "technique_save_dc",
        "on_fail": [
@@ -1313,13 +1291,8 @@
     [
      {
       "resource": "cp",
-      "amount": 1
-     }
-    ],
-    [
-     {
-      "resource": "stamina",
-      "amount": 1
+      "amount": 1,
+      "amount_formula": null
      }
     ]
    ],
@@ -1393,7 +1366,19 @@
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:61",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "distance_ft_by_cl": [
+        [
+         5,
+         9,
+         15
+        ],
+        [
+         10,
+         20,
+         20
+        ]
+       ]
       }
      ],
      "on_success": [
@@ -1443,13 +1428,8 @@
     [
      {
       "resource": "cp",
-      "amount": 1
-     }
-    ],
-    [
-     {
-      "resource": "stamina",
-      "amount": 1
+      "amount": 1,
+      "amount_formula": null
      }
     ]
    ],
@@ -1523,7 +1503,19 @@
        "on": "",
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:61",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "distance_ft_by_cl": [
+        [
+         5,
+         9,
+         15
+        ],
+        [
+         10,
+         20,
+         20
+        ]
+       ]
       }
      ],
      "on_success": [
@@ -1756,7 +1748,8 @@
      ]
     }
    ],
-   "text_sha256": "a2ca965399841834fc5f4bfc1cf65fc1cdd88403590e376cdb91f43371edc8b3"
+   "text_sha256": "a2ca965399841834fc5f4bfc1cf65fc1cdd88403590e376cdb91f43371edc8b3",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.stars.star_needle_aim_bonus_action_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2695,84 +2688,12 @@
         }
        ]
       }
-     ],
-     "on_success": [
-      {
-       "type": "rider_menu",
-       "id": "wrestling_meridian_crush",
-       "count": 1,
-       "label": "Meridian-Crushing Clinch: choose one until the start of your next turn",
-       "options": [
-        {
-         "id": "reactions",
-         "label": "It cannot take Reactions until the start of your next turn",
-         "effects": [
-          {
-           "type": "condition",
-           "condition": "reaction_denied",
-           "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          }
-         ]
-        },
-        {
-         "id": "bonus",
-         "label": "It cannot take Bonus Actions",
-         "effects": [
-          {
-           "type": "wrestling_hold",
-           "hold": "no_bonus_action",
-           "applies_to": "target"
-          }
-         ]
-        },
-        {
-         "id": "attacks",
-         "label": "Disadvantage on attack rolls",
-         "effects": [
-          {
-           "type": "ongoing",
-           "condition": "meridian_crushed_attacks",
-           "applies_to": "target",
-           "rule": {
-            "attacks_have": "DISADVANTAGE"
-           },
-           "turn_start_effects": [],
-           "duration": "instant",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:85"
-          }
-         ]
-        },
-        {
-         "id": "saves",
-         "label": "Disadvantage on Strength, Dexterity and Constitution saving throws",
-         "effects": [
-          {
-           "type": "ongoing",
-           "condition": "meridian_crushed_saves",
-           "applies_to": "target",
-           "rule": {
-            "save_mode": {
-             "STR": "DISADVANTAGE",
-             "DEX": "DISADVANTAGE",
-             "CON": "DISADVANTAGE"
-            }
-           },
-           "turn_start_effects": [],
-           "duration": "instant",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:85"
-          }
-         ]
-        }
-       ]
-      }
      ]
     }
    ],
    "text_sha256": "55e55f4ea6c2c0a2b3363505d3d8dd71a7d6b39521ae3d29d8fa235a8f025e2b",
-   "prerequisite": "Joint-Locking Scripture, CL 10+"
+   "prerequisite": "Joint-Locking Scripture, CL 10+",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_WRESTLING_IRON_CLINCH": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3002,13 +2923,13 @@
      "distance_ft": 20,
      "on": "",
      "duration": "concentration",
-     "obscured": "light",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:92",
      "origin": "model_v2"
     }
    ],
    "text_sha256": "f2a8e45afc2c8d1d2a72079b924812e1d61bd3bd49d07c6e2c99555d0ff18cda",
-   "prerequisite": "CL 10+"
+   "prerequisite": "CL 10+",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.verdant_growth.grove_domain_court_of_root_and_branch_domain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3068,11 +2989,12 @@
      "name": "grove_domain",
      "applies_to": "self",
      "duration": "one_minute",
-     "label": "Grove Domain (1 minute): a free Living Claim at the start of each of your turns; enemies treat your Living Claims as difficult terrain and gain a Growth Mark starting their turn in one; allies starting their turn in one gain Temporary HP equal to your Proficiency Bonus; one Verdant Response a round without spending a Growth Mark.",
+     "label": "Grove Domain (1 minute): every ground square within 30 feet is a Living Medium and difficult terrain for enemies; one free Living Claim at the start of each of your turns; two Verdant Responses per turn; enemies starting their turn touching your Claims gain 1 Growth Mark and take 2d8 Piercing or Bludgeoning damage.",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:81"
     }
    ],
-   "text_sha256": "b647bcd1e33ccb03babf960d2647697b7d9df41973cf962ace34bd4ea125656f"
+   "text_sha256": "b647bcd1e33ccb03babf960d2647697b7d9df41973cf962ace34bd4ea125656f",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.guardian.punishing_challenge_1_turn_per_foe": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3294,7 +3216,9 @@
      "on": "land Speed",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:43",
-     "origin": "model"
+     "origin": "model",
+     "min_cl": 1,
+     "max_cl": 4
     },
     {
      "type": "speed",
@@ -3308,7 +3232,9 @@
      "on": "land Speed",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:43",
-     "origin": "model"
+     "origin": "model",
+     "min_cl": 5,
+     "max_cl": 9
     },
     {
      "type": "speed",
@@ -3322,7 +3248,9 @@
      "on": "land Speed",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:43",
-     "origin": "model"
+     "origin": "model",
+     "min_cl": 10,
+     "max_cl": 14
     },
     {
      "type": "speed",
@@ -3336,7 +3264,9 @@
      "on": "land Speed",
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:43",
-     "origin": "model"
+     "origin": "model",
+     "min_cl": 15,
+     "max_cl": 20
     }
    ],
    "text_sha256": "a91557d07d3edcf1b381d1e8e7c5d745e00690c3066977f4c08bbea6fd89c1a8",
@@ -3576,22 +3506,10 @@
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:53",
      "origin": "model_v2"
-    },
-    {
-     "type": "healing",
-     "dice": {
-      "count": 0,
-      "count_formula": null,
-      "sides": 0,
-      "bonus": 1,
-      "bonus_formula": null
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:53",
-     "origin": "parser"
     }
    ],
    "text_sha256": "4cab7d4e60ae411bd64a4498312e24a10846700a3fe917423ca7d0812827421e",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.berserker.extended_exertion_executioner_beat_down#executioner": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

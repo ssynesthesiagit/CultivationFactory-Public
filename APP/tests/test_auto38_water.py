@@ -17,7 +17,7 @@ def prepare(bundles,save=-100,attack=100,escape=100,rooted=False,area=False,frag
             b['actor_template']['saving_throws']['STR']=save
         for a in b['action_catalog']:
             t=a.get('parameters',{}).get('typed',{})
-            if t.get('source')=='WATER_BASE_WATER_LASH': t['numbers']['attack_bonus']=attack
+            if t.get('source') in ('WATER_BASE_WATER_LASH',WHIP): t['numbers']['attack_bonus']=attack
             if b['actor_id']==FOE and t.get('weapon'):
                 t['numbers']['attack_bonus']=100
                 for eff in t.get('effects',[]):
@@ -54,64 +54,25 @@ def soaked(actor):
     return any(c.condition_id.startswith('condition:typed.mark.soaked.') for c in actor.conditions.values())
 
 
-def whip_on(combat,table,mid):
-    """Turn the Water Whip rider on: manual seats are not offered its paid
-    variant while the rider toggle is off (combat/critical_attacks.py
-    enabled_variant, test_attack_modifier_disabled_variants)."""
-    engine=combat._load_session(mid).engine
-    source=next(a.source_definition_id for a in engine.action_catalog.values()
-                if (spec:=a.parameters.get('attack_modifier_setting')) and spec.get('modifier')==WHIP and spec.get('field')=='on')
-    cid=next(c.candidate_id for c in engine.legal_candidates() if c.source_definition_id==source)
-    settle(table,mid,cid)
-
-
-@pytest.mark.parametrize('case',['hold','decline','save','miss'])
-def test_water_whip_pays_only_after_hit_and_expires_on_caster_next_end(tmp_path,case):
+@pytest.mark.parametrize('case',['pull','save','miss'])
+def test_water_whip_is_its_own_paid_bonus_action_and_moves_only_on_a_failed_save(tmp_path,case):
+    # "Water Whip (Bonus Action, 30 ft, 1 CP)" (79_water.md:65): the CP is the button's own cost, paid on a miss too.
     combat,table,mid=fixture(tmp_path,[WHIP],bundle_transform=lambda b:prepare(b,save=100 if case=='save' else -100,attack=-100 if case=='miss' else 100))
-    # Generic post-STRIPALL model: Water Whip is the declared variant
-    # "Water Lash + Water Whip" whose 1 CP is deferred to the hit (a miss
-    # pays nothing); declining it is using the plain Water Lash. The stripped
-    # water_defenses add-on's post-hit choice:needle.water_whip prompt, its
-    # linked Soaked child and its reach-free grapple data are gone.
-    if case!='decline': whip_on(combat,table,mid)
-    settle(table,mid,candidate(combat,mid,'Water Lash' if case=='decline' else 'Water Lash + Water Whip',target=FOE).candidate_id)
-    e=reload(tmp_path,mid)
-    held=[c for c in e.state.actors[FOE].conditions.values() if c.condition_id=='condition:typed.grappled']
-    assert bool(held)==(case=='hold')
-    assert e.state.actors[OWNER].resources['resource:core.qi']==(99 if case in ['hold','save'] else 100)
-    if held:
-        assert held[0].data['escape_dc']==16
-        assert held[0].expires_on=='END_OF_SOURCE_TURN_AT:2'
-        assert soaked(e.state.actors[FOE])
-        c=next(c for c in e.legal_candidates() if c.kind.value=='MOVE' and c.destination.x==2 and c.destination.y==6 and c.destination.z==0)
-        settle(table,mid,c.candidate_id)
-        e=reload(tmp_path,mid)
-        # Generic typed grapple (2024 Movable): moving while dragging costs
-        # double (combat/gate2_engine.py _drag_multiplier), so the 5-foot step
-        # west spends 10 feet; FOE stays at (6,6), inside the 60-foot Lash
-        # reach the grapple carries (typed_executor reach_ft). The stripped
-        # add-on's reach-free grapple moved the owner for free.
-        assert e.state.actors[OWNER].movement_remaining_ft==20
-        assert (e.state.actors[FOE].position.x,e.state.actors[FOE].position.y)==(6,6)
-        turn(table,mid,FOE)
-        assert any(c.condition_id=='condition:typed.grappled' for c in reload(tmp_path,mid).state.actors[FOE].conditions.values())
-        turn(table,mid,OWNER)
-        assert any(c.condition_id=='condition:typed.grappled' for c in reload(tmp_path,mid).state.actors[FOE].conditions.values())
-        settle(table,mid,table.state(mid)['menu']['end_turn'])
-        assert not any(c.condition_id=='condition:typed.grappled' for c in reload(tmp_path,mid).state.actors[FOE].conditions.values())
+    settle(table,mid,candidate(combat,mid,'Water Whip',target=FOE).candidate_id,{'choice:needle.water_whip':'pull'})
+    e=reload(tmp_path,mid); foe,owner=e.state.actors[FOE],e.state.actors[OWNER]
+    # The 15-foot pull stops beside the ally at (4,6).
+    assert (foe.position.x,foe.position.y)==(5 if case=='pull' else 6,6)
+    assert not any(c.condition_id in ('condition:typed.grappled','condition:typed.prone') for c in foe.conditions.values())
+    assert (foe.current_hp==foe.maximum_hp)==(case=='miss')
+    assert owner.resources['resource:core.qi']==99
+    assert owner.action_available and not owner.bonus_action_available
 
 
-def test_water_whip_native_action_escape_uses_cultivation_dc(tmp_path):
+def test_water_whip_knocks_prone_and_never_grapples(tmp_path):
     combat,table,mid=fixture(tmp_path,[WHIP],bundle_transform=prepare)
-    whip_on(combat,table,mid)
-    settle(table,mid,candidate(combat,mid,'Water Lash + Water Whip',target=FOE).candidate_id)
-    turn(table,mid,FOE)
-    settle(table,mid,candidate(combat,mid,'Escape grapple',target=FOE).candidate_id)
-    e=reload(tmp_path,mid)
-    assert not any(c.condition_id=='condition:typed.grappled' for c in e.state.actors[FOE].conditions.values())
-    assert not e.state.actors[FOE].action_available
-    check=next(ev for ev in reversed(e.events) if ev.event_type=='CHECK_ROLLED' and ev.actor_id==FOE)
-    assert check.payload['dc']==16 and check.payload['success']
+    settle(table,mid,candidate(combat,mid,'Water Whip',target=FOE).candidate_id,{'choice:needle.water_whip':'prone'})
+    held={c.condition_id for c in reload(tmp_path,mid).state.actors[FOE].conditions.values()}
+    assert 'condition:typed.prone' in held and 'condition:typed.grappled' not in held
 
 
 @pytest.mark.parametrize('success',[False,True])
@@ -124,7 +85,7 @@ def test_wave_burst_chooses_recipients_and_pushes_once_from_center(tmp_path,succ
     prompts=settle(table,mid,c.candidate_id,{'choice:needle.area_recipients':[FOE]})
     assert any(p['context']['reaction_source_id']=='choice:needle.area_recipients' for p in prompts)
     e=reload(tmp_path,mid)
-    assert soaked(e.state.actors[FOE]) and not soaked(e.state.actors[ALLY])
+    assert soaked(e.state.actors[FOE])==(not success) and not soaked(e.state.actors[ALLY])
     assert (e.state.actors[FOE].position.x,e.state.actors[FOE].position.y)==((6,6) if success else (8,8))
     assert (e.state.actors[ALLY].position.x,e.state.actors[ALLY].position.y)==(4,6)
     assert len([v for v in e.events if v.event_type=='SAVE_ROLLED' and v.actor_id==FOE])==1

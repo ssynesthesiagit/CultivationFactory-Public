@@ -22,8 +22,7 @@ def _fail_effects(key):
 
 def test_a_failed_save_mark_lands_on_the_saver():
     for key, mark in (("tianxia.subpath.qi.black_sea_leviathan_womb.feature.abyssal_maw", "Depth Mark"),
-                      ("tianxia.subpath.qi.black_sea_leviathan_womb.feature.gate_of_the_inner_sea", "Depth Mark"),
-                      ("tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10", "Dose Mark")):
+                      ("tianxia.subpath.qi.black_sea_leviathan_womb.feature.gate_of_the_inner_sea", "Depth Mark")):
         effects = _fail_effects(key)
         marks = [e for e in effects if e.get("type") == "mark"]
         assert len(marks) == 1, key

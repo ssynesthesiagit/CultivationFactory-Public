@@ -38,7 +38,7 @@
    "effects": [
     {
      "type": "hold_at_1hp",
-     "keep": 1,
+     "keep": "4*cl",
      "applies_to": "ally",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:134"
     },
@@ -61,9 +61,24 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a creature within 30 feet of you would drop to 0 Hit Points while touching a solid surface",
+    "trigger": "When a grounded ally within 30 feet would drop to 0 Hit Points",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_events": [
+     {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 30
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
    },
    "range": {
     "kind": "feet",
@@ -85,7 +100,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "b6b3b9ec24fdb91c87a553d8fa9c7ecfac6f1b84a3cdb613ee4d6c8e0fdf1207"
+   "text_sha256": "b6b3b9ec24fdb91c87a553d8fa9c7ecfac6f1b84a3cdb613ee4d6c8e0fdf1207",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures": {
    "effects": [
@@ -534,73 +550,7 @@
      "label": "The Ground Bears the Innocent"
     },
     {
-     "effects": [
-      {
-       "applies_to": "enemies_in_area",
-       "deferred": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:141",
-       "mark": "Burden Mark",
-       "origin": "model_options",
-       "type": "mark"
-      },
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [
-        "bludgeoning",
-        "force"
-       ],
-       "deferred": true,
-       "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 5,
-        "count_formula": null,
-        "sides": 10
-       },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:141",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_hit_bonus": null,
-       "origin": "model_options",
-       "type": "extra_damage"
-      },
-      {
-       "ability": "str",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "deferred": true,
-       "distance_ft": 0,
-       "duration": "special",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:141",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_fail": [
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "prone",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:141",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "type": "condition"
-        }
-       ],
-       "on_success": [],
-       "origin": "model_options",
-       "type": "save"
-      }
-     ],
+     "effects": [],
      "label": "The Burden Returns to the Violent"
     }
    ],
@@ -672,7 +622,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "a9825a569370e696489284bf4201c957174adddcf47df4917867269f80762822"
+   "text_sha256": "a9825a569370e696489284bf4201c957174adddcf47df4917867269f80762822",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#tremor_court_hearing": {
    "effects": [],
@@ -795,7 +746,21 @@
      "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:82",
-     "origin": "model"
+     "origin": "model",
+     "dice_by_cl": [
+      [
+       1,
+       14,
+       3,
+       10
+      ],
+      [
+       15,
+       20,
+       4,
+       10
+      ]
+     ]
     }
    ],
    "options": null,
@@ -909,25 +874,17 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
+       "type": "creature_bar",
+       "applies_to": "target",
+       "bar": {
+        "penalty": {
+         "mode": "DISADVANTAGE",
+         "vs": "others"
         }
        },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "the next attack roll it makes against a creature other than you",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:59",
-       "origin": "model_v2"
+       "duration": "until_start_of_your_next_turn",
+       "label": "Disadvantage on attacks against anyone other than the challenger",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:59"
       }
      ],
      "on_success": [],
@@ -977,20 +934,6 @@
       "piercing",
       "slashing"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:93",
-     "origin": "model_v2"
-    },
-    {
-     "type": "speed",
-     "applies_to": "self",
-     "flat": -10,
-     "formula": "none",
-     "damage_types": [],
      "ability": "none",
      "condition": "none",
      "distance_ft": 0,
@@ -1074,15 +1017,7 @@
      "on": "",
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:119",
-     "on_success": [
-      {
-       "type": "condition",
-       "condition": "chain_of_misfortune",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:119"
-      }
-     ],
+     "on_success": [],
      "on_fail": [
       {
        "type": "condition",
@@ -1165,23 +1100,6 @@
        25
       ]
      ]
-    },
-    {
-     "type": "damage",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "psychic"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:52",
-     "origin": "model_v2",
-     "deferred": true
     }
    ],
    "options": null,
@@ -1215,7 +1133,7 @@
    },
    "target": null,
    "text_sha256": "634016e282bee90709bc2d0e7ac58bde1e172ec658080f385787e9ccdb8442a0",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.fate.court_of_the_heavenly_ledger_fate_domain": {
    "effects": [
@@ -1242,98 +1160,8 @@
      "duration": "concentration"
     },
     {
-     "type": "roll_modifier",
-     "applies_to": "ally",
-     "roll": "attack",
-     "amount": "1d8",
-     "consume": "held",
-     "once_per_turn": "court_of_the_heavenly_ledger",
-     "duration": "concentration",
-     "max_cl": 14
-    },
-    {
-     "type": "roll_modifier",
-     "applies_to": "ally",
-     "roll": "attack",
-     "amount": "1d10",
-     "consume": "held",
-     "once_per_turn": "court_of_the_heavenly_ledger",
-     "duration": "concentration",
-     "min_cl": 15
-    },
-    {
-     "type": "roll_modifier",
-     "applies_to": "ally",
-     "roll": "check",
-     "amount": "1d8",
-     "consume": "held",
-     "once_per_turn": "court_of_the_heavenly_ledger",
-     "duration": "concentration",
-     "max_cl": 14
-    },
-    {
-     "type": "roll_modifier",
-     "applies_to": "ally",
-     "roll": "check",
-     "amount": "1d10",
-     "consume": "held",
-     "once_per_turn": "court_of_the_heavenly_ledger",
-     "duration": "concentration",
-     "min_cl": 15
-    },
-    {
-     "type": "roll_modifier",
-     "applies_to": "ally",
-     "roll": "save",
-     "amount": "1d8",
-     "consume": "held",
-     "once_per_turn": "court_of_the_heavenly_ledger",
-     "duration": "concentration",
-     "max_cl": 14
-    },
-    {
-     "type": "roll_modifier",
-     "applies_to": "ally",
-     "roll": "save",
-     "amount": "1d10",
-     "consume": "held",
-     "once_per_turn": "court_of_the_heavenly_ledger",
-     "duration": "concentration",
-     "min_cl": 15
-    },
-    {
      "type": "zone",
-     "follows_owner": true,
-     "recipient_text": "enemies that roll a natural 1 inside take **`3d8` Psychic damage**",
-     "triggers": [
-      {
-       "on": [
-        "start"
-       ],
-       "who": "hostile",
-       "first_each_round": true,
-       "effects": [
-        {
-         "type": "roll_modifier",
-         "applies_to": "target",
-         "roll": "attack",
-         "amount": "-1d8",
-         "consume": "next",
-         "duration": "until_start_of_next_turn",
-         "max_cl": 14
-        },
-        {
-         "type": "roll_modifier",
-         "applies_to": "target",
-         "roll": "attack",
-         "amount": "-1d10",
-         "consume": "next",
-         "duration": "until_start_of_next_turn",
-         "min_cl": 15
-        }
-       ]
-      }
-     ]
+     "follows_owner": true
     }
    ],
    "options": null,
@@ -1366,7 +1194,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "90cfe393c089f7b112408d5a4abfc1a89dbd271b40e28a041509ddd73655badc"
+   "text_sha256": "90cfe393c089f7b112408d5a4abfc1a89dbd271b40e28a041509ddd73655badc",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.fate.words#exorcising_name": {
    "effects": [],
@@ -1648,28 +1477,17 @@
          "dc": "technique_save_dc",
          "on_fail": [
           {
-           "roll_target": {
-            "kind": "save"
-           },
-           "type": "attack_modifier",
+           "type": "roll_modifier",
            "applies_to": "target",
-           "dice": {
-            "count": 1,
-            "count_formula": null,
-            "sides": 4,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "the first attack roll or saving throw it makes inside the aura",
+           "rolls": [
+            "attack",
+            "save"
+           ],
+           "amount": "-1d4",
+           "consume": "next",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:51",
-           "origin": "model_v2"
+           "harmful": true,
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:51"
           }
          ],
          "on_success": [],
@@ -1911,29 +1729,6 @@
        25
       ]
      ]
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:55",
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
-     "type": "temp_hp",
-     "dice": null,
-     "formula": "text:your proficiency bonus before damage is applied",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:55",
-     "origin": "parser",
-     "deferred": true
     }
    ],
    "options": null,
@@ -1967,7 +1762,7 @@
    },
    "target": null,
    "text_sha256": "f7ea671ffa6218214becf2cd31705be04e8b762b03f91dab4d200cfd6b97af6a",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

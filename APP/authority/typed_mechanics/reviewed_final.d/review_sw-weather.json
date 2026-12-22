@@ -4,22 +4,7 @@
   "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#four_season_reversal": {
    "text_sha256": "d0434c9649c5e85b9becf3c0a824d43bbc1b8c5026735ac03c18db78a1f1af7e",
    "use_limit": "once_per_long_rest",
-   "effects": [
-    {
-     "type": "immunity",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:100",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,
@@ -32,7 +17,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#heaven_breaks_the_banner": {
    "text_sha256": "d13eb1a43af303b78aba96b79f784969e418aeeca1cf0be168f3f4c07e6d0181",
@@ -262,7 +247,6 @@
      "name": "court_of_the_closed_distance",
      "label": "Court of the Closed Distance",
      "duration": "one_minute",
-     "ends_if_incapacitated": true,
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:79"
     }
    ],
@@ -1031,7 +1015,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   }
   },
   "tianxia.talent.yang.sovereign_completion_arts#dawn_commands_the_fallen_breath": {
    "text_sha256": "d4aa86b8ec407b46369bae4276fcd3d63a78d8754f00eb48a7e6fec161e87b3b",
@@ -1208,7 +1196,8 @@
           "radiant",
           "force"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:71"
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:71",
+         "formula": "key_ability_modifier"
         },
         {
          "type": "mark",

@@ -9,12 +9,6 @@
      "ability": "wis",
      "dc": "technique_save_dc",
      "applies_to": "target",
-     "disadvantage_if_kind": [
-      "spirit",
-      "ghost",
-      "possession entity",
-      "incorporeal"
-     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:112",
      "on_fail": [
       {

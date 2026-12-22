@@ -34,7 +34,7 @@
         "flat": 0,
         "formula": "none",
         "damage_types": [
-         "ruin"
+         "force"
         ],
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:95"
        },
@@ -62,7 +62,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 8,
          "count_formula": null,
          "sides": 10,
          "bonus": null,
@@ -71,15 +71,26 @@
         "flat": 0,
         "formula": "none",
         "damage_types": [
-         "ruin"
+         "force"
         ],
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:95"
        },
        {
-        "type": "gain_resource",
-        "applies_to": "self",
-        "resource_id": "resource:named.black_vein_strain",
-        "flat": 1,
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "ALL"
+         ],
+         "next": true,
+         "preview": {
+          "kind": "check",
+          "group": "its next check"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "its next check",
+        "duration": "until_start_of_your_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:95"
        }
       ]
@@ -124,7 +135,8 @@
     "text": "One visible formation node, ward, talisman effect, barrier, summoned construct, or ongoing non-Secret technique-state"
    },
    "text_sha256": "e39db74bb5b09065924a527551dafa8a835a289fc4b935586ee31657ceaff9e5",
-   "coverage": "CORE_WITH_RIDERS"
+   "coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.pressure_points.core_meridian_arts#technique_closing_point": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -193,10 +205,24 @@
        "applies_to": "target",
        "pick": "chosen",
        "mode": "watch",
-       "when": "before",
-       "duration": "until_start_of_your_next_turn",
-       "reuse_text": "it has Disadvantage on the first attack roll of that use",
-       "on_reuse": [],
+       "when": "after",
+       "duration": "until_end_of_next_turn",
+       "reuse_text": "it takes 3d8 Force damage",
+       "on_reuse": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ],
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:101"
+        }
+       ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:101"
       }
      ],
@@ -312,7 +338,7 @@
           "condition": "none",
           "distance_ft": 0,
           "on": "the next Constitution saving throw",
-          "duration": "until_end_of_turn",
+          "duration": "until_end_of_next_turn",
           "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:92",
           "origin": "model_v2"
          }
@@ -519,20 +545,6 @@
    },
    "effects": [
     {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Consuming Bite deals +5d10 extra damage",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:161",
-     "origin": "model"
-    },
-    {
      "type": "state",
      "name": "mountain_felling_axe_body",
      "applies_to": "self",
@@ -555,13 +567,6 @@
     [
      {
       "resource": "cp",
-      "amount": 3,
-      "amount_formula": null
-     }
-    ],
-    [
-     {
-      "resource": "stamina",
       "amount": 3,
       "amount_formula": null
      }
@@ -729,20 +734,6 @@
      "duration": "special",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:52",
      "origin": "model"
-    },
-    {
-     "type": "healing",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:52",
-     "origin": "model"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -752,7 +743,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "6a4bd41a765638d37d87521fa734daf7f4e999101135029c785b9dc1e3168792",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.death.strategic_projects_nascent_soul#legion_of_the_restless_dead": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -124,12 +124,6 @@
       "resource": "cp",
       "amount": 4
      }
-    ],
-    [
-     {
-      "resource": "stamina",
-      "amount": 4
-     }
     ]
    ],
    "use_limit": null,
@@ -277,12 +271,6 @@
     [
      {
       "resource": "cp",
-      "amount": 3
-     }
-    ],
-    [
-     {
-      "resource": "stamina",
       "amount": 3
      }
     ]
@@ -636,12 +624,6 @@
       "resource": "cp",
       "amount": 1
      }
-    ],
-    [
-     {
-      "resource": "stamina",
-      "amount": 1
-     }
     ]
    ],
    "use_limit": null,
@@ -727,12 +709,6 @@
       "resource": "cp",
       "amount": 5
      }
-    ],
-    [
-     {
-      "resource": "stamina",
-      "amount": 5
-     }
     ]
    ],
    "use_limit": null,
@@ -783,13 +759,6 @@
        "base_condition": "restrained",
        "applies_to": "target",
        "duration": "one_minute",
-       "rule": {
-        "no_teleport": true,
-        "save_mode": {
-         "STR": "DISADVANTAGE",
-         "DEX": "DISADVANTAGE"
-        }
-       },
        "turn_start_effects": [
         {
          "type": "damage",
@@ -890,7 +859,19 @@
      "on": "",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:57",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "flat_by_cl": [
+      [
+       1,
+       4,
+       1
+      ],
+      [
+       5,
+       20,
+       2
+      ]
+     ]
     },
     {
      "type": "state",
@@ -914,12 +895,6 @@
     [
      {
       "resource": "cp",
-      "amount": 1
-     }
-    ],
-    [
-     {
-      "resource": "stamina",
       "amount": 1
      }
     ]
@@ -1011,13 +986,6 @@
            "duration": "instant",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:118",
            "origin": "model_v2"
-          },
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "halved": true,
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:118"
           }
          ],
          "origin": "model_v2"
@@ -1196,43 +1164,52 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "prone",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:103",
-       "origin": "model_v2"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:103",
-       "origin": "model_v2"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "remaining_movement",
-       "applies_to": "target",
-       "flat": -10,
+       "type": "choose_effects",
+       "name": "Fortress-Breaker's Denial",
+       "count": 1,
+       "result": "failed its saving throw",
+       "options": [
+        {
+         "label": "Halt its movement",
+         "effects": [
+          {
+           "type": "remaining_movement",
+           "applies_to": "target",
+           "becomes": 0,
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:103"
+          }
+         ]
+        },
+        {
+         "label": "Knock it Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "prone",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:103"
+          }
+         ]
+        },
+        {
+         "label": "Strip its Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:103"
+          }
+         ]
+        }
+       ],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:103"
       }
      ],
-     "origin": "model_v2"
+     "on_success": [],
+     "origin": "model_v2",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:103"
     }
    ],
    "options": null,
@@ -1326,21 +1303,6 @@
   "tianxia.talent.guardian.shield_companion_reaction": {
    "text_sha256": "3182add381685463437663a7aba28871623bc56ed4e91107a0ee6ee48fec6529",
    "effects": [
-    {
-     "type": "movement",
-     "applies_to": "ally",
-     "flat": 5,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:48",
-     "origin": "model_v2",
-     "deferred": true
-    },
     {
      "roll_target": {
       "kind": "save"

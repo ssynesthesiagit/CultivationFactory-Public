@@ -377,7 +377,7 @@ def load_athletics():
     return athletics_sweep_support
 
 
-def test_dragon_felling_chop_gives_no_disadvantage_against_an_unmounted_target():
+def test_dragon_felling_chop_asks_no_save_of_an_unmounted_target_your_size():
     from combat.gate2_runtime_models import ActionIntent as Intent
     from combat.gate4_engine import Gate4ControllerEngine
 
@@ -396,7 +396,7 @@ def test_dragon_felling_chop_gives_no_disadvantage_against_an_unmounted_target()
     start = len(e.events)
     e.execute_intent(Intent(intent_id="x", decision_id=c.decision_id, candidate_id=c.candidate_id, state_version=c.state_version,
                             actor_id=ath.ME, target_ids=c.target_ids, destination=c.destination))
-    assert [ev.payload.get("mode") for ev in e.events[start:] if ev.event_type == "SAVE_ROLLED"] == ["NORMAL"]
+    assert not [ev for ev in e.events[start:] if ev.event_type == "SAVE_ROLLED"]
 
 
 

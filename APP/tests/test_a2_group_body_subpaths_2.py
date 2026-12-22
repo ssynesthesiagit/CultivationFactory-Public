@@ -45,11 +45,11 @@ def submit_statue(combat,mid):
         candidate_id=c.candidate_id,state_version=c.state_version,actor_id=c.actor_id,target_ids=c.target_ids,
         destination=c.destination,option_ids=c.option_ids),primary_decision_record=None,reaction_provider=None)
 
-@pytest.mark.parametrize('feature,label',[
-    (E+'mountain_walking_sovereign','Mountain-Walking Sovereign'),
-    (E+'world_bearing_elephant_king','World-Bearing Elephant King'),
+@pytest.mark.parametrize('feature,label,ends',[
+    (E+'mountain_walking_sovereign','Mountain-Walking Sovereign',True),
+    (E+'world_bearing_elephant_king','World-Bearing Elephant King',False),  # prints 1 minute and no other end
 ])
-def test_elephant_unconscious_ends_growth_and_transformation_defenses(tmp_path,feature,label):
+def test_elephant_unconscious_ends_growth_and_transformation_defenses(tmp_path,feature,label,ends):
     def setup(bs):
         prepare(bs)
         add_action(bs[2],'Knock unconscious',[{'type':'condition','condition':'unconscious','applies_to':'target'}])
@@ -59,10 +59,10 @@ def test_elephant_unconscious_ends_growth_and_transformation_defenses(tmp_path,f
     press(combat,table,mid,label)
     turn(table,mid,FOE);press(combat,table,mid,'Knock unconscious',OWNER)
     e=reload(tmp_path,mid);actor=e.state.actors[OWNER]
-    assert actor.transformed_size_category is None
-    assert not any(c.data.get('name') in {'world_bearing_elephant_king','mountain_walking_large'} for c in actor.conditions.values())
-    assert not any(m.target_field=='damage_resistance' for m in actor.modifiers.values())
-    assert not any(z.active and z.owner_id==OWNER for z in e.state.zones.values())
+    assert (actor.transformed_size_category is None)==ends
+    assert any(c.data.get('name') in {'world_bearing_elephant_king','mountain_walking_large'} for c in actor.conditions.values())!=ends
+    assert any(m.target_field=='damage_resistance' for m in actor.modifiers.values())!=ends
+    assert any(z.active and z.owner_id==OWNER for z in e.state.zones.values())!=ends
 
 
 

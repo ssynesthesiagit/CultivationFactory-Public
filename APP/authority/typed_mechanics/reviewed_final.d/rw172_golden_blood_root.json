@@ -49,7 +49,7 @@
    },
    "area": null,
    "cost": [],
-   "use_limit": "text:rider only; modifies existing rows. no extra reaction or resource spend.",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,

@@ -9,7 +9,7 @@ is everything that touches the fight:
   Attack an object   a player's Action: one weapon's attacks (Extra Attack included) against an object in reach or range,
                  against its AC. Talents that change what a weapon does to objects are "object_damage" rows (block
                  "object_damage" in combat/rules/feature_blocks.d/sysv2_objects.json): Work-Axe Eye's Proficiency Bonus,
-                 Gate-Splitting Blow's extra dice and lower Damage Threshold (one variant of the action per way to pay it),
+                 Gate-Splitting Blow's extra dice past the Damage Threshold (one variant of the action per way to pay it),
                  Great Destroyer's double damage, ...
   object_damage  an effect type for a technique's own text ("It takes 40 Force or Necrotic damage, ignoring Resistance and
                  treating Damage Threshold as 0": Crumble Matter, Reduce Structure): aimed at an object it rolls and deals
@@ -58,6 +58,7 @@ from __future__ import annotations
 import copy
 import re
 from typing import Any
+from factory_authoring.typed_mechanics import dice_for_cl
 from .gate2_runtime_models import Position, ZoneState
 from .read_queries import invariant_memo
 from .object_geometry import target_cells
@@ -923,7 +924,8 @@ def _attack(ctx: Any, obj: Any) -> None:
             if row.get("add_weapon_die") and weapon.get("damage"):
                 extra = DiceSpec(count=int(row["add_weapon_die"]), sides=int(weapon["damage"]["sides"]), modifier=0)
             elif row.get("add_dice"):
-                extra = DiceSpec(count=int(row["add_dice"]["count"]), sides=int(row["add_dice"]["sides"]), modifier=0)
+                add = dice_for_cl(row.get("add_dice_by_cl"), row["cl"]) or row["add_dice"]
+                extra = DiceSpec(count=int(add["count"]), sides=int(add["sides"]), modifier=0)
             if extra is not None:
                 roll_extra = engine.roller.roll(extra, actor_id=actor.entity_id, reason=f"DAMAGE:{row['feature_id']}:object:{index + 1}", critical=critical)
                 engine._record_roll(roll_extra)

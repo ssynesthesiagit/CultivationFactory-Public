@@ -63,21 +63,7 @@
   },
   "tianxia.talent.athletics.scale_foe_close_quarters_technique": {
    "text_sha256": "51cf05515651b8f64f65547738c1e3713424840cb8a89a4887127eafa5d5ec3e",
-   "effects": [
-    {
-     "roll_target": {
-      "kind": "incoming_attack",
-      "preview": {
-       "kind": "attack",
-       "group": "attack"
-      }
-     },
-     "type": "disadvantage",
-     "applies_to": "attacker",
-     "on": "attacks made against you",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:65"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -93,7 +79,8 @@
    },
    "notes": [
     "Not typed in this row: Close Quarters Training (authority/bible/02_aspects_of_the_dao/04_athletics.md:66)."
-   ]
+   ],
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.athletics.wall_stunt_sure_grip_technique": {
    "text_sha256": "bb146659f1757a3eddf81425c4c8bf7bb83c859700164f1272e4b605f13dcab8",
@@ -150,37 +137,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:160"
     }
    ],
-   "options": [
-    {
-     "label": "Advantage on the Save",
-     "effects": [
-      {
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [],
-        "abilities": [
-         "DEX"
-        ],
-        "preview": {
-         "kind": "save",
-         "group": "the triggering dexterity saving throw"
-        },
-        "inside": {
-         "saves": [
-          "DEX"
-         ]
-        }
-       },
-       "type": "advantage",
-       "applies_to": "self",
-       "roll": "triggering_save",
-       "on": "the triggering Dexterity saving throw",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:160"
-      }
-     ]
-    }
-   ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
@@ -192,7 +148,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 17
+   "min_cl": 17,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.unbroken_pursuit_motion": {
    "text_sha256": "d66a5486688fb30b8e0552283d319a020a124c6884fdedd5e0e168820c4c8392",
@@ -332,12 +289,6 @@
         "type": "forced_movement",
         "applies_to": "target",
         "distance_ft": 15,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:68"
-       },
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "condition": "prone",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:68"
        }
       ],
@@ -502,7 +453,37 @@
       "damage_types": [
        "bludgeoning"
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:50"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:50",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        20,
+        4,
+        6
+       ]
+      ]
      }
     ]
    },
@@ -640,15 +621,6 @@
          }
         ],
         "type": "rider_menu"
-       }
-      ],
-      "on_success": [
-       {
-        "applies_to": "target",
-        "condition": "reaction_denied",
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:69",
-        "type": "condition"
        }
       ],
       "type": "save"
@@ -968,13 +940,6 @@
      "distance_ft": 60,
      "duration": "concentration",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:94"
-    },
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "ally",
-     "on": "checks to notice disguised voices, false commands, illusory sounds, supernatural music, hidden speakers, possession speaking through a host, concealed listeners, or emotional manipulation carried by sound",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:94"
     }
    ],
    "activation": {
@@ -987,7 +952,8 @@
     "centered_on_self": true,
     "shape": "emanation",
     "size_ft": 60
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.captivating_melody_action_30_ft_conc_1_min_1_cp": {
    "effects": [
@@ -1001,26 +967,11 @@
        "condition": "music_distracted",
        "applies_to": "target",
        "duration": "concentration",
-       "speed_delta": -10,
        "rule": {
-        "no_reactions": true,
         "check_mode": {
          "Perception": "DISADVANTAGE"
         }
-       },
-       "repeat_save": {
-        "ability": "WIS",
-        "timing": "END_OF_TURN"
        }
-      }
-     ],
-     "on_success": [
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "reaction_denied",
-       "expires_on": "START_OF_SELF_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:51"
       }
      ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:51"
@@ -1055,147 +1006,57 @@
    },
    "target": null,
    "text_sha256": "a4496791ceeb8fbf8105defdf879ef746909b520111d34a7fa8c35d787de8c23",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.core_concertos_heart_sound_palace#concerto_of_broken_breath": {
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "No Reactions",
-     "effects": [
+     "type": "save",
+     "ability": "con",
+     "applies_to": "creatures_in_area",
+     "on_fail": [
       {
-       "type": "save",
-       "ability": "con",
-       "applies_to": "creatures_in_area",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "thunder",
-          "psychic"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
-         "dice": {
-          "count": 8,
-          "sides": 8
-         }
-        },
-        {
-         "type": "condition",
-         "applies_to": "target",
-         "condition": "reaction_denied",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
-        }
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "thunder",
+        "psychic"
        ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "damage_types": [
-          "thunder",
-          "psychic"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
-         "dice": {
-          "count": 8,
-          "sides": 8
-         }
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
-      }
-     ]
-    },
-    {
-     "label": "Speed 0",
-     "effects": [
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
+       "dice": {
+        "count": 8,
+        "sides": 8
+       }
+      },
       {
-       "type": "save",
-       "ability": "con",
-       "applies_to": "creatures_in_area",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "thunder",
-          "psychic"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
-         "dice": {
-          "count": 8,
-          "sides": 8
-         }
-        },
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
-         "becomes": 0
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "damage_types": [
-          "thunder",
-          "psychic"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
-         "dice": {
-          "count": 8,
-          "sides": 8
-         }
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "incapacitated",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
-     ]
-    },
-    {
-     "label": "Disadvantage on Concentration",
-     "effects": [
+     ],
+     "on_success": [
       {
-       "type": "save",
-       "ability": "con",
-       "applies_to": "creatures_in_area",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "thunder",
-          "psychic"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
-         "dice": {
-          "count": 8,
-          "sides": 8
-         }
-        }
+       "type": "half_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "thunder",
+        "psychic"
        ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "damage_types": [
-          "thunder",
-          "psychic"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
-         "dice": {
-          "count": 8,
-          "sides": 8
-         }
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
+       "dice": {
+        "count": 8,
+        "sides": 8
+       }
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "reaction_denied",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
-     ]
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
     }
    ],
    "modifier": null,
@@ -1284,70 +1145,30 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#disruptive_harmony": {
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Disadvantage on Concentration",
-     "effects": [
+     "type": "save",
+     "ability": "con",
+     "applies_to": "target",
+     "on_fail": [
       {
-       "type": "save",
-       "ability": "con",
-       "applies_to": "target",
-       "on_fail": [
-        {
-         "roll_target": {
-          "kind": "concentration",
-          "next": true,
-          "preview": {
-           "kind": "save",
-           "group": "its next concentration saving throw"
-          }
-         },
-         "type": "disadvantage",
-         "applies_to": "target",
-         "on": "its next Concentration saving throw",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
+       "roll_target": {
+        "kind": "concentration",
+        "next": true,
+        "preview": {
+         "kind": "save",
+         "group": "its next concentration saving throw"
         }
-       ],
-       "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
-      }
-     ]
-    },
-    {
-     "label": "No Reactions",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "con",
+       },
+       "type": "disadvantage",
        "applies_to": "target",
-       "on_fail": [
-        {
-         "type": "condition",
-         "applies_to": "target",
-         "condition": "reaction_denied",
-         "expires_on": "START_OF_SELF_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
-        }
-       ],
-       "on_success": [],
+       "on": "its next Concentration saving throw",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
       }
-     ]
-    },
-    {
-     "label": "Speed -10",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "con",
-       "applies_to": "target",
-       "on_fail": [],
-       "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
-      }
-     ]
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
     }
    ],
    "modifier": null,
@@ -1696,7 +1517,8 @@
         "thunder",
         "psychic"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:33"
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:33",
+       "formula": "key_ability_modifier"
       }
      ],
      "on_miss": [],
@@ -1725,72 +1547,21 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune": {
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Prevent Invisibility",
-     "effects": [
+     "type": "save",
+     "ability": "wis",
+     "applies_to": "target",
+     "on_fail": [
       {
-       "type": "save",
-       "ability": "wis",
+       "type": "deny_invisible",
        "applies_to": "target",
-       "on_fail": [
-        {
-         "type": "deny_invisible",
-         "applies_to": "target",
-         "condition": "invisible",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "condition",
-         "applies_to": "target",
-         "condition": "reaction_denied",
-         "expires_on": "START_OF_SELF_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
-        }
-       ],
+       "condition": "invisible",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
       }
-     ]
-    },
-    {
-     "label": "Disadvantage on Next Attack",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "wis",
-       "applies_to": "target",
-       "on_fail": [
-        {
-         "roll_target": {
-          "kind": "attack",
-          "preview": {
-           "kind": "attack",
-           "group": "attack"
-          }
-         },
-         "type": "disadvantage",
-         "applies_to": "target",
-         "on": "its next attack roll",
-         "expires_on": "CONCENTRATION_END",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "condition",
-         "applies_to": "target",
-         "condition": "reaction_denied",
-         "expires_on": "START_OF_SELF_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
-      }
-     ]
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
     }
    ],
    "modifier": null,
@@ -1815,12 +1586,13 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": true
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
    },
    "target": null,
-   "text_sha256": "95bbc24f57d137e274997d1864cfb46a1f1762e7ebf9d386bdd67e7cf3a56144"
+   "text_sha256": "95bbc24f57d137e274997d1864cfb46a1f1762e7ebf9d386bdd67e7cf3a56144",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex": {
    "effects": [
@@ -2002,41 +1774,9 @@
   },
   "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#wall_of_smoke": {
    "text_sha256": "ea90add858c2c180d4b07cd04537e14b2af5ae9c62830e96eb0d4ae32c55ec08",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "creatures_in_area",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:69",
-     "flat": 0,
-     "formula": "none",
-     "on": "ranged attacks that pass through at least two of its cubes if the attacker relies on sight",
-     "origin": "model",
-     "roll_target": null,
-     "type": "disadvantage"
-    }
-   ],
+   "effects": [],
    "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "attacker",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:69",
-      "flat": 0,
-      "formula": "none",
-      "on": "ranged attacks that pass through at least two of its cubes",
-      "origin": "model_v2",
-      "roll_target": null,
-      "type": "disadvantage"
-     }
-    ],
+    "effects": [],
     "group": "Veil",
     "limit": "none",
     "optional": false,
@@ -2061,7 +1801,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_FLOWING_RIVER_FLOWING_RIVER_TRAINING": {
    "text_sha256": "a1c9c07048e005edd0b654b39040d627f795f8ac4235255784357c9471da134e",

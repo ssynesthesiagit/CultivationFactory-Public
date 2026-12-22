@@ -12,7 +12,7 @@
     {
      "type": "save_bonus",
      "applies_to": "self",
-     "flat": 1,
+     "flat": 2,
      "formula": "none",
      "damage_types": [],
      "ability": "none",
@@ -25,8 +25,7 @@
      "against": [
       "charmed",
       "frightened",
-      "category:heart_demon",
-      "category:meditation_disruption"
+      "category:heart_demon"
      ]
     }
    ],
@@ -39,7 +38,7 @@
    },
    "cost": [],
    "rarity": "Common.",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman": {
    "text_sha256": "03b9c4fef6d4020e4ecc1aa0ea8773ffe0075976bfa9a1f072f79fb237f0157a",
@@ -283,8 +282,7 @@
        ],
        "check": {
         "name": "Cultivation Check"
-       },
-       "on_failure": "suppress"
+       }
       }
      ]
     },
@@ -309,8 +307,7 @@
        ],
        "check": {
         "name": "Cultivation Check"
-       },
-       "on_failure": "suppress"
+       }
       }
      ]
     },
@@ -335,8 +332,7 @@
        ],
        "check": {
         "name": "Cultivation Check"
-       },
-       "on_failure": "suppress"
+       }
       }
      ]
     }

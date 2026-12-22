@@ -28,7 +28,7 @@
      }
     ]
    ],
-   "use_limit": "text:cannot reduce same-event generated damage.",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,

@@ -7,7 +7,7 @@
     {
      "applies_to": "target",
      "duration": {
-      "kind": "until_removed"
+      "kind": "until_end_of_your_next_turn"
      },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:88",
      "mark": "Waning Mark",
@@ -26,7 +26,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.yin.moonlit_preservation_10_min_ritual_touch_2_cp": {
    "text_sha256": "4a099bd579cefa13c9f9cd5d9178f0f2b44b81fd3a03b88b9c29015ebc6d4690",
@@ -59,27 +60,7 @@
   },
   "tianxia.talent.yin.sovereign_stillness_arts#no_dawn_repeats_itself": {
    "text_sha256": "66cf121222d0576b50af9f5c02648a3d608371b1b6798e8fc31cdbd9da8a22e1",
-   "effects": [
-    {
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_removed"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:105",
-       "mark": "Waning Mark",
-       "origin": "structure",
-       "type": "mark"
-      }
-     ],
-     "on_success": [],
-     "origin": "model_v2",
-     "type": "save"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "no_action",
     "requirement": null,
@@ -98,31 +79,12 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#seal_the_repetition": {
    "text_sha256": "a31475d2f88a08dd08c3effaf9e2c61e1d869e29df43773430f7cd2a12d14954",
-   "effects": [
-    {
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_removed"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:66",
-       "mark": "Waning Mark",
-       "origin": "structure",
-       "type": "mark"
-      }
-     ],
-     "on_success": [],
-     "origin": "model_v2",
-     "type": "save"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "no_action",
     "requirement": null,
@@ -141,7 +103,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.yin.the_quiet_after_speech_1_cp_on_spending_mark_from_a_speaking_casting_shouting_foe": {
    "text_sha256": "ac8546bffc9f85c16fbea6273fd25b193d126ee4d0eaea90e110c1f5de85e59a",

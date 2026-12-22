@@ -755,17 +755,6 @@
      "difficult": "hostile",
      "triggers": [],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5594",
-     "dice": {
-      "count": 3,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "damage_types": [
-      "psychic",
-      "cold"
-     ],
      "formula": "none",
      "flat": 0
     }
@@ -1203,10 +1192,6 @@
        "applies_to": "target",
        "duration": "one_minute",
        "condition_label": "Perfect Witness",
-       "repeat_save": {
-        "ability": "CHA",
-        "when": "end"
-       },
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2498"
       }
      ],
@@ -1531,36 +1516,8 @@
      "follows_owner": true,
      "triggers": [],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6448",
-     "dice": {
-      "count": 2,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "damage_types": [
-      "psychic",
-      "force"
-     ],
      "formula": "none",
      "flat": 0
-    },
-    {
-     "type": "zone",
-     "dice": {
-      "count": 1,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "damage_types": [
-      "psychic",
-      "force"
-     ],
-     "formula": "none",
-     "flat": 0,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:6448"
     }
    ],
    "options": null,
@@ -1666,11 +1623,27 @@
    "text_sha256": "e6de43a63829bacff7cf8d3571ddea39983f0f4fd7ed5603d1bd2c3f09bb0c26",
    "effects": [
     {
-     "type": "gain_resource",
-     "resource_id": "resource:named.dream_morsel",
-     "amount": 1,
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:1731"
+     "type": "if_target_state",
+     "conditions": [
+      "unconscious",
+      "incapacitated",
+      "paralyzed",
+      "stunned",
+      "petrified",
+      "frightened"
+     ],
+     "marks": [
+      "Nightmare Scar"
+     ],
+     "effects": [
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.dream_morsel",
+       "amount": 1,
+       "applies_to": "self",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:1731"
+      }
+     ]
     },
     {
      "type": "save",
@@ -2192,43 +2165,11 @@
    "options": [
     {
      "label": "Rehearse Success",
-     "effects": [
-      {
-       "roll_target": null,
-       "type": "advantage",
-       "applies_to": "ally",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "the d20 Test",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:80",
-       "origin": "model_options"
-      }
-     ]
+     "effects": []
     },
     {
      "label": "Rehearse Failure",
-     "effects": [
-      {
-       "roll_target": null,
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "the d20 Test",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:80",
-       "origin": "model_options"
-      }
-     ]
+     "effects": []
     },
     {
      "label": "Change the Symbol",
@@ -3215,7 +3156,12 @@
      "duration": {
       "kind": "until_removed"
      },
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:378"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:378",
+     "only_kind": [
+      "intruder",
+      "curse source",
+      "restless dead"
+     ]
     }
    ],
    "options": null,
@@ -3346,6 +3292,14 @@
        },
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:430"
       }
+     ],
+     "only_kind": [
+      "intruder",
+      "restless dead",
+      "fiend",
+      "demon",
+      "undead spirit",
+      "possessing entity"
      ]
     }
    ],
@@ -3414,10 +3368,6 @@
         "rule": {
          "no_teleport": true
         }
-       },
-       "repeat_save": {
-        "ability": "CHA",
-        "when": "end"
        },
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:459"
       }
@@ -3576,6 +3526,17 @@
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:508",
        "menu": "spiritual_pressure"
       }
+     ],
+     "only_kind": [
+      "host",
+      "intruder",
+      "restless dead",
+      "fiend",
+      "demon",
+      "undead spirit",
+      "possessing entity",
+      "possessed",
+      "spirit asset"
      ]
     }
    ],
@@ -4174,12 +4135,53 @@
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2202"
       },
       {
-       "type": "end_effect",
-       "applies_to": "target",
-       "select": "beneficial",
-       "choose_instance": true,
-       "on_success": "end",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2202"
+       "type": "choose_effects",
+       "name": "Bite the Halo",
+       "result": "failed its Charisma saving throw",
+       "count": 1,
+       "options": [
+        {
+         "label": "Ordinary, lower Source CL: it ends",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "beneficial",
+           "choose_instance": true,
+           "on_success": "end",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2202"
+          }
+         ]
+        },
+        {
+         "label": "Restricted or equal Source CL: suppressed until the end of your next turn",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "beneficial",
+           "choose_instance": true,
+           "on_success": "suppress",
+           "success_rounds": 1,
+           "until": "actor"
+          }
+         ]
+        },
+        {
+         "label": "Higher or protected: one benefit suppressed until the start of your next turn",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "beneficial",
+           "choose_instance": true,
+           "on_success": "suppress",
+           "success_rounds": 1,
+           "until": "actor_start"
+          }
+         ]
+        }
+       ]
       }
      ],
      "on_success": [
@@ -4359,12 +4361,43 @@
        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2299"
       },
       {
-       "type": "end_effect",
-       "applies_to": "target",
-       "select": "beneficial",
-       "choose_instance": true,
-       "on_success": "end",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2299"
+       "type": "choose_effects",
+       "name": "Empty Heaven Maw",
+       "result": "failed its Charisma saving throw",
+       "count": 1,
+       "options": [
+        {
+         "label": "Ordinary or Restricted, lower Source CL: it ends",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "beneficial",
+           "choose_instance": true,
+           "on_success": "end",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2299"
+          }
+         ]
+        },
+        {
+         "label": "Equal Source CL: suppressed for the scene",
+         "effects": []
+        },
+        {
+         "label": "Higher or protected: one benefit suppressed until the end of your next turn",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "beneficial",
+           "choose_instance": true,
+           "on_success": "suppress",
+           "success_rounds": 1,
+           "until": "actor"
+          }
+         ]
+        }
+       ]
       }
      ],
      "on_success": [
@@ -4591,28 +4624,63 @@
   },
   "tianxia.tradition.spirit.knot_weaver.feature.sever_the_false_thread": {
    "text_sha256": "b3056e33b26c169659a67f18cc5bfc8a859cd909fe3f40de66da347b19acf778",
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "end_effect",
-     "applies_to": "target",
-     "conditions": [
-      "charmed",
-      "frightened"
-     ],
-     "check": {
-      "name": "Cultivation Check"
-     },
-     "on_success": "end",
-     "failure_advantage": {
-      "against": [
-       "charmed",
-       "frightened"
-      ]
-     },
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3650"
+     "label": "Ordinary, lower Source CL: the tie ends",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "charmed",
+        "frightened"
+       ],
+       "check": {
+        "name": "Cultivation Check"
+       },
+       "on_success": "end",
+       "failure_advantage": {
+        "against": [
+         "charmed",
+         "frightened"
+        ]
+       },
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3650"
+      }
+     ]
+    },
+    {
+     "label": "Restricted or equal Source CL: suppressed for the scene",
+     "effects": []
+    },
+    {
+     "label": "Higher or protected: one expression suppressed until the end of your next turn",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "charmed",
+        "frightened"
+       ],
+       "check": {
+        "name": "Cultivation Check"
+       },
+       "on_success": "suppress",
+       "failure_advantage": {
+        "against": [
+         "charmed",
+         "frightened"
+        ]
+       },
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3650",
+       "success_rounds": 1,
+       "until": "actor"
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -5159,30 +5227,43 @@
   },
   "tianxia.tradition.spirit.mercy_flayer.feature.peel_the_wound": {
    "text_sha256": "b06a64c9143855f48de3417fd2e96595efb793b0e90528807360e7df182e7ee9",
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "end_effect",
-     "applies_to": "target",
-     "conditions": [
-      "charmed",
-      "frightened",
-      "poisoned"
-     ],
-     "check": {
-      "name": "Cultivation Check"
-     },
-     "on_success": "end",
-     "failure_advantage": {
-      "against": [
-       "charmed",
-       "frightened",
-       "poisoned"
-      ]
-     },
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2600"
+     "label": "Suppress for the scene",
+     "effects": []
+    },
+    {
+     "label": "Extract: end an ordinary effect of lower Source CL",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+       ],
+       "check": {
+        "name": "Cultivation Check"
+       },
+       "on_success": "end",
+       "failure_advantage": {
+        "against": [
+         "charmed",
+         "frightened",
+         "poisoned"
+        ]
+       },
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2600"
+      }
+     ]
+    },
+    {
+     "label": "Expose",
+     "effects": []
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -5332,7 +5413,7 @@
       "first": false
      },
      "type": "advantage",
-     "applies_to": "creatures_in_area",
+     "applies_to": "allies_in_area",
      "on": "death saving throws",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2690"
     }
@@ -5874,10 +5955,6 @@
          "applies_to": "target",
          "duration": "until_removed",
          "condition_label": "Confession Crack",
-         "repeat_save": {
-          "ability": "CHA",
-          "when": "end"
-         },
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4190"
         }
        ],
@@ -6715,12 +6792,6 @@
                "expires_on": "START_OF_TARGET_NEXT_TURN",
                "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4430",
                "origin": "reviewed"
-              },
-              {
-               "type": "movement_bar",
-               "applies_to": "target",
-               "avoid": "ally",
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ]
             },

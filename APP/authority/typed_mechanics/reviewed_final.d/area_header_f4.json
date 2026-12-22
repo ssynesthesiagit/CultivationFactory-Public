@@ -67,20 +67,6 @@
        "origin": "reviewed",
        "type": "healing_reduction",
        "amount": "none"
-      },
-      {
-       "type": "deny_temp_hp",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:192",
-       "origin": "reviewed"
       }
      ],
      "on_success": [
@@ -238,215 +224,7 @@
     "size_ft": 20,
     "centered_on_self": true
    },
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 3,
-      "count_formula": null,
-      "sides": 8
-     },
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "on": "",
-     "origin": "model_v2",
-     "type": "temp_hp"
-    },
-    {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 15,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "movement"
-    },
-    {
-     "distance_ft": 15,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
-     "mode": "move",
-     "no_opportunity_attacks": true,
-     "origin": "parser",
-     "type": "movement"
-    },
-    {
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
-     "on": "its next Strength, Dexterity, or Constitution saving throw before the end of its next turn",
-     "origin": "parser",
-     "roll_target": {
-      "abilities": [
-       "STR",
-       "DEX",
-       "CON"
-      ],
-      "against": [],
-      "inside": {
-       "saves": [
-        "STR",
-        "DEX",
-        "CON"
-       ]
-      },
-      "kind": "save",
-      "next": true,
-      "preview": {
-       "group": "its next strength, dexterity, or constitution saving throw before the end of its next turn",
-       "kind": "save"
-      }
-     },
-     "type": "advantage"
-    },
-    {
-     "amount": 1,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
-     "origin": "parser",
-     "type": "ac_bonus"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 3,
-      "count_formula": null,
-      "sides": 8
-     },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "on": "",
-     "origin": "model",
-     "type": "healing"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
-     "flat": 0,
-     "formula": "none",
-     "on": "saving throw against poison, disease, fear, or physical exhaustion",
-     "origin": "model",
-     "roll_target": {
-      "abilities": [],
-      "against": [
-       "exhaustion",
-       "poisoned"
-      ],
-      "kind": "save",
-      "next": false,
-      "preview": {
-       "group": "saving throw against poison, disease, fear, or physical exhaustion",
-       "kind": "save"
-      }
-     },
-     "type": "advantage"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
-     "flat": 10,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "speed"
-    }
-   ],
    "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "special",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
-      "flat": 1,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "ac_bonus"
-     },
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [
-       "acid",
-       "cold",
-       "fire",
-       "lightning",
-       "poison"
-      ],
-      "distance_ft": 0,
-      "duration": "special",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "resistance"
-     },
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "special",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
-      "flat": 10,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "speed"
-     },
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "special",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
-      "flat": 0,
-      "formula": "none",
-      "on": "death saving throws and checks to resist bodily transformation",
-      "origin": "model_v2",
-      "roll_target": {
-       "first": false,
-       "kind": "death_save"
-      },
-      "type": "advantage"
-     }
-    ],
     "group": "",
     "limit": "none",
     "optional": true,
@@ -457,7 +235,70 @@
     "targets": [
      "Prepare a Body-Tempering Meal"
     ],
-    "when": "use"
+    "when": "use",
+    "options": [
+     {
+      "label": "+1 AC while wearing armor or wielding a shield",
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "special",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
+        "flat": 1,
+        "formula": "none",
+        "on": "",
+        "origin": "model_v2",
+        "type": "ac_bonus"
+       }
+      ]
+     },
+     {
+      "label": "Speed +10 feet",
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "special",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
+        "flat": 10,
+        "formula": "none",
+        "on": "",
+        "origin": "model_v2",
+        "type": "speed"
+       }
+      ]
+     },
+     {
+      "label": "Advantage on death saves and checks against bodily transformation",
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "special",
+        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
+        "flat": 0,
+        "formula": "none",
+        "on": "death saving throws and checks to resist bodily transformation",
+        "origin": "model_v2",
+        "roll_target": {
+         "first": false,
+         "kind": "death_save"
+        },
+        "type": "advantage"
+       }
+      ]
+     }
+    ]
    },
    "activation": {
     "economy": "action",
@@ -471,7 +312,156 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "effects": [],
+   "options": [
+    {
+     "label": "Regain 3d8 + key modifier HP",
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "ally",
+       "condition": "none",
+       "damage_types": [],
+       "dice": {
+        "bonus": null,
+        "bonus_formula": null,
+        "count": 3,
+        "count_formula": null,
+        "sides": 8
+       },
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "on": "",
+       "origin": "model",
+       "type": "healing"
+      }
+     ]
+    },
+    {
+     "label": "3d8 + key modifier Temporary HP",
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "ally",
+       "condition": "none",
+       "damage_types": [],
+       "dice": {
+        "bonus": null,
+        "bonus_formula": null,
+        "count": 3,
+        "count_formula": null,
+        "sides": 8
+       },
+       "distance_ft": 0,
+       "duration": "special",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "on": "",
+       "origin": "model_v2",
+       "type": "temp_hp"
+      }
+     ]
+    },
+    {
+     "label": "End Poisoned or Frightened",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "ally",
+       "conditions": [
+        "poisoned",
+        "frightened"
+       ],
+       "select": "any",
+       "choose_instance": true
+      }
+     ]
+    },
+    {
+     "label": "Advantage on the repeated save against poison, disease, fear or exhaustion",
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "ally",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
+       "flat": 0,
+       "formula": "none",
+       "on": "saving throw against poison, disease, fear, or physical exhaustion",
+       "origin": "model",
+       "roll_target": {
+        "abilities": [],
+        "against": [
+         "exhaustion",
+         "poisoned"
+        ],
+        "kind": "save",
+        "next": true,
+        "preview": {
+         "group": "saving throw against poison, disease, fear, or physical exhaustion",
+         "kind": "save"
+        }
+       },
+       "type": "advantage"
+      }
+     ]
+    },
+    {
+     "label": "Move 15 feet without Opportunity Attacks",
+     "effects": [
+      {
+       "distance_ft": 15,
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
+       "mode": "move",
+       "no_opportunity_attacks": true,
+       "origin": "parser",
+       "type": "movement",
+       "applies_to": "ally"
+      }
+     ]
+    },
+    {
+     "label": "Advantage on the next STR, DEX or CON save",
+     "effects": [
+      {
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3518",
+       "on": "its next Strength, Dexterity, or Constitution saving throw before the end of its next turn",
+       "origin": "parser",
+       "roll_target": {
+        "abilities": [
+         "STR",
+         "DEX",
+         "CON"
+        ],
+        "against": [],
+        "inside": {
+         "saves": [
+          "STR",
+          "DEX",
+          "CON"
+         ]
+        },
+        "kind": "save",
+        "next": true,
+        "preview": {
+         "group": "its next strength, dexterity, or constitution saving throw before the end of its next turn",
+         "kind": "save"
+        }
+       },
+       "type": "advantage",
+       "applies_to": "ally"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.sovereign_soul_contract": {
    "text_sha256": "8ba74b5b2cb932f1afa8c2d641942ba61d805e45226681a3f83df97a0cee67ae",
@@ -726,12 +716,6 @@
        "origin": "model_v2",
        "type": "reaction_denied",
        "expires_on": "START_OF_TARGET_NEXT_TURN"
-      },
-      {
-       "condition": "reaction_denied",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16383",
-       "origin": "parser",
-       "type": "condition"
       }
      ],
      "on_success": [

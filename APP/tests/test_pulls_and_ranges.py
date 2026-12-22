@@ -475,8 +475,8 @@ def _bible_range_rows() -> list[tuple[str, str, tuple[str, int], dict]]:
             want, lead_end = ("self", 0), self_match.end()
         else:
             continue
-        if re.search(r"\bor\b[^()]*?(?:\d+\s*(?:feet|ft)\b|Touch\b|Self\b)", printed[lead_end:], re.I):
-            continue  # compound value: the printed header names an alternative reach (Touch or 30 ft)
+        if re.search(r"\bor\b[^()]*?(?:\d+\s*(?:feet|ft)\b|Touch\b|Self\b|Melee reach\b)", printed[lead_end:], re.I):
+            continue  # compound value: the printed header names an alternative reach (Touch or 30 ft, 30 ft or Melee reach)
         typed = mechanic.get("range") or {}
         if typed.get("kind") not in ("feet", "touch", "self"):
             continue

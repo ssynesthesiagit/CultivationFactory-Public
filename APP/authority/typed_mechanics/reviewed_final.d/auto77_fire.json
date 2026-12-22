@@ -6,36 +6,24 @@
    "text_sha256": "b0a5721df5a012e25d829a6c037ab5903e445dec263eadd0626b56a0887e76ac",
    "effects": [
     {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "flat": 0,
+     "type": "extra_damage",
+     "applies_to": "target",
      "formula": "key_ability_modifier",
      "damage_types": [
       "fire"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:176",
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:176",
-     "origin": "model_v2",
-     "deferred": true
+     "deferred": true,
+     "origin": "reviewed",
+     "on_hit_bonus": {
+      "attach_to_attack": false,
+      "bound": false,
+      "clause": " with fire damage",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "damage"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:176"
     }
    ],
    "options": null,
@@ -95,7 +83,8 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "FIRE_TAL_INCINERATING_LANCE": {
    "text_sha256": "2a4aa521a3e8c65ba505132115055fa75525308afca829b9baf427dba6721d31",

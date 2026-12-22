@@ -2,10 +2,10 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "foundation.ash_born_remnant_core_v0_2B.survivor_cinder_breath": {
-   "text_sha256": "de62504136bba4d6206359bd3c6c92ed277f3e7dd4c45ba15df250f90d9e9a6d",
+   "text_sha256": "138ff0b7604d57b8542ca16581793c024ed92bb7e56d8bb33c4cce3f7712e040",
    "activation": {
     "economy": "bonus_action",
-    "trigger": "You have Remnant Cinder and choose yourself or one willing creature within 30 feet.",
+    "trigger": "On your turn while you have Remnant Cinder.",
     "requirement": null,
     "source": "printed_action_type"
    },

@@ -117,7 +117,7 @@
     {
      "type": "save",
      "applies_to": "creatures_in_area",
-     "ability": "dex",
+     "ability": "str",
      "dc": "technique_save_dc",
      "on_fail": [],
      "on_success": [],
@@ -162,21 +162,34 @@
   "tianxia.talent.imbuement.reverse_the_weight_of_heaven_unmake_the_king_s_armor_grand_awakening#unmake_the_king_s_armor": {
    "effects": [
     {
-     "type": "damage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "cl",
-     "damage_types": [
-      "force"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:110",
-     "origin": "model_v2",
-     "deferred": true
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "kind": "cultivation",
+      "label": "Imbuement Check"
+     },
+     "target_check": {
+      "kind": "dc",
+      "basis": "save_dc",
+      "label": "the target's Save DC"
+     },
+     "on_success": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 10,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:110",
+       "origin": "model_v2"
+      }
+     ]
     }
    ],
    "options": null,
@@ -406,7 +419,10 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
    "area": null,
    "cost": [
     [
@@ -1274,26 +1290,18 @@
        "origin": "model_v2"
       },
       {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "directed_forced_movement",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 30,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:145",
-         "origin": "model"
-        }
-       ],
-       "on_success": []
+       "type": "directed_forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 30,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:145",
+       "origin": "model"
       }
      ],
      "on_miss": [],
@@ -1934,23 +1942,7 @@
    "text_sha256": "a841c2ea06a98e1806b6a5b32def67411d1df0c6c9d23cbd34592f9ba8b65bd2"
   },
   "tianxia.talent.ink.seals_scripts#living_seal_script": {
-   "effects": [
-    {
-     "type": "movement",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:78",
-     "origin": "model",
-     "deferred": true
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1986,32 +1978,7 @@
    "text_sha256": "e14f39617fd0bd3dd9a98a5cb4bc636246440c020f15784ade13143c3bd292ee"
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#empty_hand_breaks_the_formation_door": {
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [
-      "force"
-     ],
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 6,
-      "count_formula": null,
-      "sides": 8
-     },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:142",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -2025,31 +1992,7 @@
     "limit": "none",
     "group": "",
     "precondition": "If the target is not an artifact, Domain, Secret Inheritance, or Realm-defining structure",
-    "effects": [
-     {
-      "type": "rider",
-      "applies_to": "target",
-      "dice": {
-       "count": 6,
-       "count_formula": null,
-       "sides": 8,
-       "bonus": null,
-       "bonus_formula": null
-      },
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [
-       "force"
-      ],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:142",
-      "origin": "model_v2"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",

@@ -269,19 +269,11 @@
    "text_sha256": "e919e430961327104645129a48735c162c6da198923f7be87503a624a08e64e3",
    "effects": [
     {
-     "type": "spend_resource",
+     "type": "rider_step",
      "applies_to": "self",
-     "flat": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:68"
-    },
-    {
-     "type": "ignore_oa_from_target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:68"
-    },
-    {
-     "type": "reaction_move",
      "distance_ft": 5,
-     "direction": "toward",
+     "no_oa": true,
+     "label": "Counter-Slope Dao",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:68"
     },
     {
@@ -300,7 +292,22 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:68"
     }
    ],
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -509,28 +516,25 @@
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:67",
         "on_fail": [
          {
-          "type": "deny_temp_hp",
+          "type": "deny_teleport",
           "applies_to": "target",
+          "duration": "until_end_of_your_next_turn",
           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:67"
-         }
-        ],
-        "on_success": [
+         },
          {
-          "type": "deny_temp_hp",
+          "type": "deny_invisible",
           "applies_to": "target",
+          "duration": "until_end_of_your_next_turn",
           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:67"
          }
         ],
-        "disadvantage_if_kind": [
-         "unclean"
-        ]
+        "on_success": []
        }
       ]
      }
     ]
    },
    "effects": [],
-   "coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": "Dawnmark",
@@ -544,7 +548,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.core_solar_exorcism_arts#dawn_cleansing_wave": {
    "text_sha256": "f18baaa0ab7e704ab05114785324b72f1d316fe1754c206b873c2abd5b1cb93c",
@@ -714,7 +718,7 @@
       {
        "type": "mark",
        "mark": "Dawnmark",
-       "applies_to": "creatures_in_area",
+       "applies_to": "enemies_in_area",
        "duration": {
         "kind": "until_end_of_your_next_turn"
        },
@@ -733,7 +737,7 @@
       {
        "type": "mark",
        "mark": "Dawnmark",
-       "applies_to": "creatures_in_area",
+       "applies_to": "enemies_in_area",
        "duration": {
         "kind": "until_start_of_your_next_turn"
        },
@@ -939,42 +943,45 @@
    "modifier": {
     "effects": [
      {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [
-       "radiant"
+      "type": "if_creature_kind",
+      "kinds": [
+       "unclean"
       ],
-      "dice": {
-       "bonus": null,
-       "bonus_formula": null,
-       "count": 1,
-       "count_formula": null,
-       "sides": 8
-      },
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:62",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "on_hit_bonus": null,
-      "origin": "model_v2",
-      "type": "extra_damage"
-     },
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:62",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "reaction_denied"
+      "effects": [
+       {
+        "type": "if_marked",
+        "mark": "Dawnmark",
+        "effects": [
+         {
+          "ability": "none",
+          "applies_to": "target",
+          "condition": "none",
+          "damage_types": [
+           "radiant"
+          ],
+          "dice": {
+           "bonus": null,
+           "bonus_formula": null,
+           "count": 1,
+           "count_formula": null,
+           "sides": 8
+          },
+          "distance_ft": 0,
+          "duration": "instant",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:62",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "on_hit_bonus": null,
+          "origin": "model_v2",
+          "type": "extra_damage",
+          "once_per_turn": "dawnmark_scripture"
+         }
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:62"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:62"
      }
     ],
     "group": "",
@@ -982,12 +989,11 @@
     "optional": false,
     "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
+    "scope": "any_attack",
     "source": "model_v2",
-    "targets": [
-     "Dawnmark"
-    ],
-    "when": "use"
+    "targets": [],
+    "when": "hit",
+    "any_aspect": true
    },
    "activation": {
     "economy": "passive",
@@ -1001,7 +1007,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp": {
    "text_sha256": "bcab50cbcd09fe2b4798883d61bab11709876f3f0fd29e2e9446be9e5333c3cb",
@@ -1024,16 +1031,6 @@
       ]
      ],
      "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:48"
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "ally",
-     "formula": "pb",
-     "only_damage_types": [
-      "necrotic",
-      "radiant"
-     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:48"
     }
    ],
@@ -1072,7 +1069,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#consecrated_boundary": {
    "effects": [
@@ -1158,14 +1156,15 @@
    "text_sha256": "f10ede1b7f2888d2494742e86d28b6caebfd4196bb23f4915aab1d872b98ea1c",
    "effects": [
     {
+     "type": "advantage",
+     "applies_to": "self",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:72",
      "roll_target": {
-      "kind": "save"
+      "kind": "save",
+      "next": true
      },
-     "type": "attack_modifier",
-     "applies_to": "ally",
-     "formula": "pb",
-     "on": "saving throw",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:72"
+     "on": "the saving throw against the triggering effect"
     }
    ],
    "modifier": {
@@ -1192,14 +1191,15 @@
        "frightened"
       ],
       "kind": "creature_d20",
-      "range_ft": 60,
       "rolls": [
        "save"
-      ]
+      ],
+      "includes_self": true,
+      "self_only": true
      }
     ],
     "trigger_qualifiers": {
-     "includes_self": false,
+     "includes_self": true,
      "min_move_ft": 0,
      "movement_measure": null,
      "once": null,

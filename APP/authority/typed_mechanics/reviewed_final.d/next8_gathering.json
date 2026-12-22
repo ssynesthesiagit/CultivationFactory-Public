@@ -119,54 +119,9 @@
   },
   "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#quick_field_harvest": {
    "text_sha256": "3f9f101abf33434d2fbb57ed02ec79dc006b40abf9830f66f6c81385a3c09c1c",
-   "effects": [
-    {
-     "roll_target": null,
-     "type": "disadvantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Gathering Check when harvesting quickly",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:68",
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Clean Harvest"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "unless you spend 1 CP",
-    "effects": [
-     {
-      "roll_target": null,
-      "type": "disadvantage",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "the Gathering Check",
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:68",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -187,7 +142,7 @@
    "after": null,
    "min_cp_cost": null,
    "prerequisite": "CL 5+.",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#jade_knife_clean_cut": {
    "text_sha256": "abac405f9b1883c55e2e7dbaed26ad2931a24891a7123daa837029d835331fe5",
