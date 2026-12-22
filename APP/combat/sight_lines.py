@@ -7,6 +7,7 @@ Exported coordinates are integers with an explicit scale for authored stems
 (default: doubled integers); fractions are query-only.
 """
 from fractions import Fraction
+from math import ceil, floor
 
 
 def cell_runs(cells):
@@ -118,23 +119,47 @@ def bind(grid, dynamic=()):
     sources.extend(dynamic)
     grid.sight_line_sources = [row for row in sources if row['cells']]
     grid.sight_line_spans = {}
-    grid.sight_line_bounds = []
-    for row in grid.sight_line_sources:
-        points = [p for segment in row['segments'] for p in segment]
-        if points:
-            xs, ys = zip(*points)
-            scale = row.get('scale', 2)
-            bounds = 2*min(xs), 2*max(xs), 2*min(ys), 2*max(ys)
-        else:
-            xs, ys = zip(*row['cells'])
-            scale = 1
-            bounds = 2*min(xs), 2*(max(xs)+1), 2*min(ys), 2*(max(ys)+1)
-        grid.sight_line_bounds.append((scale, *bounds))
+    grid.sight_line_cells = {}  # square -> source number -> its segments touching that square
+    grid.answers = None
+    for number, row in enumerate(grid.sight_line_sources):
+        scale = row.get('scale', 2)
+        for segment in row['segments']:
+            (left, low), (right, high) = map(min, *segment), map(max, *segment)
+            for x in range(-(-left//scale)-1, right//scale+1):
+                for y in range(-(-low//scale)-1, high//scale+1):
+                    grid.sight_line_cells.setdefault((x, y), {}).setdefault(number, []).append(segment)
         for cell in row['cells']:
             grid.sight_line_spans.setdefault((row['kind'],tuple(cell)),[]).append((row['bottom_ft'],row['top_ft']))
 
 
-def hit(start, end, row, *, near_endpoint=False):
+class Answers(dict):
+    def __deepcopy__(self, memo):
+        return self  # a copied map has the same walls
+
+
+_ANSWERS = {}
+
+
+def answers(grid):
+    """What was worked out from exactly these walls and roofs: sight rays, the squares of areas, how far they spread.
+
+    Every copy of the map with the same walls shares it. A wall change rebinds the grid (bind) and so finds other
+    answers; walls that come back find theirs again.
+    """
+    if grid.answers is None:
+        walls = repr((grid.width, grid.height, grid.square_size_ft, grid.sight_line_sources, sorted(grid.blocked),
+                      sorted(grid.opaque), grid.terrain_spans, grid.terrain_heights, grid.occluder_spans,
+                      grid.solid_cross_spans, grid.walk_through_spans, grid.roof_surfaces,
+                      getattr(grid, 'roof_tops', None)))
+        if len(_ANSWERS) >= 8 and walls not in _ANSWERS:
+            _ANSWERS.clear()
+        grid.answers = _ANSWERS.setdefault(walls, Answers())
+    if len(grid.answers) >= 100_000:
+        grid.answers.clear()
+    return grid.answers
+
+
+def hit(start, end, row, segments, *, near_endpoint=False):
     bottom, top = row['bottom_ft'], row['top_ft']
     if top is not None and top <= bottom:
         return False
@@ -185,7 +210,7 @@ def hit(start, end, row, *, near_endpoint=False):
                         after = [start.x, start.y]
                         after[axis] += step
                         start_behind = start_behind or tuple(after) in cells
-    for a, b in row['segments']:
+    for a, b in segments:
         axis = 0 if a[0] == b[0] else 1
         other = 1-axis
         low, high = sorted((2*a[other], 2*b[other]))
@@ -232,14 +257,23 @@ def clear(grid, start, end, *, physical=False, near_endpoint=False, screens=Fals
     a screen never hides its own occupant, while a solid source's interior stays
     exact (terrain_occlusion.segment_clear, MAINREDMISC7F2).
     """
-    x0,x1 = sorted((2*start.x+1,2*end.x+1))
-    y0,y1 = sorted((2*start.y+1,2*end.y+1))
-    return not any(hit(start,end,row,
-                           near_endpoint=near_endpoint or (screens and row['kind'] == 'SIGHT_BLOCKED'))
-                   for row,(scale,left,right,low,high) in zip(
-                       getattr(grid,'sight_line_sources',()),getattr(grid,'sight_line_bounds',()))
-                   if (not physical or row['kind'] == 'BLOCKED')
-                   and x0*scale<=right and x1*scale>=left and y0*scale<=high and y1*scale>=low)
+    from .terrain_occlusion import crossed_cells
+    if all(type(value) is int for value in (start.x, start.y, end.x, end.y)):
+        cells = crossed_cells(start, end)
+    else:  # a surface-ended ray starts or stops between square centres
+        (x0, x1), (y0, y1) = sorted((start.x, end.x)), sorted((start.y, end.y))
+        cells = ((x, y) for x in range(floor(x0), ceil(x1)+1) for y in range(floor(y0), ceil(y1)+1))
+    met = {}
+    for cell in cells:
+        for number, segments in grid.sight_line_cells.get(cell, {}).items():
+            met.setdefault(number, set()).update(segments)
+    for number, segments in met.items():
+        row = grid.sight_line_sources[number]
+        if (not physical or row['kind'] == 'BLOCKED') and hit(
+                start, end, row, segments,
+                near_endpoint=near_endpoint or (screens and row['kind'] == 'SIGHT_BLOCKED')):
+            return False
+    return True
 
 
 def remaining_spans(grid, kind, cell):

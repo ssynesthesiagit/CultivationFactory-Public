@@ -2135,11 +2135,11 @@ class TabletopService:
         self.fights.committed(match_id)
         if _receipt:
             return self._execution_receipt(session, "COMMITTED")
-        # menu_read (the client's own state-read arguments) answers with that complete state, built from the
+        # menu_read (the client's own state-read arguments) answers with that state, built from the
         # committed engine: a free choice that leaves the menu as it was then needs no second read.
         read = ({"fog": bool(menu_read.get("fog")), "fog_view": menu_read.get("fog_view"),
                  "fog_actor_ids": tuple(menu_read.get("fog_actor_ids") or ()),
-                 "compact_moves": bool(menu_read.get("compact"))}
+                 "compact_moves": bool(menu_read.get("compact")), "include_menu": menu_read.get("menu", True)}
                 if menu_read is not None else {"include_menu": not defer_menu, "fog": defer_menu})
         feed = self.events(match_id, after, engine=session.engine)
         committed = {"status": "COMMITTED", "events": feed,
@@ -2225,10 +2225,10 @@ class TabletopService:
                 'authoritative_state_unchanged': True}
 
     def commit_move_path(self, match_id, candidate_id, decision_id, state_version, actor_id,
-                         waypoints, after=0, movement_mode='walk', reactions=None, *, defer_menu=False):
+                         waypoints, after=0, movement_mode='walk', reactions=None, *, defer_menu=False, menu_read=None):
         """Normal table commit/reaction continuation for this exact waypoint route."""
         return self.act(match_id, candidate_id, decision_id, state_version, after, reactions,
-                        movement_path=waypoints, movement_mode=movement_mode, actor_id=actor_id, defer_menu=defer_menu)
+                        movement_path=waypoints, movement_mode=movement_mode, actor_id=actor_id, defer_menu=defer_menu, menu_read=menu_read)
 
     @_one_at_a_time
     @_pending_writer

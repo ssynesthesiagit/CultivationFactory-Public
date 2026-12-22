@@ -109,14 +109,6 @@ def presentation_memo(engine, key, compute):
     return memo(engine, key, compute) if presentation_active(engine) else compute()
 
 
-def presentation_grid_memo(grid, key, compute):
-    """The same opt-in seam for geometry APIs that receive a grid, not an engine."""
-    engine = _PRESENTATION.get()
-    if engine is None or getattr(engine, 'grid', None) is not grid:
-        return compute()
-    return presentation_memo(engine, ('grid', id(grid), key), lambda: (grid, compute()))[1]
-
-
 @contextmanager
 def read_frame(engine):
     """Open one read-only memo frame for a multi-step pure query.

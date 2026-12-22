@@ -485,7 +485,7 @@ def area_previews(engine, actor, action, rows):
     This is display data, never a source of legal aims or AI creature knowledge.
     """
     from .action_geometry import activate, point
-    from .typed_executor import area_cells
+    from .area_projection import cells as area_cells
     from .zones import wall_cells_for
     from .needle import cell_id
 

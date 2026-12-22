@@ -77,22 +77,21 @@ def test_server_client_ground_geometry_parity():
     assert actual==expected
 
 
-def test_geometry_cache_is_bounded_rebinds_and_does_not_cache_dynamic_rules():
+def test_kept_ray_answers_follow_the_walls_and_every_copy_shares_them():
+    from combat.sight_lines import answers
     g=grid()
-    a,b=p(0,0),p(4,0)
-    assert g.line_of_sight(a,b)
-    assert not g.line_of_sight(a,b,obscured_cells={(2,0)})
-    assert g.line_of_sight(a,b)
-    g.blocked.add((2,0))
-    assert not g.line_of_sight(a,b)  # fresh full-cell barriers
-    g.blocked.remove((2,0))
-    g._centerline_sight_cache.update({('test',i):True for i in range(8192)})
-    assert g.line_of_sight(p(0,1),p(4,1))
-    assert len(g._centerline_sight_cache)<=8192
+    a,b=p(0,2),p(4,2)
+    assert not g.line_of_sight(a,b)
+    assert g.line_of_sight(p(0,0),p(4,0))
+    assert not g.line_of_sight(p(0,0),p(4,0),obscured_cells={(2,0)})  # smoke and fog are asked afresh
+    assert answers(grid()) is answers(g)
+    open_field=grid(cells=())
+    assert answers(open_field) is not answers(g) and open_field.line_of_sight(a,b)
+    crossed=answers(g)
     g.bind_occluder_policy(CELL_POLICY)
-    assert not g._centerline_sight_cache and not g.centerline_cells
+    assert answers(g) is not crossed
     g.bind_occluder_policy(CROSS_POLICY)
-    assert not g._centerline_sight_cache and g.centerline_cells
+    assert answers(g) is crossed
 
 
 def test_map_modes_and_overlapping_full_wall():

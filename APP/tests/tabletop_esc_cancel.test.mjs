@@ -53,7 +53,7 @@ function harness() {
     eventsThroughState: async events => events, playEvents: async () => {},
     render: state => { app.state = state; rendered.push(state); },
     renderObservedState: state => rendered.push(state), handleUnavailableFight: async () => false,
-    gmNotice() {}, invalidateTargeting() {}, scheduleSeatPoll() {},
+    menuReadFor: () => ({}), gmNotice() {}, invalidateTargeting() {}, scheduleSeatPoll() {},
     resumePendingAction: pending => { sent.push(['resume', pending]); },
   };
   runInNewContext(`let refreshSequence = 0; let deferredMenuRead = null;

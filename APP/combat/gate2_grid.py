@@ -15,7 +15,7 @@ from .motion import terrain_cost
 from .resonance import normalize_media
 from .roof_geometry import RoofGeometry
 from .route_environment import normalize
-from .sight_lines import bind
+from .sight_lines import answers, bind
 from .terrain_materials import material_tag
 from .terrain_occlusion import terrain_visible
 
@@ -195,7 +195,6 @@ class SquareGrid:
         self.occluder_policy = policy
         self.occluder_spans = {}
         self.centerline_cells = set()
-        self._centerline_sight_cache = {}
         screens, solids = {}, {}
         for region in self._occluder_regions:
             if region.get('material_only'):
@@ -730,15 +729,17 @@ class SquareGrid:
         *,
         obscured_cells: set[tuple[int, int]] | None = None,
     ) -> bool:
-        if self.roof_ray_blocked(start, end, sight=True):
-            return False
-        ray = spatial_ray(start, end) if start.z or end.z else self.ray_cells(start, end)
-        # General terrain seam: finite spans use the actual segment height,
-        # including dynamic object/wall spans; infinite cells keep their raster.
-        if not terrain_visible(self, start, end, ray):
+        known, key = answers(self), (point(start), point(end))
+        if key not in known:
+            # General terrain seam: finite spans use the actual segment height,
+            # including dynamic object/wall spans; infinite cells keep their raster.
+            known[key] = not self.roof_ray_blocked(start, end, sight=True) and terrain_visible(
+                self, start, end, spatial_ray(start, end) if start.z or end.z else self.ray_cells(start, end))
+        if not known[key]:
             return False
         if not obscured_cells:
             return True
+        ray = spatial_ray(start, end) if start.z or end.z else self.ray_cells(start, end)
         for cell in ray[1:-1]:
             if obscured_cells and (point(cell) in obscured_cells or projection(cell) in obscured_cells):
                 return False
@@ -787,12 +788,10 @@ class SquareGrid:
     ) -> bool:
         left = sorted({point(cell) for cell in a_cells})
         right = sorted({point(cell) for cell in b_cells})
+        known = {} if obscured_cells else answers(self)
         return any(
-            self.line_of_sight(
-                position(a),
-                position(b),
-                obscured_cells=obscured_cells,
-            )
+            known[a, b] if (a, b) in known else
+            self.line_of_sight(position(a), position(b), obscured_cells=obscured_cells)
             for a in left
             for b in right
         )

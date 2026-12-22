@@ -1,8 +1,11 @@
 """Volume membership for areas; stored cells remain compact drawing projections."""
 from collections import deque
 from itertools import product
+from threading import RLock
 
+from .area_projection import cells as area_cells, geometry_key
 from .gate2_runtime_models import Position
+from .sight_lines import answers
 from .space import point, position
 from .read_queries import memo
 from .volume_queries import positions
@@ -19,37 +22,40 @@ def reaches(engine, vertex, aim, destination, area):
         from .opening_passage import grid_with_minimum
         grid=grid_with_minimum(engine,minimum)
         if grid is not engine.grid:
-            return _spread_reaches(engine,vertex,aim,destination,area,grid=grid)
+            return _Spread(point(aim)).reaches(engine,grid,vertex,aim,area,point(destination))
     if not (vertex.z or aim.z or destination.z or engine.grid.finite_heights):
-        from .area_projection import cells as area_cells
         return destination in area_cells(engine, vertex, aim, area)
-    # Only height-aware spreading needs volume search. Ordinary legacy darkness
-    # keeps its cached plane projection; this search ends as soon as it connects.
-    from .spread_areas import reaches as spread_reaches
-    return spread_reaches(engine, vertex, aim, destination, area, _spread_reaches)
+    # Only height-aware spreading needs volume search. Flat darkness
+    # keeps its plane projection; this search ends as soon as it connects.
+    known, key = answers(engine.grid), ('spread', point(vertex), point(aim), geometry_key(area))
+    with _SPREADING:
+        spread = known.setdefault(key, _Spread(point(aim)))
+        return spread.reaches(engine, engine.grid, vertex, aim, area, point(destination))
 
 
-def _spread_reaches(engine, vertex, aim, destination, area, *, grid=None):
-    """Uncached reference for grids outside the native pure-data contract."""
-    from .typed_executor import in_area
-    grid=engine.grid if grid is None else grid
-    start, target = point(aim), point(destination)
-    queue, seen = deque([start]), {start}
-    offsets = tuple(d for d in product((-1, 0, 1), repeat=3) if any(d))
-    while queue:
-        cell = queue.popleft()
-        if cell == target:
-            return True
-        for delta in offsets:
-            nxt = tuple(a+b for a, b in zip(cell, delta))
-            if nxt in seen or min(nxt) < 0 or nxt[0] >= grid.width or nxt[1] >= grid.height:
-                continue
-            dest = position(nxt)
-            if in_area(engine, vertex, aim, dest, area) and grid.volume_step_legal(cell, nxt):
+_SPREADING = RLock()
+_OFFSETS = tuple(d for d in product((-1, 0, 1), repeat=3) if any(d))
+
+
+class _Spread:
+    """An area walking outwards cube by cube; asking about a farther cube walks on from where it stopped."""
+
+    def __init__(self, start):
+        self.queue, self.seen = deque([start]), {start}
+
+    def reaches(self, engine, grid, vertex, aim, area, target):
+        from .typed_executor import in_area
+        while target not in self.seen and self.queue:
+            cell = self.queue.popleft()
+            for delta in _OFFSETS:
+                nxt = tuple(a+b for a, b in zip(cell, delta))
+                if nxt in self.seen or min(nxt) < 0 or nxt[0] >= grid.width or nxt[1] >= grid.height:
+                    continue
                 # A blocked approach does not forbid another route to nxt.
-                seen.add(nxt)
-                queue.append(nxt)
-    return False
+                if in_area(engine, vertex, aim, position(nxt), area) and grid.volume_step_legal(cell, nxt):
+                    self.seen.add(nxt)
+                    self.queue.append(nxt)
+        return target in self.seen
 
 
 def actor_in_area(engine, actor, vertex, aim, area, *, at=None):
@@ -62,7 +68,6 @@ def actor_in_area(engine, actor, vertex, aim, area, *, at=None):
     recycling. Recipient filters are applied by the caller, not by reaches.
     The pure-query contract forbids spec mutations during the frame.
     """
-    from .area_projection import geometry_key
     geometry = memo(engine, ('area_signature', id(area)), lambda: (area, geometry_key(area)))[1]
     key = ('area_member', id(actor), point(actor.position), geometry, point(vertex), point(aim),
            point(at) if at is not None else None)

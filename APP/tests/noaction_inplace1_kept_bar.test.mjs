@@ -223,7 +223,7 @@ test('No-action activation returns its menu with the commit, preserving scroll a
   assert.equal(await context.useGroup(setting),true);
   assert.deepEqual(requests.map(r=>r.path.split('/').pop()),['prepare','act'],
     'No second GET of state, decision, menu or ranking');
-  assert.deepEqual(requests[1].body.menu_read,{compact:true,fog:true});
+  assert.deepEqual(JSON.parse(JSON.stringify(requests[1].body.menu_read)),{compact:true,fog:true,menu:true});
   assert.deepEqual(JSON.parse(JSON.stringify(renders)),[{keepBar:true}]);
   assert.equal(live.scrollTop,61);
   assert.equal(live.scrollLeft,3);

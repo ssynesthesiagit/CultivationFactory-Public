@@ -690,6 +690,7 @@ class TabletopMenuRead(StrictModel):
     fog_view: str | None = Field(default=None, max_length=40)
     fog_actor_ids: list[str] = Field(default_factory=list, max_length=64)
     compact: StrictBool = False
+    menu: StrictBool = True  # false: the answer shows the committed table, and the client reads the menu afterwards
 
 
 class TabletopVersionRequest(TabletopCompositionRequest):
@@ -709,8 +710,8 @@ class TabletopActRequest(StrictModel):
     composition: TabletopCompositionRequest | None = None
     # Answers to the Ask me reaction prompts this action raised so far (step 16): ReactionDecision rows.
     reactions: list[dict[str, Any]] = Field(default_factory=list, max_length=40)
-    # A free choice (an Options-panel setting) asks for its committed state with the menu, read as the client's own
-    # state read would be, so an unchanged menu is updated in place without a second read.
+    # The committed state is read as the client's own state read would be, so only the eyes it shows are worked out.
+    # A free choice (an Options-panel setting) asks for the menu too and updates it in place without a second read.
     menu_read: TabletopMenuRead | None = None
 
 
@@ -740,6 +741,7 @@ class TabletopRouteCommitRequest(TabletopRoutePreviewRequest):
     candidate_id: str = Field(min_length=1, max_length=120)
     after: int = Field(default=0, ge=0)
     reactions: list[dict[str, Any]] = Field(default_factory=list, max_length=40)
+    menu_read: TabletopMenuRead | None = None
 
 
 class TabletopStepRequest(StrictModel):

@@ -106,15 +106,6 @@ def terrain_visible(grid, start, end, ray, *, near_endpoint=True):
     if not roofs_visible(grid, start, end):
         return False
     endpoints = {(start.x, start.y), (end.x, end.y)}
-    key = (start.x,start.y,start.z,end.x,end.y,end.z,near_endpoint)
-    cached = grid._centerline_sight_cache.get(key)
-    def remember(value):
-        # Only immutable cross geometry is retained. Full cells and dynamic
-        # obscurement are checked afresh. Rebinding clears the bounded cache.
-        if len(grid._centerline_sight_cache) >= 8192:
-            grid._centerline_sight_cache.clear()
-        grid._centerline_sight_cache[key] = value
-        return value
     for cell in ray[1:-1]:
         x, y = cell[:2]
         if (x, y) not in grid.blocked and (x, y) not in grid.opaque:
@@ -129,8 +120,8 @@ def terrain_visible(grid, start, end, ray, *, near_endpoint=True):
         for mode, bottom, top in grid.occluder_spans.get((x, y), ()):
             if near_endpoint and endpoint_in_span(start, end, (x, y), bottom, top):
                 continue
-            if cached is None and mode == 'centerline' and cross_hit(start, end, (x,y), bottom, top):
-                return remember(False)
+            if mode == 'centerline' and cross_hit(start, end, (x,y), bottom, top):
+                return False
     for cell in crossed_cells(start, end):
         if cell not in grid.blocked and cell not in grid.opaque:
             continue
@@ -145,8 +136,6 @@ def terrain_visible(grid, start, end, ray, *, near_endpoint=True):
                 return False
     if not grid.centerline_cells:
         return True
-    if cached is not None:
-        return cached
     for cell in crossed_cells(start, end):
         if cell not in grid.centerline_cells:
             continue
@@ -154,8 +143,8 @@ def terrain_visible(grid, start, end, ray, *, near_endpoint=True):
             if near_endpoint and endpoint_in_span(start, end, cell, bottom, top):
                 continue
             if mode == 'centerline' and cross_hit(start, end, cell, bottom, top):
-                return remember(False)
-    return remember(True)
+                return False
+    return True
 
 
 def endpoint_in_span(start, end, cell, bottom, top):
@@ -226,21 +215,17 @@ def segment_clear(grid, start, end, *, physical=False, obscured_cells=(), screen
     remain barriers. Fractional endpoints are transient points from
     space.surface_point.
     """
-    if type(obscured_cells) in (tuple, list, set, frozenset) and not obscured_cells:
-        from .read_queries import presentation_grid_memo
-        key = ('segment_clear', start.x, start.y, start.z, end.x, end.y, end.z,
-               bool(physical), bool(screens))
-        return presentation_grid_memo(grid, key, lambda: _segment_clear(
-            grid, start, end, physical=physical, obscured_cells=obscured_cells,
-            screens=screens))
-    # Dynamic obscurement may be a one-shot iterable. Preserve its original
-    # evaluation and never consume it merely to construct a memo key.
-    return _segment_clear(grid, start, end, physical=physical, obscured_cells=obscured_cells,
-                          screens=screens)
+    if obscured_cells:
+        return _segment_clear(grid, start, end, physical=physical, obscured_cells=obscured_cells, screens=screens)
+    from .sight_lines import answers
+    known, key = answers(grid), (start.x, start.y, start.z, end.x, end.y, end.z, bool(physical), bool(screens))
+    if key not in known:
+        known[key] = _segment_clear(grid, start, end, physical=physical, obscured_cells=(), screens=screens)
+    return known[key]
 
 
 def _segment_clear(grid, start, end, *, physical, obscured_cells, screens=False):
-    """Uncached kernel for segment_clear; all exact slab policies stay here."""
+    """The ray itself, for segment_clear; all exact slab policies stay here."""
     from .sight_lines import remaining_spans
     if not clear(grid, start, end, physical=physical, screens=screens):
         return False
@@ -309,9 +294,7 @@ def roofs_visible(grid, start, end):
     # A horizontal plane has one intersection point per ray, regardless of
     # how many roof tiles share that height. Query only the containing tiles;
     # exact boundary points also touch the preceding tile on each axis.
-    from .read_queries import presentation_grid_memo
-    levels = presentation_grid_memo(grid, ('roof_levels',), lambda: set(roofs.values()))
-    for top in levels:
+    for top in set(roofs.values()):
         n, d = top - start.z * 5, dz
         if d < 0:
             n, d = -n, -d
@@ -337,6 +320,7 @@ def bind_roofs(grid, document):
     """
     grid.roof_tops = {(row['x'], row['y']): row['roof_top_height_ft']
                       for row in document.get('roof_cells', ())}
+    grid.answers = None
 
 
 def sight_geometry(grid):

@@ -50,7 +50,7 @@ function harness() {
     reconcileViewerIdentity:()=>false, resumeViewerDialogs:noop, roofAudience:()=>[],
     shownCondition: () => false, tokenImage: () => null, actorLight: () => null, tableObjectTokens: () => [], fogGeometry: () => ({}), rememberFog: () => null, tokenSensePresentation: () => ({}), fogAudience: () => [],
     mapFromState: () => map, wallSightCells: () => [], opacityGrid: () => null,
-    appendFeed: noop, gmNotice: noop, toast: noop,
+    menuReadFor: () => ({}), appendFeed: noop, gmNotice: noop, toast: noop,
     cleanRules: value => value || '', closeChoice: noop, hint: noop,
     synchronizePresets: async () => {},
     // Shared table seams this playback harness does not exercise: no remembered fog

@@ -2149,7 +2149,8 @@ class CombatService:
         return candidates
 
     @contextmanager
-    def _execution_candidates(self, engine: Gate4ControllerEngine, candidates: tuple[Any, ...], state_sha256: str):
+    def _execution_candidates(self, engine: Gate4ControllerEngine, candidates: tuple[Any, ...], state_sha256: str,
+                              exact: tuple[Any, ...] = ()):
         """Reuse the checked pre-state choices during preview/commit validation only.
 
         Execution can ask again after effects or reaction checkpoints change state.
@@ -2170,19 +2171,17 @@ class CombatService:
             return generate()
 
         engine.legal_candidates = for_current_state
-        # Intent validation regenerates only the chosen native intent (Gate2Engine.candidates_for_intent, f9d871746)
-        # and honours a prepared binding, not this legal_candidates override. Only an empty-menu recovery's system
-        # choice needs that binding: a game rule deliberately kept it out of generation, so fresh validation can never
-        # reproduce it. Every menu the generator can rebuild keeps the fresh per-intent validation of the click
-        # (preview, PREPARE and resolution each regenerate; a stale or forged menu cannot be committed).
+        # ``exact`` is the chosen action as the engine itself just built it for this state (candidates_for_intent).
+        # Acceptance, the journal and the play all bind to it, so it is worked out once per click. An empty-menu
+        # recovery's system choice is bound as it stands: a game rule kept it out of generation.
         from contextlib import nullcontext
 
         from .candidate_knowledge import prepared_binding
         from .gate4_engine import recovery_provenance
 
-        restored = tuple(c for c in candidates if recovery_provenance(engine, c) is not None)
+        exact = tuple(c for c in candidates if recovery_provenance(engine, c) is not None) or exact
         try:
-            with prepared_binding(engine, restored) if restored else nullcontext():
+            with prepared_binding(engine, exact) if exact else nullcontext():
                 yield
         finally:
             if previous is None:
@@ -4183,8 +4182,9 @@ class CombatService:
         # hash is worked out once here and reused for the result below (PERFG5).
         pre_state_sha256 = canonical_state_sha256(session.engine.state)
         try:
-            candidates = probe.candidates_for_intent(base_intent) if base_intent.movement_path is not None or base_intent.destination is not None else self._legal_candidates(session)
-            with self._execution_candidates(probe, candidates, pre_state_sha256), \
+            exact = probe.candidates_for_intent(base_intent)
+            candidates = exact if base_intent.movement_path is not None or base_intent.destination is not None else self._legal_candidates(session)
+            with self._execution_candidates(probe, candidates, pre_state_sha256, exact), \
                     bind_preview_aim(executing_intent, bind):
                 probe.execute_intent(executing_intent)
         except _AnswerRefused as refused:
@@ -4407,10 +4407,9 @@ class CombatService:
             roll_start = len(session.engine.rolls)
             pre_state_sha256 = canonical_state_sha256(session.engine.state)
             try:
-                if executing_intent.movement_path is None and executing_intent.destination is None:
-                    candidates = self._legal_candidates(session)
-                else:
-                    candidates = session.engine.candidates_for_intent(base_intent)
+                exact = session.engine.candidates_for_intent(base_intent)
+                candidates = (self._legal_candidates(session)
+                              if executing_intent.movement_path is None and executing_intent.destination is None else exact)
                 record = primary_record or self._manual_record(context, base_intent)
                 from .gate4_engine import recovery_provenance
 
@@ -4450,7 +4449,7 @@ class CombatService:
                             update={"placement_destination": resolved_square})
                         preview_intent = base_intent.model_copy(
                             update={"placement_destination": resolved_square})
-                with self._execution_candidates(session.engine, candidates, pre_state_sha256), \
+                with self._execution_candidates(session.engine, candidates, pre_state_sha256, exact), \
                         bind_preview_aim(executing_intent, bind):
                     session.submit_intent(executing_intent, primary_decision_record=record, reaction_provider=provider)
             except _ReactionRequired as needed:
