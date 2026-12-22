@@ -120,30 +120,6 @@ def test_inconsistent_profiles_fail_before_formula_issuance(authority, field, va
     assert error.value.code == "NS1R_METHOD_MECHANICS_AUTHORITY_INVALID"
 
 
-@pytest.mark.parametrize("mutation", ["duplicate", "missing", "wrong-grant", "unknown-version", "forged-delta"])
-def test_profile_closure_and_reconstruction_reject_forgery(authority, mutation):
-    method = deepcopy(authority.methods["METHOD-083"])
-    if mutation == "duplicate":
-        method["per_path_resource_profiles"].append(deepcopy(method["per_path_resource_profiles"][0]))
-    elif mutation == "missing":
-        method["per_path_resource_profiles"].pop()
-    elif mutation == "wrong-grant":
-        method["explicit_ap_grants"][0]["path_id"] = "QI_CULTIVATION"
-    else:
-        record = authority.project_locked_method_catalog_record("METHOD-083", mechanical=True)
-        if mutation == "unknown-version":
-            record["content_binding"]["pack_version"] = "99.0.0"
-            with pytest.raises(FoundryError):
-                authority.reconstruct_locked_method_catalog_record(record)
-        else:
-            record["compatibility"]["factory"]["stage2_authority"]["resource_modifiers"][0]["formula"]["root"]["terms"][0]["value"] = 99
-            record["record_hash"] = canonical_record_hash(record)
-            assert authority.reconstruct_locked_method_catalog_record(record) != record
-        return
-    with pytest.raises(FoundryError):
-        compile_method_mechanics(method, authority.method_registry_commitment_sha256)
-
-
 def _initial_events(record):
     rule = record["compatibility"]["factory"]["stage2_authority"]["rule_id"]
     return [

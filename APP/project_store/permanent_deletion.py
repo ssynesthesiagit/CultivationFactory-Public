@@ -127,7 +127,7 @@ class PermanentProjectDeletion:
             for pid in proposal_ids:
                 for r in conn.execute("SELECT rowid AS __rowid__, * FROM exact_approval_challenges WHERE subject_type IN ('stage2_proposal','stage2_proposal_v1') AND subject_id=?", (pid,)):
                     owned["exact_approval_challenges"][r["__rowid__"]] = dict(r)
-            record_ids = {r["record_id"] for table in ("project_locked_record_refs", "stage2_project_scoped_records") for r in owned.get(table, {}).values()}
+            record_ids = {r["record_id"] for table in ("project_own_records", "stage2_project_scoped_records") for r in owned.get(table, {}).values()}
             for rid in record_ids:
                 for r in conn.execute("SELECT rowid AS __rowid__, * FROM exact_approval_challenges WHERE subject_type='project_custom_training_source' AND subject_id=?", (rid,)):
                     owned["exact_approval_challenges"][r["__rowid__"]] = dict(r)

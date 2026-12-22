@@ -34,7 +34,7 @@ def test_creation_defaults_match_and_select_tricky(tmp_path, monkeypatch):
         assert len(selected) == 1 and selected[0]["value"] == DEFAULT_POWER_BAND
     assert CharacterSheetCreateRequest().power_band == DEFAULT_POWER_BAND
     assert QuickBuildRequest(items=[{"seed": "one"}]).power_band == DEFAULT_POWER_BAND
-    assert CreateProjectRequest(working_name="Test", pack_locks=[]).quality_target == DEFAULT_POWER_BAND
+    assert CreateProjectRequest(working_name="Test").quality_target == DEFAULT_POWER_BAND
     assert signature(ProjectStore.create_project).parameters["quality_target"].default == DEFAULT_POWER_BAND
     assert BUILDER_FORM_DEFAULT_POWER_BAND == DEFAULT_POWER_BAND
 

@@ -98,7 +98,6 @@ def test_selected_non_aspect_records_reconstruct_from_exact_project_snapshot(cat
     record_id = subpath_id if record_kind == "subpath" else foundation_id
     authority = NonAspectAuthorityService(store.db)
     with store.db.connection() as conn:
-        store.project_lock_proof(conn, project_id)
         resolved = store._resolve_locked_record_after_proof(
             conn, project_id, record_id, authority_service=authority
         )
@@ -129,7 +128,6 @@ def test_subpath_snapshot_reconstruction_does_not_reuse_mutated_live_registry(ca
     }
     try:
         with store.db.connection() as conn:
-            store.project_lock_proof(conn, project_id)
             resolved = store._resolve_locked_record_after_proof(
                 conn, project_id, subpath_id, authority_service=authority
             )

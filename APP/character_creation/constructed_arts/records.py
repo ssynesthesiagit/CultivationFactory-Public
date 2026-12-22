@@ -735,6 +735,18 @@ def constructed_art_contract(record: Mapping[str, Any]) -> dict[str, Any] | None
     return contract if isinstance(contract, Mapping) else None
 
 
+def constructed_art_payload(record: Mapping[str, Any]) -> dict[str, Any] | None:
+    """Return the art, kit or Manual a character's own stored record holds; None for a rules record."""
+    contract = constructed_art_contract(record)
+    if contract is None:
+        return None
+    if contract["kind"] == "recorded_art":
+        return deepcopy(next(row for row in contract["bundle"]["recorded_arts"] if row["record_id"] == record["record_id"]))
+    if contract["kind"] == "manual":
+        return deepcopy(contract["bundle"]["manual"])
+    return deepcopy(contract[{"forged_technique": "technique", IMMORTAL_ART_KIND: "art", STARTING_KIT_KIND: "kit"}[contract["kind"]]])
+
+
 def render_constructed_art_display(
     record: Mapping[str, Any], *, projected_kind: str | None = None,
 ) -> dict[str, Any] | None:
@@ -1406,6 +1418,7 @@ __all__ = [
     "build_forged_technique_record",
     "build_lineage_manual_records",
     "constructed_art_contract",
+    "constructed_art_payload",
     "render_constructed_art_display",
     "forged_technique_record_text",
     "immortal_art_record_text",

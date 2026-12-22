@@ -748,12 +748,12 @@ class Stage2AdvancementService:
         choices=[json.loads(r[0]) for r in conn.execute("SELECT event_request_json FROM stage2_proposal_events WHERE proposal_id=? ORDER BY ordinal",(row["proposal_id"],))]
         for index,choice in enumerate(choices):
             pointer=f"/choices/{index}"
-            generic_before=sha256_json(self.projects._reduce_events(generic_prefix,row["project_id"],conn))
+            generic_before=sha256_json(self.projects._reduce_events(generic_prefix,row["project_id"]))
             event_id=str(uuid.uuid5(uuid.NAMESPACE_URL,f"tianxia-stage2-event:{row['proposal_id']}:{index+1}:{sha256_json(choice)}"))
             event,next_state,issues=self._choice_to_event(conn=conn,project_id=row["project_id"],choice=choice,pointer=pointer,state=state,sequence=sequence+index,project_revision=base_revision+index+1,previous_event_hash=previous,generic_before_hash=generic_before,created_at=row["created_at"],event_id=event_id)
             blockers.extend(issues)
             if event is None: continue
-            generic_after=self.projects._reduce_events(generic_prefix+[event],row["project_id"],conn)
+            generic_after=self.projects._reduce_events(generic_prefix+[event],row["project_id"])
             event["state_after_hash"]=sha256_json(generic_after)
             event["event_hash"]=canonical_event_hash(event)
             try: self.registry.validate(event)
@@ -929,7 +929,7 @@ class Stage2AdvancementService:
         row,old=self._project_row(conn,project_id)
         commits=list(old.get("stage_commits") or [])
         commits.append({"stage":2,"revision":final_revision,"status":"sealed","state_hash":state_hash,"prompt_packet_ids":[],"response_ids":[proposal_id],"event_ids":event_ids})
-        updated=canonical_project_document(project_id=project_id,name=old["name"],revision=final_revision,status="stage_2",created_at=old["created_at"],updated_at=utcnow(),catalog_build_id=old["content_lock"]["catalog_build_id"],pack_locks=self.projects._project_locks(conn,project_id),user_locks=old["user_locks"],source_inputs=old["source_inputs"],event_count=replay["event_count"],head_hash=replay["latest_event_hash"],active_stage=2,stage_commits=commits,generated_artifacts=old["generated_artifacts"],candidates=old["candidates"],acceptance=old["acceptance"])
+        updated=canonical_project_document(project_id=project_id,name=old["name"],revision=final_revision,status="stage_2",created_at=old["created_at"],updated_at=utcnow(),catalog_build_id=old["content_lock"]["catalog_build_id"],pack_locks=old["content_lock"]["packs"],user_locks=old["user_locks"],source_inputs=old["source_inputs"],event_count=replay["event_count"],head_hash=replay["latest_event_hash"],active_stage=2,stage_commits=commits,generated_artifacts=old["generated_artifacts"],candidates=old["candidates"],acceptance=old["acceptance"])
         self.registry.validate(updated)
         conn.execute("UPDATE projects SET status=?,revision=?,updated_at=?,project_json=?,canonical_project_hash=?,canonical_schema_version=?,contract_status='valid' WHERE project_id=?",(updated["status"],final_revision,updated["updated_at"],canonical_json(updated),canonical_project_hash(updated),updated["schema_version"],project_id))
         return updated
@@ -953,9 +953,6 @@ class Stage2AdvancementService:
                 conn.execute("UPDATE stage2_proposals SET status='committing',updated_at=? WHERE proposal_id=?",(utcnow(),proposal_id))
                 for index,event in enumerate(events,start=1):
                     conn.execute("INSERT INTO events(project_id,sequence_no,event_id,event_hash,previous_event_hash,created_at,event_json,legacy_event_hash,canonical_schema_version,contract_status) VALUES(?,?,?,?,?,?,?,?,?,?)",(event["project_id"],event["sequence"],event["event_id"],event["event_hash"],event["previous_event_hash"],event["created_at"],canonical_json(event),None,event["schema_version"],"valid"))
-                    record=self.projects._resolve_locked_record(conn,event["project_id"],event["subject"]["record_id"])
-                    binding=record["content_binding"]
-                    conn.execute("INSERT OR REPLACE INTO project_locked_records(project_id,record_id,pack_id,pack_version,record_hash,record_json) VALUES(?,?,?,?,?,?)",(event["project_id"],record["record_id"],binding["pack_id"],binding["pack_version"],record["record_hash"],canonical_json(record)))
                     if simulate_crash_after is not None and index>=simulate_crash_after: raise RuntimeError("SIMULATED_STAGE2_CRASH")
                 replay=self.projects._replay_events(conn,row["project_id"])
                 final_revision=int(row["expected_project_revision"])+len(events)

@@ -146,19 +146,7 @@ def _make_with_core_pack(tmp: Path, template: dict):
 
 
 def _rebuilt_core_pack(db, template) -> dict:
-    """Declare the installed core pack on project p and return its lock row.
-
-    The core pack installs by content identity (``<declared>+<12 hex>``, see
-    ``CatalogService.rebuild_core``), so the installed version and hash come
-    from the session template's rebuild report.  Sealing ``pinned_content_lock`` (plain version,
-    ``a``*64 hash) raises ``PACK_LOCK_NOT_INSTALLED`` because that pack was
-    never installed, and leaving the stub project's declared content lock
-    pointing at it fails the same way for any reader that verifies the
-    declared lock.  So, like ``ProjectStore.create_project``, declare the
-    exact installed pack in the stub project document (project ``p`` from
-    ``make``) with the canonical lock hash, in addition to the snapshot
-    seals the callers take from the returned row.
-    """
+    """Name the installed core pack in project p's document, as ProjectStore.create_project does."""
     pack = template["pack"]
     declared = [{"pack_id": pack["pack_id"], "version": pack["version"],
                  "content_hash": pack["content_hash"]}]
@@ -319,18 +307,13 @@ def test_scratch_compile_binds_the_incoming_response_hash(tmp_path,monkeypatch):
 
 def _owner_gear_warning_submission(tmp_path, factory_environment, core_pack_template):
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
-    from project_store.service import ProjectStore
     from tests.r4v_harness import provision_external_test_key
 
     # Constructed kit validation needs genuine immutable pack membership in
     # each scratch database, unlike the ordinary modes-test plan.
     svc, _, db = _make_with_core_pack(tmp_path / "owner-gear-warning", core_pack_template)
     provision_external_test_key(db.settings.data_dir)
-    pack = _rebuilt_core_pack(db, core_pack_template)
-    store = ProjectStore(db)
-    with db.transaction() as conn:
-        seal = store.verified_pack_seal(conn, pack["pack_id"], pack["version"], pack["content_hash"])
-        store._snapshot_pack_seals(conn, "p", [seal], locked_at="now")
+    _rebuilt_core_pack(db, core_pack_template)
 
     concept = "A fighter with a staff, a sickle, and a crossbow"
     with db.transaction() as conn:
@@ -422,18 +405,14 @@ def test_owner_gear_warning_retry_local_build_recompiles_clean(tmp_path, factory
 ])
 def test_owner_gear_clauses_submit_and_reload(tmp_path, factory_environment, core_pack_template, concept, purchase, expected):
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
-    from project_store.service import ProjectStore
     from tests.r4v_harness import provision_external_test_key
 
     # Use real immutable catalog membership and production kit construction;
     # Stage 1/2 and artifact collaborators remain the modes-test doubles.
     svc, _, db = _make_with_core_pack(tmp_path / "gear-clauses", core_pack_template)
     provision_external_test_key(db.settings.data_dir)
-    pack = _rebuilt_core_pack(db, core_pack_template)
-    store = ProjectStore(db)
+    _rebuilt_core_pack(db, core_pack_template)
     with db.transaction() as conn:
-        seal = store.verified_pack_seal(conn, pack["pack_id"], pack["version"], pack["content_hash"])
-        store._snapshot_pack_seals(conn, "p", [seal], locked_at="now")
         project = json.loads(conn.execute("SELECT project_json FROM projects WHERE project_id='p'").fetchone()[0])
         project["user_locks"].append({"field": "concept", "value": concept})
         conn.execute("UPDATE projects SET project_json=? WHERE project_id='p'", (canonical_json(project),))
@@ -517,16 +496,12 @@ def test_coordinated_gear_submission_and_reload(tmp_path, factory_environment, c
 def _coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_pack_template, concept, purchases, *, quantity_advisories=(), dagger_count=None, background="tianxia.background.abandoned_orphan", check_omission=False):
     """Exercise real sealed gear submission/reload, also with fake embeddings."""
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
-    from project_store.service import ProjectStore
     from tests.r4v_harness import provision_external_test_key
 
     svc, _, db = _make_with_core_pack(tmp_path / "coordinated-gear", core_pack_template)
     provision_external_test_key(db.settings.data_dir)
-    pack = _rebuilt_core_pack(db, core_pack_template)
-    store = ProjectStore(db)
+    _rebuilt_core_pack(db, core_pack_template)
     with db.transaction() as conn:
-        seal = store.verified_pack_seal(conn, pack["pack_id"], pack["version"], pack["content_hash"])
-        store._snapshot_pack_seals(conn, "p", [seal], locked_at="now")
         project = json.loads(conn.execute("SELECT project_json FROM projects WHERE project_id='p'").fetchone()[0])
         project["user_locks"].append({"field": "concept", "value": concept})
         conn.execute("UPDATE projects SET project_json=? WHERE project_id='p'", (canonical_json(project),))
@@ -637,17 +612,13 @@ def test_printed_knife_submission_and_reload(tmp_path, factory_environment, core
 ])
 def test_advisory_and_shared_purchase_submission_reload(tmp_path, factory_environment, core_pack_template, concept, remaining):
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
-    from project_store.service import ProjectStore
     from tests.r4v_harness import provision_external_test_key
 
     svc, _, db = _make_with_core_pack(tmp_path / "gear-confidence-budget", core_pack_template)
     provision_external_test_key(db.settings.data_dir)
-    pack = _rebuilt_core_pack(db, core_pack_template)
-    store = ProjectStore(db)
+    _rebuilt_core_pack(db, core_pack_template)
     title = "Maul master" if remaining is not None else ""
     with db.transaction() as conn:
-        seal = store.verified_pack_seal(conn, pack["pack_id"], pack["version"], pack["content_hash"])
-        store._snapshot_pack_seals(conn, "p", [seal], locked_at="now")
         project = json.loads(conn.execute("SELECT project_json FROM projects WHERE project_id='p'").fetchone()[0])
         project["user_locks"].append({"field": "concept", "value": concept})
         if title:
@@ -742,16 +713,12 @@ def test_named_gear_controller_commit_submission_and_reload(
     from character_creation.creative_controller.linear_menus import CommittedState, build_step_menu
     from character_creation.creative_controller.linear_walk import commit_option
     from factory_authoring.starting_kits import choice_menus
-    from project_store.service import ProjectStore
     from tests.r4v_harness import provision_external_test_key
 
     svc, _, db = _make_with_core_pack(tmp_path / "controller-gear", core_pack_template)
     provision_external_test_key(db.settings.data_dir)
-    pack = _rebuilt_core_pack(db, core_pack_template)
-    store = ProjectStore(db)
+    _rebuilt_core_pack(db, core_pack_template)
     with db.transaction() as conn:
-        seal = store.verified_pack_seal(conn, pack["pack_id"], pack["version"], pack["content_hash"])
-        store._snapshot_pack_seals(conn, "p", [seal], locked_at="now")
         project = json.loads(conn.execute("SELECT project_json FROM projects WHERE project_id='p'").fetchone()[0])
         project["user_locks"].append({"field": "concept", "value": concept})
         conn.execute("UPDATE projects SET project_json=? WHERE project_id='p'", (canonical_json(project),))
@@ -849,7 +816,6 @@ def test_guaranteed_gear_budget_assembly_submission_reload(
     from character_creation.creative_controller.linear_menus import CommittedState, build_step_menu
     from character_creation.creative_controller.linear_walk import commit_option
     from factory_authoring import starting_kits
-    from project_store.service import ProjectStore
     from tests.r4v_harness import provision_external_test_key
 
     background = "tianxia.background.merchant_clan_scion"
@@ -883,11 +849,8 @@ def test_guaranteed_gear_budget_assembly_submission_reload(
 
     svc, _, db = _make_with_core_pack(tmp_path / "guaranteed-controller-gear", core_pack_template)
     provision_external_test_key(db.settings.data_dir)
-    pack = _rebuilt_core_pack(db, core_pack_template)
-    store = ProjectStore(db)
+    _rebuilt_core_pack(db, core_pack_template)
     with db.transaction() as conn:
-        seal = store.verified_pack_seal(conn, pack["pack_id"], pack["version"], pack["content_hash"])
-        store._snapshot_pack_seals(conn, "p", [seal], locked_at="now")
         project = json.loads(conn.execute("SELECT project_json FROM projects WHERE project_id='p'").fetchone()[0])
         project["user_locks"].append({"field": "concept", "value": concept})
         conn.execute("UPDATE projects SET project_json=? WHERE project_id='p'", (canonical_json(project),))

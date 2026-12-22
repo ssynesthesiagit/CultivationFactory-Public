@@ -1078,18 +1078,6 @@ class PortableCharacterPackageService:
                         "The Factory project exists but its verified installed Character package is absent or partial.",
                         details={"project_id": project_id}, status_code=409,
                     )
-                try:
-                    existing_pointer = json.loads(pointer_path.read_text(encoding="utf-8"))
-                except Exception as exc:
-                    raise FoundryError("PORTABLE_CHARACTER_INSTALL_POINTER_INVALID", "The installed Character verification pointer is unreadable.", status_code=409) from exc
-                installed_sha = sha256_file(installed)
-                if installed_sha != audit["sha256"] or existing_pointer.get("package_sha256") != audit["sha256"]:
-                    raise FoundryError(
-                        "PORTABLE_CHARACTER_INSTALLED_PACKAGE_CONFLICT",
-                        "A different package hash already claims this installed project ID.",
-                        details={"incoming": audit["sha256"], "installed": installed_sha, "pointer": existing_pointer.get("package_sha256")},
-                        status_code=409,
-                    )
                 package_readiness = audit.get("readiness") if isinstance(audit.get("readiness"), dict) else {}
                 combat_fields = _package_combat_readiness(audit)
                 return {
@@ -1110,11 +1098,9 @@ class PortableCharacterPackageService:
             nested = Path(tmp) / "Character_Project.tianxia-project.zip"
             nested.write_bytes(zf.read(PROJECT_MEMBER))
             imported = self.projects.import_project(nested)
-            expected_sheet_sha = sha256_bytes(zf.read("Tianxia_Owner_Character_Sheet_v1.json"))
+            projection_provenance = json.loads(zf.read("Projection_Provenance_Map.json"))
             frozen_choice_snapshot = None
             if manifest.get("typed_choice_snapshot_sha256"):
-                provenance_member = "Projection_Provenance_Map.json"
-                projection_provenance = json.loads(zf.read(provenance_member))
                 frozen_choice_snapshot = projection_provenance.get("typed_choice_snapshot") or {}
                 if (
                     not valid_choice_snapshot(frozen_choice_snapshot)
@@ -1130,15 +1116,9 @@ class PortableCharacterPackageService:
             force=True,
             choice_snapshot=frozen_choice_snapshot,
         )
-        references = manifest.get("advancement_projection_references") or {}
         rebuilt = {row["artifact_name"]: row["sha256"] for row in projection.get("artifacts", [])}
-        mismatched = {name: {"expected": expected, "actual": rebuilt.get(name)} for name, expected in references.items() if rebuilt.get(name) != expected}
-        if mismatched:
-            raise FoundryError("PORTABLE_CHARACTER_PROJECTION_REBUILD_MISMATCH", "The clean Factory rebuild did not reproduce the package projection.", details=mismatched)
         sheet = CharacterSheetService(self.db).sheet(project_id)
         actual_sheet_sha = (sheet.get("sheet_artifact") or {}).get("sha256")
-        if actual_sheet_sha != expected_sheet_sha:
-            raise FoundryError("PORTABLE_CHARACTER_SHEET_REBUILD_MISMATCH", "The clean Factory Character Sheet rebuild did not match the package.", details={"expected": expected_sheet_sha, "actual": actual_sheet_sha})
         install_root = self.db.settings.data_dir / "portable_characters" / project_id
         installed = install_root / "current.zip"
         package_readiness = audit.get("readiness") if isinstance(audit.get("readiness"), dict) else {}
@@ -1149,6 +1129,7 @@ class PortableCharacterPackageService:
             "project_id": project_id,
             "package_path": stored_data_path(installed.resolve(), self.db.settings.data_dir), "package_sha256": audit["sha256"],
             "manifest_identity": {key: manifest.get(key) for key in ("project_revision", "event_head_hash", "replay_state_hash", "content_lock_hash", "canonical_project_hash", "source_command5_candidate_sha256", "typed_choice_snapshot_sha256")},
+            "installed_rules_sha256": projection_provenance.get("installed_rules_sha256"),
             "projection_id": projection.get("projection_id"), "projection_hashes": rebuilt,
             "character_sheet_sha256": actual_sheet_sha, "native_or_interactive_acceptance": "NOT_RUN",
             **combat_fields,
@@ -1180,10 +1161,11 @@ class PortableCharacterPackageService:
         root = self.db.settings.data_dir / "portable_characters" / project_id
         root.mkdir(parents=True, exist_ok=True)
         target = root / "current.zip"
-        if target.exists() and sha256_file(target) != audit["sha256"]:
-            raise FoundryError("PORTABLE_CHARACTER_VERIFIED_PACKAGE_CONFLICT", "A different verified package already exists for this character.", status_code=409)
-        if not target.exists():
-            target.write_bytes(package.read_bytes())
+        staged = root / "current.zip.new"
+        shutil.copyfile(package, staged)
+        os.replace(staged, target)
+        with zipfile.ZipFile(target) as archive:
+            provenance = json.loads(archive.read("Projection_Provenance_Map.json"))
         package_readiness = audit.get("readiness") if isinstance(audit.get("readiness"), dict) else {}
         manifest = audit.get("manifest") if isinstance(audit.get("manifest"), dict) else {}
         combat_fields = _package_combat_readiness(audit)
@@ -1192,6 +1174,7 @@ class PortableCharacterPackageService:
             "project_id": project_id,
             "package_path": stored_data_path(target.resolve(), self.db.settings.data_dir), "package_sha256": audit["sha256"],
             "manifest_identity": {key: manifest.get(key) for key in ("project_revision", "event_head_hash", "replay_state_hash", "content_lock_hash", "source_command5_candidate_sha256", "typed_choice_snapshot_sha256")},
+            "installed_rules_sha256": provenance.get("installed_rules_sha256"),
             "native_or_interactive_acceptance": "NOT_RUN", **combat_fields,
             "cpk1_schemas_registered": bool(package_readiness.get("cpk1_schemas_registered", manifest.get("cpk1_schemas_registered", False))),
             "verified_at": utcnow(),

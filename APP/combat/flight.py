@@ -988,7 +988,7 @@ def valid_jump(engine, actor, path, *, preview=False):
 
 
 @pure
-def jumps(engine, actor, walking, *, grant_ft=None, destinations=None):
+def jumps(engine, actor, walking, *, grant_ft=None, destinations=None, supported_only=False):
     """Grid high jumps: rise whole 5-ft steps, land on adjacent support or fall.
 
     One pure route search shares perception and terrain queries across its
@@ -1004,7 +1004,8 @@ def jumps(engine, actor, walking, *, grant_ft=None, destinations=None):
     jump_steps still decides how many whole steps that score and bonus actually earn, so a
     bonus too small to reach one step produces no destination either way. ``destinations``,
     when given, folds only walk routes that can land on those squares; landings on them are
-    unchanged and ``None`` prices every route as before.
+    unchanged and ``None`` prices every route as before. ``supported_only`` leaves out
+    jumps that end in the air, and prices only routes with support to land on.
     """
     score, bonus = jump_score(engine, actor)
     result = {}
@@ -1031,6 +1032,11 @@ def jumps(engine, actor, walking, *, grant_ft=None, destinations=None):
         steps = jump_steps(engine, actor, ground)
         if not steps:
             continue
+        end = ground[-1]
+        if supported_only and not any(
+                supported(engine, actor, end.model_copy(update={"x": end.x+dx, "y": end.y+dy, "z": end.z+dz}))
+                for dz in range(1, steps+1) for dx, dy in product((-1, 0, 1), repeat=2)):
+            continue
         # Ground routes repeat prefixes. Keep each prefix's complete receipt
         # state fold, not just its endpoint or cheapest price. Resources is fresh
         # for this pure search; extend_cost never mutates an earlier state map.
@@ -1055,7 +1061,8 @@ def jumps(engine, actor, walking, *, grant_ft=None, destinations=None):
                 break
             path.append(nxt)
             paid = min(states.values())
-            if (engine.grid.volume_legal(nxt, footprint=footprint, occupied_cells=endpoint_occupied)
+            if ((not supported_only or supported(engine, actor, nxt))
+                    and engine.grid.volume_legal(nxt, footprint=footprint, occupied_cells=endpoint_occupied)
                     and (nxt not in result or result[nxt][1] > paid)):
                 result[nxt] = (tuple(path), paid, "jump")
             # Keep every supported landing at this attainable height. As with

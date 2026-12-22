@@ -40,7 +40,7 @@ def _event(event_id: str, kind: str, record_id: str, record_hash: str, *, cl: in
     return {
         "schema_version": "TianxiaFoundry.AdvancementEvent.v3",
         "event_id": event_id,
-        "subject": {"record_id": record_id},
+        "subject": {"record_id": record_id, "content_type": kind.removesuffix("_acquisition")},
         "content_binding": {"record_hash": record_hash},
         "event_type": "acquire",
         "created_records": [record_id],
@@ -295,7 +295,7 @@ def _compile_art(env, *, state=None, record=None, prefix=None, art=None):
             )
 
 
-def _project_immortal_art(env, *, record, outputs, bindings):
+def _project_immortal_art(*, record, outputs, bindings):
     event_id = "event.immortal-art-projection-regression"
     event = {
         "event_id": event_id,
@@ -305,15 +305,10 @@ def _project_immortal_art(env, *, record, outputs, bindings):
             "calculation": {"outputs": deepcopy(outputs)},
         },
     }
-    locked_records = env["creator"]._locked_records_for_project(env["run"]["project_id"])
-    locked_records[record["record_id"]] = deepcopy(record)
-    factory_root = env["creator"].db.settings.root_dir
     return _immortal_art_projection_rows(
         [event],
         event_records={event_id: deepcopy(record)},
-        locked_records=locked_records,
         packet_by_event={event_id: "packet.immortal-art-projection-regression"},
-        factory_root=factory_root,
     )
 
 
@@ -328,7 +323,7 @@ def test_dreamweaver_stage2_rederives_complete_action_and_dependencies(dreamweav
     blockers, outputs, bindings, _inputs = _compile_art(env)
     assert blockers == []
     assert outputs
-    rows, indexes = _project_immortal_art(env, record=env["record"], outputs=outputs, bindings=bindings)
+    rows, indexes = _project_immortal_art(record=env["record"], outputs=outputs, bindings=bindings)
     assert indexes
     assert [row["record_id"] for row in rows] == [env["art"]["art_id"]]
 
@@ -348,7 +343,6 @@ def test_immortal_record_and_projection_accept_exact_terminal_source_newline(imm
     blockers, outputs, bindings, _inputs = _compile_art(env)
     assert blockers == []
     rows, indexes = _project_immortal_art(
-        env,
         record=env["record"],
         outputs=outputs,
         bindings=bindings,

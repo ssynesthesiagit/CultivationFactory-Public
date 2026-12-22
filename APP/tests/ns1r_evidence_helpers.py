@@ -220,30 +220,13 @@ def install_authority_test_pack(db, service, *, include_exact_records: bool = Tr
 
 
 def lock_authority_test_pack(db, project_id: str, target_cl: int) -> None:
-    """Give a synthetic project the same immutable membership proof as production locks."""
+    """Name the installed test pack in a synthetic project's document."""
     with db.transaction() as conn:
         seal = verify_pack_seal(
             conn,
             pack_id=TEST_PACK_ID,
             version=TEST_PACK_VERSION,
             integrity=IntegrityService.for_database(db),
-        )
-        conn.execute(
-            """INSERT INTO project_content_locks(
-               project_id,pack_id,version,pack_hash,locked_at,record_set_hash,payload_files_hash,
-               install_receipt_hash,membership_snapshot_hash) VALUES(?,?,?,?,?,?,?,?,?)""",
-            (
-                project_id, seal.pack_id, seal.version, seal.pack_hash, utcnow(), seal.record_set_hash,
-                seal.payload_files_hash, seal.install_receipt_hash, seal.membership_snapshot_hash,
-            ),
-        )
-        conn.executemany(
-            """INSERT INTO project_locked_records(
-               project_id,record_id,pack_id,pack_version,record_hash,record_json) VALUES(?,?,?,?,?,?)""",
-            [
-                (project_id, row["record_id"], row["pack_id"], row["pack_version"], row["record_hash"], row["record_json"])
-                for row in seal.records
-            ],
         )
         project = canonical_project_document(
             project_id=project_id,

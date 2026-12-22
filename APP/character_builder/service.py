@@ -1,14 +1,13 @@
 from __future__ import annotations
 
 import json
-import re
 from copy import deepcopy
 from typing import Any
 
 from app.core import CORE_PACK_ID, Database, FoundryError
 from app.power_band import DEFAULT_POWER_BAND
 from catalog.coverage import Stage1CatalogCoverageService
-from catalog.service import CatalogService, _exact_pack_version_matches, current_core_pack
+from catalog.service import CatalogService, current_core_pack
 from canonical_catalog import CanonicalCatalogAuthorityService
 from content_packs.service import ContentPackManager
 from project_store.service import BUILDER_DEFAULT_LOCK_SOURCE, ProjectStore
@@ -63,11 +62,6 @@ INTENT_OPTION_SLOTS = {
     "advancement_skeleton",
     "insight_priorities",
 }
-
-
-def _version_key(value: str) -> tuple[Any, ...]:
-    parts = re.split(r"([0-9]+)", value)
-    return tuple(int(part) if part.isdigit() else part.casefold() for part in parts)
 
 
 def _normalized_visible_name(value: str) -> str:
@@ -502,6 +496,8 @@ class CharacterBuilderService:
                            json_extract(data_json, '$.compatibility.factory.raw_projection') AS raw_projection
                     FROM catalog_records
                     WHERE selected_authority=1 AND record_id IN ({placeholders})
+                      AND EXISTS(SELECT 1 FROM content_packs p WHERE p.pack_id=catalog_records.pack_id
+                                 AND p.version=catalog_records.pack_version AND p.lifecycle_state='published')
                     ORDER BY record_id,
                              CASE WHEN pack_id=? AND pack_version=? THEN 0 ELSE 1 END,
                              row_id""",
@@ -509,20 +505,7 @@ class CharacterBuilderService:
             ).fetchall()
         result: dict[str, dict[str, Any]] = {}
         insight_occurrences: dict[str, list[dict[str, Any]]] = {}
-        # This reader feeds unscoped new-character options only. Use the same
-        # canonical/dependency bindings that creation will lock, rather than
-        # combining current source occurrences with retained pack versions.
-        # Unselected extension packs keep their existing menu semantics.
-        current_bindings = {
-            lock["pack_id"]: lock["version"]
-            for lock in self._resolved_pack_locks({})
-        }
         for row in rows:
-            if (
-                row["pack_id"] in current_bindings
-                and row["pack_version"] != current_bindings[row["pack_id"]]
-            ):
-                continue
             result.setdefault(row["record_id"], {
                 "record_id": row["record_id"],
                 "display_name": row["display_name"],
@@ -1709,93 +1692,6 @@ class CharacterBuilderService:
 
         return [selected_aspect_id], {selected_aspect_id: free_talent_id}, ordinary_talent_ids
 
-    def _resolved_pack_locks(self, selected_choices: dict[str, dict[str, Any]]) -> list[dict[str, str]]:
-        packs = self.packs.list()
-        # New projects lock one deterministic current version per pack ID.
-        # Historical versions remain installed and readable for projects that
-        # already locked them; they are not silently migrated.
-        usable = [
-            pack for pack in packs
-            if pack.get("record_count", 0) > 0
-            and pack.get("lifecycle_state", "published") == "published"
-            and (pack.get("authority") == "canonical" or pack.get("selectable"))
-        ]
-        by_key = {(pack["pack_id"], pack["version"]): pack for pack in usable}
-        by_id: dict[str, list[dict[str, Any]]] = {}
-        for pack in usable:
-            by_id.setdefault(pack["pack_id"], []).append(pack)
-        for candidates in by_id.values():
-            candidates.sort(key=lambda pack: _version_key(pack["version"]), reverse=True)
-
-        required: dict[str, str] = {}
-        for pack_id, candidates in by_id.items():
-            canonical = [pack for pack in candidates if pack.get("authority") == "canonical"]
-            if canonical:
-                required[pack_id] = canonical[0]["version"]
-        # The core identity is the installed published row, not the highest
-        # version string: its content digest does not order by recency.
-        with self.db.connection() as conn:
-            current_core = current_core_pack(conn)
-        if current_core and (CORE_PACK_ID, current_core["version"]) in by_key:
-            required[CORE_PACK_ID] = current_core["version"]
-
-        for choice in selected_choices.values():
-            key = (str(choice.get("pack_id") or ""), str(choice.get("pack_version") or ""))
-            if key not in by_key:
-                raise FoundryError(
-                    "CHARACTER_SHEET_CHOICE_PACK_UNAVAILABLE",
-                    "A selected character choice belongs to a rules pack that cannot be locked for a new project.",
-                    details={"choice_id": choice["choice_id"], "pack_id": key[0], "version": key[1]},
-                )
-            candidates = by_id.get(key[0], [])
-            canonical = [pack for pack in candidates if pack.get("authority") == "canonical"]
-            selected_version = canonical[0]["version"] if canonical else candidates[0]["version"]
-            current = required.get(key[0])
-            if current is None or (key[0] != CORE_PACK_ID and _version_key(selected_version) > _version_key(current)):
-                required[key[0]] = selected_version
-
-        queue = list(sorted(required))
-        visited: set[str] = set()
-        while queue:
-            pack_id = queue.pop(0)
-            if pack_id in visited:
-                continue
-            visited.add(pack_id)
-            version = required[pack_id]
-            pack = by_key.get((pack_id, version))
-            if not pack:
-                raise FoundryError(
-                    "CHARACTER_SHEET_PACK_UNAVAILABLE",
-                    "A required rules pack is unavailable.",
-                    details={"pack_id": pack_id, "version": version},
-                )
-            for dependency in pack.get("manifest", {}).get("dependencies", []):
-                if not isinstance(dependency, dict) or dependency.get("optional"):
-                    continue
-                dep_id = str(dependency.get("pack_id") or "")
-                version_range = str(dependency.get("version_range") or "")
-                candidates = [candidate for candidate in by_id.get(dep_id, []) if _exact_pack_version_matches(candidate["version"], version_range)]
-                if not candidates:
-                    raise FoundryError(
-                        "CHARACTER_SHEET_PACK_DEPENDENCY_MISSING",
-                        "A selected choice requires another installed rules pack that is unavailable.",
-                        details={"pack_id": dep_id, "version_range": version_range},
-                    )
-                chosen = candidates[0]["version"]
-                existing = required.get(dep_id)
-                if existing is not None and not _exact_pack_version_matches(existing, version_range):
-                    raise FoundryError(
-                        "CHARACTER_SHEET_PACK_DEPENDENCY_CONFLICT",
-                        "One current pack version cannot satisfy all exact project dependencies.",
-                        details={"pack_id": dep_id, "locked_version": existing, "required_range": version_range},
-                    )
-                if existing is None:
-                    required[dep_id] = chosen
-                    queue.append(dep_id)
-        if not required:
-            raise FoundryError("CHARACTER_SHEET_RULES_UNAVAILABLE", "No ready-to-use authoritative rules pack is installed.")
-        return [{"pack_id": pack_id, "version": required[pack_id]} for pack_id in sorted(required)]
-
     @staticmethod
     def _resolved_background_routes(
         locked_choices: dict[str, list[str]], supplied: dict[str, Any], *, authority: NonAspectAuthorityService,
@@ -2068,7 +1964,7 @@ class CharacterBuilderService:
         legacy_talent_priorities = submitted_selections.pop("advancement_skeleton", [])
         effective_aspect_priorities = list(aspect_priority_ids or legacy_aspect_priorities)
         effective_talent_priorities = list(talent_priority_ids or legacy_talent_priorities)
-        locked_choices, selected_choice_records = self._validated_selections(
+        locked_choices, _ = self._validated_selections(
             submitted_selections, target_cl=target_cl, access_source_records=access_source_records
         )
         authority_service = NonAspectAuthorityService(self.db)
@@ -2079,7 +1975,7 @@ class CharacterBuilderService:
         )
         if required_path_ids and not path_method_contract["compatible_method_ids"]:
             raise no_compatible_method_error(required_path_ids)
-        planning_preferences, preference_choice_records = self._validated_planning_preferences(
+        planning_preferences, _ = self._validated_planning_preferences(
             effective_aspect_priorities, effective_talent_priorities
         )
         exact_method_access_plan = None
@@ -2113,7 +2009,6 @@ class CharacterBuilderService:
             if method_preference_id not in methods:
                 raise FoundryError("NS1R_METHOD_ID_UNKNOWN", "The Method preference is not accepted authority.", details={"method_id": method_preference_id})
             planning_preferences["method_preference_id"] = method_preference_id
-        pack_locks = self._resolved_pack_locks({**selected_choice_records, **preference_choice_records})
         # Legacy character-sheet categories are blueprint intent, not acquisition
         # events. Only the explicit CAT2 grant fields may create/count canonical
         # Aspect and talent grants. This preserves existing projects while keeping
@@ -2232,10 +2127,6 @@ class CharacterBuilderService:
         return {
             "working_name": project_working_name,
             "quality_target": power_band,
-            "pack_locks": pack_locks,
-            "choice_pack_ids": sorted({
-                row["pack_id"] for row in (*selected_choice_records.values(), *preference_choice_records.values())
-            }),
             "user_locks": user_locks,
             "non_aspect": non_aspect,
             "character_sheet": {
@@ -2272,7 +2163,6 @@ class CharacterBuilderService:
         with self.db.transaction(atomic=True):
             result = self.projects.create_project(
                 working_name=draft["working_name"],
-                pack_locks=draft["pack_locks"],
                 quality_target=draft["quality_target"],
                 user_locks=draft["user_locks"],
                 source_evidence=[],

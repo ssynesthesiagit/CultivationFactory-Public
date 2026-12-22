@@ -1,7 +1,6 @@
 let token = null;
 let selectedProject = null;
 let lastPackValidation = null;
-const selectedPackLocks = new Set();
 let characterBuilderOptions = null;
 let creationMode = "quick";
 const sheetSelectedChoices = new Map();
@@ -6851,15 +6850,9 @@ async function loadPacks() {
     const rows = await api("/api/content-packs");
     const body = document.getElementById("packRows"); clearNode(body);
     for (const row of rows) {
-      const tr = document.createElement("tr"); const key = `${row.pack_id}@${row.version}`;
-      if (row.authority === "canonical" && row.selectable === true && selectedPackLocks.size === 0) selectedPackLocks.add(key);
-      const selectCell = document.createElement("td"); const selector = document.createElement("input"); selector.type = "checkbox";
-      selector.disabled = row.selectable !== true; selector.checked = selectedPackLocks.has(key) && row.selectable === true;
-      selector.setAttribute("aria-label", `Use ${key} for a new project`); selector.addEventListener("click", event => event.stopPropagation());
-      selector.addEventListener("change", () => { if (selector.checked) selectedPackLocks.add(key); else selectedPackLocks.delete(key); });
-      selectCell.appendChild(selector); tr.appendChild(selectCell);
+      const tr = document.createElement("tr");
       appendTextCell(tr, row.pack_id, true); appendTextCell(tr, row.version); appendTextCell(tr, friendlyLabel(row.lifecycle_state)); appendTextCell(tr, row.authority === "canonical" ? "Main rules" : friendlyLabel(row.authority));
-      appendTextCell(tr, row.trust_state === "trusted_core" ? "Built in" : friendlyLabel(row.trust_state || "none")); appendTextCell(tr, row.selectable === true ? "yes" : "no"); appendTextCell(tr, row.record_count); appendTextCell(tr, row.dependent_projects);
+      appendTextCell(tr, row.trust_state === "trusted_core" ? "Built in" : friendlyLabel(row.trust_state || "none")); appendTextCell(tr, row.selectable === true ? "yes" : "no"); appendTextCell(tr, row.record_count);
       tr.onclick = async () => {
         try { document.getElementById("packResult").textContent = pretty(await api(`/api/content-packs/${encodeURIComponent(row.pack_id)}/${encodeURIComponent(row.version)}`)); }
         catch (error) { document.getElementById("packResult").textContent = plainAPIError(error, "That content pack could not be opened."); }
@@ -6950,10 +6943,7 @@ async function loadProjects() {
 
 document.getElementById("createProject").addEventListener("submit", async event => {
   event.preventDefault();
-  const locks = document.getElementById("projectLocks").value.split(",").map(x => x.trim()).filter(Boolean).map(value => {
-    const at = value.lastIndexOf("@"); return {pack_id: value.slice(0, at), version: value.slice(at + 1)};
-  });
-  const result = await api("/api/projects", {method: "POST", body: JSON.stringify({working_name: document.getElementById("projectName").value, pack_locks: locks})});
+  const result = await api("/api/projects", {method: "POST", body: JSON.stringify({working_name: document.getElementById("projectName").value})});
   selectedProject = result.project_id; document.getElementById("projectDetail").textContent = pretty(result); await loadProjects();
 });
 
@@ -7017,11 +7007,6 @@ document.getElementById("packFilename").addEventListener("input", () => {
   document.getElementById("installPack").disabled = true;
   document.getElementById("installTrustedPack").disabled = true;
 });
-document.getElementById("useSelectedPacks").onclick = () => {
-  const locks = Array.from(selectedPackLocks).sort();
-  document.getElementById("projectLocks").value = locks.join(", ");
-  showScreen("projects");
-};
 document.getElementById("foundationHandoffAction").addEventListener("submit", async event => {
   event.preventDefault();
   try {

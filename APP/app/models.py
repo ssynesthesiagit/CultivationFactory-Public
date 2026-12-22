@@ -10,14 +10,8 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class PackLockRequest(StrictModel):
-    pack_id: str
-    version: str
-
-
 class CreateProjectRequest(StrictModel):
     working_name: str = Field(min_length=1, max_length=240)
-    pack_locks: list[PackLockRequest]
     quality_target: str = DEFAULT_POWER_BAND
     user_locks: list[dict[str, Any]] = Field(default_factory=list)
     source_evidence: list[dict[str, Any]] = Field(default_factory=list)
@@ -264,11 +258,6 @@ class OwnerArtifactSaveAsRequest(StrictModel):
     artifact_id: str = Field(min_length=8, max_length=160)
     destination_path: str = Field(min_length=1, max_length=4096)
     overwrite: bool = False
-
-
-class MigrationPreviewRequest(StrictModel):
-    pack_id: str
-    target_version: str
 
 
 class PackStateRequest(StrictModel):

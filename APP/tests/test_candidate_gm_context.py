@@ -1554,26 +1554,14 @@ def test_capture_binds_versioned_method_card_to_candidate_source(candidate_conte
 
 
 @pytest.mark.parametrize("method_id", ["METHOD-001", "METHOD-080"])
-@pytest.mark.parametrize("pack_version", sorted({*(f"2.9.{number}" for number in range(3, 17)), CORE_PACK_VERSION}))
-def test_versioned_core_method_snapshot_requires_a_published_source(
-    candidate_context, method_id, pack_version
-):
+def test_core_method_projects_the_current_mechanics(candidate_context, method_id):
     kwargs = dict(
         record_id=method_id,
         row_pack_id=CORE_PACK_ID,
-        row_pack_version=pack_version,
-        row_pack_hash=_core_pack_hash(pack_version),
+        row_pack_version=CORE_PACK_VERSION,
+        row_pack_hash=_core_pack_hash(CORE_PACK_VERSION),
         method_version="0.6.0-mechanics.1",
     )
-    if pack_version != CORE_PACK_VERSION:
-        legacy = _core_legacy_method_record(method_id, pack_version)
-        with pytest.raises(FoundryError) as caught:
-            CandidateGMCapsuleStore._resolve_versioned_method_snapshot(
-                candidate_context.scratch, raw_record=legacy, **kwargs,
-            )
-        assert caught.value.details["cause"] == "NS1R_METHOD_SNAPSHOT_SOURCE_INVALID"
-        return
-
     raw = _core_method_record(method_id)
     resolved, identity = CandidateGMCapsuleStore._resolve_versioned_method_snapshot(
         candidate_context.scratch, raw_record=raw, **kwargs,
@@ -1584,8 +1572,8 @@ def test_versioned_core_method_snapshot_requires_a_published_source(
     assert resolved["content_binding"]["pack_version"] == "0.6.0-mechanics.1"
     assert identity == {
         "project_locked_pack_id": CORE_PACK_ID,
-        "project_locked_pack_version": pack_version,
-        "project_locked_pack_hash": _core_pack_hash(pack_version),
+        "project_locked_pack_version": CORE_PACK_VERSION,
+        "project_locked_pack_hash": _core_pack_hash(CORE_PACK_VERSION),
         "project_locked_record_hash": raw["record_hash"],
         "project_locked_record_json_sha256": sha256_bytes(canonical_json(raw).encode("utf-8")),
     }

@@ -19,7 +19,7 @@ from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
 from .canonical import canonical_bytes, canonical_sha256, sha256_file
 from .choice_authority import canonicalize_option_selection, validate_option_selection
@@ -270,10 +270,12 @@ class CombatService:
 
     def __init__(
             self, source_root: Path, userdata_root: Path, *,
-            ai_provider: Any | None = None, authority: Any | None = None):
+            ai_provider: Any | None = None, authority: Any | None = None,
+            refresh_character: Callable[[str], None] | None = None):
         from .terminal_summary_cache import TerminalSummaryCache
 
         self.authority = authority  # NonAspectAuthorityService; fights do not read it (FIGHTROUTE1)
+        self._refresh_character = refresh_character  # brings an installed character up to the current rules
         self._terminal_summaries = TerminalSummaryCache()
         started = time.perf_counter()
         self.source_root = Path(source_root).resolve()
@@ -2925,7 +2927,7 @@ class CombatService:
         return sheet
 
     def _factory_owner_sheet(self, project_id: str, *, apply_table: bool = True,
-                             table_settings: dict[str, Any] | None = None) -> dict[str, Any]:
+                             table_settings: dict[str, Any] | None = None, refresh: bool = True) -> dict[str, Any]:
         """Return the table projection, or the installed base for growth replay.
 
         Admissions are always validated at the current projected level. With
@@ -2935,6 +2937,8 @@ class CombatService:
         """
         from .table_advance import memorized
 
+        if refresh and self._refresh_character is not None:
+            self._refresh_character(project_id)
         sheet = self._factory_installed_sheet(project_id, table_settings=table_settings)
         advancement = self._table_advancement(project_id) if table_settings is None else table_settings.get("advancement")
         projected = sheet
@@ -3017,7 +3021,7 @@ class CombatService:
                 rows.append({**cached[1], "paths": list(cached[1]["paths"]), "edited_at": edited})
                 continue
             try:
-                sheet = self._factory_owner_sheet(pointer.parent.name)
+                sheet = self._factory_owner_sheet(pointer.parent.name, refresh=False)  # a list row needs no rebuild
             except Exception:
                 continue
             identity = sheet.get("identity") or {}

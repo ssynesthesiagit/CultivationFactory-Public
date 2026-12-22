@@ -114,7 +114,6 @@ from app.models import (
     OwnerArtifactStageRequest,
     OwnerArtifactSaveAsRequest,
     FoundationHandoffPrepareRequest,
-    MigrationPreviewRequest,
     PackageRequest,
     PackageChallengeRequest,
     PackStateRequest,
@@ -2642,14 +2641,16 @@ def create_app(
     )
     ai_provider = AIProviderService(db, transport=ai_transport, secret_store=ai_secret_store)
     stage2 = Stage2AdvancementService(db, principal_provider=principal_provider)
+    production_release = CharacterProductionReleaseAdapter(db)
     character_creation = CharacterCreationExecutionService(
         db, stage1=stage1, provider=ai_provider, project_store=projects, stage2=stage2,
         character_sheets=character_sheets, gm_exports=gm_exports,
         portable_characters=portable_characters, factory_authoring=factory_authoring,
-        projections=projections, production_release=CharacterProductionReleaseAdapter(db), owner_principal=principal.principal_id,
+        projections=projections, production_release=production_release, owner_principal=principal.principal_id,
         timing_logger=timing_logger,
     )
-    combat = CombatService(settings.root_dir, settings.data_dir, ai_provider=ai_provider, authority=non_aspect_authority)
+    combat = CombatService(settings.root_dir, settings.data_dir, ai_provider=ai_provider, authority=non_aspect_authority,
+                           refresh_character=production_release.refresh)
     combatant_library = combat.combatant_library  # one cached install audit for the whole app (same roots)
 
     def _warm_combatant_inventory() -> None:
@@ -3230,6 +3231,7 @@ def create_app(
 
     @app.get("/api/characters/{project_id}/sheet")
     def character_sheet_get(project_id: str) -> dict[str, Any]:
+        production_release.refresh(project_id)
         result = character_sheets.sheet(project_id)
         result["workflow"] = character_creation.recovery(project_id)
         result["learning_choices_available"] = (
@@ -4298,7 +4300,6 @@ def create_app(
     def project_create(body: CreateProjectRequest) -> dict[str, Any]:
         return projects.create_project(
             working_name=body.working_name,
-            pack_locks=[x.model_dump() for x in body.pack_locks],
             quality_target=body.quality_target,
             user_locks=body.user_locks,
             source_evidence=body.source_evidence,
@@ -4960,10 +4961,6 @@ def create_app(
     def projection_artifact(project_id: str, artifact_name: str):
         path = projections.artifact(project_id, artifact_name)
         return FileResponse(path, media_type=ARTIFACT_MEDIA[artifact_name], filename=artifact_name)
-
-    @app.post("/api/projects/{project_id}/migration/preview")
-    def migration_preview(project_id: str, body: MigrationPreviewRequest) -> dict[str, Any]:
-        return packs.preview_migration(project_id, body.pack_id, body.target_version)
 
     @app.post("/api/projects/{project_id}/export")
     def project_export(project_id: str, body: ExportRequest) -> dict[str, Any]:

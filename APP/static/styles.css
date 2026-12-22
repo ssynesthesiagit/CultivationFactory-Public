@@ -560,21 +560,19 @@ button.build-mode-card { flex-direction: column; gap: 2px; }
 .catalog-detail-meta { color: var(--cf-muted); font-size: var(--text-xs); }
 .pack-table { table-layout: auto; }
 .pack-table :is(th, td) { overflow-wrap: normal; }
-.pack-table td:nth-child(2) { overflow-wrap: anywhere; }
+.pack-table td:first-child { overflow-wrap: anywhere; }
 @media (max-width: 860px) {
   .pack-table, .pack-table tbody { display: block; }
   .pack-table thead { display: none; }
-  .pack-table tr { display: grid; grid-template-columns: auto 1fr; gap: 0 var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--cf-line); }
+  .pack-table tr { display: grid; gap: 0 var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--cf-line); }
   .pack-table td { padding: 2px 0; border: 0; overflow-wrap: anywhere; }
-  .pack-table td:first-child { grid-row: span 8; }
-  .pack-table td:nth-child(n + 3)::before { color: var(--cf-muted); }
-  .pack-table td:nth-child(3)::before { content: "Version: "; }
-  .pack-table td:nth-child(4)::before { content: "State: "; }
-  .pack-table td:nth-child(5)::before { content: "Authority: "; }
-  .pack-table td:nth-child(6)::before { content: "Trust: "; }
-  .pack-table td:nth-child(7)::before { content: "Can be used: "; }
-  .pack-table td:nth-child(8)::before { content: "Rules: "; }
-  .pack-table td:nth-child(9)::before { content: "Used by: "; }
+  .pack-table td:nth-child(n + 2)::before { color: var(--cf-muted); }
+  .pack-table td:nth-child(2)::before { content: "Version: "; }
+  .pack-table td:nth-child(3)::before { content: "State: "; }
+  .pack-table td:nth-child(4)::before { content: "Authority: "; }
+  .pack-table td:nth-child(5)::before { content: "Trust: "; }
+  .pack-table td:nth-child(6)::before { content: "Can be used: "; }
+  .pack-table td:nth-child(7)::before { content: "Rules: "; }
 }
 
 /* ---------- Settings ---------- */

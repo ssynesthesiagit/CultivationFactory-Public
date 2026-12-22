@@ -5,7 +5,7 @@ import re
 import sqlite3
 import unicodedata
 from copy import deepcopy
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -20,8 +20,6 @@ from stage2.insight_authority import compile_insight_stage2_authority
 from creation_training_authority import OPEN_ACCESS_CATEGORIES, CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND, CREATION_TRAINING_ASPECT_CHANNEL, CREATION_TRAINING_TALENT_CHANNEL
 
 from app.core import (
-    APP_VERSION,
-    FACTORY_VERSION,
     CORE_PACK_ID,
     CORE_PACK_VERSION,
     Database,
@@ -38,9 +36,7 @@ from app.core import (
 PROJECT_SCHEMA_VERSION = "TianxiaFoundry.CharacterProject.v1"
 CATALOG_SCHEMA_VERSION = "TianxiaFoundry.RulesCatalogRecord.v1"
 TRUSTED_EXTENSION_STATES = {"trusted_signed", "human_trusted_exact_archive"}
-HISTORICAL_LOCK_STATES = {"published", "superseded", "retired"}
 # SemVer with optional build metadata: code-shipped supplement packs install as `<declared>+<content digest>`.
-_SEMVER = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
 BACKGROUND_PACK_ID = "tianxia.core.backgrounds.origins"
 BACKGROUND_PACK_VERSION = "0.7.4"
 CAT3_AUTHORITY_PATH = Path(__file__).resolve().parents[1] / "catalog_authority" / "cat3" / "generated" / "catalog_authority.v1.json"
@@ -58,25 +54,6 @@ ITEM_BIBLE_BOOKS = (
 ITEM_GRADE_TABLE_HEADING = "1. Treasure Grades & Refinement Ceilings"
 # Book 1 of the pinned Bible is the printed source of every Origin Insight record.
 ORIGIN_INSIGHTS_BOOK = "01_cultivators_handbook/14_origin_insights.md"
-
-
-def _exact_pack_version_matches(version: str, version_range: str) -> bool:
-    """Match the deliberately small, fail-closed Content Pack range grammar.
-
-    Pack lock closure currently needs exact versions.  Supporting an
-    unreviewed subset of npm/PEP-440 syntax here would turn an unfamiliar
-    constraint into an accidental allow, so only ``==x.y.z`` and a bare exact
-    semver are accepted.  As in SemVer, build metadata (the ``+<digest>``
-    content identity of a code-shipped pack) is not part of the declared
-    version: a range without it matches the declared part.
-    """
-    constraint = version_range.strip()
-    expected = constraint[2:].strip() if constraint.startswith("==") else constraint
-    if not _SEMVER.fullmatch(expected):
-        raise ValueError(version_range)
-    if "+" not in expected:
-        version = version.split("+", 1)[0]
-    return version == expected
 
 
 def _natural_version_key(value: str) -> tuple[tuple[int, Any], ...]:
@@ -418,7 +395,6 @@ def current_core_pack(conn: sqlite3.Connection) -> dict[str, Any] | None:
 
     Core packs install by content identity (see `_identify_pack`), so the
     installed row - not the CORE_PACK_VERSION constant - is the current core identity.
-    Readers that hold a project's own content lock keep the lock's version instead.
     """
     row = conn.execute(
         "SELECT version,pack_hash FROM content_packs WHERE pack_id=? AND lifecycle_state='published' ORDER BY installed_at DESC,version DESC LIMIT 1",
@@ -430,16 +406,13 @@ def current_core_pack(conn: sqlite3.Connection) -> dict[str, Any] | None:
 
 
 def _drop_pack_versions(conn: sqlite3.Connection, pack_id: str, *, keep: str | None = None) -> None:
-    """Remove a shipped pack's versions, except ``keep`` and any a character in progress is locked to."""
+    """Remove a shipped pack's versions, except ``keep``."""
     stale = [row["version"] for row in conn.execute(
-        """SELECT version FROM content_packs p WHERE pack_id=? AND version IS NOT ? AND NOT EXISTS(
-               SELECT 1 FROM project_content_locks l WHERE l.pack_id=p.pack_id AND l.version=p.version)""",
-        (pack_id, keep)).fetchall()]
+        "SELECT version FROM content_packs WHERE pack_id=? AND version IS NOT ?", (pack_id, keep)).fetchall()]
     for version in stale:
         conn.execute("DELETE FROM catalog_fts WHERE row_id IN(SELECT row_id FROM catalog_records WHERE pack_id=? AND pack_version=?)", (pack_id, version))
         conn.execute("DELETE FROM content_pack_record_membership WHERE pack_id=? AND pack_version=?", (pack_id, version))
         conn.execute("DELETE FROM content_packs WHERE pack_id=? AND version=?", (pack_id, version))
-    conn.execute("UPDATE content_packs SET lifecycle_state='superseded' WHERE pack_id=? AND version IS NOT ?", (pack_id, keep))
 
 
 def _publish_pack_version(conn: sqlite3.Connection, pack_id: str, pack_version: str) -> None:
@@ -1645,13 +1618,11 @@ class CatalogService:
         include_test: bool = False,
         include_replaced: bool = False,
     ) -> dict[str, Any]:
-        """Resolve exact project locks without changing process-global authority.
+        """The records a project can use: the published packs, minus replaced Foundations.
 
-        Foundation replacement packs are overlays on a project lock, not edits to
-        the pinned Factory catalog. A replacement suppresses only its exact source
-        ``foundation`` row. The replacement pack's ``foundation_family`` records
-        remain reference authority and its ``foundation_expression`` records are
-        the selectable choices.
+        A replacement suppresses only its source ``foundation`` row. The
+        replacement pack's ``foundation_family`` records remain reference
+        authority and its ``foundation_expression`` records are the choices.
         """
         project = conn.execute(
             "SELECT project_id,catalog_build_hash FROM projects WHERE project_id=?",
@@ -1667,196 +1638,54 @@ class CatalogService:
                 (project_id,),
             )
         ]
-        lock_set = {(row["pack_id"], row["version"], row["pack_hash"]) for row in locks}
-        for lock in locks:
-            installed = conn.execute(
-                "SELECT pack_hash FROM content_packs WHERE pack_id=? AND version=?",
-                (lock["pack_id"], lock["version"]),
-            ).fetchone()
-            if not installed or installed["pack_hash"] != lock["pack_hash"]:
-                raise FoundryError(
-                    "PROJECT_CONTENT_LOCK_UNAVAILABLE",
-                    "An exact project Content Pack lock is missing or has different bytes.",
-                    details=lock,
-                )
-
         rows = conn.execute(
-            """SELECT r.record_id,r.pack_id,r.pack_version,r.record_hash,r.record_json,
-                      p.authority AS locked_pack_authority,
-                      p.lifecycle_state AS locked_pack_lifecycle_state,
-                      receipt.trust_state AS locked_pack_trust_state
+            """SELECT r.record_json,p.authority AS pack_authority,receipt.trust_state AS pack_trust_state
                FROM project_locked_records r
-               JOIN project_content_locks l
-                 ON l.project_id=r.project_id AND l.pack_id=r.pack_id AND l.version=r.pack_version
-               JOIN content_packs p
-                 ON p.pack_id=l.pack_id AND p.version=l.version AND p.pack_hash=l.pack_hash
+               JOIN content_packs p ON p.pack_id=r.pack_id AND p.version=r.pack_version
                LEFT JOIN content_pack_install_receipts receipt
                  ON receipt.pack_id=p.pack_id AND receipt.version=p.version
-                AND receipt.canonical_content_hash=p.pack_hash
                WHERE r.project_id=?
-               ORDER BY r.record_id,r.pack_id,r.pack_version""",
+               ORDER BY r.record_id""",
             (project_id,),
         ).fetchall()
 
-        replacement_rows = [
-            dict(row)
-            for row in conn.execute(
-                """SELECT x.*,
-                          p.authority AS replacement_pack_authority,
-                          p.lifecycle_state AS replacement_pack_lifecycle_state,
-                          receipt.trust_state AS replacement_pack_trust_state
-                   FROM project_locked_replacements x
-                   JOIN project_content_locks l
-                     ON l.project_id=x.project_id
-                    AND l.pack_id=x.replacement_pack_id
-                    AND l.version=x.replacement_pack_version
-                    AND l.pack_hash=x.replacement_pack_hash
-                   JOIN content_packs p
-                     ON p.pack_id=x.replacement_pack_id
-                    AND p.version=x.replacement_pack_version
-                    AND p.pack_hash=x.replacement_pack_hash
-                   LEFT JOIN content_pack_install_receipts receipt
-                     ON receipt.pack_id=x.replacement_pack_id
-                    AND receipt.version=x.replacement_pack_version
-                    AND receipt.canonical_content_hash=x.replacement_pack_hash
-                   WHERE x.project_id=?
-                   ORDER BY x.source_record_id,x.source_pack_id,x.source_pack_version,x.replacement_id""",
-                (project_id,),
-            )
-        ]
-
-        source_to_replacement: dict[tuple[str, str, str, str, str], dict[str, Any]] = {}
-        applied: list[dict[str, Any]] = []
-        for replacement in replacement_rows:
-            replacement_authority = replacement["replacement_pack_authority"]
-            replacement_trust = replacement["replacement_pack_trust_state"]
-            if replacement_authority == "test-only" and not include_test:
-                # Test authority can prove resolver behavior but cannot suppress
-                # ordinary production choices.
-                continue
-            trusted_replacement = (
-                replacement_authority == "test-only"
+        def trusted(authority: str, trust_state: str | None) -> bool:
+            return (
+                authority == "canonical"
+                or (authority == "test-only" and include_test)
                 or (
-                    replacement_authority == "published-extension"
-                    and replacement_trust in {"trusted_signed", "human_trusted_exact_archive"}
+                    authority == "published-extension"
+                    and trust_state in {"trusted_signed", "human_trusted_exact_archive"}
                 )
             )
-            if not trusted_replacement:
-                raise FoundryError(
-                    "PROJECT_REPLACEMENT_PACK_UNTRUSTED",
-                    "A quarantined or untrusted Content Pack cannot suppress canonical Foundation authority.",
-                    details={
-                        "replacement_pack_id": replacement["replacement_pack_id"],
-                        "replacement_pack_version": replacement["replacement_pack_version"],
-                        "authority": replacement_authority,
-                        "trust_state": replacement_trust,
-                    },
-                )
-            if replacement["replacement_pack_lifecycle_state"] not in {"published", "superseded", "retired"}:
-                raise FoundryError(
-                    "PROJECT_REPLACEMENT_PACK_NOT_PUBLISHED",
-                    "Foundation replacement authority must originate from a published pack; only later retirement/supersession preserves an existing exact lock.",
-                    details={
-                        "replacement_pack_id": replacement["replacement_pack_id"],
-                        "replacement_pack_version": replacement["replacement_pack_version"],
-                        "lifecycle_state": replacement["replacement_pack_lifecycle_state"],
-                    },
-                )
-            source_key = (
-                replacement["source_record_id"],
-                replacement["source_record_hash"],
-                replacement["source_pack_id"],
-                replacement["source_pack_version"],
-                replacement["source_pack_hash"],
-            )
-            prior = source_to_replacement.get(source_key)
-            if prior and (
-                prior["target_record_id"], prior["target_record_hash"]
-            ) != (
-                replacement["target_record_id"], replacement["target_record_hash"]
-            ):
-                raise FoundryError(
-                    "PROJECT_REPLACEMENT_AUTHORITY_CONFLICT",
-                    "Two locked Content Packs replace the same exact Foundation authority.",
-                    details={"source": list(source_key), "replacement_ids": [prior["replacement_id"], replacement["replacement_id"]]},
-                )
-            source_lock = (
-                replacement["source_pack_id"],
-                replacement["source_pack_version"],
-                replacement["source_pack_hash"],
-            )
-            if source_lock not in lock_set:
-                raise FoundryError(
-                    "PROJECT_REPLACEMENT_SOURCE_NOT_LOCKED",
-                    "A Foundation replacement requires the exact source pack lock it was authored against.",
-                    details={"replacement_id": replacement["replacement_id"], "source_lock": list(source_lock)},
-                )
-            source = conn.execute(
-                """SELECT record_json FROM project_locked_records
-                   WHERE project_id=? AND record_id=? AND record_hash=? AND pack_id=? AND pack_version=? LIMIT 1""",
-                (
-                    project_id, replacement["source_record_id"], replacement["source_record_hash"],
-                    replacement["source_pack_id"], replacement["source_pack_version"],
-                ),
-            ).fetchone()
-            if not source or json.loads(source["record_json"]).get("content_type") != "foundation":
-                raise FoundryError(
-                    "PROJECT_REPLACEMENT_SOURCE_INVALID",
-                    "Replacement source must be the exact locked legacy Foundation record.",
-                    details={"replacement_id": replacement["replacement_id"]},
-                )
-            target = conn.execute(
-                """SELECT record_json FROM project_locked_records
-                   WHERE project_id=? AND record_id=? AND record_hash=? AND pack_id=? AND pack_version=? LIMIT 1""",
-                (
-                    project_id, replacement["target_record_id"], replacement["target_record_hash"],
-                    replacement["replacement_pack_id"], replacement["replacement_pack_version"],
-                ),
-            ).fetchone()
-            if not target or json.loads(target["record_json"]).get("content_type") != "foundation_expression":
-                raise FoundryError(
-                    "PROJECT_REPLACEMENT_TARGET_INVALID",
-                    "Replacement target must be an exact Foundation Expression owned by the locked replacement pack.",
-                    details={"replacement_id": replacement["replacement_id"]},
-                )
-            source_to_replacement[source_key] = replacement
-            applied.append({
-                "replacement_id": replacement["replacement_id"],
-                "source_record_id": replacement["source_record_id"],
-                "source_record_hash": replacement["source_record_hash"],
-                "source_pack_id": replacement["source_pack_id"],
-                "source_pack_version": replacement["source_pack_version"],
-                "source_pack_hash": replacement["source_pack_hash"],
-                "target_record_id": replacement["target_record_id"],
-                "target_record_hash": replacement["target_record_hash"],
-                "replacement_pack_id": replacement["replacement_pack_id"],
-                "replacement_pack_version": replacement["replacement_pack_version"],
-                "replacement_pack_hash": replacement["replacement_pack_hash"],
-                "mode": replacement["mode"],
-            })
+
+        source_to_replacement: dict[str, dict[str, Any]] = {}
+        for row in conn.execute(
+            """SELECT x.*,p.authority AS pack_authority,receipt.trust_state AS pack_trust_state
+               FROM catalog_record_replacements x
+               JOIN content_packs p
+                 ON p.pack_id=x.replacement_pack_id AND p.version=x.replacement_pack_version
+                AND p.lifecycle_state='published'
+               LEFT JOIN content_pack_install_receipts receipt
+                 ON receipt.pack_id=p.pack_id AND receipt.version=p.version
+               ORDER BY x.source_record_id,x.replacement_id"""
+        ):
+            if trusted(row["pack_authority"], row["pack_trust_state"]):
+                source_to_replacement[row["source_record_id"]] = {
+                    key: row[key] for key in (
+                        "replacement_id", "source_record_id", "target_record_id",
+                        "replacement_pack_id", "replacement_pack_version", "mode",
+                    )
+                }
+        applied = list(source_to_replacement.values())
 
         records: list[dict[str, Any]] = []
         suppressed: list[dict[str, Any]] = []
         for row in rows:
-            pack_authority = row["locked_pack_authority"]
-            pack_trust = row["locked_pack_trust_state"]
-            trusted_pack = (
-                pack_authority == "canonical"
-                or (pack_authority == "test-only" and include_test)
-                or (
-                    pack_authority == "published-extension"
-                    and pack_trust in {"trusted_signed", "human_trusted_exact_archive"}
-                )
-            )
-            if not trusted_pack:
+            if not trusted(row["pack_authority"], row["pack_trust_state"]):
                 continue
             record = json.loads(row["record_json"])
-            binding = record.get("content_binding", {})
-            key = (
-                record["record_id"], record["record_hash"], binding.get("pack_id"),
-                binding.get("pack_version"), binding.get("pack_hash"),
-            )
-            replacement = source_to_replacement.get(key)
+            replacement = source_to_replacement.get(record["record_id"])
             if replacement and record.get("content_type") == "foundation":
                 suppressed.append({
                     "record_id": record["record_id"],
@@ -1868,12 +1697,11 @@ class CatalogService:
                     continue
             if content_types and record.get("content_type") not in content_types:
                 continue
-            authority = str(record.get("compatibility", {}).get("factory", {}).get("authority_classification") or pack_authority)
+            authority = str(record.get("compatibility", {}).get("factory", {}).get("authority_classification") or row["pack_authority"])
             if not include_test and authority == "test-only":
                 continue
             records.append(record)
 
-        applied.sort(key=lambda item: (item["source_record_id"], item["replacement_id"]))
         suppressed.sort(key=lambda item: (item["record_id"], item["record_hash"]))
         records.sort(key=lambda item: (item["record_id"], item["record_hash"]))
         identity = {
@@ -1911,329 +1739,3 @@ class CatalogService:
                 include_replaced=include_replaced,
             )
 
-    @staticmethod
-    def validate_project_lock_set(
-        conn: sqlite3.Connection,
-        locks: list[dict[str, str]],
-        *,
-        allow_inactive: bool = False,
-        allow_test_fixtures: bool = False,
-    ) -> None:
-        """Validate the exact, trusted, closed Content Pack authority set."""
-        lock_ids = [x["pack_id"] for x in locks]
-        if len(lock_ids) != len(set(lock_ids)):
-            raise FoundryError(
-                "PACK_LOCK_DUPLICATE",
-                "A project may lock only one exact version of a Content Pack ID.",
-                details={"pack_ids": lock_ids},
-            )
-        lock_set = {(x["pack_id"], x["version"], x["pack_hash"]) for x in locks}
-        locks_by_id = {x["pack_id"]: x for x in locks}
-        manifests: dict[str, dict[str, Any]] = {}
-        for lock in locks:
-            row = conn.execute(
-                """SELECT p.lifecycle_state,p.pack_hash,p.authority,p.manifest_json,receipt.trust_state
-                   FROM content_packs p
-                   LEFT JOIN content_pack_install_receipts receipt
-                     ON receipt.pack_id=p.pack_id AND receipt.version=p.version
-                    AND receipt.canonical_content_hash=p.pack_hash
-                   WHERE p.pack_id=? AND p.version=?""",
-                (lock["pack_id"], lock["version"]),
-            ).fetchone()
-            if not row or row["pack_hash"] != lock["pack_hash"]:
-                raise FoundryError("PACK_LOCK_NOT_INSTALLED", "A requested exact Content Pack lock is unavailable.", details=lock)
-            lifecycle_state = row["lifecycle_state"]
-            authority = row["authority"]
-            trust_state = row["trust_state"]
-            explicit_test_pack = authority == "test-only" and lock["pack_id"].upper().startswith("TEST")
-            if allow_inactive:
-                # Historical production imports require a released lifecycle.
-                # Explicit TEST-only fixture packs may also round-trip while
-                # validated; their authority and TEST namespace keep them out
-                # of every ordinary production-choice path.
-                lifecycle_allowed = (
-                    lifecycle_state in HISTORICAL_LOCK_STATES
-                    or (
-                        allow_test_fixtures
-                        and explicit_test_pack
-                        and lifecycle_state == "validated"
-                    )
-                )
-            elif explicit_test_pack:
-                # Validated TEST-only packs are deliberate local fixtures. They
-                # remain outside production authority.
-                lifecycle_allowed = lifecycle_state in {"validated", "published"}
-            else:
-                lifecycle_allowed = lifecycle_state == "published"
-            if not lifecycle_allowed:
-                raise FoundryError(
-                    "PACK_LOCK_LIFECYCLE_INACTIVE",
-                    "The exact Content Pack lifecycle is not eligible for this project lock operation.",
-                    details={**lock, "lifecycle_state": lifecycle_state, "allow_inactive": allow_inactive},
-                )
-            trusted_authority = (
-                authority == "canonical"
-                or explicit_test_pack
-                or (authority == "published-extension" and trust_state in TRUSTED_EXTENSION_STATES)
-            )
-            if not trusted_authority:
-                raise FoundryError(
-                    "PACK_LOCK_UNTRUSTED",
-                    "A project lock requires canonical authority, an explicitly isolated TEST pack, or an immutable trusted extension receipt.",
-                    details={**lock, "authority": authority, "trust_state": trust_state},
-                )
-            try:
-                manifest = json.loads(row["manifest_json"])
-            except (TypeError, json.JSONDecodeError) as exc:
-                raise FoundryError(
-                    "PACK_LOCK_MANIFEST_INVALID",
-                    "The installed Content Pack manifest cannot be parsed for lock validation.",
-                    details=lock,
-                ) from exc
-            manifests[lock["pack_id"]] = manifest
-
-            compatibility = manifest.get("compatibility")
-            if authority == "published-extension" and not isinstance(compatibility, dict):
-                raise FoundryError(
-                    "PACK_LOCK_COMPATIBILITY_MISMATCH",
-                    "A selected extension has no usable compatibility contract.",
-                    details={**lock, "field": "compatibility", "declared": compatibility},
-                )
-            if authority == "published-extension":
-                expected = {
-                    "project_schema": PROJECT_SCHEMA_VERSION,
-                    "catalog_schema": CATALOG_SCHEMA_VERSION,
-                }
-                for field, current in expected.items():
-                    if compatibility.get(field) != current:
-                        raise FoundryError(
-                            "PACK_LOCK_COMPATIBILITY_MISMATCH",
-                            "A selected extension does not support the active Foundry contract.",
-                            details={**lock, "field": field, "required": current, "declared": compatibility.get(field)},
-                        )
-                producer_targets = compatibility.get("factory_producers") or []
-                if producer_targets and FACTORY_VERSION not in producer_targets:
-                    raise FoundryError(
-                        "PACK_LOCK_COMPATIBILITY_MISMATCH",
-                        "A selected extension does not support the active Factory producer.",
-                        details={**lock, "field": "factory_producers", "required": FACTORY_VERSION, "declared": producer_targets},
-                    )
-                foundry_range = compatibility.get("foundry")
-                if isinstance(foundry_range, str):
-                    try:
-                        foundry_matches = _foundry_version_matches(APP_VERSION, foundry_range)
-                    except ValueError as exc:
-                        raise FoundryError(
-                            "PACK_LOCK_VERSION_RANGE_UNSUPPORTED",
-                            "The extension uses an unsupported Foundry version range.",
-                            details={**lock, "field": "foundry", "version_range": foundry_range},
-                        ) from exc
-                    if not foundry_matches:
-                        raise FoundryError(
-                            "PACK_LOCK_COMPATIBILITY_MISMATCH",
-                            "A selected extension does not support this Foundry version.",
-                            details={**lock, "field": "foundry", "required": APP_VERSION, "declared": foundry_range},
-                        )
-
-        # Dependencies are project authority, not machine-global availability:
-        # an installed-but-unlocked pack can never satisfy closure.
-        for lock in locks:
-            manifest = manifests[lock["pack_id"]]
-            for dependency in manifest.get("dependencies") or []:
-                dependency_id = dependency.get("pack_id")
-                selected = locks_by_id.get(dependency_id)
-                if selected is None:
-                    if dependency.get("optional", False):
-                        continue
-                    raise FoundryError(
-                        "PACK_LOCK_DEPENDENCY_MISSING",
-                        "A required Content Pack dependency is not part of the selected exact lock set.",
-                        details={**lock, "dependency": dependency},
-                    )
-                version_range = dependency.get("version_range", "")
-                try:
-                    matches = _exact_pack_version_matches(selected["version"], version_range)
-                except ValueError as exc:
-                    raise FoundryError(
-                        "PACK_LOCK_VERSION_RANGE_UNSUPPORTED",
-                        "The Content Pack dependency uses an unsupported version range; exact ==version locks are required.",
-                        details={**lock, "dependency": dependency},
-                    ) from exc
-                if not matches:
-                    raise FoundryError(
-                        "PACK_LOCK_DEPENDENCY_VERSION_MISMATCH",
-                        "The selected dependency version does not satisfy the exact manifest requirement.",
-                        details={**lock, "dependency": dependency, "selected_version": selected["version"]},
-                    )
-            for conflict in manifest.get("conflicts") or []:
-                selected = locks_by_id.get(conflict.get("pack_id"))
-                if selected is None:
-                    continue
-                version_range = conflict.get("version_range")
-                if version_range:
-                    try:
-                        applies = _exact_pack_version_matches(selected["version"], version_range)
-                    except ValueError as exc:
-                        raise FoundryError(
-                            "PACK_LOCK_VERSION_RANGE_UNSUPPORTED",
-                            "The Content Pack conflict uses an unsupported version range; exact ==version ranges are required.",
-                            details={**lock, "conflict": conflict},
-                        ) from exc
-                    if not applies:
-                        continue
-                raise FoundryError(
-                    "PACK_LOCK_CONFLICT",
-                    "Two selected Content Packs declare an incompatible lock combination.",
-                    details={**lock, "conflict": conflict, "selected_conflict": selected},
-                )
-
-        selected_record_owners: dict[str, set[str]] = defaultdict(set)
-        selected_rows_by_pack: dict[str, list[sqlite3.Row]] = {}
-        for lock in locks:
-            rows = list(conn.execute(
-                "SELECT row_id,record_id FROM catalog_records WHERE pack_id=? AND pack_version=?",
-                (lock["pack_id"], lock["version"]),
-            ))
-            selected_rows_by_pack[lock["pack_id"]] = rows
-            for record in rows:
-                selected_record_owners[record["record_id"]].add(lock["pack_id"])
-
-        # Native Content Pack records may refer to records owned by another
-        # pack.  Resolve those references against the selected exact lock set,
-        # never against the machine-global catalog, and require the owning pack
-        # to appear in the source manifest's dependency contract.
-        for lock in locks:
-            manifest = manifests[lock["pack_id"]]
-            if manifest.get("schema_version") != "TianxiaFoundry.ContentPackManifest.v1":
-                continue
-            declared_pack_dependencies = {
-                dependency.get("pack_id")
-                for dependency in manifest.get("dependencies") or []
-                if isinstance(dependency, dict) and isinstance(dependency.get("pack_id"), str)
-            }
-            for source_record in selected_rows_by_pack[lock["pack_id"]]:
-                for dependency in conn.execute(
-                    "SELECT dependency_record_id FROM catalog_dependencies WHERE source_row_id=?",
-                    (source_record["row_id"],),
-                ):
-                    dependency_id = dependency["dependency_record_id"]
-                    owners = selected_record_owners.get(dependency_id, set())
-                    if lock["pack_id"] in owners:
-                        continue
-                    external_owners = owners - {lock["pack_id"]}
-                    if not external_owners:
-                        installed_candidates = [
-                            {"pack_id": row["pack_id"], "version": row["pack_version"]}
-                            for row in conn.execute(
-                                "SELECT DISTINCT pack_id,pack_version FROM catalog_records WHERE record_id=? ORDER BY pack_id,pack_version",
-                                (dependency_id,),
-                            )
-                        ]
-                        raise FoundryError(
-                            "PACK_LOCK_RECORD_DEPENDENCY_MISSING",
-                            "A catalog-record dependency does not resolve inside the selected exact lock set.",
-                            details={
-                                **lock,
-                                "source_record_id": source_record["record_id"],
-                                "dependency_record_id": dependency_id,
-                                "installed_candidates": installed_candidates,
-                            },
-                        )
-                    declared_owners = external_owners & declared_pack_dependencies
-                    if not declared_owners:
-                        raise FoundryError(
-                            "PACK_LOCK_RECORD_DEPENDENCY_UNDECLARED",
-                            "An external catalog-record dependency is supplied by a selected pack that the source manifest did not declare.",
-                            details={
-                                **lock,
-                                "source_record_id": source_record["record_id"],
-                                "dependency_record_id": dependency_id,
-                                "selected_owner_pack_ids": sorted(external_owners),
-                                "declared_dependency_pack_ids": sorted(declared_pack_dependencies),
-                            },
-                        )
-        replacements: dict[tuple[str, str, str, str, str], tuple[str, str]] = {}
-        for lock in locks:
-            for row in conn.execute(
-                """SELECT x.*,p.authority AS replacement_pack_authority,
-                          p.lifecycle_state AS replacement_pack_lifecycle_state,
-                          receipt.trust_state AS replacement_pack_trust_state
-                   FROM catalog_record_replacements x
-                   JOIN content_packs p
-                     ON p.pack_id=x.replacement_pack_id AND p.version=x.replacement_pack_version
-                    AND p.pack_hash=x.replacement_pack_hash
-                   LEFT JOIN content_pack_install_receipts receipt
-                     ON receipt.pack_id=x.replacement_pack_id AND receipt.version=x.replacement_pack_version
-                    AND receipt.canonical_content_hash=x.replacement_pack_hash
-                   WHERE x.replacement_pack_id=? AND x.replacement_pack_version=? AND x.replacement_pack_hash=?""",
-                (lock["pack_id"], lock["version"], lock["pack_hash"]),
-            ):
-                trusted_replacement = (
-                    row["replacement_pack_authority"] == "test-only"
-                    or (
-                        row["replacement_pack_authority"] == "published-extension"
-                        and row["replacement_pack_trust_state"] in {"trusted_signed", "human_trusted_exact_archive"}
-                    )
-                )
-                if not trusted_replacement:
-                    raise FoundryError(
-                        "PROJECT_REPLACEMENT_PACK_UNTRUSTED",
-                        "A quarantined or untrusted pack cannot replace canonical Foundation authority.",
-                        details={
-                            "replacement_pack_id": row["replacement_pack_id"],
-                            "replacement_pack_version": row["replacement_pack_version"],
-                            "authority": row["replacement_pack_authority"],
-                            "trust_state": row["replacement_pack_trust_state"],
-                        },
-                    )
-                if not allow_inactive and row["replacement_pack_lifecycle_state"] != "published":
-                    raise FoundryError(
-                        "PROJECT_REPLACEMENT_PACK_NOT_PUBLISHED",
-                        "A new project may apply only a published replacement pack.",
-                        details={
-                            "replacement_pack_id": row["replacement_pack_id"],
-                            "replacement_pack_version": row["replacement_pack_version"],
-                            "lifecycle_state": row["replacement_pack_lifecycle_state"],
-                        },
-                    )
-                source_lock = (row["source_pack_id"], row["source_pack_version"], row["source_pack_hash"])
-                if source_lock not in lock_set:
-                    raise FoundryError(
-                        "PROJECT_REPLACEMENT_SOURCE_NOT_LOCKED",
-                        "A replacement pack must be locked with the exact source pack it replaces.",
-                        details={"replacement_id": row["replacement_id"], "source_lock": list(source_lock)},
-                    )
-                source = conn.execute(
-                    """SELECT content_type FROM catalog_records
-                       WHERE record_id=? AND record_hash=? AND pack_id=? AND pack_version=? LIMIT 1""",
-                    (row["source_record_id"], row["source_record_hash"], row["source_pack_id"], row["source_pack_version"]),
-                ).fetchone()
-                target = conn.execute(
-                    """SELECT content_type FROM catalog_records
-                       WHERE record_id=? AND record_hash=? AND pack_id=? AND pack_version=? LIMIT 1""",
-                    (row["target_record_id"], row["target_record_hash"], row["replacement_pack_id"], row["replacement_pack_version"]),
-                ).fetchone()
-                if not source or source["content_type"] != "foundation":
-                    raise FoundryError(
-                        "PROJECT_REPLACEMENT_SOURCE_INVALID",
-                        "A replacement source must resolve to the exact legacy Foundation row.",
-                        details={"replacement_id": row["replacement_id"]},
-                    )
-                if not target or target["content_type"] != "foundation_expression":
-                    raise FoundryError(
-                        "PROJECT_REPLACEMENT_TARGET_INVALID",
-                        "A replacement target must resolve to a Foundation Expression in the replacement pack.",
-                        details={"replacement_id": row["replacement_id"]},
-                    )
-                key = (
-                    row["source_record_id"], row["source_record_hash"], row["source_pack_id"],
-                    row["source_pack_version"], row["source_pack_hash"],
-                )
-                value = (row["target_record_id"], row["target_record_hash"])
-                if key in replacements and replacements[key] != value:
-                    raise FoundryError(
-                        "PROJECT_REPLACEMENT_AUTHORITY_CONFLICT",
-                        "Two selected packs provide different replacements for the same exact Foundation.",
-                        details={"source": list(key), "targets": [list(replacements[key]), list(value)]},
-                    )
-                replacements[key] = value

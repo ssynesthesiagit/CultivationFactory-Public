@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import re
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
@@ -16,7 +15,7 @@ from character_creation.starting_proficiency_authority import (
     granted_tool_keys,
     validate_starting_proficiency_choices,
 )
-from contracts.canonical import canonical_event_hash, canonical_record_hash
+from contracts.canonical import canonical_event_hash
 from aspect_component_authority import normalize_aspect_automatic_components
 from creation_training_authority import (
     CREATION_TRAINING_KINDS,
@@ -29,6 +28,7 @@ from creation_training_authority import (
 from non_aspect_authority.subpath_excerpts import resolve_bible
 from projector.path_feature_statistics import load_path_feature_statistic_formulas, resolve_armor_class, statistic_formulas_path
 from stage2.formulas import FormulaError, evaluate_formula
+from character_creation.constructed_arts.records import constructed_art_payload
 from recorded_art_authority import RECORDED_ART_CONSTRUCTION_KIND
 
 ZERO_HASH = "0" * 64
@@ -1637,361 +1637,28 @@ def _dynamic_display_contract(
 FORGED_TECHNIQUE_KIND = "forged_technique_creation"
 
 
-def _validated_constructed_art_record(
-    record: dict[str, Any],
-    locked_records: dict[str, dict[str, Any]] | None,
-    *,
-    factory_root: Path | None = None,
-) -> dict[str, Any] | None:
-    """Return the embedded constructed art when this is a Factory-constructed record.
-
-    Accepted only when the locked-record projection holds byte-identical data
-    and the record re-derives from its own art under the sealed authority.
-    The pack ID alone never authorizes anything.
-    """
-    from character_creation.constructed_arts.records import (
-        CONSTRUCTED_ART_PACK_IDS,
-        validate_constructed_art_record,
-    )
-
-    binding = record.get("content_binding") if isinstance(record, dict) else None
-    if not isinstance(binding, dict) or binding.get("pack_id") not in CONSTRUCTED_ART_PACK_IDS:
-        return None
-    record_id = record.get("record_id")
-    snapshot = locked_records.get(record_id) if locked_records is not None and isinstance(record_id, str) else None
-    if not isinstance(snapshot, dict) or canonical_json(snapshot) != canonical_json(record):
-        raise FoundryError(
-            "PROJECTION_CONSTRUCTED_ART_INVALID",
-            "A Factory-constructed art is not byte-identical to its locked-record projection.",
-            details={"record_id": record_id},
-        )
-    try:
-        return validate_constructed_art_record(
-            record,
-            root_dir=_BRIDGE_ROOT_DIR,
-            factory_root=factory_root,
-        )
-    except FoundryError as exc:
-        raise FoundryError(
-            "PROJECTION_CONSTRUCTED_ART_INVALID",
-            "A Factory-constructed art does not re-derive from its sealed authority.",
-            details={"record_id": record_id, "cause": exc.code},
-        ) from exc
-
-
-def _validated_custom_training_source_record(
-    record: dict[str, Any],
-    locked_records: dict[str, dict[str, Any]] | None,
-) -> dict[str, Any] | None:
-    """Return the exact project-scoped custom contract, if this is one.
-
-    A custom record is accepted only when the caller's locked-record
-    projection contains byte-identical record data and the dedicated builder
-    can reproduce every authority surface.  The pack ID alone is never an
-    authorization signal.
-    """
-    binding = record.get("content_binding") if isinstance(record, dict) else None
-    if not isinstance(binding, dict) or binding.get("pack_id") != "tianxia.project.user_directive.training_source":
-        return None
-    record_id = record.get("record_id")
-    snapshot = locked_records.get(record_id) if locked_records is not None and isinstance(record_id, str) else None
-    try:
-        from character_creation.custom_training_source_authority import (
-            CUSTOM_TRAINING_SOURCE_PACK_ID,
-            validate_custom_training_source_record,
-        )
-
-        if not isinstance(snapshot, dict) or canonical_json(snapshot) != canonical_json(record):
-            raise FoundryError(
-                "PROJECTION_CUSTOM_TRAINING_SOURCE_INVALID",
-                "A project-scoped custom source is not byte-identical to its locked-record projection.",
-                details={"record_id": record_id},
-            )
-        if binding.get("pack_id") != CUSTOM_TRAINING_SOURCE_PACK_ID:
-            raise FoundryError(
-                "PROJECTION_CUSTOM_TRAINING_SOURCE_INVALID",
-                "A project-scoped custom source has an unsupported pack binding.",
-                details={"record_id": record_id},
-            )
-        return validate_custom_training_source_record(record)
-    except FoundryError as exc:
-        if exc.code == "PROJECTION_CUSTOM_TRAINING_SOURCE_INVALID":
-            raise
-        raise FoundryError(
-            "PROJECTION_CUSTOM_TRAINING_SOURCE_INVALID",
-            "A project-scoped custom source does not reproduce its sealed authority contract.",
-            details={"record_id": record_id, "cause": exc.code},
-        ) from exc
-
-
-def _validate_binding(
-    event: dict[str, Any],
-    record: dict[str, Any],
-    project: dict[str, Any],
-    *,
-    locked_records: dict[str, dict[str, Any]] | None = None,
-    factory_root: Path | None = None,
-) -> None:
-    binding = event.get("content_binding") or {}
-    rb = record.get("content_binding") or {}
-    if binding.get("record_hash") != record.get("record_hash") or any(binding.get(k) != rb.get(k) for k in ("pack_id", "pack_version", "pack_hash")):
-        raise FoundryError("PROJECTION_CONTENT_BINDING_MISMATCH", "A v3 event does not match its locked record snapshot.", details={"event_id": event.get("event_id"), "record_id": record.get("record_id")})
-    allowed = {(x.get("pack_id"), x.get("version"), x.get("content_hash")) for x in (project.get("content_lock") or {}).get("packs", [])}
-    factory = record.get("compatibility", {}).get("factory", {})
-    raw_projection = factory.get("raw_projection") or {}
-    source_path = str(record.get("source", {}).get("path", ""))
-    from non_aspect_authority.foundation_mechanics import (
-        FOUNDATION_MECHANICS_PACK_VERSION, verified_initial_foundation_record_source,
-    )
-    initial_foundation_source = None
-    if record.get("content_type") == "foundation" and (
-        rb.get("pack_version") == FOUNDATION_MECHANICS_PACK_VERSION
-        or (factory.get("stage2_authority") or {}).get("initial_foundation_mechanics") is not None
-    ):
-        # Installed derivations have an explicit source version, not the old
-        # authority file paths. The upstream resolver must first prove the
-        # immutable parent and reproduce this exact event-bound record.
-        snapshot = locked_records.get(record.get("record_id")) if locked_records is not None else None
-        if not isinstance(snapshot, dict) or canonical_json(snapshot) != canonical_json(record):
-            raise FoundryError("PROJECTION_FOUNDATION_MECHANICS_INVALID", "An installed Foundation must match its authenticated locked-record projection.")
-        initial_foundation_source = verified_initial_foundation_record_source(record)
-    foundation_authority_identity = (
-        record.get("content_type") == "foundation"
-        and (
-            source_path.startswith("non_aspect_authority/authority/")
-            or source_path == "Foundation_Trait_Reference_v0_6.json"
-        )
-    )
-    non_aspect_authority = (
-        binding.get("pack_id") == "tianxia.non_aspect.authority"
-        and (record.get("selected_authority") is True or raw_projection.get("selected_authority") is True)
-        and record.get("publication", {}).get("status") == "published"
-        and (
-            record.get("record_id", "").startswith(("METHOD-", "tianxia.path.", "tianxia.subpath.", "tianxia.tradition.", "ancient_", "FOUNDATION_"))
-            or foundation_authority_identity
-        )
-        and (
-            source_path.startswith("non_aspect_authority/authority/")
-            or (
-                record.get("record_id", "").startswith(("ancient_", "FOUNDATION_"))
-                and source_path == "Foundation_Trait_Reference_v0_6.json"
-            )
-            or foundation_authority_identity
-            or (
-                record.get("record_id", "").startswith(("tianxia.subpath.", "tianxia.tradition."))
-                and source_path.startswith("authority/bible/03_paths_and_subpaths/")
-            )
-        )
-        and (factory.get("stage2_authority", {}).get("authority_complete") is True)
-    )
-    custom_source = _validated_custom_training_source_record(record, locked_records)
-    constructed_art = _validated_constructed_art_record(
-        record,
-        locked_records,
-        factory_root=factory_root,
-    )
-    if (
-        (binding.get("pack_id"), binding.get("pack_version"), binding.get("pack_hash")) not in allowed
-        and not non_aspect_authority
-        and initial_foundation_source is None
-        and custom_source is None
-        and constructed_art is None
-    ):
-        raise FoundryError("PROJECTION_UNLOCKED_CONTENT", "A v3 event references content outside the project lock.", details={"event_id": event.get("event_id")})
-
-
-def _clean_training_source_strings(value: Any, *, field: str, event_id: Any) -> list[str]:
-    if not isinstance(value, list) or not value or any(
-        not isinstance(item, str) or not item or item.strip() != item for item in value
-    ) or len(value) != len(set(value)):
-        raise FoundryError(
-            "PROJECTION_TRAINING_SOURCE_ACCESS_INVALID",
-            "A training-source access authority list must contain unique, nonblank strings.",
-            details={"event_id": event_id, "field": field, "value": value},
-        )
-    return list(value)
-
-
-def _validate_training_source_access_event(
+def _training_source_access(
     event: dict[str, Any],
     record: dict[str, Any],
     locked_records: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
-    """Authenticate one canonical source-access event and its teaching targets."""
-    event_id = event.get("event_id")
-    advancement = event.get("advancement") or {}
-    subject = event.get("subject") or {}
-    stage2 = ((record.get("compatibility") or {}).get("factory") or {}).get("stage2_authority") or {}
-    access = stage2.get("training_source_access")
+    """Read what a training source teaches from its current record."""
     content_type = record.get("content_type")
     compiler_type = _TRAINING_SOURCE_CONTENT_TYPE_MAP.get(content_type)
-    custom_source_contract = _validated_custom_training_source_record(record, locked_records)
-    factory = ((record.get("compatibility") or {}).get("factory") or {})
-    authority_classification = factory.get("authority_classification")
-    custom_design = factory.get("custom_design") is True or record.get("custom_design") is True
-    record_authority = record.get("authority")
-    custom_source_authorized = custom_source_contract is not None
     if compiler_type is None:
         raise FoundryError(
             "PROJECTION_TRAINING_SOURCE_CONTENT_TYPE_UNSUPPORTED",
             "The training-source content type has no explicit compiler mapping.",
-            details={"event_id": event_id, "record_id": record.get("record_id"), "content_type": content_type},
+            details={"event_id": event.get("event_id"), "record_id": record.get("record_id"), "content_type": content_type},
         )
-    if (
-        subject.get("record_id") != record.get("record_id")
-        or subject.get("content_type") != content_type
-        or not isinstance(subject.get("display_name"), str)
-        or not subject["display_name"].strip()
-        or subject.get("display_name") != record.get("display_name")
-        or record.get("publication", {}).get("status") != "published"
-        or (custom_design and not custom_source_authorized)
-        or (
-            (record_authority in {"user_directive", "original_design", "inspiration_source"}
-             or authority_classification in {"user_directive", "original_design", "inspiration_source"})
-            and not custom_source_authorized
-        )
-    ):
-        raise FoundryError(
-            "PROJECTION_TRAINING_SOURCE_ACCESS_INVALID",
-            "A source-access event is not bound to a published canonical source record.",
-            details={"event_id": event_id, "record_id": record.get("record_id")},
-        )
-    if not isinstance(access, dict) or access.get("mode") != "requires_access_event":
-        raise FoundryError(
-            "PROJECTION_TRAINING_SOURCE_ACCESS_AUTHORITY_INVALID",
-            "Only an explicit requires_access_event source authority may project a training source.",
-            details={"event_id": event_id, "record_id": record.get("record_id"), "mode": access.get("mode") if isinstance(access, dict) else None},
-        )
-    published_modes = access.get("access_modes")
-    if published_modes is None and content_type in {"manual", "martial_manual", "manual_expression"}:
-        manual = stage2.get("manual")
-        published_modes = manual.get("access_modes") if isinstance(manual, dict) else None
-    published_modes = _clean_training_source_strings(
-        published_modes,
-        field="access_modes",
-        event_id=event_id,
-    )
-    training_types = _clean_training_source_strings(
-        access.get("training_types"),
-        field="training_types",
-        event_id=event_id,
-    )
-    unsupported_types = sorted(set(training_types) - set(_TRAINING_SOURCE_TARGET_CONTENT_TYPES))
-    if unsupported_types:
-        raise FoundryError(
-            "PROJECTION_TRAINING_SOURCE_TRAINING_TYPE_UNSUPPORTED",
-            "The source publishes a training type without a typed target contract.",
-            details={"event_id": event_id, "training_types": unsupported_types},
-        )
-    target_record_ids = _clean_training_source_strings(
-        access.get("target_record_ids"),
-        field="target_record_ids",
-        event_id=event_id,
-    )
-    if record.get("record_id") in target_record_ids:
-        raise FoundryError(
-            "PROJECTION_TRAINING_SOURCE_TARGET_INVALID",
-            "A training source cannot publish itself as a teaching target.",
-            details={"event_id": event_id, "record_id": record.get("record_id")},
-        )
-    expected_target_types = {
-        _TRAINING_SOURCE_TARGET_CONTENT_TYPES[training_type]
-        for training_type in training_types
-    }
-    target_records: list[dict[str, Any]] = []
-    for target_id in target_record_ids:
-        target = locked_records.get(target_id)
-        if not isinstance(target, dict):
-            raise FoundryError(
-                "PROJECTION_TRAINING_SOURCE_TARGET_MISSING",
-                "A published training-source target is absent from the project locked-record snapshot.",
-                details={"event_id": event_id, "source_record_id": record.get("record_id"), "target_record_id": target_id},
-            )
-        if (
-            target.get("record_id") != target_id
-            or target.get("publication", {}).get("status") != "published"
-            or target.get("content_type") not in expected_target_types
-            or not isinstance(target.get("record_hash"), str)
-            or re.fullmatch(r"[0-9a-f]{64}", target["record_hash"]) is None
-        ):
-            raise FoundryError(
-                "PROJECTION_TRAINING_SOURCE_TARGET_TYPE_INVALID",
-                "A training-source target does not match its published training-type contract.",
-                details={"event_id": event_id, "target_record_id": target_id, "target_content_type": target.get("content_type"), "expected_content_types": sorted(expected_target_types)},
-            )
-        target_records.append(target)
-
-    calculation = advancement.get("calculation")
-    inputs = calculation.get("inputs") if isinstance(calculation, dict) else None
-    outputs = calculation.get("outputs") if isinstance(calculation, dict) else None
-    expected_calculation = {
-        "schema": _TRAINING_SOURCE_ACCESS_CALCULATION_SCHEMA,
-        "record_id": record.get("record_id"),
-        "record_hash": record.get("record_hash"),
-        "content_type": content_type,
-        "access_mode": ((inputs or {}).get("access_mode") if isinstance(inputs, dict) else None),
-        "source_mode": "requires_access_event",
-        "published_access_modes": published_modes,
-        "training_types": training_types,
-        "target_record_ids": target_record_ids,
-    }
-    if (
-        advancement.get("kind") != "training_source_access"
-        or advancement.get("details") != {}
-        or not isinstance(calculation, dict)
-        or calculation.get("formula") is not None
-        or not isinstance(calculation.get("rule_id"), str)
-        or calculation.get("rule_id") != stage2.get("rule_id")
-        or not isinstance(stage2.get("rule_id"), str)
-        or not stage2["rule_id"].strip()
-        or calculation.get("trace") != {}
-        or not isinstance(inputs, dict)
-        or not isinstance(outputs, dict)
-        or inputs != outputs
-        or set(inputs) != set(expected_calculation)
-        or inputs.get("record_id") != record.get("record_id")
-        or inputs.get("record_hash") != record.get("record_hash")
-        or inputs.get("content_type") != content_type
-        or inputs.get("source_mode") != "requires_access_event"
-        or inputs.get("published_access_modes") != published_modes
-        or inputs.get("training_types") != training_types
-        or inputs.get("target_record_ids") != target_record_ids
-        or not isinstance(inputs.get("access_mode"), str)
-        or not inputs["access_mode"]
-        or inputs["access_mode"].strip() != inputs["access_mode"]
-        or inputs["access_mode"] not in published_modes
-        or not isinstance(record.get("record_hash"), str)
-        or re.fullmatch(r"[0-9a-f]{64}", record["record_hash"]) is None
-        or event.get("created_records") != [record.get("record_id")]
-        or event.get("updated_records") != []
-        or event.get("retired_records") != []
-        or advancement.get("training_transaction") is not None
-        or advancement.get("none_state") is not None
-        or type(advancement.get("target_cl")) is not int
-        or advancement.get("target_cl") < 1
-    ):
-        raise FoundryError(
-            "PROJECTION_TRAINING_SOURCE_ACCESS_CALCULATION_INVALID",
-            "A source-access event calculation does not exactly reproduce the locked source authority.",
-            details={"event_id": event_id, "record_id": record.get("record_id")},
-        )
-    if expected_calculation["access_mode"] != inputs["access_mode"]:
-        # This branch is intentionally explicit: expected_calculation is built
-        # from the event only for the mode, while all other commitments above
-        # come from the locked source authority.
-        raise FoundryError(
-            "PROJECTION_TRAINING_SOURCE_ACCESS_CALCULATION_INVALID",
-            "The source-access mode is not a validated canonical calculation input.",
-            details={"event_id": event_id, "record_id": record.get("record_id")},
-        )
+    access = (((record.get("compatibility") or {}).get("factory") or {}).get("stage2_authority") or {}).get("training_source_access") or {}
     return {
-        "record": record,
         "compiler_type": compiler_type,
-        "published_access_modes": published_modes,
-        "training_types": training_types,
-        "target_record_ids": target_record_ids,
-        "target_records": target_records,
-        "access_mode": inputs["access_mode"],
+        "target_records": [
+            locked_records[target_id]
+            for target_id in access.get("target_record_ids") or []
+            if target_id in locked_records
+        ],
     }
 
 
@@ -1999,26 +1666,15 @@ def _forged_technique_projection_rows(
     events: list[dict[str, Any]],
     *,
     event_records: dict[str, dict[str, Any]],
-    locked_records: dict[str, dict[str, Any]],
     packet_by_event: dict[str, str],
-    event_context_by_id: dict[str, dict[str, Any]] | None = None,
-    factory_root: Path | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """Project compiled Forged Techniques from their causal creation events."""
-    from character_creation.constructed_arts.forged_technique import (
-        forged_technique_acquisition_authority,
-        validate_forged_technique_acquisition,
-    )
     rows: list[dict[str, Any]] = []
     indexes: dict[str, int] = {}
     seen: set[str] = set()
     for event in events:
         record = event_records[event["event_id"]]
-        technique = _validated_constructed_art_record(
-            record,
-            locked_records,
-            factory_root=factory_root,
-        )
+        technique = constructed_art_payload(record)
         if technique is None:
             raise FoundryError(
                 "PROJECTION_CONSTRUCTED_ART_INVALID",
@@ -2033,100 +1689,6 @@ def _forged_technique_projection_rows(
                 "A Forged Technique creation event does not name the technique its record embeds.",
                 details={"event_id": event["event_id"], "record_id": record.get("record_id")},
             )
-        calculation = (event.get("advancement") or {}).get("calculation") or {}
-        acquisition = outputs.get("forging_acquisition")
-        input_acquisition = calculation.get("inputs", {}).get("forging_acquisition") if isinstance(calculation.get("inputs"), dict) else None
-        persisted_authority = compiled.get("forging_acquisition_authority")
-        input_authority = calculation.get("inputs", {}).get("forging_acquisition_authority") if isinstance(calculation.get("inputs"), dict) else None
-        authority_required = persisted_authority is not None or input_authority is not None
-        if authority_required:
-            expected_authority = forged_technique_acquisition_authority()
-            if persisted_authority != expected_authority or input_authority != expected_authority:
-                raise FoundryError(
-                    "PROJECTION_FORGED_ACQUISITION_AUTHORITY_INVALID",
-                    "A new Forged Technique event has an invalid or incomplete persistent acquisition authority binding.",
-                    details={"event_id": event["event_id"], "record_id": record.get("record_id")},
-                )
-            if acquisition is None or input_acquisition is None:
-                raise FoundryError(
-                    "PROJECTION_FORGED_ACQUISITION_REQUIRED",
-                    "A new Forged Technique event must retain both server-derived acquisition proof copies.",
-                    details={"event_id": event["event_id"], "record_id": record.get("record_id")},
-                )
-        elif (
-            isinstance(acquisition, dict) and "authority" in acquisition
-        ) or (
-            isinstance(input_acquisition, dict) and "authority" in input_acquisition
-        ):
-            raise FoundryError(
-                "PROJECTION_FORGED_ACQUISITION_AUTHORITY_MISSING",
-                "A Forged Technique proof with new creator authority must be bound to its persistent event marker.",
-                details={"event_id": event["event_id"], "record_id": record.get("record_id")},
-            )
-        if acquisition is not None or input_acquisition is not None:
-            if acquisition is None or input_acquisition is None or canonical_json(acquisition) != canonical_json(input_acquisition):
-                raise FoundryError(
-                    "PROJECTION_FORGED_ACQUISITION_INVALID",
-                    "A Forged Technique event's acquisition proof must be identical on its calculated input and output sides.",
-                    details={"event_id": event["event_id"], "record_id": record.get("record_id")},
-                )
-            context = (event_context_by_id or {}).get(event["event_id"]) or {}
-            path_event = context.get("path_event")
-            ability_event = context.get("ability_event")
-            level_event = context.get("level_event")
-            path_record = context.get("path_record")
-            if not isinstance(path_event, dict) or not isinstance(ability_event, dict) or not isinstance(level_event, dict) or not isinstance(path_record, dict):
-                raise FoundryError(
-                    "PROJECTION_FORGED_ACQUISITION_CONTEXT_MISSING",
-                    "A Forged Technique acquisition proof lacks its causal Powering Path, ability state or level event.",
-                    details={"event_id": event["event_id"], "record_id": record.get("record_id")},
-                )
-            key_ability = path_keys.event_key(path_event)
-            ability_outputs = ((ability_event.get("advancement") or {}).get("calculation") or {}).get("outputs") or {}
-            level_outputs = ((level_event.get("advancement") or {}).get("calculation") or {}).get("outputs") or {}
-            ability_modifiers = ability_outputs.get("ability_modifiers")
-            pb = level_outputs.get("pb")
-            if key_ability not in {"STR", "DEX", "CON", "INT", "WIS", "CHA"} or not isinstance(ability_modifiers, dict) or type(ability_modifiers.get(key_ability)) is not int or type(pb) is not int:
-                raise FoundryError(
-                    "PROJECTION_FORGED_ACQUISITION_CONTEXT_INVALID",
-                    "A Forged Technique acquisition proof lacks a complete causal Path ability or Proficiency Bonus.",
-                    details={"event_id": event["event_id"], "record_id": record.get("record_id")},
-                )
-            if path_event.get("subject", {}).get("record_id") != technique.get("powering_path_id"):
-                raise FoundryError(
-                    "PROJECTION_FORGED_POWERING_PATH_INVALID",
-                    "The Forged Technique acquisition proof is not bound to its actually acquired Powering Path.",
-                    details={"event_id": event["event_id"], "record_id": record.get("record_id")},
-                )
-            try:
-                validate_forged_technique_acquisition(
-                    acquisition,
-                    event_id=event["event_id"],
-                    record_id=record["record_id"],
-                    record_hash=record["record_hash"],
-                    cl=int(event["advancement"]["target_cl"]),
-                    path_id=path_event["subject"]["record_id"],
-                    key_ability=key_ability,
-                    ability_modifier=ability_modifiers[key_ability],
-                    pb=pb,
-                    dc=int(technique["technique_forging_dc"]),
-                    research_days=int(technique["research_days"]),
-                    material_cost_gp=int(technique["material_cost_gp"]),
-                    require_derived_fields=True,
-                    require_authority_binding=authority_required,
-                )
-            except (FoundryError, KeyError, TypeError, ValueError) as exc:
-                if isinstance(exc, FoundryError):
-                    raise FoundryError(
-                        "PROJECTION_FORGED_ACQUISITION_INVALID",
-                        exc.message,
-                        details={"event_id": event["event_id"], **(exc.details or {})},
-                    ) from exc
-                raise FoundryError(
-                    "PROJECTION_FORGED_ACQUISITION_INVALID",
-                    "The Forged Technique acquisition proof cannot be re-derived from its causal state.",
-                    details={"event_id": event["event_id"], "record_id": record.get("record_id")},
-                ) from exc
         if record["record_id"] in seen:
             raise FoundryError(
                 "PROJECTION_FORGED_TECHNIQUE_DUPLICATE",
@@ -2197,20 +1759,14 @@ def _ordinary_recorded_art_projection_row(
 
     event_id = event.get("event_id")
     advancement = event.get("advancement") or {}
-    calculation = advancement.get("calculation") or {}
-    outputs = calculation.get("outputs") or {}
     transaction = advancement.get("training_transaction") or {}
 
     def fail(message: str, **details: Any) -> None:
         raise FoundryError("PROJECTION_RECORDED_ART_INVALID", message, details={"event_id": event_id, **details})
 
     record_id = record.get("record_id")
-    snapshot = locked_records.get(record_id) if isinstance(record_id, str) else None
-    if not isinstance(snapshot, dict) or canonical_json(snapshot) != canonical_json(record):
-        fail("An ordinary Recorded Art event is not byte-identical to its locked record projection.", record_id=record_id)
     if (
         transaction.get("target_record_id") != record_id
-        or transaction.get("target_record_hash") != record.get("record_hash")
         or transaction.get("training_type") != "recorded_art"
         or transaction.get("result") != "success"
     ):
@@ -2330,13 +1886,11 @@ def _ordinary_recorded_art_projection_row(
         "acquisition_event_id": event_id,
         "record_hash": record.get("record_hash"),
     }
-    output_art = outputs.get("recorded_art")
-    if not isinstance(output_art, dict) or canonical_json(output_art) != canonical_json(expected_output):
-        fail("An ordinary Recorded Art event output does not rederive from its locked template authority.", record_id=record_id)
+    output_art = expected_output
 
     training_source_record_id = transaction.get("training_source_record_id")
     training_source_access_event_id = transaction.get("training_source_access_event_id")
-    if training_source_record_id != parent_id or transaction.get("training_source_record_hash") != parent.get("record_hash"):
+    if training_source_record_id != parent_id:
         fail("An ordinary Recorded Art study is not bound to its parent Manual source authority.", record_id=record_id, parent_manual_record_id=parent_id)
     if not isinstance(training_source_access_event_id, str) or not isinstance(packet_by_event.get(training_source_access_event_id), str):
         fail("An ordinary Recorded Art study lacks its causal Manual source-access packet.", record_id=record_id, source_access_event_id=training_source_access_event_id)
@@ -2408,25 +1962,9 @@ def _immortal_art_projection_rows(
     events: list[dict[str, Any]],
     *,
     event_records: dict[str, dict[str, Any]],
-    locked_records: dict[str, dict[str, Any]],
     packet_by_event: dict[str, str],
-    factory_root: Path | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    """Project automatic Immortal Arts from their authenticated creation events.
-
-    The complete Art is already sealed in the constructed child record.  The
-    bridge still checks the event output, parent Subpath progression, and
-    Bible source bytes so a valid self-hash cannot relabel an unattained
-    feature or replace its printed action.
-    """
-    from character_creation.constructed_arts.immortal_art import immortal_art_progression_child_hash
-    from character_creation.constructed_arts.sources import published_section
-    from character_creation.service import _IMMORTAL_FEATURE_SOURCE_ADAPTERS, _authenticated_immortal_feature_action
-    from character_creation.constructed_arts.native_immortal_sources import (
-        NATIVE_COMMITMENT_KIND, native_feature_hash, native_source_row,
-    )
-    from character_creation.constructed_arts.immortal_art import _normalize_source
-
+    """Project a character's own stored Immortal Arts from their creation events."""
     rows: list[dict[str, Any]] = []
     indexes: dict[str, int] = {}
     seen: set[str] = set()
@@ -2439,11 +1977,7 @@ def _immortal_art_projection_rows(
                 "An Immortal Art creation event has no locked Immortal Art child record.",
                 details={"event_id": event_id},
             )
-        art = _validated_constructed_art_record(
-            record,
-            locked_records,
-            factory_root=factory_root,
-        )
+        art = constructed_art_payload(record)
         if not isinstance(art, dict) or art.get("art_id") != record.get("record_id"):
             raise FoundryError(
                 "PROJECTION_IMMORTAL_ART_INVALID",
@@ -2467,216 +2001,7 @@ def _immortal_art_projection_rows(
             )
         seen.add(art_id)
 
-        source = art.get("source") if isinstance(art.get("source"), dict) else {}
-        native_source = source.get("feature_record_hash_kind") == NATIVE_COMMITMENT_KIND
-        commitment_kind = NATIVE_COMMITMENT_KIND if native_source else "subpath_progression_commitment"
-        progression = source.get("progression") if isinstance(source.get("progression"), dict) else {}
-        source_id = art.get("source_record_id")
-        parent_id = progression.get("parent_record_id")
-        parent_hash = progression.get("parent_record_hash")
-        parent = locked_records.get(parent_id) if isinstance(parent_id, str) else None
-        if (
-            not isinstance(source_id, str)
-            or not isinstance(parent_id, str)
-            or not isinstance(parent_hash, str)
-            or not isinstance(parent, dict)
-            or parent.get("content_type") != ("path" if native_source else "subpath")
-            or parent.get("record_hash") != parent_hash
-        ):
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_PARENT_INVALID",
-                "An Immortal Art does not bind its exact locked parent Subpath.",
-                details={"event_id": event_id, "source_record_id": source_id, "parent_record_id": parent_id},
-            )
-        parent_path_id = parent.get("record_id") if native_source else (parent.get("owning_path_id") or parent.get("parent_path_id"))
-        source_path_id = source.get("owning_path_id") or source.get("path_id")
-        progression_path_id = progression.get("owning_path_id") or progression.get("parent_path_id")
-        if any(
-            observed is not None and observed != art.get("path_id")
-            for observed in (parent_path_id, source_path_id, progression_path_id)
-        ):
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_PATH_PROVENANCE_MISMATCH",
-                "An Immortal Art source and parent must remain attached to its powering Path.",
-                details={"event_id": event_id, "path_id": art.get("path_id"), "parent_path_id": parent_path_id, "source_path_id": source_path_id, "progression_path_id": progression_path_id},
-            )
-        parent_authority = ((parent.get("compatibility") or {}).get("factory") or {}).get("stage2_authority") or {}
-        feature = next(
-            (
-                value for value in parent_authority.get("feature_progression") or []
-                if isinstance(value, dict) and value.get("canonical_id") == source_id
-            ),
-            None,
-        )
-        native_expected = None
-        if native_source:
-            path_cl = ((art.get("construction") or {}).get("request") or {}).get("owning_path_cl")
-            native_expected = native_source_row(
-                _BRIDGE_ROOT_DIR, factory_root, feature_id=source_id, parent_record=parent,
-                owning_path_cl=path_cl, construction_cl=art["cl_created"],
-            )
-            native_expected = _normalize_source(native_expected, 0, path_kind=parent_id.rsplit(".", 1)[1],
-                                                target_cl=art["cl_created"], owning_path_cl=path_cl)
-            feature = native_expected["progression"]["feature_snapshot"]
-        if not isinstance(feature, dict):
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_FEATURE_PROVENANCE_MISSING",
-                "An Immortal Art source feature is not an authenticated child of its locked Subpath progression.",
-                details={"event_id": event_id, "source_record_id": source_id, "parent_record_id": parent_id},
-            )
-        feature_source = feature.get("source") if isinstance(feature.get("source"), dict) else {}
-        source_binding = source.get("source") if isinstance(source.get("source"), dict) else {}
-        progression_source = progression.get("source") if isinstance(progression.get("source"), dict) else {}
-        adapter = _IMMORTAL_FEATURE_SOURCE_ADAPTERS.get(source_id)
-        if native_source:
-            adapter = feature_source
-        if adapter is None:
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_SOURCE_ADAPTER_UNSUPPORTED",
-                "An Immortal Art source has no complete authenticated action adapter.",
-                details={"event_id": event_id, "source_record_id": source_id},
-            )
-        expected_source_id = adapter["source_id"]
-        raw_source_id = feature_source.get("source_id")
-        expected_path = feature_source.get("factory_source_path") or feature_source.get("path")
-        expected_file_hash = feature_source.get("source_file_sha256") or feature_source.get("source_hash")
-        expected_section_hash = feature_source.get("section_sha256")
-        if (
-            (raw_source_id is not None and raw_source_id != expected_source_id)
-            or source_binding.get("source_id") != expected_source_id
-            or source_binding.get("path") != expected_path
-            or source_binding.get("source_hash") != expected_file_hash
-            or progression_source.get("source_id") != expected_source_id
-            or progression_source.get("path") != expected_path
-            or progression_source.get("source_hash") != expected_file_hash
-            or not isinstance(expected_section_hash, str)
-            or progression.get("source", {}).get("section_sha256") != expected_section_hash
-            or not source.get("published_text")
-            or source.get("published_text") != published_section(factory_root, progression_source)
-        ):
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_SOURCE_BINDING_INVALID",
-                "An Immortal Art source does not match its parent Subpath feature's exact source binding.",
-                details={"event_id": event_id, "source_record_id": source_id, "parent_record_id": parent_id},
-            )
-        exact_source = {
-            "source_id": adapter["source_id"],
-            "path": expected_path,
-            "anchor": f"line:{adapter['line_start']}",
-            "source_hash": adapter["source_file_sha256"],
-            "factory_source_path": expected_path,
-            "source_file_sha256": adapter["source_file_sha256"],
-            "line_start": adapter["line_start"],
-            "line_end": adapter["line_end"],
-            "section_sha256": adapter["section_sha256"],
-        }
-        try:
-            if native_source:
-                expected_action, expected_dependencies = native_expected["action_surface"], native_expected["source_dependencies"]
-            else:
-                expected_action, expected_dependencies = _authenticated_immortal_feature_action(
-                    source_id, source["published_text"], factory_root, exact_source,
-                )
-        except FoundryError as exc:
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_SOURCE_DEPENDENCY_UNAVAILABLE",
-                "A required Immortal Art source dependency is missing or hash-drifted in the Bible source.",
-                details={"event_id": event_id, "source_record_id": source_id, "cause": exc.code},
-            ) from exc
-        if source.get("action_surface") != expected_action:
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_ACTION_SOURCE_INVALID",
-                "An Immortal Art source does not match the complete authenticated feature action.",
-                details={"event_id": event_id, "source_record_id": source_id},
-            )
-        if source.get("source_dependencies") != expected_dependencies:
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_SOURCE_DEPENDENCY_INVALID",
-                "An Immortal Art source does not retain the exact server-derived dependency bindings.",
-                details={"event_id": event_id, "source_record_id": source_id},
-            )
-
-        path_id = art.get("path_id")
-        path = locked_records.get(path_id) if isinstance(path_id, str) else None
-        if not isinstance(path, dict) or path.get("content_type") != "path":
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_PATH_INVALID",
-                "An Immortal Art does not resolve to its locked powering Path.",
-                details={"event_id": event_id, "path_id": path_id},
-            )
-        path_binding = next(
-            (
-                binding for binding in ((event.get("advancement") or {}).get("authority_bindings") or [])
-                if isinstance(binding, dict)
-                and binding.get("role") == "immortal_art_path_authority"
-                and binding.get("record_id") == path_id
-            ),
-            None,
-        )
-        if not isinstance(path_binding, dict) or path_binding.get("record_hash") != path.get("record_hash"):
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_PATH_PROVENANCE_MISSING",
-                "An Immortal Art lacks the exact causal powering Path binding.",
-                details={"event_id": event_id, "path_id": path_id},
-            )
-
-        try:
-            expected_feature_hash = (native_feature_hash if native_source else immortal_art_progression_child_hash)(parent_id, parent_hash, feature)
-        except FoundryError as exc:
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_FEATURE_RECORD_INVALID",
-                "An Immortal Art progression feature commitment is malformed.",
-                details={"event_id": event_id, "source_record_id": source_id, "cause": exc.code},
-            ) from exc
-        acquisition = source.get("acquisition") if isinstance(source.get("acquisition"), dict) else {}
-        if (
-            acquisition.get("feature_record_id") != source_id
-            or acquisition.get("parent_record_id") != parent_id
-            or acquisition.get("parent_record_hash") != parent_hash
-            or acquisition.get("feature_record_hash") != expected_feature_hash
-            or acquisition.get("acquired_at_cl") != feature.get("granted_at_cl")
-        ):
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_FEATURE_RECORD_INVALID",
-                "An Immortal Art source acquisition does not retain its exact parent-bound feature commitment.",
-                details={"event_id": event_id, "source_record_id": source_id, "parent_record_id": parent_id},
-            )
-        feature_snapshot = progression.get("feature_snapshot")
-        if (
-            source.get("feature_record_hash_kind") != commitment_kind
-            or progression.get("feature_record_hash_kind") != commitment_kind
-            or not isinstance(feature_snapshot, dict)
-            or canonical_json(feature_snapshot) != canonical_json(feature)
-            or art.get("source_record_hash") != expected_feature_hash
-            or source.get("record_hash") != expected_feature_hash
-            or source.get("display_name") != feature.get("display_name")
-        ):
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_FEATURE_RECORD_INVALID",
-                "An Immortal Art source does not retain the parent-bound progression feature commitment.",
-                details={"event_id": event_id, "source_record_id": source_id, "parent_record_id": parent_id},
-            )
-        source_record = locked_records.get(source_id)
-        if native_source:
-            native_bindings = [binding for binding in ((event.get("advancement") or {}).get("authority_bindings") or [])
-                               if binding.get("role") == "immortal_art_native_feature_authority" and binding.get("record_id") == source_id]
-            if (not isinstance(source_record, dict) or source_record.get("content_type") != "path_feature"
-                    or len(native_bindings) != 1 or native_bindings[0].get("record_hash") != source_record.get("record_hash")
-                    or not native_bindings[0].get("causal_event_id")
-                    or (source_record.get("source") or {}).get("source_hash") != feature["native_authority"]["source"]["sha256"]):
-                raise FoundryError("PROJECTION_IMMORTAL_ART_FEATURE_RECORD_INVALID", "The native Art lacks its exact causal feature record binding.", details={"event_id": event_id, "source_record_id": source_id})
-        elif isinstance(source_record, dict):
-            if (
-                source_record.get("record_id") != source_id
-                or source_record.get("record_hash") != expected_feature_hash
-                or source_record.get("display_name") != source.get("display_name")
-            ):
-                raise FoundryError(
-                    "PROJECTION_IMMORTAL_ART_FEATURE_RECORD_INVALID",
-                    "An optional Immortal Art child snapshot disagrees with its parent-bound progression commitment.",
-                    details={"event_id": event_id, "source_record_id": source_id},
-                )
-
+        parent_id = ((art.get("source") or {}).get("progression") or {}).get("parent_record_id")
         packet_id = packet_by_event.get(event_id)
         if not isinstance(packet_id, str) or not packet_id:
             raise FoundryError(
@@ -2714,7 +2039,6 @@ def _recorded_art_projection_rows(
     event_records: dict[str, dict[str, Any]],
     locked_records: dict[str, dict[str, Any]],
     packet_by_event: dict[str, str],
-    factory_root: Path | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """Project learned Recorded Arts from their causal acquisition events.
 
@@ -2761,11 +2085,7 @@ def _recorded_art_projection_rows(
                 "A Recorded Art acquisition event has no locked Recorded Art child record.",
                 details={"event_id": event_id},
             )
-        art = _validated_constructed_art_record(
-            record,
-            locked_records,
-            factory_root=factory_root,
-        )
+        art = constructed_art_payload(record)
         if kind == "manual_training_attempt" and art is None:
             ordinary_row = _ordinary_recorded_art_projection_row(
                 event,
@@ -2800,7 +2120,6 @@ def _recorded_art_projection_rows(
             )
         if (
             output_art.get("record_id") != record.get("record_id")
-            or output_art.get("record_hash") != record.get("record_hash")
             or output_art.get("parent_manual_record_id") != art.get("parent_manual_record_id")
             or output_art.get("technique_name") != art.get("technique_name")
         ):
@@ -2826,11 +2145,7 @@ def _recorded_art_projection_rows(
                 "A Recorded Art child does not resolve to its locked parent Manual.",
                 details={"event_id": event_id, "record_id": record_id, "parent_manual_record_id": parent_id},
             )
-        parent_art = _validated_constructed_art_record(
-            parent,
-            locked_records,
-            factory_root=factory_root,
-        )
+        parent_art = constructed_art_payload(parent)
         if not isinstance(parent_art, dict) or parent_art.get("manual_id") != parent_id:
             raise FoundryError(
                 "PROJECTION_RECORDED_ART_PARENT_INVALID",
@@ -2972,7 +2287,7 @@ def _training_source_projection_rows(
                 "A source-access event has no locked source record.",
                 details={"event_id": event_id},
             )
-        metadata = _validate_training_source_access_event(event, record, locked_records)
+        metadata = _training_source_access(event, record, locked_records)
         source_id = record["record_id"]
         if source_id in seen_source_ids:
             raise FoundryError(
@@ -3041,144 +2356,6 @@ def _training_source_projection_rows(
         })
         row_index_by_event[event_id] = len(rows) - 1
     return rows, row_index_by_event
-
-
-def _validate_non_aspect_method_access_event(
-    event: dict[str, Any],
-    record: dict[str, Any],
-    project: dict[str, Any],
-    *,
-    locked_row: dict[str, Any] | None = None,
-) -> None:
-    """Validate a server method-access event without projecting mechanics.
-
-    Non-Aspect authority events deliberately bind a complete immutable target
-    set rather than one catalog record.  They remain part of the canonical
-    event chain and packet audit, but cannot supply Stage 2 ledger mechanics.
-    ``record`` is the exact ``project_locked_records`` row the authority
-    service bound; when ``locked_row`` carries that row's stored identity the
-    record bytes are rehashed against it before any binding comparison.
-    """
-    if locked_row is not None:
-        row_hash = locked_row.get("record_hash")
-        if (
-            locked_row.get("record_id") != record.get("record_id")
-            or not isinstance(row_hash, str)
-            or record.get("record_hash") != row_hash
-            or canonical_record_hash(record) != row_hash
-            or (record.get("content_binding") or {}).get("pack_id") != locked_row.get("pack_id")
-            or (record.get("content_binding") or {}).get("pack_version") != locked_row.get("pack_version")
-        ):
-            raise FoundryError(
-                "PROJECTION_NON_ASPECT_AUTHORITY_INVALID",
-                "A non-Aspect Method access target no longer matches its immutable project-locked row.",
-                details={"event_id": event.get("event_id"), "method_id": record.get("record_id")},
-            )
-    details = (event.get("advancement") or {}).get("details") or {}
-    subject = event.get("subject") or {}
-    calculation = (event.get("advancement") or {}).get("calculation") or {}
-    bindings = (event.get("advancement") or {}).get("authority_bindings") or []
-    target_bindings = [row for row in bindings if row.get("role") != "project_lock_proof"]
-    proof_bindings = [row for row in bindings if row.get("role") == "project_lock_proof"]
-    invalid = (
-        event.get("legal_channel") != "authenticated_project_authority_service"
-        or subject.get("content_type") != "non_aspect_authority"
-        or subject.get("record_id") != details.get("method_id")
-        or details.get("authority_type") != "method_access"
-        or details.get("creation_authority") != "AUTHENTICATED_PROJECT_AUTHORITY_SERVICE"
-        or details.get("amount_awarded") is not None
-        or record.get("record_id") != details.get("method_id")
-        or record.get("content_type") != "cultivation_method"
-        or record.get("publication", {}).get("status") != "published"
-        or len(target_bindings) != 1
-        or len(proof_bindings) != 1
-        or calculation.get("rule_id") != "non_aspect_authority_commit"
-        or (calculation.get("trace") or {}).get("authenticated") is not True
-    )
-    if invalid:
-        raise FoundryError(
-            "PROJECTION_NON_ASPECT_AUTHORITY_INVALID",
-            "A non-Aspect Method access event failed its server-authority boundary.",
-            details={"event_id": event.get("event_id"), "kind": event.get("advancement", {}).get("kind")},
-        )
-
-    record_binding = record.get("content_binding") or {}
-    target = target_bindings[0]
-    target_matches_record = all(
-        target.get(key) == expected
-        for key, expected in {
-            "role": "method",
-            "record_id": record.get("record_id"),
-            "record_hash": record.get("record_hash"),
-            "relationship_id": f"method:{record.get('record_id')}",
-            "pack_id": record_binding.get("pack_id"),
-            "pack_version": record_binding.get("pack_version"),
-            "pack_hash": record_binding.get("pack_hash"),
-            "source_id": record.get("record_id"),
-            "source_hash": record.get("record_hash"),
-        }.items()
-    )
-    proof = proof_bindings[0]
-    proof_matches_shape = all(
-        proof.get(key) == expected
-        for key, expected in {
-            "relationship_id": "project_lock_proof",
-            "relationship_hash": proof.get("record_hash"),
-            "record_id": "project_lock_proof",
-            "record_hash": proof.get("record_hash"),
-            "pack_id": "project.lock",
-            "pack_version": "HF2",
-            "pack_hash": proof.get("record_hash"),
-            "source_id": "project_lock_proof",
-            "source_hash": proof.get("record_hash"),
-        }.items()
-    )
-    binding = event.get("content_binding") or {}
-    canonical_targets = [{
-        key: target[key]
-        for key in (
-            "role", "record_id", "record_hash", "relationship_id", "relationship_hash",
-            "pack_id", "pack_version", "pack_hash",
-        )
-    }]
-    expected_target_hash = sha256_json({
-        "schema": "Tianxia.CompleteLockedTargetBinding.v1",
-        "targets": canonical_targets,
-    })
-    target_details = {
-        key: value
-        for key, value in details.items()
-        if key not in {"authority_type", "amount_awarded", "creation_authority", "operation_hash"}
-    }
-    expected_operation_hash = sha256_json({
-        "project_id": project["project_id"],
-        "kind": "non_aspect_method_access",
-        "details": target_details,
-        "amount_awarded": None,
-        "idempotency_key": event.get("idempotency_key"),
-    })
-    binding_valid = (
-        binding.get("pack_id") == "project.locked.target-set"
-        and binding.get("pack_version") == "1"
-        and binding.get("pack_hash") == proof.get("record_hash")
-        and binding.get("record_hash") == expected_target_hash
-        and binding.get("catalog_build_id") == (
-            project.get("catalog_build_hash")
-            or (project.get("content_lock") or {}).get("catalog_build_id")
-            or "catalog.unbuilt"
-        )
-    )
-    if (
-        not target_matches_record
-        or not proof_matches_shape
-        or not binding_valid
-        or details.get("operation_hash") != expected_operation_hash
-    ):
-        raise FoundryError(
-            "PROJECTION_NON_ASPECT_AUTHORITY_INVALID",
-            "A non-Aspect Method access event has an invalid immutable target or operation binding.",
-            details={"event_id": event.get("event_id"), "method_id": details.get("method_id")},
-        )
 
 
 def _validate_non_aspect_method_acquisition_event(
@@ -3642,7 +2819,7 @@ def _project_starting_proficiency_skills(
 _BRIDGE_ROOT_DIR = Path(__file__).resolve().parents[1]
 
 
-def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events: list[dict[str, Any]], locked_records: dict[str, dict[str, Any]], choice_snapshot: dict[str, Any] | None, state_type: Any, locked_target_rows: dict[str, dict[str, Any]] | None = None, factory_root: Path | None = None) -> Any:
+def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events: list[dict[str, Any]], locked_records: dict[str, dict[str, Any]], choice_snapshot: dict[str, Any] | None, state_type: Any, factory_root: Path | None = None) -> Any:
     contract_path = root_dir / "projector" / "contracts" / "C2AR1_Stage2_v3_Projection_Contract.json"
     profile_path = root_dir / "projector" / "contracts" / "C2AR1_Stage_Aware_Validation_Profile.json"
     fixture_path = root_dir / "authority" / "Tianxia_C2AR1_Fixture_Selections_R1.json"
@@ -3714,6 +2891,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
     previous = ZERO_HASH
     by_kind: dict[str, list[dict[str, Any]]] = {}
     event_records: dict[str, dict[str, Any]] = {}
+    named_events: list[dict[str, Any]] = []
     for expected, event in enumerate(events, start=1):
         report = registry.report(event, V3)
         if not report["valid"]:
@@ -3730,6 +2908,10 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         rr = registry.report(record, "TianxiaFoundry.RulesCatalogRecord.v1")
         if not rr["valid"]:
             raise FoundryError("PROJECTION_RECORD_SCHEMA_INVALID", "A v3 locked record failed canonical validation.", details={"record_id": record_id, "diagnostics": rr["diagnostics"]})
+        previous = event["event_hash"]
+        # The event keeps the pick; its name is the one the rules print now.
+        event = {**event, "subject": {**event["subject"], "display_name": record["display_name"]}}
+        named_events.append(event)
         if kind not in supported_kinds and kind not in non_projecting_kinds:
             raise FoundryError("PROJECTION_V3_KIND_UNSUPPORTED", "The v3 projection contract does not support this advancement kind.", details={"kind": kind, "event_id": event["event_id"]})
         if kind in non_projecting_kinds:
@@ -3739,36 +2921,15 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
                 _validate_non_aspect_foundation_acquisition_event(event, record)
             elif kind != "non_aspect_method_access":
                 raise FoundryError("PROJECTION_V3_KIND_UNSUPPORTED", "The v3 projection contract declares an unsupported non-projecting event kind.", details={"kind": kind, "event_id": event["event_id"]})
-            else:
-                # The authority service bound the exact ``project_locked_records``
-                # row, not the proof-bound registry projection that serves
-                # ``method_acquisition``; validate against what was bound.
-                bound = (locked_target_rows or {}).get(record_id)
-                if not isinstance(bound, dict) or not isinstance(bound.get("record"), dict) or not isinstance(bound.get("row"), dict):
-                    raise FoundryError(
-                        "PROJECTION_NON_ASPECT_AUTHORITY_INVALID",
-                        "A non-Aspect Method access event names a target that is not an immutable project-locked row.",
-                        details={"event_id": event.get("event_id"), "method_id": record_id},
-                    )
-                _validate_non_aspect_method_access_event(event, bound["record"], project, locked_row=bound["row"])
         else:
             stage2 = (record.get("compatibility") or {}).get("factory", {}).get("stage2_authority") or {}
             if record_id not in supported_records and stage2.get("authority_complete") is not True:
                 raise FoundryError("PROJECTION_V3_RECORD_AUTHORITY_MISSING", "The selected record is neither sealed by the legacy projection contract nor complete in the project's locked typed catalog authority.", details={"record_id": record_id, "event_id": event["event_id"]})
             if stage2.get("authority_complete") is not True or kind not in (stage2.get("allowed_kinds") or []):
                 raise FoundryError("PROJECTION_V3_RECORD_AUTHORITY_MISSING", "The selected record lacks complete Stage 2 authority for this event kind.", details={"record_id": record_id, "kind": kind})
-            _validate_binding(
-                event,
-                record,
-                project,
-                locked_records=locked_records,
-                factory_root=factory_root,
-            )
-            if kind == "training_source_access":
-                _validate_training_source_access_event(event, record, locked_records)
             by_kind.setdefault(kind, []).append(event)
         event_records[event["event_id"]] = record
-        previous = event["event_hash"]
+    events = named_events
     training_source_events = sorted(
         by_kind.get("training_source_access") or [],
         key=lambda event: (int(event["sequence"]), event["event_id"]),
@@ -4027,57 +3188,10 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
     forged_technique_rows: list[dict[str, Any]] = []
     forged_technique_row_indexes: dict[str, int] = {}
     if forged_technique_events:
-        forged_event_context: dict[str, dict[str, Any]] = {}
-        for forged_event in forged_technique_events:
-            forged_sequence = int(forged_event["sequence"])
-            preceding = [event for event in events if int(event.get("sequence", 0)) < forged_sequence]
-            technique_record = event_records.get(forged_event["event_id"]) or {}
-            technique = (
-                ((technique_record.get("compatibility") or {}).get("factory") or {})
-                .get("constructed_art", {})
-                .get("technique", {})
-            )
-            path_id = technique.get("powering_path_id") if isinstance(technique, dict) else None
-            path_event = next(
-                (
-                    candidate for candidate in reversed(preceding)
-                    if (candidate.get("advancement") or {}).get("kind") == "path_acquisition"
-                    and (candidate.get("subject") or {}).get("record_id") == path_id
-                ),
-                None,
-            )
-            ability_event = next(
-                (
-                    candidate for candidate in reversed(preceding)
-                    if isinstance(
-                        (((candidate.get("advancement") or {}).get("calculation") or {}).get("outputs") or {}).get("ability_modifiers"),
-                        dict,
-                    )
-                ),
-                None,
-            )
-            target_cl = (forged_event.get("advancement") or {}).get("target_cl")
-            level_event = next(
-                (
-                    candidate for candidate in reversed(preceding)
-                    if (candidate.get("advancement") or {}).get("kind") == "level_advance"
-                    and (candidate.get("advancement") or {}).get("target_cl") == target_cl
-                ),
-                None,
-            )
-            forged_event_context[forged_event["event_id"]] = {
-                "path_event": path_event,
-                "path_record": event_records.get(path_event["event_id"]) if isinstance(path_event, dict) else None,
-                "ability_event": ability_event,
-                "level_event": level_event,
-            }
         forged_technique_rows, forged_technique_row_indexes = _forged_technique_projection_rows(
             forged_technique_events,
             event_records=event_records,
-            locked_records=locked_records,
             packet_by_event=packet_by_event,
-            event_context_by_id=forged_event_context,
-            factory_root=factory_root,
         )
     training_source_rows: list[dict[str, Any]] = []
     training_source_row_indexes: dict[str, int] = {}
@@ -4096,7 +3210,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             event_records=event_records,
             locked_records=locked_records,
             packet_by_event=packet_by_event,
-            factory_root=factory_root,
         )
     immortal_art_rows: list[dict[str, Any]] = []
     immortal_art_row_indexes: dict[str, int] = {}
@@ -4104,9 +3217,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         immortal_art_rows, immortal_art_row_indexes = _immortal_art_projection_rows(
             immortal_art_events,
             event_records=event_records,
-            locked_records=locked_records,
             packet_by_event=packet_by_event,
-            factory_root=factory_root,
         )
     packets_list: list[dict[str, Any]] = []
     capability: list[dict[str, Any]] = []

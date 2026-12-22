@@ -1263,9 +1263,6 @@ class ContentPackManager:
                     existing = conn.execute("SELECT pack_hash FROM content_packs WHERE pack_id=? AND version=?", (pack_id, version)).fetchone()
                     if existing and existing[0] != manifest.get("content_hash"):
                         issues.append({"code": "PACK_VERSION_HASH_CONFLICT", "pack_id": pack_id, "version": version, "installed_hash": existing[0], "incoming_hash": manifest.get("content_hash")})
-                        locked = conn.execute("SELECT project_id FROM project_content_locks WHERE pack_id=? AND version=? LIMIT 1", (pack_id, version)).fetchone()
-                        if locked:
-                            issues.append({"code": "PACK_VERSION_IN_USE_OVERWRITE", "pack_id": pack_id, "version": version, "project_id": locked[0]})
                 for rid in local_ids:
                     collision = conn.execute(
                         "SELECT pack_id,pack_version FROM catalog_records WHERE record_id=? AND pack_id<>? LIMIT 1",
@@ -1814,8 +1811,7 @@ class ContentPackManager:
         with self.db.connection() as conn:
             rows = conn.execute(
                 """SELECT p.*, (SELECT COUNT(*) FROM catalog_records r WHERE r.pack_id=p.pack_id AND r.pack_version=p.version) AS record_count,
-                   (SELECT COUNT(*) FROM catalog_records r WHERE r.pack_id=p.pack_id AND r.pack_version=p.version AND r.publication_state<>'published') AS nonpublished_record_count,
-                   (SELECT COUNT(*) FROM project_content_locks l WHERE l.pack_id=p.pack_id AND l.version=p.version) AS dependent_projects
+                   (SELECT COUNT(*) FROM catalog_records r WHERE r.pack_id=p.pack_id AND r.pack_version=p.version AND r.publication_state<>'published') AS nonpublished_record_count
                    FROM content_packs p ORDER BY p.pack_id,p.version"""
             ).fetchall()
             result = []
@@ -1852,7 +1848,6 @@ class ContentPackManager:
             if not row:
                 raise FoundryError("PACK_NOT_INSTALLED", "The requested Content Pack version is not installed.", status_code=404)
             records = [dict(r) for r in conn.execute("SELECT record_id,content_type,display_name,record_hash,publication_state FROM catalog_records WHERE pack_id=? AND pack_version=? ORDER BY display_name", (pack_id, version))]
-            dependents = [dict(r) for r in conn.execute("SELECT project_id FROM project_content_locks WHERE pack_id=? AND version=?", (pack_id, version))]
             self._verify_lifecycle_history(conn, pack_id, version)
             data = dict(row)
             data["manifest"] = json.loads(data.pop("manifest_json"))
@@ -1877,7 +1872,6 @@ class ContentPackManager:
             for event in data["lifecycle_events"]:
                 event.pop("evidence_json", None)
             data["records"] = records
-            data["dependent_projects"] = dependents
             return data
 
     def set_state(
@@ -2056,11 +2050,6 @@ class ContentPackManager:
             current_exact, current_binding, current_lock, _ = self._transition_material(conn, pack_id, version, "uninstalled", None)
             if current_exact != exact_bytes or current_binding != transition_binding or current_lock != transition_lock_hash:
                 raise FoundryError("PACK_TRANSITION_BINDING_CHANGED", "The Content Pack uninstall basis changed before atomic approval.", status_code=409)
-            dependent = conn.execute(
-                "SELECT project_id FROM project_content_locks WHERE pack_id=? AND version=? LIMIT 1", (pack_id, version)
-            ).fetchone()
-            if dependent:
-                raise FoundryError("PACK_IN_USE", "A locked project depends on this Content Pack version.", details={"project_id": dependent[0]})
             installed_path = resolve_stored_data_path(row["installed_path"], self.db.settings.data_dir) if row["installed_path"] else None
             uninstalled_at = utcnow()
             self._append_lifecycle_audit_event(
@@ -2114,33 +2103,3 @@ class ContentPackManager:
         if installed_path and installed_path.exists() and self.db.settings.packs_dir in installed_path.parents:
             shutil.rmtree(installed_path)
         return {"uninstalled": True, "pack_id": pack_id, "version": version}
-
-    def preview_migration(self, project_id: str, pack_id: str, target_version: str) -> dict[str, Any]:
-        with self.db.connection() as conn:
-            current = conn.execute("SELECT version,pack_hash FROM project_content_locks WHERE project_id=? AND pack_id=?", (project_id, pack_id)).fetchone()
-            if not current:
-                raise FoundryError("PROJECT_PACK_NOT_LOCKED", "The project is not locked to that Content Pack.")
-            target = conn.execute("SELECT pack_hash FROM content_packs WHERE pack_id=? AND version=?", (pack_id, target_version)).fetchone()
-            if not target:
-                raise FoundryError("TARGET_PACK_NOT_INSTALLED", "The target Content Pack version is not installed.")
-            old_records = {r["record_id"]: r["record_hash"] for r in conn.execute("SELECT record_id,record_hash FROM catalog_records WHERE pack_id=? AND pack_version=?", (pack_id, current[0]))}
-            new_records = {r["record_id"]: r["record_hash"] for r in conn.execute("SELECT record_id,record_hash FROM catalog_records WHERE pack_id=? AND pack_version=?", (pack_id, target_version))}
-            referenced = {r[0] for r in conn.execute("SELECT record_id FROM project_locked_records WHERE project_id=? AND pack_id=?", (project_id, pack_id))}
-            added = sorted(set(new_records) - set(old_records))
-            removed = sorted(set(old_records) - set(new_records))
-            changed = sorted(rid for rid in set(old_records) & set(new_records) if old_records[rid] != new_records[rid])
-            affected = sorted(referenced & set(removed + changed))
-            return {
-                "applied": False,
-                "project_id": project_id,
-                "pack_id": pack_id,
-                "from_version": current[0],
-                "to_version": target_version,
-                "from_hash": current[1],
-                "to_hash": target[0],
-                "added": added,
-                "removed": removed,
-                "changed": changed,
-                "affected_referenced_records": affected,
-                "blockers": [f"Referenced record changed or removed: {rid}" for rid in affected],
-            }

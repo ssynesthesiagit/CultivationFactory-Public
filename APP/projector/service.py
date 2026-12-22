@@ -262,9 +262,6 @@ class ProjectionService:
         self.registry = SchemaRegistry(db.settings.root_dir)
         self.reducer = EffectiveStateReducer(self.registry)
         self.factory_root = (factory_root or db.settings.root_dir).resolve()
-        # Raw ``project_locked_records`` rows bound by non-Aspect authority
-        # events, captured by the most recent ``_inputs`` load for the bridge.
-        self._last_locked_target_rows: dict[str, dict[str, Any]] = {}
 
     def _resolved_artifact_path(
         self,
@@ -323,172 +320,13 @@ class ProjectionService:
                 values.update(ProjectionService._event_string_values(item))
         return values
 
-    @staticmethod
-    def _content_binding_tuple(binding: Any) -> tuple[str, str, str, str] | None:
-        if not isinstance(binding, dict):
-            return None
-        values = tuple(binding.get(key) for key in ("record_hash", "pack_id", "pack_version", "pack_hash"))
-        if any(not isinstance(value, str) or not value for value in values):
-            return None
-        return values  # type: ignore[return-value]
-
-    @staticmethod
-    def _binding_matches_record(record: Any, binding: Any) -> bool:
-        if not isinstance(record, dict):
-            return False
-        record_binding = record.get("content_binding")
-        expected = ProjectionService._content_binding_tuple(binding)
-        actual = ProjectionService._content_binding_tuple({
-            "record_hash": record.get("record_hash"),
-            **(record_binding if isinstance(record_binding, dict) else {}),
-        })
-        return expected is not None and actual == expected
-
-    @staticmethod
-    def _binding_matches_raw_row(raw_record: Any, raw_row: dict[str, Any], binding: Any) -> bool:
-        if not isinstance(raw_record, dict) or raw_record.get("record_id") != raw_row.get("record_id"):
-            return False
-        record_binding = raw_record.get("content_binding")
-        if not isinstance(record_binding, dict):
-            return False
-        if (
-            raw_record.get("record_hash") != raw_row.get("record_hash")
-            or record_binding.get("pack_id") != raw_row.get("pack_id")
-            or record_binding.get("pack_version") != raw_row.get("pack_version")
-        ):
-            return False
-        return ProjectionService._content_binding_tuple({
-            "record_hash": raw_row.get("record_hash"),
-            "pack_id": raw_row.get("pack_id"),
-            "pack_version": raw_row.get("pack_version"),
-            "pack_hash": record_binding.get("pack_hash"),
-        }) == ProjectionService._content_binding_tuple(binding)
-
-    @staticmethod
-    def _binding_is_in_content_lock(project: dict[str, Any], binding: Any) -> bool:
-        expected = ProjectionService._content_binding_tuple(binding)
-        if expected is None:
-            return False
-        _record_hash, pack_id, pack_version, pack_hash = expected
-        return any(
-            isinstance(pack, dict)
-            and pack.get("pack_id") == pack_id
-            and pack.get("version") == pack_version
-            and pack.get("content_hash") == pack_hash
-            for pack in (project.get("content_lock") or {}).get("packs", [])
-        )
-
-    @staticmethod
-    def _select_event_bound_record(
-        *,
-        current_record: dict[str, Any] | None,
-        raw_record: dict[str, Any],
-        raw_row: dict[str, Any],
-        event_bindings: list[Any],
-        project: dict[str, Any],
-        has_authority_records: bool,
-    ) -> dict[str, Any] | None:
-        """Prefer reconstructed authority, with a proof-bound historical fallback."""
-        if not event_bindings:
-            return current_record if current_record is not None else raw_record
-        if current_record is not None and all(
-            ProjectionService._binding_matches_record(current_record, binding)
-            for binding in event_bindings
-        ):
-            return current_record
-        if (
-            not has_authority_records
-            or not all(ProjectionService._binding_matches_raw_row(raw_record, raw_row, binding) for binding in event_bindings)
-            or not all(ProjectionService._binding_is_in_content_lock(project, binding) for binding in event_bindings)
-        ):
-            return current_record
-        return raw_record
-
-    @staticmethod
-    def _normalize_historical_subpath_owner(
-        *,
-        record: dict[str, Any],
-        current_record: dict[str, Any] | None,
-        raw_row: dict[str, Any],
-        events: list[dict[str, Any]],
-        project: dict[str, Any],
-        has_authority_records: bool,
-    ) -> dict[str, Any]:
-        """Project a legacy Subpath owner only from matching sealed evidence."""
-        if not has_authority_records or record.get("content_type") != "subpath":
-            return record
-        if record.get("owning_path_id") is not None or record.get("parent_path_id") is not None:
-            return record
-        authority = (
-            (record.get("compatibility") or {})
-            .get("factory", {})
-            .get("stage2_authority")
-            or {}
-        )
-        owner_path_id = authority.get("parent_path_id")
-        if (
-            authority.get("authority_complete") is not True
-            or not isinstance(owner_path_id, str)
-            or not owner_path_id
-            or "subpath_acquisition" not in (authority.get("allowed_kinds") or [])
-            or not isinstance(record.get("dependencies"), list)
-            or owner_path_id not in record["dependencies"]
-        ):
-            return record
-        if not isinstance(current_record, dict):
-            return record
-        if (
-            current_record.get("record_id") != record.get("record_id")
-            or current_record.get("content_type") != "subpath"
-            or current_record.get("owning_path_id") != owner_path_id
-            or current_record.get("parent_path_id") != owner_path_id
-        ):
-            return record
-        matching_events = [
-            event
-            for event in events
-            if (event.get("subject") or {}).get("record_id") == record.get("record_id")
-        ]
-        if len(matching_events) != 1:
-            return record
-        event = matching_events[0]
-        if (
-            (event.get("subject") or {}).get("content_type") != "subpath"
-            or (event.get("advancement") or {}).get("kind") != "subpath_acquisition"
-            or not ProjectionService._binding_matches_raw_row(
-                record,
-                raw_row,
-                event.get("content_binding"),
-            )
-            or not ProjectionService._binding_is_in_content_lock(project, event.get("content_binding"))
-        ):
-            return record
-        evidence = event.get("source_evidence")
-        if (
-            not isinstance(evidence, list)
-            or not evidence
-            or any(
-                not isinstance(item, dict)
-                or any(not isinstance(item.get(key), str) or not item.get(key) for key in ("source_id", "source_hash", "source_path"))
-                for item in evidence
-            )
-        ):
-            return record
-        outputs = ((event.get("advancement") or {}).get("calculation") or {}).get("outputs") or {}
-        if outputs.get("record_id") != record.get("record_id"):
-            return record
-        normalized = deepcopy(record)
-        normalized["owning_path_id"] = owner_path_id
-        normalized["parent_path_id"] = owner_path_id
-        return normalized
-
     def _inputs(
         self,
         project_id: str,
         *,
         private_record_resolver: Callable[[Any, str, str], dict[str, Any] | None] | None = None,
     ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, dict[str, Any]], str]:
-        """Load only event-referenced records while streaming the exact full-lock input hash."""
+        """Load the records the events name from the current rules, and hash everything the build reads."""
         envelope = self.projects.get_project(project_id)
         project = deepcopy(envelope["project"])
         # Project identity and revision are server-owned envelope fields. The
@@ -536,24 +374,10 @@ class ProjectionService:
             automatic = outputs.get("automatic_feature_record_ids") or []
             referenced_record_ids.update(record_id for record_id in automatic if isinstance(record_id, str))
         event_bindings_by_record_id: dict[str, list[Any]] = {}
-        events_by_record_id: dict[str, list[dict[str, Any]]] = {}
-        # Non-Aspect authority events (Method access) bind a complete immutable
-        # target set whose members are exact ``project_locked_records`` rows.
-        # Their subject record therefore has two legitimate representations:
-        # the proof-bound registry projection used by ``method_acquisition``
-        # and the raw locked row the authority service actually bound.  Keep
-        # the raw rows for those subjects so the bridge validates each event
-        # against the representation its own bindings name.
-        target_set_record_ids: set[str] = set()
-        locked_target_rows: dict[str, dict[str, Any]] = {}
         for event in events:
             subject = event.get("subject")
             if isinstance(subject, dict) and isinstance(subject.get("record_id"), str):
                 event_bindings_by_record_id.setdefault(subject["record_id"], []).append(event.get("content_binding"))
-                events_by_record_id.setdefault(subject["record_id"], []).append(event)
-                binding = event.get("content_binding")
-                if isinstance(binding, dict) and binding.get("pack_id") == "project.locked.target-set":
-                    target_set_record_ids.add(subject["record_id"])
         background_event_record_ids = {
             event.get("subject", {}).get("record_id")
             for event in events
@@ -601,12 +425,9 @@ class ProjectionService:
                     if json.loads(row["record_json"]).get("content_type") == "foundation":
                         snapshot_foundation_ids.add(row["record_id"])
             authority_record_ids.update(referenced_record_ids & snapshot_foundation_ids)
-            has_authority_records = bool(authority_record_ids)
 
             def resolve_record_after_proof(record_id: str) -> dict[str, Any] | None:
                 if record_id.startswith("METHOD-"):
-                    # The event commits the derivation version. A revised
-                    # request or today's default must never rewrite replay.
                     return self.projects._resolve_event_bound_method_after_proof(
                         conn, project_id, record_id, event_bindings_by_record_id.get(record_id, []),
                     )
@@ -621,77 +442,29 @@ class ProjectionService:
                     )
                 return record
 
+            def resolve(record_id: str) -> dict[str, Any] | None:
+                background = (
+                    self.projects._resolve_project_locked_background_content_after_proof(conn, project_id, record_id)
+                    if record_id in background_event_record_ids else None
+                )
+                return background or resolve_record_after_proof(record_id)
+
             for row in conn.execute(
-                "SELECT record_id,pack_id,pack_version,record_hash,record_json FROM project_locked_records WHERE project_id=? ORDER BY record_id",
+                "SELECT record_id,record_json FROM project_locked_records WHERE project_id=? ORDER BY record_id",
                 (project_id,),
             ):
                 locked_record_json[row["record_id"]] = row["record_json"]
-                if row["record_id"] in target_set_record_ids:
-                    locked_target_rows[row["record_id"]] = {
-                        "record": json.loads(row["record_json"]),
-                        "row": {
-                            "record_id": row["record_id"],
-                            "pack_id": row["pack_id"],
-                            "pack_version": row["pack_version"],
-                            "record_hash": row["record_hash"],
-                        },
-                    }
                 if row["record_id"] in referenced_record_ids:
-                    raw_record = json.loads(row["record_json"])
-                    if has_authority_records and row["record_id"] in background_event_record_ids:
-                        current_record = self.projects._resolve_project_locked_background_content_after_proof(
-                            conn, project_id, row["record_id"]
-                        ) or resolve_record_after_proof(row["record_id"])
+                    if row["record_id"] in authority_record_ids:
+                        record = resolve(row["record_id"])
+                        if record is not None:
+                            records[row["record_id"]] = record
+                            locked_record_json[row["record_id"]] = canonical_json(record)
                     else:
-                        current_record = (
-                            resolve_record_after_proof(row["record_id"])
-                            if has_authority_records and row["record_id"] in authority_record_ids
-                            else raw_record
-                        )
-                    record = self._select_event_bound_record(
-                        current_record=current_record,
-                        raw_record=raw_record,
-                        raw_row={
-                            "record_id": row["record_id"],
-                            "pack_id": row["pack_id"],
-                            "pack_version": row["pack_version"],
-                            "record_hash": row["record_hash"],
-                        },
-                        event_bindings=event_bindings_by_record_id.get(row["record_id"], []),
-                        project=project,
-                        has_authority_records=has_authority_records,
-                    )
-                    if record is raw_record:
-                        record = self._normalize_historical_subpath_owner(
-                            record=record,
-                            current_record=current_record,
-                            raw_row={
-                                "record_id": row["record_id"],
-                                "pack_id": row["pack_id"],
-                                "pack_version": row["pack_version"],
-                                "record_hash": row["record_hash"],
-                            },
-                            events=events_by_record_id.get(row["record_id"], []),
-                            project=project,
-                            has_authority_records=has_authority_records,
-                        )
-                    if record is not None:
-                        records[row["record_id"]] = record
-                    if record is not None and has_authority_records and row["record_id"] in authority_record_ids:
-                        locked_record_json[row["record_id"]] = canonical_json(record)
-            # Some authenticated non-Aspect records, notably the exact Method
-            # selected during normal creation, are intentionally not HF2 rows.
+                        records[row["record_id"]] = json.loads(row["record_json"])
+            # Offered records no pack holds, such as an initial Method, resolve without a row.
             for record_id in sorted(referenced_record_ids - records.keys()):
-                if has_authority_records and record_id in background_event_record_ids:
-                    projected = self.projects._resolve_project_locked_background_content_after_proof(
-                        conn, project_id, record_id
-                    ) or resolve_record_after_proof(record_id)
-                else:
-                    projected = (
-                        resolve_record_after_proof(record_id)
-                        if has_authority_records
-                        else self.projects._resolve_locked_record(conn, project_id, record_id)
-                    )
+                projected = resolve(record_id)
                 if projected is not None:
                     records[record_id] = projected
                     locked_record_json[record_id] = canonical_json(projected)
@@ -708,7 +481,6 @@ class ProjectionService:
         digest.update(b'},"project":')
         digest.update(canonical_json(project).encode("utf-8"))
         digest.update(b"}")
-        self._last_locked_target_rows = locked_target_rows
         return project, events, records, digest.hexdigest()
 
     @staticmethod
@@ -818,7 +590,6 @@ class ProjectionService:
                 events=events,
                 locked_records=records,
                 choice_snapshot=choice_snapshot,
-                locked_target_rows=self._last_locked_target_rows,
                 factory_root=self.factory_root,
             )
             # The complete immutable catalog snapshot is large and no longer needed
@@ -851,6 +622,7 @@ class ProjectionService:
                 "project_id": project_id,
                 "project_revision": project["revision"],
                 "projection_input_hash": input_hash,
+                "installed_rules_sha256": self.projects.installed_rules_sha256(),
                 "event_head_hash": head_hash,
                 "selected_record_ids": reduced.selected_record_ids,
                 "event_ids": reduced.event_ids,

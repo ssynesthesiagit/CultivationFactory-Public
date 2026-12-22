@@ -195,7 +195,7 @@ def test_custom_source_record_without_a_seal_row_is_owner_input(catalog_environm
     project_id = _create(db)["project_id"]
     with db.transaction() as conn:
         conn.execute(
-            "INSERT INTO project_locked_records(project_id,record_id,pack_id,pack_version,record_hash,record_json) VALUES(?,?,?,?,?,?)",
+            "INSERT INTO project_own_records(project_id,record_id,pack_id,pack_version,record_hash,record_json) VALUES(?,?,?,?,?,?)",
             (project_id, "custom.source.test", CUSTOM_TRAINING_SOURCE_PACK_ID, CUSTOM_TRAINING_SOURCE_PACK_VERSION, "0" * 64, "{}"),
         )
 

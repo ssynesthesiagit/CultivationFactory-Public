@@ -2,17 +2,15 @@ from __future__ import annotations
 
 import json
 import uuid
-from copy import deepcopy
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.api import create_app
-from app.core import Database, FoundryError, Settings, canonical_json, sha256_json
+from app.core import Database, FoundryError
 from character_builder.service import CharacterBuilderService
 from tests.catalog_clone_support import _clone_catalog_db
-from contracts.canonical import canonical_project_hash
 from project_store.service import ProjectStore
 from stage1.service import Stage1ClipboardService
 
@@ -191,50 +189,6 @@ def test_no_talent_priority_cap_text_or_schema_limit_remains():
         collection = payload_properties.get("decisions") or payload_properties["selections"]
         choice_ids = collection["items"]["properties"]["choice_ids"]
         assert "maxItems" not in choice_ids
-
-
-def test_new_pack_lock_selects_only_current_core(catalog_environment):
-    from catalog.service import current_core_pack
-
-    service = CharacterBuilderService(catalog_environment["db"])
-    with service.db.connection() as conn:
-        current = current_core_pack(conn)["version"]
-    actual = service._resolved_pack_locks({})
-    actual_core = [row for row in actual if row["pack_id"] == CORE_PACK_ID]
-    assert actual_core == [{"pack_id": CORE_PACK_ID, "version": current}]
-
-    service.packs.list = lambda: [
-        {"pack_id": CORE_PACK_ID, "version": "2.9.2", "authority": "canonical", "selectable": False, "record_count": 5000, "lifecycle_state": "superseded", "manifest": {"dependencies": []}},
-        {"pack_id": CORE_PACK_ID, "version": current, "authority": "canonical", "selectable": False, "record_count": 5008, "lifecycle_state": "published", "manifest": {"dependencies": []}},
-    ]
-    assert service._resolved_pack_locks({}) == [{"pack_id": CORE_PACK_ID, "version": current}]
-
-
-def test_existing_2_9_2_locked_project_remains_readable(catalog_environment, tmp_path):
-    _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "historical lock")
-    created = _create_guided(CharacterBuilderService(db), name="Historical 2.9.2 Project")
-    project_id = created["project_id"]
-    project = deepcopy(created["project"])
-    core_pack = next(row for row in project["content_lock"]["packs"] if row["pack_id"] == CORE_PACK_ID)
-    core_pack["version"] = "2.9.2"
-    project["content_lock"]["packs"].sort(key=lambda row: (row["pack_id"], row["version"]))
-    project["content_lock"]["lock_hash"] = sha256_json({
-        "catalog_build_id": project["content_lock"]["catalog_build_id"],
-        "packs": project["content_lock"]["packs"],
-    })
-    with db.transaction() as conn:
-        conn.execute(
-            "UPDATE project_content_locks SET version='2.9.2' WHERE project_id=? AND pack_id=?",
-            (project_id, CORE_PACK_ID),
-        )
-        conn.execute(
-            "UPDATE projects SET project_json=?,canonical_project_hash=? WHERE project_id=?",
-            (canonical_json(project), canonical_project_hash(project), project_id),
-        )
-    reopened = ProjectStore(db).get_project(project_id)
-    locked = next(row for row in reopened["content_locks"] if row["pack_id"] == CORE_PACK_ID)
-    assert locked["version"] == "2.9.2"
-    assert next(row for row in reopened["project"]["content_lock"]["packs"] if row["pack_id"] == CORE_PACK_ID)["version"] == "2.9.2"
 
 
 def test_authority_gap_aspects_hidden_by_disposition_not_name(catalog_environment):
@@ -546,15 +500,13 @@ def test_start_over_deletes_only_a_truly_empty_temporary_character(catalog_envir
     """A temporary character with no owner input is deleted.
 
     Built through the real create path with no user locks, runs or brief edits.
-    Creating any project seals the catalog into project_locked_records; those
+    Every project reads the installed rules through project_locked_records; those
     rows are not owner input, so the character must still be deleted.
     """
     _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "start over empty")
     store = ProjectStore(db)
-    service = CharacterBuilderService(db)
     empty_id = store.create_project(
         working_name="Blank",
-        pack_locks=service._resolved_pack_locks({}),
         builder_persistence_state="temporary",
     )["project_id"]
     assert store.builder_lifecycle(empty_id)["persistence_state"] == "temporary"

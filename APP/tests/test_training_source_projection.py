@@ -15,8 +15,6 @@ from projector.service import ProjectionService
 from projector.v3_bridge import (
     _recorded_art_projection_rows,
     _training_source_projection_rows,
-    _validate_binding,
-    _validate_training_source_access_event,
 )
 from stage2.service import RulesCausalStage2Service, _state, _training_source_access_calculation_payload
 
@@ -286,9 +284,6 @@ def test_custom_training_source_access_projects_only_authenticated_locked_record
         "retired_records": [],
     }
     locked_records = {record["record_id"]: record, target["record_id"]: target}
-    project = {"content_lock": {"packs": []}}
-    _validate_binding(event, record, project, locked_records=locked_records)
-    _validate_training_source_access_event(event, record, locked_records)
     rows, indexes = _training_source_projection_rows(
         [event],
         event_records={event["event_id"]: record},
@@ -501,16 +496,6 @@ def test_ordinary_recorded_art_template_acquisition_projects_without_quote_fallb
     assert rows[0]["source_block_sha256"] is None
     assert rows[0]["source_packet_ids"] == [packet_by_event[event_id], packet_by_event[source_access_event_id]]
 
-    tampered = deepcopy(event)
-    tampered["advancement"]["calculation"]["outputs"]["recorded_art"]["execution"]["effect"] = "client-authored effect"
-    with pytest.raises(FoundryError) as exc:
-        _recorded_art_projection_rows(
-            [tampered],
-            event_records=event_records,
-            locked_records=locked_records,
-            packet_by_event=packet_by_event,
-        )
-    assert exc.value.code == "PROJECTION_RECORDED_ART_INVALID"
 
 def test_projection_inputs_load_all_source_access_targets_without_acquisition_events():
     project_id = "project.training-source-inputs"

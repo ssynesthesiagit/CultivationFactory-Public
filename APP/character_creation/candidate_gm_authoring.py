@@ -328,7 +328,7 @@ class _CandidateFactoryAuthoringWorkspaceService(FactoryAuthoringWorkspaceServic
             )
         return actual
 
-    def _load_gm_authoring(self, project_id: str, *, project_revision: int | None = None, snapshot: Mapping[str, Any] | None = None) -> dict[str, Any] | None:
+    def _load_gm_authoring(self, project_id: str, *, project_revision: int | None = None) -> dict[str, Any] | None:
         """Let the base verifier keep its contract while making pointer absence safe."""
         pointer = self._candidate_gm_root / "current.json"
         try:
@@ -340,7 +340,6 @@ class _CandidateFactoryAuthoringWorkspaceService(FactoryAuthoringWorkspaceServic
         loaded = super()._load_gm_authoring(
             project_id,
             project_revision=project_revision,
-            snapshot=snapshot,
         )
         if loaded is not None and (loaded.get("binding") or {}).get("authoring_contract") != _COMPOSITE_GM_CONTRACT:
             # Historical free-prose receipts remain immutable evidence, but
@@ -1045,7 +1044,6 @@ class CandidateGMAuthoringService:
                     base_service,
                     old_parts["project_id"],
                     project_revision=int(old_parts["project_revision"]),
-                    snapshot=old_parts["snapshot"],
                 )
             finally:
                 base_service.close()
@@ -1143,7 +1141,6 @@ class CandidateGMAuthoringService:
             base = base_service._load_gm_authoring(
                 parts["project_id"],
                 project_revision=int(parts["project_revision"]),
-                snapshot=parts["snapshot"],
             )
         finally:
             base_service.close()
@@ -1727,7 +1724,6 @@ class CandidateGMAuthoringService:
             base = base_service._load_gm_authoring(
                 parts["project_id"],
                 project_revision=int(parts["project_revision"]),
-                snapshot=parts["snapshot"],
             )
         finally:
             base_service.close()
@@ -1881,7 +1877,6 @@ class CandidateGMAuthoringService:
                 loaded_base = base_service._load_gm_authoring(
                     parts["project_id"],
                     project_revision=int(parts["project_revision"]),
-                    snapshot=parts["snapshot"],
                 )
             finally:
                 base_service.close()

@@ -1776,11 +1776,11 @@ class Gate2Engine:
                 jumps = flight.jumps(self, actor, reachable, grant_ft=movement_grant_ft,
                                      destinations=(frozenset((intent.destination,))
                                                    if intent is not None and intent.destination is not None
-                                                   else None))
-                if (getattr(self, "typed_control_modes", {}).get(actor.entity_id) in {"LOCAL_AUTO", "API_AUTO"}
-                        and not any(c.data.get('jump_allow_unsupported') for c in flight.credit_rows(self, actor, 'jump'))):
-                    jumps = {destination: route for destination, route in jumps.items()
-                             if supported(self, actor, destination)}
+                                                   else None),
+                                     supported_only=(
+                                         getattr(self, "typed_control_modes", {}).get(actor.entity_id) in {"LOCAL_AUTO", "API_AUTO"}
+                                         and not any(c.data.get('jump_allow_unsupported')
+                                                     for c in flight.credit_rows(self, actor, 'jump'))))
                 merge_modes(reachable, jumps, alternatives)
         out = []
         price_only = lazy_menu.active(self) and movement_menu.active()

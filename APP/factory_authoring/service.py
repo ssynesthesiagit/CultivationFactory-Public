@@ -933,7 +933,6 @@ class FactoryAuthoringWorkspaceService:
         project_id: str,
         *,
         project_revision: int | None = None,
-        snapshot: Mapping[str, Any] | None = None,
     ) -> dict[str, Any] | None:
         root = self._gm_root(project_id)
         pointer_path = root / "current.json"
@@ -1009,10 +1008,6 @@ class FactoryAuthoringWorkspaceService:
             raise FoundryError("GM_AUTHORING_SOURCE_SNAPSHOT_INVALID", "The selected-record source snapshot record index is invalid.")
         if unsigned.get("source_record_ids") != source.get("record_ids"):
             raise FoundryError("GM_AUTHORING_RECEIPT_POINTER_MISMATCH", "The GM authoring receipt does not cover the exact selected source records.")
-        if snapshot is not None:
-            current = self._selected_record_snapshot(project_id, int(pointer["project_revision"]), snapshot)
-            if current["selected_record_content_sha256"] != source["selected_record_content_sha256"] or current["records"] != records:
-                raise FoundryError("GM_AUTHORING_ARTIFACT_STALE", "The GM artifact is bound to different selected-record content.")
         request_file_sha256 = pointer.get("request_sha256")
         request_path = root / "requests" / f"request.{unsigned.get('provider_request_sha256')}.json"
         self._gm_file_hash(request_path, request_file_sha256, label="request")
@@ -1306,7 +1301,6 @@ class FactoryAuthoringWorkspaceService:
                 loaded = self._load_gm_authoring(
                     project_id,
                     project_revision=int(project["revision"]),
-                    snapshot=snapshot,
                 )
             except (FoundryError, OSError):
                 raise rebuild_error
@@ -1353,13 +1347,7 @@ class FactoryAuthoringWorkspaceService:
         }
 
     def _gm_project_lock_hash(self, project_id: str) -> str:
-        try:
-            with self.db.connection() as conn:
-                return self.projects.project_lock_proof(conn, project_id)["lock_proof_hash"]
-        except FoundryError:
-            raise
-        except Exception as exc:
-            raise FoundryError("GM_AUTHORING_PROJECT_LOCK_UNAVAILABLE", "The immutable project lock proof could not be loaded.") from exc
+        return self.projects.get_project(project_id)["project"]["content_lock"]["lock_hash"]
 
     @staticmethod
     def _gm_approval_binding(binding: Mapping[str, Any]) -> dict[str, Any]:
@@ -1454,11 +1442,9 @@ class FactoryAuthoringWorkspaceService:
 
     def issue_gm_authoring_ratification_challenge(self, project_id: str, ttl_seconds: int = 300) -> dict[str, Any]:
         project = self.projects.get_project(project_id)["project"]
-        sheet_response = self.sheets.sheet(project_id)
         loaded = self._load_gm_authoring(
             project_id,
             project_revision=int(project["revision"]),
-            snapshot=sheet_response.get("owner_character_sheet"),
         )
         if loaded is None or (loaded.get("binding") or {}).get("authoring_contract") != _GM_COMPOSITE_CONTRACT:
             raise FoundryError("GM_AUTHORING_RECEIPT_NOT_FOUND", "No server-owned GM authoring receipt is available for ratification.")
@@ -1486,11 +1472,9 @@ class FactoryAuthoringWorkspaceService:
 
     def ratify_gm_authoring(self, project_id: str, receipt_id: str, challenge_id: str, nonce: str) -> dict[str, Any]:
         project = self.projects.get_project(project_id)["project"]
-        sheet_response = self.sheets.sheet(project_id)
         loaded = self._load_gm_authoring(
             project_id,
             project_revision=int(project["revision"]),
-            snapshot=sheet_response.get("owner_character_sheet"),
         )
         if (
             loaded is None
@@ -2231,7 +2215,6 @@ class FactoryAuthoringWorkspaceService:
         gm_loaded = self._load_gm_authoring(
             project_id,
             project_revision=int(project["revision"]),
-            snapshot=snapshot,
         )
         profile, profile_sha = self._authoring_profile()
         workspace_profile, workspace_profile_sha = self._workspace_profile()
@@ -2325,11 +2308,9 @@ class FactoryAuthoringWorkspaceService:
             if gm_pointer.is_file():
                 try:
                     project = self.projects.get_project(project_id)["project"]
-                    sheet_response = self.sheets.sheet(project_id)
                     loaded = self._load_gm_authoring(
                         project_id,
                         project_revision=int(project["revision"]),
-                        snapshot=sheet_response.get("owner_character_sheet"),
                     )
                     binding = loaded.get("binding") if isinstance(loaded, Mapping) else None
                     if not isinstance(binding, Mapping):
@@ -2383,8 +2364,7 @@ class FactoryAuthoringWorkspaceService:
             )
             if actual:
                 project = self.projects.get_project(project_id)["project"]
-                sheet_response = self.sheets.sheet(project_id)
-                loaded = self._load_gm_authoring(project_id, project_revision=int(project["revision"]), snapshot=sheet_response.get("owner_character_sheet"))
+                loaded = self._load_gm_authoring(project_id, project_revision=int(project["revision"]))
                 if loaded is None:
                     raise FoundryError("GM_AUTHORING_ARTIFACT_MISSING", "The workspace advertises actual GM authorship without a server-owned receipt.")
                 binding = loaded["binding"]

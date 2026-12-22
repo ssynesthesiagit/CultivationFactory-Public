@@ -77,7 +77,6 @@ def load_immortal_action_binding(db: Database, project_id: str, record_id: str) 
         record = projects._resolve_locked_record(conn, project_id, record_id)
         if not isinstance(record, dict):
             raise FoundryError("COMMAND4_IMMORTAL_SOURCE_MISSING", "The Immortal Art has no immutable record in this project.", details={"record_id": record_id})
-        projects._assert_constructed_art_snapshot_record(conn, project_id, record)
     art = record["compatibility"]["factory"]["constructed_art"]["art"]
     if art.get("owner_project_id") != project_id:
         raise FoundryError("COMMAND4_IMMORTAL_OWNER_MISMATCH", "The Immortal Art belongs to a different project.", details={"record_id": record_id})

@@ -150,16 +150,6 @@ class EffectiveStateReducer:
             previous = event["event_hash"]
 
     @staticmethod
-    def _validate_binding(event: dict[str, Any], record: dict[str, Any], project: dict[str, Any]) -> None:
-        binding = event["content_binding"]
-        record_binding = record["content_binding"]
-        if binding["record_hash"] != record["record_hash"] or binding["pack_id"] != record_binding["pack_id"] or binding["pack_version"] != record_binding["pack_version"] or binding["pack_hash"] != record_binding["pack_hash"]:
-            raise FoundryError("PROJECTION_CONTENT_BINDING_MISMATCH", "Event content binding does not match the locked record snapshot.", details={"event_id": event["event_id"], "record_id": record["record_id"]})
-        locks = {(x["pack_id"], x["version"], x["content_hash"]) for x in project["content_lock"]["packs"]}
-        if (binding["pack_id"], binding["pack_version"], binding["pack_hash"]) not in locks:
-            raise FoundryError("PROJECTION_UNLOCKED_CONTENT", "Event references a content version outside the canonical project lock.", details={"event_id": event["event_id"], "binding": binding})
-
-    @staticmethod
     def _validate_operation(operation: dict[str, Any], event: dict[str, Any]) -> None:
         if not isinstance(operation, dict):
             raise FoundryError("PROJECTION_OPERATION_INVALID", "Projection operation must be an object.", details={"event_id": event["event_id"]})
@@ -173,7 +163,7 @@ class EffectiveStateReducer:
         if "value" not in operation:
             raise FoundryError("PROJECTION_VALUE_MISSING", "Projection operation requires a value.", details={"event_id": event["event_id"], "path": operation["path"]})
 
-    def reduce(self, *, project: dict[str, Any], events: list[dict[str, Any]], locked_records: dict[str, dict[str, Any]], choice_snapshot: dict[str, Any] | None = None, locked_target_rows: dict[str, dict[str, Any]] | None = None, factory_root: Any | None = None) -> ReducedProjectionState:
+    def reduce(self, *, project: dict[str, Any], events: list[dict[str, Any]], locked_records: dict[str, dict[str, Any]], choice_snapshot: dict[str, Any] | None = None, factory_root: Any | None = None) -> ReducedProjectionState:
         versions = {event.get("schema_version") for event in events}
         if len(versions) != 1:
             raise FoundryError("PROJECTION_EVENT_SCHEMA_MIXED", "Projection rejects mixed canonical event schema streams.", details={"schema_versions": sorted(str(x) for x in versions)})
@@ -181,7 +171,7 @@ class EffectiveStateReducer:
         if version == "TianxiaFoundry.AdvancementEvent.v3":
             from projector.v3_bridge import reduce_v3
             # Bible quoting reads from the app root; a caller-supplied extracted-pack root is never used.
-            return reduce_v3(root_dir=self.registry.root_dir, registry=self.registry, project=project, events=events, locked_records=locked_records, choice_snapshot=choice_snapshot, state_type=ReducedProjectionState, locked_target_rows=locked_target_rows, factory_root=None if factory_root is None else self.registry.root_dir)
+            return reduce_v3(root_dir=self.registry.root_dir, registry=self.registry, project=project, events=events, locked_records=locked_records, choice_snapshot=choice_snapshot, state_type=ReducedProjectionState, factory_root=None if factory_root is None else self.registry.root_dir)
         if version != "TianxiaFoundry.AdvancementEvent.v1":
             raise FoundryError("PROJECTION_EVENT_SCHEMA_UNSUPPORTED", "Projection does not support this homogeneous event schema.", details={"schema_version": version})
         self._validate_v1_chain(events)
@@ -201,7 +191,6 @@ class EffectiveStateReducer:
             fixture_authority = "golden-fixture-authority" in record.get("tags", [])
             if publication != "published" and not fixture_authority:
                 raise FoundryError("PROJECTION_RECORD_NOT_PUBLISHED", "Only published content or the audited golden-fixture authority may supply projection operations.", details={"record_id": record_id, "publication": publication})
-            self._validate_binding(event, record, project)
             state.event_ids.append(event["event_id"])
             if record_id not in state.selected_record_ids:
                 state.selected_record_ids.append(record_id)

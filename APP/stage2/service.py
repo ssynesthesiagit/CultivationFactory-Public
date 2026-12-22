@@ -1394,20 +1394,6 @@ class RulesCausalStage2Service:
                     )
         return record
 
-    def _assert_record_after_proof(self, conn, project_id: str, record: dict[str, Any]) -> None:
-        """Assert committed record bytes against the authenticated Stage 2 authority."""
-        record_id = record.get("record_id")
-        if isinstance(record_id, str) and (record_id.startswith("METHOD-") or record.get("content_type") == "foundation"):
-            expected = self._resolve_record_after_proof(conn, project_id, record_id)
-            if expected is not None and canonical_json(expected) == canonical_json(record):
-                return
-            raise FoundryError(
-                "PROJECT_LOCK_SNAPSHOT_MISMATCH",
-                "The record does not match its source and authenticated version selection.",
-                details={"project_id": project_id, "record_id": record_id}, status_code=409,
-            )
-        self.projects._assert_snapshot_record(conn, project_id, record)
-
     def _trusted_initial_talent_selection(
         self,
         conn,
@@ -4616,13 +4602,7 @@ class RulesCausalStage2Service:
         details = _canonical_event_details(kind, details)
         subject = {"record_id": record["record_id"], "content_type": record["content_type"], "display_name": record["display_name"]}
         bind = record["content_binding"]
-        last_generic_state = self.projects._reduce_events(
-            generic_prefix,
-            row["project_id"],
-            conn,
-            lock_already_proved=True,
-            record_cache=record_cache,
-        )
+        last_generic_state = self.projects._reduce_events(generic_prefix, row["project_id"])
         event = {
             "schema_version": EVENT_V3,
             "event_id": event_id,
@@ -4648,13 +4628,7 @@ class RulesCausalStage2Service:
         }
         # Apply event using deterministic calculated outputs, then calculate generic state hashes.
         next_state = self._apply_event(state, event)
-        generic_after = self.projects._reduce_events(
-            generic_prefix + [event],
-            row["project_id"],
-            conn,
-            lock_already_proved=True,
-            record_cache=record_cache,
-        )
+        generic_after = self.projects._reduce_events(generic_prefix + [event], row["project_id"])
         event["state_after_hash"] = sha256_json(generic_after)
         event["event_hash"] = canonical_event_hash(event)
         try:
@@ -5058,8 +5032,6 @@ class RulesCausalStage2Service:
         self,
         conn,
         row,
-        *,
-        lock_proof_hash: str | None = None,
     ) -> tuple[Any, ...]:
         """Bind compiled validation to the exact current owner-action inputs.
 
@@ -5087,13 +5059,6 @@ class RulesCausalStage2Service:
             "FROM events WHERE project_id=? ORDER BY sequence_no",
             (project_id,),
         )
-        locks = self.projects._project_locks(conn, project_id)
-        if lock_proof_hash is None:
-            lock_proof_hash = self.projects.project_lock_proof(
-                conn,
-                project_id,
-            ).get("lock_proof_hash")
-
         context = _INITIAL_CREATION_EXECUTION.get()
         context_material: Any = None
         run_row = None
@@ -5122,8 +5087,6 @@ class RulesCausalStage2Service:
             _stage2_digest_rows(children, _STAGE2_CHILD_BINDING_FIELDS),
             _stage2_digest_fields(project_row, _STAGE2_PROJECT_BINDING_FIELDS),
             _stage2_digest_rows(event_rows, _STAGE2_EVENT_BINDING_FIELDS),
-            _stage2_digest_value(locks),
-            lock_proof_hash,
             _stage2_digest_value(context_material),
             _stage2_digest_fields(run_row, run_fields or ()),
         )
@@ -5196,17 +5159,12 @@ class RulesCausalStage2Service:
             _STAGE2_COMPILE_AUTHORITY_CACHE.reset(token)
         if compiled_cache is not None:
             if cache_key is None:
-                cache_key = self._compile_proposal_binding_key(
-                    conn,
-                    row,
-                    lock_proof_hash=validation.get("project_lock_proof_hash"),
-                )
+                cache_key = self._compile_proposal_binding_key(conn, row)
             compiled_cache[cache_key] = deepcopy(validation)
         return validation
 
     def _compile_proposal_uncached(self, conn, row) -> dict[str, Any]:
         proposal, choices, child_hashes = self._proposal_integrity(conn, row)
-        lock_proof = self.projects.project_lock_proof(conn, row["project_id"])
         project_row, project = self._project_row(conn, row["project_id"])
         blockers: list[dict[str, Any]] = []
         if project_row["revision"] != row["expected_project_revision"]:
@@ -5264,7 +5222,7 @@ class RulesCausalStage2Service:
             "proposal_hash": sha256_json(proposal),
             "child_hashes": child_hashes,
             "compiled_event_hashes": [event["event_hash"] for event in compiled],
-            "project_lock_proof_hash": lock_proof["lock_proof_hash"],
+            "project_lock_proof_hash": project["content_lock"]["lock_hash"],
             "validated_at": utcnow(),
         }
         validation["validation_hash"] = self._validation_hash(validation)
@@ -5373,7 +5331,7 @@ class RulesCausalStage2Service:
         row, old = self._project_row(conn, project_id)
         commits = list(old.get("stage_commits") or [])
         commits.append({"stage": 2, "revision": final_revision, "status": "sealed", "state_hash": state_hash, "prompt_packet_ids": [], "response_ids": [proposal_id], "event_ids": event_ids})
-        updated = canonical_project_document(project_id=project_id, name=old["name"], revision=final_revision, status="stage_2", created_at=old["created_at"], updated_at=utcnow(), catalog_build_id=old["content_lock"]["catalog_build_id"], pack_locks=self.projects._project_locks(conn, project_id), user_locks=old["user_locks"], source_inputs=old["source_inputs"], event_count=replay["event_count"], head_hash=replay["latest_event_hash"], active_stage=2, stage_commits=commits, generated_artifacts=old["generated_artifacts"], candidates=old["candidates"], acceptance=old["acceptance"])
+        updated = canonical_project_document(project_id=project_id, name=old["name"], revision=final_revision, status="stage_2", created_at=old["created_at"], updated_at=utcnow(), catalog_build_id=old["content_lock"]["catalog_build_id"], pack_locks=old["content_lock"]["packs"], user_locks=old["user_locks"], source_inputs=old["source_inputs"], event_count=replay["event_count"], head_hash=replay["latest_event_hash"], active_stage=2, stage_commits=commits, generated_artifacts=old["generated_artifacts"], candidates=old["candidates"], acceptance=old["acceptance"])
         self.registry.validate(updated)
         conn.execute("UPDATE projects SET status=?,revision=?,updated_at=?,project_json=?,canonical_project_hash=?,canonical_schema_version=?,contract_status='valid' WHERE project_id=?", (updated["status"], final_revision, updated["updated_at"], canonical_json(updated), canonical_project_hash(updated), updated["schema_version"], project_id))
         return updated
@@ -5562,7 +5520,7 @@ class RulesCausalStage2Service:
             )
         try:
             prefix_events = [json.loads(item["event_json"]) for item in prefix_rows]
-            prefix_state = self.projects._reduce_events(prefix_events, receipt["project_id"], conn, lock_already_proved=True)
+            prefix_state = self.projects._reduce_events(prefix_events, receipt["project_id"])
         except Exception as exc:
             raise FoundryError(
                 "STAGE2_TERMINAL_RECEIPT_PROJECT_STATE_MISMATCH",
@@ -5868,21 +5826,6 @@ class RulesCausalStage2Service:
                                 record=bind.get("record_id"),
                             )
                             conn.execute("INSERT OR REPLACE INTO stage2_calculation_authority_receipts(event_id,authority_role,record_id,record_hash,source_hash,binding_hash,binding_json) VALUES(?,?,?,?,?,?,?)", (event["event_id"], bind["role"], bind["record_id"], bind["record_hash"], bind["source_hash"], sha256_json(bind), canonical_json(bind)))
-                            set_commit_phase(
-                                "authority_binding_resolution",
-                                event_number=index,
-                                role=bind.get("role"),
-                                record=bind.get("record_id"),
-                            )
-                            rec = self._resolve_record_after_proof(conn, event["project_id"], bind["record_id"])
-                            if rec:
-                                set_commit_phase(
-                                    "authority_binding_assertion",
-                                    event_number=index,
-                                    role=bind.get("role"),
-                                    record=bind.get("record_id"),
-                                )
-                                self._assert_record_after_proof(conn, event["project_id"], rec)
                         txn = event["advancement"].get("training_transaction")
                         if txn:
                             set_commit_phase("training_transaction_insert", event_number=index)

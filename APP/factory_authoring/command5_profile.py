@@ -390,9 +390,6 @@ class CharacterGMCommand5Profile:
         readiness = sheet_response.get("readiness") or {}
         if readiness.get("advancement") != "ADVANCEMENT_READY": diagnostics.append({"code":"CHARACTER_GM_ADVANCEMENT_NOT_READY"})
         if readiness.get("character_sheet") != "CHARACTER_SHEET_READY": diagnostics.append({"code":"CHARACTER_GM_SHEET_NOT_READY"})
-        gm_export = sheet_response.get("gm_export")
-        if not isinstance(gm_export, Mapping) or gm_export.get("available") is not False:
-            diagnostics.append({"code":"CHARACTER_GM_EXPORT_MUST_REMAIN_BLOCKED"})
         if manifest.get("project_id") != project_id or manifest.get("project_revision") != project.get("revision"):
             diagnostics.append({"code":"CHARACTER_GM_WORKSPACE_PROJECT_IDENTITY_MISMATCH"})
         if manifest.get("character_sheet_sha256") != sheet_response.get("sheet_artifact", {}).get("sha256"):
@@ -424,7 +421,6 @@ class CharacterGMCommand5Profile:
                 verified_gm = self.workspaces._load_gm_authoring(
                     project_id,
                     project_revision=int(project.get("revision")),
-                    snapshot=snapshot,
                 )
                 gm_binding = verified_gm.get("binding") if isinstance(verified_gm, Mapping) else None
                 if gm_classification == "ACTUAL_GM_AUTHORING" and not isinstance(gm_binding, Mapping):

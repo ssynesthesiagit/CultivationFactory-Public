@@ -1789,52 +1789,6 @@ def test_real_frozen_request_publishes_exact_training_aspect_authority(catalog_e
     assert all(contract["records"][ids[1]]["owning_aspect_id"] == ids[0] for ids in bundles)
 
 
-def test_stage1_revalidation_accepts_sealed_background_aspect_relation_marker(catalog_environment) -> None:
-    _creator, project, run, intent, _trained_row = _real_creation_intent(catalog_environment)
-    request = run["request"]
-    selected = intent.as_dict()["selected_by_slot"]
-    aspect_id = selected["background_aspect_choice"][0]
-    slots = {slot["slot_id"]: slot for slot in request["stage1_prompt"]["envelope"]["decision_slots"]}
-    row = next(choice for choice in slots["background_aspect_choice"]["choices"] if choice["choice_id"] == aspect_id)
-    # Stage 1 publishes the canonical relation marker on the sealed prompt row.
-    assert "canonical_aspect_id" in row
-    assert row["canonical_aspect_id"] in set(request["delegated_choice_envelope"]["allowed_choice_ids_by_slot"]["aspect_priorities"])
-    binding = row["content_binding"]
-
-    def decisions_for(choice: dict) -> list[dict]:
-        return [{
-            "slot_id": "background_aspect_choice",
-            "record_snapshots": [{
-                "record_id": aspect_id,
-                "record_hash": binding["record_hash"],
-                "pack_id": binding["pack_id"],
-                "pack_version": binding["pack_version"],
-                "pack_hash": binding["pack_hash"],
-                "choice_snapshot_hash": sha256_json(choice),
-                "choice_snapshot": deepcopy(choice),
-            }],
-        }]
-
-    db = catalog_environment["db"]
-    stage1 = Stage1ClipboardService(db)
-    with db.transaction() as conn:
-        # The exact sealed prompt row revalidates against the unchanged record.
-        stage1._revalidate_snapshots(conn, project["project_id"], decisions_for(row))
-        # A marker naming an Aspect outside the lock fails even with a
-        # recomputed self-consistent hash.
-        forged = deepcopy(row)
-        forged["canonical_aspect_id"] = "tianxia.aspect.not_in_this_lock"
-        with pytest.raises(FoundryError) as excinfo:
-            stage1._revalidate_snapshots(conn, project["project_id"], decisions_for(forged))
-        assert excinfo.value.code == "STAGE1_RECORD_SNAPSHOT_CHANGED"
-        # A snapshot whose stored hash no longer matches its own row fails.
-        inconsistent = decisions_for(row)
-        inconsistent[0]["record_snapshots"][0]["choice_snapshot"]["canonical_aspect_id"] = None
-        with pytest.raises(FoundryError) as excinfo:
-            stage1._revalidate_snapshots(conn, project["project_id"], inconsistent)
-        assert excinfo.value.code == "STAGE1_RECORD_SNAPSHOT_CHANGED"
-
-
 def test_creation_training_contract_excludes_talents_the_canonical_registry_rejects() -> None:
     records = {
         "aspect.allowed": _catalog_training_record("aspect.allowed", "aspect", [CREATION_TRAINING_ASPECT_KIND]),

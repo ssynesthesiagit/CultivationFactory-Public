@@ -450,7 +450,6 @@ def test_delegated_path_projection_is_complete_without_owner_lock_and_is_read_on
     authority = NonAspectAuthorityService(db)
 
     with db.connection() as conn:
-        store.project_lock_proof(conn, project_id)
         resolved = store._resolve_locked_record_after_proof(
             conn,
             project_id,
@@ -491,7 +490,6 @@ def test_owner_locked_path_projection_remains_typed(catalog_environment) -> None
     authority = NonAspectAuthorityService(db)
 
     with db.connection() as conn:
-        store.project_lock_proof(conn, project_id)
         resolved = store._resolve_locked_record_after_proof(
             conn,
             project_id,
@@ -516,7 +514,6 @@ def test_private_stage2_scope_resolves_delegated_path_and_features_without_mutat
 
     with _private_scope(stage2, request, run_id, {_BODY_PATH}):
         with db.connection() as conn:
-            store.project_lock_proof(conn, project_id)
             cache: dict[str, dict | None] = {}
             path, path_issues = stage2._record(
                 conn,
@@ -568,8 +565,6 @@ def _method_lock_import_fixture(catalog_environment, tmp_path: Path, *, mechanic
     authority = NonAspectAuthorityService(db)
     method_record = authority.project_locked_method_catalog_record("METHOD-081", mechanical=mechanical)
     store.add_server_locked_records(project_id, [method_record])
-    with db.connection() as conn:
-        source_proof = store.project_lock_proof(conn, project_id)
     export = store.export_project(project_id, "method-lock-clean-import.tianxia-project.zip")
     package = Path(export["path"])
     with zipfile.ZipFile(package) as archive:
@@ -582,12 +577,11 @@ def _method_lock_import_fixture(catalog_environment, tmp_path: Path, *, mechanic
         "method_record": method_record,
         "records": records,
         "package": package,
-        "source_proof": source_proof,
     }
 
 
 @pytest.mark.parametrize("mechanical", [False, True])
-def test_authenticated_method_extra_survives_clean_import_and_reproduces_lock_proof(
+def test_authenticated_method_extra_survives_clean_import(
     catalog_environment,
     tmp_path: Path,
     mechanical: bool,
@@ -603,7 +597,6 @@ def test_authenticated_method_extra_survives_clean_import_and_reproduces_lock_pr
             "SELECT pack_id,pack_version,record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
             (fixture["project_id"], "METHOD-081"),
         ).fetchone()
-        imported_proof = imported_store.project_lock_proof(conn, fixture["project_id"])
         resolved = imported_store._resolve_project_locked_method_after_proof(
             conn, fixture["project_id"], "METHOD-081",
         )
@@ -612,7 +605,6 @@ def test_authenticated_method_extra_survives_clean_import_and_reproduces_lock_pr
     assert row["pack_version"] == fixture["method_record"]["content_binding"]["pack_version"]
     assert row["record_hash"] == fixture["method_record"]["record_hash"]
     assert row["record_json"] == canonical_json(fixture["method_record"])
-    assert imported_proof == fixture["source_proof"]
     assert resolved == fixture["method_record"]
 
 

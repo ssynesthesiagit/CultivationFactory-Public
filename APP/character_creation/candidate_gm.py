@@ -456,9 +456,9 @@ class CandidateGMCapsuleStore:
         Method mechanics are a server-selected derivation over the immutable
         legacy row.  The Character Sheet projector consumes that derived
         record, while the candidate database intentionally retains the
-        original source row.  Rebuild both versions through the installed
-        authority and retain the raw row identity alongside the resolved map
-        entry; never accept a card hash by label or by a live-catalog lookup.
+        original source row.  Build it from the installed authority and
+        retain the raw row identity alongside the resolved map entry; never
+        accept a card hash by label or by a live-catalog lookup.
         """
         if not isinstance(method_version, str) or not method_version:
             _fail(
@@ -475,11 +475,8 @@ class CandidateGMCapsuleStore:
                 "The versioned Method source row is bound to an unexpected authority pack.",
                 details={"record_id": record_id, "pack_id": row_pack_id},
             )
-        is_core_snapshot = row_pack_id == CORE_PACK_ID
-        if is_core_snapshot:
-            # The row comes from the project's own content lock.  Core rows are
-            # content-addressed and older ones stay installed, so any locked
-            # identity is valid; the raw row must agree with it exactly.
+        if row_pack_id == CORE_PACK_ID:
+            # The raw row must agree with the installed pack it came from.
             if not (
                 isinstance(row_pack_version, str) and row_pack_version
                 and isinstance(row_pack_hash, str) and re.fullmatch(r"[0-9a-f]{64}", row_pack_hash)
@@ -507,22 +504,6 @@ class CandidateGMCapsuleStore:
                 )
         try:
             authority = _non_aspect_authority_for(db)
-            if is_core_snapshot:
-                # Core rows are immutable legacy source snapshots.  The
-                # installed non-Aspect authority authenticates their source
-                # fields before projecting the exact typed Method record.
-                source_projection = authority.project_locked_method_catalog_record(
-                    record_id,
-                    snapshot_record=dict(raw_record),
-                )
-            else:
-                source_projection = authority.reconstruct_locked_method_catalog_record({
-                    "record_id": record_id,
-                    "content_binding": {
-                        "pack_id": row_pack_id,
-                        "pack_version": row_pack_version,
-                    },
-                })
             resolved_projection = authority.reconstruct_locked_method_catalog_record({
                 "record_id": record_id,
                 "content_binding": {
@@ -541,12 +522,6 @@ class CandidateGMCapsuleStore:
                 "CG1_GM_CANDIDATE_SOURCE_INVALID",
                 "The selected Method version authority is unavailable or malformed.",
                 details={"record_id": record_id, "cause": type(exc).__name__},
-            )
-        if not is_core_snapshot and canonical_json(source_projection) != canonical_json(dict(raw_record)):
-            _fail(
-                "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                "The immutable Method source row does not reproduce from authenticated authority.",
-                details={"record_id": record_id, "pack_version": row_pack_version},
             )
         if (
             resolved_projection.get("record_id") != record_id
@@ -590,17 +565,8 @@ class CandidateGMCapsuleStore:
         before exposing the derived card record.
         """
         from app.core import CORE_PACK_ID
-        from non_aspect_authority.foundation_mechanics import (
-            FOUNDATION_MECHANICS_PACK_VERSION,
-        )
 
         non_aspect_pack_id = "tianxia.non_aspect.authority"
-        if foundation_version not in {None, FOUNDATION_MECHANICS_PACK_VERSION}:
-            _fail(
-                "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                "The selected Foundation derivation is not supported by the sealed request.",
-                details={"record_id": record_id, "pack_version": foundation_version},
-            )
         if (
             not isinstance(raw_record, Mapping)
             or raw_record.get("record_id") not in {None, record_id}
@@ -679,7 +645,7 @@ class CandidateGMCapsuleStore:
             resolved_projection = authority.project_locked_foundation_catalog_record(
                 record_id,
                 snapshot_record=dict(raw_record),
-                mechanical=foundation_version == FOUNDATION_MECHANICS_PACK_VERSION,
+                mechanical=foundation_version is not None,
             )
         except FoundryError as exc:
             _fail(
@@ -1471,8 +1437,6 @@ class CandidateGMCapsuleStore:
             "project_json_sha256": sha256_bytes(raw_project.encode("utf-8")),
             "canonical_project_hash": stored_project_hash,
             "content_lock_hash": content_lock["lock_hash"],
-            "lock_snapshot_sha256": lock_snapshot["lock_snapshot_sha256"],
-            "record_count": len(record_identities),
         }
         return {
             "raw": raw_project,
@@ -2886,10 +2850,9 @@ class CandidateGMCapsuleStore:
             or request_anchor["response_bytes"] != response_bytes
         ):
             _fail("CG1_GM_CANDIDATE_ROOT_ANCHOR_STALE", "The persisted request no longer matches the capsule context.")
-        current, lock_snapshot, _records = self._project_snapshot(self.db, project_id, label="root")
-        expected = context["root_project"]
-        if current["metadata"] != expected or lock_snapshot["lock_snapshot_sha256"] != context["root_lock_snapshot_sha256"]:
-            _fail("CG1_GM_CANDIDATE_ROOT_ANCHOR_STALE", "The root project or lock snapshot changed after capsule capture.")
+        current, _lock_snapshot, _records = self._project_snapshot(self.db, project_id, label="root")
+        if current["metadata"] != context["root_project"]:
+            _fail("CG1_GM_CANDIDATE_ROOT_ANCHOR_STALE", "The root project changed after capsule capture.")
 
     def _decode_capsule_payloads(
         self,

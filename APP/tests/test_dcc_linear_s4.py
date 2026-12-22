@@ -2598,15 +2598,10 @@ def _fresh_project_from_owner_locks(projects, golden_project_id: str) -> str:
     ``CG1_DELEGATED_FINAL_GRANT_PLAN_IMMUTABLE`` before its plan can be
     reviewed.  The acceptance walk needs the same Stage 1 owner authority on
     a project that has not been finalized, so rebuild one through the
-    public project store from the revision-zero owner locks and the same
-    sealed pack locks.
+    public project store from the revision-zero owner locks.
     """
 
     golden = projects.get_project(golden_project_id)["project"]
-    pack_locks = [
-        {"pack_id": pack["pack_id"], "version": pack["version"], "content_hash": pack.get("content_hash")}
-        for pack in golden["content_lock"]["packs"]
-    ]
     owner_locks = [
         lock
         for lock in golden.get("user_locks") or []
@@ -2617,7 +2612,6 @@ def _fresh_project_from_owner_locks(projects, golden_project_id: str) -> str:
     assert owner_locks, "golden project carries no revision-zero owner locks"
     created = projects.create_project(
         working_name=f"{golden['name']} (linear acceptance)",
-        pack_locks=pack_locks,
         user_locks=owner_locks,
     )
     return created["project"]["project_id"]

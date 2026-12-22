@@ -151,11 +151,7 @@ try {
   $headers = @{ "X-Foundry-Token" = $session.token }
   $health = Invoke-RestMethod -Uri ($state.url + "api/health") -Method Get -Headers $headers
   $version = Invoke-RestMethod -Uri ($state.url + "api/version") -Method Get -Headers $headers
-  $packs = Invoke-RestMethod -Uri ($state.url + "api/content-packs") -Method Get -Headers $headers
-  $core = $packs | Where-Object { $_.pack_id -eq "tianxia.core" -or $_.pack_id -eq "core" } | Select-Object -First 1
-  if (-not $core) { $core = $packs | Select-Object -First 1 }
-  if (-not $core) { throw "No installed content pack is available for project creation." }
-  $body = @{ working_name="W5 Desktop Window Acceptance Project"; quality_target="rival/boss"; pack_locks=@(@{pack_id=$core.pack_id;version=$core.version}) } | ConvertTo-Json -Depth 5
+  $body = @{ working_name="W5 Desktop Window Acceptance Project"; quality_target="rival/boss" } | ConvertTo-Json -Depth 5
   $project = Invoke-RestMethod -Uri ($state.url + "api/projects") -Method Post -Headers $headers -ContentType "application/json" -Body $body
   $projects = Invoke-RestMethod -Uri ($state.url + "api/projects") -Method Get -Headers $headers
   if (-not ($projects | Where-Object { $_.project_id -eq $project.project_id })) { throw "Created project was not readable through the packaged app." }

@@ -1,6 +1,11 @@
 from __future__ import annotations
 
+import json
+import logging
 import math
+import shutil
+import tempfile
+import threading
 import time
 from pathlib import Path
 from typing import Any
@@ -11,7 +16,12 @@ from factory_authoring import FactoryAuthoringWorkspaceService
 from factory_authoring.command5_profile import CharacterGMCommand5Profile
 from gm_export import GMCharacterExportService
 from portable_character import PortableCharacterPackageService
+from projector.service import ProjectionService
 from projector.verification import ProjectionVerifier
+from stage2 import Stage2AdvancementService
+
+logger = logging.getLogger(__name__)
+_REFRESH_LOCK = threading.Lock()
 
 
 def _record_timing(sink: dict[str, Any] | None, phase: str, started: float) -> None:
@@ -152,6 +162,35 @@ class CharacterProductionReleaseAdapter:
             # now the repo app root, never an extracted zip tree.
             "factory": {"factory_root": str(root)},
         }
+
+    def refresh(self, project_id: str) -> None:
+        """Rebuild a finished character's files from its events when the installed rules are not the ones they show.
+
+        A character whose picks the installed rules no longer hold keeps the files it has.
+        """
+        pointer = self.db.settings.data_dir / "portable_characters" / project_id / "current.json"
+        projections = ProjectionService(self.db)
+        with _REFRESH_LOCK:
+            if (
+                not pointer.is_file()
+                or json.loads(pointer.read_text(encoding="utf-8")).get("installed_rules_sha256")
+                == projections.projects.installed_rules_sha256()
+            ):
+                return
+            try:
+                provenance = json.loads(projections.artifact(project_id, "Projection_Provenance_Map.json").read_text(encoding="utf-8"))
+                projections._build_for_character_creation(
+                    project_id, stage2_service=Stage2AdvancementService(self.db),
+                    choice_snapshot=provenance["typed_choice_snapshot"], force=True,
+                )
+                with tempfile.TemporaryDirectory(prefix="tianxia-refresh-") as output:
+                    built = self.compile(project_id, output_root=Path(output), register=True)
+                candidates = self.db.settings.data_dir / "factory_candidates" / project_id
+                for earlier in candidates.iterdir():
+                    if earlier.is_dir() and earlier.name != built["gm_model_sha256"]:
+                        shutil.rmtree(earlier)
+            except FoundryError as exc:
+                logger.info("Character %s keeps its earlier files: %s %s", project_id, exc.code, exc.message)
 
     def compile(
         self,

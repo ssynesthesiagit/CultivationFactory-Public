@@ -254,29 +254,6 @@ class Stage1ClipboardService:
         return [record for record in effective["records"] if record["record_id"] in record_ids]
 
     @staticmethod
-    def _validated_intent_reference_allowed(slot_id: str, record: dict[str, Any]) -> bool:
-        """A validated Aspect index may name intent but never grant mechanics."""
-        factory = record.get("compatibility", {}).get("factory", {})
-        aspect_reference = (
-            slot_id == "aspect_priorities"
-            and record.get("content_type") == "aspect"
-            and record.get("publication", {}).get("status") == "validated"
-            and factory.get("authority_classification") == "reference-only"
-            and bool(factory.get("selected_authority"))
-        )
-        # The typed NS1R Method registry is the authority for Method/AP
-        # compatibility, while the catalog row remains the immutable prompt
-        # snapshot.  A validated method row may therefore be named as
-        # blueprint intent, but it never grants acquisition or mechanics here.
-        method_reference = (
-            slot_id == "method_choice"
-            and record.get("content_type") == "cultivation_method"
-            and record.get("publication", {}).get("status") == "validated"
-            and bool(factory.get("selected_authority"))
-        )
-        return aspect_reference or method_reference
-
-    @staticmethod
     def _background_package_linkage(
         record: dict[str, Any],
         *,
@@ -496,8 +473,6 @@ class Stage1ClipboardService:
         if required_path_ids and not path_method_authority["compatible_method_ids"]:
             raise no_compatible_method_error(required_path_ids)
         with self.db.connection() as conn:
-            # The project keeps the core row it locked, whichever installed
-            # identity that was; the lock is its own authority.
             core_lock = conn.execute(
                 "SELECT version,pack_hash FROM project_content_locks WHERE project_id=? AND pack_id=?",
                 (project_id, CORE_PACK_ID),
@@ -1762,99 +1737,16 @@ class Stage1ClipboardService:
             )
         return blocked
 
-    def _revalidate_snapshots(self, conn, project_id: str, decisions: list[dict[str, Any]]) -> None:
-        locks = {(row["pack_id"], row["version"], row["pack_hash"]) for row in conn.execute("SELECT pack_id,version,pack_hash FROM project_content_locks WHERE project_id=?", (project_id,))}
-        core_lock = next(
-            (lock for lock in locks if lock[0] == CORE_PACK_ID),
-            None,
-        )
-        typed_authority: NonAspectAuthorityService | None = None
+    def _require_selected_records(self, conn, project_id: str, decisions: list[dict[str, Any]]) -> None:
+        """Every selected record must still be in the rules."""
+        methods = NonAspectAuthorityService(self.db).methods
         for decision in decisions:
             for snapshot in decision["record_snapshots"]:
-                lock = (snapshot["pack_id"], snapshot["pack_version"], snapshot["pack_hash"])
-                if lock not in locks:
-                    raise FoundryError("STAGE1_PACK_LOCK_CHANGED", "A selected blueprint record no longer belongs to the exact project content lock.", details=snapshot)
-                choice_snapshot = snapshot.get("choice_snapshot") or {}
-                if (
-                    decision["slot_id"] == "method_choice"
-                    and choice_snapshot.get("authority") == "canonical-non-aspect-authority"
-                ):
-                    if core_lock is None or lock != core_lock:
-                        raise FoundryError(
-                            "STAGE1_METHOD_AUTHORITY_BINDING_CHANGED",
-                            "A typed Method planning choice is not bound to the exact canonical core project lock.",
-                            details=snapshot,
-                        )
-                    typed_authority = typed_authority or NonAspectAuthorityService(self.db)
-                    method = typed_authority.methods.get(snapshot["record_id"])
-                    if method is None:
-                        raise FoundryError(
-                            "STAGE1_RECORD_SNAPSHOT_CHANGED",
-                            "A selected typed Method is absent from the accepted NS1R authority registry.",
-                            details=snapshot,
-                        )
-                    current_record = _authority_method_record(method, pack_hash=core_lock[2], pack_version=core_lock[1])
-                    current_choice = self._choice(current_record)
-                    if (
-                        current_record["record_hash"] != snapshot["record_hash"]
-                        or sha256_json(current_choice) != snapshot["choice_snapshot_hash"]
-                    ):
-                        raise FoundryError(
-                            "STAGE1_RECORD_SNAPSHOT_CHANGED",
-                            "A typed Method planning choice no longer matches its exact authority snapshot.",
-                            details={"record_id": snapshot["record_id"]},
-                        )
-                    continue
-                row = conn.execute(
-                    """SELECT data_json,record_hash,publication_state,selected_authority FROM catalog_records
-                       WHERE record_id=? AND pack_id=? AND pack_version=? AND record_hash=? ORDER BY row_id LIMIT 1""",
-                    (snapshot["record_id"], snapshot["pack_id"], snapshot["pack_version"], snapshot["record_hash"]),
-                ).fetchone()
-                if not row or not row["selected_authority"]:
-                    raise FoundryError("STAGE1_RECORD_SNAPSHOT_CHANGED", "A selected record is absent, unpublished, or no longer the selected authority.", details=snapshot)
-                current_record = json.loads(row["data_json"])
-                publication_allowed = (
-                    row["publication_state"] == "published"
-                    or self._validated_intent_reference_allowed(decision["slot_id"], current_record)
-                )
-                if not publication_allowed:
-                    raise FoundryError("STAGE1_RECORD_SNAPSHOT_CHANGED", "A selected record is absent, unpublished, or no longer the selected authority.", details=snapshot)
-                current_choice = self._choice(current_record)
-                if decision["slot_id"] == "background_aspect_choice" and "canonical_aspect_id" in choice_snapshot:
-                    # The sealed prompt row carries the canonical Aspect
-                    # relation marker derived from the Background route
-                    # authority at prompt time; ``_choice`` projects the record
-                    # alone.  Compare the same projection: the stored snapshot
-                    # must be self-consistent and its marker must still name a
-                    # locked canonical Aspect row (or be the null marker).
-                    if sha256_json(choice_snapshot) != snapshot["choice_snapshot_hash"]:
-                        raise FoundryError("STAGE1_RECORD_SNAPSHOT_CHANGED", "A selected Background Aspect snapshot is not self-consistent.", details={"record_id": snapshot["record_id"]})
-                    marker = choice_snapshot.get("canonical_aspect_id")
-                    if marker is not None:
-                        # The canonical Aspect row may live in a different pack
-                        # than the Background Aspect row; it must be a selected
-                        # Aspect record inside one of this project's exact locks.
-                        target = None
-                        if isinstance(marker, str):
-                            target = next(
-                                (
-                                    row for row in conn.execute(
-                                        """SELECT pack_id,pack_version,content_type FROM catalog_records
-                                           WHERE record_id=? AND selected_authority=1 AND content_type='aspect'""",
-                                        (marker,),
-                                    )
-                                    if any(lock[0] == row["pack_id"] and lock[1] == row["pack_version"] for lock in locks)
-                                ),
-                                None,
-                            )
-                        if not isinstance(marker, str) or target is None:
-                            raise FoundryError("STAGE1_RECORD_SNAPSHOT_CHANGED", "A selected Background Aspect's canonical relation no longer names a locked Aspect.", details={"record_id": snapshot["record_id"], "canonical_aspect_id": marker})
-                    current_choice["canonical_aspect_id"] = marker
-                if row["record_hash"] != snapshot["record_hash"] or sha256_json(current_choice) != snapshot["choice_snapshot_hash"]:
-                    raise FoundryError("STAGE1_RECORD_SNAPSHOT_CHANGED", "A selected record no longer matches its exact prompt snapshot.", details={"record_id": snapshot["record_id"]})
-
-    def _project_locks(self, conn, project_id: str) -> list[dict[str, Any]]:
-        return [dict(row) for row in conn.execute("SELECT pack_id,version,pack_hash FROM project_content_locks WHERE project_id=? ORDER BY pack_id", (project_id,))]
+                record_id = snapshot["record_id"]
+                if record_id not in methods and conn.execute(
+                    "SELECT 1 FROM project_locked_records WHERE project_id=? AND record_id=?", (project_id, record_id),
+                ).fetchone() is None:
+                    raise FoundryError("STAGE1_RECORD_NOT_IN_RULES", "A selected record is no longer in the rules. Pick again.", details={"record_id": record_id})
 
     def _failure_point(self, _name: str) -> None:
         """Test seam for proving transactional rollback at internal boundaries."""
@@ -1897,17 +1789,10 @@ class Stage1ClipboardService:
                 project = json.loads(project_row["project_json"])
                 if project["content_lock"]["catalog_build_id"] != batch["catalog_build_id"] or project["content_lock"]["lock_hash"] != batch["content_lock_hash"]:
                     raise FoundryError("CONTENT_LOCK_CHANGED", "The exact content lock changed before approval.")
-                actual_locks = self._project_locks(conn, batch["project_id"])
-                actual_lock_hash = sha256_json({
-                    "catalog_build_id": project["content_lock"]["catalog_build_id"],
-                    "packs": [{"pack_id": item["pack_id"], "version": item["version"], "content_hash": item["pack_hash"]} for item in actual_locks],
-                })
-                if actual_lock_hash != batch["content_lock_hash"]:
-                    raise FoundryError("STAGE1_PACK_LOCK_CHANGED", "The persisted project pack lock no longer matches the exact prompt lock.", details={"expected": batch["content_lock_hash"], "actual": actual_lock_hash})
                 decisions, _response = self._verify_persisted_batch(conn, batch, prompt)
                 if len(decisions) != len(prompt["envelope"]["decision_slots"]):
                     raise FoundryError("STAGE1_BATCH_INCOMPLETE", "The persisted decision batch does not resolve every prompt slot.")
-                self._revalidate_snapshots(conn, batch["project_id"], decisions)
+                self._require_selected_records(conn, batch["project_id"], decisions)
                 before_events = conn.execute("SELECT COUNT(*) FROM events WHERE project_id=?", (batch["project_id"],)).fetchone()[0]
                 approval_id = "stage1.approval." + sha256_json({"batch_id": batch_id, "approved_by": actor})[:40]
                 now = utcnow()
@@ -1946,7 +1831,7 @@ class Stage1ClipboardService:
                 updated = canonical_project_document(
                     project_id=batch["project_id"], name=project["name"], revision=new_revision, status="stage_1",
                     created_at=project["created_at"], updated_at=now, catalog_build_id=project["content_lock"]["catalog_build_id"],
-                    pack_locks=self._project_locks(conn, batch["project_id"]), user_locks=project["user_locks"], source_inputs=project["source_inputs"],
+                    pack_locks=project["content_lock"]["packs"], user_locks=project["user_locks"], source_inputs=project["source_inputs"],
                     event_count=project["event_stream"]["count"], head_hash=project["event_stream"].get("head_hash"), active_stage=1,
                     stage_commits=commits, generated_artifacts=project["generated_artifacts"], candidates=project["candidates"], acceptance=project["acceptance"],
                 )

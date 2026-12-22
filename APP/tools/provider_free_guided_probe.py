@@ -256,7 +256,7 @@ def _run(args: argparse.Namespace, data_root: Path, resume_run: str | None, rece
                 lock["value"] = args.method_mode
         values = {lock["field"]: lock.get("value") for lock in owner_locks}
         locked = values.get("character_sheet.locked_choices") or {}
-        created = projects.create_project(working_name=args.name, pack_locks=builder._resolved_pack_locks({}), user_locks=owner_locks)
+        created = projects.create_project(working_name=args.name, user_locks=owner_locks)
         project_id = created["project"]["project_id"]
         receipt["project_id"] = project_id
         persist()

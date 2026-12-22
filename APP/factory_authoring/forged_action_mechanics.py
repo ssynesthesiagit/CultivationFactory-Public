@@ -104,7 +104,6 @@ def load_forged_action_binding(db: Database, project_id: str, record_id: str) ->
         record = projects._resolve_locked_record(conn, project_id, record_id)
         if not isinstance(record, dict):
             raise _unresolved("The Forge design has no immutable record in this project.")
-        projects._assert_constructed_art_snapshot_record(conn, project_id, record)
     technique = record["compatibility"]["factory"]["constructed_art"]["technique"]
     if technique.get("owner_project_id") != project_id:
         raise _unresolved("The Forge design belongs to a different project.")

@@ -1087,9 +1087,8 @@
     </form>
     <section class="sheet-section">
     <h3>Installed packs</h3>
-    <p class="section-help">Your choice applies to new characters. Existing characters keep the packs they were made with.</p>
-    <table class="pack-table"><thead><tr><th>Use</th><th>Pack</th><th>Version</th><th>State</th><th>Kind</th><th>Source</th><th>Can be used</th><th>Rules</th><th>Used by</th></tr></thead><tbody id="packRows"></tbody></table>
-    <div class="button-row"><button type="button" id="useSelectedPacks">Use selected packs for a new character</button></div>
+    <p class="section-help">Every character uses the rules of the packs that can be used now.</p>
+    <table class="pack-table"><thead><tr><th>Pack</th><th>Version</th><th>State</th><th>Kind</th><th>Source</th><th>Can be used</th><th>Rules</th></tr></thead><tbody id="packRows"></tbody></table>
     </section>
     <details class="disclosure">
       <summary>Convert the Foundation handoff</summary>
@@ -1186,7 +1185,6 @@
     <details class="advanced-project-tools developer-only" hidden><summary>Advanced project tools</summary><p>Technical controls for troubleshooting and advanced Factory work. Most owners do not need these.</p>
     <form id="createProject" class="toolbar">
       <input id="projectName" placeholder="Working name" required>
-      <input id="projectLocks" placeholder="pack_id@version, pack_id@version" required>
       <button type="submit">Create project</button>
     </form>
     <div class="split">

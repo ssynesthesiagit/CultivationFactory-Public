@@ -2723,14 +2723,6 @@
       "mutation": true
     },
     {
-      "operation_id": "post_api_projects_project_id_migration_preview",
-      "method": "POST",
-      "path": "/api/projects/{project_id}/migration/preview",
-      "request_model": "MigrationPreviewRequest",
-      "response_schema": "ObjectResponse",
-      "mutation": true
-    },
-    {
       "operation_id": "get_api_projects_project_id_projection_artifacts_artifact_name",
       "method": "GET",
       "path": "/api/projects/{project_id}/projection/artifacts/{artifact_name}",

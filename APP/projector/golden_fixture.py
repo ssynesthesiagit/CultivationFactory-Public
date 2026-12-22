@@ -290,7 +290,7 @@ def build_authority_pack(*, fixture_root: Path, output_zip: Path, work_dir: Path
     }
 
 
-def reconstruct_project(*, db: Database, fixture_root: Path, authority_pack_zip: Path, working_name: str = "GOOD Authoritative CL13 Reconstruction", exclude_ledger_keys: set[str] | None = None, ledger_overrides: dict[str, Any] | None = None, additional_pack_locks: list[dict[str, str]] | None = None) -> dict[str, Any]:
+def reconstruct_project(*, db: Database, fixture_root: Path, authority_pack_zip: Path, working_name: str = "GOOD Authoritative CL13 Reconstruction", exclude_ledger_keys: set[str] | None = None, ledger_overrides: dict[str, Any] | None = None) -> dict[str, Any]:
     """Create the audited golden project in one transaction.
 
     This is an explicit fixture migration, not an ordinary user-event endpoint. Each
@@ -315,8 +315,7 @@ def reconstruct_project(*, db: Database, fixture_root: Path, authority_pack_zip:
         ledger[key] = value
     excluded = set(exclude_ledger_keys or set())
     packets = json.loads((fixture_root / "Build" / "Rules_Selection_Packets.json").read_text(encoding="utf-8"))
-    requested_locks = [{"pack_id": PACK_ID, "version": PACK_VERSION}] + list(additional_pack_locks or [])
-    wrapper = projects.create_project(working_name=working_name, pack_locks=requested_locks, quality_target="golden-fixture")
+    wrapper = projects.create_project(working_name=working_name, quality_target="golden-fixture")
     project = wrapper["project"]
     project_id = project["project_id"]
     now = utcnow()
@@ -390,11 +389,6 @@ def reconstruct_project(*, db: Database, fixture_root: Path, authority_pack_zip:
                 legacy_event_hash,canonical_schema_version,contract_status) VALUES(?,?,?,?,?,?,?,?,?,?)""",
                 (project_id, sequence, event_id, event["event_hash"], previous_hash, now, canonical_json(event), None, event["schema_version"], "valid"),
             )
-            binding = record["content_binding"]
-            conn.execute(
-                "INSERT OR REPLACE INTO project_locked_records(project_id,record_id,pack_id,pack_version,record_hash,record_json) VALUES(?,?,?,?,?,?)",
-                (project_id, record_id, binding["pack_id"], binding["pack_version"], record["record_hash"], canonical_json(record)),
-            )
             conn.execute(
                 """INSERT INTO canonical_object_validations(object_family,object_key,schema_version,boundary,valid,diagnostics_json,object_hash,validated_at)
                 VALUES(?,?,?,?,?,?,?,?)""",
@@ -410,7 +404,7 @@ def reconstruct_project(*, db: Database, fixture_root: Path, authority_pack_zip:
             created_at=project["created_at"],
             updated_at=now,
             catalog_build_id=project["content_lock"]["catalog_build_id"],
-            pack_locks=[dict(row) for row in conn.execute("SELECT pack_id,version,pack_hash FROM project_content_locks WHERE project_id=? ORDER BY pack_id,version", (project_id,))],
+            pack_locks=project["content_lock"]["packs"],
             user_locks=project["user_locks"],
             source_inputs=project["source_inputs"],
             event_count=len(committed),

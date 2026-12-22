@@ -603,24 +603,10 @@ class NonAspectAuthorityService:
         )
 
     def reconstruct_locked_method_catalog_record(self, record: dict[str, Any]) -> dict[str, Any]:
-        """Derive the exact supported record version for byte/hash comparison.
-
-        A supplied version chooses an installed derivation, never supplied
-        mechanics. Callers must still compare the entire reconstructed record.
-        """
-        from non_aspect_authority.method_mechanics import METHOD_MECHANICS_PACK_VERSION
-
-        binding = record.get("content_binding") or {}
-        version = binding.get("pack_version")
-        legacy_version = str(self.method_registry.get("version") or "0.6")
-        if binding.get("pack_id") != "tianxia.non_aspect.authority" or version not in {legacy_version, METHOD_MECHANICS_PACK_VERSION}:
-            raise FoundryError(
-                "NS1R_METHOD_MECHANICS_VERSION_INVALID",
-                "The locked Method projection has an unsupported authority version.",
-                status_code=409,
-            )
+        """The installed record of a Method, with or without mechanics as the given one."""
+        version = (record.get("content_binding") or {}).get("pack_version")
         return self.project_locked_method_catalog_record(
-            record.get("record_id"), mechanical=version == METHOD_MECHANICS_PACK_VERSION,
+            record.get("record_id"), mechanical=version != str(self.method_registry.get("version") or "0.6"),
         )
 
     def project_locked_path_catalog_record(self, path_id: str) -> dict[str, Any]:
@@ -2299,7 +2285,7 @@ class NonAspectAuthorityService:
                 status_code=409,
             )
 
-    def _locked_target_bindings(self, conn, project_id: str, targets: dict[str, Any], lock_proof: dict[str, Any]) -> list[dict[str, Any]]:
+    def _locked_target_bindings(self, conn, project_id: str, targets: dict[str, Any]) -> list[dict[str, Any]]:
         """Resolve the complete semantic target set through immutable project records.
 
         Every semantic role is retained even when multiple roles are embedded in
@@ -2710,12 +2696,6 @@ class NonAspectAuthorityService:
         if not bindings:
             raise FoundryError("NS1R_LOCKED_TARGET_BINDING_REQUIRED", "Authority events require at least one exact locked target binding.")
         bindings.sort(key=lambda r:(r["role"],r["record_id"],r["relationship_id"],r["relationship_hash"]))
-        bindings.append({
-            "role":"project_lock_proof","relationship_id":"project_lock_proof","relationship_hash":lock_proof["lock_proof_hash"],
-            "record_id":"project_lock_proof","record_hash":lock_proof["lock_proof_hash"],"pack_id":"project.lock","pack_version":"HF2",
-            "pack_hash":lock_proof["lock_proof_hash"],"source_id":"project_lock_proof","source_hash":lock_proof["lock_proof_hash"],
-            "source_anchor":"immutable_hf2_project_lock","source_path":"project_store/project_lock_proof","causal_event_id":None,
-        })
         return bindings
 
     INITIAL_CATALOG_CREATION_AUTHORITY = "TRUSTED_SERVER_INITIAL_CHARACTER_CREATION"
@@ -2750,15 +2730,6 @@ class NonAspectAuthorityService:
             raise FoundryError("NS1R_EVIDENCE_SOURCE_NOT_FOUND", "The initial Talent acquisition event does not exist.")
         event = json.loads(row["event_json"] or "{}")
         content_id = targets.get("canonical_content_id")
-        binding = event.get("content_binding") or {}
-        locked = conn.execute(
-            """SELECT r.record_hash,r.pack_id,r.pack_version,l.pack_hash
-               FROM project_locked_records r
-               JOIN project_content_locks l
-                 ON l.project_id=r.project_id AND l.pack_id=r.pack_id AND l.version=r.pack_version
-               WHERE r.project_id=? AND r.record_id=?""",
-            (project_id, content_id),
-        ).fetchone()
         valid = bool(
             row["contract_status"] == "valid"
             and event.get("schema_version") == self.AUTHORITY_EVENT_SCHEMA
@@ -2772,11 +2743,6 @@ class NonAspectAuthorityService:
             and (event.get("subject") or {}).get("content_type") == "talent"
             and (event.get("subject") or {}).get("record_id") == content_id
             and content_id in (event.get("created_records") or [])
-            and locked is not None
-            and binding.get("record_hash") == locked["record_hash"]
-            and binding.get("pack_id") == locked["pack_id"]
-            and binding.get("pack_version") == locked["pack_version"]
-            and binding.get("pack_hash") == locked["pack_hash"]
             and (
                 minimum_project_revision is None
                 or int(event.get("project_revision") or 0) > minimum_project_revision
@@ -2937,17 +2903,15 @@ class NonAspectAuthorityService:
                 if project is None: raise FoundryError("PROJECT_NOT_FOUND","Project not found.",status_code=404)
                 last=conn.execute("SELECT sequence_no,event_hash FROM events WHERE project_id=? ORDER BY sequence_no DESC LIMIT 1",(project_id,)).fetchone()
                 seq=int(last["sequence_no"])+1 if last else 1; prev=last["event_hash"] if last else ZERO_HASH
-                lock_proof=store.project_lock_proof(conn, project_id)
-                locked_bindings=self._locked_target_bindings(conn, project_id, targets, lock_proof)
+                locked_bindings=self._locked_target_bindings(conn, project_id, targets)
                 before=store._replay_events(conn,project_id)
                 event_id="nsae_"+operation_hash[:32]
                 details={**targets,"authority_type":authority_type,"amount_awarded":amount_awarded,"creation_authority":"AUTHENTICATED_PROJECT_AUTHORITY_SERVICE","operation_hash":operation_hash}
-                target_bindings = [row for row in locked_bindings if row.get("role") != "project_lock_proof"]
                 canonical_target_set = [{
                     "role": row["role"], "record_id": row["record_id"], "record_hash": row["record_hash"],
                     "relationship_id": row["relationship_id"], "relationship_hash": row["relationship_hash"],
                     "pack_id": row["pack_id"], "pack_version": row["pack_version"], "pack_hash": row["pack_hash"]
-                } for row in sorted(target_bindings, key=lambda r:(r["role"],r["record_id"],r["relationship_id"],r["relationship_hash"]))]
+                } for row in sorted(locked_bindings, key=lambda r:(r["role"],r["record_id"],r["relationship_id"],r["relationship_hash"]))]
                 complete_target_hash = sha256_json({"schema":"Tianxia.CompleteLockedTargetBinding.v1","targets":canonical_target_set})
                 # The canonical v3 content_binding surface is singular. Represent
                 # the deterministic complete target set with an aggregate binding;
@@ -2955,7 +2919,7 @@ class NonAspectAuthorityService:
                 complete_content_binding = {
                     "pack_id": "project.locked.target-set",
                     "pack_version": "1",
-                    "pack_hash": lock_proof["lock_proof_hash"],
+                    "pack_hash": json.loads(project["project_json"])["content_lock"]["lock_hash"],
                     "record_hash": complete_target_hash,
                     "catalog_build_id": project["catalog_build_hash"] or "catalog.unbuilt",
                 }
@@ -2975,7 +2939,7 @@ class NonAspectAuthorityService:
                         )
                     } for row in locked_bindings],"calculation":{"rule_id":"non_aspect_authority_commit","formula":None,"inputs":operation_core,"outputs":{"authority_type":authority_type,"amount_awarded":amount_awarded},"trace":{"authenticated":True}},"training_transaction":None,"none_state":None}
                 }
-                after=store._reduce_events(store._event_rows(conn,project_id)+[provisional],project_id,conn,lock_already_proved=True)
+                after=store._reduce_events(store._event_rows(conn,project_id)+[provisional],project_id)
                 provisional["state_after_hash"]=sha256_json(after); provisional["event_hash"]=canonical_event_hash(provisional)
                 store._validate_or_raise(provisional,boundary="non_aspect_authority_commit",family="advancement_event",key=event_id,conn=conn)
                 conn.execute("INSERT INTO events(project_id,sequence_no,event_id,event_hash,previous_event_hash,created_at,event_json,canonical_schema_version,contract_status) VALUES(?,?,?,?,?,?,?,?,?)",(project_id,seq,event_id,provisional["event_hash"],prev,provisional["created_at"],canonical_json(provisional),self.AUTHORITY_EVENT_SCHEMA,"valid"))

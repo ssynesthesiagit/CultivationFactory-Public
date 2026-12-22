@@ -75,13 +75,6 @@ def _reduce(events: list[dict[str, Any]], project_id: str, record_types: dict[st
 
 def _resolve_record(conn, project_id: str, record_id: str) -> dict[str, Any] | None:
     row = conn.execute("SELECT record_json FROM project_locked_records WHERE project_id=? AND record_id=?", (project_id, record_id)).fetchone()
-    if row:
-        return json.loads(row[0])
-    row = conn.execute(
-        """SELECT r.data_json FROM catalog_records r JOIN project_content_locks l
-           ON l.project_id=? AND l.pack_id=r.pack_id AND l.version=r.pack_version
-           WHERE r.record_id=? ORDER BY r.selected_authority DESC LIMIT 1""", (project_id, record_id)
-    ).fetchone()
     return json.loads(row[0]) if row else None
 
 
@@ -137,27 +130,6 @@ def _canonicalize_catalog(conn, registry: SchemaRegistry, inventory: dict[str, A
              canonical_json(canonical), canonical_json(notes),
              canonical["schema_version"], row["row_id"]),
         )
-
-
-def _canonicalize_locked_records(conn, registry: SchemaRegistry, inventory: dict[str, Any]) -> None:
-    rows = conn.execute("SELECT * FROM project_locked_records").fetchall()
-    converted = quarantined = 0
-    for row in rows:
-        obj = json.loads(row["record_json"])
-        if registry.report(obj, "TianxiaFoundry.RulesCatalogRecord.v1")["valid"]:
-            continue
-        if obj.get("schema_version") == "TianxiaFoundry.CatalogProjection.v1":
-            pack = conn.execute("SELECT pack_hash FROM project_content_locks WHERE project_id=? AND pack_id=? AND version=?", (row["project_id"], row["pack_id"], row["pack_version"])).fetchone()
-            if pack:
-                canonical = normalize_core_catalog_record(obj, pack_hash=pack[0])
-                if registry.report(canonical)["valid"]:
-                    conn.execute("UPDATE project_locked_records SET record_hash=?,record_json=? WHERE project_id=? AND record_id=?", (canonical["record_hash"], canonical_json(canonical), row["project_id"], row["record_id"]))
-                    converted += 1
-                    continue
-        _quarantine(conn, "project_locked_record", f"{row['project_id']}:{row['record_id']}", obj, "LOCKED_RECORD_CANONICALIZATION_FAILED", registry.report(obj, "TianxiaFoundry.RulesCatalogRecord.v1")["diagnostics"])
-        quarantined += 1
-    inventory["locked_records_converted"] = converted
-    inventory["locked_records_quarantined"] = quarantined
 
 
 def _canonicalize_events(conn, registry: SchemaRegistry, inventory: dict[str, Any], mapping: list[dict[str, Any]]) -> None:
@@ -354,7 +326,6 @@ def reconcile_database(db: Database) -> dict[str, Any]:
             (run_id, inventory["started_at"], db_hash, "running", canonical_json(inventory), "[]", 0),
         )
         _canonicalize_catalog(conn, registry, inventory)
-        _canonicalize_locked_records(conn, registry, inventory)
         _canonicalize_events(conn, registry, inventory, mapping)
         _canonicalize_projects(conn, registry, inventory)
         quarantine_count = conn.execute("SELECT COUNT(*) FROM contract_quarantine").fetchone()[0]

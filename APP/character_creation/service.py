@@ -32640,15 +32640,6 @@ class CharacterCreationExecutionService:
 
         builder = CharacterBuilderService(self.db)
         draft = builder.validate_creation_form(**form)
-        # Edit Brief changes choices, not the immutable rules snapshot of the
-        # project. Refuse choices from another pack before sealing the edit.
-        locked_pack_ids = {row["pack_id"] for row in project["content_lock"]["packs"]}
-        if set(draft["choice_pack_ids"]) - locked_pack_ids:
-            raise FoundryError(
-                "CHARACTER_SHEET_CHOICE_PACK_UNAVAILABLE",
-                "A selected choice needs a rules pack that is not part of this character's draft.",
-                status_code=409,
-            )
         if any(lock["field"] == COMMITTED_CATALOG_CHOICE_FIELD for lock in project["user_locks"]):
             draft["user_locks"].append(builder.normal_first_cycle_catalog_lock({
                 lock["field"]: lock["value"] for lock in draft["user_locks"]
