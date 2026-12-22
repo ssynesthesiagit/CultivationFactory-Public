@@ -7,7 +7,7 @@ from pathlib import Path
 from public_test_shard import costs, load_seconds, requested_files
 
 MAX_SHARDS = 80
-SHARD_TARGET_S = 600          # planned cost of one Python shard: sized by file count, one 25-file shard ran past 60 min
+SHARD_TARGET_S = 150          # planned cost of one Python shard: a full run fills the 19 runners, about 4 min each
 MAX_NODE_SHARDS = 4
 NODE_FILES_PER_SHARD = 28
 
