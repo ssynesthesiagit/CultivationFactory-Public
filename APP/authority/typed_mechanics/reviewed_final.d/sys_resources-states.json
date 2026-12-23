@@ -995,13 +995,22 @@
   },
   "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned#take_the_blow": {
    "text_sha256": "59bb22b0b4436cf5a381c8be1d51958b7eff9b87013390fb75766c6e824d7358",
-   "effects": [],
+   "effects": [
+    {
+     "type": "redirect_damage_to_self",
+     "half": true
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "One ally within 30 feet takes damage"
+    "trigger": "One ally within 30 feet takes damage",
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "range_ft": 30
+    }
    },
    "cost": [],
    "duration": {
@@ -1009,7 +1018,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   }
   },
   "tianxia.talent.karma.grace_exchange_oathcraft#oath_of_mutual_defense": {
    "text_sha256": "db308682ccffb050450480801f93d17ea1bf480c5e3e5e0ff44f1b4e83b5e8ad",

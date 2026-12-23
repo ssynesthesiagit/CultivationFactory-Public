@@ -64,9 +64,10 @@
    "use_limit": null,
    "range": null,
    "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "Aura of `melee reach + 10 ft`"
+    "shape": "emanation",
+    "size_ft": 15,
+    "reach_plus_ft": 10,
+    "centered_on_self": true
    },
    "target": null,
    "duration": {
@@ -74,13 +75,42 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "self",
+     "follows_owner": true,
+     "difficult": false,
+     "obscured": false
+    }
+   ],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "926484b0dc58d8196a1a9112696f6f3143f5c36f6bc1d3ff5b0b5e93aa93240d",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "When a visible enemy moves into, out of, or through your zone",
+      "trigger_reading": {
+       "kind": "moved",
+       "at_step": true,
+       "crosses": "patrol practice",
+       "requires_sight": true
+      }
+     },
+     "use_limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "opportunity_attack",
+       "move_ft": "speed"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.brute.brutal_manhandle_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -423,7 +453,31 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "a23d406cb18ec641fb26761b39bbaf3c4f927a92f317d97a6f4fa4fbe937c9d4",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "GUARDIAN_BASE_INTERPOSE"
+     ],
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 20
+      },
+      "effects": [
+       {
+        "type": "redirect_attack",
+        "move_ft": 20
+       },
+       {
+        "type": "resistance",
+        "applies_to": "self",
+        "duration": "triggering_attack"
+       }
+      ]
+     }
+    }
+   ]
   },
   "TAL_GUARDIAN_COLD_IRON_CALL": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -477,13 +531,20 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When establishing Patrol",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
     "modifies": "Patrol"
    },
    "header_economy": false,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
    "range": null,
    "area": null,
@@ -499,7 +560,11 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "8d4d69adbfa5d4bb92b9aaf9570d0e21643923dffa1d9db2c2f49d4edb3b59e1",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "zone_pair": {
+    "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+    "any": true
+   }
   },
   "tianxia.talent.guardian.court_of_the_unbroken_gate_martial_domain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -546,9 +611,33 @@
     {
      "type": "zone",
      "applies_to": "self",
+     "follows_owner": true,
      "difficult": false,
      "obscured": false,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:89"
+     "inside": [
+      {
+       "id": "unbroken_gate_allies",
+       "who": "ally",
+       "exclude_owner": true,
+       "name": "Court of the Unbroken Gate",
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 1
+        }
+       ],
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened"
+         ]
+        }
+       },
+       "reading": "Allies inside have +1 AC and Advantage on saves against Frightened."
+      }
+     ]
     },
     {
      "type": "state",
@@ -556,13 +645,50 @@
      "name": "court_of_the_unbroken_gate",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:89"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "saves against being Grappled, knocked Prone or Restrained",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:89",
+     "roll_target": {
+      "kind": "save",
+      "against": [
+       "grappled",
+       "prone",
+       "restrained"
+      ]
+     }
     }
    ],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "952d4f2f2bcb7531c48e5ef16858f3d0632d3e11d39d7fa4e3c4339973907df8"
+   "text_sha256": "952d4f2f2bcb7531c48e5ef16858f3d0632d3e11d39d7fa4e3c4339973907df8",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy enters your melee reach",
+      "trigger_reading": {
+       "kind": "enters_range",
+       "at_step": true,
+       "melee_reach": true,
+       "where": {
+        "while": "court_of_the_unbroken_gate"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "opportunity_attack"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.guardian.deep_reservoir_up_to_2": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -652,10 +778,37 @@
     "text_sha256": "912222f112a709b30547565fbc8413cd1a2a40a8331caf1d753e9a6535e135c4"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": "When one of the following occurs",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "own_ability",
+      "source_name": "Interpose"
+     },
+     {
+      "kind": "own_hit",
+      "where": {
+       "opportunity": true,
+       "inside": "patrol practice"
+      }
+     },
+     {
+      "kind": "own_hit",
+      "where": {
+       "of": [
+        "shove",
+        "grapple"
+       ],
+       "inside": "patrol practice"
+      }
+     },
+     {
+      "kind": "any_drop_to_zero",
+      "requires_mark": "Challenged"
+     }
+    ]
    },
    "header_economy": false,
    "cost": [],
@@ -668,12 +821,21 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:core.martial_focus",
+     "flat": 1
+    }
+   ],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "912222f112a709b30547565fbc8413cd1a2a40a8331caf1d753e9a6535e135c4"
+   "text_sha256": "912222f112a709b30547565fbc8413cd1a2a40a8331caf1d753e9a6535e135c4",
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned#punishment_returned": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -735,7 +897,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a hostile creature starts its turn inside your Patrol Zone",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
     "modifies": "Patrol Zone"
@@ -751,12 +913,47 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "shape_spec": {
+      "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "hostile",
+        "name": "Singularity Patrol",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "toward"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ],
+      "inside": []
+     }
+    }
+   ],
    "modifier": null,
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "a3b79730d0fdde78b461f9212061ff2bc53d762351f53907a471389467e45d2a"
+   "text_sha256": "a3b79730d0fdde78b461f9212061ff2bc53d762351f53907a471389467e45d2a",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_GUARDIAN_STAND_STILL": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -773,7 +970,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you hit a hostile creature with a Patrol attack",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
     "modifies": "Patrol attack"
@@ -789,13 +986,37 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "shape_spec": {
+      "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+      "triggers": [],
+      "inside": []
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "opportunity": true,
+     "inside": "stand still",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "becomes": 0,
+       "expires_on": "START_OF_HOLDER_NEXT_TURN"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "options": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "6689f0c4c7254c8bd6e60187e7d9826934359ca8552c729c5a35e30b418b92df",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.guardian.steel_hedge_zone": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -827,13 +1048,23 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "shape_spec": {
+      "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+      "triggers": [],
+      "inside": [],
+      "difficult": "hostile"
+     }
+    }
+   ],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "73129ca5c477de98d1a32bacc9b27709a8e0025cfcf907aa51b704c668b6b7b0",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1564,13 +1795,50 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "shape_spec": {
+      "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+      "triggers": [],
+      "inside": [
+       {
+        "id": "assist_the_line",
+        "who": "ally",
+        "exclude_owner": true,
+        "name": "Assist the Line",
+        "rule": {},
+        "modifiers": [
+         {
+          "field": "armor_class",
+          "operation": "ADD",
+          "value": 1,
+          "value_by_cl": [
+           [
+            1,
+            14,
+            1
+           ],
+           [
+            15,
+            99,
+            2
+           ]
+          ]
+         }
+        ],
+        "reading": "Allies inside have a bonus to AC."
+       }
+      ]
+     }
+    }
+   ],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "dcba589e9482709635893357261aec834a15ee42312f6a7935b6bd8f1e661709",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.guardian.clear_path_zone": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1603,13 +1871,33 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "shape_spec": {
+      "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+      "triggers": [],
+      "inside": [
+       {
+        "id": "clear_path",
+        "who": "ally",
+        "exclude_owner": true,
+        "name": "Clear Path",
+        "rule": {
+         "unprovoking": true
+        },
+        "reading": "Allies inside provoke no Opportunity Attacks."
+       }
+      ]
+     }
+    }
+   ],
    "modifier": null,
    "options": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "c98b1bd7fd535440295fae709246339811a7a08f9d8d6043e7d4a2a4c68529f2",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.verdant_growth.core_botanical_mastery#branching_answer_scripture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -1645,57 +1645,7 @@
     "concentration": false
    },
    "target": null,
-   "effects": [
-    {
-     "type": "resistance",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "necrotic",
-      "poison"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:78",
-     "origin": "model"
-    },
-    {
-     "type": "save",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "cha",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:78",
-     "origin": "model",
-     "on_fail": [],
-     "on_success": []
-    },
-    {
-     "type": "save",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "cha",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:78",
-     "origin": "model",
-     "on_fail": [],
-     "on_success": []
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1713,7 +1663,7 @@
     "extra_cp": 2
    },
    "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.disease.enlarged_quarantine_veil": {
    "text_sha256": "64567fff7583865643a50f1ff7a90ccde0f977897c4f21dbec3a13b8345a656b",

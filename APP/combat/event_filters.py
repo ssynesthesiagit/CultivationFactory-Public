@@ -12,6 +12,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   aspects         only techniques of these Aspects ("tianxia.aspect.sabers")
   scoped          true: only the kinds of technique the owner's Foundation names (its pool row's "scope")
   melee           true: not a ranged attack
+  opportunity     true: it is an opportunity attack
   types           damage types
   against         what the save was against (condition names, "forced_movement"); abilities: STR, DEX, ...
   walked_ft       the owner walked at least this far since its latest turn began
@@ -131,9 +132,10 @@ def _hits(engine: Any, actor: Any, subject: Any, of: list[str] | None) -> int:
     return count
 
 
-def _weapon_words(typed: dict[str, Any]) -> set[str]:
+def weapon_words(typed: dict[str, Any]) -> set[str]:
     weapon = typed.get("weapon") or {}
-    return {word.strip().lower() for word in [*str(weapon.get("properties") or "").split(","), *(weapon.get("damage_types") or ())]}
+    words = {word.strip().lower() for word in [*str(weapon.get("properties") or "").split(","), *(weapon.get("damage_types") or ())]}
+    return words | {"reach" for word in words if word.startswith("reach")}  # "Reach 10", "Reach 15"
 
 
 def _names(typed: dict[str, Any]) -> set[Any]:
@@ -187,8 +189,7 @@ def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
     if line.get("inside"):
         from . import zones
 
-        if not any(zone.owner_id == owner.entity_id and str(zone.trigger_profile.get("name") or "").lower() == line["inside"]
-                   and zones._inside(engine, owner, zone) for zone in zones.typed_zones(engine)):
+        if not any(zones._inside(engine, owner, zone) for zone in zones.owned(engine, owner, line["inside"])):
             return False
     return not (line.get("while") and not _holds_state(engine, owner, line["while"])
                 or line.get("own_turn") and engine.state.current_actor_id != owner.entity_id
@@ -213,9 +214,14 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         attack = WEAPON_ATTACKS & _source_attack_kinds(typed)
         wanted = scope(engine, owner)
         if line.get("weapon") and not attack or line.get("aspects") and typed.get("aspect") not in line["aspects"] \
-                or line.get("with") and not _weapon_words(typed) & set(line["with"]) \
+                or line.get("with") and not weapon_words(typed) & set(line["with"]) \
                 or line.get("of") and not _names(typed) & set(line["of"]) \
                 or line.get("scoped") and not (wanted.get("weapon") and attack or typed.get("aspect") in wanted["aspects"]):
+            return False
+    if line.get("opportunity"):
+        from .typed_reactions import current_opportunity_attacker
+
+        if current_opportunity_attacker(engine) != actor.entity_id:
             return False
     if line.get("melee") and event.get("ranged"):
         return False

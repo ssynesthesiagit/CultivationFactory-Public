@@ -1519,6 +1519,124 @@
     "concentration": false
    },
    "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "GUARDIAN_BASE_INTERPOSE": {
+   "text_sha256": "d5631cf574685acf5511f1f6a0979d02a4b5d87f39112b94c7b1d1b621ebf67e",
+   "effects": [
+    {
+     "type": "redirect_attack",
+     "move_ft": 10
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "An ally within range is targeted by an attack roll",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "range_ft": 10
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 10
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.guardian.steel_hide_challenge": {
+   "text_sha256": "cf38ab40ace6851a4bb7d24cbd1b79c80c277528f9bccfd8251bfce8086ee928",
+   "effects": [
+    {
+     "type": "critical_becomes_normal"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Challenged",
+     "applies_to": "attacker"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "A foe you Challenged scores a Critical Hit against you",
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "critical_hit",
+     "requires_mark": "Challenged"
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.talent.guardian.punishing_rebuke_1_turn_per_foe": {
+   "text_sha256": "1f2715974784de15de91f564a01564499f4e724b30f4aa1114c90a40e9cc7e85",
+   "effects": [
+    {
+     "type": "zone",
+     "shape_spec": {
+      "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+      "triggers": [],
+      "inside": []
+     }
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "free": false,
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy in your Patrol Zone attacks an ally",
+      "trigger_reading": {
+       "kind": "ally_attacked",
+       "crosses": "punishing rebuke"
+      }
+     },
+     "use_limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "opportunity_attack",
+       "move_ft": "speed"
+      }
+     ]
+    }
+   ]
   }
  }
 }

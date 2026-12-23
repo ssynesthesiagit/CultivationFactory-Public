@@ -3298,7 +3298,7 @@ class Gate2Engine:
                                                 source_definition_id, critical_threshold, qualified=critical_qualified)
             if critical and target.entity_id in self.typed_actor_ids:
                 from .typed_reactions import offer_critical_hit
-                offer_critical_hit(self, actor, target)
+                critical = offer_critical_hit(self, actor, target)
             from .damage_context import AttackDamage
             attack_context = AttackDamage(source_definition_id, actor.entity_id, target.entity_id,
                 attack_index, attack_roll.roll_id, natural, total, critical,
@@ -3468,6 +3468,8 @@ class Gate2Engine:
         # Typed substitutions see the packet after legacy rescues and reductions.
         pending = typed_reactions.on_damage_final(self, target, pending, damage_type,
             source_definition_id, source_actor_id, intent, reaction_depth=reaction_depth)
+        from .deferred_damage import store
+        pending = store(self, target, pending, source_definition_id, source_actor_id)
         temp_absorb = 0 if bypass_temp else min(target.temporary_hp, pending)
         target.temporary_hp -= temp_absorb
         hp_damage = pending - temp_absorb
@@ -3651,6 +3653,8 @@ class Gate2Engine:
         amount = healing_pending(self, target, amount, self.state.actors.get(source_actor_id), source_id, "hp")
         before = target.current_hp
         target.current_hp = min(target.maximum_hp, before + amount)
+        from .deferred_damage import reduce
+        reduce(self, target, before + amount - target.current_hp, source_id)
         if notify_healed and target.current_hp > before:
             from .typed_reactions import on_creature_event
             on_creature_event(self, target, "healed", by=self.state.actors.get(source_actor_id), source_id=source_id)

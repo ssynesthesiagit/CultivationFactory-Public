@@ -116,6 +116,7 @@
   "sovereign_iron_body": {"effect_kind": "benefit"},
   "silken_whip": {"effect_kind": "structural"},
   "no_opportunity_attacks": {},
+  "deferred_damage": {"pill_tone": "harmful"},
  "fray_mandate": {"pill_tone": "harmful"},
  "no_disengage": {"no_disengage": true},
   "no_cp_regain": {"no_cp_regain": true},

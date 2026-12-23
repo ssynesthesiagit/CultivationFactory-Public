@@ -2168,7 +2168,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.water.core_oceanic_arts#water_clone": {
    "effects": [],

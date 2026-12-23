@@ -60,7 +60,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use a Reach weapon"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -68,7 +68,29 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy enters the reach of your Reach weapon",
+      "trigger_reading": {
+       "kind": "enters_range",
+       "at_step": true,
+       "melee_reach": true
+      }
+     },
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "opportunity_attack",
+       "with": [
+        "reach"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

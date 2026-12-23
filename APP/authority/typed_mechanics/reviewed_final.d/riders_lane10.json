@@ -4129,7 +4129,7 @@
     "extra_cp": 2,
     "effects": []
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "RIDERS_ONLY",
    "duration": {
     "kind": "instant",
     "amount": null,

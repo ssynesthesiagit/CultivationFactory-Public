@@ -1964,9 +1964,19 @@
    "text_sha256": "57d3b79b09cb212fa083ef809d1c9ac4fe80c92fef4ef683c0e33c25ba342f9b",
    "activation": {
     "economy": "no_action",
-    "trigger": null,
+    "trigger": "After you use Interpose or Take the Blow",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "own_ability",
+      "source_name": "Interpose"
+     },
+     {
+      "kind": "own_ability",
+      "source_name": "Take the Blow"
+     }
+    ]
    },
    "cost": [
     [
@@ -1988,10 +1998,48 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "melee weapon",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "weapon_damage": true
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         99,
+         4,
+         8
+        ]
+       ],
+       "inherit_damage_type": true
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:98",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "free": true
   },
   "tianxia.talent.harvesting_gathering.field_stewardship_expeditions#medicine_mountain_map": {
    "text_sha256": "101bfadeb643131f05bbc494c06887c71a823a11f780b022d52da52cd5afe022",

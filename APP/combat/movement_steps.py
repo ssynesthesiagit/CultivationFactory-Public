@@ -177,6 +177,8 @@ def answer_at_step(engine, mover, previous, nxt, intent) -> None:
             from .attack_reach import natural_reach_ft
 
             return natural_reach_ft(engine, watcher)
+        if row.get("melee_reach"):
+            return typed_reactions.physical_melee_reach(engine, watcher) or 5
         return int(row.get("range_ft") or 5)
 
     def entered(row: dict, watcher) -> bool:
@@ -185,6 +187,11 @@ def answer_at_step(engine, mover, previous, nxt, intent) -> None:
         return any(_feet(engine, previous, a.position) > radius_ft >= _feet(engine, nxt, a.position) for a in anchors)
 
     def reached(row: dict, watcher) -> bool:
+        if row.get("crosses"):
+            from . import zones
+
+            return any(zones._inside(engine, mover, zone, previous) or zones._inside(engine, mover, zone, nxt)
+                       for zone in zones.owned(engine, watcher, row["crosses"]))
         radius_ft, need = radius(row, watcher), int(row.get("min_move_ft") or 0)
         if need <= 0:
             return False

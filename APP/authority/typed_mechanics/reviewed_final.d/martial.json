@@ -3686,16 +3686,19 @@
    "text_sha256": "82880a5fb99af1055ca0e05799e7d77c16816c7d527eaaaebe3e89bcbfeb3a92",
    "effects": [
     {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:41"
+     "type": "critical_becomes_normal"
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When the triggering attack hits and is a Critical Hit"
+    "trigger": "When the triggering attack hits and is a Critical Hit",
+    "requires_shield": true,
+    "trigger_reading": {
+     "kind": "critical_hit"
+    }
    },
    "cost": [],
    "duration": {
@@ -3703,7 +3706,9 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true,
+   "use_limit": "once_per_long_rest"
   },
   "tianxia.talent.shield.projected_shield_face_returning_shield_disc#projected_shield_face": {
    "text_sha256": "592e3a6a0e44e58c90bbdbcd9ec783c670072639185918db4c344a5d5ea47b7f",
@@ -4785,7 +4790,7 @@
     "effects": []
    },
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "RIDERS_ONLY",
    "activation": {
     "economy": "passive",
     "trigger": "When you Raise the Quarantine Veil in Outbreak Mode",

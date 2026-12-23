@@ -2,53 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.force.ground_answering_palm_cascading_collision_impact#cascading_collision": {
-   "effects": [
-    {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "condition": "prone",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:77"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:77"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:77",
-     "origin": "parser",
-     "deferred": true
-    },
-    {
-     "type": "damage",
-     "applies_to": "target",
-     "dice": {
-      "count": 3,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "damage_types": [
-      "bludgeoning"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:77",
-     "origin": "model",
-     "deferred": true
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -89,7 +43,7 @@
    },
    "target": null,
    "text_sha256": "45202ae9d8341001db023ee8c7b03d9e14121ef16b7c22f5b44081ffb231c0ab",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.force.compression_field_pressure_pin_force_wall#compression_field": {
    "effects": [

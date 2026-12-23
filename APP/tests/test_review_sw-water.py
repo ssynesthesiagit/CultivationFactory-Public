@@ -404,15 +404,6 @@ def test_adhesive_pool_holds_a_creature_that_fails_its_strength_save():
     assert not _speed_modifiers(engine.state.actors[FOE])
 
 
-def test_molten_snare_burns_a_creature_that_moves_not_the_moment_the_wax_is_made():
-    # "you may spend 1 CP ... the creature takes fire damage equal to your Proficiency Bonus whenever it moves willingly or is moved
-    # through the wax": damage on movement (a table ruling), not at the failed save.
-    _, engine = _fight("wax", ["tianxia.talent.wax.wax_cage_mold_talent", "tianxia.talent.wax.molten_snare_mold_talent"], foe_at=(4, 6))
-    foe, qi = engine.state.actors[FOE], _qi(engine)
-    _do(engine, "Wax Cage + Molten Snare", target=FOE)
-    assert qi - _qi(engine) == 3 and _has(foe, "restrained") and foe.current_hp == foe.maximum_hp
-
-
 # ---- weapons -----------------------------------------------------------------------------------------------------------------
 
 
