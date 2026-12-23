@@ -34,6 +34,10 @@ POWERS = [
 
 SCORE_RISES = [{"id": f"{key}:{plus}", "name": f"{path_keys.ABILITY_NAMES[key]} +{plus}"} for plus in (2, 1) for key in ABILITIES]
 
+# Arts of one of these kinds take turns: one Darkness art per Darkness, one Exertion on a blow, one Meld on a creature.
+KINDS = re.compile(r"^#+ (?:.*\W)?(Darkness|Meld|Dreamscape|Fragrance|Ashfall|Conflagration|Response|Counter|Manhandle|Blitz|Snipe|Exertion|Motion)"
+                   r"(?: Talents\b.*|\)\*.*|[^\w)][^)\n]*\)\*.*)?$", re.M)
+
 # What an art is for: the first kind whose effects it has.
 PURPOSES = (
     ("Heal", {"healing", "stabilize", "soul_return", "heal_to_half"}),
@@ -181,11 +185,14 @@ class Menus:
             self.backgrounds.append({**row, "line": f"{source['wealth_tier'].capitalize()}. {', '.join(source['skills']['fixed_skill_names'] + tools)}. "
                                      f"Teaches {' or '.join(dict.fromkeys(r['background_aspect_name'] for r in self.routes(row['id'])))}."})
         self.talents: dict[str, dict[str, Any]] = {}
+        printed = rule_json(TYPED_AUTHORITY.parent / "typed_mechanics/rules_text.json")
         for row in rules.catalog.list_talents()["records"]:
             if row["automatic_grant"] or row["background_only"]:
                 continue
             text = row.get("short_description") or row["full_description"]
+            kind = KINDS.search(printed[row["canonical_talent_id"]])
             self.talents[row["canonical_talent_id"]] = {
+                "kind": kind[1] if kind else "",
                 "record": row, "aspect": row["owning_canonical_aspect_id"], "open": row["access_category"] == "Open", "minimum": row.get("minimum_cl") or 1,
                 "option": {"id": row["canonical_talent_id"], "name": re.sub(r"\s*\*\([^)]*\)\*", "", row["display_name"]), "line": does_line(row["full_description"]), "group": row["owning_canonical_aspect_name"],
                            "does": purpose(row["canonical_talent_id"], text)},

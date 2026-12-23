@@ -265,8 +265,17 @@ function wireTabs() {
 let pictures = null, picturesReady = false;
 const loadPictures = () => pictures ||= import("./portrait.js").then(module => { module.initTokens(page); picturesReady = true; return module; });
 
+// The way out of a sheet that has a page of its own; inside the table or the Factory the frame around it has one.
+function goBack() {
+  if (opener) close();
+  else if (history.length > 1) history.back();
+  else location.href = "/";
+}
+
 async function main() {
   armTips();
+  $("back").hidden = self !== top;
+  $("back").addEventListener("click", goBack);
   if (params.get("pick") === "1" || !projectId) return (await import("./sheet-list.js?v=tablelook1")).showList(page,
     projectId || params.get("pick") === "1" ? "Choose a character to open their sheet in this window:" : "Open this sheet from the combat table, or choose a character:");
   try { sheet = await fetchJson(url("sheet")); }

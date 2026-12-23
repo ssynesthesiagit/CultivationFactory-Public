@@ -6938,7 +6938,7 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
         # A target may be one option of a "Choose one" ability (owner 2026-09-26): its built row's own
         # name ("Ability: Option") is always right, unlike ``mechanics[t]`` which has no such key.
         entry = {"id": key, "name": mechanic["name"], "when": modifier.get("when"), "optional": bool(modifier.get("optional") or modifier.get("_choice")),
-                 "precondition": modifier.get("precondition") or "", "targets": [built[t]["name"] for t in targets if not built[t].get("way_of")],
+                 "precondition": modifier.get("precondition") or "", "targets": list(dict.fromkeys(built[t]["name"] for t in targets if not built[t].get("way_of"))),
                  "not_automated_targets": [mechanics[t]["name"] for t in elsewhere], "applied": [], "variants": []}
         report.append(entry)
         if not modifier_adds_something(modifier) and not modifier.get("extra_cp") and not modifier.get("cost"):

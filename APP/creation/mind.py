@@ -76,7 +76,7 @@ ARTS = """Now the arts. At level {level} this person has without choosing:
 THE ARTS THEY CAN LEARN. A level in front says when an art can be learned first, "after" says what has to be learned before it.
 {arts}
 {more}
-Choose what makes this one person good at the way of fighting you gave them. First the arts that do the one thing the idea promises, by what their text says. Then a blow or a bolt that uses the main ability, something for the Bonus Action, something for the Reaction. Then what makes those better, then what gets them out of trouble. At most two that need Concentration. Pass over arts that answer something they never do, and arts for crafting or travel unless the idea is about that.
+Choose what makes this one person good at the way of fighting you gave them. First the arts that do the one thing the idea promises, by what their text says. Then a blow or a bolt that uses the main ability, something for the Bonus Action, something for the Reaction. Then what makes those better, then what gets them out of trouble. At most two that need Concentration. Arts marked with the same "takes turns" work one at a time: two of one mark are plenty. Pass over arts that answer something they never do, and arts for crafting or travel unless the idea is about that.
 Answer with these lines:
 PLAN | what they do in the first round and in a normal round after it, in two short sentences that name the arts for the Action, the Bonus Action and the Reaction
 {lines}"""
@@ -437,9 +437,10 @@ class Character:
         by_name = called({key: menus.names[key] for key in reach})
         printed: dict[str, list[str]] = {}
         for name, key in sorted(by_name.items(), key=lambda item: menus.talents[item[1]]["minimum"]):
-            printed.setdefault(menus.talents[key]["aspect"], []).append(f"- {name}:{' [' + waits[key].rstrip('.') + ']' if key in waits else ''} {told(self.rules, key)}")
+            kind = menus.talents[key]["kind"]
+            printed.setdefault(menus.talents[key]["aspect"], []).append(f"- {name}:{' [' + waits[key].rstrip('.') + ']' if key in waits else ''}{f' [{kind}, takes turns]' if kind else ''} {told(self.rules, key)}")
         learned: list[str] = []
-        count = min(free + 2, len(by_name), 26) if free else 0
+        count = min(free + 2, len(by_name), 42) if free else 0
         if count:
             lines.append(f"ARTS | the names of {count} different arts, with ; between them, in the order they are learned. The last two are spares")
             shape.append('"ARTS | " ' + ' "; " '.join(["art"] * count))
@@ -449,14 +450,17 @@ class Character:
         self.ask(ARTS.format(level=level, given=self.given(), more="\n".join(more), lines="\n".join(lines),
                              arts="\n".join(f"{short(menus.names[aspect])}\n" + "\n".join(rows) for aspect, rows in printed.items())),
                  ' "\\n" '.join(shape) + (f"\nart ::= {one_of(by_name)}" if count else ""), take, {}, 900,
-                 presence_penalty=1.5, repeat_last_n=250)  # looks back over this answer only, so that no art is named again and again
+                 presence_penalty=1.5, repeat_last_n=400)  # looks back over this answer only, so that no art is named again and again
         used: set[str] = set()
         for cl, said in zip(rises, gains):
             if said in insights and said not in used:
                 used.add(said)
                 self.put("arts", {f"rise:{cl}": [insights[said]["id"]], f"rise_ability:{cl}": [f"{self.order[0]}:1"]})
         self.score()
-        self.grant([*self.second, *(by_name[name] for name in learned), *self.later], ["arts"])
+        chosen = list(dict.fromkeys(by_name[name] for name in learned))
+        kinds = [menus.talents[key]["kind"] for key in chosen]
+        spare = [key for at, key in enumerate(chosen) if kinds[at] and kinds[:at].count(kinds[at]) >= 2]
+        self.grant([*self.second, *(key for key in chosen if key not in spare), *self.later, *spare], ["arts"])
 
     def person(self) -> None:
         """What they carry, what they learned, and who they are to those who meet them."""
