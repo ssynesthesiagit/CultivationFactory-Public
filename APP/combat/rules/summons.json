@@ -1,6 +1,7 @@
 {
  "schema": "TianxiaFoundry.SummonRules.v1",
  "sources": {
+  "tianxia.path.spirit_awakening.feature.soul_splitting": {"creature": "soul_fragment", "arrives": "action", "count": 1, "command": "free", "command_range_ft": 300, "range_ft": 30, "choose_visible_space": true},
   "tianxia.talent.chains.chain_clone": {
    "creature": "chain_clone",
    "choose_visible_space": true,
@@ -435,6 +436,26 @@
      "while": "thousand_puppets"
     }
    ]
+  },
+  "tianxia.tradition.spirit.mudang.feature.grand_mudang_procession": {
+   "creature": "grand_spirit_procession",
+   "choose_visible_space": true,
+   "arrives": "action",
+   "count": 1,
+   "command": "bonus_action",
+   "command_range_ft": 1000,
+   "concentration": false,
+   "range_ft": 30
+  },
+  "tianxia.tradition.spirit.soul_warden_necromancer.feature.lord_of_the_dead": {
+   "creature": "warden_wraith",
+   "choose_visible_space": true,
+   "arrives": "action",
+   "count": 1,
+   "command": "bonus_action",
+   "command_range_ft": 1000,
+   "concentration": false,
+   "range_ft": 30
   }
  },
  "control_limits": {
@@ -535,6 +556,7 @@
   }
  },
  "creatures": {
+  "soul_fragment": {"name": "Soul Fragment", "ac": "dc", "hp": "5*pb", "speed": 0, "fly_speed_ft": 40, "hover": true, "worth": "key+pb", "immune_damage": ["POISON"], "resist_damage": ["PSYCHIC"], "immune_mundane_attacks": true},
   "chain_clone": {
    "name": "Chain Clone",
    "ac": "14+pb",
@@ -1899,6 +1921,90 @@
     "DEX"
    ],
    "creature_type": "Construct"
+  },
+  "grand_spirit_procession": {
+   "name": "Grand Spirit Procession",
+   "size": "large",
+   "size_category": "huge",
+   "hp": "10*pb",
+   "speed": 40,
+   "fly_speed_ft": 40,
+   "ac": "dc",
+   "saves_from_owner": true,
+   "hover": true,
+   "resist_damage": [
+    "PSYCHIC",
+    "NECROTIC",
+    "RADIANT"
+   ],
+   "immune_damage": [
+    "POISON"
+   ],
+   "immune_conditions": [
+    "poisoned",
+    "diseased",
+    "prone",
+    "grappled",
+    "restrained"
+   ],
+   "attacks": [
+    {
+     "name": "Spirit Strike",
+     "attack_bonus": "atk",
+     "dice": "4d10",
+     "bonus": "key",
+     "damage_type": "PSYCHIC",
+     "damage_types": [
+      "PSYCHIC",
+      "NECROTIC",
+      "RADIANT",
+      "THUNDER",
+      "FORCE"
+     ],
+     "reach_ft": 15
+    }
+   ]
+  },
+  "warden_wraith": {
+   "name": "Warden-Wraith",
+   "size": "large",
+   "size_category": "large",
+   "hp": "12*pb",
+   "speed": 0,
+   "fly_speed_ft": 50,
+   "ac": "dc",
+   "saves_from_owner": true,
+   "hover": true,
+   "resist_damage": [
+    "PSYCHIC",
+    "NECROTIC",
+    "RADIANT"
+   ],
+   "immune_damage": [
+    "POISON"
+   ],
+   "immune_conditions": [
+    "poisoned",
+    "diseased",
+    "prone",
+    "grappled",
+    "restrained"
+   ],
+   "attacks": [
+    {
+     "name": "Warden's Scythe",
+     "attack_bonus": "atk",
+     "dice": "4d10",
+     "bonus": "key",
+     "damage_type": "NECROTIC",
+     "damage_types": [
+      "NECROTIC",
+      "PSYCHIC",
+      "RADIANT"
+     ],
+     "reach_ft": 10
+    }
+   ]
   }
  },
  "companion_dice_by_cl": {

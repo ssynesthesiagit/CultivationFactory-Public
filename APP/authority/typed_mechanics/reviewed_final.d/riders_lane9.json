@@ -816,7 +816,6 @@
      "condition": "none",
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:120",
      "origin": "model_v2",
      "follows_owner": true,
      "triggers": [
@@ -865,8 +864,21 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:120",
      "origin": "model"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "duration": "one_minute"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "force"
+     ],
+     "duration": "one_minute"
     }
    ],
    "activation": {
@@ -900,7 +912,8 @@
     "concentration": false
    },
    "target": null,
-   "name": "Sovereign of the World-Diagram *(Domain Architect Apex — Grounded Array Eye)*"
+   "name": "Sovereign of the World-Diagram *(Domain Architect Apex — Grounded Array Eye)*",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#sovereign_pulse": {
    "text_sha256": "fc6f3ad668ad2936abb73850345f15e63b02169953fab0de461d3fbcb9af9773",
@@ -8694,6 +8707,41 @@
      "type": "state",
      "name": "incarnation_of_the_patient_mountain",
      "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing",
+      "thunder",
+      "force"
+     ],
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "prone"
+     ],
      "duration": {
       "kind": "minutes",
       "amount": 1

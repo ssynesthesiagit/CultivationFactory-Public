@@ -2,7 +2,8 @@
 import pytest
 
 from combat.gate2_engine import Gate2Engine
-from tests.foundation_fight import script
+from tests.foundation_fight import Fight, script
+from tests.h1_support import last
 from tests.generic_reactions_support import foe_bundle
 from tests.test_powers_puppets import _buttons, _use
 from tests.test_summons import FOE, OWNER, ROOT, _sheet, _turn_of, compile_character
@@ -57,3 +58,21 @@ def test_a_form_makes_a_teleport_free_and_longer():
     steps = {row["display_name"]: row for row in bundle["action_catalog"] if row["display_name"].startswith("Ashen Step")}
     assert {name: (bool(row["costs"]), row["parameters"]["typed"]["effects"][0]["distance_ft"]) for name, row in steps.items()} == {
         "Ashen Step": (True, 30), "Ashen Step (no cost)": (False, 60)}
+
+
+@pytest.mark.parametrize("form, form_name, armor, resisted", [
+    (T + "axes.mountain_felling_axe_body_sovereign_incarnation", "Mountain-Felling Axe Body", 0, "slashing"),
+    (T + "iron_fist.sovereign_iron_body_zenith_sovereign_iron_body_incarnation", "Sovereign Iron-Body Zenith", 3, "force"),
+    (T + "spear.spear_sovereign_zenith_martial_mastery_apex", "Spear-Sovereign Zenith", 3, "slashing"),
+    (T + "water.ocean_sovereign_incarnation_tidal_architect_apex", "Ocean-Sovereign Incarnation", 3, "bludgeoning"),
+])
+def test_a_form_gives_its_printed_defences(form, form_name, armor, resisted):
+    fight = Fight([form], cl=17)
+
+    def struck():
+        hp = fight.me.current_hp
+        fight.foe_hits(20, resisted.upper())
+        return last(fight.e, "ATTACK_ROLLED").payload["target_ac"], hp - fight.me.current_hp
+    before, _ = struck()
+    fight.me_uses(form_name)
+    assert struck() == (before + armor, 10)

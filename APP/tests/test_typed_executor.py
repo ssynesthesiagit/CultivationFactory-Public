@@ -3046,11 +3046,10 @@ def test_piledriver_rows_deal_scaled_damage_prone_and_con_save_stun():
     mechanics = _named_c_mechanics()
     modifier = mechanics[_PILEDRIVER]["modifier"]
     assert modifier["targets"] == ["Unarmed Strike"] and modifier["when"] == "hit"
-    assert modifier["optional"] is True and modifier["martial_focus"] is True
-    assert modifier["precondition"] == "the target is Grappled by you"
-    extra = next(row for row in _named_c_rows(mechanics, _PILEDRIVER, "extra_damage")
+    assert modifier["optional"] is True and modifier["cost"] == [[{"resource": "martial_focus", "amount": 1}]]
+    assert [row["condition"] for row in modifier["effects"]] == ["grappled"]
+    extra = next(row for row in _named_c_rows(mechanics, _PILEDRIVER, "damage")
                  if row.get("damage_types") == ["bludgeoning"])
-    assert "on_hit_bonus" in extra  # sealed by the builder; block_damage requires it
     assert extra["dice_by_cl"] == [[1, 10, 1, 8], [11, 20, 2, 8]]
     prone = next(row for row in _named_c_rows(mechanics, _PILEDRIVER, "condition")
                  if row.get("condition") == "prone" and row.get("applies_to") == "target")

@@ -127,6 +127,18 @@ def compile_passives(info: dict[str, Any]) -> None:
                     action.parameters["typed"] = {**typed, "weapon": {**typed["weapon"], "damage_types": kinds}}
 
 
+def drain_reduction(engine, actor, resource_id, drained):
+    """How much of a hostile drain of this resource the creature keeps, once a round."""
+    from .effect_eligibility import once_gate
+
+    for row in _rows(engine, actor, "drain_reduction"):
+        key = f"once_per_round:drain.{row['feature_id']}"
+        if row["resource_id"] == resource_id and not once_gate(engine, actor, key, "round"):
+            once_gate(engine, actor, key, "round", spend=True)
+            return min(drained, row["times_pb"] * row["pb"])
+    return 0
+
+
 def paid_hit(ctx, target, kind):
     if kind != "unarmed":
         return

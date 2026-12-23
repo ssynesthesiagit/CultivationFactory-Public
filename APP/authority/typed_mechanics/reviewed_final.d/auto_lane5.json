@@ -176,13 +176,40 @@
   },
   "TAL_BERSERKER_JUGGERNAUT": {
    "text_sha256": "db364bdb775e9bc413017bf2f3bb810e39155037608917b92311a722072bb311",
-   "effects": [],
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "adrenaline",
+     "name": "Adrenaline",
+     "second_while": "war_god_incarnation"
+    },
+    {
+     "type": "state",
+     "name": "adrenaline",
+     "applies_to": "self",
+     "duration": "until_start_of_next_turn"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": -2,
+     "duration": "until_start_of_next_turn"
+    },
+    {
+     "type": "condition",
+     "condition": "body_adrenaline_juggernaut",
+     "applies_to": "self",
+     "duration": "until_start_of_next_turn"
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "button": true,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {

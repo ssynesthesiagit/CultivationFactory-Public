@@ -151,8 +151,8 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "1 CP or 1 Stamina if delivered as Body Refining melee saber expression"
+      "resource": "cp",
+      "amount": 1
      }
     ]
    ],
@@ -2438,8 +2438,19 @@
     {
      "type": "state",
      "name": "sovereign_of_ten_thousand_empty_sleeves",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:108"
+     "duration": "one_minute"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": "one_minute"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 20,
+     "duration": "one_minute"
     }
    ],
    "options": null,
@@ -2467,7 +2478,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "73277a0f2df1baa435507b714686de62052fcc2b1f3a375f41eb4a8df72cea11"
+   "text_sha256": "73277a0f2df1baa435507b714686de62052fcc2b1f3a375f41eb4a8df72cea11",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.scoundrel.reliances_reversals#steal_voice": {
    "effects": [],

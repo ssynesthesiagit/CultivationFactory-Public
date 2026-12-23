@@ -196,6 +196,39 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "prone"
+     ],
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "activation": {

@@ -3611,7 +3611,8 @@
    },
    "target": {
     "requires_mark": "Shadow Mark"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.shadow.core_shadow_arts#shadowless_reversal": {
    "text_sha256": "367078c6ae339d6e2714d12592ba7ef8c2b689b1b169919e3847d8276e9bae69",
@@ -5678,7 +5679,53 @@
   },
   "tianxia.talent.music.core_concertos_heart_sound_palace#soul_stirring_refrain": {
    "text_sha256": "4c84fe914f325f1ff8c6a8ce32e46bc873a9c2bf9fe00967c32329872c3b34ba",
-   "effects": [],
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": "pb",
+     "range_ft": 60,
+     "exclude_self": true,
+     "effects": [
+      {
+       "type": "target_reaction",
+       "applies_to": "target",
+       "options": [
+        {
+         "label": "Attack with Advantage",
+         "when": "weapon_target",
+         "effects": [
+          {
+           "type": "next_d20_mode",
+           "mode": "ADVANTAGE",
+           "kinds": [
+            "attack"
+           ],
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn"
+          },
+          {
+           "type": "granted_weapon_attack"
+          }
+         ]
+        },
+        {
+         "label": "Move half Speed",
+         "when": "can_move",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": "half_speed",
+           "choose_subject_destination": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -5696,8 +5743,7 @@
     [
      {
       "resource": "cp",
-      "amount": 4,
-      "amount_formula": null
+      "amount": 4
      }
     ]
    ],
@@ -5708,7 +5754,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.harmonic_meridian_opening_war_song#war_song": {
    "text_sha256": "eed12ca0c1cbc5f584216b311a906d7dceb7bcedb067c729ff0521660f1402a7",
@@ -5901,29 +5947,46 @@
    "text_sha256": "e396ca26f806b988065c87c638d3d5a45b230bc13d4e4f11f009e7485273d596",
    "effects": [
     {
-     "type": "menu",
-     "id": "poison_virulent_presence",
-     "count": 1,
-     "name": "Virulent Presence",
-     "label": "Failed Save: choose one",
-     "options": [
-      "4d8 damage",
-      "Poisoned",
-      "No Reactions",
-      "Healing halved"
-     ],
-     "default": [
-      "4d8 damage"
-     ],
-     "cast_only": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:116"
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "watcher": "any_creature",
+     "by": "enemy",
+     "within_ft": 20,
+     "while": "venom_sovereign",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "applies_to": "target",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "poison",
+          "acid"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "While Venom-Sovereign Incarnation is active, when an enemy starts its turn within 20 feet of you",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
@@ -5940,7 +6003,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#dawn_step": {
    "text_sha256": "89bba3075ec9bf06aff437bd57ee04b7cc20fa8a1e0405a35aa595a1a6d3e93d",
@@ -6128,6 +6191,16 @@
      "type": "state",
      "name": "radiance_sovereign_form",
      "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 60,
+     "hover": true,
      "duration": {
       "kind": "minutes",
       "amount": 1

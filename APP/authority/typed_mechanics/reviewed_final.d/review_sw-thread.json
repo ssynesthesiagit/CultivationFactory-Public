@@ -866,8 +866,14 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "Expend Martial Focus or spend 1 CP."
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 1
      }
     ]
    ],
@@ -878,7 +884,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "267caa1697781b8d669f7b69328a9df40a3084f7b2915bd87ca5bab9f58718d6"
+   "text_sha256": "267caa1697781b8d669f7b69328a9df40a3084f7b2915bd87ca5bab9f58718d6",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.silk_step_bonus_action_0_cp_mundane_1_cp_qi": {
    "effects": [
@@ -1285,8 +1292,14 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "Expend Martial Focus or spend 1 CP."
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 1
      }
     ]
    ],
@@ -1297,7 +1310,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "055f6a755745a61f34b00c0ccd31ed636a56cf33e1621df459610627322e2844"
+   "text_sha256": "055f6a755745a61f34b00c0ccd31ed636a56cf33e1621df459610627322e2844",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#webbed_mirror_defense": {
    "effects": [

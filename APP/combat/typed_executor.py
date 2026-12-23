@@ -1964,17 +1964,18 @@ def _half_save_damage(ctx: Context, effects: list[dict[str, Any]], *, success_ef
             _deal(delivery, ctx.target, amount, damage_type, divisor=2)
 
 
-def _without_save_damage(effects: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _without_save_damage(effects: list[dict[str, Any]], kinds: list[str] | None = None) -> list[dict[str, Any]]:
     """A copy of a save branch with its damage rows removed (a save_damage_scale "none"
     outcome): non-damage consequences keep their rows and order, nested branch lists included."""
     kept = []
     for row in effects or []:
-        if not isinstance(row, dict) or row.get("type") in ("damage", "extra_damage"):
+        if not isinstance(row, dict) or (row.get("type") in ("damage", "extra_damage") and (
+                not kinds or set(str(kind).lower() for kind in row.get("damage_types") or []) & set(kinds))):
             continue
         copied = dict(row)
         for key, value in row.items():
             if isinstance(value, list) and value and all(isinstance(item, dict) and "type" in item for item in value):
-                copied[key] = _without_save_damage(value)
+                copied[key] = _without_save_damage(value, kinds)
         kept.append(copied)
     return kept
 
@@ -2379,7 +2380,10 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState])
         # branch's other consequences run as printed for the settled outcome.
         scale = typed_reactions.pop_save_damage_scale(ctx.engine, subject.entity_id, ctx.source)
         subject_halves = halves  # per subject: one subject's scale never lifts another's half damage
-        if scale:
+        if scale and scale.get("damage_types"):  # only those damage types are spared; the rest halves or lands as printed
+            fail_effects = _without_save_damage(fail_effects, scale["damage_types"])
+            success_effects = _without_save_damage(success_effects, scale["damage_types"])
+        elif scale:
             mode = scale["on_failure"] if failed else scale["on_success"]
             if mode == "half":
                 inner = replace(inner, damage_divisor=2)
@@ -3447,7 +3451,7 @@ def block_condition(ctx: Context, effect: dict[str, Any]) -> None:
             # (opportunity_permitted_against reads data["against"]); global wordings leave
             # the key off so they bar every mover. Same reading as block_reaction_denied.
             data["against"] = ctx.actor.entity_id
-        if condition_immune(ctx.engine, subject, name):
+        if condition_immune(ctx.engine, subject, name, int(ctx.numbers.get("cl") or 0) or None):
             continue
         # condition_gained (owner 2026-09-26): offered before the condition actually lands, so a
         # resist/end reaction can prevent it outright rather than merely reacting after the fact.
@@ -3526,9 +3530,18 @@ def expire_marks(engine: Any) -> None:
                 over = turns > placed
             else:
                 over = turns > placed + 1 or (turns == placed + 1 and current != condition.source_actor_id)
-            if over:
+            if over and not (marker is not None and _mark_held(engine, marker, holder, condition.condition_id)):
                 engine._remove_condition_instance(holder, condition.instance_id, "system:typed.mark_expiry",
                                                   expected=condition, expiring=True)
+
+
+def _mark_held(engine: Any, marker: Any, holder: Any, condition_id: str) -> bool:
+    """Whether an area of the marker's that keeps this mark ("holds_marks", Domain Manifestation) covers the holder."""
+    from .zones import _inside, typed_zones
+
+    return any(zone.owner_id == marker.entity_id and _inside(engine, holder, zone) and any(
+        condition_id == mark_condition_id(name, marker.entity_id) for name in zone.trigger_profile.get("holds_marks") or ())
+        for zone in typed_zones(engine))
 
 
 def mark_capacity(ctx: Context, name: str) -> int | None:
@@ -3591,6 +3604,10 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
             expires = ("CONCENTRATION_END" if counted and ctx.expires_on() == "CONCENTRATION_END" else counted) or "UNTIL_REMOVED"
     if effect.get("bar"):
         data = {**(data or {}), "bar": effect["bar"]}  # what the marked creature may not do freely (combat/relations.py)
+    # What the mark does to its bearer for as long as it stays: a condition rule row and a Speed change.
+    held = {key: effect[key] for key in ("rule", "speed_delta") if effect.get(key)}
+    if held:
+        data = {**(data or {}), **held}
     cap = mark_capacity(ctx, name)
     moving_source = str(effect.get("move_from") or "")
     moving = None
@@ -3622,6 +3639,10 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
         answers = (choose_replacement(ctx, effect, subject, expires, data), stacked(ctx, effect, subject, expires, data))
         if any(answer is True for answer in answers):
             applied(subject)
+            continue
+        if expires != "UNTIL_REMOVED" and moving is None and any(
+                c.condition_id == condition_id and c.expires_on == "UNTIL_REMOVED" for c in subject.conditions.values()):
+            applied(subject)  # a re-mark never shortens a standing one (a Soul Vessel imprint outlasts a later Mind Spike)
             continue
         ctx.engine._remove_condition(subject, condition_id, ctx.source)
         for other_id in family_ids - {condition_id}:
@@ -5418,6 +5439,8 @@ def block_gain_resource(ctx: Context, effect: dict[str, Any]) -> None:
     for subject in _default_subject(ctx, effect, harmful=False):
         if resource_id in subject.resources:
             before = int(subject.resources[resource_id])
+            if effect.get("refill"):  # "refill it to N": only what is missing
+                amount = max(0, amount - before)
             ctx.engine._gain_resource(subject, resource_id, amount, ctx.source)
             if int(subject.resources[resource_id]) > before:
                 from .pressure import schedule_expiry
@@ -5434,6 +5457,10 @@ def block_spend_resource(ctx: Context, effect: dict[str, Any]) -> None:
     amount = _resource_amount(ctx, effect)
     for subject in _default_subject(ctx, effect, harmful=False):
         spend = min(amount, subject.resources.get(resource_id, 0))
+        if spend and subject.team_id != ctx.actor.team_id:
+            from .path_numbers import drain_reduction
+
+            spend -= drain_reduction(ctx.engine, subject, resource_id, spend)
         if spend:
             ctx.engine._spend_resource(subject, resource_id, spend, ctx.source)
 
@@ -5919,7 +5946,7 @@ def block_on_success(ctx: Context, effect: dict[str, Any]) -> None:
     nothing when the reaction fires; the reaction's own plug-in runs ``effects`` once it has succeeded."""
 
 
-def condition_immune(engine: Any, actor: ActorState, name: str) -> bool:
+def condition_immune(engine: Any, actor: ActorState, name: str, source_cl: int | None = None) -> bool:
     """A creature immune to the condition, through a standing or temporary benefit (a Corpse Servant is never Frightened;
     combat/summons.py; a reviewed "Immunity to Poisoned" modifier; a path's condition immunity rider)."""
     from . import typed_reactions
@@ -5927,7 +5954,8 @@ def condition_immune(engine: Any, actor: ActorState, name: str) -> bool:
 
     if any(name in row.get("condition_immunities", ()) for row in condition_rules(actor)) or any(
             m.target_field == "condition_immunity" and str(m.value).lower() == name.lower() for m in actor.modifiers.values()) or any(
-            name in row.get("conditions", ()) for row in typed_reactions._rows(engine, actor.entity_id, "condition_immunity")):
+            name in row.get("conditions", ()) and (not row.get("below_cl") or (source_cl is not None and source_cl < row["below_cl"]))
+            for row in typed_reactions._rows(engine, actor.entity_id, "condition_immunity")):
         return True
     return bool(immune(engine, actor, name))
 
@@ -7797,6 +7825,7 @@ def if_target_state(ctx: Any, eff: dict[str, Any]) -> None:
     wanted = {f"condition:typed.{name}" for name in eff.get("conditions") or []}
     wanted |= {mark_condition_id(name, ctx.actor.entity_id) for name in eff.get("marks") or []}
     bloodied = bool(eff.get("bloodied")) and target.current_hp * 2 <= target.maximum_hp
+    bloodied = bloodied or bool(eff.get("immune_to")) and condition_immune(ctx.engine, target, str(eff["immune_to"]))
     in_zone = bool(eff.get("in_my_zone")) and in_own_zone(ctx.engine, ctx.actor, target)
     from .event_filters import _in_state
 
@@ -7984,6 +8013,8 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
     condition_id = PREFIX + slug(name)
     payload = state_payload(ctx, eff)
     for subject in state_subject(ctx, eff):
+        for other in eff.get("ends") or ():  # modes of which only one holds
+            remove_conditions(engine, subject, None, actor.entity_id, PREFIX + slug(other))
         # Replace the state whichever of the ability's options started it: a choose-one has one action per option.
         remove_conditions(engine, subject, None, actor.entity_id, condition_id)
         engine._apply_condition(subject, condition_id, ctx.source, actor.entity_id,
@@ -7992,8 +8023,12 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
                                       **({'rule': {'effect_kind': kind}} if kind is not None else {}),
                                       "ends_if_incapacitated": bool(eff.get("ends_if_incapacitated")),
                                       **({"ends_if_unconscious": True} if eff.get("ends_if_unconscious") else {}),
+                                      **({"lends_origin": dict(eff["lends_origin"])} if eff.get("lends_origin") else {}),
                                       "range_for": dict(eff.get("range_for") or {}),
                                       **({"payload": payload} if payload else {}),
+                                      # What the state itself grants: a condition rule (save_against), a larger
+                                      # damage_soak die, immunity to being moved by lower CL.
+                                      **{key: eff[key] for key in ("rule", "soak_die", "anchored") if eff.get(key)},
                                       "numbers": {"pb": int(ctx.numbers.get("pb") or 0), "cl": int(ctx.numbers.get("cl") or 1)}})
 
 

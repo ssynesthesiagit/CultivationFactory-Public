@@ -861,10 +861,32 @@
      "type": "condition",
      "condition": "calamity_sovereign_incarnation",
      "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:113",
      "origin": "reviewed"
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 60,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing",
+      "force",
+      "thunder"
+     ],
+     "duration": "one_minute"
     }
-   ]
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "INK_BASE_PRESS_MARK": {
    "text_sha256": "ec655fe9e5266b1626fc4f6786be9118d6e736fc01c847864329003b19529b96",

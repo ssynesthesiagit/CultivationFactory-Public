@@ -1097,14 +1097,45 @@ def jumps(engine, actor, walking, *, grant_ft=None, destinations=None, supported
 FLIGHT_CONDITION = "condition:typed.general_flight"
 
 
+def return_to_body(engine: Any, actor: Any, spot: dict[str, int]) -> None:
+    """Put a returning projection on its body's square, or the nearest free one."""
+    origin = type(actor.position)(**spot)
+    taken = engine._occupied_volumes_except(actor.entity_id)
+    footprint = engine._footprint(actor)
+    for ring in range(8):
+        for dx in range(-ring, ring + 1):
+            for dy in range(-ring, ring + 1):
+                x, y = origin.x + dx, origin.y + dy
+                if max(abs(dx), abs(dy)) != ring or x < 0 or y < 0:
+                    continue
+                cell = origin.model_copy(update={"x": x, "y": y})
+                if engine.grid.volume_legal(cell, footprint=footprint, occupied_cells=taken):
+                    actor.position = cell
+                    return
+
+
 def grant_flight(ctx: Any, row: dict[str, Any]) -> None:
-    """Explicit fixed self-flight, evented and bounded by the owning ability."""
+    """Explicit self-flight, evented and bounded by the owning ability.
+
+    ``speed_ft`` is feet or "walk" (Fly Speed equal to live walking Speed).
+    ``state`` puts the flight on that ability state, so whatever ends the state
+    ends the flight. ``body_stays`` means only a projection travels: ending it
+    puts the holder back where the flight began."""
     from .condition_requirements import remove_instance
-    from .typed_executor import effect_expiry
+    from .typed_executor import CONDITION_PREFIX, effect_expiry
 
     speed = row.get("speed_ft")
-    if type(speed) is not int or speed <= 0 or row.get("applies_to") != "self":
+    if speed == "walk":
+        from .movement_speeds import land_speed_grant
+
+        grant = land_speed_grant(ctx.engine, ctx.actor)
+    elif type(speed) is int and speed > 0:
+        grant = {"fly_speed_ft": speed}
+    else:
+        grant = None
+    if grant is None or row.get("applies_to") != "self":
         raise ValueError("A fixed flight grant requires positive integer feet and a self recipient")
+    condition = f"{CONDITION_PREFIX}state.{row['state']}" if row.get("state") else FLIGHT_CONDITION
     duration = row.get("duration") or {}
     if (not isinstance(duration, dict) or duration.get("kind") not in {"rounds", "minutes", "hours", "days"}
             or type(duration.get("amount")) is not int or duration["amount"] <= 0):
@@ -1112,17 +1143,20 @@ def grant_flight(ctx: Any, row: dict[str, Any]) -> None:
     expires = effect_expiry(ctx, row, ctx.actor, condition=True)
     if not expires:
         raise ValueError("A fixed flight grant requires a finite ability duration")
+    if row.get("body_stays"):
+        grant["returns_to"] = ctx.actor.position.model_dump(mode="json")
     # A second copy of this source refreshes it; another active flight source
     # remains independent and may outlast this one.
     previous = [instance for instance, held in ctx.actor.conditions.items()
-                if held.condition_id == FLIGHT_CONDITION and held.source_actor_id == ctx.actor.entity_id
+                if held.condition_id == condition and held.source_actor_id == ctx.actor.entity_id
                 and held.source_definition_id == ctx.source]
     # Install before retiring the old instance: condition-removal events settle
     # native falling immediately, so a refresh must never open a flight gap.
-    ctx.engine._apply_condition(ctx.actor, FLIGHT_CONDITION, ctx.source, ctx.actor.entity_id,
+    ctx.engine._apply_condition(ctx.actor, condition, ctx.source, ctx.actor.entity_id,
                                expires_on=expires,
-                               data={"fly_speed_ft": speed, "flight_hover": int(bool(row.get("hover"))),
-                                     "label": f"Fly Speed {speed} feet" + ("; Hover" if row.get("hover") else "")})
+                               data={**grant, "flight_hover": int(bool(row.get("hover"))),
+                                     "label": (f"{row['label']}: " if row.get("label") else "")
+                                              + f"Fly Speed {grant['fly_speed_ft']} feet" + ("; Hover" if row.get("hover") else "")})
     for instance in previous:
         remove_instance(ctx.engine, ctx.actor, instance, ctx.source)
 

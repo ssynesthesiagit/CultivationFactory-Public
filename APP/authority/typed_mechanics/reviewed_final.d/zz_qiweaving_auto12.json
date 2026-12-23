@@ -453,7 +453,8 @@
      }
     ]
    },
-   "text_sha256": "c9a631b325d82259df4193674c1d3cb9b8e493adb201c2a770699b51d6d2333f"
+   "text_sha256": "c9a631b325d82259df4193674c1d3cb9b8e493adb201c2a770699b51d6d2333f",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.qiweaving.false_completion_1_cp_on_successful_counter": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -608,7 +609,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "f46c9f8b374d550ad60b5296df618c571471555a0e8e12b9f0096077cd728eb6",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

@@ -29,13 +29,20 @@
       ],
       "choose_one": true,
       "unless_proficient": true,
-      "pick_sources": ["tianxia.path.body_refining.feature.indomitable_body"],
+      "pick_sources": [
+        "tianxia.path.body_refining.feature.indomitable_body"
+      ],
       "optional": true,
       "resource": "stamina",
       "cost": 1,
       "bonus": "pb",
       "reaction": false,
-      "covers": ["No action is required."]
+      "covers": [
+        "No action is required."
+      ],
+      "complete_with": [
+        "tianxia.path.body_refining.feature.immortal_body"
+      ]
     },
     "tianxia.path.body_refining.feature.meridian_reinforcement": {
       "block": "defense",

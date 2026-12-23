@@ -529,7 +529,6 @@
      },
      "distance_ft": 0,
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:90",
      "flat": 0,
      "formula": "none",
      "on": "Spear Thrust",
@@ -539,7 +538,6 @@
     },
     {
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:90",
      "label": "Spear-Sovereign Incarnation",
      "name": "spear_sovereign_incarnation",
      "origin": "reviewed",
@@ -555,12 +553,32 @@
      ],
      "distance_ft": 0,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:90",
      "flat": 0,
      "formula": "none",
      "on": "",
      "origin": "model_v2",
      "type": "resistance"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": "one_minute"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 25,
+     "duration": "one_minute"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "slashing"
+     ],
+     "duration": "one_minute"
     }
    ],
    "modifier": {
@@ -614,7 +632,8 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "name": "Spear-Sovereign Zenith *(Martial Mastery Apex — Grounded Dragon-Spear)*"
+   "name": "Spear-Sovereign Zenith *(Martial Mastery Apex — Grounded Dragon-Spear)*",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.spear.core_piercing_supremacy#dragon_coil_spear_soul": {
    "text_sha256": "018cb6b4abc229cd16f1975393fa7fa0c2487de4b346827590059d4a28bb7f12",

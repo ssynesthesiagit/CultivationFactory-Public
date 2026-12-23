@@ -1548,7 +1548,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.path.qi_cultivation.feature.domain_armament": {
    "text_sha256": "02416589a9969cfac35b42949bf4eaa6d80b9dec772b02ee569e2c8cecfe420c",
@@ -1582,7 +1583,31 @@
     "kind": "any_creature"
    },
    "options": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "repeat_save",
+     "applies_to": "target",
+     "conditions": [
+      "poisoned",
+      "diseased",
+      "blinded",
+      "deafened",
+      "paralyzed",
+      "stunned",
+      "restrained",
+      "slowed",
+      "reaction_denied",
+      "weakened"
+     ],
+     "count": "1",
+     "advantage": true,
+     "suppress": [
+      "poisoned",
+      "slowed",
+      "reaction_denied"
+     ]
+    }
+   ],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1590,15 +1615,14 @@
     "trigger": null
    },
    "range": {
-    "feet": 5,
-    "kind": "touch"
+    "kind": "feet",
+    "feet": 5
    },
    "cost": [
     [
      {
-      "amount": 1,
-      "amount_formula": null,
-      "resource": "qi"
+      "resource": "qi",
+      "amount": 1
      }
     ]
    ],
@@ -1607,7 +1631,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.ninpo_adept.feature.shadow_step": {
    "text_sha256": "0f03facd1b2ae607143f1e2d15e4620b24e2effb8200eca71ddf1ed81c02d008",
@@ -2022,12 +2046,75 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+     ],
+     "plus_ft": 30
+    },
+    {
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#move",
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "plus_ft": 10
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Remote Technique Origin",
+     "state": "domain_armament",
+     "economy": "no_action",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "remote_technique_origin",
+       "applies_to": "self",
+       "duration": "turn",
+       "lends_origin": {
+        "type": "origin_choice",
+        "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.path.qi_cultivation.feature.golden_core_efficiency": {
    "text_sha256": "38c86539f4b340b41fd7f50e9d124320d5fd4bf9c2349989ba68c26390115a6d",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "least": 2,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "flat": 1,
+       "formula": "none"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -2040,7 +2127,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

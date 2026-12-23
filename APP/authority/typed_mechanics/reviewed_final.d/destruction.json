@@ -201,39 +201,7 @@
   },
   "tianxia.talent.destruction.blast_types#staggering_break": {
    "text_sha256": "4077424636974245791099a80038eaccb4995141a8219b4d3ef993fb4324c445",
-   "effects": [
-    {
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:54",
-       "flat": 0,
-       "formula": "none",
-       "on": "its next Concentration saving throw",
-       "origin": "model_v2",
-       "roll_target": {
-        "kind": "concentration",
-        "next": true,
-        "preview": {
-         "group": "its next concentration saving throw",
-         "kind": "save"
-        }
-       },
-       "type": "disadvantage"
-      }
-     ],
-     "on_success": [],
-     "origin": "model_v2",
-     "type": "save"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -247,7 +215,53 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "modifier": {
+    "targets": [
+     "Destructive Blast",
+     "Heaven-Piercing Ray",
+     "Leaping Ruin",
+     "Calamity Pearl",
+     "Calamity Form",
+     "Ruin-Crossing Step",
+     "Ruin-Binding Tether",
+     "Wandering Calamity",
+     "Calamity Curtain"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_success": [],
+      "on_fail": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "duration": "until_start_of_next_turn",
+        "on": "its next Concentration saving throw",
+        "roll_target": {
+         "kind": "concentration",
+         "next": true,
+         "preview": {
+          "kind": "save",
+          "group": "its next concentration saving throw"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "damage_type": "thunder",
+    "damage_die_steps": {
+     "8": "6"
+    }
+   }
   },
   "tianxia.talent.destruction.blast_types#scouring_break": {
    "text_sha256": "6a6c320bcb2931cdf4944fc98597db0d50eebe71b6ed720e28f5c6d51debf965",
@@ -407,61 +421,14 @@
   "tianxia.talent.destruction.blast_type_refinements#ruinous_interruption": {
    "text_sha256": "03748ab7eeebf9fa8bc1868c8c67165fc8b893ed699e7587d23628274285952d",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Staggering Break"
-    ],
-    "scope": "named",
-    "when": "failed_save",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "reaction_denied",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:78"
-     },
-     {
-      "roll_target": {
-       "kind": "concentration",
-       "next": true,
-       "preview": {
-        "kind": "save",
-        "group": "the concentration saving throw caused by the blast's damage"
-       }
-      },
-      "type": "disadvantage",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "the Concentration saving throw caused by the blast's damage",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:78"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Staggering Break",
+    "modifies": null,
     "requirement": "Staggering Break, Foundation Realm",
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -469,7 +436,67 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.destruction.blast_types#staggering_break"
+     ],
+     "set": {
+      "modifier": {
+       "targets": [
+        "Destructive Blast",
+        "Heaven-Piercing Ray",
+        "Leaping Ruin",
+        "Calamity Pearl",
+        "Calamity Form",
+        "Ruin-Crossing Step",
+        "Ruin-Binding Tether",
+        "Wandering Calamity",
+        "Calamity Curtain"
+       ],
+       "scope": "named",
+       "when": "hit",
+       "optional": true,
+       "limit": "none",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_success": [],
+         "on_fail": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "on": "its next Concentration saving throw",
+           "roll_target": {
+            "kind": "concentration",
+            "next": true,
+            "preview": {
+             "kind": "save",
+             "group": "its next concentration saving throw"
+            }
+           }
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        }
+       ],
+       "damage_type": "thunder",
+       "damage_die_steps": {
+        "8": "6"
+       }
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.destruction.blast_type_refinements#breaching_proof": {
    "text_sha256": "be88c416605e821f28e12caeb86d944827b7a00094e29c76b64736d61eb92dac",

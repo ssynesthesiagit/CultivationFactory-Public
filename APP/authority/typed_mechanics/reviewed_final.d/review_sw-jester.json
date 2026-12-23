@@ -1351,6 +1351,15 @@
        "economy": "bonus_action"
       }
      ]
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "damage_types": [
+      "necrotic",
+      "poison"
+     ],
+     "duration": "concentration"
     }
    ],
    "options": null,

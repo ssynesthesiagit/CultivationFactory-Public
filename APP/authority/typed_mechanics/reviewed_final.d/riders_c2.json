@@ -2745,41 +2745,7 @@
     "text_sha256": "953c62bf631ff995b9d04411fd26353881e30203a34f86ebb64d5bf387753268"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "header_economy": false,
-   "cost": [],
-   "use_limit": null,
-   "range": null,
-   "area": null,
-   "target": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "effects": [],
-   "text_sha256": "953c62bf631ff995b9d04411fd26353881e30203a34f86ebb64d5bf387753268",
-   "automation_coverage": "RIDERS_ONLY"
-  },
-  "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#heel_tactics": {
-   "schema": "TianxiaFoundry.TypedMechanic.v1",
-   "mechanic_id": "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#heel_tactics",
-   "kind": "talent",
-   "name": "Heel Tactics",
-   "aspect_id": "tianxia.aspect.wrestling",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
-    "line": 45,
-    "end_line": 45,
-    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63",
-    "text_sha256": "6b779ab46e9835fb3db9d69cc64e061449f33da84cb15477191e96b782c2ce7f"
-   },
-   "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "model_v2"
@@ -2797,6 +2763,91 @@
    },
    "effects": [
     {
+     "type": "response_use",
+     "group": "slam",
+     "name": "Slam",
+     "per": "turn"
+    },
+    {
+     "type": "ongoing",
+     "condition": "hammerlock",
+     "applies_to": "target",
+     "rule": {
+      "escape_checks": "DISADVANTAGE"
+     },
+     "turn_start_effects": [],
+     "duration": "instant",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    }
+   ],
+   "text_sha256": "953c62bf631ff995b9d04411fd26353881e30203a34f86ebb64d5bf387753268",
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Establish the Hold",
+     "economy": "bonus_action",
+     "target": {
+      "any_side": true,
+      "requires_condition": "grappled",
+      "hold": "new"
+     }
+    },
+    {
+     "label": "Work the Hold",
+     "economy": "no_action",
+     "target": {
+      "any_side": true,
+      "requires_condition": "grappled",
+      "hold": "kept"
+     }
+    }
+   ]
+  },
+  "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#heel_tactics": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#heel_tactics",
+   "kind": "talent",
+   "name": "Heel Tactics",
+   "aspect_id": "tianxia.aspect.wrestling",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
+    "line": 45,
+    "end_line": 45,
+    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63",
+    "text_sha256": "6b779ab46e9835fb3db9d69cc64e061449f33da84cb15477191e96b782c2ce7f"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "slam",
+     "name": "Slam",
+     "per": "turn"
+    },
+    {
      "type": "save",
      "ability": "dex",
      "dc": "technique_save_dc",
@@ -2806,8 +2857,7 @@
        "type": "condition",
        "condition": "blinded",
        "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:45"
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
      ],
      "on_success": []
@@ -2815,7 +2865,27 @@
    ],
    "modifier": null,
    "text_sha256": "6b779ab46e9835fb3db9d69cc64e061449f33da84cb15477191e96b782c2ce7f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Establish the Hold",
+     "economy": "bonus_action",
+     "target": {
+      "any_side": true,
+      "requires_condition": "grappled",
+      "hold": "new"
+     }
+    },
+    {
+     "label": "Work the Hold",
+     "economy": "no_action",
+     "target": {
+      "any_side": true,
+      "requires_condition": "grappled",
+      "hold": "kept"
+     }
+    }
+   ]
   },
   "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#joint_locking_scripture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2831,7 +2901,7 @@
     "text_sha256": "e9c12635e01c29887c64d427414418bd822633fbad0b912c267a01db09a8ba1b"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "model_v2"
@@ -2848,6 +2918,12 @@
     "concentration": false
    },
    "effects": [
+    {
+     "type": "response_use",
+     "group": "slam",
+     "name": "Slam",
+     "per": "turn"
+    },
     {
      "type": "save",
      "ability": "con",
@@ -2875,7 +2951,19 @@
         {
          "id": "weapon",
          "label": "Disadvantage on weapon attack rolls",
-         "effects": []
+         "effects": [
+          {
+           "type": "ongoing",
+           "condition": "joint_locked_weapon",
+           "applies_to": "target",
+           "rule": {
+            "attacks_have": "DISADVANTAGE"
+           },
+           "turn_start_effects": [],
+           "duration": "instant",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
         },
         {
          "id": "saves",
@@ -2893,8 +2981,7 @@
            },
            "turn_start_effects": [],
            "duration": "instant",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:68"
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
           }
          ]
         }
@@ -2906,15 +2993,34 @@
        "type": "condition",
        "condition": "reaction_denied",
        "applies_to": "target",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:68"
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ]
     }
    ],
    "text_sha256": "e9c12635e01c29887c64d427414418bd822633fbad0b912c267a01db09a8ba1b",
    "prerequisite": "CL 5+",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Establish the Hold",
+     "economy": "bonus_action",
+     "target": {
+      "any_side": true,
+      "requires_condition": "grappled",
+      "hold": "new"
+     }
+    },
+    {
+     "label": "Work the Hold",
+     "economy": "no_action",
+     "target": {
+      "any_side": true,
+      "requires_condition": "grappled",
+      "hold": "kept"
+     }
+    }
+   ]
   },
   "tianxia.talent.wrestling.core_clinch_supremacy#meridian_crushing_clinch": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2930,7 +3036,7 @@
     "text_sha256": "55e55f4ea6c2c0a2b3363505d3d8dd71a7d6b39521ae3d29d8fa235a8f025e2b"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "model_v2"
@@ -2947,6 +3053,12 @@
     "concentration": false
    },
    "effects": [
+    {
+     "type": "response_use",
+     "group": "slam",
+     "name": "Slam",
+     "per": "turn"
+    },
     {
      "type": "save",
      "ability": "con",
@@ -2974,7 +3086,19 @@
         {
          "id": "bonus",
          "label": "It cannot take Bonus Actions",
-         "effects": []
+         "effects": [
+          {
+           "type": "ongoing",
+           "condition": "meridian_crushed_bonus",
+           "applies_to": "target",
+           "rule": {
+            "no_bonus_actions": true
+           },
+           "turn_start_effects": [],
+           "duration": "instant",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
         },
         {
          "id": "attacks",
@@ -2989,8 +3113,7 @@
            },
            "turn_start_effects": [],
            "duration": "instant",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:85"
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
           }
          ]
         },
@@ -3011,8 +3134,20 @@
            },
            "turn_start_effects": [],
            "duration": "instant",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:85"
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "id": "limb",
+         "label": "One movement limb disabled: Speed halved",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "halved": true,
+           "duration": "instant",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
           }
          ]
         }
@@ -3023,7 +3158,27 @@
    ],
    "text_sha256": "55e55f4ea6c2c0a2b3363505d3d8dd71a7d6b39521ae3d29d8fa235a8f025e2b",
    "prerequisite": "Joint-Locking Scripture, CL 10+",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Establish the Hold",
+     "economy": "bonus_action",
+     "target": {
+      "any_side": true,
+      "requires_condition": "grappled",
+      "hold": "new"
+     }
+    },
+    {
+     "label": "Work the Hold",
+     "economy": "no_action",
+     "target": {
+      "any_side": true,
+      "requires_condition": "grappled",
+      "hold": "kept"
+     }
+    }
+   ]
   },
   "TAL_WRESTLING_IRON_CLINCH": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3160,7 +3315,7 @@
     "text_sha256": "b864cee2e5906782f99fce8a8ec8c104f1b8cfd1ba7f7ce1c7e264c215c75246"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "model_v2"
@@ -3176,9 +3331,64 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "slam",
+     "name": "Slam",
+     "per": "turn"
+    },
+    {
+     "type": "if_condition",
+     "condition": "choked",
+     "effects": [
+      {
+       "type": "ongoing",
+       "condition": "choking",
+       "applies_to": "target",
+       "rule": {
+        "exhaustion_level": 1
+       },
+       "turn_start_effects": [],
+       "duration": "instant",
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    },
+    {
+     "type": "ongoing",
+     "condition": "choked",
+     "applies_to": "target",
+     "rule": {
+      "silenced": true
+     },
+     "turn_start_effects": [],
+     "duration": "instant",
+     "expires_on": "END_OF_SOURCE_NEXT_TURN"
+    }
+   ],
    "text_sha256": "b864cee2e5906782f99fce8a8ec8c104f1b8cfd1ba7f7ce1c7e264c215c75246",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Establish the Hold",
+     "economy": "bonus_action",
+     "target": {
+      "any_side": true,
+      "requires_condition": "grappled",
+      "hold": "new"
+     }
+    },
+    {
+     "label": "Work the Hold",
+     "economy": "no_action",
+     "target": {
+      "any_side": true,
+      "requires_condition": "grappled",
+      "hold": "kept"
+     }
+    }
+   ]
   },
   "tianxia.talent.verdant_growth.core_botanical_mastery#canopy_of_ten_thousand_leaves": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3532,12 +3742,12 @@
    },
    "activation": {
     "economy": "no_action",
-    "trigger": "At the start of your turn",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger_reading": {
-     "kind": "own_turn_start"
-    }
+    "trigger_reading": null,
+    "button": true,
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -3554,7 +3764,8 @@
     {
      "type": "response_use",
      "group": "adrenaline",
-     "name": "Adrenaline"
+     "name": "Adrenaline",
+     "second_while": "war_god_incarnation"
     },
     {
      "type": "state",
@@ -3901,10 +4112,13 @@
     "text_sha256": "6c171b81d9747ae1e1fce260a3f9a51fdd8e527fe3f0fbd913897ac3c85b9cb5"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "Dropping a meaningful enemy (CR ≥ ½ CL, or any real combatant) to 0 HP",
+    "economy": "bonus_action",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "button": true,
+    "trigger_reading": null,
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -3919,22 +4133,20 @@
    },
    "effects": [
     {
-     "type": "on_event",
-     "event": "any_drop_to_zero",
+     "type": "if_state",
+     "names": [
+      "savage_ready"
+     ],
      "effects": [
       {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "formula": "cl",
-       "duration": "until_start_of_next_turn"
+       "type": "martial_focus_regain",
+       "applies_to": "self"
       }
-     ],
-     "by": "self",
-     "on": "enemy"
+     ]
     }
    ],
    "text_sha256": "6c171b81d9747ae1e1fce260a3f9a51fdd8e527fe3f0fbd913897ac3c85b9cb5",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.berserker.great_destroyer_ruin": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

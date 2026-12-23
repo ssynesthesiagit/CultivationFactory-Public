@@ -1379,6 +1379,17 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "damage_types": [
+      "cold"
+     ],
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",

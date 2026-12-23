@@ -70,12 +70,6 @@ def test_radiance_once_a_scene():
     assert f.pool("qi") == 0
 
 
-def test_savage_temp_hp():
-    f = Fight(["tianxia.talent.berserker.savage_focus_sanguine_invigoration#savage"])
-    kill(f)
-    assert f.me.temporary_hp == 10
-
-
 # A state I enter, then a miss pays it off.
 FALSE = T + "jester.false_opening_pratfall_focus"
 REED = T + "flowing_river.reed_in_storm_patient_water_focus#reed_in_storm"

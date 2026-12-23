@@ -375,6 +375,15 @@
      "applies_to": "self",
      "duration": "one_minute",
      "label": "Verdant Incarnation (1 minute): a free Living Claim on your body at the start of each turn; you count as a Living Medium."
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "poisoned",
+      "prone"
+     ],
+     "duration": "one_minute"
     }
    ],
    "modifier": null,
@@ -1579,8 +1588,7 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:98"
+     "duration": "one_minute"
     },
     {
      "type": "state",
@@ -1597,8 +1605,7 @@
        "keep_economy": true
       }
      ],
-     "label": "Void-Sovereign Incarnation: Void Needle strikes two creatures; one Empty Step a turn costs nothing",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:98"
+     "label": "Void-Sovereign Incarnation: Void Needle strikes two creatures; one Empty Step a turn costs nothing"
     },
     {
      "type": "condition",
@@ -1609,8 +1616,23 @@
       "void_sovereign_flight": 1,
       "label": "Void-Sovereign Incarnation: fly at your walking Speed and hover for 1 minute",
       "void_sovereign_outcomes": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:98"
+     }
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "duration": "one_minute"
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": "walk",
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "modifier": {

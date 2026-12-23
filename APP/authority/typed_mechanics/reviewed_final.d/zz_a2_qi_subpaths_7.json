@@ -3,7 +3,29 @@
  "mechanics": {
   "tianxia.subpath.qi.hearthfire_cultivator.feature.kindled_hearth": {
    "text_sha256": "04922b35adf5fd51c1a2901a3465d1ee217b01a802be547e3b8998d02ff2a311",
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "inside": [
+      {
+       "id": "kindled_hearth",
+       "who": "ally",
+       "name": "Kindled Hearth",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -12,24 +34,27 @@
     "trigger": null
    },
    "range": {
-    "feet": 30,
-    "kind": "feet"
+    "kind": "feet",
+    "feet": 30
    },
    "cost": [
     [
      {
-      "amount": 1,
-      "amount_formula": null,
-      "resource": "qi"
+      "resource": "qi",
+      "amount": 1
      }
     ]
    ],
    "duration": {
-    "amount": 8,
-    "concentration": false,
-    "kind": "hours"
+    "kind": "hours",
+    "amount": 8
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15,
+    "centered_on_self": false
+   }
   },
   "tianxia.subpath.qi.hearthfire_cultivator.feature.homefire_recovery": {
    "text_sha256": "61795244aa81d34b624ed4be8ca672a14e51ef1be858dada3135ffde35265391",
@@ -58,7 +83,64 @@
   },
   "tianxia.subpath.qi.hearthfire_cultivator.feature.carry_the_hearth": {
    "text_sha256": "2089a829dbc30ba9548e34cc04941723c02bb3605f2950a1c4e6adac42d0c14b",
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "inside": [],
+     "triggers": [
+      {
+       "who": "ally",
+       "on": [
+        "start"
+       ],
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      },
+      {
+       "who": "hostile",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "damage_types": [
+            "fire",
+            "radiant"
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
@@ -69,18 +151,25 @@
    "cost": [
     [
      {
-      "amount": 4,
-      "amount_formula": null,
-      "resource": "qi"
+      "resource": "qi",
+      "amount": 4
      }
     ]
    ],
    "duration": {
-    "amount": 1,
-    "concentration": false,
-    "kind": "minutes"
+    "kind": "minutes",
+    "amount": 1
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "self"
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "centered_on_self": true,
+    "follows_owner": true
+   }
   },
   "tianxia.subpath.qi.paper_cultivator.feature.paper_heaven": {
    "text_sha256": "8c8e4f560483ebf5ce8b31ad714f64fbce6daa243a5a67317c3da54cd2fe7594",

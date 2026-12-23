@@ -617,3 +617,11 @@ APP/tests/test_powers_arrays.py	array patterns, Hooked Character and Shield Tali
 APP/tests/test_powers_insights.py	Aspect Insights act on their printed event with the printed number and stay quiet otherwise	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d
 APP/tests/test_powers_aspect_insights.py	Aspect Insights act on their printed event, upgrade the ability they name and stop at the printed limit	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d
 APP/tests/test_powers_path_insights.py	path and general Insights act on their printed event with the printed number and limit	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_berserker_poison.py	Berserker, Pressure Point, Poison and Disease abilities do their printed effect in a fight, at the printed price and no more often than printed	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_drunken_karma.py	Drunken Style, Destruction, Beauty, Music, Karma and Stars abilities do their printed effect in a fight	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_wax_sand.py	Wax, Sand and Death abilities do their printed effect in a fight and grow at the printed levels	APP/combat/zones.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_subpaths.py	subpath abilities do their printed effect in a fight, for the printed price	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_spirit_saves.py	Spirit traditions and Foundation features do their printed effect in a fight, for the printed price	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_path_body.py	Body Refining features do their printed effect in a fight, for the printed price	APP/combat/life_state.py; APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_path_qi.py	Qi Cultivation features do their printed effect in a fight, for the printed price	APP/combat/zones.py; APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_path_spirit.py	Spirit Awakening features do their printed effect in a fight, for the printed price	APP/combat/effect_endings.py; APP/combat/flight.py; APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d

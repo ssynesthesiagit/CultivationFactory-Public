@@ -201,7 +201,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "2e0768e46df38420afe0c12281688d827ac9bd44f8454a7ad7c17a704b7a726e"
+   "text_sha256": "2e0768e46df38420afe0c12281688d827ac9bd44f8454a7ad7c17a704b7a726e",
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

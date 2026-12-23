@@ -145,6 +145,32 @@ def settings(actor):
             any(c.data.get("fall_lands_upright") for c in actor.conditions.values()))
 
 
+def soft_fall(ctx, row):
+    """A slow, harmless fall for the falling target, and for up to ``count`` creatures in all: each further faller is the
+    user's choice and pays ``each`` (resource, amount) of its own."""
+    from .needle import ask, checkpoint_id
+    from .typed_executor import effect_expiry
+
+    engine, user = ctx.engine, ctx.actor
+    chosen, each = [ctx.target], row["each"]
+    others = {a.entity_id: a.display_name for a in engine.state.actors.values()
+              if a is not ctx.target and a.team_id == user.team_id and required(engine, a) and not settings(a)[1]
+              and plan_distance(engine, a) >= 10 and engine._distance_actor_to_actor(user, a) <= row["range_ft"]}
+    most = min(len(others), ctx.formula(row["count"]) - 1, user.resources[each["resource_id"]] // each["amount"])
+    if most > 0:
+        picked = ask(engine, ctx.intent, checkpoint_id(engine, "soft_fall", user.entity_id), user, "choice:needle.soft_fall",
+                     list(others), labels=others, maximum=most, allow_decline=True, name=ctx.action.display_name,
+                     prompt=f"{ctx.action.display_name}: choose who else to catch, for {each['amount']} {each['name']} each.")
+        for key in picked:
+            engine._spend_resource(user, each["resource_id"], each["amount"], ctx.source)
+            chosen.append(engine.state.actors[key])
+    for faller in chosen:
+        engine._apply_condition(faller, "condition:typed.soft_fall", ctx.source, user.entity_id,
+                                expires_on=effect_expiry(ctx, row, faller, condition=True),
+                                data={"label": ctx.action.display_name, "fall_speed_ft": row["feet_per_round"],
+                                      "fall_damage_immune": True, "fall_lands_upright": True})
+
+
 def remaining_packet(engine, target, amount, damage_type, source, intent):
     """Record the landing outcome of the final falling-damage packet; the amount is unchanged."""
     context = getattr(engine, "_fall_packet", None)
@@ -203,6 +229,10 @@ def settle(engine, cause="system:combat.effect", intent=None):
         for actor in actors:
             if not required(engine, actor):
                 continue
+            if plan_distance(engine, actor) >= 10 and not settings(actor)[1]:
+                from .typed_reactions import on_creature_event
+
+                on_creature_event(engine, actor, "starts_falling")
             with falling_scope(engine, actor):
                 _fall(engine, actor, cause, intent)
     finally:

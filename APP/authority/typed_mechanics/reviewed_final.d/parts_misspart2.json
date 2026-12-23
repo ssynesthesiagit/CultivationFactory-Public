@@ -1230,14 +1230,22 @@
     "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "own_kill",
+     "where": {
+      "aspects": [
+       "tianxia.aspect.destruction"
+      ]
+     }
+    }
    },
    "cost": [
     [
      {
       "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
+      "amount": 1
      }
     ]
    ],
@@ -1253,10 +1261,30 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": 1,
+     "range_from_user": false,
+     "within_ft_of_first": 10,
+     "sight": false,
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": "2d8"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:107",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "free": true
   },
   "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#collapsing_aftermath": {
    "text_sha256": "f40196f563627af399920e18faae9c301f7be6540791ebd981b693718a23f68b",
@@ -1342,7 +1370,9 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [],
    "range": {
@@ -1358,9 +1388,59 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:105",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DRUNKEN_STYLE_REELING_STEP"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "mark",
+          "mark": "Off-Rhythm",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       },
+       {
+        "type": "creature_passage",
+        "applies_to": "self",
+        "duration": "until_end_of_current_turn"
+       },
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 10,
+        "distance_by_cl": [
+         [
+          1,
+          4,
+          10
+         ],
+         [
+          5,
+          20,
+          20
+         ]
+        ],
+        "label": "Reeling Step",
+        "no_oa_from_target": true
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades#thousand_mistake_parade": {
    "text_sha256": "5e28dbfc4911ee4d7b98c65c3cb51ce12d91ff555b8182f679f61ae77c079582",
@@ -1368,7 +1448,9 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [],
    "range": {
@@ -1383,27 +1465,72 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "effects": [
+      {
+       "type": "if_marked",
+       "mark": "Off-Rhythm",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "range_from_user": false,
+         "within_ft_of_first": 60,
+         "in_my_zone": true,
+         "requires_perception": true,
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "mark",
+             "mark": "Off-Rhythm",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_start_of_your_next_turn"
+             }
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "attack",
+              "next": true
+             },
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:106",
    "origin": "reviewed"
   },
   "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#laughing_at_certain_death": {
    "text_sha256": "4a298e1b181b8d645ca99bb9c8907a8f79ee2d5244dbf5bdc18c897c648b94cb",
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": null
    },
-   "cost": [
-    [
-     {
-      "resource": "martial_focus",
-      "amount": 1
-     }
-    ]
-   ],
+   "cost": [],
    "range": {
     "kind": "self",
     "feet": 0
@@ -1417,7 +1544,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:138",
    "origin": "reviewed"
   },
@@ -1450,10 +1577,13 @@
   "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#the_world_swings_wide": {
    "text_sha256": "fa28bb24bb20dde390bc11292ac51e3bd3c9767fd8a6a6ae77a8602662dedf8e",
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": null,
+    "button": true
    },
    "cost": [],
    "range": {
@@ -1461,15 +1591,32 @@
     "feet": 0
    },
    "area": null,
-   "use_limit": null,
+   "use_limit": "once_per_turn",
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": 1,
+     "requires_mark": "Off-Rhythm",
+     "in_my_zone": true,
+     "range_from_user": false,
+     "sight": false,
+     "effects": [
+      {
+       "type": "directed_forced_movement",
+       "applies_to": "target",
+       "distance_ft": 15
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:140",
    "origin": "reviewed"
   },
@@ -4432,20 +4579,14 @@
   "tianxia.talent.stars.comets_anchors_seven_star_steps#star_soul_guidance": {
    "text_sha256": "aa584cea18cff460b7ddd33cfb614a9fa07f7484a03d39f027aceeafa2ecc694",
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": null
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 3,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "range": {
     "kind": "feet",
     "feet": 30
@@ -4459,7 +4600,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:80",
    "origin": "reviewed",
    "modifier": null
@@ -4732,20 +4873,12 @@
   "tianxia.talent.wax.palace_raised_from_one_drip_effigy_of_the_absent_unmelting_scripture_sealed_archive#unmelting_scripture": {
    "text_sha256": "19130e16cce066ddc909bcad1d82a4683ba31e1aafee1d4f7502982a2d5ffd20",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "range": {
     "kind": "self",
     "feet": 0
@@ -4759,9 +4892,74 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:217",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "TAL_WAX_MOLD_WAX"
+     ],
+     "options": [
+      {
+       "label": "Set Shape + Unmelting Scripture",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "self",
+         "duration": "concentration",
+         "wall": {
+          "length_ft": 10,
+          "length_by_cl": [
+           [
+            1,
+            10
+           ],
+           [
+            5,
+            20
+           ],
+           [
+            10,
+            30
+           ],
+           [
+            15,
+            40
+           ]
+          ],
+          "thick_ft": 5,
+          "height_ft": 5,
+          "material": "wax",
+          "blocks_movement": true,
+          "see_through": false,
+          "object": {
+           "ac": "12+pb",
+           "hp": "10+3*cl",
+           "scope": "section",
+           "immune": [
+            "POISON",
+            "PSYCHIC",
+            "FIRE"
+           ],
+           "vulnerable": []
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.wax.palace_raised_from_one_drip_effigy_of_the_absent_unmelting_scripture_sealed_archive#sealed_archive": {
    "text_sha256": "cd3503f8a8980585ced0a4fe3182efc08d75807e2a98facb64bd7191205e1a6a",

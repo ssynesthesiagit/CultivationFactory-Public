@@ -1213,12 +1213,9 @@
     },
     {
      "type": "state",
-     "name": "venom",
+     "name": "venom_sovereign",
      "applies_to": "self",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     }
+     "duration": "one_minute"
     }
    ],
    "activation": {
@@ -1252,7 +1249,7 @@
      "of": [
       "POISON_BASE_DELIVER_THE_DOSE"
      ],
-     "while": "venom",
+     "while": "venom_sovereign",
      "strike": {
       "dice": [
        6,

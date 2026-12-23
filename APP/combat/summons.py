@@ -175,6 +175,10 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
         passives.append({"feature_id": f"summon.{group}.immunity", "name": f"{creature['name']} immunities", "block": "defense",
                          "kind": "immunity", "damage_types": immune, "amount": 0, "mundane_only": False, "attacks_only": False,
                          "martial_focus": False, "immune_below_cl": 0, "attack_kinds": [], "melee_only": False})
+    if creature.get("immune_mundane_attacks"):
+        passives.append({"feature_id": f"summon.{group}.mundane", "name": f"{creature['name']} ignores mundane attacks", "block": "defense",
+                         "kind": "immunity", "damage_types": ["BLUDGEONING", "PIERCING", "SLASHING"], "amount": 0, "mundane_only": True,
+                         "attacks_only": True, "martial_focus": False, "immune_below_cl": 0, "attack_kinds": [], "melee_only": False})
     resist = [str(kind).upper() for kind in creature.get("resist_damage") or []]
     if resist:
         # A creature block may print its resistances as nonmagical-only ("resist_mundane_only");

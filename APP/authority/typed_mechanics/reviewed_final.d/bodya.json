@@ -161,8 +161,31 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "saving throws against the Poisoned condition, disease, Exhaustion caused by physical exertion or environmental exposure, effects that obstruct breathing, and effects that directly disrupt your bodily meridians",
-     "duration": "special",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:84"
+     "duration": "special"
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "subject": "repeatable poisoned,diseased",
+     "limit": "once_per_round",
+     "costs": [
+      {
+       "resource_id": "resource:core.stamina",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "repeat_save",
+       "applies_to": "self",
+       "count": "1",
+       "conditions": [
+        "poisoned",
+        "diseased"
+       ]
+      }
+     ]
     }
    ],
    "modifier": {
@@ -218,7 +241,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "TAL_BERSERKER_HEAVEN_CRUSHING_EXERTION": {
    "text_sha256": "44c725d073b620a029c3d24b49aeed90be6d13ed52b9920d8e24a9e32bfecd0e",
@@ -228,7 +252,9 @@
      "count": 1,
      "on_hit": [
       {
-       "condition": "battered",
+       "type": "if_marked",
+       "mark": "Battered",
+       "at": "hit",
        "effects": [
         {
          "applies_to": "target",
@@ -239,12 +265,16 @@
           "count": 8,
           "sides": 10
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:136",
          "on_hit_bonus": null,
          "type": "extra_damage"
         }
-       ],
-       "type": "if_condition"
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Battered",
+       "applies_to": "target",
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
       }
      ],
      "on_miss": [],
@@ -272,7 +302,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

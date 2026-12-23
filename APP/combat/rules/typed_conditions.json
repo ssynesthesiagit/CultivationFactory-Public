@@ -3,6 +3,7 @@
  "mark_aliases": {"resonance_mark": "resonance", "resonance_marked": "resonance"},
  "mark_counts_as": {"resonance": ["soul_wick_mark", "pursuit_mark", "reflection_trace", "dream_spore_mark", "hourglass_mark"]},
  "conditions": {
+  "state.astral_projection": {"no_attacks": true, "no_opportunity_attacks": true},
   "terrain_immunity": {"pill_tone": "beneficial"},
   "held_object": {},
   "shield_equipped": {},

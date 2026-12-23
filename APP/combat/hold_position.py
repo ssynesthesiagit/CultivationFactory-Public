@@ -46,6 +46,18 @@ def moved_ft(engine: Any, actor: Any) -> int:
     return total
 
 
+def hold_on(engine: Any, actor: Any, target: Any) -> str | None:
+    """This creature's own Grapple on the target: "new" (it took hold during its current turn), "kept" (it began the turn
+    holding it and has neither moved nor acted yet: the start of its turn), "later" (any other moment); None: no hold."""
+    grip = next((c for c in target.conditions.values() if c.condition_id == GRAPPLED and c.source_actor_id == actor.entity_id), None)
+    if grip is None:
+        return None
+    began = next((e.sequence for e in reversed(engine.events) if e.event_type == "TURN_STARTED" and e.actor_id == actor.entity_id), 0)
+    if grip.applied_sequence > began:
+        return "new"
+    return "kept" if actor.action_available and actor.bonus_action_available and not moved_ft(engine, actor) else "later"
+
+
 def grappled_by(engine: Any, actor: Any) -> list[Any]:
     """The creatures this one is grappling now."""
     return sorted((other for other in engine.state.actors.values() if other.active and other.entity_id != actor.entity_id

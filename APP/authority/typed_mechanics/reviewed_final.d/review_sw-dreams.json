@@ -585,6 +585,16 @@
        "costless": true
       }
      ]
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 60,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -1205,8 +1215,40 @@
     {
      "type": "state",
      "name": "chaos_step_incarnation",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:124"
+     "duration": "one_minute"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 4,
+     "duration": "one_minute"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 30,
+     "duration": "one_minute"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing",
+      "psychic"
+     ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "prone",
+      "grappled",
+      "restrained"
+     ],
+     "duration": "one_minute"
     }
    ],
    "options": null,
@@ -1248,7 +1290,8 @@
    },
    "target": null,
    "min_cl": 15,
-   "name": "Sovereign Chaos-Step Grandmaster *(Martial Tempo Apex — Grounded)*"
+   "name": "Sovereign Chaos-Step Grandmaster *(Martial Tempo Apex — Grounded)*",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#unreliable_center_stance": {
    "text_sha256": "e852f59a5053ed5334944e1019a2941df65a0bdc6fe224cb890f90cf72d1d908",

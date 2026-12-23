@@ -406,8 +406,14 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "Expend Martial Focus or spend 1 CP."
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 1
      }
     ]
    ],
@@ -417,7 +423,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.sovereign_thread_arts#life_line_stitch": {
    "text_sha256": "37617b48f2975b1f1d41669848592ca85601da39c210e15353bbf0342d41ec94",

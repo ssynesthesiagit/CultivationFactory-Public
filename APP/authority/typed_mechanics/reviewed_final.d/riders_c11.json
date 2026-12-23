@@ -357,7 +357,8 @@
     "martial_focus": true,
     "effects": []
    },
-   "text_sha256": "a5b81f5d37641e399c0e4edd824b918b936964b4d3fc6ae2513d57a7e24759b1"
+   "text_sha256": "a5b81f5d37641e399c0e4edd824b918b936964b4d3fc6ae2513d57a7e24759b1",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_SOUND_HARMONIC_WEAKNESS": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1263,7 +1264,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "c10c352c6913988b08dce0c96c0e555071f8a26324b18b2a9d4f9e5c3b91a46a",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#qi_thread_scripture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1492,7 +1493,7 @@
     "effects": []
    },
    "text_sha256": "11cff565d8edf9bfe931aae6b6b0bc27fcc3124dcbb1466206a08c5aa756e21a",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.warleader.focusing_tactics_1_sr_per_ally": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1606,7 +1607,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you create Set Shape",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
@@ -1627,22 +1628,272 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Set Shape"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "cc0d7e5ca0e63535a71d98b55aafed9b7c99be75727494f985bc55ff8b140da5",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_WAX_MOLD_WAX"
+     ],
+     "set": {
+      "options": [
+       {
+        "area": {
+         "shape": "square",
+         "size_ft": 10,
+         "size_ft_by_cl": [
+          [
+           5,
+           9,
+           15
+          ],
+          [
+           10,
+           14,
+           20
+          ],
+          [
+           15,
+           99,
+           25
+          ]
+         ],
+         "source": "text",
+         "printed_recipient_seal": {
+          "inclusive": false,
+          "other_creatures": false,
+          "chosen": false,
+          "payload_scopes": {
+           "200193e1e2c66ed3f3324849b6c9b64b139ee2d3dd0cf844957a9d982f2cc46d": "hostile"
+          },
+          "cues": {
+           "enemy": true,
+           "allies": false,
+           "choice": false,
+           "in_area": false,
+           "self": false
+          }
+         }
+        },
+        "effects": [
+         {
+          "ability": "none",
+          "applies_to": "enemies_in_area",
+          "condition": "none",
+          "difficult": "hostile",
+          "distance_ft": 10,
+          "duration": "concentration",
+          "on": "",
+          "origin": "auto-wax",
+          "triggers": [
+           {
+            "effects": [
+             {
+              "type": "mark",
+              "applies_to": "target",
+              "mark": "Impressed",
+              "duration": {
+               "kind": "one_minute"
+              },
+              "origin": "reviewed"
+             }
+            ],
+            "on": [
+             "enter",
+             "start"
+            ],
+            "who": "hostile"
+           }
+          ],
+          "type": "zone"
+         }
+        ],
+        "label": "Soft Spread"
+       },
+       {
+        "label": "Set Shape",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "self",
+          "duration": "concentration",
+          "wall": {
+           "length_ft": 10,
+           "length_by_cl": [
+            [
+             1,
+             10
+            ],
+            [
+             5,
+             20
+            ],
+            [
+             10,
+             30
+            ],
+            [
+             15,
+             40
+            ]
+           ],
+           "thick_ft": 5,
+           "height_ft": 5,
+           "material": "wax",
+           "cover": true,
+           "move_cost": 2,
+           "object": {
+            "ac": "12+pb",
+            "hp": "10+5*cl",
+            "scope": "section",
+            "immune": [
+             "POISON",
+             "PSYCHIC"
+            ],
+            "vulnerable": [
+             "FIRE"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "TAL_WAX_MOLD_WAX"
+     ],
+     "from_cl": 5,
+     "set": {
+      "options": [
+       {
+        "area": {
+         "shape": "square",
+         "size_ft": 10,
+         "size_ft_by_cl": [
+          [
+           5,
+           9,
+           15
+          ],
+          [
+           10,
+           14,
+           20
+          ],
+          [
+           15,
+           99,
+           25
+          ]
+         ],
+         "source": "text",
+         "printed_recipient_seal": {
+          "inclusive": false,
+          "other_creatures": false,
+          "chosen": false,
+          "payload_scopes": {
+           "200193e1e2c66ed3f3324849b6c9b64b139ee2d3dd0cf844957a9d982f2cc46d": "hostile"
+          },
+          "cues": {
+           "enemy": true,
+           "allies": false,
+           "choice": false,
+           "in_area": false,
+           "self": false
+          }
+         }
+        },
+        "effects": [
+         {
+          "ability": "none",
+          "applies_to": "enemies_in_area",
+          "condition": "none",
+          "difficult": "hostile",
+          "distance_ft": 10,
+          "duration": "concentration",
+          "on": "",
+          "origin": "auto-wax",
+          "triggers": [
+           {
+            "effects": [
+             {
+              "type": "mark",
+              "applies_to": "target",
+              "mark": "Impressed",
+              "duration": {
+               "kind": "one_minute"
+              },
+              "origin": "reviewed"
+             }
+            ],
+            "on": [
+             "enter",
+             "start"
+            ],
+            "who": "hostile"
+           }
+          ],
+          "type": "zone"
+         }
+        ],
+        "label": "Soft Spread"
+       },
+       {
+        "label": "Set Shape",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "self",
+          "duration": "concentration",
+          "wall": {
+           "length_ft": 10,
+           "length_by_cl": [
+            [
+             1,
+             10
+            ],
+            [
+             5,
+             20
+            ],
+            [
+             10,
+             30
+            ],
+            [
+             15,
+             40
+            ]
+           ],
+           "thick_ft": 5,
+           "height_ft": 5,
+           "material": "wax",
+           "cover": "three_quarters",
+           "move_cost": 2,
+           "object": {
+            "ac": "12+pb",
+            "hp": "10+5*cl",
+            "scope": "section",
+            "immune": [
+             "POISON",
+             "PSYCHIC"
+            ],
+            "vulnerable": [
+             "FIRE"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.wax.sovereign_tracking_shelter_procession_rites#funeral_candle_shelter": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

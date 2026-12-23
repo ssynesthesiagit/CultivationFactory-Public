@@ -585,6 +585,31 @@
      "range_for": {
       "WATER_BASE_WATER_LASH": 300
      }
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": "one_minute"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "damage_types": [
+      "fire",
+      "cold"
+     ],
+     "duration": "one_minute"
     }
    ],
    "modifier": {
@@ -831,22 +856,6 @@
    "options": [
     {
      "area": {
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:49",
-      "printed_recipient_seal": {
-       "chosen": false,
-       "cues": {
-        "allies": false,
-        "choice": false,
-        "enemy": true,
-        "in_area": false,
-        "self": false
-       },
-       "inclusive": false,
-       "other_creatures": false,
-       "payload_scopes": {
-        "bece3ba8723c113177ebc23a9fd592447dd6699cc7e3a78b2a21207602329a7c": "hostile"
-       }
-      },
       "shape": "square",
       "size_ft": 10,
       "size_ft_by_cl": [
@@ -866,7 +875,22 @@
         25
        ]
       ],
-      "source": "text"
+      "source": "text",
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "200193e1e2c66ed3f3324849b6c9b64b139ee2d3dd0cf844957a9d982f2cc46d": "hostile"
+       },
+       "cues": {
+        "enemy": true,
+        "allies": false,
+        "choice": false,
+        "in_area": false,
+        "self": false
+       }
+      }
      },
      "effects": [
       {
@@ -876,7 +900,6 @@
        "difficult": "hostile",
        "distance_ft": 10,
        "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:49",
        "on": "",
        "origin": "auto-wax",
        "triggers": [
@@ -889,7 +912,6 @@
            "duration": {
             "kind": "one_minute"
            },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:49",
            "origin": "reviewed"
           }
          ],
@@ -906,23 +928,52 @@
      "label": "Soft Spread"
     },
     {
+     "label": "Set Shape",
      "effects": [
       {
-       "ability": "none",
+       "type": "zone",
        "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 10,
        "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:49",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_options",
-       "type": "zone"
+       "wall": {
+        "length_ft": 10,
+        "length_by_cl": [
+         [
+          1,
+          10
+         ],
+         [
+          5,
+          20
+         ],
+         [
+          10,
+          30
+         ],
+         [
+          15,
+          40
+         ]
+        ],
+        "thick_ft": 5,
+        "height_ft": 5,
+        "material": "wax",
+        "blocks_movement": true,
+        "see_through": false,
+        "object": {
+         "ac": "12+pb",
+         "hp": "10+3*cl",
+         "scope": "section",
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ],
+         "vulnerable": [
+          "FIRE"
+         ]
+        }
+       }
       }
-     ],
-     "label": "Set Shape"
+     ]
     }
    ],
    "effects": [],
@@ -938,7 +989,8 @@
     "shape": "square",
     "size_ft": 10,
     "source": "text"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_WAX_PRESS_SEAL": {
    "text_sha256": "751f2561d3d17587b3c7c6d884d7893780fa7412284a2f6c37f3565cacbeb08b",
@@ -999,27 +1051,13 @@
        "origin": "model_v2",
        "on_fail": [
         {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -15,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "one_minute",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:56",
-         "origin": "model_v2"
-        },
-        {
          "type": "mark",
          "mark": "Wax Seal",
          "applies_to": "target",
          "duration": {
           "kind": "one_minute"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:56"
+         "speed_delta": -15
         }
        ]
       }
@@ -1041,10 +1079,23 @@
          "applies_to": "target",
          "duration": {
           "kind": "one_minute"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:56"
+         }
         }
        ]
+      }
+     ]
+    },
+    {
+     "label": "Seal an ally",
+     "who": "ally",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Wax Seal",
+       "applies_to": "ally",
+       "duration": {
+        "kind": "one_minute"
+       }
       }
      ]
     }
@@ -1457,6 +1508,35 @@
        "costless": true
       }
      ]
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
+     }
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "damage_types": [
+      "fire"
+     ],
+     "conditions": [
+      "grappled",
+      "restrained",
+      "prone"
+     ],
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
+     }
     }
    ],
    "activation": {
@@ -2142,21 +2222,7 @@
   },
   "tianxia.talent.wax.molten_snare_mold_talent": {
    "text_sha256": "d68efa4efa2c7d513240072196ef457de30df15fe5f4989e587b5f173a7ec14c",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Adhesive Pool",
-     "Wax Cage"
-    ],
-    "scope": "named",
-    "when": "failed_save",
-    "optional": true,
-    "limit": "none",
-    "group": "Mold Talent",
-    "precondition": "",
-    "extra_cp": 1
-   },
+   "modifier": null,
    "effects": [],
    "activation": {
     "economy": "passive",
@@ -2174,7 +2240,167 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_WAX_MOLD_WAX"
+     ],
+     "from_cl": 5,
+     "options": [
+      {
+       "area": {
+        "shape": "square",
+        "size_ft": 10,
+        "size_ft_by_cl": [
+         [
+          5,
+          9,
+          15
+         ],
+         [
+          10,
+          14,
+          20
+         ],
+         [
+          15,
+          99,
+          25
+         ]
+        ],
+        "source": "text",
+        "printed_recipient_seal": {
+         "inclusive": false,
+         "other_creatures": false,
+         "chosen": false,
+         "payload_scopes": {
+          "200193e1e2c66ed3f3324849b6c9b64b139ee2d3dd0cf844957a9d982f2cc46d": "hostile"
+         },
+         "cues": {
+          "enemy": true,
+          "allies": false,
+          "choice": false,
+          "in_area": false,
+          "self": false
+         }
+        }
+       },
+       "effects": [
+        {
+         "ability": "none",
+         "applies_to": "enemies_in_area",
+         "condition": "none",
+         "difficult": "hostile",
+         "distance_ft": 10,
+         "duration": "concentration",
+         "on": "",
+         "origin": "auto-wax",
+         "triggers": [
+          {
+           "effects": [
+            {
+             "type": "mark",
+             "applies_to": "target",
+             "mark": "Impressed",
+             "duration": {
+              "kind": "one_minute"
+             },
+             "origin": "reviewed"
+            }
+           ],
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "hostile"
+          },
+          {
+           "on": [
+            "enter",
+            "start",
+            "traverse"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "save",
+             "ability": "dex",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "dice": {
+                "count": 3,
+                "sides": 8
+               },
+               "dice_by_cl": [
+                [
+                 1,
+                 9,
+                 3,
+                 8
+                ],
+                [
+                 10,
+                 14,
+                 5,
+                 8
+                ],
+                [
+                 15,
+                 99,
+                 7,
+                 8
+                ]
+               ],
+               "damage_types": [
+                "fire"
+               ]
+              },
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "halved": true,
+               "duration": "until_start_of_holder_next_turn",
+               "expires_on": "START_OF_HOLDER_NEXT_TURN"
+              }
+             ],
+             "on_success": [
+              {
+               "type": "half_damage",
+               "applies_to": "target",
+               "dice": {
+                "count": 3,
+                "sides": 8
+               },
+               "damage_types": [
+                "fire"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "type": "zone"
+        }
+       ],
+       "label": "Soft Spread + Molten Snare",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.water.core_oceanic_arts#water_clone": {
    "effects": [],

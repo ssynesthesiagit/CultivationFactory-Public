@@ -65,7 +65,7 @@ def _merged_rules(path: Path) -> dict[str, Any]:
 # ability (combat/typed_executor.py maps its type to a no-op). It names one engine event and the effects
 # that run after it; the field names are the ones combat/reaction_triggers.py already reads for a trigger
 # (event, mark, range_ft, once) plus ``watcher`` and the existing effect list.
-_ON_EVENT_LIMITS = {"once_per_turn": "turn", "once_per_round": "round"}
+_ON_EVENT_LIMITS = {"once_per_turn": "turn", "once_per_round": "round", "once_per_scene": "scene"}
 
 
 def _on_event_rows(effects: list[Any]) -> list[dict[str, Any]]:
@@ -170,6 +170,8 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
         # the existing Auto / Ask me plan. Absent metadata preserves saved rows.
         if spec.get("optional"):
             row["optional"] = True
+        if spec.get("source_below_cl"):  # Immortal Spirit: only a lower-CL source is refused
+            row["below_cl"] = cl
         record = mechanics.get(mechanic_id)
         if record and record.get("picked"):  # what the character chose for this ability (factory_compiler.with_picks)
             spec = json.loads(json.dumps(spec).replace("$pick", record["picked"]))
@@ -212,6 +214,9 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
             extra = spec.get("plus_if_owned")  # Integrity Rejection: +PB more with Heaven-Recognized Vessel (sys-resources-states)
             if isinstance(extra, dict) and extra.get("feature") in mechanic_ids:
                 row["bonus"] += _number(extra.get("bonus", "pb"), pb=pb, key_mod=key_mod)
+            spare = spec.get("spare_if_owned")  # Soul Armor: a save this rescue turns into a success deals no Psychic damage
+            if isinstance(spare, dict) and spare.get("feature") in mechanic_ids:
+                row["spare_damage"] = [str(kind).lower() for kind in spare.get("damage_types") or []]
             reactions.append(row)
         elif block == "damage_reduction":
             cost = _block_number(spec, "cost", 0, record, pb=pb, key_mod=key_mod)
@@ -230,7 +235,7 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
                     raise ValueError(f"{row['feature_id']}: zero_damage_move needs distance_ft (a positive multiple of 5) and no_oa_from 'attacker'")
                 row["zero_damage_move"] = {**move, "name": str((record or {}).get("name") or mechanic_id)}
             reactions.append(row)
-        elif block in {"natural_weapon", "technique_potency"}:
+        elif block in {"natural_weapon", "technique_potency", "magical_strikes"}:
             passives.append({**row, **{key: value for key, value in spec.items() if key not in {"block", "resource"}},
                              "bonus_value": _number(spec.get("bonus", 0), pb=pb, key_mod=key_mod)})
         elif block == "extra_attack":
@@ -316,6 +321,8 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
                 continue
         elif block == "follow_up_attack":
             passives.append({**row, **spec})  # one more weapon attack after an Attack action (combat/factory_compiler.py)
+        elif block == "condition_immunity":
+            passives.append({**row, "conditions": [str(name).lower() for name in spec["conditions"]]})
         elif block == "opening":
             passives.append(row)  # Iron Fist's Opening and Open the Gate (combat/typed_executor.py open_guard)
         elif block == "motion":
@@ -403,6 +410,7 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
             passives.append({"feature_id": mechanic_id, "block": "on_event", "kind": "on_event",
                              "name": str(record.get("name") or mechanic_id), "free": True,
                              "numbers": dict(row_numbers),
+                             **({"optional": True} if declaration.get("costs") else {}),  # paid: the player's plan decides
                              **declaration})
     return {"reactions": reactions, "passives": passives, "automated": automated, "defended": defended}
 
@@ -2122,7 +2130,8 @@ def _once_key(row: dict[str, Any]) -> str | None:
     """A printed "once per turn"/"once per round" on a generic row (owner 2026-09-26: a free resource
     generator has no Reaction to cap it)."""
     once, group = row.get("once"), row.get("once_group") or row["feature_id"]
-    return f"typed_once_turn:{group}" if once == "turn" else f"once_per_round:typed.{group}" if once == "round" else None
+    return {"turn": f"typed_once_turn:{group}", "round": f"once_per_round:typed.{group}",
+            "scene": f"once_per_round:scene.{group}"}.get(once)  # the engine keeps "once_per_round:" flags from turn to turn
 
 
 def _once_used(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
@@ -3043,6 +3052,12 @@ def _escaped(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], stoo
     return target.position != stood and engine._distance_actor_to_actor(attacker, target) > _spec_reach(spec)
 
 
+def _spec_ranged(spec: dict[str, Any]) -> bool:
+    if "attack_is_ranged" in spec:
+        return bool(spec["attack_is_ranged"])
+    return spec.get("range_ft") is not None and int(spec.get("range_ft") or 0) > 5
+
+
 def on_attack_hit(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], total: int, natural: int, effective_ac: int, *, correct_ac_miss=None, replace_ac_miss=None) -> tuple[int, bool]:
     """Checkpoint ATTACK_HIT_BEFORE_DAMAGE: an AC reaction that turns the hit into a miss.
 
@@ -3064,6 +3079,7 @@ def on_attack_hit(engine: Any, attacker: Any, target: Any, spec: dict[str, Any],
     # EVENTSEAM1: after the Reactions have resolved, so their order is unchanged.
     if hit:  # a miss is published by on_attack_missed, after its own answers
         on_event(engine, {"kind": "hit", "actor": attacker, "subject": target, "amount": total, "source_id": spec.get("source_definition_id"),
+                          "ranged": _spec_ranged(spec),
                           "critical": natural >= int(spec.get("critical_threshold", 20))})
     return faced, hit
 
@@ -3846,7 +3862,8 @@ def on_damage(engine: Any, target: Any, pending: int, reaction_depth: int, sourc
             continue
         if _outranked(engine, target, attacker, row, 2, damage_info):
             continue  # the owner's order: a more important reaction answers this damage
-        spend = max(1, min(row["max_spend"], available, math.ceil(pending / ((row["die"] + 1) / 2))))
+        die = soak_die(target, row)
+        spend = max(1, min(row["max_spend"], available, math.ceil(pending / ((die + 1) / 2))))
         from .alternative_payments import choose_spend
 
         spend = choose_spend(engine, row, target, "DAMAGE_APPLICATION", min(row["max_spend"], available), spend,
@@ -3862,7 +3879,7 @@ def on_damage(engine: Any, target: Any, pending: int, reaction_depth: int, sourc
             if not reaction_completed(engine, target, row["feature_id"]):
                 continue
             spend_reaction(engine, target, row)
-            dice = DiceSpec(count=spend, sides=row["die"], modifier=0)
+            dice = DiceSpec(count=spend, sides=die, modifier=0)
             roll = engine.roller.roll(dice, actor_id=target.entity_id, reason=f"DAMAGE_SOAK:{row['feature_id']}")
             engine._record_roll(roll)
             soaked = int(roll.total)
@@ -3872,6 +3889,9 @@ def on_damage(engine: Any, target: Any, pending: int, reaction_depth: int, sourc
             engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=target.entity_id, target_ids=(target.entity_id,),
                                  payload={"checkpoint": "DAMAGE_APPLICATION", "spend": spend, "reduction": soaked, "pending_before": pending,
                                           "pending_after": reduced, "reaction_depth": reaction_depth})
+            if reduced < pending:
+                on_event(engine, {"kind": "damage_reduced", "actor": target, "subject": target, "amount": pending - reduced,
+                                  "left": reduced, "source_id": row["feature_id"]})
             # Stamina Guard and free damage responses reduce damage before HP is
             # applied. Recheck zero-HP features against that final packet so a
             # response such as Blood Pump is not skipped by the soak early return.
@@ -3884,6 +3904,11 @@ def on_damage(engine: Any, target: Any, pending: int, reaction_depth: int, sourc
         return pending
     pending = _offer_drop_to_zero_or_bloodied(engine, target, attacker, pending, reaction_depth, source_actor_id, source_definition_id, defer_zero_hp=defer_zero_hp)
     return _offer_ally_damaged(engine, target, attacker, pending, reaction_depth, source_actor_id)
+
+
+def soak_die(actor: Any, row: dict[str, Any]) -> int:
+    """A damage_soak row's die, or the larger one a state on the actor grants (``soak_die``)."""
+    return max([int(row["die"]), *(int((held.data or {}).get("soak_die") or 0) for held in actor.conditions.values())])
 
 
 def _save_damage_scale_effect(row: dict[str, Any]) -> dict[str, Any] | None:
@@ -3994,6 +4019,9 @@ def on_save(engine: Any, target: Any, ability: str, dc: int, roll: Any, source_i
             if row["reaction"]:
                 _notify_reaction_committed(engine, target, row)
             roll = roll.model_copy(update={"modifier": roll.modifier + bonus, "total": roll.total + bonus})
+            if row.get("spare_damage") and (engine.d20_context() or {}).get("save_damage_at_stake"):
+                engine.__dict__.setdefault("_save_damage_scale", {})[(target.entity_id, source_id)] = {
+                    "feature_id": row["feature_id"], "on_success": "none", "on_failure": "none", "damage_types": row["spare_damage"]}
             engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=target.entity_id, target_ids=(target.entity_id,),
                                  payload={"checkpoint": "SAVE_RESULT_BEFORE_DECLARED", "bonus": bonus, "source_save": source_id})
             return roll
@@ -4136,7 +4164,7 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
     # rolled: (total, natural, armor class) once the attack roll is known (on_attack_rolled)
     after_roll = rolled is not None
     _expire_marks(engine)
-    ranged = bool(spec["attack_is_ranged"]) if "attack_is_ranged" in spec else spec.get("range_ft") is not None and int(spec.get("range_ft") or 0) > 5
+    ranged = _spec_ranged(spec)
     if not after_roll:
         on_event(engine, {"kind": "attacked", "actor": attacker, "subject": target, "ranged": ranged, "source_id": spec.get("source_definition_id")})
     for row in _ordered_generic_rows(engine, target.entity_id, "attacked"):
@@ -4564,9 +4592,11 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
                     generate(engine, owner, row, event)
             for row in _rows(engine, owner.entity_id, "on_event"):
                 try:
-                    if not _on_event_matches(engine, owner, row, event) or _once_used(engine, owner, row) \
+                    if row.get("held_back") or not _on_event_matches(engine, owner, row, event) or _once_used(engine, owner, row) \
                             or not _generic_affordable(engine, owner, row) or reaction_allowed(engine, owner, row) is False:
                         continue
+                    if row.get("costs") and not _consent(engine, row, owner, str(event.get("kind")).upper()):
+                        continue  # a paid row is never taken against its player's "Ask me"
                     if not _spend_generic(engine, owner, row):
                         continue
                     subject = event.get("subject") or event.get("actor")
@@ -5208,6 +5238,13 @@ def on_forced_movement(engine: Any, mover: Any, source: Any | None, distance_ft:
 
     # a standing cut, no Reaction (rider lane 9: Mountain-Rooted Rim's "reduce forced movement ... by 10 feet")
     remaining = max(0, remaining - int(standing_forced_cut(engine, mover, source, remaining) or 0))
+    anchor = next((held for held in mover.conditions.values() if (held.data or {}).get("anchored")), None)
+    if anchor is not None and source is not None and source is not mover:
+        from .activation_settlement import known_level
+
+        level = known_level(engine, source)
+        if level is not None and level < int(anchor.data["numbers"]["cl"]):
+            return 0  # "anchored": a creature of lower CL cannot forcibly move it
     offers = [(mover, "forced_moved")] if mover.entity_id in typed else []
     offers += [(other, "ally_forced_moved") for other in _ally_candidates(engine, mover)]
     for reactor, kind in offers:

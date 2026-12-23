@@ -95,6 +95,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("It can't regain CP (Qi, Stamina, Resonance)")
     if rule.get("no_dash"):
         lines.append("It can't benefit from the Dash action")
+    if rule.get("escape_checks") in mode:
+        lines.append(f"Its checks to escape a Grapple have {mode[rule['escape_checks']]}")
     if rule.get("no_bonus_actions"):
         lines.append("It can't take Bonus Actions")
     if rule.get("muffles"):

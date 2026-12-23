@@ -1955,8 +1955,8 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "3 CP or 1 prepared Poison Pill"
+      "resource": "cp",
+      "amount": 3
      }
     ]
    ],
@@ -2197,7 +2197,8 @@
      ]
     }
    ],
-   "text_sha256": "25007f6c86792015f4a6fea615ec1303d7d07ec6c469443d9754b6eeac1147dc"
+   "text_sha256": "25007f6c86792015f4a6fea615ec1303d7d07ec6c469443d9754b6eeac1147dc",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#choking_smoke_pellet": {
    "activation": {
@@ -2429,7 +2430,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "d503abb98fadf97f3b0f67de37500be45dbd4992ac00fcbe5bcfe711a15e46a7",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_ALCHEMY_NUMBING_POWDER": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2583,8 +2584,8 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "3 CP or 1 pre-refined Explosive Pill for 0 CP"
+      "resource": "cp",
+      "amount": 3
      }
     ]
    ],
@@ -2676,7 +2677,8 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "text_sha256": "0d006d5c789522fbd208e2d34f3af42996117c732427024cc1b3975a7ab3a63e"
+   "text_sha256": "0d006d5c789522fbd208e2d34f3af42996117c732427024cc1b3975a7ab3a63e",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.alchemy.meridian_sealing_pill_recipe_volatile": {
    "activation": {

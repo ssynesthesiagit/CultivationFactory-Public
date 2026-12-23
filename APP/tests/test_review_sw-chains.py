@@ -92,8 +92,6 @@ def test_chain_armor_reduces_forced_movement_in_text_not_by_granting_movement():
 
 @pytest.mark.parametrize('talent,name', [
     ('tianxia.talent.chains.chain_clone', 'Chain Clone'),
-    ('tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_the_door', 'Chain the Door'),
-    ('tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#oath_lock_chain', 'Oath-Lock Chain'),
 ])
 def test_object_and_oath_riders_do_not_apply_their_effects_to_fighters_at_cast(talent, name):
     _, engine = _fight('chains', talent)

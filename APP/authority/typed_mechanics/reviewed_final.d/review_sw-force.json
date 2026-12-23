@@ -1565,6 +1565,16 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 60,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -2017,6 +2027,29 @@
      "type": "state",
      "name": "incarnation_of_the_transparent_fault",
      "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "radiant",
+      "force"
+     ],
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "blinded"
+     ],
      "duration": {
       "kind": "minutes",
       "amount": 1

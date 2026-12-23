@@ -37,44 +37,48 @@
    "text_sha256": "f315c93eace2c05a5dd8363669a415c0d0adc0c3b77292c7c94de772e45074a1",
    "effects": [
     {
+     "type": "response_use",
+     "group": "adrenaline",
+     "name": "Adrenaline",
+     "second_while": "war_god_incarnation"
+    },
+    {
+     "type": "state",
+     "name": "adrenaline",
+     "applies_to": "self",
+     "duration": "until_start_of_next_turn"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": -2,
+     "duration": "until_start_of_next_turn"
+    },
+    {
      "type": "damage_reduction",
      "applies_to": "self",
-     "flat": 0,
      "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:40",
-     "origin": "model",
      "before_resistance": true,
+     "duration": "until_start_of_next_turn",
      "max_cl": 14
     },
     {
      "type": "damage_reduction",
      "applies_to": "self",
-     "flat": 0,
      "formula": "double_pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:40",
-     "origin": "model",
      "before_resistance": true,
+     "duration": "until_start_of_next_turn",
      "min_cl": 15
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "button": true,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -82,7 +86,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

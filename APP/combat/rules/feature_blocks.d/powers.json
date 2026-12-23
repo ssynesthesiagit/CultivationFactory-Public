@@ -514,6 +514,332 @@
      ]
     }
    ]
+  },
+  "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#thousand_poison_immunity": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "immunity",
+     "damage_types": [
+      "POISON"
+     ],
+     "mundane_only": true
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "POISON",
+      "ACID"
+     ]
+    },
+    {
+     "kind": "save_advantage",
+     "against": [
+      "poisoned"
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.poison.delayed_lingering_venom_body_arts#venom_body_method": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "POISON"
+     ]
+    },
+    {
+     "kind": "save_advantage",
+     "against": [
+      "poisoned"
+     ]
+    }
+   ]
+  },
+  "TAL_DRUNKEN_STYLE_TOO_FOOLISH_TO_PIN": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Too Foolish to Pin",
+     "rolls": [
+      "save"
+     ],
+     "against": [
+      "grappled"
+     ],
+     "other": "marked",
+     "op": "advantage"
+    }
+   ]
+  },
+  "tianxia.talent.drunken_style.the_step_heaven_could_not_predict": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Wrong Certainty",
+     "rolls": [
+      "attack"
+     ],
+     "who": "enemy",
+     "when": "hit",
+     "op": "set",
+     "costs": [
+      {
+       "focus": 1
+      }
+     ],
+     "reaction": true,
+     "limit": "fight"
+    }
+   ]
+  },
+  "tianxia.talent.music.choruses_echoes_counter_harmonies#unbroken_rhythm": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Unbroken Rhythm",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "when": "bad",
+     "op": "advantage",
+     "concentration": "music"
+    }
+   ]
+  },
+  "tianxia.subpath.qi.yin_yang_cultivator.feature.reversal": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Reversal",
+     "who": "self",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "qi": 2
+      }
+     ],
+     "reaction": true,
+     "limit": "round",
+     "then": {
+      "success": [
+       {
+        "type": "choose_effects",
+        "name": "Reversal",
+        "count": 1,
+        "options": [
+         {
+          "label": "Move 10 ft",
+          "effects": [
+           {
+            "type": "movement",
+            "applies_to": "self",
+            "distance_ft": 10,
+            "no_opportunity_attacks": true
+           }
+          ]
+         },
+         {
+          "label": "Temporary HP",
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "self",
+            "formula": "pb*2"
+           }
+          ]
+         },
+         {
+          "label": "End Frightened or Charmed",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "conditions": [
+             "frightened",
+             "charmed"
+            ],
+            "count": 1
+           }
+          ]
+         },
+         {
+          "label": "Gain 1 Harmony",
+          "effects": [
+           {
+            "type": "gain_resource",
+            "applies_to": "self",
+            "flat": 1,
+            "resource_id": "resource:named.harmony"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Reversal",
+     "who": "ally",
+     "range_ft": 30,
+     "see": true,
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "qi": 2
+      }
+     ],
+     "reaction": true,
+     "limit": "round",
+     "then": {
+      "success": [
+       {
+        "type": "choose_effects",
+        "name": "Reversal",
+        "count": 1,
+        "options": [
+         {
+          "label": "Move 10 ft",
+          "effects": [
+           {
+            "type": "movement",
+            "applies_to": "ally",
+            "distance_ft": 10,
+            "choose_subject_destination": true,
+            "no_opportunity_attacks": true
+           }
+          ]
+         },
+         {
+          "label": "Temporary HP",
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "formula": "pb*2"
+           }
+          ]
+         },
+         {
+          "label": "End Frightened or Charmed",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "conditions": [
+             "frightened",
+             "charmed"
+            ],
+            "count": 1
+           }
+          ]
+         },
+         {
+          "label": "Gain 1 Harmony",
+          "effects": [
+           {
+            "type": "gain_resource",
+            "applies_to": "self",
+            "flat": 1,
+            "resource_id": "resource:named.harmony"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.path.body_refining.feature.refined_iron_fist": {
+   "block": "magical_strikes"
+  },
+  "tianxia.path.body_refining.feature.heavenly_fist": {
+   "block": "magical_strikes",
+   "damage_types": [
+    "FORCE"
+   ],
+   "also": [
+    {
+     "block": "object_damage",
+     "on": "attack",
+     "weapon": "unarmed",
+     "multiplier": 2,
+     "ignore_threshold": true,
+     "ignore_resistance": true,
+     "label": "Heavenly Fist"
+    }
+   ]
+  },
+  "tianxia.path.body_refining.feature.immortal_body": {
+   "block": "life_state",
+   "kind": "rises",
+   "resource_id": "resource:core.stamina",
+   "amount": 10,
+   "heal": 20,
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "immunity",
+       "damage_types": [
+        "POISON"
+       ],
+       "mundane_only": true
+      }
+     ]
+    }
+   ],
+   "regain": 20
+  },
+  "tianxia.path.spirit_awakening.feature.immortal_spirit": {
+   "block": "condition_immunity",
+   "conditions": [
+    "charmed",
+    "frightened"
+   ],
+   "source_below_cl": true
+  },
+  "tianxia.path.spirit_awakening.feature.soul_vessel": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Vessel Ward",
+     "rolls": [
+      "save"
+     ],
+     "who": "ally",
+     "roller": "marked",
+     "abilities": [
+      "INT",
+      "WIS",
+      "CHA"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "range_ft": 60,
+     "costs": [
+      {
+       "resonance": 2
+      }
+     ],
+     "reaction": true,
+     "limit": "round"
+    }
+   ]
   }
  }
 }

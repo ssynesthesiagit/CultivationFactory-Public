@@ -10,7 +10,12 @@
     "DEX",
     "CON"
    ],
-   "damage_type": "BLUDGEONING"
+   "damage_type": "BLUDGEONING",
+   "damage_types": [
+    "BLUDGEONING",
+    "PIERCING",
+    "SLASHING"
+   ]
   },
   "tianxia.path.qi_cultivation.feature.qi_technique_potency": {
    "block": "technique_potency",
@@ -67,11 +72,20 @@
    "resource": "resonance",
    "cost": 1,
    "bonus": "pb",
-   "reaction": true
+   "reaction": true,
+   "unless_proficient": true,
+   "spare_if_owned": {
+    "feature": "tianxia.path.spirit_awakening.feature.soul_armor",
+    "damage_types": [
+     "PSYCHIC"
+    ]
+   }
   },
   "tianxia.path.qi_cultivation.feature.nascent_soul": {
    "block": "save_rescue",
-   "abilities": [],
+   "abilities": [
+    "CON"
+   ],
    "resource": "qi",
    "cost": 1,
    "bonus": "pb",
@@ -266,36 +280,6 @@
       "POISON"
      ],
      "immune_below_source_cl": true
-    }
-   ]
-  },
-  "tianxia.talent.poison.thousand_poison_immunity": {
-   "block": "defense",
-   "defenses": [
-    {
-     "kind": "immunity",
-     "damage_types": [
-      "POISON"
-     ],
-     "mundane_only": true
-    },
-    {
-     "kind": "resistance",
-     "damage_types": [
-      "POISON",
-      "ACID"
-     ]
-    }
-   ]
-  },
-  "tianxia.talent.poison.venom_body_method": {
-   "block": "defense",
-   "defenses": [
-    {
-     "kind": "resistance",
-     "damage_types": [
-      "POISON"
-     ]
     }
    ]
   },

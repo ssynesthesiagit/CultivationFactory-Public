@@ -1353,13 +1353,43 @@
   },
   "tianxia.talent.axes.law_of_the_falling_tree_biting_wheel_kata_hew": {
    "text_sha256": "02e2a2c653fc89434afd632b5fef0e36d93a3cd5e557d18a27f58714ccdfc161",
-   "modifier": null,
-   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Hewing Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "label": "Biting Wheel Kata",
+      "after_attack": true
+     }
+    ]
+   },
+   "effects": [
+    {
+     "type": "rider_step",
+     "applies_to": "self",
+     "distance_ft": 15,
+     "label": "Biting Wheel Kata",
+     "after_attack": true
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger": "When you hit with Hewing Strike"
    },
    "cost": [],
    "duration": {
@@ -1370,7 +1400,7 @@
    "notes": [
     "Not typed in this row: Biting Wheel Kata (authority/bible/02_aspects_of_the_dao/05_axes.md:142)."
    ],
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.axes.headsman_s_calm_work_axe_eye_execution_utility": {
    "text_sha256": "891f88dec432cba12170ec113d61913bd23142987efae9cb96a64dc16047856a",

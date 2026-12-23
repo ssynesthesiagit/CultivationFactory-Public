@@ -8,7 +8,6 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:69",
      "on_fail": [
       {
        "type": "damage",
@@ -52,14 +51,12 @@
          5,
          8
         ]
-       ],
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:69"
+       ]
       },
       {
        "type": "if_marked",
        "mark": "Resonance",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:69",
        "effects": [
         {
          "type": "menu",
@@ -72,12 +69,12 @@
           "Heavy Soul",
           "Stilled Intent",
           "Shaken Purpose",
-          "Repelled Heart"
+          "Repelled Heart",
+          "Opened Spirit"
          ],
          "default": [
           "Heavy Soul"
          ],
-         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:69",
          "min_cl": 5
         },
         {
@@ -88,7 +85,6 @@
          "on": "walk",
          "expires_on": "START_OF_SOURCE_NEXT_TURN",
          "option": "Heavy Soul",
-         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:69",
          "menu": "spiritual_pressure",
          "min_cl": 5
         },
@@ -97,7 +93,6 @@
          "applies_to": "target",
          "expires_on": "START_OF_SOURCE_NEXT_TURN",
          "option": "Stilled Intent",
-         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:69",
          "menu": "spiritual_pressure",
          "min_cl": 5
         },
@@ -114,7 +109,6 @@
          "on": "its next attack roll",
          "expires_on": "START_OF_SOURCE_NEXT_TURN",
          "option": "Shaken Purpose",
-         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:69",
          "menu": "spiritual_pressure",
          "min_cl": 5
         },
@@ -124,9 +118,29 @@
          "mode": "closer",
          "expires_on": "START_OF_SOURCE_NEXT_TURN",
          "option": "Repelled Heart",
-         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:69",
          "menu": "spiritual_pressure",
          "min_cl": 5
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "abilities": [
+           "INT",
+           "WIS",
+           "CHA"
+          ],
+          "against": [
+           "category:spirit_feature"
+          ]
+         },
+         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Opened Spirit",
+         "menu": "spiritual_pressure",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:24"
         }
        ]
       },
@@ -136,16 +150,21 @@
        "applies_to": "target",
        "duration": {
         "kind": "until_end_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:69"
+       }
       }
      ],
      "on_success": [
       {
-       "type": "half_damage",
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:69"
+       "type": "half_damage"
       }
+     ],
+     "save_categories": [
+      "spirit_feature"
      ]
+    },
+    {
+     "type": "origin_choice",
+     "summon": "soul_fragment"
     }
    ],
    "activation": {
@@ -166,7 +185,8 @@
    },
    "target": {
     "text": "One creature with a mind, soul, animating spirit, or equivalent spiritual identity"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.path.spirit_awakening.feature.domain_pressure": {
    "text_sha256": "5f439912f9723401b4a8faa0d402f61eb2a81dee8c88f579fa8e15df1abf02f7",
@@ -195,7 +215,6 @@
    "effects": [
     {
      "type": "rider_choose_area_recipients",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
      "origin": "reviewed",
      "automatic_side": "ENEMY",
      "automatic_perceived_only": true
@@ -204,14 +223,12 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
      "on_fail": [
       {
        "type": "condition",
        "condition": "frightened",
        "applies_to": "target",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84"
+       "duration": "until_end_of_your_next_turn"
       },
       {
        "type": "mark",
@@ -219,8 +236,95 @@
        "applies_to": "target",
        "duration": {
         "kind": "until_end_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84"
+       }
+      },
+      {
+       "type": "if_target_state",
+       "applies_to": "target",
+       "immune_to": "frightened",
+       "effects": [
+        {
+         "type": "menu",
+         "id": "spiritual_pressure_pair",
+         "name": "Two Spiritual Pressures",
+         "label": "Choose two different Spiritual Pressures",
+         "count": 2,
+         "cast_only": true,
+         "options": [
+          "Heavy Soul",
+          "Stilled Intent",
+          "Shaken Purpose",
+          "Repelled Heart",
+          "Opened Spirit"
+         ],
+         "default": [
+          "Heavy Soul",
+          "Shaken Purpose"
+         ]
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "on": "walk",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Heavy Soul",
+         "menu": "spiritual_pressure_pair"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Stilled Intent",
+         "menu": "spiritual_pressure_pair"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Shaken Purpose",
+         "menu": "spiritual_pressure_pair"
+        },
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Repelled Heart",
+         "menu": "spiritual_pressure_pair"
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "abilities": [
+           "INT",
+           "WIS",
+           "CHA"
+          ],
+          "against": [
+           "category:spirit_feature"
+          ]
+         },
+         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Opened Spirit",
+         "menu": "spiritual_pressure_pair",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:24"
+        }
+       ],
+       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:87"
       }
      ],
      "on_success": [
@@ -235,12 +339,12 @@
         "Heavy Soul",
         "Stilled Intent",
         "Shaken Purpose",
-        "Repelled Heart"
+        "Repelled Heart",
+        "Opened Spirit"
        ],
        "default": [
         "Heavy Soul"
-       ],
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84"
+       ]
       },
       {
        "type": "speed",
@@ -250,7 +354,6 @@
        "on": "walk",
        "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "option": "Heavy Soul",
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
        "menu": "spiritual_pressure"
       },
       {
@@ -258,7 +361,6 @@
        "applies_to": "target",
        "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "option": "Stilled Intent",
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
        "menu": "spiritual_pressure"
       },
       {
@@ -274,7 +376,6 @@
        "on": "its next attack roll",
        "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "option": "Shaken Purpose",
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
        "menu": "spiritual_pressure"
       },
       {
@@ -283,10 +384,37 @@
        "mode": "closer",
        "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "option": "Repelled Heart",
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
        "menu": "spiritual_pressure"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "abilities": [
+         "INT",
+         "WIS",
+         "CHA"
+        ],
+        "against": [
+         "category:spirit_feature"
+        ]
+       },
+       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Opened Spirit",
+       "menu": "spiritual_pressure",
+       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:24"
       }
+     ],
+     "save_categories": [
+      "spirit_feature"
      ]
+    },
+    {
+     "type": "origin_choice",
+     "summon": "soul_fragment"
     }
    ],
    "activation": {
@@ -380,7 +508,9 @@
      "distance_ft": 30,
      "duration": "special",
      "follows_owner": true,
-     "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:120"
+     "holds_marks": [
+      "Resonance"
+     ]
     },
     {
      "roll_target": {
@@ -411,7 +541,11 @@
      "applies_to": "ally",
      "distance_ft": 0,
      "duration": "special",
-     "on": "Advantage on INT, WIS, and CHA saves against Charmed, Frightened, possession, dream intrusion, memory tampering, and soul displacement",
+     "on": "Advantage on INT, WIS, and CHA saves against Charmed, Frightened, possession, dream intrusion, memory tampering, and soul displacement"
+    },
+    {
+     "type": "ends_if_incapacitated",
+     "applies_to": "self",
      "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:120"
     }
    ],
@@ -437,12 +571,12 @@
        "Heavy Soul",
        "Stilled Intent",
        "Shaken Purpose",
-       "Repelled Heart"
+       "Repelled Heart",
+       "Opened Spirit"
       ],
       "default": [
        "Heavy Soul"
-      ],
-      "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:120"
+      ]
      },
      {
       "type": "speed",
@@ -452,7 +586,6 @@
       "on": "walk",
       "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:120",
       "menu": "spiritual_pressure"
      },
      {
@@ -460,7 +593,6 @@
       "applies_to": "target",
       "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:120",
       "menu": "spiritual_pressure"
      },
      {
@@ -476,7 +608,6 @@
       "on": "its next attack roll",
       "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:120",
       "menu": "spiritual_pressure"
      },
      {
@@ -485,8 +616,28 @@
       "mode": "closer",
       "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Repelled Heart",
-      "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:120",
       "menu": "spiritual_pressure"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "abilities": [
+        "INT",
+        "WIS",
+        "CHA"
+       ],
+       "against": [
+        "category:spirit_feature"
+       ]
+      },
+      "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "option": "Opened Spirit",
+      "menu": "spiritual_pressure",
+      "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:24"
      }
     ]
    },
@@ -515,7 +666,80 @@
     "concentration": false,
     "kind": "special",
     "text": "The scene"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.path.spirit_awakening.feature.domain_manifestation"
+     ],
+     "from_cl": 20,
+     "set": {
+      "cost": [
+       [
+        {
+         "amount": 4,
+         "amount_formula": null,
+         "resource": "resonance"
+        }
+       ]
+      ],
+      "area": {
+       "centered_on_self": true,
+       "shape": "emanation",
+       "size_ft": 60
+      },
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "self",
+        "distance_ft": 60,
+        "duration": "special",
+        "follows_owner": true,
+        "holds_marks": [
+         "Resonance"
+        ]
+       },
+       {
+        "roll_target": {
+         "kind": "save",
+         "next": false,
+         "against": [
+          "charmed",
+          "frightened"
+         ],
+         "abilities": [
+          "INT",
+          "WIS",
+          "CHA"
+         ],
+         "preview": {
+          "kind": "save",
+          "group": "Advantage on INT, WIS, and CHA saves against Charmed, Frightened, possession, dream intrusion, memory tampering, and soul displacement"
+         },
+         "inside": {
+          "saves": [
+           "INT",
+           "WIS",
+           "CHA"
+          ]
+         }
+        },
+        "type": "advantage",
+        "applies_to": "ally",
+        "distance_ft": 0,
+        "duration": "special",
+        "on": "Advantage on INT, WIS, and CHA saves against Charmed, Frightened, possession, dream intrusion, memory tampering, and soul displacement"
+       },
+       {
+        "type": "ends_if_incapacitated",
+        "applies_to": "self",
+        "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:120"
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.path.spirit_awakening.feature.soul_vessel": {
    "text_sha256": "74f62b577032f1348f25b8c457f5d6f03a4083959283e9f96a087d1afc7de1fb",
@@ -544,7 +768,189 @@
    "target": {
     "text": "One Tiny nonliving object"
    },
-   "preparation_time": "10 minutes"
+   "preparation_time": "10 minutes",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "economy": "action",
+     "cost": [
+      [
+       {
+        "amount": 3,
+        "amount_formula": null,
+        "resource": "resonance"
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "name": "Imprint a Willing Ally",
+     "target": {
+      "text": "A willing creature"
+     },
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Resonance",
+       "applies_to": "ally",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:100"
+      },
+      {
+       "type": "origin_choice",
+       "summon": "soul_fragment"
+      }
+     ]
+    },
+    {
+     "economy": "action",
+     "cost": [
+      [
+       {
+        "amount": 3,
+        "amount_formula": null,
+        "resource": "resonance"
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "name": "Imprint a Marked Creature",
+     "target": {
+      "text": "A Resonance Marked creature",
+      "requires_mark": "Resonance"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "save_categories": [
+        "spirit_feature"
+       ],
+       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:100",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Resonance",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "mark:Resonance"
+         ],
+         "kind": "save",
+         "abilities": [
+          "CHA"
+         ],
+         "name": "Soul Vessel imprint"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "menu",
+         "id": "spiritual_pressure",
+         "name": "Spiritual Pressure",
+         "label": "Choose one Spiritual Pressure effect",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Heavy Soul",
+          "Stilled Intent",
+          "Shaken Purpose",
+          "Repelled Heart",
+          "Opened Spirit"
+         ],
+         "default": [
+          "Heavy Soul"
+         ]
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "on": "walk",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Heavy Soul",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Stilled Intent",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Shaken Purpose",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Repelled Heart",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "abilities": [
+           "INT",
+           "WIS",
+           "CHA"
+          ],
+          "against": [
+           "category:spirit_feature"
+          ]
+         },
+         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Opened Spirit",
+         "menu": "spiritual_pressure",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:24"
+        }
+       ]
+      },
+      {
+       "type": "origin_choice",
+       "summon": "soul_fragment"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.path.spirit_awakening.feature.astral_projection": {
    "text_sha256": "b8f0608b125dfa00e4cdb05fb7f7fe1af71d36b5eace99d04cba42a6228b574e",
@@ -556,8 +962,39 @@
      "duration": {
       "kind": "minutes",
       "amount": 10
+     }
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": "walk",
+     "hover": true,
+     "state": "astral_projection",
+     "label": "Astral Projection",
+     "body_stays": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
      },
-     "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:90"
+     "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:92"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "watcher": "self",
+     "while": "astral_projection",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "invisible",
+        "state.astral_projection"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
     }
    ],
    "activation": {
@@ -580,11 +1017,105 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "unless_state": "astral_projection",
+   "while_active": [
+    {
+     "name": "Return to Body",
+     "state": "astral_projection",
+     "economy": "no_action",
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "invisible",
+        "state.astral_projection"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.path.spirit_awakening.feature.soul_splitting": {
    "text_sha256": "334f03afcbd2b175a4f3f603e77e819470b5d63b43a54542983c9eb8af2cc9ee",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "watcher": "self",
+     "near_summon": {
+      "summon": "soul_fragment"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "fragment_ready",
+       "label": "Fragment Expression ready",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_free",
+     "by": "self",
+     "watcher": "self",
+     "near_summon": {
+      "summon": "soul_fragment"
+     },
+     "of": [
+      "tianxia.path.spirit_awakening.feature.mind_spike"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "fragment_ready",
+       "label": "Fragment Expression ready",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "watcher": "any_creature",
+     "own_summon": "soul_fragment",
+     "effects": [
+      {
+       "type": "target_resistance_ignored",
+       "applies_to": "self",
+       "damage_types": [
+        "psychic"
+       ],
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:136"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "psychic"
+       ],
+       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:136"
+      }
+     ]
+    }
+   ],
    "options": [],
    "activation": {
     "economy": "action",
@@ -606,7 +1137,219 @@
     "concentration": false,
     "kind": "special",
     "text": "The scene"
-   }
+   },
+   "automation_coverage": "FULL",
+   "use_limit": "once per scene",
+   "while_active": [
+    {
+     "name": "Echo Spike",
+     "state": "fragment_ready",
+     "once_group": "fragment_expression",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "text": "A Resonance Marked creature",
+      "requires_mark": "Resonance"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "summon": "soul_fragment",
+       "only": true
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "key+pb",
+       "damage_types": [
+        "psychic"
+       ],
+       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:133"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.fragment_ready"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
+    },
+    {
+     "name": "Maintain Pressure",
+     "state": "fragment_ready",
+     "once_group": "fragment_expression",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "text": "A Resonance Marked creature",
+      "requires_mark": "Resonance"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "summon": "soul_fragment",
+       "only": true
+      },
+      {
+       "type": "menu",
+       "id": "spiritual_pressure",
+       "name": "Spiritual Pressure",
+       "label": "Choose one Spiritual Pressure effect",
+       "count": 1,
+       "cast_only": true,
+       "options": [
+        "Heavy Soul",
+        "Stilled Intent",
+        "Shaken Purpose",
+        "Repelled Heart",
+        "Opened Spirit"
+       ],
+       "default": [
+        "Heavy Soul"
+       ]
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "formula": "none",
+       "on": "walk",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Heavy Soul",
+       "menu": "spiritual_pressure"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Stilled Intent",
+       "menu": "spiritual_pressure"
+      },
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "its next attack roll",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Shaken Purpose",
+       "menu": "spiritual_pressure"
+      },
+      {
+       "type": "held_at_distance",
+       "applies_to": "target",
+       "mode": "closer",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Repelled Heart",
+       "menu": "spiritual_pressure"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "abilities": [
+         "INT",
+         "WIS",
+         "CHA"
+        ],
+        "against": [
+         "category:spirit_feature"
+        ]
+       },
+       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Opened Spirit",
+       "menu": "spiritual_pressure",
+       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:24"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.fragment_ready"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
+    },
+    {
+     "name": "Guard Soul",
+     "state": "fragment_ready",
+     "once_group": "fragment_expression",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "target": {
+      "text": "One ally"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "summon": "soul_fragment",
+       "only": true
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb+pb",
+       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:135"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "abilities": [
+         "INT",
+         "WIS",
+         "CHA"
+        ]
+       },
+       "on": "its next INT, WIS, or CHA save",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:135"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.fragment_ready"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.path.qi_cultivation.feature.qi_sensing": {
    "text_sha256": "e7e5183aedf2ff2900b47790043109cbe5de2e6d49fdfc87eacc33ff8e2104e0",
@@ -719,7 +1462,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.path.qi_cultivation.feature.second_golden_core_form": {
    "text_sha256": "9ec4d4444108f2ee9f4faadea11d40e8e3c088ffeedb3e05afacd32fbccdcf66",
@@ -736,23 +1480,31 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.path.qi_cultivation.feature.immortal_of_qi": {
    "text_sha256": "0ae5339d6c1b77b9292864f8b713bdc9bd4ab0acb4ba1a46e4cf9277cc14b856",
    "activation": {
     "economy": "passive",
-    "trigger": "At the start of each of your turns.",
+    "trigger": null,
     "requirement": null,
     "source": "printed_trigger"
    },
    "effects": [
     {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "formula": "none",
-     "flat": 5,
-     "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:117"
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "flat": 5,
+       "formula": "none"
+      }
+     ]
     }
    ],
    "cost": [],
@@ -760,7 +1512,207 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.path.qi_cultivation.feature.nine_heavens_gaze"
+     ],
+     "set": {
+      "cost": []
+     }
+    },
+    {
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "twin_ready",
+       "applies_to": "self",
+       "duration": "turn"
+      }
+     ]
+    },
+    {
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "twin_assault",
+       "applies_to": "self",
+       "duration": "turn"
+      }
+     ]
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Twin Armament",
+     "state": "twin_ready",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 5
+     },
+     "duration": {
+      "kind": "hours",
+      "amount": 1,
+      "concentration": false
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "area",
+       "leash_ft": 60,
+       "at_once": 1,
+       "visual": {
+        "material": "metal"
+       }
+      },
+      {
+       "type": "state",
+       "name": "twin_armament",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 1,
+        "concentration": false
+       },
+       "ends_if_unconscious": true,
+       "ends": [
+        "twin_ready"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Move Twin Armament",
+     "state": "twin_armament",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.path.qi_cultivation.feature.immortal_of_qi+twin_armament",
+       "distance_ft": 30,
+       "choice": "twin_armament",
+       "label": "Move your Twin Armament"
+      }
+     ]
+    },
+    {
+     "name": "Twin Assault",
+     "state": "twin_assault",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "text": "One creature within 5 feet of your Twin Armament"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.path.qi_cultivation.feature.immortal_of_qi+twin_armament",
+       "only": true,
+       "moves_ft": 30
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           12,
+           1,
+           8
+          ],
+          [
+           13,
+           16,
+           2,
+           8
+          ],
+          [
+           17,
+           20,
+           3,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing",
+          "force"
+         ]
+        }
+       ],
+       "on_miss": []
+      },
+      {
+       "type": "state",
+       "name": "twin_assault_done",
+       "ends": [
+        "twin_assault"
+       ],
+       "applies_to": "self",
+       "duration": "turn"
+      }
+     ]
+    },
+    {
+     "name": "Twin Guard",
+     "state": "armament_guard",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "text": "One creature within 5 feet of your Twin Armament"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.path.qi_cultivation.feature.immortal_of_qi+twin_armament",
+       "only": true
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "ally",
+       "flat": 2,
+       "on": "ranged attack rolls",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.path.spirit_awakening.feature.immortal_spirit": {
    "text_sha256": "f8b29aaf91d3f41d08446fbc717b8afb0ce554a2d9a58c14245863fe1c3d4816",

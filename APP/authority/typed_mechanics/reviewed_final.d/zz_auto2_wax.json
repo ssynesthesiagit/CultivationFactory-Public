@@ -4,26 +4,13 @@
   "tianxia.talent.wax.medicinal_wax_augment": {
    "text_sha256": "8e1cb1388cda9a5fe257ff5cf241f23bd88539955222520c2c5504b996953c1a",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed_final",
-    "targets": [
-     "Seal Wound",
-     "Waxen Shell"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "effects": [],
-    "options": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": "Seal Wound; Waxen Shell",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Seal Wound or Waxen Shell"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -31,7 +18,53 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_WAX_SEAL_WOUND",
+      "TAL_WAX_WAXEN_SHELL"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "applies_to": "target",
+       "options": [
+        {
+         "label": "Cooling",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "save",
+            "against": [
+             "damage:fire",
+             "damage:poison",
+             "poisoned",
+             "disease"
+            ]
+           },
+           "duration": "until_end_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Stimulating",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": 10,
+           "duration": "until_end_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

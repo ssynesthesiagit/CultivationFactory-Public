@@ -429,6 +429,10 @@ def create(ctx: Any, spec: dict[str, Any]) -> ZoneState | None:
         zone = anchored
     if wall:
         clear_wall_plan(engine, actor, ctx.source)  # the points it laid out are used up
+    if spec.get("at_once"):  # how many of this area its owner may have: the oldest makes room
+        mine = [old for old in typed_zones(engine) if old.owner_id == actor.entity_id and old.source_definition_id == ctx.source]
+        for old in mine[:max(0, len(mine) + 1 - int(spec["at_once"]))]:
+            remove(engine, old, "REPLACED")
     engine.state.zones[zone.zone_id] = zone
     engine._append_event("ZONE_CREATED", ctx.source, actor_id=actor.entity_id, payload={"zone": zone.model_dump(mode="json")})
     conc = actor.concentration
@@ -491,6 +495,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          **({"owner_sees": True} if spec.get("owner_sees") else {}),
                          **({"team_sees": True} if spec.get("team_sees") else {}),
                          **({"height_ft": spec["height_ft"]} if spec.get("height_ft") is not None else {}),
+                         **({"leash_ft": int(spec["leash_ft"])} if spec.get("leash_ft") else {}),
                          # General cone geometry choice survives projection and reload.
                          **({'include_origin': 1} if spec.get('include_origin') else {}),
                          **({"blocks": int(spec["blocks"]),
@@ -498,6 +503,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          **({"area_vertex": [actor.position.x, actor.position.y, actor.position.z],
                              "width_ft": spec.get("width_ft")} if spec.get("shape") in {"line", "cone"} else {}),
                          **({"spreads": True} if spec.get("spreads") else {}),
+                         **({"holds_marks": list(spec["holds_marks"])} if spec.get("holds_marks") else {}),
                          **({'opening_width_milliinch':spec['opening_width_milliinch']} if spec.get('opening_width_milliinch') is not None else {}),
                          # A shape laid down at its aim point keeps that placement in the saved fight, so a reloaded
                          # or re-centered area covers the same squares it did when it was cast (a plain 1, never a

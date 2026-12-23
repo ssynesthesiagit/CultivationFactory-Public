@@ -1281,6 +1281,8 @@ def attempt_description(data: dict[str, Any], action_cost: str = "Action") -> st
 
 
 def escape_option(ctx: Any, row: dict[str, Any]) -> None:
+    from .typed_executor import mark_condition_id
+
     names = [str(name) for name in row.get("guards") or []]
     if not names:
         return
@@ -1290,7 +1292,7 @@ def escape_option(ctx: Any, row: dict[str, Any]) -> None:
             continue
         guards = []
         for name in names:
-            wanted = _condition_id(name)
+            wanted = mark_condition_id(name[5:], ctx.actor.entity_id) if name.startswith("mark:") else _condition_id(name)
             found = [(int(c.applied_sequence or 0), iid) for iid, c in subject.conditions.items()
                      if c.condition_id == wanted and c.source_definition_id == ctx.source and c.source_actor_id == ctx.actor.entity_id]
             if found:

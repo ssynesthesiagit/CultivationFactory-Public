@@ -220,7 +220,36 @@
    },
    "cost": [],
    "use_limit": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "venom_sovereign",
+     "of": [
+      "POISON_BASE_DELIVER_THE_DOSE"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Dose Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      },
+      {
+       "type": "mark",
+       "mark": "Toxin Burden",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

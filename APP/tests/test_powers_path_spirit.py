@@ -1,0 +1,192 @@
+"""The Spirit Awakening Path's features in a fight: one test per shared rule they run on.
+Each: what the printed text gives when its condition holds, and nothing when it does not."""
+from combat import typed_executor, zones
+from combat.typed_executor import mark_condition_id
+from tests.foundation_fight import *
+
+P = "tianxia.path.spirit_awakening.feature."
+IDS = [P + name for name in ("soulward_response", "spiritual_sense", "mind_spike", "soul_gaze", "domain_pressure", "astral_projection",
+                             "soul_vessel", "soul_armor", "spiritual_exorcism", "domain_manifestation", "soul_splitting", "immortal_spirit")]
+FRAGMENT = " from Soul Fragment (5,6)"
+MARK = mark_condition_id("Resonance", ME)
+
+
+def spirit(cl=20, ids=IDS):
+    return Fight(ids, cl=cl, primary="Resonance")
+
+
+def press(f, name, target=None, dice=()):
+    f.e.state.current_actor_id = ME; ready(f.e); script(f.e, list(dice))
+    use(f.e, name, target)
+
+
+def spike(f, *dice):
+    press(f, "Mind Spike", FOE, dice or (2, 4, 4, 4, 4, 4))  # a failed save
+
+
+def buttons(f, who=ME):
+    ready(f.e); f.e.state.current_actor_id = who
+    return {c.display_name.split(" at ")[0] for c in f.e.legal_candidates() if c.actor_id == who}
+
+
+def has(f, who, condition):
+    return any(c.condition_id == condition for c in f.e.state.actors[who].conditions.values())
+
+
+def save(f, who, ability, dc, die, source_cl=None, on_fail=(), on_success=()):
+    """The foe forces one typed save on ``who``."""
+    f.me.reaction_available = True; f.e.state.current_actor_id = FOE; script(f.e, [die, die, 4, 4])
+    action = next(a for a in f.e.action_catalog.values() if a.owner_id == ME)
+    ctx = typed_executor.Context(f.e, f.foe, action, None, {"numbers": {"pb": 4, "save_dc": dc, "cl": source_cl}},
+                                 [f.e.state.actors[who]], f.e.state.actors[who], {})
+    typed_executor.BLOCKS["save"](ctx, {"type": "save", "ability": ability, "on_fail": list(on_fail), "on_success": list(on_success)})
+
+
+def condition(name):
+    return {"type": "condition", "condition": name, "applies_to": "target"}
+
+
+def test_rescue_spares_damage():
+    """Soul Armor: a save Soulward Response turns into a success costs no Psychic damage; other damage is still halved."""
+    for armor, kind, lost in ((True, "psychic", 0), (True, "fire", 4), (False, "psychic", 4)):
+        f = spirit(ids=IDS if armor else [i for i in IDS if not i.endswith("soul_armor")])
+        before = f.me.current_hp
+        save(f, ME, "wis", 10, 5, on_fail=[{"type": "damage", "applies_to": "target", "dice": {"count": 2, "sides": 6},
+                                              "damage_types": [kind]}], on_success=[{"type": "half_damage"}])
+        assert before - f.me.current_hp == lost, (armor, kind)
+
+
+def test_immunity_below_source_level():
+    """Immortal Spirit: a lower-level source cannot frighten or charm; an equal one still can."""
+    for name, source_cl, applied in (("frightened", 19, False), ("charmed", 19, False), ("frightened", 20, True), ("prone", 19, True)):
+        f = spirit()
+        save(f, ME, "str", 15, 1, source_cl=source_cl, on_fail=[condition(name)])
+        assert has(f, ME, "condition:typed." + name) == applied, (name, source_cl)
+
+
+def test_fragment_expressions():
+    """Soul Splitting: after paid technique or Mind Spike, one Fragment Expression a turn, only with a Fragment out."""
+    names = ("Echo Spike" + FRAGMENT, "Maintain Pressure" + FRAGMENT, "Guard Soul" + FRAGMENT)
+    f = spirit()
+    spike(f)
+    assert not has(f, ME, "condition:typed.state.fragment_ready")  # no Fragment, nothing readied
+    f = spirit()
+    press(f, "Soul Splitting at 5,6")
+    assert not {names[0], names[1]} & buttons(f)  # nobody is marked yet
+    spike(f)
+    assert set(names) <= buttons(f)
+    before = f.foe.current_hp
+    press(f, names[0], FOE)
+    assert before - f.foe.current_hp == 6  # Wisdom 2 + proficiency 4
+    press(f, "Domain Manifestation")  # paid again the same turn: still one expression
+    assert not set(names) & buttons(f)
+    f = spirit()
+    press(f, "Soul Splitting at 5,6")
+    press(f, names[2], ALLY)
+    assert f.e.state.actors[ALLY].temporary_hp == 8
+
+
+def test_fragment_destroyed():
+    """A destroyed Fragment: 4d10 Psychic to its owner, through Soul Armor's Resistance."""
+    f = spirit()
+    press(f, "Soul Splitting at 5,6")
+    fragment = next(a for a in f.e.state.actors.values() if a.summon)
+    before = f.me.current_hp
+    script(f.e, [10] * 4)
+    f.foe_hits(100, "FIRE", who=fragment.entity_id)
+    assert not f.e.state.actors[fragment.entity_id].active and before - f.me.current_hp == 40
+
+
+def test_domain():
+    """Domain Manifestation: 30 ft for 6, 60 ft for 4 at CL 20; marks inside do not expire; ends if Incapacitated."""
+    for cl, cells, price, held in ((15, 6, 6, True), (20, 12, 4, True), (20, 12, 4, False)):
+        f = spirit(cl)
+        points = f.me.resources["resource:core.resonance"]
+        if held:
+            press(f, "Domain Manifestation")
+            zone = next(z for z in f.e.state.zones.values() if z.active)
+            assert (zone.radius_cells, points - f.me.resources["resource:core.resonance"]) == (cells, price), cl
+        spike(f)
+        for _ in range(8):
+            use(f.e, "End turn", None, actor_id=f.e.deciding_actor().entity_id)
+        assert has(f, FOE, MARK) == held, (cl, held)
+        if held:
+            save(f, ME, "str", 15, 1, on_fail=[condition("stunned")])
+            assert not any(z.active for z in f.e.state.zones.values())
+
+
+def test_exorcism_by_level_gap():
+    """Spiritual Exorcism: 6+ levels lower ends it, 3-5 lower holds it off for the scene, within 2 a turn, 3+ higher only a new save."""
+    from combat import effect_endings
+    real = effect_endings.source_cl
+    try:
+        for source_cl, left, rounds in ((14, False, None), (15, True, 10), (19, True, 1), (22, True, 1), (23, True, None)):
+            effect_endings.source_cl = lambda ctx, item, cl=source_cl: cl
+            f = spirit()
+            assert "Spiritual Exorcism" not in buttons(f)  # nothing to end
+            save(f, ALLY, "wis", 15, 1, on_fail=[condition("frightened")])
+            press(f, "Spiritual Exorcism", ALLY, (18, 1, 1))  # my check succeeds, the repeated save fails
+            ally = f.e.state.actors[ALLY]
+            assert bool(ally.conditions) == left, source_cl
+            assert [row["turn"] for row in ally.turn_flags.get("typed_round_suppressed", [])] == ([rounds] if rounds else []), source_cl
+    finally:
+        effect_endings.source_cl = real
+
+
+def test_vessel():
+    """Soul Vessel: the imprint keeps its mark, and Vessel Ward adds PB to an imprinted ally's INT, WIS or CHA save only."""
+    for imprinted, ability, passed in ((True, "wis", True), (True, "str", False), (False, "wis", False)):
+        f = spirit()
+        if imprinted:
+            press(f, "Imprint a Willing Ally", ALLY)
+        save(f, ALLY, ability, 12, 9, on_fail=[condition("prone")])
+        assert has(f, ALLY, "condition:typed.prone") != passed, (imprinted, ability)
+    f = spirit()
+    spike(f)
+    press(f, "Imprint a Marked Creature", FOE, (2, 2))
+    spike(f)  # a fresh short mark does not replace the lasting one
+    assert [c.expires_on for c in f.foe.conditions.values() if c.condition_id == MARK] == ["UNTIL_REMOVED"]
+    assert "Break free" in buttons(f, FOE)
+
+
+def test_astral_projection():
+    """Astral Projection: you fly but cannot attack; damage or choice returns you to your body, without a fall."""
+    attacks = {"Mind Spike", "Domain Pressure", "Unarmed Strike", "Astral Projection"}
+    for back in ("hit", "Return to Body"):
+        f = spirit()
+        assert attacks <= buttons(f)
+        me = f.e.state.actors[ME]
+        body, hp = me.position, me.current_hp
+        press(f, "Astral Projection")
+        assert not attacks & buttons(f) and has(f, ME, "condition:typed.invisible")
+        ready(f.e)
+        press(f, next(c.display_name for c in f.e.legal_candidates() if c.display_name.startswith("Fly to ")
+                      and c.display_name.endswith("at 20 ft.")))
+        assert f.e.state.actors[ME].position.z == 4
+        if back == "hit":
+            f.foe_hits(5)
+        else:
+            press(f, back)
+        assert attacks <= buttons(f) and not has(f, ME, "condition:typed.invisible"), back
+        me = f.e.state.actors[ME]
+        assert me.position == body and hp - me.current_hp <= (5 if back == "hit" else 0), back
+
+
+def test_spiritual_pressure():
+    """A Frightened-immune foe takes two pressures from Domain Pressure; Opened Spirit hinders its next save against you."""
+    real = typed_executor.condition_immune
+    try:
+        for immune, frightened, pressures in ((False, True, 0), (True, False, 2)):
+            typed_executor.condition_immune = lambda e, a, name, cl=None, on=immune: (on and name == "frightened") or real(e, a, name, cl)
+            f = spirit()
+            press(f, "Domain Pressure at 5,6", dice=(2, 2))
+            assert has(f, FOE, "condition:typed.frightened") == frightened, immune
+            assert len(f.foe.modifiers) == pressures, immune
+    finally:
+        typed_executor.condition_immune = real
+    f = spirit()
+    press(f, "Choose Spiritual Pressure: Opened Spirit")
+    spike(f); spike(f)
+    mark_event = len(f.e.events)
+    spike(f)
+    assert next(e for e in f.e.events[mark_event:] if e.event_type == "SAVE_ROLLED").payload["mode"] == "DISADVANTAGE"

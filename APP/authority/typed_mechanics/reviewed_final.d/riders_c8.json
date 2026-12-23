@@ -44,14 +44,24 @@
   },
   "tianxia.tradition.spirit.ancestral_channeler.feature.possession_by_the_past": {
    "text_sha256": "50ffd27fb350933f6a1fb32290749a96bc4a0d0d18248506f556db35e4802d6b",
-   "effects": [],
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "formula": "key_ability_modifier",
+     "duration": "triggering_attack"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
     "trigger": "You fail a saving throw, fail an ability check associated with one of your Offices, or are hit by an attack while you can act.",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "hit"
+    }
    },
    "range": null,
    "area": null,
@@ -81,7 +91,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.ancestral_channeler.feature.legacy_made_present": {
    "text_sha256": "29a78aaa4bed40021dd883e1bfdc04201e0ec44521e9017b7c2cedd57402c56b",
@@ -3298,7 +3308,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.grief_eater.feature.taste_of_sorrow": {
    "text_sha256": "0725528203bb2ccd81de72c086a38f4471c7c90e48e879b0487aa06aca342b71",
@@ -5810,7 +5820,13 @@
   },
   "tianxia.tradition.spirit.mudang.feature.grand_mudang_procession": {
    "text_sha256": "6d0633f6ac2d145b979f4027b0411e22ef6e8ca0cb4b50c8e09b3a2786638097",
-   "effects": [],
+   "effects": [
+    {
+     "type": "summon",
+     "applies_to": "self",
+     "group": "grand_spirit_procession"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -5843,7 +5859,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.mushroom_dreamwalker.feature.mycelial_dream": {
    "text_sha256": "480b918514b55b4855452f6a2a8dad515f93a4e77e42b89e54a39deee1473207",
@@ -6688,7 +6704,60 @@
   },
   "tianxia.tradition.spirit.seraphic_molter.feature.wingless_ascent": {
    "text_sha256": "601c0fd6f6eae42daa6384c85b5ff53a414a29bf44c524ab0008db47443d6233",
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "Wingless Ascent",
+     "duration": "one_minute",
+     "expires_on": "END_OF_SCENE"
+    },
+    {
+     "type": "choose_willing",
+     "applies_to": "ally",
+     "range_ft": 10,
+     "effects": [
+      {
+       "type": "damage_reduction",
+       "applies_to": "target",
+       "formula": "pb+key",
+       "once_per_round": true,
+       "damage_types": [
+        "psychic",
+        "radiant",
+        "necrotic"
+       ],
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "while": "Wingless Ascent",
+     "effects": [
+      {
+       "type": "choose_willing",
+       "applies_to": "ally",
+       "range_ft": 10,
+       "effects": [
+        {
+         "type": "damage_reduction",
+         "applies_to": "target",
+         "formula": "pb+key",
+         "once_per_round": true,
+         "damage_types": [
+          "psychic",
+          "radiant",
+          "necrotic"
+         ],
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -6718,12 +6787,43 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.seraphic_molter.feature.burn_away_the_lesser_self": {
    "text_sha256": "47ee7e743bc778d7e9604e677173eaa327c38c0e7ca73ec2fab03b2a64596168",
    "effects": [],
-   "options": null,
+   "options": [
+    {
+     "label": "Charmed",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "charmed"
+      }
+     ]
+    },
+    {
+     "label": "Frightened",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "frightened"
+      }
+     ]
+    },
+    {
+     "label": "Poisoned",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "poisoned"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
@@ -6752,11 +6852,154 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.seraphic_molter.feature.eyes_in_the_wings": {
    "text_sha256": "16ea9fc60a851f42fe58b2ec40e64f710d721d210a761a214b11515f7abcbf98",
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "Eyes in the Wings",
+     "duration": "one_minute",
+     "expires_on": "END_OF_SCENE"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "limit": "once_per_round",
+     "once_group": "eyes",
+     "while": "Eyes in the Wings",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "options": [
+        {
+         "label": "Heavy Soul",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "formula": "none",
+           "on": "walk",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Stilled Intent",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Shaken Purpose",
+         "effects": [
+          {
+           "roll_target": {
+            "kind": "attack",
+            "preview": {
+             "kind": "attack",
+             "group": "attack"
+            }
+           },
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "its next attack roll",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Repelled Heart",
+         "effects": [
+          {
+           "type": "held_at_distance",
+           "applies_to": "target",
+           "mode": "closer",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_save_succeeded",
+     "by": "self",
+     "limit": "once_per_round",
+     "once_group": "eyes",
+     "while": "Eyes in the Wings",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "options": [
+        {
+         "label": "Heavy Soul",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "formula": "none",
+           "on": "walk",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Stilled Intent",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Shaken Purpose",
+         "effects": [
+          {
+           "roll_target": {
+            "kind": "attack",
+            "preview": {
+             "kind": "attack",
+             "group": "attack"
+            }
+           },
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "its next attack roll",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Repelled Heart",
+         "effects": [
+          {
+           "type": "held_at_distance",
+           "applies_to": "target",
+           "mode": "closer",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -6786,7 +7029,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.seraphic_molter.feature.molt_the_mortal_name": {
    "text_sha256": "643d120a425b29fd219e70cb547868fefa3c8d968f8aee6f720106f6689f144a",
@@ -7022,7 +7265,13 @@
   },
   "tianxia.tradition.spirit.soul_warden_necromancer.feature.lord_of_the_dead": {
    "text_sha256": "2c933dac4d950b4084019d043703b66ca66865d1b423e7939e751b0b1aed7537",
-   "effects": [],
+   "effects": [
+    {
+     "type": "summon",
+     "applies_to": "self",
+     "group": "warden_wraith"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -7060,7 +7309,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.soulstring_dancer.feature.threaded_step": {
    "text_sha256": "4e8031b4948f61e72e6f70a85e65a2983eca75a037e337aeb8f3e39520d6b906",
@@ -7458,7 +7707,395 @@
   "tianxia.tradition.spirit.sovereign_will.feature.commanding_voice": {
    "text_sha256": "9284046ec8d6996e2cc34778d17e45a50d0c3d78bc8e08fe35517faeed911516",
    "effects": [],
-   "options": null,
+   "options": [
+    {
+     "label": "Halt",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "becomes": 0,
+         "expires_on": "END_OF_HOLDER_NEXT_TURN"
+        },
+        {
+         "type": "mark",
+         "mark": "Resonance",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        },
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "flat": 1,
+         "resource_id": "resource:named.mandate"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "menu",
+         "id": "spiritual_pressure",
+         "name": "Spiritual Pressure",
+         "label": "Choose one Spiritual Pressure effect",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Heavy Soul",
+          "Stilled Intent",
+          "Shaken Purpose",
+          "Repelled Heart"
+         ],
+         "default": [
+          "Heavy Soul"
+         ],
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "on": "walk",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Heavy Soul",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Stilled Intent",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Shaken Purpose",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Repelled Heart",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Kneel",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        },
+        {
+         "type": "cannot_stand",
+         "applies_to": "target",
+         "expires_on": "END_OF_HOLDER_NEXT_TURN",
+         "label": "Commanding Voice: cannot stand up this turn"
+        },
+        {
+         "type": "mark",
+         "mark": "Resonance",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        },
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "flat": 1,
+         "resource_id": "resource:named.mandate"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "menu",
+         "id": "spiritual_pressure",
+         "name": "Spiritual Pressure",
+         "label": "Choose one Spiritual Pressure effect",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Heavy Soul",
+          "Stilled Intent",
+          "Shaken Purpose",
+          "Repelled Heart"
+         ],
+         "default": [
+          "Heavy Soul"
+         ],
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "on": "walk",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Heavy Soul",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Stilled Intent",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Shaken Purpose",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Repelled Heart",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Silence",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "silenced",
+         "applies_to": "target",
+         "expires_on": "END_OF_HOLDER_NEXT_TURN"
+        },
+        {
+         "type": "mark",
+         "mark": "Resonance",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        },
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "flat": 1,
+         "resource_id": "resource:named.mandate"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "menu",
+         "id": "spiritual_pressure",
+         "name": "Spiritual Pressure",
+         "label": "Choose one Spiritual Pressure effect",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Heavy Soul",
+          "Stilled Intent",
+          "Shaken Purpose",
+          "Repelled Heart"
+         ],
+         "default": [
+          "Heavy Soul"
+         ],
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "on": "walk",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Heavy Soul",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Stilled Intent",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Shaken Purpose",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Repelled Heart",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Drop",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "drop_item",
+         "applies_to": "target"
+        },
+        {
+         "type": "mark",
+         "mark": "Resonance",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        },
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "flat": 1,
+         "resource_id": "resource:named.mandate"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "menu",
+         "id": "spiritual_pressure",
+         "name": "Spiritual Pressure",
+         "label": "Choose one Spiritual Pressure effect",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Heavy Soul",
+          "Stilled Intent",
+          "Shaken Purpose",
+          "Repelled Heart"
+         ],
+         "default": [
+          "Heavy Soul"
+         ],
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "on": "walk",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Heavy Soul",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Stilled Intent",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Shaken Purpose",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Repelled Heart",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -7486,12 +8123,14 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "text": "One creature within 60 feet"
+   },
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
    "requires_hearing": true,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.sovereign_will.feature.break_their_will": {
    "text_sha256": "da872101febbf338970936f03408f401e0b58e95f1ab793fd2466ae0546c8bad",
@@ -7639,7 +8278,441 @@
   "tianxia.tradition.spirit.sovereign_will.feature.edict_of_heaven": {
    "text_sha256": "9c84f1d1400bfb86864d2f00535687618f008d7d93665aeddc69c287cec9f1ba",
    "effects": [],
-   "options": null,
+   "options": [
+    {
+     "label": "No Advance",
+     "effects": [
+      {
+       "type": "rider_choose_area_recipients",
+       "automatic_side": "ENEMY",
+       "automatic_perceived_only": true
+      },
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "menu",
+         "id": "spiritual_pressure",
+         "name": "Spiritual Pressure",
+         "label": "Choose one Spiritual Pressure effect",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Heavy Soul",
+          "Stilled Intent",
+          "Shaken Purpose",
+          "Repelled Heart"
+         ],
+         "default": [
+          "Heavy Soul"
+         ],
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "on": "walk",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Heavy Soul",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Stilled Intent",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Shaken Purpose",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Repelled Heart",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "No Escape",
+     "effects": [
+      {
+       "type": "rider_choose_area_recipients",
+       "automatic_side": "ENEMY",
+       "automatic_perceived_only": true
+      },
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "farther",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "menu",
+         "id": "spiritual_pressure",
+         "name": "Spiritual Pressure",
+         "label": "Choose one Spiritual Pressure effect",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Heavy Soul",
+          "Stilled Intent",
+          "Shaken Purpose",
+          "Repelled Heart"
+         ],
+         "default": [
+          "Heavy Soul"
+         ],
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "on": "walk",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Heavy Soul",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Stilled Intent",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Shaken Purpose",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Repelled Heart",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "No Reaction",
+     "effects": [
+      {
+       "type": "rider_choose_area_recipients",
+       "automatic_side": "ENEMY",
+       "automatic_perceived_only": true
+      },
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "menu",
+         "id": "spiritual_pressure",
+         "name": "Spiritual Pressure",
+         "label": "Choose one Spiritual Pressure effect",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Heavy Soul",
+          "Stilled Intent",
+          "Shaken Purpose",
+          "Repelled Heart"
+         ],
+         "default": [
+          "Heavy Soul"
+         ],
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "on": "walk",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Heavy Soul",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Stilled Intent",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Shaken Purpose",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Repelled Heart",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "No Speech",
+     "effects": [
+      {
+       "type": "rider_choose_area_recipients",
+       "automatic_side": "ENEMY",
+       "automatic_perceived_only": true
+      },
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "silenced",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "menu",
+         "id": "spiritual_pressure",
+         "name": "Spiritual Pressure",
+         "label": "Choose one Spiritual Pressure effect",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Heavy Soul",
+          "Stilled Intent",
+          "Shaken Purpose",
+          "Repelled Heart"
+         ],
+         "default": [
+          "Heavy Soul"
+         ],
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "on": "walk",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Heavy Soul",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Stilled Intent",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Shaken Purpose",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Repelled Heart",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "No Passage",
+     "effects": [
+      {
+       "type": "rider_choose_area_recipients",
+       "automatic_side": "ENEMY",
+       "automatic_perceived_only": true
+      },
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "deny_teleport",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "menu",
+         "id": "spiritual_pressure",
+         "name": "Spiritual Pressure",
+         "label": "Choose one Spiritual Pressure effect",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Heavy Soul",
+          "Stilled Intent",
+          "Shaken Purpose",
+          "Repelled Heart"
+         ],
+         "default": [
+          "Heavy Soul"
+         ],
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "on": "walk",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Heavy Soul",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Stilled Intent",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Shaken Purpose",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        },
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "option": "Repelled Heart",
+         "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:84",
+         "menu": "spiritual_pressure"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -7647,11 +8720,12 @@
     "requirement": null,
     "source": "model_v2"
    },
-   "range": {
-    "kind": "feet",
-    "feet": 60
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 60,
+    "centered_on_self": true
    },
-   "area": null,
    "cost": [
     [
      {
@@ -7684,7 +8758,7 @@
    "min_cp_cost": null,
    "weapon_delivery": null,
    "requires_hearing": true,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.sovereign_will.feature.retainer_of_the_empty_throne": {
    "text_sha256": "985f729627ea8ec545148d1b282cfd7c9158405989f663abbc7cae2e2e8e369a",
@@ -7751,7 +8825,61 @@
   },
   "tianxia.tradition.spirit.thrum_of_the_grave.feature.gravebeat": {
    "text_sha256": "b2eedda49b2d133ef990ddeba2a9a477d3e45a674818ed710c359f0c1d607c1c",
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "Gravebeat",
+     "duration": "one_minute",
+     "expires_on": "END_OF_SCENE"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "subject": "marked",
+     "types": [
+      "psychic"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "gravebeat",
+     "while": "Gravebeat",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "psychic"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "subject": "marked",
+     "types": [
+      "necrotic"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "gravebeat",
+     "while": "Gravebeat",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "necrotic"
+       ]
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -7781,11 +8909,40 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.thrum_of_the_grave.feature.dead_march": {
    "text_sha256": "96bf1b0b8693647cd9de178b03eca631ef3c547a5f9f205e16c027d7096034f6",
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -15,
+       "on": "walk",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "on": "walk",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -7814,11 +8971,13 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "text": "One creature within 60 feet"
+   },
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.thrum_of_the_grave.feature.burial_drum": {
    "text_sha256": "d0d985557aea1d3a1dd147a144ab2db11dd7f20ff43bb4f6c8499620944c887b",
@@ -8344,7 +9503,208 @@
   "tianxia.tradition.spirit.yokai_channeler.feature.true_yokai_form": {
    "text_sha256": "567b3abd2f6ce2c2a0b423aeaa868115428a93483c7507bc5c8d99928886d97a",
    "effects": [],
-   "options": null,
+   "options": [
+    {
+     "label": "Kitsune, resist psychic",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "True Yokai Form",
+       "duration": "one_minute",
+       "expires_on": "END_OF_SCENE"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "psychic"
+       ],
+       "expires_on": "END_OF_SCENE"
+      },
+      {
+       "type": "general_flight",
+       "applies_to": "self",
+       "speed_ft": 40,
+       "hover": true,
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      }
+     ]
+    },
+    {
+     "label": "Kitsune, resist fire",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "True Yokai Form",
+       "duration": "one_minute",
+       "expires_on": "END_OF_SCENE"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "fire"
+       ],
+       "expires_on": "END_OF_SCENE"
+      },
+      {
+       "type": "general_flight",
+       "applies_to": "self",
+       "speed_ft": 40,
+       "hover": true,
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      }
+     ]
+    },
+    {
+     "label": "Tengu, resist thunder",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "True Yokai Form",
+       "duration": "one_minute",
+       "expires_on": "END_OF_SCENE"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "thunder"
+       ],
+       "expires_on": "END_OF_SCENE"
+      },
+      {
+       "type": "general_flight",
+       "applies_to": "self",
+       "speed_ft": 50,
+       "hover": false,
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      }
+     ]
+    },
+    {
+     "label": "Tengu, resist force",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "True Yokai Form",
+       "duration": "one_minute",
+       "expires_on": "END_OF_SCENE"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "force"
+       ],
+       "expires_on": "END_OF_SCENE"
+      },
+      {
+       "type": "general_flight",
+       "applies_to": "self",
+       "speed_ft": 50,
+       "hover": false,
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      }
+     ]
+    },
+    {
+     "label": "Kappa, resist cold",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "True Yokai Form",
+       "duration": "one_minute",
+       "expires_on": "END_OF_SCENE"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "cold"
+       ],
+       "expires_on": "END_OF_SCENE"
+      }
+     ]
+    },
+    {
+     "label": "Kappa, resist bludgeoning",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "True Yokai Form",
+       "duration": "one_minute",
+       "expires_on": "END_OF_SCENE"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "expires_on": "END_OF_SCENE"
+      }
+     ]
+    },
+    {
+     "label": "Jorogumo, resist poison",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "True Yokai Form",
+       "duration": "one_minute",
+       "expires_on": "END_OF_SCENE"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "poison"
+       ],
+       "expires_on": "END_OF_SCENE"
+      }
+     ]
+    },
+    {
+     "label": "Jorogumo, resist psychic",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "True Yokai Form",
+       "duration": "one_minute",
+       "expires_on": "END_OF_SCENE"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "psychic"
+       ],
+       "expires_on": "END_OF_SCENE"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -8374,7 +9734,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.yokai_channeler.feature.yokai_lord": {
    "text_sha256": "d8da9e364e7ea6bdfa3cab1d25660f2124b9469507f6d6f1c972d1eca3a00b10",

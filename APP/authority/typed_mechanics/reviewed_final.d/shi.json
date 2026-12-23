@@ -559,8 +559,8 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "1 Stamina or 1 CP through an explicit non-Body access feature"
+      "resource": "cp",
+      "amount": 1
      }
     ]
    ],
@@ -1073,19 +1073,33 @@
       "applies_to": "target"
      },
      {
+      "type": "save",
       "ability": "str",
       "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "on_fail": [],
-      "on_success": [],
-      "origin": "model_v2",
-      "type": "save"
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "disarmed",
+        "applies_to": "target"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "attack",
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         },
+         "next": true
+        },
+        "on": "the next attack roll with that object",
+        "duration": "until_start_of_next_turn"
+       }
+      ]
      }
     ],
     "target_requires_mark": "Point",
@@ -1105,7 +1119,7 @@
     "kind": "special",
     "text": "Until the end of the target's next turn"
    },
-   "automation_coverage": null
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

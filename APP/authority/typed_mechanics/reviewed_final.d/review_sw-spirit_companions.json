@@ -2245,7 +2245,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:97",
      "origin": "model_v2"
     },
     {
@@ -2254,6 +2253,22 @@
      "duration": "one_minute",
      "label": "Sword-Sovereign Incarnation",
      "origin": "auto54_sword"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": "one_minute"
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 60,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -2296,7 +2311,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "c2ff8b86c795c6947c695d17450a642c025088ea922e69d9c216a469561c1a27"
+   "text_sha256": "c2ff8b86c795c6947c695d17450a642c025088ea922e69d9c216a469561c1a27",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step#life_severing_sword": {
    "effects": [],

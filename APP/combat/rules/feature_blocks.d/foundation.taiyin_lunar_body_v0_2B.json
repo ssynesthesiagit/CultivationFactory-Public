@@ -46,6 +46,21 @@
      ]
     }
    ]
+  },
+  "foundation.taiyin_lunar_body_v0_2B.refined_moon_well_root": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [
+      "CON",
+      "WIS"
+     ],
+     "against": [
+      "unconscious"
+     ]
+    }
+   ]
   }
  }
 }

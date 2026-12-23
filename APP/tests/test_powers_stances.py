@@ -29,20 +29,10 @@ def test_dose_riders():
 def test_turn_and_initiative_openers():
     f = Fight([T + "poison.mild_inoculation"], qi=5, focus=1)
     assert f.me.conditions, "mild inoculation"
-    for ability in ("TAL_BERSERKER_DREADNOUGHT", "TAL_BERSERKER_MARAUDER"):
-        f = Fight([ability])
-        f.me.turn_flags.clear(); f.me.conditions.clear(); f.me.modifiers.clear()
-        f.e.state.round_number += 1
-        typed_reactions.on_turn_start(f.e, f.me)
-        assert -2 in mods(f.me, "armor_class") and "adrenaline" in conds(f.me), (ability, conds(f.me))
-
-
-def test_berserker_openers_share_one_a_round():
     f = Fight(["TAL_BERSERKER_DREADNOUGHT", "TAL_BERSERKER_MARAUDER"])
-    f.me.turn_flags.clear(); f.me.modifiers.clear()
-    f.e.state.round_number += 1
-    typed_reactions.on_turn_start(f.e, f.me)
-    assert mods(f.me, "armor_class") == [-2]
+    f.me_uses("Dreadnought")
+    assert mods(f.me, "armor_class") == [-2] and "adrenaline" in conds(f.me)
+    assert not [row for row in f.e.legal_candidates() if row.display_name == "Marauder"], "one Adrenaline talent a turn"
 
 
 def test_on_kill_drop_and_mark():

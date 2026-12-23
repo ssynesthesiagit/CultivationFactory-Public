@@ -214,7 +214,7 @@
      }
     ]
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.calligraphy_cultivator.feature.heaven_s_script": {
    "text_sha256": "f7a7eb4977f0adf072a26ab4194b123e90df487360984ba447b6bc053058708b",
@@ -323,7 +323,7 @@
     ]
    ],
    "use_limit": "text:once per scene",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.calligraphy_cultivator.feature.living_character": {
    "text_sha256": "acf6970e2eb8c902015085a58f22ed99f7b33afb70c65ccd08bbebd076a6db9b",

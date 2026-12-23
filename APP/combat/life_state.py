@@ -70,6 +70,8 @@ SEAL = "condition:typed.yellow_spring_seal"
 MODE = "condition:typed.death_save_mode"
 UNCONSCIOUS = "condition:typed.life_unconscious"
 RECOVERY = "condition:typed.deathless_recovery"
+ROSE = "life_round_rose"  # a "rises" row used up this fight
+STAND_FT = 5
 RECORD = "life_round_record"  # {"ok": n, "bad": n}: "_round_" keeps it through the turn reset, and the runtime snapshot keeps it in a saved fight
 HP_BEFORE = "life_round_hp_before"
 DOOMED = "life_round_doomed"
@@ -203,7 +205,39 @@ def wants_dying(engine: Any, target: Any) -> bool:
         return target.summon is None
     if any(condition.condition_id in (SEAL, SOUL) for condition in target.conditions.values()):
         return True
-    return bool(_modes(target, engine)) or bool({"soul_lamp"} & set(rows(engine, target)))
+    return bool(_modes(target, engine)) or "soul_lamp" in rows(engine, target) or _can_rise(engine, target) is not None
+
+
+def _can_rise(engine: Any, actor: Any) -> dict[str, Any] | None:
+    """The "rises" row (spend a resource at 0 Hit Points to get up, once a fight) while it can still be used."""
+    row = rows(engine, actor).get("rises")
+    if not row or actor.turn_flags.get(ROSE) or is_dead(actor) or actor.resources.get(row["resource_id"], 0) < row["amount"]:
+        return None
+    return row
+
+
+def _rise(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
+    """Its own turn starts at 0 Hit Points: pay, heal, wake and stand. The player is asked; a computer-run one rises."""
+    from . import needle
+
+    source, name = row["feature_id"], row.get("name") or "Rise"
+    automatic = (getattr(engine, "typed_control_modes", None) or {}).get(actor.entity_id) == "LOCAL_AUTO"
+    if not needle.ask(engine, engine._active_intent, "START_OF_TURN", actor,
+                      "choice:life.rise:" + needle.checkpoint_id(engine, "RISE", actor.entity_id), ["rise"],
+                      labels={"rise": f"Use {name} to get back up"}, prompt=f"{name}: get back up from 0 HP?",
+                      name=name, feature_id=source, allow_decline=True, automatic=automatic, target_id=actor.entity_id):
+        return False
+    actor.turn_flags[ROSE] = True
+    with activation(engine, actor, source):
+        engine._spend_resource(actor, row["resource_id"], row["amount"], source)
+        heal_to(engine, actor, row["heal"], source, actor.entity_id)
+    if not actor.active or is_dead(actor) or actor.current_hp <= 0:
+        return True  # healing was prevented or spent: the price stays paid
+    actor.action_available = actor.bonus_action_available = actor.reaction_available = True
+    actor.movement_remaining_ft = engine._effective_speed(actor)
+    from .posture import stand_up
+    stand_up(engine, actor, source_id=source, cost=STAND_FT, ignore_speed=True)
+    return True
 
 
 def zero_hp(engine: Any, target: Any, source_id: str, intent: Any) -> str | None:
@@ -565,7 +599,7 @@ def scheduled_recovery(engine: Any, actor: Any) -> bool | None:
     """
     if not actor.active or actor.life_state not in ("DYING", "STABLE"):
         return None
-    return True if any(c.condition_id == RECOVERY for c in actor.conditions.values()) else None
+    return True if _can_rise(engine, actor) or any(c.condition_id == RECOVERY for c in actor.conditions.values()) else None
 
 
 def stabilize(engine: Any, target: Any, source_id: str) -> bool:
@@ -716,6 +750,13 @@ def _turn_start(engine: Any, actor: Any) -> None:
         if actor.active and not is_dead(actor) and actor.current_hp > 0:
             actor.action_available = actor.bonus_action_available = actor.reaction_available = True
             actor.movement_remaining_ft = engine._effective_speed(actor)
+    own = rows(engine, actor).get("rises")
+    if own and actor.active and not is_dead(actor):
+        if actor.current_hp > 0:  # up at the start of its turn: it regenerates; at 0 it may pay to rise instead
+            if own.get("regain") and actor.current_hp < actor.maximum_hp:
+                heal_to(engine, actor, own["regain"], own["feature_id"], actor.entity_id)
+        elif actor.life_state in ("DYING", "STABLE") and _can_rise(engine, actor) and _rise(engine, actor, own):
+            return
     if actor.active and actor.life_state == "DYING" and not is_dead(actor):
         death_save(engine, actor, "system:death_save")
 

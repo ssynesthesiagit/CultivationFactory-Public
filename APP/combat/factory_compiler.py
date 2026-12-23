@@ -1475,7 +1475,8 @@ def _joined(base: list[dict[str, Any]], extra: list[dict[str, Any]]) -> list[dic
     return [*base, *extra]
 
 
-_FEET = {"movement": "distance_ft", "speed": "flat", "shield_face": "width_ft"}  # the feet an upgrade's "plus_ft" adds to
+_FEET = {"movement": "distance_ft", "speed": "flat", "shield_face": "width_ft", "zone": "leash_ft",
+         "move_typed_area": "distance_ft", "origin_choice": "moves_ft"}  # the feet an upgrade's "plus_ft" adds to
 
 
 def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, Any]:
@@ -1567,7 +1568,7 @@ def while_active(ids: list[str], mechanics: dict[str, Any]) -> tuple[list[str], 
     for key in ids:
         for row in (mechanics.get(key) or {}).get("while_active") or []:
             beside[f"{key}+{re.sub('[^a-z0-9]+', '_', row['name'].lower())}"] = {
-                **mechanics[key], **dict.fromkeys(("cost", "use_limit", "range", "area", "target", "options", "upgrades", "answers", "while_active")),
+                **mechanics[key], **dict.fromkeys(("cost", "use_limit", "range", "area", "target", "options", "upgrades", "answers", "while_active", "unless_state")),
                 "duration": {"kind": "instant"}, "part_of": key, **row, "activation": {"economy": row["economy"], "button": row["economy"] == "no_action"}}
         for row in (mechanics.get(key) or {}).get("upgrades") or []:
             for target in row["of"] if row.get("while") else ():
@@ -2502,7 +2503,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     ids += _selected_insight_ids(block)
     if block.get("background_talent_record_id"):
         ids.append(block["background_talent_record_id"])
-    from character_creation.feature_choices import picked_components
+    from character_creation.feature_choices import contracts, picked, picked_components
 
     ids += picked_components(block)
     paths = owner_sheet.get("path_and_subpath") or {}
@@ -2543,7 +2544,9 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     ids += [key for key, row in mechanics.items() if row.get("granted_with") and key not in ids and set(row["granted_with"]) & set(ids)]
     # A record printing several abilities under one heading compiles as those abilities (owner 2026-09-26, Yin's
     # "Marking a Creature"; tools/build_typed_mechanics_authority.py apply_splits).
-    ids = [child for key in ids for child in ((mechanics.get(key) or {}).get("split_into", [key]))]
+    # Of a Path feature that has the player choose one form, only the chosen form.
+    forms = {key: row["parts_of"] for key, row in contracts().items() if row.get("parts_of")}
+    ids = [child for key in ids for child in ([f"{forms[key]}#{picked(owner_sheet, key)}"] if key in forms else (mechanics.get(key) or {}).get("split_into", [key]))]
     if any(key.startswith("insight.") and key not in admitted_insights for key in ids):
         ids = _admit_insight_ids(ids, mechanics, diagnostics, insight_boundaries)
     # Acquisition namespaces can describe the same owned record (including an
@@ -2998,7 +3001,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             # nothing applies every option at once any more (the bug tonight's tournament found).
             keys = []
             for index, option in enumerate(options):
-                option_effects = _variable_spend_effects(_resolve_resource_effects(name_damage_effects(option.get("effects") or [], mechanic["name"]), mechanic=mechanic, primary=primary,
+                option_effects = _variable_spend_effects(_resolve_resource_effects(name_damage_effects(option.get("effects", mechanic.get("effects")) or [], mechanic["name"]), mechanic=mechanic, primary=primary,
                                                                                   pools=pools, foundation_resource=foundation_resource), variable)
                 # Each option is aimed by its own effects: an attacking option of a menu whose shared part is empty
                 # compiled as an ally-only action (Astra's audit, 2026-09-26).
@@ -3043,7 +3046,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 option_key = f"{mechanic_id}#opt{index}"
                 built[option_key] = {"action_id": f"{action_id}#opt{index}", "name": f"{mechanic['name']}: {option.get('label') or ''}",
                                      "economy": option.get("economy") or economy, "target_kind": target_kind, "range_ft": range_ft, "costs": list(option_costs),
-                                     "typed": typed, "mechanic": mechanic, "modifiers": []}
+                                     "typed": typed, "mechanic": {**mechanic, "target": option_mechanic["target"]}, "modifiers": []}
                 keys.append(option_key)
                 keys += _add_ways(built, option_key, other_ways)  # "Cost: 15 Stamina or 15 CP": a row for each way to pay it
             option_index[mechanic_id] = keys
@@ -3205,7 +3208,9 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     actions.extend(immortal_actions)
     resources.extend(immortal_resources)
 
-    # Natural weapons (e.g. Iron Fist): an attack the character always has.
+    # Natural weapons (e.g. Iron Fist): an attack the character always has. A "magical_strikes" row (Refined Iron
+    # Fist, Heavenly Fist) makes unarmed strikes magical and may add damage types to pick from.
+    magical = [row for row in blocks["passives"] if row["block"] == "magical_strikes"]
     for row in blocks["passives"]:
         if row["block"] != "natural_weapon":
             continue
@@ -3214,10 +3219,13 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                                   mods=mods, source=row["feature_id"], kind="unarmed")
         bonus = mods.get(ability, 0)
         extra_hits = passive_on_hit("unarmed")
+        types = list(row.get("damage_types") or [str(row.get("damage_type") or "BLUDGEONING")])
+        types += [kind for added in magical for kind in added.get("damage_types") or [] if kind not in types]
         typed = {"effects": [{"type": "attack", "attack_kind": "unarmed", "count": attacks,
                               "on_hit": [{"type": "damage", "weapon_damage": True}, *extra_hits]}],
                  "numbers": {**numbers, "attack_bonus": pb + bonus},
-                 "weapon": {"ability": ability, "damage": {"count": dice.count, "sides": dice.sides, "modifier": bonus}, "damage_type": str(row.get("damage_type") or "BLUDGEONING")},
+                 "weapon": {"ability": ability, "damage": {"count": dice.count, "sides": dice.sides, "modifier": bonus}, "damage_type": types[0],
+                            **({"damage_types": types} if len(types) > 1 else {})},
                  "duration": {"kind": "instant"}, "range_ft": None, "riders": [], "source": row["feature_id"], "attack_action": True}
         actions.append(ActionDefinition(
             source_definition_id=f"action:typed.{short}.natural.{row['feature_id'].split('.')[-1]}", display_name=f"{row.get('name') or 'Unarmed'} attack",
@@ -3446,6 +3454,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         typed, part = row.parameters.get("typed"), mechanics.get(source) or {}
         if part.get("part_of"):  # its card is the whole ability's
             typed.update(option_of=part["part_of"], option_label=part["name"])
+        if part.get("once_group"):  # "1/turn" shared by every button of one benefit
+            row.parameters["blocked_by_turn_flag"] = f"typed_once_turn:{part['once_group']}"
         if part.get("state"):
             row.parameters["requires_condition"] = "condition:typed.state." + part["state"]
             typed["source"] = part.get("form_of") or typed["source"]
@@ -3688,20 +3698,25 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     claimed_triggers = {row["feature_id"] for row in blocks["passives"]
                         if isinstance(row.get("trigger_owner"), str) and row["trigger_owner"]}
     unclaimed_reactions = [row for row in generic_reactions.values() if row["feature_id"] not in claimed_triggers]
-    reaction_rows = [*blocks["reactions"], *unclaimed_reactions, *immortal_reactions.values(),
+    paid_events = [row for row in blocks["passives"] if row["block"] == "on_event" and row.get("costs")]  # optional: Auto / Ask me
+    reaction_rows = [*paid_events, *blocks["reactions"], *unclaimed_reactions, *immortal_reactions.values(),
                      {"feature_id": "opportunity_attack", "name": "Opportunity Attack", "block": "opportunity",
                       "resource_id": "", "action_id": opportunity.source_definition_id,
                       "reach_ft": int(opportunity.range_ft or 5)}]
     reactions, reaction_plan = _reaction_plan(reaction_rows,
                                               reaction_plan or ({"hold": reaction_hold} if reaction_hold else None), mechanics)
+    blocks["passives"] = [*(row for row in blocks["passives"] if row not in paid_events),
+                          *(row for row in reactions if row["block"] == "on_event")]
+    reactions = [row for row in reactions if row["block"] != "on_event"]
     # Value the delivered effects after weapon binding, variants and extension
     # transforms. Saved bundles are deserialized by register_bundle unchanged;
     # this hint is published only when a character is freshly compiled.
     actions = [_with_rider_utility(action) for action in actions]
     opportunity = _with_rider_utility(opportunity)
-    # An unarmed attack is nonmagical damage; the packet says so before it is sealed.
-    actions = _classify_unarmed_attacks(actions)
-    opportunity = _classify_unarmed_attacks([opportunity])[0]
+    # An unarmed attack is nonmagical damage unless the character's strikes are magical; the packet says which
+    # before it is sealed.
+    actions = _classify_unarmed_attacks(actions, mundane=not magical)
+    opportunity = _classify_unarmed_attacks([opportunity], mundane=not magical)[0]
 
     # How far the fight table actually got with each Insight this character owns.
     # Names, not ids: the sheet library shows these to a player.
@@ -4031,7 +4046,7 @@ _LASTING = ("minutes", "rounds", "hours", "scene", "until_start_of_next_turn", "
 # own vocabulary -- who the area rides, how long it lasts, where it is centred, who sees through
 # it, how big it is -- never a per-ability name. A row that states none is unchanged.
 _ZONE_RECORD_KEYS = ("anchor_id", "until_cleared", "center", "size_delta_ft",
-                     "lightly_obscured_viewer_ids", "owner_sees", "team_sees", "visual")
+                     "lightly_obscured_viewer_ids", "owner_sees", "team_sees", "visual", "leash_ft", "at_once", "holds_marks")
 _ZONE_WORDS = re.compile(r"\bterrain\b|\barea becomes\b|\bremains? (?:where|in place)|\bobscured\b|\b(?:cloud|fog|mist|smoke|field|zone|"
                          r"domain|wall|pool|patch|ring|circle|aspect of|aura|fragrance|dreamscape)\b|\benters? (?:the|its|that) (?:area|zone|field)|"
                          r"\bstarts? (?:its|their) turn (?:in|inside|within)", re.I)
@@ -5686,8 +5701,8 @@ def _does_something(effects: Any, *, source: str = "<unattributed>") -> bool:
     return False
 
 
-def _classify_unarmed_attacks(actions: list[ActionDefinition]) -> list[ActionDefinition]:
-    """Say in the packet that an unarmed attack deals nonmagical damage.
+def _classify_unarmed_attacks(actions: list[ActionDefinition], *, mundane: bool = True) -> list[ActionDefinition]:
+    """Say in the packet whether an unarmed attack deals nonmagical damage.
 
     Every printed "nonmagical" defence reads the attack's own packet: ``mundane`` is the flag the
     defence reader (``combat/typed_reactions._counts_as_mundane``) and the plug-ins that answer the
@@ -5710,7 +5725,7 @@ def _classify_unarmed_attacks(actions: list[ActionDefinition]) -> list[ActionDef
                       and str(effect.get("attack_kind") or "").lower() == "unarmed"
                       for effect in typed.get("effects") or [])
         if unarmed:
-            action.parameters["typed"] = {**typed, "mundane": True}
+            action.parameters["typed"] = {**typed, "mundane": mundane}
     return actions
 
 
@@ -6983,6 +6998,8 @@ def _action_definition(row: dict[str, Any], actor_id: str, numbers: dict[str, An
         from .typed_executor import CONDITION_PREFIX  # a reviewed "Target: One creature Grappled by you" (Wrestling throws, Pin)
 
         parameters["target_requires_condition"] = CONDITION_PREFIX + str(named["requires_condition"])
+        if named["requires_condition"] == "grappled":
+            parameters["needs_hold"] = named.get("hold") or "any"  # by this character, and since when (hold_position.hold_on)
     return ActionDefinition(
         source_definition_id=row["action_id"], display_name=row["name"], owner_id=actor_id,
         variant=row.get("variant"),

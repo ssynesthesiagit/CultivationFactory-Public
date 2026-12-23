@@ -116,7 +116,7 @@ def edge(met):
 def intercession(met):
     """My spirit's attacker rolls with Disadvantage; another ally's attacker does not."""
     f = Fight(SPIRIT_KIT + [T + "spirit_companions.spirit_intercession_reaction_within_30_ft"], cl=10, qi=20)
-    f.e.state.current_actor_id = ME; ready(f.e); use(f.e, "Forge the Bond")
+    f.e.state.current_actor_id = ME; ready(f.e)
     spirit = next(a for a in f.e.state.actors.values() if a.owner_id == ME)
     spirit.position = f.me.position.model_copy(update={"x": f.me.position.x + 1})
     f.foe.position = spirit.position.model_copy(update={"x": spirit.position.x + 1})
@@ -447,3 +447,41 @@ def test_shield_face_covers_one_side():
         script(f.e, [17] * 3)
         rolled = next(e for e in use(f.e, "Unarmed Strike", ME, actor_id=FOE) if e.event_type == "ATTACK_ROLLED")
         assert (rolled.payload["cover_bonus"], f.me.reaction_available) == (bonus, reaction), (owned, dx, dy)
+
+
+W = "tianxia.talent.wrestling."
+SLAM = W + "slam_talents_apply_via_establish_work_the_hold#"
+
+
+def test_a_slam_follows_your_own_grapple():
+    """Way of Wrestling: a Slam is a Bonus Action right after you Grapple, or free at the start of a turn you begin
+    holding the creature; one a turn, never on a creature you do not hold."""
+    def begin(f):
+        f.e._append_event("TURN_STARTED", "test", actor_id=ME, payload={})
+        f.e.state.round_number += 1
+        f.e.state.current_actor_id = ME
+        ready(f.e)
+        script(f.e, [1] * 30)
+
+    def slams(f):
+        return sorted({c.display_name.split(": ")[-1] for c in f.e.legal_candidates() if c.display_name.endswith("the Hold")})
+
+    rows = {SLAM + "hammerlock": "hammerlock", SLAM + "choke_hold": "choked", SLAM + "heel_tactics": "blinded",
+            W + "suplexes_joint_locks_soul_clinching#joint_locking_scripture": "reaction_denied",
+            W + "core_clinch_supremacy#meridian_crushing_clinch": "meridian_crushed_bonus", SLAM + "hard_whip": None}
+    for slam, lands in rows.items():
+        f = Fight([slam], cl=12, loud=False)
+        f.me.resources["resource:core.martial_focus"] = 1
+        begin(f)
+        assert slams(f) == [], slam  # it holds nobody
+        use(f.e, "Grapple", FOE)
+        assert slams(f) == ["Establish the Hold"], slam
+        begin(f)
+        assert slams(f) == ["Work the Hold"], slam
+        start = f.foe.position
+        use(f.e, next(c.display_name for c in f.e.legal_candidates() if c.display_name.endswith("the Hold")), FOE)
+        assert f.me.bonus_action_available and slams(f) == [], slam  # free, and one a turn
+        if lands:
+            assert has(f, FOE, lands), slam
+        else:  # Hard Whip lets go and throws: 20 feet from CL 11
+            assert not has(f, FOE, "grappled") and f.e.grid.distance_ft(start, f.foe.position) == 20

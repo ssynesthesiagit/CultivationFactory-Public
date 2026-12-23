@@ -521,14 +521,28 @@
      "distance_ft": 0,
      "on": "melee attack rolls against you",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:107",
      "origin": "model_v2"
     },
     {
      "type": "state",
      "name": "no_center_under_heaven",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:107"
+     "duration": "one_minute"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 30,
+     "duration": "one_minute"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "duration": "one_minute"
     }
    ],
    "provenance": {
@@ -537,7 +551,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "20292c4620c683855cc658edf84def6e5066aa7a19b2c78c8f91ee3fe05fac0f"
+   "text_sha256": "20292c4620c683855cc658edf84def6e5066aa7a19b2c78c8f91ee3fe05fac0f",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#piercing_senses": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -578,7 +593,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "4e792d9cf568b711429b54be50b248fc2734997d5d8756f4a8cef931b7262384"
+   "text_sha256": "4e792d9cf568b711429b54be50b248fc2734997d5d8756f4a8cef931b7262384",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_DUAL_WIELDING_CRITICAL_FOLLOW_UP": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

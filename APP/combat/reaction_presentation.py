@@ -62,7 +62,9 @@ def annotate_reactions(prompts, contexts, engine):
         amount = None
         quantified = []
         if block == "damage_soak" and int(row.get("die") or 0) > 1:
-            die = int(row["die"])
+            from .typed_reactions import soak_die
+
+            die = soak_die(engine.state.actors[context["reactor_id"]], row)
             options = (prompt.get("choice") or {}).get("options") or []
             spends = [int(option["id"]) for option in options if str(option["id"]).isdigit()]
             spend = max(spends, default=1)

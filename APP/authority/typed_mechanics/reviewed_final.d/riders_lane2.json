@@ -921,6 +921,29 @@
        "costless": true
       }
      ]
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": "one_minute"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 25,
+     "duration": "one_minute"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "prone",
+      "grappled",
+      "restrained",
+      "stunned"
+     ],
+     "duration": "one_minute"
     }
    ],
    "activation": {

@@ -1791,6 +1791,18 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "deafened",
+      "charmed"
+     ],
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,

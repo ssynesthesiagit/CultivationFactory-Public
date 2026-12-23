@@ -1012,6 +1012,16 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 80,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,

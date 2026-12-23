@@ -530,7 +530,8 @@
    "text_sha256": "b6315e9dc37276cd426661e7120ac295993ba6c1d1d35f94fa439952148672c3",
    "notes": [
     "Not typed in this row: Eclipse of the Black Sun (Action, 120 ft, 40-ft sphere, 12 CP, 1/LR) (authority/bible/02_aspects_of_the_dao/15_dark.md:145)."
-   ]
+   ],
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.axes.mountain_felling_axe_body_sovereign_incarnation": {
    "activation": {
@@ -544,8 +545,7 @@
      "type": "state",
      "name": "mountain_felling_axe_body",
      "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:161"
+     "duration": "one_minute"
     },
     {
      "type": "path_passive",
@@ -555,8 +555,25 @@
       "group": "axe"
      },
      "state": "mountain_felling_axe_body",
-     "label": "Mountain-Felling Axe Body",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:161"
+     "label": "Mountain-Felling Axe Body"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "prone"
+     ],
+     "duration": "one_minute"
     }
    ],
    "cost": [
@@ -577,7 +594,8 @@
    "text_sha256": "f7654c93a3f2977351e63f026651b0c8523099a6064461be793d46ddef6c7b85",
    "range": null,
    "area": null,
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.death.grave_formation_bone_general_corpse_command": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -630,7 +648,7 @@
    "structure_source": "model_v2",
    "text_sha256": "f43e58de62915e197078430fa95a6e6709529fb78522f5296fb5e78a1801adb0",
    "preparation_time": "1 hour",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "notes": [
     "Not typed in this row: Bone General (authority/bible/02_aspects_of_the_dao/16_death.md:112)."
    ]
@@ -839,7 +857,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "57236146f0b3d9b2b99d412de537cc4591bf83fb90254dd065cf04576c3d2424",
-   "preparation_time": "1 hour"
+   "preparation_time": "1 hour",
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

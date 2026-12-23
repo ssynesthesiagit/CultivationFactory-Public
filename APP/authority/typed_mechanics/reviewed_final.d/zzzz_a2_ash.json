@@ -510,6 +510,32 @@
      "range_for": {
       "tianxia.talent.ash.ashen_step": 60
      }
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 60,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "lightning",
+      "piercing",
+      "poison",
+      "psychic",
+      "slashing",
+      "thunder"
+     ],
+     "duration": "one_minute"
     }
    ],
    "modifier": {

@@ -1576,7 +1576,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:109",
      "origin": "model_v2"
     },
     {
@@ -1588,15 +1587,24 @@
       "kind": "minutes",
       "amount": 1
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:109",
      "origin": "model_v2"
     },
     {
      "type": "state",
      "name": "moon_weight_incarnation",
      "label": "Moon-Weight Incarnation",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:109"
+     "duration": "one_minute"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing",
+      "force"
+     ],
+     "duration": "one_minute"
     }
    ],
    "options": null,

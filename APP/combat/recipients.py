@@ -57,6 +57,13 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
     needs = action.parameters.get('target_requires_condition')
     if needs and not engine._has_condition(target, needs):
         return reject('TARGET_CONDITION', 'The target does not have the effect required by this action.')
+    if action.parameters.get('needs_hold'):
+        from .hold_position import hold_on
+        held, wanted = hold_on(engine, actor, target), action.parameters['needs_hold']
+        if held is None or wanted not in ('any', held):
+            return reject('TARGET_CONDITION', {'new': 'Only right after you Grapple the creature, in the same turn.',
+                                               'kept': 'Only at the start of your turn, before you move or act, on a creature you still hold.'}
+                          .get(wanted, 'You must be Grappling the creature.'))
     if (action.parameters.get('typed') or {}).get('requires_hearing'):
         from .speech import can_hear_from
         if not can_hear_from(engine, actor, target, action.source_definition_id):

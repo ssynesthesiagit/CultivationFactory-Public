@@ -12,29 +12,43 @@
     [
      {
       "resource": "qi",
-      "amount": 2,
-      "amount_formula": null
+      "amount": 2
      }
     ]
    ],
    "use_limit": null,
    "range": {
-    "kind": "self"
+    "kind": "feet",
+    "feet": 30
    },
    "area": null,
    "target": {
-    "kind": "self"
+    "text": "One willing creature"
    },
    "duration": {
     "kind": "minutes",
     "amount": 1,
     "concentration": true
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "ally",
+     "flat": 1,
+     "duration": "concentration"
+    },
+    {
+     "type": "damage_reduction",
+     "applies_to": "ally",
+     "formula": "pb",
+     "once_per_round": true,
+     "duration": "concentration"
+    }
+   ],
    "options": null,
    "modifier": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.empyreal_administrator.feature.edict_of_shared_purpose": {
    "text_sha256": "7f0aa8b9b840bf8c2f0f3e72524455a50162ea7dcd9549eb1cff2a5df398c566",

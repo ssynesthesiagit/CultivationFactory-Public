@@ -369,8 +369,25 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:123"
+     }
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 20,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "modifier": null,
@@ -394,7 +411,8 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "name": "Zero-Motion Duelist Zenith *(Sovereign Needle Incarnation — Grounded Grandmaster)*"
+   "name": "Zero-Motion Duelist Zenith *(Sovereign Needle Incarnation — Grounded Grandmaster)*",
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

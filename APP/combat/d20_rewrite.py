@@ -143,6 +143,8 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
     if row.get("scoped") and not (context["source_actor_id"] == actor.entity_id
                                   and event_filters.in_scope(engine, actor, _typed(engine, context["source_id"]))):
         return False
+    if row.get("roller") and not event_filters._in_state(engine, actor, roller, row["roller"]):
+        return False
     if row.get("other"):
         other = engine.state.actors.get(context["target_id" if context["kind"] == "attack" else "source_actor_id"])
         if other is None or not event_filters._in_state(engine, actor, other, row["other"]):

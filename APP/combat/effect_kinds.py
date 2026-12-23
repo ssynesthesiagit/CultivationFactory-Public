@@ -23,7 +23,7 @@ from . import (
     ability_checks, action_availability, action_text as escape_options, area_safety, armour, attack_completion, attack_declaration,
     carry, concentration, condition_text, creature_passage, creature_types,
     critical_attacks as attack_modifiers, defense_conversion, dynamic_size, effect_cover,
-    effect_choose_from, effect_cover as docket_walls, effect_eligibility, effect_eligibility as menus, effect_endings,
+    effect_choose_from, effect_cover as docket_walls, effect_eligibility, effect_eligibility as menus, effect_endings, falling,
     equipment_properties as ammunition, extra_targets, flight, gate2_engine, gate4_engine, granted_movement, information_results, life_state,
     light_sources, motion, mounts, movement_costs, movement_history, movement_steps, native_reactions,
     object_interaction, object_placement, objects, observer_information, on_hit_data, paid_relocation,
@@ -819,7 +819,25 @@ def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def origin_choice(ctx: Any, row: dict[str, Any]) -> None:
-    """ORIGINCHOICE1 (Karpal 2026-12-11): read by action_geometry.origins when the menu is built; nothing to run."""
+    """Read by action_geometry.origins when the menu is built. An area that strikes ("moves_ft") goes to its target now."""
+    from .action_geometry import travel
+
+    if ctx.target is not None:
+        travel(ctx.engine, ctx.actor, ctx.target, ctx.source)
+
+
+def use_now(ctx: Any, row: dict[str, Any]) -> None:
+    """One of the user's own abilities ("of") uses itself, with no action: its cost and its use are paid as ever."""
+    from .typed_executor import run_effects
+
+    engine, actor = ctx.engine, ctx.actor
+    action = next(engine.action_catalog[key] for key in actor.action_ids
+                  if ((engine.action_catalog[key].parameters or {}).get("typed") or {}).get("source") == row["of"])
+    if not engine._can_pay(actor, action.costs, source_id=action.source_definition_id):
+        return
+    for resource, amount in action.costs:
+        engine._spend_resource(actor, resource, amount, action.source_definition_id)
+    run_effects(replace(ctx, action=action, typed=action.parameters["typed"]), action.parameters["typed"]["effects"])
 
 
 # ---- folded tabik_dark: shared owned-zone helpers ----
@@ -1068,6 +1086,8 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "persist_without_concentration": persist,
     "piercing_area": piercing_area,
     "origin_choice": origin_choice,
+    "use_now": use_now,
+    "soft_fall": falling.soft_fall,
     "swap_places": swap_places,
     "on_summon": on_summon,
     "spend_pool_scaled": resource_costs.spend_pool_scaled,
@@ -1155,6 +1175,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
 }
 
 HARMFUL: dict[str, bool] = {
+    "soft_fall": False,
     "cultivation_limit": True,
     "declare_damage_type": False,
     "essence_profile": False,

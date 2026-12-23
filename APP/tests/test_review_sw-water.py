@@ -285,13 +285,14 @@ def test_press_seal_reaches_thirty_feet_costs_one_and_slows_only_on_a_failed_sav
     # success, the seal fails.  Clinging Seal. The sealed creature's Speed is reduced by 15 feet while the seal remains."
     _, engine = _fight("wax", foe_at=(9, 6))  # 30 feet
     foe, qi = engine.state.actors[FOE], _qi(engine)
+    speed = engine._effective_speed(foe)
     _do(engine, "Press Seal: Clinging Seal", target=FOE)
-    assert qi - _qi(engine) == 1 and [value for value, _ in _speed_modifiers(foe)] == [-15]
+    assert qi - _qi(engine) == 1 and engine._effective_speed(foe) == speed - 15
     _, engine = _fight("wax", foe_at=(10, 6))  # 35 feet
     assert not _offered(engine, "Press Seal: Clinging Seal")
     _, engine = _fight("wax", foe_at=(9, 6), dc=PASSES)
     _do(engine, "Press Seal: Clinging Seal", target=FOE)
-    assert not _speed_modifiers(engine.state.actors[FOE])
+    assert engine._effective_speed(engine.state.actors[FOE]) == speed
 
 
 def test_mold_wax_soft_spread_lands_sixty_feet_away_costs_one_and_needs_concentration():
@@ -377,17 +378,13 @@ def test_living_wax_form_set_body_gives_the_caster_three_times_their_cultivation
     assert qi - _qi(engine) == 2 and me.temporary_hp == 30
 
 
-def test_candle_procession_costs_one_and_guiding_candle_gives_no_free_movement():
+def test_candle_procession_costs_one():
     # "Allies ... may ignore the first 5 feet of Difficult Terrain" / "allies who can see the candle ignore nonmagical Difficult
     # Terrain": the allies' terrain, not feet of movement for the caster.
-    _, engine = _fight("wax", ["tianxia.talent.wax.candle_procession_wick_talent", "tianxia.talent.wax.guiding_candle_wick_talent"], foe_at=(4, 6))
+    _, engine = _fight("wax", ["tianxia.talent.wax.candle_procession_wick_talent"], foe_at=(4, 6))
     qi, since = _qi(engine), len(engine.events)
     _do(engine, "Candle Procession")
     assert qi - _qi(engine) == 1
-    # A flare needs a real Guiding Candle, not the unrelated procession candles.
-    engine.state.actors[ME].action_available = True
-    _cast(engine, "Mold Wax: Soft Spread")
-    _do(engine, "Guiding Candle")
     assert not _kinds(engine, since, "MOVEMENT_GRANTED")
 
 

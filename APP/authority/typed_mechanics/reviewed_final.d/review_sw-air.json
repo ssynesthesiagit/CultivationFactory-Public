@@ -1266,6 +1266,26 @@
       "label": "Sky-Sovereign Incarnation: Fly Speed 80 feet and Hover for 1 minute"
      },
      "origin": "model_v2"
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 80,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "lightning",
+      "thunder",
+      "slashing"
+     ],
+     "duration": "one_minute"
     }
    ],
    "modifier": {
@@ -3272,7 +3292,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "05dd9c2af71b6eacd235bbfb171eea7b182306e2d4519c508804d4e71a40124c",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.alchemy.world_within_the_furnace_sovereign_furnace": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3456,7 +3476,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "d4284608431af773ae4ef0fe88a2df2443c1d9174cb90114cfb922bba56ccf37",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "prerequisite": "CL 15+"
   },
   "ASH_BASE_CINDER_BRAND": {

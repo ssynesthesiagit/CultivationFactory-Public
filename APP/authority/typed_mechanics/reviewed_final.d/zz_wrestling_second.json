@@ -5,72 +5,80 @@
    "text_sha256": "530b76c3f83b8bd4028d527cee2299d9154c2c9581a30202ef9ba4afea88fd47",
    "effects": [],
    "modifier": {
-    "effects": [
-     {
-      "applies_to": "target",
-      "damage_types": [
-       "bludgeoning"
-      ],
-      "dice": {
-       "count": 1,
-       "sides": 8
-      },
-      "dice_by_cl": [
-       [
-        1,
-        10,
-        1,
-        8
-       ],
-       [
-        11,
-        20,
-        2,
-        8
-       ]
-      ],
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:51",
-      "on_hit_bonus": null,
-      "type": "extra_damage"
-     },
-     {
-      "applies_to": "target",
-      "condition": "prone",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:51",
-      "type": "condition"
-     },
-     {
-      "ability": "con",
-      "applies_to": "target",
-      "dc": "technique_save_dc",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:51",
-      "on_fail": [
-       {
-        "applies_to": "target",
-        "condition": "stunned",
-        "duration": "until_end_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:51",
-        "type": "condition"
-       }
-      ],
-      "on_success": [],
-      "type": "save"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "martial_focus": true,
-    "optional": true,
-    "precondition": "the target is Grappled by you",
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
     "source": "reviewed",
+    "scope": "named",
     "targets": [
      "Unarmed Strike"
     ],
-    "when": "hit"
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "if_condition",
+      "condition": "grappled",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          10,
+          1,
+          8
+         ],
+         [
+          11,
+          20,
+          2,
+          8
+         ]
+        ],
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "formula": "none",
+        "duration": "instant"
+       },
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target"
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "stunned",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
    },
    "activation": {
     "economy": "passive",

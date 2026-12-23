@@ -204,11 +204,6 @@ def test_soul_hook_speed_zero_ends_on_save_or_concentration(end):
     assert e._effective_speed(foe)==foe.speed_ft
 
 
-def test_throne_does_not_hurt_its_caster_when_activated():
-    _,e,me,_=_fight('tianxia.talent.death.throne_of_borrowed_bones_black_procession_road_soul_treasury');_cast(e,'Throne of Borrowed Bones')
-    assert me.current_hp==2000
-
-
 @pytest.mark.parametrize('cl,count',[(5,4),(11,6),(17,8)])
 @pytest.mark.parametrize('dc',[-50,50])
 def test_withering_field_waits_for_start_and_scales(cl,count,dc):

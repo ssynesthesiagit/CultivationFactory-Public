@@ -73,9 +73,48 @@ def cells(engine, actor):
 
 
 def distance(engine, actor, target):
+    row = record_for(engine, actor)
+    if row and row.get('moves_ft'):  # it goes to its target first: the distance is what is left after that
+        return engine.grid.distance_between_cell_sets_ft({_xy(approach(engine, actor, row, target))}, engine._actor_cells(target))
     if point(engine, actor).z or target.position.z:
         return engine.grid.distance_between_cell_sets_ft(volume(engine, actor), engine._actor_volume(target))
     return engine.grid.distance_between_cell_sets_ft(cells(engine, actor), engine._actor_cells(target))
+
+
+def _xy(cell):
+    return cell.x, cell.y
+
+
+def _area_origin(zone, moves_ft):
+    from .gate2_engine import _area_label
+
+    return {'id': zone.zone_id, 'label': _area_label(zone, where=True),
+            'position': {'x': zone.center.x, 'y': zone.center.y, 'z': zone.center.z}, **({'moves_ft': int(moves_ft)} if moves_ft else {})}
+
+
+def approach(engine, actor, row, target):
+    """Where an area that moves up to ``moves_ft`` before it strikes ends: the first square next to the target, or else
+    the nearest to it, that its own movement and the leash to its owner allow."""
+    from .gate2_engine import area_destinations
+
+    zone = engine.state.zones[row['id']]
+    cells, _ = area_destinations(engine, zone, row['moves_ft'])  # nearest first
+    body = engine._actor_cells(target)
+    return min((zone.center, *cells), key=lambda cell: max(5, engine.grid.distance_between_cell_sets_ft({_xy(cell)}, body)))
+
+
+def travel(engine, actor, target, source):
+    """The active origin moves to where it strikes from."""
+    from .effect_kinds import _recenter, republish
+
+    row = record_for(engine, actor)
+    if not row or not row.get('moves_ft'):
+        return
+    zone, cell = engine.state.zones[row['id']], approach(engine, actor, row, target)
+    if _xy(cell) != _xy(zone.center):
+        _recenter(engine, zone, cell)
+        republish(engine, zone, source)
+        engine._effect_origin = (*engine._effect_origin[:2], _area_origin(zone, row.get('moves_ft')))
 
 
 def volume(engine, actor):
@@ -91,14 +130,30 @@ def choices(engine, actor, action):
     return [*own, *origins(engine, actor, action)]
 
 
+def _lent(actor, action):
+    """The "origin_choice" row a state on the user ("lends_origin") gives the next technique that is not Self only."""
+    typed = (action.parameters or {}).get('typed')
+    if not typed or typed.get('weapon') or action.target_kind == 'SELF' or any(
+            row.get('type') == 'origin_choice' for row in typed.get('effects') or ()):
+        return ()
+    return [{**held.data['lends_origin'], 'lent': key} for key, held in actor.conditions.items()
+            if (held.data or {}).get('lends_origin') and held.data['lends_origin'].get('area_source') != typed.get('source')]
+
+
 def origins(engine, actor, action):
     """Other places this action may start from: each "origin_choice" row offers every creature bearing the user's mark, or
-    every creature of its "summon" group (combat/summons.py) within the reach of the user's command."""
+    every creature of its "summon" group (combat/summons.py) within the reach of the user's command, or every area of the
+    user's own that "area_source" made (its centre), which may first move "moves_ft" toward its target."""
     from .senses import perceives
     from .typed_executor import bears_mark
     out = []
-    for row in ((action.parameters or {}).get('typed') or {}).get('effects') or ():
+    for row in (*(((action.parameters or {}).get('typed') or {}).get('effects') or ()), *_lent(actor, action)):
         if row.get('type') != 'origin_choice':
+            continue
+        if row.get('area_source'):
+            from .gate2_engine import _areas_of, in_leash
+
+            out.extend({**_area_origin(zone, row.get('moves_ft')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in _areas_of(engine, actor, row['area_source']) if in_leash(engine, zone, zone.center))
             continue
         for other in engine.state.actors.values():
             if other is actor or not other.active:

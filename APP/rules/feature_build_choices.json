@@ -887,5 +887,93 @@
         "grants": {}
       }
     ]
+  },
+  "tianxia.path.qi_cultivation.feature.golden_core_form": {
+    "source_id": "tianxia.path.qi_cultivation.feature.golden_core_form",
+    "name": "Golden Core Form",
+    "parts_of": "tianxia.path.qi_cultivation.feature.golden_core_form",
+    "options": [
+      {
+        "id": "stable",
+        "name": "Stable Golden Core",
+        "grants": {}
+      },
+      {
+        "id": "circulating",
+        "name": "Circulating Golden Core",
+        "grants": {}
+      },
+      {
+        "id": "reservoir",
+        "name": "Golden Core Reservoir",
+        "grants": {}
+      }
+    ]
+  },
+  "tianxia.path.qi_cultivation.feature.second_golden_core_form": {
+    "source_id": "tianxia.path.qi_cultivation.feature.second_golden_core_form",
+    "name": "Second Golden Core Form",
+    "parts_of": "tianxia.path.qi_cultivation.feature.golden_core_form",
+    "options": [
+      {
+        "id": "stable",
+        "name": "Stable Golden Core",
+        "grants": {}
+      },
+      {
+        "id": "circulating",
+        "name": "Circulating Golden Core",
+        "grants": {}
+      },
+      {
+        "id": "reservoir",
+        "name": "Golden Core Reservoir",
+        "grants": {}
+      }
+    ]
+  },
+  "tianxia.path.body_refining.feature.core_tempering_expression": {
+    "source_id": "tianxia.path.body_refining.feature.core_tempering_expression",
+    "name": "Core Tempering Expression",
+    "parts_of": "tianxia.path.body_refining.feature.core_tempering_expression",
+    "options": [
+      {
+        "id": "golden_bell",
+        "name": "Golden Bell Circulation",
+        "grants": {}
+      },
+      {
+        "id": "blood_furnace",
+        "name": "Blood-Furnace Circulation",
+        "grants": {}
+      },
+      {
+        "id": "mountain_rending",
+        "name": "Mountain-Rending Pulse",
+        "grants": {}
+      }
+    ]
+  },
+  "tianxia.path.body_refining.feature.second_core_tempering_expression": {
+    "source_id": "tianxia.path.body_refining.feature.second_core_tempering_expression",
+    "name": "Second Core Tempering Expression",
+    "parts_of": "tianxia.path.body_refining.feature.core_tempering_expression",
+    "options": [
+      {
+        "id": "golden_bell",
+        "name": "Golden Bell Circulation",
+        "grants": {}
+      },
+      {
+        "id": "blood_furnace",
+        "name": "Blood-Furnace Circulation",
+        "grants": {}
+      },
+      {
+        "id": "mountain_rending",
+        "name": "Mountain-Rending Pulse",
+        "grants": {}
+      }
+    ]
   }
 }

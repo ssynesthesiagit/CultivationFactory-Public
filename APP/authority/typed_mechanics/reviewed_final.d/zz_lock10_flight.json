@@ -24,13 +24,37 @@
   },
   "tianxia.path.qi_cultivation.feature.featherfall": {
    "text_sha256": "f2968fd1a979374aa6c44a2a84e20c3ba1880e2aed04f738765957127cb75c38",
-   "effects": [],
+   "effects": [
+    {
+     "type": "soft_fall",
+     "applies_to": "target",
+     "feet_per_round": 60,
+     "count": "pb",
+     "range_ft": 60,
+     "each": {
+      "resource_id": "resource:core.qi",
+      "amount": 1,
+      "name": "Qi"
+     },
+     "duration": {
+      "amount": 1,
+      "concentration": false,
+      "kind": "minutes"
+     }
+    }
+   ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
     "trigger": "You or any creature within 60 ft starts falling",
-    "trigger_events": [],
+    "trigger_events": [
+     {
+      "kind": "starts_falling",
+      "includes_self": true,
+      "range_ft": 60
+     }
+    ],
     "trigger_qualifiers": {
      "includes_self": true,
      "min_move_ft": 0,
@@ -44,8 +68,8 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "1 Qi per target"
+      "amount": 1,
+      "resource": "qi"
      }
     ]
    ],
@@ -55,9 +79,13 @@
     "kind": "minutes"
    },
    "target": {
-    "text": "Up to your Proficiency Bonus in creatures"
+    "kind": "any_creature"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   }
   },
   "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#launching_uppercut": {
    "text_sha256": "e59088ca41230e99201bd376b94229e2b5f9298f96a4b6c02960b6ae7b7a12a1",

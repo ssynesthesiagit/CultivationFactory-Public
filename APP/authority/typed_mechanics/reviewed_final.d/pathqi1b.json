@@ -708,20 +708,250 @@
    ],
    "effects": [],
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You deal damage with a Qi Path feature, Subpath feature, Aspect talent, Recorded Art, Forged Technique, or weapon-delivered cultivation technique."
+    "trigger": "You deal damage with a Qi Path feature, Subpath feature, Aspect talent, Recorded Art, Forged Technique, or weapon-delivered cultivation technique.",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     },
+     {
+      "kind": "creature_save_failed"
+     }
+    ]
    },
    "use_limit": "once_per_turn",
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "free": true,
+   "options": [
+    {
+     "label": "No Reactions",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         6,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "damage_types": [
+        "necrotic",
+        "psychic",
+        "force"
+       ]
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "reaction_denied",
+       "evidence": "cannot take Reactions until the start of its next turn"
+      }
+     ]
+    },
+    {
+     "label": "Push",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         6,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "damage_types": [
+        "necrotic",
+        "psychic",
+        "force"
+       ]
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "away",
+       "distance_ft": 5
+      }
+     ]
+    },
+    {
+     "label": "Pull",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         6,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "damage_types": [
+        "necrotic",
+        "psychic",
+        "force"
+       ]
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "toward",
+       "distance_ft": 5
+      }
+     ]
+    },
+    {
+     "label": "Slow",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         6,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "damage_types": [
+        "necrotic",
+        "psychic",
+        "force"
+       ]
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "amount": -10,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "Temporary HP",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         6,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "damage_types": [
+        "necrotic",
+        "psychic",
+        "force"
+       ]
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.devil_heart_second_furnace.feature.heart_devil_counterflow": {
    "text_sha256": "845bc54209fa2db5cc94318c096490ab9249a5c4ee8f75860ab8c1c68cf588f0",

@@ -1262,13 +1262,14 @@
     [
      {
       "resource": "stamina",
-      "amount": 2,
-      "amount_formula": null
+      "amount": 2
      }
     ]
    ],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "target": null,
    "duration": {
@@ -1276,7 +1277,17 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "repeat_save",
+     "applies_to": "self",
+     "conditions": [
+      "poisoned"
+     ],
+     "count": "1",
+     "advantage": true
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1284,7 +1295,7 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "bc8db296b9fdafdc24225d6f01358bf52700298ef7cc3e67ea313b22f562df1d",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.flesh_crucible.feature.titan_s_frame": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3808,7 +3819,16 @@
     "economy": "reaction",
     "trigger": "A hostile creature within reach makes an attack roll, attempts Grapple or Shove, willingly moves at least 5 feet, takes Dash or Disengage, activates a feature that makes an attack roll, or activates a feature forcing a Strength, Dexterity, or Constitution save.",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": [
+     {
+      "kind": "attacked"
+     },
+     {
+      "kind": "ally_attacked",
+      "range_ft": 5
+     }
+    ]
    },
    "header_economy": true,
    "cost": [
@@ -3836,8 +3856,54 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "4811d34e5b72cc7089698b06dd096340552c452a87853cc80894b8563fdcb5fd",
-   "options": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "options": [
+    {
+     "label": "Deflecting Hand",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "flat": 3,
+       "duration": "triggering_attack"
+      }
+     ]
+    },
+    {
+     "label": "Intercepting Hand",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "ac_bonus",
+         "formula": "pb",
+         "duration": "triggering_attack"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Silencing Hand",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "unarmed",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "reaction_denied",
+         "evidence": "cannot take Reactions until its next turn"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.hundred_hand_battle_mandala.feature.thousand_hand_incarnation": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4907,21 +4973,68 @@
     [
      {
       "resource": "stamina",
-      "amount": 2,
-      "amount_formula": null
+      "amount": 2
      }
     ]
    ],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
    "area": null,
-   "target": null,
+   "target": {
+    "requires_condition": "grappled",
+    "text": "The creature you are Grappling"
+   },
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "STR_OR_DEX",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "damage_types": [
+        "bludgeoning"
+       ]
+      },
+      {
+       "type": "release_grapple"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "away",
+       "distance_ft": 15
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "away",
+       "distance_ft": 5
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -4930,7 +5043,7 @@
    "text_sha256": "29476fe76500637ea5ffa41e89c086f70304b9de63ecfce5ec7364b3324b3240",
    "modifier": null,
    "options": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.jujutsu.feature.empty_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -8830,15 +8943,20 @@
     "economy": "reaction",
     "trigger": "A hostile creature you can see within 60 feet willingly moves at least 10 feet or teleports using its own feature.",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "moved",
+     "range_ft": 60,
+     "min_move_ft": 10,
+     "requires_sight": true
+    }
    },
    "header_economy": true,
    "cost": [
     [
      {
       "resource": "stamina",
-      "amount": 2,
-      "amount_formula": null
+      "amount": 2
      }
     ]
    ],
@@ -8851,7 +8969,20 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "reaction_move",
+     "applies_to": "self",
+     "direction": "toward",
+     "distance_ft": "speed",
+     "no_opportunity_attacks": true
+    },
+    {
+     "type": "attack",
+     "attack_kind": "unarmed",
+     "count": 1
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -8860,7 +8991,7 @@
    "modifier": null,
    "text_sha256": "6d81e557143c34f63bea4c1fde7a65803a0a3271c68292cb725a8caf39069072",
    "options": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.still_water_draw_body.feature.drawn_from_stillness": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -11511,15 +11642,25 @@
     "economy": "reaction",
     "trigger": "A creature within your weapon's reach makes a melee attack against you or a creature adjacent to you.",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "melee_only": true
+     },
+     {
+      "kind": "ally_attacked",
+      "melee_only": true,
+      "range_ft": 5
+     }
+    ]
    },
    "header_economy": true,
    "cost": [
     [
      {
       "resource": "stamina",
-      "amount": 1,
-      "amount_formula": null
+      "amount": 1
      }
     ]
    ],
@@ -11532,7 +11673,54 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "weapon_melee",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "choose_effects",
+       "name": "One-Legged Guard",
+       "count": 1,
+       "options": [
+        {
+         "label": "Spoil the Blow",
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "formula": "pb",
+           "duration": "triggering_attack"
+          }
+         ]
+        },
+        {
+         "label": "Push 5 ft",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 5
+          }
+         ]
+        },
+        {
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "reaction_denied",
+           "evidence": "cannot take Reactions until the start of its next turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -11541,7 +11729,7 @@
    "options": null,
    "text_sha256": "c4ca8555ff93df3f6a290a26c79f81f85427e8e25ed8202b27a0e2c212eb8c09",
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.moon_over_the_reed_sea": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

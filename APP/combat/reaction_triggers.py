@@ -69,6 +69,8 @@ RUNNABLE_KINDS = frozenset({
     "pool_gained",
     # A contest is decided, seen from whoever made it (a feint, a disarm, a theft): actor, subject its opponent. on_event rows only.
     "check_won", "check_lost",
+    # A creature starts a fall of 10 feet or more (falling.settle), before it drops.
+    "starts_falling",
 })
 
 _SIGHT_RE = re.compile(r"\b(?:that )?you can (?:see|perceive|hear)\b|\byou are aware of\b|\bthat can (?:see|hear)\b")

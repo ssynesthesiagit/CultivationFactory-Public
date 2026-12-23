@@ -86,7 +86,7 @@
    "structure_source": "reviewed",
    "modifier": null,
    "text_sha256": "8317933e32c45cf5c4ffb5617db64bd7e8ef6272f3045fe1045a3a0846977ec8",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [

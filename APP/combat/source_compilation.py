@@ -328,6 +328,10 @@ def is_grapple(hold: Any) -> bool:
 
 def _escape_mode(engine: Any, escaper: Any, grips: Any, roll_kind: str, mode: str) -> str | None:
     """A holder's trait affects only that holder's actual, selected Grappled hold."""
+    from .typed_executor import condition_rules
+
+    if roll_kind == "checks" and any(rule.get("escape_checks") == mode for rule in condition_rules(escaper)):
+        return mode  # Hammerlock
     actor_id = getattr(escaper, "entity_id", None)
     conditions = getattr(escaper, "conditions", {}) or {}
     actors = getattr(getattr(engine, "state", None), "actors", {}) or {}

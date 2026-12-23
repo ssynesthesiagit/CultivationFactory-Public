@@ -1,0 +1,103 @@
+{
+  "features": {
+    "tianxia.talent.air.breath_of_no_distance_world_wind_road_utility#breath_of_no_distance": {
+      "status": "outside"
+    },
+    "tianxia.talent.air.breath_of_no_distance_world_wind_road_utility#world_wind_road": {
+      "status": "outside"
+    },
+    "tianxia.talent.air.wind_sense_whisper_carrying_wind_breath_current#whisper_vector": {
+      "status": "outside"
+    },
+    "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#rime_mirror_surface": {
+      "status": "outside"
+    },
+    "TAL_ILLUSION_APPLY_GLAMER": {
+      "status": "outside"
+    },
+    "tianxia.talent.illusion.illusory_disguise_action_60_ft_conc_10_min_1_cp": {
+      "status": "outside"
+    },
+    "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#thousand_face_procession": {
+      "status": "outside"
+    },
+    "IMBUEMENT_BASE_READ_THE_VESSEL": {
+      "status": "outside"
+    },
+    "tianxia.talent.ink.marks_corrections#concealing_script": {
+      "status": "outside"
+    },
+    "tianxia.talent.ink.marks_corrections#wet_ink_warning": {
+      "status": "outside"
+    },
+    "KARMA_BASE_LEDGER_EYE": {
+      "status": "outside"
+    },
+    "tianxia.talent.karma.grace_exchange_oathcraft#break_the_crooked_oath": {
+      "status": "outside"
+    },
+    "tianxia.talent.karma.thread_of_pursuit_action_touch_24_hrs_1_cp": {
+      "status": "outside"
+    },
+    "POISON_BASE_APPRAISE_THE_VENOM": {
+      "status": "outside"
+    },
+    "RADIANCE_BASE_GLOW": {
+      "status": "outside"
+    },
+    "tianxia.talent.sand.track_speaking_sand_action_0_cp": {
+      "status": "outside"
+    },
+    "tianxia.talent.scoundrel.hidden_tool_cache_bonus_action_1_sr": {
+      "status": "outside"
+    },
+    "tianxia.talent.sect_stewardship.departmental_authority_logistics#emergency_muster": {
+      "status": "outside"
+    },
+    "tianxia.talent.shadow.core_shadow_arts#long_road_between_lanterns": {
+      "status": "outside"
+    },
+    "tianxia.talent.shadow.shadow_ambush_binding_lurks#borrowed_silhouette": {
+      "status": "outside"
+    },
+    "tianxia.talent.shadow.shadow_signal_action_1_mile_10_min_1_cp": {
+      "status": "outside"
+    },
+    "tianxia.talent.source.buried_light_lantern_action_30_ft_1_cp": {
+      "status": "outside"
+    },
+    "tianxia.talent.source.stone_ear_action_touch": {
+      "status": "outside"
+    },
+    "SPACE_BASE_ACTIVE_INSPECTION": {
+      "status": "outside"
+    },
+    "tianxia.talent.space.core_dimensional_arts#expand_the_room": {
+      "status": "outside"
+    },
+    "SPIRIT_COMPANIONS_BASE_FORGE_THE_BOND": {
+      "status": "outside"
+    },
+    "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#message_talisman": {
+      "status": "outside"
+    },
+    "tianxia.talent.thread.hidden_fiber_action_0_cp_1_cp_qi": {
+      "status": "outside"
+    },
+    "BLACKSMITH_BASE_TEMPER_THE_TOOL": {
+      "status": "outside"
+    },
+    "tianxia.talent.chains.chain_utility_mastery#chain_bridge": {
+      "status": "outside"
+    },
+    "tianxia.talent.dark.darkness_augments_utility#shadow_stash": {
+      "status": "outside"
+    },
+    "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#tremor_court_hearing": {
+      "status": "outside"
+    },
+    "TAL_FATE_SENSE_THE_LEDGER": {
+      "status": "outside"
+    }
+  }
+}

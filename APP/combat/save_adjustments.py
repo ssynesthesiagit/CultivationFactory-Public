@@ -277,15 +277,22 @@ def _row(action: Any) -> dict[str, Any] | None:
     return next((row for row in typed.get("effects") or [] if isinstance(row, dict) and row.get("type") == "repeat_save"), None)
 
 
+def _answerable(subject: Any, row: dict[str, Any]) -> list[tuple[str, Any]]:
+    """What this row can do something about: with ``suppress``, an effect that allows no repeated save only if it is one of those."""
+    quiet = row.get("suppress")
+    return [(iid, c) for iid, c in _repeatable(subject, _names(row))
+            if not quiet or (c.data or {}).get("repeat_save") or c.condition_id[len(PREFIX):] in quiet]
+
+
 def bell_candidate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     row = _row(action)
     if row is None or any(other is not row for other in (((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or [])):
         return None  # vetoed only as the sole effect: Antidote Pill's Advantage keeps the action offered
     reach = int(getattr(action, "range_ft", None) or 30)
     if row.get("choose_targets"):
-        return any(_in_reach(engine, actor, subject, reach, any_creature=True) and _repeatable(subject, _names(row))
+        return any(_in_reach(engine, actor, subject, reach, any_creature=True) and _answerable(subject, row)
                    for subject in engine.state.actors.values())
-    return any(_in_reach(engine, actor, subject, reach) and _repeatable(subject, _names(row))
+    return any(_in_reach(engine, actor, subject, reach) and _answerable(subject, row)
                for subject in (engine.state.actors.get(target_id) for target_id in candidate.target_ids) if subject is not None)
 
 
@@ -321,16 +328,15 @@ def _choose(ctx: Any, chooser: Any, kind: str, options: list[str], labels: dict[
 
 def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
     engine, actor = ctx.engine, ctx.actor
-    names = _names(eff)
     reach = float("inf") if (zone := ctx.damage_cache.get("_delayed_zone") is not None) else int(getattr(ctx.action, "range_ft", None) or eff.get("range_ft") or 30)
     count = max(1, ctx.formula(eff.get("count") or "pb"))
     aimed = ctx.target if ctx.target is not None else actor
     others = [] if zone else sorted((other for other in engine.state.actors.values() if other is not aimed and _in_reach(engine, actor, other, reach)),
                     key=lambda other: (engine._distance_actor_to_actor(actor, other), other.entity_id))
-    chosen = [subject for subject in [aimed, *others] if _in_reach(engine, actor, subject, reach) and _repeatable(subject, names)][:count]
+    chosen = [subject for subject in [aimed, *others] if _in_reach(engine, actor, subject, reach) and _answerable(subject, eff)][:count]
     if eff.get("choose_targets"):
         available = sorted((subject for subject in ([aimed] if zone else engine.state.actors.values())
-                            if _in_reach(engine, actor, subject, reach, any_creature=True) and _repeatable(subject, names)),
+                            if _in_reach(engine, actor, subject, reach, any_creature=True) and _answerable(subject, eff)),
                            key=lambda subject: (subject is not aimed, subject.team_id != actor.team_id,
                                                 engine._distance_actor_to_actor(actor, subject), subject.entity_id))
         selected = _choose(ctx, actor, "targets", [s.entity_id for s in available],
@@ -343,7 +349,7 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
                   else f"{ctx.action.display_name}: no creature in range bears a saving-throw effect to repeat.")
         return
     for subject in chosen:
-        repeatable = _repeatable(subject, names)
+        repeatable = _answerable(subject, eff)
         if not repeatable:
             continue  # An earlier recipient's save/reaction may have ended this effect already.
         if eff.get("choose_targets"):
@@ -359,6 +365,13 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
             iid, condition = repeatable[0]
         save = _save_of(condition)
         dc = int(save["dc"])
+        if eff.get("suppress") and not (condition.data or {}).get("repeat_save"):
+            # An effect that allows no repeated save: a Constitution save only quiets it until the end of its next turn.
+            if engine._roll_save(subject, "CON", dc, ctx.source,
+                                 extra_mode="ADVANTAGE" if eff.get("advantage") else None).total >= dc:
+                from .effect_endings import suppress
+                suppress(subject, "condition", iid, condition, engine=engine)
+            continue
         roll = engine._roll_save(subject, str(save["ability"]).upper(), dc, ctx.source, extra_mode="ADVANTAGE" if eff.get("advantage") else None,
             roll_context={'source_actor_id': condition.source_actor_id,
                           'named': [condition.condition_id[len(PREFIX):]]})

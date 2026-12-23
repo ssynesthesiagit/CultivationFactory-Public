@@ -30,13 +30,14 @@ def grant_heading(record, text, mechanics):
 def has_resolution(action, statuses, info):
     """Keep executable rows and reviewed manual rules.
 
-The compiler calls this after all action transforms. Automatically copied
-gm_text alone is not a claim: every empty row used to receive that text.
+The compiler calls this after all action transforms. Rule text (``gm_text``,
+``riders``) is not an effect: a button that only prints text would spend the
+turn for nothing.
 """
     if action.resolution_kind != 'TYPED':
         return True
     typed = action.parameters.get('typed') or {}
-    if typed.get('effects') or typed.get('weapon') or typed.get('zone_spec') or typed.get('riders'):
+    if typed.get('effects') or typed.get('weapon') or typed.get('zone_spec'):
         return True
     source = typed.get('option_of') or typed.get('source')
     if action.source_definition_id in info.get('implemented_action_ids', ()):

@@ -25682,5 +25682,122 @@
         "automation_coverage": "FULL"
       }
     ]
+  },
+  "tianxia.path.qi_cultivation.feature.golden_core_form": {
+    "text_sha256": "c19d07a67dfcdce0f0373456aeb78021f14e1548f9ba1bb02bf89f2c92e15f92",
+    "abilities": [
+      {
+        "key": "stable",
+        "name": "Stable Golden Core",
+        "text_sha256": "84e52d26aa72163db91c9a19fd56389419e5a6289fca17f49d0a0d18946302d1",
+        "text_lines": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "key": "circulating",
+        "name": "Circulating Golden Core",
+        "text_sha256": "f78fa7eedb8ca686ec0488f1bb1de872aff48d1ef68128292f69057bc8e70a38",
+        "text_lines": [
+          0,
+          4,
+          5
+        ]
+      },
+      {
+        "key": "reservoir",
+        "name": "Golden Core Reservoir",
+        "text_sha256": "293d956bd2b18111d21140a4789e3c688498cf08c9ea40310ccb9063bd3141eb",
+        "text_lines": [
+          0,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  "tianxia.path.body_refining.feature.core_tempering_expression": {
+    "text_sha256": "0c841c2f2c299a274a87bb2e286ce7d00e73c3e5af31d739b2cb04996a6d6133",
+    "abilities": [
+      {
+        "key": "golden_bell",
+        "name": "Golden Bell Circulation",
+        "text_sha256": "475d601f7938f51f852a2916d665dbd48509342d58c072b3eeb319481783637d",
+        "text_lines": [
+          0,
+          3,
+          4
+        ]
+      },
+      {
+        "key": "blood_furnace",
+        "name": "Blood-Furnace Circulation",
+        "text_sha256": "68e6278a0fcadecd0fa53a21dba36a0f7d9ac5077a1baec4c7c7e1d9364f9dbc",
+        "text_lines": [
+          0,
+          5,
+          6
+        ]
+      },
+      {
+        "key": "mountain_rending",
+        "name": "Mountain-Rending Pulse",
+        "text_sha256": "5bd869e3889bf5d97e75a3d47f4e9671d1220b54c8aaae1af41e389b196e1483",
+        "text_lines": [
+          0,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  "tianxia.path.qi_cultivation.feature.domain_armament": {
+    "text_sha256": "02416589a9969cfac35b42949bf4eaa6d80b9dec772b02ee569e2c8cecfe420c",
+    "abilities": [
+      {
+        "key": "manifest",
+        "name": "Domain Armament",
+        "text_sha256": "0ad5514e11c3528d53509786528c53182480d1ad743d9e0f8b0ed539fd8b60b6",
+        "text_lines": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "key": "move",
+        "name": "Move Domain Armament",
+        "text_sha256": "81432e07c0fa4a0d5f40a7fc8a9d7bf011ee11c58716eef4c3e1e7016f32e3c1",
+        "text_lines": [
+          0,
+          3
+        ]
+      },
+      {
+        "key": "assault",
+        "name": "Domain Armament: Assault",
+        "text_sha256": "b97c1732a24276e5868f5fcbf29c18c3cd9ce887443e71e5cc22416d011dd28c",
+        "text_lines": [
+          0,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "key": "guard",
+        "name": "Domain Armament: Guard",
+        "text_sha256": "51b09743ef82be183b19d35848d602297dce5f776e64b83684d2b3f085790247",
+        "text_lines": [
+          0,
+          4,
+          8
+        ]
+      }
+    ]
   }
 }

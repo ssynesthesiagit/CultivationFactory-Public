@@ -366,8 +366,26 @@ def activation(engine, actor, source_id, *, independent=True, continuation=False
             and (continuation or (not independent and owner.source_id == source_id))):
         yield owner.view()
         return
-    with _owned(tracker, _Activation(actor, source_id)) as view:
+    opened = _Activation(actor, source_id)
+    with _owned(tracker, opened) as view:
         yield view
+    _paid(engine, opened)
+
+
+def announce(engine):
+    """The accepted action itself has resolved: say what its user paid for it."""
+    tracker = _tracker(engine)
+    if tracker is not None:
+        _paid(engine, tracker.owner)
+
+
+def _paid(engine, owner):
+    """The "paid" on_event: an activation that spent its actor's own resources resolved. A refused, interrupted or
+    rolled-back one raises before reaching here."""
+    if owner.actor is not None and owner.payments:
+        from .typed_reactions import on_event
+        on_event(engine, {"kind": "paid", "actor": owner.actor, "subject": owner.actor, "source_id": owner.source_id,
+                          "spent": tuple(sorted(owner.payments))})
 
 
 @contextmanager

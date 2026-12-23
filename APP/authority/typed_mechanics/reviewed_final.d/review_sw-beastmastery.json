@@ -21,15 +21,13 @@
       "slashing",
       "thunder"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:123"
+     "duration": "one_minute"
     },
     {
      "type": "state",
      "name": "war_god_incarnation",
      "label": "War-God Incarnation",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:123"
+     "duration": "one_minute"
     },
     {
      "type": "path_passive",
@@ -37,8 +35,13 @@
      "feet": 5,
      "attacks": "melee",
      "state": "war_god_incarnation",
-     "label": "War-God Incarnation",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:123"
+     "label": "War-God Incarnation"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 20,
+     "duration": "one_minute"
     }
    ],
    "modifier": null,
@@ -372,7 +375,7 @@
     ],
     "scope": "named",
     "when": "hit",
-    "optional": false,
+    "optional": true,
     "limit": "none",
     "group": "Exertion",
     "precondition": "",
@@ -381,13 +384,12 @@
       "type": "speed",
       "applies_to": "target",
       "halved": true,
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:48"
+      "duration": "until_start_of_next_turn"
      },
      {
-      "type": "if_condition",
-      "condition": "battered",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:48",
+      "type": "if_marked",
+      "mark": "Battered",
+      "at": "hit",
       "effects": [
        {
         "type": "save",
@@ -398,15 +400,15 @@
          {
           "type": "condition",
           "condition": "prone",
-          "applies_to": "target",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:48"
+          "applies_to": "target"
          }
         ],
         "on_success": []
        }
       ]
      }
-    ]
+    ],
+    "_choice": true
    },
    "effects": [],
    "activation": {
@@ -422,7 +424,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.berserker.heavy_swing_exertion": {
    "text_sha256": "c68b3e0f08362ece3871827f0d281c83e86f87174427fc7a733cfd573aac5f9f",
@@ -450,7 +452,6 @@
       "distance_ft": 0,
       "on": "",
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:61",
       "origin": "model_v2",
       "on_fail": [
        {
@@ -464,20 +465,18 @@
         "distance_ft": 0,
         "on": "",
         "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:61",
         "origin": "model_v2"
        },
        {
         "type": "condition",
         "condition": "no_bonus_actions",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:61"
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
        },
        {
-        "type": "if_condition",
-        "condition": "battered",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:61",
+        "type": "if_marked",
+        "mark": "Battered",
+        "at": "hit",
         "effects": [
          {
           "type": "condition",
@@ -496,11 +495,9 @@
     {
      "ability": "con",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:61",
      "on_fail": [
       {
        "condition": "reaction_denied",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:61",
        "type": "condition"
       }
      ],
@@ -522,7 +519,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.berserker.reaper_s_momentum_exertion": {
    "text_sha256": "547424d0a81ab0c412e7fffaa54f0cfeb55f22a034a3dc43915a4f18a830530b",
@@ -945,15 +942,13 @@
      "type": "speed",
      "applies_to": "self",
      "flat": 25,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:133"
+     "duration": "one_minute"
     },
     {
      "type": "condition",
      "applies_to": "self",
      "condition": "ignore_difficult",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:133"
+     "duration": "one_minute"
     },
     {
      "type": "ac_bonus",
@@ -966,7 +961,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:133",
      "origin": "model_v2"
     },
     {
@@ -997,8 +991,17 @@
      "distance_ft": 0,
      "on": "Dexterity saving throws",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:133",
      "origin": "model_v2"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "duration": "one_minute"
     }
    ],
    "activation": {

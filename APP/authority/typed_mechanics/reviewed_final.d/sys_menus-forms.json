@@ -1438,57 +1438,67 @@
    "use_limit": "text:once per creature per short rest",
    "effects": [
     {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "applies_to": "target",
-     "on_fail": [
+     "type": "response_use",
+     "group": "slam",
+     "name": "Slam",
+     "per": "turn"
+    },
+    {
+     "type": "if_condition",
+     "condition": "restrained",
+     "effects": [
       {
-       "type": "rider_menu",
-       "id": "wrestling_wrench",
-       "count": 1,
-       "label": "Meridian-Wrenching Lock: which structure?",
-       "options": [
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
         {
-         "id": "arm",
-         "label": "An arm: Disadvantage on attacks made with it",
-         "effects": [
+         "type": "rider_menu",
+         "id": "wrestling_wrench",
+         "count": 1,
+         "label": "Meridian-Wrenching Lock: which structure?",
+         "options": [
           {
-           "type": "ongoing",
-           "condition": "wrenched_arm",
-           "applies_to": "target",
-           "rule": {
-            "attacks_have": "DISADVANTAGE"
-           },
-           "turn_start_effects": [],
-           "duration": "instant",
-           "expires_on": "UNTIL_REMOVED",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:86"
-          }
-         ]
-        },
-        {
-         "id": "leg",
-         "label": "A leg: Speed halved",
-         "effects": [
+           "id": "arm",
+           "label": "An arm: Disadvantage on attacks made with it",
+           "effects": [
+            {
+             "type": "ongoing",
+             "condition": "wrenched_arm",
+             "applies_to": "target",
+             "rule": {
+              "attacks_have": "DISADVANTAGE"
+             },
+             "turn_start_effects": [],
+             "duration": "instant",
+             "expires_on": "UNTIL_REMOVED"
+            }
+           ]
+          },
           {
-           "type": "speed",
-           "applies_to": "target",
-           "halved": true,
-           "duration": "instant",
-           "expires_on": "UNTIL_REMOVED",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:86"
+           "id": "leg",
+           "label": "A leg: Speed halved",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "halved": true,
+             "duration": "instant",
+             "expires_on": "UNTIL_REMOVED"
+            }
+           ]
           }
          ]
         }
-       ]
+       ],
+       "on_success": []
       }
-     ],
-     "on_success": []
+     ]
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
@@ -1501,7 +1511,28 @@
     "kind": "instant"
    },
    "prerequisite": "Pin, CL 10+",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": null,
+   "options": [
+    {
+     "label": "Establish the Hold",
+     "economy": "bonus_action",
+     "target": {
+      "any_side": true,
+      "requires_condition": "grappled",
+      "hold": "new"
+     }
+    },
+    {
+     "label": "Work the Hold",
+     "economy": "no_action",
+     "target": {
+      "any_side": true,
+      "requires_condition": "grappled",
+      "hold": "kept"
+     }
+    }
+   ]
   },
   "JESTER_BASE_SET_THE_SCENE": {
    "text_sha256": "9e947d6bcb52b339d6e284239471f67245de5e3f682e600f1970920145ff009a",

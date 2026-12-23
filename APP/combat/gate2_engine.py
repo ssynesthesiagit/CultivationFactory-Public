@@ -339,6 +339,13 @@ def _legal_center(engine: Any, cell: Any) -> bool:
     return 0 <= cell.x < grid.width and 0 <= cell.y < grid.height and (cell.x, cell.y) not in grid.blocked
 
 
+def in_leash(engine: Any, zone: Any, cell: Any) -> bool:
+    """Whether an area that must stay within ``leash_ft`` of its owner would on this square."""
+    leash = zone.trigger_profile.get("leash_ft")
+    return not leash or engine.grid.distance_between_cell_sets_ft(
+        {(cell.x, cell.y)}, engine._actor_cells(engine.state.actors[zone.owner_id])) <= leash
+
+
 def area_destinations(engine: Any, zone: Any, feet: int) -> tuple[list[Any], dict[Any, int]]:
     """Every legal square ``zone`` may be moved to within ``feet``, and how far each one is.
 
@@ -347,7 +354,7 @@ def area_destinations(engine: Any, zone: Any, feet: int) -> tuple[list[Any], dic
     to south and west to east, so a table reads it as a list and an AI takes the first."""
     reach = max(0, int(feet) // max(1, int(engine.grid.square_size_ft)))
     cells = [cell for cell in engine.grid.cells_in_radius(zone.center, reach)
-             if (cell.x, cell.y) != (zone.center.x, zone.center.y) and _legal_center(engine, cell)]
+             if (cell.x, cell.y) != (zone.center.x, zone.center.y) and _legal_center(engine, cell) and in_leash(engine, zone, cell)]
     return sorted(cells, key=lambda cell: (engine.grid.distance_ft(zone.center, cell), cell.y, cell.x)), {
         cell: engine.grid.distance_ft(zone.center, cell) for cell in cells}
 
@@ -1202,13 +1209,14 @@ class Gate2Engine:
         self._transaction_result_version = self.state.state_version + 1
         self._active_intent_id = intent_id
         try:
-            from .paid_relocation import transaction
+            from .paid_relocation import announce, transaction
             with transaction(self, self.state.actors.get(actor_id), source_definition_id):
                 # An action owes its own effects and completion hooks even if
                 # one of its packets drops the last opponent. Release the hold
                 # inside rollback scope, before publishing the transaction.
                 with self.victory_deferred() if settle_before_victory else nullcontext():
                     yield transaction_id
+                    announce(self)
                     from .falling import settle
                     settle(self, source_definition_id)
                     from .target_knowledge import observe
@@ -2935,7 +2943,11 @@ class Gate2Engine:
             if origin:
                 self._append_event("PASSIVE_TRIGGERED", action.source_definition_id, actor_id=actor.entity_id,
                     payload={'effect_origin': origin, 'log': f"{actor.display_name} uses {action.display_name} from {origin['label']}. No extra movement is used."})
-            return self._resolve_action_at_origin(actor, action, candidate, intent)
+            done = self._resolve_action_at_origin(actor, action, candidate, intent)
+        if origin and origin.get('lent') in actor.conditions:  # the state that lent this origin is used up
+            from .condition_requirements import remove_instance
+            remove_instance(self, actor, origin["lent"], action.source_definition_id)
+        return done
 
     def _resolve_action_at_origin(self, actor: ActorState, action: ActionDefinition, candidate: LegalCandidate, intent: ActionIntent) -> bool | None:
         from .shot_geometry import scope, route, valid

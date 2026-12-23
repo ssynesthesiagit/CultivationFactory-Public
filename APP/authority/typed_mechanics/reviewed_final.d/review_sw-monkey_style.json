@@ -106,7 +106,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:94",
      "origin": "model_v2"
     },
     {
@@ -120,7 +119,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:94",
      "origin": "model_v2"
     },
     {
@@ -138,7 +136,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:94",
      "origin": "model_v2"
     },
     {
@@ -162,8 +159,17 @@
       "clause": " with an unarmed strike or staff",
       "attach_to_attack": true
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:94",
      "origin": "model_v2"
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 60,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -2006,7 +2012,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:111",
      "origin": "model_v2"
     },
     {
@@ -2023,7 +2028,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:111",
      "origin": "model_v2"
     },
     {
@@ -2032,6 +2036,12 @@
      "conditions": [
       "poisoned"
      ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "venom_sovereign",
+     "applies_to": "self",
      "duration": "one_minute"
     }
    ],

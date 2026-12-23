@@ -274,18 +274,35 @@
      "type": "attack",
      "attack_kind": "cultivation_melee",
      "count": 1,
-     "on_hit": [],
-     "on_miss": [],
-     "origin": "model_v2"
+     "on_hit": [
+      {
+       "type": "damage",
+       "weapon_damage": true
+      },
+      {
+       "type": "mark",
+       "mark": "Battered",
+       "applies_to": "target",
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      }
+     ],
+     "on_miss": []
     }
    ],
    "activation": {
-    "economy": "special",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
-   "range": null,
+   "range": {
+    "weapon_delivery": {
+     "kind": "melee",
+     "family": null,
+     "unarmed": true,
+     "special_attack": true
+    }
+   },
    "area": null,
    "cost": [],
    "use_limit": null,

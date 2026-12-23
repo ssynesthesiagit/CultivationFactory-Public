@@ -18,7 +18,23 @@
     "economy": "reaction",
     "trigger": "when you/ally within 5 ft of Sand Terrain is attacked",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "ally_attacked",
+      "includes_self": true,
+      "where": {
+       "subject": "near gather sand"
+      }
+     },
+     {
+      "kind": "ally_attacked",
+      "includes_self": true,
+      "where": {
+       "subject": "near quicksand gate"
+      }
+     }
+    ]
    },
    "header_economy": true,
    "cost": [],
@@ -31,14 +47,21 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "target",
+     "flat": 2,
+     "duration": "triggering_attack"
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "f31290963bd6f423a58f32ae11cb4b6a66688614e77068d25477fe920aeb0f6c",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sand.core_dune_glass_arts#glass_mirage_reflection": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -908,7 +931,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "eecf5097e329e473f484bb952be3d5807a5fb31bf9cf4c80f546c800a6fce611"
+   "text_sha256": "eecf5097e329e473f484bb952be3d5807a5fb31bf9cf4c80f546c800a6fce611",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.void.still_talisman_action_touch_10_min_2_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2425,7 +2449,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "3fc21861ff4a0fc8b014550f16d7b0148bf048c6baefadbbc3b4068cb274778e",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -2683,7 +2707,7 @@
     "effects": []
    },
    "text_sha256": "8492becb0593ddf3777d025c28c3f3619b97fd7518b172e4a9858d8caee34efc",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.dark.darkness_augments_utility#wall_of_darkness": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3424,7 +3448,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "725c36b5de293e14231126a8868a8e4bf558a06ee7c35b86633120a886dcc605",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_BRUTE_DIZZY_SPIN": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4065,7 +4089,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "6b669f4fd27a71b9ccc378949f580a30ef9e908edf0813ffa4dddd91099cf280",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.protection.energy_resistance_aegis_or_ward": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5104,7 +5128,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "07c3065b332183a3c91577cd8604660f5037c768244110b5f498f4cd62025a21",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trap_launcher": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5189,7 +5213,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "ef1b7b318d294dcf7791c1c0e7e4123f940828ab1acdcedcfea505d5ddb634fb"
+   "text_sha256": "ef1b7b318d294dcf7791c1c0e7e4123f940828ab1acdcedcfea505d5ddb634fb",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.trap.core_rigging_arts#pursuit_lattice": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5242,7 +5267,8 @@
     "precondition": "",
     "effects": []
    },
-   "text_sha256": "19d6334e3974f71167078ac9774b8852e4bf32a2426b1b5a8fe83aaaacbdfe1d"
+   "text_sha256": "19d6334e3974f71167078ac9774b8852e4bf32a2426b1b5a8fe83aaaacbdfe1d",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.trap.sovereign_mechanism_warfare#trap_within_the_trap": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5311,7 +5337,7 @@
     ]
    },
    "text_sha256": "e344ddcf3bda622a17ebdda1bfb06b8f44e827dc6c62e37240aab21efd92fad7",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.trap.opportunist_reaction": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

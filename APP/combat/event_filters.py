@@ -34,6 +34,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   marked (it bears a mark the owner placed), "near <area>" (in or beside an area of the owner of this name)
   kinds           creature kinds of the subject
   while           only while the owner is in this named state (a "state" effect started it)
+  pool_below      {"resource_id": ..., "than": 1 or "pb" or "double_pb"}: the owner holds less than this of that resource
 """
 from __future__ import annotations
 
@@ -167,12 +168,18 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return not walked_ft(engine, who)
     if state == "wounded":
         return who.current_hp < who.maximum_hp
+    if state == "unwounded":
+        return who.current_hp >= who.maximum_hp
     if state == "marked":
         from .typed_executor import bears_mark
 
         return bears_mark(who, owner.entity_id)
     if state.startswith("near "):
         return near(engine, owner, who, state[5:])
+    if state.startswith("repeatable "):  # "repeatable poisoned,diseased": one of them is held, with a saving throw to repeat
+        from .save_adjustments import repeatable
+
+        return bool(repeatable(who, tuple(state[11:].split(","))))
     if state == "pressed_us":
         return _pressed(engine, owner, who)
     if state == "hurt_team":
@@ -204,6 +211,10 @@ def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
         from . import zones
 
         if not any(zones._inside(engine, owner, zone) for zone in zones.owned(engine, owner, line["inside"])):
+            return False
+    if line.get("pool_below"):
+        than, pb = line["pool_below"]["than"], line["numbers"]["pb"]
+        if owner.resources.get(line["pool_below"]["resource_id"], 0) >= {"pb": pb, "double_pb": 2 * pb}.get(than, than):
             return False
     return not (line.get("while") and not _holds_state(engine, owner, line["while"])
                 or line.get("own_turn") and engine.state.current_actor_id != owner.entity_id
@@ -245,6 +256,10 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
             return False
     if line.get("by") and not _related(owner, actor, line["by"]) or line.get("on") and not _related(owner, subject, line["on"]):
         return False
+    if line.get("own_summon"):  # the event happens to the owner's own creature of this group
+        mine = subject.summon or {}
+        if mine.get("owner") != owner.entity_id or mine.get("group") != line["own_summon"]:
+            return False
     if line.get("near_summon"):  # {"summon": group, "within_ft": from the event's subject}
         from .summons import nearest
 
@@ -275,6 +290,10 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     if "melee" in line and line["melee"] == bool(event.get("ranged")):
         return False
     if line.get("least") and int(event.get("amount") or 0) < line["least"]:
+        return False
+    if line.get("spent") and line["spent"] not in (event.get("spent") or ()):  # "paid": a resource id
+        return False
+    if line.get("to_zero") and event.get("left") != 0:  # "damage_reduced": nothing is left of the damage
         return False
     if line.get("margin") and _margin(engine, actor) > line["margin"]:
         return False

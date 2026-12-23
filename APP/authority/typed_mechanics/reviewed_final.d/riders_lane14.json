@@ -229,7 +229,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "6a03e8aed79ca413768eb6319ae5c92d2329a1c27c4824e14ddbeea23909f253",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#prognosis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -490,6 +490,17 @@
        "once": "turn"
       }
      ]
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "damage_types": [
+      "poison"
+     ],
+     "conditions": [
+      "frightened"
+     ],
+     "duration": "one_minute"
     }
    ],
    "options": null,

@@ -243,7 +243,8 @@
      ],
      "reaction": true
     }
-   ]
+   ],
+   "keeps_compiling": true
   },
   "tianxia.subpath.qi.samsara_wheel_cultivator.feature.wheel_turns_once": {
    "block": "d20_rewrite",
@@ -396,7 +397,9 @@
        "resonance": 10
       }
      ],
-     "reaction": true
+     "reaction": true,
+     "limit": "fight",
+     "uses": 1
     }
    ]
   },
@@ -405,20 +408,24 @@
    "rules": [
     {
      "name": "Star-Soul Guidance",
+     "rolls": [
+      "save"
+     ],
      "who": "ally",
-     "range_ft": 30,
+     "when": "bad",
+     "op": "reroll",
      "against": [
       "charmed",
       "frightened",
-      "possession",
-      "unwilling_spatial_transport"
+      "possessed"
      ],
+     "reaction": true,
+     "range_ft": 30,
      "costs": [
       {
        "cp": 3
       }
-     ],
-     "reaction": true
+     ]
     }
    ]
   },
@@ -458,31 +465,6 @@
      ],
      "reaction": true,
      "limit": "fight"
-    },
-    {
-     "name": "Laughing at Certain Death",
-     "abilities": [
-      "DEX",
-      "WIS"
-     ],
-     "op": "succeed",
-     "costs": [
-      {
-       "focus": 1
-      }
-     ],
-     "reaction": true,
-     "limit": "fight",
-     "then": {
-      "always": [
-       {
-        "type": "movement",
-        "applies_to": "self",
-        "distance_ft": 20,
-        "no_opportunity_attacks": true
-       }
-      ]
-     }
     }
    ]
   },

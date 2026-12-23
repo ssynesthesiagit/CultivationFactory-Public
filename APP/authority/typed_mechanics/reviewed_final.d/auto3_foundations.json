@@ -168,34 +168,23 @@
    "text_sha256": "08a1d7604293f78d0686f963d97b8a2625c13deb257feaa10884d3f077332323",
    "effects": [
     {
-     "ability": "con",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:105",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2",
-     "type": "save"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:105",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "origin": "model",
-     "type": "gain_resource"
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "pool_below": {
+      "resource_id": "resource:core.qi",
+      "than": 1
+     },
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "flat": 0,
+       "formula": "pb"
+      }
+     ]
     }
    ],
    "modifier": {
@@ -213,18 +202,42 @@
     "when": "use"
    },
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You fail a Constitution saving throw to maintain a Qi-powered feature."
+    "trigger": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Nascent Armament Conduction",
+     "state": "domain_armament",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "remote_technique_origin",
+       "applies_to": "self",
+       "duration": "turn",
+       "lends_origin": {
+        "type": "origin_choice",
+        "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.path.qi_cultivation.feature.qi_technique_potency": {
    "text_sha256": "76c144ce62c6925dba550a74ea58eb184df5d3ebdc798e3c97b50e3a43b4628d",

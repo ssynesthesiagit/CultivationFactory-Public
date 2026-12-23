@@ -256,7 +256,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "622d72814e1726568fac88457f4eeb3086147f006719e735e26e128780fefc9d",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "RIDERS_ONLY",
    "options": null
   },
   "tianxia.talent.barrage.spinning_shot_blitz": {
@@ -350,7 +350,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "ecc4cfd0195a7a44440bf3da976dfc1981d64c48a91c081abc5380f2dc072af4",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1023,7 +1023,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "76dc270597952667273d968e4ca49eaf5fdb9b79ab3957f11f3eac53d5305cf8"
+   "text_sha256": "76dc270597952667273d968e4ca49eaf5fdb9b79ab3957f11f3eac53d5305cf8",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.beastmastery.lookout_mount_training": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

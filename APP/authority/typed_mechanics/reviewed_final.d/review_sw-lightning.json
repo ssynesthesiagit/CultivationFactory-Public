@@ -3637,8 +3637,8 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "1 CP, or 0 CP with a real needle, coin, nail or dart"
+      "resource": "cp",
+      "amount": 1
      }
     ]
    ],
@@ -3650,7 +3650,8 @@
    },
    "target": {
     "text": "One creature or object"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.metal.core_metal_supremacy#white_tiger_severance": {
    "text_sha256": "1d683ff40c3eeab4572235d24f5c17a9e9e6752bf88132e578e608d628a0f363",

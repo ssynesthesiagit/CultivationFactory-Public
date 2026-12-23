@@ -194,6 +194,7 @@ def _candidate_rules():
         movement_budget.movement_allowed,
         penalty_instances.supported_targets,
         no_bonus_actions,
+        no_attacks,
         summon_requires_command,
         no_dash,
         object_rules.expression_permission,
@@ -682,6 +683,14 @@ def dazed_move_blocked(engine: Any, actor: Any, candidate: Any, action: Any) -> 
 def dazed_no_reaction(engine: Any, reactor: Any, other: Any) -> bool | None:
     """A Dazed creature cannot take Reactions."""
     return False if holds(reactor) else None
+
+
+def no_attacks(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    if action is None or action.target_kind not in ("HOSTILE_ENTITY", "CELL") or not actor.conditions:
+        return None
+    from .typed_executor import condition_rules
+
+    return False if any(rule.get("no_attacks") for rule in condition_rules(actor)) else None
 
 
 CONDITION = "condition:typed.no_bonus_actions"

@@ -12,6 +12,7 @@ transient replay enrichment. Replay does not invoke these subscribers.
 """
 from __future__ import annotations
 
+from types import SimpleNamespace
 from typing import Any
 
 from .history_feed import note
@@ -119,6 +120,10 @@ def remove_instance(engine: Any, holder: Any, kind: str, key: str, source: str, 
     else:
         concealed = False
     del rows[key]
+    if kind == "condition" and (row.data or {}).get("returns_to"):
+        from .flight import return_to_body  # before the removal event, so nothing falls from where the projection was
+
+        return_to_body(engine, holder, row.data["returns_to"])
 
     holder.turn_flags.pop(expiry_key(row), None)
     identity_key = "instance_id" if kind == "condition" else "modifier_id"
@@ -897,7 +902,7 @@ _TAKES_AWAY = ("speed_zero", "no_actions", "no_reactions", "no_cp_regain", "save
 
 # The reviewed eligibility filters an end_effect row can declare. Each answers True (this instance may be
 # ended), False (it may not) or None (the table cannot tell, so the caller keeps it a GM decision).
-_FILTERS = ("provenance", "bodily_only")
+_FILTERS = ("provenance", "bodily_only", "source_cl_at_most_mine")
 _FILTER_KEYS = frozenset(_FILTERS)
 _ELIGIBILITY_QUESTIONS = {
     "provenance": "comes from a wound, tendon injury, pressure disruption, or meridian constriction",
@@ -1070,7 +1075,11 @@ def eligibility(engine: Any, item: Any, eff: dict[str, Any]) -> bool | None:
     if eff.get("bodily_only"):
         from .observer_information import bodily_effect
 
-        return bodily_effect(engine, item)
+        verdict = bodily_effect(engine, item)
+        if verdict is not True:
+            return verdict
+    if eff.get("max_source_cl") is not None:  # set by end_effect from "source_cl_at_most_mine"
+        return (known_source_cl(SimpleNamespace(engine=engine), item) or 0) <= eff["max_source_cl"]
     return True
 
 
@@ -1355,6 +1364,8 @@ def _when(eff: dict[str, Any], ctx: Any, holder: Any, rounds: Any) -> tuple[int,
 def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     from . import typed_executor
 
+    if eff.get("source_cl_at_most_mine"):
+        eff = {**eff, "max_source_cl": int(ctx.numbers.get("cl") or 1)}
     check = eff.get("check")
     all_instances = eff.get("count") == "all"
     for holder in typed_executor._default_subject(ctx, eff, harmful=False):
@@ -1410,6 +1421,19 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
         for kind, key, item in eligible:
             label = name(item, kind)
             success = _check(ctx, holder, item, check) if check is not None else True
+            graded = eff.get("by_cl_gap")  # [[lowest gap, "end" | rounds suppressed | 0], ...]: the user's CL over the source's
+            if graded:
+                gap = int(ctx.numbers.get("cl") or 0) - source_cl(ctx, item)
+                outcome = next((result for floor, result in graded if gap >= floor), 0) if success else 0
+                if outcome != "end":
+                    origin = (item.data or {}).get("origin_save") or {}
+                    if origin.get("ability") and origin.get("dc"):
+                        ctx.engine.resolve_repeat_save(holder, key, item, dict(origin), "ENDING_ATTEMPT", extra_mode="ADVANTAGE",
+                                                       roll_source=ctx.source)
+                    if key in holder.conditions and outcome:
+                        suppress(holder, kind, key, item, engine=ctx.engine, rounds=outcome, by=None, at="end")
+                        note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} suppresses {holder.display_name}'s {label}.", (holder,))
+                    continue
             if success and eff.get("on_success", "end") != "suppress":
                 _remove(ctx, holder, kind, key, item)
                 note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} ends {holder.display_name}'s {label}.", (holder,))
@@ -1442,8 +1466,8 @@ def offered_only_against_something_to_end(engine: Any, actor: Any, candidate: An
     if not rows:
         return None
     holders = [engine.state.actors[t] for t in candidate.target_ids or () if t in engine.state.actors] or [actor]
-    for holder in holders:
-        for row in rows:
+    for row in rows:
+        for holder in [actor] if row.get("applies_to") == "self" else holders:
             instances = found(engine, holder, {k: v for k, v in row.items() if k not in _FILTER_KEYS})
             # An unclassifiable instance remains reachable as a GM decision; known
             # ineligible ones cannot justify spending an Action.

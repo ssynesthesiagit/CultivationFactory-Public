@@ -15,15 +15,60 @@
     "text": "Self or one creature within 30 feet"
    },
    "cost": [],
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "answered_with": [
+      "foundation.red_lotus_ash_returning_v0_2B.red_lotus_cautery"
+     ],
+     "effects": [
+      {
+       "type": "choose_willing",
+       "applies_to": "ally",
+       "range_ft": 30,
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "foundation.red_lotus_ash_returning_v0_2B.ash_returning_strike",
+      "foundation.red_lotus_ash_returning_v0_2B.ash_veil_mercy"
+     ],
+     "effects": [
+      {
+       "type": "choose_willing",
+       "applies_to": "ally",
+       "range_ft": 30,
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "foundation.red_lotus_ash_returning_v0_2B.ash_veil_mercy": {
    "text_sha256": "c6e589198416841b6dfd8d935efc9613cff826ff84297ab44dbf1187c6cb9996",
@@ -242,7 +287,7 @@
      "origin": "reviewed"
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.red_lotus_ash_returning_v0_2B.perfected_ninefold_red_lotus_ash_garden": {
    "text_sha256": "75b8c3328c0719a2bb9631636cc8425a9463112520385a9f242d852cdaddf25f",

@@ -83,7 +83,7 @@
     ]
    },
    "text_sha256": "095add193fad18285f1b4a96ccb498c075620a8b71da4d5ba70808899cb2c1dd",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.unmaking.sovereign_ruin_arts#black_star_vessel": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -319,7 +319,7 @@
    },
    "text_sha256": "76ee3607464aa60b53ec0010f004ed69ab40774b3dc242f4073accb8996b63f1",
    "min_cl": 5,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#meridian_ruin_shock": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -543,7 +543,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "4ce51382f8cd7a77664f35e3f42725a39fb67567a71403162c6ad26727e07f7b",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.unmaking.wound_that_refuses_execution": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -603,7 +603,7 @@
     ]
    },
    "text_sha256": "f6ebd69e9a03445de5a7c7a15be032dfd839b59ca65c32e7cf2a1448480e0171",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.imbuement.paired_mandate_families#clarify_and_cloud": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1684,7 +1684,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "f8c1288d4fe89dde7d4e350099f5ba586af28143bcae028c0163a5adaa11abec",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -2777,7 +2777,8 @@
      ]
     }
    ],
-   "text_sha256": "a7fa892e4f6f285ba526e9f02a9b9c31260734f93d402c2b6c3f6a34884aed74"
+   "text_sha256": "a7fa892e4f6f285ba526e9f02a9b9c31260734f93d402c2b6c3f6a34884aed74",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sabers.saber_scare_execution": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3258,7 +3259,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "275bb1843c6f4ec97b23454ba1c2f08a1ffecd85739b2d9aca418366f69a3b6b",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "free": true
   },
   "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark": {
@@ -3634,7 +3635,7 @@
      ]
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "DREAMS_BASE_DROWSY_THOUGHT": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4003,7 +4004,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "c82e8f65069a1aa42d6057fd3dc1f2df6da270ec708b4fdc5b93e6894bc441cc",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.dreams.court_of_the_half_waking_moon_dreams_domain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4361,7 +4362,7 @@
    "structure_source": "model_v2",
    "text_sha256": "5680026a5457061b6e4e31e12563a2d69046842564391f0bca569ef687c7b9d9",
    "min_cl": 12,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "notes": [
     "Not typed in this row: Lucid Escape (Reaction, 5 CP, 1/SR) (authority/bible/02_aspects_of_the_dao/19_dreams.md:114)."
    ]

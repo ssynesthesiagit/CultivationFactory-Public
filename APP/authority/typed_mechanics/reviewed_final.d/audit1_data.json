@@ -25,6 +25,14 @@
      "applies_to": "self",
      "flat": 4,
      "duration": "one_minute"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "prone"
+     ],
+     "duration": "one_minute"
     }
    ],
    "modifier": null,
