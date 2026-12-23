@@ -60,9 +60,14 @@ def register_story_routes(app: FastAPI, *, settings) -> None:
     def see(player: int, before: int | None = None) -> dict:
         game = table()
         one = game.world.thing(player)
-        if not one or one["kind"] != "player":
+        if not one or one["kind"] != "player" or one["state"] == "gone":
             raise HTTPException(404, "That character is not in this world.")
         return game.view(one["data"]["party"], player, before)
+
+    @app.delete("/api/story/lives/{player}")
+    def delete(player: int) -> dict:
+        table().delete(player)
+        return {"ok": True}
 
     @app.post("/api/story/lives/{player}/turn")
     def turn(player: int, body: dict = Body()) -> dict:

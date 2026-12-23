@@ -100,6 +100,9 @@ def test_one_characters_deed_reaches_another_later(play):
         play.game.world.set("clock", play.game.world.now + 120)
     play.act(soon, "People talk.", "TIME | 5 minutes")
     assert "burned the west granary" in play.asked[-2] and "elsewhere right now: " + play.game.world.thing(first["player"])["name"] in play.asked[-2]
+    play.game.delete(first["player"])
+    play.act(soon, "People still talk.", "TIME | 5 minutes")
+    assert "elsewhere right now" not in play.asked[-2] and [one["id"] for one in play.game.lives()] == [soon["player"]]
 
 
 def test_the_night_and_the_bell_are_kept_by_the_game(play):

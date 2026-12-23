@@ -55,10 +55,19 @@ function threshold() {
   document.querySelector("#rail-place").hidden = document.querySelector("#hours").hidden = true;
   const empire = home.regions[0];
   const living = home.lives.filter(one => one.state !== "dead"), dead = home.lives.filter(one => one.state === "dead");
-  const life = one => el("li", {}, el("a", { className: "life", href: `#${one.id}` },
-    el("span", { className: "hanzi", lang: "zh-Hant" }, one.hanzi), el("span", { className: "life-text" }, el("strong", {}, one.name),
-      el("span", {}, one.state === "dead" ? `${one.background}. Died at ${one.place}.` : `${one.background}, at ${one.place}`),
-      one.last && one.state !== "dead" && el("span", { className: "life-last" }, one.last))));
+  const life = one => {
+    const line = el("li", {}, el("a", { className: "life", href: `#${one.id}` },
+      el("span", { className: "hanzi", lang: "zh-Hant" }, one.hanzi), el("span", { className: "life-text" }, el("strong", {}, one.name),
+        el("span", {}, one.state === "dead" ? `${one.background}. Died at ${one.place}.` : `${one.background}, at ${one.place}`),
+        one.last && one.state !== "dead" && el("span", { className: "life-last" }, one.last))),
+      el("button", { type: "button", className: "quiet", ariaLabel: `Delete ${one.name}`, onclick: () => line.replaceChildren(...sure) }, "Delete"));
+    const whole = [...line.children], wrong = el("p", { className: "wrong", role: "alert" });
+    const sure = [el("div", { className: "sure" }, el("p", {}, `Delete ${one.name}? You can't play them again. The world keeps what they did.`), wrong, el("div", { className: "act-row" },
+      button("Delete", async () => {
+        try { await call(`/lives/${one.id}`, {}, "DELETE"); await route(); } catch (problem) { wrong.textContent = problem.message; }
+      }, "danger"), button("Keep", () => line.replaceChildren(...whole))))];
+    return line;
+  };
   page.replaceChildren(
     ...(living.length ? [el("section", { className: "lives" }, el("h1", {}, "Go on with a life"), el("ul", {}, living.map(life)))] : []),
     el("section", { className: "doors" },
@@ -304,7 +313,7 @@ function composer() {
   document.querySelector("#climb").hidden = !view.gate;
   instead.hidden = !inside?.length;
   const climb = document.querySelector("#trial"), { event, stumbles } = you.climb || {};
-  climb.hidden = you.trial !== "climbing" || !event;
+  climb.hidden = you.trial !== "climbing" || !event || you.state === "dead";
   climb.replaceChildren(el("strong", {}, `The trial, ${event} of 6. `), "Whatever you do is your answer.", stumbles ? ` You have failed ${stumbles === 1 ? "once" : "twice"}. The third time you are sent down.` : "");
   instead.replaceChildren(...(inside || []));
 }

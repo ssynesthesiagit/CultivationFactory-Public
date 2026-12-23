@@ -120,7 +120,7 @@ class Scene:
     def __init__(self, world: World, party_id: int, actor_id: int | None = None):
         self.world = world
         self.party = world.thing(party_id)
-        self.players = world.things("kind='player' AND json_extract(data,'$.party')=? ORDER BY id", party_id)
+        self.players = world.things("kind='player' AND state!='gone' AND json_extract(data,'$.party')=? ORDER BY id", party_id)
         self.living = [one for one in self.players if one["state"] != "dead"]
         self.actor = next((one for one in self.players if one["id"] == actor_id), (self.living or self.players)[0])
         self.place = world.thing(self.party["place"])
@@ -235,7 +235,7 @@ class Scene:
             shown |= {one["id"] for one in kept}
         if older := self._older(action, meaning, shown):
             out.append("OLDER RECORDS THAT MAY MATTER\n" + "\n".join(f"- {text}" for text in older))
-        if others := world.things("kind='player' AND state!='dead' AND region=? AND id NOT IN (SELECT value FROM json_each(?))", self.party["region"], str(self.ids)):
+        if others := world.things("kind='player' AND state='' AND region=? AND id NOT IN (SELECT value FROM json_each(?))", self.party["region"], str(self.ids)):
             out.append("PLAYED BY SOMEONE ELSE, elsewhere right now: " + ", ".join(one["name"] for one in others)
                        + ". People may talk about them. They never appear, speak or act in this story.")
         if news := world.news(self.actor):
