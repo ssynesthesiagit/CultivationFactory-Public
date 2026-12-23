@@ -161,7 +161,7 @@ class Situation:
         damage = int(c.metadata.get("expected_damage", info.get("damage", 0)) or 0)
         if c.metadata.get("target_knowledge") == "LAST_OBSERVED":
             damage = 0
-        control = int(c.metadata.get("rider_utility", info.get("control", 0)) or 0)
+        control = info.get("control", 0)
         # A supported reaction-denial effect has value even when the generic
         # rider estimator gives it zero. This is an estimate of a possible
         # reply, never a read of the opponent\'s private reaction catalogue.

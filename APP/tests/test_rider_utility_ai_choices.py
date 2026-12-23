@@ -180,3 +180,16 @@ def test_the_reliable_replacement_floor_survives_its_own_execution():
         assert len(saves) == 1 and saves[0].payload['success'] == success
         marked = any('dose_mark' in row.condition_id for row in base.state.actors[FOE].conditions.values())
         assert marked == (not success)
+
+
+def test_an_edge_for_the_rest_of_the_turn_comes_before_the_strike_or_not_at_all():
+    """A Feint's Advantage ends with the turn: taken first it helps the strike, after the last one it is wasted."""
+    engine, taken = _duel(_bundle(["TAL_FENCING_FEINT"], cl=8)), []
+    while "End turn" not in taken:
+        choice, _context, picked = _decide(engine)
+        taken.append(picked.display_name)
+        engine.execute_intent(choice.intent)
+    assert taken == ["Feint", "Unarmed Strike", "End turn"]
+    engine = _duel(_bundle(["TAL_FENCING_FEINT"], cl=8))
+    engine.state.actors[ME].action_available = False
+    assert _decide(engine)[2].display_name == "End turn"
