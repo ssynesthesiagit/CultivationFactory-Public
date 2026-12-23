@@ -122,6 +122,7 @@ next_attack_ac_CONDITION = 'condition:typed.next_attack_ac'
 
 
 def next_attack_ac_apply(ctx: Any, row: dict[str, Any]) -> None:
+    from .typed_amounts import by_cl
     from .typed_executor import _default_subject, effect_expiry
 
     for target in _default_subject(ctx, row, harmful=True):
@@ -129,16 +130,33 @@ def next_attack_ac_apply(ctx: Any, row: dict[str, Any]) -> None:
         ctx.engine._remove_condition(target, next_attack_ac_CONDITION, ctx.source)
         ctx.engine._apply_condition(target, next_attack_ac_CONDITION, ctx.source, ctx.actor.entity_id,
             expires_on=effect_expiry(ctx, row, target, condition=True),
-            data={'amount': int(row['amount'])})
+            data={'amount': int(by_cl(row.get('flat_by_cl'), ctx.numbers, row['amount']))})
 
 
 def armor_class(engine: Any, target: Any) -> int:
     return sum(int(c.data['amount']) for c in target.conditions.values() if c.condition_id == next_attack_ac_CONDITION)
 
 
+def _spend_next_check(engine: Any, actor_id: Any, payload: dict[str, Any]) -> None:
+    """One use of each "next check" mode that covered the check just rolled."""
+    actor = engine.state.actors.get(actor_id)
+    for iid, held in list(actor.conditions.items()) if actor is not None else ():
+        rule = (held.data or {}).get('rule') or {}
+        if held.condition_id != 'condition:typed.check_mode' or not rule.get('next'):
+            continue
+        if not {payload.get('ability'), payload.get('skill'), 'ALL'} & set(rule['check_mode']):
+            continue
+        if rule['next'] > 1:
+            held.data['rule'] = {**rule, 'next': rule['next'] - 1}
+        else:
+            engine._remove_condition_instance(actor, iid, 'system:next_check.consumed')
+
+
 def consume(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
     # ATTACK_ROLLED includes the already-computed target AC; consume on hit or miss.
     # A penalty created by the attack's later on-hit effects therefore survives for the next attack.
+    if event_type == 'CHECK_ROLLED':
+        _spend_next_check(engine, kwargs.get('actor_id'), kwargs.get('payload') or {})
     if event_type == 'ATTACK_ROLLED':
         for target_id in kwargs.get('target_ids') or ():
             target = engine.state.actors.get(target_id)

@@ -1115,7 +1115,18 @@
     "precondition": "",
     "effects": []
    },
-   "text_sha256": "15b12934bf0da701fe20229977000cd054a77b5ef8b68cd534715eb31c64c202"
+   "text_sha256": "15b12934bf0da701fe20229977000cd054a77b5ef8b68cd534715eb31c64c202",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "BEAUTY_BASE_ADORN_THE_MOMENT",
+      "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#beautiful_warning"
+     ],
+     "plus_uses": 1
+    }
+   ],
+   "modifiers": []
   },
   "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture#perfect_posture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1219,7 +1230,108 @@
     "effects": []
    },
    "text_sha256": "9eb259685a9c52811631787544d79aeecb9c46142a5fa7bdc3e1bf843f9454bf",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "BEAUTY_BASE_ADORN_THE_MOMENT"
+     ],
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 30
+      },
+      "target": {
+       "text": "One willing ally within 30 feet"
+      },
+      "options": [
+       {
+        "label": "Advantage on the next check",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "self",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "roll_target": {
+           "kind": "check",
+           "checks": [
+            "Acrobatics",
+            "Insight",
+            "Performance",
+            "Persuasion"
+           ],
+           "next": true
+          }
+         },
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "roll_target": {
+           "kind": "check",
+           "checks": [
+            "Acrobatics",
+            "Insight",
+            "Performance",
+            "Persuasion"
+           ],
+           "next": true
+          }
+         }
+        ]
+       },
+       {
+        "label": "AC against the next attack",
+        "effects": [
+         {
+          "type": "next_attack_ac",
+          "applies_to": "self",
+          "amount": 1,
+          "flat_by_cl": [
+           [
+            1,
+            9,
+            1
+           ],
+           [
+            10,
+            20,
+            2
+           ]
+          ],
+          "duration": "until_start_of_your_next_turn"
+         },
+         {
+          "type": "next_attack_ac",
+          "applies_to": "target",
+          "amount": 1,
+          "flat_by_cl": [
+           [
+            1,
+            9,
+            1
+           ],
+           [
+            10,
+            20,
+            2
+           ]
+          ],
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "modifiers": []
   },
   "tianxia.talent.blacksmith.field_repair_portable_forge_kit#portable_forge_kit": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

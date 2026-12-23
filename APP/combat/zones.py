@@ -477,6 +477,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
         concentration_link=bool(duration.get("concentration")), duration_rounds=_duration_rounds(duration),
         created_round=engine.state.round_number,
         trigger_profile={"kind": KIND, "name": spec.get("name"), "terrain": list(spec.get("terrain") or []),
+                         **({"ability": spec["ability"]} if spec.get("ability") else {}),
                          **({"end_after_owner_turn": actor.turns_started + 1}
                             if duration.get("kind") == "until_end_of_your_next_turn" else {}),
                          "difficult": spec.get("difficult"), "obscured": spec.get("obscured"), "color": spec.get("color"),
@@ -773,7 +774,8 @@ def typed_zones(engine: Any) -> list[ZoneState]:
 def owned(engine: Any, owner: Any, name: str) -> list[ZoneState]:
     """The owner's areas of this name, or carrying the talent of this name (lower case)."""
     return [zone for zone in typed_zones(engine) if zone.owner_id == owner.entity_id
-            and name in (str(row or "").lower() for row in (zone.trigger_profile.get("name"), *(zone.trigger_profile.get("talents") or ())))]
+            and name in (str(row or "").lower() for row in (
+                zone.trigger_profile.get("name"), zone.trigger_profile.get("ability"), *(zone.trigger_profile.get("talents") or ())))]
 
 
 def _hooked_zones(engine: Any) -> list[ZoneState]:
@@ -1854,7 +1856,18 @@ def _crosses(engine: Any, mover: ActorState, zone: ZoneState, how: str, start: P
     was, now = _inside(engine, mover, zone, start), _inside(engine, mover, zone, end)
     if how == "out":
         return was and not now
+    if how == "any":
+        return was != now
     return now and (not was or how == "closer" and engine.grid.distance_ft(end, zone.center) < engine.grid.distance_ft(start, zone.center))
+
+
+def only_from_inside(engine: Any, actor: ActorState, candidate: Any, action: Any) -> bool | None:
+    """An action printed for a creature inside one of its side's areas of that name (``requires_inside``)."""
+    where = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("requires_inside")
+    if not where or any(_inside(engine, actor, zone) for owner in engine.state.actors.values()
+                        if owner.team_id == actor.team_id for zone in owned(engine, owner, where)):
+        return None
+    return False
 
 
 def edge_save(engine: Any, mover: ActorState, start: Position, end: Position) -> dict[str, Any] | None:

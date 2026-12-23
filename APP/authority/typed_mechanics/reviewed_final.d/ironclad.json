@@ -37,7 +37,37 @@
   },
   "BLACKSMITH_BASE_READ_THE_FLAW": {
    "text_sha256": "5ce908e4a5c2d581f8d31ffa68a8ce97b21b90ddccb7c1d926622fcca25ee653",
-   "effects": [],
+   "effects": [
+    {
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "kind": "check",
+      "ability": "INT",
+      "skill": "Smith's Tools",
+      "label": "Intelligence (Smith's Tools)"
+     },
+     "target_check": {
+      "kind": "dc",
+      "basis": "ac",
+      "label": "the target's AC"
+     },
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "Forge Mark",
+       "applies_to": "self",
+       "stacking": "PB",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ],
+     "on_fail": []
+    }
+   ],
    "activation": {
     "economy": "action",
     "modifies": null,
@@ -56,8 +86,10 @@
     "kind": "instant"
    },
    "target": {
+    "kind": "any_creature",
     "text": "One legal workpiece"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.bell_ringing_body_shot_meridian": {
    "text_sha256": "281836240dfe02904515672ae2a23ac0114e2f41208fed5c0788d3e1a7b727a5",
@@ -1530,11 +1562,16 @@
    "text_sha256": "4643f4c144422d444d2bfe5607ebc1f0da4c7e177f6383927418f9249b304f19",
    "effects": [
     {
+     "type": "spend_mark",
+     "mark": "Forge Mark",
+     "applies_to": "self",
+     "count": 1
+    },
+    {
      "type": "save",
      "ability": "str",
      "dc": "technique_save_dc",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:63",
      "on_fail": [
       {
        "type": "damage",
@@ -1547,22 +1584,19 @@
        "damage_types": [
         "bludgeoning",
         "fire"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:63"
+       ]
       },
       {
        "type": "condition",
        "applies_to": "target",
        "condition": "no_opportunity_attacks",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:63"
+       "duration": "until_start_of_next_turn"
       },
       {
        "type": "speed",
        "applies_to": "target",
        "amount": -10,
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:63"
+       "duration": "until_start_of_next_turn"
       }
      ],
      "on_success": []
@@ -1574,19 +1608,13 @@
     "source": "printed_action_type",
     "trigger": "A creature within reach misses you with a melee attack"
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "Spend 1 Forge Mark on your held tool, weapon, armor, or shield"
-     }
-    ]
-   ],
+   "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

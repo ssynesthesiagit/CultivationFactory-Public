@@ -523,14 +523,28 @@
   },
   "tianxia.talent.brute.mountain_swing_throw_meridian_lever_reversal_terrain_trasher": {
    "text_sha256": "fa9039ae34761ee4ba3f1d7dff8edd0057c70c3826825a31ec7fbcda690c5321",
-   "effects": [],
+   "effects": [
+    {
+     "type": "object_damage",
+     "dice": {
+      "count": 8,
+      "sides": 10
+     },
+     "damage_types": [
+      "bludgeoning"
+     ]
+    }
+   ],
    "activation": {
     "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
    "area": null,
    "cost": [
     [
@@ -546,9 +560,11 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "text": "a 10-ft section of stone wall, floor, door or mundane Barrier"
+   },
    "prerequisite": "CL 10+",
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "notes": [
     "Not typed in this row: Terrain Trasher (Action, Expend Focus) (authority/bible/02_aspects_of_the_dao/12_brute.md:110)."
    ]
@@ -807,8 +823,8 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "0 CP from an existing Sand Source; 1 CP to create sand"
+      "resource": "cp",
+      "amount": 1
      }
     ]
    ],
@@ -818,7 +834,8 @@
     "amount": 1,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.dust_cultivator.feature.dust_cloud": {
    "text_sha256": "42415227c31dd01d6b55f68381a78ea03cfed037ebe71c76c5957006940ee071",

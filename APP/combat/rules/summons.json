@@ -1,2271 +1,2807 @@
 {
- "schema": "TianxiaFoundry.SummonRules.v1",
- "sources": {
-  "tianxia.path.spirit_awakening.feature.soul_splitting": {"creature": "soul_fragment", "arrives": "action", "count": 1, "command": "free", "command_range_ft": 300, "range_ft": 30, "choose_visible_space": true},
-  "tianxia.talent.chains.chain_clone": {
-   "creature": "chain_clone",
-   "choose_visible_space": true,
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "concentration": true,
-   "range_ft": 30
-  },
-  "tianxia.talent.stars.core_stellar_arts#star_shadow": {
-   "creature": "star_shadow",
-   "choose_visible_space": true,
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 60,
-   "concentration": true,
-   "range_ft": 30
-  },
-  "tianxia.talent.disease.living_plague_soul_plague_method#living_plague": {
-   "creature": "living_plague",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 60,
-   "concentration": true,
-   "range_ft": 30
-  },
-  "tianxia.talent.music.choruses_echoes_counter_harmonies#echo_performer": {
-   "creature": "echo_performer",
-   "arrives": "action",
-   "count": 1,
-   "command": "free",
-   "concentration": true,
-   "range_ft": 60
-  },
-  "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_lurk": {
-   "creature": "shadow_lurk",
-   "arrives": "action",
-   "count": 1,
-   "command": "free",
-   "command_range_ft": 300,
-   "concentration": true,
-   "range_ft": 5
-  },
-  "tianxia.talent.shadow.core_shadow_arts#shadow_doppelganger": {
-   "creature": "shadow_twin",
-   "choose_visible_space": true,
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 60,
-   "concentration": true,
-   "range_ft": 30
-  },
-  "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_spirit": {
-   "creature": "talisman_spirit",
-   "arrives": "action",
-   "count": 1,
-   "command": "none",
-   "range_ft": 5,
-   "duration_rounds": 10
-  },
-  "tianxia.talent.death.corpse_servant_corpse_command": {
-   "creature": "corpse_servant",
-   "arrives": "start",
-   "count": "pb",
-   "command": "bonus_action",
-   "command_range_ft": 60,
-   "command_group": "death",
-   "command_group_name": "Death servants",
-   "control": "death",
-   "load": 1
-  },
-  "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#ghost_lantern": {
-   "creature": "ghost_lantern",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 60,
-   "range_ft": 30
-  },
-  "tianxia.subpath.body.shinobi.feature.shadow_afterimage": {
-   "creature": "shadow_afterimage",
-   "arrives": "action",
-   "count": 1,
-   "command": "free",
-   "command_range_ft": 300,
-   "range_ft": 15,
-   "duration_rounds": 10
-  },
-  "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#echo_decoy": {
-   "creature": "echo_decoy",
-   "arrives": "action",
-   "count": 1,
-   "command": "none",
-   "range_ft": 60,
-   "concentration": true
-  },
-  "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast": {
-   "creature": "painted_beast",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 120,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.talent.ash.ash_clone": {
-   "appearance_traits": {
-    "label": "Ash Clone: Fly 40 feet and Hover; destruction leaves Ash Terrain",
-    "fly_speed_ft": 40,
-    "flight_hover": true,
-    "destroyed_terrain": {
-     "name": "Ash Terrain",
-     "terrain": "ash terrain",
-     "radius_ft": 15
-    }
-   },
-   "choose_visible_space": true,
-   "creature": "ash_clone",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 120,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#ten_thousand_illustrated_soldiers": {
-   "creature": "painted_formation",
-   "arrives": "start",
-   "count": 2,
-   "command": "bonus_action",
-   "command_range_ft": 120
-  },
-  "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations": {
-   "creature": "bonded_spirit",
-   "arrives": "start",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 120,
-   "requires": [
-    "tianxia.talent.spirit_companions.covenant_spirit"
-   ]
-  },
-  "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#second_major_bond": {
-   "creature": "bonded_spirit",
-   "group": "second_bonded_spirit",
-   "name": "Second Bonded Spirit",
-   "arrives": "start",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 120,
-   "requires": [
-    "tianxia.talent.spirit_companions.covenant_spirit",
-    "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations"
-   ]
-  },
-  "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#ninefold_spirit_court": {
-   "creature": "bonded_spirit",
-   "group": "third_bonded_spirit",
-   "name": "Third Bonded Spirit",
-   "arrives": "start",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 120,
-   "requires": [
-    "tianxia.talent.spirit_companions.covenant_spirit",
-    "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations",
-    "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#second_major_bond"
-   ]
-  },
-  "tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation": {
-   "creature": "bone_guard",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "range_ft": 30,
-   "duration_rounds": 10
-  },
-  "tianxia.subpath.qi.paper_cultivator.feature.paper_dragon": {
-   "creature": "paper_dragon",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.talent.magma.core_volcanic_cataclysms#lava_beast": {
-   "creature": "lava_beast",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "range_ft": 60,
-   "concentration": true
-  },
-  "tianxia.tradition.spirit.soul_warden_necromancer.feature.raise_specter": {
-   "choose_visible_space": true,
-   "creature": "predatory_specter",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "range_ft": 30
-  },
-  "tamer": {
-   "arrives": "start",
-   "command": "free"
-  },
-  "rider": {
-   "arrives": "start",
-   "command": "mount",
-   "command_range_ft": 1000,
-   "requires": [
-    "BEASTMASTERY_BASE_RIDER_PACKAGE"
-   ]
-  },
-  "TAL_DEATH_ROUSE_LESSER_DEAD": {
-   "creature": "lesser_corpse_servant",
-   "arrives": "start",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 60,
-   "command_group": "death",
-   "command_group_name": "Death servants",
-   "control": "death",
-   "load": 1
-  },
-  "tianxia.talent.death.grave_formation_bone_general_corpse_command": {
-   "creature": "grave_formation",
-   "arrives": "start",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 60,
-   "command_group": "death",
-   "command_group_name": "Death servants",
-   "control": "death",
-   "load": 3
-  },
-  "tianxia.talent.death.strategic_projects_nascent_soul#legion_of_the_restless_dead": {
-   "creature": "grave_formation",
-   "group": "legion_formation",
-   "name": "Legion Grave Formation",
-   "arrives": "start",
-   "count": 2,
-   "command": "bonus_action",
-   "command_range_ft": 60,
-   "command_group": "death",
-   "command_group_name": "Death servants",
-   "control": "death",
-   "load": 3
-  },
-  "tianxia.subpath.qi.painting_cultivator.feature.living_painting#tiger": {
-   "ability": "tianxia.subpath.qi.painting_cultivator.feature.living_painting",
-   "family": "living_painting",
-   "family_name": "Living Painting",
-   "creature": "living_painting_tiger",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 120,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.subpath.qi.painting_cultivator.feature.living_painting#crane": {
-   "ability": "tianxia.subpath.qi.painting_cultivator.feature.living_painting",
-   "family": "living_painting",
-   "family_name": "Living Painting",
-   "creature": "living_painting_crane",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 120,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.subpath.qi.painting_cultivator.feature.living_painting#tortoise": {
-   "ability": "tianxia.subpath.qi.painting_cultivator.feature.living_painting",
-   "family": "living_painting",
-   "family_name": "Living Painting",
-   "creature": "living_painting_tortoise",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 120,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.subpath.qi.painting_cultivator.feature.living_painting#serpent": {
-   "ability": "tianxia.subpath.qi.painting_cultivator.feature.living_painting",
-   "family": "living_painting",
-   "family_name": "Living Painting",
-   "creature": "living_painting_serpent",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 120,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.talent.dreams.dream_beast": {
-   "creature": "dream_beast",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.talent.fire.firebird_avatar": {
-   "creature": "firebird_avatar",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.talent.wax.procession_of_wax_attendants_effigy_talent": {
-   "creature": "wax_attendant",
-   "arrives": "action",
-   "count": 3,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.talent.water.core_oceanic_arts#water_clone": {
-   "creature": "water_clone",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.talent.sword.core_sword_souls_crescents#sword_soul": {
-   "creature": "sword_soul",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp": {
-   "creature": "flying_sword",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "range_ft": 30,
-   "concentration": true
-  },
-  "tianxia.talent.magma.sovereign_mantle_techniques#mantle_dragon_emerges": {
-   "creature": "magma_wyrm",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "range_ft": 120,
-   "concentration": true
-  },
-  "tianxia.subpath.qi.paper_cultivator.feature.paper_clone": {
-   "creature": "paper_clone",
-   "arrives": "action",
-   "count": 1,
-   "command": "free",
-   "range_ft": 30,
-   "duration_rounds": 100
-  },
-  "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation": {
-   "creature": "formation_flying_sword",
-   "arrives": "action",
-   "count": 2,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "concentration": true,
-   "range_ft": 30
-  },
-  "tianxia.talent.imbuement.animate_minor_vessel_action_30_ft_conc_10_min_2_cp": {
-   "creature": "minor_vessel",
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "concentration": true,
-   "range_ft": 30,
-   "choose_visible_space": true
-  },
-  "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp": {
-   "creature": "raised_pane",
-   "choose_visible_space": true,
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 60,
-   "concentration": true,
-   "range_ft": 60
-  },
-  "PUPPETRY_BASE_RAISE_THE_VESSEL": {
-   "creature": "puppet_vessel",
-   "choose_visible_space": true,
-   "arrives": "action",
-   "command": "bonus_action",
-   "command_range_ft": 60,
-   "range_ft": 30,
-   "limit": [
-    {
-     "count": 1
+  "schema": "TianxiaFoundry.SummonRules.v1",
+  "sources": {
+    "tianxia.path.spirit_awakening.feature.soul_splitting": {
+      "creature": "soul_fragment",
+      "arrives": "action",
+      "count": 1,
+      "command": "free",
+      "command_range_ft": 300,
+      "range_ft": 30,
+      "choose_visible_space": true
     },
-    {
-     "ability": "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#multi_vessel_control",
-     "count": 2
+    "tianxia.talent.chains.chain_clone": {
+      "creature": "chain_clone",
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "concentration": true,
+      "range_ft": 30
     },
-    {
-     "ability": "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#two_body_control",
-     "count": 2
+    "tianxia.talent.stars.core_stellar_arts#star_shadow": {
+      "creature": "star_shadow",
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "concentration": true,
+      "range_ft": 30
     },
-    {
-     "ability": "tianxia.talent.puppetry.puppet_theater_domain",
-     "count": 3,
-     "while": "puppet_theater"
+    "tianxia.talent.disease.living_plague_soul_plague_method#living_plague": {
+      "creature": "living_plague",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "concentration": true,
+      "range_ft": 30
     },
-    {
-     "ability": "tianxia.talent.puppetry.thousand_puppet_incarnation_sovereign_form",
-     "count": 5,
-     "while": "thousand_puppets"
-    }
-   ]
-  },
-  "tianxia.tradition.spirit.mudang.feature.grand_mudang_procession": {
-   "creature": "grand_spirit_procession",
-   "choose_visible_space": true,
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "concentration": false,
-   "range_ft": 30
-  },
-  "tianxia.tradition.spirit.soul_warden_necromancer.feature.lord_of_the_dead": {
-   "creature": "warden_wraith",
-   "choose_visible_space": true,
-   "arrives": "action",
-   "count": 1,
-   "command": "bonus_action",
-   "command_range_ft": 1000,
-   "concentration": false,
-   "range_ft": 30
-  }
- },
- "control_limits": {
-  "death": {
-   "limit": "pb"
-  }
- },
- "tamer_talents": [
-  "Tamer Package"
- ],
- "tamer_default": [],
- "mount_default": "warhorse",
- "improvements": {
-  "tianxia.talent.shadow.shadow_ambush_binding_lurks#animated_shadow": {
-   "creature": "shadow_lurk",
-   "hp": "cl",
-   "attacks": [
-    {
-     "name": "Shadow Strike",
-     "attack_bonus": "atk",
-     "dice": "1d8",
-     "bonus": "key",
-     "damage_type": "NECROTIC",
-     "damage_types": [
-      "NECROTIC",
-      "SLASHING"
-     ],
-     "reach_ft": 5,
-     "requires_command": "bonus_action"
-    }
-   ],
-   "evidence": "Your Shadow Lurk upgrades to `2 × CL` HP and can make 1 weapon/unarmed attack on your Bonus Action (using your attack mod, dealing `1d8 + key mod` Necrotic/Slashing)."
-  },
-  "tianxia.talent.death.grave_formation_bone_general_corpse_command": {
-   "creature": "corpse_servant",
-   "ac": 2,
-   "extra_damage": {
-    "dice": "1d8",
-    "damage_type": "NECROTIC"
-   },
-   "evidence": "Grant each *Corpse Servant* two upgrades (`+2 AC`, `+3 × CL` HP, Climb/Swim Speed, `+5 ft` reach, Large size, or `+1d8` Necrotic damage)."
-  },
-  "tianxia.talent.death.deathless_guard_corpse_command": {
-   "creature": "corpse_servant",
-   "guard": {
-    "dice_by_cl": {
-     "1": "3d8",
-     "11": "2d10"
+    "tianxia.talent.music.choruses_echoes_counter_harmonies#echo_performer": {
+      "creature": "echo_performer",
+      "arrives": "action",
+      "count": 1,
+      "command": "free",
+      "concentration": true,
+      "range_ft": 60
     },
-    "bonus": "pb",
-    "range_ft": 5
-   },
-   "evidence": "Your *Corpse Servant* can take the Guard action to use its Reaction reducing damage to an adjacent ally by `3d8 + PB` (`2d10` CL 11)."
-  },
-  "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#spirit_body": {
-   "creature": "bonded_spirit",
-   "hp": "2*cl",
-   "evidence": "Upgrade a Major Spirit's manifestation with **`+2 × CL` HP**"
-  },
-  "tianxia.talent.talismans.talisman_god_body_heavenly_seals#living_scripture_servitor": {
-   "creature": "talisman_spirit",
-   "hp": "5*pb",
-   "evidence": "Upgrades Talisman Spirit to `10 × PB` HP"
-  },
-  "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#living_illustration": {
-   "creature": "painted_beast",
-   "ac": 2,
-   "hp": "cl",
-   "evidence": "Upgrade *Painted Beast* (**AC `14 + PB`**, **HP `6 × CL`**) with a signature form"
-  },
-  "insight.living-illustration-adept": {
-   "creature": "painted_beast",
-   "ac": 2,
-   "hp": "2*cl",
-   "evidence": "*Painted Beast* gains `+2 AC`, `+2 × CL` HP"
-  },
-  "insight.black-lantern-commander": {
-   "creature": "grave_formation",
-   "hp": "cl",
-   "evidence": "*Grave Formations* gain `+10 ft` Speed, `+CL` HP"
-  },
-  "tianxia.talent.puppetry.long_silk_thread_thread_projected": {
-   "creature": "puppet_vessel",
-   "command_range_ft": [
-    [
-     1,
-     30
-    ],
-    [
-     5,
-     60
-    ],
-    [
-     11,
-     120
-    ]
-   ]
-  }
- },
- "creatures": {
-  "soul_fragment": {"name": "Soul Fragment", "ac": "dc", "hp": "5*pb", "speed": 0, "fly_speed_ft": 40, "hover": true, "worth": "key+pb", "immune_damage": ["POISON"], "resist_damage": ["PSYCHIC"], "immune_mundane_attacks": true},
-  "chain_clone": {
-   "name": "Chain Clone",
-   "ac": "14+pb",
-   "hp": "6*cl",
-   "speed": 30,
-   "size": "medium",
-   "attacks": [
-    {
-     "name": "Chain Strike",
-     "attack_bonus": "atk",
-     "dice": "2d8",
-     "bonus": "key",
-     "damage_type": "BLUDGEONING",
-     "damage_types": [
-      "BLUDGEONING",
-      "SLASHING"
-     ],
-     "reach_ft": 5,
-     "save_dc": "dc",
-     "on_hit_effects": [
-      {
-       "type": "save",
-       "ability": "STR",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:121",
-       "on_fail": [
-        {
-         "type": "condition",
-         "condition": "bound",
-         "applies_to": "target",
-         "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
-         "condition_data": {
-          "tether_ft": 30
-         }
+    "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_lurk": {
+      "creature": "shadow_lurk",
+      "arrives": "action",
+      "count": 1,
+      "command": "free",
+      "command_range_ft": 300,
+      "concentration": true,
+      "range_ft": 5
+    },
+    "tianxia.talent.shadow.core_shadow_arts#shadow_doppelganger": {
+      "creature": "shadow_twin",
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "concentration": true,
+      "range_ft": 30
+    },
+    "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_spirit": {
+      "creature": "talisman_spirit",
+      "arrives": "action",
+      "count": 1,
+      "command": "none",
+      "range_ft": 5,
+      "duration_rounds": 10
+    },
+    "tianxia.talent.death.corpse_servant_corpse_command": {
+      "creature": "corpse_servant",
+      "arrives": "start",
+      "count": "pb",
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "command_group": "death",
+      "command_group_name": "Death servants",
+      "control": "death",
+      "load": 1
+    },
+    "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#ghost_lantern": {
+      "creature": "ghost_lantern",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "range_ft": 30
+    },
+    "tianxia.subpath.body.shinobi.feature.shadow_afterimage": {
+      "creature": "shadow_afterimage",
+      "arrives": "action",
+      "count": 1,
+      "command": "free",
+      "command_range_ft": 300,
+      "range_ft": 15,
+      "duration_rounds": 10
+    },
+    "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#echo_decoy": {
+      "creature": "echo_decoy",
+      "arrives": "action",
+      "count": 1,
+      "command": "none",
+      "range_ft": 60,
+      "concentration": true
+    },
+    "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast": {
+      "creature": "painted_beast",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.talent.ash.ash_clone": {
+      "appearance_traits": {
+        "label": "Ash Clone: Fly 40 feet and Hover; destruction leaves Ash Terrain",
+        "fly_speed_ft": 40,
+        "flight_hover": true,
+        "destroyed_terrain": {
+          "name": "Ash Terrain",
+          "terrain": "ash terrain",
+          "radius_ft": 15
         }
-       ],
-       "on_success": []
       },
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -5,
-       "formula": "none",
-       "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:121"
-      }
-     ]
-    }
-   ],
-   "specials": [
-    {
-     "id": "tether",
-     "name": "Set the Tether",
-     "range_ft": 30,
-     "target_kind": "ANY_CREATURE",
-     "effects": [
-      {
-       "type": "chains_clone_tether"
-      }
-     ],
-     "numbers": {
-      "save_dc": "dc"
-     },
-     "parameters": {
-      "player_only": false
-     }
+      "choose_visible_space": true,
+      "creature": "ash_clone",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "range_ft": 30,
+      "concentration": true
     },
-    {
-     "id": "grapple",
-     "name": "Grapple",
-     "range_ft": 5,
-     "target_kind": "HOSTILE_ENTITY",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "STR_OR_DEX",
-       "max_size_larger": 1,
-       "on_fail": [
+    "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#ten_thousand_illustrated_soldiers": {
+      "creature": "painted_formation",
+      "arrives": "start",
+      "count": 2,
+      "command": "bonus_action",
+      "command_range_ft": 120
+    },
+    "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations": {
+      "creature": "bonded_spirit",
+      "arrives": "start",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "requires": [
+        "tianxia.talent.spirit_companions.covenant_spirit"
+      ]
+    },
+    "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#second_major_bond": {
+      "creature": "bonded_spirit",
+      "group": "second_bonded_spirit",
+      "name": "Second Bonded Spirit",
+      "arrives": "start",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "requires": [
+        "tianxia.talent.spirit_companions.covenant_spirit",
+        "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations"
+      ]
+    },
+    "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#ninefold_spirit_court": {
+      "creature": "bonded_spirit",
+      "group": "third_bonded_spirit",
+      "name": "Third Bonded Spirit",
+      "arrives": "start",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "requires": [
+        "tianxia.talent.spirit_companions.covenant_spirit",
+        "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations",
+        "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#second_major_bond"
+      ]
+    },
+    "tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation": {
+      "creature": "bone_guard",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "range_ft": 30,
+      "duration_rounds": 10
+    },
+    "tianxia.subpath.qi.paper_cultivator.feature.paper_dragon": {
+      "creature": "paper_dragon",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.talent.magma.core_volcanic_cataclysms#lava_beast": {
+      "creature": "lava_beast",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "range_ft": 60,
+      "concentration": true
+    },
+    "tianxia.tradition.spirit.soul_warden_necromancer.feature.raise_specter": {
+      "choose_visible_space": true,
+      "creature": "predatory_specter",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "range_ft": 30
+    },
+    "tamer": {
+      "arrives": "start",
+      "command": "free"
+    },
+    "rider": {
+      "arrives": "start",
+      "command": "mount",
+      "command_range_ft": 1000,
+      "requires": [
+        "BEASTMASTERY_BASE_RIDER_PACKAGE"
+      ]
+    },
+    "TAL_DEATH_ROUSE_LESSER_DEAD": {
+      "creature": "lesser_corpse_servant",
+      "arrives": "start",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "command_group": "death",
+      "command_group_name": "Death servants",
+      "control": "death",
+      "load": 1
+    },
+    "tianxia.talent.death.grave_formation_bone_general_corpse_command": {
+      "creature": "grave_formation",
+      "arrives": "start",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "command_group": "death",
+      "command_group_name": "Death servants",
+      "control": "death",
+      "load": 3
+    },
+    "tianxia.talent.death.strategic_projects_nascent_soul#legion_of_the_restless_dead": {
+      "creature": "grave_formation",
+      "group": "legion_formation",
+      "name": "Legion Grave Formation",
+      "arrives": "start",
+      "count": 2,
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "command_group": "death",
+      "command_group_name": "Death servants",
+      "control": "death",
+      "load": 3
+    },
+    "tianxia.subpath.qi.painting_cultivator.feature.living_painting#tiger": {
+      "ability": "tianxia.subpath.qi.painting_cultivator.feature.living_painting",
+      "family": "living_painting",
+      "family_name": "Living Painting",
+      "creature": "living_painting_tiger",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.subpath.qi.painting_cultivator.feature.living_painting#crane": {
+      "ability": "tianxia.subpath.qi.painting_cultivator.feature.living_painting",
+      "family": "living_painting",
+      "family_name": "Living Painting",
+      "creature": "living_painting_crane",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.subpath.qi.painting_cultivator.feature.living_painting#tortoise": {
+      "ability": "tianxia.subpath.qi.painting_cultivator.feature.living_painting",
+      "family": "living_painting",
+      "family_name": "Living Painting",
+      "creature": "living_painting_tortoise",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.subpath.qi.painting_cultivator.feature.living_painting#serpent": {
+      "ability": "tianxia.subpath.qi.painting_cultivator.feature.living_painting",
+      "family": "living_painting",
+      "family_name": "Living Painting",
+      "creature": "living_painting_serpent",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.talent.dreams.dream_beast": {
+      "creature": "dream_beast",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.talent.fire.firebird_avatar": {
+      "creature": "firebird_avatar",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.talent.wax.procession_of_wax_attendants_effigy_talent": {
+      "creature": "wax_attendant",
+      "arrives": "action",
+      "count": 3,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.talent.water.core_oceanic_arts#water_clone": {
+      "creature": "water_clone",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.talent.sword.core_sword_souls_crescents#sword_soul": {
+      "creature": "sword_soul",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp": {
+      "creature": "flying_sword",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.talent.magma.sovereign_mantle_techniques#mantle_dragon_emerges": {
+      "creature": "magma_wyrm",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "range_ft": 120,
+      "concentration": true
+    },
+    "tianxia.subpath.qi.paper_cultivator.feature.paper_clone": {
+      "creature": "paper_clone",
+      "arrives": "action",
+      "count": 1,
+      "command": "free",
+      "range_ft": 30,
+      "duration_rounds": 100
+    },
+    "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation": {
+      "creature": "formation_flying_sword",
+      "arrives": "action",
+      "count": 2,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "concentration": true,
+      "range_ft": 30
+    },
+    "tianxia.talent.imbuement.animate_minor_vessel_action_30_ft_conc_10_min_2_cp": {
+      "creature": "minor_vessel",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "concentration": true,
+      "range_ft": 30,
+      "choose_visible_space": true
+    },
+    "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp": {
+      "creature": "raised_pane",
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "concentration": true,
+      "range_ft": 60
+    },
+    "PUPPETRY_BASE_RAISE_THE_VESSEL": {
+      "creature": "puppet_vessel",
+      "choose_visible_space": true,
+      "arrives": "action",
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "range_ft": 30,
+      "limit": [
         {
-         "type": "condition",
-         "condition": "grappled",
-         "applies_to": "target",
-         "until_escape": true
-        }
-       ]
-      }
-     ],
-     "numbers": {
-      "save_dc": "8+pb"
-     }
-    },
-    {
-     "id": "shove_prone",
-     "name": "Shove: Prone",
-     "range_ft": 5,
-     "target_kind": "HOSTILE_ENTITY",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "STR_OR_DEX",
-       "max_size_larger": 1,
-       "on_fail": [
+          "count": 1
+        },
         {
-         "type": "condition",
-         "condition": "prone",
-         "applies_to": "target"
-        }
-       ]
-      }
-     ],
-     "numbers": {
-      "save_dc": "8+pb"
-     }
-    },
-    {
-     "id": "shove_push",
-     "name": "Shove: Push 5 ft",
-     "range_ft": 5,
-     "target_kind": "HOSTILE_ENTITY",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "STR_OR_DEX",
-       "max_size_larger": 1,
-       "on_fail": [
+          "ability": "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#multi_vessel_control",
+          "count": 2
+        },
         {
-         "type": "forced_movement",
-         "direction": "away",
-         "distance_ft": 5,
-         "applies_to": "target"
+          "ability": "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#two_body_control",
+          "count": 2
+        },
+        {
+          "ability": "tianxia.talent.puppetry.puppet_theater_domain",
+          "count": 3,
+          "while": "puppet_theater"
+        },
+        {
+          "ability": "tianxia.talent.puppetry.thousand_puppet_incarnation_sovereign_form",
+          "count": 5,
+          "while": "thousand_puppets"
         }
-       ]
-      }
-     ],
-     "numbers": {
-      "save_dc": "8+pb"
-     }
+      ]
     },
-    {
-     "id": "help",
-     "name": "Help: Distract",
-     "range_ft": 5,
-     "target_kind": "HOSTILE_ENTITY",
-     "effects": [
-      {
-       "type": "help_advantage"
-      }
-     ],
-     "parameters": {
-      "player_only": false
-     }
-    }
-   ],
-   "creature_type": "Construct"
-  },
-  "star_shadow": {
-   "name": "Star Shadow",
-   "ac": "13+pb",
-   "hp": "5*cl",
-   "speed": 30,
-   "fly_speed_ft": 30,
-   "hover": true,
-   "attacks": [
-    {
-     "name": "Star Strike",
-     "attack_bonus": "atk",
-     "dice": "2d8",
-     "bonus": "key",
-     "damage_type": "RADIANT",
-     "damage_types": [
-      "RADIANT",
-      "FORCE",
-      "COLD"
-     ],
-     "reach_ft": 5,
-     "on_hit_effects": [
-      {
-       "type": "mark",
-       "mark": "Stellar Mark",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
-      }
-     ]
-    }
-   ]
-  },
-  "living_plague": {
-   "name": "Living Plague",
-   "ac": "13+pb",
-   "hp": "6*cl",
-   "speed": 30,
-   "climb_speed_ft": 30,
-   "attacks": [
-    {
-     "name": "Plague Touch",
-     "attack_bonus": "atk",
-     "dice": "2d8",
-     "bonus": "key",
-     "damage_type": "NECROTIC",
-     "damage_types": [
-      "NECROTIC",
-      "POISON",
-      "PSYCHIC"
-     ],
-     "reach_ft": 5
-    }
-   ]
-  },
-  "echo_performer": {
-   "name": "Echo Performer",
-   "ac": "14",
-   "hp": "1",
-   "speed": 30,
-   "attacks": []
-  },
-  "shadow_lurk": {
-   "name": "Shadow Lurk",
-   "ac": "10+pb",
-   "hp": "cl",
-   "speed": 30,
-   "attacks": []
-  },
-  "shadow_twin": {
-   "name": "Shadow Twin",
-   "ac": 15,
-   "hp": "5*cl",
-   "speed": 35,
-   "attacks": [
-    {
-     "name": "Shadow Twin Strike",
-     "attack_bonus": "atk",
-     "dice": "3d8",
-     "bonus": "key",
-     "damage_type": "PSYCHIC",
-     "damage_types": [
-      "PSYCHIC",
-      "NECROTIC",
-      "SLASHING"
-     ],
-     "reach_ft": 5
-    }
-   ]
-  },
-  "talisman_spirit": {
-   "name": "Talisman Spirit",
-   "ac": 15,
-   "hp": "5*pb",
-   "speed": 30,
-   "fly_speed_ft": 30,
-   "hover": true,
-   "attacks": []
-  },
-  "corpse_servant": {
-   "name": "Corpse Servant",
-   "creature_type": "Undead",
-   "ac": "12+pb",
-   "hp": "5*cl+key",
-   "speed": 30,
-   "immune_damage": [
-    "POISON"
-   ],
-   "immune_conditions": [
-    "charmed",
-    "frightened",
-    "poisoned"
-   ],
-   "senses": [
-    {
-     "sense": "darkvision",
-     "range_ft": 60
-    }
-   ],
-   "attacks": [
-    {
-     "name": "Grave Strike",
-     "attack_bonus": "atk",
-     "dice": "2d6",
-     "bonus": "key",
-     "damage_type": "BLUDGEONING",
-     "damage_types": [
-      "BLUDGEONING",
-      "SLASHING",
-      "NECROTIC"
-     ],
-     "reach_ft": 5,
-     "dice_by_cl": {
-      "1": "2d6",
-      "11": "2d10"
-     }
-    }
-   ]
-  },
-  "grave_formation": {
-   "name": "Grave Formation",
-   "creature_type": "Undead",
-   "footprint": "large",
-   "size_category": "large",
-   "ac": "12+pb",
-   "hp": "10*cl",
-   "speed": 20,
-   "immune_damage": [
-    "POISON"
-   ],
-   "immune_conditions": [
-    "charmed",
-    "frightened",
-    "poisoned"
-   ],
-   "senses": [
-    {
-     "sense": "darkvision",
-     "range_ft": 60
-    }
-   ],
-   "attacks": [
-    {
-     "name": "Grave Assault",
-     "attack_bonus": "atk",
-     "dice": "4d8",
-     "bonus": "key",
-     "damage_type": "NECROTIC",
-     "damage_types": [
-      "BLUDGEONING",
-      "SLASHING",
-      "NECROTIC"
-     ],
-     "reach_ft": 10
-    }
-   ]
-  },
-  "lesser_corpse_servant": {
-   "name": "Lesser Corpse Servant",
-   "creature_type": "Undead",
-   "ac": "10+pb",
-   "hp": "3*cl+key",
-   "speed": 25,
-   "immune_damage": [
-    "POISON"
-   ],
-   "immune_conditions": [
-    "charmed",
-    "frightened",
-    "poisoned"
-   ],
-   "senses": [
-    {
-     "sense": "darkvision",
-     "range_ft": 60
-    }
-   ],
-   "attacks": [
-    {
-     "name": "Grave Strike",
-     "attack_bonus": "atk",
-     "dice": "1d6",
-     "bonus": "key",
-     "damage_type": "BLUDGEONING",
-     "damage_types": [
-      "BLUDGEONING",
-      "SLASHING",
-      "NECROTIC"
-     ],
-     "reach_ft": 5
-    }
-   ]
-  },
-  "ghost_lantern": {
-   "name": "Ghost Lantern",
-   "ac": 14,
-   "hp": 1,
-   "speed": 30,
-   "immune_damage": [
-    "POISON",
-    "PSYCHIC"
-   ],
-   "attacks": [],
-   "light": {
-    "radius_ft": 20,
-    "level": "dim",
-    "color": "#bfe8ff"
-   }
-  },
-  "shadow_afterimage": {
-   "name": "Shadow Afterimage",
-   "ac": "13+pb",
-   "hp": 1,
-   "speed": 30,
-   "immune_damage": [
-    "POISON",
-    "PSYCHIC"
-   ],
-   "attacks": []
-  },
-  "echo_decoy": {
-   "name": "Echo Decoy",
-   "ac": 10,
-   "hp": 1,
-   "speed": 0,
-   "attacks": []
-  },
-  "painted_beast": {
-   "name": "Painted Beast",
-   "creature_type": "Construct",
-   "ac": "12+pb",
-   "hp": "5*cl",
-   "speed": 40,
-   "immune_damage": [
-    "POISON",
-    "PSYCHIC"
-   ],
-   "attacks": [
-    {
-     "name": "Ink Fang",
-     "attack_bonus": "atk",
-     "dice": "2d6",
-     "bonus": "key",
-     "damage_type": "SLASHING",
-     "damage_types": [
-      "SLASHING",
-      "PSYCHIC"
-     ],
-     "reach_ft": 5
-    }
-   ]
-  },
-  "ash_clone": {
-   "name": "Ash Clone",
-   "ac": "13+pb",
-   "hp": "6*cl",
-   "speed": 30,
-   "fly_speed_ft": 40,
-   "hover": true,
-   "immune_damage": [
-    "FIRE",
-    "POISON"
-   ],
-   "attacks": [
-    {
-     "name": "Cinder Strike",
-     "attack_bonus": "atk",
-     "dice": "2d10",
-     "bonus": "key",
-     "damage_type": "FIRE",
-     "damage_types": [
-      "FIRE",
-      "NECROTIC",
-      "PSYCHIC"
-     ],
-     "reach_ft": 5
+    "tianxia.tradition.spirit.mudang.feature.grand_mudang_procession": {
+      "creature": "grand_spirit_procession",
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "concentration": false,
+      "range_ft": 30
     },
-    {
-     "name": "Cinder Strike (Ranged)",
-     "attack_bonus": "atk",
-     "dice": "2d10",
-     "bonus": "key",
-     "damage_type": "FIRE",
-     "damage_types": [
-      "FIRE",
-      "NECROTIC",
-      "PSYCHIC"
-     ],
-     "reach_ft": 30
+    "tianxia.tradition.spirit.soul_warden_necromancer.feature.lord_of_the_dead": {
+      "creature": "warden_wraith",
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 1000,
+      "concentration": false,
+      "range_ft": 30
+    },
+    "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster#crane": {
+      "ability": "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster",
+      "family": "onmyodo_grandmaster",
+      "family_name": "Onmyodo Grandmaster",
+      "creature": "grandmaster_crane",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.subpath.qi.kiln_cultivator.feature.fortress_urn#guardian": {
+      "ability": "tianxia.subpath.qi.kiln_cultivator.feature.fortress_urn",
+      "creature": "urn_guardian",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 30,
+      "group": "urn_guardian"
+    },
+    "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster#lantern": {
+      "ability": "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster",
+      "family": "onmyodo_grandmaster",
+      "family_name": "Onmyodo Grandmaster",
+      "creature": "grandmaster_lantern",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.split_soul_treasury": {
+      "creature": "soul_satellite",
+      "arrives": "action",
+      "count": 3,
+      "command": "free",
+      "range_ft": 60,
+      "duration_rounds": 10
+    },
+    "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster#hound": {
+      "ability": "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster",
+      "family": "onmyodo_grandmaster",
+      "family_name": "Onmyodo Grandmaster",
+      "creature": "grandmaster_hound",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster#fox": {
+      "ability": "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster",
+      "family": "onmyodo_grandmaster",
+      "family_name": "Onmyodo Grandmaster",
+      "creature": "grandmaster_fox",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#ink_doppelganger": {
+      "creature": "ink_doppelganger",
+      "arrives": "action",
+      "count": 1,
+      "command": "free",
+      "concentration": true,
+      "range_ft": 30
+    },
+    "tianxia.talent.music.core_concertos_heart_sound_palace#choir_of_the_split_spirit": {
+      "creature": "echo_performer",
+      "arrives": "action",
+      "count": 2,
+      "command": "free",
+      "concentration": true,
+      "range_ft": 60
     }
-   ]
   },
-  "painted_formation": {
-   "name": "Painted Formation",
-   "footprint": "huge",
-   "size_category": "huge",
-   "ac": "15+pb",
-   "hp": "10*cl",
-   "speed": 30,
-   "attacks": [
-    {
-     "name": "Formation Assault",
-     "attack_bonus": "atk",
-     "dice": "4d10",
-     "bonus": "key",
-     "damage_type": "SLASHING",
-     "reach_ft": 5
+  "control_limits": {
+    "death": {
+      "limit": "pb"
     }
-   ]
   },
-  "bone_guard": {
-   "name": "Bone Guard",
-   "ac": "14+pb",
-   "hp": "5*cl",
-   "speed": 30,
-   "saves_from_owner": true,
-   "default_movement": {
-    "kind": "follow_owner",
-    "within_ft": 30
-   },
-   "immune_damage": [
-    "POISON"
-   ],
-   "immune_conditions": [
-    "poisoned"
-   ],
-   "attacks": [
-    {
-     "name": "Bone Strike",
-     "attack_bonus": "atk",
-     "dice": "2d8",
-     "bonus": "con",
-     "damage_type": "PIERCING",
-     "damage_types": [
-      "PIERCING",
-      "BLUDGEONING"
-     ],
-     "reach_ft": 5
-    }
-   ],
-   "innate_reaction": {
-    "name": "Guard the Sovereign",
-    "kind": "ally_attacked",
-    "range_ft": 5,
-    "evidence": "Reaction: When you or an ally within 5 feet of the Bone Guard is targeted by an attack, impose Disadvantage on that attack roll.",
-    "effects": [
-     {
-      "roll_target": {
-       "kind": "attack",
-       "preview": {
-        "kind": "attack",
-        "group": "attack"
-       }
+  "tamer_talents": [
+    "Tamer Package"
+  ],
+  "tamer_default": [],
+  "mount_default": "warhorse",
+  "improvements": {
+    "tianxia.talent.shadow.shadow_ambush_binding_lurks#animated_shadow": {
+      "creature": "shadow_lurk",
+      "hp": "cl",
+      "attacks": [
+        {
+          "name": "Shadow Strike",
+          "attack_bonus": "atk",
+          "dice": "1d8",
+          "bonus": "key",
+          "damage_type": "NECROTIC",
+          "damage_types": [
+            "NECROTIC",
+            "SLASHING"
+          ],
+          "reach_ft": 5,
+          "requires_command": "bonus_action"
+        }
+      ],
+      "evidence": "Your Shadow Lurk upgrades to `2 × CL` HP and can make 1 weapon/unarmed attack on your Bonus Action (using your attack mod, dealing `1d8 + key mod` Necrotic/Slashing)."
+    },
+    "tianxia.talent.death.grave_formation_bone_general_corpse_command": {
+      "creature": "corpse_servant",
+      "ac": 2,
+      "extra_damage": {
+        "dice": "1d8",
+        "damage_type": "NECROTIC"
       },
-      "type": "disadvantage",
-      "applies_to": "attacker",
-      "on": "that attack roll",
-      "duration": "instant",
-      "evidence": "impose Disadvantage on that attack roll"
-     }
-    ]
-   }
-  },
-  "paper_dragon": {
-   "name": "Paper Dragon",
-   "size": "large",
-   "size_category": "large",
-   "ac": "14+pb",
-   "hp": "5*cl",
-   "speed": 30,
-   "fly_speed_ft": 50,
-   "saves_from_owner": true,
-   "resist_damage": [
-    "BLUDGEONING",
-    "PIERCING",
-    "SLASHING"
-   ],
-   "vulnerable_damage": [
-    "FIRE"
-   ],
-   "immune_damage": [
-    "POISON",
-    "PSYCHIC"
-   ],
-   "immune_conditions": [
-    "charmed",
-    "frightened",
-    "poisoned"
-   ],
-   "senses": [
-    {
-     "sense": "darkvision",
-     "range_ft": 60
+      "evidence": "Grant each *Corpse Servant* two upgrades (`+2 AC`, `+3 × CL` HP, Climb/Swim Speed, `+5 ft` reach, Large size, or `+1d8` Necrotic damage)."
     },
-    {
-     "sense": "qi_sensing",
-     "range_ft": 30
-    }
-   ],
-   "attacks": [
-    {
-     "name": "Paper Bite",
-     "attack_bonus": "atk",
-     "dice": "2d8",
-     "dice_by_cl": {
-      "1": "2d8",
-      "17": "3d8"
-     },
-     "bonus": "key",
-     "damage_type": "SLASHING",
-     "damage_types": [
-      "SLASHING",
-      "FORCE"
-     ],
-     "reach_ft": 10
-    }
-   ]
-  },
-  "lava_beast": {
-   "name": "Lava Beast",
-   "creature_type": "Elemental",
-   "size": "large",
-   "size_category": "large",
-   "ac": 16,
-   "hp": "10*cl",
-   "speed": 40,
-   "attacks": [
-    {
-     "name": "Slam",
-     "attack_bonus": "atk",
-     "dice": "3d8",
-     "bonus": "key",
-     "damage_type": "FIRE",
-     "damage_types": [
-      "FIRE",
-      "BLUDGEONING"
-     ],
-     "reach_ft": 5
-    }
-   ],
-   "specials": [
-    {
-     "id": "grapple",
-     "name": "Grapple",
-     "range_ft": 5,
-     "target_kind": "HOSTILE_ENTITY",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "STR_OR_DEX",
-       "max_size_larger": 1,
-       "on_fail": [
-        {
-         "type": "condition",
-         "condition": "grappled",
-         "applies_to": "target",
-         "until_escape": true
-        }
-       ]
-      }
-     ],
-     "numbers": {
-      "save_dc": "8+pb"
-     }
+    "tianxia.talent.death.deathless_guard_corpse_command": {
+      "creature": "corpse_servant",
+      "guard": {
+        "dice_by_cl": {
+          "1": "3d8",
+          "11": "2d10"
+        },
+        "bonus": "pb",
+        "range_ft": 5
+      },
+      "evidence": "Your *Corpse Servant* can take the Guard action to use its Reaction reducing damage to an adjacent ally by `3d8 + PB` (`2d10` CL 11)."
     },
-    {
-     "id": "shove_prone",
-     "name": "Shove: Prone",
-     "range_ft": 5,
-     "target_kind": "HOSTILE_ENTITY",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "STR_OR_DEX",
-       "max_size_larger": 1,
-       "on_fail": [
-        {
-         "type": "condition",
-         "condition": "prone",
-         "applies_to": "target"
-        }
-       ]
-      }
-     ],
-     "numbers": {
-      "save_dc": "8+pb"
-     }
+    "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#spirit_body": {
+      "creature": "bonded_spirit",
+      "hp": "2*cl",
+      "evidence": "Upgrade a Major Spirit's manifestation with **`+2 × CL` HP**"
     },
-    {
-     "id": "shove_push",
-     "name": "Shove: Push 5 ft",
-     "range_ft": 5,
-     "target_kind": "HOSTILE_ENTITY",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "STR_OR_DEX",
-       "max_size_larger": 1,
-       "on_fail": [
-        {
-         "type": "forced_movement",
-         "direction": "away",
-         "distance_ft": 5,
-         "applies_to": "target"
-        }
-       ]
-      }
-     ],
-     "numbers": {
-      "save_dc": "8+pb"
-     }
+    "tianxia.talent.talismans.talisman_god_body_heavenly_seals#living_scripture_servitor": {
+      "creature": "talisman_spirit",
+      "hp": "5*pb",
+      "evidence": "Upgrades Talisman Spirit to `10 × PB` HP"
     },
-    {
-     "id": "help",
-     "name": "Help: Distract",
-     "range_ft": 5,
-     "target_kind": "HOSTILE_ENTITY",
-     "effects": [
-      {
-       "type": "help_advantage"
-      }
-     ],
-     "parameters": {
-      "player_only": false
-     }
-    }
-   ]
-  },
-  "predatory_specter": {
-   "name": "Predatory Specter",
-   "ac": "dc",
-   "hp": "6*pb",
-   "speed": 40,
-   "fly_speed_ft": 40,
-   "hover": true,
-   "saves_from_owner": [
-    "INT",
-    "WIS",
-    "CHA"
-   ],
-   "resist_damage": [
-    "PSYCHIC",
-    "NECROTIC"
-   ],
-   "immune_damage": [
-    "POISON"
-   ],
-   "immune_conditions": [
-    "poisoned",
-    "prone",
-    "grappled",
-    "restrained"
-   ],
-   "attacks": [
-    {
-     "name": "Spectral Strike",
-     "attack_bonus": "atk",
-     "dice": "2d10",
-     "bonus": "wis",
-     "damage_type": "NECROTIC",
-     "damage_types": [
-      "NECROTIC",
-      "PSYCHIC"
-     ],
-     "reach_ft": 5
-    }
-   ]
-  },
-  "bonded_spirit": {
-   "name": "Bonded Spirit",
-   "ac": "14+pb",
-   "hp": "10+9*cl",
-   "speed": 35,
-   "scores": {
-    "STR": 16,
-    "DEX": 12,
-    "CON": 16,
-    "INT": 6,
-    "WIS": 12,
-    "CHA": 10
-   },
-   "senses": [
-    {
-     "sense": "darkvision",
-     "range_ft": 60
-    }
-   ],
-   "attacks": [
-    {
-     "name": "Companion Strike",
-     "attack_bonus": "pb+3",
-     "dice": "companion",
-     "bonus": 3,
-     "damage_type": "BLUDGEONING",
-     "reach_ft": 5
-    }
-   ]
-  },
-  "living_painting_tiger": {
-   "name": "Living Painting (Tiger)",
-   "ac": "13+pb",
-   "hp": "4*cl",
-   "speed": 50,
-   "saves_from_owner": true,
-   "resist_damage": [
-    "BLUDGEONING",
-    "PIERCING",
-    "SLASHING"
-   ],
-   "immune_damage": [
-    "POISON",
-    "PSYCHIC"
-   ],
-   "immune_conditions": [
-    "charmed",
-    "frightened",
-    "poisoned"
-   ],
-   "senses": [
-    {
-     "sense": "darkvision",
-     "range_ft": 60
-    }
-   ],
-   "attacks": [
-    {
-     "name": "Painted Strike",
-     "attack_bonus": "atk",
-     "dice": "2d8",
-     "bonus": "key",
-     "damage_type": "FORCE",
-     "damage_types": [
-      "BLUDGEONING",
-      "PIERCING",
-      "SLASHING",
-      "FORCE"
-     ],
-     "reach_ft": 5
-    }
-   ]
-  },
-  "living_painting_crane": {
-   "name": "Living Painting (Crane)",
-   "ac": "13+pb",
-   "hp": "4*cl",
-   "speed": 40,
-   "fly_speed_ft": 70,
-   "hover": true,
-   "saves_from_owner": true,
-   "resist_damage": [
-    "BLUDGEONING",
-    "PIERCING",
-    "SLASHING"
-   ],
-   "immune_damage": [
-    "POISON",
-    "PSYCHIC"
-   ],
-   "immune_conditions": [
-    "charmed",
-    "frightened",
-    "poisoned"
-   ],
-   "senses": [
-    {
-     "sense": "darkvision",
-     "range_ft": 60
-    }
-   ],
-   "attacks": [
-    {
-     "name": "Painted Strike",
-     "attack_bonus": "atk",
-     "dice": "2d8",
-     "bonus": "key",
-     "damage_type": "FORCE",
-     "damage_types": [
-      "BLUDGEONING",
-      "PIERCING",
-      "SLASHING",
-      "FORCE"
-     ],
-     "reach_ft": 5
-    }
-   ]
-  },
-  "living_painting_tortoise": {
-   "name": "Living Painting (Tortoise)",
-   "ac": "15+pb",
-   "hp": "4*cl",
-   "speed": 25,
-   "size": "large",
-   "size_category": "large",
-   "saves_from_owner": true,
-   "resist_damage": [
-    "BLUDGEONING",
-    "PIERCING",
-    "SLASHING"
-   ],
-   "immune_damage": [
-    "POISON",
-    "PSYCHIC"
-   ],
-   "immune_conditions": [
-    "charmed",
-    "frightened",
-    "poisoned"
-   ],
-   "senses": [
-    {
-     "sense": "darkvision",
-     "range_ft": 60
-    }
-   ],
-   "innate_reaction": {
-    "name": "Shell Ward",
-    "kind": "ally_damaged",
-    "range_ft": 5,
-    "evidence": "Reduce the triggering damage by your Proficiency Bonus and grant the ally Half Cover until the start of its next turn.",
-    "effects": [
-     {
-      "type": "damage_modifier",
-      "formula": "pb",
-      "applies_to": "self",
-      "evidence": "Reduce the triggering damage by your Proficiency Bonus"
-     }
-    ]
-   },
-   "attacks": [
-    {
-     "name": "Painted Strike",
-     "attack_bonus": "atk",
-     "dice": "2d8",
-     "bonus": "key",
-     "damage_type": "FORCE",
-     "damage_types": [
-      "BLUDGEONING",
-      "PIERCING",
-      "SLASHING",
-      "FORCE"
-     ],
-     "reach_ft": 5
-    }
-   ]
-  },
-  "living_painting_serpent": {
-   "name": "Living Painting (Serpent)",
-   "ac": "13+pb",
-   "hp": "4*cl",
-   "speed": 40,
-   "climb_speed_ft": 40,
-   "swim_speed_ft": 40,
-   "saves_from_owner": true,
-   "resist_damage": [
-    "BLUDGEONING",
-    "PIERCING",
-    "SLASHING"
-   ],
-   "immune_damage": [
-    "POISON",
-    "PSYCHIC"
-   ],
-   "immune_conditions": [
-    "charmed",
-    "frightened",
-    "poisoned"
-   ],
-   "senses": [
-    {
-     "sense": "darkvision",
-     "range_ft": 60
-    }
-   ],
-   "attacks": [
-    {
-     "name": "Painted Strike",
-     "attack_bonus": "atk",
-     "dice": "2d8",
-     "bonus": "key",
-     "damage_type": "FORCE",
-     "damage_types": [
-      "BLUDGEONING",
-      "PIERCING",
-      "SLASHING",
-      "FORCE"
-     ],
-     "reach_ft": 10,
-     "save_dc": "dc",
-     "on_hit_effects": [
-      {
-       "type": "save",
-       "ability": "STR",
-       "applies_to": "target",
-       "max_size_larger": 1,
-       "evidence": "After hitting a Large or smaller creature, it makes a Strength saving throw.",
-       "on_fail": [
-        {
-         "type": "condition",
-         "condition": "grappled",
-         "applies_to": "target",
-         "escape_save": "STR",
-         "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
-         "condition_label": "Grappled by the Serpent",
-         "evidence": "Grappled by the Serpent until the start of your next turn."
-        }
-       ],
-       "on_success": []
-      }
-     ]
-    }
-   ]
-  },
-  "dream_beast": {
-   "name": "Dream Beast",
-   "ac": "13+pb",
-   "hp": "6*cl",
-   "speed": 40,
-   "fly_speed_ft": 30,
-   "resist_damage": [
-    "PSYCHIC"
-   ],
-   "attacks": [
-    {
-     "name": "Symbolic Strike",
-     "attack_bonus": "atk",
-     "dice": "2d10",
-     "bonus": "key",
-     "damage_type": "PSYCHIC",
-     "reach_ft": 5,
-     "save_dc": "dc",
-     "on_hit_effects": [
-      {
-       "type": "save",
-       "ability": "WIS",
-       "applies_to": "target",
-       "evidence": "Drowsy on failed Wisdom save",
-       "on_fail": [
-        {
-         "type": "condition",
-         "condition": "drowsy",
-         "applies_to": "target",
-         "condition_data": {
-          "speed_delta": -10
-         },
-         "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN"
-        }
-       ],
-       "on_success": []
-      }
-     ]
-    }
-   ]
-  },
-  "firebird_avatar": {
-   "name": "Firebird Avatar",
-   "ac": "13+pb",
-   "hp": "6*cl",
-   "speed": 0,
-   "fly_speed_ft": 60,
-   "hover": true,
-   "immune_damage": [
-    "FIRE"
-   ],
-   "attacks": [
-    {
-     "name": "Flame Talon",
-     "attack_bonus": "atk",
-     "dice": "2d10",
-     "bonus": "key",
-     "damage_type": "FIRE",
-     "reach_ft": 5,
-     "on_hit_effects": [
-      {
-       "type": "condition",
-       "condition": "burning",
-       "applies_to": "target",
-       "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
-       "evidence": "applies Burn"
-      }
-     ]
-    }
-   ]
-  },
-  "wax_attendant": {
-   "name": "Wax Attendant",
-   "size_category": "small",
-   "ac": "13+pb",
-   "hp": "3*cl",
-   "speed": 30,
-   "attacks": [
-    {
-     "name": "Wax Grasp",
-     "attack_bonus": "atk",
-     "dice": "1d10",
-     "bonus": "key",
-     "damage_type": "FIRE",
-     "damage_types": [
-      "FIRE",
-      "BLUDGEONING"
-     ],
-     "reach_ft": 5
-    }
-   ]
-  },
-  "water_clone": {
-   "name": "Water Clone",
-   "ac": 15,
-   "hp": "5*cl",
-   "speed": 40,
-   "attacks": [
-    {
-     "name": "Water Lash",
-     "attack_bonus": "atk",
-     "dice": "3d8",
-     "bonus": "key",
-     "damage_type": "BLUDGEONING",
-     "damage_types": [
-      "BLUDGEONING",
-      "COLD",
-      "SLASHING"
-     ],
-     "reach_ft": 5
+    "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#living_illustration": {
+      "creature": "painted_beast",
+      "ac": 2,
+      "hp": "cl",
+      "evidence": "Upgrade *Painted Beast* (**AC `14 + PB`**, **HP `6 × CL`**) with a signature form"
     },
-    {
-     "name": "Water Lash (Ranged)",
-     "attack_bonus": "atk",
-     "dice": "3d8",
-     "bonus": "key",
-     "damage_type": "BLUDGEONING",
-     "damage_types": [
-      "BLUDGEONING",
-      "COLD",
-      "SLASHING"
-     ],
-     "reach_ft": 60
+    "insight.living-illustration-adept": {
+      "creature": "painted_beast",
+      "ac": 2,
+      "hp": "2*cl",
+      "evidence": "*Painted Beast* gains `+2 AC`, `+2 × CL` HP"
+    },
+    "insight.black-lantern-commander": {
+      "creature": "grave_formation",
+      "hp": "cl",
+      "evidence": "*Grave Formations* gain `+10 ft` Speed, `+CL` HP"
+    },
+    "tianxia.talent.puppetry.long_silk_thread_thread_projected": {
+      "creature": "puppet_vessel",
+      "command_range_ft": [
+        [
+          1,
+          30
+        ],
+        [
+          5,
+          60
+        ],
+        [
+          11,
+          120
+        ]
+      ]
     }
-   ]
   },
-  "sword_soul": {
-   "name": "Sword Soul",
-   "ac": "15+pb",
-   "hp": "5*cl",
-   "speed": 0,
-   "fly_speed_ft": 50,
-   "attacks": [
-    {
-     "name": "Sword Soul Strike",
-     "attack_bonus": "atk",
-     "dice": "3d8",
-     "bonus": "key",
-     "damage_type": "SLASHING",
-     "damage_types": [
-      "SLASHING",
-      "FORCE",
-      "PSYCHIC"
-     ],
-     "reach_ft": 5,
-     "on_hit_effects": [
-      {
-       "type": "mark",
-       "mark": "Sword Intent",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
+  "creatures": {
+    "soul_fragment": {
+      "name": "Soul Fragment",
+      "ac": "dc",
+      "hp": "5*pb",
+      "speed": 0,
+      "fly_speed_ft": 40,
+      "hover": true,
+      "worth": "key+pb",
+      "immune_damage": [
+        "POISON"
+      ],
+      "resist_damage": [
+        "PSYCHIC"
+      ],
+      "immune_mundane_attacks": true
+    },
+    "chain_clone": {
+      "name": "Chain Clone",
+      "ac": "14+pb",
+      "hp": "6*cl",
+      "speed": 30,
+      "size": "medium",
+      "attacks": [
+        {
+          "name": "Chain Strike",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING",
+            "SLASHING"
+          ],
+          "reach_ft": 5,
+          "save_dc": "dc",
+          "on_hit_effects": [
+            {
+              "type": "save",
+              "ability": "STR",
+              "applies_to": "target",
+              "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:121",
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "bound",
+                  "applies_to": "target",
+                  "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
+                  "condition_data": {
+                    "tether_ft": 30
+                  }
+                }
+              ],
+              "on_success": []
+            },
+            {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -5,
+              "formula": "none",
+              "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
+              "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:121"
+            }
+          ]
+        }
+      ],
+      "specials": [
+        {
+          "id": "tether",
+          "name": "Set the Tether",
+          "range_ft": 30,
+          "target_kind": "ANY_CREATURE",
+          "effects": [
+            {
+              "type": "chains_clone_tether"
+            }
+          ],
+          "numbers": {
+            "save_dc": "dc"
+          },
+          "parameters": {
+            "player_only": false
+          }
+        },
+        {
+          "id": "grapple",
+          "name": "Grapple",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "STR_OR_DEX",
+              "max_size_larger": 1,
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "grappled",
+                  "applies_to": "target",
+                  "until_escape": true
+                }
+              ]
+            }
+          ],
+          "numbers": {
+            "save_dc": "8+pb"
+          }
+        },
+        {
+          "id": "shove_prone",
+          "name": "Shove: Prone",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "STR_OR_DEX",
+              "max_size_larger": 1,
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "prone",
+                  "applies_to": "target"
+                }
+              ]
+            }
+          ],
+          "numbers": {
+            "save_dc": "8+pb"
+          }
+        },
+        {
+          "id": "shove_push",
+          "name": "Shove: Push 5 ft",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "STR_OR_DEX",
+              "max_size_larger": 1,
+              "on_fail": [
+                {
+                  "type": "forced_movement",
+                  "direction": "away",
+                  "distance_ft": 5,
+                  "applies_to": "target"
+                }
+              ]
+            }
+          ],
+          "numbers": {
+            "save_dc": "8+pb"
+          }
+        },
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ],
+          "parameters": {
+            "player_only": false
+          }
+        }
+      ],
+      "creature_type": "Construct"
+    },
+    "star_shadow": {
+      "name": "Star Shadow",
+      "ac": "13+pb",
+      "hp": "5*cl",
+      "speed": 30,
+      "fly_speed_ft": 30,
+      "hover": true,
+      "attacks": [
+        {
+          "name": "Star Strike",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "bonus": "key",
+          "damage_type": "RADIANT",
+          "damage_types": [
+            "RADIANT",
+            "FORCE",
+            "COLD"
+          ],
+          "reach_ft": 5,
+          "on_hit_effects": [
+            {
+              "type": "mark",
+              "mark": "Stellar Mark",
+              "applies_to": "target",
+              "duration": {
+                "kind": "until_start_of_your_next_turn"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "living_plague": {
+      "name": "Living Plague",
+      "ac": "13+pb",
+      "hp": "6*cl",
+      "speed": 30,
+      "climb_speed_ft": 30,
+      "attacks": [
+        {
+          "name": "Plague Touch",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "bonus": "key",
+          "damage_type": "NECROTIC",
+          "damage_types": [
+            "NECROTIC",
+            "POISON",
+            "PSYCHIC"
+          ],
+          "reach_ft": 5
+        }
+      ]
+    },
+    "echo_performer": {
+      "name": "Echo Performer",
+      "ac": "14",
+      "hp": "1",
+      "speed": 30,
+      "attacks": []
+    },
+    "shadow_lurk": {
+      "name": "Shadow Lurk",
+      "ac": "10+pb",
+      "hp": "cl",
+      "speed": 30,
+      "attacks": []
+    },
+    "shadow_twin": {
+      "name": "Shadow Twin",
+      "ac": 15,
+      "hp": "5*cl",
+      "speed": 35,
+      "attacks": [
+        {
+          "name": "Shadow Twin Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "PSYCHIC",
+          "damage_types": [
+            "PSYCHIC",
+            "NECROTIC",
+            "SLASHING"
+          ],
+          "reach_ft": 5
+        }
+      ]
+    },
+    "talisman_spirit": {
+      "name": "Talisman Spirit",
+      "ac": 15,
+      "hp": "5*pb",
+      "speed": 30,
+      "fly_speed_ft": 30,
+      "hover": true,
+      "attacks": []
+    },
+    "corpse_servant": {
+      "name": "Corpse Servant",
+      "creature_type": "Undead",
+      "ac": "12+pb",
+      "hp": "5*cl+key",
+      "speed": 30,
+      "immune_damage": [
+        "POISON"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Grave Strike",
+          "attack_bonus": "atk",
+          "dice": "2d6",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING",
+            "SLASHING",
+            "NECROTIC"
+          ],
+          "reach_ft": 5,
+          "dice_by_cl": {
+            "1": "2d6",
+            "11": "2d10"
+          }
+        }
+      ]
+    },
+    "grave_formation": {
+      "name": "Grave Formation",
+      "creature_type": "Undead",
+      "footprint": "large",
+      "size_category": "large",
+      "ac": "12+pb",
+      "hp": "10*cl",
+      "speed": 20,
+      "immune_damage": [
+        "POISON"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Grave Assault",
+          "attack_bonus": "atk",
+          "dice": "4d8",
+          "bonus": "key",
+          "damage_type": "NECROTIC",
+          "damage_types": [
+            "BLUDGEONING",
+            "SLASHING",
+            "NECROTIC"
+          ],
+          "reach_ft": 10
+        }
+      ]
+    },
+    "lesser_corpse_servant": {
+      "name": "Lesser Corpse Servant",
+      "creature_type": "Undead",
+      "ac": "10+pb",
+      "hp": "3*cl+key",
+      "speed": 25,
+      "immune_damage": [
+        "POISON"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Grave Strike",
+          "attack_bonus": "atk",
+          "dice": "1d6",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING",
+            "SLASHING",
+            "NECROTIC"
+          ],
+          "reach_ft": 5
+        }
+      ]
+    },
+    "ghost_lantern": {
+      "name": "Ghost Lantern",
+      "ac": 14,
+      "hp": 1,
+      "speed": 30,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "attacks": [],
+      "light": {
+        "radius_ft": 20,
+        "level": "dim",
+        "color": "#bfe8ff"
       }
-     ]
-    }
-   ]
-  },
-  "flying_sword": {
-   "name": "Flying Sword",
-   "ac": 15,
-   "hp": "2*cl",
-   "speed": 0,
-   "fly_speed_ft": 40,
-   "attacks": [
-    {
-     "name": "Flying Sword Slash",
-     "attack_bonus": "atk",
-     "dice": "1d8",
-     "bonus": "key",
-     "damage_type": "SLASHING",
-     "damage_types": [
-      "SLASHING",
-      "FORCE"
-     ],
-     "reach_ft": 5,
-     "on_hit_effects": [
-      {
-       "type": "mark",
-       "mark": "Sword Intent",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
+    },
+    "shadow_afterimage": {
+      "name": "Shadow Afterimage",
+      "ac": "13+pb",
+      "hp": 1,
+      "speed": 30,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "attacks": []
+    },
+    "echo_decoy": {
+      "name": "Echo Decoy",
+      "ac": 10,
+      "hp": 1,
+      "speed": 0,
+      "attacks": []
+    },
+    "painted_beast": {
+      "name": "Painted Beast",
+      "creature_type": "Construct",
+      "ac": "12+pb",
+      "hp": "5*cl",
+      "speed": 40,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "attacks": [
+        {
+          "name": "Ink Fang",
+          "attack_bonus": "atk",
+          "dice": "2d6",
+          "bonus": "key",
+          "damage_type": "SLASHING",
+          "damage_types": [
+            "SLASHING",
+            "PSYCHIC"
+          ],
+          "reach_ft": 5
+        }
+      ]
+    },
+    "ash_clone": {
+      "name": "Ash Clone",
+      "ac": "13+pb",
+      "hp": "6*cl",
+      "speed": 30,
+      "fly_speed_ft": 40,
+      "hover": true,
+      "immune_damage": [
+        "FIRE",
+        "POISON"
+      ],
+      "attacks": [
+        {
+          "name": "Cinder Strike",
+          "attack_bonus": "atk",
+          "dice": "2d10",
+          "bonus": "key",
+          "damage_type": "FIRE",
+          "damage_types": [
+            "FIRE",
+            "NECROTIC",
+            "PSYCHIC"
+          ],
+          "reach_ft": 5
+        },
+        {
+          "name": "Cinder Strike (Ranged)",
+          "attack_bonus": "atk",
+          "dice": "2d10",
+          "bonus": "key",
+          "damage_type": "FIRE",
+          "damage_types": [
+            "FIRE",
+            "NECROTIC",
+            "PSYCHIC"
+          ],
+          "reach_ft": 30
+        }
+      ]
+    },
+    "painted_formation": {
+      "name": "Painted Formation",
+      "footprint": "huge",
+      "size_category": "huge",
+      "ac": "15+pb",
+      "hp": "10*cl",
+      "speed": 30,
+      "attacks": [
+        {
+          "name": "Formation Assault",
+          "attack_bonus": "atk",
+          "dice": "4d10",
+          "bonus": "key",
+          "damage_type": "SLASHING",
+          "reach_ft": 5
+        }
+      ]
+    },
+    "bone_guard": {
+      "name": "Bone Guard",
+      "ac": "14+pb",
+      "hp": "5*cl",
+      "speed": 30,
+      "saves_from_owner": true,
+      "default_movement": {
+        "kind": "follow_owner",
+        "within_ft": 30
+      },
+      "immune_damage": [
+        "POISON"
+      ],
+      "immune_conditions": [
+        "poisoned"
+      ],
+      "attacks": [
+        {
+          "name": "Bone Strike",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "bonus": "con",
+          "damage_type": "PIERCING",
+          "damage_types": [
+            "PIERCING",
+            "BLUDGEONING"
+          ],
+          "reach_ft": 5
+        }
+      ],
+      "innate_reaction": {
+        "name": "Guard the Sovereign",
+        "kind": "ally_attacked",
+        "range_ft": 5,
+        "evidence": "Reaction: When you or an ally within 5 feet of the Bone Guard is targeted by an attack, impose Disadvantage on that attack roll.",
+        "effects": [
+          {
+            "roll_target": {
+              "kind": "attack",
+              "preview": {
+                "kind": "attack",
+                "group": "attack"
+              }
+            },
+            "type": "disadvantage",
+            "applies_to": "attacker",
+            "on": "that attack roll",
+            "duration": "instant",
+            "evidence": "impose Disadvantage on that attack roll"
+          }
+        ]
       }
-     ]
-    }
-   ]
-  },
-  "magma_wyrm": {
-   "name": "Magma Wyrm",
-   "footprint": "huge",
-   "size_category": "huge",
-   "ac": 18,
-   "hp": "15*cl",
-   "speed": 0,
-   "fly_speed_ft": 50,
-   "burrow_speed_ft": 50,
-   "attacks": [
-    {
-     "name": "Bite",
-     "attack_bonus": "atk",
-     "dice": "4d10",
-     "bonus": "key",
-     "damage_type": "FIRE",
-     "damage_types": [
-      "FIRE",
-      "BLUDGEONING",
-      "PIERCING"
-     ],
-     "reach_ft": 5
-    }
-   ]
-  },
-  "paper_clone": {
-   "name": "Paper Clone",
-   "ac": 14,
-   "hp": 1,
-   "speed": 30,
-   "vulnerable_damage": [
-    "FIRE"
-   ],
-   "immune_damage": [
-    "POISON",
-    "PSYCHIC"
-   ],
-   "attacks": []
-  },
-  "formation_flying_sword": {
-   "name": "Flying Sword",
-   "ac": 15,
-   "hp": "2*cl",
-   "speed": 0,
-   "fly_speed_ft": 40,
-   "attacks": [
-    {
-     "name": "Flying Sword Slash",
-     "attack_bonus": "atk",
-     "dice": "2d8",
-     "bonus": "key",
-     "damage_type": "SLASHING",
-     "damage_types": [
-      "SLASHING",
-      "FORCE"
-     ],
-     "reach_ft": 5,
-     "on_hit_effects": [
-      {
-       "type": "mark",
-       "mark": "Sword Intent",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
+    },
+    "paper_dragon": {
+      "name": "Paper Dragon",
+      "size": "large",
+      "size_category": "large",
+      "ac": "14+pb",
+      "hp": "5*cl",
+      "speed": 30,
+      "fly_speed_ft": 50,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+      ],
+      "vulnerable_damage": [
+        "FIRE"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        },
+        {
+          "sense": "qi_sensing",
+          "range_ft": 30
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Paper Bite",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "dice_by_cl": {
+            "1": "2d8",
+            "17": "3d8"
+          },
+          "bonus": "key",
+          "damage_type": "SLASHING",
+          "damage_types": [
+            "SLASHING",
+            "FORCE"
+          ],
+          "reach_ft": 10
+        }
+      ]
+    },
+    "lava_beast": {
+      "name": "Lava Beast",
+      "creature_type": "Elemental",
+      "size": "large",
+      "size_category": "large",
+      "ac": 16,
+      "hp": "10*cl",
+      "speed": 40,
+      "attacks": [
+        {
+          "name": "Slam",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "FIRE",
+          "damage_types": [
+            "FIRE",
+            "BLUDGEONING"
+          ],
+          "reach_ft": 5
+        }
+      ],
+      "specials": [
+        {
+          "id": "grapple",
+          "name": "Grapple",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "STR_OR_DEX",
+              "max_size_larger": 1,
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "grappled",
+                  "applies_to": "target",
+                  "until_escape": true
+                }
+              ]
+            }
+          ],
+          "numbers": {
+            "save_dc": "8+pb"
+          }
+        },
+        {
+          "id": "shove_prone",
+          "name": "Shove: Prone",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "STR_OR_DEX",
+              "max_size_larger": 1,
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "prone",
+                  "applies_to": "target"
+                }
+              ]
+            }
+          ],
+          "numbers": {
+            "save_dc": "8+pb"
+          }
+        },
+        {
+          "id": "shove_push",
+          "name": "Shove: Push 5 ft",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "STR_OR_DEX",
+              "max_size_larger": 1,
+              "on_fail": [
+                {
+                  "type": "forced_movement",
+                  "direction": "away",
+                  "distance_ft": 5,
+                  "applies_to": "target"
+                }
+              ]
+            }
+          ],
+          "numbers": {
+            "save_dc": "8+pb"
+          }
+        },
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ],
+          "parameters": {
+            "player_only": false
+          }
+        }
+      ]
+    },
+    "predatory_specter": {
+      "name": "Predatory Specter",
+      "ac": "dc",
+      "hp": "6*pb",
+      "speed": 40,
+      "fly_speed_ft": 40,
+      "hover": true,
+      "saves_from_owner": [
+        "INT",
+        "WIS",
+        "CHA"
+      ],
+      "resist_damage": [
+        "PSYCHIC",
+        "NECROTIC"
+      ],
+      "immune_damage": [
+        "POISON"
+      ],
+      "immune_conditions": [
+        "poisoned",
+        "prone",
+        "grappled",
+        "restrained"
+      ],
+      "attacks": [
+        {
+          "name": "Spectral Strike",
+          "attack_bonus": "atk",
+          "dice": "2d10",
+          "bonus": "wis",
+          "damage_type": "NECROTIC",
+          "damage_types": [
+            "NECROTIC",
+            "PSYCHIC"
+          ],
+          "reach_ft": 5
+        }
+      ]
+    },
+    "bonded_spirit": {
+      "name": "Bonded Spirit",
+      "ac": "14+pb",
+      "hp": "10+9*cl",
+      "speed": 35,
+      "scores": {
+        "STR": 16,
+        "DEX": 12,
+        "CON": 16,
+        "INT": 6,
+        "WIS": 12,
+        "CHA": 10
+      },
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Companion Strike",
+          "attack_bonus": "pb+3",
+          "dice": "companion",
+          "bonus": 3,
+          "damage_type": "BLUDGEONING",
+          "reach_ft": 5
+        }
+      ]
+    },
+    "living_painting_tiger": {
+      "name": "Living Painting (Tiger)",
+      "ac": "13+pb",
+      "hp": "4*cl",
+      "speed": 50,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Painted Strike",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "BLUDGEONING",
+            "PIERCING",
+            "SLASHING",
+            "FORCE"
+          ],
+          "reach_ft": 5
+        }
+      ]
+    },
+    "living_painting_crane": {
+      "name": "Living Painting (Crane)",
+      "ac": "13+pb",
+      "hp": "4*cl",
+      "speed": 40,
+      "fly_speed_ft": 70,
+      "hover": true,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Painted Strike",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "BLUDGEONING",
+            "PIERCING",
+            "SLASHING",
+            "FORCE"
+          ],
+          "reach_ft": 5
+        }
+      ]
+    },
+    "living_painting_tortoise": {
+      "name": "Living Painting (Tortoise)",
+      "ac": "15+pb",
+      "hp": "4*cl",
+      "speed": 25,
+      "size": "large",
+      "size_category": "large",
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "innate_reaction": {
+        "name": "Shell Ward",
+        "kind": "ally_damaged",
+        "range_ft": 5,
+        "evidence": "Reduce the triggering damage by your Proficiency Bonus and grant the ally Half Cover until the start of its next turn.",
+        "effects": [
+          {
+            "type": "damage_modifier",
+            "formula": "pb",
+            "applies_to": "self",
+            "evidence": "Reduce the triggering damage by your Proficiency Bonus"
+          }
+        ]
+      },
+      "attacks": [
+        {
+          "name": "Painted Strike",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "BLUDGEONING",
+            "PIERCING",
+            "SLASHING",
+            "FORCE"
+          ],
+          "reach_ft": 5
+        }
+      ]
+    },
+    "living_painting_serpent": {
+      "name": "Living Painting (Serpent)",
+      "ac": "13+pb",
+      "hp": "4*cl",
+      "speed": 40,
+      "climb_speed_ft": 40,
+      "swim_speed_ft": 40,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Painted Strike",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "BLUDGEONING",
+            "PIERCING",
+            "SLASHING",
+            "FORCE"
+          ],
+          "reach_ft": 10,
+          "save_dc": "dc",
+          "on_hit_effects": [
+            {
+              "type": "save",
+              "ability": "STR",
+              "applies_to": "target",
+              "max_size_larger": 1,
+              "evidence": "After hitting a Large or smaller creature, it makes a Strength saving throw.",
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "grappled",
+                  "applies_to": "target",
+                  "escape_save": "STR",
+                  "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
+                  "condition_label": "Grappled by the Serpent",
+                  "evidence": "Grappled by the Serpent until the start of your next turn."
+                }
+              ],
+              "on_success": []
+            }
+          ]
+        }
+      ]
+    },
+    "dream_beast": {
+      "name": "Dream Beast",
+      "ac": "13+pb",
+      "hp": "6*cl",
+      "speed": 40,
+      "fly_speed_ft": 30,
+      "resist_damage": [
+        "PSYCHIC"
+      ],
+      "attacks": [
+        {
+          "name": "Symbolic Strike",
+          "attack_bonus": "atk",
+          "dice": "2d10",
+          "bonus": "key",
+          "damage_type": "PSYCHIC",
+          "reach_ft": 5,
+          "save_dc": "dc",
+          "on_hit_effects": [
+            {
+              "type": "save",
+              "ability": "WIS",
+              "applies_to": "target",
+              "evidence": "Drowsy on failed Wisdom save",
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "drowsy",
+                  "applies_to": "target",
+                  "condition_data": {
+                    "speed_delta": -10
+                  },
+                  "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN"
+                }
+              ],
+              "on_success": []
+            }
+          ]
+        }
+      ]
+    },
+    "firebird_avatar": {
+      "name": "Firebird Avatar",
+      "ac": "13+pb",
+      "hp": "6*cl",
+      "speed": 0,
+      "fly_speed_ft": 60,
+      "hover": true,
+      "immune_damage": [
+        "FIRE"
+      ],
+      "attacks": [
+        {
+          "name": "Flame Talon",
+          "attack_bonus": "atk",
+          "dice": "2d10",
+          "bonus": "key",
+          "damage_type": "FIRE",
+          "reach_ft": 5,
+          "on_hit_effects": [
+            {
+              "type": "condition",
+              "condition": "burning",
+              "applies_to": "target",
+              "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
+              "evidence": "applies Burn"
+            }
+          ]
+        }
+      ]
+    },
+    "wax_attendant": {
+      "name": "Wax Attendant",
+      "size_category": "small",
+      "ac": "13+pb",
+      "hp": "3*cl",
+      "speed": 30,
+      "attacks": [
+        {
+          "name": "Wax Grasp",
+          "attack_bonus": "atk",
+          "dice": "1d10",
+          "bonus": "key",
+          "damage_type": "FIRE",
+          "damage_types": [
+            "FIRE",
+            "BLUDGEONING"
+          ],
+          "reach_ft": 5
+        }
+      ]
+    },
+    "water_clone": {
+      "name": "Water Clone",
+      "ac": 15,
+      "hp": "5*cl",
+      "speed": 40,
+      "attacks": [
+        {
+          "name": "Water Lash",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING",
+            "COLD",
+            "SLASHING"
+          ],
+          "reach_ft": 5
+        },
+        {
+          "name": "Water Lash (Ranged)",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING",
+            "COLD",
+            "SLASHING"
+          ],
+          "reach_ft": 60
+        }
+      ]
+    },
+    "sword_soul": {
+      "name": "Sword Soul",
+      "ac": "15+pb",
+      "hp": "5*cl",
+      "speed": 0,
+      "fly_speed_ft": 50,
+      "attacks": [
+        {
+          "name": "Sword Soul Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "SLASHING",
+          "damage_types": [
+            "SLASHING",
+            "FORCE",
+            "PSYCHIC"
+          ],
+          "reach_ft": 5,
+          "on_hit_effects": [
+            {
+              "type": "mark",
+              "mark": "Sword Intent",
+              "applies_to": "target",
+              "duration": {
+                "kind": "until_start_of_your_next_turn"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "flying_sword": {
+      "name": "Flying Sword",
+      "ac": 15,
+      "hp": "2*cl",
+      "speed": 0,
+      "fly_speed_ft": 40,
+      "attacks": [
+        {
+          "name": "Flying Sword Slash",
+          "attack_bonus": "atk",
+          "dice": "1d8",
+          "bonus": "key",
+          "damage_type": "SLASHING",
+          "damage_types": [
+            "SLASHING",
+            "FORCE"
+          ],
+          "reach_ft": 5,
+          "on_hit_effects": [
+            {
+              "type": "mark",
+              "mark": "Sword Intent",
+              "applies_to": "target",
+              "duration": {
+                "kind": "until_start_of_your_next_turn"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "magma_wyrm": {
+      "name": "Magma Wyrm",
+      "footprint": "huge",
+      "size_category": "huge",
+      "ac": 18,
+      "hp": "15*cl",
+      "speed": 0,
+      "fly_speed_ft": 50,
+      "burrow_speed_ft": 50,
+      "attacks": [
+        {
+          "name": "Bite",
+          "attack_bonus": "atk",
+          "dice": "4d10",
+          "bonus": "key",
+          "damage_type": "FIRE",
+          "damage_types": [
+            "FIRE",
+            "BLUDGEONING",
+            "PIERCING"
+          ],
+          "reach_ft": 5
+        }
+      ]
+    },
+    "paper_clone": {
+      "name": "Paper Clone",
+      "ac": 14,
+      "hp": 1,
+      "speed": 30,
+      "vulnerable_damage": [
+        "FIRE"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "attacks": []
+    },
+    "formation_flying_sword": {
+      "name": "Flying Sword",
+      "ac": 15,
+      "hp": "2*cl",
+      "speed": 0,
+      "fly_speed_ft": 40,
+      "attacks": [
+        {
+          "name": "Flying Sword Slash",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "bonus": "key",
+          "damage_type": "SLASHING",
+          "damage_types": [
+            "SLASHING",
+            "FORCE"
+          ],
+          "reach_ft": 5,
+          "on_hit_effects": [
+            {
+              "type": "mark",
+              "mark": "Sword Intent",
+              "applies_to": "target",
+              "duration": {
+                "kind": "until_start_of_your_next_turn"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "minor_vessel": {
+      "name": "Animated Vessel",
+      "creature_type": "Construct",
+      "ac": "14+pb",
+      "hp": "4*cl",
+      "speed": 30,
+      "size": "small",
+      "attacks": [
+        {
+          "name": "Vessel Strike",
+          "attack_bonus": "atk",
+          "dice": "2d6",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING"
+          ],
+          "reach_ft": 5
+        }
+      ]
+    },
+    "raised_pane": {
+      "name": "Raised Pane",
+      "ac": "12+pb",
+      "hp": "4*cl",
+      "speed": 0,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "attacks": []
+    },
+    "puppet_vessel": {
+      "name": "Puppet Vessel",
+      "ac": [
+        [
+          1,
+          13
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          17,
+          16
+        ]
+      ],
+      "hp": [
+        [
+          1,
+          "10+2*cl"
+        ],
+        [
+          5,
+          "15+3*cl"
+        ],
+        [
+          11,
+          "20+4*cl"
+        ],
+        [
+          17,
+          "25+5*cl"
+        ]
+      ],
+      "speed": [
+        [
+          1,
+          25
+        ],
+        [
+          5,
+          30
+        ],
+        [
+          17,
+          35
+        ]
+      ],
+      "size": "medium",
+      "moves_only": true,
+      "worth": [
+        [
+          1,
+          "4+key"
+        ],
+        [
+          5,
+          "9+key"
+        ],
+        [
+          10,
+          "13+key"
+        ],
+        [
+          15,
+          "18+key"
+        ]
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "exhaustion"
+      ],
+      "saves_from_owner": [
+        "STR",
+        "DEX"
+      ],
+      "creature_type": "Construct"
+    },
+    "grand_spirit_procession": {
+      "name": "Grand Spirit Procession",
+      "size": "large",
+      "size_category": "huge",
+      "hp": "10*pb",
+      "speed": 40,
+      "fly_speed_ft": 40,
+      "ac": "dc",
+      "saves_from_owner": true,
+      "hover": true,
+      "resist_damage": [
+        "PSYCHIC",
+        "NECROTIC",
+        "RADIANT"
+      ],
+      "immune_damage": [
+        "POISON"
+      ],
+      "immune_conditions": [
+        "poisoned",
+        "diseased",
+        "prone",
+        "grappled",
+        "restrained"
+      ],
+      "attacks": [
+        {
+          "name": "Spirit Strike",
+          "attack_bonus": "atk",
+          "dice": "4d10",
+          "bonus": "key",
+          "damage_type": "PSYCHIC",
+          "damage_types": [
+            "PSYCHIC",
+            "NECROTIC",
+            "RADIANT",
+            "THUNDER",
+            "FORCE"
+          ],
+          "reach_ft": 15
+        }
+      ]
+    },
+    "warden_wraith": {
+      "name": "Warden-Wraith",
+      "size": "large",
+      "size_category": "large",
+      "hp": "12*pb",
+      "speed": 0,
+      "fly_speed_ft": 50,
+      "ac": "dc",
+      "saves_from_owner": true,
+      "hover": true,
+      "resist_damage": [
+        "PSYCHIC",
+        "NECROTIC",
+        "RADIANT"
+      ],
+      "immune_damage": [
+        "POISON"
+      ],
+      "immune_conditions": [
+        "poisoned",
+        "diseased",
+        "prone",
+        "grappled",
+        "restrained"
+      ],
+      "attacks": [
+        {
+          "name": "Warden's Scythe",
+          "attack_bonus": "atk",
+          "dice": "4d10",
+          "bonus": "key",
+          "damage_type": "NECROTIC",
+          "damage_types": [
+            "NECROTIC",
+            "PSYCHIC",
+            "RADIANT"
+          ],
+          "reach_ft": 10
+        }
+      ]
+    },
+    "grandmaster_fox": {
+      "size": "large",
+      "ac": "15+pb",
+      "hp": "7*cl",
+      "speed": 40,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING",
+        "NECROTIC",
+        "RADIANT"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": [
+        {
+          "sense": "truesight",
+          "range_ft": 30
+        },
+        {
+          "sense": "qi_sensing",
+          "range_ft": 60
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Greater Spirit Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "FORCE",
+            "RADIANT",
+            "NECROTIC"
+          ],
+          "reach_ft": 10
+        },
+        {
+          "name": "Greater Spirit Strike (ranged)",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "FORCE",
+            "RADIANT",
+            "NECROTIC"
+          ],
+          "range_ft": 60
+        }
+      ],
+      "innate_reaction": {
+        "name": "Grandmaster Intercession",
+        "kind": "ally_damaged",
+        "range_ft": 30,
+        "effects": [
+          {
+            "type": "damage_modifier",
+            "applies_to": "target",
+            "dice": {
+              "count": 2,
+              "sides": 8
+            },
+            "formula": "key_ability_modifier"
+          }
+        ]
+      },
+      "name": "Fox Regent"
+    },
+    "soul_satellite": {
+      "name": "Soul Satellite",
+      "size": "tiny",
+      "ac": "8+pb+key",
+      "hp": "2*cl",
+      "speed": 30,
+      "saves_from_owner": true,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ]
+    },
+    "grandmaster_crane": {
+      "size": "large",
+      "ac": "15+pb",
+      "hp": "7*cl",
+      "speed": 40,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING",
+        "NECROTIC",
+        "RADIANT"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": [
+        {
+          "sense": "truesight",
+          "range_ft": 30
+        },
+        {
+          "sense": "qi_sensing",
+          "range_ft": 60
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Greater Spirit Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "FORCE",
+            "RADIANT",
+            "NECROTIC"
+          ],
+          "reach_ft": 10
+        },
+        {
+          "name": "Greater Spirit Strike (ranged)",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "FORCE",
+            "RADIANT",
+            "NECROTIC"
+          ],
+          "range_ft": 60
+        }
+      ],
+      "innate_reaction": {
+        "name": "Grandmaster Intercession",
+        "kind": "ally_damaged",
+        "range_ft": 30,
+        "effects": [
+          {
+            "type": "damage_modifier",
+            "applies_to": "target",
+            "dice": {
+              "count": 2,
+              "sides": 8
+            },
+            "formula": "key_ability_modifier"
+          }
+        ]
+      },
+      "name": "Crane Sovereign",
+      "fly_speed_ft": 80,
+      "hover": true
+    },
+    "grandmaster_lantern": {
+      "size": "large",
+      "ac": "15+pb",
+      "hp": "7*cl",
+      "speed": 40,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING",
+        "NECROTIC",
+        "RADIANT"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": [
+        {
+          "sense": "truesight",
+          "range_ft": 30
+        },
+        {
+          "sense": "qi_sensing",
+          "range_ft": 60
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Greater Spirit Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "FORCE",
+            "RADIANT",
+            "NECROTIC"
+          ],
+          "reach_ft": 10
+        },
+        {
+          "name": "Greater Spirit Strike (ranged)",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "FORCE",
+            "RADIANT",
+            "NECROTIC"
+          ],
+          "range_ft": 60
+        }
+      ],
+      "innate_reaction": {
+        "name": "Grandmaster Intercession",
+        "kind": "ally_damaged",
+        "range_ft": 30,
+        "effects": [
+          {
+            "type": "damage_modifier",
+            "applies_to": "target",
+            "dice": {
+              "count": 2,
+              "sides": 8
+            },
+            "formula": "key_ability_modifier"
+          }
+        ]
+      },
+      "name": "Lantern Judge",
+      "fly_speed_ft": 40,
+      "hover": true,
+      "light": {
+        "radius_ft": 20,
+        "level": "bright",
+        "color": "#ffd9a0"
       }
-     ]
+    },
+    "urn_guardian": {
+      "name": "Urn Guardian",
+      "size": "medium",
+      "ac": "14+pb",
+      "hp": "5*cl",
+      "speed": 25,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "attacks": [
+        {
+          "name": "Ceramic Strike",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING",
+            "FORCE"
+          ],
+          "reach_ft": 5
+        }
+      ],
+      "specials": [
+        {
+          "id": "shatter",
+          "name": "Shatter Guardian",
+          "range_ft": 0,
+          "target_kind": "SELF",
+          "area": {
+            "shape": "emanation",
+            "size_ft": 10
+          },
+          "effects": [
+            {
+              "type": "save",
+              "ability": "dex",
+              "dc": "technique_save_dc",
+              "applies_to": "enemies_in_area",
+              "on_fail": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "slashing"
+                  ]
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "half_damage",
+                  "applies_to": "target"
+                }
+              ]
+            },
+            {
+              "type": "damage",
+              "applies_to": "self",
+              "flat": 999,
+              "damage_types": [
+                "force"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "grandmaster_hound": {
+      "size": "large",
+      "ac": "15+pb",
+      "hp": "7*cl",
+      "speed": 60,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING",
+        "NECROTIC",
+        "RADIANT"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": [
+        {
+          "sense": "truesight",
+          "range_ft": 30
+        },
+        {
+          "sense": "qi_sensing",
+          "range_ft": 60
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Greater Spirit Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "FORCE",
+            "RADIANT",
+            "NECROTIC"
+          ],
+          "reach_ft": 10
+        },
+        {
+          "name": "Greater Spirit Strike (ranged)",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "FORCE",
+            "RADIANT",
+            "NECROTIC"
+          ],
+          "range_ft": 60
+        }
+      ],
+      "innate_reaction": {
+        "name": "Grandmaster Intercession",
+        "kind": "ally_damaged",
+        "range_ft": 30,
+        "effects": [
+          {
+            "type": "damage_modifier",
+            "applies_to": "target",
+            "dice": {
+              "count": 2,
+              "sides": 8
+            },
+            "formula": "key_ability_modifier"
+          }
+        ]
+      },
+      "name": "Guardian Hound General"
+    },
+    "ink_doppelganger": {
+      "name": "Ink Doppelganger",
+      "ac": "10",
+      "hp": "1",
+      "speed": 30,
+      "attacks": [],
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ]
     }
-   ]
   },
-  "minor_vessel": {
-   "name": "Animated Vessel",
-   "creature_type": "Construct",
-   "ac": "14+pb",
-   "hp": "4*cl",
-   "speed": 30,
-   "size": "small",
-   "attacks": [
-    {
-     "name": "Vessel Strike",
-     "attack_bonus": "atk",
-     "dice": "2d6",
-     "bonus": "key",
-     "damage_type": "BLUDGEONING",
-     "damage_types": [
-      "BLUDGEONING"
-     ],
-     "reach_ft": 5
+  "companion_dice_by_cl": {
+    "1": "1d8",
+    "5": "2d8",
+    "11": "3d8",
+    "17": "4d8"
+  },
+  "beasts": {
+    "wolf": {
+      "name": "Wolf",
+      "cr": "1/4",
+      "ac": 13,
+      "hp": 11,
+      "speed": 40,
+      "scores": {
+        "STR": 12,
+        "DEX": 15,
+        "CON": 12,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 6
+      },
+      "attacks": [
+        {
+          "name": "Bite",
+          "attack_bonus": 4,
+          "dice": "2d4",
+          "bonus": 2,
+          "damage_type": "PIERCING",
+          "reach_ft": 5,
+          "on_hit_save": {
+            "ability": "STR",
+            "dc": 11,
+            "condition": "prone"
+          }
+        }
+      ]
+    },
+    "mastiff": {
+      "name": "Mastiff",
+      "cr": "1/8",
+      "ac": 12,
+      "hp": 5,
+      "speed": 40,
+      "scores": {
+        "STR": 13,
+        "DEX": 14,
+        "CON": 12,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "attacks": [
+        {
+          "name": "Bite",
+          "attack_bonus": 3,
+          "dice": "1d6",
+          "bonus": 1,
+          "damage_type": "PIERCING",
+          "reach_ft": 5,
+          "on_hit_save": {
+            "ability": "STR",
+            "dc": 11,
+            "condition": "prone"
+          }
+        }
+      ]
+    },
+    "panther": {
+      "name": "Panther",
+      "cr": "1/4",
+      "ac": 12,
+      "hp": 13,
+      "speed": 50,
+      "scores": {
+        "STR": 14,
+        "DEX": 15,
+        "CON": 10,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 7
+      },
+      "attacks": [
+        {
+          "name": "Bite",
+          "attack_bonus": 4,
+          "dice": "1d6",
+          "bonus": 2,
+          "damage_type": "PIERCING",
+          "reach_ft": 5
+        },
+        {
+          "name": "Claw",
+          "attack_bonus": 4,
+          "dice": "1d4",
+          "bonus": 2,
+          "damage_type": "SLASHING",
+          "reach_ft": 5
+        }
+      ]
+    },
+    "warhorse": {
+      "name": "Warhorse",
+      "cr": "1/2",
+      "size": "large",
+      "size_category": "large",
+      "mountable": true,
+      "ac": 11,
+      "hp": 19,
+      "speed": 60,
+      "scores": {
+        "STR": 18,
+        "DEX": 12,
+        "CON": 13,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "attacks": [
+        {
+          "name": "Hooves",
+          "attack_bonus": 6,
+          "dice": "2d6",
+          "bonus": 4,
+          "damage_type": "BLUDGEONING",
+          "reach_ft": 5
+        }
+      ]
+    },
+    "dire_wolf": {
+      "name": "Dire Wolf",
+      "cr": "1",
+      "size": "large",
+      "size_category": "large",
+      "mountable": true,
+      "ac": 14,
+      "hp": 37,
+      "speed": 50,
+      "scores": {
+        "STR": 17,
+        "DEX": 15,
+        "CON": 15,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "attacks": [
+        {
+          "name": "Bite",
+          "attack_bonus": 5,
+          "dice": "2d6",
+          "bonus": 3,
+          "damage_type": "PIERCING",
+          "reach_ft": 5,
+          "on_hit_save": {
+            "ability": "STR",
+            "dc": 13,
+            "condition": "prone"
+          }
+        }
+      ]
+    },
+    "tiger": {
+      "name": "Tiger",
+      "cr": "1",
+      "size": "large",
+      "size_category": "large",
+      "mountable": true,
+      "ac": 12,
+      "hp": 37,
+      "speed": 40,
+      "scores": {
+        "STR": 17,
+        "DEX": 15,
+        "CON": 14,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 8
+      },
+      "attacks": [
+        {
+          "name": "Bite",
+          "attack_bonus": 5,
+          "dice": "1d10",
+          "bonus": 3,
+          "damage_type": "PIERCING",
+          "reach_ft": 5
+        },
+        {
+          "name": "Claw",
+          "attack_bonus": 5,
+          "dice": "1d8",
+          "bonus": 3,
+          "damage_type": "SLASHING",
+          "reach_ft": 5
+        }
+      ]
+    },
+    "brown_bear": {
+      "name": "Brown Bear",
+      "cr": "1",
+      "size": "large",
+      "size_category": "large",
+      "mountable": true,
+      "ac": 11,
+      "hp": 34,
+      "speed": 40,
+      "scores": {
+        "STR": 19,
+        "DEX": 10,
+        "CON": 16,
+        "INT": 2,
+        "WIS": 13,
+        "CHA": 7
+      },
+      "attacks": [
+        {
+          "name": "Claws",
+          "attack_bonus": 6,
+          "dice": "2d6",
+          "bonus": 4,
+          "damage_type": "SLASHING",
+          "reach_ft": 5
+        },
+        {
+          "name": "Bite",
+          "attack_bonus": 6,
+          "dice": "1d8",
+          "bonus": 4,
+          "damage_type": "PIERCING",
+          "reach_ft": 5
+        }
+      ]
+    },
+    "hawk": {
+      "name": "Hawk",
+      "cr": "0",
+      "size_category": "tiny",
+      "ac": 13,
+      "hp": 1,
+      "speed": 10,
+      "fly_speed_ft": 60,
+      "scores": {
+        "STR": 5,
+        "DEX": 16,
+        "CON": 8,
+        "INT": 2,
+        "WIS": 14,
+        "CHA": 6
+      },
+      "attacks": [
+        {
+          "name": "Talons",
+          "attack_bonus": 5,
+          "dice": "1d1",
+          "bonus": 0,
+          "damage_type": "SLASHING",
+          "reach_ft": 5
+        }
+      ]
     }
-   ]
-  },
-  "raised_pane": {
-   "name": "Raised Pane",
-   "ac": "12+pb",
-   "hp": "4*cl",
-   "speed": 0,
-   "immune_damage": [
-    "POISON",
-    "PSYCHIC"
-   ],
-   "attacks": []
-  },
-  "puppet_vessel": {
-   "name": "Puppet Vessel",
-   "ac": [
-    [
-     1,
-     13
-    ],
-    [
-     5,
-     14
-    ],
-    [
-     11,
-     15
-    ],
-    [
-     17,
-     16
-    ]
-   ],
-   "hp": [
-    [
-     1,
-     "10+2*cl"
-    ],
-    [
-     5,
-     "15+3*cl"
-    ],
-    [
-     11,
-     "20+4*cl"
-    ],
-    [
-     17,
-     "25+5*cl"
-    ]
-   ],
-   "speed": [
-    [
-     1,
-     25
-    ],
-    [
-     5,
-     30
-    ],
-    [
-     17,
-     35
-    ]
-   ],
-   "size": "medium",
-   "moves_only": true,
-   "worth": [
-    [
-     1,
-     "4+key"
-    ],
-    [
-     5,
-     "9+key"
-    ],
-    [
-     10,
-     "13+key"
-    ],
-    [
-     15,
-     "18+key"
-    ]
-   ],
-   "immune_damage": [
-    "POISON",
-    "PSYCHIC"
-   ],
-   "immune_conditions": [
-    "charmed",
-    "frightened",
-    "exhaustion"
-   ],
-   "saves_from_owner": [
-    "STR",
-    "DEX"
-   ],
-   "creature_type": "Construct"
-  },
-  "grand_spirit_procession": {
-   "name": "Grand Spirit Procession",
-   "size": "large",
-   "size_category": "huge",
-   "hp": "10*pb",
-   "speed": 40,
-   "fly_speed_ft": 40,
-   "ac": "dc",
-   "saves_from_owner": true,
-   "hover": true,
-   "resist_damage": [
-    "PSYCHIC",
-    "NECROTIC",
-    "RADIANT"
-   ],
-   "immune_damage": [
-    "POISON"
-   ],
-   "immune_conditions": [
-    "poisoned",
-    "diseased",
-    "prone",
-    "grappled",
-    "restrained"
-   ],
-   "attacks": [
-    {
-     "name": "Spirit Strike",
-     "attack_bonus": "atk",
-     "dice": "4d10",
-     "bonus": "key",
-     "damage_type": "PSYCHIC",
-     "damage_types": [
-      "PSYCHIC",
-      "NECROTIC",
-      "RADIANT",
-      "THUNDER",
-      "FORCE"
-     ],
-     "reach_ft": 15
-    }
-   ]
-  },
-  "warden_wraith": {
-   "name": "Warden-Wraith",
-   "size": "large",
-   "size_category": "large",
-   "hp": "12*pb",
-   "speed": 0,
-   "fly_speed_ft": 50,
-   "ac": "dc",
-   "saves_from_owner": true,
-   "hover": true,
-   "resist_damage": [
-    "PSYCHIC",
-    "NECROTIC",
-    "RADIANT"
-   ],
-   "immune_damage": [
-    "POISON"
-   ],
-   "immune_conditions": [
-    "poisoned",
-    "diseased",
-    "prone",
-    "grappled",
-    "restrained"
-   ],
-   "attacks": [
-    {
-     "name": "Warden's Scythe",
-     "attack_bonus": "atk",
-     "dice": "4d10",
-     "bonus": "key",
-     "damage_type": "NECROTIC",
-     "damage_types": [
-      "NECROTIC",
-      "PSYCHIC",
-      "RADIANT"
-     ],
-     "reach_ft": 10
-    }
-   ]
   }
- },
- "companion_dice_by_cl": {
-  "1": "1d8",
-  "5": "2d8",
-  "11": "3d8",
-  "17": "4d8"
- },
- "beasts": {
-  "wolf": {
-   "name": "Wolf",
-   "cr": "1/4",
-   "ac": 13,
-   "hp": 11,
-   "speed": 40,
-   "scores": {
-    "STR": 12,
-    "DEX": 15,
-    "CON": 12,
-    "INT": 3,
-    "WIS": 12,
-    "CHA": 6
-   },
-   "attacks": [
-    {
-     "name": "Bite",
-     "attack_bonus": 4,
-     "dice": "2d4",
-     "bonus": 2,
-     "damage_type": "PIERCING",
-     "reach_ft": 5,
-     "on_hit_save": {
-      "ability": "STR",
-      "dc": 11,
-      "condition": "prone"
-     }
-    }
-   ]
-  },
-  "mastiff": {
-   "name": "Mastiff",
-   "cr": "1/8",
-   "ac": 12,
-   "hp": 5,
-   "speed": 40,
-   "scores": {
-    "STR": 13,
-    "DEX": 14,
-    "CON": 12,
-    "INT": 3,
-    "WIS": 12,
-    "CHA": 7
-   },
-   "attacks": [
-    {
-     "name": "Bite",
-     "attack_bonus": 3,
-     "dice": "1d6",
-     "bonus": 1,
-     "damage_type": "PIERCING",
-     "reach_ft": 5,
-     "on_hit_save": {
-      "ability": "STR",
-      "dc": 11,
-      "condition": "prone"
-     }
-    }
-   ]
-  },
-  "panther": {
-   "name": "Panther",
-   "cr": "1/4",
-   "ac": 12,
-   "hp": 13,
-   "speed": 50,
-   "scores": {
-    "STR": 14,
-    "DEX": 15,
-    "CON": 10,
-    "INT": 3,
-    "WIS": 14,
-    "CHA": 7
-   },
-   "attacks": [
-    {
-     "name": "Bite",
-     "attack_bonus": 4,
-     "dice": "1d6",
-     "bonus": 2,
-     "damage_type": "PIERCING",
-     "reach_ft": 5
-    },
-    {
-     "name": "Claw",
-     "attack_bonus": 4,
-     "dice": "1d4",
-     "bonus": 2,
-     "damage_type": "SLASHING",
-     "reach_ft": 5
-    }
-   ]
-  },
-  "warhorse": {
-   "name": "Warhorse",
-   "cr": "1/2",
-   "size": "large",
-   "size_category": "large",
-   "mountable": true,
-   "ac": 11,
-   "hp": 19,
-   "speed": 60,
-   "scores": {
-    "STR": 18,
-    "DEX": 12,
-    "CON": 13,
-    "INT": 2,
-    "WIS": 12,
-    "CHA": 7
-   },
-   "attacks": [
-    {
-     "name": "Hooves",
-     "attack_bonus": 6,
-     "dice": "2d6",
-     "bonus": 4,
-     "damage_type": "BLUDGEONING",
-     "reach_ft": 5
-    }
-   ]
-  },
-  "dire_wolf": {
-   "name": "Dire Wolf",
-   "cr": "1",
-   "size": "large",
-   "size_category": "large",
-   "mountable": true,
-   "ac": 14,
-   "hp": 37,
-   "speed": 50,
-   "scores": {
-    "STR": 17,
-    "DEX": 15,
-    "CON": 15,
-    "INT": 3,
-    "WIS": 12,
-    "CHA": 7
-   },
-   "attacks": [
-    {
-     "name": "Bite",
-     "attack_bonus": 5,
-     "dice": "2d6",
-     "bonus": 3,
-     "damage_type": "PIERCING",
-     "reach_ft": 5,
-     "on_hit_save": {
-      "ability": "STR",
-      "dc": 13,
-      "condition": "prone"
-     }
-    }
-   ]
-  },
-  "tiger": {
-   "name": "Tiger",
-   "cr": "1",
-   "size": "large",
-   "size_category": "large",
-   "mountable": true,
-   "ac": 12,
-   "hp": 37,
-   "speed": 40,
-   "scores": {
-    "STR": 17,
-    "DEX": 15,
-    "CON": 14,
-    "INT": 3,
-    "WIS": 12,
-    "CHA": 8
-   },
-   "attacks": [
-    {
-     "name": "Bite",
-     "attack_bonus": 5,
-     "dice": "1d10",
-     "bonus": 3,
-     "damage_type": "PIERCING",
-     "reach_ft": 5
-    },
-    {
-     "name": "Claw",
-     "attack_bonus": 5,
-     "dice": "1d8",
-     "bonus": 3,
-     "damage_type": "SLASHING",
-     "reach_ft": 5
-    }
-   ]
-  },
-  "brown_bear": {
-   "name": "Brown Bear",
-   "cr": "1",
-   "size": "large",
-   "size_category": "large",
-   "mountable": true,
-   "ac": 11,
-   "hp": 34,
-   "speed": 40,
-   "scores": {
-    "STR": 19,
-    "DEX": 10,
-    "CON": 16,
-    "INT": 2,
-    "WIS": 13,
-    "CHA": 7
-   },
-   "attacks": [
-    {
-     "name": "Claws",
-     "attack_bonus": 6,
-     "dice": "2d6",
-     "bonus": 4,
-     "damage_type": "SLASHING",
-     "reach_ft": 5
-    },
-    {
-     "name": "Bite",
-     "attack_bonus": 6,
-     "dice": "1d8",
-     "bonus": 4,
-     "damage_type": "PIERCING",
-     "reach_ft": 5
-    }
-   ]
-  },
-  "hawk": {
-   "name": "Hawk",
-   "cr": "0",
-   "size_category": "tiny",
-   "ac": 13,
-   "hp": 1,
-   "speed": 10,
-   "fly_speed_ft": 60,
-   "scores": {
-    "STR": 5,
-    "DEX": 16,
-    "CON": 8,
-    "INT": 2,
-    "WIS": 14,
-    "CHA": 6
-   },
-   "attacks": [
-    {
-     "name": "Talons",
-     "attack_bonus": 5,
-     "dice": "1d1",
-     "bonus": 0,
-     "damage_type": "SLASHING",
-     "reach_ft": 5
-    }
-   ]
-  }
- }
 }

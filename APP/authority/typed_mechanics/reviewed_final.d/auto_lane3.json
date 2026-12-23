@@ -148,7 +148,257 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Return the Living (10d8 Force)",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "max_hp_divisor": 2
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "target",
+       "resource_id": "resource:core.qi",
+       "formula": "double_pb"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "charmed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "frightened"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "poisoned"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "paralyzed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "bleeding"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "prone"
+      },
+      {
+       "type": "damage_reduction",
+       "applies_to": "target",
+       "formula": "double_pb",
+       "once_per_round": true,
+       "duration": "one_minute"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 10,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Return the Living (2 Exhaustion)",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "max_hp_divisor": 2
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "target",
+       "resource_id": "resource:core.qi",
+       "formula": "double_pb"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "charmed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "frightened"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "poisoned"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "paralyzed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "bleeding"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "prone"
+      },
+      {
+       "type": "damage_reduction",
+       "applies_to": "target",
+       "formula": "double_pb",
+       "once_per_round": true,
+       "duration": "one_minute"
+      },
+      {
+       "type": "exhaustion",
+       "applies_to": "self",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "label": "Return the Living (record the other price)",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "max_hp_divisor": 2
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "target",
+       "resource_id": "resource:core.qi",
+       "formula": "double_pb"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "charmed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "frightened"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "poisoned"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "paralyzed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "bleeding"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "prone"
+      },
+      {
+       "type": "damage_reduction",
+       "applies_to": "target",
+       "formula": "double_pb",
+       "once_per_round": true,
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "label": "Call Back the Dead (10d8 Force)",
+     "effects": [
+      {
+       "type": "soul_return",
+       "applies_to": "target",
+       "exhaustion": 2,
+       "max_hp_divisor": 4,
+       "minute_gate": false,
+       "within": "scene"
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "target",
+       "resource_id": "resource:core.qi",
+       "formula": "pb"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 10,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Call Back the Dead (2 Exhaustion)",
+     "effects": [
+      {
+       "type": "soul_return",
+       "applies_to": "target",
+       "exhaustion": 2,
+       "max_hp_divisor": 4,
+       "minute_gate": false,
+       "within": "scene"
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "target",
+       "resource_id": "resource:core.qi",
+       "formula": "pb"
+      },
+      {
+       "type": "exhaustion",
+       "applies_to": "self",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "label": "Call Back the Dead (record the other price)",
+     "effects": [
+      {
+       "type": "soul_return",
+       "applies_to": "target",
+       "exhaustion": 2,
+       "max_hp_divisor": 4,
+       "minute_gate": false,
+       "within": "scene"
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "target",
+       "resource_id": "resource:core.qi",
+       "formula": "pb"
+      }
+     ]
+    }
+   ]
   }
  }
 }

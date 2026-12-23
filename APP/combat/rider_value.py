@@ -523,7 +523,7 @@ def estimate_rider_utility(typed: Any, *, target_kind: str, economy: str = "acti
                     continue
                 who = _recipient(effect, aimed, defaults_to_target=harmful)
                 value = amount if _useful(effect, aimed, harmful=harmful) else 0
-            elif kind == "ready_counterstrike" and effect.get("applies_to") in (None, "self"):
+            elif kind == "prepare_attack":
                 family, value, opportunity = "reaction_setup", 4, True
             if family and value > 0:
                 points = Fraction(min(value, FAMILY_CAPS[family]))

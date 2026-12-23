@@ -116,7 +116,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
         for action_id, name, params in variants:
             actions.append(ActionDefinition(source_definition_id=action_id, display_name=name, owner_id=entity_id,
                                             economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY",
-                                            range_ft=int(attack.get("reach_ft") or 5), parameters=params))
+                                            range_ft=int(attack.get("range_ft") or attack.get("reach_ft") or 5), parameters=params))
     for special in creature.get("specials") or []:
         # An action of the creature's own that is not an attack (the Crane's Painted Passage, combat/ext/painting_forms.py):
         # for a player's menu, the built-in AI does not use it.
@@ -124,7 +124,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
             source_definition_id=f"action:typed.{tag}.{special['id']}", display_name=special["name"], owner_id=entity_id,
             economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind=special.get("target_kind") or "SELF",
             range_ft=special.get("range_ft"),
-            parameters={"typed": {"effects": json.loads(json.dumps(special.get("effects") or [special["effect"]])),
+            parameters={"typed": {**({"area": special["area"]} if special.get("area") else {}), "effects": json.loads(json.dumps(special.get("effects") or [special["effect"]])),
                                   "numbers": {"pb": pb, "cl": cl, "key_mod": names["key"],
                                               **{key: _value(value, names) for key, value in (special.get("numbers") or {}).items()}}, "weapon": None,
                                   "duration": {"kind": "instant"}, "range_ft": special.get("range_ft"), "riders": [], "source": source_id},

@@ -26,7 +26,7 @@ def create_patch(engine: Any, *, owner_id: str, source: str, center: Any,
     profile = {
         "kind": zones.KIND, "name": label, "terrain": [name] if terrain else [],
         "difficult": effect.get("difficult") or terrain.get("difficult"),
-        "obscured": terrain.get("obscured"),
+        "obscured": effect.get("obscured") or terrain.get("obscured"),
         "color": terrain.get("color") or zones.terrain_rules().get("default_color"),
         "follows_owner": False, "shape": "sphere" if radius_ft else "square",
         "size_ft": radius_ft or 5,
@@ -224,3 +224,33 @@ def terrain_triggers(source: str, name: str, terrain: dict[str, Any]) -> list[di
              "who": rule.get("who") or "hostile",
              **({"roster": str(rule["who"]).strip().lower()} if rule.get("who") else {}),
              "effects": copy.deepcopy(effects)}]
+
+
+def veilable(engine: Any, effect: dict[str, Any]) -> list[ZoneState]:
+    """The areas on the field whose terrain a veil_zone effect names."""
+    from . import zones
+
+    return [zone for zone in zones.typed_zones(engine)
+            if set(effect["terrain"]) & set(zone.trigger_profile.get("terrain") or [])]
+
+
+def veil_zone(ctx: Any, effect: dict[str, Any]) -> None:
+    """Stir one named-terrain area into haze: the same cells become obscured until the printed duration ends.
+    ``terrain`` maps each terrain name to the obscurement it gives."""
+    from .needle import ask
+
+    found = {zone.zone_id: zone for zone in veilable(ctx.engine, effect)}
+    if not found:
+        return
+    labels = {key: f"{zone.trigger_profile.get('name')} at {zone.center.x},{zone.center.y}" for key, zone in found.items()}
+    picked = list(found)[:1] if len(found) == 1 else ask(
+        ctx.engine, ctx.intent, "veil_zone", ctx.actor, "veil_zone", list(found), labels=labels,
+        prompt=f"{ctx.action.display_name}: which area?", name=ctx.action.display_name)
+    if not picked:
+        return
+    zone = found[picked[0]]
+    heavy = "heavy" in [effect["terrain"].get(name) for name in zone.trigger_profile.get("terrain") or []]
+    create_patch(ctx.engine, owner_id=ctx.actor.entity_id, source=ctx.source, center=zone.center,
+                 radius_ft=zone.radius_cells * ctx.engine.grid.square_size_ft, cells=zone.affected_cells,
+                 effect={"name": ctx.action.display_name, "obscured": "heavy" if heavy else "light",
+                         "duration": {"kind": effect["duration"]}}, numbers=dict(ctx.numbers))

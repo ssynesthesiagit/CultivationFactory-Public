@@ -3,6 +3,7 @@ so a data change that stops a feature firing or changes its price or number is c
 import pytest
 
 from tests.foundation_fight import *
+from tests.h1_support import use
 
 P = "tianxia.tradition.spirit."
 RES = "resource:core.resonance"
@@ -107,10 +108,16 @@ def test_shielding_pinions_once_each_turn_and_only_three_types():
     less = f.me.proficiency_bonus + 2  # Wisdom +2 on this sheet
     f.foe_hits(20, "PSYCHIC")
     f.foe_hits(20, "PSYCHIC")
-    new_turn(f)
+    f.e.state.current_actor_id = ME
+    ready(f.e)
+    for _ in range(3):  # my turn, then the others': the ward is given again when mine starts
+        use(f.e, "End turn", actor_id=f.e.state.current_actor_id)
     f.foe_hits(20, "NECROTIC")
     f.foe_hits(20, "SLASHING")
     assert taken(f) == [20 - less, 20, 20 - less, 20]
+    f.next_round()  # the others' turns: no second ward until mine starts
+    f.foe_hits(20, "RADIANT")
+    assert taken(f)[-1] == 20
 
 
 @pytest.mark.parametrize("line,kind,flies", [("Kitsune, resist fire", "FIRE", True), ("Kappa, resist cold", "COLD", False)])

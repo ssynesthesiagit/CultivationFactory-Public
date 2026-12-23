@@ -25,7 +25,444 @@
    "text_sha256": "6cea838ae08d72b044cf0f7f97e5c2495de2194cac919d1e89df1a57958a32e2",
    "effects": [],
    "modifier": null,
-   "options": null,
+   "options": [
+    {
+     "pick": "air",
+     "label": "Air Prayer",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "thunder"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away"
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    },
+    {
+     "pick": "lightning",
+     "label": "Lightning Prayer",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "lightning"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn"
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    },
+    {
+     "pick": "metal",
+     "label": "Metal Prayer",
+     "effects": [
+      {
+       "type": "target_cover_ignored",
+       "applies_to": "target",
+       "duration": "this_attack"
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "slashing",
+          "force"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ]
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    },
+    {
+     "pick": "cold",
+     "label": "Cold Prayer",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "cold"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "amount": -10,
+         "duration": "until_start_of_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pick": "earth",
+     "label": "Earth Prayer",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "bludgeoning",
+          "force"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone",
+         "duration": "special"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pick": "fire",
+     "label": "Fire Prayer",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "fire"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pick": "water",
+     "label": "Water Prayer",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "bludgeoning",
+          "cold"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pick": "wood",
+     "label": "Wood Prayer",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "piercing",
+          "poison"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "target": {
     "kind": "any_creature",
     "text": "One creature"
@@ -38,8 +475,8 @@
     "trigger": null
    },
    "range": {
-    "feet": 60,
-    "kind": "feet"
+    "kind": "feet",
+    "feet": 60
    },
    "cost": [
     [
@@ -55,7 +492,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.shugenja.feature.terrain_attunement": {
    "text_sha256": "3b91d1b2d31a93c7f50c2796ded7469a70e5466062f797d456266370c35afab7",

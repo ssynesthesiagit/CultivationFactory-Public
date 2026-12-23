@@ -487,6 +487,9 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
     if cell is None:
         ctx.rider(f"{ctx.action.display_name}: no square was aimed at.")
         return
+    if row.get("sphere"):
+        _sweep(ctx, row, cell)
+        return
     construct = _construct(engine, cell) if row.get("construct") and not row.get("magical_only") else None
     if construct is not None:
         sub = typed_executor.Context(engine, actor, ctx.action, ctx.intent, ctx.typed, [construct], construct, ctx.damage_cache)
@@ -513,7 +516,7 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
     cells = _section(row, cell)
     key = f"suppress_area:{zone.zone_id}"
     ctx.damage_cache[key] = {"zone": zone.zone_id, "cells": None if cells is None else [[c.x, c.y] for c in cells]}
-    apply = {"type": "suppress_area_apply", "key": key}
+    apply = {"type": "suppress_area_apply", "key": key, **({"end": True} if row.get("end") else {})}
     if row.get("check"):
         on_hit_data.aspect_check(ctx, {"name": row["check"].get("name") or "Check", "dc": save_dc(engine, zone),
                                          "on_success": [{**apply, "until": row.get("until")}, *copy.deepcopy(row.get("on_success") or [])],
@@ -523,13 +526,45 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
         typed_executor.run_effects(ctx, [{**apply, "until": row.get("until")}, *copy.deepcopy(row.get("on_success") or [])])
 
 
+def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
+    """Every area within the ability's radius of the aimed square at once. A printed check is rolled once and measured
+    against each area's own DC; ``aspect`` keeps to areas made by that Aspect."""
+    from .on_hit_data import roll_aspect
+
+    engine, actor = ctx.engine, ctx.actor
+    radius = int((ctx.typed.get("area") or {}).get("size_ft") or 0) // engine.grid.square_size_ft
+    found = [zone for zone in zones.typed_zones(engine) if _stored(engine, zone) and zone.active and zone.owner_id != zones.MAP_OWNER
+             and any(max(abs(c.x - cell.x), abs(c.y - cell.y)) <= radius for c in zone.affected_cells)
+             and (not row.get("aspect") or row["aspect"] in _aspect(engine, zone))]
+    if not found:
+        ctx.rider(f"{ctx.action.display_name}: no area there that it can end.")
+        return
+    total = None
+    if row.get("check"):
+        name = row["check"].get("name") or "Check"
+        total = roll_aspect(ctx, name, min(save_dc(engine, zone) for zone in found)).total
+    for zone in found:
+        if total is None or total >= save_dc(engine, zone):
+            zones.remove(engine, zone, "UNWOVEN")
+
+
+def _aspect(engine: Any, zone: Any) -> str:
+    action = engine.action_catalog.get(zone.source_definition_id)
+    return str((((getattr(action, "parameters", None) or {}).get("typed") or {}).get("aspect")) or "").lower()
+
+
 def suppress_area_apply(ctx: Any, row: dict[str, Any]) -> None:
-    """The success half of ``suppress_area``. ``extend``: the success by 5 or more, which holds the same squares longer."""
+    """The success half of ``suppress_area``. ``extend``: the success by 5 or more, which holds the same squares longer.
+    ``end``: the area is ended outright instead of being held quiet."""
     from .gate2_runtime_models import Position
 
     chosen = ctx.damage_cache.get(row.get("key")) or {}
     zone = ctx.engine.state.zones.get(str(chosen.get("zone") or ""))
     if zone is None or not zone.active:
+        return
+    if row.get("end"):
+        zones.remove(ctx.engine, zone, "UNWOVEN")
+        note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} ends {_label(ctx.engine, zone)}.")
         return
     until, wording = _until(ctx.engine, ctx.actor, row.get("until"))
     if row.get("extend"):
@@ -601,3 +636,19 @@ def restore_record(engine: Any, zone: Any, key: str) -> bool:
         return False
     _restore(engine, zone, record)
     return True
+
+
+def centred_on_remains(engine, actor, candidate, action):
+    """An area printed as centred on a corpse or your servant (``area.on_remains``) is aimed only at such a square."""
+    spec = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("area") or {}
+    area = getattr(candidate, "area", None)
+    if not spec.get("on_remains") or area is None or area.center is None:
+        return None
+    from .spatial_areas import actor_positions
+
+    for other in engine.state.actors.values():
+        corpse = other.current_hp <= 0 and other.life_state not in ("DYING", "STABLE")
+        servant = other.active and (other.summon or {}).get("owner") == actor.entity_id and other.summon.get("command_group") == "death"
+        if (corpse or servant) and any((p.x, p.y) == (area.center.x, area.center.y) for p in actor_positions(engine, other)):
+            return None
+    return False

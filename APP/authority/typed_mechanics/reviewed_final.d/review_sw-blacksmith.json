@@ -1367,7 +1367,43 @@
   },
   "tianxia.talent.blood.vital_transfusion": {
    "text_sha256": "e6da57f24cbb3adf15b085442c3cd3788fc88c87b79b04cb6ccf63ab10a35490",
-   "effects": [],
+   "effects": [
+    {
+     "type": "hp_cost",
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       8
+      ],
+      [
+       5,
+       9,
+       2,
+       8
+      ],
+      [
+       10,
+       14,
+       3,
+       8
+      ],
+      [
+       15,
+       20,
+       4,
+       8
+      ]
+     ],
+     "formula": "key_ability_modifier",
+     "restore_times": 2
+    }
+   ],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1375,21 +1411,19 @@
     "trigger": null
    },
    "range": {
-    "feet": 5,
-    "kind": "touch"
+    "kind": "touch",
+    "feet": 5
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "Special"
-     }
-    ]
-   ],
+   "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "target": {
+    "text": "a touched living ally",
+    "kind": "ally"
    }
   },
   "tianxia.talent.blacksmith.craft_workshop_mastery#steady_hammer_breathing": {

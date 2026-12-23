@@ -493,7 +493,26 @@ def lose_hp(engine: Any, actor: Any, amount: int, source: str, *, floor: int = 0
 
 
 def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
-    lose_hp(ctx.engine, ctx.actor, int(eff.get("amount") or 0), f"{ctx.source}.hp_cost")
+    """A fixed ``amount``, or rolled ``dice``/``formula``; ``restore_times`` gives the target that many times what was lost."""
+    from .typed_executor import _effect_dice, _roll, block_healing
+    from .typed_amounts import effect_flat
+
+    amount = int(eff.get("amount") or 0) or _roll(ctx, ctx.dice(_effect_dice(ctx, eff), flat=effect_flat(eff, ctx.numbers),
+                                                                formula=eff.get("formula")), "HP_COST")
+    lost = lose_hp(ctx.engine, ctx.actor, amount, f"{ctx.source}.hp_cost")
+    if lost and eff.get("restore_times"):
+        block_healing(ctx, {"type": "healing", "applies_to": "target", "flat": lost * int(eff["restore_times"])})
+
+
+def dealt_since(engine: Any, actor: Any, target: Any, roll: str, roller: Any) -> int:
+    """The damage the actor dealt the target since this creature's latest roll of this kind."""
+    dealt = 0
+    for event in reversed(engine.events):
+        if event.event_type == roll and event.actor_id == roller.entity_id:
+            return dealt
+        if event.event_type == "DAMAGE_COMMITTED" and target.entity_id in (event.target_ids or ()) and event.actor_id == actor.entity_id:
+            dealt += int(event.payload.get("hp_damage") or 0) + int(event.payload.get("temporary_hp_absorbed") or 0)
+    return 0
 
 
 def regain_half_dealt(ctx: Any, eff: dict[str, Any]) -> None:
@@ -505,12 +524,7 @@ def regain_half_dealt(ctx: Any, eff: dict[str, Any]) -> None:
     target = ctx.target
     if target is None or not ctx.actor.active:
         return
-    events = ctx.engine.events
-    start = next((i for i in range(len(events) - 1, -1, -1) if events[i].event_type == "SAVE_ROLLED" and events[i].actor_id == target.entity_id), None)
-    if start is None:
-        return
-    dealt = sum(int(e.payload.get("hp_damage") or 0) + int(e.payload.get("temporary_hp_absorbed") or 0) for e in events[start:]
-                if e.event_type == "DAMAGE_COMMITTED" and target.entity_id in (e.target_ids or ()) and e.actor_id == ctx.actor.entity_id)
+    dealt = dealt_since(ctx.engine, ctx.actor, target, "SAVE_ROLLED", target)
     if dealt // 2 > 0:
         block_healing(ctx, {"type": "healing", "applies_to": "self", "flat": dealt // 2, "evidence": "you regain HP equal to half the damage dealt"})
 
@@ -1941,6 +1955,15 @@ class Gate2Engine:
             if named and named != 'Effect':
                 return deny(source, 'REQUIRES_CONDITION', f'You must be {named} to use this.')
             return deny(source, 'REQUIRES_CONDITION', 'The required effect or stance is not active on you.')
+        for effect in (action.parameters.get("typed") or {}).get("effects") or []:
+            if isinstance(effect, dict) and effect.get("type") == "veil_zone":
+                from .terrain_patches import veilable
+                if not veilable(self, effect):
+                    return deny(source, 'NO_TERRAIN', 'There is no matching terrain on the field to stir.')
+            if isinstance(effect, dict) and effect.get("type") == "rename_zone":
+                from .on_hit_data import renamable_zones
+                if not renamable_zones(self, actor, effect):
+                    return deny(source, 'NO_AREA', 'You have no active area of yours to change.')
         req_flag = action.parameters.get("requires_turn_flag")
         if req_flag and not actor.turn_flags.get(req_flag):
             return deny(source, 'REQUIRES_TURN_FLAG', 'The required earlier action or trigger has not happened this turn.')
@@ -2429,6 +2452,12 @@ class Gate2Engine:
                         try:
                             with activation(self, actor, action, candidate, intent) as (action, resolved_candidate, canceled):
                                 completed = not canceled
+                                if completed:
+                                    from .prepared_attack import act_begins
+                                    completed = act_begins(self, actor, candidate.kind.value)
+                                    if not completed and actor.active:  # what it would have cost is lost
+                                        self._consume_economy(actor, action)
+                                        self._spend_costs(actor, action.costs, action.source_definition_id)
                                 if completed:
                                     completed = self._resolve_action(actor, action, resolved_candidate, intent) is not False
                                 if completed:
@@ -4404,6 +4433,10 @@ class Gate2Engine:
                 disadvantage=disadvantage or mode=="DISADVANTAGE"
                 receipts.append(source(self, mode, effect='Grappled', owner=actor,
                                        why='attacking a creature other than your grappler'))
+        from .motion import opportunity_disadvantage
+        for row in opportunity_disadvantage(self, actor, target):
+            disadvantage = True
+            receipts.append(source(self, 'DISADVANTAGE', effect=effect_name(self, row["feature_id"]), owner=target, why='an Opportunity Attack against this creature'))
         # Typed conditions: what each one does is data (combat/rules/typed_conditions.json).
         for condition, row in attack_modes.condition_rows(actor, removed, incoming=False, engine=self, masked=masked.get(actor.entity_id, ()), with_sources=True):
             receipts.append(condition_source(self, actor, row, row.get('attacks_have'), 'your attack roll', condition=condition))
@@ -4414,8 +4447,14 @@ class Gate2Engine:
             if ranged is False:
                 advantage=advantage or row.get("melee_attacks_have")=="ADVANTAGE"
                 disadvantage=disadvantage or row.get("melee_attacks_have")=="DISADVANTAGE"
+        from .creature_types import matches as creature_kind
         for condition, row in attack_modes.condition_rows(target, removed, incoming=True, engine=self, masked=masked.get(target.entity_id, ()), with_sources=True):
             receipts.append(condition_source(self, target, row, row.get('attacked_with'), 'attacks against this creature', condition=condition))
+            ward = row.get('attacked_by_kinds')  # "Undead have Disadvantage on attacks against it"
+            if ward and creature_kind(actor, ward['kinds']):
+                receipts.append(condition_source(self, target, row, ward['mode'], 'this creature is warded against the attacker', condition=condition))
+                advantage=advantage or ward['mode']=='ADVANTAGE'
+                disadvantage=disadvantage or ward['mode']=='DISADVANTAGE'
             advantage=advantage or row.get("attacked_with")=="ADVANTAGE"
             disadvantage=disadvantage or row.get("attacked_with")=="DISADVANTAGE"
             visible_mode = row.get('attacked_with_if_attacker_visible')

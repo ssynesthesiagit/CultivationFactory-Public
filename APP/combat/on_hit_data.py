@@ -102,7 +102,8 @@ def resistance_next(ctx: Any, eff: dict[str, Any]) -> None:
     """Grant self Resistance to one next qualifying damage packet, then consume all types.
 
     Iron-Bone uses this reusable self-buff; other typed self-buffs may use the
-    same schema: damage_types plus the ordinary duration/expiry fields. Modifiers
+    same schema: damage_types plus the ordinary duration/expiry fields, and "from": "target" for only what
+    that creature deals. Modifiers
     use damage_resistance_next, grouped by compiled source and source actor.
     typed_reactions weighs them without mutation and consumes the group only
     when a positive matching packet reaches defend, even if Resistance is ignored
@@ -115,7 +116,8 @@ def resistance_next(ctx: Any, eff: dict[str, Any]) -> None:
     if not ctx.typed.get("source") or eff.get("applies_to") != "self":
         return
     for kind in dict.fromkeys(str(k).upper() for k in eff.get("damage_types") or []):
-        ctx.engine._add_modifier(ctx.actor, ctx.source, "damage_resistance_next", "SET", kind, "ALWAYS",
+        ctx.engine._add_modifier(ctx.actor, ctx.source, "damage_resistance_next", "SET", kind,
+                                 ctx.target.entity_id if eff.get("from") == "target" else "ALWAYS",
                                  expires_on=effect_expiry(ctx, eff, ctx.actor))
 
 
@@ -245,25 +247,45 @@ def expired_singleton_hp(engine: Any, actor: Any) -> None:
                     clear_singleton_hp(engine, holder, cid)
 
 
+def _owned_zones_of(engine: Any, actor: Any, mechanic_ids: Any) -> list[Any]:
+    """The actor's areas made by the listed abilities. Match the compiled mechanic source, not the action ID:
+    damage/choice variants are one ability."""
+    ids = set(mechanic_ids or [])
+    found = []
+    for zone in list(engine.state.zones.values()):
+        action = engine.action_catalog.get(zone.source_definition_id) if zone.owner_id == actor.entity_id else None
+        typed = (action.parameters or {}).get("typed") or {} if action else {}
+        if typed.get("source") in ids:
+            found.append(zone)
+    return found
+
+
 def replace_owned_zones(ctx: Any, eff: dict[str, Any]) -> None:
     """End this actor's zones from the listed mechanic IDs before creating a replacement.
 
     Used by Metal's Ten Thousand Blades singleton domain. Other singleton areas
-    can use the same effect with their own ``mechanic_ids``. Match the compiled
-    mechanic source, not the action ID: damage/choice variants are one ability.
-    Removal uses zones.remove so terrain, inside conditions and events stay in
-    sync. No listed IDs, or no matching owned zone, means no change.
+    can use the same effect with their own ``mechanic_ids``. Removal uses
+    zones.remove so terrain, inside conditions and events stay in sync. No
+    listed IDs, or no matching owned zone, means no change.
     """
     from . import zones
 
-    ids = set(eff.get("mechanic_ids") or [])
-    for zone in list(ctx.engine.state.zones.values()):
-        if zone.owner_id != ctx.actor.entity_id:
-            continue
-        action = ctx.engine.action_catalog.get(zone.source_definition_id)
-        typed = (action.parameters or {}).get("typed") or {} if action else {}
-        if typed.get("source") in ids:
-            zones.remove(ctx.engine, zone, "REPLACED")
+    for zone in _owned_zones_of(ctx.engine, ctx.actor, eff.get("mechanic_ids")):
+        zones.remove(ctx.engine, zone, "REPLACED")
+
+
+def renamable_zones(engine: Any, actor: Any, eff: dict[str, Any]) -> list[Any]:
+    return [zone for zone in _owned_zones_of(engine, actor, eff["mechanic_ids"])
+            if zone.trigger_profile.get("name") != eff["name"]]
+
+
+def rename_zone(ctx: Any, eff: dict[str, Any]) -> None:
+    """Turn the actor's standing area from the listed abilities into another printed kind of itself: same squares,
+    same remaining duration and Concentration, new name."""
+    for zone in renamable_zones(ctx.engine, ctx.actor, eff):
+        zone.trigger_profile["name"] = eff["name"]
+        ctx.engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id,
+                                 payload={"zone": zone.model_dump(mode="json")})
 
 
 # ------------------------------------------------------------------------------------------------ the attack's target
@@ -307,14 +329,26 @@ def exposed_bonus(ctx: Any, actor: Any) -> int | None:
 
 
 # ------------------------------------------------------------------------------------------------ aspect_check
+def roll_aspect(ctx: Any, name: str, dc: int) -> Any:
+    """The user's Aspect check (d20 + PB + key modifier), rolled and written to the log; ``total`` decides."""
+    from .roll_checkpoints import floored
+    from .typed_executor import _exhaustion_check_penalty
+
+    engine, actor, numbers = ctx.engine, ctx.actor, ctx.numbers or {}
+    bonus = int(numbers.get("pb") or 0) + int(numbers.get("key_mod") or 0) + sum(int(x) for x in (_exhaustion_check_penalty(ctx, actor),) if isinstance(x, int))
+    roll = engine.roll_check(modifier=bonus, actor_id=actor.entity_id, reason=f"CHECK:{ctx.source}:{name}")
+    engine._record_roll(roll)
+    roll = floored(engine, actor, roll, dc)
+    engine._append_event("CHECK_ROLLED", ctx.source, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
+                         payload={"actor": roll.model_dump(mode="json"), "dc": dc, "success": roll.total >= dc, "skill": name})
+    return roll
+
+
 def aspect_check(ctx: Any, eff: dict[str, Any]) -> None:
     from . import typed_executor
-    from .roll_checkpoints import floored
 
     engine, actor = ctx.engine, ctx.actor
     numbers = ctx.numbers or {}
-    from .typed_executor import _exhaustion_check_penalty
-    bonus = int(numbers.get("pb") or 0) + int(numbers.get("key_mod") or 0) + sum(int(x) for x in (_exhaustion_check_penalty(ctx, actor),) if isinstance(x, int))
     if eff.get("dc_of") == "ac" and ctx.target is not None:
         dc = int(ctx.target.armor_class) + engine._ac_modifier(ctx.target)
     elif eff.get("dc_of") == "save_dc":
@@ -331,14 +365,19 @@ def aspect_check(ctx: Any, eff: dict[str, Any]) -> None:
                       " has no Cultivation Save DC on the table, so the GM makes this check by hand.")
             return
         dc = int(target_dc)
+    elif eff.get("dc_of") == "gm":
+        # A DC from a number the table does not hold (a creature's Challenge Rating): the GM enters it.
+        from .ability_checks import select_gm_dc
+
+        entered = select_gm_dc(ctx, str(eff.get("dc_text") or eff.get("name") or "Check"))
+        if entered is None:
+            ctx.rider(f"{eff.get('dc_text') or eff.get('name') or 'Check'}: the GM makes this check by hand.")
+            return
+        dc = entered
     else:
         dc = int(eff.get("dc") or 10)
-    roll = engine.roll_check(modifier=bonus, actor_id=actor.entity_id, reason=f"CHECK:{ctx.source}:{eff.get('name') or 'Check'}")
-    engine._record_roll(roll)
-    roll = floored(engine, actor, roll, dc)
+    roll = roll_aspect(ctx, str(eff.get("name") or "Check"), dc)
     success = roll.total >= dc
-    engine._append_event("CHECK_ROLLED", ctx.source, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
-                         payload={"actor": roll.model_dump(mode="json"), "dc": dc, "success": success, "skill": eff.get("name")})
     rows = list(eff.get("on_success" if success else "on_failure") or [])
     if success and roll.total - dc >= 5:
         rows += list(eff.get("on_success_by_5") or [])

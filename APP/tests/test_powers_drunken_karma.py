@@ -206,9 +206,10 @@ def test_destruction():
 
 
 def beautiful_warning():
-    f = fight([T + "beauty.courtly_grace_shared_spotlight_beautiful_warning#beautiful_warning"])
+    f = fight(["BEAUTY_BASE_ADORN_THE_MOMENT", T + "beauty.courtly_grace_shared_spotlight_beautiful_warning#beautiful_warning"])
     typed_reactions.on_own_event(f.e, f.me, None, "initiative")
     assert any("beauty_mark" in c.condition_id for c in f.foe.conditions.values()), "one enemy is marked as the fight starts"
+    assert any(c.condition_id in ("condition:typed.check_mode", "condition:typed.next_attack_ac") for c in f.me.conditions.values()), "Adorn is free"
 
 
 BEAUTY = [beautiful_warning]

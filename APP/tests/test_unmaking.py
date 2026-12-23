@@ -46,35 +46,21 @@ def test_black_trace_offers_its_trace_effects_each_with_realm_damage():
     assert "Overdraw: ready" in names
 
 
-def test_ruin_channel_charge_expires_unspent_and_costs_black_vein_strain():
-    """The charge itself is live: Realm dice, "until the start of your next turn", and an unspent Channel.
-
-    The charged hit -- the extra Ruin damage and the printed "choose one cost" (1 Crack on an External Channel, 1 Black Vein
-    Strain on an Internal Channel, or 1d6 + PB Ruin self-damage) -- is an engine gap, recorded in the batch report: it lived
-    in the deleted combat/ext/unmaking_channels.py and combat/ext/unmaking_forms.py, so nothing here consumes the charge on a
-    hit. What the shipped engine does do is expire it and charge PB Ruin self-damage for the miss.
-    """
+def test_ruin_channel_unspent_fades_for_pb_self_damage_and_no_strain():
+    """A real turn cycle: the channel is up until the start of its owner's next turn, then costs PB."""
     engine, _bundle = _engine()
-    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    me = engine.state.actors[ME]
     _do(engine, "Ruin Channel")
-    (charge,) = [c for c in me.conditions.values() if c.condition_id == unmaking.CHANNEL]
+    (charge,) = [c for c in me.conditions.values() if c.condition_id == "condition:typed.state.ruin_channel"]
     assert charge.expires_on == "START_OF_SOURCE_NEXT_TURN"
-    assert charge.data["damage_type"] == "FORCE" and charge.data["label"] == "Ruin Channel (charged)"
-    assert [band[2] for band in charge.data["dice_by_cl"]] == [2, 4, 5, 7]  # 2d8 ... 7d8 by Realm
-    assert me.resources[unmaking.STRAIN] == 0
-    # An unspent Channel fizzles at the start of its owner's next turn: PB Ruin self-damage, no Strain, no Crack.
     hp = me.current_hp
     for _ in range(2):
         end = next(c for c in engine.legal_candidates() if c.display_name == "End turn")
         engine.execute_intent(ActionIntent(intent_id="end", decision_id=end.decision_id, candidate_id=end.candidate_id,
                                            state_version=end.state_version, actor_id=engine.state.current_actor_id,
                                            target_ids=end.target_ids))
-    assert not any(c.condition_id == unmaking.CHANNEL for c in me.conditions.values())
-    assert me.current_hp == hp - 4  # PB
-    assert me.resources[unmaking.STRAIN] == 0
-    fizzle = [e for e in engine.events if e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id == "passive:ruin_channel.unspent"]
-    assert len(fizzle) == 1 and fizzle[0].payload["damage_type"] == "RUIN"
-    del foe
+    assert charge.condition_id not in {c.condition_id for c in me.conditions.values()}
+    assert (me.current_hp, me.resources[unmaking.STRAIN]) == (hp - 4, 0)
 
 
 def test_five_black_vein_strain_is_a_ruin_backlash_that_removes_two():

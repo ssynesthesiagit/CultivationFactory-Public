@@ -1029,7 +1029,80 @@
   "tianxia.talent.unmaking.black_vein_palm_black_vein": {
    "text_sha256": "3e510820ff35dfc52e9db5242c9ecdf5a97d40df0337eb7d2ec5ce0a405d8a01",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "while": "ruin_channel",
+     "of": [
+      "unarmed"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.black_vein_strain",
+       "flat": 1
+      },
+      {
+       "type": "choose_effects",
+       "options": [
+        {
+         "label": "No Hit Point recovery",
+         "effects": [
+          {
+           "type": "healing_reduction",
+           "applies_to": "target",
+           "amount": "none",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Disadvantage on the next Constitution save",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "save",
+            "next": true,
+            "abilities": [
+             "CON"
+            ],
+            "against": []
+           },
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": "Ruin Channel",
@@ -1043,7 +1116,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#devouring_dregs": {
    "text_sha256": "66e948f2cb276a8cca6af8117a2dce12198ad06814ed20c6956860285d425d90",
@@ -1067,7 +1140,46 @@
   "tianxia.talent.unmaking.splintering_trace_trace": {
    "text_sha256": "04ed918daef475ca8d789faaf6591911581a8ca0afe79b50823d388483e9ea29",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "of": [
+      "TAL_UNMAKING_BLACK_TRACE"
+     ],
+     "kinds": [
+      "construct"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 10
+       },
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         1,
+         10
+        ],
+        [
+         11,
+         20,
+         2,
+         10
+        ]
+       ],
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": "Black Trace",
@@ -1080,12 +1192,60 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.unmaking.ruin_needle_channel": {
    "text_sha256": "e881430f79387936db6c8dd26e8a0fdec4bc1589b0e0c35c1cfc9a8e3c677f1b",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "while": "ruin_channel",
+     "of": [
+      "tianxia.mortal.weapon.fei_biao"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "options": [
+        {
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "No CP recovery",
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "no_cp_regain",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Disadvantage maintaining a stance or form",
+         "effects": [
+          {
+           "type": "rider",
+           "text": "Disadvantage maintaining a stance or form until your next turn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": "Ruin Channel",
@@ -1099,12 +1259,37 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.unmaking.crack_the_guard_crack": {
    "text_sha256": "5a64a727a8d903b226dacb28a0ca29bbae975e0c93f5c4bf6b2423bc77a856d8",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "while": "ruin_channel",
+     "of": [
+      "unarmed",
+      "weapon"
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "str_or_con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "crack",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": "Ruin Channel",
@@ -1117,7 +1302,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#dissolve_the_seam": {
    "text_sha256": "3aa9214797517bb79a6b2581289b5a65a1ba7d1154d56fdaa1869dd4630bf6ca",
@@ -1149,7 +1335,117 @@
    "target": {
     "text": "One object, door, lock, wall section, chain, shield, ward plate, armor plate, formation tile, or temporary barrier"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Ordinary (DC 13)",
+     "effects": [
+      {
+       "type": "object_damage",
+       "dice": {
+        "count": 8,
+        "sides": 10
+       },
+       "damage_types": [
+        "ruin"
+       ],
+       "check": {
+        "name": "Unmaking Check",
+        "dc": 13,
+        "on_failure": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.black_vein_strain",
+          "flat": 1
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Reinforced (DC 16)",
+     "effects": [
+      {
+       "type": "object_damage",
+       "dice": {
+        "count": 8,
+        "sides": 10
+       },
+       "damage_types": [
+        "ruin"
+       ],
+       "check": {
+        "name": "Unmaking Check",
+        "dc": 16,
+        "on_failure": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.black_vein_strain",
+          "flat": 1
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Cultivation barrier (DC 19)",
+     "effects": [
+      {
+       "type": "object_damage",
+       "dice": {
+        "count": 8,
+        "sides": 10
+       },
+       "damage_types": [
+        "ruin"
+       ],
+       "check": {
+        "name": "Unmaking Check",
+        "dc": 19,
+        "on_failure": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.black_vein_strain",
+          "flat": 1
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Sect formation (DC 22)",
+     "effects": [
+      {
+       "type": "object_damage",
+       "dice": {
+        "count": 8,
+        "sides": 10
+       },
+       "damage_types": [
+        "ruin"
+       ],
+       "check": {
+        "name": "Unmaking Check",
+        "dc": 22,
+        "on_failure": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.black_vein_strain",
+          "flat": 1
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
   },
   "TAL_FLOWING_RIVER_FLOWING_RESPONSE": {
    "text_sha256": "939b7bbf3f75eb66b2aefeded7dfb836626fefc9821ef761e8a5f35fd11746d3",

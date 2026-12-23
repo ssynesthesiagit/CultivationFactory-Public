@@ -237,6 +237,8 @@ def _bearers(engine: Any, owner: Any, row: dict[str, Any]) -> list[tuple[Any, in
 
 
 def payable(engine: Any, owner: Any, row: dict[str, Any]) -> bool:
+    if row.get("applies_to") == "self":  # the user's own marks ("on a workpiece")
+        return count(engine, owner, owner, str(row["mark"])) >= int(row.get("count") or 1)
     return sum(number for _, number in _bearers(engine, owner, row)) + owner.resources.get(row.get("or_resource"), 0) >= int(row.get("count") or 1)
 
 
@@ -253,11 +255,17 @@ def pay_from_anywhere(ctx: Any, row: dict[str, Any]) -> list[Any]:
 
 
 def needs_enough(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    rows = [r for r in _walk(((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects")) if r.get("type") == "spend_mark"]
-    if any(r.get("within_ft") and not payable(engine, actor, r) for r in rows):
+    """An action whose own effect spends a mark is aimed only at a creature that holds it; of several marks one will do."""
+    effects = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or []
+    rows = [r for r in _walk(effects) if r.get("type") == "spend_mark"]
+    paid_here = [r for r in rows if r.get("within_ft") or r.get("applies_to") == "self"]
+    if any(not payable(engine, actor, r) for r in paid_here):
         return False
-    rows = [r for r in rows if not r.get("within_ft") and int(r.get("count") or 1) > 1]
+    rows = [r for r in rows if r not in paid_here]
     target = engine.state.actors.get(next(iter(getattr(candidate, "target_ids", None) or ()), "")) if rows else None
-    if not rows or target is None:
+    if target is None:
         return None
-    return None if all(count(engine, actor, target, str(r["mark"])) >= int(r["count"]) for r in rows) else False
+    held = lambda r: count(engine, actor, target, str(r["mark"])) >= int(r.get("count") or 1)
+    own = [r for r in rows if r in effects and r.get("applies_to") == "target"]
+    several = [r for r in rows if r.get("all") or int(r.get("count") or 1) > 1]
+    return None if (not own or any(map(held, own))) and all(map(held, several)) else False

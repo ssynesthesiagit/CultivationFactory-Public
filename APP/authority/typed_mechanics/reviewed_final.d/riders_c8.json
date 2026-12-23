@@ -6721,13 +6721,13 @@
        "type": "damage_reduction",
        "applies_to": "target",
        "formula": "pb+key",
-       "once_per_round": true,
        "damage_types": [
         "psychic",
         "radiant",
         "necrotic"
        ],
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "next": true
       }
      ]
     },
@@ -6745,13 +6745,13 @@
          "type": "damage_reduction",
          "applies_to": "target",
          "formula": "pb+key",
-         "once_per_round": true,
          "damage_types": [
           "psychic",
           "radiant",
           "necrotic"
          ],
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "next": true
         }
        ]
       }

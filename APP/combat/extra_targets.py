@@ -68,7 +68,7 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
 
     def eligible(other: Any) -> bool:
         from .effect_eligibility import resists, ability_id
-        if row.get("exclude_self") and other is actor:
+        if row.get("exclude_self") and other is actor or row.get("exclude_first") and other is first:
             return False
         if row.get("bearing_mark") and not any(
                 c.condition_id == mark_condition_id(str(row["bearing_mark"]), actor.entity_id) for c in other.conditions.values()):

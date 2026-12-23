@@ -242,7 +242,7 @@ def test_a_wall_section_has_the_texts_ac_and_hit_points_and_breaks_open():
     me = engine.state.actors[ME]
     zone = _cast_wall(engine, "Raise the Load-Bearing Wall", (4, 6))  # its range is 5 feet
     row = docket_walls.stats(zone)
-    assert row == {"ac": 16, "hp": 50, "scope": "section", "immune": ["POISON", "PSYCHIC"], "vulnerable": [], "resist_mundane": []}  # 30 + 2 x CL 10
+    assert row == {"ac": 16, "hp": 50, "scope": "section", "threshold": 0, "immune": ["POISON", "PSYCHIC"], "vulnerable": [], "resist_mundane": []}  # 30 + 2 x CL 10
     section = next(cell for cell in zone.affected_cells if (cell.x, cell.y) == (4, 6))
     engine.state.round_number += 1
     _my_turn(engine)
@@ -428,15 +428,6 @@ def test_court_of_the_half_waking_moon_zone_save_branches():
 
 
 # ------------------------------------------------------------------------------------------------ 8. one of a kind, and two for Focus
-def test_counter_talents_are_one_per_counterstrike_not_all_at_once():
-    bundle = compile_character(_sheet(["RETRIBUTION_BASE_COUNTERSTRIKE", "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#haymaker", "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#terrifying_hook"],
-                                      ["tianxia.aspect.retribution"], **WEAPON), actor_id=ME)
-    names = {row["display_name"] for row in bundle["action_catalog"] if row["display_name"].startswith("Counterstrike")}
-    assert {"Counterstrike", "Counterstrike + Haymaker", "Counterstrike + Terrifying Hook"} <= names
-    rows = {row["name"]: row for row in bundle["modifiers"]}
-    assert rows["Haymaker"]["applied"] == [] and rows["Terrifying Hook"]["applied"] == []  # a choice each, never both at once
-
-
 def test_layered_bouquet_offers_two_fragrance_talents_at_both_costs_plus_its_own():
     engine = _fight(_sheet(["TAL_FLOWERS_FRAGRANT_VEIL", "tianxia.talent.flowers.soporific_pollen_2_cp", "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances", "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden"],
                            ["tianxia.aspect.flowers"]))

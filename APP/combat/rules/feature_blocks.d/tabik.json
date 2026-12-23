@@ -1,9 +1,5 @@
 {
  "features": {
-  "tianxia.talent.unmaking.black_vein_palm_black_vein": {
-   "block": "unmaking",
-   "kind": "black_vein_palm"
-  },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#devouring_dregs": {
    "block": "unmaking",
    "kind": "devouring_dregs"

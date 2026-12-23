@@ -129,7 +129,87 @@
    "duration": {
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Wind",
+     "effects": [
+      {
+       "type": "rename_zone",
+       "applies_to": "self",
+       "mechanic_ids": [
+        "WEATHER_BASE_GATHER_WEATHER"
+       ],
+       "name": "Wind Weather"
+      }
+     ]
+    },
+    {
+     "label": "Rain",
+     "effects": [
+      {
+       "type": "rename_zone",
+       "applies_to": "self",
+       "mechanic_ids": [
+        "WEATHER_BASE_GATHER_WEATHER"
+       ],
+       "name": "Rain Weather"
+      }
+     ]
+    },
+    {
+     "label": "Cold",
+     "effects": [
+      {
+       "type": "rename_zone",
+       "applies_to": "self",
+       "mechanic_ids": [
+        "WEATHER_BASE_GATHER_WEATHER"
+       ],
+       "name": "Cold Weather"
+      }
+     ]
+    },
+    {
+     "label": "Heat",
+     "effects": [
+      {
+       "type": "rename_zone",
+       "applies_to": "self",
+       "mechanic_ids": [
+        "WEATHER_BASE_GATHER_WEATHER"
+       ],
+       "name": "Heat Weather"
+      }
+     ]
+    },
+    {
+     "label": "Dry",
+     "effects": [
+      {
+       "type": "rename_zone",
+       "applies_to": "self",
+       "mechanic_ids": [
+        "WEATHER_BASE_GATHER_WEATHER"
+       ],
+       "name": "Dry Weather"
+      }
+     ]
+    },
+    {
+     "label": "Thunder",
+     "effects": [
+      {
+       "type": "rename_zone",
+       "applies_to": "self",
+       "mechanic_ids": [
+        "WEATHER_BASE_GATHER_WEATHER"
+       ],
+       "name": "Thunder Weather"
+      }
+     ]
+    }
+   ]
   },
   "WEATHER_BASE_GATHER_WEATHER": {
    "text_sha256": "0e28461d0410034cdc5f6e18fa4ad941f16416bc222e07afc677d24b90c60daa",

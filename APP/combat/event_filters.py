@@ -9,7 +9,10 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   of              only these abilities (mechanic ids; a base ability stands for its options too), or "weapon",
                   "unarmed", "shove", "grapple", "paired_strike" (the other weapon's answer)
   with            a weapon that is any of these: a property it has ("finesse", "light"), a damage type it deals
+                  or its weapon family ("staff")
   aspects         only techniques of these Aspects ("tianxia.aspect.sabers")
+  voice           true: only an ability that needs its user's voice
+  item            true: only the use of a consumable
   scoped          true: only the kinds of technique the owner's Foundation names (its pool row's "scope")
   melee           true: not a ranged attack; false: a ranged one
   opportunity     true: it is an opportunity attack
@@ -28,10 +31,12 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "anyone": true: whoever they hit
   least           at least this much (CP paid, HP regained)
   self, subject   a state each must be in, or several: the name of a condition (prone, dodging), hidden (when it attacked),
-                  unmoved (this turn), bloodied, below_half, wounded (below its maximum HP), pressed_us (it harmed,
+                  unmoved (this turn), shieldless, bloodied, below_half, wounded (below its maximum HP), pressed_us (it harmed,
                   moved or hampered the owner since the start of the owner's previous turn), hurt_team (it damaged the
                   owner or an ally since the owner's last turn ended), beside_ally (an ally of the owner is within 30 feet),
                   marked (it bears a mark the owner placed), "near <area>" (in or beside an area of the owner of this name)
+  actor           a state (as for self, subject) whoever did it must be in
+  prepared        the owner holds a prepared attack of this name that waits for one of ``for`` (prepared_attack.py)
   kinds           creature kinds of the subject
   while           only while the owner is in this named state (a "state" effect started it)
   pool_below      {"resource_id": ..., "than": 1 or "pb" or "double_pb"}: the owner holds less than this of that resource
@@ -168,6 +173,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return not walked_ft(engine, who)
     if state == "wounded":
         return who.current_hp < who.maximum_hp
+    if state == "shieldless":
+        from .armour import wielding_a_shield
+
+        return not wielding_a_shield(engine, who)
     if state == "unwounded":
         return who.current_hp >= who.maximum_hp
     if state == "marked":
@@ -215,6 +224,11 @@ def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
     if line.get("pool_below"):
         than, pb = line["pool_below"]["than"], line["numbers"]["pb"]
         if owner.resources.get(line["pool_below"]["resource_id"], 0) >= {"pb": pb, "double_pb": 2 * pb}.get(than, than):
+            return False
+    if line.get("prepared"):
+        from .prepared_attack import waits
+
+        if not waits(owner, line):
             return False
     return not (line.get("while") and not _holds_state(engine, owner, line["while"])
                 or line.get("own_turn") and engine.state.current_actor_id != owner.entity_id
@@ -269,14 +283,22 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         if line.get(limit) and engine._distance_actor_to_actor(owner, who) > line[limit]:
             return False
     if any(line.get(limit) for limit in ("weapon", "scoped", "of", "aspects", "with")):
+        from .factory_compiler import in_group
         from .typed_reactions import _source_attack_kinds, _typed
 
-        typed = _typed(engine, event.get("source_id"))
+        typed = _typed(engine, event.get("via") or event.get("source_id"))  # via: the action that delivered a named rider
         attack = WEAPON_ATTACKS & _source_attack_kinds(typed)
         if line.get("weapon") and not attack or line.get("aspects") and typed.get("aspect") not in line["aspects"] \
-                or line.get("with") and not weapon_words(typed) & set(line["with"]) \
-                or line.get("of") and not _names(typed) & set(line["of"]) \
+                or line.get("with") and not (weapon_words(typed) & set(line["with"]) or any(in_group(typed, word) for word in line["with"])) \
+                or line.get("of") and not (_names(typed) | {str(event.get("source_id")).removeprefix("passive:")}) & set(line["of"]) \
                 or line.get("scoped") and not in_scope(engine, owner, typed):
+            return False
+    if line.get("item") and ".treasure.consumable." not in str(event.get("source_id")):
+        return False
+    if line.get("voice"):
+        from .speech import record_needs_voice
+
+        if not record_needs_voice(event.get("source_id")):
             return False
     if line.get("critical"):
         roll = _attack(engine, actor)[:1]
@@ -315,6 +337,8 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     if line.get("abilities") and str(event.get("ability") or "").upper()[:3] not in line["abilities"]:
         return False
     if line.get("subject") and not _in_state(engine, owner, subject, line["subject"]):
+        return False
+    if line.get("actor") and not _in_state(engine, owner, actor, line["actor"]):
         return False
     if line.get("kinds"):
         from .creature_types import matches

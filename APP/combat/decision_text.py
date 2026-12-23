@@ -404,6 +404,8 @@ _MOMENTS: dict[str, tuple] = {
     "OWN_SAVE_SUCCEEDED": ("who", "passed a saving throw"),
     "OWN_D20_FAIL": ("who", "failed a d20 roll"),
     # another creature acting. The acting creature is the subject, so name the ability it used.
+    "CREATURE_ACTS": ("actor", "is about to act"),
+    "LEAVES_SPACE": ("actor", "is about to leave its space"),
     "CREATURE_ACTED": ("actor", "used {action}", "an ability"),
     "CREATURE_ATTACK_MISSED": ("actor", "missed with {action}", "an attack"),
     "CREATURE_TURN_START": ("actor", "started its turn"),

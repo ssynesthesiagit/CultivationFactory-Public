@@ -757,7 +757,20 @@
     "text": "A visible creature."
    },
    "text_sha256": "e51598a3fcb8ac7053c8cb05d517aee7c43dca3af59813c20bad21957f28a347",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "INK_BASE_INK_LASH"
+     ],
+     "effects": [
+      {
+       "type": "origin_choice",
+       "summon": "ink_doppelganger"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#scripture_wall": {
    "effects": [

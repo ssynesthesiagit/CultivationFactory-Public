@@ -55,7 +55,7 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
                        for c in actor.conditions.values()):
         return reject('CHARMED', 'You cannot use this harmful action against the creature charming you.')
     needs = action.parameters.get('target_requires_condition')
-    if needs and not engine._has_condition(target, needs):
+    if needs and not any(engine._has_condition(target, one) for one in ([needs] if isinstance(needs, str) else needs)):
         return reject('TARGET_CONDITION', 'The target does not have the effect required by this action.')
     if action.parameters.get('needs_hold'):
         from .hold_position import hold_on

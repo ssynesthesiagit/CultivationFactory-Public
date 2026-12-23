@@ -209,6 +209,59 @@ def destroy(engine: Any, owner: Any, *, source: str, key: str = "",
     return True
 
 
+CRACK = "condition:typed.crack."
+
+
+def crack(engine: Any, holder: Any, *, source: str, other: Any = None, shield_first: bool = False) -> None:
+    """One Crack on the weapon ``holder`` last attacked with, or with ``shield_first`` on the Shield it wields. It breaks at 3, a refined one at 2 + its refinement; artifacts take none. A "would_crack" line may stop it
+    ("prevent_crack"); a "cracked" line hears of one that landed (actor: the holder, subject: ``other``)."""
+    from . import carry, typed_reactions
+    from .armour import shield_item_key, wielding_a_shield
+
+    key = shield_item_key(engine, holder) if shield_first and wielding_a_shield(engine, holder) else None
+    weapon = ""
+    if key is None:
+        weapon = next((str(event.source_definition_id) for event in reversed(engine.events)
+                       if event.event_type == "ATTACK_ROLLED" and event.actor_id == holder.entity_id), "").split("#")[0]
+    action = engine.action_catalog.get(weapon)
+    profile = ((action.parameters or {}).get("typed") or {}).get("weapon") if action is not None else None
+    if key is None and (not profile or ".natural." in weapon or ".unarmed." in weapon or is_destroyed(holder, weapon=weapon)):
+        return  # no weapon of its own to crack
+    item = carry.item_of(carry.carried_identity(engine, holder.entity_id), key=key or "", weapon_action=weapon) or {}
+    if item.get("artifact"):
+        return
+    event = {"actor": holder, "subject": other or holder, "source_id": weapon or None}
+    holder.turn_flags.pop("crack_prevented", None)
+    typed_reactions.on_event(engine, {"kind": "would_crack", **event})
+    if holder.turn_flags.pop("crack_prevented", False):
+        return
+    condition_id = CRACK + (key or weapon).replace("action:typed.", "")
+    old = next((c for c in holder.conditions.values() if c.condition_id == condition_id), None)
+    count = 1 + (int(old.data["count"]) if old else 0)
+    limit = 2 + max(1, int((profile or {}).get("refinement") or 0))
+    name = str(item.get("name") or (action.display_name if action is not None else "Weapon")).removesuffix(" attack")
+    if old:
+        engine._remove_condition(holder, condition_id, old.source_definition_id)
+    if count >= limit:
+        destroy(engine, holder, source=source, key=key or "", weapon=weapon, why="cracked apart")
+    else:
+        engine._apply_condition(holder, condition_id, source, holder.entity_id, expires_on="UNTIL_REMOVED",
+                                data={"label": f"{name}: Crack {count} of {limit}", "count": count}, unavoidable=True)
+    typed_reactions.on_event(engine, {"kind": "cracked", **event})
+
+
+def mend_crack(engine: Any, holder: Any, *, source: str) -> bool:
+    """Clear one Crack from one of holder's weapons; False when none is cracked."""
+    old = next((c for c in holder.conditions.values() if c.condition_id.startswith(CRACK)), None)
+    if old is None:
+        return False
+    engine._remove_condition(holder, old.condition_id, old.source_definition_id)
+    if old.data["count"] > 1:
+        engine._apply_condition(holder, old.condition_id, source, holder.entity_id, expires_on="UNTIL_REMOVED", unavoidable=True,
+                                data={"label": old.data["label"].replace(f"Crack {old.data['count']} ", f"Crack {old.data['count'] - 1} "), "count": old.data["count"] - 1})
+    return True
+
+
 def object_record(obj: Any, engine: Any) -> Any:
     """The native object upsert reads retirement before recording any projection.
 

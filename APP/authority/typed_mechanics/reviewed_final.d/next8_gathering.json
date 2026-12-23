@@ -28,7 +28,76 @@
   },
   "HARVESTING_GATHERING_BASE_READ_THE_SIGN": {
    "text_sha256": "d5a93f808787e3b2d5412c935dcc50c7addc32f344032d1b5b8ef3de2d9d6a62",
-   "effects": [],
+   "effects": [
+    {
+     "type": "if_creature_kind",
+     "applies_to": "target",
+     "kinds": [
+      "beast",
+      "plant",
+      "monstrosity",
+      "dragon",
+      "elemental",
+      "ooze"
+     ],
+     "effects": [
+      {
+       "type": "aspect_check",
+       "harmful": true,
+       "name": "Gathering Check",
+       "dc_of": "gm",
+       "dc_text": "Read the Sign (DC 10 + half its Challenge Rating)",
+       "on_success": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "deferred": true,
+         "duration": "until_end_of_next_turn",
+         "dice": {
+          "count": 1,
+          "sides": 6
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           6
+          ],
+          [
+           5,
+           9,
+           2,
+           6
+          ],
+          [
+           10,
+           14,
+           3,
+           6
+          ],
+          [
+           15,
+           20,
+           4,
+           6
+          ]
+         ],
+         "evidence": "until the end of your next turn, your attacks against it deal +1d6 bonus damage (+2d6 CL 5, +3d6 CL 10, +4d6 CL 15)",
+         "on_hit_bonus": {
+          "trigger": "hit",
+          "limit": null,
+          "bound": true,
+          "named": false,
+          "clause": "",
+          "attach_to_attack": true
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -45,13 +114,171 @@
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "until_end_of_next_turn"
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "HARVESTING_GATHERING_BASE_READ_THE_SIGN"
+     ],
+     "from_cl": 5,
+     "set": {
+      "options": [
+       {
+        "label": "Find the weak point",
+        "effects": [
+         {
+          "type": "if_creature_kind",
+          "applies_to": "target",
+          "kinds": [
+           "beast",
+           "plant",
+           "monstrosity",
+           "dragon",
+           "elemental",
+           "ooze"
+          ],
+          "effects": [
+           {
+            "type": "aspect_check",
+            "harmful": true,
+            "name": "Gathering Check",
+            "dc_of": "gm",
+            "dc_text": "Read the Sign (DC 10 + half its Challenge Rating)",
+            "on_success": [
+             {
+              "type": "extra_damage",
+              "applies_to": "target",
+              "deferred": true,
+              "duration": "until_end_of_next_turn",
+              "dice": {
+               "count": 1,
+               "sides": 6
+              },
+              "dice_by_cl": [
+               [
+                1,
+                4,
+                1,
+                6
+               ],
+               [
+                5,
+                9,
+                2,
+                6
+               ],
+               [
+                10,
+                14,
+                3,
+                6
+               ],
+               [
+                15,
+                20,
+                4,
+                6
+               ]
+              ],
+              "evidence": "until the end of your next turn, your attacks against it deal +1d6 bonus damage (+2d6 CL 5, +3d6 CL 10, +4d6 CL 15)",
+              "on_hit_bonus": {
+               "trigger": "hit",
+               "limit": null,
+               "bound": true,
+               "named": false,
+               "clause": "",
+               "attach_to_attack": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Find the weak point as a Bonus Action",
+        "economy": "bonus_action",
+        "effects": [
+         {
+          "type": "if_creature_kind",
+          "applies_to": "target",
+          "kinds": [
+           "beast",
+           "plant",
+           "monstrosity",
+           "dragon",
+           "elemental",
+           "ooze"
+          ],
+          "effects": [
+           {
+            "type": "aspect_check",
+            "harmful": true,
+            "name": "Gathering Check",
+            "dc_of": "gm",
+            "dc_text": "Read the Sign (DC 10 + half its Challenge Rating)",
+            "on_success": [
+             {
+              "type": "extra_damage",
+              "applies_to": "target",
+              "deferred": true,
+              "duration": "until_end_of_next_turn",
+              "dice": {
+               "count": 1,
+               "sides": 6
+              },
+              "dice_by_cl": [
+               [
+                1,
+                4,
+                1,
+                6
+               ],
+               [
+                5,
+                9,
+                2,
+                6
+               ],
+               [
+                10,
+                14,
+                3,
+                6
+               ],
+               [
+                15,
+                20,
+                4,
+                6
+               ]
+              ],
+              "evidence": "until the end of your next turn, your attacks against it deal +1d6 bonus damage (+2d6 CL 5, +3d6 CL 10, +4d6 CL 15)",
+              "on_hit_bonus": {
+               "trigger": "hit",
+               "limit": null,
+               "bound": true,
+               "named": false,
+               "clause": "",
+               "attach_to_attack": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "HARVESTING_GATHERING_BASE_SEAL_THE_ESSENCE": {
    "text_sha256": "20eee1edfee8d1d3d8c9380590ac65a0ddff878ae61c19b6e44977b8ecc21de4",

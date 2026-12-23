@@ -18,36 +18,9 @@
        ],
        "formula": "key_ability_modifier",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:35",
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         8
-        ],
-        [
-         5,
-         10,
-         2,
-         8
-        ],
-        [
-         11,
-         16,
-         3,
-         8
-        ],
-        [
-         17,
-         20,
-         4,
-         8
-        ]
-       ],
        "dice": {
         "count": 1,
-        "sides": 8
+        "sides": 6
        }
       },
       {
@@ -56,12 +29,10 @@
        "mark": "Thread Line",
        "duration": {
         "kind": "until_end_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
+       }
       }
      ],
      "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32",
      "origin": "structure"
     }
    ],
@@ -83,36 +54,9 @@
          ],
          "formula": "key_ability_modifier",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:35",
-         "dice_by_cl": [
-          [
-           1,
-           4,
-           1,
-           8
-          ],
-          [
-           5,
-           10,
-           2,
-           8
-          ],
-          [
-           11,
-           16,
-           3,
-           8
-          ],
-          [
-           17,
-           20,
-           4,
-           8
-          ]
-         ],
          "dice": {
           "count": 1,
-          "sides": 8
+          "sides": 6
          }
         },
         {
@@ -121,20 +65,17 @@
          "mark": "Thread Line",
          "duration": {
           "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
+         }
         },
         {
          "type": "forced_movement",
          "applies_to": "target",
          "distance_ft": 5,
          "direction": "toward",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
+         "duration": "instant"
         }
        ],
        "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32",
        "origin": "structure"
       }
      ]
@@ -156,7 +97,48 @@
          ],
          "formula": "key_ability_modifier",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:35",
+         "dice": {
+          "count": 1,
+          "sides": 6
+         }
+        },
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Thread Line",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -5,
+         "duration": "until_start_of_next_turn"
+        }
+       ],
+       "on_miss": [],
+       "origin": "structure"
+      }
+     ]
+    },
+    {
+     "label": "Pull (Qi Thread)",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "bludgeoning"
+         ],
+         "formula": "key_ability_modifier",
+         "duration": "instant",
          "dice_by_cl": [
           [
            1,
@@ -194,22 +176,112 @@
          "mark": "Thread Line",
          "duration": {
           "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
+         }
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "toward",
+         "duration": "instant"
+        }
+       ],
+       "on_miss": [],
+       "origin": "structure"
+      }
+     ],
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     }
+    },
+    {
+     "label": "Snare (Qi Thread)",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "bludgeoning"
+         ],
+         "formula": "key_ability_modifier",
+         "duration": "instant",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         }
+        },
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Thread Line",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
         },
         {
          "type": "speed",
          "applies_to": "target",
          "flat": -5,
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32"
+         "duration": "until_start_of_next_turn"
         }
        ],
        "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:32",
        "origin": "structure"
       }
-     ]
+     ],
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     }
     }
    ],
    "activation": {
@@ -224,14 +296,7 @@
     "text": "Mundane 20 feet, Qi Thread 30 feet."
    },
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "None with mundane thread stock; 1 CP for Qi Thread"
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -2037,7 +2102,35 @@
   },
   "tianxia.talent.metal.ring_the_flaw_action_30_ft_0_cp": {
    "text_sha256": "8e0c6a2edb12ab84b0a60f366c5eb98f86bd95765e680b520513058b7ace52b2",
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "disadvantage_if_kind": "construct",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "damage_types": [
+        "thunder"
+       ]
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": -2,
+       "duration": "until_start_of_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
    "options": [],
    "modifier": null,
    "activation": {
@@ -2060,7 +2153,8 @@
    },
    "target": {
     "text": "An enemy's armor, weapon, or construct shell"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

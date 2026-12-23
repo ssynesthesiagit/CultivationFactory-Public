@@ -524,7 +524,17 @@
    "text_sha256": "7d304a808de98400f5989828f424d29ae815fb8c1930a57af0d5764a796261c9"
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions#borrowed_body_performance": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "help_advantage",
+     "harmful": true
+    }
+   ],
    "options": null,
    "activation": {
     "economy": "action",
@@ -532,7 +542,10 @@
     "requirement": null,
     "source": "model_v2"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -541,9 +554,11 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "text": "a foe beside your vessel"
+   },
    "text_sha256": "ee971881b03e40834b522f6590ce1757cdc1a3c85be9492059e5bf14752959e7",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions#enemy_string_hook": {
    "effects": [

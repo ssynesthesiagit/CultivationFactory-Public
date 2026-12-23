@@ -649,6 +649,18 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL10 — Patron Spirit’s Favor\nTrigger: You activate a Qi-powered technique carrying your Patron tag.\nCost: 2 additional Qi\nLimit: Once per turn\nChoose one Favor:\n- Empower: Add 3d8 to one damage or healing roll.\n- Overwhelm: Subtract 1d4 from the first saving throw made against the technique.\n- Widen: Increase a radius or cone by 10 feet, a line by 20 feet, or a cube’s side by 10 feet.\n- Drive: Increase one push, pull, lift, or forced movement by 10 feet.\n- Shelter: One willing creature affected by or within 10 feet of the origin gains Temporary Hit Points equal to twice your Proficiency Bonus.\nFavor applies once per activation."
     }
   ],
+  "Field Pill": [
+    {
+      "source": "tianxia.subpath.qi.alchemical_cultivator.feature.quick_brew",
+      "name": "Quick Brew",
+      "text": "CL6 — Quick Brew\nLearn one additional Common Field Pill Recipe.\nQuick Brew Field Pill\nAction\nCost: 2 Qi\nCreate one Field Pill using a known Common Recipe.\nThe pill:\n- Requires your alchemical implement.\n- Expires after 1 hour.\n- Does not count against the batch prepared through Pill Master.\n- Has no resale value.\n- Cannot be used as an ingredient to create another item.\nYou may hold a number of Quick Brew pills equal to your Proficiency Bonus.\nCreating another beyond this limit destroys the oldest Quick Brew pill.\nRemote Administration\nWhen your alchemical implement is a bound Domain Armament, you may administer a Field Pill to a willing, Unconscious, or Incapacitated creature within 5 feet of the implement.\nThe creature must be a legal target and have a body capable of receiving the pill."
+    },
+    {
+      "source": "tianxia.subpath.qi.alchemical_cultivator.feature.pill_master",
+      "name": "Pill Master",
+      "text": "CL3 — Pill Master\nGain proficiency with:\n- Alchemist’s supplies.\n- Herbalism tools.\n- A cultivation cauldron or equivalent pill-forging implement.\nIf already proficient with one of these, gain a +2 bonus to checks using it instead.\nUse your Qi Cultivation key ability for checks made with these tools when refining cultivation pills or diagnosing supernatural contamination.\nCommon Field Pill Recipes\nLearn three Common Field Pill Recipes.\nYou learn one additional recipe at CL6 and all recipes at CL14.\nPrepare Field Pills\nAt the end of a long rest or Full Cultivation Session, prepare a number of Field Pills equal to your Proficiency Bonus.\nEach prepared pill uses one known Common Recipe.\nField Pills:\n- Require ordinary herbs and alchemical material.\n- Have no resale value.\n- Cannot be stockpiled beyond your Proficiency Bonus.\n- Expire when you prepare a new batch.\n- Are visibly temporary to Qi Sensing.\nAdminister Pill\nBonus Action\nRange: Touch\nAdminister one prepared Field Pill to:\n- Yourself.\n- A willing creature.\n- An Unconscious creature.\n- An Incapacitated creature.\nA creature able and willing to use its own hands may consume a carried Field Pill as a Bonus Action."
+    }
+  ],
   "Final Riddle": [
     {
       "source": "tianxia.subpath.qi.puzzle_cultivator.feature.palace_of_the_final_riddle",

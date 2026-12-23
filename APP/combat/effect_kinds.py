@@ -27,7 +27,7 @@ from . import (
     equipment_properties as ammunition, extra_targets, flight, gate2_engine, gate4_engine, granted_movement, information_results, life_state,
     light_sources, motion, mounts, movement_costs, movement_history, movement_steps, native_reactions,
     object_interaction, object_placement, objects, observer_information, on_hit_data, paid_relocation,
-    path_numbers, penalty_instances, posture, prepared_actions, recipient_choices as rider_outcomes, recipients,
+    path_numbers, penalty_instances, posture, prepared_actions, prepared_attack, recipient_choices as rider_outcomes, recipients,
     recovery_admission, relation_link, relations, resource_costs, roll_checkpoints, roll_modifiers, save_adjustments,
     save_context, senses, source_authority, spatial_areas, speech, stealth, targeting, technique_interception,
     technique_interception as pending_technique, terrain_materials, terrain_patches, treasure_equipment,
@@ -658,7 +658,8 @@ def escape_option_attempt(ctx: Any, row: dict[str, Any]) -> None:
     held = ctx.target if helping else ctx.actor
     if held is None:
         return
-    choices = [(k, c) for k, c in options(held) if live(held, c) and (not helping or (c.data or {}).get("help"))]
+    choices = [(k, c) for k, c in options(held) if live(held, c) and (
+        c.data.get("help") if helping else bool(c.data.get("bonus")) == (ctx.action.economy == "BONUS_ACTION"))]
     if not choices:
         return
     if len(choices) > 1:
@@ -796,10 +797,11 @@ def rolled_burn(ctx: Any, eff: dict[str, Any]) -> None:
 def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
     """The user changes places with its target, or with its own nearest creature of the "summon" group."""
     from .summons import nearest
-    from .typed_executor import teleport_subject
+    from .typed_executor import _default_subject, teleport_subject
 
     me = ctx.actor
-    other = nearest(ctx.engine, me, eff["summon"], me, eff.get("within_ft")) if eff.get("summon") else next(iter(ctx.targets_for(eff)), None)
+    other = nearest(ctx.engine, me, eff["summon"], me, eff.get("within_ft")) if eff.get("summon") \
+        else next((who for who in _default_subject(ctx, eff, harmful=False) if who is not me), None)
     if other is None:
         return
     there, here = other.position, me.position
@@ -970,6 +972,14 @@ def skill_check(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
+    "prepare_attack": prepared_attack.prepare,
+    "prepared_riders": prepared_attack.run_held,
+    "regain_reaction": prepared_attack.regain_reaction,
+    "with_reaction": prepared_attack.with_reaction,
+    "fail_act": prepared_attack.fail_act,
+    "if_acting": prepared_attack.if_acting,
+    "charge": prepared_attack.charge,
+    "launch": prepared_attack.launch,
     "ability_lockout": action_availability.ability_lockout,
     "affliction": condition_text.run_affliction,
     "after_technique": defer,
@@ -1123,6 +1133,8 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "resistance_next": on_hit_data.resistance_next,
     "singleton_benefit": on_hit_data.singleton_benefit,
     "replace_owned_zones": on_hit_data.replace_owned_zones,
+    "veil_zone": terrain_patches.veil_zone,
+    "rename_zone": on_hit_data.rename_zone,
     "expose": on_hit_data.expose,
     "aspect_check": on_hit_data.aspect_check,
     "rolled_condition_rounds": typed_executor.apply,

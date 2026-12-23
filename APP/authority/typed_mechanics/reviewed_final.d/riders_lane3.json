@@ -2166,16 +2166,7 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "effects": [
-    {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "range": {
     "kind": "feet",
     "feet": 30
@@ -2198,10 +2189,77 @@
     "text": "Until the end of the target's next turn"
    },
    "target": {
-    "text": "One Charmed or marked creature"
+    "text": "One Charmed or marked creature",
+    "requires_condition": "charmed",
+    "requires_mark": "Beauty Mark"
    },
    "text_sha256": "d6f40cfc112934b41d15a11c8e4120849d6f1edff18b90c3dbe20907960edbe0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Stop or Wait",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_success": [],
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "commanded",
+         "applies_to": "target",
+         "duration": "end_of_holder_next_turn"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Kneel",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_success": [],
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target",
+         "duration": "end_of_holder_next_turn"
+        },
+        {
+         "type": "condition",
+         "condition": "commanded",
+         "applies_to": "target",
+         "duration": "end_of_holder_next_turn"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Drop",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_success": [],
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "disarmed",
+         "applies_to": "target",
+         "duration": "end_of_holder_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#world_adorning_gesture": {
    "activation": {

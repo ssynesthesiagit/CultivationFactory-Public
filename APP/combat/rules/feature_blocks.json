@@ -617,10 +617,6 @@
    "block": "unmaking",
    "kind": "execution"
   },
-  "tianxia.talent.unmaking.core_unraveling_execution#crack_the_name_of_the_tool": {
-   "block": "unmaking",
-   "kind": "crack_the_name"
-  },
   "tianxia.subpath.body.shinobi.feature.silent_step": {
    "block": "motion",
    "rules": [

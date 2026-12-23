@@ -149,7 +149,9 @@
    "area": {
     "shape": "sphere",
     "size_ft": 15,
-    "centered_on_self": false
+    "centered_on_self": false,
+    "recipients": "all",
+    "on_remains": true
    },
    "duration": {
     "kind": "instant",
@@ -158,9 +160,130 @@
    },
    "target": null,
    "effects": [],
-   "options": null,
+   "options": [
+    {
+     "label": "Necrotic",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 6
+         },
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           6,
+           6
+          ],
+          [
+           10,
+           14,
+           8,
+           6
+          ],
+          [
+           15,
+           20,
+           10,
+           6
+          ]
+         ],
+         "damage_types": [
+          "necrotic"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ]
+      }
+     ],
+     "area": {
+      "shape": "sphere",
+      "size_ft": 15,
+      "centered_on_self": false,
+      "recipients": "all",
+      "on_remains": true
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     }
+    },
+    {
+     "label": "Piercing",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 6
+         },
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           6,
+           6
+          ],
+          [
+           10,
+           14,
+           8,
+           6
+          ],
+          [
+           15,
+           20,
+           10,
+           6
+          ]
+         ],
+         "damage_types": [
+          "piercing"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ]
+      }
+     ],
+     "area": {
+      "shape": "sphere",
+      "size_ft": 15,
+      "centered_on_self": false,
+      "recipients": "all",
+      "on_remains": true
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     }
+    }
+   ],
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.death.court_of_the_ninth_grave_death_domain": {
    "text_sha256": "dde03bdcab1fa72c4ec7e92d1995d1c4ffe9272c38b33c3f664b74febbaab5ae",
@@ -958,8 +1081,7 @@
    ],
    "use_limit": null,
    "range": {
-    "kind": "feet",
-    "feet": 60
+    "kind": "self"
    },
    "area": null,
    "duration": {
@@ -968,23 +1090,21 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "name": "throne_of_borrowed_bones",
+     "applies_to": "self",
+     "lends_origin": {
+      "type": "origin_choice",
+      "summon": "death",
+      "aspect": "tianxia.aspect.death"
+     }
+    }
+   ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Withering Hand",
-     "Death talent with range other than Self"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   }
+   "modifier": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.death.withering_field_corpse_explosion#withering_field": {
    "text_sha256": "e179752ee97b642ec21f9c79c7682fc2b20a441ef0b0fd358ae93cf0b2f6d291",

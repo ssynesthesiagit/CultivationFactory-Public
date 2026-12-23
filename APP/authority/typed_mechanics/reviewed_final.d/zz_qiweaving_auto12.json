@@ -25,20 +25,41 @@
    "use_limit": null,
    "range": null,
    "area": null,
-   "target": null,
+   "target": {
+    "kind": "any_creature",
+    "requires_mark": "qi_bond",
+    "text": "an unwilling bonded foe"
+   },
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Throttled Current",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_next_turn"
+       }
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "31a870fdd3d2c29fb51202bd9f8921cd0382871ab15079aace721d5f19a5d2cb",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.qiweaving.core_unweaving_control#circuit_lock": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -154,7 +175,11 @@
    "use_limit": "text:once per long rest per creature",
    "range": null,
    "area": null,
-   "target": null,
+   "target": {
+    "kind": "any_creature",
+    "requires_mark": "qi_bond",
+    "text": "a willing bonded ally"
+   },
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -168,7 +193,46 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "79ce120b7c670b4e61c1945add64f16c2a32cbc1317d538d61fac3162ff7e179",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Give CP",
+     "effects": [
+      {
+       "type": "spend_pool_scaled",
+       "resource_id": "cp",
+       "maximum_formula": "pb",
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "ally",
+         "resource_id": "cp",
+         "formula": "pool_spent"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Take CP",
+     "effects": [
+      {
+       "type": "spend_pool_scaled",
+       "resource_id": "cp",
+       "maximum_formula": "pb",
+       "from": "target",
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "cp",
+         "formula": "pool_spent"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.qiweaving.vicious_unweave_1_cp_on_successful_unweave_counter_1_turn": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

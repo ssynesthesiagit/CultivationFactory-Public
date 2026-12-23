@@ -989,20 +989,34 @@
      }
     ]
    ],
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area"
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": null
    },
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "hours",
+    "amount": 8,
+    "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 10,
+    "placed": true
+   }
   },
   "tianxia.subpath.qi.formation_breaking_halberd_cultivator.feature.behead_the_standard": {
    "text_sha256": "85519a72befe3402f4d0ee4c5928c036dffe0cedfd1c48dbba6f0823406e0a1b",
@@ -3055,7 +3069,232 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Warrior of a Fallen Age",
+     "pick": "warrior",
+     "effects": [
+      {
+       "type": "stance",
+       "name": "Warrior of a Fallen Age",
+       "group": "former_life_mantle",
+       "hit_riders": [
+        {
+         "attack_kinds": [
+          "weapon"
+         ],
+         "once_per_turn": true,
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb"
+          }
+         ]
+        }
+       ],
+       "until": "changed"
+      }
+     ],
+     "riders": [
+      "Gain proficiency with one weapon group chosen when this Mantle becomes active. Once per turn, one weapon attack or weapon-delivered cultivation technique deals additional damage equal to your Proficiency Bonus. Arrival: Draw, stow, or call one weapon or Domain Armament without using an action."
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "text": "Self"
+     }
+    },
+    {
+     "label": "Wandering Sword-Saint",
+     "pick": "saint",
+     "effects": [
+      {
+       "type": "stance",
+       "name": "Wandering Sword-Saint",
+       "group": "former_life_mantle",
+       "hit_riders": [
+        {
+         "attack_kinds": [
+          "weapon"
+         ],
+         "once_per_turn": true,
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        }
+       ],
+       "until": "changed"
+      },
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ],
+     "riders": [
+      "Speed increases by 10 feet. Opportunity Attacks against you have Disadvantage. Once per turn after hitting with a weapon or Domain Armament, move 5 feet without provoking Opportunity Attacks. Arrival: Move 10 feet without provoking Opportunity Attacks."
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "text": "Self"
+     }
+    },
+    {
+     "label": "Forgotten Scholar",
+     "pick": "scholar",
+     "effects": [
+      {
+       "type": "stance",
+       "name": "Forgotten Scholar",
+       "group": "former_life_mantle",
+       "until": "changed"
+      }
+     ],
+     "riders": [
+      "Gain proficiency in one Intelligence- or Wisdom-based skill chosen when activated. If already proficient, gain +2 to checks using it. Once per turn, add `1d4` to one Cultivation Check or knowledge check after rolling. Arrival: Analyze one visible active cultivation effect as though using Analyze Qi without spending an Action."
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "text": "Self"
+     }
+    },
+    {
+     "label": "Battlefield Physician",
+     "pick": "physician",
+     "effects": [
+      {
+       "type": "stance",
+       "name": "Battlefield Physician",
+       "group": "former_life_mantle",
+       "until": "changed"
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ],
+     "riders": [
+      "Once per turn, increase one healing roll by your Proficiency Bonus. Gain proficiency in Medicine, or +2 if already proficient. Stabilizing a creature requires no Action once per turn when within reach. Arrival: One creature within reach gains Temporary Hit Points equal to your Proficiency Bonus."
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "text": "One creature within reach"
+     }
+    },
+    {
+     "label": "Road-Born Wanderer",
+     "pick": "wanderer",
+     "effects": [
+      {
+       "type": "stance",
+       "name": "Road-Born Wanderer",
+       "group": "former_life_mantle",
+       "until": "changed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "prone"
+      },
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ],
+     "riders": [
+      "Ignore nonmagical difficult terrain. Gain a Climb and Swim Speed equal to your walking Speed. Gain Advantage on navigation and environmental Survival checks. Arrival: Stand from Prone and move 5 feet without provoking Opportunity Attacks."
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "text": "Self"
+     }
+    },
+    {
+     "label": "Court Diplomat",
+     "pick": "diplomat",
+     "effects": [
+      {
+       "type": "stance",
+       "name": "Court Diplomat",
+       "group": "former_life_mantle",
+       "until": "changed"
+      }
+     ],
+     "riders": [
+      "Gain proficiency in Insight or Persuasion, chosen when activated, or +2 if already proficient. Gain Advantage on saving throws against Charmed. Once per round, when a creature within 30 feet succeeds on a social, command, oath, or emotion-based saving throw, it gains Temporary Hit Points equal to your Proficiency Bonus. Arrival: One willing creature within 30 feet immediately repeats a saving throw against Charmed or Frightened with Advantage."
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "text": "Self"
+     }
+    },
+    {
+     "label": "Formation Artisan",
+     "pick": "artisan",
+     "effects": [
+      {
+       "type": "stance",
+       "name": "Formation Artisan",
+       "group": "former_life_mantle",
+       "until": "changed"
+      }
+     ],
+     "riders": [
+      "Gain proficiency with one tool or cultivation craft. Gain +2 AC for one Cultivation Asset, Anchor, or Domain Armament you control. Once per turn, move one controlled Cultivation Asset or Domain Armament 10 feet. Arrival: Repair one object, Construct, Anchor, or Cultivation Asset within reach for Hit Points equal to twice your Proficiency Bonus."
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "text": "Self"
+     }
+    },
+    {
+     "label": "Spirit Medium of a Previous Life",
+     "pick": "medium",
+     "effects": [
+      {
+       "type": "stance",
+       "name": "Spirit Medium of a Previous Life",
+       "group": "former_life_mantle",
+       "until": "changed"
+      }
+     ],
+     "riders": [
+      "Qi Sensing detects active spirits, possession tethers, and soul traces at twice its normal range. Gain Advantage on Cultivation Checks involving spirits, souls, possession, or reincarnation. You may communicate simple ideas with a spirit that does not share a language when it is willing. Arrival: Reveal the direction of the nearest active spirit or soul disturbance within 300 feet."
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "text": "Self"
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.foreclose_minor_collateral": {
    "text_sha256": "92da8ebf9488ff3f207aa682549aeeeaa7ba3f30e4d3c6a1a6a082bf51a72618",

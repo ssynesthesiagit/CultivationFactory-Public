@@ -1,5 +1,5 @@
 """The Way of Unmaking's runtime: Black
-Vein Strain and what it costs, Ruin Channel's charged hit, Overdraw, Black Trace's Mark, and "cannot take Reactions
+Vein Strain and what it costs, Overdraw, Black Trace's Mark, and "cannot take Reactions
 against you" (Sting, Saint-Body Rebuke).
 
 mind wave-2 additions (owned characters other than Tabik Damu who also have Unmaking): Bitter Release (bigger Overdraw
@@ -16,7 +16,6 @@ from __future__ import annotations
 from typing import Any
 
 STRAIN = "resource:named.black_vein_strain"
-CHANNEL = "condition:typed.ruin_channel"
 OVERDRAW = "condition:typed.overdraw_ready"
 NO_REACTIONS_AGAINST = "condition:typed.no_reactions_against"
 TRACE_MARK = "Black Trace Mark"
@@ -156,20 +155,15 @@ def optional_cp(ctx: Any, target: Any, name: str, amount: int, what: str) -> boo
     return (picked or ["use"])[0] == "use" and spend_cp(ctx, amount, f"{ctx.source}.{name.lower().replace(' ', '_')}")
 
 
-def channel_fizzled(engine: Any, actor: Any, pb: int) -> None:
-    """A Ruin Channel that ends unspent costs PB self-damage."""
-    self_damage(engine, actor, pb, "passive:ruin_channel.unspent")
-
-
 def my_unmaking_source(engine: Any, actor: Any, source_id: str | None) -> bool:
     """Whether a damage/modifier source is one of this actor's Unmaking talents (a catalog action of the Way of Unmaking, or a
-    packet derived from one: "<action id>.overdraw", "... .ruin_channel", "wound_that_refuses:<actor id>")."""
+    packet derived from one: "<action id>.overdraw", "wound_that_refuses:<actor id>")."""
     text = str(source_id or "")
-    if text == f"wound_that_refuses:{actor.entity_id}" or text.endswith(".ruin_channel"):
-        return text.startswith("wound_that_refuses:") or (engine.action_catalog.get(text[:-len(".ruin_channel")].split("#")[0]) is not None
-                                                            and engine.action_catalog[text[:-len(".ruin_channel")].split("#")[0]].owner_id == actor.entity_id)
+    if text == f"wound_that_refuses:{actor.entity_id}":
+        return True
     while text:
-        action = engine.action_catalog.get(text)
+        action = engine.action_catalog.get(text) or next(  # an event line of a talent names the talent, not its button
+            (row for row in engine.action_catalog.values() if row.owner_id == actor.entity_id and row.source_definition_id.endswith(f".{text}")), None)
         if action is not None:
             typed = (action.parameters or {}).get("typed") or {}
             return action.owner_id == actor.entity_id and typed.get("aspect") == UNMAKING
@@ -179,11 +173,11 @@ def my_unmaking_source(engine: Any, actor: Any, source_id: str | None) -> bool:
     return False
 
 
-def _wound_that_refuses(ctx: Any, target: Any, kinds: set[Any], *, ruin_channel: bool = False) -> None:
+def _wound_that_refuses(ctx: Any, target: Any, kinds: set[Any]) -> None:
     """Wound That Refuses: after you damage a creature with Ruin Channel or Black Trace (including Unbound Trace), it
     cannot regain HP until the start of your next turn; if it already had healing denial from one of your Unmaking talents,
     until the end of your next turn instead."""
-    if "wound_that_refuses" not in kinds or not (ruin_channel or "BLACK_TRACE" in ctx.source):
+    if "wound_that_refuses" not in kinds or not ("RUIN_CHANNEL" in ctx.source or "BLACK_TRACE" in ctx.source):
         return
     already = any(m.target_field == "healing_reduction" and my_unmaking_source(ctx.engine, ctx.actor, m.source_definition_id)
                   for m in target.modifiers.values())
@@ -243,6 +237,16 @@ def _execution_wanted(ctx: Any, target: Any) -> bool:
                  prompt=f"Execution Through the Fault: {ctx.action.display_name} damaged {target.display_name}, who is Bloodied.",
                  prompt_context=action_context(ctx.engine, ctx.actor, ctx.source, target))
     return (picked or ["execution"])[0] == "execution"
+
+
+def after_use(ctx: Any, first_event: int) -> None:
+    """After anything of an Unmaking talent ran (the technique itself, or what answers its hit): the first creature it damaged."""
+    damaged = next((ctx.engine.state.actors.get(target_id) for event in ctx.engine.events[first_event:]
+                    if event.event_type == "DAMAGE_COMMITTED" and event.actor_id == ctx.actor.entity_id and event.source_definition_id == ctx.source
+                    and int((event.payload or {}).get("hp_damage") or 0) + int((event.payload or {}).get("temporary_hp_absorbed") or 0) > 0
+                    for target_id in event.target_ids if target_id != ctx.actor.entity_id), None)
+    if damaged is not None and ctx.actor.active and my_unmaking_source(ctx.engine, ctx.actor, ctx.source):
+        after_unmaking_damage(ctx, damaged)
 
 
 def after_unmaking_damage(ctx: Any, target: Any) -> None:
@@ -316,12 +320,16 @@ def after_unmaking_damage(ctx: Any, target: Any) -> None:
 
 
 def _devouring_dregs(ctx: Any, target: Any, kinds: set[Any]) -> None:
-    """Devouring Dregs: an Overdraw that reduces the target to 0 HP removes 1 Black Vein Strain. (The printed alternative,
-    1 Crack from the weapon used, needs the Crack system, which is not automated.)"""
-    if "devouring_dregs" not in kinds or target.active or ctx.actor.resources.get(STRAIN, 0) <= 0:
+    """Devouring Dregs: an Overdraw that reduces the target to 0 HP removes 1 Black Vein Strain, or with none, 1 Crack."""
+    if "devouring_dregs" not in kinds or target.active:
         return
-    ctx.engine._spend_resource(ctx.actor, STRAIN, 1, f"{ctx.source}.devouring_dregs")
-    ctx.rider("Devouring Dregs: 1 Black Vein Strain removed.")
+    from .item_uses import mend_crack
+
+    if ctx.actor.resources.get(STRAIN, 0) > 0:
+        ctx.engine._spend_resource(ctx.actor, STRAIN, 1, f"{ctx.source}.devouring_dregs")
+        ctx.rider("Devouring Dregs: 1 Black Vein Strain removed.")
+    elif mend_crack(ctx.engine, ctx.actor, source=ctx.source):
+        ctx.rider("Devouring Dregs: 1 Crack cleared.")
 
 
 def reactions_denied_against(reactor: Any, other: Any | None) -> bool:

@@ -1,8 +1,5 @@
 {
  "features": {
-  "tianxia.subpath.body.bojutsu.feature.sweeping_strike": {
-   "block": "already_applied"
-  },
   "tianxia.subpath.qi.black_sea_leviathan_womb.feature.inner_sea_awakening": {
    "block": "defense",
    "defenses": [

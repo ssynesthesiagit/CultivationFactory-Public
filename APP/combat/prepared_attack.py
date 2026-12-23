@@ -1,0 +1,244 @@
+"""An attack prepared now and made later: its user picks what it waits for and what its hit does besides.
+
+  prepare_attack    {"name": "...", "duration": "until_start_of_next_turn", "waits_for": [{"id": "attack", "name": "..."}],
+                    "count_by_cl": [[1, 4, 1]], "effects": [choose_effects rows: the talents it carries], "more": [...]}
+                    One state holds what was picked. An ability that changes the preparation adds a row to ``more`` (the
+                    ``prepare`` word of its ``upgrades``): {"while": a state it needs, "count": more triggers, "riders": more talents,
+                    "waits_for": [more triggers to pick from], "rows": [...]}.
+  prepared_riders   {"name": "...", "when": "before" | "hit" | "miss"}: runs what the preparation holds for that moment. A hit or a
+                    miss ends it, unless one of those rows "stays".
+
+A held row is {"when", "where": event_filters limits, "effects", "stays"}; a talent's effect belongs to the hit unless it says
+"when": "before". "per_forgone_attack": its dice are dealt once for each attack its user gives up as it prepares. The act it answers is a reaction row whose ``where`` names the state and the triggers it stands for
+({"prepared": "...", "for": ["attack"]}), so asking, paying and reach are those of every other Reaction. In a held row "$act" is the
+trigger that was met.
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import replace
+from typing import Any
+
+
+def held(actor: Any, name: str) -> tuple[str, dict[str, Any]] | None:
+    from .typed_executor import PREFIX, slug
+
+    return next(((key, condition.data["prepared"]) for key, condition in actor.conditions.items()
+                 if condition.condition_id == PREFIX + slug(name) and "prepared" in (condition.data or {})), None)
+
+
+def waits(actor: Any, line: dict[str, Any]) -> bool:
+    """Whether the actor's preparation of this name waits for one of these."""
+    found = held(actor, line["prepared"])
+    return found is not None and not set(found[1]["waits_for"]).isdisjoint(line["for"])
+
+
+def prepare(ctx: Any, row: dict[str, Any]) -> None:
+    from .action_variants import forgo_rest
+    from .effect_choose_from import picked_options
+    from .event_filters import _holds_state
+    from .typed_executor import PREFIX, effect_expiry, remove_conditions, slug
+    from .typed_reactions import after_condition
+
+    engine, actor, name, cl = ctx.engine, ctx.actor, row["name"], int(ctx.numbers["cl"])
+    own = replace(ctx, target=actor)
+    more = [extra for extra in row.get("more") or [] if not extra.get("while") or _holds_state(engine, actor, extra["while"])]
+    triggers = [trigger for extra in more for trigger in extra.get("waits_for") or []] + row["waits_for"]
+    count = next(number for low, high, number in row["count_by_cl"] if low <= cl <= high) + sum(extra.get("count", 0) for extra in more)
+    waiting = picked_options(own, {"name": name, "count": count, "result": "waits for these triggers", "options": [
+        {"label": trigger["id"], "display_label": trigger["name"]} for trigger in triggers]})
+    riders = [option for spec in row["effects"] for option in picked_options(
+        own, {**spec, "count": spec.get("count", 1) + sum(extra.get("riders", 0) for extra in more)})]
+    rows = [{"when": effect.get("when", "hit"), "effects": [effect]} for option in riders for effect in option["effects"]]
+    for one in list(rows):
+        effect = one["effects"][0]
+        if effect.get("per_forgone_attack"):
+            forgone = forgo_rest(engine, actor, ctx.action)
+            if not forgone:
+                rows.remove(one)
+            # a row of its own: the talent's printed dice stay as they are for the next preparation
+            one["effects"] = [{**effect, "dice_by_cl": [[low, high, dice * forgone, sides] for low, high, dice, sides in effect["dice_by_cl"]]}]
+    rows += [held_row for extra in more for held_row in extra.get("rows") or []]
+    label = f"{name}: " + "; ".join([*(option["display_label"] for option in waiting), *(option["display_label"] for option in riders)])
+    remove_conditions(engine, actor, None, actor.entity_id, PREFIX + slug(name))
+    engine._apply_condition(actor, PREFIX + slug(name), ctx.source, actor.entity_id, expires_on=effect_expiry(ctx, row, actor, condition=True),
+                            data={"label": label, "name": name, "prepared": {"waits_for": [option["label"] for option in waiting], "rows": rows}})
+    after_condition(own, "state." + slug(name), actor)  # what its user does "when preparing"
+
+
+def _due(ctx: Any, row: dict[str, Any], found: dict[str, Any]) -> list[dict[str, Any]]:
+    from .event_filters import fits
+
+    return [one for one in found["rows"] if one["when"] == row["when"]
+            and fits(ctx.engine, ctx.actor, one.get("where") or {}, {"actor": ctx.actor, "subject": ctx.target})]
+
+
+def run_held(ctx: Any, row: dict[str, Any]) -> None:
+    from .condition_requirements import remove_instance
+    from .typed_executor import run_effects
+
+    found = held(ctx.actor, row["name"])
+    if found is None:
+        return
+    rows = _due(ctx, row, found[1])
+    if row["when"] != "before" and not any(one.get("stays") for one in rows):
+        remove_instance(ctx.engine, ctx.actor, found[0], ctx.source)
+    answers = ctx.typed.get("answers_to") or [""]
+    act = next((name for name in answers if name in found[1]["waits_for"] and name != "any"), answers[0])
+    for one in rows:
+        run_effects(ctx, json.loads(json.dumps(one.get("effects") or []).replace("$act", act)))
+
+
+def regain_reaction(ctx: Any, row: dict[str, Any]) -> None:
+    ctx.actor.reaction_available = True
+    ctx.engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id,
+                             payload={"log": f"{ctx.actor.display_name} regains their Reaction."})
+
+
+def with_reaction(ctx: Any, row: dict[str, Any]) -> None:
+    """What the Reaction buys on the spot ("spend your restored Reaction to ...")."""
+    from .typed_executor import run_effects
+
+    if ctx.actor.reaction_available:
+        ctx.actor.reaction_available = False
+        run_effects(ctx, row["effects"])
+
+
+def _acting(engine: Any, foe: Any, of: str | None) -> set[str]:
+    """What the creature is in the middle of. ``of``: "technique": only a technique, or the attack one makes."""
+    from .movement_steps import context
+    from .typed_reactions import _source_attack_kinds, _typed
+
+    technique, attack = getattr(engine, "_typed_pending_technique", None), getattr(engine, "_typed_pending_attack", None)
+    acts = {"technique"} if technique and technique["actor"] == foe.entity_id else set()
+    if attack and attack["attacker"] == foe.entity_id and not (
+            of == "technique" and {"weapon", "unarmed"} & _source_attack_kinds(_typed(engine, attack["source_id"]))):
+        acts.add("attack")
+    if of != "technique":
+        acts |= {name for name, there in (("step", context(engine, foe)), ("beginning", getattr(engine, "_act_beginning", None) == foe.entity_id),
+                                          ("check", getattr(engine, "_check_pending", None) == foe.entity_id)) if there}
+    return acts
+
+
+def if_acting(ctx: Any, row: dict[str, Any]) -> None:
+    from .typed_executor import run_effects
+
+    if _acting(ctx.engine, ctx.target, row.get("of")):
+        run_effects(ctx, row["effects"])
+
+
+def fail_act(ctx: Any, row: dict[str, Any]) -> None:
+    """The act being answered fails, whatever it is, and what it cost is lost: the technique, the attack, the step, the check, or the
+    act about to begin."""
+    from .movement_steps import stop_movement
+    from .paid_relocation import preserve_pending
+
+    engine, foe = ctx.engine, ctx.target
+    acts = _acting(engine, foe, row.get("of"))
+    if "technique" in acts:
+        preserve_pending(engine, "_typed_countered")
+        engine._typed_countered = True
+    if "attack" in acts:
+        attack = engine._typed_pending_attack
+        preserve_pending(engine, "_typed_negated")
+        engine._typed_negated = {*engine._typed_negated, (attack["attacker"], attack["target"])}
+    if "step" in acts:
+        stop_movement(ctx, row)
+    if "beginning" in acts:
+        engine._act_beginning = None
+    if "check" in acts:
+        preserve_pending(engine, "_typed_roll_outcome")
+        engine._typed_roll_outcome = {**(getattr(engine, "_typed_roll_outcome", None) or {}), foe.entity_id: "failure"}
+    if acts:
+        engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(foe.entity_id,),
+                             payload={"log": f"{ctx.action.display_name}: what {foe.display_name} was doing fails."})
+
+
+def act_begins(engine: Any, actor: Any, economy: str) -> bool:
+    """A creature is about to take an Action or a Bonus Action (creature_acts). False: it no longer happens."""
+    from .typed_executor import condition_rules
+    from .typed_reactions import dispatch_creature_reactions
+
+    engine._act_beginning, before = actor.entity_id, engine.state.event_sequence
+    try:
+        dispatch_creature_reactions(engine, actor, "creature_acts", accept=lambda row, _watcher: economy in row["economies"])
+        return engine.state.event_sequence == before or engine._act_beginning is not None and actor.active and not any(
+            rule.get("no_actions") for rule in condition_rules(actor))
+    finally:
+        engine._act_beginning = None
+
+
+def leaving_space(engine: Any, mover: Any, previous: Any, nxt: Any) -> None:
+    """A creature is about to leave its space (leaves_space): asked as a move begins, and on the step out of the watcher's reach."""
+    from .movement_steps import context
+    from .typed_reactions import dispatch_creature_reactions, physical_melee_reach
+
+    first = not context(engine, mover).get("travelled_ft")
+
+    def asked(_row: dict[str, Any], watcher: Any) -> bool:
+        reach = physical_melee_reach(engine, watcher) or 5
+        return first or engine._distance_actor_to_actor(watcher, mover) <= reach < engine._distance_actor_to_actor(watcher, mover, target_position=nxt)
+
+    dispatch_creature_reactions(engine, mover, "leaves_space", accept=asked)
+
+
+# {"type": "charge", "distance_ft": "half_speed", "when": "before"}: a straight walk to where the strike reaches the creature;
+# "turns": true: it may bend. It is a move like any other: whoever it leaves may strike, unless it is a "flash", which rough ground
+# does not slow either.
+def _charge_path(engine: Any, actor: Any, foe: Any, reach: int, row: dict[str, Any], numbers: dict[str, Any]) -> tuple[Any, ...] | None:
+    from .granted_movement import path_cost
+    from .typed_executor import movement_distance_ft, reaction_walks
+
+    feet = movement_distance_ft(engine, actor, row["distance_ft"], numbers)
+    occupied, footprint, start = engine._occupied_cells_except(actor.entity_id), engine._footprint(actor), actor.position
+
+    def straight(end: Any) -> tuple[Any, ...] | None:
+        steps = max(abs(end.x - start.x), abs(end.y - start.y))
+        cells = [start.model_copy(update={"x": start.x + round((end.x - start.x) * n / steps), "y": start.y + round((end.y - start.y) * n / steps)})
+                 for n in range(steps + 1)]
+        return tuple(cells) if all(engine.grid.step_legal(a, b, occupied_cells=occupied, footprint=footprint) for a, b in zip(cells, cells[1:])) else None
+
+    for end, walk in reaction_walks(engine, actor, feet).items():  # nearest first
+        if end == start or engine._distance_actor_to_actor(actor, foe, actor_position=end) > reach:
+            continue
+        path = walk if row.get("turns") else straight(end)
+        if path and (row.get("flash") or path_cost(engine, actor, path) <= feet):
+            return path
+    return None
+
+
+def _reach(ctx: Any) -> int:
+    from .attack_reach import maximum
+
+    return maximum(ctx.engine, ctx.actor, ctx.action, base=ctx.action.reach_ft or 5, opportunity=False)
+
+
+def charge(ctx: Any, row: dict[str, Any]) -> None:
+    from .granted_movement import resolve_path
+
+    if ctx.engine._distance_actor_to_actor(ctx.actor, ctx.target) <= _reach(ctx):
+        return
+    path = _charge_path(ctx.engine, ctx.actor, ctx.target, _reach(ctx), row, ctx.numbers)
+    if path:
+        resolve_path(ctx.engine, ctx.actor, path, ctx.source, feet=(len(path) - 1) * ctx.engine.grid.square_size_ft * 2, intent=ctx.intent,
+                     provokes=not row.get("flash"))
+
+
+def charge_reaches(ctx: Any, effects: list[dict[str, Any]]) -> bool:
+    """Whether what is done before the strike (by the ability, or by the preparation it answers with) brings the creature into reach."""
+    for row in effects:
+        found = held(ctx.actor, row["name"]) if row.get("type") == "prepared_riders" else None
+        for effect in [row, *(effect for one in (_due(ctx, row, found[1]) if found else ()) for effect in one.get("effects") or [])]:
+            if effect["type"] == "charge" and _charge_path(ctx.engine, ctx.actor, ctx.target, _reach(ctx), effect, ctx.numbers):
+                return True
+    return False
+
+
+def launch(ctx: Any, row: dict[str, Any]) -> None:
+    """{"type": "launch", "feet": 15, "dice": [2, 6]}: straight up, the creature's move ends, and it falls for the printed dice."""
+    from . import falling
+    from .movement_steps import stop_movement
+
+    stop_movement(ctx, row)
+    falling.displace(ctx.engine, ctx.target, row["feet"] // 5, ctx.source, settle_after=False)
+    falling.settle(ctx.engine, ctx.source, ctx.intent, dice=row["dice"])

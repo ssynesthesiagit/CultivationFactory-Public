@@ -16541,24 +16541,6 @@
           0,
           4
         ]
-      },
-      {
-        "key": "gentle_release",
-        "name": "Gentle Release",
-        "text_sha256": "6e351fa3d03bf7f8d75dec8d7f182b8ac03689b4d2a0850ebf6f92f69f6cdb12",
-        "text_lines": [
-          0,
-          4
-        ]
-      },
-      {
-        "key": "pulse_diagnosis",
-        "name": "Pulse Diagnosis",
-        "text_sha256": "6e351fa3d03bf7f8d75dec8d7f182b8ac03689b4d2a0850ebf6f92f69f6cdb12",
-        "text_lines": [
-          0,
-          4
-        ]
       }
     ]
   },

@@ -92,7 +92,19 @@
      }
     ]
    ],
-   "effects": [],
+   "effects": [
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": "walk",
+     "hover": true,
+     "duration": {
+      "kind": "rounds",
+      "amount": 1
+     },
+     "expires_on": "END_OF_CURRENT_TURN"
+    }
+   ],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -104,7 +116,7 @@
     "concentration": false,
     "kind": "until_end_of_turn"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.gravity.weight_arts#weight_borrowing_throw": {
    "text_sha256": "f69fd4f6ff2b0e08a650c1afe03ffe651775390d0aa60b9debf9eebcb4aa8ab4",

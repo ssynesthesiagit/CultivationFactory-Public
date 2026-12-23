@@ -74,8 +74,22 @@
   },
   "tianxia.talent.shield.core_shield_mastery#orbiting_shield_disc": {
    "text_sha256": "9c8f68a28732be152fa1ec38cdf06428d60369b0470dcf6550429b9ae43e90e0",
-   "effects": [],
-   "cost": [],
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "orbiting_shield_disc",
+     "applies_to": "self",
+     "duration": "one_minute"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
    "modifier": null,
    "activation": {
@@ -85,11 +99,14 @@
     "trigger": null
    },
    "duration": {
+    "kind": "minutes",
     "amount": 1,
-    "concentration": false,
-    "kind": "minutes"
+    "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "self"
+   }
   },
   "tianxia.talent.shield.shield_skate_bonus_action_when_dashing_or_moving_downhill": {
    "text_sha256": "4d2b35549f686b3d71718aba71aea965ee3be70426945158af8840c7ab90be30",

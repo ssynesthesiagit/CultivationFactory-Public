@@ -517,7 +517,10 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": {
     "kind": "self",
@@ -550,6 +553,11 @@
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:89",
    "effects": [
     {
+     "type": "state",
+     "name": "sovereign_counter_stance",
+     "duration": "one_minute"
+    },
+    {
      "type": "ac_bonus",
      "applies_to": "self",
      "amount": 3,
@@ -560,9 +568,58 @@
      "applies_to": "self",
      "flat": 20,
      "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "while": "sovereign_counter_stance",
+     "effects": [
+      {
+       "type": "same_effects",
+       "of": "RETRIBUTION_BASE_COUNTERSTRIKE"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "RETRIBUTION_BASE_COUNTERSTRIKE"
+     ],
+     "while": "sovereign_counter_stance",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "none",
+       "dice": {
+        "count": 3,
+        "sides": 10
+       },
+       "on_hit_bonus": null,
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "RETRIBUTION_BASE_COUNTERSTRIKE"
+     ],
+     "prepare": {
+      "while": "sovereign_counter_stance",
+      "riders": 1
+     }
+    }
+   ]
   },
   "tianxia.talent.weapons.core_formation_cl_10#court_of_ten_thousand_weapons": {
    "text_sha256": "7f44b9176dcf6fa623d8724eaa2939c3ad749f162abe610e17f29d41e0f50651",

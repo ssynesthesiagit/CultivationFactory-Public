@@ -4,7 +4,7 @@ stance on its user for its duration; while it lasts, each hit that fits a rider 
 says so), and a rider "at the end of each of your turns in which you damaged a creature with this form" runs then.
 
 A typed stance effect: {"type": "stance", "name", "rounds", "hit_riders": [{"attack_kinds": ["unarmed"|"weapon"|"any"],
-"once_per_turn": bool, "effects": [...]}], "end_of_turn_if_damaged": [...], "ruin_channel_bonus": "pb"}.
+"once_per_turn": bool, "effects": [...]}], "end_of_turn_if_damaged": [...]}.
 Optional (rider lane C5, Fourth Ruin Form): a hit rider's "melee_only": true skips ranged attacks and its "surge_effects" replace
 its effects once the stance's data carries "surge" (combat/ext/unmaking_forms.surge re-applies the stance with it after a Ruin
 Backlash); "end_of_turn": [...] rows run at the end of each of the user's turns whether or not it damaged anyone; "on_end": [...]
@@ -40,14 +40,16 @@ def active(actor: Any) -> list[Any]:
 def start(ctx: Any, effect: dict[str, Any]) -> None:
     name = str(effect.get("name") or ctx.action.display_name)
     condition_id = PREFIX + _slug(name)
+    group = effect.get("group")  # "switch to another Mantle": one of a group at a time
+    for other in [c.condition_id for c in active(ctx.actor) if group and (c.data or {}).get("group") == group]:
+        ctx.engine._remove_condition(ctx.actor, other, ctx.source)
     ctx.engine._remove_condition(ctx.actor, condition_id, ctx.source)
     rounds = int(effect.get("rounds") or 10)
     ctx.engine._apply_condition(ctx.actor, condition_id, ctx.source, ctx.actor.entity_id,
-                                expires_on=f"END_OF_SOURCE_TURN_AT:{int(ctx.actor.turns_started) + rounds}",
-                                data={"label": name, "name": name, "hit_riders": effect.get("hit_riders") or [],
+                                expires_on=None if effect.get("until") == "changed" else f"END_OF_SOURCE_TURN_AT:{int(ctx.actor.turns_started) + rounds}",
+                                data={"label": name, "name": name, "group": group, "hit_riders": effect.get("hit_riders") or [],
                                       "end_of_turn_if_damaged": effect.get("end_of_turn_if_damaged") or [],
-                                      **{key: effect[key] for key in ("end_of_turn", "on_end", "unarmed_ruin", "melee_ruin", "kill_ends_frightened_ft", "kill_ally_consent") if effect.get(key)},
-                                      "ruin_channel_bonus": effect.get("ruin_channel_bonus"), "source": ctx.source})
+                                      **{key: effect[key] for key in ("end_of_turn", "on_end", "unarmed_ruin", "melee_ruin", "kill_ends_frightened_ft", "kill_ally_consent") if effect.get(key)}, "source": ctx.source})
 
 
 def _fits(rider: dict[str, Any], kind: str) -> bool:
@@ -131,11 +133,6 @@ def on_turn_ended(engine: Any, actor: Any) -> None:
             for effect in data["end_of_turn_if_damaged"]:
                 if effect.get("type") == "gain_resource" and effect.get("resource_id") in actor.resources:
                     engine._gain_resource(actor, effect["resource_id"], int(effect.get("flat") or 1), condition.source_definition_id)
-
-
-def ruin_channel_bonus(actor: Any, pb: int) -> int:
-    return sum(pb for c in active(actor) if (c.data or {}).get("ruin_channel_bonus") == "pb")
-
 
 
 def hit_target_receipt(engine: Any, actor: Any, target: Any) -> dict[str, list[int]]:
