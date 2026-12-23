@@ -45,6 +45,15 @@ def ready(row: dict) -> bool:
         return False
 
 
+def ahead(row: dict, system: str, page: str) -> None:
+    """Let a local model read the page the next question begins with, so that the next answer starts at once."""
+    if "url" in row:
+        server, options = row["url"].removesuffix("/v1"), row.get("options", {})
+        send = lambda path, body: json.load(urlopen(Request(server + path, json.dumps(body).encode(), {"Content-Type": "application/json"}), timeout=60))
+        whole = send("/apply-template", {"messages": [{"role": "system", "content": system}, {"role": "user", "content": page}], **options})["prompt"]
+        send("/completion", {"prompt": whole[:whole.index(page) + len(page)], "n_predict": 0})
+
+
 def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, limit: int = 500, heat: float = 0.8, shape: str = "") -> str:
     """The model's answer to ``talk`` (what was asked, its answer, what is asked now). ``on_text`` gets the answer so far
     as it arrives, and stops it by returning True. ``shape`` is a grammar that a local model cannot write outside of."""

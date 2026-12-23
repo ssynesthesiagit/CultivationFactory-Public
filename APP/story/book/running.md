@@ -39,6 +39,12 @@ A wall with holds is Athletics 10, a wet one 13, a sect's one 19. The canal is c
 ## Reading a person
 What a careful look gives for free: trade, money, mood, one thing out of place. Insight 13 gives what they want from the character. Insight 16 gives what they are afraid of. A person who notices being studied asks what is so interesting.
 
+## Meeting a spirit
+Settle first what it is the spirit of, what it would like tonight, and the one rule it takes for granted. Show the rule in how it behaves before anybody can break it. It is curious long before it is angry. Insight 13 notices that there is a rule, Religion or Arcana 13 says what it is. Courtesy, a song or a gift with a story to it gives advantage. A broken rule costs something odd: the warmth of one hand, a colour, the way home. To a spirit, a mortal who hits it is playing.
+
+## Strange things from the borders
+One wrong detail in an ordinary scene is enough, told as plainly as the price of rice. People explain it with something dull and go on with their work. Leave it alone for a while, then let it come back a step nearer. Whoever has seen more of it talks about it less. Nobody in the world has the right word for what it is.
+
 ## Practising cultivation as a mortal
 Sitting still to feel qi, breathing as a cheap manual says, is CON or WIS 16 after a full day of it. Success brings one true sign, such as warmth in the hands, and a FACT is recorded. Failure is a nosebleed, 1d4, and a bad night. Signs add up over weeks and draw notice; the first level comes from the trial, a teacher or a great chance.
 

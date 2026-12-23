@@ -18,7 +18,7 @@ LONG = 60  # lines of the story one reading looks back over
 READER = """You read what a person is from what they did. You are old, exact and hard to fool, and you take no side. Judge the deeds. What someone says about their own deeds is one more deed. Write plainly; no praise, no fortune-telling."""
 READ = """{sheet}
 
-WHAT {NAME} DID IN THE TRIAL, as it was written down
+WHAT {NAME} DID, as it was written down
 
 {deeds}
 
@@ -27,8 +27,8 @@ THE WAYS A MORTAL CAN WAKE TO: name, the truth it rests on, what it turns into w
 {ways}
 
 Read {name}. Answer with four lines and nothing else.
-DAO | one sentence to {name}, "you", 12 to 30 words: how they meet the world, as the trial showed it, true enough to sting
-ASPECT | the way closest to what they did, its name copied from the list | one sentence to "you" that names a deed from the trial and what it has to do with this way
+DAO | one sentence to {name}, "you", 12 to 30 words: how they meet the world, as this showed it, true enough to sting
+ASPECT | the way closest to what they did, its name copied from the list | one sentence to "you" that names a deed from it and what it has to do with this way
 ASPECT | a second way, of a different nature, that also fits | the same
 ASPECT | a third, the one they would not expect | the same"""
 
@@ -78,7 +78,7 @@ def aspects() -> dict[str, dict]:
         dao = aspect_dao.character_dao({"tianxia.aspect." + file.stem.split("_", 1)[1]: 0})
         layer, posture = dao["layers"][0], dao["posture"]
         out[name] = {
-            "name": name, "principle": layer["reality_principle"], "shadow": layer["shadow"],
+            "name": name, "key": file.stem.split("_", 1)[1], "principle": layer["reality_principle"], "shadow": layer["shadow"],
             "paths": [path for path in PATHS if path in row or "All Paths" in row],
             "lines": whole(dao["hexagram"]), "dark": whole(dao["excess"]["becomes"]),
             "nature": posture["natural"]["image"], "tested": posture["testing"]["image"]}

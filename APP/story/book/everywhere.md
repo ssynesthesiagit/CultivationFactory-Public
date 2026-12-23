@@ -57,6 +57,26 @@ Animals that take in qi grow large, strange and clever. The oldest can speak, an
 ## Ghosts and the unburied
 The dead who are unfed or unburied stay hungry. Most ghosts are a cold spot, a smell, a voice that repeats one hour. A few can hold a door shut or drown a man. Rice, paper money and hearing them out settles the common sort. Those killed by qi leave worse.
 
+## Spirits
+A spirit is somebody who grew where nobody was born: in a frost that came back too often, a ferry bell, a gallows tree, a debt that outlived both families. The small ones are quick and foolish as sparrows. The old ones keep house, raise children and speak of dynasties the way people speak of rainy years. They are often courteous and sometimes fond of us. What a body is, why it sleeps and why it stops, they have to ask. Most of the harm they do is kindly meant.
+
+## Manners among spirits
+A spirit hears words exactly. Thanks admits a debt, a name given is a name kept, shared food makes a guest, and a guest stays until the host has finished. They trade in things people forget they own: a year of dreams, the smell of a childhood kitchen, the right to be recognised by a brother. Every spirit has one thing it cannot bear and one it cannot refuse. It believes that everybody knows its rules, and is hurt when they are broken.
+
+## Half-spirits
+Somebody's grandmother married the river, and it shows: hair that stays wet in a drought, a shadow that arrives a step late, a second eyelid, teeth like seed pearls. Half-spirits live among people and get hungry for something people do not eat, such as salt light or the last word of a quarrel. Villages hide them, brokers price them, shrines lay claim to them. Great families carry the same blood and call it distinguished features.
+
+## What presses on the borders
+Far villages send in the same small news for years before anybody reads it together. Dogs refuse one road. A well gives back yesterday's face. The children of a whole valley draw the same door. Travellers name a home town that was never built. Soldiers at the far posts write letters in a hand that grows more alike every month. Officials file it under weather. The spirits of those places have begun to move inland, and are embarrassed when asked why.
+
+- What presses on the borders is a country that was never made. It borrows shapes from ours and will come in once it has enough of them. > A village in the north has reported a second village just like it, a mile off, with the people still missing. > Travellers have been paying with good coins from a mint nobody can find. > A map maker has gone mad correcting one river. > A company of the levy marched home, and there are two of each.
+- What presses on the borders is the dream of the leviathans. Where it lies over a valley, the valley begins to remember being sea. > Ploughs in a hill valley are turning up fresh fish. > A whole border village sleeps at the turn of the tide. It is four hundred miles from the sea. > A forester drowned on a dry road. > The sheep of three valleys have learned to be still when something passes overhead.
+- What presses on the borders is the people who lived here before people. They believe they are coming home, and they have kept the keys. > In the far villages people come home to find the table laid for more than live there. > A lock at a border fort opened to a key made of flint. > An old song nobody taught them is going round among the border children. It is a list of rooms. > Strangers at a northern well thanked the villagers for having looked after everything.
+- What presses on the borders is one creature, very young and alone, which learns us by wearing us. It means no harm whatever. > A border sergeant met himself on the wall, and it asked him whether he was all right. > A dead grandmother came back to a hill farm, helped with the washing and got the names wrong. > Something has been leaving wild flowers at the doors of a border village, with the roots on, in the shape of a hand. > A garrison reports one man too many at every count, and that he laughs a moment late.
+- What presses on the borders is a hunger that eats what things mean and leaves the things standing. > A border town still has its temple and cannot say what it is for. > A father walked past his children on the north road, politely. > A courier brought a letter from the forts. Everyone can read it, and nobody can say what it means. > In a hill market people have stopped haggling. They hand over the coins, look at them, and hand them back.
+- What presses on the borders is the last winter of the world, arriving early. The people who live in it are polite about needing the room. > Snow fell on one northern field in the shape of a floor plan. > Well-dressed people have come out of a snowstorm in the hills and asked what the houses cost. > A border fort burned its doors for heat in bright sunshine. > A letter has gone from village to village in the north, very courteous, naming a day.
+- What presses on the borders is Heaven closing its books, village by village. It counts those places as finished. > A northern village reports no births, no deaths and no wind since spring. > The gods of three border shrines have been found facing the wall. > A pedlar went back to a village he has served for thirty years, and the road did not go there any more. > A star is missing. The court astronomer has been told that it was always so.
+
 ## Demonic cultivators
 Those who grow by feeding on people are called demonic, and every land kills them on sight. They seldom look the part. The word is also thrown at foreigners, rivals and anyone with a new idea, so a real accusation comes with a crowd and very little checking.
 
@@ -65,6 +85,9 @@ People believe the soul drinks a bowl of forgetting and comes round again. Stron
 
 ## The four lands
 Shengzhou, the Empire, rules by paper and the Five Phases. The Great Northern Steppe rides under the open sky and counts oaths. Yamato, over the sea, holds that the body is the only honest scripture. Jambudvipa, to the south, is a country of ancient walled cities raised by formations, of many gods and many answers. Each believes the others are damned, and trades with them.
+
+## The jungle clans and chakra
+Between the Empire and the formation cities lies the great jungle, and its people live by something other than qi. They call it chakra: life that has been eaten, breathed, sung or grieved over until the flesh keeps it. It turns in wheels inside the body. A healer there reads a pulse the way a clerk reads a letter, and a hunter fasts three days beside the beast they mean to eat, out of manners. A wheel that turns too hard makes its owner all hunger, all grief or all song. The Empire calls these people barbarians and buys their medicine, and every few years a Sun lord borrows a song or a cure from them and comes back to teach it to them. They find it very funny that anyone would sit still to grow strong.
 
 ## The leviathans
 Things older than names move in the deep sea. When one passes, wells taste of salt a hundred miles inland, clocks and hearts miss together, and fishermen come home with other people's memories. Coastal towns ring one bell for a storm and two for that.

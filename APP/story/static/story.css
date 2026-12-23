@@ -206,6 +206,18 @@ dt { color: var(--cf-muted); }
 .pips i { width: 11px; height: 11px; rotate: 45deg; background: var(--cf-ok); }
 .pips .lost { background: transparent; box-shadow: inset 0 0 0 1px var(--cf-line-strong); }
 .group { display: grid; gap: var(--space-2); }
+.ledger { display: grid; gap: var(--space-2); }
+.ledger strong { font-size: var(--text-lg); font-variant-numeric: lining-nums tabular-nums; }
+.ledger progress { width: 100%; height: 6px; border: 0; border-radius: 0; background: var(--cf-line); appearance: none; }
+.ledger ::-webkit-progress-bar { background: var(--cf-line); }
+.ledger ::-webkit-progress-value { background: var(--cf-gold-text); }
+.ledger ::-moz-progress-bar { background: var(--cf-gold-text); }
+.entry { display: grid; justify-items: start; gap: var(--space-2); padding: var(--space-3) 0; border-top: 1px solid var(--cf-line); }
+#choose { scroll-margin-top: var(--space-4); }
+.group details { padding: var(--space-2) 0; border-top: 1px solid var(--cf-line); }
+.group summary { color: var(--cf-muted); cursor: pointer; }
+.group summary strong { color: var(--cf-text); font-weight: 600; }
+.group details p { margin: var(--space-2) 0; white-space: pre-line; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; width: 100%; padding: var(--space-2) 0; border: 0; border-top: 1px solid var(--cf-line); border-radius: 0; color: var(--cf-muted); font-weight: 400; line-height: 1.45; text-align: left; }
 .row strong { color: var(--cf-text); font-weight: 600; }
 button.row:hover:not(:disabled) { background: none; }

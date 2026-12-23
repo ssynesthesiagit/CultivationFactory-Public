@@ -53,6 +53,11 @@ def plain(name: str) -> str:
     return re.sub(r"\W+", " ", name.lower().removeprefix("the ").removeprefix("a ").removeprefix("an ")).strip()
 
 
+def named(name: str, text: str) -> bool:
+    """Whether a text speaks of the one with this name: a part of the name with its capital, or all of it."""
+    return bool(set(name.removeprefix("The ").split()) & set(re.findall(r"\w+", text))) or plain(name) in plain(text)
+
+
 class World:
     def __init__(self, folder: Path):
         folder.mkdir(parents=True, exist_ok=True)
@@ -167,16 +172,24 @@ class World:
 
     # Events and who knows of them
 
-    def happened(self, text: str, *, place: int, region: str, reach: str = "here", about=()) -> int:
+    def happened(self, text: str, *, place: int, region: str, reach: str = "here", about=(), at: int | None = None) -> int:
         event = self.db.execute("INSERT INTO event(at,place,region,reach,text) VALUES(?,?,?,?,?)",
-                                (self.now, place, region, reach, text)).lastrowid
+                                (self.now if at is None else at, place, region, reach, text)).lastrowid
         self.db.executemany("INSERT OR IGNORE INTO part VALUES(?,?)", [(event, thing) for thing in about])
         self._index(f"e{event}", text)
         return event
 
-    def remembers(self, thing_id: int, limit: int = 4) -> list[dict]:
-        return self.rows("SELECT * FROM (SELECT e.* FROM event e JOIN part p ON p.event=e.id WHERE p.thing=? "
-                         "ORDER BY e.id DESC LIMIT ?) ORDER BY id", thing_id, limit)
+    def remembers(self, thing_id: int, limit: int = 4, known_to: int | None = None) -> list[dict]:
+        """What this one has been part of, or only as much of it as someone else knows."""
+        known = "AND (?1 IS NULL OR EXISTS(SELECT 1 FROM part WHERE event=e.id AND thing=?1) OR EXISTS(SELECT 1 FROM heard WHERE event=e.id AND who=?1))"
+        return self.rows(f"SELECT * FROM (SELECT e.* FROM event e JOIN part p ON p.event=e.id WHERE p.thing=?2 {known} ORDER BY e.id DESC LIMIT ?3) ORDER BY id", known_to, thing_id, limit)
+
+    def bond(self, person: int, toward: int) -> int:
+        row = self.one("SELECT score FROM bond WHERE person=? AND toward=?", person, toward)
+        return row["score"] if row else 0
+
+    def feels(self, person: int, toward: int, change: int, why: str) -> None:
+        self.db.execute("INSERT OR REPLACE INTO bond VALUES(?,?,?,?)", (person, toward, max(-10, min(10, self.bond(person, toward) + change)), why.rstrip(".")))
 
     def learns(self, who: list[int], thing_id: int) -> None:
         self.db.executemany("INSERT OR IGNORE INTO knows VALUES(?,?)", [(one, thing_id) for one in who])
@@ -213,7 +226,7 @@ class World:
                 if kept.get(ref) != text:
                     self._index(ref, text)
 
-    def unread(self, limit: int = 32) -> list[dict]:
+    def unread(self, limit: int = 8) -> list[dict]:
         """Records that have no meaning vector yet."""
         return self.rows("SELECT ref,text FROM words WHERE ref NOT IN (SELECT ref FROM vector) LIMIT ?", limit)
 
