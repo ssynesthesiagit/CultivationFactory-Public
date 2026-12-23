@@ -2035,7 +2035,10 @@ def _holds(engine: Any, actor: Any, resource_id: str, amount: int = 1, *, contex
 
 
 def _generic_affordable(engine, actor: Any, row: dict[str, Any]) -> bool:
-    return all(_holds(engine, actor, cost_dict(cost)["resource_id"], cost_dict(cost)["amount"]) for cost in row.get("costs") or [])
+    from .mark_limits import payable
+
+    return all(_holds(engine, actor, cost_dict(cost)["resource_id"], cost_dict(cost)["amount"]) for cost in row.get("costs") or []) \
+        and all(payable(engine, actor, effect) for effect in row.get("effects") or [] if effect.get("type") == "spend_mark" and effect.get("within_ft"))
 
 
 def _generic_in_range(engine: Any, reactor: Any, other: Any | None, row: dict[str, Any], *,
