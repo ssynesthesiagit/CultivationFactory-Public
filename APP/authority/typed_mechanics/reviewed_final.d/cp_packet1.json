@@ -910,7 +910,8 @@
     {
      "type": "teleport",
      "applies_to": "ally",
-     "distance_ft": 60
+     "distance_ft": 60,
+     "where": "smoke veil"
     }
    ],
    "activation": {
@@ -944,7 +945,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.smoke.the_last_breath_hides_the_empire": {
    "text_sha256": "ee396146dbff7220e50eae51e5fd49bc22510c747350eb981089cf4ff4f9f783",

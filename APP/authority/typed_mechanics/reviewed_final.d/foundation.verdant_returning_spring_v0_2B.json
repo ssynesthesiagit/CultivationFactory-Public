@@ -203,7 +203,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "free": true
   },
   "foundation.verdant_returning_spring_v0_2B.refined_dew_returns_outward": {
@@ -300,7 +300,7 @@
     "follows_owner": true
    },
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_long_rest",
    "duration": {
     "kind": "minutes",
     "amount": 1,

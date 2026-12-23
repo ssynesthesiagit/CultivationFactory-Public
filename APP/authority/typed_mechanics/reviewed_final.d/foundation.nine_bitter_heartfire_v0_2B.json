@@ -360,7 +360,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "free": true
   },
   "foundation.nine_bitter_heartfire_v0_2B.refined_nine_coals_remember": {

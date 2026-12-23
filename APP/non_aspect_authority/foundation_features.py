@@ -15,10 +15,8 @@ from typing import Any
 
 from . import foundation_mechanics as _fm
 
-# One progression for every Foundation. The catalog's shared "Integrated or
-# Intermediate Expressions" heading uses Intermediate for the same tier.
-# Latent has no currently printed feature blocks; Unstable is not a stable tier.
-STAGE_ORDER = ("Latent", "Common Expression", "Awakened", "Integrated", "Refined", "Perfected")
+STAGE_ORDER = _fm.STAGE_ORDER
+# The catalog's shared "Integrated or Intermediate Expressions" heading uses Intermediate for the same tier.
 _STAGE_ALIASES = {"Intermediate": "Integrated"}
 
 
@@ -68,6 +66,28 @@ def features_for_stage(foundation_id: str, stage: str | None) -> list[dict[str, 
         {**feature, "id": feature_id(foundation_id, feature["name"])}
         for feature in foundation_feature_blocks(record) if feature["stage"] in allowed
     ]
+
+
+def expression_choice(foundation_id: str | None) -> str:
+    """The build choice (rules/feature_build_choices.json) of a Foundation that prints ONE chosen Refined expression."""
+    return f"foundation.{foundation_id}.refined_expression"
+
+
+def owned_features(sheet: dict[str, Any]) -> list[dict[str, Any]]:
+    """The printed features this character's Foundation has given by now: every one of its stage and below, and of
+    several Refined expressions only the chosen one where the Bible has the player choose."""
+    from character_creation.feature_choices import contracts
+
+    foundation = sheet.get("foundation") or {}
+    foundation_id = foundation.get("foundation_id")
+    cl = int((sheet.get("identity") or {}).get("cultivation_level") or 1)
+    rows = features_for_stage(foundation_id, _fm.stage_at(foundation.get("stage"), cl))
+    choice = expression_choice(foundation_id)
+    if choice not in contracts():
+        return rows
+    built = (sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {}
+    chosen = (built.get(choice) or {}).get("choice")
+    return [row for row in rows if row["stage"] != "Refined" or row["id"] == chosen]
 
 
 def iter_all_features() -> list[tuple[str, dict[str, Any], dict[str, Any]]]:

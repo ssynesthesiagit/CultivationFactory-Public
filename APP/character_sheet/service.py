@@ -927,7 +927,9 @@ class CharacterSheetService:
         if isinstance(foundation, dict) and "printed_chapter" not in foundation:
             chapter = _foundation_printed_chapter(foundation)
             if chapter:
-                result = {**result, "foundation": {**foundation, "printed_chapter": chapter}}
+                from non_aspect_authority.foundation_mechanics import stage_at
+                cl = int((snapshot.get("identity") or {}).get("cultivation_level") or 1)
+                result = {**result, "foundation": {**foundation, "stage": stage_at(foundation.get("stage"), cl), "printed_chapter": chapter}}
         method = snapshot.get("method")
         if isinstance(method, dict) and "printed_entry" not in method:
             entry = method_printed_entry(method)

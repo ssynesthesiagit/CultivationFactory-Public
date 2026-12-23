@@ -3839,7 +3839,8 @@
     {
      "type": "teleport",
      "applies_to": "ally",
-     "distance_ft": 20
+     "distance_ft": 20,
+     "where": "shadowed"
     }
    ],
    "options": null,

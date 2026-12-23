@@ -215,7 +215,7 @@
     },
     {
      "type": "on_event",
-     "event": "hit",
+     "event": "own_hit",
      "while": "Golden Mandate Court",
      "within_ft": 30,
      "by": "self",
@@ -279,7 +279,7 @@
     "source": "printed_action_type"
    },
    "use_limit": "once_per_long_rest",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.golden_mandate_seal_v0_2B.golden_writ_rebuke": {
    "text_sha256": "796424000c94343128e5eea8f0d90ef3b1c5ef15c4a19ad435de15a25b55c59b",

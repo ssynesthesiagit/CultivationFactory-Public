@@ -92,7 +92,6 @@ _HISTORICAL_SLOT_KINDS = {
     "method_activation": METHOD_SLOT,
     "foundation_acquisition": FOUNDATION_SLOT,
     "foundation_expression": FOUNDATION_SLOT,
-    "foundation_stage": FOUNDATION_SLOT,
     "background_acquisition": "background_choice",
     "background_aspect_acquisition": "background_aspect_choice",
     "background_talent_acquisition": "background_talent_choice",

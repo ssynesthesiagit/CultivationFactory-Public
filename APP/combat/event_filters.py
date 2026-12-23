@@ -43,6 +43,14 @@ def scope(engine: Any, owner: Any) -> dict[str, Any]:
     return next((row["scope"] for row in engine.typed_passive_rows.get(owner.entity_id, ()) if row.get("scope")), {})
 
 
+def in_scope(engine: Any, owner: Any, typed: dict[str, Any]) -> bool:
+    """Whether this technique or attack is one the owner's Foundation names."""
+    from .typed_reactions import _source_attack_kinds
+
+    wanted = scope(engine, owner)
+    return bool(wanted.get("weapon") and WEAPON_ATTACKS & _source_attack_kinds(typed)) or typed.get("aspect") in wanted.get("aspects", ())
+
+
 def walked_ft(engine: Any, actor: Any) -> int:
     """How far it has walked since its latest turn began; being moved and teleporting are not walking."""
     from .movement_history import willing_route
@@ -212,11 +220,10 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
 
         typed = _typed(engine, event.get("source_id"))
         attack = WEAPON_ATTACKS & _source_attack_kinds(typed)
-        wanted = scope(engine, owner)
         if line.get("weapon") and not attack or line.get("aspects") and typed.get("aspect") not in line["aspects"] \
                 or line.get("with") and not weapon_words(typed) & set(line["with"]) \
                 or line.get("of") and not _names(typed) & set(line["of"]) \
-                or line.get("scoped") and not (wanted.get("weapon") and attack or typed.get("aspect") in wanted["aspects"]):
+                or line.get("scoped") and not in_scope(engine, owner, typed):
             return False
     if line.get("opportunity"):
         from .typed_reactions import current_opportunity_attacker

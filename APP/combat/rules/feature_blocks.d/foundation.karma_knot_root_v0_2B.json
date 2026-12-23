@@ -17,6 +17,37 @@
      "subject": "hurt_team"
     }
    ]
+  },
+  "foundation.karma_knot_root_v0_2B.ledger_witness": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Ledger Witness",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "against": [
+      "fate",
+      "karma",
+      "curse",
+      "cursed",
+      "charmed",
+      "command",
+      "oath",
+      "possession"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "karmic_due": 1
+      }
+     ]
+    }
+   ]
   }
  }
 }

@@ -2,7 +2,7 @@
 only then. PB is 4 and the key modifier 2; every amount below is the printed one."""
 import pytest
 
-from tests.foundation_fight import ALLY, FOE, ME, Fight, foundation_fight_with, ready, script, use
+from tests.foundation_fight import ALLY, FOE, ME, Fight, force_save, foundation_fight_with, ready, script, use
 
 RAY, STRIKE, LASH = "FIRE_TAL_SCORCHING_RAY_ART", "RADIANCE_BASE_STRIKE", "WATER_BASE_WATER_LASH"
 
@@ -32,7 +32,7 @@ def technique_hits(f, word):
     ("divine_king_body_v0_2B", "Sea-Risen Moon Court", STRIKE, "Radian", 2000, [4, 0]),
     ("taiyin_lunar_body_v0_2B", "True Moon Yin Palace", LASH, "Water Lash", 2000, [4, 0]),
     ("ash_born_remnant_core_v0_2B", "True Ash Remnant Sovereignty", RAY, "Scorching", 2000, [4, 0]),
-    ("red_lotus_ash_returning_v0_2B", "Red Lotus Ash Garden", RAY, "Scorching", 1500, [16, 16]),  # each of four rays at a wounded foe
+    ("red_lotus_ash_returning_v0_2B", "Red Lotus Ash Garden", RAY, "Scorching", 1500, [20, 20]),  # each of five rays at a wounded foe
 ])
 def test_more_damage_with_my_techniques(fid, state, technique, word, foe_hp, more):
     dealt = []
@@ -74,6 +74,21 @@ def test_healing_an_ally_shields_it(fid, state):
     f = enter(fid, state, held=int("spring" in fid))
     f.heal(ALLY, 5)
     assert f.ally.temporary_hp == 4
+
+
+@pytest.mark.parametrize("fid, state, usual", [
+    ("dream_mirror_soul_anchor_v0_2B", "Dream-Mirror Domain", 12),
+    ("star_sovereign_core_imprint_v0_2B", "Star-Sovereign Core State", 8),
+    ("iron_oath_skin_v0_2B", "Iron Oath Boundary", 8),
+    ("beast_echo_marrow_v0_2A", "Beast-Echo Marrow State", 8),
+])
+def test_a_witness_adds_another_pb_to_the_roll(fid, state, usual):
+    for name in (None, state):
+        f = enter(fid, name)
+        f.e.state.current_actor_id = FOE
+        script(f.e, [4, 4])
+        roll = force_save(f.e, ME, "CON", dc=4 + 2 + usual + 4, typed=True).payload  # the die, CON, the Witness and one PB more
+        assert (roll["success"], f.pool()) == ((True, 0) if name else (False, 1))
 
 
 def test_pools_fill_from_allies_in_the_field():

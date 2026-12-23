@@ -48,7 +48,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [

@@ -25,7 +25,6 @@
   "foundation.ash_born_remnant_core_v0_2B.generate_remnant_cinder": {
    "block": "generate",
    "resource": "foundation",
-   "refresh": true,
    "on": [
     {
      "event": "technique_paid",

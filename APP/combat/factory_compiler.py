@@ -1458,10 +1458,9 @@ def _foundation_feature_ids(owner_sheet: dict[str, Any]) -> list[str]:
     """The character's Foundation contributes its stage's printed features (cumulative),
     owner 2026-09-25 -- on top of the numeric passives already folded into the sheet's
     own statistics at creation (non_aspect_authority/foundation_mechanics.py)."""
-    from non_aspect_authority.foundation_features import features_for_stage
+    from non_aspect_authority.foundation_features import owned_features
 
-    foundation = owner_sheet.get("foundation") or {}
-    return [row["id"] for row in features_for_stage(foundation.get("foundation_id"), foundation.get("stage"))]
+    return [row["id"] for row in owned_features(owner_sheet)]
 
 
 _AMOUNTS = ("damage", "extra_damage", "damage_modifier", "temp_hp", "healing")
@@ -1480,7 +1479,7 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
     distance it moves or the Speed it gives, "effects" adds effects, "options" adds buttons that do the ability with one more
-    thing each, "checks" adds skills its check may use, and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it starts at."""
+    thing each, "checks" adds skills its check may use, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it starts at."""
     changed: dict[str, Any] = {}
     buttons: dict[str, list[dict[str, Any]]] = {}
     for key in ids:
@@ -1497,6 +1496,8 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
                     amount = next((effect for effect in record["effects"] if effect["type"] in _AMOUNTS), None)
                     if amount is not None:
                         amount["formula"] = f"{amount['formula']}+{upgrade['plus']}" if amount.get("formula") not in (None, "none") else upgrade["plus"]
+                if upgrade.get("rewrite"):
+                    record["rewrite"] = [*record.get("rewrite", []), upgrade["rewrite"]]
                 if upgrade.get("plus_ft"):
                     moves = next(effect for effect in record["effects"] if effect["type"] in ("movement", "speed"))
                     moves["distance_ft" if moves["type"] == "movement" else "flat"] += upgrade["plus_ft"]
@@ -2496,6 +2497,10 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                             armor=_worn_armor(kit, armor_choice_ac, mods), shield=_carries_shield(kit, owner_items), mechanics=mechanics,
                             build_choices=(owner_sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {},
                             numbers_by_source=subpath_numbers, character_numbers=numbers)
+    for row in blocks["passives"]:
+        if row["block"] == "on_event":
+            _resolve_resource_effects(row.get("effects") or [], mechanic=mechanics[row["feature_id"]], primary=primary, pools=pools,
+                                      foundation_resource=foundation_resource)
     blocks["automated"].extend([*skill_features, *offered])
     from .source_authority import stamp_source_levels
     source_levels = (owner_sheet.get("path_and_subpath") or {}).get("source_cl_by_feature") or {}

@@ -19,7 +19,7 @@ from non_aspect_authority.subpath_excerpts import resolve_bible, subpath_excerpt
 from stage2.ability_changes import published_path_records, published_records
 from stage2.formulas import evaluate_formula
 from proficiency_bonus import proficiency_bonus
-from character_creation.feature_choices import menu as feature_menu, resolve as resolve_feature_choices
+from character_creation.feature_choices import menu as feature_menu, owed, resolve as resolve_feature_choices
 from character_creation import feature_choices as build_choices
 from . import table_advance as ta
 from . import table_foundation
@@ -385,12 +385,8 @@ def _level_view(cl: int, selected: dict[str, str], feature_choices: dict[str, st
 def pending_feature_choices(sheet: dict[str, Any]) -> list[dict[str, Any]]:
     """Owned features that take a build pick but have none recorded (gained before the pick existed). The options are
     the level-up ones; the pick is recorded through the table's feature-pick action (TabletopService.set_feature_picks)."""
-    from character_creation.feature_choices import contracts
-    paths = sheet.get("path_and_subpath") or {}
-    built = paths.get("feature_build_choices") or {}
-    owned = [{"canonical_id": key, "display_name": key.rsplit(".", 1)[-1].replace("_", " ").title()}
-             for key in paths.get("path_feature_record_ids") or [] if key in contracts() and key not in built]
-    return feature_menu(owned)
+    return feature_menu([{"canonical_id": key, "display_name": key.rsplit(".", 1)[-1].replace("_", " ").title()}
+                         for key in owed(sheet)])
 
 
 def menu(sheet: dict[str, Any], talents: list[dict[str, Any]], saved: dict[str, Any],

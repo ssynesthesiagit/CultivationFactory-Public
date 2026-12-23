@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import threading
 
-from . import book, gm, models, mortal
+from . import book, dao, gm, models, mortal, trial
 from .world import DAY, GONE, HOUR, World, clock_label
 
 
@@ -83,6 +83,9 @@ class Table:
 
     def play(self, party_id: int, player_id: int, text: str, kind: str = "you") -> None:
         """Start a turn. It finishes on its own even if the browser is closed."""
+        if kind == "climb":
+            with self.world.turn:  # what the others did last is written down first
+                party_id = self._apart(party_id, player_id)
         with self.changed:
             if (self.live.get(party_id) or {}).get("busy"):
                 raise ValueError("The game master is still answering.")
@@ -92,6 +95,18 @@ class Table:
             with self.world.saving():
                 self._playing(party_id, [player_id, text, kind])
         threading.Thread(target=self._turn, args=(party_id, player_id, text, kind), daemon=True).start()
+
+    def _apart(self, party_id: int, player_id: int) -> int:
+        """The trial is climbed alone. Whoever leaves companions behind goes on as a party of one, with the story so far."""
+        world, scene = self.world, gm.Scene(self.world, party_id, player_id)
+        if len(scene.living) == 1:
+            return party_id
+        with world.saving():
+            alone = world.add("party", scene.actor["name"], place=scene.place["id"], region=scene.party["region"], data={"last": world.now})
+            world.db.execute("INSERT INTO summary(party,upto,at,text) SELECT ?,0,at,text FROM summary WHERE party=? ORDER BY id", (alone, party_id))
+            world.db.executemany("INSERT INTO line(party,at,kind,who,text,data) SELECT ?,at,kind,who,text,data FROM line WHERE id=?", [(alone, line["id"]) for line in scene.lines])
+            world.change(player_id, data={**scene.actor["data"], "party": alone})
+        return alone
 
     def _playing(self, party_id: int, turn: list | None = None) -> None:
         """Keep the turn being played, so that a restart of the game goes on with it."""
@@ -119,14 +134,25 @@ class Table:
             try:
                 self._record(party_id, model)  # only if the last passage could not be recorded
                 scene = gm.Scene(world, party_id, player_id)
-                if kind in ("cling", "rest", "sleep", "climb"):
+                if kind == "weigh":
+                    question, shape = dao.reading(scene)
+                    offer = dao.read(models.ask(model, dao.READER, [question], heat=0.4, shape=shape))
                     with world.saving():
-                        text = getattr(self, "_" + kind)(party_id, scene)
+                        scene.actor["data"].update(trial="offered", offer=offer)
+                        scene.keep()
+                    return self._show(party_id, busy=False)
+                if kind == "sleep" and scene.actor["data"].get("dao"):
+                    self._dream(party_id, scene, model)
+                if kind in ("cling", "rest", "sleep", "climb", "vow"):
+                    with world.saving():
+                        text = getattr(self, "_" + kind)(party_id, scene, text)
                         scene.keep()
                     if not text:
                         return self._show(party_id, busy=False)
                 asked, passage, called, rolls = self._ask(party_id, scene, model, text, kind)
                 with world.saving():
+                    if scene.actor["data"].get("dao"):
+                        dao.lean(scene.actor, scene.offered(), text)
                     if kind in ("you", "ask"):
                         self._line(party_id, kind, player_id, text)
                     for roll in rolls:
@@ -138,8 +164,9 @@ class Table:
                     if kind == "ask":  # a mistake is put right at once
                         self._marks(party_id, scene.write([row for row in called if row[0] in ("COIN", "ITEM", "GONE", "HEAL", "FACT")]))
                     else:  # the game has already settled the time, and nobody has paid for anything before their first turn
-                        settled = {"rest": ["TIME", "REST"], "sleep": ["TIME", "REST"], "climb": ["TIME", "REST"], "open": ["COIN"]}.get(kind, [])
-                        scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "asked": asked, "settled": settled}
+                        climbing = scene.actor["data"]["trial"] == "climbing"
+                        settled = ["TIME", "REST", "GO", "EVENT"] if climbing else {"rest": ["TIME", "REST", "HEAL"], "sleep": ["TIME", "REST", "HEAL"], "open": ["COIN"]}.get(kind, [])
+                        scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "asked": asked, "settled": settled, "stumbles": trial.failed(rolls)}
                     scene.keep()
                     self._playing(party_id)
             except Exception as problem:  # the browser gets its text back and the reason
@@ -148,11 +175,40 @@ class Table:
                 return self._show(party_id, busy=False, error=self._reason(problem), lost=text if kind in ("you", "ask") else "")
             self._show(party_id, busy=False, text="", saved=line)
             try:
-                self._record(party_id, model)
+                if kind != "ask":
+                    self._offer(party_id, model)
+                    self._record(party_id, model)
                 self._show(party_id, recorded=line)
                 self._tidy(gm.Scene(world, party_id, player_id), model)
             except OSError:
                 pass  # the passage is safe; the next turn records it first
+
+    def _told(self, owed: dict) -> list[str]:
+        """What was asked last, and the passage that answered it."""
+        return [owed["asked"], self.world.one("SELECT text FROM line WHERE id=?", owed["line"])["text"]]
+
+    def _offer(self, party_id: int, model: dict) -> None:
+        """Four things to do next under the last passage. The player has each one as soon as it is written."""
+        world = self.world
+        owed = world.thing(party_id)["data"]["unrecorded"]
+        scene = gm.Scene(world, party_id, owed["who"])
+        one, offered = scene.actor, []
+        going = one["data"]["trial"] == "climbing" and not trial.lost(one, owed["stumbles"])
+        if one["state"] == "dead" or one["data"].get("dying") or going and trial.last(one):
+            return  # there is nothing to choose
+
+        def show(so_far: str) -> None:
+            choices = gm.split(so_far.rpartition("\n")[0])[1]
+            if len(choices) > len(offered):
+                offered[:] = choices
+                pulls = {row[0].lower(): row[1] for row in choices if row[0] != "CHOICE"}  # which of them the Dao offers, and which its shadow
+                with world.saving():
+                    world.db.execute("UPDATE line SET data=? WHERE id=?", (json.dumps({"who": owed["who"], "choices": [row[1] for row in choices], **pulls}), owed["line"]))
+                self._show(party_id, offered=len(offered))
+
+        four, shape = dao.four(one)
+        question = gm.OFFER.format(four=four) + ("\n" + trial.OFFER if going else "")
+        show(models.ask(model, scene.system(), [*self._told(owed), question], show, heat=0.5, shape=shape) + "\n")
 
     def _record(self, party_id: int, model: dict) -> None:
         """Have the last passage's changes written into the world."""
@@ -160,23 +216,28 @@ class Table:
         if not (owed := world.thing(party_id)["data"].get("unrecorded")):
             return
         scene = gm.Scene(world, party_id, owed["who"])
-        passage = world.one("SELECT text FROM line WHERE id=?", owed["line"])["text"]
-        offered = []
-
-        def offer(so_far: str) -> None:
-            """The choices come first, and the player has each one as soon as it is written."""
-            choices = [row[1] for row in gm.split(so_far.rpartition("\n")[0])[1] if row[0] == "CHOICE"]
-            if len(choices) > len(offered) and scene.actor["state"] != "dead" and not scene.actor["data"].get("dying"):
-                offered[:] = choices
-                with world.saving():
-                    world.db.execute("UPDATE line SET data=? WHERE id=?", (json.dumps({"who": owed["who"], "choices": offered}), owed["line"]))
-                self._show(party_id, offered=len(offered))
-
-        answer = models.ask(model, scene.system(), [owed["asked"], passage, gm.RECORDS], offer, heat=0.2)
+        one = scene.actor
+        climbing = one["data"]["trial"] == "climbing" and one["state"] != "dead"
+        question = gm.RECORDS + ("\n" + trial.RECORDS.format(name=one["name"]) if climbing and not trial.lost(one, owed["stumbles"]) else "")
+        called = gm.split(models.ask(model, scene.system(), [*self._told(owed), question], heat=0.2, shape=gm.RECORDED))[1]
         with world.saving():
-            self._marks(party_id, scene.save([row for row in gm.split(answer)[1] if row[0] not in owed.get("settled", ())]))
+            self._marks(party_id, scene.save([row for row in called if row[0] not in owed.get("settled", ())]))
+            if climbing:
+                self._marks(party_id, trial.after(scene, called, owed["stumbles"]))
             del scene.party["data"]["unrecorded"]
             scene.keep()
+
+    def _dream(self, party_id: int, scene: gm.Scene, model: dict) -> None:
+        """In the night: what the deeds since the last reading have made of the Dao."""
+        question, shape = dao.again(scene)
+        data, how, changed = scene.actor["data"], dao.way(scene.actor), dao.turned(models.ask(model, dao.READER, [question], heat=0.4, shape=shape))
+        with self.world.saving():
+            if changed:
+                data["dao"], data["wrong"] = changed["dao"], how == "wrong"
+                self._line(party_id, "note", None, f"{scene.actor['name']}'s Dao changes: {changed['dao']}", {"type": "dao", "how": how, **changed})
+            data["read"], data["leaned"] = self.world.one("SELECT max(id) m FROM line")["m"] + 1, {"dao": 0, "shadow": 0}
+            scene.keep()
+        self._show(party_id)
 
     def _marks(self, party_id: int, marks: list[dict]) -> None:
         for mark in marks:
@@ -194,12 +255,20 @@ class Table:
     def _ask(self, party_id: int, scene: gm.Scene, model: dict, text: str, kind: str) -> tuple[str, str, list[list[str]], list[dict]]:
         """What was asked, the game master's passage, the lines that came with it, and the dice rolled on the way."""
         one, rolls = scene.actor, []
+        climbing = one["data"]["trial"] == "climbing"
         base = f"{scene.story()}\n\nRECORDS\n\n{scene.records(text, self._meaning(text, scene))}\n\nNOW\n"
         action = f"> {one['name']}: {text}" if kind in ("you", "ask") else text
 
-        rule = f"80 words at most. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new."
         fate = {"dead": f" {one['name']} is killed here. Write how it happens and who is left standing.",
                 "dying": f" {one['name']} goes down, bleeding, and can do nothing more."}
+
+        def order() -> str:
+            if kind == "ask":
+                return gm.ASIDE
+            return (("Answer with a CHECK line alone, or write the passage. " if kind == "you" and not rolls else "Write the passage now. ")
+                    + (trial.rule(scene, rolls) if climbing else
+                       f"80 words at most. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
+                    + (fate.get(rolls[0]["left"], "") if rolls else ""))
 
         def show(so_far: str) -> bool:
             passage, called = gm.split(so_far, partly=True)
@@ -207,11 +276,12 @@ class Table:
             return any(row[0] == "CHECK" for row in called) and not passage and not rolls and "\n" in so_far.strip(" \n") + so_far[-1:]
 
         while True:
-            asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + "\n\n" + (
-                gm.ASIDE if kind == "ask" else f"Write the passage now, {rule}{fate.get(rolls[0]['left'], '') if rolls else ''}" if kind != "you" or rolls else
-                f"Answer with a CHECK line alone, or write the passage, {rule}")
-            passage, called = gm.split(models.ask(model, scene.system(), [asked], show))
+            asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + "\n\n" + order()
+            passage, called = gm.split(models.ask(model, scene.system(), [asked], show, shape="" if kind == "ask" else gm.TOLD_OR_CHECK if kind == "you" and not rolls else gm.TOLD))
             if passage:
+                if climbing and kind != "ask" and not (rolls and rolls[0]["left"]) and (then := trial.then(scene, rolls)):
+                    told = passage + "\n\n"
+                    passage = told + gm.split(models.ask(model, scene.system(), [asked, passage, then], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.TOLD))[0]
                 return asked, passage, called, rolls
             call = next((row for row in called if row[0] == "CHECK"), None)
             if rolls or not call:
@@ -228,7 +298,7 @@ class Table:
 
     # What the game settles by itself, and then has told
 
-    def _cling(self, party_id: int, scene: gm.Scene) -> str:
+    def _cling(self, party_id: int, scene: gm.Scene, _) -> str:
         """One death saving throw. Nothing is told until it is decided."""
         one, world = scene.actor, self.world
         cast = mortal.cling(one["data"])
@@ -248,25 +318,42 @@ class Table:
         scene.on_rest(marks, length)
         self._marks(party_id, marks)
 
-    def _rest(self, party_id: int, scene: gm.Scene) -> str:
+    def _rest(self, party_id: int, scene: gm.Scene, _) -> str:
         self._rested(party_id, scene, "short")
         return f"({scene.actor['name']} rested an hour. It is now {clock_label(self.world.now)}. Write what has changed around them while they sat.)"
 
-    def _sleep(self, party_id: int, scene: gm.Scene) -> str:
+    def _sleep(self, party_id: int, scene: gm.Scene, _) -> str:
+        hurt = scene.actor["data"]["hp"] < scene.actor["data"]["max_hp"]
         self._rested(party_id, scene, "long")
-        return (f"({scene.actor['name']} slept, and wakes now. It is {clock_label(self.world.now)}. Write the waking: what the night "
+        return (f"({scene.actor['name']} slept{', and their wounds have closed. They wake' if hurt else ', and wakes'} now. It is {clock_label(self.world.now)}. Write the waking: what the night "
                 "left behind here, and who is up.)")
 
-    def _climb(self, party_id: int, scene: gm.Scene) -> str:
+    def _climb(self, party_id: int, scene: gm.Scene, _) -> str:
         """At the trial's gate, wait for the bell and take the first step."""
-        one, world = scene.actor, self.world
+        one, world, marks = scene.actor, self.world, []
         if world.now % DAY // HOUR != 5:
-            world.set("clock", world.now + gm.minutes("dawn", world.now))
-        one["data"]["trial"] = "at the gate"
+            world.set("clock", world.now + gm.minutes("until dawn", world.now))
         world.happened(f"{one['name']} climbed for the trial of the {scene.land['sect']}.", place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
-        self._line(party_id, "note", None, "The bell is struck", {"type": "trial"})
-        return (f"(The dawn bell is struck and {one['name']} takes the first step of the trial. Write the bell and that one step, "
-                "and whoever climbs beside them. Stop there.)")
+        trial.begin(one, self._line(party_id, "note", None, "The bell is struck", {"type": "trial"}))
+        first = scene.land["trial"][0]
+        scene.on_go(marks, first["place"], first["about"], scene.land["sect"])
+        self._marks(party_id, marks)
+        return f"(The dawn bell is struck and {one['name']} starts to climb.)"
+
+    def _vow(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
+        """The way and the path the climber chose, and the pill that opens them."""
+        one, land, marks = scene.actor, scene.land, []
+        aspect, path = (part.strip() for part in chosen.split("|"))
+        way, host = dao.aspects()[aspect], land["host"].split(",")[0]
+        mortal.awaken(one["data"], path, aspect)
+        woke = self._line(party_id, "note", None, f"{one['name']} wakes to the {aspect}", {"type": "trial"})
+        one["data"].update(trial="disciple", dao=one["data"]["offer"]["dao"], leaned={"dao": 0, "shadow": 0}, read=woke)
+        self.world.happened(f"{one['name']} passed the trial of the {land['sect']} and was taken in.", place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
+        scene.on_go(marks, land["home"]["place"], land["home"]["about"], land["sect"])
+        self._marks(party_id, marks)
+        return (f"({one['name']} has passed. {host} gave them a grey pill and they swallowed it. They wake to the {aspect}, on the path of {path}. What it rests on: "
+                f"{way['principle']} Write the waking: what it does to the body, and the first qi that moves when told, in the image of {way['nature']}, and what it costs, in the "
+                f"image of {way['tested']}. Then {host} writes one line in the ledger, and {one['name']} stands in {land['home']['place']}, one of the new ones.)")
 
     # Between turns
 
@@ -337,7 +424,9 @@ class Table:
         return {
             "party": party_id, "clock": clock_label(world.now), "hour": world.now % 1440 // 60, "region": {key: scene.land[key] for key in ("name", "native", "hanzi")},
             "place": {"id": place["id"], "name": place["name"], "about": place["about"], "in": inside and inside["name"]},
-            "gate": place["name"] == scene.land["gate"] and one["data"]["trial"] == "waiting",
+            "gate": place["name"] == scene.land["gate"] and one["data"]["trial"] in ("waiting", "at the gate"),
+            "offer": [{**dao.aspects()[way["name"]], **way} for way in one["data"]["offer"]["ways"]] if one["data"]["trial"] == "offered" else [],
+            "way": dao.aspects()[one["data"]["aspect"]] if one["data"]["level"] else None,
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], **one["data"], "purse": mortal.coins(one["data"]["coin"]),
                     "mods": {key: mortal.signed(mortal.mod(score)) for key, score in one["data"]["abilities"].items()},
                     "items": [{"id": item["id"], "name": item["name"], "about": item["about"]} for item in scene.items(one["id"])]},

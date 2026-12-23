@@ -82,7 +82,7 @@ GRAPPLE_SAVE = {'type': 'save', 'ability': 'STR', 'dc': 12, 'applies_to': 'targe
 
 
 def _document(foundation, resource_name, stage='Awakened', held=0):
-    document = sheet([], cl=15)
+    document = sheet([], cl=9 if stage == 'Awakened' else 15)
     document['foundation'] = {
         'foundation_id': foundation, 'stage': stage,
         'resource': {'name': resource_name,

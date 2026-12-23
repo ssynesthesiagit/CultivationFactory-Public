@@ -127,7 +127,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.heaven_devouring_shedding_womb_v0_2B.devouring_womb_frame": {
    "text_sha256": "c057648eee5ad5c465ce2a8ba0f7831aba15d58f4e24151ded0a797a6360f927",
@@ -317,17 +317,28 @@
        "formula": "2*pb+key"
       },
       {
-       "type": "advantage",
+       "type": "check_against",
        "applies_to": "self",
-       "duration": "until_end_of_your_next_turn",
-       "on": "the next check against that pressure",
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "ALL"
-        ],
-        "next": true
-       }
+       "abilities": [
+        "STR",
+        "DEX",
+        "CON",
+        "INT",
+        "WIS",
+        "CHA"
+       ],
+       "against": [
+        "poisoned",
+        "frightened",
+        "grappled",
+        "restrained",
+        "possession",
+        "drain",
+        "body_suppression",
+        "source_suppression"
+       ],
+       "mode": "ADVANTAGE",
+       "duration": "until_end_of_your_next_turn"
       }
      ]
     }
@@ -386,6 +397,29 @@
        "source_suppression"
       ]
      }
+    },
+    {
+     "type": "check_against",
+     "applies_to": "self",
+     "abilities": [
+      "STR",
+      "DEX",
+      "CON",
+      "INT",
+      "WIS",
+      "CHA"
+     ],
+     "against": [
+      "drain",
+      "poison",
+      "poisoned",
+      "source_corruption",
+      "possession",
+      "body_suppression",
+      "source_suppression"
+     ],
+     "mode": "ADVANTAGE",
+     "duration": "one_minute"
     }
    ],
    "range": {

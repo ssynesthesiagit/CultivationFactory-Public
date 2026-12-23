@@ -264,7 +264,6 @@ STAGE2_KIND_CONTENT_TYPES: dict[str, frozenset[str]] = {
     "method_activation": frozenset({"cultivation_method"}),
     "foundation_acquisition": frozenset({"foundation"}),
     "foundation_expression": frozenset({"foundation_expression"}),
-    "foundation_stage": frozenset({"foundation"}),
     "aspect_training_attempt": frozenset({"aspect"}),
     "talent_training_attempt": frozenset({"talent"}),
     "manual_training_attempt": frozenset({"recorded_art"}),

@@ -7,6 +7,10 @@
      "type": "temp_hp",
      "applies_to": "self",
      "formula": "pb+key"
+    },
+    {
+     "type": "stand_up",
+     "applies_to": "self"
     }
    ],
    "activation": {
@@ -90,6 +94,16 @@
        ]
       }
      ]
+    },
+    {
+     "type": "disadvantage",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "on": "Opportunity Attacks against you",
+     "roll_target": {
+      "kind": "opportunity_attack",
+      "side": "target"
+     }
     }
    ],
    "modifier": null,
@@ -120,7 +134,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.white_crane_cloud_step_v0_2B.refined_wings_remember_ground": {
    "text_sha256": "bd4405f133543f775c0b5735e645ac8770f74ed091c118227c73dcbcf29bc8ad",
@@ -167,7 +181,8 @@
      "applies_to": "self",
      "mode": "move",
      "distance_ft": 10,
-     "no_opportunity_attacks": true
+     "no_opportunity_attacks": true,
+     "only_if_miss": true
     }
    ],
    "activation": {

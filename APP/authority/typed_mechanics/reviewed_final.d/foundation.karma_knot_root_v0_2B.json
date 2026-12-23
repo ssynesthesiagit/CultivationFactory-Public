@@ -3,55 +3,8 @@
   "foundation.karma_knot_root_v0_2B.ledger_witness": {
    "text_sha256": "aa03833561a74f544e30f793b912211a366e0299b357980ee3503e003bc1744e",
    "effects": [],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "self",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1613",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "origin": "model_v2",
-      "roll_target": {
-       "kind": "save"
-      },
-      "type": "attack_modifier"
-     },
-     {
-      "ability": "none",
-      "applies_to": "self",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1613",
-      "flat": 1,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "spend_resource"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "roll must be inside Fixed Karma Knot Scope",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_save",
-    "source": "model_v2",
-    "targets": [],
-    "when": "use"
-   },
    "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Spend 1 Karmic Due after rolling but before the outcome"
+    "economy": "passive"
    },
    "range": {
     "feet": 0,
@@ -73,7 +26,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.karma_knot_root_v0_2B.red_cord_guard": {
    "text_sha256": "a8c8e43f0e157a0b94c98211faa607d5be39e0f57f52be85c0c43a2cee9f53ea",
@@ -242,7 +196,37 @@
     {
      "of": [
       "foundation.karma_knot_root_v0_2B.knot_judgment",
-      "foundation.karma_knot_root_v0_2B.red_cord_guard"
+      "foundation.karma_knot_root_v0_2B.red_cord_guard",
+      "foundation.karma_knot_root_v0_2B.ledger_witness"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.karma_knot_root_v0_2B.refined_true_ledger_witness": {
+   "text_sha256": "011e4a15199a5886405bb6ac97e4c903d3f611dee144e66d2522084182fef103",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.karma_knot_root_v0_2B.ledger_witness"
      ],
      "plus": "pb"
     }

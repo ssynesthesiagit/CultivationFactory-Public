@@ -20,6 +20,61 @@
      "subject": "marked"
     }
    ]
+  },
+  "foundation.seven_star_sword_heart_v0_2B.seven_star_correction": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Seven-Star Correction",
+     "rolls": [
+      "attack"
+     ],
+     "other": "marked",
+     "op": "bonus",
+     "bonus": [
+      "pb",
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "star_intent": 1
+      }
+     ],
+     "then": {
+      "success": [
+       {
+        "type": "state",
+        "name": "Seven-Star Correction",
+        "label": "Seven-Star Correction",
+        "applies_to": "self",
+        "duration": "until_end_of_turn"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "foundation.seven_star_sword_heart_v0_2B.star_refusal_guard": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Star-Refusal Guard",
+     "other": "marked",
+     "op": "bonus",
+     "bonus": [
+      "pb",
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "star_intent": 1
+      }
+     ],
+     "reaction": true
+    }
+   ]
   }
  }
 }

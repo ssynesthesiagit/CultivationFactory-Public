@@ -1,11 +1,12 @@
 """One turn at the table: remember, ask the game master, roll, save.
 
-The model has two jobs a turn, one at a time. It writes a short passage, and then, while the player reads, one record line
-for each thing in it that is new or changed. Those lines are the only way anything enters the world, and the next turn's
-prompt is built from the world, so nothing depends on the model's memory.
+The model has three jobs a turn, one at a time. It writes a short passage, then, while the player reads, four things to do next,
+and last one record line for each thing in the passage that is new or changed. Those lines are the only way anything enters the
+world, and the next turn's prompt is built from the world, so nothing depends on the model's memory.
 """
 from __future__ import annotations
 
+import json
 import re
 
 from . import book, mortal
@@ -37,12 +38,11 @@ Difficulty: 10 easy, 13 fair, 16 hard, 19 very hard. Harm is dice or none: 1d4 a
 EXAMPLE of a passage
 The ferryman bites the coin, looks at it, and bites it again. "This one's been to a funeral." He hands it back wet. Out on the river the rope has started to hum, and the two goats tied in the bow turn their heads toward the far bank together. "You want to cross now," he says, "or you want to cross tomorrow with whoever that is?\""""
 
-RECORDS = """The passage is told and the player is reading it. Add nothing to it. Answer with lines only, each beginning with one of the capital words below.
+OFFER = """The passage is told and the player is reading it. What could the character do next? Answer with these four lines and nothing else, each with one thing:
+{four}
+Each has 4 to 12 words and is concrete to this moment: someone to speak to, a thing to touch, a way to go. Make the four differ in kind, such as careful, bold, kind, greedy or strange. Never hint which is wise, and never offer what was just done."""
 
-First, four things the character could do next:
-CHOICE | I ... (4 to 12 words, concrete to this moment: someone to speak to, a thing to touch, a way to go. Make the four differ in kind, such as careful, bold, kind, greedy or strange. Never hint which is wise, and never offer what was just done)
-
-Then the records, one line for each thing in that passage that is new or has changed. Whatever is not recorded never happened; what the RECORDS already say needs no new line. Record only what the passage itself shows, and never guess at losses. Use the names in the RECORDS.
+RECORDS = """The passage is told and the player is reading it. Add nothing to it. Now write down what in that passage is new or has changed: one line for each thing, each beginning with one of the capital words below. Whatever is not recorded never happened; what the RECORDS already say needs no new line. Record only what the passage itself shows, and never guess at losses. Use the names in the RECORDS.
 TIME | how long the passage took, such as 10 minutes, 2 hours, until dawn (always the first record)
 COIN | character | -2 CC | what for (when coins change hands in the passage: minus when the character pays, plus when they gain; a price, an offer or a debt is no payment, and what the story already shows as paid is not paid again)
 GO | place name | what a visitor sees there | the town or place it lies in (only if the characters moved)
@@ -69,8 +69,17 @@ HEAL | who | 1d4 | how
 FACT | name | what is true"""
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. Use the names. No commentary."""
 
-KEYS = "TIME GO PERSON NAME LEAVES ITEM GONE FACT SECRET FEELS PROMISE DONE COIN HEAL REST EVENT HEARD CHECK CHOICE".split()
-RECORD = re.compile(rf"^[\s*`>-]*({'|'.join(KEYS)})\s*\|(.*)$")
+COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"REFUSED": 1}
+OFFERS = ("CHOICE", "DAO", "SHADOW")
+RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS, 'CHECK'])})\s*\|(.*)$")
+HOURS = {"dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
+
+# Shapes a local model cannot write outside of. The account models go by the words alone.
+PROSE = """prose ::= ["]? [A-Z] [a-z' ] [^|—]+\ncell ::= [^|\\n]+\n"""  # it starts like a sentence, never like another CHECK
+TOLD = PROSE + "root ::= prose"
+TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " cell " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | " ("none" | [1-4] "d" ("4" | "6" | "8"))'
+RECORDED = ('root ::= "TIME | " time ("\\n" record)*\ntime ::= [1-9] [0-9]? " " ("minutes" | "hours" | "days") | "until " (' + " | ".join(f'"{word}"' for word in HOURS) + ")\n"
+            "record ::= " + " | ".join(f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items() if key != "TIME") + "\ncell ::= [^|\\n]+")
 KEEP, ENOUGH = 12, 24  # lines kept word for word; summarise once this many are waiting
 PAGES = 6  # pages of the world book handed over each turn
 
@@ -91,14 +100,12 @@ def split(text: str, *, partly: bool = False) -> tuple[str, list[list[str]]]:
 
 
 def minutes(text: str, now: int) -> int:
-    text = text.lower()
-    for word, hour in (("dawn", 5), ("sunrise", 5), ("morning", 7), ("noon", 12), ("midday", 12), ("afternoon", 14),
-                       ("dusk", 18), ("evening", 18), ("nightfall", 20), ("midnight", 24)):
-        if word in text:
-            return (hour * HOUR - now % DAY) % DAY or DAY
-    count = float((re.search(r"\d+(?:\.\d+)?", text) or ["1"])[0])
-    unit = DAY if "day" in text else 7 * DAY if "week" in text else HOUR if "hour" in text else 1
-    return min(int(count * unit), 60 * DAY)
+    """How long "20 minutes", "2 hours" or "until dusk" is."""
+    if count := re.search(r"(\d+(?:\.\d+)?)\s*(minute|hour|day|week)", text.lower()):
+        return min(int(float(count[1]) * {"minute": 1, "hour": HOUR, "day": DAY, "week": 7 * DAY}[count[2]]), 60 * DAY)
+    if hour := next((HOURS[word] for word in HOURS if "until " + word in text.lower()), None):
+        return (hour * HOUR - now % DAY) % DAY or DAY
+    return 10
 
 
 def ago(minutes_past: int) -> str:
@@ -138,6 +145,10 @@ class Scene:
         ids = ",".join(map(str, self.ids))
         return self.world.things(f"kind='promise' AND state='' AND holder IN ({ids}) ORDER BY id")
 
+    def offered(self) -> dict:
+        """The choices under the last passage."""
+        return next((json.loads(line["data"]) for line in reversed(self.lines) if line["kind"] == "gm" and line["data"]), {})
+
     def said(self, line: dict) -> str:
         if line["kind"] == "gm":
             return line["text"]
@@ -156,11 +167,14 @@ class Scene:
     def sheet(self, one: dict) -> str:
         data = one["data"]
         scores = " ".join(f"{key} {mortal.signed(mortal.mod(score))}" for key, score in data["abilities"].items())
-        lines = [f"{one['name']}, {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['background']}, level 0 mortal. "
+        standing = f"level {data['level']} cultivator on the path of {data['path']}, {data['aspect']}, awakened and taught no art yet" if data["level"] else "level 0 mortal"
+        lines = [f"{one['name']}, {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['background']}, {standing}. "
                  f"{'Dying. ' if data.get('dying') else ''}HP {data['hp']}/{data['max_hp']}. {scores}. Trained in {', '.join(data['trained'])}.",
                  f"From {data['home']}. {data['reason']}",
                  f"Insight, {data['insight']['name']}: {data['insight']['text']}",
                  f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in self.items(one["id"]))]
+        if data.get("dao"):
+            lines.append("Their Dao, in one sentence: " + data["dao"])
         if known := self.world.notes(one["id"], "fact", 8):
             lines.append("Known: " + "; ".join(known))
         return "\n".join(lines)
@@ -198,7 +212,7 @@ class Scene:
         if away > DAY:
             here.append(f"{away // DAY} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")
         if self.actor["data"]["trial"] == "waiting":
-            here.append(f"The trial bell at the {self.land['gate']} rings at dawn, in about {minutes('dawn', world.now) // HOUR} hours. "
+            here.append(f"The trial bell at the {self.land['gate']} rings at dawn, in about {minutes('until dawn', world.now) // HOUR} hours. "
                         "The trial itself is no part of this scene, and nobody climbs before the player says so.")
         out.append("WHERE AND WHEN\n" + "\n".join(here))
 
@@ -268,7 +282,8 @@ class Scene:
         """The pages about this place and the people in play, then those closest to what the player is doing."""
         books, pages = book.books(self.party["region"]), book.pages()
         truths = self.world.setting("truths")
-        named = [book.ref(books[-1], name) for name in (self.place["name"], *talked[:2])]
+        standing = self.land["standing"].get(self.actor["data"]["trial"])
+        named = [book.ref(books[-1], name) for name in (self.place["name"], *talked[:2], standing) if name]
         found = [ref for ref in dict.fromkeys([*named, *self.world.recall(action, meaning, books)]) if ref in pages][:PAGES]
         return [pages[ref] + (f"{'' if 'Secret:' in pages[ref] else ' Secret:'} {truths[ref]}" if ref in truths else "") for ref in found]
 
@@ -300,7 +315,7 @@ class Scene:
         marks: list[dict] = []
         order = {"GO": 0, "TIME": 1, "NAME": 2, "PERSON": 3, "ITEM": 4}
         for key, *parts in sorted(records, key=lambda row: order.get(row[0], 5)):
-            if any(parts) and key not in ("CHECK", "CHOICE"):
+            if any(parts) and hasattr(self, "on_" + key.lower()):  # the others are no records
                 getattr(self, "on_" + key.lower())(marks, *(parts + ["", "", ""])[:4])
         return marks
 

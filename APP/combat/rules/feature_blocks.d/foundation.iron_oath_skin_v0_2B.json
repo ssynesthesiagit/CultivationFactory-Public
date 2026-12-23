@@ -38,6 +38,25 @@
   },
   "foundation.iron_oath_skin_v0_2B.oath_skin_frame": {
    "block": "already_applied"
+  },
+  "foundation.iron_oath_skin_v0_2B.iron_oath_boundary": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Iron Oath Boundary",
+     "while": "Iron Oath Boundary",
+     "against": [
+      "forced_movement",
+      "frightened",
+      "charmed",
+      "dominated",
+      "disarmed"
+     ],
+     "op": "better",
+     "limit": "round"
+    }
+   ]
   }
  }
 }

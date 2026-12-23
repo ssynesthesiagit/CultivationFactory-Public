@@ -17,7 +17,7 @@
     },
     {
      "type": "on_event",
-     "event": "hit",
+     "event": "own_hit",
      "while": "Seven-Star Sword Court",
      "by": "self",
      "on": "enemy",
@@ -61,18 +61,35 @@
    "target": {
     "text": "Self and your Marked Star"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.seven_star_sword_heart_v0_2B.seven_star_correction": {
    "text_sha256": "5312eb4b8ceacf7c35b40bc556ac6fa1a515942c468e561a5fcc161588ceba3e",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "while": "Seven-Star Correction",
+     "by": "self",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "name": "Seven-Star Correction"
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "no_action",
-    "trigger": "You miss your Marked Star with a qualifying attack roll from an attack or Foundation-aligned technique.",
-    "requirement": null,
-    "source": "printed_action_type"
+    "economy": "passive"
    },
    "range": {
     "kind": "special",
@@ -247,7 +264,8 @@
     {
      "of": [
       "foundation.seven_star_sword_heart_v0_2B.sword_heart_line",
-      "foundation.seven_star_sword_heart_v0_2B.star_refusal_guard"
+      "foundation.seven_star_sword_heart_v0_2B.star_refusal_guard",
+      "foundation.seven_star_sword_heart_v0_2B.seven_star_correction"
      ],
      "plus": "pb"
     }

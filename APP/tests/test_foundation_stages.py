@@ -2,10 +2,11 @@
 
 import pytest
 
+from character_creation.feature_choices import owed
 from combat.factory_compiler import compile_character
 from combat.tabletop import sheet_library
 from non_aspect_authority import foundation_mechanics as fm
-from non_aspect_authority.foundation_features import features_for_stage, foundation_feature_blocks
+from non_aspect_authority.foundation_features import features_for_stage, foundation_feature_blocks, owned_features
 from tests.h1_support import sheet
 from tests.worker2_support import ALLY, FOE, OWNER, candidate, fixture, reload, sealed_native_attack, settle, turn
 
@@ -29,7 +30,7 @@ def test_integrated_progression_is_cumulative_and_includes_printed_rider(fid):
     assert integrated == awakened | printed_integrated
     assert names(fid, "Intermediate") == integrated
     assert integrated < names(fid, "Refined") < names(fid, "Perfected")
-    doc = sheet([])
+    doc = sheet([], cl=9)  # from CL 10 on it is Refined
     doc["foundation"] = {"foundation_id": fid, "stage": "Integrated"}
     library = sheet_library(doc, [], set())
     group = next(g for g in library["groups"] if g["key"] == "cultivation")
@@ -69,6 +70,24 @@ def test_weak_reed_evolutions_keep_their_printed_progression_floor():
     assert evolutions <= refined
     assert "Perfected: Unbroken Reed" not in refined
     assert "Perfected: Unbroken Reed" in perfected
+
+
+def test_the_stage_and_the_one_refined_pick_follow_the_cl():
+    """Refined comes at CL 10 and Perfected at CL 15; where the Bible offers several Refined expressions the player picks one,
+    and the sheet asks for it until then."""
+    sword = "sword_bones_v0_2B"
+    foundation = {"foundation_id": sword, "stage": "Awakened"}
+    picked = f"foundation.{sword}.refined_bone_sheath_guard"
+
+    def stages(cl, refined=None):
+        doc = {**sheet([], cl=cl, refined=refined), "foundation": foundation}
+        return [row["id"] for row in owned_features(doc) if row["stage"] in ("Refined", "Perfected")], owed(doc)
+
+    choice = f"foundation.{sword}.refined_expression"
+    assert stages(9) == ([], [])
+    assert stages(10) == ([], [choice])
+    assert stages(10, picked) == ([picked], [])
+    assert stages(15, picked) == ([picked, f"foundation.{sword}.perfected_bone_deep_severance"], [])
 
 
 def test_mei_jiang_integrated_last_cinder_guard_through_table_and_cold_reload(tmp_path):

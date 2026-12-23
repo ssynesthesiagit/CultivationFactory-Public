@@ -43,6 +43,18 @@ _CANONICAL_PATHS = {
 }
 
 
+# One progression for every Foundation. Latent prints no features; Unstable is not a stable stage, so it grants none.
+STAGE_ORDER = ("Latent", "Common Expression", "Awakened", "Integrated", "Refined", "Perfected")
+
+
+def stage_at(stage: str | None, cl: int) -> str | None:
+    """The stage a Foundation has reached: the one it started with, Refined from Core Formation (CL 10), Perfected from
+    Nascent Soul (CL 15). It is worked out wherever it is needed and never stored."""
+    if stage is None or cl < 10:
+        return stage
+    return "Perfected" if cl >= 15 else "Refined"
+
+
 def foundation_registry_sha256() -> str:
     """Hash of the runtime Foundation registry as read (no descriptor pin)."""
     return _REGISTRY_SHA256
@@ -398,8 +410,9 @@ def foundation_passive_definitions(foundation: dict[str, Any]) -> dict[str, Any]
 
 def resolve_initial_foundation_mechanics(
     foundation: dict[str, Any], selected_path_ids: list[str], *, stage: str | None = None,
+    cl: int = INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"],
 ) -> dict[str, Any]:
-    """Compile source formulas eligible at an explicitly published initial stage.
+    """Compile source formulas eligible at the stage this Foundation has reached at ``cl`` from its initial stage.
 
     This does not apply bonuses to a character. Stage2 must bind the selected
     version, acquisition, stage and supported Paths before using these formulas
@@ -408,7 +421,8 @@ def resolve_initial_foundation_mechanics(
     """
     initial = resolve_initial_foundation_state(foundation, selected_path_ids, stage=stage)
     definitions = foundation_passive_definitions(foundation)
-    chosen = initial["stage"]
+    chosen = stage_at(initial["stage"], cl)
+    rank = STAGE_ORDER.index(chosen) if chosen in STAGE_ORDER else None
     result = {
         "schema": FOUNDATION_INITIAL_MECHANICS_SCHEMA,
         "foundation_id": initial["foundation_id"],
@@ -426,30 +440,11 @@ def resolve_initial_foundation_mechanics(
 
     def availability(fields: dict[str, str], statistic: str) -> str:
         requirement = fields.get("Available At", "").split(";", 1)[0].strip()
-        stable_required = "while foundation is stable" in fields.get("Limit", "").casefold()
-        if stable_required and chosen == "Unstable":
+        # An Unstable Foundation has no ranked stage, so it meets no feature's stage.
+        if rank is None:
+            return "condition_required"
+        if rank < STAGE_ORDER.index(requirement):
             return "unavailable"
-        # Latent is not the source's Common Expression or Awakened grant.
-        # An Unstable status likewise cannot establish a ranked stage when
-        # a feature explicitly requires one.
-        if chosen == "Latent" and requirement != "Latent":
-            return "unavailable"
-        if requirement:
-            allowed = {
-                "Latent": {"Latent"},
-                "Common Expression": {"Common Expression", "Awakened", "Integrated"},
-                "Common Expression or higher": {"Common Expression", "Awakened", "Integrated"},
-                "Awakened": {"Awakened", "Integrated"},
-                "Awakened or higher": {"Awakened", "Integrated"},
-                "Integrated": {"Integrated"},
-                "Integrated or higher": {"Integrated"},
-                "Refined": {"Refined", "Perfected"},
-                "Perfected": {"Perfected"},
-            }.get(requirement)
-            if allowed is None or chosen == "Unstable":
-                return "condition_required"
-            if chosen not in allowed:
-                return "unavailable"
         if statistic == "speed_ft" and re.search(
             r"while .*?(?:armor|restraints|footwork)", fields.get("Effect", ""), re.IGNORECASE,
         ):
@@ -472,10 +467,8 @@ def resolve_initial_foundation_mechanics(
                 f"foundation.{initial['foundation_id']}.{statistic}.initial."
                 f"{chosen.lower().replace(' ', '-')}.v1"
             )
-            # Only the selected published initial stage can enable an explicit
-            # additive Integrated rider. Target CL never supplies that stage.
             effect = fields.get("Effect", "")
-            if chosen == "Integrated" and statistic in {"hp_maximum", "path_resource_maximum"} and re.search(
+            if (rank or 0) >= STAGE_ORDER.index("Integrated") and statistic in {"hp_maximum", "path_resource_maximum"} and re.search(
                 r"(?:Integrated:.*?another PB|reaches Integrated,.*?additional proficiency bonus)", effect,
                 re.IGNORECASE,
             ):
@@ -537,12 +530,12 @@ def verified_initial_foundation_record_source(record):
     return source
 
 
-def initial_foundation_mechanics_for_record(record, selected_path_ids, *, stage=None):
+def initial_foundation_mechanics_for_record(record, selected_path_ids, *, stage=None, cl=INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"]):
     """Consume only a source-proved record of the supported installed version."""
     source = verified_initial_foundation_record_source(record)
     if source is None:
         return None
-    return resolve_initial_foundation_mechanics(source, selected_path_ids, stage=stage)
+    return resolve_initial_foundation_mechanics(source, selected_path_ids, stage=stage, cl=cl)
 
 
 def installed_foundation_state(mechanics, record_id, event_id):

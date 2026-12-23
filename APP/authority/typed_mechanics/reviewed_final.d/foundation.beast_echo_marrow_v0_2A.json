@@ -19,7 +19,7 @@
    "target": {
     "text": "Yourself and one bonded companion or ally within 60 ft"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "bonus_action"
    },
@@ -95,6 +95,18 @@
        ]
       }
      ]
+    },
+    {
+     "of": [
+      "foundation.beast_echo_marrow_v0_2A.beast_sense_witness"
+     ],
+     "rewrite": {
+      "plus": {
+       "Beast-Echo Marrow State": [
+        "pb"
+       ]
+      }
+     }
     }
    ]
   },
@@ -266,7 +278,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "modifier": null,
    "upgrades": [
     {
@@ -290,9 +302,33 @@
      "limit": "once_per_round",
      "effects": [
       {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "formula": "pb"
+       "type": "choose_effects",
+       "name": "Predator Answer",
+       "count": 1,
+       "result": "was hit",
+       "options": [
+        {
+         "label": "Gain temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Move 5 feet, no Opportunity Attacks",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        }
+       ]
       }
      ]
     }

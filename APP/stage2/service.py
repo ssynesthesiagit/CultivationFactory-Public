@@ -694,7 +694,6 @@ HF1_KINDS = {
     "method_activation",
     "foundation_acquisition",
     "foundation_expression",
-    "foundation_stage",
     "aspect_training_attempt",
     "talent_training_attempt",
     "manual_training_attempt",
@@ -733,7 +732,6 @@ KIND_PARAMETER_KEYS: dict[str, frozenset[str]] = {
     "method_activation": frozenset({"refill_current"}),
     "foundation_acquisition": frozenset({"stage"}),
     "foundation_expression": frozenset(),
-    "foundation_stage": frozenset({"stage"}),
     "training_source_access": frozenset({"access_mode"}),
     "aspect_training_attempt": frozenset({"attempt_id", "retry_of_attempt_id", "training_source_record_id", "selected_ability", "time_die_result", "dc_die_result", "check_die_result"}),
     "talent_training_attempt": frozenset({"attempt_id", "retry_of_attempt_id", "training_source_record_id", "selected_ability", "time_die_result", "dc_die_result", "check_die_result"}),
@@ -784,8 +782,6 @@ def _canonical_event_details(kind: str, details: dict[str, Any]) -> dict[str, An
             "foundation_record_id": details["foundation_record_id"],
             "path_id": details["path_id"],
         }
-    if kind == "foundation_stage":
-        return {"stage": details["stage"]}
     if kind == "new_aspect_bonus_talent_acquisition":
         return {"entitlement_event_id": details["entitlement_event_id"]}
     if kind == "cultivation_insight_acquisition":
@@ -1775,10 +1771,6 @@ class RulesCausalStage2Service:
         elif kind == "foundation_expression":
             base = state["foundation"] if isinstance(state["foundation"], dict) else {}
             state["foundation"] = {**base, "state": "expressed", "expression_record_id": rid, "path_id": details["path_id"], "event_id": eid}
-        elif kind == "foundation_stage":
-            base = state["foundation"] if isinstance(state["foundation"], dict) else {}
-            state["foundation"] = {**base, "state": "active", "stage": details["stage"], "stage_event_id": eid}
-            state["resources"] = deepcopy(outputs.get("resources_after", state["resources"]))
         elif kind in {"aspect_training_attempt", "talent_training_attempt", "manual_training_attempt"}:
             txn = deepcopy(adv["training_transaction"])
             state["training_transactions"][txn["attempt_id"]] = txn
@@ -2122,16 +2114,16 @@ class RulesCausalStage2Service:
         rid = f.get("expression_record_id") or f.get("record_id")
         return self._resolve_record_after_proof(conn, project_id, rid) if rid else None
 
-    def _initial_foundation_mechanics(self, record, state):
+    def _initial_foundation_mechanics(self, record, state, cl):
         if record is None:
             return None
         from non_aspect_authority.foundation_mechanics import initial_foundation_mechanics_for_record
-        return initial_foundation_mechanics_for_record(record, list(state["paths"]), stage=(state.get("foundation") or {}).get("stage"))
+        return initial_foundation_mechanics_for_record(record, list(state["paths"]), stage=(state.get("foundation") or {}).get("stage"), cl=cl)
 
     def _foundation_hp_adjustment(self, conn, project_id, state, result, *, cl, pb):
         """Replace one flat maximum contribution as PB changes; never add it per level."""
         record = self._foundation_modifier_record(conn, project_id, state)
-        mechanics = self._initial_foundation_mechanics(record, state)
+        mechanics = self._initial_foundation_mechanics(record, state, cl)
         if mechanics is None:
             return result, [], {}
         result = deepcopy(result)
@@ -2169,7 +2161,7 @@ class RulesCausalStage2Service:
         context = self._formula_context(state, cl, pb)
         method = self._active_record(conn, project_id, state.get("method"))
         foundation = self._foundation_modifier_record(conn, project_id, state)
-        if foundation is not None and self._initial_foundation_mechanics(foundation, state) is not None:
+        if foundation is not None and self._initial_foundation_mechanics(foundation, state, cl) is not None:
             bindings.append(_binding(foundation, "foundation_state_authority", state["record_event_ids"].get(foundation["record_id"])))
         equipment_records = [self._resolve_record_after_proof(conn, project_id, rid) for rid in state.get("equipment", [])]
         for spec in auth.get("resources", []):
@@ -2181,7 +2173,7 @@ class RulesCausalStage2Service:
             for role, rec in (("method_delta", method), ("foundation_delta", foundation)):
                 if not rec:
                     continue
-                mechanics = self._initial_foundation_mechanics(rec, state) if role == "foundation_delta" else None
+                mechanics = self._initial_foundation_mechanics(rec, state, cl) if role == "foundation_delta" else None
                 modifiers = mechanics["resource_modifiers"] if mechanics is not None else _authority(rec).get("resource_modifiers", [])
                 for modifier in modifiers:
                     if modifier.get("resource_id") not in {resource_id, "*"}:
@@ -4186,19 +4178,6 @@ class RulesCausalStage2Service:
                 if auth.get("foundation_record_id") != f.get("record_id") or auth.get("path_id") not in state["paths"]:
                     blockers.append(_block("FOUNDATION_PATH_EXPRESSION_MISMATCH", pointer, "The Foundation expression does not match the acquired Foundation and active Path.", authority=auth, foundation=f, paths=state["paths"]))
                 details = {**details, "foundation_record_id": auth.get("foundation_record_id"), "path_id": auth.get("path_id")}
-            if kind == "foundation_stage":
-                f = state.get("foundation")
-                stage = details.get("stage")
-                if not isinstance(f, dict) or not f.get("expression_record_id"):
-                    blockers.append(_block("FOUNDATION_EXPRESSION_REQUIRED", pointer, "Foundation stage progression requires a legal Path expression."))
-                stage_order = auth.get("stage_order", [])
-                current_stage = f.get("stage") if isinstance(f, dict) else None
-                expected_index = 0 if current_stage is None else stage_order.index(current_stage) + 1 if current_stage in stage_order else -1
-                if stage not in stage_order or stage_order.index(stage) != expected_index:
-                    blockers.append(_block("FOUNDATION_STAGE_PROGRESSION_INVALID", pointer, "Foundation stages must progress exactly in published order.", current_stage=current_stage, requested_stage=stage, stage_order=stage_order))
-                min_cl = int(auth.get("minimum_cl_by_stage", {}).get(stage, 99))
-                if cl < min_cl:
-                    blockers.append(_block("FOUNDATION_STAGE_BEFORE_MINIMUM_CL", pointer, "The requested Foundation stage occurs before its published minimum CL.", stage=stage, minimum_cl=min_cl, cl=cl))
             if kind == "new_aspect_bonus_talent_acquisition":
                 entitlement_id = details.get("entitlement_event_id")
                 entitlement_attempt_id = details.get("entitlement_attempt_id")
@@ -4288,15 +4267,11 @@ class RulesCausalStage2Service:
                     )
                     calculation["inputs"] = deepcopy(calculation_payload)
                     calculation["outputs"] = deepcopy(calculation_payload)
-            # Derived resource recalculation on activation, stage, and equipment.
-            if kind in {"foundation_stage", "equipment_acquisition"} and state["paths"] and state["current_cl"]:
+            # Derived resource recalculation on equipment.
+            if kind == "equipment_acquisition" and state["paths"] and state["current_cl"]:
                 temp = _deepcopy(state)
-                if kind == "foundation_stage":
-                    f = temp["foundation"]
-                    temp["foundation"] = {**f, "state": "active", "stage": details.get("stage"), "stage_event_id": event_id}
-                else:
-                    temp["equipment"].append(record["record_id"])
-                    temp["record_event_ids"][record["record_id"]] = event_id
+                temp["equipment"].append(record["record_id"])
+                temp["record_event_ids"][record["record_id"]] = event_id
                 path = self._resolve_record_after_proof(conn, row["project_id"], temp["paths"][0])
                 resources_after, extra_bindings, trace = self._resource_recalculation(conn, row["project_id"], temp, cl=temp["current_cl"], pb=proficiency_bonus(temp["current_cl"]), path=path, current_resources=temp["resources"])
                 bindings.extend(extra_bindings)

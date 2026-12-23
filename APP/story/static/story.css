@@ -122,6 +122,37 @@ dt { color: var(--cf-muted); }
 .choices { display: grid; gap: var(--space-2); }
 .choices:not(:empty) { margin-top: var(--space-5); }
 .choice { justify-content: start; padding: var(--space-3) var(--space-4); font-weight: 500; font-size: var(--text-md); line-height: 1.4; text-align: left; }
+.dao-pull, .turning { --pull: var(--cf-gold-text); }
+.shadow { --pull: var(--cf-danger-text); }
+.choice:is(.dao-pull, .shadow) { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: var(--space-3); align-items: center; border-color: var(--pull); }
+.choice .hexagram { gap: 3px; width: 30px; padding: 0; color: var(--pull); }
+.choice .hexagram i { height: 4px; }
+.pull-name { display: block; color: var(--pull); font-size: var(--text-sm); }
+.turning { display: grid; gap: var(--space-2); padding-block: var(--space-4); }
+.turning.shadow { --pull: var(--cf-danger-text); }
+.turning p:first-child { color: var(--pull); }
+.turning .dao { font-size: var(--text-lg); }
+#trial { margin-bottom: var(--space-2); color: var(--cf-muted); }
+#trial strong { color: var(--cf-gold-text); }
+.reading { display: grid; gap: var(--space-5); }
+.dao { font: 700 var(--text-xl)/1.35 var(--cf-font-display); text-wrap: balance; }
+.reading fieldset { display: grid; gap: var(--space-3); margin: 0; padding: 0; border: 0; }
+.reading legend { margin-bottom: var(--space-3); padding: 0; color: var(--cf-muted); }
+.way { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); cursor: pointer; }
+.way input { position: absolute; opacity: 0; }
+.way > span:last-child { display: grid; gap: var(--space-2); color: var(--cf-text); line-height: 1.5; }
+.way strong { font: 700 var(--text-lg)/1.2 var(--cf-font-display); }
+.way:has(:checked) { border-color: var(--cf-accent); background: var(--cf-panel); box-shadow: inset 0 0 0 1px var(--cf-accent); }
+.way:has(:focus-visible) { outline: 2px solid var(--cf-accent); outline-offset: 2px; }
+.way:has(:checked) .hexagram { color: var(--cf-gold-text); }
+.hexagram { display: grid; gap: 5px; align-content: start; width: 52px; padding-top: 4px; color: var(--cf-faint); }
+.hexagram i { height: 6px; background: currentColor; }
+.hexagram .broken { background: linear-gradient(90deg, currentColor 41%, transparent 41% 59%, currentColor 59%); }
+.refused { display: grid; justify-items: start; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); }
+.path { display: grid; gap: var(--space-2); }
+.group.my-way { grid-template-columns: 52px minmax(0, 1fr); gap: var(--space-4); }
+.my-way .hexagram { color: var(--cf-gold-text); }
+.my-way > div { display: grid; gap: var(--space-2); }
 .passage { display: grid; gap: var(--space-3); font-size: var(--text-md); line-height: 1.65; }
 .name { display: inline; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font-weight: inherit; line-height: inherit; text-align: inherit; text-decoration: underline dotted 1px var(--cf-accent); text-underline-offset: .25em; }
 .name:hover:not(:disabled) { background: none; color: var(--cf-link-hover); text-decoration-style: solid; }

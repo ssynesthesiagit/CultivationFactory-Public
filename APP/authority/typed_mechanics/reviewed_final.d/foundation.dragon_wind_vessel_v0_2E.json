@@ -391,6 +391,30 @@
        ]
       }
      ]
+    },
+    {
+     "of": [
+      "foundation.dragon_wind_vessel_v0_2E.momentum_guard"
+     ],
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "of": [
+      "foundation.dragon_wind_vessel_v0_2E.momentum_step"
+     ],
+     "effects": [
+      {
+       "type": "ignore_difficult",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ]
     }
    ]
   }

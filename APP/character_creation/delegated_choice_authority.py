@@ -148,7 +148,6 @@ _STAGE2_DELEGATED_SLOT_KINDS = {
     **_DIRECT_STAGE2_SLOT_KINDS,
     "foundation_acquisition": _FOUNDATION_SLOT,
     "foundation_expression": _FOUNDATION_SLOT,
-    "foundation_stage": _FOUNDATION_SLOT,
     "background_acquisition": "background_choice",
     # Background rows are authenticated route consequences.
     # They remain in the typed Stage 2 catalog ledger, but are not delegated

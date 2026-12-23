@@ -155,7 +155,7 @@
   },
   "foundation.mud_lotus_dantian_v0_2A.lotus_recovery_field": {
    "text_sha256": "3730167e058458358c18f21376de875365a11aa5aeb10506ada46704ae8658ce",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "effects": [
     {
      "type": "state",

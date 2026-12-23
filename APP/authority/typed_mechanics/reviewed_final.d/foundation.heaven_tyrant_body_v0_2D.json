@@ -70,7 +70,7 @@
    "target": {
     "text": "One hostile creature you hit within reach"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "free": true
   },
   "foundation.heaven_tyrant_body_v0_2D.imperial_shoulder_gate": {
@@ -165,7 +165,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.heaven_tyrant_body_v0_2D.refined_nine_form_blood": {
    "text_sha256": "7851556fb0169f134ed5262ea93aa4a2911eb43049560111d491899b2593dd03",

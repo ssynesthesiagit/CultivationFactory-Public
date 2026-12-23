@@ -154,7 +154,7 @@ def check(who: dict, skill: str, difficulty: str, edge: str = "") -> dict:
     dc = int(number[0]) if number else next((value for word, value in EASE.items() if word in difficulty.lower()), 13)
     named = next((name for name in SKILLS if name.lower() == skill.strip().lower()), None)
     ability = SKILLS.get(named) or next((key for key in ABILITIES if skill.strip().upper().startswith(key)), "WIS")
-    bonus = mod(who["abilities"][ability])  # a mortal's proficiency bonus is +0
+    bonus = mod(who["abilities"][ability]) + (2 if who["level"] and named in who["trained"] else 0)  # a mortal's proficiency bonus is +0
     tilt = "advantage" if edge.lower().startswith("adv") else "disadvantage" if edge.lower().startswith("dis") else ""
     fell = [chance.randint(1, 20) for _ in range(2 if tilt else 1)]
     kept = (max if tilt == "advantage" else min)(fell)
@@ -177,6 +177,13 @@ def hurt(who: dict, amount: int) -> str:
         return "dying"
     who["dying"] = {"good": 0, "bad": 0}
     return "dying"
+
+
+def awaken(who: dict, path: str, aspect: str) -> None:
+    """The first level: a path, an Aspect, its hit die and a proficiency bonus of +2."""
+    die = 12 if path == "Body Refining" else 8
+    hp = max(1, die + mod(who["abilities"]["CON"]))
+    who.update(level=1, path=path, aspect=aspect, die=die, hit_die=1, hp=hp, max_hp=hp)
 
 
 def heal(who: dict, amount: int) -> None:
@@ -205,7 +212,7 @@ def rest(who: dict, long: bool) -> str:
         who.update(hp=who["max_hp"], hit_die=1)
         return "all wounds"
     if who.get("hit_die", 1) and who["hp"] < who["max_hp"]:
-        total, _ = roll(f"1d6{mod(who['abilities']['CON']):+d}")
+        total, _ = roll(f"1d{who.get('die', 6)}{mod(who['abilities']['CON']):+d}")
         who["hit_die"] = 0
         heal(who, max(1, total))
         return f"{max(1, total)} hit points"

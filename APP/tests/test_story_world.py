@@ -1,7 +1,9 @@
 """The Story: what the game master records stays in the world, and the dice decide who lives."""
 import pytest
 
-from story import book, gm, models, mortal, table
+from story import book, dao, gm, models, mortal, table, trial
+
+pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
 
 @pytest.fixture
@@ -10,7 +12,9 @@ def play(tmp_path, monkeypatch):
     script, prompts = [], []
 
     def ask(model, system, talk, on_text=None, **_):
-        prompts.append(talk[-1] if len(talk) == 1 else talk[0])
+        if talk[-1].startswith(gm.OFFER[:60]) and str(script[0]).split(" ")[0] not in gm.OFFERS:
+            return ""  # choices are scripted only where a test looks at them
+        prompts.append("\n".join(talk))
         answer = script.pop(0)
         if isinstance(answer, Exception):
             raise answer
@@ -104,8 +108,8 @@ def test_the_night_and_the_bell_are_kept_by_the_game(play):
     assert seen["clock"] == "Day 2, before dawn" and not seen["gate"]
     seen = play.act(who, "The court.", "TIME | 10 minutes\nGO | Foot of the Cloud Stair | the court | Baizha")
     assert seen["gate"]
-    seen = play.act(who, "The bell.", "TIME | 1 minute", kind="climb")
-    assert seen["you"]["trial"] == "at the gate" and seen["clock"] == "Day 2, early morning"
+    seen = play.act(who, "The bell.", "TIME | 3 days", kind="climb")
+    assert seen["you"]["climb"]["event"] == 1 and seen["clock"] == "Day 2, early morning"
 
 
 def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(play, tmp_path):
@@ -120,7 +124,7 @@ def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(pla
 
 
 def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play):
-    who = play.born("A gate. A bunk is 2 CC.", "CHOICE | I knock.\nCHOICE | I climb the wall.\nTIME | 5 minutes\nCOIN | you | -2 CC | a bunk")
+    who = play.born("A gate. A bunk is 2 CC.", "CHOICE | I knock.\nCHOICE | I climb the wall.", "TIME | 5 minutes\nCOIN | you | -2 CC | a bunk")
     seen = play.game.view(who["party"], who["player"])
     assert seen["lines"][0]["data"] == {"who": who["player"], "choices": ["I knock.", "I climb the wall."]}
     assert "COIN" not in str(seen["lines"]) and not [line for line in seen["lines"] if line["kind"] == "mark"]  # a price is not yet a payment
@@ -139,3 +143,52 @@ def test_a_turn_cut_off_by_a_restart_is_played_when_the_game_is_back(play, tmp_p
     with again.world.turn:
         assert [line["text"] for line in again.view(who["party"], who["player"])["lines"]][-2:] == ["I ring the bell.", "It rings."]
     assert not again.world.setting("playing")
+
+
+def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(play):
+    who = play.born()
+    play.act(who, "The first step.", "TIME | 1 minute", kind="climb")
+    assert play.act(who, "Yes.", kind="ask")["lines"][-1]["text"] == "Yes."  # a question outside the story brings no next event
+    for number in range(trial.EVENTS):
+        seen = play.act(who, f"Outcome {number}.", f"Event {number}.", "TIME | 1 minute", text=f"Deed {number}.")
+    assert seen["lines"][-1]["text"] == f"Outcome {number}.\n\nEvent {number}."
+    assert seen["you"]["trial"] == "weighing" and seen["place"]["name"] == "The Night Field"
+    names = list(dao.aspects())[:3]
+    ways = "\n".join(f"ASPECT | {name} | you did it" for name in names)
+    seen = play.act(who, f"DAO | You hold on.\n{ways}\nASPECT | Way of Nothing Known | no", kind="weigh")
+    assert all(f"Deed {number}." in play.asked[-1] for number in range(trial.EVENTS))
+    assert [way["name"] for way in seen["offer"]] == names
+    before = mortal.check(seen["you"], seen["you"]["trained"][0], "10")["bonus"]
+    seen = play.act(who, "You wake.", "TIME | 1 hour", kind="vow", text=f"{names[1]} | {seen['offer'][1]['paths'][0]}")
+    you = seen["you"]
+    assert (you["trial"], you["level"], you["aspect"], you["dao"]) == ("disciple", 1, names[1], "You hold on.") and seen["place"]["name"] == "Disciples' Terrace"
+    assert you["hp"] == you["max_hp"] >= 7 and mortal.check(you, you["trained"][0], "10")["bonus"] == before + 2
+
+
+def test_a_third_failed_roll_ends_the_trial_but_not_the_life(play, monkeypatch):
+    who = play.born()
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 1)
+    play.act(who, "The first step.", "TIME | 1 minute", kind="climb")
+    for told in (["You slip.", "The next step."], ["You slip.", "The next step."], ["You fall."]):
+        seen = play.act(who, "CHECK | Athletics | 16 | the step", *told, "TIME | 1 minute")
+    assert "has failed it" in play.asked[-1] and (seen["you"]["trial"], seen["place"]["name"], seen["gate"]) == ("refused", "Foot of the Cloud Stair", False)
+    assert play.act(who, "Rain.", "TIME | 1 hour")["you"]["state"] == ""
+
+
+def test_a_dao_offers_a_choice_calls_its_shadow_and_changes_after_a_night(play):
+    who = play.born()
+    way = next(iter(dao.aspects()))
+    one = play.game.world.thing(who["player"])["data"]
+    mortal.awaken(one, "Qi Cultivation", way)
+    with play.game.world.saving():
+        play.game.world.change(who["player"], data={**one, "trial": "disciple", "dao": "You hold on.", "leaned": {"dao": 0, "shadow": 0}, "read": 0})
+    seen = play.act(who, "The gate.", "CHOICE | I wait.\nDAO | I hold the gate.", "TIME | 1 minute")
+    for _ in range(dao.FAR):
+        assert "SHADOW" not in play.asked[-2]
+        assert seen["lines"][-1]["data"]["dao"] == "I hold the gate."
+        seen = play.act(who, "It holds.", "DAO | I hold the gate.", "TIME | 1 minute", text="I hold the gate.")
+    assert "SHADOW" in play.asked[-2]
+    seen = play.act(who, "You shut them in.", "SHADOW | I bar it.", "TIME | 1 minute", text="I hold the gate.")
+    seen = play.act(who, "They burn.", "TIME | 1 minute", text="I bar it.")
+    seen = play.act(who, "DAO | You hold on after it is dead. | You barred the gate.", "Morning.", "TIME | 1 minute", kind="sleep", text="")
+    assert "I bar it." in play.asked[-3] and (seen["you"]["dao"], seen["you"]["wrong"]) == ("You hold on after it is dead.", True)

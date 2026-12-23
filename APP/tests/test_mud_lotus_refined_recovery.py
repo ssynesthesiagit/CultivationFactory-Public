@@ -6,17 +6,17 @@ from tests.foundation_table_support import setup, use
 from tests.worker2_support import OWNER, ALLY, FOE, turn, reload
 
 
-@pytest.mark.parametrize('kind,name,tag', [
-    ('mirror', 'Still Lake Breath', 'frightened'),
-    ('lotus', 'Lotus-Root Recovery', 'poisoned'),
+@pytest.mark.parametrize('kind,name,tag,amount', [
+    ('mirror', 'Still Lake Breath', 'frightened', 6),
+    ('lotus', 'Lotus-Root Recovery', 'poisoned', 10),  # PB more: at CL 10 the Refined recovery is owned
 ])
-def test_foundation_boon_on_an_ally_grants_the_ally_not_the_caster(tmp_path, kind, name, tag):
+def test_foundation_boon_on_an_ally_grants_the_ally_not_the_caster(tmp_path, kind, name, tag, amount):
     combat, table, mid = setup(tmp_path, kind, initial=1)
     turn(table, mid, OWNER)
     use(combat, table, mid, name, ALLY)
     engine = reload(tmp_path, mid)
     ally, owner = engine.state.actors[ALLY], engine.state.actors[OWNER]
-    assert ally.temporary_hp == 6
+    assert ally.temporary_hp == amount
     assert owner.temporary_hp == 0
     grants = [c for c in ally.conditions.values() if c.condition_id == 'condition:typed.save_against']
     assert grants and grants[0].data['rule']['save_against']['mode'] == 'ADVANTAGE'

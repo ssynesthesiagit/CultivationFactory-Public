@@ -62,6 +62,22 @@ def menu(features):
     return rows
 
 
+def owed(sheet):
+    """The owned features that take a build pick and have none recorded: Path features, and from Core Formation the one
+    Refined expression of a Foundation that has the player choose it."""
+    from non_aspect_authority.foundation_features import expression_choice
+    from non_aspect_authority.foundation_mechanics import stage_at
+
+    paths = sheet.get("path_and_subpath") or {}
+    foundation = sheet.get("foundation") or {}
+    cl = int((sheet.get("identity") or {}).get("cultivation_level") or 1)
+    owned = list(paths.get("path_feature_record_ids") or [])
+    if stage_at(foundation.get("stage"), cl) in ("Refined", "Perfected"):
+        owned.append(expression_choice(foundation.get("foundation_id")))
+    built = paths.get("feature_build_choices") or {}
+    return [key for key in owned if key in contracts() and key not in built]
+
+
 def creation_features(path_ids):
     """The CL1 Path features a new character gains, which are offered for a Defensive Discipline pick at creation."""
     from stage2.ability_changes import published_path_records

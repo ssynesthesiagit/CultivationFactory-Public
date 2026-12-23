@@ -24,7 +24,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "effects": [
     {
      "type": "state",
@@ -302,12 +302,21 @@
     "trigger": null,
     "requirement": null,
     "source": "inferred",
-    "trigger_reading": {
-     "kind": "own_hit",
-     "where": {
-      "scoped": true
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "scoped": true
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self",
+       "scoped": true
+      }
      }
-    }
+    ]
    },
    "range": null,
    "area": null,

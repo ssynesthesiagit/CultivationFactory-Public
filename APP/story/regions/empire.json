@@ -8,6 +8,35 @@
   "sect": "White Lotus Cloud Granary",
   "start": "Three Lanterns House",
   "gate": "Foot of the Cloud Stair",
+  "host": "Elder Fan, round, jolly and exact",
+  "home": {
+    "place": "Disciples' Terrace",
+    "about": "A long wet terrace a mile up in the cloud, with a dormitory of black wood at one end and rice to the edge of everything. New disciples sleep twenty to a room and wake to the count."
+  },
+  "trial": [
+    {
+      "place": "The Four Thousand Steps",
+      "about": "The stair above the court, wet stone going up into the cloud, each step a hand higher than is comfortable, roped on one side and open on the other.",
+      "work": "It shows who carries another and who climbs over them. A step grows heavier under anyone thinking of a person they wronged. Other climbers are always within reach, and it is a long fall.",
+      "hour": "morning"
+    },
+    {
+      "place": "The Ledger Room",
+      "about": "A long dry room inside the mountain, ledgers to the ceiling, one desk, one lamp, one clerk who does not look up.",
+      "work": "A mistake or a favour is offered that helps the climber, and someone else will pay for it. The climber's own debts and deeds already stand on a page, in a hand they know. The clerk never advises.",
+      "hour": "afternoon"
+    },
+    {
+      "place": "The Night Field",
+      "about": "A flooded terrace under no moon, a post, a lamp with oil for one watch, and rice standing as high as a person.",
+      "work": "Something in the rice speaks kindly, in voices it has eaten, some of them known to the climber. The lamp keeps it off. It can take a hand, a memory or a life, and it keeps every bargain.",
+      "hour": "nightfall"
+    }
+  ],
+  "standing": {
+    "refused": "Becoming sectless",
+    "disciple": "Granary disciples"
+  },
   "primer": [
     "Shengzhou is an ancient empire, rich, crowded and rotten. Everything has a form, a fee and a hand held out for the bribe. Its tools are old: paper, bronze, barges, oil lamps, the abacus, the ox. There is no gunpowder weapon and no machine finer than a lock gate. Under the paper stand clan halls, ancestor tablets, magistrates, kowtows and Face. The law is real, exact and for sale. People survive by owing the right person.",
     "The world is dark and does not forgive. The strong take from the weak and call it order. Kindness exists, costs the one who shows it, and is remembered for years. The poor sell their hair, their names and their children. People joke about it, drily, because they have to live here. Things that should stay dead are fed at the back door.",

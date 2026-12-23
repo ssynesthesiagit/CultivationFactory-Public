@@ -18,7 +18,7 @@
    "rules": [
     {
      "kind": "speed_bonus",
-     "ft": 5
+     "ft": 10
     }
    ]
   },

@@ -194,7 +194,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -232,7 +232,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -257,12 +257,21 @@
     "trigger": null,
     "requirement": null,
     "source": "inferred",
-    "trigger_reading": {
-     "kind": "own_hit",
-     "where": {
-      "subject": "hurt_team"
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "subject": "hurt_team"
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self",
+       "subject": "hurt_team"
+      }
      }
-    }
+    ]
    },
    "range": null,
    "area": null,
@@ -358,6 +367,18 @@
        ]
       }
      ]
+    },
+    {
+     "of": [
+      "foundation.iron_oath_skin_v0_2B.stand_fast_witness"
+     ],
+     "rewrite": {
+      "plus": {
+       "Iron Oath Boundary": [
+        "pb"
+       ]
+      }
+     }
     }
    ]
   }
