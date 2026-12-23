@@ -283,7 +283,7 @@ async function main() {
   draw();
   wireTabs();
   for (const type of ["pointerenter", "focusin", "dragenter"]) $("portrait").addEventListener(type, loadPictures, {once: true});
-  $("portrait").addEventListener("click", event => { if (!picturesReady) void loadPictures().then(() => event.target.click()); }); // a press that came first
+  $("portrait").addEventListener("click", event => { if (!picturesReady) void loadPictures().then(() => event.target.closest("button, #portrait").click()); }); // a press that came first
   connect();
   const wanted = params.get("tab");
   if (tabs.some(tab => tab.dataset.tab === wanted)) void openTab(wanted);

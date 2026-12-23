@@ -7,7 +7,7 @@
 
 const TOKEN = 512;              // the saved token, in pixels
 const BOX = { w: 360, h: 540 }; // the picture on screen, at most
-const TAKES = "20 seconds on a graphics card, 3 to 4 minutes while Qwen has the cards.";
+const TAKES = "Under a minute on the graphics card, 3 to 4 minutes on the processor while the card is busy.";
 // Where the head usually is, as fractions of the picture's width/height, for each framing Anima paints.
 const HEAD = { portrait: { x: 0.5, y: 0.42, r: 0.36 }, upper: { x: 0.5, y: 0.21, r: 0.19 }, full: { x: 0.5, y: 0.11, r: 0.08 } };
 
