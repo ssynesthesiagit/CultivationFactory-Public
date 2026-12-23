@@ -75,7 +75,7 @@ Moving **20+ feet** on your turn grants **Half Cover (+2 AC & Dex saves)** until
 
 ### Polearm Vaulter, Rope Swing Adept & Unwilling Boost *(Technique)*
 - **Polearm Vaulter / Rope Swing Adept:** Pole-vault with no check (`+15 ft` horizontal or `+10 ft` vertical jump by expending Focus); attach/detach ropes or hooks as a Bonus Action and swing upward.
-- **Unwilling Boost:** Convert a provoking enemy's Opportunity Attack (or ally's Reaction boost) into **`+15 feet` instant burst movement** (horizontal or half vertical).
+- **Unwilling Boost:** When your movement provokes an Opportunity Attack from a creature at least your size, the attack still resolves normally, and you convert it into **`+15 feet` instant burst movement** for the round (horizontal or half vertical)—automatically (no action or Reaction) if the attack hits, or by spending your **Bonus Action** if it misses. An ally may spend its **Reaction** to boost you the same way without harming you.
 
 ---
 

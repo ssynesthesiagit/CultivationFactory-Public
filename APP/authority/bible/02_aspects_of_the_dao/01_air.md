@@ -249,7 +249,7 @@ Command the atmosphere across an entire valley or city. Choose up to **three dec
 
 ## Cultivation Insights
 
-- **Cloud-Step Novice** *(Air, CL 4+):* *Feather-Fall Breath* lets you glide 15 ft horizontally; 1/Short Rest, stay aloft 1 extra round before falling.
+- **Cloud-Step Novice** *(Air, CL 4+):* *Feather-Fall Breath* lets you move 10 ft horizontally before landing; 1/scene, when you would fall after ending your turn in the air, delay the fall until the end of your next turn.
 - **Living Bellows Body** *(Air, Body Refining, CL 6+):* 1/Short Rest, auto-succeed on a save against inhaled poison, gas, or suffocation; Currents centered on you gain +10 ft push.
 - **Wind-Line Archer** *(Air, Barrage or Sniper, CL 6+):* Ranged attacks through your Currents ignore long-range Disadvantage and push struck targets 5 ft.
 - **Four-Wind Adept** *(Air, Breath Beyond the Skin, CL 8+):* Assign **two Vectors** to each *Gather Current*; 1/Short Rest, open Initiative with a free Current around you.

@@ -83,12 +83,12 @@ RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS, 'CHECK'])})\s*\|
 HOURS = {"dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
 
 # Shapes a local model cannot write outside of. The account models go by the words alone.
-PROSE = """prose ::= ["]? [A-Z] [a-z' ] [^|—*]+\ncell ::= [^|\\n]+\n"""  # it starts like a sentence, never like another CHECK
+PROSE = """prose ::= part ("\\n\\n" part)*\npart ::= ["]? [A-Z] [a-z' ] [^|—*\\n]+\ncell ::= [^|\\n]+\n"""  # every paragraph starts like a sentence, never like a CHECK
 TOLD = PROSE + "root ::= prose"
 ONE = """\none ::= ["]? [A-Z] [^.!?|—*\\n]+ [.!?] ["]?"""  # a sentence
 ARRIVED = """root ::= one " " one (" " one)? "\\n\\n" one " " one " " one (" " one)? "\\n\\n" one " " one (" " one)?""" + ONE
 HAPPENS = """root ::= one " " one " " one (" " one)? (" " one)?""" + ONE
-TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " cell " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | " ("none" | [1-4] "d" ("4" | "6" | "8"))'
+TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " skill " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | " ("none" | [1-4] "d" ("4" | "6" | "8"))\nskill ::= ' + " | ".join(f'"{name}"' for name in (*mortal.SKILLS, "Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"))
 RECORDED = ('root ::= "TIME | " time ("\\n" record)*\ntime ::= [1-9] [0-9]? " " ("minutes" | "hours" | "days") | "until " (' + " | ".join(f'"{word}"' for word in HOURS) + ")\n"
             "record ::= " + " | ".join(f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items() if key != "TIME") + "\ncell ::= [^|\\n]+")
 KEEP, ENOUGH = 12, 24  # lines kept word for word; summarise once this many are waiting

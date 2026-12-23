@@ -49,9 +49,13 @@ def test_on_kill_drop_and_mark():
     f = Fight([T + "berserker.savage_focus_sanguine_invigoration#sanguine_invigoration"])
     f.foe.current_hp = 1; f.me_hits()
     assert f.me.temporary_hp == 10
-    f = Fight([T + "warleader.core_shouts_morale_miracles#legion_unending"], focus=1)
-    f.ally.current_hp = 5; f.foe_hits(20, who=ALLY)
-    assert f.ally.current_hp == 5 and f.me.resources[FOCUS] == 0
+    f = Fight([T + "warleader.core_shouts_morale_miracles#legion_unending", "WARLEADER_BASE_SET_THE_STANDARD"])
+    f.me.resources["resource:named.momentum_mark"] = 2
+    for standard, hp, marks in ((False, 0, 2), (True, 5, 1)):
+        if standard:
+            f.me_uses("Set the Standard")
+        f.ally.current_hp = 5; f.foe_hits(20, who=ALLY)
+        assert (f.ally.current_hp, f.me.resources["resource:named.momentum_mark"]) == (hp, marks), standard
     for response, event, more in (("overcommit_step", "moved", {"moved_ft": 15}), ("overexpose", "became_hidden", {})):
         f = Fight(["TAL_YANG_OVERBRIGHT_TRAIL", "TAL_YANG_OVERKINDLED_RESPONSES#" + response])
         f._give(FOE, {"type": "mark", "mark": "Overkindled Mark", "applies_to": "target"})

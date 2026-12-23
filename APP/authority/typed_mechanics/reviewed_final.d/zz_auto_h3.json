@@ -64,14 +64,17 @@
    "name": "Sovereign Shield-Soul Bastion *(Absolute Defense Apex — Grounded)*"
   },
   "tianxia.talent.shield.sovereign_bastion_techniques#shield_soul_never_falls": {
-   "text_sha256": "92b666b8cf0b185c395b6bf45acca71f10331d5f828bd6fb8dff0c0451ca2139",
+   "text_sha256": "36f990f91c5ac95fa4e494b96633b6ee1bc0cd5a95f0b69e79030eb01482f876",
    "activation": {
     "economy": "no_action",
     "trigger": "You would drop to 0 HP",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "drop_to_zero"
+    }
    },
-   "use_limit": "none",
+   "use_limit": "once_per_long_rest",
    "effects": [
     {
      "type": "hold_at_1hp",
@@ -90,7 +93,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus": {
    "text_sha256": "6ead764b9ee24863e4b45e5348d68957577b092d0e36152dbd83ddea18074a9f",

@@ -2,7 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "TAL_EARTH_WEIGHT_SEAL_STRIKE": {
-   "text_sha256": "e903f70cf7629461b61f6ee41b2dc67a75ac549b29af2cef986805500c3af343",
+   "text_sha256": "f90ae19565ae0eedcd3723eeb07a793a5e11ee0a6b15fd51b74f1ccaff89630d",
    "activation": {
     "economy": "no_action",
     "source": "reviewed_final",

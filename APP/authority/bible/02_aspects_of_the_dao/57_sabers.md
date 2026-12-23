@@ -127,8 +127,8 @@ Overwhelming saber-pressure crushes hesitation across the battlefield:
 - **Spirit Awakening (Ancestral Execution Name):** 1/round spend 1 Resonance on a hit to give the target **Disadvantage** on its next Wisdom save against Fear, Intimidation, or execution authority.
 
 ### Cultivation Insights
-- **Dao Guard Veteran (Saber):** Increase *Guard-Cutting Parry* damage reduction by **`+3`**.
-- **Red Sash Pursuer (*Red Trail Pursuit*):** Increase pursuit movement by **`+10 feet`**.
+- **Dao Guard Veteran (Saber):** Increase *Guard-Cutting Parry* damage reduction by **`+2`**.
+- **Red Sash Pursuer (*Red Trail Pursuit*):** Increase pursuit movement by **`+5 feet`**.
 - **Butcher's Mercy (Saber):** Gain proficiency in Medicine or Intimidation; bind a *Saber Wound* without a roll on a willing/helpless target.
 - **Cavalry Cut Familiarity (*Cavalry Crescent Method*):** Advantage on riding/mounted checks and cutting from a mount.
 - **Shield-Breaking Eye (Saber):** Studying a guarded enemy reveals which save (Str, Dex, or Wis) is weakest against your Way of the Saber pressure.

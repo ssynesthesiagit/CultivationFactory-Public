@@ -1033,7 +1033,7 @@
     "reviewed_on": "2026-12-16"
   },
   "tianxia.talent.athletics.polearm_vaulter_rope_swing_adept_unwilling_boost_technique": {
-    "text_sha256": "3557bf5d73ee8e32c376b820d57ad00a0395d328830365296350fe46884b55ea",
+    "text_sha256": "5fdc4f0192eab21593e0d276d6f9e123f960b28bfc9e5e49b2b2329cc1e0b06e",
     "abilities": [
       {
         "key": "polearm_vaulter_rope_swing_adept",
@@ -1081,7 +1081,7 @@
           }
         ],
         "automation_coverage": "FULL",
-        "text_sha256": "2764c348784f2333a62e6407abb0f563b21670be59d00995722ce693ba30d50e",
+        "text_sha256": "5fed51a21b8d609c2d8dc7e6abd800eb9811bc30f3b9c97b185038db1d643103",
         "text_lines": [
           0,
           2
@@ -18922,7 +18922,7 @@
     ]
   },
   "tianxia.talent.shield.sovereign_bastion_techniques": {
-    "text_sha256": "5e7b9ad235578d2bf88246082d5e7602167d6ecda96c03fa0731d456cf534d9b",
+    "text_sha256": "96356e35a0464055eaea83741cb27e1227a0a08b7c29d6d8771f5410840bcc19",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -18975,7 +18975,7 @@
       {
         "key": "shield_soul_never_falls",
         "name": "Shield Soul Never Falls",
-        "text_sha256": "92b666b8cf0b185c395b6bf45acca71f10331d5f828bd6fb8dff0c0451ca2139",
+        "text_sha256": "36f990f91c5ac95fa4e494b96633b6ee1bc0cd5a95f0b69e79030eb01482f876",
         "text_lines": [
           0,
           1,
@@ -22745,7 +22745,7 @@
     ]
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts": {
-    "text_sha256": "b98338d4f4f03db214a66665295ddf7805dd0b714aaa887614d2eb02caca6dbc",
+    "text_sha256": "0a9397c794c9e51ab7dda42d9626ef30ac526349aecb8af3af2c01c8c488581c",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -22810,7 +22810,7 @@
       {
         "key": "hungry_root_drinks_the_spill",
         "name": "Hungry Root Drinks the Spill",
-        "text_sha256": "2e2277f1851b197b5f817cd14a492b603d682bae68d0609b88461dd0c98e5672",
+        "text_sha256": "aeb24472d032bc2761d1173662444c4bba67fe978eb615a9b697ba3eb822e89a",
         "text_lines": [
           0,
           1,
@@ -23114,14 +23114,14 @@
     ]
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles": {
-    "text_sha256": "8ee1a903d650532e4f69d7430e6905f2f5905bc083f87d2c69466608ecebc4ab",
+    "text_sha256": "65386e92a4829d45e42df0fa4de82d322fcc2b70cf25825f92b6f8fd5f187f8c",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
       {
         "key": "legion_unending",
         "name": "Legion Unending",
-        "text_sha256": "bfaddbb29b04bd15d3e4cb0ac3b332514237a249578eb00329ceaf2492e24194",
+        "text_sha256": "d7b1767b23b19e30de5aa9b4e88b29258e4ccf9f7d61f97e5e9d759be7a10cb7",
         "text_lines": [
           0,
           1,

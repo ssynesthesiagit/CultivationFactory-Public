@@ -81,9 +81,9 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
     past = next((row for row in backgrounds() if row["name"] == background), None) or chance.choice(backgrounds())
     first = chance.sample(past["abilities"], 2)
     order = first + chance.sample([key for key in ABILITIES if key not in first], 4)
-    scores = dict(zip(order, chance.choice(SPREADS)))
-    for ability, add in chance.choice((((first[0], 2),), ((first[0], 1), (first[1], 1)))):
-        scores[ability] += add
+    bought = dict(zip(order, chance.choice(SPREADS)))
+    rise = chance.choice(({first[0]: 2}, {first[0]: 1, first[1]: 1}))
+    scores = {key: bought[key] + rise.get(key, 0) for key in ABILITIES}
     known = insights()
     insight = known[chance.choice([name for name in past["origins"] if name in known] or list(known))]
     trades = _trades(past["trades"])
@@ -96,7 +96,8 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
     return {
         "region": region_key, "name": name["name"], "hanzi": name["hanzi"], "meaning": name["meaning"], "lean": lean,
         "age": chance.randint(16, 24), "home": chance.choice(land["homes"]), "reason": chance.choice(land["reasons"]),
-        "background": past["name"], "wealth": past["wealth"], "abilities": {key: scores[key] for key in ABILITIES},
+        "background": past["name"], "wealth": past["wealth"], "abilities": scores,
+        "bought": bought, "rise": rise, "rises": past["abilities"],  # what the birth page needs to spend the points anew
         "trained": list(dict.fromkeys(trained)),
         "insight": {"name": insight["name"], "text": insight["text"]}, "equipment": _gear(past["equipment"], trades),
         "coin": sum(chance.randint(1, sides) for _ in range(count)) * worth, "hp": hp, "max_hp": hp, "level": 0}

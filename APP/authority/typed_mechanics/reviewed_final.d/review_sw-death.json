@@ -1114,7 +1114,7 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.disease.contaminated_wound_trigger_hit_with_weapon_or_fever_seed_1_turn_1_cp": {
-   "text_sha256": "6ea91df302e5ae0395944338e7fc57bc1e822dc75b382559736c7792d4d9cc89",
+   "text_sha256": "d2f8da2becb464e5bc7e104a68475e01128ae092f00a2abe898f9849c0a3bbc5",
    "activation": {
     "economy": "no_action",
     "trigger": "You damage a creature with Sow the Fever Seed or a weapon attack",
@@ -1208,7 +1208,7 @@
        "type": "healing_reduction",
        "applies_to": "target",
        "formula": "pb",
-       "duration": "one_minute"
+       "duration": "until_start_of_your_next_turn"
       }
      ],
      "on_success": []

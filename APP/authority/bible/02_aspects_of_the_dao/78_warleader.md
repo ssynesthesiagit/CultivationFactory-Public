@@ -87,7 +87,7 @@ When two Commanded allies have the same hostile creature within reach, each gain
 
 ### Core Shouts & Morale Miracles
 **Prerequisite:** CL 10+
-- **Legion Unending *(Standard; Prereq: Rousing Claxon)*:** Reaction + 1 Mark (or 0 Reaction + expend Focus) when a Commanded ally hits **0 HP**—grant **`2 × CL` Temp HP** *before* the damage lands.
+- **Legion Unending *(Standard; Prereq: Rousing Claxon)*:** While this Standard is active, spend a Reaction + 1 Mark (or 0 Reaction + expend Focus, which ends the active Standard after the trigger resolves) when a Commanded ally hits **0 HP**—grant **`2 × CL` Temp HP** *before* the damage lands (vanish at the start of your next turn).
 - **Recall Spirit *(Magical Shout; Prereq: Rousing Claxon, expend Focus)*:** Shout an ally who died since last turn **back to life** with **`CL + key mod` HP** (+2 Exhaustion; willing soul, body intact).
 - **Thunder Banner Cry *(Magical Shout; Prereq: Breath Support, expend Focus)*:** Con save (`4d8 + key mod` Thunder, `6d8 + key mod` CL 15; half on save) + pushed **10 ft** + **Deafened 1 min**.
 - **Darklands Cry *(Magical Shout, CL 11+, expend Focus)*:** Con save or enemies gain **1 level of Exhaustion** (1/LR per foe).

@@ -53,7 +53,7 @@ Claim solid/earthen ground as **Foundation Spaces** (difficult terrain for enemi
 - **Load-Bearing Back *(Body)*:** Double carrying capacity; Reaction to reduce an adjacent ally's forced movement by **15 feet** (and place a Burden Mark on the source if rooted).
 - **Sinking Foot Rebuke *(Earth Response)*:** *Anchor Step* and *Drag Down* also block Dash, impose Disadvantage on the foe's next Dexterity save, or add +5 ft cost to stand from Prone.
 - **Furrow Shield *(Earth Response)*:** *Raise the Ridge* grants **Three-Quarters Cover (`+5 AC`)**; spend 1 CP to keep the ridge as a Foundation Space until your next turn.
-- **Weight-Seal Strike:** Hitting with *Weight-Seeking Clod* or melee while sharing a surface cuts Speed by 5 ft, blocks Jump, or imposes Disadvantage on the foe's next Shove/Grapple.
+- **Weight-Seal Strike:** Hitting with *Weight-Seeking Clod* or melee while sharing a surface cuts Speed by 5 ft, blocks Jump, or imposes Disadvantage on the foe's next Shove/Grapple until the start of your next turn.
 
 ### Terrain, Senses & Settlement Talents
 - **Humble Wall (Action, 30 ft, 1 min, 1 CP):** Raise two contiguous 5-ft × 3-ft stone berms (Half Cover, crossing costs 1 extra foot of movement per foot, AC 14, HP `15 + CL` each, Immune to Poison and Psychic damage).

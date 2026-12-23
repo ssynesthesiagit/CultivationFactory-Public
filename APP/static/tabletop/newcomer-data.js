@@ -297,9 +297,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "Veil & Outbreak Talents\nRequires: CL 5+\n- Plague Cloud (+2 CP on Outbreak Mode): Lightly obscured spore cloud; failed saves also add 1 Contagion Token (and halve healing at CL 10+)."
     },
     {
-      "source": "tianxia.talent.disease.contaminated_wound_trigger_hit_with_weapon_or_fever_seed_1_turn_1_cp",
-      "name": "Contaminated Wound",
-      "text": "Seed & Symptom Talents\n- Contaminated Wound (Trigger: Hit with weapon or Fever Seed, 1/turn, 1 CP): Add +1d8 Necrotic/Poison (+2d8 CL 5, +3d8 CL 10); Constitution save or gain 1 Contagion Token and healing reduced by PB."
+      "source": "tianxia.talent.disease.purging_breath_action_touch_1_cp",
+      "name": "Purging Breath",
+      "text": "Quarantine & Physician Talents\n- Purging Breath (Action, Touch, 1 CP): Grant an immediate repeat save vs an Infection Effect, remove 1 Contagion Token, suppress Sickened, or grant Advantage on the next Disease save before Short Rest."
     }
   ],
   "Corruption": [

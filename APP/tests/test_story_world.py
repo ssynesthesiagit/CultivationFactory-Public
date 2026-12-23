@@ -56,7 +56,8 @@ def test_every_background_draws_a_complete_mortal():
     for past in mortal.backgrounds():
         life = mortal.draw("empire", past["name"])
         cost = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
-        assert any(sum(cost[score] for score in spread) == 27 for spread in mortal.SPREADS)
+        assert sum(cost[score] for score in life["bought"].values()) == 27 and set(life["rise"]) <= set(life["rises"])
+        assert life["abilities"] == {key: score + life["rise"].get(key, 0) for key, score in life["bought"].items()}
         assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and life["coin"] > 0
         assert not [one for one in (*life["trained"], *life["equipment"]) if one.startswith(("1 ", "one ")) or " or " in one]
 

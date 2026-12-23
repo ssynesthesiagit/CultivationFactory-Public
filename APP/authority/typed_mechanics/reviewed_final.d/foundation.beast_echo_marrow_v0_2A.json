@@ -218,7 +218,7 @@
    }
   },
   "foundation.beast_echo_marrow_v0_2A.marrow_pack_guard": {
-   "text_sha256": "73efdfd84e501dbcc961b4e7af5828db8d9bd621155662249c9e5d5a2ae26fd9",
+   "text_sha256": "60ff7edc892be01a898afd4cb10d63b26b2621df51587d45a13eb79bc3325eb2",
    "effects": [
     {
      "type": "damage_modifier",

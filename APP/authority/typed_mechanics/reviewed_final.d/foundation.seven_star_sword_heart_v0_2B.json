@@ -119,7 +119,7 @@
    "automation_coverage": "FULL"
   },
   "foundation.seven_star_sword_heart_v0_2B.generate_star_intent": {
-   "text_sha256": "7bd6d5214026e46aa558291f5dc1fd8b01323810c9d0ba5a1444ab25614fefe3",
+   "text_sha256": "4a0743bd6dec7ea336598996a72d23f99a387dffdf5d56a4bfca0bc4c880071c",
    "effects": [
     {
      "type": "mark",
@@ -129,11 +129,15 @@
     }
    ],
    "activation": {
-    "economy": "no_action",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "inferred",
-    "trigger_reading": null,
+    "trigger_reading": [
+     {
+      "kind": "initiative"
+     }
+    ],
     "button": true
    },
    "range": {

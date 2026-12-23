@@ -467,7 +467,7 @@ def _answer_ready(engine: Any, target: Any, attacker: Any | None, row: dict[str,
         return False
     if not _generic_in_range(engine, target, attacker, row, subject=target, source=attacker) or not _subject_ok(engine, target, attacker, row):
         return False
-    return not (at == stage == 2 and not _generic_damage_type_ok(engine, row))
+    return not (at == stage == 2 and not _damage_ok(engine, target, row, attacker, target))
 
 
 def _outranked(engine: Any, target: Any, attacker: Any | None, row: dict[str, Any], stage: int, info: dict[str, Any]) -> bool:
@@ -2504,17 +2504,16 @@ def _generic_resource_ok(actor: Any, row: dict[str, Any]) -> bool:
     return not resource_id or actor.resources.get(resource_id, 0) >= 1
 
 
-def _generic_damage_type_ok(engine: Any, row: dict[str, Any]) -> bool:
-    """A "take Fire damage" limit (owner 2026-09-26): the incoming damage type is stashed on the engine
-    by non-sealed code just before the sealed engine commits damage (typed_executor._deal, block_attack
-    -- the sealed _commit_damage does not pass it to on_damage). An unknown type (damage committed by
-    engine-internal code that never went through typed_executor) never satisfies a type-limited row,
-    rather than risk firing when the trigger's named type does not actually match."""
-    types = row.get("damage_types")
-    if not types:
-        return True
-    current = getattr(engine, "_typed_pending_damage_type", None)
-    return current is not None and str(current).upper() in types
+def _damage_ok(engine: Any, owner: Any, row: dict[str, Any], attacker: Any | None, target: Any) -> bool:
+    """Whether the row answers the damage being dealt: its type and the ``where`` line of its trigger."""
+    from .event_filters import fits
+
+    source, kind = getattr(engine, "_typed_damage_origin", ("", ""))
+    kind = str(getattr(engine, "_typed_pending_damage_type", None) or kind).upper()
+    return (not row.get("damage_types") or kind in row["damage_types"]) and (not row.get("where") or fits(
+        engine, owner, row["where"], {"actor": attacker, "subject": target, "damage_type": kind,
+                                      "source_id": source,
+                                      "amount": getattr(engine, "_typed_trigger_damage", 0)}))
 
 
 def _generic_save_ability_ok(row: dict[str, Any], ability: str) -> bool:
@@ -3368,7 +3367,7 @@ def _offer_ally_damaged(engine: Any, target: Any, attacker: Any, pending: int, r
             try:
                 if not _can_trigger(engine, bystander, row) or not _generic_affordable(engine, bystander, row) or not _generic_in_range(engine, bystander, target, row, subject=target, source=attacker):
                     continue
-                if not _generic_damage_type_ok(engine, row):
+                if not _damage_ok(engine, bystander, row, attacker, target):
                     continue
                 taken_over = next((e for e in row.get("effects") or [] if e.get("type") == "redirect_damage_to_self"), None)
                 if taken_over and not _asking(engine, bystander, row) and bystander.current_hp <= target.current_hp:
@@ -3452,7 +3451,7 @@ def _choose_zero_hp_replacer(engine: Any, target: Any, attacker: Any, rows: list
             continue
         if denied and _keeps_above_zero(row):
             continue
-        if _can_trigger(engine, owner, row) and _generic_affordable(engine, owner, row) and _generic_damage_type_ok(engine, row):
+        if _can_trigger(engine, owner, row) and _generic_affordable(engine, owner, row) and _damage_ok(engine, owner, row, attacker, target):
             usable.append(row)
     if len(usable) < 2:
         return rows
@@ -3511,7 +3510,7 @@ def _offer_drop_to_zero_or_bloodied(engine: Any, target: Any, attacker: Any, pen
         try:
             if not _can_trigger(engine, target, row) or not _generic_affordable(engine, target, row):
                 continue
-            if not _generic_damage_type_ok(engine, row):
+            if not _damage_ok(engine, target, row, attacker, target):
                 continue
             budget: list = []
             reduced, rest = _generic_damage_reduction(engine, target, row, pending, budget=budget, attacker=attacker, source_actor_id=source_actor_id)
@@ -3563,7 +3562,7 @@ def _offer_drop_to_zero_or_bloodied(engine: Any, target: Any, attacker: Any, pen
                 try:
                     if not _ally_row_ok(engine, bystander, attacker, target, row) or not _can_trigger(engine, bystander, row):
                         continue
-                    if not _generic_affordable(engine, bystander, row) or not _generic_in_range(engine, bystander, target, row, subject=target, source=attacker) or not _generic_damage_type_ok(engine, row):
+                    if not _generic_affordable(engine, bystander, row) or not _generic_in_range(engine, bystander, target, row, subject=target, source=attacker) or not _damage_ok(engine, bystander, row, attacker, target):
                         continue
                     if not _consent(engine, row, bystander, "DAMAGE_APPLICATION", trigger={
                             "actor_id": source_actor_id, "target_id": target.entity_id, "damage_amount": pending}):
@@ -3615,7 +3614,7 @@ def on_damage_final(engine, target, pending, damage_type, source_id, source_acto
             for row in _ordered_generic_rows(engine, owner.entity_id, kind):
                 if not _can_trigger(engine, owner, row) or not _generic_affordable(engine, owner, row):
                     continue
-                if not _generic_damage_type_ok(engine, row):
+                if not _damage_ok(engine, owner, row, attacker, target):
                     continue
                 if owner is target:
                     if not _subject_ok(engine, owner, attacker, row):
@@ -3662,7 +3661,7 @@ def _generic_damage_responses(engine: Any, target: Any, attacker: Any | None, pe
                 continue
             if not _generic_in_range(engine, target, attacker, row, subject=target, source=attacker):
                 continue
-            if not _generic_damage_type_ok(engine, row) or not _subject_ok(engine, target, attacker, row):
+            if not _damage_ok(engine, target, row, attacker, target) or not _subject_ok(engine, target, attacker, row):
                 continue  # a "from a creature bearing your Waning Mark" limit is checked here too (owner 2026-09-26)
             if _outranked(engine, target, attacker, row, 2, {**damage_info, "pending": pending}):
                 continue  # the owner's order: a more important reaction answers this damage
@@ -3737,13 +3736,15 @@ def _zero_damage_move(engine, target, attacker, row):
 
 
 def on_damage(engine: Any, target: Any, pending: int, reaction_depth: int, source_definition_id: str | None = None,
-              source_actor_id: str | None = None, *, defer_zero_hp: bool = False) -> int:
+              source_actor_id: str | None = None, *, damage_type: str = "", defer_zero_hp: bool = False) -> int:
     """Resolve damage responses; native commitment defers zero-HP decisions to its final checkpoint."""
     from .paid_relocation import preserve_pending
     preserve_pending(engine, "_typed_trigger_damage")
+    preserve_pending(engine, "_typed_damage_origin")
     from .activation_payments import reaction_completed
     _expire_marks(engine)
     engine._typed_trigger_damage = pending  # "half the triggering damage" (Harm Returned, R6)
+    engine._typed_damage_origin = (source_definition_id, damage_type)
     from .gate2_runtime_models import DiceSpec
 
     pending = carry(engine, target, pending)

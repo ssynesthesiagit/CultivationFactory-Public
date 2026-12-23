@@ -114,7 +114,7 @@ An immovable black-tortoise fortress-disc manifests behind your shoulders (groun
 - **Shield Without Distance *(Prereq: Shield-Flight Rescue)*:** Extend *Shield-Flight Rescue* to **300 feet** and *Cover Ally* to **120 feet**; your Shield returns from anywhere on the battlefield automatically.
 - **World-Shouldering Face *(Prereq: Seal the Breach, Reaction, Expend Focus, 1/LR)*:** Hold back a collapsing gate, mountain boulder, siege engine, or massive charging colossus behind an unbreakable Shield Face until the end of your next turn.
 - **Heaven-Crushing Shield Descent *(Prereq: Celestial-Disc Sweep, Action, 120 ft, 20-ft radius × 40-ft high, expend Focus, 1/LR)*:** Slam a giant Shield Soul from the sky—Dex save (`12d10` Bludgeoning/Force, half on save) + **Prone and Restrained**, and allies within 20 feet of impact gain **`3 × PB` Temporary HP** beneath the radiant rim until the end of your next turn.
-- **Shield Soul Never Falls *(Prereq: Sovereign Shield-Soul Bastion)*:** When you would drop to **0 HP**, lose Concentration, or have your Shield shattered—drop to **1 HP + `25` Temp HP**, keep Concentration, keep your Shield intact, or raise a free Shield Face.
+- **Shield Soul Never Falls *(Prereq: Sovereign Shield-Soul Bastion, No Action, 0 CP, 1/LR)*:** When you would drop to **0 HP**, lose Concentration, or have your Shield shattered—drop to **1 HP + `25` Temp HP**, keep Concentration, keep your Shield intact, or raise a free Shield Face.
 
 ---
 

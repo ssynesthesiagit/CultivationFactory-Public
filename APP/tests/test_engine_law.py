@@ -28,7 +28,7 @@ CORE_ID_DEBT = {
         "TAL_DUAL_WIELDING_GREATER_BLADES": 2,
         "TAL_DUAL_WIELDING_AMBIDEXTERITY": 2,
         "TAL_DUAL_WIELDING_PAIRED_RHYTHM": 2,
-        "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike": 2,
+        "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#synchronous_accuracy": 2,
         "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike": 2,
         "TAL_DUAL_WIELDING_TANDEM_OFFENSIVE": 2,
         "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING": 2,

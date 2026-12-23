@@ -14,7 +14,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
     "line": 7,
-    "file_sha256": "fad62562d5e7a1378e07bdbfc750b3c83702210f59b68116c2e3cc3f3b11b0a7",
+    "file_sha256": "a3a91378e8b7f1c7f7ea905748ab560bb7c47ed624a2d9fa8b0c423e99a21d2e",
     "body_refining_variant": {
      "line": 245,
      "variant_id": "tianxia.brvariant.air.bellows-body",
@@ -85,7 +85,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
     "line": 7,
-    "file_sha256": "c8557e9bd65351ea8204dbf3aea5f101400b7ea9e938eb84ecc53f56e3581500",
+    "file_sha256": "2ef5a5b394841a8cf96dffa83e6c501a1dac3ef95df41d3dc0658bfb03d48c87",
     "body_refining_variant": {
      "line": 177,
      "variant_id": "tianxia.brvariant.athletics.tempered-motion",
@@ -410,7 +410,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
     "line": 7,
-    "file_sha256": "ff0080b99ef231d195185e3739ae999673e24d0431232dadc5dc69b483869985",
+    "file_sha256": "a163b59101d8ec9da2e79a177fed5546392012f64c8ed2e863b1272477cf86e7",
     "body_refining_variant": {
      "line": 154,
      "variant_id": "tianxia.brvariant.disease.plague-bearing-body",
@@ -503,7 +503,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
     "line": 7,
-    "file_sha256": "2fce4150b4bd6e1055b910e3f7692618bbeb6ee0e669a98d1db43fc274620252",
+    "file_sha256": "26bd853da9d3e75e3cdef1a4c64cdf5ccc107a462fb4a54ed6fb42974d7d3064",
     "body_refining_variant": {
      "line": 162,
      "variant_id": "tianxia.brvariant.earth.mountain-body-method",
@@ -920,7 +920,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
     "line": 7,
-    "file_sha256": "02df8a88a0fda142f6406f2f2789edcba57232fe3e27ff0330fc62503c3c1544",
+    "file_sha256": "0fd1008a7cb9d06d5b5d6088d0e4e54e9d1c1947adf706c6928e5bd7a2884a95",
     "body_refining_variant": {
      "line": 172,
      "variant_id": "tianxia.brvariant.iron_fist.iron-body-scripture",
@@ -1305,7 +1305,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
     "line": 7,
-    "file_sha256": "0c09c34e77d2e3da37cb67f9afdf319117753d9a0e50aa056388b95d60832f5e",
+    "file_sha256": "5d304c9668d2d3687b443b8481b4188c5d157f5528101859f4dd861181c1233f",
     "body_refining_variant": {
      "line": 125,
      "variant_id": "tianxia.brvariant.sabers.shoulder-and-bone-dao",
@@ -1420,7 +1420,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
     "line": 7,
-    "file_sha256": "fa0d6f9199e4a7e665b76d0f78c04a14e8bbbe107b996c5961ef4e41b75656e4",
+    "file_sha256": "2f21354e8939b6d6e7631f17602bfc445f2f991b8a9f42fc70fd64c587ac9a41",
     "body_refining_variant": {
      "line": 143,
      "variant_id": "tianxia.brvariant.shield.iron-rim-body",
@@ -1740,7 +1740,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
     "line": 7,
-    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "file_sha256": "bf685d2e9eaabeb1b4bddd03a5d3bd2ff7bd9645183f66f0d136066aa75b8bef",
     "body_refining_variant": {
      "line": 141,
      "variant_id": "tianxia.brvariant.verdant_growth.bark-bone-graft",
@@ -1787,7 +1787,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
     "line": 7,
-    "file_sha256": "fdf64e1d6cfc65ed0a70920ec378ee10136d5127d56040e2f2e21afe5b98fa69",
+    "file_sha256": "071a5e088ea50fbd30eee7d6d60e5b1a61aa1364e918d59976eb437fbcdcc229",
     "body_refining_variant": {
      "line": 137,
      "variant_id": "tianxia.brvariant.warleader.frontline-banner-body",

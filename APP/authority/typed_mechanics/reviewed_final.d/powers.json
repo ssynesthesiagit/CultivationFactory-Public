@@ -1942,6 +1942,149 @@
    "target": null,
    "automation_coverage": "FULL",
    "free": true
+  },
+  "foundation.glass_heart_meridian_v0_2A.shatter_guard": {
+   "text_sha256": "05b2ef1013652d4a373ce9fe38c3967a161c846999284a722453e0ab97adc5ae",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": [
+     {
+      "kind": "damaged",
+      "where": {
+       "types": [
+        "psychic"
+       ]
+      }
+     },
+     {
+      "kind": "damaged",
+      "where": {
+       "aspects": [
+        "tianxia.aspect.glass",
+        "tianxia.aspect.illusion",
+        "tianxia.aspect.beauty",
+        "tianxia.aspect.radiance"
+       ]
+      }
+     },
+     {
+      "kind": "critical_hit"
+     }
+    ]
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Glass Reflection"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "foundation.glass_heart_meridian_v0_2A.clear_heart_rebuke": {
+   "text_sha256": "f1eac4614e03799670f803b987a675a4e68b02753501a25eca9aca3a26cb7e0a",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb+key",
+     "damage_types": [
+      "radiant",
+      "psychic"
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self",
+       "scoped": true
+      }
+     }
+    ]
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Glass Reflection"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
+  },
+  "foundation.glass_heart_meridian_v0_2A.transparent_witness": {
+   "text_sha256": "f1940cf26271d7db05fa856217c7669d554029a17c869a8254d2bac7208d76e0",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Glass Reflection"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

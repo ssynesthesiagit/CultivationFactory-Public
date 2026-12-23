@@ -27,8 +27,17 @@ const button = (text, onclick, className = "") => el("button", { type: "button",
 
 async function session() { token = (await (await fetch("/api/session")).json()).token; }
 
+/** Every question to the game goes through here. While the game restarts, or the phone has no signal, it is asked again until there is an answer. */
 async function call(path, body, method = "POST") {
-  const ask = () => fetch(`/api/story${path}`, body === undefined ? {} : { method, headers: { "content-type": "application/json", "x-foundry-token": token }, body: JSON.stringify(body) });
+  const away = document.querySelector("#away");
+  const ask = async () => {
+    for (;;) {
+      const answer = await fetch(`/api/story${path}`, body === undefined ? {} : { method, headers: { "content-type": "application/json", "x-foundry-token": token }, body: JSON.stringify(body) }).catch(() => null);
+      away.hidden = Boolean(answer) && answer.status !== 502; // 502: the phone's relay finds no game
+      if (away.hidden) return answer;
+      await new Promise(done => setTimeout(done, 1000));
+    }
+  };
   let answer = await ask();
   if (answer.status === 403) { await session(); answer = await ask(); } // the game was restarted after this page loaded
   const data = await answer.json().catch(() => ({}));
@@ -84,13 +93,16 @@ function threshold() {
 
 // The birth: a mortal drawn at random, on the form every candidate carries
 
-async function birth(background = "") {
-  const life = await call(`/draw?region=empire${background ? `&background=${encodeURIComponent(background)}` : ""}`);
+const COST = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 }, POINTS = 27;
+
+/** One drawn life, whose scores the player may buy anew. ``spent``: the scores already bought, kept when only the background changes. */
+async function birth(background = "", spent = null) {
+  const { bought, rise: drawnRise, rises, ...life } = await call(`/draw?region=empire${background ? `&background=${encodeURIComponent(background)}` : ""}`);
   document.body.dataset.view = "birth";
   const name = el("input", { id: "name", value: life.name, maxLength: 40, autocomplete: "off", spellcheck: false });
   const beside = el("select", { id: "beside" }, el("option", { value: "" }, "Alone"),
     home.lives.filter(one => one.state !== "dead" && one.trial === "waiting").map(one => el("option", { value: one.party }, `Beside ${one.name}`)));
-  const kinds = el("select", { id: "background", onchange: event => birth(event.target.value) }, el("option", { value: "" }, "Any background"),
+  const kinds = el("select", { id: "background", onchange: event => birth(event.target.value, spent) }, el("option", { value: "" }, "Any background"),
     home.backgrounds.map(one => el("option", { value: one, selected: one === background }, one)));
   const wrong = el("p", { className: "wrong", role: "alert" });
   const begin = button("Begin this life", async () => {
@@ -110,13 +122,41 @@ async function birth(background = "") {
       el("label", { htmlFor: "name" }, "Name", name), el("p", { className: "slip-meaning" }, `Means ${life.meaning}`),
       el("dl", {}, field("Age", life.age), field("Trade", life.background), field("From", life.home[0].toUpperCase() + life.home.slice(1)), field("Reason for climbing", life.reason)),
       el("div", { className: "seal", lang: "zh-Hant", ariaHidden: "true" }, el("span", {}, "准"), el("span", {}, "考"))));
+  if (spent) Object.assign(bought, spent);
+  const ways = [...rises.map(one => ({ [one]: 2 })), ...rises.flatMap((one, at) => rises.slice(at + 1).map(other => ({ [one]: 1, [other]: 1 })))];
+  const same = (one, other) => rises.every(key => one[key] === other[key]);
+  let rise = ways.find(one => same(one, drawnRise));
   const mod = score => { const bonus = Math.floor((score - 10) / 2); return bonus < 0 ? `−${-bonus}` : `+${bonus}`; };
+  const left = el("p", { className: "points", role: "status" }), hp = field("Hit points", "");
+  const buy = (key, by) => { bought[key] += by; spent = bought; settle(); };
+  const rows = Object.keys(life.abilities).map(key => ({ key, bonus: el("strong"), score: el("span"),
+    more: el("button", { type: "button", ariaLabel: `Raise ${key}`, onclick: () => buy(key, 1) }, "+"), less: el("button", { type: "button", ariaLabel: `Lower ${key}`, onclick: () => buy(key, -1) }, "−") }));
+  const lifts = el("select", { id: "rise", onchange: event => { rise = ways[event.target.value]; settle(); } },
+    ways.map((one, at) => el("option", { value: at, selected: one === rise }, Object.entries(one).map(([key, add]) => `+${add} ${key}`).join(", "))));
+  /** Everything the points and the background's increase decide: the scores, the hit points, and what can still be bought. */
+  function settle() {
+    const free = POINTS - Object.values(bought).reduce((sum, score) => sum + COST[score], 0);
+    left.textContent = free === 1 ? "1 point left" : `${free} points left`;
+    for (const { key, bonus, score, more, less } of rows) {
+      life.abilities[key] = bought[key] + (rise[key] || 0);
+      bonus.textContent = mod(life.abilities[key]);
+      score.textContent = life.abilities[key];
+      more.disabled = !(COST[bought[key] + 1] - COST[bought[key]] <= free);
+      less.disabled = bought[key] === 8;
+    }
+    life.hp = life.max_hp = Math.max(1, 6 + Math.floor((life.abilities.CON - 10) / 2));
+    hp.lastChild.textContent = life.max_hp;
+  }
+  settle();
   page.replaceChildren(el("section", { className: "birth" },
-    el("div", { className: "birth-head" }, el("h1", {}, "You are born a mortal"), el("p", {}, "Nobody chooses this part. Take the life on the slip, or draw another.")),
+    el("div", { className: "birth-head" }, el("h1", {}, "You are born a mortal"), el("p", {}, "Nobody chooses where they are born. Take the life on the slip, or draw another. The 27 points in the six scores are yours to move.")),
     slip,
     el("div", { className: "birth-facts" },
-      el("ul", { className: "scores" }, Object.entries(life.abilities).map(([key, score]) => el("li", {}, el("span", {}, key), el("strong", {}, mod(score)), el("span", {}, score)))),
-      el("dl", {}, field("Hit points", life.max_hp), field("Trained in", life.trained.join(", ")),
+      el("div", { className: "points-row" }, left, button("Set all to 8", () => { for (const { key } of rows) bought[key] = 8; spent = bought; settle(); }, "quiet")),
+      el("ul", { className: "scores" }, rows.map(({ key, bonus, score, more, less }) => el("li", {}, el("span", {}, key), more, bonus, score, less))),
+      el("p", { className: "points-how" }, "A step up to 13 costs 1 point, to 14 or 15 it costs 2."),
+      el("label", { htmlFor: "rise" }, `${life.background} adds`, lifts),
+      el("dl", {}, hp, field("Trained in", life.trained.join(", ")),
         field(`Insight: ${life.insight.name}`, life.insight.text), field("Carries", life.equipment.join(", ")))),
     el("div", { className: "birth-how" }, el("label", { htmlFor: "background" }, "Background", kinds), el("label", { htmlFor: "beside" }, "Start", beside)),
     el("div", { className: "birth-act" }, wrong, again, begin)));
@@ -137,7 +177,7 @@ async function play(player) {
       el("div", { className: "act", id: "act" }, el("p", { id: "trial", hidden: true }), el("p", { className: "wrong", id: "wrong", role: "alert" }), el("form", { id: "composer", onsubmit: event => { event.preventDefault(); send("you"); } }, box,
         el("div", { className: "act-row" }, button("Ask the game master", () => send("ask"), "quiet"), el("button", { type: "button", id: "climb", onclick: () => send("climb", "") }, icon("bell"), "Climb at the bell"), el("button", { className: "primary" }, "Act"))), el("div", { id: "instead", hidden: true }))),
     el("aside", { className: "side", id: "side", ariaLabel: "Character, place and journal" }));
-  const scroll = document.querySelector("#scroll"), keep = new ResizeObserver(() => { if (follows) follow(); });
+  const scroll = document.querySelector("#scroll"), keep = new ResizeObserver(() => { if (follows && mine === playing) follow(); });
   scroll.addEventListener("scroll", () => { follows = Math.abs(scroll.scrollTop - held) < 8; });
   for (const each of [scroll, ...scroll.children]) keep.observe(each);
   show(); follow();
