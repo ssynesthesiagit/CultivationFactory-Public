@@ -84,3 +84,37 @@ def test_soft_weapon_pull_back_after_a_flexible_weapon_miss():
     f.foe.armor_class = 40
     press(f, "Jie Bian", (2, 2))
     assert "opportunity_attack_mode" in held(f.me)
+
+
+@pytest.mark.parametrize("extra,mode", [
+    ([], "DISADVANTAGE"),
+    (["tianxia.talent.brute.alternative_maneuvers"], "NORMAL"),
+])
+def test_shove_aside_pushes_to_the_side(extra, mode):
+    f = Fight(["BRUTE_BASE_SHOVE_ASIDE", *extra], cl=5)
+    script(f.e, [2, 18, 18])
+    start = f.foe.position
+    use(f.e, "Shove Aside", FOE)
+    check = [x.payload for x in f.e.events if x.event_type == "CHECK_ROLLED"][-1]
+    assert check["actor"]["mode"] == mode
+    assert (f.foe.position.x - start.x, abs(f.foe.position.y - start.y)) == (0, 1)
+
+
+def test_disarm_contests_the_weapon_attack_roll():
+    axe = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.fu", "name": "Fu (Short Axe)", "quantity": 1}]}}
+    f = Fight(["BRUTE_BASE_DISARM"], cl=5, kit=axe)
+    f.foe.action_ids = (*f.foe.action_ids, *(a for a in f.me.action_ids if ".weapon.fu" in a))
+    press(f, "Disarm", (2, 18))
+    assert "disarmed" in held(f.foe)
+    assert f.foe.current_hp == f.foe.maximum_hp
+
+
+def test_unarmed_flurry_follows_an_unarmed_strike_as_a_bonus_action():
+    f = Fight(["TAL_IRON_FIST_IRON_FIST_TRAINING", "IRON_FIST_BASE_UNARMED_FLURRY"], cl=5)
+
+    def flurry():
+        return any("Flurry" in c.display_name for c in f.e.legal_candidates())
+    ready(f.e)
+    assert not flurry()
+    use(f.e, "Unarmed Strike (Iron Fist)", FOE)
+    assert flurry()

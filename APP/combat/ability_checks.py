@@ -193,8 +193,8 @@ def printed_modifier(engine: Any, actor: Any, row: dict[str, Any], *, numbers: d
     """The bonus the d20 of one printed alternative carries, or None when it prints a difficulty.
 
     ``kind`` names the shape: ``cultivation`` (Proficiency Bonus plus Key Ability modifier), ``key_ability``
-    (the creature's own Key Ability, no Proficiency Bonus), ``save`` (one saving throw) or a plain ability /
-    skill check. A ``dc`` alternative prints a number instead of a die, so the caller resolves that number
+    (the creature's own Key Ability, no Proficiency Bonus), ``save`` (one saving throw), ``weapon_attack`` (the
+    attack roll of the weapon in hand, else of an unarmed strike) or a plain ability / skill check. A ``dc`` alternative prints a number instead of a die, so the caller resolves that number
     through `combat/save_dcs.py` and asks `reaches_difficulty` about it.
     """
 
@@ -207,10 +207,19 @@ def printed_modifier(engine: Any, actor: Any, row: dict[str, Any], *, numbers: d
         return key_modifier(engine, actor, numbers=numbers)
     if row.get("kind") == "save":
         return int(actor.saving_throws.get(ability, 0))
+    if row.get("kind") == "weapon_attack":
+        from .typed_executor import _best_weapon_action
+
+        weapon = _best_weapon_action(engine, actor)
+        if weapon:
+            return int(engine.action_catalog[weapon].parameters["typed"]["numbers"]["attack_bonus"])
+        return ability_modifier(actor, "STR", engine=engine, numbers=numbers) + int(actor.proficiency_bonus)
     fallback = (int(actor.dexterity_score) - 10) // 2 if ability == "DEX" else None
     modifier = ability_modifier(actor, ability, engine=engine, numbers=numbers, fallback=fallback)
     if row.get("skill"):
         modifier = skill_bonus(engine, actor, str(row["skill"]), modifier)
+    elif row.get("proficient"):
+        modifier += int(actor.proficiency_bonus)
     return modifier
 
 

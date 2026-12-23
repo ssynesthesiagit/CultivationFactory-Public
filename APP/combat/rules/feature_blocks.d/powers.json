@@ -331,6 +331,13 @@
      ]
     }
    ]
+  },
+  "IRON_FIST_BASE_UNARMED_FLURRY": {
+   "block": "follow_up_attack",
+   "name": "Unarmed Flurry",
+   "with": "unarmed",
+   "after": "unarmed",
+   "ability_damage": true
   }
  }
 }

@@ -1887,7 +1887,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "ae8402e0267d3a2a32a7c413ecf9cb0d9e0b2fc90947898e5b12504298a3250c",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1899,7 +1899,6 @@
         "type": "contest_against",
         "applies_to": "target",
         "harmful": true,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:36",
         "actor_check": {
          "kind": "check",
          "ability": "STR",
@@ -1920,16 +1919,14 @@
           "applies_to": "target",
           "duration": {
            "kind": "until_end_of_turn"
-          },
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:36"
+          }
          },
          {
           "type": "creature_passage",
           "applies_to": "self",
           "requires_mark": "Overrun",
           "no_oa": "none",
-          "duration": "until_end_of_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:36"
+          "duration": "until_end_of_turn"
          },
          {
           "type": "damage",
@@ -1964,10 +1961,99 @@
             6
            ]
           ],
-          "duration": "instant",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:58"
+          "duration": "instant"
          }
         ]
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "BRUTE_BASE_SHOVE_ASIDE"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "contest_against",
+        "applies_to": "target",
+        "harmful": true,
+        "actor_check": {
+         "kind": "check",
+         "ability": "STR",
+         "skill": "Athletics",
+         "label": "Strength (Athletics)"
+        },
+        "target_check": {
+         "options": [
+          {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          {
+           "kind": "check",
+           "ability": "DEX",
+           "skill": "Acrobatics",
+           "label": "Dexterity (Acrobatics)"
+          }
+         ]
+        },
+        "on_success": [
+         {
+          "type": "directed_forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction_axis": "sideways",
+          "duration": "instant"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            6
+           ],
+           [
+            5,
+            9,
+            2,
+            6
+           ],
+           [
+            10,
+            14,
+            3,
+            6
+           ],
+           [
+            15,
+            20,
+            4,
+            6
+           ]
+          ],
+          "dice": {
+           "count": 1,
+           "sides": 6
+          }
+         }
+        ],
+        "on_fail": []
        }
       ]
      }

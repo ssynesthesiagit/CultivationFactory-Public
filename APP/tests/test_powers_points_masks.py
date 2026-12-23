@@ -120,8 +120,8 @@ def test_court_hermit_step_moves_once_for_focus():
 
 
 @pytest.mark.parametrize("talent,button,kind,taken", [
-    ("energy_resistance_aegis_or_ward", "Aegis + Energy Resistance: Fire", "FIRE", 10),
-    ("energy_resistance_aegis_or_ward", "Aegis + Energy Resistance: Fire", "COLD", 20),
+    ("energy_resistance_aegis_or_ward", "Aegis: Fire Resistance", "FIRE", 10),
+    ("energy_resistance_aegis_or_ward", "Aegis: Fire Resistance", "COLD", 20),
 ])
 def test_aegis_resistance_lasts_with_concentration(talent, button, kind, taken):
     f = Fight(["PROTECTION_BASE_AEGIS", WARD + talent], cl=15)
@@ -138,7 +138,7 @@ def test_aegis_resistance_lasts_with_concentration(talent, button, kind, taken):
 @pytest.mark.parametrize("condition,mode", [("restrained", "ADVANTAGE"), ("poisoned", "NORMAL")])
 def test_slippery_aegis_saves(condition, mode):
     f = Fight(["PROTECTION_BASE_AEGIS", WARD + "slippery_aegis"], cl=15)
-    does(f, "Aegis + Slippery", ALLY, [])
+    does(f, "Aegis: Slippery", ALLY, [])
     f._save(FOE, ALLY, "STR", True, condition, None)
     assert [x for x in f.e.events if x.event_type == "SAVE_ROLLED"][-1].payload["mode"] == mode
 

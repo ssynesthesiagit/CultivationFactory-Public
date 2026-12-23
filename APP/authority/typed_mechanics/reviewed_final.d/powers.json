@@ -4599,7 +4599,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "inferred"
+    "source": "reviewed",
+    "modifies": null
    },
    "range": {
     "kind": "self"
@@ -4620,35 +4621,45 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "modifier": {
-    "targets": [
-     "Aegis"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "_choice": true,
-    "extra_cp": 4,
-    "effects": [
-     {
-      "type": "resistance",
-      "applies_to": "ally",
-      "damage_types": [
-       "acid",
-       "cold",
-       "fire",
-       "lightning",
-       "thunder",
-       "poison"
-      ],
-      "duration": "concentration"
-     }
-    ]
-   }
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": [],
+   "coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_AEGIS"
+     ],
+     "options": [
+      {
+       "label": "Adaptation",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "ally",
+         "damage_types": [
+          "acid",
+          "cold",
+          "fire",
+          "lightning",
+          "thunder",
+          "poison"
+         ],
+         "duration": "concentration"
+        }
+       ],
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.warleader.sovereign_command_immortal_legions#army_moves_as_one": {
    "text_sha256": "6d7082f0bd263a77cbad3b90a068a884f1dbb3ac277ba5b1d704e1ebd52b736f",
@@ -6756,6 +6767,378 @@
    },
    "automation_coverage": "CORE_WITH_RIDERS",
    "modifier": null
+  },
+  "BRUTE_BASE_DISARM": {
+   "text_sha256": "bc8539cb5315329681b462e55d4c0862da0d6d2624bf0e2288e7015f4d935a4d",
+   "effects": [
+    {
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "kind": "weapon_attack",
+      "label": "Weapon attack roll"
+     },
+     "target_check": {
+      "options": [
+       {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       {
+        "kind": "check",
+        "ability": "DEX",
+        "skill": "Acrobatics",
+        "label": "Dexterity (Acrobatics)"
+       }
+      ]
+     },
+     "on_success": [
+      {
+       "type": "condition",
+       "condition": "disarmed",
+       "applies_to": "target",
+       "duration": "instant"
+      }
+     ],
+     "on_fail": []
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "One creature no more than one size larger than you"
+   },
+   "automation_coverage": "FULL",
+   "coverage": "FULL"
+  },
+  "BRUTE_BASE_SHOVE_ASIDE": {
+   "text_sha256": "ffdf5ee7483b559ceeefc3e980475f1ae3af5749083e0dc7944ce0835c67bad6",
+   "effects": [
+    {
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "kind": "check",
+      "ability": "STR",
+      "skill": "Athletics",
+      "label": "Strength (Athletics)",
+      "mode": "DISADVANTAGE"
+     },
+     "target_check": {
+      "options": [
+       {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       {
+        "kind": "check",
+        "ability": "DEX",
+        "skill": "Acrobatics",
+        "label": "Dexterity (Acrobatics)"
+       }
+      ]
+     },
+     "on_success": [
+      {
+       "type": "directed_forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "direction_axis": "sideways",
+       "duration": "instant"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         9,
+         2,
+         6
+        ],
+        [
+         10,
+         14,
+         3,
+         6
+        ],
+        [
+         15,
+         20,
+         4,
+         6
+        ]
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       }
+      }
+     ],
+     "on_fail": []
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "One creature no more than one size larger than you"
+   },
+   "automation_coverage": "FULL",
+   "coverage": "FULL"
+  },
+  "tianxia.talent.protection.continuous_barrier_barrier": {
+   "text_sha256": "c49d42fccfd6e71521cb8139b3bb43983aad04603b0af3fe808dcb5200188b3f",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "modifies": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": [],
+   "coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_WARD"
+     ],
+     "options": [
+      {
+       "label": "Continuous Barrier",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "wall": {
+          "ring": true,
+          "blocks_movement": true,
+          "see_through": true,
+          "height_ft": 40,
+          "material": "glass",
+          "object": {
+           "ac": "save_dc",
+           "hp": "5*cl",
+           "scope": "wall",
+           "immune": [
+            "POISON",
+            "PSYCHIC"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.protection.greater_barrier_barrier": {
+   "text_sha256": "a3cf0e770ff3d5288441907afea935b177ee2bdc81f7b50b49b6a962deb0b464",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "modifies": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": [],
+   "coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_WARD"
+     ],
+     "options": [
+      {
+       "label": "Greater Barrier",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "wall": {
+          "blocks_movement": true,
+          "see_through": true,
+          "height_ft": 10,
+          "material": "glass",
+          "object": {
+           "ac": "save_dc",
+           "hp": "5*cl",
+           "scope": "wall",
+           "immune": [
+            "POISON",
+            "PSYCHIC"
+           ]
+          },
+          "length_formula": "pb*20",
+          "thick_ft": 5
+         }
+        }
+       ],
+       "range": {
+        "kind": "feet",
+        "feet": 30
+       }
+      },
+      {
+       "label": "Greater Barrier, Reinforced",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "wall": {
+          "blocks_movement": true,
+          "see_through": true,
+          "height_ft": 10,
+          "material": "glass",
+          "object": {
+           "ac": "save_dc",
+           "hp": "10*cl",
+           "scope": "wall",
+           "immune": [
+            "POISON",
+            "PSYCHIC"
+           ]
+          },
+          "length_formula": "pb*20",
+          "thick_ft": 5
+         }
+        }
+       ],
+       "range": {
+        "kind": "feet",
+        "feet": 30
+       },
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "PROTECTION_BASE_BARRIER": {
+   "text_sha256": "2cb13c4fd3b52564b51a29cfe973d6d9f24cf5333f2b1e2d961961b26d55fed4",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "coverage": "FULL",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "name": "Persistent",
+    "targets": [
+     "Aegis",
+     "Ward"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Augment",
+    "precondition": "",
+    "extra_cp": 2,
+    "effects": [],
+    "duration": {
+     "concentration": false
+    }
+   }
   }
  }
 }

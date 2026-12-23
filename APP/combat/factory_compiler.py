@@ -1475,42 +1475,43 @@ def _joined(base: list[dict[str, Any]], extra: list[dict[str, Any]]) -> list[dic
     return [*base, *extra]
 
 
+_FEET = {"movement": "distance_ft", "speed": "flat", "shield_face": "width_ft"}  # the feet an upgrade's "plus_ft" adds to
+
+
 def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, Any]:
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
-    distance it moves or the Speed it gives, "effects" adds effects, "options" adds buttons that do the ability with one more
+    distance it moves, the Speed it gives or its Shield Face's width, "effects" adds effects, "options" adds buttons that do the ability with one more
     thing each, "checks" adds skills its check may use, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it starts at."""
     changed: dict[str, Any] = {}
     buttons: dict[str, list[dict[str, Any]]] = {}
-    for key in ids:
-        for upgrade in (mechanics.get(key) or {}).get("upgrades") or []:
-            if cl < upgrade.get("from_cl", 0):
-                continue
-            for target in upgrade["of"]:
-                if target not in ids:
-                    continue
-                record = changed.setdefault(target, copy.deepcopy(mechanics[target]))
-                record.update(copy.deepcopy(upgrade.get("set") or {}))
-                if upgrade.get("plus"):
-                    record["plus"] = [*record.get("plus", []), upgrade["plus"]]
-                    amount = next((effect for effect in record["effects"] if effect["type"] in _AMOUNTS), None)
-                    if amount is not None:
-                        amount["formula"] = f"{amount['formula']}+{upgrade['plus']}" if amount.get("formula") not in (None, "none") else upgrade["plus"]
-                if upgrade.get("rewrite"):
-                    record["rewrite"] = [*record.get("rewrite", []), upgrade["rewrite"]]
-                if upgrade.get("plus_ft"):
-                    moves = next(effect for effect in record["effects"] if effect["type"] in ("movement", "speed"))
-                    moves["distance_ft" if moves["type"] == "movement" else "flat"] += upgrade["plus_ft"]
-                record["effects"] = [*record["effects"], *copy.deepcopy(upgrade.get("effects") or [])]
-                if upgrade.get("checks"):
-                    next(effect for effect in record["effects"] if effect.get("actor_check"))["actor_check"]["options"].extend(upgrade["checks"])
-                if upgrade.get("options"):
-                    buttons.setdefault(target, []).extend(upgrade["options"])
+    owned = [upgrade for key in ids for upgrade in (mechanics.get(key) or {}).get("upgrades") or [] if cl >= upgrade.get("from_cl", 0)]
+    # What replaces a part of an ability comes first, so whatever adds to that part adds to the new one.
+    for target, upgrade in sorted(((target, upgrade) for upgrade in owned for target in upgrade["of"] if target in ids), key=lambda row: "set" not in row[1]):
+        record = changed.setdefault(target, copy.deepcopy(mechanics[target]))
+        record.update(copy.deepcopy(upgrade.get("set") or {}))
+        if upgrade.get("plus"):
+            record["plus"] = [*record.get("plus", []), upgrade["plus"]]
+            amount = next((effect for effect in record["effects"] if effect["type"] in _AMOUNTS), None)
+            if amount is not None:
+                amount["formula"] = f"{amount['formula']}+{upgrade['plus']}" if amount.get("formula") not in (None, "none") else upgrade["plus"]
+        if upgrade.get("rewrite"):
+            record["rewrite"] = [*record.get("rewrite", []), upgrade["rewrite"]]
+        if upgrade.get("plus_ft"):
+            for effects in [option["effects"] for option in record.get("options") or []] or [record["effects"]]:
+                feet = next(effect for effect in effects if effect["type"] in _FEET)
+                feet[_FEET[feet["type"]]] += upgrade["plus_ft"]
+        record["effects"] = [*record["effects"], *copy.deepcopy(upgrade.get("effects") or [])]
+        if upgrade.get("checks"):
+            next(effect for effect in record["effects"] if effect.get("actor_check"))["actor_check"]["options"].extend(upgrade["checks"])
+        if upgrade.get("options"):
+            buttons.setdefault(target, []).extend(upgrade["options"])
     for target, options in buttons.items():
         record = changed[target]
-        record["options"] = [*(record.get("options") or []),
-                             *({**option, "effects": _joined(record["effects"], option["effects"])} for option in options)]
-        record["effects"] = []  # every button does all of it
+        standing = [row for row in record["effects"] if row["type"] == "on_event"]
+        act = [row for row in record["effects"] if row["type"] != "on_event"]
+        record["options"] = [*(record.get("options") or []), *({**option, "effects": _joined(act, option["effects"])} for option in options)]
+        record["effects"] = standing  # every button does all of the act; what answers an event stays the record's own
     return {**mechanics, **changed} if changed else mechanics
 
 
@@ -2705,7 +2706,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                                   "following_strike": True, "marks_used": ["pair:following_used"], "answer_damage": True}))
         for row in follow_ups:
             # "When you take the Attack action with a ranged weapon, one more attack as a Bonus Action" (Barrage and its talents).
-            if row["with"] == "ranged" and not thrown or row["with"] == "melee" and thrown and not also_thrown:
+            if row["with"] == "unarmed" or row["with"] == "ranged" and not thrown or row["with"] == "melee" and thrown and not also_thrown:
                 continue
             variants.append((f"{action_id}#follow_up_{row['feature_id'].rsplit('.', 1)[-1].lower()}", f"{weapon['name']}: {row['name']}", [], {},
                              EconomyKind.BONUS_ACTION,
@@ -2938,6 +2939,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 # The option as the compiler reads it: its own effects, its own area and its own range, so the target
                 # point and the area's placement are decided from the same row (never one from the option and one
                 # from the ability).
+                option_costs = _costs_and_ways({**mechanic, "cost": option["cost"], "use_limit": None}, primary, pb, action_id, diagnostics, pools, powering,
+                                               foundation_resource=foundation_resource)[0] if option.get("cost") else costs
                 option_mechanic = {**mechanic, "effects": option_effects, "area": option_area, "range": option_range,
                                    "target": option.get("target") or mechanic.get("target")}
                 target_kind, range_ft = _target_kind(option_mechanic, source_numbers.get("cl"))
@@ -2970,7 +2973,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 _printed_attack_ranges(typed, {**mechanic, 'range': option_range})
                 option_key = f"{mechanic_id}#opt{index}"
                 built[option_key] = {"action_id": f"{action_id}#opt{index}", "name": f"{mechanic['name']}: {option.get('label') or ''}",
-                                     "economy": economy, "target_kind": target_kind, "range_ft": range_ft, "costs": list(costs),
+                                     "economy": option.get("economy") or economy, "target_kind": target_kind, "range_ft": range_ft, "costs": list(option_costs),
                                      "typed": typed, "mechanic": mechanic, "modifiers": []}
                 keys.append(option_key)
                 keys += _add_ways(built, option_key, other_ways)  # "Cost: 15 Stamina or 15 CP": a row for each way to pay it
@@ -3179,6 +3182,20 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 source_definition_id=f"action:typed.{short}.natural.iron_fist_aspect", display_name="Unarmed Strike (Iron Fist)", owner_id=actor_id,
                 economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY", range_ft=5,
                 parameters={"typed": typed, "expected_damage": attacks * ((count * (sides + 1)) // 2 + bonus) + on_hit_average(extra_hits)}))
+
+    # "When you take the Attack action using Unarmed Strikes, 1 more Unarmed Strike as a Bonus Action" (Unarmed Flurry).
+    for row in blocks["passives"]:
+        if row.get("block") != "follow_up_attack" or row["with"] != "unarmed":
+            continue
+        index, strike = next((i, a) for i, a in enumerate(actions) if ".natural." in a.source_definition_id and a.owner_id == actor_id)
+        typed = strike.parameters["typed"]
+        actions[index] = strike.model_copy(update={"parameters": {**strike.parameters, "typed": {**typed, "opens": [*typed.get("opens", []), "attacked:unarmed"]}}})
+        first, *others = typed["effects"]
+        one_more = {**typed, "effects": [{**first, "count": 1}, *others], "attack_action": False}
+        actions.append(strike.model_copy(update={
+            "source_definition_id": f"{strike.source_definition_id}#follow_up", "display_name": f"{strike.display_name}: {row['name']}", "economy": EconomyKind.BONUS_ACTION,
+            "parameters": {**strike.parameters, "typed": one_more, "requires_turn_flag": "attacked:unarmed",
+                           "expected_damage": _expected_damage(one_more["effects"], typed["numbers"], weapon=typed["weapon"])}}))
 
     # Passives that grant an action of their own (owner 2026-09-28): Step Through Darkness's bonus-action teleport.
     for row in blocks["passives"]:
@@ -4022,7 +4039,7 @@ def _left_terrain(text: str) -> dict[str, Any] | None:
 
 _WALL_FIELDS = ("blocks_movement", "see_through", "obscures", "cover", "move_cost", "difficult", "thick_ft", "height_ft", "length_ft",
                 "breach", "leaves", "enter",
-                "object", "base_altitude_ft", "placement")  # object: a solid wall's AC and hit points (docket 2026-09-28, combat/effect_cover.py); height_ft: the printed panel height (combat/zones.py sync_walls); base_altitude_ft/placement: a wall raised off the ground and its exact footprint (combat/effect_cover.py)
+                "object", "base_altitude_ft", "placement", "ring")  # object: a solid wall's AC and hit points (docket 2026-09-28, combat/effect_cover.py); height_ft: the printed panel height (combat/zones.py sync_walls); base_altitude_ft/placement: a wall raised off the ground and its exact footprint (combat/effect_cover.py)
 
 
 def _wall_rule(names: list[str], pb: int, cl: int = 1) -> dict[str, Any] | None:
@@ -4034,12 +4051,16 @@ def _wall_rule(names: list[str], pb: int, cl: int = 1) -> dict[str, Any] | None:
     for name in names:
         rule = walls.get(str(name or "").strip().lower())
         if rule:
-            length = int(rule.get("length_ft") or 0) or (pb * 20 if rule.get("length_formula") == "pb*20" else 30)
-            for least, feet in rule.get("length_by_cl") or []:
-                if cl >= int(least):
-                    length = int(feet)
-            return {**rule, "length_ft": length, "name": name}
+            return _sized_wall({**rule, "name": name}, pb, cl)
     return None
+
+
+def _sized_wall(rule: dict[str, Any], pb: int, cl: int) -> dict[str, Any]:
+    length = int(rule.get("length_ft") or 0) or (pb * 20 if rule.get("length_formula") == "pb*20" else 30)
+    for least, feet in rule.get("length_by_cl") or []:
+        if cl >= int(least):
+            length = int(feet)
+    return {**rule, "length_ft": length}
 
 
 def _wall_fields(wall: dict[str, Any]) -> dict[str, Any]:
@@ -4311,9 +4332,11 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
     if left and not lasting:  # an instant strike that leaves broken ground: the ground stays broken
         duration, lasting = dict(left["duration"]), True
     size = size or int((left or {}).get("size_ft") or 0) or (5 if left else 0)
-    wall = _wall_rule([mechanic.get("name"), *str(row.display_name or "").split(" + ")], published_total((typed.get("numbers") or {}).get("pb"), default=2),
-                      int((typed.get("numbers") or {}).get("cl") or 1))
-    if wall:
+    level = published_total((typed.get("numbers") or {}).get("pb"), default=2), int((typed.get("numbers") or {}).get("cl") or 1)
+    stated_wall = next((effect["wall"] for effect in stated_zones if effect.get("wall")), None)
+    wall = _sized_wall(stated_wall, *level) if stated_wall else _wall_rule([mechanic.get("name"), *str(row.display_name or "").split(" + ")], *level)
+    ring = bool(wall and wall.get("ring"))  # a wall around the ability's own area
+    if wall and not ring:
         size, lasting, left = int(wall["length_ft"]), True, None
         if str(duration.get("kind") or "") not in _LASTING and not duration.get("concentration"):
             duration = {"kind": "minutes", "amount": 1, "concentration": False}
@@ -4431,7 +4454,7 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
 
     # Explicit point placement wins over a self-targeting activation. Some zones
     # originate from an external anchor even though their activation targets Self.
-    self_centered = not wall and (bool(area["centered_on_self"]) if "centered_on_self" in area
+    self_centered = (ring or not wall) and (bool(area["centered_on_self"]) if "centered_on_self" in area
                                   else row.target_kind == "SELF")
     spec = {"name": mechanic.get("name"), "shape": area.get("shape") or "sphere", "size_ft": size,
             "source_profile": zone_sources.compile_profile(typed, mechanic, duration),
@@ -4564,7 +4587,7 @@ def _zone_abilities(actions: list[ActionDefinition], mechanics: dict[str, Any], 
         # file. The compiled spec stays authoritative for shape, size
         # and triggers; only the plug-in's own keys survive.
         spec = {**spec, **((typed or {}).get("zone_spec") or {})}
-        if spec.get("wall"):
+        if spec.get("wall") and not spec["wall"].get("ring"):
             # A wall is raised at a square in range, across the user's line to it (combat/zones.py wall_cells).
             typed = {**typed, "area": {"shape": "wall", "size_ft": spec["size_ft"], "thick_ft": spec["wall"].get("thick_ft", 5)}}
             row = row.model_copy(update={"target_kind": "CELL", "range_ft": row.range_ft or 60, "radius_ft": 0,
@@ -6429,7 +6452,8 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
     resolved_options = option_index or {}
     work: list[tuple[str, str, dict[str, Any], dict[str, Any]]] = []  # (choice key, modifier id, mechanic, modifier)
     for key in ordered:
-        mechanic, modifier = mechanics[key], mechanics[key]["modifier"]
+        modifier = mechanics[key]["modifier"]
+        mechanic = {**mechanics[key], "name": modifier.get("name") or mechanics[key]["name"]}
         if _one_per(key, mechanic):
             modifier = {**modifier, "_choice": True}  # one of its category per use: a choice, never always-on (docket 2026-09-28)
         menu = modifier.get("options") or []
@@ -6696,7 +6720,7 @@ def _modifier_area_duration(modifier: dict[str, Any], typed: dict[str, Any]) -> 
             area["width_ft"] = int(modifier["area_width_ft"])
         typed["area"] = area
     if modifier.get("duration"):
-        typed["duration"] = copy.deepcopy(modifier["duration"])
+        typed["duration"] = {**(typed.get("duration") or {}), **modifier["duration"]}  # what it states changes, the rest stays
 
 
 def _reach_fields(modifier: dict[str, Any], typed: dict[str, Any], range_ft: Any, cl: Any) -> Any:
@@ -6805,7 +6829,7 @@ def _augment_combinations(base: dict[str, Any], primary: str) -> None:
                 target_kind = modifier.get("target_kind") or target_kind
                 _modifier_area_duration(modifier, typed)
                 _grow_area(typed, modifier)
-                duration = _augmented_duration(modifier.get("duration") or duration, part["traits"])
+                duration = _augmented_duration({**(duration or {}), **(modifier.get("duration") or {})}, part["traits"])
             keys = [part["choice"] for part in parts]
             names = [part["name"] for part in parts]
             if typed.get("area"):

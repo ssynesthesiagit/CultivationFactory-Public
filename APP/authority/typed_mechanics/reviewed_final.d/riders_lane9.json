@@ -5320,26 +5320,13 @@
   "tianxia.talent.shield.foundation_deflections_rescue_arts#moving_rampart": {
    "text_sha256": "67b748edb4b0abba264a732c1eda60db9097ca78f6ed96536eec667486ae9457",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Flexible Cover"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When you establish Flexible Cover",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2",
-    "modifies": "Flexible Cover"
+    "source": "reviewed",
+    "modifies": null
    },
    "range": null,
    "area": null,
@@ -5351,7 +5338,117 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus"
+     ],
+     "set": {
+      "activation": {
+       "economy": "bonus_action",
+       "trigger": null,
+       "requirement": "Wielding a Shield",
+       "source": "reviewed"
+      },
+      "options": [
+       {
+        "label": "North",
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "self",
+          "edge": "north",
+          "width_ft": 5,
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "South",
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "self",
+          "edge": "south",
+          "width_ft": 5,
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "West",
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "self",
+          "edge": "west",
+          "width_ft": 5,
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "East",
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "self",
+          "edge": "east",
+          "width_ft": 5,
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ],
+      "answers": [
+       {
+        "activation": {
+         "economy": "no_action",
+         "trigger": "When an attack comes from another side than your Shield Face",
+         "requirement": "Wielding a Shield",
+         "source": "reviewed",
+         "trigger_reading": {
+          "kind": "attacked",
+          "where": {
+           "around_face": true
+          }
+         }
+        },
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "target"
+         }
+        ],
+        "free": true,
+        "use_limit": "once_per_turn"
+       },
+       {
+        "activation": {
+         "economy": "reaction",
+         "trigger": "When an attack comes from another side than your Shield Face",
+         "requirement": "Wielding a Shield",
+         "source": "reviewed",
+         "trigger_reading": {
+          "kind": "attacked",
+          "where": {
+           "around_face": true
+          }
+         }
+        },
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#foundation_deflections": {
    "text_sha256": "4f50c0ef92fee504427b4ff1445b660769b6206fd4100a298d1f10797b54b3e2",
@@ -5630,44 +5727,14 @@
   },
   "tianxia.talent.shield.core_shield_mastery#the_mountain_fits_behind_one_shield": {
    "text_sha256": "76cadaeb79499cdcbb57c057330d9d303b8d407ba80672be08f10c902d9a8d2d",
-   "effects": [
-    {
-     "type": "forced_movement",
-     "applies_to": "target",
-     "flat": -20,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 20,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:92",
-     "origin": "model"
-    }
-   ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Flexible Cover",
-     "Seal the Breach"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "area_size_ft": 30,
-    "effects": []
-   },
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When you establish Flexible Cover or Seal the Breach",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2",
-    "modifies": "Flexible Cover, Seal the Breach"
+    "source": "reviewed",
+    "modifies": null
    },
    "range": null,
    "area": null,
@@ -5679,7 +5746,47 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus"
+     ],
+     "plus_ft": 15
+    },
+    {
+     "of": [
+      "tianxia.talent.shield.core_shield_mastery#seal_the_breach"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "duration": "concentration",
+        "wall": {
+         "blocks_movement": true,
+         "see_through": true,
+         "height_ft": 20,
+         "length_ft": 30,
+         "thick_ft": 5,
+         "material": "glass",
+         "object": {
+          "ac": "save_dc",
+          "hp": "10*cl",
+          "scope": "wall",
+          "immune": [
+           "POISON",
+           "PSYCHIC"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.fate.words_action_30_ft_unique#binding_word": {
    "text_sha256": "18d00c7bbe7f212b65a133698f705848266826c32cc2729ad5d4d34661ae2c49",

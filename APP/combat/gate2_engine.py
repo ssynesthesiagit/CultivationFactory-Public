@@ -519,20 +519,26 @@ def heal_to_half(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def ac_becomes(ctx: Any, eff: dict[str, Any]) -> None:
-    """"AC becomes 15": the difference to 15 from the AC it has now, for the effect's duration."""
-    from .typed_executor import block_ac_bonus
+    """"AC becomes 15": the difference to 15 from the AC it has now, for the effect's duration. With ``base`` it is the
+    base AC that becomes 15: a Shield still adds its bonus."""
+    from dataclasses import replace
+    from .typed_executor import _default_subject, block_ac_bonus
     from .condition_text import ac as affliction_ac
     from .armour import guard_broken_armor_class as broken_ac
     from .item_uses import refinement_ac
     from .penalty_instances import armor_class as next_ac
     from .path_numbers import ac as path_ac
-    from .armour import shield_ac_take_back
+    from .armour import shield_ac_take_back, shield_bonus_held
 
-    actor = ctx.actor
-    current = int(actor.armor_class) + int(ctx.engine._ac_modifier(actor)) + sum(int(v) for v in (affliction_ac(ctx.engine, actor), broken_ac(ctx.engine, actor), refinement_ac(ctx.engine, actor), next_ac(ctx.engine, actor), path_ac(ctx.engine, actor), shield_ac_take_back(ctx.engine, actor)) if isinstance(v, int))
-    delta = int(eff.get("amount") or 0) - current
-    if delta:
-        block_ac_bonus(ctx, {**{k: v for k, v in eff.items() if k != "amount"}, "type": "ac_bonus", "applies_to": "self", "flat": delta})
+    goal = int(eff.get("amount") or ctx.numbers[eff["formula"]])
+    for subject in _default_subject(ctx, eff, harmful=False):
+        current = int(subject.armor_class) + int(ctx.engine._ac_modifier(subject)) + sum(
+            int(v) for v in (own(ctx.engine, subject) for own in (affliction_ac, broken_ac, refinement_ac, next_ac, path_ac, shield_ac_take_back))
+            if isinstance(v, int))
+        delta = goal - current + (shield_bonus_held(ctx.engine, subject) if eff.get("base") else 0)
+        if delta:
+            block_ac_bonus(replace(ctx, targets=[subject], target=subject),
+                           {**{k: v for k, v in eff.items() if k not in ("amount", "formula")}, "type": "ac_bonus", "applies_to": "target", "flat": delta})
 
 
 def _roll(engine: Any, actor_id: str, dice: str, reason: str) -> int:
@@ -4078,6 +4084,9 @@ class Gate2Engine:
             cover = self._raw_cover_bonus_actor_to_actor(actor, target)
             if self._has_condition(target, NO_HALF_COVER):
                 cover = 0
+        else:
+            from .effect_cover import face_cover
+            cover = face_cover(self, actor, target)
         cover = max(cover, spec.get("declaration_cover", 0))
         from .shot_geometry import reduce_cover
         cover = reduce_cover(self, actor, target, cover)

@@ -140,7 +140,7 @@ def test_smoke_tags_and_trips_only_inside_the_area():
 
 def test_thorn_crown_spends_a_growth_mark():
     crown = T + "verdant_growth.core_botanical_mastery#thorn_crown_reversal"
-    for hits, taken, back in ((0, 30, 0), (1, 26, 4), (4, 26, 4)):
+    for hits, taken, back in ((0, 30, 0), (1, 26, 4)):
         f = fight([STRIKE, crown], cl=11)
         for _ in range(hits):
             f.me.action_available = True

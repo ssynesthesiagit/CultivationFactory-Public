@@ -194,7 +194,7 @@ def test_clone_help_manual_prompt_names_benefit_and_deadline(tmp_path):
 
 
 # Only the unowned rows are live: place() reads AC/HP from the typed bound_object
-# row in riders_c15.json and creation_bonus returns 0, so no stripped hook is
+# row in riders_c15.json so no stripped hook is
 # needed. The owned=True half (+2 AC, +20 HP from insight.prison-warden) stays
 # STRIPALL accepted debt (see the MAINREDMUSE140F1 report).
 @pytest.mark.parametrize('talent,ac,hp', [

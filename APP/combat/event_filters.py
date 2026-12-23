@@ -19,6 +19,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   walked_ft       the owner walked at least this far since its latest turn began
   own_turn        true: only on the owner's turn
   foe_within_ft   an enemy the owner can see is this close
+  around_face     the owner has a Shield Face up, and this comes from a side it does not cover
   inside          the owner stands in an area of its own of this name ("darkness")
   margin          the attack hit or missed by no more than this
   advantage       whether the attack was rolled with Advantage; unseen: true: its target could not see the attacker
@@ -237,6 +238,11 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     if not ready(engine, owner, line):
         return False
     actor, subject = event.get("actor"), event.get("subject") or event.get("actor")
+    if line.get("around_face"):
+        from .effect_cover import FACE, face_cover
+
+        if not any(held.condition_id == FACE for held in owner.conditions.values()) or face_cover(engine, actor, owner):
+            return False
     if line.get("by") and not _related(owner, actor, line["by"]) or line.get("on") and not _related(owner, subject, line["on"]):
         return False
     for limit, who in (("within_ft", subject), ("by_within_ft", actor)):

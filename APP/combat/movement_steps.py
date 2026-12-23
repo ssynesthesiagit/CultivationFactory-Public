@@ -68,7 +68,9 @@ def _step_replies(point, engine, mover, previous, nxt, intent):
     is entered. ``forced_movement_attempt`` has no engine rule.
     """
     if point == 'movement_attempt':
+        from .zones import edge_save
         yield stop_at_the_line(engine, mover, previous, nxt, intent)
+        yield edge_save(engine, mover, previous, nxt)
     elif point == 'movement_step':
         from .zones import center_approach
         yield landed(engine, mover, previous, nxt, intent)
