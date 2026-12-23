@@ -55,7 +55,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": 0,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.weapons.long_weapon_measure": {
    "text_sha256": "8c741e3ae58735cb0320b10ce6e8853ac3401dd341f8acac592d134cb02563d1",
@@ -80,7 +80,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

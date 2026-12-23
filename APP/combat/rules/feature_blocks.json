@@ -107,16 +107,8 @@
     }
    ]
   },
-  "tianxia.path.body_refining.feature.immortal_body": {
-   "block": "bodya_body_refining",
-   "kind": "immortal_regeneration"
-  },
   "tianxia.path.body_refining.feature.unarmored_defense": {
    "block": "already_applied"
-  },
-  "tianxia.path.body_refining.feature.refined_iron_fist": {
-   "block": "bodya_body_refining",
-   "kind": "refined_iron_fist"
   },
   "tianxia.talent.sabers.guard_cutting_parry_parry_reaction_when_hit_in_melee_0_cp": {
    "block": "damage_reduction",

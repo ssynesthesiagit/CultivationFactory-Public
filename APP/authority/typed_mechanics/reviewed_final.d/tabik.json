@@ -446,7 +446,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_SCOUNDREL_DIRTY_TRICK": {
    "text_sha256": "f7f3f656c341e305484da9f4deac7845135fb1282dc8622b6d6fdfa74f06b653",
@@ -630,7 +630,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.scoundrel.focusing_thievery_bonus_action": {
    "text_sha256": "f0fb812f21d4616404d5725de83c7693ed721b4975d2a58ef313533340f8a580",
@@ -668,7 +668,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_SCOUNDREL_CUT_AND_RUN": {
    "text_sha256": "f36860ec004136fbc875ad0a1261c04dcac04cec172f25b6e08f310c60508ec9",
@@ -687,7 +687,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.unmaking.black_vein_palm_black_vein": {
    "text_sha256": "3e510820ff35dfc52e9db5242c9ecdf5a97d40df0337eb7d2ec5ce0a405d8a01",
@@ -1018,7 +1018,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies": {
    "text_sha256": "5af6802c8ea05c2cdd5cc1ce44e1dfe8bb8d594ce55114a02f6ae486bf295fcc",
@@ -1082,7 +1082,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.flowing_river.ten_thousand_edges_find_no_center_empty_bank_evasion#empty_bank_evasion": {
    "text_sha256": "c5e0bc47403127a577d0f2765e9fb4318a6f97b41ec115757acb4829a6c933f4",

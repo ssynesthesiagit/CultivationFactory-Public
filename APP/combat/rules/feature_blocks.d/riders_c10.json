@@ -1,24 +1,12 @@
 {
  "features": {
   "TAL_DUAL_WIELDING_CRITICAL_FOLLOW_UP": {
-    "block": "critical_range",
-    "kind": "critical_follow_up",
-    "lowest": 19,
-    "pair_role": "answer",
-    "auto94": true,
-    "covers": []
-  },
-  "tianxia.talent.beastmastery.lookout_mount_training": {
-   "block": "beastmastery_tamer",
-   "kind": "lookout"
-  },
-  "tianxia.talent.blacksmith.field_repair_portable_forge_kit#portable_forge_kit": {
-   "block": "blacksmith_kit",
-   "kind": "portable_forge_kit"
-  },
-  "tianxia.talent.beastmastery.pack_attack_pack": {
-   "block": "beastmastery_tamer",
-   "kind": "pack_attack"
+   "block": "critical_range",
+   "kind": "critical_follow_up",
+   "lowest": 19,
+   "pair_role": "answer",
+   "auto94": true,
+   "covers": []
   }
  }
 }

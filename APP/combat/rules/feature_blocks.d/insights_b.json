@@ -86,8 +86,7 @@
           "checks": true,
           "saves": false
         }
-      ],
-      "text_sha256": "6ced79fbc7f5e2f23eaf5b22fda8810877d116ce90a362d3e858ed8b5b73a37a"
+      ]
     },
     "insight.legacy-titans-grip": {
       "block": "passive_traits",
@@ -105,8 +104,7 @@
             "forced"
           ]
         }
-      ],
-      "text_sha256": "1fe6e5b975d1fd054d4ed6d8d60038b62b414639f4c84005b2f994292acf370a"
+      ]
     }
   }
 }

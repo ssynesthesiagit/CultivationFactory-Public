@@ -732,7 +732,7 @@
     "effects": []
    },
    "text_sha256": "a6a5b711b154e25210f2bb7a8a116d4d761116ff6e9d737c2d8fa5b50717e756",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.pressure_points.core_meridian_arts#reversing_pulse": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -771,7 +771,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "089e3815432902efeb459fa1bfe0812c394b8ed76cdec627ee3cf56833cc75bd"
+   "text_sha256": "089e3815432902efeb459fa1bfe0812c394b8ed76cdec627ee3cf56833cc75bd",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force": {
    "mechanic_id": "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force",

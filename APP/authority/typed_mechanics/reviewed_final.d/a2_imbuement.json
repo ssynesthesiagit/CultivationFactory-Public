@@ -24,7 +24,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "be33e56865c111ee2c461d102320c1bfba9c66b59ac2ed1657de216f62c4cfdf",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.mandate-breaker": {
    "effects": [],
@@ -74,7 +74,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

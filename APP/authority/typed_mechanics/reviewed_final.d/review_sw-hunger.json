@@ -53,7 +53,7 @@
    },
    "target": null,
    "text_sha256": "fc2164554bb3752405271e48d85374a9d952aff5206bee134c5e2f6312e73c5b",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.hunger.beast_bone_broth_predator_s_course": {
    "effects": [
@@ -108,7 +108,7 @@
    },
    "target": null,
    "text_sha256": "fae1520675180b23392b6631f6d8a2bec8ff767792debee5e2ef5384028ace37",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles#nine_beast_sovereign_course": {
    "effects": [],
@@ -219,7 +219,7 @@
    },
    "target": null,
    "text_sha256": "5512273b6b198e531e24430c03846fb205d18da6a954faf546ef40c89646efc7",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.hunger.devour_the_venom_keep_the_fang_mantle": {
    "activation": {
@@ -925,7 +925,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "af30a247544b00d2c9799f5cf0ed27beecea17da6e23fb0baae60f71e4fca23f"
+   "text_sha256": "af30a247544b00d2c9799f5cf0ed27beecea17da6e23fb0baae60f71e4fca23f",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min": {
    "effects": [],

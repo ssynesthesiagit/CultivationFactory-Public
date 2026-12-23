@@ -1,9 +1,0 @@
-{
-  "features": {
-    "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come": {
-      "block": "guardian",
-      "kind": "stand_against_the_calamity",
-      "keeps_compiling": true
-    }
-  }
-}

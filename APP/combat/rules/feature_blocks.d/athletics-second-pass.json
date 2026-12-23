@@ -2,9 +2,7 @@
   "schema": "TianxiaFoundry.FeatureBlocks.v1",
   "features": {
     "tianxia.talent.athletics.wall_stunt_sure_grip_technique": {
-      "block": "athletics",
-      "kind": "sure_grip",
-      "keeps_compiling": true,
+      "block": "passive_traits",
       "passive_traits": [
         {
           "kind": "climb_capability",
@@ -25,10 +23,6 @@
           "requires_owned_ids": []
         }
       ]
-    },
-    "TAL_ATHLETICS_SHARK_SWIM": {
-      "block": "athletics_grip_lungs",
-      "kind": "shark_swim"
     }
   }
 }

@@ -28,7 +28,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.tidal-body": {
    "text_sha256": "27c3357d4b88338a93b740a72e350df1204fdca65e32785d545c2c9603309938",
@@ -57,7 +57,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.tide-court-footwork": {
    "text_sha256": "fd06197074764d572a939d87ce2b1f257e8670b95ae2bcd929bb03427d3f6251",
@@ -86,7 +86,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

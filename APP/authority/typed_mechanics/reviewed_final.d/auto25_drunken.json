@@ -36,7 +36,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "362bbb2826efc81aaa7f51bf5a4c7c24c432f58309e6082d525363372d8c2eb0"
+   "text_sha256": "362bbb2826efc81aaa7f51bf5a4c7c24c432f58309e6082d525363372d8c2eb0",
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

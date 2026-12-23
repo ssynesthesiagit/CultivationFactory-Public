@@ -2,10 +2,9 @@
   "features": {
     "TAL_LIGHTNING_FIRST_CIRCUIT_METHOD": {
       "block": "mark_caps",
-      "caps": {"charged": "pb"}
-    },
-    "tianxia.talent.lightning.core_circuit_storm_techniques#storm_heart_engine": {
-      "block": "storm_heart_engine"
+      "caps": {
+        "charged": "pb"
+      }
     }
   }
 }

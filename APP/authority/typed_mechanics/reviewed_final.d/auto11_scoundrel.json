@@ -103,7 +103,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_SCOUNDREL_SCOUNDREL_TRAINING": {
    "text_sha256": "b27857ca02ba34a20f35779b265abb67bf764b33c7da4da4693ce0390c44f0cc",
@@ -160,7 +160,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_SCOUNDREL_CLEANED_OUT": {
    "text_sha256": "0fbca58d4b30f30e2e81a14f53f99cd6f3e88444533434e2f6f4737d3fca0a55",
@@ -192,7 +193,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_SCOUNDREL_SWITCHEROO": {
    "text_sha256": "ae9dffb29e2a02efef0e6162a78aa83abfb1e46f74aa2a06ebcee20538e86334",
@@ -223,7 +224,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_SCOUNDREL_FANCY_FOOTWORK": {
    "text_sha256": "f615ea98dc5d980db74460971ec45edbb2e8c900de75e15453d21c31776a4a92",
@@ -304,7 +306,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.scoundrel.master_thief_expend_focus": {
    "text_sha256": "a99c6dff10164b87d3c45c703bb92cf7f7ee6615a131a65795f4fe3c652986a7",
@@ -336,7 +338,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.scoundrel.reliances_reversals#steal_identity": {
    "text_sha256": "35d1a5839fe8d701031e6ed59fab63db2ccfdf8590ca315b5480f254e7b69b55",

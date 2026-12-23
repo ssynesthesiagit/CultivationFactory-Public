@@ -2124,7 +2124,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.equipment.hidden_brigandine_assassin_robe": {
    "text_sha256": "9ff4c28d59b452c3a6500ce795f9367fe607110c411c37917b33b3d602fa3ebc",
@@ -2399,7 +2399,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.equipment.proficiencies_mobility#sure_harness": {
    "text_sha256": "2ec4b3de8604432bc3ac09341b57a358db8c494fb0d421ed5a66d3dc18479af2",
@@ -2584,7 +2584,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.false_opening_pratfall_focus": {
    "text_sha256": "27baedbaf588901e0e3808b54083f300c6bfeb0c8e9cb49d5c8d93958d6b07a6",
@@ -2679,7 +2679,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.focused_applause_focus": {
    "text_sha256": "8708909c8af81ef6d81ded32c6801e301958256a978ba276874d7c5eaa451f46",
@@ -2784,7 +2784,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop": {
    "text_sha256": "de31571b34078096b2313ce349b47744480d6ead8928d6244076667ab6c2ae9e",
@@ -5203,7 +5203,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#mountain_rooted_rim": {
    "text_sha256": "780d3b11733cf7317cca496d82576828d09c3a28d22588bf85c1550b1215ec55",
@@ -5288,7 +5288,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#moving_rampart": {
    "text_sha256": "67b748edb4b0abba264a732c1eda60db9097ca78f6ed96536eec667486ae9457",
@@ -5324,7 +5324,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#foundation_deflections": {
    "text_sha256": "4f50c0ef92fee504427b4ff1445b660769b6206fd4100a298d1f10797b54b3e2",
@@ -5441,7 +5441,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.shield.projected_shield_face_returning_shield_disc": {
    "text_sha256": "2739e657ff82106d84400b57d51c63809a1f8d1fbac0aff4bac479d1d7f28020",
@@ -5516,7 +5516,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.shield.smashing_counter_deflect_counter": {
    "text_sha256": "0a5a8b5f74e394d3ce0b9575cdec079acfa5ba856e3ccb0479f90b3ff6cc4be8",
@@ -5630,7 +5630,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.fate.words_action_30_ft_unique#binding_word": {
    "text_sha256": "18d00c7bbe7f212b65a133698f705848266826c32cc2729ad5d4d34661ae2c49",
@@ -7103,7 +7104,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_ICE_MIRROR_SLICK_FLOOR": {
    "text_sha256": "caa7bc4a9c381961f72767094433f90b97540441b685b3659c587dd097a24c81",
@@ -7178,7 +7180,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_ICE_RIME_HOOK": {
    "text_sha256": "f6a1ece43e6bad541f8ad65311e3f86cf972fc5fd0da2cad20c3ceeaf740fb2a",
@@ -7585,7 +7588,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#heavenly_retribution": {
    "text_sha256": "215b0b16039ba4b8bd2eaf7c1859edfcc511f45a684c3dd18ea98628ea101d4a",
@@ -8152,7 +8155,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#terrifying_hook": {
    "text_sha256": "26c7c767bf876a5c6e2164c3037f7b1869e52652dc4ef77e0025c7576b27c91d",
@@ -8595,7 +8598,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step#the_grave_refuses_the_step": {
    "text_sha256": "af9f11b2c11e0907d85db680e68cc42a91c9de04b1fb1e6a934983e2e7518e3e",
@@ -8724,7 +8727,8 @@
     "concentration": false
    },
    "target": null,
-   "coverage": "CORE_WITH_RIDERS"
+   "coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

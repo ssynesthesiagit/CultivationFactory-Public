@@ -1,8 +1,0 @@
-{
-  "features": {
-    "tianxia.talent.chains.chain_warden_incarnation_chain_sovereign_incarnation": {
-      "block": "chains_sovereign",
-      "keeps_compiling": true
-    }
-  }
-}

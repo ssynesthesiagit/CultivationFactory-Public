@@ -1,8 +1,0 @@
-{
- "features": {
-  "insight.prison-warden": {
-   "block": "chains_prison_warden",
-   "text_sha256": "a1312b1bce00f8039af7526f227ca78e04aa401236d05643fc6be6c76b5b782a"
-  }
- }
-}

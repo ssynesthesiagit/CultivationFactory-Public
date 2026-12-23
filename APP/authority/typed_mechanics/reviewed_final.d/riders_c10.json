@@ -960,7 +960,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "26011075f30438ee791a418a38395a3c7790411d5d5404efe3591ae2ad402e4e",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#two_currents_meet": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1015,7 +1015,8 @@
     "martial_focus": true,
     "effects": []
    },
-   "text_sha256": "17b9c85e3038f41336537d8675c57515ce5b9ff93e81a4eda613a8c0f8623974"
+   "text_sha256": "17b9c85e3038f41336537d8675c57515ce5b9ff93e81a4eda613a8c0f8623974",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.iron_fist.medicine_of_the_closed_gate_meridian_prereq_medicine_proficiency_1_min_dc_15_medicine": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1094,7 +1095,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "815e1b6058add8bda7b30d3954c9230ebbf5183f49d87a8cd8dd9b614520176e",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#courtly_grace": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -62,7 +62,7 @@
    "options": null,
    "modifier": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.qi.empyreal_administrator.feature.court_of_duty": {
    "text_sha256": "debb9952156f3d16c35b74909e6e9f9f600901b528cf04479d2b4ff1257fe2c0",
@@ -86,7 +86,7 @@
    "options": null,
    "modifier": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.qi.empyreal_administrator.feature.white_sun_judgment": {
    "text_sha256": "64a72885f631107c584220fd7ecb3c043522fc051f9fa350db917fce0655ca87",

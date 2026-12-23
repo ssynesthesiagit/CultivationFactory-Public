@@ -1,56 +1,5 @@
 {
  "features": {
-  "tianxia.tradition.spirit.mudang.feature.gut_of_revealed_guests": {
-   "block": "spirit_tradition",
-   "kind": "gut_of_revealed_guests"
-  },
-  "tianxia.tradition.spirit.ancestral_channeler.feature.council_of_the_remembered": {
-   "block": "spirit_tradition",
-   "kind": "council_of_the_remembered"
-  },
-  "tianxia.tradition.spirit.ancestral_channeler.feature.legacy_made_present": {
-   "block": "spirit_tradition",
-   "kind": "legacy_made_present",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.ancestral_channeler.feature.ancestral_ascension": {
-   "block": "spirit_tradition",
-   "kind": "ancestral_ascension",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.black_current_walker.feature.procession_of_the_black_river": {
-   "block": "spirit_tradition",
-   "kind": "procession_of_the_black_river",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.candlemaker.feature.wick_of_the_self": {
-   "block": "spirit_tradition",
-   "kind": "wick_of_the_self",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.candlemaker.feature.thousand_year_lantern": {
-   "block": "spirit_tradition",
-   "kind": "thousand_year_lantern",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.witness_note": {
-   "block": "spirit_tradition",
-   "kind": "witness_note",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.all_eyes_open": {
-   "block": "spirit_tradition",
-   "kind": "all_eyes_open",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.compass_breaking_hand.feature.three_bearing_footwork": {
-   "block": "spirit_tradition",
-   "kind": "three_bearing_footwork"
-  },
-  "tianxia.tradition.spirit.compass_breaking_hand.feature.turn_the_compass": {
-   "block": "spirit_tradition",
-   "kind": "turn_the_compass"
-  },
   "tianxia.tradition.spirit.compass_breaking_hand.feature.no_fixed_compass": {
    "block": "motion",
    "rules": [
@@ -59,49 +8,6 @@
      "ft": 10
     }
    ]
-  },
-  "tianxia.tradition.spirit.compass_breaking_hand.feature.heaven_has_no_fixed_north": {
-   "block": "spirit_tradition",
-   "kind": "heaven_has_no_fixed_north",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.dream_eater.feature.dream_walker": {
-   "block": "spirit_tradition",
-   "kind": "dream_walker",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.dream_eater.feature.stolen_dreams": {
-   "block": "spirit_tradition",
-   "kind": "stolen_dreams"
-  },
-  "tianxia.tradition.spirit.dreamweaver.feature.unreality_bites_back": {
-   "block": "spirit_tradition",
-   "kind": "unreality_bites_back"
-  },
-  "tianxia.tradition.spirit.dreamweaver.feature.eternal_dream_refuge": {
-   "block": "spirit_tradition",
-   "kind": "eternal_dream_refuge"
-  },
-  "tianxia.tradition.spirit.echo_step_disciple.feature.pursuit_without_distance": {
-   "block": "spirit_tradition",
-   "kind": "pursuit_without_distance",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.equal_measure_scripture.feature.receive_and_return": {
-   "block": "spirit_tradition",
-   "kind": "receive_and_return"
-  },
-  "tianxia.tradition.spirit.equal_measure_scripture.feature.exact_counterweight": {
-   "block": "spirit_tradition",
-   "kind": "exact_counterweight"
-  },
-  "tianxia.tradition.spirit.equal_measure_scripture.feature.the_scales_do_not_tremble": {
-   "block": "spirit_tradition",
-   "kind": "the_scales_do_not_tremble"
-  },
-  "tianxia.tradition.spirit.fate_reader.feature.borrowed_ending": {
-   "block": "spirit_tradition",
-   "kind": "borrowed_ending"
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.sacral_soul_gate": {
    "block": "d20_rewrite",
@@ -210,74 +116,6 @@
    ],
    "keeps_compiling": true
   },
-  "tianxia.tradition.spirit.knot_weaver.feature.red_thread_sense": {
-   "block": "spirit_tradition",
-   "kind": "red_thread_sense",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.knot_weaver.feature.tie_the_moment": {
-   "block": "spirit_tradition",
-   "kind": "tie_the_moment"
-  },
-  "tianxia.tradition.spirit.last_inch_palm.feature.the_last_inch": {
-   "block": "spirit_tradition",
-   "kind": "the_last_inch"
-  },
-  "tianxia.tradition.spirit.last_inch_palm.feature.nothing_crosses_unanswered": {
-   "block": "spirit_tradition",
-   "kind": "nothing_crosses_unanswered"
-  },
-  "tianxia.tradition.spirit.last_inch_palm.feature.inside_every_guard": {
-   "block": "spirit_tradition",
-   "kind": "inside_every_guard"
-  },
-  "tianxia.tradition.spirit.law_of_near_and_far.feature.name_what_is_near": {
-   "block": "spirit_tradition",
-   "kind": "name_what_is_near",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.mercy_flayer.feature.gentle_knife": {
-   "block": "spirit_tradition",
-   "kind": "gentle_knife",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.miko.feature.minor_kami_favor": {
-   "block": "spirit_tradition",
-   "kind": "minor_kami_favor"
-  },
-  "tianxia.tradition.spirit.mirror_speaker.feature.inverted_glance": {
-   "block": "spirit_tradition",
-   "kind": "inverted_glance"
-  },
-  "tianxia.tradition.spirit.plain_truth_fist.feature.word_and_hand": {
-   "block": "spirit_tradition",
-   "kind": "word_and_hand"
-  },
-  "tianxia.tradition.spirit.plain_truth_fist.feature.unspoken_intention_made_visible": {
-   "block": "spirit_tradition",
-   "kind": "unspoken_intention_made_visible"
-  },
-  "tianxia.tradition.spirit.plain_truth_fist.feature.heaven_rejects_the_feint": {
-   "block": "spirit_tradition",
-   "kind": "heaven_rejects_the_feint",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.seraphic_molter.feature.first_molt": {
-   "block": "spirit_tradition",
-   "kind": "first_molt"
-  },
-  "tianxia.tradition.spirit.soulstring_dancer.feature.marionette_defense": {
-   "block": "spirit_tradition",
-   "kind": "marionette_defense"
-  },
-  "tianxia.tradition.spirit.sovereign_will.feature.hegemon_s_domain": {
-   "block": "spirit_tradition",
-   "kind": "hegemon_s_domain"
-  },
-  "tianxia.tradition.spirit.unwritten_footprint.feature.knife_between_thoughts": {
-   "block": "spirit_tradition",
-   "kind": "knife_between_thoughts"
-  },
   "tianxia.tradition.spirit.well_of_hours.feature.ripple_of_before": {
    "block": "d20_rewrite",
    "rules": [
@@ -313,28 +151,6 @@
      }
     }
    ]
-  },
-  "tianxia.tradition.spirit.well_of_hours.feature.refuse_the_moment": {
-   "block": "spirit_tradition",
-   "kind": "refuse_the_moment"
-  },
-  "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask": {
-   "block": "spirit_tradition",
-   "kind": "yokai_mask"
-  },
-  "tianxia.tradition.spirit.exorcist.feature.ghost_sight_and_name_the_intruder": {
-   "block": "spirit_tradition",
-   "kind": "ghost_sight",
-   "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.exorcist.feature.banishment_strike": {
-   "block": "spirit_tradition",
-   "kind": "banishment_strike"
-  },
-  "tianxia.tradition.spirit.echo_scribe.feature.ink_remembers": {
-   "block": "spirit_tradition",
-   "kind": "ink_remembers",
-   "keeps_compiling": true
   }
  }
 }

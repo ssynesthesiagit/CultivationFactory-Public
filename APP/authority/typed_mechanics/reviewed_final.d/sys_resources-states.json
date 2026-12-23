@@ -203,7 +203,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.warleader.sovereign_command_immortal_legions#sovereign_command": {
    "text_sha256": "798cd9b9f9fad49d288920b7d7dda2a6f79848aa27a2e4cb788a781119d363b4",
@@ -235,7 +235,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.warleader.standards#verbal_commands": {
    "text_sha256": "d13361deafc8c50e145dbaf9fc9841d43c1c68aa25737d3b7c954a970b756131",
@@ -749,7 +749,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.warleader.quick_commands_expend_focus": {
    "text_sha256": "03384f5d97a9238e3199d83c30aad185ad2044bbc98461fc4fe16842e571a06b",
@@ -817,7 +817,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.warleader.warleader_domain_court_of_moving_banners_domain": {
    "text_sha256": "4e210553feed87a5c3f4c3fe68de0eeca7356bf4ba1d56244c4ec302e074511c",
@@ -874,7 +874,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "WARLEADER_BASE_MOMENTUM_MARKS#command_responses": {
    "text_sha256": "5a13cd3986da48ad3b94bab0c0602ead0c568c95b2b1f8885961d9c25602ff0f",
@@ -892,7 +892,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#legion_unending": {
    "text_sha256": "bfaddbb29b04bd15d3e4cb0ac3b332514237a249578eb00329ceaf2492e24194",
@@ -940,7 +940,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.warleader.reactive_position_1_mark": {
    "text_sha256": "0be38e48a0e3ad072ab949b33f061679ffc5bd4c6222c1d1b9c827c48ca2812a",
@@ -972,7 +972,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.warleader.battlefield_coordination_1_mark": {
    "text_sha256": "7a9b953cc7b7d7671c717f790277909048fda62c63c0dcb7378fc9a78d9bcecd",
@@ -1056,7 +1056,8 @@
     "concentration": false,
     "kind": "hours"
    },
-   "preparation_time": "10 minutes"
+   "preparation_time": "10 minutes",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.mercy_flayer.feature.painless_martyr": {
    "text_sha256": "905dcf28a9df9ed3fab18cef6577669ebcf2d6c08385ac2cd4656282d2dd48b3",
@@ -1717,7 +1718,7 @@
    "structure_source": "model_v2",
    "text_sha256": "4cb6327037d508307fbf369f91a45e9a24b08d91c77d1f301259e62995ff0d4f",
    "modifier": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.qiweaving.friend_in_the_storm_turbulence": {
    "text_sha256": "5d2a5ddfe16ba744adbb172112be3abf7aa6479b44b9c16183478403b2d91ab8",

@@ -1,9 +1,5 @@
 {
   "features": {
-    "tianxia.talent.source.quarry_walker": {
-      "block": "source_ward",
-      "kind": "quarry_walker"
-    },
     "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#source_skin": {
       "block": "defense",
       "defenses": [

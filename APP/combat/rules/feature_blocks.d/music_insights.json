@@ -1,8 +1,0 @@
-{
-  "features": {
-    "insight.ensemble-leader": {
-      "block": "music_insights",
-      "text_sha256": "951363b1ee539f9865ccf40567b34a72a4c77f95364e5d5f3bacefa07c163d92"
-    }
-  }
-}

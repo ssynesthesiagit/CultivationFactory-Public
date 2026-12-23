@@ -29,7 +29,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.standard-bearer-adept": {
    "text_sha256": "d4ca51525b9a15960fdfbf95bbadd7f8321e38754d3965426f4c2983d12fda57",
@@ -42,7 +42,7 @@
    "effects": [],
    "options": [],
    "modifier": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "range": null,
    "area": null,
    "use_limit": null,
@@ -79,7 +79,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -285,7 +285,7 @@
    "effects": [],
    "options": [],
    "modifier": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "range": null,
    "area": null,
    "use_limit": null,

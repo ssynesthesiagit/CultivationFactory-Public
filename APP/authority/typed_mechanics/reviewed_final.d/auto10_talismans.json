@@ -32,7 +32,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#talisman_recall": {
    "text_sha256": "4406de7758f768afe214649e5f5c6857739aae56ffb414f11e63f3eab40ed3f7",

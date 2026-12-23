@@ -322,7 +322,7 @@ import copy
 RECORD = "condition:typed.persisted_technique"
 
 
-def _copies(engine: Any, actor: Any, technique: str) -> list[tuple[str | None, Any]]:
+def _copies(engine: Any, actor: Any, technique: list[str]) -> list[tuple[str | None, Any]]:
     """(held condition instance id or None for the current one, ConcentrationState), oldest first, of this technique's copies."""
     from . import concentration
 
@@ -330,7 +330,7 @@ def _copies(engine: Any, actor: Any, technique: str) -> list[tuple[str | None, A
     if actor.concentration is not None:
         rows.append((None, actor.concentration))
     return [(iid, state) for iid, state in rows
-            if concentration.technique_of(engine, state.source_definition_id) == technique]
+            if concentration.technique_of(engine, state.source_definition_id) in technique]
 
 
 def _pool(actor: Any) -> str | None:
@@ -375,14 +375,16 @@ def persist(ctx: Any, eff: dict[str, Any]) -> None:
     from . import concentration
     from .condition_requirements import remove_instance
 
-    engine, actor, technique = ctx.engine, ctx.actor, str(eff.get("technique") or "")
-    copies = _copies(engine, actor, technique)
+    engine, actor = ctx.engine, ctx.actor
+    named = eff.get("technique")  # one technique's name, or several
+    copies = _copies(engine, actor, named if isinstance(named, list) else [str(named or "")])
     pool, cp = _pool(actor), _cost(engine, actor, eff)
     if not copies or pool is None or int(actor.resources.get(pool, 0)) < cp:
         ctx.rider(f"{eff.get('name')}: you are not concentrating on it, or cannot pay {cp} CP.")
         return
     held_iid, state = copies[-1]
     source = state.source_definition_id
+    technique = concentration.technique_of(engine, source)
     action = engine.action_catalog.get(source)
     engine._spend_resource(actor, pool, cp, ctx.source)
     if eff.get("rounds") is not None:

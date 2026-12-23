@@ -12,21 +12,6 @@
         "1d8 Slashing or Force damage",
         "Apply Sword Intent until the start of your next turn."
       ]
-    },
-    "SWORD_BASE_SWORD_TRAINING": {
-      "block": "sword",
-      "kind": "training",
-      "flat": 2,
-      "already_proficient": false
-    },
-    "tianxia.talent.sword.severing_flying_formations_sword_step#iron_sword_body": {
-      "block": "sword",
-      "kind": "iron_body"
-    },
-    "tianxia.talent.sword.severing_flying_formations_sword_step#life_severing_sword": {
-      "block": "sword",
-      "kind": "life_severing",
-      "keeps_compiling": true
     }
   }
 }

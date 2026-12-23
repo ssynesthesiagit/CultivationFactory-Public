@@ -22,7 +22,7 @@
  {"files": ["combat/rules/acquisition_choices.json", "combat/rules/table_growth_choices.json"], "keys": ["prompt"], "reason": "NOTE: the question asked above a printed choice"},
  {"files": ["combat/rules/*.json"], "keys": ["authority", "gm", "note", "reason", "why"], "reason": "NOTE: why a table row is set the way it is"},
  {"files": ["combat/rules/journey_rolls.json", "combat/rules/summons.json", "combat/rules/native_source_conditions.json"], "keys": ["label", "name"], "reason": "TYPED: button and log labels of a printed ability"},
- {"files": ["combat/rules/feature_blocks.d/*"], "keys": ["climb_virtual_hold_label", "label", "name", "player_outcome"], "reason": "TYPED: labels and one-line results the fight log and sheet show beside the printed text"},
+ {"files": ["combat/rules/feature_blocks.d/*"], "keys": ["label", "name"], "reason": "TYPED: labels and one-line results the fight log and sheet show beside the printed text"},
  {"files": ["non_aspect_authority/authority/Exact_Named_Method_Foundation_Overrides_v0_6.json"], "keys": ["reason", "rule"], "reason": "NOTE: why a Method names its Foundation"},
  {"files": ["non_aspect_authority/authority/Background_Core_Authority_v1.json"], "keys": ["fixed_proficiencies", "message"], "reason": "NOTE: builder message, and one printed proficiency as a phrase"},
  {"files": ["non_aspect_authority/authority/Foundation_*"], "keys": ["foundation_resource"], "reason": "TYPED: resource name with its start and maximum"},

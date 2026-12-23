@@ -83,7 +83,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats": {
    "text_sha256": "0ffed56f5f7a631ee1593905e97038905fa2c5bfdf271e914bce301f155d6062",
@@ -303,7 +303,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.drunken_style.laughing_feint": {
    "text_sha256": "8f8f0ac65ca3b22006d44a96f9e8e6acbdbc6833254cd78d7b445d942652a2c4",

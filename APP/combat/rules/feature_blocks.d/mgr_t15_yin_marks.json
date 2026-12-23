@@ -1,8 +1,4 @@
 {
   "schema": "TianxiaFoundry.FeatureBlocks.v1",
-  "features": {
-    "TAL_YIN_MARKED_ALLIES": {
-      "block": "yin_marked_allies"
-    }
-  }
+  "features": {}
 }

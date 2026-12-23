@@ -175,7 +175,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "327bfec0052fcd85f9c1e16bf166df7d06f736105ab49daf986e574869c2578d",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sand.glass_burial_mirage_arts#sand_mirror_mirage": {
    "min_cl": 5,
@@ -305,7 +305,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "75597c4af0cc8ec95268ea7535a02a36ea6ce4a2ad48beab873553a5e9c2d775",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sand.glass_burial_mirage_arts#sand_burrow_step": {
    "min_cl": 5,
@@ -478,7 +478,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a9b9d526772f9f6c42d2e34adf5e11e496187e2c22e870d3475ce19983064cf9",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.sand.sovereign_desert_cataclysms#erode_the_path_of_return": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1313,7 +1313,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "80c13c46875f1c41546b0bd3fe2f78740a0de2a8544d1789a3dd101505a74ef9"
+   "text_sha256": "80c13c46875f1c41546b0bd3fe2f78740a0de2a8544d1789a3dd101505a74ef9",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.void.sovereign_erasure_arts#cause_emptying_reversal": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4727,7 +4728,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "cce8b2c78af58c960cdcfbedd0cad0d0db8ce5d2f9ee9bd2a359ef663fa1b31b",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_TRAP_THE_EMPTY_ROAD_WAS_NEVER_EMPTY": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

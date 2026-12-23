@@ -397,7 +397,7 @@
    },
    "target": null,
    "text_sha256": "34e5af56748382f3572dcfa3a66a03a0a126ecc155f9e0e1ad09c8065db2c78a",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.spirit_companions.spirit_intercession_reaction_within_30_ft": {
    "subject_relation": "own_summon",

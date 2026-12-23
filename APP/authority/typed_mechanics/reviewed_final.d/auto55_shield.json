@@ -70,7 +70,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.shield.core_shield_mastery#orbiting_shield_disc": {
    "text_sha256": "9c8f68a28732be152fa1ec38cdf06428d60369b0470dcf6550429b9ae43e90e0",
@@ -185,7 +185,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#unbroken_rim": {
    "text_sha256": "37a7f2d0f1136a23d6b15f29a2954ed2ff1c92d8f90cc23936369ba18bd79f04",
@@ -224,7 +224,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "SHIELD_BASE_SHIELD_TRAINING": {
    "text_sha256": "2855a4aa0de2e6fe1c96ecc372fb247c9a4f481fce264571e03a0e3979af3ed1",

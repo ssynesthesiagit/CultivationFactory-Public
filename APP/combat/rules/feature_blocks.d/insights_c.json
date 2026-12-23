@@ -19,11 +19,10 @@
           "kind": "standing_cost",
           "cost_ft": 0
         }
-      ],
-      "text_sha256": "9e78f414e3e4643aa708391e941bbb0314050cabc1f5c10d2bc20499bafd9869"
+      ]
     },
     "insight.unyielding-grip": {
-      "block": "insights8",
+      "block": "passive_traits",
       "passive_traits": [
         {
           "kind": "grapple_escape_mode",
@@ -31,11 +30,10 @@
           "checks": true,
           "saves": true
         }
-      ],
-      "text_sha256": "ed1b92b6cc28419cca1d8cf3936a76339377d020d8d61888226f87a886eacdea"
+      ]
     },
     "insight.wrestling-body-adept": {
-      "block": "insights8",
+      "block": "passive_traits",
       "passive_traits": [
         {
           "kind": "effective_size",
@@ -49,8 +47,7 @@
             "wrestling"
           ]
         }
-      ],
-      "text_sha256": "80a29c60863f25d34f18090ebaca7b57756f3df8b2d8909fd52a465d8c396531"
+      ]
     }
   }
 }

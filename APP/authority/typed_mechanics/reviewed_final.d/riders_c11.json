@@ -126,7 +126,7 @@
     "effects": []
    },
    "text_sha256": "59904cceac2336cd046e968618bed23d16dd5ea010d702bc16904bbd3542c0be",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#bouncing_shot": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -252,7 +252,8 @@
     "martial_focus": true,
     "effects": []
    },
-   "text_sha256": "1d4ac9c10b394e600055265b7e2ebd2df60a3e43346a2e52460c1f27e30e8f75"
+   "text_sha256": "1d4ac9c10b394e600055265b7e2ebd2df60a3e43346a2e52460c1f27e30e8f75",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.sniper.core_precision_arts#world_needle_ricochet": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -305,7 +306,8 @@
     "precondition": "",
     "effects": []
    },
-   "text_sha256": "7b72e3bc6e7497673571a6d96ccefed98b874af952f9ddc0381c2538c366a277"
+   "text_sha256": "7b72e3bc6e7497673571a6d96ccefed98b874af952f9ddc0381c2538c366a277",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.sniper.sovereign_marksmanship#phasic_shot": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1344,7 +1346,8 @@
     "precondition": "",
     "effects": []
    },
-   "text_sha256": "a1991370085e39c5114c913f87aed72541d26c2ab6c3877a8ef3c411414b3739"
+   "text_sha256": "a1991370085e39c5114c913f87aed72541d26c2ab6c3877a8ef3c411414b3739",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#hundred_line_weaving": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1397,7 +1400,8 @@
     "precondition": "",
     "effects": []
    },
-   "text_sha256": "bfba177a97593219c50e9475accff6d09def3f6815bb581985376f0259f6f822"
+   "text_sha256": "bfba177a97593219c50e9475accff6d09def3f6815bb581985376f0259f6f822",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#loom_of_the_narrow_gate": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1562,7 +1566,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "afc6fdab70f67427b51a99977cf905f0101e2ea454312ef70535225be911b62b",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.water.mist_veil_action_60_ft_15_ft_radius_conc_1_min_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

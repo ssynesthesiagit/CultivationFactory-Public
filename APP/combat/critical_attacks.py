@@ -7,7 +7,7 @@ from typing import Any
 
 def hits(natural, total, armor_class, threshold=20):
     """The shared current/replacement attack outcome; natural 1 always misses."""
-    return natural != 1 and (natural >= threshold or total >= armor_class)
+    return natural != 1 and (natural >= min(threshold, 20) or total >= armor_class)
 
 
 @contextmanager
@@ -24,6 +24,9 @@ def typed_scope(ctx, target, spec, effect):
         engine._typed_critical_scope = previous
 
 
+NEVER = 21  # "cannot score critical hits": no die reaches it (a natural 20 still hits)
+
+
 def lowest(engine, attacker, target, spec, *, typed_ctx=None):
     answers = []
     frame = getattr(engine, '_typed_critical_scope', None)
@@ -33,6 +36,12 @@ def lowest(engine, attacker, target, spec, *, typed_ctx=None):
         answer = own_rows(typed_ctx, target)
         if answer is not None:
             answers.append(answer)
+        from .roll_modifiers import critical_ranges
+        from .typed_executor import _attack_weapon
+        held = critical_ranges(attacker, _attack_weapon(typed_ctx, typed_ctx.attack_effect))
+        if NEVER in held:
+            return NEVER
+        answers.extend(held)
     if any(type(answer) is not int or not 2 <= answer <= 20 for answer in answers):
         raise ValueError('critical range requires an integer from 2 through 20')
     return min([20, *answers])
@@ -40,6 +49,8 @@ def lowest(engine, attacker, target, spec, *, typed_ctx=None):
 
 def qualifies(engine, attacker, target, spec, roll, intent, threshold):
     """Query additional critical causes only after a confirmed hit; never makes a hit."""
+    if threshold == NEVER:
+        return False
     from .condition_requirements import critical_condition
     answer = critical_condition(engine, attacker, target, spec, roll, intent)
     if answer is not None and type(answer) is not bool:

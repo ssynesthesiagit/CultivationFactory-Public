@@ -2298,7 +2298,8 @@
      }
     ]
    },
-   "text_sha256": "2e3e21319e3ea63f0cfc8e18e6fc985cd00d53db455e763d73b7ec12aef30964"
+   "text_sha256": "2e3e21319e3ea63f0cfc8e18e6fc985cd00d53db455e763d73b7ec12aef30964",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.pressure_points.counterpoints_diagnostics#intercepting_tap": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2438,7 +2439,7 @@
     }
    ],
    "text_sha256": "953c62bf631ff995b9d04411fd26353881e30203a34f86ebb64d5bf387753268",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#heel_tactics": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2490,7 +2491,7 @@
    ],
    "modifier": null,
    "text_sha256": "6b779ab46e9835fb3db9d69cc64e061449f33da84cb15477191e96b782c2ce7f",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#joint_locking_scripture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2594,7 +2595,8 @@
     }
    ],
    "text_sha256": "e9c12635e01c29887c64d427414418bd822633fbad0b912c267a01db09a8ba1b",
-   "prerequisite": "CL 5+"
+   "prerequisite": "CL 5+",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wrestling.core_clinch_supremacy#meridian_crushing_clinch": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

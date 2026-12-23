@@ -127,7 +127,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#name_binding": {
    "text_sha256": "23f02be5b4ded5e5ff8eb07a1eff663da84c025e00fd057e87eebb8ca2755ba9",
@@ -220,7 +220,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal": {
    "text_sha256": "6971605b56faad5c07af4ff8eef1803fd09dfd68a389d0787f2537425afb9661",

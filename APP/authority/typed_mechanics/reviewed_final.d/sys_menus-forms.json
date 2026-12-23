@@ -1500,7 +1500,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "prerequisite": "Pin, CL 10+"
+   "prerequisite": "Pin, CL 10+",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "JESTER_BASE_SET_THE_SCENE": {
    "text_sha256": "9e947d6bcb52b339d6e284239471f67245de5e3f682e600f1970920145ff009a",

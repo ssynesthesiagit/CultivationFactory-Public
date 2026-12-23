@@ -21,7 +21,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "1db88bed97412d21d37931991bdc27b30f26845db45a95e636696ae822522c1d"
+   "text_sha256": "1db88bed97412d21d37931991bdc27b30f26845db45a95e636696ae822522c1d",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#deadly_shot": {
    "effects": [

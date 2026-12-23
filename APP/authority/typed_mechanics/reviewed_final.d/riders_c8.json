@@ -2952,7 +2952,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.equal_measure_scripture.feature.court_of_equal_heaven": {
    "text_sha256": "a627432b9a39a44390145e2854a6337c99453b7402a9fbf3c42bb99d9a276d03",

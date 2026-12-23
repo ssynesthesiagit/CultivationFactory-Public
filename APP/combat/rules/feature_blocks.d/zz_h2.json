@@ -9,28 +9,6 @@
    "kind": "meat_shield",
    "keeps_compiling": true
   },
-  "tianxia.talent.retribution.sovereign_counter_timing#heaven_reading_stillness": {
-   "block": "counterstrike",
-   "kind": "heaven_reading"
-  },
-  "tianxia.talent.retribution.sovereign_counter_timing#two_answers_within_one_breath": {
-   "block": "counterstrike",
-   "kind": "two_answers"
-  },
-  "tianxia.talent.retribution.court_of_the_awaiting_blade_domain": {
-   "block": "counterstrike",
-   "kind": "court",
-   "keeps_compiling": true
-  },
-  "tianxia.talent.retribution.intercepting_strike_guard": {
-   "block": "counterstrike",
-   "kind": "intercepting_strike",
-   "keeps_compiling": true
-  },
-  "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#patient_breath": {
-   "block": "counterstrike",
-   "kind": "patient_breath"
-  },
   "tianxia.talent.scoundrel.reliances_reversals#misdirected_attack": {
    "block": "redirect",
    "kind": "misdirected_attack",

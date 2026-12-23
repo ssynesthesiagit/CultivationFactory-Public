@@ -1,8 +1,5 @@
 {
   "features": {
-    "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#pulse_through_the_seam": {
-      "block": "source_origin"
-    },
     "SOURCE_BASE_SOURCE_PULSE": {
       "block": "object_damage",
       "on": "direct",

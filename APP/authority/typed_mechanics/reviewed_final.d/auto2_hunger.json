@@ -30,7 +30,7 @@
    "options": null,
    "modifier": null,
    "text_sha256": "5512273b6b198e531e24430c03846fb205d18da6a954faf546ef40c89646efc7",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles#maw_of_ten_thousand_courses": {
    "activation": {
@@ -60,7 +60,7 @@
    "options": null,
    "modifier": null,
    "text_sha256": "ab95bfa5f1c80aa31101124ccdfefe14b39455b33dd1d4067645e9255a348e34",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.iron-belly-foundation": {
    "effects": [

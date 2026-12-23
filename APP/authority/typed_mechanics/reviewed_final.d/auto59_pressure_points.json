@@ -134,7 +134,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "c56228a3291ac16d8b1dfb7f5b771828a8832e3782977aeead1700a66c3c62a0"
+   "text_sha256": "c56228a3291ac16d8b1dfb7f5b771828a8832e3782977aeead1700a66c3c62a0",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "PRESSURE_POINTS_BASE_NUMBING_POINT": {
    "effects": [

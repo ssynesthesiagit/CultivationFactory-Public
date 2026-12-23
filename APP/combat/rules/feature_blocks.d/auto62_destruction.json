@@ -1,9 +1,0 @@
-{
-  "features": {
-    "tianxia.talent.destruction.blast_discipline#controlled_ruin": {
-      "block": "destruction",
-      "kind": "controlled_self",
-      "keeps_compiling": true
-    }
-  }
-}

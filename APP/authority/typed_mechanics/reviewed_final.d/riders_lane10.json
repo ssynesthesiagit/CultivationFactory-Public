@@ -503,7 +503,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_piercing_needle.group_cover_footwork": {
    "text_sha256": "de5c3884a0a6622faa99929db47120afb04efcae13f6de7a9c8b9356a41f642f",
@@ -526,7 +526,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_piercing_needle.greater_feint_feint_expend_focus": {
    "text_sha256": "7c86efc37cacdff487994b8ed7909ba853a861cd70cc24f0bf48ae850b9537ae",
@@ -711,7 +711,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#no_space_between_thought_and_steel": {
    "text_sha256": "0c88eddbe528e54ef36555dba9a08ae374182c4663a4123b3e6fc47354059355",
@@ -749,7 +749,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#returning_point": {
    "text_sha256": "9d861dda6ac61c8889ae5bbe2f5760349d6a1eb2cf2f4007c8eb93387ede89c4",
@@ -813,7 +813,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_piercing_needle.the_one_opening_beneath_heaven_duelist_single_target_execution": {
    "text_sha256": "6454b91aef3e62e7de4b529b1353931c094e8d75b88e93236ac9850549a91832",
@@ -1006,7 +1006,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_piercing_needle.traitorous_blade_guard": {
    "text_sha256": "4d0221fe819539d5d8dbe58fd3e77f636ef4a562c0ea67f07b6f32012962b5dc",
@@ -1038,7 +1038,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_piercing_needle.guard_thrust_arts#vacuum_cut": {
    "text_sha256": "081975c8aa9a8b895cd8a0c2d284c4150dcdb66e51f2e89f6dc2a62dac71aa07",
@@ -1087,7 +1087,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_piercing_needle.core_needle_arts#vacuum_slice": {
    "text_sha256": "838e4cd1ae3450b0a1cfd18857958f0e17bba340ac2d5907f975dcb6bbe885e5",
@@ -1124,7 +1125,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.force.force_mantle_anchored_passage_rising_step#anchored_passage": {
    "text_sha256": "e3e716298f53b12c3efbef9b71a05cd8e660abfdb6fc05d6ddcc3be862656c52",

@@ -11,26 +11,6 @@
         "prone"
       ],
       "bonus": "pb"
-    },
-    "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture#perfect_posture": {
-      "block": "lane4_save",
-      "kind": "perfect_posture"
-    },
-    "tianxia.talent.equipment.robes_concealment_reactive_guard#helmet_discipline": {
-      "block": "lane4_crit",
-      "kind": "helmet_discipline"
-    },
-    "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#find_gap": {
-      "block": "lane4_crit",
-      "kind": "find_gap"
-    },
-    "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation": {
-      "block": "lane4_dodge",
-      "kind": "mountain_root_burden"
-    },
-    "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#physical_examination": {
-      "block": "hidden_eye",
-      "kind": "physical_examination"
     }
   }
 }

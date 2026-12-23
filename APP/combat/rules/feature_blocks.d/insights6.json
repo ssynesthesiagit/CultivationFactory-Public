@@ -1,17 +1,5 @@
 {
   "features": {
-    "insight.meridian-breath-discipline": {
-      "block": "insights6",
-      "text_sha256": "56e8f16a2d1c08793f06df3b9777424029c14106775a33ba48129f14aba509ed"
-    },
-    "insight.meridian-economy": {
-      "block": "insights6",
-      "text_sha256": "dfd6205d86e2ab2cf6d7f199763657de8d83fc009a0b4ee910604d46651b246c"
-    },
-    "insight.one-breath-discipline": {
-      "block": "insights6",
-      "text_sha256": "abf9bb793b1cb342bdde545d2dd0d60e0a50688cf34ecafaf52135933b83e013"
-    },
     "insight.mountain-core-stability": {
       "block": "foundations3_vessel",
       "abilities": [],
@@ -26,10 +14,6 @@
           "distance_ft": 10
         }
       ]
-    },
-    "insight.mountain-forged-frame": {
-      "block": "insights6",
-      "text_sha256": "e5e160d95e1a6e1643533005f0c70fabd6878cde17b34cc984a26a89ea7dcacc"
     },
     "insight.living-siege-engine": {
       "block": "object_damage",

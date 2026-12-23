@@ -39,7 +39,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "007fb659d44ba15c0ffbfbc6af4bcfbdb817399753146faf7ddcc6bc5da56fee",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.dual_wielding.high_low_combination_expend_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -87,7 +87,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "39a866caf16d5fa77520acb703eababe7eeac5a32942aa5c269bc5475339df11",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

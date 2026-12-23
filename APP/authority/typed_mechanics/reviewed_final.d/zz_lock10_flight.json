@@ -57,7 +57,7 @@
    "target": {
     "text": "Up to your Proficiency Bonus in creatures"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#launching_uppercut": {
    "text_sha256": "e59088ca41230e99201bd376b94229e2b5f9298f96a4b6c02960b6ae7b7a12a1",

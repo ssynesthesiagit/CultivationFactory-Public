@@ -2,10 +2,7 @@
   "schema": "TianxiaFoundry.FeatureBlocks.v1",
   "features": {
     "tianxia.talent.athletics.spider_s_touch_shark_swim_realm_evolution#spider_s_touch": {
-      "block": "athletics",
-      "kind": "spider_touch",
-      "text_sha256": "f2dd8ce95b604b4b2275d645ffea224659c6329ba53a079110f38044a52d36bf",
-      "keeps_compiling": true,
+      "block": "passive_traits",
       "passive_traits": [
         {
           "kind": "movement_speed_grant",
@@ -36,7 +33,6 @@
     },
     "TAL_MONKEY_STYLE_MONKEY_GRIP": {
       "block": "passive_traits",
-      "text_sha256": "62725b0733c4010499cb6b9996dd58e8f6d22c4b382c3c824bb50fbeaa9c049f",
       "passive_traits": [
         {
           "kind": "movement_speed_grant",

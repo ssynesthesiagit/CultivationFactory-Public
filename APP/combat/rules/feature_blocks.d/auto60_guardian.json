@@ -1,8 +1,0 @@
-{
-  "features": {
-    "TAL_GUARDIAN_MAGEGUARD": {
-      "block": "guardian",
-      "kind": "mageguard"
-    }
-  }
-}

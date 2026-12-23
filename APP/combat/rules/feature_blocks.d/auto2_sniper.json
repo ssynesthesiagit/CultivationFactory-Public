@@ -5,18 +5,6 @@
       "remove": [
         "DISADVANTAGE:long_range"
       ]
-    },
-    "tianxia.talent.sniper.perfect_shot_bonus_action_expend_focus": {
-      "block": "sniper_precision",
-      "kind": "perfect"
-    },
-    "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#snipe_talents": {
-      "block": "sniper_precision",
-      "kind": "head"
-    },
-    "TAL_SNIPER_STILL_SCOPE_POSTURE": {
-      "block": "sniper_precision",
-      "kind": "posture"
     }
   }
 }

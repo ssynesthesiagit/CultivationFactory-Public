@@ -2,7 +2,6 @@
   "features": {
     "TAL_FLOWING_RIVER_LOW_RIVER_STANCE": {
       "block": "passive_traits",
-      "text_sha256": "00458a0edaa9dd31811ad9232b09ee0593809be64dd097c3bd8ea990de84f7a6",
       "passive_traits": [
         {
           "kind": "standing_cost",
