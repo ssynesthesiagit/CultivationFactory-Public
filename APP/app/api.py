@@ -5463,7 +5463,7 @@ def create_app(
     def tabletop_character_powering(project_id: str, body: TabletopPoweringRequest) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.save_powering(project_id, body.model_dump(mode="json")))
 
-    register_story_routes(app, settings=settings)
+    register_story_routes(app, settings=settings, tabletop=tabletop)
 
     def _warm_list_caches() -> None:
         # Fill the per-project list caches once at startup so the first visit to the

@@ -7,9 +7,11 @@ module never writes engine state, modifies a compiled bundle or resolves effects
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from .catalog_queries import owned_actions
 from .condition_text import condition_table, mechanics
 from .display_text import printed_headers
 from .display_text import one_paragraph, plain as _plain, source_plain as _source_plain
@@ -185,6 +187,11 @@ def _record(source: str, parameters: dict[str, Any], data: dict[str, Any]) -> st
     return next((str(key) for key in candidates if key and key in texts), "")
 
 
+@lru_cache(maxsize=None)
+def _names_mark(record: str, mark_name: str) -> bool:
+    return mark_name in printed_rules().get(record, "").casefold()
+
+
 def duration_text(expiry: str, data: dict[str, Any], typed: dict[str, Any],
                   source_name: str, holder_name: str, actors: dict[str, str], engine: Any) -> str:
     """Translate engine lifetime tokens without exposing internal IDs to players."""
@@ -289,9 +296,8 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
     if mark:
         parts.append((mark_readings or {}).get(key, ""))
         mark_name = key.replace("_", " ").casefold()
-        readers = sorted({definitions.get(action_id, "") for action_id, action in engine.action_catalog.items()
-                          if getattr(action, "owner_id", None) == owner
-                          and mark_name in printed_rules().get(_record(action_id, _parameters(engine, action_id), {}), "").casefold()}
+        readers = sorted({definitions.get(action.source_definition_id, "") for action in owned_actions(engine, owner)
+                          if _names_mark(_record(action.source_definition_id, action.parameters or {}, {}), mark_name)}
                          - {"", source_ability})
         if readers:
             # rule_text keeps its own sentence: it is the raw channel the coverage

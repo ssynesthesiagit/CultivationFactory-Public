@@ -2955,10 +2955,14 @@ class Gate2Engine:
                 continue
             if bool(projected.turn_flags.get('disengaged')):
                 continue  # protection also suppresses spent-Reaction notices
+            near = self._distance_actor_to_actor(mover, hostile, actor_position=previous)
+            far = self._distance_actor_to_actor(mover, hostile, actor_position=nxt)
+            if far <= near:
+                continue  # a step that does not lead away leaves nobody's reach
             waiver_row = typed_reactions.opportunity_reaction_row(self, hostile)
             if not hostile.reaction_available and not typed_reactions.reaction_waived(self, hostile, waiver_row):
                 reach = typed_reactions.physical_melee_reach(self, hostile)
-                if reach is not None and self._distance_actor_to_actor(mover, hostile, actor_position=previous) <= reach < self._distance_actor_to_actor(mover, hostile, actor_position=nxt):
+                if reach is not None and near <= reach < far:
                     # Say why no opportunity attack came.
                     self._append_event("REACTION_DECLINED", SYSTEM_OPPORTUNITY, actor_id=hostile.entity_id, target_ids=(mover.entity_id,),
                                        payload={"checkpoint": "LEAVE_REACH", "reason": "its reaction was already used this round"})
@@ -2970,16 +2974,9 @@ class Gate2Engine:
             else:
                 params = self.reaction_parameters.get("reaction:core.opportunity_attack", {})
                 reach = params.get("reach_ft", 5)
-            if (
-                self._distance_actor_to_actor(
-                    mover, hostile, actor_position=previous
-                ) <= reach
-                and self._distance_actor_to_actor(
-                    mover, hostile, actor_position=nxt
-                ) > reach
-            ):
+            if near <= reach < far:
                 eligible.append(hostile)
-        admitted = set(self.opportunity_eligible(mover, previous, nxt, ignore_oa_from=ignore_oa_from, free_ft=0))
+        admitted = set(self.opportunity_eligible(mover, previous, nxt, ignore_oa_from=ignore_oa_from, free_ft=0, reactors=eligible))
         for reactor in sorted(eligible, key=self._initiative_rank):
             if reactor.entity_id not in admitted:
                 continue

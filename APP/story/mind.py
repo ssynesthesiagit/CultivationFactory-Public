@@ -22,8 +22,17 @@ from . import dao, mortal, spirits
 from .world import named, plain
 
 PRESSED = ("stronger", "weaker", "asking")
-YEARS = {word: age for age, word in enumerate("five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(), 5)} | {
-    word: age for age, word in zip(range(30, 100, 10), "thirty forty fifty sixty seventy eighty ninety".split())}
+ONES, TEENS = "one two three four five six seven eight nine".split(), "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+YEARS = {word: age for ages, words in ((range(1, 10), ONES), (range(10, 20), TEENS), (range(20, 100, 10), TENS)) for age, word in zip(ages, words)}
+AGE = re.compile(rf"(?<!for )\b(?:\d\d|{'|'.join(TEENS[3:])}|(?:{'|'.join(TENS)})(?:-(?:{'|'.join(ONES)}))?)\b(?! years(?! old))"  # a small number has to stand alone
+                 rf"|\b(?:\d|{'|'.join(ONES[4:] + TEENS[:3])})(?=[,.;]| years old|$)")
+RANKS = (  # what is said of somebody who cultivates, and their level; 0 is by their years
+    (re.compile(r"\belder\b(?! (?:brother|sister|son|daughter|cousin))|\b[pm]atriarch|\bsect master\b", re.I), 12),
+    (re.compile(r"\binner disciple\b|\bdeacon\b|\bouter steward\b", re.I), 6),
+    (re.compile(r"\bsenior (?:brother|sister|disciple)\b", re.I), 4),
+    (re.compile(r"\bnew disciple\b", re.I), 1),
+    (re.compile(r"\b(?:disciple|cultivator)\b(?!')", re.I), 0))
 FELT = .15  # how much each point of liking or hatred weighs
 COMMON = .5  # how much of what everybody tends to do is left in a choice; the rest is the person's own
 
@@ -38,11 +47,20 @@ def years() -> list[dict]:
 
 def aged(about: str) -> int:
     """How old somebody is, going by what is said of them."""
-    words = re.findall(r"[a-z]+|[0-9]+", about.lower())
-    for word, after in zip(words, [*words[1:], ""]):
-        if word in YEARS and (YEARS[word] > 12 or after == "years") or word.isdigit() and 4 < int(word) < 100:
-            return YEARS.get(word) or int(word)
+    if said := AGE.search(about.lower()):
+        return sum(YEARS.get(part) or int(part) for part in said[0].split("-"))
+    words = re.findall(r"[a-z]+", about.lower())
     return next((age for word, age in (("boy", 10), ("girl", 10), ("child", 9), ("young", 20), ("old", 64), ("elder", 70)) if word in words), 0) or mortal.chance.choice((24, 31, 38, 46, 57))
+
+
+def level(one: dict) -> int:
+    """How far somebody has come in cultivation, going by their rank and their years. A mortal is at 0."""
+    if own := one["data"].get("level"):
+        return own
+    if "spirit" in one["data"]:
+        return 3
+    of = next((of for words, of in RANKS if words.search(f"{one['name']}, {one['about']}")), None)
+    return min(4, max(1, ((one["data"].get("age") or aged(one["about"])) - 13) // 4)) if of == 0 else of or 0
 
 
 def begin(one: dict, embed) -> None:
@@ -132,7 +150,7 @@ def acts(scene, words: str) -> str:
     if not around:
         return ""
     one, player = mortal.chance.choice(around), scene.actor
-    pressed = "asking" if "?" in words or {"ask", "beg", "please"} & set(plain(words).split()) else "stronger" if one["data"]["age"] < 15 or player["data"]["level"] else "weaker"
+    pressed = "asking" if "?" in words or {"ask", "beg", "please"} & set(plain(words).split()) else "stronger" if one["data"]["age"] < 15 or player["body"]["level"] >= max(1, level(one)) else "weaker"
     return ACTS.format(name=one["name"], how=HOW[does(one, pressed, scene.world.bond(one["id"], player["id"]))], player=player["name"])
 
 

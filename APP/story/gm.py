@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, book, days, mortal
+from . import arts, book, days, fight, mind, mortal
 from .world import DAY, HOUR, World, clock_label, named, plain
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -29,7 +29,7 @@ HOW TO WRITE
 - The world is hard and fair. People refuse, cheat, leave and die. Let danger show before it lands, then let it land. Death is permanent.
 - The RECORDS are true. Never contradict them. Whoever is dead stays dead, whatever is lost stays lost. Use the people and places in them before you invent new ones.
 - Secrets in the records are for you. Let them shape what people do; reveal one only when the player earns it.
-- A level 0 mortal has no qi and no arts, only wits, hands and a little training. A cultivator has the arts written down for them, which do what is said there, up close and in the flesh; anything else they try with qi stays a warmth under the skin.
+- A mortal has no qi and no arts, only wits, hands and a little training. A cultivator has the arts written down for them, which do what is said there, up close and in the flesh; anything else they try with qi stays a warmth under the skin.
 
 DICE
 The game rolls all dice, never you. If the player tries something that could fail and failing would matter, or danger comes at them, answer with this one line and nothing else:
@@ -82,7 +82,7 @@ FACT | name | what is true
 DONE | words of the promise | kept or broken"""
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. Use the names. No commentary."""
 
-COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"REFUSED": 1, "LEFT": 1}
+COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"REFUSED": 1, "LEFT": 1, "FIGHT": 2}
 OFFERS = ("CHOICE", "DAO", "SHADOW")
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS, 'CHECK'])})\s*\|(.*)$")
 HOURS = {"dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
@@ -123,13 +123,16 @@ def split(text: str, *, partly: bool = False) -> tuple[str, list[list[str]]]:
 
 def records(scene: Scene, told: str) -> tuple[str, str]:
     """The question for the records of what was just said and told, and the shape of its answer: only what can happen here is
-    asked for, news and promises are picked from those there are, and where words like a promise fell, the answer says whether it was one."""
+    asked for, news and promises are picked from those there are, and where words like a promise or like blows fell, the answer says whether it was one."""
     known = {"HEARD": [str(row["id"]) for row in scene.world.news(scene.actor)], "DONE": [one["about"].partition(" (by ")[0] for one in scene.promises()]}
-    left_out = [key for key, names in known.items() if not names] + ["MERIT"] * (scene.actor["data"]["trial"] != "disciple")
+    left_out = ["FIGHT", *(key for key, names in known.items() if not names)] + ["MERIT"] * (scene.actor["data"]["trial"] != "disciple")
     question = "\n".join(line for line in RECORDS.splitlines() if line.split()[0] not in left_out)
     pledged = bool(PLEDGE.search(told))
     if pledged:
         question += "\nThe second record is PROMISE. If nobody bound themselves to anything new, write PROMISE | none"
+    blows = bool(fight.BLOWS.search(told)) and fight.may(scene)
+    if blows:
+        question += fight.RECORD.format(name=scene.actor["name"], nth="third" if pledged else "second")
     kinds = {key: f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items() if key not in ("TIME", *left_out)}
     kinds["MERIT"] = '"MERIT | " cell " | " [+-] [1-9] [0-9]? " | " cell'
     kinds["FEELS"] = '"FEELS | " cell " | " [+-] [1-3] " | " cell'
@@ -137,7 +140,7 @@ def records(scene: Scene, told: str) -> tuple[str, str]:
     for key, names in known.items():
         if names:
             kinds[key] = f'"{key} | " (' + " | ".join(json.dumps(name, ensure_ascii=False) for name in names) + ")" + (' " | " ("kept" | "broken")' if key == "DONE" else "")
-    return question, (f"""root ::= "TIME | " time {'"\\n" ("PROMISE | none" | promise) ' if pledged else ''}("\\n" record)*
+    return question, (f"""root ::= "TIME | " time {'"\\n" ("PROMISE | none" | promise) ' if pledged else ''}{'"\\n" ("FIGHT | none" | ' + fight.SHAPE + ') ' if blows else ''}("\\n" record)*
 time ::= [1-9] [0-9]? " " ("minutes" | "hours" | "days") | "until " hour
 hour ::= {" | ".join(f'"{word}"' for word in HOURS)}
 promise ::= {kinds["PROMISE"]}
@@ -182,6 +185,8 @@ class Scene:
         self.world = world
         self.party = world.thing(party_id)
         self.players = world.things("kind='player' AND state!='gone' AND json_extract(data,'$.party')=? ORDER BY id", party_id)
+        for one in self.players:
+            one["body"] = world.bodies.of(one)
         self.living = [one for one in self.players if one["state"] != "dead"]
         self.actor = next((one for one in self.players if one["id"] == actor_id), (self.living or self.players)[0])
         self.place = world.thing(self.party["place"])
@@ -231,17 +236,18 @@ class Scene:
         return "\n\n".join([*parts, "THE STORY SO FAR", *(recent or ["(This is the opening.)"])])
 
     def sheet(self, one: dict) -> str:
-        data = one["data"]
-        scores = " ".join(f"{key} {mortal.signed(mortal.mod(score))}" for key, score in data["abilities"].items())
+        data, has = one["data"], one["body"]
+        scores = " ".join(f"{key} {mortal.signed(mortal.mod(score))}" for key, score in has["scores"].items())
         belongs = f"woken without a sect ({data['way']}), an untaxed root with no papers for it" if "way" in data else f"{data.get('merit', 0)} merit in the sect's ledger"
-        standing = f"level {data['level']} cultivator on the path of {data['path']}, {data['aspect']}; {belongs}" if data["level"] else "level 0 mortal"
+        standing = (f"cultivator at {mortal.rung(has['level'])}, on the path of {data['path']}, {data['aspect']}, by the {has['method']}; {belongs}" if has["level"] else
+                    f"awakened only now to the {data['aspect']}, on the path of {data['path']}; {belongs}. Their qi has not settled yet, and no art of it answers them" if "aspect" in data else "a mortal without qi")
         lines = [f"{one['name']}, {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['background']}, {standing}. "
-                 f"{'Dying. ' if data.get('dying') else ''}HP {data['hp']}/{data['max_hp']}. {scores}. Trained in {', '.join(data['trained'])}.",
+                 f"{'Dying. ' if data.get('dying') else ''}HP {mortal.hp(one)}/{has['hp']}. {scores}. Trained in {', '.join(mortal.trained(one))}.",
                  f"From {data['home']}. {data['reason']}",
                  f"Insight, {data['insight']['name']}: {data['insight']['text']}",
                  f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in self.items(one["id"]))]
-        if data["level"]:
-            lines += arts.sheet(data)
+        if has["pool"]:
+            lines += arts.sheet(one)
         if data.get("dao"):
             lines.append("Their Dao, in one sentence: " + data["dao"])
         if known := self.world.notes(one["id"], "fact", 8):
@@ -253,6 +259,8 @@ class Scene:
         text = f"- {one['name']}: {one['about']}"
         if not fully:
             return text
+        if level := mind.level(one):
+            text += f" A cultivator at {mortal.rung(level)}" + (f", {one['data']['dao']}, on the path of {one['data']['path']}." if "path" in one["data"] else ".")
         if one["hidden"]:
             text += f" Secret: {one['hidden']}"
         if facts := world.notes(one["id"], "fact", 6):
@@ -431,9 +439,9 @@ class Scene:
     def wound(self, one: dict, dice: str) -> tuple[str, str]:
         """Hurt a character. Returns how it left them, in a word and in a sentence. It counts once the turn is saved."""
         amount, _ = mortal.roll(dice)
-        end = mortal.hurt(one["data"], amount)
+        end = mortal.hurt(one, amount)
         return end, f"{one['name']} takes {amount} damage and " + {
-            "": f"has {one['data']['hp']} of {one['data']['max_hp']} HP left", "dying": "is down, dying", "dead": "is killed"}[end]
+            "": f"has {mortal.hp(one)} of {one['body']['hp']} HP left", "dying": "is down, dying", "dead": "is killed"}[end]
 
     def on_time(self, marks, much, *_) -> None:
         self.world.set("clock", self.world.now + max(1, minutes(much, self.world.now)))
@@ -525,6 +533,12 @@ class Scene:
             world.change(found["id"], why or "gone", state="dead" if dead else "gone")
             if dead or found["holder"] in self.ids:
                 marks.append({"type": "gone", "text": f"{found['name']}: {why or 'gone'}"})
+            if dead:
+                world.bodies.end(found)
+
+    def on_fight(self, marks, who, kind="", *_) -> None:
+        if kind:
+            fight.begins(self, who, kind)
 
     def _about(self, name: str) -> dict | None:
         return self._who(name) or self.world.named(name, near=self.place["id"])
@@ -587,17 +601,18 @@ class Scene:
         one = self._who(who)
         if one and (dice := mortal.dice(much)) and one["state"] != "dead":
             amount, _ = mortal.roll(dice)
-            mortal.heal(one["data"], amount)
-            marks.append({"type": "heal", "text": f"{one['name']} recovers {amount}: {one['data']['hp']} of {one['data']['max_hp']} HP"})
+            mortal.heal(one, amount)
+            marks.append({"type": "heal", "text": f"{one['name']} recovers {amount}: {mortal.hp(one)} of {one['body']['hp']} HP"})
 
     def on_rest(self, marks, length="short", *_) -> None:
         long, now = "long" in length.lower(), self.world.now
         night = (4 * HOUR - now) % DAY  # up before the bell if a night's sleep fits, otherwise eight hours
-        self.world.set("clock", now + (HOUR if not long else night if 6 * HOUR <= night <= 12 * HOUR else 8 * HOUR))
+        sits = long and any(one["body"]["pool"] in ("Qi", "Resonance") for one in self.living)  # sleep alone brings back only half of these
+        slept = HOUR if not long else night if 6 * HOUR <= night <= 12 * HOUR else 8 * HOUR
+        self.world.set("clock", now + slept + 2 * HOUR * sits)
         for one in self.living:
-            mortal.rest(one["data"], long)
-            arts.rest(one["data"], long)
-        marks.append({"type": "heal", "text": "Rested " + ("through the night" if long else "an hour")})
+            mortal.rest(one, long)
+        marks.append({"type": "heal", "text": "Rested " + ("an hour" if not long else ("through the night" if slept == night else "eight hours") + ", and cultivated for two hours" * sits)})
 
     def on_event(self, marks, text, reach="", *_) -> None:
         reach = next((word for word in ("world", "region") if word in reach.lower()), "here" if "unseen" in reach.lower() else "town")

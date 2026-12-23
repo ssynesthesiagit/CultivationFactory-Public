@@ -10,7 +10,8 @@ import re
 from factory_authoring import aspect_dao
 from . import mortal
 
-ASPECTS = mortal.APP / "authority" / "bible" / "02_aspects_of_the_dao"
+BIBLE = mortal.APP / "authority" / "bible"
+ASPECTS = BIBLE / "02_aspects_of_the_dao"
 PATHS = ("Body Refining", "Qi Cultivation", "Spirit Awakening")
 FAR = 3  # times someone goes where their Dao pulls, between two nights, before its shadow starts to call
 LONG = 60  # lines of the story one reading looks back over
@@ -27,7 +28,7 @@ THE WAYS A MORTAL CAN WAKE TO: name, the truth it rests on, what it turns into w
 {ways}
 
 Read {name}. Answer with four lines and nothing else.
-DAO | one sentence to {name}, "you", 12 to 30 words: how they meet the world, as this showed it, true enough to sting
+DAO | one sentence to {name}, "you", 12 to 25 words: the one habit under all these deeds, true enough to sting; it holds for any day of their life, so the deeds and the things in them go unnamed
 ASPECT | the way closest to what they did, its name copied from the list | one sentence to "you" that names a deed from it and what it has to do with this way
 ASPECT | a second way, of a different nature, that also fits | the same
 ASPECT | a third, the one they would not expect | the same"""
@@ -46,16 +47,16 @@ Their Dao as it was read: {dao}
 The truth it rests on: {principle} What it turns into when it goes wrong: {shadow}
 
 {verdict} Answer with one line and nothing else.
-DAO | one sentence to {name}, "you", 12 to 30 words: how they meet the world now, grown out of the old sentence, true enough to sting | one sentence to "you" that names the deed that changed it"""
+DAO | one sentence to {name}, "you", 12 to 25 words: the one habit under all they do now, grown out of the old sentence, true enough to sting; it holds for any day of their life, so the deeds and the things in them go unnamed | one sentence to "you" that names the deed that changed it"""
 VERDICTS = {
     "wrong": "{name} did what their Dao goes wrong as. Write how it has darkened them.",
     "further": "{name} followed their Dao again and again. Write how it has deepened, and what it asks of them now.",
     "against": "{name} mostly went other ways than their Dao. If they are the same person still, or did too little to tell, answer with the one word SAME. Else write what they are turning into."}
 
-# The shapes a local model cannot write outside of. A text is one sentence.
-TEXT = 'text ::= [^|\\n.!?—]+ [.!?]\n'
-READ_SHAPE = 'root ::= "DAO | " text "\\n" way way way\nway ::= "ASPECT | " ({ways}) " | " text "\\n"\n' + TEXT
-AGAIN_SHAPE = 'root ::= "DAO | " text " | " text{same}\n' + TEXT
+# The shapes a local model cannot write outside of. A text is one sentence; a Dao has one comma at most, so that it is no list.
+TEXT = 'text ::= [^|\\n.!?—]+ [.!?]\ndao ::= part ("," part)? [.!?]\npart ::= [^|\\n.!?—,;:]+\n'
+READ_SHAPE = 'root ::= "DAO | " dao "\\n" way way way\nway ::= "ASPECT | " ({ways}) " | " text "\\n"\n' + TEXT
+AGAIN_SHAPE = 'root ::= "DAO | " dao " | " text{same}\n' + TEXT
 
 
 def whole(hexagram: dict) -> list[int]:
@@ -75,14 +76,41 @@ def aspects() -> dict[str, dict]:
             continue
         name = re.sub(r"\s*\*.*", "", re.search(r"^# (.+)", text, re.M)[1])
         row = re.search(r"\*\*Paths\*\* \| (.+?) \|\s*$", text, re.M)[1].split("Conditional")[0]
-        dao = aspect_dao.character_dao({"tianxia.aspect." + file.stem.split("_", 1)[1]: 0})
+        key = file.stem.split("_", 1)[1]
+        record = "tianxia.aspect." + key
+        dao = aspect_dao.character_dao({record: 0})
         layer, posture = dao["layers"][0], dao["posture"]
         out[name] = {
-            "name": name, "key": file.stem.split("_", 1)[1], "principle": layer["reality_principle"], "shadow": layer["shadow"],
+            "name": name, "key": key, "file": file.name, "record": record, "principle": layer["reality_principle"], "shadow": layer["shadow"],
             "paths": [path for path in PATHS if path in row or "All Paths" in row],
             "lines": whole(dao["hexagram"]), "dark": whole(dao["excess"]["becomes"]),
             "nature": posture["natural"]["image"], "tested": posture["testing"]["image"]}
     return out
+
+
+@lru_cache(maxsize=1)
+def scriptures() -> list[dict]:
+    """The Methods that a teacher has to give to somebody new. One that makes a body hold less qi leaves a beginner with none.
+    ``more`` is what it makes them hold beyond the rest, in proficiency bonuses."""
+    entry = re.compile(r"### (METHOD-\d+) — (.+)\n\*\*Granted Path\(s\):\*\* (.+?) · .*\*\*Access:\*\* (.+)\n\n- \*\*Resource Shape:\*\* (.+)\n- .+\n- \*\*Foundation Shape:\*\* .+? — (.+)\n\n(.+)")
+    text = (BIBLE / "04_methods_and_foundations" / "01_cultivation_methods_catalog.md").read_text(encoding="utf-8")
+    return [{"id": key, "name": name, "path": path, "more": 0 if holds.startswith("Neutral") else int((re.search(r"(\d) × PB", holds) or "11")[1]), "themes": re.split(r", | and ", themes.lower().strip(". ")), "text": said}
+            for key, name, path, access, holds, themes, said in entry.findall(text)
+            if path in PATHS and re.match("Open Sect|Common|Sect|Major Orthodox Sect", access) and "decrease" not in holds]
+
+
+@lru_cache(maxsize=1)
+def _pages() -> dict[str, str]:
+    """The words of every Aspect's page."""
+    return {name: f" {' '.join(re.findall(r'[a-z-]+', (ASPECTS / way['file']).read_text(encoding='utf-8').lower()))} " for name, way in aspects().items()}
+
+
+@lru_cache(maxsize=None)
+def suited(aspect: str, path: str) -> list[dict]:
+    """The three scriptures of a path closest to an Aspect: those whose themes stand on its page oftener than on the others'."""
+    often, pages = lambda page, theme: page.count(f" {theme} ") / len(page), _pages()
+    close = lambda one: sum(often(pages[aspect], theme) / (sum(often(page, theme) for page in pages.values()) or 1) for theme in one["themes"])
+    return sorted((one for one in scriptures() if one["path"] == path), key=close, reverse=True)[:3]
 
 
 def deeds(scene, since: int) -> str:
@@ -93,11 +121,12 @@ def deeds(scene, since: int) -> str:
 
 def reading(scene) -> tuple[str, str]:
     """The question that turns the climber's deeds into a Dao, and the shape of its answer."""
-    one = scene.actor
-    ways = [f"{way['name']}: {way['principle']} Goes wrong as: {way['shadow']}" for way in aspects().values()]
+    one, every = scene.actor, aspects()
+    names = [name for name, row in scene.world.bodies.offer(one["data"]["background"], list(every))["ways"].items() if row["homes"]]
+    ways = [f"{name}: {every[name]['principle']} Goes wrong as: {every[name]['shadow']}" for name in names]
     mortal.chance.shuffle(ways)  # so that no way is favoured for standing first
     return (READ.format(name=one["name"], NAME=one["name"].upper(), sheet=scene.sheet(one), deeds=deeds(scene, one["data"]["climb"]["from"]), ways="\n".join(ways)),
-            READ_SHAPE.format(ways=" | ".join(f'"{name}"' for name in aspects())))
+            READ_SHAPE.format(ways=" | ".join(f'"{name}"' for name in names)))
 
 
 def read(answer: str) -> dict:

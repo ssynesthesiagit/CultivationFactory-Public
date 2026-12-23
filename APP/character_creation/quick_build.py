@@ -126,6 +126,7 @@ class QuickBuildQueue:
             rows.append({
                 "route": route, "seed": seed if route == ROUTE_SEEDED else None,
                 "concept": str(item.get("concept") or "")[:2000],
+                "form": item.get("form") or {},  # what is already decided, in the words of the creation form
                 "status": "queued", "message": "", "project_id": None, "run_id": None, "name": None,
                 "walk_seconds": None, "finalize_seconds": None,
             })
@@ -169,13 +170,13 @@ class QuickBuildQueue:
         # so they take the same turn as the walk.
         with self._turn:
             self._update(batch_id, index, status="building", message="Creating the project.")
-            created = self._create_project(
-                working_name="", concept=item.get("concept") or "", source_reference=None, target_cl=batch["target_cl"],
-                power_band=batch["power_band"], creation_mode="quick", generation_route="ai_bootstrap",
-                ability_scores={}, selections={}, aspect_priority_ids=[], talent_priority_ids=[],
-                method_planning_mode="AUTO", method_preference_id=None, method_route_choice=None, method_learning_note=None,
-                autogen_seed=item.get("seed"),
-            )
+            created = self._create_project(**{
+                "working_name": "", "concept": item.get("concept") or "", "source_reference": None, "target_cl": batch["target_cl"],
+                "power_band": batch["power_band"], "creation_mode": "quick", "generation_route": "ai_bootstrap",
+                "ability_scores": {}, "selections": {}, "aspect_priority_ids": [], "talent_priority_ids": [],
+                "method_planning_mode": "AUTO", "method_preference_id": None, "method_route_choice": None, "method_learning_note": None,
+                "autogen_seed": item.get("seed"), **item["form"],
+            })
             project_id = created["project_id"]
             self._update(batch_id, index, project_id=project_id,
                          message="Walking the build from the seed." if item.get("seed") else "The local AI is choosing.")

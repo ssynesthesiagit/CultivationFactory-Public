@@ -44,6 +44,7 @@ from .attack_delivery import reaches_out
 from .creature_passage import protection as passage_protection
 from .granted_movement import exempt as granted_movement_exempt
 from .item_uses import destroyed_opportunity
+from .read_queries import pure, shared_query
 from .relations import opportunity as charm_opportunity
 from .typed_executor import condition_rules, opportunity as absence_opportunity, passage_no_opportunity
 
@@ -636,6 +637,12 @@ def _opportunity_action(engine: Any, actor: Any, row: dict[str, Any]) -> Any | N
 
 def _opportunity_profile(engine: Any, actor: Any, row: dict[str, Any]) -> tuple[Any, int]:
     """The attack made now and its reach, without changing saved rows or the catalog; (None, 0) without a melee attack."""
+    return shared_query(engine, ("opportunity_profile", id(actor), row["action_id"]),
+                        lambda: _opportunity_profile_now(engine, actor, row), refs=(actor,))
+
+
+@pure
+def _opportunity_profile_now(engine: Any, actor: Any, row: dict[str, Any]) -> tuple[Any, int]:
     from .attack_reach import opportunity
 
     action = _opportunity_action(engine, actor, row)
@@ -5347,8 +5354,8 @@ def on_moved_geometry(engine: Any, mover: Any, start: Any, end: Any, *, zones_ha
         return any(feet(start, a.position) > radius >= feet(end, a.position) for a in anchors)
 
     def left(row: dict[str, Any], watcher: Any) -> bool:
-        reach = int(opportunity_reach(engine, watcher) or 5)
-        return feet(start, watcher.position) <= reach < feet(end, watcher.position)
+        near, far = feet(start, watcher.position), feet(end, watcher.position)
+        return near < far and near <= int(opportunity_reach(engine, watcher) or 5) < far
 
     from . import victory, zones
 
